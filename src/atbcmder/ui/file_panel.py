@@ -36,7 +36,6 @@ from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
 from .resize_interaction import HeaderResizeCursorController
 from .icons import get_symbol_icon
-from ..locale.tooltips_text import TooltipsFilePanel
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import real_home
 
@@ -1488,7 +1487,7 @@ class FilePanel(QWidget):
         self.btn_up.setIcon(get_symbol_icon("up", size=32))
         self.btn_up.setIconSize(QSize(18, 18))
         self.btn_up.setFixedSize(24, 24)
-        self.btn_up.setToolTip(tr(TooltipsFilePanel.BTN_UP))
+        self.btn_up.setToolTip(tr("Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click '..' at the top of the file list."))
         self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_up.clicked.connect(self._on_btn_up_clicked)
         self.drive_layout.addWidget(self.btn_up)
@@ -1497,7 +1496,7 @@ class FilePanel(QWidget):
         self.btn_home.setIcon(get_symbol_icon("home", size=32))
         self.btn_home.setIconSize(QSize(18, 18))
         self.btn_home.setFixedSize(24, 24)
-        self.btn_home.setToolTip(tr(TooltipsFilePanel.BTN_HOME))
+        self.btn_home.setToolTip(tr("Go to Home Directory."))
         self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_home.clicked.connect(self._on_btn_home_clicked)
         self.drive_layout.addWidget(self.btn_home)
@@ -1506,7 +1505,7 @@ class FilePanel(QWidget):
         self.btn_root.setIcon(get_symbol_icon("root", size=32))
         self.btn_root.setIconSize(QSize(18, 18))
         self.btn_root.setFixedSize(24, 24)
-        self.btn_root.setToolTip(tr(TooltipsFilePanel.BTN_ROOT))
+        self.btn_root.setToolTip(tr("Go to Root Directory.\n\nShortcut: Ctrl+\\"))
         self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_root.clicked.connect(self._on_btn_root_clicked)
         self.drive_layout.addWidget(self.btn_root)
@@ -1515,7 +1514,7 @@ class FilePanel(QWidget):
         self.btn_hotlist.setIcon(get_symbol_icon("star", size=32))
         self.btn_hotlist.setIconSize(QSize(18, 18))
         self.btn_hotlist.setFixedSize(24, 24)
-        self.btn_hotlist.setToolTip(tr(TooltipsFilePanel.BTN_HOTLIST))
+        self.btn_hotlist.setToolTip(tr("Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"))
         self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_hotlist.clicked.connect(self._show_bookmarks_menu)
         self.drive_layout.addWidget(self.btn_hotlist)
@@ -1524,7 +1523,7 @@ class FilePanel(QWidget):
         self.btn_history.setIcon(get_symbol_icon("history", size=32))
         self.btn_history.setIconSize(QSize(18, 18))
         self.btn_history.setFixedSize(24, 24)
-        self.btn_history.setToolTip(tr(TooltipsFilePanel.BTN_HISTORY))
+        self.btn_history.setToolTip(tr("Directory History.\n\nShortcut: Alt+Down"))
         self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_history.clicked.connect(self._show_history_popup)
         self.drive_layout.addWidget(self.btn_history)
@@ -1533,7 +1532,7 @@ class FilePanel(QWidget):
         self.btn_equal.setIcon(get_symbol_icon("equal", size=32))
         self.btn_equal.setIconSize(QSize(18, 18))
         self.btn_equal.setFixedSize(24, 24)
-        self.btn_equal.setToolTip(tr(TooltipsFilePanel.BTN_EQUAL))
+        self.btn_equal.setToolTip(tr("Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="))
         self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         self.drive_layout.addWidget(self.btn_equal)

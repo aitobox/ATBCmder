@@ -19,20 +19,23 @@ msgstr "байтів"
 msgid " ms"
 msgstr "мс"
 
+msgid "!= Conflict / Skip"
+msgstr "!= Конфлікт / Пропустити"
+
 msgid "% of Total"
 msgstr "% від загального"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:27
 msgid "%.1f KB (%s bytes)"
-msgstr ""
+msgstr "%.1f КБ (%s байт)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:31
 msgid "%.2f GB (%s bytes)"
-msgstr ""
+msgstr "%.2f ГБ (%s байт)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:29
 msgid "%.2f MB (%s bytes)"
-msgstr ""
+msgstr "%.2f МБ (%s байт)"
 
 msgid "%1 Cores"
 msgstr "%1 ядер"
@@ -46,9 +49,15 @@ msgstr "%1 секунд"
 msgid "%1 applications"
 msgstr "%1 заявок"
 
+msgid "%d %s occurred."
+msgstr "Сталося %d %s."
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
-msgstr ""
+msgstr "%d Б"
+
+msgid "%d cells (%d code, %d markdown)"
+msgstr "%d клітинок (%d код, %d уцінка)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -58,6 +67,9 @@ msgstr "%d відмінностей"
 msgid "%d files, %d folders"
 msgstr "%d файлів, %d папок"
 
+msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
+msgstr "%d файлів, %d папок | Усього: %s | Упаковано: %s | %s"
+
 #: src/atbcmder/ui/main_window.py:5547
 msgid "%d items"
 msgstr "%d елементів"
@@ -66,9 +78,12 @@ msgstr "%d елементів"
 msgid "%d items in %s"
 msgstr "%d елементів у %s"
 
+msgid "%d lines, %d words, %d headings"
+msgstr "%d рядків, %d слів, %d заголовків"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:583
 msgid "%d matches"
-msgstr ""
+msgstr "%d збігів"
 
 #: src/atbcmder/ui/dialogs.py:158
 msgid "%d of %d files completed (%s of %s)"
@@ -79,12 +94,30 @@ msgstr "%d з %d файлів завершено (%s з %s)"
 msgid "%d of %d files completed."
 msgstr "%d із %d файлів завершено."
 
+msgid "%d pages"
+msgstr "%d сторінок"
+
+msgid "%d pages, %d words"
+msgstr "%d сторінок, %d слів"
+
+msgid "%d path(s) no longer exist and were skipped:\n%s"
+msgstr "%d шлях(ів) більше не існує та був пропущений:\n%s"
+
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
 msgstr "%d результатів через %s"
 
+msgid "%d rows"
+msgstr "%d рядків"
+
+msgid "%d rows, %d columns"
+msgstr "%d рядків, %d стовпців"
+
 msgid "%d search result(s)"
-msgstr ""
+msgstr "%d результат(ів) пошуку"
+
+msgid "%d slides"
+msgstr "%d слайдів"
 
 msgid ""
 "%f = full path, %d = directory, %n = name without ext, %e = exte"
@@ -113,7 +146,7 @@ msgstr "Прогрес %s"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
-msgstr ""
+msgstr "%sx швидкість"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -122,7 +155,7 @@ msgstr "Пр&о програму"
 #: src/atbcmder/ui/editor/window.py:310
 #: src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
-msgstr ""
+msgstr "&Про редактор"
 
 #: src/atbcmder/ui/editor/window.py:191
 #: src/atbcmder/ui/editor/window.py:1054
@@ -147,7 +180,7 @@ msgid "&Copy All Tabs to Opposite Panel"
 msgstr "Копіювати всі вкладки на протилежну панель (&C)"
 
 msgid "&Deep Scan"
-msgstr ""
+msgstr "&Глибоке сканування"
 
 #: src/atbcmder/ui/editor/window.py:197
 #: src/atbcmder/ui/editor/window.py:1056
@@ -183,7 +216,7 @@ msgstr "Пере&йти до файлу"
 #: src/atbcmder/ui/editor/window.py:268
 #: src/atbcmder/ui/editor/window.py:1071
 msgid "&Go to Line..."
-msgstr ""
+msgstr "&Перейти до рядка..."
 
 #: src/atbcmder/ui/main_window.py:1791
 #: src/atbcmder/ui/editor/window.py:308
@@ -203,10 +236,13 @@ msgstr "&Імпорт конфігурації..."
 msgid "&Keyboard"
 msgstr "Гарячі &клавіші"
 
+msgid "&License & Registration..."
+msgstr "&Ліцензія та реєстрація..."
+
 #: src/atbcmder/ui/editor/window.py:283
 #: src/atbcmder/ui/editor/window.py:1075
 msgid "&Line Numbers"
-msgstr ""
+msgstr "&Номери рядків"
 
 #: src/atbcmder/ui/main_window.py:1674
 msgid "&Load Tabs from File"
@@ -237,6 +273,9 @@ msgstr "&Вставити"
 msgid "&Quick Connect..."
 msgstr "Швидке підключення (&Q)..."
 
+msgid "&Quick Search"
+msgstr "&Швидкий пошук"
+
 #: src/atbcmder/ui/main_window.py:1510
 msgid "&Quick View Panel"
 msgstr "&Панель швидкого перегляду"
@@ -244,7 +283,7 @@ msgstr "&Панель швидкого перегляду"
 #: src/atbcmder/ui/editor/window.py:204
 #: src/atbcmder/ui/editor/window.py:1058
 msgid "&Redo"
-msgstr ""
+msgstr "&Повторити"
 
 #: src/atbcmder/ui/main_window.py:1554
 msgid "&Refresh"
@@ -253,7 +292,7 @@ msgstr "&Оновити"
 #: src/atbcmder/ui/editor/window.py:184
 #: src/atbcmder/ui/editor/window.py:1053
 msgid "&Reload / Revert"
-msgstr ""
+msgstr "&Перезавантажити / Повернути"
 
 #: src/atbcmder/ui/main_window.py:1632
 msgid "&Rename Tab"
@@ -262,12 +301,12 @@ msgstr "Перей&менувати вкладку"
 #: src/atbcmder/ui/editor/window.py:251
 #: src/atbcmder/ui/editor/window.py:1068
 msgid "&Replace..."
-msgstr ""
+msgstr "&Замінити..."
 
 #: src/atbcmder/ui/editor/window.py:302
 #: src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
-msgstr ""
+msgstr "&Скинути масштаб"
 
 #: src/atbcmder/ui/editor/window.py:174
 #: src/atbcmder/ui/editor/window.py:1051
@@ -285,7 +324,7 @@ msgstr "Збережені підключення (&S)"
 #: src/atbcmder/ui/editor/window.py:244
 #: src/atbcmder/ui/editor/window.py:1066
 msgid "&Search"
-msgstr ""
+msgstr "&Пошук"
 
 #: src/atbcmder/ui/main_window.py:1428
 msgid "&Search..."
@@ -296,10 +335,10 @@ msgid "&Show"
 msgstr "Ви&гляд"
 
 msgid "&Start Search"
-msgstr ""
+msgstr "&Почати пошук"
 
 msgid "&Stop Search"
-msgstr ""
+msgstr "&Зупинити пошук"
 
 #: src/atbcmder/ui/main_window.py:1626
 msgid "&Tabs"
@@ -316,7 +355,7 @@ msgstr "&Інструменти"
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"
-msgstr ""
+msgstr "&Скасувати"
 
 #: src/atbcmder/ui/main_window.py:1290
 msgid "&Verify Checksum..."
@@ -334,11 +373,23 @@ msgstr "&Відвідайте веб-сайт ATBCmder"
 #: src/atbcmder/ui/editor/window.py:276
 #: src/atbcmder/ui/editor/window.py:1074
 msgid "&Word Wrap"
-msgstr ""
+msgstr "&Перенесення слів"
+
+msgid "(Document contains no readable content)"
+msgstr "(Документ не містить читабельного вмісту)"
+
+msgid "(No Subject)"
+msgstr "(без теми)"
+
+msgid "(No content)"
+msgstr "(немає вмісту)"
 
 #: src/atbcmder/ui/file_panel.py:1263
 msgid "(No history yet)"
 msgstr "(Ще немає історії)"
+
+msgid "(No outline headings)"
+msgstr "(Немає структурних заголовків)"
 
 #: src/atbcmder/ui/main_window.py:4754
 msgid "(No saved connections)"
@@ -346,7 +397,10 @@ msgstr "(Немає збережених підключень)"
 
 #: src/atbcmder/ui/breadcrumb_bar.py:308
 msgid "(No subfolders)"
-msgstr ""
+msgstr "(Немає вкладених папок)"
+
+msgid "(No text content)"
+msgstr "(Немає текстового вмісту)"
 
 msgid "(internal)"
 msgstr "(внутрішній)"
@@ -358,6 +412,12 @@ msgstr "(без розширення)"
 msgid "(unknown)"
 msgstr "(невідомо)"
 
+msgid "..."
+msgstr "..."
+
+msgid "... and %d more"
+msgstr "... і ще %d"
+
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
 msgstr "... і ще %d помилки"
@@ -367,7 +427,7 @@ msgid "... and %d more errors."
 msgstr "... і ще %d помилки."
 
 msgid "0 files found. Try Deep Scan for full directory traversal."
-msgstr ""
+msgstr "Знайдено 0 файлів. Спробуйте Deep Scan для повного обходу каталогу."
 
 #: src/atbcmder/ui/split_link_dlg.py:192
 #: src/atbcmder/ui/split_link_dlg.py:352
@@ -388,6 +448,9 @@ msgstr "10 с ⏩"
 msgid "1:1"
 msgstr "1:1"
 
+msgid "2x HD Upscale"
+msgstr "2x HD Upscale"
+
 #: src/atbcmder/ui/split_link_dlg.py:196
 #: src/atbcmder/ui/split_link_dlg.py:356
 msgid "4.7 GB (DVD)"
@@ -407,6 +470,9 @@ msgstr "700 МБ (CD)"
 msgid "7za/7z path:"
 msgstr "Шлях 7za/7z:"
 
+msgid "<DIR>"
+msgstr "<DIR>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Інформація про пункт призначення:</b> %s<br><br>"
@@ -414,6 +480,9 @@ msgstr "<b>Інформація про пункт призначення:</b> %s
 #: src/atbcmder/ui/dialogs.py:291
 msgid "<b>Destination:</b> %s<br>"
 msgstr "<b>Пункт призначення:</b> %s<br>"
+
+msgid "<b>Destination:</b> %s<br><br>"
+msgstr "<b>Пункт призначення:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:288
 msgid "<b>File already exists at the destination.</b><br><br>"
@@ -426,6 +495,18 @@ msgstr "<b>Інформація про джерело:</b> %s<br><br>"
 #: src/atbcmder/ui/dialogs.py:289
 msgid "<b>Source:</b> %s<br>"
 msgstr "<b>Джерело:</b> %s<br>"
+
+msgid "<b>The destination directory already exists.</b><br><br>"
+msgstr "<b>Каталог призначення вже існує.</b><br><br>"
+
+msgid ""
+"<i>Full Disk Access is a macOS permission for protected user dat"
+"a. After enabling it in System Settings, <b>quit and relaunch AT"
+"BCmder</b> for the permission to take effect.</i>"
+msgstr ""
+"<i>Повний доступ до диска — це дозвіл macOS для захищених даних "
+"користувача. Увімкнувши його в налаштуваннях системи, <b>вийдіть"
+" і перезапустіть ATBCmder</b>, щоб дозвіл набув чинності.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:103
 msgid ""
@@ -445,6 +526,27 @@ msgstr ""
 "<i>macOS не надає API для надання повного доступу до диска. Його"
 " потрібно ввімкнути вручну в налаштуваннях системи.</i>"
 
+msgid ""
+"<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
+"es to take full effect.</i>"
+msgstr ""
+"<i>✓ Повний доступ до диска надано! Перезапустіть ATBCmder, щоб "
+"зміни набули чинності.</i>"
+
+msgid ""
+"<i>✓ Full Disk Access is already granted. If ATBCmder still cann"
+"ot read some folders, try quitting and restarting the app.</i>"
+msgstr ""
+"<i>✓ Повний доступ до диска вже надано. Якщо ATBCmder усе ще не "
+"може прочитати деякі папки, спробуйте вийти та перезапустити про"
+"граму.</i>"
+
+msgid "= Equal"
+msgstr "= Рівне"
+
+msgid "=== BINARY FILE (READ-ONLY) ==="
+msgstr "=== БІНАРНИЙ ФАЙЛ (ЛИШЕ ДЛЯ ЧИТАННЯ) ==="
+
 #: src/atbcmder/ui/connection_manager_dialog.py:457
 #: src/atbcmder/ui/connection_manager_dialog.py:472
 msgid "A connection named '%s' already exists.\nUse a different label."
@@ -457,13 +559,16 @@ msgstr ""
 msgid "A dual-pane file manager for macOS."
 msgstr "Двопанельний файловий менеджер для macOS."
 
+msgid "A tab set named \"%s\" already exists. Overwrite?"
+msgstr "Набір вкладок під назвою \"%s\" уже існує. Перезаписати?"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:46
 msgid "A4"
-msgstr ""
+msgstr "A4"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:48
 msgid "A4 Landscape"
-msgstr ""
+msgstr "А4 Пейзаж"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "AI"
@@ -530,11 +635,25 @@ msgstr "Ключ API:"
 msgid "ATBCmder"
 msgstr "ATBCmder"
 
+msgid "ATBCmder Pro (Lifetime License) — Click to view"
+msgstr "ATBCmder Pro (довічна ліцензія) — натисніть, щоб переглянути"
+
 #: src/atbcmder/ui/editor/window.py:979
 msgid ""
 "ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
 "syntax engine."
 msgstr ""
+"Редактор тексту та коду ATBCmder (F4)\nСтворено за допомогою мех"
+"анізму синтаксису PySide6 і Pygments."
+
+msgid ""
+"ATBCmder displays two file panels side-by-side: Source (active) "
+"and Target (inactive). Most file operations naturally transfer i"
+"tems between them."
+msgstr ""
+"ATBCmder відображає дві панелі файлів поруч: Джерело (активна) і"
+" Ціль (неактивна). Більшість файлових операцій природно передают"
+"ь елементи між ними."
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
@@ -566,7 +685,7 @@ msgstr "Про ATBCmder"
 
 #: src/atbcmder/ui/editor/window.py:978
 msgid "About Editor"
-msgstr ""
+msgstr "Про редактора"
 
 #: src/atbcmder/ui/options/page_plugins.py:99
 msgid "Absolute"
@@ -627,6 +746,12 @@ msgstr "Активні пошуки"
 msgid "Active search dialogs:\n\n"
 msgstr "Активні діалогові вікна пошуку:\n\n"
 
+msgid "Activity Monitor"
+msgstr "Монітор активності"
+
+msgid "Actual Size"
+msgstr "Фактичний розмір"
+
 #: src/atbcmder/ui/options/page_toolbar.py:213
 msgid "Add"
 msgstr "&Додати"
@@ -674,6 +799,9 @@ msgstr "Додати плагін"
 msgid "Add To Queue #1"
 msgstr "Додати до черги №1"
 
+msgid "Add Watermark"
+msgstr "Додати водяний знак"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:278
 msgid "Add a new connection"
 msgstr "Додайте нове підключення"
@@ -707,10 +835,19 @@ msgstr "Додати..."
 msgid "Add…"
 msgstr "Додати…"
 
+msgid "Advanced Capabilities"
+msgstr "Розширені можливості"
+
+msgid "Advanced Features & Help"
+msgstr "Розширені функції та довідка"
+
 #: src/atbcmder/ui/search_dlg.py:77
 #: src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
 msgstr "Розширені фільтри"
+
+msgid "Advanced features (archives, search, sync, network)"
+msgstr "Розширені функції (архіви, пошук, синхронізація, мережа)"
 
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
@@ -725,12 +862,21 @@ msgstr "Усі діалогові вікна пошуку закриті"
 msgid "AllFileOperations"
 msgstr "AllFileOperations"
 
+msgid "Already exists: %s"
+msgstr "Вже існує: %s"
+
+msgid "Alt+F7 (pack), Alt+F8 (extract)"
+msgstr "Alt+F7 (пакет), Alt+F8 (вилучення)"
+
 #: src/atbcmder/ui/options/page_tabs.py:89
 msgid "Always show tab bar"
 msgstr "Завжди показувати панель вкладок"
 
 msgid "Always use %s for \"%s\" files"
 msgstr "Завжди використовуйте %s для файлів \"%s\"."
+
+msgid "An unknown error occurred"
+msgstr "Сталася невідома помилка"
 
 msgid "Analysis complete."
 msgstr "Аналіз завершено."
@@ -744,6 +890,9 @@ msgstr "Помилка аналізу: %1"
 msgid "Analyze"
 msgstr "Аналізуйте"
 
+msgid "Analyze Disk Usage..."
+msgstr "Аналіз використання диска..."
+
 msgid ""
 "Analyze storage distribution with interactive folder treemaps an"
 "d sunburst views. Find large files and space hogs quickly via To"
@@ -756,6 +905,35 @@ msgstr ""
 
 msgid "Analyzing disk usage..."
 msgstr "Аналіз використання диска..."
+
+msgid "Angle:"
+msgstr "Кут:"
+
+msgid "Annotate"
+msgstr "Анотуйте"
+
+msgid "Annotations & Mosaic"
+msgstr "Анотації та мозаїка"
+
+msgid "Annotations (%d)"
+msgstr "Анотації (%d)"
+
+msgid ""
+"App Sandbox Notice: In the App Store edition, Full Disk Access i"
+"s recommended to discover and clean application caches and remna"
+"nts in Library."
+msgstr ""
+"Примітка ізольованого програмного середовища: у версії App Store"
+" рекомендовано повний доступ до диска, щоб виявити та очистити к"
+"еші програм і залишки в бібліотеці."
+
+msgid ""
+"App Sandbox Notice: In the App Store edition, Full Disk Access i"
+"s required to discover and clean user caches, logs, and trash."
+msgstr ""
+"Примітка про ізольоване програмне середовище: у версії App Store"
+" потрібен повний доступ до диска, щоб виявити та очистити кеші к"
+"ористувачів, журнали та кошик."
 
 msgid "App path unknown"
 msgstr "Шлях програми невідомий"
@@ -790,6 +968,9 @@ msgstr "Додатки"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Програми (*.app);;Усі файли (*)"
 
+msgid "Apply Crop"
+msgstr "Застосувати кадрування"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:103
 msgid "Apply File Attributes"
 msgstr "Застосувати атрибути файлу"
@@ -798,6 +979,9 @@ msgstr "Застосувати атрибути файлу"
 msgid "Apply File Command"
 msgstr "Застосувати команду файлу"
 
+msgid "Apply Resize"
+msgstr "Застосувати зміну розміру"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:9
 msgid "Apply shell command to file"
 msgstr "Застосувати команду оболонки до файлу"
@@ -805,6 +989,9 @@ msgstr "Застосувати команду оболонки до файлу"
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 msgid "ApplyFileAttr"
 msgstr "ApplyFileAttr"
+
+msgid "Archive"
+msgstr "Архів"
 
 #: src/atbcmder/ui/archive_dlg.py:268
 #: src/atbcmder/ui/archive_dlg.py:459
@@ -815,6 +1002,9 @@ msgstr "Формат архіву:"
 #: src/atbcmder/ui/archive_dlg.py:447
 msgid "Archive Parameters"
 msgstr "Параметри архіву"
+
+msgid "Archive file is empty or missing."
+msgstr "Файл архіву порожній або відсутній."
 
 #: src/atbcmder/ui/main_window.py:4115
 msgid "Archive test FAILED for:\n%s"
@@ -892,6 +1082,9 @@ msgstr "Ви впевнені, що хочете примусово заверш
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr "Ви впевнені, що бажаєте перемістити '%1' у кошик?"
 
+msgid "Are you sure you want to perform synchronization?"
+msgstr "Ви впевнені, що хочете виконати синхронізацію?"
+
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
 "s action cannot be undone."
@@ -913,6 +1106,9 @@ msgstr "Ви впевнені, що бажаєте завершити проце
 msgid "Args:"
 msgstr "Аргументи:"
 
+msgid "Arrow"
+msgstr "Стрілка"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Ascending"
 msgstr "Висхідний"
@@ -932,20 +1128,29 @@ msgstr "Запитуйте"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:343
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:439
 msgid "Aspect Ratio (A)"
-msgstr ""
+msgstr "Співвідношення сторін (A)"
+
+msgid "Aspect Ratio:"
+msgstr "Співвідношення сторін:"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:459
 msgid "Aspect Ratio: Keep Proportion"
-msgstr ""
+msgstr "Співвідношення сторін: зберігайте пропорції"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:456
 msgid "Aspect Ratio: Stretch Fill"
-msgstr ""
+msgstr "Співвідношення сторін: розтягнута заливка"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:280
 #: src/atbcmder/ui/sync_dirs_dlg.py:449
 msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Асиметричний (видалити ціль, якщо її немає в джерелі)"
+
+msgid "Asymmetric (Left -> Right Mirror)"
+msgstr "Асиметричний (ліворуч -> праворуч дзеркало)"
+
+msgid "Attachment saved successfully."
+msgstr "Вкладення успішно збережено."
 
 #: src/atbcmder/ui/main_window.py:2057
 msgid "Attributes"
@@ -962,11 +1167,14 @@ msgstr "Аудіоплеєр"
 
 #: src/atbcmder/ui/main_window.py:2922
 msgid "Audio Playing"
-msgstr ""
+msgstr "Відтворення аудіо"
+
+msgid "Audit Banner"
+msgstr "Банер аудиту"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
-msgstr ""
+msgstr "Автор:"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -981,12 +1189,15 @@ msgstr "Вибір автокопіювання"
 #: src/atbcmder/ui/editor/status_bar.py:145
 #: src/atbcmder/ui/editor/status_bar.py:382
 msgid "Auto-detect"
-msgstr ""
+msgstr "Автоматичне визначення"
 
 #: src/atbcmder/ui/dialogs.py:252
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Auto-rename"
 msgstr "Автоматичне перейменування"
+
+msgid "Auto-rename existing file failed: "
+msgstr "Не вдалося автоматично перейменувати наявний файл:"
 
 #: src/atbcmder/ui/copy_dialog.py:143
 #: src/atbcmder/ui/options/page_operations.py:40
@@ -1018,6 +1229,12 @@ msgstr "Середній коефіцієнт заповнення режиму:
 msgid "Average size: %d bytes"
 msgstr "Середній розмір: %d байт"
 
+msgid "B&W Document"
+msgstr "&Чорно-білий документ"
+
+msgid "Back"
+msgstr "Назад"
+
 #: src/atbcmder/ui/audio_player_dialog.py:193
 #: src/atbcmder/ui/audio_player_dialog.py:397
 #: src/atbcmder/ui/dialogs.py:102
@@ -1032,6 +1249,9 @@ msgstr "Фонові &операції..."
 #: src/atbcmder/ui/queue_viewer.py:118
 msgid "Background Operations"
 msgstr "Фонові операції"
+
+msgid "Background file copies and operations will appear here."
+msgstr "Тут відображатимуться фонові копії файлів і операції."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:11
 msgid "Backup"
@@ -1082,6 +1302,20 @@ msgstr "Початок (назва має починатися з першого
 msgid "Benchmark"
 msgstr "Еталон"
 
+msgid "Binary comparison mode: editing and merging disabled."
+msgstr "Режим бінарного порівняння: редагування та злиття вимкнено."
+
+msgid "Binary files are identical"
+msgstr "Двійкові файли ідентичні"
+
+msgid "Binary files differ (first diff at byte offset %d)"
+msgstr ""
+"Двійкові файли відрізняються (перша відмінність зі зміщенням бай"
+"тів %d)"
+
+msgid "Black & White Document"
+msgstr "Чорно-білий документ"
+
 #: src/atbcmder/ui/options/page_editor.py:117
 msgid "Block indent:"
 msgstr "Відступ блоку:"
@@ -1098,6 +1332,9 @@ msgstr "Обидва"
 #: src/atbcmder/ui/options/page_fileview.py:126
 msgid "Bottom"
 msgstr "Дно"
+
+msgid "Bottom Right"
+msgstr "Внизу праворуч"
 
 msgid "Bridge Unavailable"
 msgstr "Міст недоступний"
@@ -1124,6 +1361,9 @@ msgstr "Кеші браузера"
 msgid "Browse…"
 msgstr "Перегляд…"
 
+msgid "Brush:"
+msgstr "Кисть:"
+
 #: src/atbcmder/ui/options/page_operations.py:162
 msgid "Buffer size (bytes):"
 msgstr "Розмір буфера (байти):"
@@ -1135,6 +1375,12 @@ msgstr "Плоский вигляд будівлі..."
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
 msgstr "Конфігурація панелі кнопок"
+
+msgid "Buy Lifetime License"
+msgstr "Придбайте довічну ліцензію"
+
+msgid "Buy Pro..."
+msgstr "Купити Pro..."
 
 #: src/atbcmder/ui/options/page_plugins.py:102
 msgid "By archive format"
@@ -1148,6 +1394,9 @@ msgstr "Плагіни"
 msgid "C&onfiguration"
 msgstr "&Налаштування"
 
+msgid "CONFIDENTIAL / 机密文件"
+msgstr "КОНФІДЕНЦІЙНО / 机密文件"
+
 msgid "CPU"
 msgstr "ЦП"
 
@@ -1159,11 +1408,14 @@ msgstr "ЦП: -"
 
 #: src/atbcmder/ui/editor/status_bar.py:390
 msgid "CR (Classic Mac)"
-msgstr ""
+msgstr "CR (класичний Mac)"
+
+msgid "CRC / Mode"
+msgstr "CRC / Режим"
 
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
-msgstr ""
+msgstr "CRLF (Windows)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Файли CSV (*.csv);;Текстовий звіт (*.txt);;Усі файли (*)"
@@ -1193,9 +1445,15 @@ msgstr "Розрахувати простір"
 msgid "Calculate checksum"
 msgstr "Обчислити контрольну суму"
 
+msgid "Calculate selected directory space"
+msgstr "Розрахувати вибраний простір каталогу"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate space"
 msgstr "Розрахувати простір"
+
+msgid "Calculate space occupied by directories"
+msgstr "Обчислити простір, зайнятий каталогами"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Calculate statistics"
@@ -1280,9 +1538,28 @@ msgstr "Скасовано."
 msgid "Cancelling... Please wait."
 msgstr "Скасування... Будь ласка, зачекайте."
 
+msgid "Cannot copy directory '%s' into itself or a subdirectory of itself"
+msgstr ""
+"Неможливо скопіювати каталог \"%s\" сам по собі або в його підка"
+"талог"
+
+msgid "Cannot copy file '%s' onto itself"
+msgstr "Неможливо скопіювати файл \"%s\" сам на себе"
+
+msgid "Cannot create directory '%s': %s"
+msgstr "Неможливо створити каталог \"%s\": %s"
+
 #: src/atbcmder/ui/image_viewer.py:200
 msgid "Cannot load image:\n%s"
 msgstr "Не вдалося завантажити зображення:\n%s"
+
+msgid "Cannot modify left file: read-only protection active"
+msgstr "Неможливо змінити лівий файл: активовано захист лише для читання"
+
+msgid "Cannot modify right file: read-only protection active"
+msgstr ""
+"Неможливо змінити потрібний файл: активовано захист лише для чит"
+"ання"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -1292,6 +1569,12 @@ msgstr "Неможливо переглянути: %s"
 msgid "Cannot read directory '%s': %s"
 msgstr "Неможливо прочитати каталог \"%s\": %s"
 
+msgid "Cannot remove directory '%s': %s"
+msgstr "Неможливо видалити каталог \"%s\": %s"
+
+msgid "Cannot save binary file."
+msgstr "Не вдається зберегти двійковий файл."
+
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Не вдалося перевірити архів:\n%s\n\n%s"
@@ -1299,7 +1582,7 @@ msgstr "Не вдалося перевірити архів:\n%s\n\n%s"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
-msgstr ""
+msgstr "Зробити знімок (S)"
 
 #: src/atbcmder/ui/multi_rename.py:114
 #: src/atbcmder/ui/multi_rename.py:333
@@ -1327,7 +1610,7 @@ msgstr "Пошук вмісту з урахуванням регістру"
 #: src/atbcmder/ui/editor/replace_bar.py:287
 #: src/atbcmder/ui/editor/replace_bar.py:307
 msgid "Case sensitive search"
-msgstr ""
+msgstr "Пошук з урахуванням регістру"
 
 #: src/atbcmder/ui/options/page_fileview.py:112
 msgid "Case sensitive sorting"
@@ -1335,6 +1618,12 @@ msgstr "Сортування з урахуванням регістру"
 
 msgid "Category"
 msgstr "Категорія"
+
+msgid "Cell %s%s"
+msgstr "Комірка %s%s"
+
+msgid "Center"
+msgstr "центр"
 
 #: src/atbcmder/ui/options/page_viewer.py:161
 msgid "Center images"
@@ -1390,6 +1679,8 @@ msgstr "змінити..."
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr ""
+"Кодування символів (клацніть, щоб повторно відкрити або зберегти"
+" з кодуванням)"
 
 msgid "Charging"
 msgstr "Зарядка"
@@ -1454,6 +1745,12 @@ msgstr "Файл контрольної суми успішно збережен
 msgid "Checksums / Stats"
 msgstr "Контрольні суми / статистика"
 
+msgid "Choose Color"
+msgstr "Виберіть колір"
+
+msgid "Choose Image..."
+msgstr "Виберіть зображення..."
+
 msgid "Choose a different application"
 msgstr "Виберіть інший додаток"
 
@@ -1494,6 +1791,9 @@ msgstr "Очищення завершено!"
 msgid "Cleanup could not be started."
 msgstr "Не вдалося почати очищення."
 
+msgid "Clear"
+msgstr "ясно"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:123
 msgid "Clear All Selections"
 msgstr "Очистити всі виділення"
@@ -1523,8 +1823,24 @@ msgstr "Очистити фільтр"
 msgid "Clear grouping"
 msgstr "Чітке групування"
 
+msgid "Click 'Add Current Directory' to bookmark."
+msgstr "Натисніть «Додати поточний каталог», щоб створити закладку."
+
 msgid "Click for System Details"
 msgstr "Натисніть, щоб переглянути відомості про систему"
+
+msgid ""
+"Click the drive selector button above the panel, or press %s (⌥F"
+"1 for Left, ⌥F2 for Right) to quickly switch between mounted dis"
+"ks, network shares, and root paths."
+msgstr ""
+"Натисніть кнопку вибору диска над панеллю або натисніть %s (⌥F1 "
+"для лівого диска, ⌥F2 для правого), щоб швидко переключатися між"
+" підключеними дисками, спільними мережевими ресурсами та коренев"
+"ими шляхами."
+
+msgid "Click to upgrade or manage ATBCmder Pro license"
+msgstr "Натисніть, щоб оновити або керувати ліцензією ATBCmder Pro"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
@@ -1554,7 +1870,10 @@ msgstr "За&акрити всі вкладки"
 #: src/atbcmder/ui/editor/replace_bar.py:292
 #: src/atbcmder/ui/editor/replace_bar.py:312
 msgid "Close (Esc)"
-msgstr ""
+msgstr "Закрити (Esc)"
+
+msgid "Close Active Tab"
+msgstr "Закрити активну вкладку"
 
 #: src/atbcmder/ui/file_panel.py:1360
 #: src/atbcmder/ui/options/page_hotkeys.py:125
@@ -1569,6 +1888,9 @@ msgstr "Закрити поточну вкладку"
 msgid "Close Duplicate Tabs"
 msgstr "Закрити &дублікати вкладок"
 
+msgid "Close Locked Tab"
+msgstr "Закрити заблоковану вкладку"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:126
 msgid "Close Other Tabs"
 msgstr "Закрийте інші вкладки"
@@ -1576,7 +1898,7 @@ msgstr "Закрийте інші вкладки"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:390
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1032
 msgid "Close Search Bar (Esc)"
-msgstr ""
+msgstr "Закрити панель пошуку (Esc)"
 
 #: src/atbcmder/ui/file_panel.py:1355
 msgid "Close Tab"
@@ -1590,6 +1912,9 @@ msgstr "Закрити вікно"
 msgid "Close all tabs"
 msgstr "Закрийте всі вкладки"
 
+msgid "Close dialog"
+msgstr "Закрити діалогове вікно"
+
 #: src/atbcmder/ui/quick_search_overlay.py:59
 msgid "Close filter panel"
 msgstr "Закрити панель фільтрів"
@@ -1601,7 +1926,7 @@ msgstr "Закрийте інші вкладки"
 #: src/atbcmder/ui/universal_viewer/search_bar.py:82
 #: src/atbcmder/ui/universal_viewer/search_bar.py:182
 msgid "Close search bar (Esc)"
-msgstr ""
+msgstr "Закрити панель пошуку (Esc)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:32
 msgid "Close tab"
@@ -1622,10 +1947,16 @@ msgstr "CmdLineInPath"
 msgid "CocoaPods Caches"
 msgstr "Схованки CocoaPods"
 
+msgid "Collapse All"
+msgstr "Згорнути все"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
-msgstr ""
+msgstr "Кольорова тема"
+
+msgid "Color:"
+msgstr "колір:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:221
 msgid "Colors configuration"
@@ -1664,6 +1995,9 @@ msgstr "Об'єднати розділені файли"
 #: src/atbcmder/ui/split_link_dlg.py:311
 msgid "Combining files..."
 msgstr "Об'єднання файлів..."
+
+msgid "Coming soon"
+msgstr "Скоро буде"
 
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/options/page_hotkeys.py:593
@@ -1742,11 +2076,17 @@ msgstr "Порівняти файли за вмістом"
 msgid "Compare by &Contents"
 msgstr "Порівняти за &вмістом"
 
+msgid "Compare by Content (Diff Viewer)"
+msgstr "Порівняти за вмістом (перегляд відмінностей)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
 msgstr "Порівняти за змістом"
+
+msgid "Compare by contents currently only supports local files."
+msgstr "Порівняння за вмістом наразі підтримує лише локальні файли."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -1755,6 +2095,9 @@ msgstr "Порівняйте каталоги"
 #: src/atbcmder/core/commands/dummy_i18n.py:107
 msgid "Compare files"
 msgstr "Порівняти файли"
+
+msgid "Compare files by content"
+msgstr "Порівняйте файли за вмістом"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:274
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
@@ -1791,6 +2134,9 @@ msgstr ""
 "ційними файлами, параметрами та залишковими кеш-пам'ятами за доп"
 "омогою Інструменти → Видалити програму..."
 
+msgid "Completion & Next Steps"
+msgstr "Завершення та наступні кроки"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:189
 msgid "Completion candidates:"
 msgstr "Кандидати на завершення:"
@@ -1803,6 +2149,9 @@ msgstr "Компресія"
 #: src/atbcmder/ui/archive_dlg.py:461
 msgid "Compression Level:"
 msgstr "Рівень стиснення:"
+
+msgid "Confidential Stamp"
+msgstr "Конфіденційний штамп"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:30
 msgid "Config Directory Hot List"
@@ -1968,6 +2317,9 @@ msgstr "Налаштувати термінал"
 msgid "Configure Toolbar"
 msgstr "Налаштувати панель інструментів"
 
+msgid "Configure Toolbar..."
+msgstr "Налаштувати панель інструментів..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:338
 msgid "Configure Tree View"
 msgstr "Налаштувати перегляд дерева"
@@ -1985,6 +2337,9 @@ msgid "Configure an AI provider before using Semantic Filter."
 msgstr ""
 "Налаштуйте постачальника AI перед використанням семантичного філ"
 "ьтра."
+
+msgid "Configure directory hotlist"
+msgstr "Налаштувати гарячий список каталогу"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -2049,14 +2404,26 @@ msgstr "Підтвердити операції видалення"
 msgid "Confirm file overwrite conflicts"
 msgstr "Підтвердити конфлікти перезапису файлів"
 
+msgid "Confirm overwrite of existing files"
+msgstr "Підтвердити перезапис існуючих файлів"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
 msgstr "Конфлікт"
 
+msgid "Conflict (%s)"
+msgstr "Конфлікт (%s)"
+
+msgid "Conflict (same time, different content)"
+msgstr "Конфлікт (однаковий час, різний зміст)"
+
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
 msgstr "Вирішення конфліктів"
+
+msgid "Congratulations!"
+msgstr "Щиро вітаю!"
 
 #: src/atbcmder/ui/network_sidebar.py:70
 #: src/atbcmder/ui/network_connection_dialog.py:100
@@ -2105,6 +2472,13 @@ msgstr "Підключіться до WebDAV"
 msgid "Connect via SFTP"
 msgstr "Підключіться через SFTP"
 
+msgid ""
+"Connect without saving.\n\nEnter host details directly to establ"
+"ish a temporary connection."
+msgstr ""
+"Підключитися без збереження.\n\nВведіть інформацію про хост безп"
+"осередньо, щоб встановити тимчасове з’єднання."
+
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
@@ -2113,6 +2487,13 @@ msgstr "Підключення \"%s\" збережено."
 #: src/atbcmder/ui/connection_manager_dialog.py:100
 msgid "Connection Details"
 msgstr "Деталі підключення"
+
+msgid ""
+"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
+"P/SFTP/Samba connections."
+msgstr ""
+"Менеджер підключень.\n\nДодавайте, редагуйте, видаляйте та підкл"
+"ючайтеся до збережених підключень FTP/SFTP/Samba."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
@@ -2135,6 +2516,9 @@ msgstr "Зміст:"
 #: src/atbcmder/ui/options/page_hotkeys.py:31
 msgid "Context Menu"
 msgstr "Контекстне меню"
+
+msgid "Contrast Enhance"
+msgstr "Підвищення контрастності"
 
 #: src/atbcmder/ui/multi_rename.py:124
 #: src/atbcmder/ui/multi_rename.py:334
@@ -2161,6 +2545,12 @@ msgstr "Копіювати (в буфер обміну)"
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
 msgstr "Буфер копіювання"
+
+msgid "Copy Cell Value"
+msgstr "Копіювати значення клітинки"
+
+msgid "Copy DDL (Schema)"
+msgstr "Копіювати DDL (схема)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:139
 msgid "Copy File Details"
@@ -2194,9 +2584,21 @@ msgstr "Копіювати повний шлях"
 msgid "Copy Full Paths to Clipboard"
 msgstr "Копіювати повні шляхи до буфера обміну"
 
+msgid "Copy Key"
+msgstr "Копіювати ключ"
+
+msgid "Copy Left -> Right (%d %s)"
+msgstr "Копіювати вліво -> вправо (%d %s)"
+
+msgid "Copy Left -> Right (->)"
+msgstr "Копіювати вліво -> вправо (->)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
 msgstr "Копіювати зліва направо"
+
+msgid "Copy Name"
+msgstr "Копіювати назву"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:145
 msgid "Copy Names"
@@ -2206,10 +2608,22 @@ msgstr "Копіювати імена"
 msgid "Copy Names to Clipboard"
 msgstr "Копіювати імена в буфер обміну"
 
+msgid "Copy Path"
+msgstr "Копіювати шлях"
+
+msgid "Copy Path (%s)"
+msgstr "Копіювати шлях (%s)"
+
 #: src/atbcmder/ui/main_window.py:3844
 #: src/atbcmder/ui/main_window.py:3859
 msgid "Copy Progress"
 msgstr "Хід копіювання"
+
+msgid "Copy Right -> Left (%d %s)"
+msgstr "Копіювати вправо -> вліво (%d %s)"
+
+msgid "Copy Right -> Left (<-)"
+msgstr "Копіювати вправо -> вліво (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -2235,9 +2649,18 @@ msgstr "Копіювати вибране в буфер обміну"
 msgid "Copy Selection"
 msgstr "Копіювати виділення"
 
+msgid "Copy Selection (TSV)"
+msgstr "Вибір копії (TSV)"
+
+msgid "Copy Size (%s)"
+msgstr "Розмір копії (%s)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:150
 msgid "Copy Tab to Other Panel"
 msgstr "Копіювати вкладку на іншу панель"
+
+msgid "Copy Table Name"
+msgstr "Копіювати назву таблиці"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:137
 msgid "Copy Using Panel 1"
@@ -2246,6 +2669,9 @@ msgstr "Копіювати за допомогою панелі 1"
 #: src/atbcmder/ui/options/page_hotkeys.py:138
 msgid "Copy Using Panel 2"
 msgstr "Копіювати за допомогою панелі 2"
+
+msgid "Copy Value"
+msgstr "Значення копії"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:147
 msgid "Copy Without Confirmation"
@@ -2262,6 +2688,20 @@ msgstr "Копіювати атрибути"
 #: src/atbcmder/ui/options/page_operations.py:151
 msgid "Copy attributes (xattr)"
 msgstr "Копіювати атрибути (xattr)"
+
+msgid ""
+"Copy current difference from left to right (Alt+Right / Ctrl+Alt"
+"+Right / Alt+P)"
+msgstr ""
+"Копіювати поточну різницю зліва направо (Alt+Right / Ctrl+Alt+Ri"
+"ght / Alt+P)"
+
+msgid ""
+"Copy current difference from right to left (Alt+Left / Ctrl+Alt+"
+"Left / Alt+O)"
+msgstr ""
+"Копіювати поточну різницю справа наліво (Alt+Left / Ctrl+Alt+Lef"
+"t / Alt+O)"
 
 #: src/atbcmder/ui/copy_dialog.py:190
 #: src/atbcmder/ui/options/page_operations.py:153
@@ -2320,13 +2760,28 @@ msgstr "Копіювати вибрані файли"
 msgid "Copy tab to other panel"
 msgstr "Копіювати вкладку на іншу панель"
 
+msgid "Copy to Clipboard"
+msgstr "Копіювати в буфер обміну"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:372
 msgid "Copy to Left"
 msgstr "Копіювати ліворуч"
 
+msgid "Copy to Opposite Panel"
+msgstr "Copy to Opposite Panel"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:368
 msgid "Copy to Right"
 msgstr "Копіювати праворуч"
+
+msgid "Copy to Right →"
+msgstr "Copy to Right →"
+
+msgid "Copy to clipboard"
+msgstr "Copy to clipboard"
+
+msgid "Copy to same panel"
+msgstr "Copy to same panel"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:52
 msgid "Copy without confirmation"
@@ -2377,6 +2832,13 @@ msgstr "Копіювати в буфер обміну"
 msgid "Correct links"
 msgstr "Правильні посилання"
 
+msgid ""
+"Could not connect to network server '%s'. Check host, credential"
+"s, or path."
+msgstr ""
+"Не вдалося підключитися до мережевого сервера \"%s\". Перевірте "
+"хост, облікові дані або шлях."
+
 #: src/atbcmder/ui/main_window.py:2303
 #: src/atbcmder/ui/main_window.py:2359
 msgid "Could not connect to network share."
@@ -2385,7 +2847,7 @@ msgstr "Не вдалося підключитися до спільного д�
 #: src/atbcmder/ui/main_window.py:3047
 #: src/atbcmder/ui/main_window.py:3883
 msgid "Could not create file: %s"
-msgstr ""
+msgstr "Не вдалося створити файл: %s"
 
 #: src/atbcmder/ui/main_window.py:3607
 msgid "Could not create link for %s:\n%s"
@@ -2405,9 +2867,33 @@ msgstr "Не вдалося завантажити файл:\n%s"
 msgid "Could not load image file."
 msgstr "Не вдалося завантажити файл зображення."
 
+msgid "Could not open SQLite database: %s"
+msgstr "Не вдалося відкрити базу даних SQLite: %s"
+
+msgid "Could not open file with default application: %s"
+msgstr "Не вдалося відкрити файл за допомогою програми за замовчуванням: %s"
+
+msgid "Could not parse file (%s): %s"
+msgstr "Не вдалося проаналізувати файл (%s): %s"
+
+msgid "Could not parse notebook file: %s"
+msgstr "Не вдалося проаналізувати файл блокнота: %s"
+
+msgid "Could not read DOCX document: %s"
+msgstr "Не вдалося прочитати документ DOCX: %s"
+
+msgid "Could not read PPTX presentation: %s"
+msgstr "Не вдалося прочитати презентацію PPTX: %s"
+
+msgid "Could not read archive: %s"
+msgstr "Не вдалося прочитати архів: %s"
+
+msgid "Could not read email file: %s"
+msgstr "Не вдалося прочитати файл електронної пошти: %s"
+
 #: src/atbcmder/ui/editor/window.py:401
 msgid "Could not read file:\n%s"
-msgstr ""
+msgstr "Could not read file:\n%s"
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
@@ -2415,7 +2901,7 @@ msgstr "Не вдалося прочитати властивості:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr ""
+msgstr "Не вдалося зберегти файл \"%(path)s\":\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Не вдалося сканувати програми."
@@ -2460,6 +2946,9 @@ msgstr "Створити посилання на файл"
 msgid "Create Hard Link"
 msgstr "Створити жорстке посилання"
 
+msgid "Create New Folder"
+msgstr "Create New Folder"
+
 #: src/atbcmder/ui/main_window.py:1227
 msgid "Create Symbolic &Link..."
 msgstr "Створити &символічне посилання..."
@@ -2475,6 +2964,9 @@ msgstr "Створіть файл журналу:"
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
 msgstr "Створення та редагування нового файлу"
+
+msgid "Create and edit new file"
+msgstr "Create and edit new file"
 
 #: src/atbcmder/ui/archive_dlg.py:260
 #: src/atbcmder/ui/archive_dlg.py:457
@@ -2511,19 +3003,44 @@ msgstr "Створений:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
-msgstr ""
+msgstr "Creator:"
 
 msgid "Critical"
 msgstr "Критичний"
+
+msgid "Crop"
+msgstr "кадрування"
+
+msgid "Crop & Transform"
+msgstr "Crop & Transform"
+
+msgid "Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)"
+msgstr "Ctrl+A (усі), Ctrl+Shift+A (інвертувати), Вставити (перемикати)"
+
+msgid "Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)"
+msgstr ""
+"Ctrl+M (декілька перейменувань), Ctrl+X (контрольна сума), Alt+E"
+"nter (властивості)"
+
+msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+N (нова вкладка), Ctrl+W (закрити вкладку), Ctrl+Tab (насту"
+"пна вкладка)"
 
 #: src/atbcmder/ui/editor/window.py:211
 #: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "Ви&різати"
 
+msgid "Current color"
+msgstr "Актуальний колір"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Current directory"
 msgstr "Поточний каталог"
+
+msgid "Current license status"
+msgstr "Поточний статус ліцензії"
 
 #: src/atbcmder/ui/upgrade_dialog.py:112
 #: src/atbcmder/ui/upgrade_dialog.py:120
@@ -2534,7 +3051,10 @@ msgstr "Поточна версія:"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:250
 #: src/atbcmder/ui/editor/status_bar.py:369
 msgid "Cursor line and column position"
-msgstr ""
+msgstr "Положення лінії та стовпця курсору"
+
+msgid "Custom Size"
+msgstr "Нестандартний розмір"
 
 #: src/atbcmder/ui/split_link_dlg.py:197
 #: src/atbcmder/ui/split_link_dlg.py:357
@@ -2545,6 +3065,9 @@ msgstr "Спеціальний розмір..."
 #: src/atbcmder/ui/split_link_dlg.py:366
 msgid "Custom Size:"
 msgstr "Спеціальний розмір:"
+
+msgid "Custom color"
+msgstr "Індивідуальний колір"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:222
 msgid "Custom columns configuration"
@@ -2562,9 +3085,15 @@ msgstr "Вирізати вибране в буфер обміну"
 msgid "Cut Selection"
 msgstr "Вирізати виділення"
 
+msgid "Cut to clipboard"
+msgstr "Вирізати в буфер обміну"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:57
 msgid "CutToClipboard"
 msgstr "CutToClipboard"
+
+msgid "DO NOT COPY / 严禁复制"
+msgstr "НЕ КОПІЮВАЙТЕ / 严禁复制"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:170
 msgid "DSX Plugin Configuration"
@@ -2588,6 +3117,12 @@ msgstr "Небезпека"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "Темний"
+
+msgid "Database contains no tables or views."
+msgstr "База даних не містить таблиць або представлень."
+
+msgid "Database file is empty or missing."
+msgstr "Файл бази даних порожній або відсутній."
 
 #: src/atbcmder/ui/main_window.py:2053
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -2632,6 +3167,9 @@ msgstr "За замовчуванням"
 msgid "Default Archive Format"
 msgstr "Формат архіву за замовчуванням"
 
+msgid "Default Directions"
+msgstr "Напрямки за замовчуванням"
+
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
 msgstr "Розмір шрифту за замовчуванням:"
@@ -2639,7 +3177,7 @@ msgstr "Розмір шрифту за замовчуванням:"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:986
 msgid "Default Theme"
-msgstr ""
+msgstr "Тема за замовчуванням"
 
 #: src/atbcmder/ui/options/page_packer.py:109
 msgid "Default compression level:"
@@ -2664,6 +3202,12 @@ msgstr "Видалити додаток і залишки"
 msgid "Delete Connection"
 msgstr "Видалити підключення"
 
+msgid "Delete Directory"
+msgstr "Видалити каталог"
+
+msgid "Delete Empty Directory"
+msgstr "Видалити порожній каталог"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:154
 msgid "Delete Files"
 msgstr "Видалити файли"
@@ -2683,6 +3227,9 @@ msgstr "Видалити прогрес"
 msgid "Delete Remnants Only"
 msgstr "Видалити лише залишки"
 
+msgid "Delete Selected"
+msgstr "Видалити вибране"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:156
 msgid "Delete Selected Files List"
 msgstr "Видалити список вибраних файлів"
@@ -2691,9 +3238,27 @@ msgstr "Видалити список вибраних файлів"
 msgid "Delete connection '%s'?"
 msgstr "Видалити підключення \"%s\"?"
 
+msgid "Delete favorite tab set '%s'?"
+msgstr "Видалити улюблений набір вкладок \"%s\"?"
+
+msgid "Delete from Left"
+msgstr "Видалити зліва"
+
+msgid "Delete from Left (%d %s)"
+msgstr "Видалити зліва (%d %s)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:371
 msgid "Delete from Right"
 msgstr "Видалити праворуч"
+
+msgid "Delete from Right (%d %s)"
+msgstr "Видалити справа (%d %s)"
+
+msgid "Delete on Left (-X)"
+msgstr "Видалити ліворуч (-X)"
+
+msgid "Delete on Right (X-)"
+msgstr "Видалити праворуч (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -2773,9 +3338,15 @@ msgstr "Зніміть вибір відповідного розширення"
 msgid "Deselect all"
 msgstr "Зняти вибір із усіх"
 
+msgid "Deselect all items in current panel"
+msgstr "Зніміть вибір усіх елементів на поточній панелі"
+
 #: src/atbcmder/ui/main_window.py:5613
 msgid "Deselected"
 msgstr "Знято вибір"
+
+msgid "Detailed Columns View"
+msgstr "Детальний перегляд стовпців"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -2801,6 +3372,9 @@ msgstr "відрізняються"
 msgid "Difference %d of %d"
 msgstr "Відмінність %d з %d"
 
+msgid "Different (date ignored)"
+msgstr "Інший (дата проігнорована)"
+
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
 msgid "Digits:"
@@ -2809,6 +3383,12 @@ msgstr "Цифри:"
 #: src/atbcmder/ui/sync_dirs_dlg.py:122
 msgid "Dir/File Conflict"
 msgstr "Конфлікт директорії/файлу"
+
+msgid "Dir/File Conflict Warning"
+msgstr "Попередження про конфлікт директорії/файлу"
+
+msgid "Direction"
+msgstr "Напрямок"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -2833,6 +3413,21 @@ msgstr "Каталог"
 msgid "Directory &Hotlist"
 msgstr "Особистий спис&ок каталогів"
 
+msgid "Directory Already Exists"
+msgstr "Каталог вже існує"
+
+msgid "Directory Bookmarks (Hotlist)"
+msgstr "Каталог закладок (гарячий список)"
+
+msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
+msgstr "Каталог Закладки / Хотлист.\n\nКомбінація клавіш: Ctrl+D"
+
+msgid "Directory History List"
+msgstr "Список історії каталогу"
+
+msgid "Directory History.\n\nShortcut: Alt+Down"
+msgstr "Історія довідників.\n\nКомбінація клавіш: Alt+Вниз"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
 msgid "Directory Hotlist"
@@ -2845,14 +3440,20 @@ msgstr "Гарячий список каталогу (змінити поряд�
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
 msgid "Directory Playlist"
-msgstr ""
+msgstr "Список відтворення каталогу"
+
+msgid "Directory Tree View"
+msgstr "Перегляд дерева каталогів"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:223
 msgid "Directory hotlist configuration"
 msgstr "Налаштування гарячого списку каталогу"
 
+msgid "Directory not empty"
+msgstr "Каталог не порожній"
+
 msgid "Directory not found: %s"
-msgstr ""
+msgstr "Каталог не знайдено: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -2892,7 +3493,7 @@ msgstr "Вимкнути автоматичне оновлення"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
-msgstr ""
+msgstr "Скасувати незбережені зміни та перезавантажити файл із диска?"
 
 #: src/atbcmder/ui/network_sidebar.py:71
 msgid "Disconnect"
@@ -2942,6 +3543,9 @@ msgstr "Від’єднайтеся від Samba Share"
 msgid "Disconnect from WebDAV"
 msgstr "Відключитися від WebDAV"
 
+msgid "Disconnected from %s"
+msgstr "Відключено від %s"
+
 msgid "Discovered Remnant Files:"
 msgstr "Виявлені залишкові файли:"
 
@@ -2977,6 +3581,12 @@ msgstr "Аналізатор використання диска"
 msgid "DiskOperation"
 msgstr "DiskOperation"
 
+msgid "Dismiss dialog"
+msgstr "Закрити діалогове вікно"
+
+msgid "Dismiss dialog and continue trial"
+msgstr "Закрити діалогове вікно та продовжити пробну версію"
+
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
 "he main toolbar"
@@ -2988,9 +3598,15 @@ msgstr ""
 msgid "Do Any Cm Command"
 msgstr "Виконайте будь-яку команду Cm"
 
+msgid "Do nothing"
+msgstr "Нічого не робити"
+
 #: src/atbcmder/ui/main_window.py:227
 msgid "Do the same for all remaining items"
 msgstr "Зробіть те ж саме для всіх решти елементів"
+
+msgid "Do you really want to close all tabs?"
+msgstr "Ви дійсно хочете закрити всі вкладки?"
 
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
@@ -3004,12 +3620,15 @@ msgstr "Кеші збірки Docker, тимчасові журнали та к�
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:68
 msgid "Document Properties"
-msgstr ""
+msgstr "Властивості документа"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:280
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1022
 msgid "Document Properties (Ctrl+I)"
-msgstr ""
+msgstr "Властивості документа (Ctrl+I)"
+
+msgid "Document is empty."
+msgstr "Документ порожній."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
@@ -3022,6 +3641,17 @@ msgstr "Готово"
 #: src/atbcmder/ui/options/page_tabs.py:100
 msgid "Double-click action:"
 msgstr "Подвійне клацання:"
+
+msgid "Double-click to edit"
+msgstr "Двічі клацніть, щоб редагувати"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel heights (5:5)"
+msgstr "Double-click to equalize panel heights (5:5)"
+
+#: src/atbcmder/ui/middle_toolbar.py
+msgid "Double-click to equalize panel widths (5:5)"
+msgstr "Double-click to equalize panel widths (5:5)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:255
 msgid "Download Complete"
@@ -3062,6 +3692,18 @@ msgstr "Завантаження оновлення"
 msgid "Downloading:"
 msgstr "Завантаження:"
 
+msgid "Drag Icon to Grant Full Disk Access…"
+msgstr "Перетягніть значок, щоб надати повний доступ до диска…"
+
+msgid "Drag anywhere to authorize"
+msgstr "Перетягніть куди завгодно, щоб авторизуватися"
+
+msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
+msgstr "Перетягніть «ATBCmder» у список\nвище, щоб завершити авторизацію"
+
+msgid "Drive and Volume Selector"
+msgstr "Селектор накопичувача та гучності"
+
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
 msgid "Drop readonly flag"
@@ -3071,6 +3713,15 @@ msgstr "Скинути прапор лише для читання"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
 msgstr "Подвійний перегляд"
+
+msgid "Dual-Panel Basics"
+msgstr "Основи роботи з двома панелями"
+
+msgid "Dual-Panel Overview"
+msgstr "Огляд двох панелей"
+
+msgid "Dual-panel navigation & switching"
+msgstr "Двопанельна навігація та перемикання"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:172
 msgid "Duplicate Current Tab"
@@ -3105,22 +3756,24 @@ msgstr "ETA: Н/Д"
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
 #: src/atbcmder/ui/universal_viewer/image_panel.py:328
 msgid "EXIF Metadata"
-msgstr ""
+msgstr "Метадані EXIF"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:763
 msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
 msgstr ""
+"Підтримка електронних книг не встановлена.\nВстановити за допомо"
+"гою: pip install ebooklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
 msgstr "Редагувати"
 
 msgid "Edit (F4)"
-msgstr ""
+msgstr "Редагувати (F4)"
 
 #: src/atbcmder/ui/editor/window.py:939
 msgid "Edit - %s%s"
-msgstr ""
+msgstr "Редагувати - %s%s"
 
 #: src/atbcmder/ui/main_window.py:3907
 #: src/atbcmder/ui/options/page_hotkeys.py:37
@@ -3244,6 +3897,12 @@ msgstr "Витягнути носій"
 msgid "EjectDisk"
 msgstr "Витягти диск"
 
+msgid "Email file is empty or missing."
+msgstr "Файл електронної пошти порожній або відсутній."
+
+msgid "Empty Directory"
+msgstr "Порожній каталог"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:188
 msgid "Enable AI fallback"
 msgstr "Увімкнути резервний режим AI"
@@ -3291,7 +3950,7 @@ msgstr "Увімкнено"
 #: src/atbcmder/ui/editor/window.py:504
 #: src/atbcmder/ui/editor/window.py:515
 msgid "Encoding Error"
-msgstr ""
+msgstr "Помилка кодування"
 
 #: src/atbcmder/ui/options/page_packer.py:110
 msgid "Encrypt archive header"
@@ -3315,7 +3974,7 @@ msgstr "Введіть назву папки:"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:378
 msgid "Enter line number (1-%d):"
-msgstr ""
+msgstr "Введіть номер рядка (1-%d):"
 
 #: src/atbcmder/ui/main_window.py:4291
 msgid "Enter name for tab set:"
@@ -3331,7 +3990,7 @@ msgstr "Введіть назву нової вкладки:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:45
 msgid "Enter password..."
-msgstr ""
+msgstr "Введіть пароль..."
 
 msgid "Enter path to analyze..."
 msgstr "Введіть шлях для аналізу..."
@@ -3342,6 +4001,16 @@ msgstr "Введіть шлях для аналізу..."
 msgid "Enter shell command here..."
 msgstr "Введіть тут команду оболонки..."
 
+msgid ""
+"Enter text to filter the current panel.\n\nType letters to quick"
+"ly jump to matching files."
+msgstr ""
+"Введіть текст для фільтрування поточної панелі.\n\nВведіть букви"
+", щоб швидко перейти до відповідних файлів."
+
+msgid "Enter watermark text..."
+msgstr "Введіть текст водяного знака..."
+
 #: src/atbcmder/ui/main_window.py:5101
 #: src/atbcmder/ui/main_window.py:5106
 msgid "Enter wildcard pattern (e.g. *.txt):"
@@ -3350,6 +4019,9 @@ msgstr "Введіть шаблон підстановки (наприклад, 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
 msgstr "Рівні"
+
+msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
+msgstr "Дорівнює шляху протилежної панелі.\n\nКомбінація клавіш: Ctrl+="
 
 #: src/atbcmder/ui/main_window.py:1887
 #: src/atbcmder/ui/main_window.py:2298
@@ -3403,9 +4075,27 @@ msgstr "Помилка копіювання файлу:"
 msgid "Error loading directory: %s"
 msgstr "Помилка завантаження каталогу: %s"
 
+msgid "Error loading file: %s"
+msgstr "Помилка завантаження файлу: %s"
+
+msgid "Error loading image"
+msgstr "Помилка завантаження зображення"
+
+msgid "Error loading presentation: %s"
+msgstr "Помилка завантаження презентації: %s"
+
+msgid "Error loading spreadsheet: %s"
+msgstr "Помилка завантаження електронної таблиці: %s"
+
+msgid "Error loading table data: %s"
+msgstr "Помилка завантаження даних таблиці: %s"
+
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
 msgstr "Помилка читання файлу: %s"
+
+msgid "Error rendering: %s"
+msgstr "Помилка відтворення: %s"
 
 msgid "Error: %1"
 msgstr "Помилка: %1"
@@ -3466,6 +4156,14 @@ msgstr "Виконати команду оболонки"
 msgid "Execute shell command"
 msgstr "Виконати команду оболонки"
 
+msgid ""
+"Execute system commands directly.\n\nUse 'cd' to quickly change "
+"the panel's directory.\nUse UP/DOWN arrows for command history."
+msgstr ""
+"Безпосереднє виконання системних команд.\n\nВикористовуйте «cd»,"
+" щоб швидко змінити каталог панелі.\nВикористовуйте стрілки ВГОР"
+"У/ВНИЗ для перегляду історії команд."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
 msgstr "Виконайте команду DOSComand"
@@ -3473,6 +4171,9 @@ msgstr "Виконайте команду DOSComand"
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
 msgstr "Виконано"
+
+msgid "Existing:"
+msgstr "Існуючі:"
 
 #: src/atbcmder/ui/main_window.py:661
 #: src/atbcmder/ui/main_window.py:989
@@ -3500,6 +4201,9 @@ msgstr "Вийти з програми"
 msgid "ExitGracefully"
 msgstr "Вихід Граціозно"
 
+msgid "Expand All"
+msgstr "Розгорнути все"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:192
 msgid "Expand All Directories"
 msgstr "Розгорніть усі каталоги"
@@ -3515,6 +4219,20 @@ msgstr "Розгорнути тег"
 #: src/atbcmder/core/commands/dummy_i18n.py:98
 msgid "ExpandAll"
 msgstr "ExpandAll"
+
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), and Remote Network Connections (N"
+"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
+"x.com\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Ознайомтеся з іншими функціями: архівування файлів (Файл → Запак"
+"увати файли...), повнотекстовий пошук (Команди → Пошук... або Al"
+"t+F7), Синхронізація папок (Команди → Синхронізувати каталоги..."
+") і віддалені мережеві підключення (Мережа → Швидке підключення."
+"..). Відвідайте <a href=\"https://cmder.aitobox.com\">cmder.aito"
+"box.com</a>, щоб отримати посібники."
 
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
@@ -3586,7 +4304,7 @@ msgstr "Розпакувати файли"
 
 #: src/atbcmder/ui/drag_helper.py:192
 msgid "Extract Files for Drag & Drop"
-msgstr ""
+msgstr "Розпакуйте файли для перетягування"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:194
 #: src/atbcmder/ui/options/page_hotkeys.py:195
@@ -3610,6 +4328,9 @@ msgstr "Розпакувати до каталогу:"
 msgid "ExtractFilesFromArchive"
 msgstr "ExtractFilesFromArchive"
 
+msgid "Extracted Presentation Text"
+msgstr "Витягнутий текст презентації"
+
 #: src/atbcmder/ui/archive_dlg.py:370
 msgid "Extracting archive..."
 msgstr "Розпакування архіву..."
@@ -3630,6 +4351,9 @@ msgstr "F10 Вихід"
 msgid "F3 View"
 msgstr "Перегляд F3"
 
+msgid "F3 View, F4 Edit"
+msgstr "F3 View, F4 Edit"
+
 #: src/atbcmder/ui/main_window.py:2093
 msgid "F4 Edit"
 msgstr "F4 Редагувати"
@@ -3637,6 +4361,9 @@ msgstr "F4 Редагувати"
 #: src/atbcmder/ui/main_window.py:2094
 msgid "F5 Copy"
 msgstr "F5 Копіювати"
+
+msgid "F5 Copy, F6 Move, F8 Delete, F7 MkDir"
+msgstr "F5 Копіювати, F6 Перемістити, F8 Видалити, F7 MkDir"
 
 #: src/atbcmder/ui/main_window.py:2095
 msgid "F6 Move"
@@ -3654,6 +4381,12 @@ msgstr "F8 Видалити"
 msgid "F9 Refresh"
 msgstr "F9 Оновити"
 
+msgid "FILTER"
+msgstr "ФІЛЬТР"
+
+msgid "FOR AUDIT ONLY / 仅供审核使用"
+msgstr "ЛИШЕ ДЛЯ АУДИТУ / 仅供审核使用"
+
 #: src/atbcmder/ui/archive_dlg.py:432
 #: src/atbcmder/ui/sync_dirs_dlg.py:422
 #: src/atbcmder/ui/split_link_dlg.py:326
@@ -3662,11 +4395,23 @@ msgstr "Не вдалося"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:563
 msgid "Failed to capture snapshot"
-msgstr ""
+msgstr "Не вдалося зробити знімок"
+
+msgid "Failed to connect to destination VFS"
+msgstr "Не вдалося підключитися до кінцевої VFS"
 
 #: src/atbcmder/core/file_ops.py:357
 msgid "Failed to copy '%s': %s"
 msgstr "Не вдалося скопіювати \"%s\": %s"
+
+msgid "Failed to copy attributes for '%s': %s"
+msgstr "Не вдалося скопіювати атрибути для «%s»: %s"
+
+msgid "Failed to copy ownership for '%s': %s"
+msgstr "Не вдалося скопіювати право власності на «%s»: %s"
+
+msgid "Failed to delete %s"
+msgstr "Не вдалося видалити %s"
 
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
@@ -3675,6 +4420,9 @@ msgstr "Не вдалося завантажити віддалений файл
 #: src/atbcmder/ui/main_window.py:111
 msgid "Failed to download remote file: %s"
 msgstr "Не вдалося завантажити віддалений файл: %s"
+
+msgid "Failed to drop readonly flag for '%s': %s"
+msgstr "Не вдалося видалити позначку лише для читання для «%s»: %s"
 
 #: src/atbcmder/ui/main_window.py:4866
 msgid "Failed to export configuration: {0}"
@@ -3689,26 +4437,47 @@ msgstr ""
 "Не вдалося запустити %s. Можливо, програму було переміщено або в"
 "идалено."
 
+msgid "Failed to launch application:\n%s"
+msgstr "Не вдалося запустити програму:\n%s"
+
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
 msgstr "Не вдалося завантажити EPUB:\n%s"
+
+msgid "Failed to load font from file."
+msgstr "Не вдалося завантажити шрифт із файлу."
 
 msgid "Failed to move to Trash: %1"
 msgstr "Не вдалося перемістити до кошика: %1"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:502
 msgid "Failed to parse subtitle"
-msgstr ""
+msgstr "Не вдалося розібрати субтитри"
 
 #: src/atbcmder/core/file_ops.py:332
 msgid "Failed to process '%s': %s"
 msgstr "Не вдалося обробити \"%s\": %s"
 
+msgid "Failed to process symlink '%s': %s"
+msgstr "Не вдалося обробити символічне посилання \"%s\": %s"
+
 #: src/atbcmder/core/file_ops.py:353
 #: src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
 msgstr "Не вдалося видалити вихідний файл \"%s\": %s"
+
+msgid "Failed to save attachment: %s"
+msgstr "Не вдалося зберегти вкладення: %s"
+
+msgid "Failed to save file '%s':\n%s"
+msgstr "Не вдалося зберегти файл \"%s\":\n%s"
+
+msgid "Failed to set properties for '%s': %s"
+msgstr "Не вдалося встановити властивості для «%s»: %s"
+
+msgid "Failed to set time for '%s': %s"
+msgstr "Не вдалося встановити час для «%s»: %s"
 
 msgid "Failed to start uninstallation."
 msgstr "Не вдалося почати видалення."
@@ -3756,6 +4525,8 @@ msgid ""
 "File '%s' has unsaved changes.\nDo you want to save them before "
 "closing?"
 msgstr ""
+"Файл \"%s\" містить незбережені зміни.\nВи хочете зберегти їх пе"
+"ред закриттям?"
 
 #: src/atbcmder/ui/main_window.py:4148
 msgid "File '%s' not found in opposite panel."
@@ -3773,9 +4544,15 @@ msgstr "Атрибути файлу"
 msgid "File Conflict"
 msgstr "Конфлікт файлів"
 
+msgid "File Details"
+msgstr "Відомості про файл"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:43
 msgid "File Exit"
 msgstr "Файл Вийти"
+
+msgid "File Inspection"
+msgstr "Перевірка файлів"
 
 #: src/atbcmder/ui/options/page_general.py:79
 msgid "File Lists"
@@ -3788,6 +4565,9 @@ msgstr "Шаблон імені файлу:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:130
 msgid "File Name:"
 msgstr "Ім'я файлу:"
+
+msgid "File Operations"
+msgstr "Операції з файлами"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:306
 msgid "File Operations Configuration"
@@ -3815,7 +4595,10 @@ msgstr "Файл Зберегти"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:132
 msgid "File Size:"
-msgstr ""
+msgstr "Розмір файлу:"
+
+msgid "File Viewing/Editing"
+msgstr "Перегляд/редагування файлів"
 
 #: src/atbcmder/ui/options/page_fileview.py:14
 msgid "File Views"
@@ -3835,17 +4618,32 @@ msgstr "Асоціації файлів"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:254
 msgid "File character encoding (Click to change)"
-msgstr ""
+msgstr "Кодування символів у файлі (клацніть, щоб змінити)"
+
+msgid "File does not exist."
+msgstr "Файл не існує."
 
 #: src/atbcmder/ui/editor/status_bar.py:371
 msgid "File has unsaved changes"
-msgstr ""
+msgstr "Файл містить незбережені зміни"
+
+msgid "File inspection (F3 Viewer & F4 Editor)"
+msgstr "Перевірка файлів (F3 Viewer & F4 Editor)"
+
+msgid "File is corrupted or not a valid archive."
+msgstr "Файл пошкоджено або не є дійсним архівом."
+
+msgid "File is empty or missing."
+msgstr "Файл порожній або відсутній."
 
 #: src/atbcmder/ui/search_dlg.py:71
 #: src/atbcmder/ui/search_dlg.py:263
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Шаблон імен файлів:"
+
+msgid "File not found: %s"
+msgstr "Файл не знайдено: %s"
 
 #: src/atbcmder/ui/options/page_log.py:146
 msgid "File operation log file"
@@ -3857,11 +4655,11 @@ msgstr "Налаштування файлових операцій"
 
 #: src/atbcmder/ui/editor/status_bar.py:374
 msgid "File size"
-msgstr ""
+msgstr "Розмір файлу"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:255
 msgid "File size and viewing progress"
-msgstr ""
+msgstr "Розмір файлу та хід перегляду"
 
 #: src/atbcmder/ui/search_dlg.py:109
 #: src/atbcmder/ui/search_dlg.py:270
@@ -3871,6 +4669,16 @@ msgstr "Розмір файлу:"
 #: src/atbcmder/ui/options/page_log.py:166
 msgid "File system plugins"
 msgstr "Плагіни файлової системи"
+
+msgid ""
+"File was truncated when loaded. Saving is blocked to prevent dat"
+"a loss."
+msgstr ""
+"Файл було скорочено під час завантаження. Збереження заблоковано"
+", щоб запобігти втраті даних."
+
+msgid "File: %s"
+msgstr "Файл: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:105
 msgid "FileAssoc"
@@ -3912,6 +4720,13 @@ msgstr "Файли ідентичні"
 msgid "Files first"
 msgstr "Спочатку файли"
 
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Conflict/Skip: %d)"
+msgstr ""
+"Знайдено файлів: %d (дорівнює: %d, → Справа: %d, ← Ліворуч: %d, "
+"Видалення справа: %d, Конфлікт/пропуск: %d)"
+
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "Файли: %d, напрямки: %d, розмір: %s (%d байт)"
@@ -3919,6 +4734,9 @@ msgstr "Файли: %d, напрямки: %d, розмір: %s (%d байт)"
 #: src/atbcmder/ui/main_window.py:3650
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Файли: %d, напрямки: %d, розмір: ??? (???)"
+
+msgid "Filter"
+msgstr "фільтр"
 
 #: src/atbcmder/ui/options/page_operations.py:156
 msgid "Filter & Verification"
@@ -3949,14 +4767,29 @@ msgstr "Фільтр очищено"
 msgid "Filter commands..."
 msgstr "Фільтрувати команди..."
 
+msgid "Filter failed: %s"
+msgstr "Помилка фільтрування: %s"
+
+msgid "Filter files (Ctrl+F)..."
+msgstr "Фільтр файлів (Ctrl+F)..."
+
+msgid "Filter headings..."
+msgstr "Фільтрувати заголовки..."
+
 #: src/atbcmder/ui/options/page_toolbar.py:48
 msgid "Filter icons by name…"
 msgstr "Фільтрувати значки за назвою…"
 
+msgid "Filter keys & values (Ctrl+F)..."
+msgstr "Ключі та значення фільтра (Ctrl+F)..."
+
+msgid "Filter tables..."
+msgstr "Таблиці фільтрів..."
+
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:102
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:117
 msgid "Filter videos..."
-msgstr ""
+msgstr "Фільтрувати відео..."
 
 msgid "Filter:"
 msgstr "Фільтр:"
@@ -3993,12 +4826,12 @@ msgstr "Знайти та замінити"
 #: src/atbcmder/ui/editor/window.py:256
 #: src/atbcmder/ui/editor/window.py:1069
 msgid "Find &Next"
-msgstr ""
+msgstr "Знайти &Далі"
 
 #: src/atbcmder/ui/editor/window.py:261
 #: src/atbcmder/ui/editor/window.py:1070
 msgid "Find &Previous"
-msgstr ""
+msgstr "Знайти &Попередній"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:212
 msgid "Find Duplicate Files"
@@ -4046,7 +4879,7 @@ msgstr "Знайти слово під курсором"
 #: src/atbcmder/ui/editor/replace_bar.py:281
 #: src/atbcmder/ui/editor/replace_bar.py:301
 msgid "Find..."
-msgstr ""
+msgstr "знайти..."
 
 #: src/atbcmder/ui/multi_rename.py:103
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:359
@@ -4058,6 +4891,9 @@ msgstr "знайти:"
 msgid "FindDupes"
 msgstr "FindDupes"
 
+msgid "Finish"
+msgstr "Закінчити"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "First"
 msgstr "перше"
@@ -4065,6 +4901,9 @@ msgstr "перше"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Перша відмінність"
+
+msgid "First difference (Ctrl+Home)"
+msgstr "Перша відмінність (Ctrl+Home)"
 
 #: src/atbcmder/ui/multi_rename.py:121
 msgid "First letter uppercase"
@@ -4089,7 +4928,7 @@ msgstr "Відповідна висота"
 #: src/atbcmder/ui/universal_viewer/image_panel.py:190
 #: src/atbcmder/ui/universal_viewer/image_panel.py:323
 msgid "Fit to Window"
-msgstr ""
+msgstr "Припасувати до вікна"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:202
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:204
@@ -4103,6 +4942,9 @@ msgstr "Fit ширина"
 msgid "Fixed"
 msgstr "Виправлено"
 
+msgid "Flat View (Branch View)"
+msgstr "Плоский вигляд (вигляд гілки)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:50
 msgid "Flat View Selection"
 msgstr "Вибір плоского вигляду"
@@ -4115,6 +4957,9 @@ msgstr "Плоскі кнопки"
 msgid "Flat view"
 msgstr "Плоский вигляд"
 
+msgid "Flat view (selected directories)"
+msgstr "Плоский вигляд (вибрані каталоги)"
+
 #: src/atbcmder/core/fs_model.py:1744
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
@@ -4123,10 +4968,19 @@ msgstr ""
 "Плоский вигляд обрізано для %d файлів – звузіть область або підв"
 "ищте soft_cap у налаштуваннях"
 
+msgid "Flip H"
+msgstr "Фліп Х"
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:205
 #: src/atbcmder/ui/universal_viewer/image_panel.py:326
 msgid "Flip Horizontal"
-msgstr ""
+msgstr "Перевернути по горизонталі"
+
+msgid "Flip V"
+msgstr "Фліп V"
+
+msgid "Flip Vertical"
+msgstr "Перевернути по вертикалі"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:214
 msgid "Focus Command Line"
@@ -4182,6 +5036,12 @@ msgstr "Переходьте за посиланнями"
 msgid "Follow links (tri-state)"
 msgstr "Перейти за посиланнями (три штати)"
 
+msgid "Font does not contain any valid family names."
+msgstr "Шрифт не містить дійсних прізвищ."
+
+msgid "Font file is empty or missing."
+msgstr "Файл шрифту порожній або відсутній."
+
 #: src/atbcmder/ui/options/page_viewer.py:148
 #: src/atbcmder/ui/options/page_editor.py:114
 msgid "Font size:"
@@ -4224,7 +5084,7 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:290
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:432
 msgid "Forward 10s (Right Arrow)"
-msgstr ""
+msgstr "Вперед на 10 с (стрілка вправо)"
 
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
@@ -4232,6 +5092,9 @@ msgstr "Знайдено %d елемент(ів)..."
 
 msgid "Free"
 msgstr "безкоштовно"
+
+msgid "Free Drag"
+msgstr "Безкоштовне перетягування"
 
 msgid "Free:"
 msgstr "безкоштовно:"
@@ -4242,9 +5105,27 @@ msgstr "Звільнено: %1"
 msgid "Freed: 0 B"
 msgstr "Звільнено: 0 Б"
 
+msgid "Freeform"
+msgstr "Довільна форма"
+
+msgid "Freehand"
+msgstr "Від руки"
+
+msgid "From:"
+msgstr "Від:"
+
 #: src/atbcmder/ui/main_window.py:1495
 msgid "Full"
 msgstr "Повний"
+
+msgid "Full Disk Access Granted ✓"
+msgstr "Надано повний доступ до диска ✓"
+
+msgid "Full Disk Access Required"
+msgstr "Потрібен повний доступ до диска"
+
+msgid "Full Disk Access is Required for System Cleaner"
+msgstr "Для очищення системи потрібен повний доступ до диска"
 
 #: src/atbcmder/ui/properties_dlg.py:39
 #: src/atbcmder/ui/properties_dlg.py:219
@@ -4260,16 +5141,19 @@ msgstr "Повний екран"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:358
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:442
 msgid "Fullscreen (F / Alt+Enter)"
-msgstr ""
+msgstr "Повний екран (F / Alt+Enter)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
-msgstr ""
+msgstr "Повний екран (F11)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "Повністю розгорнути дерево гарячих списків при відкритті"
+
+msgid "GLYPH OVERVIEW"
+msgstr "ОГЛЯД ГЛІФІВ"
 
 msgid "GPU"
 msgstr "GPU"
@@ -4309,6 +5193,15 @@ msgstr "Генеральний план"
 msgid "General Plugin Settings"
 msgstr "Загальні налаштування плагіна"
 
+msgid ""
+"Global hotkey to show or hide the main window.\nOn macOS: Ctrl=⌘"
+"Command, Alt=⌥Option, Meta=⌃Control.\nTakes effect immediately w"
+"ithout restart."
+msgstr ""
+"Глобальна гаряча клавіша, щоб показати або приховати головне вік"
+"но.\nУ macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\nНабува"
+"є чинності негайно без перезапуску."
+
 #: src/atbcmder/ui/search_dlg.py:147
 #: src/atbcmder/ui/search_dlg.py:275
 msgid "Go To File"
@@ -4327,6 +5220,9 @@ msgstr "Перейти до першого елемента"
 msgid "Go to Home Directory"
 msgstr "Перейдіть до Домашнього каталогу"
 
+msgid "Go to Home Directory."
+msgstr "Перейдіть до Домашнього каталогу."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:223
 msgid "Go to Last Item"
 msgstr "Перейти до останнього елемента"
@@ -4334,14 +5230,14 @@ msgstr "Перейти до останнього елемента"
 #: src/atbcmder/ui/universal_viewer/text_panel.py:377
 #: src/atbcmder/ui/editor/window.py:908
 msgid "Go to Line"
-msgstr ""
+msgstr "Перейдіть до лінії"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:125
 #: src/atbcmder/ui/universal_viewer/dialog.py:126
 #: src/atbcmder/ui/universal_viewer/dialog.py:173
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
-msgstr ""
+msgstr "Перейти до рядка (Ctrl+G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -4376,6 +5272,13 @@ msgstr "Перейти до наступної вкладки (Ctrl)"
 msgid "Go to Parent Directory"
 msgstr "Перейдіть до батьківського каталогу"
 
+msgid ""
+"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
+"'..' at the top of the file list."
+msgstr ""
+"Перейдіть до батьківського каталогу.\n\nКомбінація клавіш: Backs"
+"pace\nАбо двічі клацніть «..» у верхній частині списку файлів."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:228
 msgid "Go to Previous Drive"
 msgstr "Перейдіть до попереднього диска"
@@ -4404,6 +5307,9 @@ msgstr "Перейти на попередню вкладку (Ctrl)"
 #: src/atbcmder/ui/options/page_hotkeys.py:229
 msgid "Go to Root Directory"
 msgstr "Перейдіть до кореневого каталогу"
+
+msgid "Go to Root Directory.\n\nShortcut: Ctrl+\\"
+msgstr "Перейдіть до кореневого каталогу.\n\nКомбінація клавіш: Ctrl+\\"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:127
 msgid "Go to first file"
@@ -4449,6 +5355,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access in Settings…"
+msgstr "Надати доступ у налаштуваннях…"
+
 #: src/atbcmder/ui/permission_onboarding.py:83
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr "Надати доступ до зовнішніх дисків (/томів)"
@@ -4468,6 +5377,9 @@ msgstr "Надати доступ до кореневого каталогу (/)
 #: src/atbcmder/ui/permission_onboarding.py:34
 msgid "Grant Filesystem Access"
 msgstr "Надати доступ до файлової системи"
+
+msgid "Grant Full Disk Access"
+msgstr "Надати повний доступ до диска"
 
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
@@ -4489,6 +5401,9 @@ msgstr "Групування застосовано"
 msgid "Grouping cleared"
 msgstr "Групування очищено"
 
+msgid "H:"
+msgstr "H:"
+
 #: src/atbcmder/ui/main_window.py:3584
 msgid "Hard Link"
 msgstr "Жорстке посилання"
@@ -4509,6 +5424,12 @@ msgstr "Хешування завершено."
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
 msgstr "Хешування: %s"
+
+msgid "Heal"
+msgstr "Вилікувати"
+
+msgid "Height:"
+msgstr "Висота:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -4539,7 +5460,7 @@ msgstr "Допомога — ATBCmder"
 #: src/atbcmder/ui/universal_viewer/dialog.py:84
 #: src/atbcmder/ui/universal_viewer/dialog.py:159
 msgid "Hex (2)"
-msgstr ""
+msgstr "Шестигранник (2)"
 
 #: src/atbcmder/ui/viewer.py:43
 #: src/atbcmder/ui/viewer.py:75
@@ -4548,7 +5469,10 @@ msgstr "Шістнадцятковий вигляд"
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
-msgstr ""
+msgstr "Приховати головне вікно"
+
+msgid "Hide Schema DDL"
+msgstr "Приховати схему DDL"
 
 msgid "Hide System Monitor"
 msgstr "Приховати системний монітор"
@@ -4561,6 +5485,15 @@ msgstr "Приховати панель фільтрів, якщо не в фо�
 msgid "Hide matching items"
 msgstr "Сховати відповідні елементи"
 
+msgid "History Back"
+msgstr "Історія назад"
+
+msgid "History Back Navigation"
+msgstr "Історія Назад Навігація"
+
+msgid "History Forward"
+msgstr "Історія вперед"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:145
 msgid "History next"
 msgstr "Далі історія"
@@ -4571,13 +5504,19 @@ msgstr "Історія поперед"
 
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
-msgstr ""
+msgstr "Головна (~)"
 
 msgid "Homebrew Caches"
 msgstr "Домашні схованки"
 
+msgid "Horizontal / Vertical Layout"
+msgstr "Горизонтальний/вертикальний макет"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:54
 msgid "Horizontal File Panels"
+msgstr "Горизонтальні файлові панелі"
+
+msgid "Horizontal file panels"
 msgstr "Горизонтальні файлові панелі"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
@@ -4603,6 +5542,9 @@ msgstr "Конфігурація гарячих клавіш"
 #: src/atbcmder/ui/options/page_hotkeys.py:527
 msgid "Hotkeys"
 msgstr "Гарячі клавіші"
+
+msgid "How do you want to handle this?"
+msgstr "Як ти хочеш це зробити?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:147
 msgid "ICoConfig"
@@ -4641,9 +5583,17 @@ msgstr "Ігнорувати пробіли (&W)"
 msgid "Ignore date"
 msgstr "ігнорувати дату"
 
+msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
+msgstr ""
+"Зображення \"%s\" має незбережені зміни.\nВи хочете зберегти пер"
+"ед закриттям?"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:55
 msgid "Image Center"
 msgstr "Центр зображень"
+
+msgid "Image Editor"
+msgstr "Редактор зображень"
 
 #: src/atbcmder/ui/image_viewer.py:56
 #: src/atbcmder/ui/image_viewer.py:181
@@ -4655,9 +5605,15 @@ msgstr "Перегляд зображення — %s"
 msgid "Image Viewing"
 msgstr "Перегляд зображень"
 
+msgid "Image Watermark"
+msgstr "Водяний знак зображення"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Images"
 msgstr "Зображення"
+
+msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
+msgstr "Зображення (*.png *.jpg *.jpeg *.bmp *.svg)"
 
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
@@ -4678,6 +5634,16 @@ msgstr ""
 "Імпортування замінить усі поточні налаштування вмістом вибраного"
 " файлу. Продовжити?"
 
+msgid ""
+"In the Mac App Store edition, macOS App Sandbox prevents scannin"
+"g user caches, logs, and trash without Full Disk Access.\n\nWoul"
+"d you like to open System Settings to grant access now?"
+msgstr ""
+"У версії Mac App Store macOS App Sandbox запобігає скануванню ке"
+"ш-пам’яті користувача, журналів і кошика без повного доступу до "
+"диска.\n\nВідкрити налаштування системи, щоб надати доступ зараз"
+"?"
+
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Додавати дату до імені звіту"
@@ -4685,7 +5651,7 @@ msgstr "Додавати дату до імені звіту"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:435
 msgid "Incorrect password. Please try again."
-msgstr ""
+msgstr "Невірний пароль. Спробуйте ще раз."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:366
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:643
@@ -4697,7 +5663,7 @@ msgstr "Збільшити розмір шрифту"
 #: src/atbcmder/ui/editor/window.py:233
 #: src/atbcmder/ui/editor/window.py:1063
 msgid "Indent Selection"
-msgstr ""
+msgstr "Вибір відступу"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:149
 msgid "Index"
@@ -4706,7 +5672,7 @@ msgstr "Індекс"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:277
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1021
 msgid "Info"
-msgstr ""
+msgstr "Інформація"
 
 #: src/atbcmder/ui/dialogs.py:77
 #: src/atbcmder/ui/dialogs.py:119
@@ -4752,7 +5718,7 @@ msgstr "Встановіть додаток/плагін"
 
 #: src/atbcmder/ui/upgrade_dialog.py:265
 msgid "Install Complete"
-msgstr ""
+msgstr "Встановлення завершено"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:246
 #: src/atbcmder/ui/options/page_hotkeys.py:247
@@ -4774,12 +5740,30 @@ msgstr "Встановити DSXPlugin"
 msgid "Installed Applications"
 msgstr "Встановлені програми"
 
+msgid "Installed Date"
+msgstr "Дата встановлення"
+
+msgid "Insufficient space: need %d bytes, have %d bytes"
+msgstr "Недостатньо місця: потрібно %d байт, є %d байт"
+
+msgid "Intensity:"
+msgstr "Інтенсивність:"
+
+msgid "Interactive &Tutorial..."
+msgstr "&Інтерактивний підручник..."
+
+msgid "Interactive tutorial"
+msgstr "Інтерактивний підручник"
+
 msgid "Interface:"
 msgstr "Інтерфейс:"
 
 #: src/atbcmder/ui/options/page_editor.py:112
 msgid "Internal Editor"
 msgstr "Внутрішній редактор"
+
+msgid "Internal Text Editor"
+msgstr "Внутрішній текстовий редактор"
 
 #: src/atbcmder/ui/options/page_viewer.py:146
 msgid "Internal Viewer"
@@ -4792,6 +5776,9 @@ msgstr "Внутрішня команда"
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
 msgstr "InternalViewer"
+
+msgid "Invalid Directory"
+msgstr "Недійсний каталог"
 
 msgid "Invalid Path"
 msgstr "Недійсний шлях"
@@ -4807,7 +5794,7 @@ msgid "Invalid VFS path: %s"
 msgstr "Недійсний шлях VFS: %s"
 
 msgid "Invalid regular expression: %s"
-msgstr ""
+msgstr "Недійсний регулярний вираз: %s"
 
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
@@ -4834,12 +5821,12 @@ msgstr "Предмети"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:224
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1001
 msgid "Jump Back"
-msgstr ""
+msgstr "Перейти назад"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:259
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1003
 msgid "Jump Forward"
-msgstr ""
+msgstr "Стрибок вперед"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
@@ -4853,6 +5840,9 @@ msgstr "Тримайте термінал відкритим"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
 msgstr ""
+
+msgid "Key / Node"
+msgstr "Ключ / вузол"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:249
 msgid "Keyboard Settings"
@@ -4872,11 +5862,11 @@ msgstr "Довідка про комбінації клавіш"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:99
 msgid "Keywords:"
-msgstr ""
+msgstr "Ключові слова:"
 
 #: src/atbcmder/ui/editor/status_bar.py:386
 msgid "LF (Unix / macOS)"
-msgstr ""
+msgstr "LF (Unix / macOS)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:117
 #: src/atbcmder/ui/network_connection_dialog.py:82
@@ -4927,12 +5917,18 @@ msgstr "Останній пошук"
 msgid "Last access"
 msgstr "Останній доступ"
 
+msgid "Last difference (Ctrl+End)"
+msgstr "Остання різниця (Ctrl+End)"
+
 msgid "Launch Failed"
 msgstr "Не вдалося запустити"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Конфігурація макета"
+
+msgid "Left Date"
+msgstr "Залишена дата"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -4942,6 +5938,12 @@ msgstr "Лівий каталог: <b>%s</b>"
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
 msgstr "Залишені відкриті диски"
+
+msgid "Left Size"
+msgstr "Розмір зліва"
+
+msgid "Left directory does not exist:\n%s"
+msgstr "Лівий каталог не існує:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -4955,9 +5957,19 @@ msgstr "Ліве поле:"
 msgid "Left missing"
 msgstr "Пропав безвісти"
 
+msgid "Left:"
+msgstr "Ліворуч:"
+
 #: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "Зліва: %d рядків  |  Справа: %d рядків  |  %d відмінностей"
+
+msgid ""
+"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
+"rt to XLSX."
+msgstr ""
+"Для попереднього перегляду старого Excel (XLS) потрібна бібліоте"
+"ка xlrd. Перетворіть у XLSX."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
 msgid "Letter"
@@ -4965,7 +5977,31 @@ msgstr "Літера"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:53
 msgid "Letter Landscape"
-msgstr ""
+msgstr "Лист Пейзаж"
+
+msgid "License and Registration"
+msgstr "Ліцензія та реєстрація"
+
+msgid "License: ATBCmder Pro (Lifetime)"
+msgstr "Ліцензія: ATBCmder Pro (довічна)"
+
+msgid "License: Trial (%d days remaining)"
+msgstr "Ліцензія: пробна (залишилося %d днів)"
+
+msgid "License: Trial Expired"
+msgstr "Ліцензія: термін дії пробної версії минув"
+
+msgid "License: Unregistered"
+msgstr "Ліцензія: незареєстрована"
+
+msgid "Licensed for all your Mac devices on the same Apple ID"
+msgstr "Ліцензія для всіх ваших пристроїв Mac з одним Apple ID"
+
+msgid "Lifetime License — Active"
+msgstr "Довічна ліцензія — активна"
+
+msgid "Lifetime License — One-time Purchase"
+msgstr "Довічна ліцензія — одноразова покупка"
 
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
@@ -4974,19 +6010,27 @@ msgstr "світло"
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
-msgstr ""
+msgstr "Номери рядків (Alt+L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
-msgstr ""
+msgstr "Формат закінчення рядка (клацніть, щоб змінити)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:253
 msgid "Line ending format (LF / CRLF / CR)"
-msgstr ""
+msgstr "Формат закінчення рядка (LF / CRLF / CR)"
 
 #: src/atbcmder/ui/editor/window.py:909
 msgid "Line number (1-%d):"
+msgstr "Номер рядка (1-%d):"
+
+msgid "Link Error"
+msgstr "Помилка посилання"
+
+msgid "Links cannot be created on virtual/network filesystems."
 msgstr ""
+"Посилання не можна створювати у віртуальних/мережевих файлових с"
+"истемах."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:251
 msgid "List View Mode"
@@ -4999,16 +6043,16 @@ msgstr "Перегляд списку"
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
-msgstr ""
+msgstr "Ln %d, Col %d"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:183
 #: src/atbcmder/ui/editor/status_bar.py:289
 msgid "Ln %d/%d, Col %d"
-msgstr ""
+msgstr "Ln %d/%d, стовпець %d"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:423
 msgid "Load External Subtitle..."
-msgstr ""
+msgstr "Завантажити зовнішні субтитри..."
 
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Load Favorite Tabs"
@@ -5074,7 +6118,10 @@ msgstr "Завантаження вмісту каталогу..."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:131
 msgid "Location:"
-msgstr ""
+msgstr "Розташування:"
+
+msgid "Lock Ratio"
+msgstr "Коефіцієнт блокування"
 
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
@@ -5156,31 +6203,34 @@ msgstr "Довгий формат дати й часу:"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:333
 msgid "Loop Mode: Off (L)"
-msgstr ""
+msgstr "Режим петлі: вимкнено (L)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:440
 msgid "Loop: Entire Playlist (L)"
-msgstr ""
+msgstr "Цикл: весь список відтворення (L)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:446
 msgid "Loop: Off"
-msgstr ""
+msgstr "Петля: вимкнено"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:445
 msgid "Loop: Off (L)"
-msgstr ""
+msgstr "Петля: вимкнено (L)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:441
 msgid "Loop: Playlist"
-msgstr ""
+msgstr "Цикл: список відтворення"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:436
 msgid "Loop: Single Track"
-msgstr ""
+msgstr "Петля: одна доріжка"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:435
 msgid "Loop: Single Track (L)"
-msgstr ""
+msgstr "Петля: одна доріжка (L)"
+
+msgid "MB"
+msgstr "MB"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -5205,6 +6255,9 @@ msgstr "Керування підключеннями..."
 #: src/atbcmder/ui/connection_manager_dialog.py:236
 msgid "Manage Network Connections"
 msgstr "Керування мережевими підключеннями"
+
+msgid "Manual Brush"
+msgstr "Ручна щітка"
 
 #: src/atbcmder/ui/main_window.py:4709
 msgid "Map Network Drive"
@@ -5296,7 +6349,7 @@ msgstr "Початок співпадіння"
 #: src/atbcmder/ui/editor/replace_bar.py:286
 #: src/atbcmder/ui/editor/replace_bar.py:306
 msgid "Match Case"
-msgstr ""
+msgstr "Match Case"
 
 #: src/atbcmder/ui/quick_search_overlay.py:44
 msgid "Match Ending"
@@ -5324,7 +6377,7 @@ msgstr "Збіг у виділенні"
 #: src/atbcmder/ui/editor/replace_bar.py:289
 #: src/atbcmder/ui/editor/replace_bar.py:309
 msgid "Match whole words only"
-msgstr ""
+msgstr "Зіставляйте лише цілі слова"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:183
 msgid "MatchInSelection"
@@ -5391,6 +6444,9 @@ msgstr "Максимальний результат:"
 msgid "Maximum width"
 msgstr "Максимальна ширина"
 
+msgid "Maybe Later"
+msgstr "Можливо пізніше"
+
 msgid "Memory"
 msgstr "Пам'ять"
 
@@ -5409,6 +6465,9 @@ msgstr "Меню"
 #: src/atbcmder/ui/options/page_operations.py:141
 msgid "Merge"
 msgstr "Об’єднати"
+
+msgid "Merge All"
+msgstr "Об’єднати все"
 
 #: src/atbcmder/ui/properties_dlg.py:34
 #: src/atbcmder/ui/properties_dlg.py:218
@@ -5485,6 +6544,12 @@ msgstr ""
 "енти → Стан системи... (або натисніть %s) для детальної діагност"
 "ики."
 
+msgid "More toolbar actions"
+msgstr "Більше дій панелі інструментів"
+
+msgid "Mosaic"
+msgstr "Мозаїка"
+
 msgid "Mount Point"
 msgstr "Точка монтування"
 
@@ -5504,6 +6569,9 @@ msgstr "MouseOptions"
 #: src/atbcmder/ui/copy_dialog.py:358
 msgid "Move"
 msgstr "Перемістити"
+
+msgid "Move / Rename"
+msgstr "Перемістити / Перейменувати"
 
 #: src/atbcmder/ui/options/page_hotlist.py:45
 #: src/atbcmder/ui/options/page_toolbar.py:216
@@ -5580,6 +6648,9 @@ msgstr "Переїхав"
 msgid "Moved to Trash: %1"
 msgstr "Переміщено в кошик: %1"
 
+msgid "Moving %1 to Trash..."
+msgstr "Переміщення %1 у кошик..."
+
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
 msgstr "&Мультиперейменування"
@@ -5606,11 +6677,11 @@ msgstr "Інструмент багаторазового перейменува
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:305
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:434
 msgid "Mute / Unmute (M)"
-msgstr ""
+msgstr "Вимкнути / увімкнути звук (M)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:427
 msgid "Muted"
-msgstr ""
+msgstr "Вимкнено"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:116
 msgid "My Server  (optional — auto-generated if blank)"
@@ -5640,6 +6711,9 @@ msgstr "Ім'я"
 msgid "Name already exists or invalid."
 msgstr "Назва вже існує або недійсна."
 
+msgid "Name collisions detected. Please resolve duplicates before renaming."
+msgstr "Виявлено конфлікти імен. Усуньте дублікати перед перейменуванням."
+
 #: src/atbcmder/ui/options/page_hotlist.py:70
 msgid "Name:"
 msgstr "Ім'я:"
@@ -5648,9 +6722,21 @@ msgstr "Ім'я:"
 msgid "Natural (numeric) sorting"
 msgstr "Натуральне (числове) сортування"
 
+msgid "Navigate history back"
+msgstr "Перейти до історії назад"
+
+msgid "Navigate history forward"
+msgstr "Перейти до історії вперед"
+
+msgid "Navigate to Parent Directory"
+msgstr "Перейдіть до батьківського каталогу"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 msgid "Navigate up"
 msgstr "Перейти вгору"
+
+msgid "Navigation"
+msgstr "Навігація"
 
 #: src/atbcmder/ui/file_panel.py:1260
 msgid "Navigation History"
@@ -5732,6 +6818,9 @@ msgstr "Новий пошук Очистити фільтри"
 msgid "New Tab"
 msgstr "Нова вкладка"
 
+msgid "New filename:"
+msgstr "Нова назва файлу:"
+
 #: src/atbcmder/ui/options/page_fileview.py:116
 msgid "New files position:"
 msgstr "Нова позиція файлів:"
@@ -5756,10 +6845,16 @@ msgstr "Нова вкладка на правій панелі"
 msgid "New version available:"
 msgstr "Доступна нова версія:"
 
+msgid "New:"
+msgstr "новий:"
+
 #: src/atbcmder/ui/image_viewer.py:121
 #: src/atbcmder/ui/image_viewer.py:409
 msgid "Next"
 msgstr "Далі"
+
+msgid "Next (N)"
+msgstr "Далі (N)"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:168
 #: src/atbcmder/ui/universal_viewer/text_panel.py:415
@@ -5773,23 +6868,29 @@ msgstr "Наступна різниця"
 #: src/atbcmder/ui/universal_viewer/dialog.py:113
 #: src/atbcmder/ui/universal_viewer/dialog.py:170
 msgid "Next File (N)"
-msgstr ""
+msgstr "Наступний файл (N)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:251
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:999
 msgid "Next Page"
 msgstr "Наступна сторінка"
 
+msgid "Next Slide"
+msgstr "Наступний слайд"
+
+msgid "Next Step"
+msgstr "Наступний крок"
+
 #: src/atbcmder/ui/main_window.py:2890
 #: src/atbcmder/ui/audio_player_dialog.py:192
 #: src/atbcmder/ui/audio_player_dialog.py:401
 msgid "Next Track"
-msgstr ""
+msgstr "Наступний трек"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:294
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:433
 msgid "Next Video (N)"
-msgstr ""
+msgstr "Наступне відео (N)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:358
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:639
@@ -5797,6 +6898,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:918
 msgid "Next chapter"
 msgstr "Наступна глава"
+
+msgid "Next difference (Ctrl+Down / Alt+Down)"
+msgstr "Наступна відмінність (Ctrl+Down / Alt+Down)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:239
 msgid "Next in History"
@@ -5808,7 +6912,7 @@ msgstr "Далі в історії"
 #: src/atbcmder/ui/editor/replace_bar.py:285
 #: src/atbcmder/ui/editor/replace_bar.py:305
 msgid "Next match (F3)"
-msgstr ""
+msgstr "Наступний матч (F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:204
 msgid "Next tab"
@@ -5828,12 +6932,12 @@ msgstr "Далі →"
 #: src/atbcmder/ui/editor/replace_bar.py:284
 #: src/atbcmder/ui/editor/replace_bar.py:304
 msgid "Next ▶"
-msgstr ""
+msgstr "Далі ▶"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:112
 #: src/atbcmder/ui/universal_viewer/dialog.py:169
 msgid "Next ▶ (N)"
-msgstr ""
+msgstr "Далі ▶ (N)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:202
 msgid "NextField"
@@ -5850,10 +6954,22 @@ msgstr "NextView"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:988
 msgid "Night Theme"
-msgstr ""
+msgstr "Нічна тема"
+
+msgid "No Bookmarks Found"
+msgstr "Закладок не знайдено"
 
 msgid "No Bundle Identifier"
 msgstr "Немає ідентифікатора комплекту"
+
+msgid "No Data"
+msgstr "Немає даних"
+
+msgid "No Font Loaded"
+msgstr "Шрифт не завантажено"
+
+msgid "No Matches"
+msgstr "Немає збігів"
 
 msgid "No Remnants"
 msgstr "Без залишків"
@@ -5866,13 +6982,25 @@ msgstr "Немає історії семантичних команд"
 msgid "No Sorting"
 msgstr "Без сортування"
 
+msgid "No Subject"
+msgstr "Немає теми"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:506
 msgid "No Subtitles Available"
-msgstr ""
+msgstr "Немає субтитрів"
+
+msgid "No Table Selected"
+msgstr "Таблиця не вибрана"
+
+msgid "No Tasks in Queue #%d"
+msgstr "Немає завдань у черзі #%d"
 
 #: src/atbcmder/ui/main_window.py:4674
 msgid "No VFS plugins available"
 msgstr "Немає доступних плагінів VFS"
+
+msgid "No active network connections found."
+msgstr "Активних мережевих підключень не знайдено."
 
 #: src/atbcmder/ui/main_window.py:4265
 msgid "No active search dialogs."
@@ -5880,6 +7008,9 @@ msgstr "Немає активних діалогових вікон пошуку
 
 msgid "No application selected"
 msgstr "Програма не вибрана"
+
+msgid "No bookmarks match your search."
+msgstr "Жодна закладка не відповідає вашому запиту."
 
 msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
 msgstr ""
@@ -5901,6 +7032,13 @@ msgstr ""
 msgid "No change"
 msgstr "Без змін"
 
+msgid ""
+"No cleanable files found. In the App Store edition, Full Disk Ac"
+"cess is required to scan system caches."
+msgstr ""
+"Не знайдено файлів, які можна очистити. У версії App Store повни"
+"й доступ до диска потрібен для сканування системних кешів."
+
 #: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
 msgstr "Немає відмінностей"
@@ -5920,6 +7058,9 @@ msgstr "Немає даних про використання диска"
 msgid "No driver found for scheme: %s"
 msgstr "Не знайдено драйвера для схеми: %s"
 
+msgid "No files are marked for copying or deletion."
+msgstr "Немає файлів, позначених для копіювання чи видалення."
+
 msgid "No files or categories selected to clean."
 msgstr "Для очищення не вибрано жодного файлу чи категорії."
 
@@ -5934,13 +7075,21 @@ msgstr "Жоден фільтр не активний"
 msgid "No leftover remnant files were found for this application."
 msgstr "Для цієї програми не знайдено жодних залишкових файлів."
 
+msgid "No match in loaded segment (%.1f/%.1f MB). Searching deeper..."
+msgstr ""
+"Немає збігів у завантаженому сегменті (%.1f/%.1f МБ). Шукати гли"
+"бше..."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:580
 msgid "No matches"
-msgstr ""
+msgstr "Немає збігів"
 
 #: src/atbcmder/ui/split_link_dlg.py:110
 msgid "No matching split parts found."
 msgstr "Не знайдено відповідних розділених частин."
+
+msgid "No operational directions were selected."
+msgstr "Жодних оперативних напрямків не було обрано."
 
 #: src/atbcmder/ui/dialogs.py:332
 #: src/atbcmder/ui/dialogs.py:352
@@ -5992,6 +7141,15 @@ msgstr "Не доступний"
 msgid "Not a directory: %s"
 msgstr "Не каталог: %s"
 
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "Notebook file is empty or missing."
+msgstr "Файл блокнота порожній або відсутній."
+
+msgid "Nothing to Synchronize"
+msgstr "Немає нічого для синхронізації"
+
 msgid "Notice"
 msgstr "Повідомлення"
 
@@ -6020,7 +7178,7 @@ msgstr "Вісімковий режим:"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
-msgstr ""
+msgstr "Вимкнено"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -6033,6 +7191,24 @@ msgstr "Стара назва"
 
 msgid "Old system diagnostics and application log files"
 msgstr "Старі файли системної діагностики та журналів програм"
+
+msgid ""
+"One or more operations replace a directory with a file or a file"
+" with a directory.\nExisting target items will be replaced. Do y"
+"ou want to continue?"
+msgstr ""
+"Одна або кілька операцій замінюють каталог на файл або файл на к"
+"аталог.\nІснуючі цільові елементи буде замінено. Ви хочете продо"
+"вжити?"
+
+msgid "Only selected"
+msgstr "Тільки обрані"
+
+msgid "Only selected (%d)"
+msgstr "Лише вибрані (%d)"
+
+msgid "Opacity:"
+msgstr "Непрозорість:"
 
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
@@ -6054,6 +7230,9 @@ msgstr "Відкрийте файл контрольної суми"
 #: src/atbcmder/core/commands/dummy_i18n.py:233
 msgid "Open Configuration Directory"
 msgstr "Відкрийте каталог конфігурації"
+
+msgid "Open Current Directory in New Tab"
+msgstr "Відкрити поточний каталог у новій вкладці"
 
 msgid "Open Detailed Monitor..."
 msgstr "Відкрити детальний монітор..."
@@ -6110,6 +7289,9 @@ msgstr "Відкрити шлях з історії"
 msgid "Open Preferences"
 msgstr "Відкрийте налаштування"
 
+msgid "Open System Settings"
+msgstr "Відкрийте налаштування системи"
+
 #: src/atbcmder/ui/permission_onboarding.py:154
 msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
@@ -6134,9 +7316,24 @@ msgstr "Відкрити файл панелі"
 msgid "Open With"
 msgstr "Відкрити з допомогою..."
 
+msgid "Open a New Tab"
+msgstr "Відкрийте нову вкладку"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:211
 msgid "Open drive"
 msgstr "Відкритий диск"
+
+msgid "Open drive list on left panel"
+msgstr "Відкрийте список дисків на лівій панелі"
+
+msgid "Open drive list on right panel"
+msgstr "Відкрийте список дисків на правій панелі"
+
+msgid "Open favorite tabs"
+msgstr "Відкрити улюблені вкладки"
+
+msgid "Open file in default system application (Ctrl+O)"
+msgstr "Відкрити файл у системній програмі за замовчуванням (Ctrl+O)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
@@ -6148,6 +7345,15 @@ msgstr "Відкрити на панелі ATBCmder"
 msgid "Open in Hex Mode"
 msgstr "Відкрити в шістнадцятковому режимі"
 
+msgid "Open in New Tab"
+msgstr "Відкрити в новій вкладці"
+
+msgid "Open in System (Ctrl+O)"
+msgstr "Відкрити в системі (Ctrl+O)"
+
+msgid "Open in Terminal"
+msgstr "Відкрийте в терміналі"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "Відкрити на лівій панелі"
@@ -6155,6 +7361,9 @@ msgstr "Відкрити на лівій панелі"
 #: src/atbcmder/core/commands/dummy_i18n.py:278
 msgid "Open in right panel"
 msgstr "Відкрити на правій панелі"
+
+msgid "Open macOS Activity Monitor for system process management"
+msgstr "Відкрийте macOS Activity Monitor для керування системними процесами"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:212
 msgid "Open path from history"
@@ -6190,6 +7399,15 @@ msgstr "Відкрити за допомогою вбудованого шіст
 msgid "Opening file picker…"
 msgstr "Відкривається засіб вибору файлів…"
 
+msgid ""
+"Opens a floating panel with the ATBCmder icon.\nDrag the icon in"
+"to the Full Disk Access list in System Settings\nto grant permis"
+"sion without clicking [+]."
+msgstr ""
+"Відкриває плаваючу панель із піктограмою ATBCmder.\nПеретягніть "
+"піктограму до списку повного доступу до диска в налаштуваннях си"
+"стеми\n, щоб надати дозвіл, не натискаючи [+]."
+
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
@@ -6223,6 +7441,9 @@ msgstr "Операцію скасовано"
 #: src/atbcmder/ui/split_link_dlg.py:327
 msgid "Operation failed."
 msgstr "Операція не вдалася."
+
+msgid "Operation failed. Please try again."
+msgstr "Операція не вдалася. Спробуйте ще раз."
 
 #: src/atbcmder/ui/options/page_log.py:170
 msgid "Operation status"
@@ -6320,7 +7541,7 @@ msgstr "OptionsView"
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
 msgid "Original Size"
-msgstr ""
+msgstr "Оригінальний розмір"
 
 #: src/atbcmder/ui/options/page_hotlist.py:77
 msgid "Other options"
@@ -6336,6 +7557,9 @@ msgstr "Інше..."
 #: src/atbcmder/ui/quick_view_panel.py:270
 msgid "Others"
 msgstr "Інші"
+
+msgid "Outline (Alt+O)"
+msgstr "Структура (Alt+O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181
 #: src/atbcmder/ui/split_link_dlg.py:349
@@ -6414,6 +7638,9 @@ msgstr ""
 "Кеші завантажень менеджера пакунків і артефакти збірки (може зна"
 "добитися повторне завантаження)"
 
+msgid "Packed"
+msgstr "Упакований"
+
 #: src/atbcmder/ui/options/page_packer.py:18
 msgid "Packer"
 msgstr "Пакувальник"
@@ -6426,17 +7653,20 @@ msgstr "Конфігурація пакувальника"
 msgid "Packing files..."
 msgstr "Пакування файлів..."
 
+msgid "Page %d / %d"
+msgstr "Сторінка %d / %d"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:133
 msgid "Page Count:"
-msgstr ""
+msgstr "Кількість сторінок:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1005
 msgid "Page Number"
-msgstr ""
+msgstr "Номер сторінки"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:134
 msgid "Page Size (Page 1):"
-msgstr ""
+msgstr "Розмір сторінки (сторінка 1):"
 
 #: src/atbcmder/ui/options/page_viewer.py:142
 #: src/atbcmder/ui/options/page_editor.py:109
@@ -6445,11 +7675,11 @@ msgstr "Параметри:"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Password Protected"
-msgstr ""
+msgstr "Захищено паролем"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:19
 msgid "Password Required"
-msgstr ""
+msgstr "Потрібен пароль"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
 #: src/atbcmder/ui/archive_dlg.py:252
@@ -6468,8 +7698,14 @@ msgstr "Вставити"
 msgid "Paste From Clipboard"
 msgstr "Вставити з буфера обміну"
 
+msgid "Paste as move"
+msgstr "Вставити як хід"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:177
 msgid "Paste from Clipboard"
+msgstr "Вставити з буфера обміну"
+
+msgid "Paste from clipboard"
 msgstr "Вставити з буфера обміну"
 
 #: src/atbcmder/core/fs_model.py:75
@@ -6477,6 +7713,9 @@ msgstr "Вставити з буфера обміну"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
 msgstr "Шлях"
+
+msgid "Path Navigation"
+msgstr "Навігація шляхом"
 
 msgid "Path Not Found"
 msgstr "Шлях не знайдено"
@@ -6486,9 +7725,18 @@ msgstr "Шлях не знайдено"
 msgid "Path relative to:"
 msgstr "Шлях відносно:"
 
+msgid "Path to private key (~/.ssh/id_rsa, optional)"
+msgstr "Шлях до закритого ключа (~/.ssh/id_rsa, необов’язково)"
+
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
 msgstr "Шлях:"
+
+msgid "Path: %s"
+msgstr "Шлях: %s"
+
+msgid "Paths"
+msgstr "Шляхи"
 
 msgid "Pattern"
 msgstr "Візерунок"
@@ -6542,6 +7790,9 @@ msgstr "Дозволи"
 msgid "Permissions (UNIX)"
 msgstr "Дозволи (UNIX)"
 
+msgid "Placement:"
+msgstr "Розміщення:"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:285
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:384
 msgid "Play"
@@ -6551,12 +7802,12 @@ msgstr "грати"
 #: src/atbcmder/ui/audio_player_dialog.py:190
 #: src/atbcmder/ui/audio_player_dialog.py:400
 msgid "Play / Pause"
-msgstr ""
+msgstr "Відтворення / Пауза"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:286
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:443
 msgid "Play / Pause (Space)"
-msgstr ""
+msgstr "Відтворення / Пауза (пробіл)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:495
 msgid "Play Wave File"
@@ -6565,26 +7816,29 @@ msgstr "Відтворити файл Wave"
 #: src/atbcmder/ui/audio_player_dialog.py:194
 #: src/atbcmder/ui/audio_player_dialog.py:398
 msgid "Play in background"
-msgstr ""
+msgstr "Грати у фоновому режимі"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:210
 #: src/atbcmder/ui/universal_viewer/image_panel.py:327
 msgid "Play/Pause Slideshow"
-msgstr ""
+msgstr "Відтворення/призупинення показу слайдів"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:322
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:435
 msgid "Playback Speed ([ / ])"
-msgstr ""
+msgstr "Швидкість відтворення ([ / ])"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:370
 msgid "Playing"
-msgstr ""
+msgstr "Граючи"
 
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:89
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:115
 msgid "Playlist (%d videos)"
-msgstr ""
+msgstr "Список відтворення (%d відео)"
+
+msgid "Please follow the tutorial step before using this shortcut."
+msgstr "Перш ніж використовувати цей ярлик, виконайте кроки підручника."
 
 msgid "Please select an item to move to Trash."
 msgstr "Будь ласка, виберіть елемент для переміщення в кошик."
@@ -6592,6 +7846,13 @@ msgstr "Будь ласка, виберіть елемент для перемі
 #: src/atbcmder/ui/main_window.py:5024
 msgid "Please select files to rename first."
 msgstr "Спочатку виберіть файли для перейменування."
+
+msgid ""
+"Please select two files to compare (one in each panel, or two in"
+" the active panel)."
+msgstr ""
+"Виберіть два файли для порівняння (по одному на кожній панелі аб"
+"о два на активній панелі)."
 
 msgid "Please specify a directory path to analyze."
 msgstr "Укажіть шлях до каталогу для аналізу."
@@ -6614,17 +7875,48 @@ msgstr "Інтервал опитування (секунди):"
 msgid "Port:"
 msgstr "Порт:"
 
+msgid "Portrait Beautify"
+msgstr "Портрет прикрасити"
+
 #: src/atbcmder/ui/options/options_dialog.py:117
 msgid "Preferences"
 msgstr "Уподобання"
+
+msgid "Preferences dialog, Save Settings, Save Position"
+msgstr ""
+"Діалогове вікно налаштувань, збереження налаштувань, збереження "
+"позиції"
 
 #: src/atbcmder/ui/main_window.py:1778
 msgid "Preferences..."
 msgstr "Налаштування..."
 
+msgid "Presentation contains no slides."
+msgstr "Презентація не містить слайдів."
+
+msgid "Presentation is empty."
+msgstr "Презентація порожня."
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Presentations"
 msgstr "Презентації"
+
+msgid "Presenter Notes:"
+msgstr "Примітки доповідача:"
+
+msgid "Presets:"
+msgstr "Попередні налаштування:"
+
+msgid ""
+"Press %s or click the opposite panel to toggle active focus betw"
+"een the two panels (or use Commands → Swap Panels to swap them)."
+msgstr ""
+"Натисніть %s або клацніть на протилежній панелі, щоб переключити"
+" активний фокус між двома панелями (або скористайтеся командами "
+"→ Поміняти панелі, щоб поміняти їх місцями)."
+
+msgid "Press '/' to activate command mode."
+msgstr "Натисніть '/', щоб активувати командний режим."
 
 msgid "Pressure:"
 msgstr "Тиск:"
@@ -6633,6 +7925,9 @@ msgstr "Тиск:"
 #: src/atbcmder/ui/image_viewer.py:408
 msgid "Prev"
 msgstr "Попередній"
+
+msgid "Prev (P)"
+msgstr "Попередня (P)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:255
 msgid "PrevField"
@@ -6646,10 +7941,16 @@ msgstr "PrevView"
 msgid "Preview"
 msgstr "Попередній перегляд"
 
+msgid "Preview (Ctrl+Shift+V)"
+msgstr "Попередній перегляд (Ctrl+Shift+V)"
+
 #: src/atbcmder/ui/archive_dlg.py:246
 #: src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
 msgstr "Попередній перегляд вмісту:"
+
+msgid "Preview Text:"
+msgstr "Попередній перегляд тексту:"
 
 msgid "Preview ready for %1."
 msgstr "Попередній перегляд готовий для %1."
@@ -6661,23 +7962,26 @@ msgstr "Попередня різниця"
 #: src/atbcmder/ui/universal_viewer/dialog.py:108
 #: src/atbcmder/ui/universal_viewer/dialog.py:168
 msgid "Previous File (P)"
-msgstr ""
+msgstr "Попередній файл (P)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:233
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:997
 msgid "Previous Page"
 msgstr "Попередня сторінка"
 
+msgid "Previous Slide"
+msgstr "Попередній слайд"
+
 #: src/atbcmder/ui/main_window.py:2880
 #: src/atbcmder/ui/audio_player_dialog.py:188
 #: src/atbcmder/ui/audio_player_dialog.py:399
 msgid "Previous Track"
-msgstr ""
+msgstr "Попередній трек"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:278
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:428
 msgid "Previous Video (P)"
-msgstr ""
+msgstr "Попереднє відео (P)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:354
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:637
@@ -6685,6 +7989,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:916
 msgid "Previous chapter"
 msgstr "Попередня глава"
+
+msgid "Previous difference (Ctrl+Up / Alt+Up)"
+msgstr "Попередня різниця (Ctrl+Up / Alt+Up)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:240
 msgid "Previous in History"
@@ -6696,7 +8003,7 @@ msgstr "Попереднє в історії"
 #: src/atbcmder/ui/editor/replace_bar.py:283
 #: src/atbcmder/ui/editor/replace_bar.py:303
 msgid "Previous match (Shift+F3)"
-msgstr ""
+msgstr "Попередній матч (Shift+F3)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:256
 msgid "Previous tab"
@@ -6726,6 +8033,12 @@ msgstr "Принтер"
 msgid "Priority"
 msgstr "Пріоритет"
 
+msgid "Private Key:"
+msgstr "Приватний ключ:"
+
+msgid "Pro"
+msgstr "Pro"
+
 msgid "Process Name"
 msgstr "Назва процесу"
 
@@ -6740,7 +8053,10 @@ msgstr "Процесор (CPU)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:101
 msgid "Producer:"
-msgstr ""
+msgstr "Виробник:"
+
+msgid "Product not found"
+msgstr "Товар не знайдено"
 
 #: src/atbcmder/ui/options/page_viewer.py:141
 #: src/atbcmder/ui/options/page_editor.py:108
@@ -6770,7 +8086,10 @@ msgstr "Властивості / атрибути"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr ""
+msgstr "Власність"
+
+msgid "Proportional"
+msgstr "Пропорційний"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -6780,6 +8099,15 @@ msgstr "Протокол:"
 #: src/atbcmder/ui/options/page_semantic_filter.py:193
 msgid "Provider:"
 msgstr "Постачальник:"
+
+msgid "Purchase cancelled by user"
+msgstr "Покупку скасовано користувачем"
+
+msgid "Purchase failed. Please check your network connection."
+msgstr "Покупка не здійснена. Перевірте підключення до мережі."
+
+msgid "Purchase lifetime license via Mac App Store"
+msgstr "Придбайте довічну ліцензію через Mac App Store"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
@@ -6831,6 +8159,9 @@ msgstr "Меню швидких параметрів"
 msgid "Quick Search"
 msgstr "Швидкий пошук"
 
+msgid "Quick Search & Filter"
+msgstr "Швидкий пошук і фільтр"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:19
 msgid "Quick Search/Filter"
 msgstr "Швидкий пошук/фільтр"
@@ -6850,6 +8181,9 @@ msgstr "Швидкий фільтр"
 #: src/atbcmder/core/commands/dummy_i18n.py:264
 msgid "Quick options"
 msgstr "Швидкі варіанти"
+
+msgid "Quick path navigation & history"
+msgstr "Швидка навігація та історія шляху"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:265
 msgid "Quick search"
@@ -6878,9 +8212,21 @@ msgstr "Швидкий пошук, зніміть прапорці з усіх"
 msgid "RAM"
 msgstr "ОЗУ"
 
+msgid "RGB"
+msgstr "RGB"
+
+msgid "RGBA"
+msgstr "RGBA"
+
+msgid "Ratio"
+msgstr "співвідношення"
+
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "О&бернений порядок"
+
+msgid "Re-check"
+msgstr "Повторна перевірка"
 
 #: src/atbcmder/ui/properties_dlg.py:86
 #: src/atbcmder/ui/properties_dlg.py:97
@@ -6923,13 +8269,25 @@ msgstr "Готовий до сканування"
 msgid "Ready."
 msgstr "Готовий."
 
+msgid "Ready. Click 'Compare' to inspect directories."
+msgstr "Готовий. Натисніть «Порівняти», щоб перевірити каталоги."
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
 msgid "Reason"
 msgstr "Причина"
 
+msgid "Recalculate differences (F5 / Ctrl+R)"
+msgstr "Перерахувати різниці (F5 / Ctrl+R)"
+
 msgid "Reclaimed: %1"
 msgstr "Відновлено: %1"
+
+msgid "Rectangle"
+msgstr "Прямокутник"
+
+msgid "Redo"
+msgstr "Повторити"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
@@ -6987,10 +8345,10 @@ msgstr "RefreshNoClear"
 #: src/atbcmder/ui/editor/replace_bar.py:290
 #: src/atbcmder/ui/editor/replace_bar.py:310
 msgid "Regex"
-msgstr ""
+msgstr "Регулярний вираз"
 
 msgid "Regular Expression"
-msgstr ""
+msgstr "Регулярний вираз"
 
 #: src/atbcmder/ui/options/page_plugins.py:100
 msgid "Relative"
@@ -7011,7 +8369,7 @@ msgstr "Перезавантажити"
 
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
-msgstr ""
+msgstr "Перезавантажити файл"
 
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
@@ -7027,7 +8385,7 @@ msgstr "Запам'ятати пароль (зберігається в сист
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:65
 msgid "Remember password for this session"
-msgstr ""
+msgstr "Запам'ятати пароль для цього сеансу"
 
 msgid ""
 "Remember this choice so that next time, the file opens directly "
@@ -7044,6 +8402,9 @@ msgstr "Залишковий шлях"
 msgid "Remote Path:"
 msgstr "Віддалений шлях:"
 
+msgid "Removal Tools:"
+msgstr "Інструменти видалення:"
+
 #: src/atbcmder/ui/options/page_plugins.py:92
 #: src/atbcmder/ui/options/page_toolbar.py:214
 msgid "Remove"
@@ -7052,6 +8413,9 @@ msgstr "видалити"
 #: src/atbcmder/ui/options/page_hotkeys.py:315
 msgid "Remove Irrelevant Hotlist Entries"
 msgstr "Видаліть нерелевантні записи в гарячому списку"
+
+msgid "Remove Watermark"
+msgstr "Видалити водяний знак"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
@@ -7099,9 +8463,15 @@ msgstr "Перейменувати шаблони"
 msgid "Rename copied"
 msgstr "Перейменувати скопійовано"
 
+msgid "Rename copied file"
+msgstr "Перейменувати скопійований файл"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:272
 msgid "Rename selected file"
 msgstr "Перейменувати вибраний файл"
+
+msgid "Rename selected file (inline)"
+msgstr "Перейменувати вибраний файл (вбудований)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -7110,7 +8480,7 @@ msgstr "RenameNoDialog"
 #: src/atbcmder/ui/editor/status_bar.py:138
 #: src/atbcmder/ui/editor/status_bar.py:376
 msgid "Reopen with Encoding"
-msgstr ""
+msgstr "Повторно відкрити з кодуванням"
 
 #: src/atbcmder/ui/options/page_packer.py:111
 msgid "Repeat password when packing"
@@ -7126,25 +8496,25 @@ msgstr "Замінити"
 #: src/atbcmder/ui/editor/replace_bar.py:296
 #: src/atbcmder/ui/editor/replace_bar.py:317
 msgid "Replace All"
-msgstr ""
+msgstr "Замінити все"
 
 #: src/atbcmder/ui/editor/replace_bar.py:137
 #: src/atbcmder/ui/editor/replace_bar.py:297
 #: src/atbcmder/ui/editor/replace_bar.py:318
 msgid "Replace all matches"
-msgstr ""
+msgstr "Замінити всі збіги"
 
 #: src/atbcmder/ui/editor/replace_bar.py:132
 #: src/atbcmder/ui/editor/replace_bar.py:295
 #: src/atbcmder/ui/editor/replace_bar.py:316
 msgid "Replace current match"
-msgstr ""
+msgstr "Замінити поточний збіг"
 
 #: src/atbcmder/ui/editor/replace_bar.py:124
 #: src/atbcmder/ui/editor/replace_bar.py:293
 #: src/atbcmder/ui/editor/replace_bar.py:314
 msgid "Replace with..."
-msgstr ""
+msgstr "Замінити на..."
 
 #: src/atbcmder/ui/multi_rename.py:104
 msgid "Replace with:"
@@ -7159,6 +8529,9 @@ msgstr "Перезберегти останні завантажені обра�
 msgid "Reserve space"
 msgstr "Резервне місце"
 
+msgid "Reset"
+msgstr "Скинути"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
 msgstr "Скинути все"
@@ -7171,9 +8544,15 @@ msgstr "Скинути значення за замовчуванням"
 msgid "Reset Zoom"
 msgstr "Скинути масштаб"
 
+msgid "Resize Image"
+msgstr "Змінити розмір зображення"
+
+msgid "Restart ATBCmder Now"
+msgstr "Перезапустіть ATBCmder зараз"
+
 #: src/atbcmder/ui/main_window.py:2898
 msgid "Restore Audio Player"
-msgstr ""
+msgstr "Відновлення аудіопрогравача"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:107
 msgid "Restore Backup"
@@ -7191,6 +8570,9 @@ msgstr "Відновити шрифт інтерфейсу за замовчув
 msgid "Restore Previous Selection"
 msgstr "Відновити попередній вибір"
 
+msgid "Restore Purchases"
+msgstr "Відновити покупки"
+
 #: src/atbcmder/ui/main_window.py:1360
 msgid "Restore Selection"
 msgstr "Відновити виділення"
@@ -7203,9 +8585,15 @@ msgstr "Відновити вкладки"
 msgid "Restore Window"
 msgstr "Відновити вікно"
 
+msgid "Restore default hotkey (%s)"
+msgstr "Відновити гарячу клавішу за замовчуванням (%s)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Restore default sorting"
 msgstr "Відновити сортування за замовчуванням"
+
+msgid "Restore previously purchased license from your Apple ID"
+msgstr "Відновіть придбану раніше ліцензію з Apple ID"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:276
 msgid "Restore window"
@@ -7229,7 +8617,7 @@ msgstr "Відновити моніторинг"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:336
 msgid "Resumed from %s"
-msgstr ""
+msgstr "Відновлено з %s"
 
 #: src/atbcmder/ui/dialogs.py:202
 msgid "Resuming... Please wait."
@@ -7242,6 +8630,9 @@ msgstr "По можливості використовувати існуючі 
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Відкрити в Finder"
+
+msgid "Reverse Directions"
+msgstr "Зворотні напрямки"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -7262,7 +8653,10 @@ msgstr "Зворотний порядок"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:282
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
-msgstr ""
+msgstr "Перемотати на 10 с (стрілка вліво)"
+
+msgid "Right Date"
+msgstr "Правильна дата"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -7273,9 +8667,18 @@ msgstr "Правий каталог: <b>%s</b>"
 msgid "Right Open Drives"
 msgstr "Відкрийте диски праворуч"
 
+msgid "Right Size"
+msgstr "Правильний розмір"
+
+msgid "Right directory does not exist:\n%s"
+msgstr "Потрібний каталог не існує:\n%s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
 msgstr "Справа новіша"
+
+msgid "Right is newer (skipped in asymmetric)"
+msgstr "Справа новіша (пропущено в асиметричному)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -7285,12 +8688,15 @@ msgstr "Праве поле:"
 msgid "Right missing"
 msgstr "Відсутня справа"
 
+msgid "Right:"
+msgstr "праворуч:"
+
 msgid "Risk"
 msgstr "Ризик"
 
 #: src/atbcmder/ui/file_panel.py:1190
 msgid "Root (/)"
-msgstr ""
+msgstr "Корінь (/)"
 
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
@@ -7299,26 +8705,26 @@ msgstr "Доступ до кореневого каталогу надано"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:338
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:438
 msgid "Rotate 90° (R)"
-msgstr ""
+msgstr "Повернути на 90° (R)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:183
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:984
 msgid "Rotate 90° Clockwise"
-msgstr ""
+msgstr "Поверніть на 90° за годинниковою стрілкою"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:195
 #: src/atbcmder/ui/universal_viewer/image_panel.py:324
 msgid "Rotate Left"
-msgstr ""
+msgstr "Повернути вліво"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:200
 #: src/atbcmder/ui/universal_viewer/image_panel.py:325
 msgid "Rotate Right"
-msgstr ""
+msgstr "Повернути вправо"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:450
 msgid "Rotate: %d°"
-msgstr ""
+msgstr "Повернути: %d°"
 
 #: src/atbcmder/ui/main_window.py:1444
 msgid "Run &Terminal"
@@ -7345,6 +8751,15 @@ msgstr "Запустити у терміналі"
 msgid "Runtime properties"
 msgstr "Властивості середовища виконання"
 
+msgid "SAMPLE / 示例水印"
+msgstr "ЗРАЗОК / 示例水印"
+
+msgid "SEARCH"
+msgstr "ПОШУК"
+
+msgid "SHA-256: %s"
+msgstr "SHA-256: %s"
+
 #: src/atbcmder/ui/quick_view_panel.py:163
 #: src/atbcmder/ui/quick_view_panel.py:243
 msgid "SHA256:"
@@ -7362,6 +8777,13 @@ msgstr ""
 "Підключення SMB потребує спільного імені у Remote Path.\nПриклад"
 ": /NASPool або /share"
 
+msgid ""
+"SMB connection requires a share name in path (e.g. smb://%s/Shar"
+"eName)"
+msgstr ""
+"Підключення SMB потребує імені спільного ресурсу в шляху (наприк"
+"лад, smb://%s/ShareName)"
+
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
 "SMB connection requires a share name in path (e.g. smb://host/Sh"
@@ -7370,8 +8792,14 @@ msgstr ""
 "Підключення SMB потребує імені спільного ресурсу в шляху (наприк"
 "лад, smb://host/ShareName)"
 
+msgid "SSH host key rejected for %s. Connection aborted."
+msgstr "Ключ хосту SSH відхилено для %s. Підключення перервано."
+
 msgid "Safe"
 msgstr "Безпечний"
+
+msgid "Safe file operations (new folder, copy, move)"
+msgstr "Безпечні операції з файлами (нова папка, копіювання, переміщення)"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -7399,6 +8827,15 @@ msgstr "Зберегти архів"
 msgid "Save As"
 msgstr "Зберегти як"
 
+msgid "Save Attachment"
+msgstr "Зберегти вкладення"
+
+msgid "Save Attachment..."
+msgstr "Зберегти вкладення..."
+
+msgid "Save Blocked"
+msgstr "Зберегти заблоковано"
+
 #: src/atbcmder/ui/checksum_dlg.py:174
 msgid "Save Checksums"
 msgstr "Зберегти контрольні суми"
@@ -7417,7 +8854,7 @@ msgstr "Зберегти поточний вибір"
 
 #: src/atbcmder/ui/editor/window.py:546
 msgid "Save Error"
-msgstr ""
+msgstr "Помилка збереження"
 
 #: src/atbcmder/ui/main_window.py:4291
 msgid "Save Favorite Tabs"
@@ -7426,6 +8863,9 @@ msgstr "Зберегти вибрані вкладки"
 #: src/atbcmder/ui/options/page_hotkeys.py:377
 msgid "Save File Position"
 msgstr "Зберегти позицію файлу"
+
+msgid "Save Image As"
+msgstr "Зберегти зображення як"
 
 #: src/atbcmder/ui/main_window.py:1742
 msgid "Save Position"
@@ -7468,6 +8908,15 @@ msgstr "Зберегти вкладки у файл"
 msgid "Save and connect to this server"
 msgstr "Збережіть і підключіться до цього сервера"
 
+msgid "Save changes to %s before closing?"
+msgstr "Зберегти зміни в %s перед закриттям?"
+
+msgid "Save changes to left file (Ctrl+S when left focused)"
+msgstr "Зберегти зміни в лівому файлі (Ctrl+S, коли фокус ліворуч)"
+
+msgid "Save changes to right file (Ctrl+S when right focused)"
+msgstr "Зберегти зміни у правому файлі (Ctrl+S, коли фокус праворуч)"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:316
 msgid "Save changes to this connection"
 msgstr "Збережіть зміни цього підключення"
@@ -7500,7 +8949,7 @@ msgstr "Зберегти у файл"
 #: src/atbcmder/ui/editor/status_bar.py:161
 #: src/atbcmder/ui/editor/status_bar.py:377
 msgid "Save with Encoding"
-msgstr ""
+msgstr "Зберегти з кодуванням"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:286
 msgid "SaveCommandLine"
@@ -7527,9 +8976,21 @@ msgstr "Зберегти вкладки"
 msgid "Saved"
 msgstr "Збережено"
 
+msgid "Saved %0.1f%%"
+msgstr "Збережено %0.1f%%"
+
+msgid "Saved %s"
+msgstr "Збережено %s"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:263
 msgid "Saved Connections"
 msgstr "Збережені підключення"
+
+msgid "Scale:"
+msgstr "Масштаб:"
+
+msgid "Scan Anyway"
+msgstr "Усе одно сканувати"
 
 msgid "Scan System"
 msgstr "Система сканування"
@@ -7564,6 +9025,9 @@ msgstr "Сканування... %d каталогів, %d файлів"
 msgid "Scanning: %s"
 msgstr "Сканування: %s"
 
+msgid "Schema definition (DDL) will appear here."
+msgstr "Тут з’явиться визначення схеми (DDL)."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:382
 msgid "Script Manager"
 msgstr "Менеджер сценаріїв"
@@ -7584,7 +9048,7 @@ msgstr "Пошук"
 #: src/atbcmder/ui/universal_viewer/dialog.py:121
 #: src/atbcmder/ui/universal_viewer/dialog.py:172
 msgid "Search (Ctrl+F)"
-msgstr ""
+msgstr "Пошук (Ctrl+F)"
 
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
@@ -7593,13 +9057,16 @@ msgstr "Налаштування пошуку"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:272
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
-msgstr ""
+msgstr "Пошук у документі (Ctrl+F)"
 
 msgid "Search Results"
-msgstr ""
+msgstr "Результати пошуку"
 
 msgid "Search applications by name or bundle ID..."
 msgstr "Пошук програм за назвою або ідентифікатором комплекту..."
+
+msgid "Search bookmarks..."
+msgstr "Пошук закладок..."
 
 msgid "Search by name or PID..."
 msgstr "Пошук за назвою або PID..."
@@ -7613,6 +9080,9 @@ msgid "Search configuration is available via the search dialog options."
 msgstr ""
 "Налаштування пошуку доступне через параметри діалогового вікна п"
 "ошуку."
+
+msgid "Search files"
+msgstr "Пошук файлів"
 
 #: src/atbcmder/ui/search_dlg.py:234
 msgid "Search finished. %d %s found."
@@ -7667,7 +9137,7 @@ msgstr "Пошук зупинено. %d %s знайдено."
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:363
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1026
 msgid "Search text in PDF..."
-msgstr ""
+msgstr "Пошук тексту в PDF..."
 
 #: src/atbcmder/ui/hotlist_popup.py:24
 #: src/atbcmder/ui/universal_viewer/search_bar.py:44
@@ -7691,7 +9161,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr ""
+msgstr "Пошук Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Пошук залишкових файлів для %1..."
@@ -7729,17 +9199,17 @@ msgstr "Безпечне видалення (стерти)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
-msgstr ""
+msgstr "Безпека:"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:198
 #: src/atbcmder/ui/editor/status_bar.py:304
 msgid "Sel: %d chars"
-msgstr ""
+msgstr "Вибір: %d символів"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:195
 #: src/atbcmder/ui/editor/status_bar.py:301
 msgid "Sel: %d chars (%s)"
-msgstr ""
+msgstr "Вибір: %d символів (%s)"
 
 #: src/atbcmder/ui/editor/window.py:226
 #: src/atbcmder/ui/editor/window.py:1062
@@ -7782,9 +9252,50 @@ msgstr "Виберіть додаток"
 msgid "Select Archive"
 msgstr "Виберіть Архів"
 
+msgid "Select Area"
+msgstr "Виберіть область"
+
 #: src/atbcmder/ui/split_link_dlg.py:261
 msgid "Select Combined Destination"
 msgstr "Виберіть Комбінований пункт призначення"
+
+msgid ""
+"Select Commands → Directory Hotlist from the menu bar, click the"
+" star icon above the panel, or press %s to quickly bookmark and "
+"jump to frequently used directories."
+msgstr ""
+"Виберіть «Команди» → «Гарячий список каталогу» на панелі меню, к"
+"лацніть піктограму зірочки над панеллю або натисніть %s, щоб шви"
+"дко створити закладку та перейти до часто використовуваних катал"
+"огів."
+
+msgid ""
+"Select Commands → Go to Parent Directory from the menu bar, pres"
+"s %s (or Backspace), or click the parent directory button [..] t"
+"o move up one folder level."
+msgstr ""
+"Виберіть «Команди» → «Перейти до батьківського каталогу» на пане"
+"лі меню, натисніть %s (або Backspace) або клацніть кнопку батькі"
+"вського каталогу [..], щоб перейти на один рівень теки вгору."
+
+msgid ""
+"Select Commands → History Back from the menu bar, click the back"
+" arrow on the toolbar, or press %s to return to previously visit"
+"ed directories."
+msgstr ""
+"Виберіть Команди → Історія Назад на панелі меню, натисніть стріл"
+"ку назад на панелі інструментів або натисніть %s, щоб повернутис"
+"я до попередньо відвіданих каталогів."
+
+msgid ""
+"Select Commands → Show Directory History from the menu bar, clic"
+"k the history icon on the breadcrumb bar, or press %s to view an"
+"d jump directly to recent folders."
+msgstr ""
+"Виберіть Команди → Показати історію каталогу на панелі меню, кла"
+"цніть піктограму історії на панелі навігаційного шляху або натис"
+"ніть %s, щоб переглянути та перейти безпосередньо до останніх па"
+"пок."
 
 #: src/atbcmder/ui/archive_dlg.py:343
 msgid "Select Destination Directory"
@@ -7800,6 +9311,70 @@ msgstr "Виберіть каталог для аналізу"
 #: src/atbcmder/ui/options/page_hotkeys.py:264
 msgid "Select Everything"
 msgstr "Виберіть Все"
+
+msgid ""
+"Select Favorites → Save current tabs to a New Favorite Tabs from"
+" the menu bar, press %s, or right-click any tab to bookmark the "
+"current tab layout as a favorite group."
+msgstr ""
+"Виберіть «Вибране» → «Зберегти поточні вкладки до нових вкладок "
+"із вибраними» на панелі меню, натисніть %s або клацніть правою к"
+"нопкою миші на будь-якій вкладці, щоб додати поточний макет вкла"
+"дки до групи вибраних."
+
+msgid ""
+"Select File → Copy from the menu bar, or press %s to copy select"
+"ed files or directories from the active panel directly into the "
+"destination panel."
+msgstr ""
+"Виберіть Файл → Копіювати на панелі меню або натисніть %s, щоб с"
+"копіювати вибрані файли чи каталоги з активної панелі безпосеред"
+"ньо на панель призначення."
+
+msgid ""
+"Select File → Create Directory from the menu bar, or press %s to"
+" create a new folder in the active directory (or Shift+F4 for a "
+"new text file)."
+msgstr ""
+"Виберіть «Файл» → «Створити каталог» у рядку меню або натисніть "
+"%s, щоб створити нову теку в активному каталозі (або Shift+F4 дл"
+"я нового текстового файлу)."
+
+msgid ""
+"Select File → Delete from the menu bar, or press %s to move sele"
+"cted files to the Trash (or Shift+F8 to permanently delete)."
+msgstr ""
+"Виберіть «Файл» → «Видалити» на панелі меню або натисніть %s, що"
+"б перемістити вибрані файли до кошика (або Shift+F8, щоб остаточ"
+"но видалити)."
+
+msgid ""
+"Select File → Edit from the menu bar, or press %s to open the in"
+"tegrated code and text editor with syntax highlighting, line num"
+"bers, and search."
+msgstr ""
+"Виберіть Файл → Редагувати на панелі меню або натисніть %s, щоб "
+"відкрити вбудований редактор коду та тексту з підсвічуванням син"
+"таксису, номерами рядків і пошуком."
+
+msgid ""
+"Select File → Move from the menu bar, or press %s to move select"
+"ed items to the opposite panel (or File → Rename / Shift+F6 to r"
+"ename in-place)."
+msgstr ""
+"Виберіть Файл → Перемістити на панелі меню або натисніть %s, щоб"
+" перемістити вибрані елементи на протилежну панель (або Файл → П"
+"ерейменувати / Shift+F6, щоб перейменувати на місці)."
+
+msgid ""
+"Select File → View from the menu bar, or press %s to open the bu"
+"ilt-in Universal Viewer for previewing text, images, media, PDFs"
+", markdown, sqlite, and raw hex."
+msgstr ""
+"Виберіть «Файл» → «Перегляд» на панелі меню або натисніть %s, що"
+"б відкрити вбудований універсальний засіб перегляду для попередн"
+"ього перегляду тексту, зображень, медіа, PDF-файлів, markdown, s"
+"qlite та raw hex."
 
 msgid "Select Folder to Exclude"
 msgstr "Виберіть папку для виключення"
@@ -7826,6 +9401,9 @@ msgstr "Виберіть значок"
 msgid "Select Input File"
 msgstr "Виберіть Вхідний файл"
 
+msgid "Select Left Directory"
+msgstr "Виберіть Лівий каталог"
+
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
 msgstr "Виберіть відповідне розширення"
@@ -7834,18 +9412,100 @@ msgstr "Виберіть відповідне розширення"
 msgid "Select Output Directory"
 msgstr "Виберіть вихідний каталог"
 
+msgid "Select Right Directory"
+msgstr "Виберіть Правий каталог"
+
+msgid "Select SSH Private Key"
+msgstr "Виберіть Закритий ключ SSH"
+
 #: src/atbcmder/ui/search_dlg.py:163
 msgid "Select Search Start Directory"
 msgstr "Виберіть Початковий каталог пошуку"
 
+msgid ""
+"Select Show → Flat view from the menu bar, click the flat view b"
+"utton on the toolbar, or press %s to display all files in all su"
+"bdirectories as a single unified list."
+msgstr ""
+"Виберіть «Показати» → «Плоский вигляд» на панелі меню, натисніть"
+" кнопку «плоский вигляд» на панелі інструментів або натисніть %s"
+", щоб відобразити всі файли в усіх підкаталогах у вигляді єдиног"
+"о списку."
+
+msgid ""
+"Select Show → Full from the menu bar, click the list icon on the"
+" toolbar, or press %s for full file metadata including size, dat"
+"e, permissions, and attributes."
+msgstr ""
+"Виберіть Показати → Повний на панелі меню, клацніть піктограму с"
+"писку на панелі інструментів або натисніть %s, щоб отримати повн"
+"і метадані файлу, включаючи розмір, дату, дозволи та атрибути."
+
+msgid ""
+"Select Show → Horizontal Panels Mode from the menu bar, or click"
+" the layout toggle icon on the toolbar to switch between side-by"
+"-side and top-and-bottom dual-panel split layouts."
+msgstr ""
+"Виберіть «Показати» → «Режим горизонтальних панелей» на панелі м"
+"еню або клацніть піктограму перемикання макета на панелі інструм"
+"ентів, щоб переключитися між розділеними макетами на дві панелі "
+"«пліч-о-пліч» і «верхня та нижня»."
+
+msgid ""
+"Select Show → Thumbnails view from the menu bar, click the thumb"
+"nail icon on the toolbar, or press %s to preview pictures, video"
+"s, and documents."
+msgstr ""
+"Виберіть Показати → Перегляд ескізів на панелі меню, клацніть пі"
+"ктограму мініатюри на панелі інструментів або натисніть %s, щоб "
+"переглянути зображення, відео та документи."
+
+msgid ""
+"Select Show → Tree View (Replace) from the menu bar, or press %s"
+" to inspect and navigate nested directory hierarchies with ease "
+"in the active panel."
+msgstr ""
+"Виберіть «Показати» → «Перегляд дерева (замінити)» на панелі мен"
+"ю або натисніть %s, щоб легко переглядати ієрархії вкладених кат"
+"алогів на активній панелі."
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:480
 msgid "Select Subtitle File"
+msgstr "Виберіть Файл субтитрів"
+
+msgid ""
+"Select Tabs → Close Tab from the menu bar, press %s, or middle-c"
+"lick a tab header to close the current tab. The last remaining t"
+"ab cannot be closed."
 msgstr ""
+"Виберіть «Вкладки» → «Закрити вкладку» на панелі меню, натисніть"
+" %s або клацніть середньою кнопкою миші заголовок вкладки, щоб з"
+"акрити поточну вкладку. Останню вкладку, що залишилася, не можна"
+" закрити."
+
+msgid ""
+"Select Tabs → New Tab from the menu bar, press %s, or double-cli"
+"ck the tab strip to open a new folder tab."
+msgstr ""
+"Виберіть «Вкладки» → «Нова вкладка» на панелі меню, натисніть %s"
+" або двічі клацніть панель вкладок, щоб відкрити нову вкладку па"
+"пки."
+
+msgid ""
+"Select Tabs → Switch to Next Tab from the menu bar, press %s, or"
+" click any tab header to cycle through open folder tabs."
+msgstr ""
+"Виберіть «Вкладки» → «Переключитися на наступну вкладку» на пане"
+"лі меню, натисніть %s або клацніть заголовок будь-якої вкладки, "
+"щоб перейти між вкладками відкритих папок."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:296
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select all"
 msgstr "Виділити &усе"
+
+msgid "Select all items in current panel"
+msgstr "Виберіть усі елементи на поточній панелі"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:257
 msgid "Select by Attributes"
@@ -7885,6 +9545,9 @@ msgstr "Виберіть виконуваний файл"
 msgid "Select log file"
 msgstr "Виберіть файл журналу"
 
+msgid "Select network connection to disconnect:"
+msgstr "Виберіть мережеве підключення, щоб від’єднатися:"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:297
 msgid "Select or deselect file"
 msgstr "Виберіть або скасуйте вибір файлу"
@@ -7896,6 +9559,9 @@ msgstr "Виберіть програму"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Виберіть набір вкладок:"
+
+msgid "SelectAll"
+msgstr "Вибрати все"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:298
 msgid "SelectSave"
@@ -7909,14 +9575,20 @@ msgstr "Вибране"
 msgid "Selected %d visible items"
 msgstr "Вибрано %d видимих елементів"
 
+msgid "Selected %s:%s (%d × %d, %d cells)"
+msgstr "Вибрано %s:%s (%d × %d, %d клітинок)"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
 msgid "Selected characters and byte size"
-msgstr ""
+msgstr "Вибрані символи та розмір байтів"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Selected items"
 msgstr "Вибрані елементи"
+
+msgid "Selection"
+msgstr "Вибір"
 
 #: src/atbcmder/ui/main_window.py:5486
 msgid "Selection cleared"
@@ -7990,7 +9662,7 @@ msgstr "Роздільник"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:191
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:987
 msgid "Sepia Theme"
-msgstr ""
+msgstr "Тема сепії"
 
 msgid "Session Transfer:"
 msgstr "Перенесення сесії:"
@@ -8296,6 +9968,9 @@ msgstr "Показати графіку"
 msgid "Show Horizontal Tabs"
 msgstr "Показати горизонтальні вкладки"
 
+msgid "Show Latest Only"
+msgstr "Показати лише останні"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -8357,6 +10032,9 @@ msgstr "Показати панель швидкого фільтра"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Показати діалогове вікно перейменування"
+
+msgid "Show Schema DDL"
+msgstr "Показати схему DDL"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:406
 msgid "Show Shortcut Bar"
@@ -8430,6 +10108,9 @@ msgstr "Показати каретку"
 msgid "Show changelog"
 msgstr "Показати журнал змін"
 
+msgid "Show command line history"
+msgstr "Показати історію командного рядка"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Показати історію каталогу"
@@ -8446,10 +10127,16 @@ msgstr "Показати список дисків"
 msgid "Show file and directory icons"
 msgstr "Показати піктограми файлів і каталогів"
 
+msgid "Show function key buttons"
+msgstr "Показати кнопки функціональних клавіш"
+
 #: src/atbcmder/ui/options/page_general.py:80
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Show hidden files and folders"
 msgstr "Показати приховані файли та папки"
+
+msgid "Show hidden path segments"
+msgstr "Показати приховані сегменти шляху"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -8466,6 +10153,12 @@ msgstr "Показати журнал операцій"
 #: src/atbcmder/core/commands/dummy_i18n.py:239
 msgid "Show options menu"
 msgstr "Показати меню параметрів"
+
+msgid "Show or hide the command line input bar at the bottom"
+msgstr "Показати або приховати панель введення командного рядка внизу"
+
+msgid "Show or hide the function key buttons (F3-F10) at the bottom"
+msgstr "Показати або приховати кнопки функціональних клавіш (F3-F10) внизу"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -8485,19 +10178,27 @@ msgstr "Показати капсулу стану системи на пане�
 msgid "Show tab options"
 msgstr "Показати параметри вкладки"
 
+msgid "Show tabs list"
+msgstr "Показати список вкладок"
+
 #: src/atbcmder/ui/options/page_viewer.py:160
 msgid "Show transparency"
 msgstr "Показати прозорість"
 
 #: src/atbcmder/ui/options/page_toolbar.py:617
 msgid "Show vertical toolbar (restart required)"
-msgstr ""
+msgstr "Показати вертикальну панель інструментів (потрібно перезапустити)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:619
 msgid ""
 "Show vertical toolbar between file panels. Requires restarting A"
 "TBCmder to take effect."
 msgstr ""
+"Показати вертикальну панель інструментів між панелями файлів. Що"
+"б набуло чинності, потрібно перезапустити ATBCmder."
+
+msgid "Show/Hide &Function Key Buttons"
+msgstr "Показати/сховати &кнопки функціональних клавіш"
 
 #: src/atbcmder/ui/main_window.py:1540
 msgid "Show/Hide &Toolbar"
@@ -8511,9 +10212,15 @@ msgstr "Показати/сховати семантичну команду"
 msgid "Show/Hide Toolbar"
 msgstr "Показати/Сховати панель інструментів"
 
+msgid "Show/Hide Window Hotkey:"
+msgstr "Показати/сховати гарячу клавішу вікна:"
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:49
 msgid "Show/Hide password"
-msgstr ""
+msgstr "Показати/Приховати пароль"
+
+msgid "Show:"
+msgstr "Показати:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
@@ -8607,10 +10314,23 @@ msgstr "ShowTreePanel"
 msgid "ShowVerticalTabs"
 msgstr "Показати вертикальні вкладки"
 
+msgid "Showing extracted text preview for legacy format (%s)."
+msgstr ""
+"Показано попередній перегляд витягнутого тексту для застарілого "
+"формату (%s)."
+
+msgid "Showing extracted text preview for legacy format (.ppt)."
+msgstr ""
+"Показано попередній перегляд витягнутого тексту для застарілого "
+"формату (.ppt)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:152
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:975
 msgid "Sidebar"
-msgstr ""
+msgstr "Бічна панель"
+
+msgid "Single Mark"
+msgstr "Одиночна марка"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:171
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:981
@@ -8636,6 +10356,9 @@ msgstr "Діапазон розміру: від %d до %d байтів"
 msgid "Size:"
 msgstr "Розмір:"
 
+msgid "Size: %s bytes"
+msgstr "Розмір: %s байт"
+
 #: src/atbcmder/ui/archive_dlg.py:399
 #: src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150
@@ -8651,19 +10374,40 @@ msgstr "Розмір:"
 msgid "Skip"
 msgstr "Пропустити"
 
+msgid "Skip (%s)"
+msgstr "Пропустити (%s)"
+
+msgid "Skip / Do Nothing (--)"
+msgstr "Пропустити / Нічого не робити (--)"
+
 #: src/atbcmder/ui/archive_dlg.py:401
 #: src/atbcmder/ui/dialogs.py:250
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Пропустити все"
 
+msgid "Slide %d / %d"
+msgstr "Слайд %d / %d"
+
+msgid "Slide Number"
+msgstr "Номер слайда"
+
+msgid "Smart"
+msgstr "Розумний"
+
+msgid "Smart Box"
+msgstr "Smart Box"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:581
 msgid "Snapshot error"
-msgstr ""
+msgstr "Помилка знімка"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:579
 msgid "Snapshot saved & copied"
-msgstr ""
+msgstr "Знімок збережено та скопійовано"
+
+msgid "Soft Enhance"
+msgstr "Soft Enhance"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:443
 msgid "Sort By..."
@@ -8791,9 +10535,18 @@ msgstr "Сортування"
 msgid "Sorting applied"
 msgstr "Сортування застосовано"
 
+msgid "Source (Ctrl+Shift+V)"
+msgstr "Джерело (Ctrl+Shift+V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Вихідний код"
+
+msgid "Source preserved due to %d copy errors."
+msgstr "Джерело збережено через %d помилки копіювання."
+
+msgid "Source:"
+msgstr "Джерело:"
 
 #: src/atbcmder/ui/options/page_fileview.py:114
 msgid "Special sorting"
@@ -8893,6 +10646,12 @@ msgstr "Почати з:"
 msgid "Start Rename"
 msgstr "Почніть перейменувати"
 
+msgid "Start Synchronization"
+msgstr "Почніть синхронізацію"
+
+msgid "Start Tour"
+msgstr "Розпочати тур"
+
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "Пуск/Завершення роботи"
@@ -8906,6 +10665,9 @@ msgstr "Початок видалення %1..."
 #: src/atbcmder/ui/main_window.py:4660
 msgid "Status"
 msgstr "Статус"
+
+msgid "Step %d / %d"
+msgstr "Крок %d / %d"
 
 #: src/atbcmder/ui/multi_rename.py:78
 #: src/atbcmder/ui/multi_rename.py:328
@@ -8946,6 +10708,12 @@ msgstr "Обсяги зберігання"
 msgid "Store"
 msgstr "Магазин"
 
+msgid "StoreKit unavailable in this environment"
+msgstr "StoreKit недоступний у цьому середовищі"
+
+msgid "Straighten:"
+msgstr "Випрямити:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:89
 msgid "Stretch Image"
 msgstr "Розтягнути зображення"
@@ -8968,21 +10736,21 @@ msgstr "StringToFile"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:98
 msgid "Subject:"
-msgstr ""
+msgstr "Тема:"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:326
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
-msgstr ""
+msgstr "Субтитри"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
 msgid "Subtitles (C / V)"
-msgstr ""
+msgstr "Субтитри (C / V)"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:474
 msgid "Subtitles Off"
-msgstr ""
+msgstr "Субтитри вимкнено"
 
 #: src/atbcmder/ui/checksum_dlg.py:180
 #: src/atbcmder/ui/archive_dlg.py:429
@@ -9035,6 +10803,12 @@ msgstr "Перемикати фокус між панелями"
 msgid "Swap focus between panels (alias)"
 msgstr "Перемикати фокус між панелями (псевдонім)"
 
+msgid "Switch Active Panel"
+msgstr "Переключити активну панель"
+
+msgid "Switch Between Tabs"
+msgstr "Перемикання між вкладками"
+
 #: src/atbcmder/ui/main_window.py:1663
 msgid "Switch to &Previous Tab"
 msgstr "Перейти до &попередньої вкладки"
@@ -9042,7 +10816,7 @@ msgstr "Перейти до &попередньої вкладки"
 #: src/atbcmder/ui/universal_viewer/dialog.py:85
 #: src/atbcmder/ui/universal_viewer/dialog.py:160
 msgid "Switch to Hex Mode (2)"
-msgstr ""
+msgstr "Перейти в шістнадцятковий режим (2)"
 
 #: src/atbcmder/ui/main_window.py:1658
 msgid "Switch to Nex&t Tab"
@@ -9063,7 +10837,7 @@ msgstr "Перейти в попередній режим перегляду"
 #: src/atbcmder/ui/universal_viewer/dialog.py:80
 #: src/atbcmder/ui/universal_viewer/dialog.py:158
 msgid "Switch to Text Mode (1)"
-msgstr ""
+msgstr "Перейти в текстовий режим (1)"
 
 #: src/atbcmder/ui/main_window.py:3584
 msgid "Symbolic Link"
@@ -9092,6 +10866,12 @@ msgstr "SyncDirList"
 #: src/atbcmder/core/commands/dummy_i18n.py:375
 msgid "SyncWithExternal"
 msgstr "SyncWithExternal"
+
+msgid "Synchronization Completed"
+msgstr "Синхронізацію завершено"
+
+msgid "Synchronization Results"
+msgstr "Результати синхронізації"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:312
 #: src/atbcmder/ui/sync_dirs_dlg.py:455
@@ -9153,6 +10933,22 @@ msgstr "Системний монітор"
 msgid "System Overview"
 msgstr "Огляд системи"
 
+msgid ""
+"System Settings has been opened.\n\nSteps:\n  1. In the Full Dis"
+"k Access list, find ATBCmder.\n     (If it is not listed, click "
+"the [+] button and add it manually.)\n  2. Toggle the switch nex"
+"t to ATBCmder to ON.\n  3. Close System Settings.\n  4. Quit ATB"
+"Cmder completely and relaunch it.\n\nFull Disk Access takes effe"
+"ct only after restarting the app."
+msgstr ""
+"Налаштування системи відкрито.\n\nКроки:\n1. У списку повного до"
+"ступу до диска знайдіть ATBCmder.\n(Якщо його немає в списку, на"
+"тисніть кнопку [+] і додайте його вручну.)\n2. Переведіть переми"
+"кач поруч із ATBCmder у положення ON (УВІМК.).\n3. Закрийте нала"
+"штування системи.\n4. Повністю закрийте ATBCmder і перезапустіть"
+" його.\n\nПовний доступ до диска набуває чинності лише після пер"
+"езапуску програми."
+
 msgid "System Status"
 msgstr "Статус системи"
 
@@ -9171,12 +10967,26 @@ msgstr "Системні інструменти та технічне обслу
 msgid "System status monitor"
 msgstr "Монітор стану системи"
 
+msgid ""
+"System status monitor hidden. Re-enable via View menu or toolbar"
+" right-click."
+msgstr ""
+"Монітор стану системи приховано. Повторно ввімкніть через меню «"
+"Перегляд» або клацніть правою кнопкою миші на панелі інструменті"
+"в."
+
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr "Системні засоби (діагностика, аналіз диска, очищувач, деінсталятор)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
-msgstr ""
+msgstr "ХВІСТ"
+
+msgid "Tab '%s' is locked. Do you really want to close it?"
+msgstr "Вкладка \"%s\" заблокована. Ви дійсно хочете його закрити?"
+
+msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
+msgstr "Tab (панель перемикання), Ctrl+R (оновити), Ctrl+D (гарячий список)"
 
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
@@ -9191,6 +11001,12 @@ msgstr "Поведінка вкладки"
 msgid "Tab Files (*.json)"
 msgstr "Файли вкладок (*.json)"
 
+msgid "Tab Management"
+msgstr "Керування вкладками"
+
+msgid "Tab management & bookmarks"
+msgstr "Керування вкладками та закладками"
+
 #: src/atbcmder/ui/options/page_tabs.py:99
 msgid "Tab position:"
 msgstr "Позиція вкладки:"
@@ -9202,6 +11018,9 @@ msgstr "Розмір вкладки:"
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
 msgstr "Ширина табуляції:"
+
+msgid "Tables & Views"
+msgstr "Таблиці та види"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:376
 msgid "TabsList"
@@ -9222,11 +11041,18 @@ msgstr "Тег Expand"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr ""
+msgstr "Хвіст (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
+msgstr "Режим хвоста активний (автооновлення)"
+
+msgid ""
+"Take a quick 2-minute tour to learn the essential dual-panel ope"
+"rations and shortcuts."
 msgstr ""
+"Здійсніть короткий 2-хвилинний тур, щоб дізнатися про основні оп"
+"ерації та ярлики з подвійною панеллю."
 
 #: src/atbcmder/ui/main_window.py:1455
 msgid "Target &= Source"
@@ -9235,6 +11061,12 @@ msgstr "Ціль &= Джерелу"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Ціль = вихідний каталог"
+
+msgid "Target file already exists. Overwrite?"
+msgstr "Цільовий файл уже існує. Перезаписати?"
+
+msgid "Target:"
+msgstr "Мета:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:246
 msgid "Terminal configuration"
@@ -9294,6 +11126,9 @@ msgstr "Тестування..."
 msgid "Testing…"
 msgstr "Тестування…"
 
+msgid "Text"
+msgstr "текст"
+
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
 msgstr "Текст \"%s\" не знайдено."
@@ -9301,7 +11136,7 @@ msgstr "Текст \"%s\" не знайдено."
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
 msgid "Text (1)"
-msgstr ""
+msgstr "Текст (1)"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Text Files"
@@ -9316,12 +11151,24 @@ msgstr "Текстові файли (*.txt)"
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Текстові файли (*.txt);;Усі файли (*)"
 
+msgid "Text Watermark"
+msgstr "Текстовий водяний знак"
+
+msgid ""
+"The authenticity of host '{host}' cannot be established.\n\nKey "
+"type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
+"d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
+msgstr ""
+"Автентичність хоста '{host}' неможливо встановити.\n\nТип ключа:"
+" {key_type}\nВідбиток пальця: {fp}\n\nВи хочете підключитися та "
+"довіряти цьому хосту?\nКлюч буде збережено в ~/.ssh/known_hosts."
+
 msgid "The directory '%1' does not exist."
 msgstr "Каталог '%1' не існує."
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:29
 msgid "The document '%s' is password-protected. Please enter the password:"
-msgstr ""
+msgstr "Документ '%s' захищено паролем. Будь ласка, введіть пароль:"
 
 #: src/atbcmder/ui/editor/window.py:505
 msgid ""
@@ -9329,6 +11176,9 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
+"Документ містить символи, які не можна закодувати в %(encoding)s"
+":\n%(помилка)s\n\nПеред збереженням виберіть інше кодування (нап"
+"риклад, UTF-8)."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -9336,6 +11186,9 @@ msgid ""
 "xternal application requires extracting them to a temporary fold"
 "er first.\n\nDo you want to extract and continue?"
 msgstr ""
+"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
+"xternal application requires extracting them to a temporary fold"
+"er first.\n\nDo you want to extract and continue?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "Вибраний елемент '%1' не існує."
@@ -9368,7 +11221,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
 msgid "This PDF document is password-protected. Please enter the password:"
-msgstr ""
+msgstr "Цей PDF-документ захищено паролем. Будь ласка, введіть пароль:"
+
+msgid "Thumbnail View"
+msgstr "Перегляд ескізів"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:301
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:993
@@ -9383,13 +11239,19 @@ msgstr "Режим перегляду мініатюр"
 msgid "Thumbnails view"
 msgstr "Перегляд ескізів"
 
+msgid "Tiled"
+msgstr "Плитковий"
+
+msgid "Tiled Anti-Copy"
+msgstr "Плитковий захист від копіювання"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "Тайм-аути"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:96
 msgid "Title:"
-msgstr ""
+msgstr "Назва:"
 
 #: src/atbcmder/ui/copy_dialog.py:84
 #: src/atbcmder/ui/copy_dialog.py:370
@@ -9403,6 +11265,9 @@ msgstr "Перемикання між панелями"
 #: src/atbcmder/ui/options/page_hotkeys.py:493
 msgid "Toggle Button Bar Visibility"
 msgstr "Перемкнути видимість панелі кнопок"
+
+msgid "Toggle Document Outline Sidebar (Alt+O)"
+msgstr "Перемкнути бічну панель структури документа (Alt+O)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
@@ -9419,7 +11284,7 @@ msgstr "Перемкнути повний екран"
 #: src/atbcmder/ui/universal_viewer/dialog.py:134
 #: src/atbcmder/ui/universal_viewer/dialog.py:176
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
-msgstr ""
+msgstr "Перемкнути повноекранний режим (F11 / Alt+Enter)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
@@ -9433,7 +11298,7 @@ msgstr "Перемкнути приховані файли"
 #: src/atbcmder/ui/universal_viewer/dialog.py:95
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
-msgstr ""
+msgstr "Перемикати номери рядків (Alt+L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -9450,30 +11315,38 @@ msgstr "Перемикач «Показати/Сховати файли»."
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:157
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:976
 msgid "Toggle Sidebar (Bookmarks, Thumbnails, Search)"
-msgstr ""
+msgstr "Перемкнути бічну панель (закладки, ескізи, пошук)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:175
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:982
 msgid "Toggle Single Page / Continuous Scroll"
-msgstr ""
+msgstr "Перемикати одну сторінку / безперервне прокручування"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:436
 msgid "Toggle System Files"
 msgstr "Перемикач системних файлів"
 
+msgid "Toggle System Status on Toolbar"
+msgstr "Перемкнути стан системи на панелі інструментів"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:100
 #: src/atbcmder/ui/universal_viewer/dialog.py:166
 msgid "Toggle Tail Mode (F5)"
-msgstr ""
+msgstr "Перемкнути режим хвоста (F5)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
-msgstr ""
+msgstr "Увімкнути перенесення слів (Alt+W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
 msgstr "Перемикання між панелями"
+
+msgid "Toggle between rendered preview and raw Markdown source"
+msgstr ""
+"Перемикання між попереднім переглядом і необробленим джерелом Ma"
+"rkdown"
 
 #: src/atbcmder/ui/quick_search_overlay.py:39
 msgid "Toggle between search or filter"
@@ -9582,6 +11455,9 @@ msgstr "Підказка:"
 msgid "Top"
 msgstr "Топ"
 
+msgid "Top Left"
+msgstr "Зліва вгорі"
+
 msgid "Top Processes"
 msgstr "Топ-процеси"
 
@@ -9609,6 +11485,9 @@ msgstr "Загальний розмір: %d байт"
 
 msgid "Total:"
 msgstr "Всього:"
+
+msgid "Touch-up / Healing"
+msgstr "Підправка / Загоєння"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:93
 msgid "Transfer Left"
@@ -9681,6 +11560,21 @@ msgstr "Налаштування меню дерева папок ще не до
 msgid "TreeList refresh"
 msgstr "Оновлення TreeList"
 
+msgid "Trial Expired - Buy Pro"
+msgstr "Термін дії пробної версії закінчився – придбайте Pro"
+
+msgid "Trial Expired — Click to buy license"
+msgstr "Пробна версія закінчилася — натисніть, щоб купити ліцензію"
+
+msgid "Trial Period — Click to buy or manage license"
+msgstr "Пробний період — натисніть, щоб купити або керувати ліцензією"
+
+msgid "Trial: %d days"
+msgstr "Пробна версія: %d днів"
+
+msgid "Try pressing the shortcut or clicking the control..."
+msgstr "Спробуйте натиснути ярлик або елемент керування..."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:390
 msgid "Two drives view"
 msgstr "Вид на два диски"
@@ -9688,13 +11582,30 @@ msgstr "Вид на два диски"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:166
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:979
 msgid "Two-Page Spread View"
-msgstr ""
+msgstr "Двосторінковий розворот"
 
 #: src/atbcmder/ui/main_window.py:4660
 #: src/atbcmder/core/tree_model.py:137
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Type"
 msgstr "Тип"
+
+msgid ""
+"Type any matching letters directly in the panel, select Commands"
+" → Quick Search from the menu bar, or press %s to instantly jump"
+" focus to the first matching file. Press Esc to close the search"
+" bar."
+msgstr ""
+"Введіть відповідні літери безпосередньо на панелі, виберіть «Ком"
+"анди» → «Швидкий пошук» на панелі меню або натисніть %s, щоб мит"
+"тєво перейти до першого відповідного файлу. Натисніть Esc, щоб з"
+"акрити панель пошуку."
+
+msgid "Type here to preview custom text..."
+msgstr "Введіть тут, щоб переглянути спеціальний текст..."
+
+msgid "Type:"
+msgstr "тип:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:391
 msgid "UI SetFont"
@@ -9712,6 +11623,15 @@ msgstr "ВЕРХНИЙ РЕГІСТ"
 msgid "Unable to Open System Settings"
 msgstr "Неможливо відкрити налаштування системи"
 
+msgid "Unable to display document."
+msgstr "Неможливо відобразити документ."
+
+msgid "Unable to display presentation."
+msgstr "Не вдалося відобразити презентацію."
+
+msgid "Undo"
+msgstr "Скасувати"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
 msgstr "Скасувати останню дію"
@@ -9727,7 +11647,7 @@ msgstr "Скасувати вибір"
 #: src/atbcmder/ui/editor/window.py:238
 #: src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"
-msgstr ""
+msgstr "Скасувати відступ виділення"
 
 msgid "Uninstall App..."
 msgstr "Видалити додаток..."
@@ -9749,6 +11669,9 @@ msgstr "Видалено %1"
 
 msgid "Uninstalling %1 (%2 / %3 items)..."
 msgstr "Видалення %1 (%2 / %3 елементів)..."
+
+msgid "Universal File Viewer"
+msgstr "Універсальний засіб перегляду файлів"
 
 #: src/atbcmder/ui/options/base_page.py:13
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:37
@@ -9783,6 +11706,12 @@ msgstr "Невідомий художник"
 msgid "Unknown Author"
 msgstr "Невідомий автор"
 
+msgid "Unknown SSH Host Key"
+msgstr "Невідомий ключ хосту SSH"
+
+msgid "Unknown Sender"
+msgstr "Невідомий відправник"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:123
 msgid "Unknown Title"
 msgstr "Невідома назва"
@@ -9811,6 +11740,9 @@ msgstr "Зняти позначку групи"
 msgid "Unmark group by pattern"
 msgstr "Зняти позначення групи за зразком"
 
+msgid "UnmarkAll"
+msgstr "Зняти позначку з усіх"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:397
 msgid "UnmarkEverything"
 msgstr "Зняти позначку з усього"
@@ -9829,12 +11761,15 @@ msgstr "Зняти виділення з усього з тим же імене�
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
-msgstr ""
+msgstr "Непідтримуване кодування \"%(encoding)s\": %(error)s"
 
 #: src/atbcmder/ui/editor/window.py:937
 #: src/atbcmder/ui/editor/window.py:1002
 msgid "Untitled"
-msgstr ""
+msgstr "Без назви"
+
+msgid "Untitled Slide"
+msgstr "Слайд без назви"
 
 #: src/atbcmder/ui/upgrade_dialog.py:92
 msgid "Update URL not configured."
@@ -9845,16 +11780,26 @@ msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
 msgstr ""
+"Оновлення успішно завантажено. Ви хочете встановити його зараз?\"
+"n(Перезапустіть ATBCmder вручну після встановлення)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:266
 msgid ""
 "Update installed successfully. Please restart ATBCmder manually "
 "to apply the changes."
 msgstr ""
+"Оновлення успішно встановлено. Перезапустіть ATBCmder вручну, що"
+"б застосувати зміни."
 
 #: src/atbcmder/ui/options/page_fileview.py:117
 msgid "Updated files position:"
 msgstr "Оновлена позиція файлів:"
+
+msgid "Upgrade to ATBCmder Pro"
+msgstr "Оновлення до ATBCmder Pro"
+
+msgid "Upgraded from v{0}"
+msgstr "Оновлено з v{0}"
 
 #: src/atbcmder/ui/main_window.py:2377
 #: src/atbcmder/ui/main_window.py:2383
@@ -9909,7 +11854,7 @@ msgstr "Використовуйте внутрішню команду"
 #: src/atbcmder/ui/editor/replace_bar.py:291
 #: src/atbcmder/ui/editor/replace_bar.py:311
 msgid "Use regular expressions"
-msgstr ""
+msgstr "Використовуйте регулярні вирази"
 
 msgid "Used"
 msgstr "б/в"
@@ -9925,9 +11870,22 @@ msgstr "Кеші користувачів"
 msgid "Username:"
 msgstr "Ім'я користувача:"
 
+msgid "VFS archive path: opening terminal at archive location."
+msgstr "Шлях архіву VFS: відкриття терміналу в місці архіву."
+
+msgid ""
+"VFS path '%s' is not mounted locally; opened terminal in Home di"
+"rectory."
+msgstr ""
+"Шлях VFS '%s' не змонтований локально; відкрив термінал у домашн"
+"ьому каталозі."
+
 #: src/atbcmder/ui/main_window.py:4779
 msgid "VFS plugin installation is not yet implemented."
 msgstr "Встановлення плагінів VFS ще не реалізовано."
+
+msgid "Valid for all your Mac devices on the same Apple ID"
+msgstr "Дійсний для всіх ваших пристроїв Mac з одним Apple ID"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
@@ -9946,6 +11904,9 @@ msgstr "Значення"
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
 msgstr "Перевірку завершено: %d пройдено, %d не виконано."
+
+msgid "Verified %d file pair(s)"
+msgstr "Перевірено пару файлів (%d)"
 
 #: src/atbcmder/ui/checksum_dlg.py:73
 #: src/atbcmder/ui/checksum_dlg.py:255
@@ -9971,6 +11932,9 @@ msgstr "Перевірте алгоритм:"
 msgid "Verify checksum"
 msgstr "Перевірте контрольну суму"
 
+msgid "Verify failed: "
+msgstr "Не вдалося перевірити:"
+
 msgid "Version"
 msgstr "Версія"
 
@@ -9988,7 +11952,7 @@ msgid "View"
 msgstr "Перегляд"
 
 msgid "View (F3)"
-msgstr ""
+msgstr "Переглянути (F3)"
 
 #: src/atbcmder/ui/viewer.py:27
 #: src/atbcmder/ui/viewer.py:72
@@ -9998,7 +11962,7 @@ msgstr "Перегляд - %s"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:144
 msgid "View - %s (%d/%d)"
-msgstr ""
+msgstr "Переглянути - %s (%d/%d)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:491
 msgid "View All Images"
@@ -10020,6 +11984,9 @@ msgstr "Переглянути файл"
 msgid "View File Details"
 msgstr "Переглянути відомості про файл"
 
+msgid "View Full Changelog"
+msgstr "Переглянути повний список змін"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:96
 msgid "View History Next"
 msgstr "Переглянути історію Далі"
@@ -10028,6 +11995,12 @@ msgstr "Переглянути історію Далі"
 msgid "View History Previous"
 msgstr "Переглянути історію Назад"
 
+msgid "View Left File"
+msgstr "Переглянути лівий файл"
+
+msgid "View Modes & Layout"
+msgstr "Режими перегляду та макет"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:307
 msgid "View Operations Log"
 msgstr "Переглянути журнал операцій"
@@ -10035,6 +12008,9 @@ msgstr "Переглянути журнал операцій"
 #: src/atbcmder/ui/options/page_hotkeys.py:308
 msgid "View Operations Panel"
 msgstr "Перегляд панелі операцій"
+
+msgid "View Right File"
+msgstr "Переглянути правий файл"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:371
 msgid "View Runtime Properties"
@@ -10048,9 +12024,15 @@ msgstr "Переглянути як архів"
 msgid "View file"
 msgstr "Переглянути файл"
 
+msgid "View in Activity Monitor…"
+msgstr "Переглянути в моніторі активності…"
+
 #: src/atbcmder/ui/options/page_log.py:152
 msgid "View log file content"
 msgstr "Переглянути вміст звіту"
+
+msgid "View modes & layout switching"
+msgstr "Перемикання режимів перегляду та компонування"
 
 msgid "View with %s"
 msgstr "Переглянути за допомогою %s"
@@ -10098,7 +12080,10 @@ msgstr "Відвідайте домашню сторінку"
 
 #: src/atbcmder/ui/file_panel.py:1196
 msgid "Vol"
-msgstr ""
+msgstr "том"
+
+msgid "W:"
+msgstr "W:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:496
 msgid "WCX Plugin Configuration"
@@ -10143,6 +12128,14 @@ msgstr "Час очікування перед відкриттям:"
 msgid "Warning"
 msgstr "Попередження"
 
+msgid "Warning: %s exceeded line/size limit. Read-only protection enabled."
+msgstr ""
+"Попередження: %s перевищено ліміт рядка/розміру. Захист лише для"
+" читання ввімкнено."
+
+msgid "Watermark"
+msgstr "Водяний знак"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:406
 msgid "Wave"
 msgstr "Хвиля"
@@ -10155,6 +12148,15 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:4665
 msgid "WebDAV VFS"
 msgstr "WebDAV VFS"
+
+msgid "Welcome to ATBCmder"
+msgstr "Ласкаво просимо до ATBCmder"
+
+msgid "Welcome to ATBCmder!"
+msgstr "Ласкаво просимо до ATBCmder!"
+
+msgid "Welcome! Here are the latest features and improvements:"
+msgstr "Ласкаво просимо! Ось останні функції та вдосконалення:"
 
 #: src/atbcmder/ui/archive_dlg.py:396
 msgid "What would you like to do?"
@@ -10227,7 +12229,16 @@ msgstr "Білий список..."
 #: src/atbcmder/ui/editor/replace_bar.py:288
 #: src/atbcmder/ui/editor/replace_bar.py:308
 msgid "Whole Word"
-msgstr ""
+msgstr "Ціле Слово"
+
+msgid "Width:"
+msgstr "Ширина:"
+
+msgid "Wildcard filter, e.g. *.py;*.txt"
+msgstr "Фільтр підстановки, напр. *.py;*.txt"
+
+msgid "Window position and session saved"
+msgstr "Положення вікна та сеанс збережено"
 
 #: src/atbcmder/ui/main_window.py:4848
 msgid "Window position saved"
@@ -10236,6 +12247,9 @@ msgstr "Положення вікна збережено"
 #: src/atbcmder/ui/main_window.py:3667
 msgid "Wipe Progress"
 msgstr "Стерти прогрес"
+
+msgid "Wiped %d item(s)"
+msgstr "Видалено %d елемент(ів)"
 
 #: src/atbcmder/ui/options/page_editor.py:118
 msgid "Word wrap"
@@ -10248,7 +12262,7 @@ msgstr "Ви бажаєте перезаписати його?"
 #: src/atbcmder/ui/universal_viewer/dialog.py:89
 #: src/atbcmder/ui/universal_viewer/dialog.py:161
 msgid "Wrap (Alt+W)"
-msgstr ""
+msgstr "Обтікання (Alt+W)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
@@ -10277,10 +12291,53 @@ msgstr "Запис"
 msgid "Write String to File"
 msgstr "Записати рядок у файл"
 
+msgid "YAML support requires 'pyyaml' library."
+msgstr "Для підтримки YAML потрібна бібліотека 'pyyaml'."
+
+msgid ""
+"You are currently in your 90-day free trial period (%d days rema"
+"ining).\nUnlock lifetime access now to support ongoing updates!"
+msgstr ""
+"Зараз у вас 90-денний безкоштовний пробний період (залишилося %d"
+" днів).\nРозблокуйте безстроковий доступ зараз, щоб підтримувати"
+" поточні оновлення!"
+
 #: src/atbcmder/ui/upgrade_dialog.py:111
 #: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr "Ви в курсі подій."
+
+msgid ""
+"You can restart this tutorial at any time from Help → Interactiv"
+"e Tutorial."
+msgstr ""
+"Ви можете перезапустити цей підручник у будь-який час за допомог"
+"ою Довідка → Інтерактивний підручник."
+
+msgid ""
+"You have completed the ATBCmder onboarding tutorial. You can reo"
+"pen this guide anytime from the Help menu: Help → Interactive Tu"
+"torial..."
+msgstr ""
+"Ви пройшли навчальний посібник із адаптації ATBCmder. Ви можете "
+"будь-коли повторно відкрити цей посібник із меню Довідка: Довідк"
+"а → Інтерактивний підручник..."
+
+msgid ""
+"You have full lifetime access to ATBCmder Pro.\nThank you for su"
+"pporting ATBCmder development!"
+msgstr ""
+"Ви маєте повний довічний доступ до ATBCmder Pro.\nДякуємо за під"
+"тримку розробки ATBCmder!"
+
+msgid ""
+"Your 90-day free trial has expired.\nAll features remain fully f"
+"unctional, but your support allows us to continue building ATBCm"
+"der!"
+msgstr ""
+"Термін дії вашої 90-денної безкоштовної пробної версії закінчивс"
+"я.\nУсі функції залишаються повністю функціональними, але ваша п"
+"ідтримка дозволяє нам продовжувати створення ATBCmder!"
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
@@ -10296,12 +12353,12 @@ msgstr "ZIP-архіви (*.zip);;Усі файли (*)"
 #: src/atbcmder/ui/editor/window.py:292
 #: src/atbcmder/ui/editor/window.py:1076
 msgid "Zoom &In"
-msgstr ""
+msgstr "&Збільшити"
 
 #: src/atbcmder/ui/editor/window.py:297
 #: src/atbcmder/ui/editor/window.py:1077
 msgid "Zoom &Out"
-msgstr ""
+msgstr "&Зменшити масштаб"
 
 #: src/atbcmder/ui/image_viewer.py:132
 #: src/atbcmder/ui/image_viewer.py:411
@@ -10322,12 +12379,12 @@ msgstr "Зменшити"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:205
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
-msgstr ""
+msgstr "Попереднє налаштування масштабу (Ctrl + колесо)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
 msgid "Zoom Slider"
-msgstr ""
+msgstr "Повзунок масштабування"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:414
 msgid "ZoomIn"
@@ -10349,7 +12406,7 @@ msgstr "[E]=Розширення, [C]=Лічильник"
 #: src/atbcmder/ui/universal_viewer/text_panel.py:245
 #: src/atbcmder/ui/universal_viewer/text_panel.py:699
 msgid "[Error reading file: %s]"
-msgstr ""
+msgstr "[Помилка читання файлу: %s]"
 
 #: src/atbcmder/ui/multi_rename.py:47
 #: src/atbcmder/ui/multi_rename.py:324
@@ -10364,12 +12421,21 @@ msgstr ""
 msgid "[Semantic] %s $"
 msgstr "[Семантичний] %s $"
 
+msgid "[Warning: %d paths permission denied]"
+msgstr "[Попередження: %d шляхів заборонено]"
+
+msgid "bytes"
+msgstr "байтів"
+
 #: src/atbcmder/ui/options/page_packer.py:104
 msgid "bzip2 path:"
 msgstr "bzip2 шлях:"
 
+msgid "cd: directory not found: %s"
+msgstr "cd: каталог не знайдено: %s"
+
 msgid "days"
-msgstr ""
+msgstr "днів"
 
 msgid "e.g. *.ext"
 msgstr "напр. *.ext"
@@ -10380,10 +12446,10 @@ msgid "e.g. *.txt; *.py (semicolon separated)"
 msgstr "напр. *.txt; *.py (розділені крапкою з комою)"
 
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
-msgstr ""
+msgstr "напр. ^test_.*\\.py$, \\d+ (регулярний вираз)"
 
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
-msgstr ""
+msgstr "напр. txt, test, *.py (знаки узагальнення та підрядки)"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:127
 msgid "ebooklib is not installed. Install it with: pip install ebooklib"
@@ -10399,6 +12465,9 @@ msgstr ""
 "ebooklib або PySide6-WebEngine недоступні.\nУстановіть їх, щоб у"
 "вімкнути підтримку EPUB:\n  pip встановити ebooklib PySide6-WebE"
 "ngine"
+
+msgid "error"
+msgstr "помилка"
 
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
@@ -10430,7 +12499,7 @@ msgstr "нижній регістр"
 
 #: src/atbcmder/ui/options/page_general.py:98
 msgid "macOS Native (Stylish)"
-msgstr ""
+msgstr "macOS Native (Стильний)"
 
 #: src/atbcmder/ui/permission_onboarding.py:52
 msgid ""
@@ -10458,9 +12527,18 @@ msgstr "пароль (не зберігається, якщо не познач�
 msgid "tar path:"
 msgstr "шлях tar:"
 
+msgid "unreadable destination"
+msgstr "нечитабельний пункт призначення"
+
+msgid "unreadable source"
+msgstr "нечитабельне джерело"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
 msgstr "ім'я користувача"
+
+msgid "will be overwritten"
+msgstr "буде перезаписано"
 
 #: src/atbcmder/ui/options/page_packer.py:105
 msgid "xz path:"
@@ -10470,13 +12548,34 @@ msgstr "шлях xz:"
 msgid "zip path:"
 msgstr "zip шлях:"
 
+msgid "• Copy Left -> Right: %d items"
+msgstr "• Копіювати вліво -> вправо: %d елементів"
+
+msgid "• Copy Right -> Left: %d items"
+msgstr "• Копіювати праворуч -> ліворуч: %d елементів"
+
+msgid "• Delete from Left: %d items"
+msgstr "• Видалити зліва: %d елементів"
+
+msgid "• Delete from Right: %d items"
+msgstr "• Видалити справа: %d елементів"
+
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
 msgstr "… і ще %d"
 
+msgid "← Copy Left / Delete Right"
+msgstr "← Копіювати вліво / Видалити вправо"
+
+msgid "← Copy to Left"
+msgstr "← Копіювати ліворуч"
+
 #: src/atbcmder/ui/diff_viewer.py:193
 msgid "← Prev"
 msgstr "← Попередній"
+
+msgid "→ Copy Right"
+msgstr "→ Копіювати праворуч"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -10488,9 +12587,18 @@ msgstr "⏪ 10с"
 msgid "⏪ Prev 1MB"
 msgstr "⏪ Попередня 1 МБ"
 
+msgid "⏭ Last"
+msgstr "⏭ Останній"
+
+msgid "⏮ First"
+msgstr "⏮ Перший"
+
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr ""
+msgstr "⏳ Loading... (%0.1f MB)"
+
+msgid "⏳..."
+msgstr "⏳..."
 
 #: src/atbcmder/ui/universal_viewer/search_bar.py:58
 #: src/atbcmder/ui/universal_viewer/search_bar.py:172
@@ -10498,20 +12606,36 @@ msgstr ""
 #: src/atbcmder/ui/editor/replace_bar.py:282
 #: src/atbcmder/ui/editor/replace_bar.py:302
 msgid "◀ Prev"
-msgstr ""
+msgstr "◀ Попередня"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:107
 #: src/atbcmder/ui/universal_viewer/dialog.py:167
 msgid "◀ Prev (P)"
-msgstr ""
+msgstr "◀ Попередня (P)"
 
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
+msgstr "● Змінено"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Tools → Grant Filesystem Access… to fix this."
 msgstr ""
+"⚠ Повний доступ до диска не надано. Деякі папки можуть бути недо"
+"ступні. Перейдіть до Інструменти → Надати доступ до файлової сис"
+"теми…, щоб виправити це."
+
+msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
+msgstr ""
+"⚠️ Досягнуто ліміту трансляції (50 МБ). Використовуйте повзунок "
+"для навігації далі."
 
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
-msgstr ""
+msgstr "⚡️ Пошук у центрі уваги..."
+
+msgid "✨ ATBCmder Pro Activated"
+msgstr "✨ ATBCmder Pro активовано"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:277
 msgid "➕ New"
@@ -10521,6 +12645,9 @@ msgstr "➕ Новинка"
 msgid "⧉ Duplicate"
 msgstr "⧉ Дублікат"
 
+msgid "🎉 Support ATBCmder Development"
+msgstr "🎉 Підтримуйте розробку ATBCmder"
+
 #: src/atbcmder/ui/main_window.py:2893
 msgid "🎵 Audio Playing"
 msgstr "🎵 Відтворення аудіо"
@@ -10529,10 +12656,22 @@ msgstr "🎵 Відтворення аудіо"
 msgid "💾 Save"
 msgstr "💾 Збережіть"
 
+msgid "💾 Save Left"
+msgstr "💾 Зберегти зліва"
+
+msgid "💾 Save Right"
+msgstr "💾 Правильно заощаджуйте"
+
+msgid "📎 Attachments:"
+msgstr "📎 Додатки:"
+
+msgid "🔄 Re-compare"
+msgstr "🔄 Повторно порівняйте"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:120
 #: src/atbcmder/ui/universal_viewer/dialog.py:171
 msgid "🔍 Search (Ctrl+F)"
-msgstr ""
+msgstr "🔍 Пошук (Ctrl+F)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:308
 #: src/atbcmder/ui/connection_manager_dialog.py:497
@@ -10546,74 +12685,4 @@ msgstr "🔗 Підключайтеся"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Видалити"
-
-#: src/atbcmder/ui/middle_toolbar.py
-msgid "Double-click to equalize panel widths (5:5)"
-msgstr "Double-click to equalize panel widths (5:5)"
-
-#: src/atbcmder/ui/middle_toolbar.py
-msgid "Double-click to equalize panel heights (5:5)"
-msgstr "Double-click to equalize panel heights (5:5)"
-msgid "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
-msgstr "<i>✓ Повний доступ до диска вже надано. Якщо ATBCmder усе ще не може прочитати деякі папки, спробуйте вийти та перезапустити програму.</i>"
-
-msgid "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>"
-msgstr "<i>Повний доступ до диска — це дозвіл macOS для захищених даних користувача. Увімкнувши його в налаштуваннях системи, <b>вийдіть і перезапустіть ATBCmder</b>, щоб дозвіл набув чинності.</i>"
-
-msgid "Restart ATBCmder Now"
-msgstr "Перезапустіть ATBCmder зараз"
-
-msgid "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
-msgstr "<i>✓ Повний доступ до диска надано! Перезапустіть ATBCmder, щоб зміни набули чинності.</i>"
-
-msgid "Grant Full Disk Access"
-msgstr "Надати повний доступ до диска"
-
-msgid ""
-"System Settings has been opened.\n"
-"\n"
-"Steps:\n"
-"  1. In the Full Disk Access list, find ATBCmder.\n"
-"     (If it is not listed, click the [+] button and add it manually.)\n"
-"  2. Toggle the switch next to ATBCmder to ON.\n"
-"  3. Close System Settings.\n"
-"  4. Quit ATBCmder completely and relaunch it.\n"
-"\n"
-"Full Disk Access takes effect only after restarting the app."
-msgstr ""
-"Налаштування системи відкрито.\n"
-"\n"
-"Кроки:\n"
-"1. У списку повного доступу до диска знайдіть ATBCmder.\n"
-"(Якщо його немає в списку, натисніть кнопку [+] і додайте його вручну.)\n"
-"2. Переведіть перемикач поруч із ATBCmder у положення ON (УВІМК.).\n"
-"3. Закрийте налаштування системи.\n"
-"4. Повністю закрийте ATBCmder і перезапустіть його.\n"
-"\n"
-"Повний доступ до диска набуває чинності лише після перезапуску програми."
-
-msgid "Drag Icon to Grant Full Disk Access…"
-msgstr "Перетягніть значок, щоб надати повний доступ до диска…"
-
-msgid ""
-"Opens a floating panel with the ATBCmder icon.\n"
-"Drag the icon into the Full Disk Access list in System Settings\n"
-"to grant permission without clicking [+]."
-msgstr ""
-"Відкриває плаваючу панель із піктограмою ATBCmder.\n"
-"Перетягніть піктограму до списку повного доступу до диска в налаштуваннях системи\n"
-", щоб надати дозвіл, не натискаючи [+]."
-
-msgid "Full Disk Access Granted ✓"
-msgstr "Надано повний доступ до диска ✓"
-
-msgid ""
-"Drag “ATBCmder” into the list\n"
-"above to complete authorization"
-msgstr ""
-"Перетягніть «ATBCmder» у список\n"
-"вище, щоб завершити авторизацію"
-
-msgid "Drag anywhere to authorize"
-msgstr "Перетягніть куди завгодно, щоб авторизуватися"
 

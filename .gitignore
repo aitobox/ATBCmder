@@ -62,3 +62,4 @@ evidence
 skills-lock.json
 renders/
 .github-agent.yml
+.github-agent-state.yml

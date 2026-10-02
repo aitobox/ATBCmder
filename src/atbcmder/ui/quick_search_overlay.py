@@ -9,8 +9,6 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.quick_search import QuickSearchOptions
 
 
-from atbcmder.locale.tooltips_text import TooltipsDialogs
-
 class QuickSearchOverlay(QWidget):
     navigate_match = Signal(int)
     accept_match = Signal()
@@ -32,11 +30,11 @@ class QuickSearchOverlay(QWidget):
         layout.setSpacing(2)
 
         self.edit = QLineEdit(self)
-        self.edit.setToolTip(tr(TooltipsDialogs.QUICK_SEARCH_EDIT))
+        self.edit.setToolTip(tr("Enter text to filter the current panel.\n\nType letters to quickly jump to matching files."))
         self.edit.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         layout.addWidget(self.edit, 1)
 
-        self.filter_button = self._make_button("Filter", tr("Toggle between search or filter"), 58)
+        self.filter_button = self._make_button(tr("Filter"), tr("Toggle between search or filter"), 58)
         self.filter_button.setCheckable(True)
         layout.addWidget(self.filter_button)
 
@@ -205,3 +203,16 @@ class QuickSearchOverlay(QWidget):
         elif event.type() == QEvent.Type.FocusOut:
             self.focus_timer.start(0)
         return super().eventFilter(obj, event)
+
+    def retranslate_ui(self, lang: str | None = None) -> None:
+        """Update all text and tooltips dynamically when language changes."""
+        self.edit.setToolTip(tr("Enter text to filter the current panel.\n\nType letters to quickly jump to matching files."))
+        self.filter_button.setText(tr("Filter"))
+        self.filter_button.setToolTip(tr("Toggle between search or filter"))
+        self.match_beginning_button.setToolTip(tr("Match Beginning"))
+        self.match_ending_button.setToolTip(tr("Match Ending"))
+        self.case_sensitive_button.setToolTip(tr("Case Sensitive"))
+        self.files_button.setToolTip(tr("Files"))
+        self.directories_button.setToolTip(tr("Directories"))
+        self.close_button.setToolTip(tr("Close filter panel"))
+

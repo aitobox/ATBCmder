@@ -170,8 +170,8 @@ class OptionsDialog(QDialog):
         # Display uses the translated page title; raw English is kept on the
         # page object as ``page_title`` for identity.
         icon_name = PAGE_ICON_MAP.get(scroll.page_title, "preferences-system")
-        item = QListWidgetItem(get_app_icon_by_name(icon_name, 22), tr(page.page_title))
-        self._list.addItem(item)  # i18n: dynamic
+        item = QListWidgetItem(get_app_icon_by_name(icon_name, 22), tr(page.page_title))  # i18n: dynamic
+        self._list.addItem(item)
         if hasattr(page, "load_settings") and callable(page.load_settings) and not getattr(page, "_dirty", False):
             try:
                 page.load_settings()

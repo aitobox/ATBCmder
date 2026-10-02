@@ -272,7 +272,7 @@ class FileAssociationsPage(BaseOptionsPage):
             return tr("Edit")
         elif m == "both":
             return tr("Both")
-        return tr(mode)
+        return tr(mode)  # i18n: dynamic
 
     def retranslate_ui(self) -> None:
         self.table.setHorizontalHeaderLabels([

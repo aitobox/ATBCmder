@@ -354,7 +354,7 @@ class MiddleToolBarWidget(QWidget):
 
                 if tooltip:
                     from atbcmder.core.i18n import tr
-                    btn.setToolTip(tr(tooltip))
+                    btn.setToolTip(tr(tooltip))  # i18n: dynamic
 
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)

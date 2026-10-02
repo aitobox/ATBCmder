@@ -59,10 +59,10 @@ class GeneralPage(QWidget):
         ui_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
 
         self.theme_combo = QComboBox(self._ui_box)
-        self.theme_combo.addItem("Classic", "classic")
-        self.theme_combo.addItem("Light", "light")
-        self.theme_combo.addItem("Dark", "dark")
-        self.theme_combo.addItem("macOS Native (Stylish)", "stylish")
+        self.theme_combo.addItem(tr("Classic"), "classic")
+        self.theme_combo.addItem(tr("Light"), "light")
+        self.theme_combo.addItem(tr("Dark"), "dark")
+        self.theme_combo.addItem(tr("macOS Native (Stylish)"), "stylish")
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
 
         self.font_spin = QSpinBox(self._ui_box)

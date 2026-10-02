@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QLineEdit, QComboBox
 )
 
-from ..core.i18n import tr
+from ..core.i18n import tr, safe_tr, on_language_changed
 
 
 class CheckerboardScene(QGraphicsScene):
@@ -758,6 +758,9 @@ class ImageEditorDialog(QMainWindow):
         QShortcut(QKeySequence(Qt.Key.Key_Equal | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_in)
         QShortcut(QKeySequence(Qt.Key.Key_Minus | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_out)
 
+        # Live language change subscription
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
+
     def _get_icon(self, icon_name: str) -> QIcon:
         stem = icon_name[:-4] if icon_name.endswith(".png") else icon_name
         from .utils import get_app_icon_by_name
@@ -768,7 +771,7 @@ class ImageEditorDialog(QMainWindow):
         path = os.path.join(base_dir, "resources", "icons", icon_name)
         return QIcon(path)
 
-    def _add_tool_button(self, layout: QVBoxLayout, text: str, icon_name: str, stack_index: int):
+    def _add_tool_button(self, layout: QVBoxLayout, text: str, icon_name: str, stack_index: int) -> QPushButton:
         btn = QPushButton()
         btn.setIcon(self._get_icon(icon_name))
         btn.setToolTip(text)
@@ -776,6 +779,7 @@ class ImageEditorDialog(QMainWindow):
         btn.setFixedSize(56, 56)
         btn.clicked.connect(lambda _, idx=stack_index: self.tools_stack.setCurrentIndex(idx))
         layout.addWidget(btn)
+        return btn
 
     def _init_tool_strip(self, right_panel: QWidget, right_layout: QHBoxLayout):
         self.icon_strip = QWidget(right_panel)
@@ -786,10 +790,10 @@ class ImageEditorDialog(QMainWindow):
         strip_layout.setSpacing(16)
         strip_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
 
-        self._add_tool_button(strip_layout, tr("Crop"),      "image-crop.png",        0)
-        self._add_tool_button(strip_layout, tr("Heal"),      "image-red-eye.png",     1)
-        self._add_tool_button(strip_layout, tr("Annotate"),  "draw-freehand.png",     2)
-        self._add_tool_button(strip_layout, tr("Watermark"), "document-properties.png", 3)
+        self._btn_tool_crop = self._add_tool_button(strip_layout, tr("Crop"),      "image-crop.png",        0)
+        self._btn_tool_heal = self._add_tool_button(strip_layout, tr("Heal"),      "image-red-eye.png",     1)
+        self._btn_tool_annotate = self._add_tool_button(strip_layout, tr("Annotate"),  "draw-freehand.png",     2)
+        self._btn_tool_watermark = self._add_tool_button(strip_layout, tr("Watermark"), "document-properties.png", 3)
 
         right_layout.addWidget(self.icon_strip)
 
@@ -800,7 +804,7 @@ class ImageEditorDialog(QMainWindow):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        title_label = QLabel(tr(title_key))
+        title_label = QLabel(tr(title_key))  # i18n: dynamic
         title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
         layout.addWidget(title_label)
 
@@ -819,16 +823,17 @@ class ImageEditorDialog(QMainWindow):
 
         # Header with Title and Clear button
         header_layout = QHBoxLayout()
-        title_label = QLabel(tr("Watermark"))
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px;")
-        header_layout.addWidget(title_label)
+        self._lbl_wm_title = QLabel(tr("Watermark"))
+        self._lbl_wm_title.setStyleSheet("font-weight: bold; font-size: 14px;")
+        header_layout.addWidget(self._lbl_wm_title)
         header_layout.addStretch()
 
-        btn_clear = QPushButton(tr("Clear"))
-        btn_clear.setFixedHeight(26)
-        btn_clear.setStyleSheet("padding: 2px 8px; font-size: 12px;")
-        header_layout.addWidget(btn_clear)
+        self._btn_wm_clear = QPushButton(tr("Clear"))
+        self._btn_wm_clear.setFixedHeight(26)
+        self._btn_wm_clear.setStyleSheet("padding: 2px 8px; font-size: 12px;")
+        header_layout.addWidget(self._btn_wm_clear)
         layout.addLayout(header_layout)
+        btn_clear = self._btn_wm_clear
 
         ICON_SZ = QSize(18, 18)
 
@@ -841,12 +846,14 @@ class ImageEditorDialog(QMainWindow):
         # Mode Switcher (Add Watermark vs Remove Watermark) - one button per line
         mode_layout = QVBoxLayout()
         mode_layout.setSpacing(4)
-        btn_mode_add = _btn("document-properties.png", tr("Add Watermark"), checkable=True)
-        btn_mode_add.setChecked(True)
-        btn_mode_remove = _btn("image-red-eye.png", tr("Remove Watermark"), checkable=True)
-        mode_layout.addWidget(btn_mode_add)
-        mode_layout.addWidget(btn_mode_remove)
+        self._btn_mode_add = _btn("document-properties.png", tr("Add Watermark"), checkable=True)
+        self._btn_mode_add.setChecked(True)
+        self._btn_mode_remove = _btn("image-red-eye.png", tr("Remove Watermark"), checkable=True)
+        mode_layout.addWidget(self._btn_mode_add)
+        mode_layout.addWidget(self._btn_mode_remove)
         layout.addLayout(mode_layout)
+        btn_mode_add = self._btn_mode_add
+        btn_mode_remove = self._btn_mode_remove
 
         # Container for Add mode
         widget_add = QWidget()
@@ -855,52 +862,63 @@ class ImageEditorDialog(QMainWindow):
         add_layout.setSpacing(6)
 
         # Presets
-        add_layout.addWidget(QLabel(tr("Presets:")))
+        self._lbl_wm_presets = QLabel(tr("Presets:"))
+        add_layout.addWidget(self._lbl_wm_presets)
         preset_layout = QVBoxLayout()
         preset_layout.setSpacing(4)
-        btn_pre_tiled = _btn("document-properties.png", tr("Tiled Anti-Copy"))
-        btn_pre_stamp = _btn("cm_checksumverify.png", tr("Confidential Stamp"))
-        btn_pre_banner = _btn("cm_view.png", tr("Audit Banner"))
-        btn_pre_single = _btn("image-crop.png", tr("Single Mark"))
-        preset_layout.addWidget(btn_pre_tiled)
-        preset_layout.addWidget(btn_pre_stamp)
-        preset_layout.addWidget(btn_pre_banner)
-        preset_layout.addWidget(btn_pre_single)
+        self._btn_pre_tiled = _btn("document-properties.png", tr("Tiled Anti-Copy"))
+        self._btn_pre_stamp = _btn("cm_checksumverify.png", tr("Confidential Stamp"))
+        self._btn_pre_banner = _btn("cm_view.png", tr("Audit Banner"))
+        self._btn_pre_single = _btn("image-crop.png", tr("Single Mark"))
+        preset_layout.addWidget(self._btn_pre_tiled)
+        preset_layout.addWidget(self._btn_pre_stamp)
+        preset_layout.addWidget(self._btn_pre_banner)
+        preset_layout.addWidget(self._btn_pre_single)
         add_layout.addLayout(preset_layout)
+        btn_pre_tiled = self._btn_pre_tiled
+        btn_pre_stamp = self._btn_pre_stamp
+        btn_pre_banner = self._btn_pre_banner
+        btn_pre_single = self._btn_pre_single
 
         # Content Source
         type_layout = QHBoxLayout()
-        type_layout.addWidget(QLabel(tr("Type:")))
-        combo_type = QComboBox()
-        combo_type.addItem(tr("Text Watermark"), "text")
-        combo_type.addItem(tr("Image Watermark"), "image")
-        type_layout.addWidget(combo_type)
+        self._lbl_wm_type = QLabel(tr("Type:"))
+        type_layout.addWidget(self._lbl_wm_type)
+        self._combo_wm_type = QComboBox()
+        self._combo_wm_type.addItem(tr("Text Watermark"), "text")
+        self._combo_wm_type.addItem(tr("Image Watermark"), "image")
+        type_layout.addWidget(self._combo_wm_type)
         add_layout.addLayout(type_layout)
+        combo_type = self._combo_wm_type
 
-        txt_input = QLineEdit(tr("DO NOT COPY / 严禁复制"))
-        txt_input.setPlaceholderText(tr("Enter watermark text..."))
-        add_layout.addWidget(txt_input)
+        self._txt_wm_input = QLineEdit(tr("DO NOT COPY / 严禁复制"))
+        self._txt_wm_input.setPlaceholderText(tr("Enter watermark text..."))
+        add_layout.addWidget(self._txt_wm_input)
+        txt_input = self._txt_wm_input
 
-        btn_choose_img = _btn("document-open.png", tr("Choose Image..."))
-        btn_choose_img.hide()
-        add_layout.addWidget(btn_choose_img)
+        self._btn_choose_img = _btn("document-open.png", tr("Choose Image..."))
+        self._btn_choose_img.hide()
+        add_layout.addWidget(self._btn_choose_img)
+        btn_choose_img = self._btn_choose_img
 
         # Placement Dropdown
         place_layout = QHBoxLayout()
-        place_label = QLabel(tr("Placement:"))
-        combo_place = QComboBox()
-        combo_place.addItem(tr("Tiled"), WatermarkPlacement.TILED)
-        combo_place.addItem(tr("Center"), WatermarkPlacement.CENTER)
-        combo_place.addItem(tr("Bottom Right"), WatermarkPlacement.BOTTOM_RIGHT)
-        combo_place.addItem(tr("Top Left"), WatermarkPlacement.TOP_LEFT)
-        combo_place.addItem(tr("Free Drag"), WatermarkPlacement.FREE)
-        place_layout.addWidget(place_label)
-        place_layout.addWidget(combo_place)
+        self._lbl_wm_place = QLabel(tr("Placement:"))
+        self._combo_wm_place = QComboBox()
+        self._combo_wm_place.addItem(tr("Tiled"), WatermarkPlacement.TILED)
+        self._combo_wm_place.addItem(tr("Center"), WatermarkPlacement.CENTER)
+        self._combo_wm_place.addItem(tr("Bottom Right"), WatermarkPlacement.BOTTOM_RIGHT)
+        self._combo_wm_place.addItem(tr("Top Left"), WatermarkPlacement.TOP_LEFT)
+        self._combo_wm_place.addItem(tr("Free Drag"), WatermarkPlacement.FREE)
+        place_layout.addWidget(self._lbl_wm_place)
+        place_layout.addWidget(self._combo_wm_place)
         add_layout.addLayout(place_layout)
+        combo_place = self._combo_wm_place
 
         # Color Palette Row
         color_layout = QHBoxLayout()
-        color_layout.addWidget(QLabel(tr("Color:")))
+        self._lbl_wm_color = QLabel(tr("Color:"))
+        color_layout.addWidget(self._lbl_wm_color)
         color_layout.addStretch()
         
         btn_color_pick = QPushButton()
@@ -923,33 +941,39 @@ class ImageEditorDialog(QMainWindow):
 
         # Opacity Slider
         opacity_layout = QHBoxLayout()
-        opacity_label = QLabel(f"{tr('Opacity:')} 30%")
-        slider_opacity = QSlider(Qt.Orientation.Horizontal)
-        slider_opacity.setRange(5, 100)
-        slider_opacity.setValue(30)
-        opacity_layout.addWidget(opacity_label)
-        opacity_layout.addWidget(slider_opacity)
+        self._lbl_wm_opacity = QLabel(f"{tr('Opacity:')} 30%")
+        self._slider_opacity = QSlider(Qt.Orientation.Horizontal)
+        self._slider_opacity.setRange(5, 100)
+        self._slider_opacity.setValue(30)
+        opacity_layout.addWidget(self._lbl_wm_opacity)
+        opacity_layout.addWidget(self._slider_opacity)
         add_layout.addLayout(opacity_layout)
+        opacity_label = self._lbl_wm_opacity
+        slider_opacity = self._slider_opacity
 
         # Angle Slider
         angle_layout = QHBoxLayout()
-        angle_label = QLabel(f"{tr('Angle:')} 45°")
-        slider_angle = QSlider(Qt.Orientation.Horizontal)
-        slider_angle.setRange(-180, 180)
-        slider_angle.setValue(45)
-        angle_layout.addWidget(angle_label)
-        angle_layout.addWidget(slider_angle)
+        self._lbl_wm_angle = QLabel(f"{tr('Angle:')} 45°")
+        self._slider_angle = QSlider(Qt.Orientation.Horizontal)
+        self._slider_angle.setRange(-180, 180)
+        self._slider_angle.setValue(45)
+        angle_layout.addWidget(self._lbl_wm_angle)
+        angle_layout.addWidget(self._slider_angle)
         add_layout.addLayout(angle_layout)
+        angle_label = self._lbl_wm_angle
+        slider_angle = self._slider_angle
 
         # Size Slider
         size_layout = QHBoxLayout()
-        size_label = QLabel(f"{tr('Size:')} 24pt")
-        slider_size = QSlider(Qt.Orientation.Horizontal)
-        slider_size.setRange(10, 80)
-        slider_size.setValue(24)
-        size_layout.addWidget(size_label)
-        size_layout.addWidget(slider_size)
+        self._lbl_wm_size = QLabel(f"{tr('Size:')} 24pt")
+        self._slider_size = QSlider(Qt.Orientation.Horizontal)
+        self._slider_size.setRange(10, 80)
+        self._slider_size.setValue(24)
+        size_layout.addWidget(self._lbl_wm_size)
+        size_layout.addWidget(self._slider_size)
         add_layout.addLayout(size_layout)
+        size_label = self._lbl_wm_size
+        slider_size = self._slider_size
 
         layout.addWidget(widget_add)
 
@@ -960,21 +984,26 @@ class ImageEditorDialog(QMainWindow):
         remove_layout.setSpacing(6)
         widget_remove.hide()
 
-        remove_layout.addWidget(QLabel(tr("Removal Tools:")))
-        btn_brush_remove = _btn("draw-freehand.png", tr("Manual Brush"), checkable=True)
-        btn_box_remove = _btn("image-crop.png", tr("Smart Box"), checkable=True)
-        remove_layout.addWidget(btn_brush_remove)
-        remove_layout.addWidget(btn_box_remove)
+        self._lbl_wm_removal = QLabel(tr("Removal Tools:"))
+        remove_layout.addWidget(self._lbl_wm_removal)
+        self._btn_brush_remove = _btn("draw-freehand.png", tr("Manual Brush"), checkable=True)
+        self._btn_box_remove = _btn("image-crop.png", tr("Smart Box"), checkable=True)
+        remove_layout.addWidget(self._btn_brush_remove)
+        remove_layout.addWidget(self._btn_box_remove)
+        btn_brush_remove = self._btn_brush_remove
+        btn_box_remove = self._btn_box_remove
 
         # Brush Size
         b_size_layout = QHBoxLayout()
-        b_size_label = QLabel(f"{tr('Brush:')} 20px")
-        slider_brush_size = QSlider(Qt.Orientation.Horizontal)
-        slider_brush_size.setRange(5, 60)
-        slider_brush_size.setValue(20)
-        b_size_layout.addWidget(b_size_label)
-        b_size_layout.addWidget(slider_brush_size)
+        self._lbl_brush_size = QLabel(f"{tr('Brush:')} 20px")
+        self._slider_brush_size = QSlider(Qt.Orientation.Horizontal)
+        self._slider_brush_size.setRange(5, 60)
+        self._slider_brush_size.setValue(20)
+        b_size_layout.addWidget(self._lbl_brush_size)
+        b_size_layout.addWidget(self._slider_brush_size)
         remove_layout.addLayout(b_size_layout)
+        b_size_label = self._lbl_brush_size
+        slider_brush_size = self._slider_brush_size
 
         layout.addWidget(widget_remove)
 
@@ -983,12 +1012,12 @@ class ImageEditorDialog(QMainWindow):
         # Save row
         action_layout = QVBoxLayout()
         action_layout.setSpacing(4)
-        btn_overwrite = _btn("document-save.png",    tr("Overwrite"))
-        btn_save_as   = _btn("document-save-as.png", tr("Save As"))
-        btn_overwrite.clicked.connect(self._save_overwrite)
-        btn_save_as.clicked.connect(self._save_as)
-        action_layout.addWidget(btn_overwrite)
-        action_layout.addWidget(btn_save_as)
+        self._btn_wm_overwrite = _btn("document-save.png",    tr("Overwrite"))
+        self._btn_wm_save_as   = _btn("document-save-as.png", tr("Save As"))
+        self._btn_wm_overwrite.clicked.connect(self._save_overwrite)
+        self._btn_wm_save_as.clicked.connect(self._save_as)
+        action_layout.addWidget(self._btn_wm_overwrite)
+        action_layout.addWidget(self._btn_wm_save_as)
         layout.addLayout(action_layout)
 
         # Wire Mode switching
@@ -1108,7 +1137,7 @@ class ImageEditorDialog(QMainWindow):
         # Choose image
         def _choose_img():
             from PySide6.QtWidgets import QFileDialog
-            path, _ = QFileDialog.getOpenFileName(self, tr("Choose Image..."), "", "Images (*.png *.jpg *.jpeg *.bmp *.svg)")
+            path, _ = QFileDialog.getOpenFileName(self, tr("Choose Image..."), "", tr("Images (*.png *.jpg *.jpeg *.bmp *.svg)"))
             if path:
                 pm = QPixmap(path)
                 if not pm.isNull():
@@ -1204,19 +1233,21 @@ class ImageEditorDialog(QMainWindow):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        title_label = QLabel(tr("Touch-up / Healing"))
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
-        layout.addWidget(title_label)
+        self._lbl_heal_title = QLabel(tr("Touch-up / Healing"))
+        self._lbl_heal_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        layout.addWidget(self._lbl_heal_title)
 
         # Intensity Slider
         intensity_layout = QHBoxLayout()
-        lbl_intensity = QLabel(f"{tr('Intensity:')} 60%")
-        slider_intensity = QSlider(Qt.Orientation.Horizontal)
-        slider_intensity.setRange(10, 100)
-        slider_intensity.setValue(60)
-        intensity_layout.addWidget(lbl_intensity)
-        intensity_layout.addWidget(slider_intensity)
+        self._lbl_intensity = QLabel(f"{tr('Intensity:')} 60%")
+        self._slider_intensity = QSlider(Qt.Orientation.Horizontal)
+        self._slider_intensity.setRange(10, 100)
+        self._slider_intensity.setValue(60)
+        intensity_layout.addWidget(self._lbl_intensity)
+        intensity_layout.addWidget(self._slider_intensity)
         layout.addLayout(intensity_layout)
+        slider_intensity = self._slider_intensity
+        lbl_intensity = self._lbl_intensity
 
         slider_intensity.valueChanged.connect(lambda val: lbl_intensity.setText(f"{tr('Intensity:')} {val}%"))
 
@@ -1231,25 +1262,25 @@ class ImageEditorDialog(QMainWindow):
         btn_layout = QVBoxLayout()
         btn_layout.setSpacing(4)
 
-        btn_contrast = _btn("cm_checksumverify.png", tr("Contrast Enhance"))
-        btn_contrast.clicked.connect(lambda: self._apply_cv_filter("text_contrast_enhance", slider_intensity.value() / 100.0))
-        btn_layout.addWidget(btn_contrast)
+        self._btn_contrast = _btn("cm_checksumverify.png", tr("Contrast Enhance"))
+        self._btn_contrast.clicked.connect(lambda: self._apply_cv_filter("text_contrast_enhance", slider_intensity.value() / 100.0))
+        btn_layout.addWidget(self._btn_contrast)
 
-        btn_bw = _btn("document-properties.png", tr("B&W Document"))
-        btn_bw.clicked.connect(lambda: self._apply_cv_filter("text_bw_document"))
-        btn_layout.addWidget(btn_bw)
+        self._btn_bw = _btn("document-properties.png", tr("B&W Document"))
+        self._btn_bw.clicked.connect(lambda: self._apply_cv_filter("text_bw_document"))
+        btn_layout.addWidget(self._btn_bw)
 
-        btn_soft = _btn("cm_view.png", tr("Soft Enhance"))
-        btn_soft.clicked.connect(lambda: self._apply_cv_filter("soft_enhance", slider_intensity.value() / 100.0))
-        btn_layout.addWidget(btn_soft)
+        self._btn_soft = _btn("cm_view.png", tr("Soft Enhance"))
+        self._btn_soft.clicked.connect(lambda: self._apply_cv_filter("soft_enhance", slider_intensity.value() / 100.0))
+        btn_layout.addWidget(self._btn_soft)
 
-        btn_beautify = _btn("image-red-eye.png", tr("Portrait Beautify"))
-        btn_beautify.clicked.connect(lambda: self._apply_cv_filter("portrait_beautify", slider_intensity.value() / 100.0))
-        btn_layout.addWidget(btn_beautify)
+        self._btn_beautify = _btn("image-red-eye.png", tr("Portrait Beautify"))
+        self._btn_beautify.clicked.connect(lambda: self._apply_cv_filter("portrait_beautify", slider_intensity.value() / 100.0))
+        btn_layout.addWidget(self._btn_beautify)
 
-        btn_upscale = _btn("zoom-in.png", tr("2x HD Upscale"))
-        btn_upscale.clicked.connect(lambda: self._apply_cv_filter("hd_upscale_lanczos"))
-        btn_layout.addWidget(btn_upscale)
+        self._btn_upscale = _btn("zoom-in.png", tr("2x HD Upscale"))
+        self._btn_upscale.clicked.connect(lambda: self._apply_cv_filter("hd_upscale_lanczos"))
+        btn_layout.addWidget(self._btn_upscale)
 
         layout.addLayout(btn_layout)
         layout.addStretch()
@@ -1257,12 +1288,12 @@ class ImageEditorDialog(QMainWindow):
         # Save row
         action_layout = QVBoxLayout()
         action_layout.setSpacing(4)
-        btn_overwrite = _btn("document-save.png",    tr("Overwrite"))
-        btn_save_as   = _btn("document-save-as.png", tr("Save As"))
-        btn_overwrite.clicked.connect(self._save_overwrite)
-        btn_save_as.clicked.connect(self._save_as)
-        action_layout.addWidget(btn_overwrite)
-        action_layout.addWidget(btn_save_as)
+        self._btn_heal_overwrite = _btn("document-save.png",    tr("Overwrite"))
+        self._btn_heal_save_as   = _btn("document-save-as.png", tr("Save As"))
+        self._btn_heal_overwrite.clicked.connect(self._save_overwrite)
+        self._btn_heal_save_as.clicked.connect(self._save_as)
+        action_layout.addWidget(self._btn_heal_overwrite)
+        action_layout.addWidget(self._btn_heal_save_as)
         layout.addLayout(action_layout)
 
         return panel
@@ -1293,7 +1324,7 @@ class ImageEditorDialog(QMainWindow):
             import logging
             logging.error(f"Failed to apply {filter_name}: {e}")
             from PySide6.QtWidgets import QMessageBox
-            QMessageBox.warning(self, tr("Error"), tr(f"Filter failed: {e}"))
+            QMessageBox.warning(self, tr("Error"), safe_tr("Filter failed: %s", e))
         finally:
             QApplication.restoreOverrideCursor()
 
@@ -1303,9 +1334,9 @@ class ImageEditorDialog(QMainWindow):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        title_label = QLabel(tr("Crop & Transform"))
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
-        layout.addWidget(title_label)
+        self._lbl_crop_title = QLabel(tr("Crop & Transform"))
+        self._lbl_crop_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        layout.addWidget(self._lbl_crop_title)
 
         ICON_SZ = QSize(18, 18)
 
@@ -1320,28 +1351,33 @@ class ImageEditorDialog(QMainWindow):
         crop_layout.setSpacing(4)
 
         ratio_layout = QHBoxLayout()
-        ratio_layout.addWidget(QLabel(tr("Aspect Ratio:")))
-        combo_ratio = QComboBox()
-        combo_ratio.addItem(tr("Free"), None)
-        combo_ratio.addItem("1:1", 1.0)
-        combo_ratio.addItem("4:3", 4.0 / 3.0)
-        combo_ratio.addItem("16:9", 16.0 / 9.0)
-        combo_ratio.addItem("3:2", 3.0 / 2.0)
-        combo_ratio.addItem("9:16", 9.0 / 16.0)
-        ratio_layout.addWidget(combo_ratio)
+        self._lbl_aspect_ratio = QLabel(tr("Aspect Ratio:"))
+        ratio_layout.addWidget(self._lbl_aspect_ratio)
+        self._combo_ratio = QComboBox()
+        self._combo_ratio.addItem(tr("Freeform"), None)
+        self._combo_ratio.addItem("1:1", 1.0)
+        self._combo_ratio.addItem("4:3", 4.0 / 3.0)
+        self._combo_ratio.addItem("16:9", 16.0 / 9.0)
+        self._combo_ratio.addItem("3:2", 3.0 / 2.0)
+        self._combo_ratio.addItem("9:16", 9.0 / 16.0)
+        ratio_layout.addWidget(self._combo_ratio)
         crop_layout.addLayout(ratio_layout)
+        combo_ratio = self._combo_ratio
 
         combo_ratio.currentIndexChanged.connect(lambda idx: setattr(self.canvas, 'aspect_ratio', combo_ratio.itemData(idx)))
 
-        btn_start_crop = _btn("image-crop.png", tr("Select Area"), checkable=True)
-        btn_apply_crop = _btn("edit-cut.png",   tr("Apply Crop"))
-        crop_layout.addWidget(btn_start_crop)
-        crop_layout.addWidget(btn_apply_crop)
+        self._btn_start_crop = _btn("image-crop.png", tr("Select Area"), checkable=True)
+        self._btn_apply_crop = _btn("edit-cut.png",   tr("Apply Crop"))
+        crop_layout.addWidget(self._btn_start_crop)
+        crop_layout.addWidget(self._btn_apply_crop)
         layout.addLayout(crop_layout)
+        btn_start_crop = self._btn_start_crop
+        btn_apply_crop = self._btn_apply_crop
 
         # ── Resize Image section ────────────────────────────────────
         from PySide6.QtWidgets import QSpinBox, QGroupBox, QRadioButton, QButtonGroup
-        resize_group = QGroupBox(tr("Resize Image"))
+        self._resize_group = QGroupBox(tr("Resize Image"))
+        resize_group = self._resize_group
         resize_group_layout = QVBoxLayout(resize_group)
         resize_group_layout.setContentsMargins(8, 8, 8, 8)
         resize_group_layout.setSpacing(6)
@@ -1364,13 +1400,15 @@ class ImageEditorDialog(QMainWindow):
         wh_layout = QHBoxLayout()
         wh_layout.setSpacing(4)
 
-        wh_layout.addWidget(QLabel(tr("W:")))
+        self._lbl_w = QLabel(tr("W:"))
+        wh_layout.addWidget(self._lbl_w)
         self._spin_resize_w = QSpinBox()
         self._spin_resize_w.setRange(1, 32768)
         self._spin_resize_w.setValue(self.current_image.width() if not self.current_image.isNull() else 100)
         wh_layout.addWidget(self._spin_resize_w)
 
-        wh_layout.addWidget(QLabel(tr("H:")))
+        self._lbl_h = QLabel(tr("H:"))
+        wh_layout.addWidget(self._lbl_h)
         self._spin_resize_h = QSpinBox()
         self._spin_resize_h.setRange(1, 32768)
         self._spin_resize_h.setValue(self.current_image.height() if not self.current_image.isNull() else 100)
@@ -1429,10 +1467,11 @@ class ImageEditorDialog(QMainWindow):
         self._spin_scale.valueChanged.connect(self._on_resize_scale_changed)
 
         # Apply Resize button
-        btn_apply_resize = QPushButton(self._get_icon("image-crop.png"), tr("Apply Resize"))
-        btn_apply_resize.setIconSize(ICON_SZ)
-        btn_apply_resize.clicked.connect(self._apply_resize)
-        resize_group_layout.addWidget(btn_apply_resize)
+        self._btn_apply_resize = QPushButton(self._get_icon("image-crop.png"), tr("Apply Resize"))
+        self._btn_apply_resize.setIconSize(ICON_SZ)
+        self._btn_apply_resize.clicked.connect(self._apply_resize)
+        resize_group_layout.addWidget(self._btn_apply_resize)
+        btn_apply_resize = self._btn_apply_resize
 
         layout.addWidget(resize_group)
 
@@ -1443,13 +1482,14 @@ class ImageEditorDialog(QMainWindow):
         # Straighten slider
         fine_rot_header = QHBoxLayout()
         self._lbl_fine_rot = QLabel(f"{tr('Straighten:')} 0°")
-        btn_reset_rot = QPushButton(tr("Reset"))
-        btn_reset_rot.setFixedHeight(24)
-        btn_reset_rot.setStyleSheet("padding: 2px 8px; font-size: 12px;")
+        self._btn_reset_rot = QPushButton(tr("Reset"))
+        self._btn_reset_rot.setFixedHeight(24)
+        self._btn_reset_rot.setStyleSheet("padding: 2px 8px; font-size: 12px;")
         fine_rot_header.addWidget(self._lbl_fine_rot)
         fine_rot_header.addStretch()
-        fine_rot_header.addWidget(btn_reset_rot)
+        fine_rot_header.addWidget(self._btn_reset_rot)
         rot_layout.addLayout(fine_rot_header)
+        btn_reset_rot = self._btn_reset_rot
 
         self._slider_fine_rot = QSlider(Qt.Orientation.Horizontal)
         self._slider_fine_rot.setRange(-45, 45)
@@ -1486,20 +1526,24 @@ class ImageEditorDialog(QMainWindow):
         self._slider_fine_rot.valueChanged.connect(_on_fine_rot_changed)
         btn_reset_rot.clicked.connect(_on_reset_fine_rot)
 
-        btn_rot_ccw = _btn("object-rotate-left.png",  tr("Rotate Left"))
-        btn_rot_cw  = _btn("object-rotate-right.png", tr("Rotate Right"))
-        rot_layout.addWidget(btn_rot_ccw)
-        rot_layout.addWidget(btn_rot_cw)
+        self._btn_rot_ccw = _btn("object-rotate-left.png",  tr("Rotate Left"))
+        self._btn_rot_cw  = _btn("object-rotate-right.png", tr("Rotate Right"))
+        rot_layout.addWidget(self._btn_rot_ccw)
+        rot_layout.addWidget(self._btn_rot_cw)
         layout.addLayout(rot_layout)
+        btn_rot_ccw = self._btn_rot_ccw
+        btn_rot_cw = self._btn_rot_cw
 
         # Flip row
         flip_layout = QVBoxLayout()
         flip_layout.setSpacing(4)
-        btn_flip_h = _btn("object-flip-horizontal.png", tr("Flip H"))
-        btn_flip_v = _btn("object-flip-horizontal.png", tr("Flip V"))
-        flip_layout.addWidget(btn_flip_h)
-        flip_layout.addWidget(btn_flip_v)
+        self._btn_flip_h = _btn("object-flip-horizontal.png", tr("Flip Horizontal"))
+        self._btn_flip_v = _btn("object-flip-horizontal.png", tr("Flip Vertical"))
+        flip_layout.addWidget(self._btn_flip_h)
+        flip_layout.addWidget(self._btn_flip_v)
         layout.addLayout(flip_layout)
+        btn_flip_h = self._btn_flip_h
+        btn_flip_v = self._btn_flip_v
 
         layout.addStretch()
 
@@ -1513,12 +1557,12 @@ class ImageEditorDialog(QMainWindow):
         # Save row
         action_layout = QVBoxLayout()
         action_layout.setSpacing(4)
-        btn_overwrite = _btn("document-save.png",    tr("Overwrite"))
-        btn_save_as   = _btn("document-save-as.png", tr("Save As"))
-        btn_overwrite.clicked.connect(self._save_overwrite)
-        btn_save_as.clicked.connect(self._save_as)
-        action_layout.addWidget(btn_overwrite)
-        action_layout.addWidget(btn_save_as)
+        self._btn_crop_overwrite = _btn("document-save.png",    tr("Overwrite"))
+        self._btn_crop_save_as   = _btn("document-save-as.png", tr("Save As"))
+        self._btn_crop_overwrite.clicked.connect(self._save_overwrite)
+        self._btn_crop_save_as.clicked.connect(self._save_as)
+        action_layout.addWidget(self._btn_crop_overwrite)
+        action_layout.addWidget(self._btn_crop_save_as)
         layout.addLayout(action_layout)
 
         return panel
@@ -1531,9 +1575,9 @@ class ImageEditorDialog(QMainWindow):
         layout.setSpacing(8)
 
         # ── Title ──────────────────────────────────────────────
-        title_label = QLabel(tr("Annotations & Mosaic"))
-        title_label.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
-        layout.addWidget(title_label)
+        self._lbl_anno_title = QLabel(tr("Annotations & Mosaic"))
+        self._lbl_anno_title.setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 4px;")
+        layout.addWidget(self._lbl_anno_title)
 
         # ── Undo / Redo row ────────────────────────────────────
         ur_layout = QHBoxLayout()
@@ -1548,7 +1592,7 @@ class ImageEditorDialog(QMainWindow):
         ur_layout.addWidget(self._btn_redo)
         layout.addLayout(ur_layout)
 
-        # ── Tool buttons (2×3 grid) ────────────────────────────
+        # ── Tool buttons (2×3 grid) ────────────────────
         from PySide6.QtWidgets import QGridLayout
         tools_layout = QGridLayout()
         tools_layout.setSpacing(4)
@@ -1559,11 +1603,17 @@ class ImageEditorDialog(QMainWindow):
             b.setIconSize(QSize(18, 18))
             return b
 
-        btn_rect   = _tb("draw-rectangle.png",   tr("Rectangle"))
-        btn_arrow  = _tb("go-next.png",           tr("Arrow"))
-        btn_free   = _tb("draw-freehand.png",     tr("Freehand"))
-        btn_mosaic = _tb("cm_thumbnailsview.png", tr("Mosaic"))
-        btn_text   = _tb("cm_edit.png",           tr("Text"))
+        self._btn_rect   = _tb("draw-rectangle.png",   tr("Rectangle"))
+        self._btn_arrow  = _tb("go-next.png",           tr("Arrow"))
+        self._btn_free   = _tb("draw-freehand.png",     tr("Freehand"))
+        self._btn_mosaic = _tb("cm_thumbnailsview.png", tr("Mosaic"))
+        self._btn_text   = _tb("cm_edit.png",           tr("Text"))
+
+        btn_rect = self._btn_rect
+        btn_arrow = self._btn_arrow
+        btn_free = self._btn_free
+        btn_mosaic = self._btn_mosaic
+        btn_text = self._btn_text
 
         tools_layout.addWidget(btn_rect,   0, 0)
         tools_layout.addWidget(btn_arrow,  0, 1)
@@ -1582,7 +1632,8 @@ class ImageEditorDialog(QMainWindow):
         # ── Color row ──────────────────────────────────────────
         color_layout = QHBoxLayout()
         color_layout.setSpacing(4)
-        color_layout.addWidget(QLabel(tr("Color:")))
+        self._lbl_color = QLabel(tr("Color:"))
+        color_layout.addWidget(self._lbl_color)
 
         # Current-color indicator square
         self._color_indicator = QPushButton()
@@ -1598,10 +1649,11 @@ class ImageEditorDialog(QMainWindow):
             btn.clicked.connect(lambda: self._set_color(QColor(hex_color)))
             return btn
 
-        btn_custom = QPushButton(tr("..."))
-        btn_custom.setFixedSize(34, 22)
-        btn_custom.setToolTip(tr("Custom color"))
-        btn_custom.clicked.connect(self._pick_color)
+        self._btn_custom_color = QPushButton(tr("..."))
+        self._btn_custom_color.setFixedSize(34, 22)
+        self._btn_custom_color.setToolTip(tr("Custom color"))
+        self._btn_custom_color.clicked.connect(self._pick_color)
+        btn_custom = self._btn_custom_color
 
         color_layout.addWidget(self._color_indicator)
         color_layout.addWidget(_preset("#FF0000"))
@@ -1615,7 +1667,8 @@ class ImageEditorDialog(QMainWindow):
         # ── Width slider ───────────────────────────────────────
         width_layout = QHBoxLayout()
         width_layout.setSpacing(6)
-        width_layout.addWidget(QLabel(tr("Width:")))
+        self._lbl_width = QLabel(tr("Width:"))
+        width_layout.addWidget(self._lbl_width)
         self._width_slider = QSlider(Qt.Orientation.Horizontal)
         self._width_slider.setRange(1, 20)
         self._width_slider.setValue(self.canvas.anno_width)
@@ -1630,7 +1683,8 @@ class ImageEditorDialog(QMainWindow):
         from PySide6.QtWidgets import QFontComboBox, QSpinBox
         font_layout = QHBoxLayout()
         font_layout.setSpacing(6)
-        font_layout.addWidget(QLabel(tr("Font:")))
+        self._lbl_font = QLabel(tr("Font:"))
+        font_layout.addWidget(self._lbl_font)
 
         from PySide6.QtWidgets import QCompleter
         self._font_combo = QFontComboBox()
@@ -1642,7 +1696,8 @@ class ImageEditorDialog(QMainWindow):
         self._font_combo.currentFontChanged.connect(self._on_font_family_changed)
         font_layout.addWidget(self._font_combo, stretch=1)
 
-        font_layout.addWidget(QLabel(tr("Size:")))
+        self._lbl_size = QLabel(tr("Size:"))
+        font_layout.addWidget(self._lbl_size)
         self._font_size_spin = QSpinBox()
         self._font_size_spin.setRange(8, 144)
         self._font_size_spin.setValue(self.canvas.anno_font_size)
@@ -1653,7 +1708,7 @@ class ImageEditorDialog(QMainWindow):
         layout.addLayout(font_layout)
 
         # ── Annotation list (collapsible) ──────────────────────
-        self._anno_group = QGroupBox(tr("Annotations (%d)") % 0)
+        self._anno_group = QGroupBox(safe_tr("Annotations (%d)", 0))
         self._anno_group.setCheckable(True)
         self._anno_group.setChecked(False)
         self._anno_group.setFlat(True)
@@ -1665,10 +1720,10 @@ class ImageEditorDialog(QMainWindow):
         self._anno_list.setAlternatingRowColors(True)
         anno_group_layout.addWidget(self._anno_list)
 
-        btn_delete_anno = QPushButton(self._get_icon("edit-delete.png"), tr("Delete Selected"))
-        btn_delete_anno.setIconSize(QSize(16, 16))
-        btn_delete_anno.clicked.connect(self._delete_selected_annotation)
-        anno_group_layout.addWidget(btn_delete_anno)
+        self._btn_delete_anno = QPushButton(self._get_icon("edit-delete.png"), tr("Delete Selected"))
+        self._btn_delete_anno.setIconSize(QSize(16, 16))
+        self._btn_delete_anno.clicked.connect(self._delete_selected_annotation)
+        anno_group_layout.addWidget(self._btn_delete_anno)
         layout.addWidget(self._anno_group)
 
         layout.addStretch()
@@ -1676,14 +1731,14 @@ class ImageEditorDialog(QMainWindow):
         # ── Save row ───────────────────────────────────────────
         action_layout = QHBoxLayout()
         action_layout.setSpacing(4)
-        btn_overwrite = QPushButton(self._get_icon("document-save.png"),    tr("Overwrite"))
-        btn_save_as   = QPushButton(self._get_icon("document-save-as.png"), tr("Save As"))
-        btn_overwrite.setIconSize(QSize(16, 16))
-        btn_save_as.setIconSize(QSize(16, 16))
-        btn_overwrite.clicked.connect(self._save_overwrite)
-        btn_save_as.clicked.connect(self._save_as)
-        action_layout.addWidget(btn_overwrite)
-        action_layout.addWidget(btn_save_as)
+        self._btn_anno_overwrite = QPushButton(self._get_icon("document-save.png"),    tr("Overwrite"))
+        self._btn_anno_save_as   = QPushButton(self._get_icon("document-save-as.png"), tr("Save As"))
+        self._btn_anno_overwrite.setIconSize(QSize(16, 16))
+        self._btn_anno_save_as.setIconSize(QSize(16, 16))
+        self._btn_anno_overwrite.clicked.connect(self._save_overwrite)
+        self._btn_anno_save_as.clicked.connect(self._save_as)
+        action_layout.addWidget(self._btn_anno_overwrite)
+        action_layout.addWidget(self._btn_anno_save_as)
         layout.addLayout(action_layout)
 
         return panel
@@ -1783,7 +1838,7 @@ class ImageEditorDialog(QMainWindow):
         list_item.setData(Qt.ItemDataRole.UserRole, id(item))
         self._anno_list.addItem(list_item)
         # Update group box title
-        self._anno_group.setTitle(tr("Annotations (%d)") % len(self._annotations))
+        self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
         # Push undo snapshot (image state only; item removal is tracked separately)
         self._push_undo()
 
@@ -1793,7 +1848,7 @@ class ImageEditorDialog(QMainWindow):
             return
         item_obj, label = self._annotations.pop(row)
         self._anno_list.takeItem(row)
-        self._anno_group.setTitle(tr("Annotations (%d)") % len(self._annotations))
+        self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
         # Remove from scene
         try:
             self.canvas.scene.removeItem(item_obj)
@@ -1818,7 +1873,7 @@ class ImageEditorDialog(QMainWindow):
                 if self._anno_list.item(i).text() == label:
                     self._anno_list.takeItem(i)
                     break
-            self._anno_group.setTitle(tr("Annotations (%d)") % len(self._annotations))
+            self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
             try:
                 self.canvas.scene.removeItem(item_obj)
             except Exception:
@@ -1909,19 +1964,19 @@ class ImageEditorDialog(QMainWindow):
             btn.clicked.connect(callback)
             return btn
 
-        btn_out = _tool_btn("", tr("Zoom Out"), self.canvas.zoom_out, icon_name="zoom-out.png", min_width=28)
+        self._btn_zoom_out = _tool_btn("", tr("Zoom Out"), self.canvas.zoom_out, icon_name="zoom-out.png", min_width=28)
         self.lbl_zoom = QLabel("100%")
         self.lbl_zoom.setFixedWidth(46)
         self.lbl_zoom.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        btn_in = _tool_btn("", tr("Zoom In"), self.canvas.zoom_in, icon_name="zoom-in.png", min_width=28)
-        btn_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size, min_width=36)
-        btn_fit = _tool_btn("", tr("Fit to Window"), self.canvas.zoom_fit_window, icon_name="view-fullscreen.png", min_width=28)
+        self._btn_zoom_in = _tool_btn("", tr("Zoom In"), self.canvas.zoom_in, icon_name="zoom-in.png", min_width=28)
+        self._btn_zoom_1_1 = _tool_btn("1:1", tr("Actual Size"), self.canvas.zoom_actual_size, min_width=36)
+        self._btn_zoom_fit = _tool_btn("", tr("Fit to Window"), self.canvas.zoom_fit_window, icon_name="view-fullscreen.png", min_width=28)
 
-        layout.addWidget(btn_out)
+        layout.addWidget(self._btn_zoom_out)
         layout.addWidget(self.lbl_zoom)
-        layout.addWidget(btn_in)
-        layout.addWidget(btn_1_1)
-        layout.addWidget(btn_fit)
+        layout.addWidget(self._btn_zoom_in)
+        layout.addWidget(self._btn_zoom_1_1)
+        layout.addWidget(self._btn_zoom_fit)
 
         return bar
 
@@ -2127,12 +2182,16 @@ class ImageEditorDialog(QMainWindow):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Intercept window close to protect against losing unsaved changes."""
+        if hasattr(self, '_unsubscribe_i18n') and callable(self._unsubscribe_i18n):
+            self._unsubscribe_i18n()
+            self._unsubscribe_i18n = None
+
         if self._is_modified():
             base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
             res = QMessageBox.warning(
                 self,
                 tr("Unsaved Changes"),
-                tr("Image '%s' has unsaved changes.\nDo you want to save before closing?") % base,
+                safe_tr("Image '%s' has unsaved changes.\nDo you want to save before closing?", base),
                 QMessageBox.StandardButton.Save
                 | QMessageBox.StandardButton.Discard
                 | QMessageBox.StandardButton.Cancel,
@@ -2153,3 +2212,185 @@ class ImageEditorDialog(QMainWindow):
         else:
             self.closed.emit()
             event.accept()
+
+    def retranslate_ui(self, lang: str | None = None) -> None:
+        """Dynamically retranslate all labels, buttons, tooltips and titles."""
+        self.setWindowTitle(tr("Image Editor") + " - " + self.filename)
+
+        # Tool strip tooltips
+        if hasattr(self, '_btn_tool_crop'):
+            self._btn_tool_crop.setToolTip(tr("Crop"))
+        if hasattr(self, '_btn_tool_heal'):
+            self._btn_tool_heal.setToolTip(tr("Heal"))
+        if hasattr(self, '_btn_tool_annotate'):
+            self._btn_tool_annotate.setToolTip(tr("Annotate"))
+        if hasattr(self, '_btn_tool_watermark'):
+            self._btn_tool_watermark.setToolTip(tr("Watermark"))
+
+        # Crop panel
+        if hasattr(self, '_lbl_crop_title'):
+            self._lbl_crop_title.setText(tr("Crop & Transform"))
+        if hasattr(self, '_lbl_aspect_ratio'):
+            self._lbl_aspect_ratio.setText(tr("Aspect Ratio:"))
+        if hasattr(self, '_combo_ratio') and self._combo_ratio.count() > 0:
+            self._combo_ratio.setItemText(0, tr("Freeform"))
+        if hasattr(self, '_btn_start_crop'):
+            self._btn_start_crop.setText(tr("Select Area"))
+        if hasattr(self, '_btn_apply_crop'):
+            self._btn_apply_crop.setText(tr("Apply Crop"))
+        if hasattr(self, '_resize_group'):
+            self._resize_group.setTitle(tr("Resize Image"))
+        if hasattr(self, '_radio_proportional'):
+            self._radio_proportional.setText(tr("Proportional"))
+        if hasattr(self, '_radio_custom_size'):
+            self._radio_custom_size.setText(tr("Custom Size"))
+        if hasattr(self, '_lbl_w'):
+            self._lbl_w.setText(tr("W:"))
+        if hasattr(self, '_lbl_h'):
+            self._lbl_h.setText(tr("H:"))
+        if hasattr(self, '_lbl_scale'):
+            self._lbl_scale.setText(tr("Scale:"))
+        if hasattr(self, '_btn_apply_resize'):
+            self._btn_apply_resize.setText(tr("Apply Resize"))
+        if hasattr(self, '_lbl_fine_rot') and hasattr(self, '_slider_fine_rot'):
+            self._lbl_fine_rot.setText(f"{tr('Straighten:')} {self._slider_fine_rot.value()}°")
+        if hasattr(self, '_btn_reset_rot'):
+            self._btn_reset_rot.setText(tr("Reset"))
+        if hasattr(self, '_btn_rot_ccw'):
+            self._btn_rot_ccw.setText(tr("Rotate Left"))
+        if hasattr(self, '_btn_rot_cw'):
+            self._btn_rot_cw.setText(tr("Rotate Right"))
+        if hasattr(self, '_btn_flip_h'):
+            self._btn_flip_h.setText(tr("Flip Horizontal"))
+        if hasattr(self, '_btn_flip_v'):
+            self._btn_flip_v.setText(tr("Flip Vertical"))
+        if hasattr(self, '_btn_crop_overwrite'):
+            self._btn_crop_overwrite.setText(tr("Overwrite"))
+        if hasattr(self, '_btn_crop_save_as'):
+            self._btn_crop_save_as.setText(tr("Save As"))
+
+        # Heal panel
+        if hasattr(self, '_lbl_heal_title'):
+            self._lbl_heal_title.setText(tr("Touch-up / Healing"))
+        if hasattr(self, '_lbl_intensity') and hasattr(self, '_slider_intensity'):
+            self._lbl_intensity.setText(f"{tr('Intensity:')} {self._slider_intensity.value()}%")
+        if hasattr(self, '_btn_contrast'):
+            self._btn_contrast.setText(tr("Contrast Enhance"))
+        if hasattr(self, '_btn_bw'):
+            self._btn_bw.setText(tr("B&W Document"))
+        if hasattr(self, '_btn_soft'):
+            self._btn_soft.setText(tr("Soft Enhance"))
+        if hasattr(self, '_btn_beautify'):
+            self._btn_beautify.setText(tr("Portrait Beautify"))
+        if hasattr(self, '_btn_upscale'):
+            self._btn_upscale.setText(tr("2x HD Upscale"))
+        if hasattr(self, '_btn_heal_overwrite'):
+            self._btn_heal_overwrite.setText(tr("Overwrite"))
+        if hasattr(self, '_btn_heal_save_as'):
+            self._btn_heal_save_as.setText(tr("Save As"))
+
+        # Annotation panel
+        if hasattr(self, '_lbl_anno_title'):
+            self._lbl_anno_title.setText(tr("Annotations & Mosaic"))
+        if hasattr(self, '_btn_undo'):
+            self._btn_undo.setText(tr("Undo"))
+        if hasattr(self, '_btn_redo'):
+            self._btn_redo.setText(tr("Redo"))
+        if hasattr(self, '_btn_rect'):
+            self._btn_rect.setText(tr("Rectangle"))
+        if hasattr(self, '_btn_arrow'):
+            self._btn_arrow.setText(tr("Arrow"))
+        if hasattr(self, '_btn_free'):
+            self._btn_free.setText(tr("Freehand"))
+        if hasattr(self, '_btn_mosaic'):
+            self._btn_mosaic.setText(tr("Mosaic"))
+        if hasattr(self, '_btn_text'):
+            self._btn_text.setText(tr("Text"))
+        if hasattr(self, '_lbl_color'):
+            self._lbl_color.setText(tr("Color:"))
+        if hasattr(self, '_color_indicator'):
+            self._color_indicator.setToolTip(tr("Current color"))
+        if hasattr(self, '_btn_custom_color'):
+            self._btn_custom_color.setToolTip(tr("Custom color"))
+        if hasattr(self, '_lbl_width'):
+            self._lbl_width.setText(tr("Width:"))
+        if hasattr(self, '_lbl_font'):
+            self._lbl_font.setText(tr("Font:"))
+        if hasattr(self, '_lbl_size'):
+            self._lbl_size.setText(tr("Size:"))
+        if hasattr(self, '_anno_group'):
+            self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
+        if hasattr(self, '_btn_delete_anno'):
+            self._btn_delete_anno.setText(tr("Delete Selected"))
+        if hasattr(self, '_btn_anno_overwrite'):
+            self._btn_anno_overwrite.setText(tr("Overwrite"))
+        if hasattr(self, '_btn_anno_save_as'):
+            self._btn_anno_save_as.setText(tr("Save As"))
+
+        # Watermark panel
+        if hasattr(self, '_lbl_wm_title'):
+            self._lbl_wm_title.setText(tr("Watermark"))
+        if hasattr(self, '_btn_wm_clear'):
+            self._btn_wm_clear.setText(tr("Clear"))
+        if hasattr(self, '_btn_mode_add'):
+            self._btn_mode_add.setText(tr("Add Watermark"))
+        if hasattr(self, '_btn_mode_remove'):
+            self._btn_mode_remove.setText(tr("Remove Watermark"))
+        if hasattr(self, '_lbl_wm_presets'):
+            self._lbl_wm_presets.setText(tr("Presets:"))
+        if hasattr(self, '_btn_pre_tiled'):
+            self._btn_pre_tiled.setText(tr("Tiled Anti-Copy"))
+        if hasattr(self, '_btn_pre_stamp'):
+            self._btn_pre_stamp.setText(tr("Confidential Stamp"))
+        if hasattr(self, '_btn_pre_banner'):
+            self._btn_pre_banner.setText(tr("Audit Banner"))
+        if hasattr(self, '_btn_pre_single'):
+            self._btn_pre_single.setText(tr("Single Mark"))
+        if hasattr(self, '_lbl_wm_type'):
+            self._lbl_wm_type.setText(tr("Type:"))
+        if hasattr(self, '_combo_wm_type') and self._combo_wm_type.count() >= 2:
+            self._combo_wm_type.setItemText(0, tr("Text Watermark"))
+            self._combo_wm_type.setItemText(1, tr("Image Watermark"))
+        if hasattr(self, '_txt_wm_input'):
+            self._txt_wm_input.setPlaceholderText(tr("Enter watermark text..."))
+        if hasattr(self, '_btn_choose_img'):
+            self._btn_choose_img.setText(tr("Choose Image..."))
+        if hasattr(self, '_lbl_wm_place'):
+            self._lbl_wm_place.setText(tr("Placement:"))
+        if hasattr(self, '_combo_wm_place') and self._combo_wm_place.count() >= 5:
+            self._combo_wm_place.setItemText(0, tr("Tiled"))
+            self._combo_wm_place.setItemText(1, tr("Center"))
+            self._combo_wm_place.setItemText(2, tr("Bottom Right"))
+            self._combo_wm_place.setItemText(3, tr("Top Left"))
+            self._combo_wm_place.setItemText(4, tr("Free Drag"))
+        if hasattr(self, '_lbl_wm_color'):
+            self._lbl_wm_color.setText(tr("Color:"))
+        if hasattr(self, '_lbl_wm_opacity') and hasattr(self, '_slider_opacity'):
+            self._lbl_wm_opacity.setText(f"{tr('Opacity:')} {self._slider_opacity.value()}%")
+        if hasattr(self, '_lbl_wm_angle') and hasattr(self, '_slider_angle'):
+            self._lbl_wm_angle.setText(f"{tr('Angle:')} {self._slider_angle.value()}°")
+        if hasattr(self, '_lbl_wm_size') and hasattr(self, '_slider_size'):
+            self._lbl_wm_size.setText(f"{tr('Size:')} {self._slider_size.value()}pt")
+        if hasattr(self, '_lbl_wm_removal'):
+            self._lbl_wm_removal.setText(tr("Removal Tools:"))
+        if hasattr(self, '_btn_brush_remove'):
+            self._btn_brush_remove.setText(tr("Manual Brush"))
+        if hasattr(self, '_btn_box_remove'):
+            self._btn_box_remove.setText(tr("Smart Box"))
+        if hasattr(self, '_lbl_brush_size') and hasattr(self, '_slider_brush_size'):
+            self._lbl_brush_size.setText(f"{tr('Brush:')} {self._slider_brush_size.value()}px")
+        if hasattr(self, '_btn_wm_overwrite'):
+            self._btn_wm_overwrite.setText(tr("Overwrite"))
+        if hasattr(self, '_btn_wm_save_as'):
+            self._btn_wm_save_as.setText(tr("Save As"))
+
+        # Status bar
+        if hasattr(self, '_btn_zoom_out'):
+            self._btn_zoom_out.setToolTip(tr("Zoom Out"))
+        if hasattr(self, '_btn_zoom_in'):
+            self._btn_zoom_in.setToolTip(tr("Zoom In"))
+        if hasattr(self, '_btn_zoom_1_1'):
+            self._btn_zoom_1_1.setToolTip(tr("Actual Size"))
+        if hasattr(self, '_btn_zoom_fit'):
+            self._btn_zoom_fit.setToolTip(tr("Fit to Window"))
+        self._update_image_info_label()

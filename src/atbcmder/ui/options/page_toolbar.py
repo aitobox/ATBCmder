@@ -376,7 +376,7 @@ class ToolbarEditorBase(QWidget):
             reg = get_registry()
             cmd_info = reg.get_info(item.command_id)
             if cmd_info and cmd_info.description:
-                tooltip = tr(cmd_info.description)
+                tooltip = tr(cmd_info.description)  # i18n: dynamic
 
         label = item.label_override or tooltip or item.command_id or item.item_type
             
@@ -411,7 +411,7 @@ class ToolbarEditorBase(QWidget):
             reg = get_registry()
             cmd_info = reg.get_info(item.command_id)
             if cmd_info and cmd_info.description:
-                default_tooltip = tr(cmd_info.description)
+                default_tooltip = tr(cmd_info.description)  # i18n: dynamic
                 
         self.tooltip_edit.setPlaceholderText(default_tooltip)
         self.tooltip_edit.setText(item.tooltip or "")
@@ -513,7 +513,7 @@ class ToolbarEditorBase(QWidget):
             reg = get_registry()
             cmd_info = reg.get_info(item.command_id)
             if cmd_info and cmd_info.description:
-                default_tooltip = tr(cmd_info.description)
+                default_tooltip = tr(cmd_info.description)  # i18n: dynamic
         self.tooltip_edit.setPlaceholderText(default_tooltip)
             
         self.icon_preview.setIcon(get_action_icon(item.command_id, item.icon_name))

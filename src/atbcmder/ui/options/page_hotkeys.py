@@ -517,7 +517,7 @@ def _cmd_desc(cmd: str) -> str:
         parts = re.sub(r'([A-Z])([A-Z][a-z])', r'\1 \2', parts)
         parts = parts.replace("_", " ")
         # Call tr() so if a translation is added later, it will be translated
-        return tr(parts.strip())
+        return tr(parts.strip())  # i18n: dynamic
         
     return cmd
 

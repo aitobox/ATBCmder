@@ -150,7 +150,15 @@ def change_language(language: Optional[str]) -> str:
             except TypeError:
                 cb()
         except Exception as exc:
-            name = getattr(cb, "__name__", repr(cb))
+            try:
+                name = getattr(cb, "__name__", repr(cb))
+            except Exception:
+                name = "<deleted>"
+            if "already deleted" in str(exc):
+                try:
+                    _subscribers.remove(cb)
+                except ValueError:
+                    pass
             print(f"i18n: subscriber {name} raised: {exc!r}", file=sys.stderr)
 
     return resolved

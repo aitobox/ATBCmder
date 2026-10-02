@@ -32,7 +32,6 @@ from ..core import i18n
 from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
 from .. import __version__
-from ..locale.tooltips_text import TooltipsMainWindow
 from ..core.fs_model import FileEntry, NUM_COLS, COL_IDX, FileSystemModel, _path_match_key
 from ..core.session_manager import SessionManager, SessionState
 from ..core.file_ops import (
@@ -519,7 +518,8 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
         self.cmd_prompt.setToolTip(
-            f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{tr(TooltipsMainWindow.CMD_PROMPT_HINT)}"
+            f"{tr('Execute system commands directly.\n\nUse \'cd\' to quickly change the panel\'s directory.\nUse UP/DOWN arrows for command history.')}\n"
+            f"{tr('Press \'/\' to activate command mode.')}"
         )
         self.cmd_edit = SemanticCommandEdit(self.cmd_line_widget)
         self.cmd_edit.setObjectName("CmdEdit")
@@ -1164,7 +1164,8 @@ class MainWindow(QMainWindow):
             model = self.active_panel.current_model()
             path = model.current_path
             self.cmd_prompt.setToolTip(
-                f"{tr(TooltipsMainWindow.CMD_PROMPT)}\n{tr(TooltipsMainWindow.CMD_PROMPT_HINT)}\n{path}"
+                f"{tr('Execute system commands directly.\n\nUse \'cd\' to quickly change the panel\'s directory.\nUse UP/DOWN arrows for command history.')}\n"
+                f"{tr('Press \'/\' to activate command mode.')}\n{path}"
             )
             prompt_format = (
                 tr("[Semantic] %s $") if model.is_semantic_results else tr("%s $")
@@ -1385,8 +1386,8 @@ class MainWindow(QMainWindow):
         if not description:
             description = item.command_id or ""
 
-        translated_desc = tr(description)
-        action_text = tr(item.label_override) if item.label_override else translated_desc
+        translated_desc = tr(description)  # i18n: dynamic
+        action_text = tr(item.label_override) if item.label_override else translated_desc  # i18n: dynamic
         action = QAction(icon, action_text, parent)
         action.setToolTip(translated_desc)
         action.setStatusTip(translated_desc)
@@ -1912,13 +1913,13 @@ class MainWindow(QMainWindow):
         # 5. Network Menu
         network_menu = menubar.addMenu(tr("&Network"))
         act_net_connect = QAction(tr("&Quick Connect..."), self)
-        act_net_connect.setToolTip(tr(TooltipsMainWindow.NET_CONNECT))
+        act_net_connect.setToolTip(tr("Connect without saving.\n\nEnter host details directly to establish a temporary connection."))
         act_net_connect.triggered.connect(self.cmd_NetworkConnect)
         network_menu.addAction(act_net_connect)
         add_act("cm_NetworkConnect", act_net_connect)
 
         act_manage_conn = QAction(tr("&Manage Connections..."), self)
-        act_manage_conn.setToolTip(tr(TooltipsMainWindow.MANAGE_CONN))
+        act_manage_conn.setToolTip(tr("Connection Manager.\n\nAdd, edit, delete and connect to saved FTP/SFTP/Samba connections."))
         act_manage_conn.triggered.connect(self.cmd_ManageConnections)
         network_menu.addAction(act_manage_conn)
         add_act("cm_ManageConnections", act_manage_conn)

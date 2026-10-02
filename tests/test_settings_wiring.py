@@ -419,6 +419,7 @@ class TestEditorAutoIndent(unittest.TestCase):
         with patch("atbcmder.core.config.Config", return_value=mock_cfg):
             from atbcmder.ui.editor.code_editor import CodeEditorWidget
             editor = CodeEditorWidget()
+            editor.apply_editor_settings()
             editor.setPlainText("    def foo():")
             # Move cursor to end of document
             cursor = editor.textCursor()

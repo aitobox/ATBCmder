@@ -36,10 +36,10 @@ class CodeEditorWidget(CodeViewerWidget):
         self._block_indent: int = 0
         self._find_word_at_cursor: bool = True
         self._wait_time_ms: int = 2000
+        self._auto_indent: bool = True
 
         # Pygments syntax highlighter
         self.highlighter: PygmentsHighlighter = PygmentsHighlighter(self.document())
-        self.apply_editor_settings()
 
     def apply_editor_settings(self, cfg: Any = None) -> None:
         """Apply editor configuration options from settings dialog."""

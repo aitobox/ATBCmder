@@ -26,6 +26,22 @@ from atbcmder.ui.diff_viewer import DiffViewerDialog, DiffEditor
 
 
 class TestDiffViewerDialog:
+    @pytest.fixture(autouse=True)
+    def auto_discard(self):
+        """Auto-answer the 'Save changes before closing?' dialog with Discard.
+
+        DiffViewerDialog marks editors as modified when content is loaded.
+        Without this fixture, dlg.close() blocks on a QMessageBox waiting for
+        user input, hanging the entire test session.
+        """
+        from unittest.mock import patch
+        from PySide6.QtWidgets import QMessageBox
+        with patch(
+            "atbcmder.ui.diff_viewer.QMessageBox.question",
+            return_value=QMessageBox.StandardButton.Discard,
+        ):
+            yield
+
     def test_opens_with_identical_files(self, qapp, tmp_path):
         f = tmp_path / "same.txt"
         f.write_text("line1\nline2\nline3\n")

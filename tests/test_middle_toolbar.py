@@ -426,8 +426,8 @@ def test_middle_toolbar_compact_sizing_and_proportions(qtbot):
     cfg = Config()
     assert cfg.get("middle_toolbar", "icon_size") == 24
     assert cfg.get("middle_toolbar", "bar_size") == 24
-    assert cfg.get("toolbar", "icon_size") == 32
-    assert cfg.get("toolbar", "bar_size") == 36
+    assert cfg.get("toolbar", "icon_size") == 38
+    assert cfg.get("toolbar", "bar_size") == 42
 
     left = QWidget()
     right = QWidget()
@@ -465,6 +465,6 @@ def test_middle_toolbar_compact_sizing_and_proportions(qtbot):
 
     main_page = ToolbarOptionsPage()
     qtbot.addWidget(main_page)
-    assert main_page.bar_slider.value() == 36
-    assert main_page.icon_slider.value() == 32
+    assert main_page.bar_slider.value() == 42
+    assert main_page.icon_slider.value() == 38
 

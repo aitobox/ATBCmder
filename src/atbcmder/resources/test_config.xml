@@ -535,8 +535,8 @@
     <help_lang Value="en"/>
   </language>
   <toolbar>
-    <bar_size Value="36"/>
-    <icon_size Value="32"/>
+    <bar_size Value="42"/>
+    <icon_size Value="38"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
   </toolbar>

@@ -179,8 +179,8 @@ _DEFAULTS: dict[str, Any] = {
         "help_lang": "en",
     },
     "toolbar": {
-        "bar_size": 36,
-        "icon_size": 32,
+        "bar_size": 42,
+        "icon_size": 38,
         "flat_buttons": True,
         "show_captions": False,
     },

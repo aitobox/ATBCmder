@@ -458,21 +458,6 @@ class ThumbnailItemDelegate(RenameDelegate):
             painter.setBrush(bg_color)
             painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
 
-            # Circular checkmark badge in upper-right corner
-            badge_size = 18
-            badge_rect = QRect(card_rect.right() - badge_size - 3, card_rect.top() + 3, badge_size, badge_size)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(badge_bg)
-            painter.drawEllipse(badge_rect)
-
-            check_pen = QPen(badge_fg, 1.8)
-            check_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-            check_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
-            painter.setPen(check_pen)
-            cx, cy = badge_rect.center().x(), badge_rect.center().y()
-            painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
-            painter.drawLine(cx - 1, cy + 3, cx + 4, cy - 3)
-
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
 
@@ -496,4 +481,26 @@ class ThumbnailItemDelegate(RenameDelegate):
         opt.state &= ~QStyle.StateFlag.State_HasFocus
         opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
+        # Paint icon and text
         super().paint(painter, opt, index)
+
+        # Draw checkmark badge AFTER icon/text so it appears on top
+        if is_selected:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+            badge_size = 18
+            badge_rect = QRect(card_rect.right() - badge_size - 3, card_rect.top() + 3, badge_size, badge_size)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(badge_bg)
+            painter.drawEllipse(badge_rect)
+
+            check_pen = QPen(badge_fg, 1.8)
+            check_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+            check_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+            painter.setPen(check_pen)
+            cx, cy = badge_rect.center().x(), badge_rect.center().y()
+            painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
+            painter.drawLine(cx - 1, cy + 3, cx + 4, cy - 3)
+
+            painter.restore()

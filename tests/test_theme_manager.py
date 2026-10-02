@@ -154,4 +154,60 @@ def test_no_pseudo_font_families_in_src() -> None:
             )
 
 
+def test_spinbox_stylesheet_and_icons() -> None:
+    """Verify QSpinBox and QDoubleSpinBox styling rules and icon file presence."""
+    from pathlib import Path
+    import re
+    
+    for qss_name, qss in [("STYLISH_LIGHT_QSS", STYLISH_LIGHT_QSS), ("STYLISH_DARK_QSS", STYLISH_DARK_QSS)]:
+        assert "QSpinBox::up-button" in qss, f"{qss_name} missing QSpinBox::up-button"
+        assert "QSpinBox::down-button" in qss, f"{qss_name} missing QSpinBox::down-button"
+        assert "QSpinBox::up-arrow" in qss, f"{qss_name} missing QSpinBox::up-arrow"
+        assert "QSpinBox::down-arrow" in qss, f"{qss_name} missing QSpinBox::down-arrow"
+        assert "QDoubleSpinBox::up-button" in qss, f"{qss_name} missing QDoubleSpinBox::up-button"
+        assert "QDoubleSpinBox::down-button" in qss, f"{qss_name} missing QDoubleSpinBox::down-button"
+        assert "padding: 2px 2px 2px 6px;" in qss, f"{qss_name} missing stepper padding"
+        
+        # Verify no un-replaced placeholder remains
+        assert "__CHEVRON_" not in qss, f"{qss_name} contains unreplaced icon placeholders"
+
+        # Check all url("...") SVG icon files referenced in qss actually exist
+        urls = re.findall(r'url\("([^"]+)"\)', qss)
+        for url in urls:
+            if url.endswith(".svg"):
+                p = Path(url)
+                assert p.exists(), f"Referenced icon {url} does not exist on disk"
+                assert p.stat().st_size > 0, f"Icon {url} is empty"
+
+
+def test_spinbox_widget_render(qtbot, qapp: QApplication) -> None:
+    """Verify QSpinBox and QDoubleSpinBox can be created, styled, and stepped without error."""
+    from PySide6.QtWidgets import QSpinBox, QDoubleSpinBox
+    
+    manager = ThemeManager.instance()
+    manager.apply("stylish")
+    
+    spin = QSpinBox()
+    spin.setRange(0, 100)
+    spin.setValue(50)
+    spin.setSuffix("%")
+    qtbot.addWidget(spin)
+    spin.show()
+    
+    spin.stepUp()
+    assert spin.value() == 51
+    spin.stepDown()
+    assert spin.value() == 50
+    
+    dspin = QDoubleSpinBox()
+    dspin.setRange(0.0, 10.0)
+    dspin.setValue(1.5)
+    qtbot.addWidget(dspin)
+    dspin.show()
+    
+    dspin.stepUp()
+    assert dspin.value() > 1.5
+
+
+
 

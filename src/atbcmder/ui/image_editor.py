@@ -1425,7 +1425,7 @@ class ImageEditorDialog(QMainWindow):
         self._spin_scale.setRange(1, 1000)
         self._spin_scale.setValue(100)
         self._spin_scale.setSuffix("%")
-        self._spin_scale.setFixedWidth(65)
+        self._spin_scale.setFixedWidth(80)
         scale_row.addWidget(self._spin_scale)
         scale_row.addStretch()
         resize_group_layout.addLayout(scale_row)
@@ -1701,7 +1701,7 @@ class ImageEditorDialog(QMainWindow):
         self._font_size_spin = QSpinBox()
         self._font_size_spin.setRange(8, 144)
         self._font_size_spin.setValue(self.canvas.anno_font_size)
-        self._font_size_spin.setFixedWidth(50)
+        self._font_size_spin.setFixedWidth(58)
         self._font_size_spin.valueChanged.connect(self._on_font_size_changed)
         font_layout.addWidget(self._font_size_spin)
         

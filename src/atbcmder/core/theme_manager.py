@@ -13,6 +13,11 @@ _ICONS_DIR = Path(__file__).parent.parent / "resources" / "icons"
 _CHEVRON_DOWN_SVG = (_ICONS_DIR / "chevron_down.svg").as_posix()
 _CHEVRON_DOWN_HOVER_SVG = (_ICONS_DIR / "chevron_down_hover.svg").as_posix()
 _CHEVRON_DOWN_DARK_SVG = (_ICONS_DIR / "chevron_down_dark.svg").as_posix()
+_CHEVRON_DOWN_DARK_HOVER_SVG = (_ICONS_DIR / "chevron_down_dark_hover.svg").as_posix()
+_CHEVRON_UP_SVG = (_ICONS_DIR / "chevron_up.svg").as_posix()
+_CHEVRON_UP_HOVER_SVG = (_ICONS_DIR / "chevron_up_hover.svg").as_posix()
+_CHEVRON_UP_DARK_SVG = (_ICONS_DIR / "chevron_up_dark.svg").as_posix()
+_CHEVRON_UP_DARK_HOVER_SVG = (_ICONS_DIR / "chevron_up_dark_hover.svg").as_posix()
 
 
 def create_dark_palette() -> QPalette:
@@ -167,7 +172,7 @@ QMenu::separator {
 }
 
 /* Inputs & Text Fields */
-QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
+QLineEdit, QTextEdit, QPlainTextEdit {
     background-color: #FFFFFF;
     color: #1D1D1F;
     border: 1px solid #D0D8E4;
@@ -178,13 +183,103 @@ QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
     selection-background-color: #007AFF;
     selection-color: #FFFFFF;
 }
-QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
     border: 1px solid #007AFF;
 }
-QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QSpinBox:disabled {
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled {
     background-color: #F7FAFD;
     color: #A0AEC0;
     border-color: #E2E8F0;
+}
+
+/* SpinBox & DoubleSpinBox - macOS Native Integrated Stepper */
+QSpinBox, QDoubleSpinBox {
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+    border: 1px solid #D0D8E4;
+    border-radius: 6px;
+    padding: 2px 2px 2px 6px;
+    font-size: 13px;
+    min-height: 24px;
+    selection-background-color: #007AFF;
+    selection-color: #FFFFFF;
+}
+QSpinBox:hover, QDoubleSpinBox:hover {
+    border-color: #8EBCEB;
+}
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #007AFF;
+}
+QSpinBox:disabled, QDoubleSpinBox:disabled {
+    background-color: #F7FAFD;
+    color: #A0AEC0;
+    border-color: #E2E8F0;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 18px;
+    height: 12px;
+    border-top-right-radius: 5px;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+    background-color: transparent;
+    margin-top: 1px;
+    margin-right: 1px;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+QSpinBox::up-button:pressed, QDoubleSpinBox::up-button:pressed {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+QSpinBox::up-button:disabled, QDoubleSpinBox::up-button:disabled {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url("__CHEVRON_UP_SVG__");
+    width: 8px;
+    height: 8px;
+}
+QSpinBox::up-arrow:hover, QDoubleSpinBox::up-arrow:hover {
+    image: url("__CHEVRON_UP_HOVER_SVG__");
+}
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {
+    image: none;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 18px;
+    height: 12px;
+    border-bottom-right-radius: 5px;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    border-top: 0.5px solid rgba(0, 0, 0, 0.06);
+    background-color: transparent;
+    margin-bottom: 1px;
+    margin-right: 1px;
+}
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+QSpinBox::down-button:disabled, QDoubleSpinBox::down-button:disabled {
+    border-left-color: transparent;
+    border-top-color: transparent;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url("__CHEVRON_DOWN_SVG__");
+    width: 8px;
+    height: 8px;
+}
+QSpinBox::down-arrow:hover, QDoubleSpinBox::down-arrow:hover {
+    image: url("__CHEVRON_DOWN_HOVER_SVG__");
+}
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {
+    image: none;
 }
 
 /* Buttons */
@@ -785,7 +880,7 @@ QMenu::separator {
 }
 
 /* Inputs & Text Fields */
-QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
+QLineEdit, QTextEdit, QPlainTextEdit {
     background-color: #1C1C1E;
     color: #F5F5F7;
     border: 1px solid #3A3A3C;
@@ -796,13 +891,103 @@ QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
     selection-background-color: #0A84FF;
     selection-color: #FFFFFF;
 }
-QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
     border: 1px solid #0A84FF;
 }
-QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled, QSpinBox:disabled {
+QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled {
     background-color: #252528;
     color: #636366;
     border-color: #333336;
+}
+
+/* SpinBox & DoubleSpinBox - macOS Native Integrated Stepper (Dark) */
+QSpinBox, QDoubleSpinBox {
+    background-color: #1C1C1E;
+    color: #F5F5F7;
+    border: 1px solid #3A3A3C;
+    border-radius: 6px;
+    padding: 2px 2px 2px 6px;
+    font-size: 13px;
+    min-height: 24px;
+    selection-background-color: #0A84FF;
+    selection-color: #FFFFFF;
+}
+QSpinBox:hover, QDoubleSpinBox:hover {
+    border-color: #636366;
+}
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #0A84FF;
+}
+QSpinBox:disabled, QDoubleSpinBox:disabled {
+    background-color: #252528;
+    color: #636366;
+    border-color: #333336;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 18px;
+    height: 12px;
+    border-top-right-radius: 5px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+    background-color: transparent;
+    margin-top: 1px;
+    margin-right: 1px;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+QSpinBox::up-button:pressed, QDoubleSpinBox::up-button:pressed {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+QSpinBox::up-button:disabled, QDoubleSpinBox::up-button:disabled {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url("__CHEVRON_UP_DARK_SVG__");
+    width: 8px;
+    height: 8px;
+}
+QSpinBox::up-arrow:hover, QDoubleSpinBox::up-arrow:hover {
+    image: url("__CHEVRON_UP_DARK_HOVER_SVG__");
+}
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {
+    image: none;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 18px;
+    height: 12px;
+    border-bottom-right-radius: 5px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+    background-color: transparent;
+    margin-bottom: 1px;
+    margin-right: 1px;
+}
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+QSpinBox::down-button:disabled, QDoubleSpinBox::down-button:disabled {
+    border-left-color: transparent;
+    border-top-color: transparent;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url("__CHEVRON_DOWN_DARK_SVG__");
+    width: 8px;
+    height: 8px;
+}
+QSpinBox::down-arrow:hover, QDoubleSpinBox::down-arrow:hover {
+    image: url("__CHEVRON_DOWN_DARK_HOVER_SVG__");
+}
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {
+    image: none;
 }
 
 /* Buttons */
@@ -1538,11 +1723,16 @@ STYLISH_LIGHT_QSS = (
     _STYLISH_TEMPLATE
     .replace("__CHEVRON_DOWN_SVG__", _CHEVRON_DOWN_SVG)
     .replace("__CHEVRON_DOWN_HOVER_SVG__", _CHEVRON_DOWN_HOVER_SVG)
+    .replace("__CHEVRON_UP_SVG__", _CHEVRON_UP_SVG)
+    .replace("__CHEVRON_UP_HOVER_SVG__", _CHEVRON_UP_HOVER_SVG)
 )
 
 STYLISH_DARK_QSS = (
     _STYLISH_DARK_TEMPLATE
     .replace("__CHEVRON_DOWN_DARK_SVG__", _CHEVRON_DOWN_DARK_SVG)
+    .replace("__CHEVRON_DOWN_DARK_HOVER_SVG__", _CHEVRON_DOWN_DARK_HOVER_SVG)
+    .replace("__CHEVRON_UP_DARK_SVG__", _CHEVRON_UP_DARK_SVG)
+    .replace("__CHEVRON_UP_DARK_HOVER_SVG__", _CHEVRON_UP_DARK_HOVER_SVG)
 )
 
 STYLISH_QSS = STYLISH_LIGHT_QSS

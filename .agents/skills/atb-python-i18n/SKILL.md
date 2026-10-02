@@ -1,9 +1,9 @@
 ---
-name: atbcmder-i18n-workflow
+name: atb-python-i18n
 description: Use when adding i18n support to UI widgets, extracting new translatable strings, updating or refining translation catalogs, compiling .mo files, or debugging internationalization and language-switching in ATBCmder
 ---
 
-# ATBCmder i18n & Localization Workflow
+# ATB Python i18n & Localization Workflow
 
 ## Overview
 Standardized pipeline and engineering rules for internationalization (i18n) in ATBCmder. Covers AST-safe source string markup, curated terminology glossaries, automated translation synchronization across all 31 supported languages, runtime PySide6 widget retranslation, and placeholder safety verification.

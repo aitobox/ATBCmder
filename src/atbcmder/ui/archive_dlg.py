@@ -258,7 +258,7 @@ class ArchiveDialog(QDialog):
             from atbcmder.core.config import Config
             cfg = Config()
             default_fmt = cfg.get("packer", "default_format", default="zip").lower()
-            default_lvl = int(cfg.get("packer", "default_level", default=5))
+            default_lvl = int(cfg.get("packer", "compression_level", default=cfg.get("packer", "default_level", default=5)))
 
             fmt_map = {
                 "zip": ("ZIP", ".zip"),
@@ -406,7 +406,7 @@ class ArchiveDialog(QDialog):
             if pwd == "": pwd = None
             self.status_lbl.setText(tr("Extracting archive..."))
             from atbcmder.core.config import Config
-            overwrite_default = bool(Config().get("packer", "overwrite_on_extract", default=False))
+            overwrite_default = bool(Config().get("packer", "extract_overwrite", default=Config().get("packer", "overwrite_on_extract", default=False)))
             self.worker = ExtractWorker(
                 self.archive_input.text(),
                 self.dest_input.text(),
@@ -473,21 +473,29 @@ class ArchiveDialog(QDialog):
             QMessageBox.information(self, tr("Success"), message)
             self.accept()
         else:
-            QMessageBox.critical(self, tr("Failed"), message)
-            self.status_lbl.setText(tr("Operation failed."))
+            if message not in (tr("Cancelled."), tr("Operation stopped by user.")):
+                QMessageBox.critical(self, tr("Failed"), message)
+                self.status_lbl.setText(tr("Operation failed."))
+            else:
+                self.status_lbl.setText(message)
 
     def _on_stop(self) -> None:
-        if self.worker:
+        if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
             self.worker.cancel()
-            self.worker.wait()
-        self._on_worker_finished(False, tr("Operation stopped by user."))
+            self.worker.wait(1000)
+        self.start_btn.setEnabled(True)
+        self.stop_btn.setEnabled(False)
+        self.progress_bar.setVisible(False)
+        self.status_lbl.setText(tr("Operation stopped by user."))
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
         self.start_btn.setFocus()
 
     def closeEvent(self, event) -> None:
-        self._on_stop()
+        if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
+            self.worker.cancel()
+            self.worker.wait(1000)
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

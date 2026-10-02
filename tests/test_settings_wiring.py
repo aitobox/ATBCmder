@@ -365,11 +365,27 @@ class TestPackerSettingsWiring(unittest.TestCase):
                 self.assertEqual(dlg.level_combo.currentIndex(), 3)  # Maximum
                 dlg.close()
 
+    def test_archive_dialog_reads_canonical_packer_keys(self):
+        mock_cfg = _make_cfg({
+            "packer.default_format": "zip",
+            "packer.compression_level": 0,
+            "packer.extract_overwrite": True,
+        })
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg), \
+             patch("PySide6.QtWidgets.QMessageBox.critical") as mock_critical:
+            from atbcmder.ui.archive_dlg import ArchiveDialog
+            with patch.object(ArchiveDialog, "_load_preview"):
+                dlg = ArchiveDialog(["file1.txt"], "/tmp", extract_mode=False)
+                self.assertEqual(dlg.level_combo.currentIndex(), 1)  # Store (level 0)
+                dlg.close()
+                mock_critical.assert_not_called()
+
     def test_extract_worker_reads_overwrite_default(self):
         mock_cfg = _make_cfg({
-            "packer.overwrite_on_extract": True,
+            "packer.extract_overwrite": True,
         })
-        with patch("atbcmder.core.config.Config", return_value=mock_cfg):
+        with patch("atbcmder.core.config.Config", return_value=mock_cfg), \
+             patch("PySide6.QtWidgets.QMessageBox.critical") as mock_critical:
             from atbcmder.ui.archive_dlg import ArchiveDialog
             with patch.object(ArchiveDialog, "_load_preview"), \
                  patch("atbcmder.ui.archive_dlg.ExtractWorker") as mock_worker_cls:
@@ -379,6 +395,14 @@ class TestPackerSettingsWiring(unittest.TestCase):
                     "test.zip", "/tmp", password=None, overwrite_by_default=True
                 )
                 dlg.close()
+                mock_critical.assert_not_called()
+
+    def test_split_link_dialog_close_no_popup(self):
+        from atbcmder.ui.split_link_dlg import SplitLinkDialog
+        with patch("PySide6.QtWidgets.QMessageBox.critical") as mock_critical:
+            dlg = SplitLinkDialog("/tmp/file.txt")
+            dlg.close()
+            mock_critical.assert_not_called()
 
 
 # ---------------------------------------------------------------------------

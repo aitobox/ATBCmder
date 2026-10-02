@@ -323,20 +323,31 @@ class SplitLinkDialog(QDialog):
             QMessageBox.information(self, tr("Success"), message)
             self.accept()
         else:
-            QMessageBox.critical(self, tr("Failed"), message)
-            self.status_label.setText(tr("Operation failed."))
+            if message not in (tr("Cancelled."), tr("Operation stopped by user.")):
+                QMessageBox.critical(self, tr("Failed"), message)
+                self.status_label.setText(tr("Operation failed."))
+            else:
+                self.status_label.setText(message)
 
     def _on_stop(self) -> None:
-        if self.split_worker:
+        if self.split_worker and hasattr(self.split_worker, "isRunning") and self.split_worker.isRunning():
             self.split_worker.cancel()
-            self.split_worker.wait()
-        if self.combine_worker:
+            self.split_worker.wait(1000)
+        if self.combine_worker and hasattr(self.combine_worker, "isRunning") and self.combine_worker.isRunning():
             self.combine_worker.cancel()
-            self.combine_worker.wait()
-        self._on_worker_finished(False, tr("Operation stopped by user."))
+            self.combine_worker.wait(1000)
+        self.start_btn.setEnabled(True)
+        self.stop_btn.setEnabled(False)
+        self.progress_bar.setVisible(False)
+        self.status_label.setText(tr("Operation stopped by user."))
 
     def closeEvent(self, event) -> None:
-        self._on_stop()
+        if self.split_worker and hasattr(self.split_worker, "isRunning") and self.split_worker.isRunning():
+            self.split_worker.cancel()
+            self.split_worker.wait(1000)
+        if self.combine_worker and hasattr(self.combine_worker, "isRunning") and self.combine_worker.isRunning():
+            self.combine_worker.cancel()
+            self.combine_worker.wait(1000)
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

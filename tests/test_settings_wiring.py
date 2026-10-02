@@ -277,20 +277,26 @@ class TestApplyToolbarAppearanceBarSize(unittest.TestCase):
         # Simulate the relevant block from apply_toolbar_appearance
         icon_size = mock_cfg.get("toolbar", "icon_size", default=24)
         bar_size = mock_cfg.get("toolbar", "bar_size", default=24)
+        show_captions = mock_cfg.get("toolbar", "show_captions", default=False)
+        min_h = max(40, bar_size + 8, icon_size + 14)
+        if show_captions:
+            min_h = max(min_h, icon_size + 30)
 
         mock_toolbar.setIconSize(MagicMock())
-        mock_toolbar.setMinimumHeight(bar_size + 8)
-        mock_toolbar.setMaximumHeight(bar_size + 8)
+        mock_toolbar.setMinimumHeight(min_h)
+        mock_toolbar.setMaximumHeight(min_h)
 
         mock_toolbar.setMinimumHeight.assert_called_once_with(48)
         mock_toolbar.setMaximumHeight.assert_called_once_with(48)
 
     def test_bar_size_default(self):
-        """Default bar_size (24) should produce height 32 (24+8)."""
+        """Default bar_size (24) should produce comfortable height 40 (not squashed to 32)."""
         cfg_overrides = {}
         mock_cfg = _make_cfg(cfg_overrides)
         bar_size = mock_cfg.get("toolbar", "bar_size", default=24)
-        self.assertEqual(bar_size + 8, 32)
+        icon_size = mock_cfg.get("toolbar", "icon_size", default=24)
+        min_h = max(40, bar_size + 8, icon_size + 14)
+        self.assertEqual(min_h, 40)
 
 
 # ---------------------------------------------------------------------------

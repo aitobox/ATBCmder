@@ -1300,7 +1300,8 @@ class MainWindow(QMainWindow):
                     btn = QToolButton(self)
                     btn.setText(item.tooltip or "")
                     if item.icon_name:
-                        btn.setIcon(get_action_icon(item.command_id or "", item.icon_name))
+                        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=24))
+                        btn.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
                     btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
                     menu = QMenu(btn)
                     for child in item.children:
@@ -1328,14 +1329,19 @@ class MainWindow(QMainWindow):
         self.toolbar_mgr.load()
         self.populate_toolbar()
 
-        icon_size = self._cfg.get("toolbar", "icon_size", default=24)
+        icon_size = int(self._cfg.get("toolbar", "icon_size", default=24))
         self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
 
-        bar_size = self._cfg.get("toolbar", "bar_size", default=24)
-        self.main_toolbar.setMinimumHeight(bar_size + 8)
-        self.main_toolbar.setMaximumHeight(bar_size + 8)
-
+        bar_size = int(self._cfg.get("toolbar", "bar_size", default=24))
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
+
+        # Ensure height comfortably accommodates icon_size, button padding, and any captions
+        min_h = max(40, bar_size + 8, icon_size + 14)
+        if show_captions:
+            min_h = max(min_h, icon_size + 30)
+        self.main_toolbar.setMinimumHeight(min_h)
+        self.main_toolbar.setMaximumHeight(min_h)
+
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         else:
@@ -1368,10 +1374,11 @@ class MainWindow(QMainWindow):
             a.setSeparator(True)
             return a
 
+        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=24)) if hasattr(self, "_cfg") and self._cfg else 24
         if item.item_type == "menu":
             menu = QMenu(item.tooltip or "", parent)
             if item.icon_name:
-                menu.setIcon(get_action_icon(item.command_id or "", item.icon_name))
+                menu.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
             for child in item.children:
                 child_action = self._create_toolbar_action(child, menu)
                 if child_action:
@@ -1381,7 +1388,7 @@ class MainWindow(QMainWindow):
         if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
             return None
 
-        icon = get_action_icon(item.command_id or "", item.icon_name)
+        icon = get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
 
         # Use description for tooltip/statustip if possible
         description = item.tooltip

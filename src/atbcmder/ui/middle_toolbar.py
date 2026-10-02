@@ -335,7 +335,11 @@ class MiddleToolBarWidget(QWidget):
             elif tb_item.item_type == "button":
                 btn = QToolButton()
                 btn.setCursor(Qt.CursorShape.PointingHandCursor)
-                icon = get_action_icon(tb_item.command_id, tb_item.icon_name)
+                cfg = getattr(main_window, "_cfg", None) or self._last_cfg
+                icon_sz = 24
+                if cfg:
+                    icon_sz = int(cfg.get("middle_toolbar", "icon_size", default=24))
+                icon = get_action_icon(tb_item.command_id, tb_item.icon_name, size=icon_sz)
                 btn.setIcon(icon)
 
                 cmd_id = tb_item.command_id
@@ -376,18 +380,23 @@ class MiddleToolBarWidget(QWidget):
         if bar_size is None:
             bar_size = cfg.get("middle_toolbar", "button_size", default=24)
         bar_size = int(bar_size)
-        icon_size = cfg.get("middle_toolbar", "icon_size", default=16)
+        icon_size = cfg.get("middle_toolbar", "icon_size", default=24)
+        icon_size = int(icon_size)
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
 
+        # Button size must comfortably house icon_size without crushing
+        btn_size = max(32, bar_size, icon_size + 8)
+
         if self._is_horizontal_panels:
-            self.setFixedHeight(bar_size + 10)
+            h = max(38, btn_size + 8)
+            self.setFixedHeight(h)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
-            self.setMaximumHeight(bar_size + 10)
+            self.setMaximumHeight(h)
         else:
-            w = bar_size + 10
+            w = max(40, btn_size + 8)
             self.setFixedWidth(w)
             self.setMinimumHeight(100)
             self.setMaximumHeight(16777215)
@@ -398,25 +407,25 @@ class MiddleToolBarWidget(QWidget):
             item = self.layout.itemAt(i)
             if not item:
                 continue
-            w = item.widget()
-            if isinstance(w, QToolButton):
-                w.setIconSize(QSize(icon_size, icon_size))
-                w.setFixedSize(QSize(bar_size, bar_size))
-                w.setToolButtonStyle(
+            w_btn = item.widget()
+            if isinstance(w_btn, QToolButton):
+                w_btn.setIconSize(QSize(icon_size, icon_size))
+                w_btn.setFixedSize(QSize(btn_size, btn_size))
+                w_btn.setToolButtonStyle(
                     Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)
                 if flat_buttons:
-                    w.setStyleSheet(
+                    w_btn.setStyleSheet(
                         "QToolButton { border: 1px solid transparent; background: transparent;"
                         " border-radius: 4px; }"
                         " QToolButton:hover { background: rgba(0,122,255,0.10);"
                         " border-color: rgba(0,122,255,0.25); }")
                 else:
-                    w.setStyleSheet(
+                    w_btn.setStyleSheet(
                         "QToolButton { border: 1px solid #D0D8E4; border-radius: 4px;"
                         " background: #FFFFFF; }"
                         " QToolButton:hover { background: #EEF5FD; border-color: #8EBCEB; }")
-                w.setCursor(Qt.CursorShape.PointingHandCursor)
+                w_btn.setCursor(Qt.CursorShape.PointingHandCursor)
 
         for btn in self.findChildren(QToolButton):
             btn.setCursor(Qt.CursorShape.PointingHandCursor)

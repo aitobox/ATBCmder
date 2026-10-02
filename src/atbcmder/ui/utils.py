@@ -58,16 +58,18 @@ def _render_svg_icon(svg_path: str, dark: bool, size: int) -> QIcon:
 
     renderer = QSvgRenderer(data)
     icon = QIcon()
-    target_rect = QRectF(0, 0, size, size)
-    for scale in (1, 2, 3):
-        px = size * scale
-        pixmap = QPixmap(px, px)
-        pixmap.setDevicePixelRatio(scale)
-        pixmap.fill(Qt.GlobalColor.transparent)
-        painter = QPainter(pixmap)
-        renderer.render(painter, target_rect)
-        painter.end()
-        icon.addPixmap(pixmap)
+    render_sizes = {size, 16} if size != 16 else {16}
+    for s in render_sizes:
+        target_rect = QRectF(0, 0, s, s)
+        for scale in (1, 2, 3):
+            px = s * scale
+            pixmap = QPixmap(px, px)
+            pixmap.setDevicePixelRatio(scale)
+            pixmap.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(pixmap)
+            renderer.render(painter, target_rect)
+            painter.end()
+            icon.addPixmap(pixmap)
 
     return icon
 
@@ -182,7 +184,7 @@ _FALLBACKS: dict[str, str] = {
 # Public API
 # ---------------------------------------------------------------------------
 
-def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIcon:
+def get_action_icon(command_id: str | None, icon_name: str | None = None, size: int = 24) -> QIcon:
     """
     Load the best available icon for an action or UI component.
 
@@ -194,8 +196,6 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None) -> QIc
       5. Legacy PNG file by command_id
       6. Empty QIcon()
     """
-    size = 24  # default; callers can override via lucide_icon() directly
-
     # --- 1. Lucide via icon_name (direct or mapped) ---
     if icon_name:
         lucide_name = _LUCIDE_MAP.get(icon_name, icon_name)

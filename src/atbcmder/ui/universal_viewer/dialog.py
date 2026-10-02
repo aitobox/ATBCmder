@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import Qt, QSize
+from PySide6.QtCore import Qt, QSize, Signal
 from PySide6.QtGui import QAction, QKeyEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QLineEdit,
@@ -48,6 +48,8 @@ class UniversalViewerDialog(QMainWindow):
     reference; the window uses ``Qt.Window`` flags so it appears as an
     independent top-level window, not a child sheet.
     """
+
+    closed = Signal()
 
     def __init__(
         self,
@@ -663,3 +665,15 @@ class UniversalViewerDialog(QMainWindow):
                 return
 
         super().keyPressEvent(event)
+
+    def closeEvent(self, event) -> None:
+        """Clean up active panel resources on close."""
+        current = self.stack.currentWidget()
+        if hasattr(current, "cleanup") and callable(getattr(current, "cleanup")):
+            try:
+                current.cleanup()
+            except Exception:
+                pass
+        super().closeEvent(event)
+        if event.isAccepted():
+            self.closed.emit()

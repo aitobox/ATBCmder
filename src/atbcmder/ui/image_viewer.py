@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QSize, QEvent, QTimer
+from PySide6.QtCore import Qt, QSize, QEvent, QTimer, Signal
 from PySide6.QtGui import (
     QPixmap, QKeyEvent, QWheelEvent, QMovie, QImageReader,
     QKeySequence, QShortcut, QBrush, QColor, QPainter, QPalette
@@ -46,6 +46,8 @@ class ImageViewerDialog(QMainWindow):
     MIN_ZOOM = 0.1
     MAX_ZOOM = 10.0
     ZOOM_STEP = 1.25
+
+    closed = Signal()
 
     def __init__(
         self,
@@ -486,3 +488,9 @@ class ImageViewerDialog(QMainWindow):
         self.actual_btn.setText(tr("1:1"))
         self.close_btn.setText(tr("Close"))
         self._update_info()
+
+    def closeEvent(self, event) -> None:
+        self._pixmap = QPixmap()
+        super().closeEvent(event)
+        if event.isAccepted():
+            self.closed.emit()

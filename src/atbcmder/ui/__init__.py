@@ -1,5 +1,6 @@
-# UI package
-from .audio_player_dialog import AudioPlayerDialog
-from .file_panel import DriveComboBox
+"""UI package for ATBCmder."""
+from __future__ import annotations
 
-__all__ = ["AudioPlayerDialog", "DriveComboBox"]
+# Eager imports removed to allow submodules to be imported on-demand
+# without cascading the entire widget hierarchy into memory.
+__all__: list[str] = []

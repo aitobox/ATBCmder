@@ -6,13 +6,19 @@ from pathlib import Path
 
 import pytest
 
-# Skip if no display available (CI environments).
-pytestmark = pytest.mark.skipif(
-    os.environ.get("DISPLAY") is None and os.environ.get("WAYLAND_DISPLAY") is None
+# Skip only in headless Linux environments that have no display server and no
+# offscreen backend.  On macOS, Qt uses the native ``cocoa`` platform without
+# DISPLAY/WAYLAND_DISPLAY, so those env-var checks must be bypassed.
+import sys
+
+_no_display = (
+    sys.platform != "darwin"
+    and os.environ.get("DISPLAY") is None
+    and os.environ.get("WAYLAND_DISPLAY") is None
     and os.environ.get("QT_QPA_PLATFORM") != "offscreen"
-    and not os.environ.get("CI"),
-    reason="No display available",
+    and not os.environ.get("CI")
 )
+pytestmark = pytest.mark.skipif(_no_display, reason="No display available")
 
 from PySide6.QtWidgets import QApplication
 
@@ -502,3 +508,51 @@ class TestDiffViewerSafetyAndUX:
         dlg._editor_left.set_modified(False)
         dlg._editor_right.set_modified(False)
         dlg.close()
+
+
+class TestDiffViewerMemoryCleanup:
+    """Verify that closeEvent releases the large diff buffers (Phase 4 memory fix)."""
+
+    @pytest.fixture(autouse=True)
+    def auto_discard(self):
+        from unittest.mock import patch
+        from PySide6.QtWidgets import QMessageBox
+        with patch("atbcmder.ui.diff_viewer.QMessageBox.question",
+                   return_value=QMessageBox.StandardButton.Discard):
+            yield
+
+    def test_close_clears_result_and_buffers(self, qapp, tmp_path):
+        """After close(), _result is None and both editors are empty."""
+        f_left = tmp_path / "left.txt"
+        f_right = tmp_path / "right.txt"
+        f_left.write_text("aaa\nbbb\nccc\n")
+        f_right.write_text("aaa\nXXX\nccc\n")
+
+        dlg = DiffViewerDialog(str(f_left), str(f_right))
+        # Confirm diff result is populated before close
+        assert dlg._result is not None
+        assert len(dlg._result.hunks) == 1
+        assert dlg._editor_left.toPlainText() != ""
+
+        dlg.close()
+
+        # Phase 4 cleanup: result and buffers must be released
+        assert dlg._result is None
+        assert dlg._hunk_positions == []
+        assert dlg._editor_left.toPlainText() == ""
+        assert dlg._editor_right.toPlainText() == ""
+
+    def test_close_stops_debounce_timer(self, qapp, tmp_path):
+        """Debounce timer must be stopped on close to avoid dangling callbacks."""
+        f = tmp_path / "same.txt"
+        f.write_text("line1\nline2\n")
+        dlg = DiffViewerDialog(str(f), str(f))
+        dlg.show()  # closeEvent only fires on shown windows on some Qt platforms
+        # Manually activate the timer to simulate a pending re-compare debounce
+        dlg._debounce_timer.start(5000)
+        assert dlg._debounce_timer.isActive() is True
+
+        dlg.close()
+
+        assert dlg._debounce_timer.isActive() is False
+

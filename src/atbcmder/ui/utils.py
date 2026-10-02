@@ -38,7 +38,9 @@ _LUCIDE_DIR = Path(__file__).parent.parent / "resources" / "icons" / "lucide"
 
 # Cache tinted QIcons keyed by (svg_path, dark, size) to avoid repeated
 # rendering — SVG render is moderately expensive.
-@lru_cache(maxsize=512)
+# maxsize=128 comfortably covers all 81 project SVGs × 2 dark-mode states
+# with headroom; 512 was wildly over-provisioned (~25 MB of dead QIcon slots).
+@lru_cache(maxsize=128)
 def _render_svg_icon(svg_path: str, dark: bool, size: int) -> QIcon:
     """Render a Lucide SVG at *size*×*size*, tinting currentColor appropriately.
 

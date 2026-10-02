@@ -179,21 +179,27 @@ class FileEntry:
     @property
     def pinyin_initials(self) -> str:
         if self._pinyin is None:
-            try:
-                from pypinyin import lazy_pinyin, Style
-                self._pinyin = "".join(lazy_pinyin(self.name, style=Style.FIRST_LETTER)).lower()
-            except ImportError:
+            if self.name.isascii():
                 self._pinyin = self.name.lower()
+            else:
+                try:
+                    from pypinyin import lazy_pinyin, Style
+                    self._pinyin = "".join(lazy_pinyin(self.name, style=Style.FIRST_LETTER)).lower()
+                except ImportError:
+                    self._pinyin = self.name.lower()
         return self._pinyin
 
     @property
     def pinyin_full(self) -> str:
         if self._pinyin_full is None:
-            try:
-                from pypinyin import lazy_pinyin
-                self._pinyin_full = "".join(lazy_pinyin(self.name)).lower()
-            except ImportError:
+            if self.name.isascii():
                 self._pinyin_full = self.name.lower()
+            else:
+                try:
+                    from pypinyin import lazy_pinyin
+                    self._pinyin_full = "".join(lazy_pinyin(self.name)).lower()
+                except ImportError:
+                    self._pinyin_full = self.name.lower()
         return self._pinyin_full
 
     @property
@@ -939,6 +945,14 @@ class FileSystemModel(QAbstractTableModel):
             except (TypeError, RuntimeError, Exception):
                 pass
         self._isdir_checkers.clear()
+
+        # Clear large data structures and entry lists to free memory immediately
+        self._all_entries.clear()
+        self._entries.clear()
+        self._pending_entries.clear()
+        self._last_attr_snapshot.clear()
+        self._semantic_snapshot = None
+        self._selected.clear()
 
     def cleanup(self) -> None:
         self.shutdown()
@@ -2405,29 +2419,94 @@ def _format_size(size: int) -> str:
     return f"{size / 1024 ** 3:.2f} GB"
 
 
-def _icon_for_entry(entry: FileEntry) -> QIcon:
-    """Return a system icon for the file entry."""
-    from PySide6.QtWidgets import QFileIconProvider
-    from PySide6.QtCore import QFileInfo
-    import os
+_shared_icon_provider = None
+# Extension → QIcon cache with a hard LRU cap so exotic directories with
+# thousands of unique file types don't accumulate unbounded QIcon objects.
+# 200 covers all common extensions many times over.
+_ICON_CACHE_MAX = 200
+_icon_cache: "OrderedDict[str, QIcon]"
 
-    provider = QFileIconProvider()
+
+def _icon_cache_init() -> "OrderedDict[str, QIcon]":
+    from collections import OrderedDict as _OD
+    return _OD()
+
+
+# Lazily initialise so the import of collections is deferred until first use.
+try:
+    _icon_cache  # type: ignore[used-before-def]
+except NameError:
+    from collections import OrderedDict as _OD
+    _icon_cache = _OD()
+
+
+def _icon_cache_get(key: str) -> "QIcon | None":
+    global _icon_cache
+    val = _icon_cache.get(key)
+    if val is not None:
+        _icon_cache.move_to_end(key)
+    return val
+
+
+def _icon_cache_set(key: str, icon: "QIcon") -> None:
+    global _icon_cache
+    _icon_cache[key] = icon
+    _icon_cache.move_to_end(key)
+    if len(_icon_cache) > _ICON_CACHE_MAX:
+        _icon_cache.popitem(last=False)
+
+
+def _icon_cache_clear() -> None:
+    """Clear the extension icon cache (e.g. after a theme switch)."""
+    global _icon_cache
+    _icon_cache.clear()
+
+
+def _get_icon_provider():
+    global _shared_icon_provider
+    if _shared_icon_provider is None:
+        from PySide6.QtWidgets import QFileIconProvider
+        _shared_icon_provider = QFileIconProvider()
+    return _shared_icon_provider
+
+
+def _icon_for_entry(entry: FileEntry) -> QIcon:
+    """Return a system icon for the file entry with extension-level LRU caching."""
+    provider = _get_icon_provider()
+    from PySide6.QtWidgets import QFileIconProvider
 
     if entry.is_dir:
-        return provider.icon(QFileIconProvider.IconType.Folder)
+        cached = _icon_cache_get("__folder__")
+        if cached is not None:
+            return cached
+        ic = provider.icon(QFileIconProvider.IconType.Folder)
+        _icon_cache_set("__folder__", ic)
+        return ic
+
+    ext = entry.ext
+    # For common extensions, cache by extension to avoid LaunchServices syscalls
+    if ext:
+        cached = _icon_cache_get(ext)
+        if cached is not None:
+            return cached
+        from PySide6.QtCore import QFileInfo
+        info = QFileInfo(f"dummy.{ext}")
+        ic = provider.icon(info)
+        if not ic.isNull():
+            _icon_cache_set(ext, ic)
+            return ic
 
     if not entry.path.startswith("vfs://") and os.path.exists(entry.path):
+        from PySide6.QtCore import QFileInfo
         info = QFileInfo(entry.path)
         return provider.icon(info)
 
-    ext = os.path.splitext(entry.name)[1]
-    if ext:
-        info = QFileInfo(f"dummy{ext}")
-        ic = provider.icon(info)
-        if not ic.isNull():
-            return ic
-
-    return provider.icon(QFileIconProvider.IconType.File)
+    cached = _icon_cache_get("__default_file__")
+    if cached is not None:
+        return cached
+    ic = provider.icon(QFileIconProvider.IconType.File)
+    _icon_cache_set("__default_file__", ic)
+    return ic
 
 
 # Module-level thumbnail manager singleton (lazy)

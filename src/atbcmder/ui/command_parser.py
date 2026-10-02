@@ -149,7 +149,8 @@ class CommandHistory:
     """Manages command line history (up/down arrows)."""
 
     def __init__(self, max_size: int = 200) -> None:
-        self._items: list[str] = []
+        from collections import deque
+        self._items: deque[str] = deque(maxlen=max_size)
         self._max_size = max_size
         self._cursor: int = -1       # current position for up/down navigation
 
@@ -160,9 +161,8 @@ class CommandHistory:
             return
         if self._items and self._items[-1] == command:
             return  # don't duplicate consecutive entries
+        # deque(maxlen) automatically drops the oldest entry when full — O(1).
         self._items.append(command)
-        if len(self._items) > self._max_size:
-            self._items.pop(0)
         self._cursor = len(self._items)
 
     def up(self) -> Optional[str]:
@@ -195,12 +195,16 @@ class CommandHistory:
     def save(self) -> None:
         """Save to config (persistence)."""
         from atbcmder.core.config import Config
-        Config().set("command_line", "history", self._items)
+        Config().set("command_line", "history", list(self._items))
 
     def load(self) -> None:
         """Load from config."""
         from atbcmder.core.config import Config
         raw = Config().get("command_line", "history", default=[])
         if isinstance(raw, list):
-            self._items = [str(x) for x in raw]
+            from collections import deque
+            self._items = deque(
+                (str(x) for x in raw[-self._max_size:]),
+                maxlen=self._max_size,
+            )
         self._cursor = len(self._items)

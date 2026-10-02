@@ -195,8 +195,12 @@ class TransferQueue(QThread):
 
                     worker.conflict_detected.connect(_on_conflict, Qt.ConnectionType.DirectConnection)
 
-                worker.start()
-                worker.wait()
+                try:
+                    worker.start()
+                    worker.wait()
+                finally:
+                    with QMutexLocker(self._mutex):
+                        task.worker = None
 
                 success = result["success"]
                 message = result["message"]

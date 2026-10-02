@@ -135,17 +135,12 @@ def has_full_disk_access() -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Bookmark flags (may be imported from Foundation; fall back to literals)
+# Bookmark flags (Apple Foundation constants; defined statically to avoid
+# loading PyObjC Foundation during application startup)
 # ---------------------------------------------------------------------------
 
-try:
-    from Foundation import (  # type: ignore[import]
-        NSURLBookmarkCreationWithSecurityScope,
-        NSURLBookmarkResolutionWithSecurityScope,
-    )
-except Exception:
-    NSURLBookmarkCreationWithSecurityScope = 2048   # type: ignore[assignment]
-    NSURLBookmarkResolutionWithSecurityScope = 1024  # type: ignore[assignment]
+NSURLBookmarkCreationWithSecurityScope: int = 2048
+NSURLBookmarkResolutionWithSecurityScope: int = 1024
 
 
 # ---------------------------------------------------------------------------

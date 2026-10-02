@@ -11,6 +11,7 @@ import hashlib
 import logging
 import os
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -30,7 +31,7 @@ from atbcmder.core.config import Config
 CACHE_DIR = Path.home() / ".cache" / "atbcmder" / "thumbnails"
 CACHE_VERSION = 1
 DEFAULT_SIZE = 128
-DEFAULT_MEMORY_CACHE_SIZE = 500  # number of pixmaps to keep in memory
+DEFAULT_MEMORY_CACHE_SIZE = 150  # number of pixmaps to keep in memory
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}
 
 
@@ -89,11 +90,19 @@ class ThumbnailManager(QObject):
         super().__init__()
         self._cache_dir = Path(cache_dir) if cache_dir else CACHE_DIR
         self._cache_dir.mkdir(parents=True, exist_ok=True)
-        self._memory_cache: dict[str, QPixmap] = {}
-        self._cache_order: list[str] = []  # LRU order, oldest first
+        self._memory_cache: OrderedDict[str, QPixmap] = OrderedDict()
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
         # C3-1: track in-flight workers to avoid duplicate decode for same file
         self._in_flight: dict[str, _ThumbnailWorker] = {}
+
+    @property
+    def _cache_order(self) -> list[str]:
+        """LRU order for backwards compatibility."""
+        return list(self._memory_cache.keys())
+
+    @_cache_order.setter
+    def _cache_order(self, val: list[str]) -> None:
+        pass
 
     # --- configuration ---
 
@@ -116,9 +125,7 @@ class ThumbnailManager(QObject):
 
         # Check memory cache
         if cache_key in self._memory_cache:
-            # Move to end (most recently used)
-            self._cache_order.remove(cache_key)
-            self._cache_order.append(cache_key)
+            self._memory_cache.move_to_end(cache_key)
             return self._memory_cache[cache_key]
 
         # Check disk cache
@@ -191,9 +198,17 @@ class ThumbnailManager(QObject):
     def clear_cache(self) -> None:
         """Clear all cached thumbnails (memory + disk)."""
         self._memory_cache.clear()
-        self._cache_order.clear()
         for entry in self._cache_dir.glob("*.png"):
             entry.unlink(missing_ok=True)
+
+    def clear_memory_cache(self) -> None:
+        """Clear only in-memory cache, keeping disk cache."""
+        self._memory_cache.clear()
+
+    def trim_memory_cache(self, target_size: int = 50) -> None:
+        """Trim memory cache down to target_size to reclaim memory."""
+        while len(self._memory_cache) > target_size:
+            self._memory_cache.popitem(last=False)
 
     # --- generation ---
 
@@ -235,17 +250,14 @@ class ThumbnailManager(QObject):
 
     def _store(self, cache_key: str, pixmap: QPixmap) -> None:
         """Store a pixmap in memory cache, evicting LRU if needed."""
-        if cache_key in self._memory_cache:
-            self._cache_order.remove(cache_key)
         self._memory_cache[cache_key] = pixmap
-        self._cache_order.append(cache_key)
+        self._memory_cache.move_to_end(cache_key)
         self._evict()
 
     def _evict(self) -> None:
         """Evict oldest entries if over max memory cache."""
-        while len(self._cache_order) > self._max_memory:
-            oldest = self._cache_order.pop(0)
-            self._memory_cache.pop(oldest, None)
+        while len(self._memory_cache) > self._max_memory:
+            self._memory_cache.popitem(last=False)
 
     # --- utility ---
 

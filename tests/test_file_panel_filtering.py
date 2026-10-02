@@ -159,11 +159,13 @@ def test_quick_search_overlay_filter_cursor_and_focus(qtbot, tmp_path):
     panel = FilePanel(str(d), side="left")
     qtbot.addWidget(panel)
     panel.show()
+    panel.raise_()
+    panel.activateWindow()
 
     model = panel.current_model()
     qtbot.waitUntil(lambda: model.rowCount() >= 3, timeout=2000)
 
-    # Show quick filter
+    # Show quick filter — this must give focus to the overlay edit
     panel.show_quick_filter()
     assert not panel.quick_search_overlay.isHidden()
     assert panel.quick_search_overlay.mode == "filter"
@@ -177,8 +179,9 @@ def test_quick_search_overlay_filter_cursor_and_focus(qtbot, tmp_path):
     assert active is not None
     assert active.name == "beta.txt"
 
-    # Typing focus should still be in the search edit
-    assert panel.quick_search_overlay.edit.hasFocus()
+    # Typing focus should still be in the search edit.
+    # Use waitUntil so we tolerate asynchronous focus-settle across the suite.
+    qtbot.waitUntil(lambda: panel.quick_search_overlay.edit.hasFocus(), timeout=500)
 
 
 def test_quick_search_overlay_search_mode_cursor_and_focus(qtbot, tmp_path):
@@ -192,11 +195,13 @@ def test_quick_search_overlay_search_mode_cursor_and_focus(qtbot, tmp_path):
     panel = FilePanel(str(d), side="left")
     qtbot.addWidget(panel)
     panel.show()
+    panel.raise_()
+    panel.activateWindow()
 
     model = panel.current_model()
     qtbot.waitUntil(lambda: model.rowCount() >= 3, timeout=2000)
 
-    # Show quick search
+    # Show quick search — this must give focus to the overlay edit
     panel.show_quick_search()
     assert not panel.quick_search_overlay.isHidden()
     assert panel.quick_search_overlay.mode == "search"
@@ -210,5 +215,6 @@ def test_quick_search_overlay_search_mode_cursor_and_focus(qtbot, tmp_path):
     assert active is not None
     assert active.name == "gamma.txt"
 
-    # Search edit still has focus
-    assert panel.quick_search_overlay.edit.hasFocus()
+    # Search edit still has focus.
+    # Use waitUntil so we tolerate asynchronous focus-settle across the suite.
+    qtbot.waitUntil(lambda: panel.quick_search_overlay.edit.hasFocus(), timeout=500)

@@ -1002,7 +1002,9 @@ class FilePanelTab(QWidget):
         self.lock_mode = "normal"
         self.tree_mode = "none"
         self.model = FileSystemModel(self)
-        self.vfs_model = VfsTableModel(parent=self)
+        self._vfs_model = None
+        self._tree_view = None
+        self._thumb_view = None
 
         # Connect model signals
         if hasattr(self.model, "loading_changed"):
@@ -1010,31 +1012,21 @@ class FilePanelTab(QWidget):
         if hasattr(self.model, "model_error"):
             self.model.model_error.connect(self.model_error.emit)
 
-        self.vfs_model.loading_changed.connect(self.loading_changed.emit)
-        self.vfs_model.model_error.connect(self.model_error.emit)
-
         # Table view (default)
         self.table_view = FileTableView(self.model, self, side=side)
-        # Thumbnail view (icon-mode grid)
-        self.thumb_view = ThumbnailView(self.model, self)
 
         # Stacked widget to switch between views
         self.stacked = QStackedWidget(self)
         self.table_idx = self.stacked.addWidget(self.table_view)
-        self.thumb_idx = self.stacked.addWidget(self.thumb_view)
+        self._thumb_idx = -1
         self.stacked.setCurrentIndex(self.table_idx)
 
         # ``self.view`` always points to whichever view is currently active.
         # Initially that's the table view.
         self.view = self.table_view
 
-        fs_root = os.path.abspath(os.sep)
-        self.tree_view = DirTreeView(fs_root, self)
-        self.tree_view.hide()
-
         # Replace QVBoxLayout's stacked widget with a QSplitter
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
-        self.splitter.addWidget(self.tree_view)
         self.splitter.addWidget(self.stacked)
 
         layout = QVBoxLayout(self)
@@ -1043,24 +1035,12 @@ class FilePanelTab(QWidget):
 
         self.setFocusProxy(self.table_view)
 
-        # Wire signals for BOTH views so switching is seamless
-        for v in (self.table_view, self.thumb_view):
-            v.activated_entry.connect(self._on_activated_entry)
-            v.space_pressed.connect(self.model.toggle_selection)
-            v.files_dropped.connect(self.files_dropped.emit)
-            if hasattr(v, "active_item_changed"):
-                v.active_item_changed.connect(self.active_item_changed.emit)
-            if hasattr(v, "drop_requested"):
-                v.drop_requested.connect(self.drop_requested.emit)
-            if hasattr(v, "quick_search_triggered"):
-                v.quick_search_triggered.connect(self.quick_search_triggered.emit)
+        # Wire signals for table view initially
+        self._wire_view_signals(self.table_view)
 
         self.model.path_changed.connect(self.path_changed.emit)
         self.model.cursor_restored.connect(self._on_cursor_restored)
         self.model.flat_view_changed.connect(self._on_flat_view_changed)
-
-        self.tree_view.path_selected.connect(self._on_tree_path_selected)
-        self.model.path_changed.connect(self.tree_view.sync_to_path)
 
         if initial_path.startswith("search://"):
             self.model._path = initial_path
@@ -1071,6 +1051,64 @@ class FilePanelTab(QWidget):
         else:
             self.model.navigate_to(initial_path, push_history=False)
 
+    def _wire_view_signals(self, v) -> None:
+        v.activated_entry.connect(self._on_activated_entry)
+        v.space_pressed.connect(self.model.toggle_selection)
+        v.files_dropped.connect(self.files_dropped.emit)
+        if hasattr(v, "active_item_changed"):
+            v.active_item_changed.connect(self.active_item_changed.emit)
+        if hasattr(v, "drop_requested"):
+            v.drop_requested.connect(self.drop_requested.emit)
+        if hasattr(v, "quick_search_triggered"):
+            v.quick_search_triggered.connect(self.quick_search_triggered.emit)
+
+    @property
+    def vfs_model(self):
+        if self._vfs_model is None:
+            from atbcmder.core.vfs_table_model import VfsTableModel
+            self._vfs_model = VfsTableModel(parent=self)
+            self._vfs_model.loading_changed.connect(self.loading_changed.emit)
+            self._vfs_model.model_error.connect(self.model_error.emit)
+        return self._vfs_model
+
+    @vfs_model.setter
+    def vfs_model(self, model) -> None:
+        self._vfs_model = model
+
+    @property
+    def tree_view(self):
+        if self._tree_view is None:
+            from .tree_view import DirTreeView
+            fs_root = os.path.abspath(os.sep)
+            self._tree_view = DirTreeView(fs_root, self)
+            self._tree_view.path_selected.connect(self._on_tree_path_selected)
+            self.model.path_changed.connect(self._tree_view.sync_to_path)
+            self.splitter.insertWidget(0, self._tree_view)
+            if self.tree_mode == "none":
+                self._tree_view.hide()
+            else:
+                self._tree_view.sync_to_path(self.model.current_path)
+        return self._tree_view
+
+    @property
+    def thumb_idx(self) -> int:
+        if self._thumb_idx == -1:
+            _ = self.thumb_view
+        return self._thumb_idx
+
+    @thumb_idx.setter
+    def thumb_idx(self, val: int) -> None:
+        self._thumb_idx = val
+
+    @property
+    def thumb_view(self):
+        if self._thumb_view is None:
+            from .thumbnail_view import ThumbnailView
+            self._thumb_view = ThumbnailView(self.model, self)
+            self._wire_view_signals(self._thumb_view)
+            self._thumb_idx = self.stacked.addWidget(self._thumb_view)
+        return self._thumb_view
+
     def _on_tree_path_selected(self, path: str) -> None:
         if path != self.model.current_path:
             self.model.navigate_to(path)
@@ -1078,7 +1116,8 @@ class FilePanelTab(QWidget):
     def set_tree_mode(self, mode: str) -> None:
         self.tree_mode = mode
         if mode == "none":
-            self.tree_view.hide()
+            if self._tree_view is not None:
+                self._tree_view.hide()
             self.stacked.show()
         elif mode == "tree_only":
             self.tree_view.show()
@@ -1090,7 +1129,10 @@ class FilePanelTab(QWidget):
     def _on_cursor_restored(self, row: int) -> None:
         if 0 <= row < self.model.rowCount():
             index = self.model.index(row, 0)
-            for view in (self.table_view, self.thumb_view):
+            views = [self.table_view]
+            if self._thumb_view is not None:
+                views.append(self._thumb_view)
+            for view in views:
                 view.setCurrentIndex(index)
                 selection_model = view.selectionModel()
                 if selection_model:
@@ -1135,8 +1177,9 @@ class FilePanelTab(QWidget):
     def set_thumbnail_view(self, enabled: bool) -> None:
         """Switch between table view and thumbnail (icon) view."""
         if enabled:
-            self.stacked.setCurrentIndex(self.thumb_idx)
-            self.view = self.thumb_view
+            th = self.thumb_view
+            self.stacked.setCurrentWidget(th)
+            self.view = th
             self.model.set_thumbnail_mode(True)
         else:
             self.stacked.setCurrentIndex(self.table_idx)
@@ -2576,12 +2619,18 @@ class FilePanel(QWidget):
                 pinyin_full=entry.pinyin_full,
             ):
                 idx = model.index(row, 0)
-                view.setCurrentIndex(idx)
+                # Drive the selection model directly with Current|NoUpdate so
+                # the visual cursor moves without emitting selectionChanged.
+                # selectionChanged can trigger connected slots that call
+                # setFocus() on the view, stealing focus from the overlay.
+                # view.setCurrentIndex() is intentionally NOT called here because
+                # it calls viewport().setFocus() internally.
                 selection_model = view.selectionModel()
                 if selection_model:
                     selection_model.setCurrentIndex(
                         idx,
-                        QItemSelectionModel.SelectionFlag.NoUpdate,
+                        QItemSelectionModel.SelectionFlag.Current
+                        | QItemSelectionModel.SelectionFlag.NoUpdate,
                     )
                 model.set_active_row(row)
                 view.scrollTo(idx, QAbstractItemView.ScrollHint.EnsureVisible)

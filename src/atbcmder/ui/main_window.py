@@ -921,6 +921,8 @@ class MainWindow(QMainWindow):
                 try:
                     from .utils import invalidate_icon_cache
                     invalidate_icon_cache()
+                    from ..core.fs_model import _icon_cache_clear
+                    _icon_cache_clear()
                 except Exception:
                     pass
                 QTimer.singleShot(0, self.populate_toolbar)
@@ -2593,6 +2595,8 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed viewer widget (C++ object deleted): %s", exc)
         self._open_viewers = valid_viewers
         self._open_viewers.append(viewer)
+        if hasattr(viewer, "closed"):
+            viewer.closed.connect(lambda: self._open_viewers.remove(viewer) if viewer in self._open_viewers else None)
         viewer.show()
         viewer.raise_()
         viewer.activateWindow()
@@ -2600,8 +2604,8 @@ class MainWindow(QMainWindow):
     def _show_editor(self, editor: EditorWindow) -> None:
         """Show a non-modal editor window and track it so GC doesn't destroy it.
 
-        Closed windows are pruned from the list each time a new editor opens,
-        keeping memory usage bounded.
+        Closed windows are pruned from the list immediately upon closing or each time
+        a new editor opens, keeping memory usage bounded.
         """
         valid_editors = []
         for e in self._open_editors:
@@ -2612,6 +2616,8 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed editor widget (C++ object deleted): %s", exc)
         self._open_editors = valid_editors
         self._open_editors.append(editor)
+        if hasattr(editor, "closed"):
+            editor.closed.connect(lambda: self._open_editors.remove(editor) if editor in self._open_editors else None)
         editor.show()
         editor.raise_()
         editor.activateWindow()
@@ -5303,6 +5309,7 @@ class MainWindow(QMainWindow):
         dlg.view_file_requested.connect(self._on_search_view_file)
         dlg.edit_file_requested.connect(self._on_search_edit_file)
         dlg.feed_to_listbox_requested.connect(self._on_search_feed_to_listbox)
+        dlg.destroyed.connect(lambda: self._search_dialogs.remove(dlg) if dlg in self._search_dialogs else None)
         self._search_dialogs.append(dlg)
         dlg.show()
 

@@ -44,6 +44,7 @@ class SearchDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Find Files"))
         self.resize(750, 550)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.initial_path = initial_path
         self.worker: BaseSearchWorker | None = None
         self._is_searching: bool = False
@@ -461,6 +462,8 @@ class SearchDialog(QDialog):
         self._stop_search()
         SearchDialog._last_pattern = self.pattern_input.text()
         SearchDialog._last_is_regex = self.regex_cb.isChecked()
+        self.results_list.clear()
+        self._found_filepaths.clear()
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

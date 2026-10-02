@@ -7,7 +7,7 @@ from __future__ import annotations
 import warnings
 
 import os
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QPlainTextEdit,
     QPushButton, QLabel, QLineEdit, QMessageBox, QCheckBox
@@ -19,6 +19,8 @@ from .highlighter import CodeHighlighter
 
 class ViewerDialog(QMainWindow):
     """Non-modal text viewer window (used for log files and similar plain text)."""
+
+    closed = Signal()
 
     def __init__(self, filepath: str, parent=None) -> None:
         warnings.warn("ViewerDialog is deprecated, use UniversalViewerDialog", DeprecationWarning, stacklevel=2)
@@ -130,3 +132,8 @@ class ViewerDialog(QMainWindow):
             found = self.text_edit.find(text)
             if not found:
                 QMessageBox.information(self, tr("Search"), tr("Text '%s' not found.") % text)
+
+    def closeEvent(self, event) -> None:
+        super().closeEvent(event)
+        if event.isAccepted():
+            self.closed.emit()

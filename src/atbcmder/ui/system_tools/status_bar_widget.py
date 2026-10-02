@@ -45,9 +45,8 @@ class StatusBarWidget(QWidget):
 
         self._build_ui()
 
-        # Initialize companion floating popup
-        self._popup = StatusPopup(parent=None, anchor_widget=self)
-        self._popup.open_full_requested.connect(self.open_full_requested.emit)
+        # Companion floating popup (lazy-initialized on demand)
+        self._popup: Optional[StatusPopup] = None
 
     def sizeHint(self) -> QSize:
         """Return preferred compact size."""
@@ -55,7 +54,11 @@ class StatusBarWidget(QWidget):
 
     @property
     def popup(self) -> StatusPopup:
-        """Companion floating detailed status popover."""
+        """Companion floating detailed status popover (lazy-initialized)."""
+        if self._popup is None:
+            from atbcmder.ui.system_tools.status_popup import StatusPopup
+            self._popup = StatusPopup(parent=None, anchor_widget=self)
+            self._popup.open_full_requested.connect(self.open_full_requested.emit)
         return self._popup
 
     @staticmethod
@@ -265,7 +268,7 @@ class StatusBarWidget(QWidget):
         )
 
         # Forward live update to popup if active
-        if self._popup.isVisible():
+        if self._popup is not None and self._popup.isVisible():
             self._popup.update_status(snap)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
@@ -278,15 +281,16 @@ class StatusBarWidget(QWidget):
 
     def toggle_popup(self) -> None:
         """Toggle visibility of floating status popover."""
-        if self._popup.isVisible():
+        if self._popup is not None and self._popup.isVisible():
             self._popup.hide()
         else:
+            p = self.popup
             if self._last_snapshot:
-                self._popup.update_status(self._last_snapshot)
+                p.update_status(self._last_snapshot)
             self._position_popup()
-            self._popup.show()
-            self._popup.raise_()
-            self._popup.activateWindow()
+            p.show()
+            p.raise_()
+            p.activateWindow()
 
     def _position_popup(self) -> None:
         """Calculate and position floating popup directly below the widget."""
@@ -294,8 +298,9 @@ class StatusBarWidget(QWidget):
         bottom_right = self.mapToGlobal(widget_rect.bottomRight())
         bottom_left = self.mapToGlobal(widget_rect.bottomLeft())
 
-        popup_w = max(380, self._popup.sizeHint().width())
-        popup_h = max(420, self._popup.sizeHint().height())
+        p = self.popup
+        popup_w = max(380, p.sizeHint().width())
+        popup_h = max(420, p.sizeHint().height())
 
         screen = self.screen() or QGuiApplication.primaryScreen()
         screen_geo = screen.availableGeometry() if screen else QRect(0, 0, 1920, 1080)

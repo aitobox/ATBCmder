@@ -6,6 +6,7 @@ import re
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import OrderedDict
 
 # C1-5 fix: prefer defusedxml to prevent XXE / billion-laughs attacks when
 # parsing user-provided template files. Falls back to stdlib ET (which already
@@ -143,7 +144,10 @@ class SemanticTemplateCatalog(QObject):
         self._alias_patterns: tuple[tuple[_AliasEntry, re.Pattern[str]], ...] = ()
         self._canonical_examples_by_normalized: dict[str, _ExampleEntry] = {}
         self._summary_aliases_by_kind: dict[str, list[tuple[str, str]]] = {}
-        self._canonical_cache: dict[str, str] = {}
+        # LRU cache for text → canonical mapping. Capped at 500 so long sessions
+        # typing thousands of unique phrases don't accumulate unbounded strings.
+        self._canonical_cache: OrderedDict[str, str] = OrderedDict()
+        self._canonical_cache_max = 500
         self._translations: dict[str, gettext.NullTranslations] = {}
         self.last_error = ""
 
@@ -201,7 +205,7 @@ class SemanticTemplateCatalog(QObject):
         self._alias_patterns = tuple(
             (entry, self._compile_alias_pattern(entry.value)) for entry in aliases
         )
-        self._canonical_cache = {}
+        self._canonical_cache = OrderedDict()
 
         canonical_examples: dict[str, _ExampleEntry] = {}
         for ex in examples:
@@ -519,9 +523,10 @@ class SemanticTemplateCatalog(QObject):
         return translated or definition.canonical
 
     def canonicalize(self, text: str) -> str:
-        cached = getattr(self, "_canonical_cache", None)
-        if cached is not None and text in cached:
-            return cached[text]
+        cache = self._canonical_cache
+        if text in cache:
+            cache.move_to_end(text)  # LRU: promote hit to tail
+            return cache[text]
 
         prefix = ""
         value = text.strip()
@@ -535,8 +540,10 @@ class SemanticTemplateCatalog(QObject):
         example = self._example_for_text(value)
         if example is not None:
             res = prefix + example.canonical
-            if cached is not None:
-                cached[text] = res
+            cache[text] = res
+            cache.move_to_end(text)
+            if len(cache) > self._canonical_cache_max:
+                cache.popitem(last=False)
             return res
 
         placeholders: list[str] = []
@@ -577,8 +584,10 @@ class SemanticTemplateCatalog(QObject):
         for index, placeholder in enumerate(placeholders):
             result = result.replace(f"\x00{index}\x00", placeholder)
         res = prefix + result
-        if cached is not None:
-            cached[text] = res
+        cache[text] = res
+        cache.move_to_end(text)
+        if len(cache) > self._canonical_cache_max:
+            cache.popitem(last=False)
         return res
 
     def _example_for_text(self, text: str) -> _ExampleEntry | None:

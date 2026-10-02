@@ -2056,38 +2056,6 @@ class MainWindow(QMainWindow):
         self.tools_menu.addAction(act_uninstall_app)
         add_act("cm_UninstallApp", act_uninstall_app)
 
-        self.tools_menu.addSeparator()
-
-        act_vis_status = QAction(
-            tr("Show system status capsule on toolbar"), self, checkable=True
-        )
-        act_vis_status.setChecked(
-            getattr(self, "_status_widget_visible", True)
-        )
-        act_vis_status.triggered.connect(self.cmd_VisSystemStatus)
-        self.tools_menu.addAction(act_vis_status)
-        add_act("cm_VisSystemStatus", act_vis_status)
-
-        act_vis_cmdline = QAction(
-            tr("Show Command Line"), self, checkable=True
-        )
-        act_vis_cmdline.setChecked(
-            self._cfg.get("ui", "cmdline_visible", default=True)
-        )
-        act_vis_cmdline.triggered.connect(self.cmd_VisSemanticCommand)
-        self.tools_menu.addAction(act_vis_cmdline)
-        add_act("cm_VisSemanticCommand", act_vis_cmdline)
-
-        act_vis_fkeys = QAction(
-            tr("Show function key buttons"), self, checkable=True
-        )
-        act_vis_fkeys.setChecked(
-            self._cfg.get("ui", "function_keys_visible", default=True)
-        )
-        act_vis_fkeys.triggered.connect(self.cmd_VisKeyButtons)
-        self.tools_menu.addAction(act_vis_fkeys)
-        add_act("cm_VisKeyButtons", act_vis_fkeys)
-
         # 9. Configuration Menu
         config_menu = menubar.addMenu(tr("C&onfiguration"))
         act_conf_hotlist = QAction(tr("Configuration of Directory Hotlist"), self)
@@ -7392,7 +7360,7 @@ class MainWindow(QMainWindow):
     def set_status_widget_visible(self, visible: bool) -> None:
         """Set visibility of System Status capsule widget in toolbar."""
         self._status_widget_visible = bool(visible)
-        # Sync all registered cm_VisSystemStatus actions (View>Show + Tools menu)
+        # Sync all registered cm_VisSystemStatus actions
         for action in self._cmd_actions.get("cm_VisSystemStatus", []):
             signals_blocked = action.blockSignals(True)
             action.setChecked(self._status_widget_visible)

@@ -618,8 +618,8 @@
   <Item Key="middle_toolbar">
     <show_toolbar Value="true"/>
     <use_classic_splitter Value="false"/>
-    <bar_size Value="36"/>
-    <icon_size Value="32"/>
+    <bar_size Value="24"/>
+    <icon_size Value="24"/>
     <flat_buttons Value="true"/>
     <show_captions Value="false"/>
   </Item>

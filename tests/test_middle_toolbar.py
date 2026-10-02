@@ -413,3 +413,58 @@ def test_middle_toolbar_tooltip_and_i18n(qtbot):
         assert widget.toolTip() == "双击等分左右面板宽度 (5:5)"
     finally:
         set_language(prev_lang or "en")
+
+
+def test_middle_toolbar_compact_sizing_and_proportions(qtbot):
+    from PySide6.QtWidgets import QWidget, QToolButton
+    from PySide6.QtCore import QSize
+    from atbcmder.ui.middle_toolbar import MiddleToolBarWidget
+    from atbcmder.core.toolbar_manager import ToolbarManager
+    from atbcmder.core.config import Config
+    from atbcmder.ui.options.page_toolbar import MiddleToolbarOptionsPage, ToolbarOptionsPage
+
+    cfg = Config()
+    assert cfg.get("middle_toolbar", "icon_size") == 24
+    assert cfg.get("middle_toolbar", "bar_size") == 24
+    assert cfg.get("toolbar", "icon_size") == 32
+    assert cfg.get("toolbar", "bar_size") == 36
+
+    left = QWidget()
+    right = QWidget()
+    widget = MiddleToolBarWidget(left, right)
+    qtbot.addWidget(widget)
+
+    # Initial vertical width must be compact 32px
+    assert widget.width() == 32
+
+    mgr = ToolbarManager()
+    tb_def = mgr.get_toolbar("middle")
+    class DummyWindow:
+        pass
+    dummy_win = DummyWindow()
+    widget.populate(tb_def, lambda cmd: None, dummy_win)
+    widget.apply_appearance(cfg)
+
+    assert widget.width() == 32
+    buttons = widget.findChildren(QToolButton)
+    assert len(buttons) > 0
+    for btn in buttons:
+        assert btn.iconSize() == QSize(24, 24)
+        assert btn.size() == QSize(28, 28)
+
+    # Switch to horizontal mode
+    widget.set_horizontal_panels_mode(True)
+    widget.apply_appearance(cfg)
+    assert widget.height() == 32
+
+    # Check settings pages default slider values
+    mid_page = MiddleToolbarOptionsPage()
+    qtbot.addWidget(mid_page)
+    assert mid_page.bar_slider.value() == 24
+    assert mid_page.icon_slider.value() == 24
+
+    main_page = ToolbarOptionsPage()
+    qtbot.addWidget(main_page)
+    assert main_page.bar_slider.value() == 36
+    assert main_page.icon_slider.value() == 32
+

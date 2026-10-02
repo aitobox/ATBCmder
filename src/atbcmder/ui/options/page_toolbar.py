@@ -178,17 +178,19 @@ class ToolbarEditorBase(QWidget):
         self.app_group = QGroupBox(tr("Appearance"))
         app_layout = QVBoxLayout(self.app_group)
         
+        default_bar = 24 if self.config_section == "middle_toolbar" else 36
+        default_icon = 24 if self.config_section == "middle_toolbar" else 32
         sliders_layout = QHBoxLayout()
         sliders_layout.addWidget(QLabel(tr("Bar size:")))
         self.bar_slider = QSlider(Qt.Orientation.Horizontal)
         self.bar_slider.setRange(16, 64)
-        self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=36))
+        self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=default_bar))
         sliders_layout.addWidget(self.bar_slider)
         
         sliders_layout.addWidget(QLabel(tr("Icon size:")))
         self.icon_slider = QSlider(Qt.Orientation.Horizontal)
         self.icon_slider.setRange(16, 64)
-        self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=32))
+        self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=default_icon))
         sliders_layout.addWidget(self.icon_slider)
         
         app_layout.addLayout(sliders_layout)

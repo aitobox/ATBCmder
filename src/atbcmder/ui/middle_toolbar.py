@@ -38,12 +38,12 @@ class MiddleToolBarWidget(QWidget):
         self._last_main_window = None
         self.setMouseTracking(True)
         self.setCursor(self._SPLIT_CURSOR_H)
-        self.setFixedWidth(40)
+        self.setFixedWidth(32)
         self.setMinimumHeight(100)
 
         self.layout = QBoxLayout(QBoxLayout.Direction.TopToBottom, self)
-        self.layout.setContentsMargins(4, 6, 4, 6)
-        self.layout.setSpacing(4)
+        self.layout.setContentsMargins(2, 4, 2, 4)
+        self.layout.setSpacing(2)
 
         self._dragging = False
         self._drag_start_pos = 0
@@ -104,11 +104,11 @@ class MiddleToolBarWidget(QWidget):
         border_color = "#38383A" if is_dark else "#D8DFE8"
 
         if is_horizontal:
-            self.setFixedHeight(44)
+            self.setFixedHeight(32)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
-            self.setMaximumHeight(44)
+            self.setMaximumHeight(32)
             bg_grad = (
                 "qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2C2C2E, stop:1 #242426)"
                 if is_dark else
@@ -122,7 +122,7 @@ class MiddleToolBarWidget(QWidget):
                 }}
             """)
         else:
-            w = 48
+            w = 32
             if (ThemeManager.instance().get_theme() == "stylish"
                     and hasattr(self, "segmented_control")
                     and self.segmented_control.isVisible()):
@@ -337,11 +337,9 @@ class MiddleToolBarWidget(QWidget):
                 btn = QToolButton()
                 btn.setCursor(Qt.CursorShape.PointingHandCursor)
                 cfg = getattr(main_window, "_cfg", None) or self._last_cfg
-                icon_sz = 32
+                icon_sz = 24
                 if cfg:
-                    icon_sz = int(cfg.get("middle_toolbar", "icon_size", default=32))
-                    if not cfg.get("middle_toolbar", "custom_size_set", default=False) and icon_sz <= 24:
-                        icon_sz = 32
+                    icon_sz = int(cfg.get("middle_toolbar", "icon_size", default=24))
                 icon = get_action_icon(tb_item.command_id, tb_item.icon_name, size=icon_sz)
                 btn.setIcon(icon)
 
@@ -381,34 +379,26 @@ class MiddleToolBarWidget(QWidget):
         # button_size key that was used before the settings page was unified.
         bar_size = cfg.get("middle_toolbar", "bar_size", default=None)
         if bar_size is None:
-            bar_size = cfg.get("middle_toolbar", "button_size", default=36)
+            bar_size = cfg.get("middle_toolbar", "button_size", default=24)
         bar_size = int(bar_size)
-        icon_size = cfg.get("middle_toolbar", "icon_size", default=32)
+        icon_size = cfg.get("middle_toolbar", "icon_size", default=24)
         icon_size = int(icon_size)
-
-        if not cfg.get("middle_toolbar", "custom_size_set", default=False):
-            if icon_size <= 24:
-                icon_size = 32
-                cfg.set("middle_toolbar", "icon_size", 32)
-            if bar_size <= 24:
-                bar_size = 36
-                cfg.set("middle_toolbar", "bar_size", 36)
 
         flat_buttons = cfg.get("middle_toolbar", "flat_buttons", default=True)
         show_captions = cfg.get("middle_toolbar", "show_captions", default=False)
 
         # Button size must comfortably house icon_size without crushing
-        btn_size = max(36, bar_size, icon_size + 8)
+        btn_size = max(24, bar_size, icon_size + 4)
 
         if self._is_horizontal_panels:
-            h = max(44, btn_size + 8)
+            h = max(28, btn_size + 4)
             self.setFixedHeight(h)
             self.setMinimumWidth(100)
             self.setMaximumWidth(16777215)
             self.setMinimumHeight(0)
             self.setMaximumHeight(h)
         else:
-            w = max(44, btn_size + 8)
+            w = max(28, btn_size + 4)
             if (ThemeManager.instance().get_theme() == "stylish"
                     and hasattr(self, "segmented_control")
                     and self.segmented_control.isVisible()):

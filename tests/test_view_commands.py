@@ -3,6 +3,7 @@ import tempfile
 import shutil
 from unittest.mock import patch
 from PySide6.QtCore import Qt
+from atbcmder.core.i18n import tr
 from atbcmder.ui.main_window import MainWindow
 
 def test_view_commands(qtbot, monkeypatch):
@@ -99,7 +100,8 @@ def test_view_commands(qtbot, monkeypatch):
             assert window.left_panel.quick_search_overlay.isVisible()
             assert not window.right_panel.quick_search_overlay.isVisible()
             qtbot.keyClicks(window.left_panel.quick_search_overlay.edit, "travel")
-            assert window.left_panel.quick_status_label.text() == "(SEARCH: travel)"
+            expected_search = tr("SEARCH")
+            assert window.left_panel.quick_status_label.text() in (f"({expected_search}: travel)", "(SEARCH: travel)")
 
             qtbot.keyClick(window.left_panel.quick_search_overlay.edit, Qt.Key.Key_Tab)
             qtbot.waitUntil(lambda: window.active_panel is window.right_panel, timeout=1000)

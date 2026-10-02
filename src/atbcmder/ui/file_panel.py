@@ -1115,12 +1115,19 @@ class FilePanelTab(QWidget):
 
     def set_tree_mode(self, mode: str) -> None:
         self.tree_mode = mode
+        active_panel = getattr(self.window(), "active_panel", None)
+        is_active = (active_panel is not None and active_panel.current_tab() is self)
+
         if mode == "none":
+            self.stacked.show()
+            if is_active and getattr(self, "view", None):
+                self.view.setFocus()
             if self._tree_view is not None:
                 self._tree_view.hide()
-            self.stacked.show()
         elif mode == "tree_only":
             self.tree_view.show()
+            if is_active:
+                self.tree_view.setFocus()
             self.stacked.hide()
         elif mode == "split":
             self.tree_view.show()

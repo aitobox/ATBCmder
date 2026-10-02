@@ -1,7 +1,15 @@
-CurrentVersion: 2.0.0
+CurrentVersion: 2.1.0
 
 Release Note:
 ===========
+
+## 2.1.0 (2026-10-02)
+
+- Refonte Apple HIG pour la barre des lecteurs et les onglets : Modernisation complète de la barre des volumes et des boutons de navigation avec des commandes sans bordure de style Apple ; la barre de chemin (Breadcrumbs) et les onglets adoptent des surfaces tonales Apple HIG pour une finition macOS native élégante
+- Steppers HIG modernes, info-bulles en capsule et pagination : Les champs numériques (QSpinBox / QDoubleSpinBox) intègrent des flèches pas-à-pas conformes à macOS HIG ; introduction d'info-bulles translucides en forme de capsule alignées sous les icônes ; adaptation des icônes et de la pagination aux normes HIG
+- Barre d'outils verticale et hiérarchie des vignettes : Ajout d'une icône dédiée pour « Rendre la cible égale à la source (`cm_TargetEqualSource`) » sur la barre centrale verticale ; correction de la superposition des coches de sélection sur les vignettes ; correction du débordement du zoom dans l'éditeur d'images
+- Harmonisation terminologique et révision des 31 langues : Audit exhaustif et uniformisation des termes, menus et dialogues dans l'ensemble des 31 langues prises en charge afin de supprimer toute approximation linguistique
+- Optimisation des outils et de l'infrastructure d'automatisation : Intégration du flux de localisation dédié (`atb-python-i18n`), fiabilisation de la résolution des jetons d'assistance et renforcement de l'isolation des tests pour une livraison continue robuste
 
 ## 2.0.0 (2026-09-28)
 

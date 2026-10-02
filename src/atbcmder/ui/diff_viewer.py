@@ -1048,8 +1048,16 @@ class DiffViewerDialog(QDialog):
         if event.isAccepted():
             self._result = None
             self._hunk_positions.clear()
-            self._editor_left.clear()
-            self._editor_right.clear()
+            self._editor_left._suppress_modified = True
+            self._editor_right._suppress_modified = True
+            try:
+                self._editor_left.clear()
+                self._editor_right.clear()
+            finally:
+                self._editor_left.set_modified(False)
+                self._editor_right.set_modified(False)
+                self._editor_left._suppress_modified = False
+                self._editor_right._suppress_modified = False
             # editor.clear() emits textChanged which re-arms the debounce timer;
             # stop it again so no dangling callbacks fire after the dialog is gone.
             if hasattr(self, "_debounce_timer"):

@@ -17,6 +17,8 @@ def test_dialog_buttons_have_strong_focus(qtbot):
 def test_qmessagebox_static_methods_have_strong_focus(qtbot, monkeypatch):
     # Verify that question calls use patched QMessageBox under the hood
     # We mock QMessageBox.exec to return immediately and check focus policy
+    from atbcmder.utils.qmessagebox_patch import custom_question
+    monkeypatch.setattr(QMessageBox, "question", custom_question)
     original_exec = QMessageBox.exec
     focus_checked = False
 

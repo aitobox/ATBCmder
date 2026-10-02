@@ -268,6 +268,7 @@ def _mock_qmessagebox(monkeypatch):
     monkeypatch.setattr(QMessageBox, "warning", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
     monkeypatch.setattr(QMessageBox, "information", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
     monkeypatch.setattr(QMessageBox, "critical", lambda *args, **kwargs: QMessageBox.StandardButton.Ok)
+    monkeypatch.setattr(QMessageBox, "question", lambda *args, **kwargs: QMessageBox.StandardButton.Discard)
 
 
 @pytest.fixture(autouse=True)
@@ -438,6 +439,9 @@ def _cleanup_main_windows():
                     if hasattr(w, "hotkey_worker") and w.hotkey_worker:
                         w.hotkey_worker.stop()
                         w.hotkey_worker.wait(200)
+                    if hasattr(w, "_editor_left") and hasattr(w, "_editor_right"):
+                        w._editor_left.set_modified(False)
+                        w._editor_right.set_modified(False)
                     w.close()
                     w.deleteLater()
                 except Exception:

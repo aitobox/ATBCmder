@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" ry="5.5" fill="url(#sq_grad_viewer_rotate_ccw)" />
-  <g transform="translate(4.8, 4.8) scale(0.6)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(3.6, 3.6) scale(0.70)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
   <path d="M3 3v5h5" />
   </g>

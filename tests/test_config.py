@@ -54,12 +54,12 @@ def test_config_update() -> None:
     cfg = Config()
     
     # Check default before update
-    assert cfg.get("toolbar", "icon_size") == 24
+    assert cfg.get("toolbar", "icon_size") == 32
     
     # Update with dictionary merge
     cfg.update({
         "toolbar": {
-            "icon_size": 32,
+            "icon_size": 48,
             "flat_buttons": False
         },
         "new_section": {
@@ -68,7 +68,7 @@ def test_config_update() -> None:
     })
     
     # Verify values are correctly merged
-    assert cfg.get("toolbar", "icon_size") == 32
+    assert cfg.get("toolbar", "icon_size") == 48
     assert cfg.get("toolbar", "flat_buttons") is False
     assert cfg.get("toolbar", "show_captions") is False  # Original default remains
     assert cfg.get("new_section", "some_key") == "some_value"

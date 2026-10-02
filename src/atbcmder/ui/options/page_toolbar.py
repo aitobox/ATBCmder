@@ -182,13 +182,13 @@ class ToolbarEditorBase(QWidget):
         sliders_layout.addWidget(QLabel(tr("Bar size:")))
         self.bar_slider = QSlider(Qt.Orientation.Horizontal)
         self.bar_slider.setRange(16, 64)
-        self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=24))
+        self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=36))
         sliders_layout.addWidget(self.bar_slider)
         
         sliders_layout.addWidget(QLabel(tr("Icon size:")))
         self.icon_slider = QSlider(Qt.Orientation.Horizontal)
         self.icon_slider.setRange(16, 64)
-        self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=24))
+        self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=32))
         sliders_layout.addWidget(self.icon_slider)
         
         app_layout.addLayout(sliders_layout)
@@ -593,6 +593,7 @@ class ToolbarEditorBase(QWidget):
         """Save settings from the UI to the global configuration and apply updates."""
         self.cfg.set(self.config_section, "bar_size", self.bar_slider.value())
         self.cfg.set(self.config_section, "icon_size", self.icon_slider.value())
+        self.cfg.set(self.config_section, "custom_size_set", True)
         self.cfg.set(self.config_section, "flat_buttons", self.flat_check.isChecked())
         self.cfg.set(self.config_section, "show_captions", self.captions_check.isChecked())
         

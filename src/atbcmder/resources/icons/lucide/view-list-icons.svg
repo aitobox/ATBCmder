@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
   <defs>
     <linearGradient id="squircle_grad_view_list_icons" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#6B7280" />
-      <stop offset="100%" stop-color="#4B5563" />
+      <stop offset="0%" stop-color="#5AC8FA" />
+      <stop offset="100%" stop-color="#32A8E0" />
     </linearGradient>
   </defs>
   <!-- Apple Squircle Capsule Background -->

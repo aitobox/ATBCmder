@@ -690,10 +690,11 @@ def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, t
 
 
 class ColorTagLoader(QThread):
-    """Background worker: reads macOS Finder color tags for a list of file entries.
+    """Background worker that reads macOS Finder color tags for a list of FileEntry paths.
 
-    On non-macOS or if PyObjC is unavailable, emits an empty dict immediately.
-    Interruptible via ``requestInterruption()``.
+    Runs in a QThread to avoid blocking the UI. Emits ``tags_ready`` once all
+    entries have been scanned (or the thread is interrupted). Safe on non-macOS:
+    emits an empty dict immediately.
     """
 
     tags_ready = Signal(dict)  # dict[str, list[str]]: path → tag list
@@ -814,7 +815,7 @@ class FileSystemModel(QAbstractTableModel):
         self.apply_auto_refresh_config()
         # Color tag cache + background loader (Issues #21/#22)
         self._color_tag_cache: dict[str, list[str]] = {}
-        self._tag_loader: "ColorTagLoader | None" = None
+        self._tag_loader: ColorTagLoader | None = None
         # Live-sync polling timer (Issue #24)
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
@@ -839,7 +840,6 @@ class FileSystemModel(QAbstractTableModel):
                 self._watcher.removePaths(watched)
         else:
             self.apply_auto_refresh_config()
-
 
     # ------------------------------------------------------------------
     # Color tag background loading + live-sync polling (Issues #21/#22/#24)
@@ -1163,6 +1163,12 @@ class FileSystemModel(QAbstractTableModel):
         entry = self._entries[row]
 
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole):
+            # Color tag column: return cached tag list (never blocks — loaded in background)
+            if col == COL_IDX.get("color_tag", 7):
+                path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+                if path:
+                    return self._color_tag_cache.get(path, [])
+                return []
             return self._cell_text(entry, col)
 
         if role == Qt.ItemDataRole.DecorationRole and col == 0:
@@ -2138,6 +2144,8 @@ class FileSystemModel(QAbstractTableModel):
         self.status_changed.emit(
             tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
         )
+        # Start background color tag scan for the newly loaded directory (macOS only)
+        self._start_tag_loader()
 
     def _apply_watcher_refresh(self, entries: list[FileEntry]) -> None:
         """Apply a watcher-triggered refresh without touching scroll position.
@@ -2252,6 +2260,8 @@ class FileSystemModel(QAbstractTableModel):
 
         self._update_attr_snapshot()
         self._emit_selection_changed()
+        # Refresh color tag cache after directory content changes
+        self._start_tag_loader()
 
     def _on_load_error(self, msg: str, path: str, token: int = -1) -> None:
         if token != -1 and token != self._loader_token:

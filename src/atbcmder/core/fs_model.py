@@ -44,6 +44,7 @@ COLUMNS = {
     "permissions": (4, "Permissions"),
     "owner":       (5, "Owner"),
     "path":        (6, "Path"),
+    "color_tag":   (7, "Tag"),
 }
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
@@ -73,6 +74,7 @@ def _col_names() -> list[str]:
         tr("Permissions"),
         tr("Owner"),
         tr("Path"),
+        tr("Tag"),
     ]
 
 
@@ -685,6 +687,50 @@ def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, t
     except RuntimeError:
         pass
 
+
+
+class ColorTagLoader(QThread):
+    """Background worker that reads macOS Finder color tags for a list of FileEntry paths.
+
+    Runs in a QThread to avoid blocking the UI. Emits ``tags_ready`` once all
+    entries have been scanned (or the thread is interrupted). Safe on non-macOS:
+    emits an empty dict immediately.
+    """
+
+    tags_ready = Signal(dict)  # dict[str, list[str]]: path → tag list
+
+    def __init__(self, entries: list, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._entries = list(entries)
+
+    def run(self) -> None:
+        result: dict[str, list[str]] = {}
+        if sys.platform != "darwin":
+            self.tags_ready.emit(result)
+            return
+        try:
+            from atbcmder.platform.macos_color_tags import get_color_tags
+        except ImportError:
+            self.tags_ready.emit(result)
+            return
+
+        for entry in self._entries:
+            if self.isInterruptionRequested():
+                break
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if not path or not isinstance(path, str):
+                continue
+            if path.startswith("vfs://") or entry.name == "..":
+                continue
+            try:
+                tags = get_color_tags(path)
+                result[path] = tags
+            except Exception:  # noqa: BLE001
+                result[path] = []
+
+        self.tags_ready.emit(result)
+
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     status_changed = Signal(str)
@@ -767,6 +813,9 @@ class FileSystemModel(QAbstractTableModel):
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
+        # Color tag cache: path → list of Finder tag names (populated by ColorTagLoader)
+        self._color_tag_cache: dict[str, list[str]] = {}
+        self._tag_loader: ColorTagLoader | None = None
 
     # ------------------------------------------------------------------
     # Qt model interface
@@ -786,6 +835,31 @@ class FileSystemModel(QAbstractTableModel):
                 self._watcher.removePaths(watched)
         else:
             self.apply_auto_refresh_config()
+
+    # ------------------------------------------------------------------
+    # Color tag background loading (macOS Finder tags, Issue #22)
+    # ------------------------------------------------------------------
+
+    def _start_tag_loader(self) -> None:
+        """Cancel any running ColorTagLoader and start a new one for current entries."""
+        if self._tag_loader is not None and self._tag_loader.isRunning():
+            self._tag_loader.requestInterruption()
+            self._tag_loader.wait(500)
+        self._color_tag_cache.clear()
+        entries = list(self._entries)
+        loader = ColorTagLoader(entries, self)
+        loader.tags_ready.connect(self._on_tags_ready)
+        self._tag_loader = loader
+        loader.start()
+
+    def _on_tags_ready(self, tags: dict) -> None:
+        """Receive completed tag dict from ColorTagLoader, update cache, emit dataChanged."""
+        self._color_tag_cache.update(tags)
+        if self._entries:
+            col = COL_IDX.get("color_tag", 7)
+            top_left = self.index(0, col)
+            bottom_right = self.index(len(self._entries) - 1, col)
+            self.dataChanged.emit(top_left, bottom_right, [])
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
@@ -1032,6 +1106,12 @@ class FileSystemModel(QAbstractTableModel):
         entry = self._entries[row]
 
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole):
+            # Color tag column: return cached tag list (never blocks — loaded in background)
+            if col == COL_IDX.get("color_tag", 7):
+                path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+                if path:
+                    return self._color_tag_cache.get(path, [])
+                return []
             return self._cell_text(entry, col)
 
         if role == Qt.ItemDataRole.DecorationRole and col == 0:
@@ -2007,6 +2087,8 @@ class FileSystemModel(QAbstractTableModel):
         self.status_changed.emit(
             tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
         )
+        # Start background color tag scan for the newly loaded directory (macOS only)
+        self._start_tag_loader()
 
     def _apply_watcher_refresh(self, entries: list[FileEntry]) -> None:
         """Apply a watcher-triggered refresh without touching scroll position.

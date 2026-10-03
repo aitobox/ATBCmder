@@ -942,5 +942,69 @@ class TestSyncDialogAdvancedUI:
 
         dlg.close()
 
+    def test_sync_dialog_config_persistence_and_interlock(self, qtbot, twin_dirs):
+        """Test that sync dialog loads/saves settings to Config and interlocks options."""
+        from atbcmder.core.config import Config
+        left, right = twin_dirs
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        # Change settings
+        dlg.asymmetric_cb.setChecked(True)
+        dlg.filter_edit.setCurrentText("*.log;*.tmp")
+        dlg._save_settings()
+        dlg.close()
+
+        # Re-open dialog and check if restored
+        dlg2 = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg2)
+        assert dlg2.asymmetric_cb.isChecked() is True
+        assert dlg2.filter_edit.currentText() == "*.log;*.tmp"
+
+        # Test interlocking: checking by_content disables ignore_date
+        dlg2.content_cb.setChecked(True)
+        assert dlg2.ignore_date_cb.isEnabled() is False
+        dlg2.content_cb.setChecked(False)
+        assert dlg2.ignore_date_cb.isEnabled() is True
+        dlg2.close()
+
+    def test_sync_dialog_filter_history_and_display_settings_persistence(self, qtbot, twin_dirs):
+        """Test filter history insertion on compare and display filter checkbox persistence."""
+        from atbcmder.core.config import Config
+        left, right = twin_dirs
+        (left / "a.py").write_text("a")
+        (right / "b.txt").write_text("b")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        # Change display filters
+        dlg.show_equal_cb.setChecked(True)
+        dlg.show_delete_cb.setChecked(False)
+        dlg.show_copy_right_cb.setChecked(False)
+
+        # Set filter and run compare
+        dlg.filter_edit.setCurrentText("*.py")
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled(), timeout=10000)
+
+        # Verify filter was pushed to history in combo box
+        assert dlg.filter_edit.itemText(0) == "*.py"
+
+        # Reject / close dialog
+        dlg.reject()
+
+        # Reopen dialog
+        dlg2 = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg2)
+        assert dlg2.show_equal_cb.isChecked() is True
+        assert dlg2.show_delete_cb.isChecked() is False
+        assert dlg2.show_copy_right_cb.isChecked() is False
+        assert dlg2.filter_edit.currentText() == "*.py"
+        assert dlg2.filter_edit.findText("*.py") != -1
+        dlg2.close()
+
+
 
 

@@ -17,10 +17,11 @@ from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QTableWidgetItem, QProgressBar, QGroupBox,
-    QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu
+    QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu, QComboBox
 )
 from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
 
+from ..core.config import Config
 from ..core.i18n import ntr, tr
 from ..core.operation_log import LogCategory, LogStatus, log_operation
 from .diff_viewer import DiffViewerDialog
@@ -1022,6 +1023,7 @@ class SyncDirsDialog(QDialog):
 
         self.content_cb = QCheckBox(tr("Compare by content"), self.settings_group)
         self.ignore_date_cb = QCheckBox(tr("Ignore date"), self.settings_group)
+        self.content_cb.toggled.connect(self._on_content_toggled)
         self.asymmetric_cb = QCheckBox(
             tr("Asymmetric (Left -> Right Mirror)"), self.settings_group
         )
@@ -1038,9 +1040,10 @@ class SyncDirsDialog(QDialog):
         self.only_selected_cb.stateChanged.connect(self._on_only_selected_changed)
 
         self.filter_label = QLabel(tr("Filter:"), self.settings_group)
-        self.filter_edit = QLineEdit(self.settings_group)
-        self.filter_edit.setPlaceholderText("*.*")
-        self.filter_edit.setFixedWidth(130)
+        self.filter_edit = QComboBox(self.settings_group)
+        self.filter_edit.setEditable(True)
+        self.filter_edit.setInsertPolicy(QComboBox.InsertPolicy.InsertAtTop)
+        self.filter_edit.setFixedWidth(140)
         self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
 
         settings_layout.addWidget(self.recursive_cb)
@@ -1155,6 +1158,101 @@ class SyncDirsDialog(QDialog):
 
         layout.addLayout(btn_layout)
 
+        self._load_settings()
+
+    # ------------------------------------------------------------------
+    # Settings Persistence & Option Interlocking
+    # ------------------------------------------------------------------
+
+    def _on_content_toggled(self, checked: bool) -> None:
+        self.ignore_date_cb.setEnabled(not checked)
+        if checked:
+            self.ignore_date_cb.setChecked(False)
+
+    def _load_settings(self) -> None:
+        """Load sync dialog settings and filter history from Config."""
+        cfg = Config()
+
+        def _get_bool(key: str, default: bool) -> bool:
+            val = cfg.get("sync_dirs", key, default=default)
+            if isinstance(val, bool):
+                return val
+            if isinstance(val, str):
+                return val.lower() in ("true", "1", "yes")
+            if isinstance(val, (int, float)):
+                return bool(val)
+            return default
+
+        self.recursive_cb.setChecked(_get_bool("recursive", True))
+        self.asymmetric_cb.setChecked(_get_bool("asymmetric", False))
+
+        content_checked = _get_bool("by_content", False)
+        ignore_date_checked = _get_bool("ignore_date", False)
+        self.content_cb.setChecked(content_checked)
+        if content_checked:
+            self.ignore_date_cb.setEnabled(False)
+            self.ignore_date_cb.setChecked(False)
+        else:
+            self.ignore_date_cb.setEnabled(True)
+            self.ignore_date_cb.setChecked(ignore_date_checked)
+
+        self.show_copy_right_cb.setChecked(_get_bool("show_copy_right", True))
+        self.show_copy_left_cb.setChecked(_get_bool("show_copy_left", True))
+        self.show_delete_cb.setChecked(_get_bool("show_delete", True))
+        self.show_equal_cb.setChecked(_get_bool("show_equal", False))
+        self.show_conflict_cb.setChecked(_get_bool("show_conflict", True))
+        self.show_duplicates_cb.setChecked(_get_bool("show_duplicates", True))
+        self.show_singles_cb.setChecked(_get_bool("show_singles", True))
+
+        raw_history = cfg.get("sync_dirs", "filter_history", default=["*.*"])
+        if isinstance(raw_history, list):
+            history = [str(x) for x in raw_history if str(x).strip()]
+        elif isinstance(raw_history, str):
+            history = [x.strip() for x in raw_history.split("|") if x.strip()]
+        else:
+            history = []
+        if not history:
+            history = ["*.*"]
+
+        last_filter = str(cfg.get("sync_dirs", "last_filter", default="*.*")).strip() or "*.*"
+        if last_filter not in history:
+            history.insert(0, last_filter)
+
+        self.filter_edit.clear()
+        for item in history[:15]:
+            self.filter_edit.addItem(item)
+        self.filter_edit.setCurrentText(last_filter)
+
+    def _save_settings(self) -> None:
+        """Save sync dialog settings and filter history to Config."""
+        cfg = Config()
+        cfg.set("sync_dirs", "recursive", self.recursive_cb.isChecked())
+        cfg.set("sync_dirs", "by_content", self.content_cb.isChecked())
+        cfg.set("sync_dirs", "ignore_date", self.ignore_date_cb.isChecked())
+        cfg.set("sync_dirs", "asymmetric", self.asymmetric_cb.isChecked())
+        cfg.set("sync_dirs", "show_copy_right", self.show_copy_right_cb.isChecked())
+        cfg.set("sync_dirs", "show_copy_left", self.show_copy_left_cb.isChecked())
+        cfg.set("sync_dirs", "show_delete", self.show_delete_cb.isChecked())
+        cfg.set("sync_dirs", "show_equal", self.show_equal_cb.isChecked())
+        cfg.set("sync_dirs", "show_conflict", self.show_conflict_cb.isChecked())
+        cfg.set("sync_dirs", "show_duplicates", self.show_duplicates_cb.isChecked())
+        cfg.set("sync_dirs", "show_singles", self.show_singles_cb.isChecked())
+
+        current_filter = self.filter_edit.currentText().strip() or "*.*"
+        cfg.set("sync_dirs", "last_filter", current_filter)
+
+        # Build history list: current_filter first, then combo items deduplicated, max 15
+        history: list[str] = [current_filter]
+        for i in range(self.filter_edit.count()):
+            item = self.filter_edit.itemText(i).strip()
+            if item and item not in history:
+                history.append(item)
+        if "*.*" not in history:
+            history.append("*.*")
+        history = history[:15]
+        cfg.set("sync_dirs", "filter_history", history)
+        cfg.save()
+
     # ------------------------------------------------------------------
     # Directory Browsing
     # ------------------------------------------------------------------
@@ -1182,6 +1280,16 @@ class SyncDirsDialog(QDialog):
         self.left_dir = os.path.abspath(self.left_dir_edit.text().strip())
         self.right_dir = os.path.abspath(self.right_dir_edit.text().strip())
 
+        cur_filter = self.filter_edit.currentText().strip()
+        if cur_filter:
+            idx = self.filter_edit.findText(cur_filter)
+            if idx != -1:
+                self.filter_edit.removeItem(idx)
+            self.filter_edit.insertItem(0, cur_filter)
+            self.filter_edit.setCurrentIndex(0)
+            while self.filter_edit.count() > 15:
+                self.filter_edit.removeItem(self.filter_edit.count() - 1)
+
         if not os.path.isdir(self.left_dir):
             QMessageBox.warning(self, tr("Invalid Directory"), tr("Left directory does not exist:\n%s") % self.left_dir)
             return
@@ -1207,7 +1315,7 @@ class SyncDirsDialog(QDialog):
             by_content=self.content_cb.isChecked(),
             ignore_date=self.ignore_date_cb.isChecked(),
             asymmetric=self.asymmetric_cb.isChecked(),
-            file_filter=self.filter_edit.text(),
+            file_filter=self.filter_edit.currentText(),
             selected_items=sel_items,
         )
         self.comp_worker.progress.connect(self.status_lbl.setText)
@@ -1774,6 +1882,7 @@ class SyncDirsDialog(QDialog):
 
     def closeEvent(self, event) -> None:
         self._on_stop()
+        self._save_settings()
         if self.has_synced:
             self.accept()
         else:
@@ -1782,10 +1891,16 @@ class SyncDirsDialog(QDialog):
 
     def reject(self) -> None:
         self._on_stop()
+        self._save_settings()
         if self.has_synced:
             self.accept()
         else:
             super().reject()
+
+    def accept(self) -> None:
+        self._on_stop()
+        self._save_settings()
+        super().accept()
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Synchronize Directories"))
@@ -1799,6 +1914,7 @@ class SyncDirsDialog(QDialog):
         else:
             self.only_selected_cb.setText(tr("Only selected"))
         self.filter_label.setText(tr("Filter:"))
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
         self.show_copy_left_cb.setText(tr("← Copy Left"))
         self.show_delete_cb.setText(tr("✕ Delete"))

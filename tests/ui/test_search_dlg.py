@@ -357,6 +357,35 @@ def test_search_results_navigate_parent_to_item_directory(qtbot, tmp_path):
     assert not curr_tab.model.current_path.startswith("search:")
 
 
+def test_search_dlg_width_and_size_constraints(qtbot, tmp_path):
+    long_path = str(tmp_path) + "/" + ("very_long_nested_directory_level_" * 30)
+    dlg = SearchDialog(long_path)
+    qtbot.addWidget(dlg)
+
+    assert dlg.maximumWidth() <= 1000
+    assert dlg.minimumWidth() <= dlg.maximumWidth()
+    assert dlg.minimumHeight() == 480
+    assert dlg.width() <= dlg.maximumWidth()
+
+    # Attempt to resize beyond maximum width
+    dlg.resize(3000, 600)
+    assert dlg.width() <= dlg.maximumWidth()
+    assert dlg.width() <= 1000
+
+
+def test_search_dlg_path_tooltip(qtbot, tmp_path):
+    initial = str(tmp_path / "initial_folder")
+    dlg = SearchDialog(initial)
+    qtbot.addWidget(dlg)
+
+    assert dlg.path_input.toolTip() == initial
+
+    updated = str(tmp_path / "another_folder")
+    dlg.path_input.setText(updated)
+    assert dlg.path_input.toolTip() == updated
+
+
+
 
 
 

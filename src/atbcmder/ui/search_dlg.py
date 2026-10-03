@@ -9,9 +9,8 @@ import re
 import fnmatch
 import datetime
 import time
-from pathlib import Path
 from PySide6.QtCore import Qt, QThread, Signal, QObject, QCoreApplication
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QCheckBox, QListWidget, QProgressBar, QGroupBox,
@@ -43,13 +42,20 @@ class SearchDialog(QDialog):
     def __init__(self, initial_path: str, parent=None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("Find Files"))
-        self.resize(750, 550)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.initial_path = initial_path
         self.worker: BaseSearchWorker | None = None
         self._is_searching: bool = False
         self._found_filepaths: list[str] = []
         self._last_status_update: float = 0.0
+
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        screen_w = screen.availableGeometry().width() if screen and screen.availableGeometry().width() > 0 else 1920
+        max_w = min(1000, max(650, int(screen_w * 0.7))) if screen_w >= 650 else screen_w
+        min_w = min(650, max_w)
+        self.setMinimumSize(min_w, 480)
+        self.setMaximumWidth(max_w)
+        self.resize(min(750, max_w), 550)
         
         layout = QVBoxLayout(self)
         
@@ -67,6 +73,8 @@ class SearchDialog(QDialog):
         gen_form = QFormLayout(self.gen_group)
         
         self.path_input = QLineEdit(initial_path, self.gen_group)
+        self.path_input.setToolTip(initial_path)
+        self.path_input.textChanged.connect(self.path_input.setToolTip)
         self.path_input.returnPressed.connect(self._trigger_enter_search)
         self.browse_btn = QPushButton("...", self.gen_group)
         self.browse_btn.clicked.connect(self._browse_dir)

@@ -813,9 +813,14 @@ class FileSystemModel(QAbstractTableModel):
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
-        # Color tag cache: path → list of Finder tag names (populated by ColorTagLoader)
+        # Color tag cache + background loader (Issues #21/#22)
         self._color_tag_cache: dict[str, list[str]] = {}
         self._tag_loader: ColorTagLoader | None = None
+        # Live-sync polling timer (Issue #24)
+        self._color_tag_poll_timer = QTimer(self)
+        self._color_tag_poll_timer.setSingleShot(False)
+        self._color_tag_poll_timer.timeout.connect(self._poll_color_tags)
+        self._apply_color_tag_poll_config()
 
     # ------------------------------------------------------------------
     # Qt model interface
@@ -837,7 +842,7 @@ class FileSystemModel(QAbstractTableModel):
             self.apply_auto_refresh_config()
 
     # ------------------------------------------------------------------
-    # Color tag background loading (macOS Finder tags, Issue #22)
+    # Color tag background loading + live-sync polling (Issues #21/#22/#24)
     # ------------------------------------------------------------------
 
     def _start_tag_loader(self) -> None:
@@ -860,6 +865,58 @@ class FileSystemModel(QAbstractTableModel):
             top_left = self.index(0, col)
             bottom_right = self.index(len(self._entries) - 1, col)
             self.dataChanged.emit(top_left, bottom_right, [])
+
+    def _apply_color_tag_poll_config(self) -> None:
+        """Read config and start/stop the color tag polling timer accordingly."""
+        if sys.platform != "darwin":
+            self._color_tag_poll_timer.stop()
+            return
+        cfg = Config()
+        interval_ms: int = int(cfg.get("view", "color_tag_sync_interval_ms", default=2000))
+        if interval_ms <= 0:
+            self._color_tag_poll_timer.stop()
+        else:
+            self._color_tag_poll_timer.setInterval(interval_ms)
+            if not self._color_tag_poll_timer.isActive():
+                self._color_tag_poll_timer.start()
+
+    def _poll_color_tags(self) -> None:
+        """Polling tick: re-read tags for visible entries; emit dataChanged for changed rows only.
+
+        Skips polling when the application window is not active (minimized/hidden)
+        to avoid wasting CPU.
+        """
+        if not self._app_is_active:
+            return
+        if sys.platform != "darwin":
+            return
+        try:
+            from atbcmder.platform.macos_color_tags import get_color_tags
+        except ImportError:
+            return
+
+        col = COL_IDX.get("color_tag", 7)
+        changed_rows: list[int] = []
+
+        for row, entry in enumerate(self._entries):
+            if entry.name == "..":
+                continue
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if not path or path.startswith("vfs://"):
+                continue
+            try:
+                new_tags = get_color_tags(path)
+            except Exception:  # noqa: BLE001
+                continue
+            old_tags = self._color_tag_cache.get(path)
+            if new_tags != old_tags:
+                self._color_tag_cache[path] = new_tags
+                changed_rows.append(row)
+
+        # Emit per-row dataChanged to minimise unnecessary repaints
+        for row in changed_rows:
+            idx = self.index(row, col)
+            self.dataChanged.emit(idx, idx, [])
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()

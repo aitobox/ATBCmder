@@ -2408,6 +2408,11 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.owner, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("path", 6):
                 return (prefix, e.rel_dir, _name_key(e.name))
+            elif col == COL_IDX.get("color_tag", 7):
+                from atbcmder.core.sorting import ColorTagSortKey
+                path = getattr(e, "path", None) or getattr(e, "full_path", None)
+                tags = self._color_tag_cache.get(path, []) if path else []
+                return (prefix, ColorTagSortKey(tags), _name_key(e.name))
             return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
 
         if self._entries and self._entries[0].name == "..":

@@ -58,7 +58,8 @@ def test_path_column_metadata():
     from atbcmder.core.i18n import tr
     assert COLUMNS["path"] == (6, "Path")
     assert COL_IDX["path"] == 6
-    assert NUM_COLS == 7
+    # NUM_COLS is 8: name(0) ext(1) size(2) modified(3) permissions(4) owner(5) path(6) color_tag(7)
+    assert NUM_COLS == 8
     assert "Path" in _col_names() or tr("Path") in _col_names()
 
 

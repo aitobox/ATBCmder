@@ -402,7 +402,15 @@
           <Item>
             <item_type Value="button"/>
             <command_id Value="cm_Exchange"/>
-            <icon_name Value="view-refresh"/>
+            <icon_name Value="view-exchange"/>
+            <show_mode Value="both"/>
+            <command_args Value=""/>
+            <children/>
+          </Item>
+          <Item>
+            <item_type Value="button"/>
+            <command_id Value="cm_TargetEqualSource"/>
+            <icon_name Value="folder-target-equal"/>
             <show_mode Value="both"/>
             <command_args Value=""/>
             <children/>

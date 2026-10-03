@@ -60,9 +60,10 @@ cm_Rename    (edit-rename)
 cm_View      (document-preview)
 cm_Edit      (document-edit)
 --- separator ---
-cm_Exchange  (view-refresh)
-cm_SyncDirs  (folder-sync)
-cm_FileSearch(edit-find)
+cm_Exchange          (view-exchange)
+cm_TargetEqualSource (folder-target-equal)
+cm_SyncDirs          (folder-sync)
+cm_FileSearch        (edit-find)
 ```
 
 ---

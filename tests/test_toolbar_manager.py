@@ -93,3 +93,44 @@ class TestToolbarManager:
     def test_delete_nonexistent(self):
         mgr = ToolbarManager()
         assert mgr.delete_toolbar("nonexistent") is False
+
+    def test_toolbar_middle_defaults(self):
+        mgr = ToolbarManager()
+        tb = mgr.get_toolbar("middle")
+        assert tb is not None
+        ids = [i.command_id for i in tb.items if i.command_id]
+        assert "cm_Exchange" in ids
+        assert "cm_TargetEqualSource" in ids
+        item = next(i for i in tb.items if i.command_id == "cm_TargetEqualSource")
+        assert item.icon_name == "folder-target-equal"
+
+    def test_default_config_xml_middle_toolbar(self):
+        import importlib.resources
+        import xml.etree.ElementTree as ET
+
+        ref = importlib.resources.files("atbcmder.resources").joinpath("default_config.xml")
+        with importlib.resources.as_file(ref) as path:
+            tree = ET.parse(path)
+            root = tree.getroot()
+            # Find middle toolbar
+            middle_tb = None
+            for item in root.findall(".//toolbars/Item"):
+                name_elem = item.find("name")
+                if name_elem is not None and name_elem.attrib.get("Value") == "middle":
+                    middle_tb = item
+                    break
+            assert middle_tb is not None, "middle toolbar not found in default_config.xml"
+
+            cmd_ids = []
+            icon_map = {}
+            for btn in middle_tb.findall(".//items/Item"):
+                cmd_elem = btn.find("command_id")
+                if cmd_elem is not None:
+                    cid = cmd_elem.attrib.get("Value")
+                    cmd_ids.append(cid)
+                    icon_elem = btn.find("icon_name")
+                    if icon_elem is not None:
+                        icon_map[cid] = icon_elem.attrib.get("Value")
+
+            assert "cm_TargetEqualSource" in cmd_ids
+            assert icon_map.get("cm_TargetEqualSource") == "folder-target-equal"

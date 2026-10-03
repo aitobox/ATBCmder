@@ -44,6 +44,7 @@ COLUMNS = {
     "permissions": (4, "Permissions"),
     "owner":       (5, "Owner"),
     "path":        (6, "Path"),
+    "color_tag":   (7, "Tag"),
 }
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
@@ -73,6 +74,7 @@ def _col_names() -> list[str]:
         tr("Permissions"),
         tr("Owner"),
         tr("Path"),
+        tr("Tag"),
     ]
 
 
@@ -685,6 +687,49 @@ def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, t
     except RuntimeError:
         pass
 
+
+
+class ColorTagLoader(QThread):
+    """Background worker: reads macOS Finder color tags for a list of file entries.
+
+    On non-macOS or if PyObjC is unavailable, emits an empty dict immediately.
+    Interruptible via ``requestInterruption()``.
+    """
+
+    tags_ready = Signal(dict)  # dict[str, list[str]]: path → tag list
+
+    def __init__(self, entries: list, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._entries = list(entries)
+
+    def run(self) -> None:
+        result: dict[str, list[str]] = {}
+        if sys.platform != "darwin":
+            self.tags_ready.emit(result)
+            return
+        try:
+            from atbcmder.platform.macos_color_tags import get_color_tags
+        except ImportError:
+            self.tags_ready.emit(result)
+            return
+
+        for entry in self._entries:
+            if self.isInterruptionRequested():
+                break
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if not path or not isinstance(path, str):
+                continue
+            if path.startswith("vfs://") or entry.name == "..":
+                continue
+            try:
+                tags = get_color_tags(path)
+                result[path] = tags
+            except Exception:  # noqa: BLE001
+                result[path] = []
+
+        self.tags_ready.emit(result)
+
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     status_changed = Signal(str)
@@ -767,6 +812,14 @@ class FileSystemModel(QAbstractTableModel):
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
+        # Color tag cache + background loader (Issues #21/#22)
+        self._color_tag_cache: dict[str, list[str]] = {}
+        self._tag_loader: "ColorTagLoader | None" = None
+        # Live-sync polling timer (Issue #24)
+        self._color_tag_poll_timer = QTimer(self)
+        self._color_tag_poll_timer.setSingleShot(False)
+        self._color_tag_poll_timer.timeout.connect(self._poll_color_tags)
+        self._apply_color_tag_poll_config()
 
     # ------------------------------------------------------------------
     # Qt model interface
@@ -786,6 +839,84 @@ class FileSystemModel(QAbstractTableModel):
                 self._watcher.removePaths(watched)
         else:
             self.apply_auto_refresh_config()
+
+
+    # ------------------------------------------------------------------
+    # Color tag background loading + live-sync polling (Issues #21/#22/#24)
+    # ------------------------------------------------------------------
+
+    def _start_tag_loader(self) -> None:
+        """Cancel any running ColorTagLoader and start a new one for current entries."""
+        if self._tag_loader is not None and self._tag_loader.isRunning():
+            self._tag_loader.requestInterruption()
+            self._tag_loader.wait(500)
+        self._color_tag_cache.clear()
+        entries = list(self._entries)
+        loader = ColorTagLoader(entries, self)
+        loader.tags_ready.connect(self._on_tags_ready)
+        self._tag_loader = loader
+        loader.start()
+
+    def _on_tags_ready(self, tags: dict) -> None:
+        """Receive completed tag dict from ColorTagLoader, update cache, emit dataChanged."""
+        self._color_tag_cache.update(tags)
+        if self._entries:
+            col = COL_IDX.get("color_tag", 7)
+            top_left = self.index(0, col)
+            bottom_right = self.index(len(self._entries) - 1, col)
+            self.dataChanged.emit(top_left, bottom_right, [])
+
+    def _apply_color_tag_poll_config(self) -> None:
+        """Read config and start/stop the color tag polling timer accordingly."""
+        if sys.platform != "darwin":
+            self._color_tag_poll_timer.stop()
+            return
+        cfg = Config()
+        interval_ms: int = int(cfg.get("view", "color_tag_sync_interval_ms", default=2000))
+        if interval_ms <= 0:
+            self._color_tag_poll_timer.stop()
+        else:
+            self._color_tag_poll_timer.setInterval(interval_ms)
+            if not self._color_tag_poll_timer.isActive():
+                self._color_tag_poll_timer.start()
+
+    def _poll_color_tags(self) -> None:
+        """Polling tick: re-read tags for visible entries; emit dataChanged for changed rows only.
+
+        Skips polling when the application window is not active (minimized/hidden)
+        to avoid wasting CPU.
+        """
+        if not self._app_is_active:
+            return
+        if sys.platform != "darwin":
+            return
+        try:
+            from atbcmder.platform.macos_color_tags import get_color_tags
+        except ImportError:
+            return
+
+        col = COL_IDX.get("color_tag", 7)
+        changed_rows: list[int] = []
+
+        for row, entry in enumerate(self._entries):
+            if entry.name == "..":
+                continue
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if not path or path.startswith("vfs://"):
+                continue
+            try:
+                new_tags = get_color_tags(path)
+            except Exception:  # noqa: BLE001
+                continue
+            old_tags = self._color_tag_cache.get(path)
+            if new_tags != old_tags:
+                self._color_tag_cache[path] = new_tags
+                changed_rows.append(row)
+
+        # Emit per-row dataChanged to minimise unnecessary repaints
+        for row in changed_rows:
+            idx = self.index(row, col)
+            self.dataChanged.emit(idx, idx, [])
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()

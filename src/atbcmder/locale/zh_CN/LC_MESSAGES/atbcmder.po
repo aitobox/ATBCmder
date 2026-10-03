@@ -11015,8 +11015,8 @@ msgid ""
 "type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
 "d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"无法确定主机“{host}”的真实性。\n\n密钥类型：{key_type}\n指纹：{fp}\n\n您想连接并信任该主机吗？\"
-"n密钥将保存到 ~/.ssh/known_hosts。"
+"无法确定主机“{host}”的真实性。\n\n密钥类型：{key_type}\n指纹：{fp}\n\n您想连接并信任该主机吗？\n"
+"密钥将保存到 ~/.ssh/known_hosts。"
 
 msgid "The directory '%1' does not exist."
 msgstr "目录“%1”不存在。"
@@ -12491,4 +12491,24 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 删除"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Color Tags (macOS)"
+msgstr "颜色标签 (macOS)"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Show macOS Finder color tags in file panel"
+msgstr "在文件面板中显示 macOS Finder 颜色标签"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Live-sync interval:"
+msgstr "实时同步间隔："
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Disabled"
+msgstr "禁用"
+
+#: src/atbcmder/core/fs_model.py
+msgid "No tag"
+msgstr "无标签"
 

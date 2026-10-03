@@ -4472,12 +4472,20 @@ class MainWindow(QMainWindow):
             for tab in panel.tabs:
                 if hasattr(tab, 'model') and tab.model:
                     tab.model.apply_auto_refresh_config()
+                    tab.model.apply_color_tag_config()
                     # Immediately re-sort in-memory entries so that
                     # sort_folder_mode / sort_natural / sort_case changes
                     # (e.g. switching to "mixed") take visual effect at once,
                     # without waiting for the async refresh to complete.
                     m = tab.model
                     m.sort(m._sort_col, m._sort_order)
+                if hasattr(tab, 'table_view') and tab.table_view:
+                    from atbcmder.core.fs_model import COL_IDX
+                    color_tag_col = COL_IDX.get("color_tag")
+                    if color_tag_col is not None:
+                        show_tags = self._cfg.get("view", "show_color_tags", default=False)
+                        if not show_tags:
+                            tab.table_view.setColumnHidden(color_tag_col, True)
 
             panel.quick_search_overlay.load_options()
             if hasattr(panel, "apply_tab_settings"):

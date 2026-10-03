@@ -517,7 +517,7 @@ class ColorTagDelegate(QStyledItemDelegate):
     _DOT_DIAMETER = 10
     _DOT_SPACING = 13   # center-to-center distance
     _MAX_DOTS = 3
-    _COL_WIDTH = 44
+    _COL_WIDTH = 40
 
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex

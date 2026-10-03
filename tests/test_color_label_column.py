@@ -198,7 +198,7 @@ class TestColorTagDelegate:
         delegate = ColorTagDelegate()
         opt = QStyleOptionViewItem()
         size = delegate.sizeHint(opt, QModelIndex())
-        assert size.width() == 44
+        assert size.width() == 40
         assert size.height() > 0
 
     def test_paint_does_not_crash_with_no_tags(self, qtbot) -> None:
@@ -242,3 +242,76 @@ class TestColorTagDelegate:
             delegate.paint(painter, opt, mock_index)
         finally:
             painter.end()
+
+
+# ---------------------------------------------------------------------------
+# UX Polish & Regression tests
+# ---------------------------------------------------------------------------
+
+class TestColorTagPolish:
+
+    def test_apply_color_tag_config_hides_when_disabled(self, qtbot) -> None:
+        """When show_color_tags is false, apply_color_tag_config emits visibility False."""
+        from atbcmder.core.fs_model import FileSystemModel
+        from atbcmder.core.config import Config
+
+        model = FileSystemModel()
+        model._color_tag_enabled = True
+
+        signals: list[bool] = []
+        model.color_tag_column_visibility_changed.connect(signals.append)
+
+        with patch.object(Config, "get", side_effect=lambda sec, k, **kw: False if k == "show_color_tags" else kw.get("default")):
+            model.apply_color_tag_config()
+
+        assert not model._color_tag_enabled
+        assert signals == [False]
+
+    def test_view_on_visibility_forces_hidden_when_config_disabled(self, qtbot) -> None:
+        """FileTableView._on_color_tag_column_visibility stays hidden if config is false."""
+        from atbcmder.core.fs_model import FileSystemModel, COL_IDX
+        from atbcmder.ui.file_panel import FileTableView
+        from atbcmder.core.config import Config
+
+        model = FileSystemModel()
+        view = FileTableView(model, None, "left")
+        col = COL_IDX["color_tag"]
+
+        with patch.object(Config, "get", side_effect=lambda sec, k, **kw: False if k == "show_color_tags" else kw.get("default")):
+            view._on_color_tag_column_visibility(True)
+
+        assert view.isColumnHidden(col)
+
+    def test_column_width_remains_compact_under_autofit(self, qtbot) -> None:
+        """Col 7 width is compact (40px) under auto-fit even when tags have long names."""
+        from atbcmder.core.fs_model import FileSystemModel, FileEntry, COL_IDX
+        from atbcmder.ui.file_panel import FileTableView
+
+        model = FileSystemModel()
+        e = FileEntry.virtual(name="test.txt", path="/fake/test.txt")
+        model.beginResetModel()
+        model._entries = [e]
+        model._all_entries = [e]
+        model._color_tag_cache["/fake/test.txt"] = ["Red", "Orange", "Yellow"]
+        model.endResetModel()
+
+        view = FileTableView(model, None, "left")
+        view.setColumnHidden(COL_IDX["color_tag"], False)
+        view._auto_fit_columns("average")
+        assert view.columnWidth(COL_IDX["color_tag"]) <= 42
+        view._auto_fit_columns("max")
+        assert view.columnWidth(COL_IDX["color_tag"]) <= 42
+
+    def test_color_tag_strings_translated_in_zh_cn(self) -> None:
+        """Verify color tag preference strings are translated in zh_CN."""
+        from atbcmder.core.i18n import change_language, tr
+
+        change_language("zh_CN")
+        try:
+            assert tr("Color Tags (macOS)") == "颜色标签 (macOS)"
+            assert tr("Show macOS Finder color tags in file panel") == "在文件面板中显示 macOS Finder 颜色标签"
+            assert tr("Live-sync interval:") == "实时同步间隔："
+            assert tr("Disabled") == "禁用"
+            assert tr("No tag") == "无标签"
+        finally:
+            change_language("en")

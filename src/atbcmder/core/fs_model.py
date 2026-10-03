@@ -856,7 +856,17 @@ class FileSystemModel(QAbstractTableModel):
 
         No-op when the color tag feature is disabled in config.
         """
+        # Always re-sync enabled flag with config
+        self._color_tag_enabled = bool(
+            self._cfg.get("view", "show_color_tags", default=False)
+        )
         if not self._color_tag_enabled or sys.platform != "darwin":
+            if self._tag_loader is not None and self._tag_loader.isRunning():
+                self._tag_loader.requestInterruption()
+                self._tag_loader.wait(500)
+            self._color_tag_cache.clear()
+            self._color_tag_poll_timer.stop()
+            self.color_tag_column_visibility_changed.emit(False)
             return
         if self._tag_loader is not None and self._tag_loader.isRunning():
             self._tag_loader.requestInterruption()
@@ -969,6 +979,38 @@ class FileSystemModel(QAbstractTableModel):
         else:
             self._attr_poll_timer.stop()
         self._update_watcher_path()
+
+    def apply_color_tag_config(self) -> None:
+        """Re-read show_color_tags from config and apply immediately.
+
+        Called by main_window._apply_options_changes() after the user saves
+        preferences. Updates _color_tag_enabled, emits the column visibility
+        signal so FilePanel shows/hides col 7 without a directory reload, and
+        starts or stops the polling timer accordingly.
+        """
+        cfg = Config()
+        enabled = bool(cfg.get("view", "show_color_tags", default=False))
+        self._color_tag_enabled = enabled
+
+        if not enabled:
+            # Stop polling and tell the panel to hide the column immediately
+            if self._tag_loader is not None and self._tag_loader.isRunning():
+                self._tag_loader.requestInterruption()
+                self._tag_loader.wait(500)
+            self._color_tag_cache.clear()
+            self._color_tag_poll_timer.stop()
+            self.color_tag_column_visibility_changed.emit(False)
+            return
+
+        # Feature just enabled (or re-enabled): re-scan current entries
+        has_tags = any(v for v in self._color_tag_cache.values() if v)
+        if has_tags:
+            # Tags already cached — just show the column and start polling
+            self.color_tag_column_visibility_changed.emit(True)
+            self._apply_color_tag_poll_config()
+        else:
+            # Need a fresh background scan to populate the cache
+            self._start_tag_loader()
 
     def _update_watcher_path(self) -> None:
         watched = set(self._watcher.directories())

@@ -96,20 +96,19 @@ class FileTableView(QTableView):
         # mistaken for a user drag (which would flip auto_fit off).
         self._auto_fitting = True
         try:
-            self._apply_column_widths()
             if "path" in COL_IDX:
                 self.setColumnHidden(COL_IDX["path"], True)
             # Color tag column: register delegate; hidden by default,
-            # auto-shown only when the current directory has tagged files.
+            # auto-shown only when the current directory has tagged files and feature is enabled.
             if "color_tag" in COL_IDX:
                 import sys as _sys
                 self.setItemDelegateForColumn(COL_IDX["color_tag"], ColorTagDelegate(self))
-                # Always start hidden — _on_color_tag_column_visibility will show it when needed
                 self.setColumnHidden(COL_IDX["color_tag"], True)
                 if _sys.platform == "darwin":
                     model.color_tag_column_visibility_changed.connect(
                         self._on_color_tag_column_visibility
                     )
+            self._apply_column_widths()
         finally:
             self._auto_fitting = False
 
@@ -277,9 +276,11 @@ class FileTableView(QTableView):
         self._brief_view = enabled
         # Hide/show columns 1..5 (ext, size, modified, permissions, owner).
         # Column 6 (path) is managed exclusively by flat-view toggling.
+        # Column 7 (color_tag) is managed exclusively by color tag visibility.
         path_col = COL_IDX.get("path")
+        color_tag_col = COL_IDX.get("color_tag")
         for col in range(1, self.model().columnCount()):
-            if col == path_col:
+            if col in (path_col, color_tag_col):
                 continue
             self.setColumnHidden(col, enabled)
         self._apply_column_widths()
@@ -288,7 +289,7 @@ class FileTableView(QTableView):
     # Column width: auto-fit vs fixed
     # ------------------------------------------------------------------
 
-    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200, 7: 44}
+    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200, 7: 40}
     _MIN_WIDTH = 24
     _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
 
@@ -302,11 +303,15 @@ class FileTableView(QTableView):
         if "color_tag" not in COL_IDX:
             return
         col = COL_IDX["color_tag"]
+        # If the feature is disabled in config, column must ALWAYS stay hidden
+        if not self._cfg.get("view", "show_color_tags", default=False):
+            visible = False
         self.setColumnHidden(col, not visible)
         if visible:
-            # Ensure the column has its correct width the first time it appears
-            if self.columnWidth(col) < 20:
-                self.setColumnWidth(col, self._FALLBACK_WIDTHS.get(col, 44))
+            fallback = self._FALLBACK_WIDTHS.get(col, 40)
+            # Ensure the column stays compact (never blown up by text metrics)
+            if self.columnWidth(col) < 20 or self.columnWidth(col) > 60:
+                self.setColumnWidth(col, fallback)
 
     def _update_viewport_rows(self) -> None:
         """Notify the model of the currently visible row range for viewport-targeted polling."""
@@ -387,7 +392,12 @@ class FileTableView(QTableView):
                 else:
                     # Secondary columns (Ext, Size, Date, Permissions, Owner, Path)
                     fallback = self._FALLBACK_WIDTHS.get(col, 100)
-                    if not widths:
+                    if col == COL_IDX.get("color_tag", 7):
+                        # Color tag indicator column: contains dots only (no text cells), keep compact
+                        col_header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+                        w = max(col_header_w + 12, fallback)
+                        w = min(w, 42)
+                    elif not widths:
                         w = max(min_header_w, fallback)
                     elif col == 6 and mode == "average":  # Path column in flat view
                         calc_w = int(avg * padding) + 20

@@ -700,3 +700,55 @@ def test_file_panel_add_search_results_tab(qtbot, tmp_path):
     assert curr_tab.model.entry_at(0).path == str(f1)
 
 
+def test_file_panel_search_and_semantic_key_events(qtbot, tmp_path):
+    import sys
+    from PySide6.QtCore import Qt, QEvent
+    from PySide6.QtGui import QKeyEvent
+    from PySide6.QtWidgets import QWidget
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.core.hotkeys import HotkeyManager
+
+    HotkeyManager._reset_instance()
+    try:
+        class MockMainWindow(QWidget):
+            def __init__(self):
+                super().__init__()
+                self.executed_commands = []
+                self.semantic_filter_args = []
+
+            def execute_command(self, cmd, event=None):
+                self.executed_commands.append(cmd)
+
+            def show_semantic_filter(self, initial_text=""):
+                self.semantic_filter_args.append(initial_text)
+
+        win = MockMainWindow()
+        qtbot.addWidget(win)
+
+        panel = FilePanel(str(tmp_path), side="left", parent=win)
+        view = panel.current_view()
+
+        # Option+F7 (Alt+F7) -> cm_SemanticFilter
+        ev_opt_f7 = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F7, Qt.KeyboardModifier.AltModifier)
+        view.keyPressEvent(ev_opt_f7)
+        assert win.executed_commands[-1] == "cm_SemanticFilter"
+
+        # Cmd+F (ControlModifier) -> cm_Search
+        ev_cmd_f = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier)
+        view.keyPressEvent(ev_cmd_f)
+        assert win.executed_commands[-1] == "cm_Search"
+
+        if sys.platform == "darwin":
+            # On macOS, Qt MetaModifier corresponds to the physical Control key
+            ev_ctrl_f = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
+            view.keyPressEvent(ev_ctrl_f)
+            assert win.executed_commands[-1] == "cm_Search"
+
+        # Slash without modifiers -> show_semantic_filter("/")
+        ev_slash = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Slash, Qt.KeyboardModifier.NoModifier)
+        view.keyPressEvent(ev_slash)
+        assert win.semantic_filter_args[-1] == "/"
+    finally:
+        HotkeyManager._reset_instance()
+
+

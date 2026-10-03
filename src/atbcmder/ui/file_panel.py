@@ -666,14 +666,6 @@ class FileTableView(QTableView):
             event.accept()
             return
 
-        only_meta = (
-            mods & ~Qt.KeyboardModifier.KeypadModifier
-        ) == Qt.KeyboardModifier.MetaModifier
-        if key == Qt.Key.Key_F and only_meta and hasattr(window, "show_semantic_filter"):
-            window.show_semantic_filter()
-            event.accept()
-            return
-
         if key == Qt.Key.Key_Escape:
             model = self.model()
             from PySide6.QtCore import QSortFilterProxyModel

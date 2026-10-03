@@ -4,16 +4,18 @@ File operation tool commands — split, combine, sync, checksum, multi-rename.
 
 from __future__ import annotations
 
+import sys
+
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
     ("cm_Split", "Split file", ['Alt+F6'], "Main", "edit-cut"),
-    ("cm_Combine", "Combine split files", ['Alt+F7'], "Main", ""),
+    ("cm_Combine", "Combine split files", [], "Main", ""),
     ("cm_CalculateChecksum", "Calculate checksum", ['Ctrl+X'], "Main", ""),
     ("cm_VerifyChecksum", "Verify checksum", [], "Main", ""),
     ("cm_SyncDirs", "Synchronize directories", ['Shift+F12'], "Main", "folder-sync"),
     ("cm_MultiRename", "Multi-rename tool", ['Ctrl+M'], "Main", "edit-rename"),
-    ("cm_FileSearch", "Search for files", ['Alt+F7'], "Main", "edit-find"),
+    ("cm_FileSearch", "Search for files", ['Ctrl+F', 'Meta+F'] if sys.platform == 'darwin' else ['Ctrl+F'], "Main", "edit-find"),
     ("cm_SearchInFiles", "Search in files", [], "Main", ""),
     ("cm_DiskBenchmark", "Disk benchmark", [], "Main", ""),
     ("cm_FileLink", "Create file link", [], "Main", ""),

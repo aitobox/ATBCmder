@@ -333,7 +333,7 @@
       <Item Value="cm_ClearAll" Key="Ctrl+L"/>
       <Item Value="cm_CloseTab" Key="Ctrl+W"/>
       <Item Value="cm_ColumnsView" Key="Ctrl+F2"/>
-      <Item Value="cm_FileSearch" Key="Alt+F7"/>
+      <Item Value="cm_FileSearch" Key="Ctrl+F"/>
       <Item Value="cm_Copy" Key="F5"/>
       <Item Value="cm_CopyFullNamesToClip" Key="Ctrl+Shift+C"/>
       <Item Value="cm_CopyNamesToClip" Key="Ctrl+Shift+X"/>
@@ -377,7 +377,7 @@
       <Item Value="cm_Rename" Key="F2"/>
       <Item Value="cm_Rename" Key="Shift+F6"/>
       <Item Value="cm_RunTerm" Key="Ctrl+J"/>
-      <Item Value="cm_SemanticFilter" Key="Ctrl+F"/>
+      <Item Value="cm_SemanticFilter" Key="Alt+F7"/>
       <Item Value="cm_SetFileProperties" Key="Alt+Enter"/>
       <Item Value="cm_ShowSysFiles" Key="Ctrl+."/>
       <Item Value="cm_SortByDate" Key="Ctrl+F5"/>

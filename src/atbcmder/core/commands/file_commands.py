@@ -4,6 +4,8 @@ File operation commands — copy, move, delete, rename, mkdir, edit, view, pack,
 
 from __future__ import annotations
 
+import sys
+
 from atbcmder.core.cmd_registry import CommandRegistry
 
 # (id, description, shortcut, icon)
@@ -33,11 +35,11 @@ _COMMANDS = [
     ("cm_CopyNamesToClip", "Copy filenames to clipboard", ['Ctrl+Shift+X'], "Main", ""),
     ("cm_CountDirContent", "Calculate space occupied by directories", ['Alt+Shift+Enter'], "FilePanel", ""),
     ("cm_Open", "Open file/folder", ['Cmd+Down', 'Enter'], "Main", "document-open"),
-    ("cm_Search", "Search files", ['Alt+F7'], "Main", "edit-find"),
+    ("cm_Search", "Search files", ['Ctrl+F', 'Meta+F'] if sys.platform == 'darwin' else ['Ctrl+F'], "Main", "edit-find"),
     ("cm_OpenAssoc", "Open with associated program", [], "Main", ""),
     ("cm_ExecuteShellCommand", "Execute shell command", [], "Main", ""),
     ("cm_QuickSearch", "Quick search in panel", ['Ctrl+S'], "Main", ""),
-    ("cm_QuickFilter", "Quick filter in panel", ['Ctrl+F'], "Main", ""),
+    ("cm_QuickFilter", "Quick filter in panel", [], "Main", ""),
     ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
     ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),
 ]

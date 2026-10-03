@@ -221,3 +221,50 @@ def test_cmd_up_keypad_modifier_parent_directory():
     finally:
         HotkeyManager._reset_instance()
 
+
+def test_search_and_semantic_filter_shortcuts():
+    """Verify that cm_Search has Ctrl+F/Cmd+F and cm_SemanticFilter has Alt+F7/Option+F7."""
+    import sys
+    import atbcmder.core.commands
+    from atbcmder.core.cmd_registry import get_registry
+
+    reg = get_registry()
+    search_info = reg.get_info("cm_Search")
+    assert search_info is not None
+    assert "Ctrl+F" in search_info.default_shortcuts
+
+    semantic_info = reg.get_info("cm_SemanticFilter")
+    assert semantic_info is not None
+    assert "Alt+F7" in semantic_info.default_shortcuts
+
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        assert mgr.resolve_key("Main", "Ctrl+F") == "cm_Search"
+        assert mgr.resolve_key("Main", "Cmd+F") == "cm_Search"
+        assert mgr.resolve_key("Main", "Alt+F7") == "cm_SemanticFilter"
+        assert mgr.resolve_key("Main", "Option+F7") == "cm_SemanticFilter"
+
+        # Fallback to Main from FilePanel
+        assert mgr.resolve_key("FilePanel", "Ctrl+F") == "cm_Search"
+        assert mgr.resolve_key("FilePanel", "Cmd+F") == "cm_Search"
+        assert mgr.resolve_key("FilePanel", "Alt+F7") == "cm_SemanticFilter"
+        assert mgr.resolve_key("FilePanel", "Option+F7") == "cm_SemanticFilter"
+
+        # Key event resolution
+        ev_cmd_f = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier)
+        assert mgr.resolve_key("Main", ev_cmd_f) == "cm_Search"
+        assert mgr.resolve_key("FilePanel", ev_cmd_f) == "cm_Search"
+
+        ev_opt_f7 = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F7, Qt.KeyboardModifier.AltModifier)
+        assert mgr.resolve_key("Main", ev_opt_f7) == "cm_SemanticFilter"
+        assert mgr.resolve_key("FilePanel", ev_opt_f7) == "cm_SemanticFilter"
+
+        if sys.platform == "darwin":
+            # On macOS, Qt MetaModifier corresponds to the physical Control key
+            ev_ctrl_f = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
+            assert mgr.resolve_key("Main", ev_ctrl_f) == "cm_Search"
+            assert mgr.resolve_key("FilePanel", ev_ctrl_f) == "cm_Search"
+    finally:
+        HotkeyManager._reset_instance()
+

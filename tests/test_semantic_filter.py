@@ -511,7 +511,7 @@ def test_main_window_applies_result_and_escape_restores(qtbot, tmp_path) -> None
     with patch(
         "atbcmder.ui.main_window.configured_ai_providers", return_value=("gemini",)
     ):
-        QTest.keyClick(view, Qt.Key.Key_F, Qt.KeyboardModifier.MetaModifier)
+        QTest.keyClick(view, Qt.Key.Key_F7, Qt.KeyboardModifier.AltModifier)
     assert window._semantic_input_active is True
     assert window.cmd_edit.text() == ""
     window.exit_semantic_filter()

@@ -461,6 +461,25 @@ class TestSyncDialogUI:
         dlg._on_cell_double_clicked(0, 3)
         assert dlg.table.item(0, 3) is not None
         assert dlg.table.item(0, 3).text() == OP_DO_NOTHING
+
+        # Double click col 3 -> OP_DELETE_RIGHT ("X-")
+        dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3).text() == OP_DELETE_RIGHT
+
+        # Double click col 3 -> OP_DELETE_LEFT ("-X")
+        dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3).text() == OP_DELETE_LEFT
+
+        # Double click col 3 -> OP_DELETE_BOTH ("X-X")
+        dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3).text() == OP_DELETE_BOTH
+        assert dlg.table.item(0, 6).text() == "Delete on Both"
+        from PySide6.QtGui import QColor
+        assert dlg.table.item(0, 3).foreground().color() == QColor(204, 0, 0)
+
+        # Double click col 3 -> wraps back to OP_COPY_RIGHT ("->")
+        dlg._on_cell_double_clicked(0, 3)
+        assert dlg.table.item(0, 3).text() == OP_COPY_RIGHT
         dlg.close()
 
     def test_dialog_asymmetric_checkbox_updates_table(self, qtbot, twin_dirs):
@@ -812,7 +831,7 @@ class TestSyncDialogAdvancedUI:
         assert dlg.table.item(0, 0).text() == "f1.txt"
         dlg.close()
 
-    def test_dialog_context_menu_actions(self, qtbot, twin_dirs):
+    def test_dialog_context_menu_actions(self, qtbot, monkeypatch, twin_dirs):
         left, right = twin_dirs
         (left / "f1.txt").write_text("hello")
 
@@ -838,11 +857,89 @@ class TestSyncDialogAdvancedUI:
         assert dlg.diffs[0].operation == OP_COPY_RIGHT
         assert dlg.table.item(0, 3).text() == OP_COPY_RIGHT
 
+        # Test Delete on Both (X-X) via context menu
+        dlg.table.selectRow(0)
+        from PySide6.QtWidgets import QMenu
+        from PySide6.QtCore import QPoint
+        executed_menu = None
+
+        class MockMenu(QMenu):
+            def exec(self, *args):
+                nonlocal executed_menu
+                executed_menu = self
+                return None
+
+        monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg.QMenu", MockMenu)
+        dlg._show_context_menu(QPoint(10, 10))
+        assert executed_menu is not None
+        act_db = next(a for a in executed_menu.actions() if "X-X" in a.text())
+        act_db.trigger()
+        assert dlg.diffs[0].operation == OP_DELETE_BOTH
+        assert dlg.table.item(0, 3).text() == OP_DELETE_BOTH
+
         # Test copy to clipboard
         dlg._copy_selection_to_clipboard()
         from PySide6.QtWidgets import QApplication
         clip_text = QApplication.clipboard().text()
         assert "f1.txt" in clip_text
+        dlg.close()
+
+    def test_filter_decoupling_and_duplicates_singles(self, qtbot, twin_dirs):
+        """Check that delete filter is separated from copy left and duplicates/singles can filter."""
+        left, right = twin_dirs
+        (left / "f_equal.txt").write_text("same")
+        (right / "f_equal.txt").write_text("same")
+        (left / "f_left.txt").write_text("left")
+        (right / "f_right.txt").write_text("right")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 3, timeout=20000)
+
+        # By default, duplicates and singles are checked
+        assert dlg.show_duplicates_cb.isChecked() is True
+        assert dlg.show_singles_cb.isChecked() is True
+
+        # Uncheck singles -> only duplicates should remain visible (if matching op filter)
+        dlg.show_equal_cb.setChecked(True)
+        dlg.show_singles_cb.setChecked(False)
+        # Only f_equal.txt is a duplicate
+        visible_rel_paths = [dlg.table.item(r, 0).text() for r in range(dlg.table.rowCount())]
+        assert "f_equal.txt" in visible_rel_paths
+        assert "f_left.txt" not in visible_rel_paths
+        assert "f_right.txt" not in visible_rel_paths
+
+        # Re-check singles, reset equal filter
+        dlg.show_singles_cb.setChecked(True)
+        dlg.show_equal_cb.setChecked(False)
+
+        # Set f_right.txt to OP_DELETE_BOTH and f_left.txt to OP_COPY_LEFT
+        for i, d in enumerate(dlg.diffs):
+            if d.rel_path == "f_right.txt":
+                dlg.diffs[i] = d._replace(operation=OP_DELETE_BOTH)
+            elif d.rel_path == "f_left.txt":
+                dlg.diffs[i] = d._replace(operation=OP_COPY_LEFT)
+
+        dlg._apply_display_filter()
+        # Both copy left and delete are checked
+        visible_rel_paths = [dlg.table.item(r, 0).text() for r in range(dlg.table.rowCount())]
+        assert "f_right.txt" in visible_rel_paths
+        assert "f_left.txt" in visible_rel_paths
+
+        # Uncheck delete filter -> f_right.txt (OP_DELETE_BOTH) hidden even though show_copy_left_cb is checked
+        dlg.show_delete_cb.setChecked(False)
+        visible_rel_paths = [dlg.table.item(r, 0).text() for r in range(dlg.table.rowCount())]
+        assert "f_right.txt" not in visible_rel_paths
+        assert "f_left.txt" in visible_rel_paths
+
+        # Uncheck copy left, check delete -> f_left.txt hidden, f_right.txt visible
+        dlg.show_copy_left_cb.setChecked(False)
+        dlg.show_delete_cb.setChecked(True)
+        visible_rel_paths = [dlg.table.item(r, 0).text() for r in range(dlg.table.rowCount())]
+        assert "f_right.txt" in visible_rel_paths
+        assert "f_left.txt" not in visible_rel_paths
+
         dlg.close()
 
 

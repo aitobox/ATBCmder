@@ -965,7 +965,7 @@ class SyncDirsDialog(QDialog):
     Provides side-by-side directory diffing, inspection, and synchronization.
     """
     # Allowed operations cycling order for user overrides
-    _OP_CYCLE = [OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT, OP_DELETE_LEFT]
+    _OP_CYCLE = [OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH]
 
     def __init__(
         self,
@@ -1061,20 +1061,32 @@ class SyncDirsDialog(QDialog):
         self.show_copy_right_cb = QCheckBox(tr("→ Copy Right"), self)
         self.show_copy_right_cb.setChecked(True)
 
-        self.show_copy_left_cb = QCheckBox(tr("← Copy Left / Delete Right"), self)
+        self.show_copy_left_cb = QCheckBox(tr("← Copy Left"), self)
         self.show_copy_left_cb.setChecked(True)
+
+        self.show_delete_cb = QCheckBox(tr("✕ Delete"), self)
+        self.show_delete_cb.setChecked(True)
 
         self.show_equal_cb = QCheckBox(tr("= Equal"), self)
         self.show_equal_cb.setChecked(False)
 
-        self.show_conflict_cb = QCheckBox(tr("!= Conflict / Skip"), self)
+        self.show_conflict_cb = QCheckBox(tr("≠ Conflict / Skip"), self)
         self.show_conflict_cb.setChecked(True)
+
+        self.show_duplicates_cb = QCheckBox(tr("Duplicates"), self)
+        self.show_duplicates_cb.setChecked(True)
+
+        self.show_singles_cb = QCheckBox(tr("Singles"), self)
+        self.show_singles_cb.setChecked(True)
 
         for cb in (
             self.show_copy_right_cb,
             self.show_copy_left_cb,
+            self.show_delete_cb,
             self.show_equal_cb,
             self.show_conflict_cb,
+            self.show_duplicates_cb,
+            self.show_singles_cb,
         ):
             cb.stateChanged.connect(self._apply_display_filter)
             filter_bar.addWidget(cb)
@@ -1253,6 +1265,8 @@ class SyncDirsDialog(QDialog):
             return tr("Delete from Right")
         elif item.operation == OP_DELETE_LEFT:
             return tr("Delete from Left")
+        elif item.operation == OP_DELETE_BOTH:
+            return tr("Delete on Both")
         elif item.operation == OP_CONFLICT:
             return tr("Conflict (%s)") % item.description
         elif item.operation == OP_DO_NOTHING:
@@ -1267,13 +1281,24 @@ class SyncDirsDialog(QDialog):
         if self.show_copy_right_cb.isChecked():
             show_ops.add(OP_COPY_RIGHT)
         if self.show_copy_left_cb.isChecked():
-            show_ops.update({OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT})
+            show_ops.add(OP_COPY_LEFT)
+        if self.show_delete_cb.isChecked():
+            show_ops.update({OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH})
         if self.show_equal_cb.isChecked():
             show_ops.add(OP_EQUAL)
         if self.show_conflict_cb.isChecked():
             show_ops.update({OP_CONFLICT, OP_DO_NOTHING})
 
-        visible = [d for d in self.diffs if d.operation in show_ops]
+        visible: list[SyncDiffItem] = []
+        for d in self.diffs:
+            if d.operation not in show_ops:
+                continue
+            is_dup = (d.left_size >= 0 or d.left_is_dir) and (d.right_size >= 0 or d.right_is_dir)
+            if is_dup and not self.show_duplicates_cb.isChecked():
+                continue
+            if not is_dup and not self.show_singles_cb.isChecked():
+                continue
+            visible.append(d)
 
         self.table.setSortingEnabled(False)
         self.table.setRowCount(len(visible))
@@ -1308,7 +1333,7 @@ class SyncDirsDialog(QDialog):
                 dir_item.setForeground(QColor(0, 128, 0))
             elif diff.operation == OP_COPY_LEFT:
                 dir_item.setForeground(QColor(0, 102, 204))
-            elif diff.operation in (OP_DELETE_RIGHT, OP_DELETE_LEFT):
+            elif diff.operation in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
                 dir_item.setForeground(QColor(204, 0, 0))
             elif diff.operation == OP_CONFLICT:
                 dir_item.setForeground(QColor(255, 69, 0))
@@ -1418,7 +1443,7 @@ class SyncDirsDialog(QDialog):
                 dir_item.setForeground(QColor(0, 128, 0))
             elif next_op == OP_COPY_LEFT:
                 dir_item.setForeground(QColor(0, 102, 204))
-            elif next_op in (OP_DELETE_RIGHT, OP_DELETE_LEFT):
+            elif next_op in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
                 dir_item.setForeground(QColor(204, 0, 0))
             elif next_op == OP_DO_NOTHING:
                 dir_item.setForeground(QColor(128, 128, 128))
@@ -1601,6 +1626,7 @@ class SyncDirsDialog(QDialog):
         act_cl = menu.addAction(tr("Copy Right -> Left (<-)"))
         act_dr = menu.addAction(tr("Delete on Right (X-)"))
         act_dl = menu.addAction(tr("Delete on Left (-X)"))
+        act_db = menu.addAction(tr("Delete on Both (X-X)"))
         act_reverse = menu.addAction(tr("Reverse Directions"))
         act_default = menu.addAction(tr("Default Directions"))
         act_dn = menu.addAction(tr("Skip / Do Nothing (--)"))
@@ -1623,6 +1649,7 @@ class SyncDirsDialog(QDialog):
         act_cl.triggered.connect(lambda: apply_op(OP_COPY_LEFT))
         act_dr.triggered.connect(lambda: apply_op(OP_DELETE_RIGHT))
         act_dl.triggered.connect(lambda: apply_op(OP_DELETE_LEFT))
+        act_db.triggered.connect(lambda: apply_op(OP_DELETE_BOTH))
         act_reverse.triggered.connect(lambda: self._reverse_directions(selected_rows))
         act_default.triggered.connect(lambda: self._restore_default_directions(selected_rows))
         act_dn.triggered.connect(lambda: apply_op(OP_DO_NOTHING))
@@ -1773,9 +1800,12 @@ class SyncDirsDialog(QDialog):
             self.only_selected_cb.setText(tr("Only selected"))
         self.filter_label.setText(tr("Filter:"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
-        self.show_copy_left_cb.setText(tr("← Copy Left / Delete Right"))
+        self.show_copy_left_cb.setText(tr("← Copy Left"))
+        self.show_delete_cb.setText(tr("✕ Delete"))
         self.show_equal_cb.setText(tr("= Equal"))
-        self.show_conflict_cb.setText(tr("!= Conflict / Skip"))
+        self.show_conflict_cb.setText(tr("≠ Conflict / Skip"))
+        self.show_duplicates_cb.setText(tr("Duplicates"))
+        self.show_singles_cb.setText(tr("Singles"))
         self.table.setHorizontalHeaderLabels([
             tr("Relative Path"),
             tr("Left Size"),

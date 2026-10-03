@@ -36,6 +36,7 @@ OP_COPY_RIGHT = "->"     # Copy left to right
 OP_COPY_LEFT = "<-"      # Copy right to left
 OP_DELETE_RIGHT = "X-"   # Delete on right (asymmetric mirror mode)
 OP_DELETE_LEFT = "-X"    # Delete on left
+OP_DELETE_BOTH = "X-X"   # Delete on both left and right
 OP_CONFLICT = "!="       # Dir/file conflict or differing with date ignored
 OP_DO_NOTHING = "--"     # Skip / user chose to do nothing
 
@@ -737,6 +738,22 @@ class SyncExecuteWorker(QThread):
                             LogStatus.SUCCESS,
                         )
                         success_count += 1
+                elif diff.operation == OP_DELETE_BOTH:
+                    if os.path.lexists(diff.left_path):
+                        candidate_left_dirs.add(os.path.dirname(diff.left_path))
+                        self._delete_item(diff.left_path, diff.is_directory)
+                    if os.path.lexists(diff.right_path):
+                        candidate_right_dirs.add(os.path.dirname(diff.right_path))
+                        self._delete_item(diff.right_path, diff.is_directory)
+                    categories = [LogCategory.DELETE]
+                    if diff.is_directory:
+                        categories.append(LogCategory.DIRECTORY_OPERATIONS)
+                    log_operation(
+                        f"Delete both {diff.left_path} & {diff.right_path}",
+                        categories,
+                        LogStatus.SUCCESS,
+                    )
+                    success_count += 1
                 elif diff.operation in (OP_DO_NOTHING, OP_EQUAL, OP_CONFLICT):
                     pass
             except Exception as e:
@@ -843,6 +860,7 @@ class SyncPerformDialog(QDialog):
         self.copy_l = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
         self.del_r = sum(1 for d in diffs if d.operation == OP_DELETE_RIGHT)
         self.del_l = sum(1 for d in diffs if d.operation == OP_DELETE_LEFT)
+        self.del_b = sum(1 for d in diffs if d.operation == OP_DELETE_BOTH)
 
         # Count how many files will be overwritten
         self.overwrites = sum(
@@ -896,6 +914,13 @@ class SyncPerformDialog(QDialog):
         self.chk_delete_left.setEnabled(self.del_l > 0)
         ops_layout.addWidget(self.chk_delete_left)
 
+        self.chk_delete_both = QCheckBox(
+            tr("Delete on Both (%d %s)") % (self.del_b, ntr("item", "items", self.del_b)), self
+        )
+        self.chk_delete_both.setChecked(self.del_b > 0)
+        self.chk_delete_both.setEnabled(self.del_b > 0)
+        ops_layout.addWidget(self.chk_delete_both)
+
         # Overwrite confirm
         ov_text = tr("Confirm overwrite of existing files")
         if self.overwrites > 0:
@@ -926,6 +951,8 @@ class SyncPerformDialog(QDialog):
             ops.add(OP_DELETE_RIGHT)
         if self.chk_delete_left.isChecked():
             ops.add(OP_DELETE_LEFT)
+        if self.chk_delete_both.isChecked():
+            ops.add(OP_DELETE_BOTH)
         return ops
 
     def confirm_overwrites(self) -> bool:
@@ -1613,7 +1640,7 @@ class SyncDirsDialog(QDialog):
     def _on_sync(self) -> None:
         actionable = [
             d for d in self.diffs
-            if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT)
+            if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH)
         ]
 
         if not actionable:

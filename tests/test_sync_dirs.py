@@ -25,6 +25,7 @@ from atbcmder.ui.sync_dirs_dlg import (
     OP_COPY_LEFT,
     OP_DELETE_RIGHT,
     OP_DELETE_LEFT,
+    OP_DELETE_BOTH,
     OP_CONFLICT,
     OP_DO_NOTHING,
     _format_file_size,
@@ -653,6 +654,57 @@ class TestSyncExecutionAdvanced:
         assert len(captured) == 1
         assert (right / "f.txt").read_text() == "old content"
 
+    def test_sync_execute_delete_both(self, twin_dirs):
+        """OP_DELETE_BOTH must delete the item on both left and right sides."""
+        left, right = twin_dirs
+        (left / "obsolete.txt").write_text("left copy")
+        (right / "obsolete.txt").write_text("right copy")
+
+        diff = SyncDiffItem(
+            rel_path="obsolete.txt",
+            operation=OP_DELETE_BOTH,
+            description="Delete on Both",
+            left_path=str(left / "obsolete.txt"),
+            right_path=str(right / "obsolete.txt"),
+            left_size=9,
+            right_size=10,
+        )
+
+        success, msg, errors = _run_execute([diff], left_dir=str(left), right_dir=str(right))
+        assert success is True
+        assert errors == 0
+        assert not (left / "obsolete.txt").exists()
+        assert not (right / "obsolete.txt").exists()
+
+    def test_sync_execute_delete_both_directory_and_pruning(self, twin_dirs):
+        """OP_DELETE_BOTH handles directories and prunes empty parents on both sides."""
+        left, right = twin_dirs
+        left_sub = left / "parent" / "sub"
+        right_sub = right / "parent" / "sub"
+        left_sub.mkdir(parents=True)
+        right_sub.mkdir(parents=True)
+        (left_sub / "file.txt").write_text("left")
+        (right_sub / "file.txt").write_text("right")
+
+        diff = SyncDiffItem(
+            rel_path="parent/sub",
+            operation=OP_DELETE_BOTH,
+            description="Delete on Both",
+            left_path=str(left_sub),
+            right_path=str(right_sub),
+            is_directory=True,
+            left_is_dir=True,
+            right_is_dir=True,
+        )
+
+        success, msg, errors = _run_execute([diff], left_dir=str(left), right_dir=str(right))
+        assert success is True
+        assert errors == 0
+        assert not left_sub.exists()
+        assert not right_sub.exists()
+        assert not (left / "parent").exists()
+        assert not (right / "parent").exists()
+
 
 # ---------------------------------------------------------------------------
 # Tests — SyncPerformDialog and Table Sorting
@@ -691,6 +743,32 @@ class TestSyncPerformDialogAndSorting:
         enabled = dlg.enabled_operations()
         assert OP_COPY_LEFT not in enabled
         assert OP_COPY_RIGHT in enabled
+
+    def test_sync_perform_dialog_delete_both(self, qtbot, twin_dirs):
+        left, right = twin_dirs
+        diffs = [
+            SyncDiffItem(
+                "del_b.txt",
+                OP_DELETE_BOTH,
+                "Delete both",
+                str(left / "del_b.txt"),
+                str(right / "del_b.txt"),
+            ),
+        ]
+        dlg = SyncPerformDialog(
+            diffs=diffs,
+            left_dir=str(left),
+            right_dir=str(right),
+        )
+        qtbot.addWidget(dlg)
+
+        assert dlg.del_b == 1
+        assert dlg.chk_delete_both.isChecked() is True
+        assert dlg.chk_delete_both.isEnabled() is True
+        assert OP_DELETE_BOTH in dlg.enabled_operations()
+
+        dlg.chk_delete_both.setChecked(False)
+        assert OP_DELETE_BOTH not in dlg.enabled_operations()
 
     def test_table_sorting_numeric(self):
         """SyncTableWidgetItem sorts values numerically using UserRole."""

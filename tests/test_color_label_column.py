@@ -243,6 +243,40 @@ class TestColorTagDelegate:
         finally:
             painter.end()
 
+    def test_paint_draws_localized_chinese_tags(self, qtbot) -> None:
+        """paint() with localized tags ['红色'] must paint non-empty colored pixels."""
+        from atbcmder.ui.delegates import ColorTagDelegate
+        from PySide6.QtWidgets import QStyleOptionViewItem
+        from PySide6.QtCore import QModelIndex, Qt, QRect
+        from PySide6.QtGui import QPainter, QImage, QColor
+
+        delegate = ColorTagDelegate()
+        img = QImage(40, 20, QImage.Format.Format_ARGB32)
+        img.fill(QColor(Qt.GlobalColor.transparent))
+        painter = QPainter(img)
+        opt = QStyleOptionViewItem()
+        opt.rect = QRect(0, 0, 40, 20)
+
+        mock_index = MagicMock(spec=QModelIndex)
+        mock_index.isValid.return_value = True
+        mock_index.data.return_value = ["红色"]
+
+        try:
+            delegate.paint(painter, opt, mock_index)
+        finally:
+            painter.end()
+
+        # Count painted non-transparent pixels
+        painted_pixels = 0
+        for y in range(20):
+            for x in range(40):
+                c = img.pixelColor(x, y)
+                if c.alpha() > 0:
+                    painted_pixels += 1
+                    # Red component should dominate for 红色 (255, 69, 58)
+                    assert c.red() > c.blue()
+        assert painted_pixels > 0
+
 
 # ---------------------------------------------------------------------------
 # UX Polish & Regression tests

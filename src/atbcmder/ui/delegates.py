@@ -530,13 +530,19 @@ class ColorTagDelegate(QStyledItemDelegate):
             return
 
         try:
-            from atbcmder.platform.macos_color_tags import MACOS_FINDER_TAGS
+            from atbcmder.platform.macos_color_tags import resolve_tag_color
         except ImportError:
             return
 
-        # Filter to only color tags we know how to paint
-        color_tags = [t for t in tags if t in MACOS_FINDER_TAGS][: self._MAX_DOTS]
-        if not color_tags:
+        # Filter to only color tags we know how to paint (resolves localized names e.g. 红色)
+        color_dots: list[tuple[int, int, int]] = []
+        for t in tags:
+            rgb = resolve_tag_color(t)
+            if rgb is not None:
+                color_dots.append(rgb)
+            if len(color_dots) >= self._MAX_DOTS:
+                break
+        if not color_dots:
             return
 
         painter.save()
@@ -549,11 +555,10 @@ class ColorTagDelegate(QStyledItemDelegate):
         r = d // 2
 
         # Centre the group of dots horizontally in the cell
-        total_w = len(color_tags) * self._DOT_SPACING - (self._DOT_SPACING - d)
+        total_w = len(color_dots) * self._DOT_SPACING - (self._DOT_SPACING - d)
         start_x = rect.left() + (rect.width() - total_w) // 2
 
-        for i, tag_name in enumerate(color_tags):
-            rgb = MACOS_FINDER_TAGS[tag_name]
+        for i, rgb in enumerate(color_dots):
             color = QColor(rgb[0], rgb[1], rgb[2])
             painter.setBrush(QBrush(color))
             cx = start_x + i * self._DOT_SPACING + r

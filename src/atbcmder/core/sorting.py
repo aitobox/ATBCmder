@@ -33,7 +33,12 @@ class ColorTagSortKey:
     def __init__(self, tags: list[str]) -> None:
         if tags:
             primary = tags[0]
-            self._rank = _FINDER_RANK.get(primary, _CUSTOM_TAG_RANK)
+            try:
+                from atbcmder.platform.macos_color_tags import TAG_COLOR_CANONICAL
+                canon = TAG_COLOR_CANONICAL.get(primary.strip()) or TAG_COLOR_CANONICAL.get(primary.strip().lower(), primary)
+            except ImportError:
+                canon = primary
+            self._rank = _FINDER_RANK.get(canon, _CUSTOM_TAG_RANK)
             self._name = primary
         else:
             self._rank = _NO_TAG_RANK

@@ -1259,10 +1259,10 @@ class FileSystemModel(QAbstractTableModel):
             path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
             tags = self._color_tag_cache.get(path, []) if path else []
             if tags:
-                from atbcmder.platform.macos_color_tags import MACOS_FINDER_TAGS
+                from atbcmder.platform.macos_color_tags import resolve_tag_color
                 # Show known color tags; append any custom tags as-is
-                known = [t for t in tags if t in MACOS_FINDER_TAGS]
-                custom = [t for t in tags if t not in MACOS_FINDER_TAGS]
+                known = [t for t in tags if resolve_tag_color(t) is not None]
+                custom = [t for t in tags if resolve_tag_color(t) is None]
                 all_names = known + custom
                 return ", ".join(all_names)
             return tr("No tag")

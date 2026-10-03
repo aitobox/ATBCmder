@@ -17,13 +17,29 @@ import pytest
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _make_mock_nsurl(tags: list[str] | None) -> MagicMock:
-    """Return a mock NSURL class whose getResourceValue_forKey_error_ returns (True, tags, None)."""
+def _make_mock_nsurl(tags: list[str] | None, label_no: int | None = None) -> MagicMock:
+    """Return a mock NSURL class whose getResourceValue_forKey_error_ handles tag and label keys."""
     mock_url_cls = MagicMock()
     mock_url_inst = MagicMock()
     mock_url_cls.fileURLWithPath_.return_value = mock_url_inst
-    mock_url_inst.getResourceValue_forKey_error_.return_value = (True, tags, None)
+
+    def _get_resource_value(_val, key, _err):
+        if key == "NSURLTagNamesKey":
+            return (True, tags, None)
+        if key == "NSURLLabelNumberKey":
+            return (True, label_no, None)
+        return (True, None, None)
+
+    mock_url_inst.getResourceValue_forKey_error_.side_effect = _get_resource_value
     return mock_url_cls
+
+
+def _make_fake_foundation(mock_url: MagicMock) -> types.ModuleType:
+    fake_foundation = types.ModuleType("Foundation")
+    fake_foundation.NSURL = mock_url
+    fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+    fake_foundation.NSURLLabelNumberKey = "NSURLLabelNumberKey"
+    return fake_foundation
 
 
 # ---------------------------------------------------------------------------
@@ -68,6 +84,33 @@ class TestMacosFinderTagOrder:
 
 
 # ---------------------------------------------------------------------------
+# resolve_tag_color
+# ---------------------------------------------------------------------------
+
+class TestResolveTagColor:
+    def test_resolves_english_tags(self) -> None:
+        from atbcmder.platform.macos_color_tags import resolve_tag_color, MACOS_FINDER_TAGS
+        assert resolve_tag_color("Red") == MACOS_FINDER_TAGS["Red"]
+        assert resolve_tag_color("blue") == MACOS_FINDER_TAGS["Blue"]
+
+    def test_resolves_chinese_localized_tags(self) -> None:
+        from atbcmder.platform.macos_color_tags import resolve_tag_color, MACOS_FINDER_TAGS
+        assert resolve_tag_color("红色") == MACOS_FINDER_TAGS["Red"]
+        assert resolve_tag_color("橙色") == MACOS_FINDER_TAGS["Orange"]
+        assert resolve_tag_color("黄色") == MACOS_FINDER_TAGS["Yellow"]
+        assert resolve_tag_color("绿色") == MACOS_FINDER_TAGS["Green"]
+        assert resolve_tag_color("蓝色") == MACOS_FINDER_TAGS["Blue"]
+        assert resolve_tag_color("紫色") == MACOS_FINDER_TAGS["Purple"]
+        assert resolve_tag_color("灰色") == MACOS_FINDER_TAGS["Gray"]
+
+    def test_unmatched_tag_returns_none(self) -> None:
+        from atbcmder.platform.macos_color_tags import resolve_tag_color
+        assert resolve_tag_color("Important") is None
+        assert resolve_tag_color("") is None
+        assert resolve_tag_color(None) is None  # type: ignore[arg-type]
+
+
+# ---------------------------------------------------------------------------
 # get_color_tags — core functionality
 # ---------------------------------------------------------------------------
 
@@ -77,9 +120,7 @@ class TestGetColorTags:
     def test_returns_tags_for_tagged_file(self) -> None:
         """NSURL returning ['Red'] → get_color_tags returns ['Red']."""
         mock_url = _make_mock_nsurl(["Red"])
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -93,9 +134,7 @@ class TestGetColorTags:
     def test_returns_multiple_tags(self) -> None:
         """NSURL returning ['Red', 'Blue'] → get_color_tags returns both."""
         mock_url = _make_mock_nsurl(["Red", "Blue"])
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -106,12 +145,38 @@ class TestGetColorTags:
         assert result == ["Red", "Blue"]
 
     @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
+    def test_returns_localized_tags(self) -> None:
+        """NSURL returning localized Chinese tags → get_color_tags returns ['红色']."""
+        mock_url = _make_mock_nsurl(["红色"])
+        fake_foundation = _make_fake_foundation(mock_url)
+
+        with patch.dict(sys.modules, {"Foundation": fake_foundation}):
+            import importlib
+            import atbcmder.platform.macos_color_tags as mod
+            importlib.reload(mod)
+            result = mod.get_color_tags("/some/file.txt")
+
+        assert result == ["红色"]
+
+    @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
+    def test_fallback_to_label_number_when_no_tag_names(self) -> None:
+        """Legacy Finder label number 6 (Red) returned when tags are empty."""
+        mock_url = _make_mock_nsurl(None, label_no=6)
+        fake_foundation = _make_fake_foundation(mock_url)
+
+        with patch.dict(sys.modules, {"Foundation": fake_foundation}):
+            import importlib
+            import atbcmder.platform.macos_color_tags as mod
+            importlib.reload(mod)
+            result = mod.get_color_tags("/some/file.txt")
+
+        assert result == ["Red"]
+
+    @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
     def test_returns_empty_for_untagged_file(self) -> None:
         """NSURL returning None → get_color_tags returns []."""
         mock_url = _make_mock_nsurl(None)
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -125,9 +190,7 @@ class TestGetColorTags:
     def test_returns_empty_for_empty_tag_list(self) -> None:
         """NSURL returning [] → get_color_tags returns []."""
         mock_url = _make_mock_nsurl([])
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -183,9 +246,7 @@ class TestGetColorTags:
         mock_url_cls = MagicMock()
         mock_url_cls.fileURLWithPath_.side_effect = RuntimeError("simulated crash")
 
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url_cls
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url_cls)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -199,9 +260,7 @@ class TestGetColorTags:
     def test_includes_custom_non_color_tags(self) -> None:
         """Custom user tags (not in MACOS_FINDER_TAGS) are still returned."""
         mock_url = _make_mock_nsurl(["Red", "MyCustomTag"])
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib
@@ -222,9 +281,7 @@ class TestGetPrimaryTag:
     @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
     def test_returns_first_tag(self) -> None:
         mock_url = _make_mock_nsurl(["Green", "Blue"])
-        fake_foundation = types.ModuleType("Foundation")
-        fake_foundation.NSURL = mock_url
-        fake_foundation.NSURLTagNamesKey = "NSURLTagNamesKey"
+        fake_foundation = _make_fake_foundation(mock_url)
 
         with patch.dict(sys.modules, {"Foundation": fake_foundation}):
             import importlib

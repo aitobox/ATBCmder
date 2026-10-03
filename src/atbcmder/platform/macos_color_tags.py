@@ -42,6 +42,55 @@ MACOS_FINDER_TAG_ORDER: list[str] = [
     "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Gray"
 ]
 
+#: Mapping of localized color tag names across supported macOS system languages
+#: to canonical Finder tag names.
+TAG_COLOR_CANONICAL: dict[str, str] = {
+    # English (case-insensitive keys)
+    "red": "Red", "orange": "Orange", "yellow": "Yellow",
+    "green": "Green", "blue": "Blue", "purple": "Purple", "gray": "Gray", "grey": "Gray",
+    # Simplified Chinese (macOS zh-Hans)
+    "红色": "Red", "橙色": "Orange", "黄色": "Yellow",
+    "绿色": "Green", "蓝色": "Blue", "紫色": "Purple", "灰色": "Gray",
+    # Traditional Chinese (macOS zh-Hant)
+    "紅色": "Red", "黃色": "Yellow", "綠色": "Green", "藍色": "Blue",
+    # Japanese
+    "レッド": "Red", "赤": "Red", "オレンジ": "Orange",
+    "イエロー": "Yellow", "黄": "Yellow", "グリーン": "Green", "緑": "Green",
+    "ブルー": "Blue", "青": "Blue", "パープル": "Purple", "紫": "Purple", "グレー": "Gray", "灰": "Gray",
+    # French
+    "rouge": "Red", "orange": "Orange", "jaune": "Yellow",
+    "vert": "Green", "bleu": "Blue", "violet": "Purple", "gris": "Gray",
+    # German
+    "rot": "Red", "gelb": "Yellow", "grün": "Green", "blau": "Blue", "lila": "Purple", "grau": "Gray",
+}
+
+#: Finder classic label numbers (1..7) mapping to canonical color names
+LABEL_NUMBER_TO_COLOR: dict[int, str] = {
+    6: "Red",
+    7: "Orange",
+    5: "Yellow",
+    2: "Green",
+    4: "Blue",
+    3: "Purple",
+    1: "Gray",
+}
+
+
+def resolve_tag_color(tag_name: str) -> tuple[int, int, int] | None:
+    """Return the RGB tuple for a tag name, resolving canonical or localized names.
+
+    Returns ``None`` if the tag is a custom tag with no standard color match.
+    """
+    if not tag_name or not isinstance(tag_name, str):
+        return None
+    cleaned = tag_name.strip()
+    if cleaned in MACOS_FINDER_TAGS:
+        return MACOS_FINDER_TAGS[cleaned]
+    canon = TAG_COLOR_CANONICAL.get(cleaned) or TAG_COLOR_CANONICAL.get(cleaned.lower())
+    if canon and canon in MACOS_FINDER_TAGS:
+        return MACOS_FINDER_TAGS[canon]
+    return None
+
 
 # ---------------------------------------------------------------------------
 # Internal helpers
@@ -59,20 +108,21 @@ def _is_vfs_path(path: str) -> bool:
 def get_color_tags(path: str) -> list[str]:
     """Return the list of Finder color tag names for the file at *path*.
 
-    Uses ``NSWorkspace.tagsForItemAtURL_error_`` (App Store sandbox compatible).
+    Uses ``NSURLTagNamesKey`` (App Store sandbox compatible).
+    Falls back to ``NSURLLabelNumberKey`` for legacy Finder labels.
 
     Returns an empty list ``[]`` — never raises — for any of:
     - Non-macOS platform (``sys.platform != "darwin"``).
-    - PyObjC / AppKit not installed (``ImportError``).
+    - PyObjC / Foundation not installed (``ImportError``).
     - Virtual filesystem paths (``vfs://``, ``smb://``, etc.).
     - File not found, permission denied, or any other OS / runtime error.
-    - Untagged files (NSWorkspace returns ``None`` or ``[]``).
+    - Untagged files (NSURL returns ``None`` or ``[]``).
 
     Args:
         path: Absolute filesystem path to the file or directory.
 
     Returns:
-        List of Finder tag name strings (e.g. ``["Red", "Green"]``).
+        List of Finder tag name strings (e.g. ``["红色"]`` or ``["Red"]``).
         May include custom user-created tag names not in
         :data:`MACOS_FINDER_TAGS`.
     """
@@ -83,12 +133,18 @@ def get_color_tags(path: str) -> list[str]:
         return []
 
     try:
-        from Foundation import NSURL, NSURLTagNamesKey  # type: ignore[import]
+        from Foundation import NSURL, NSURLTagNamesKey, NSURLLabelNumberKey  # type: ignore[import]
 
         url = NSURL.fileURLWithPath_(path)
         success, tags, _error = url.getResourceValue_forKey_error_(None, NSURLTagNamesKey, None)
         if success and tags:
             return list(tags)
+
+        # Fallback for files tagged with legacy Finder labels only
+        s_num, label_num, _ = url.getResourceValue_forKey_error_(None, NSURLLabelNumberKey, None)
+        if s_num and label_num in LABEL_NUMBER_TO_COLOR:
+            return [LABEL_NUMBER_TO_COLOR[label_num]]
+
         return []
     except Exception:  # noqa: BLE001 — never propagate to caller
         return []

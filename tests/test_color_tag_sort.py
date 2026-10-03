@@ -59,6 +59,15 @@ class TestColorTagSortKey:
         from atbcmder.core.sorting import ColorTagSortKey
         assert ColorTagSortKey([]) == ColorTagSortKey([])
 
+    def test_localized_chinese_tags_sort_like_canonical(self) -> None:
+        """Chinese tag '红色' sorts equally to 'Red' and before '蓝色' ('Blue')."""
+        from atbcmder.core.sorting import ColorTagSortKey
+        assert ColorTagSortKey(["红色"]) == ColorTagSortKey(["Red"])
+        assert ColorTagSortKey(["红色"]) < ColorTagSortKey(["橙色"])
+        assert ColorTagSortKey(["红色"]) < ColorTagSortKey(["蓝色"])
+        assert ColorTagSortKey(["紫色"]) < ColorTagSortKey(["灰色"])
+        assert ColorTagSortKey(["灰色"]) < ColorTagSortKey([])
+
     def test_list_sort_produces_correct_order(self) -> None:
         """Sorting a mixed list by ColorTagSortKey gives Finder order."""
         from atbcmder.core.sorting import ColorTagSortKey

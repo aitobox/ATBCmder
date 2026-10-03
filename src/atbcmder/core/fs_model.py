@@ -893,7 +893,7 @@ class FileSystemModel(QAbstractTableModel):
         )
         self.color_tag_column_visibility_changed.emit(has_any_tag)
 
-        if has_any_tag:
+        if self._color_tag_enabled:
             self._apply_color_tag_poll_config()
         else:
             self._color_tag_poll_timer.stop()
@@ -927,7 +927,7 @@ class FileSystemModel(QAbstractTableModel):
     def _poll_color_tags(self) -> None:
         """Polling tick: re-read tags only for currently visible (viewport) rows.
 
-        Skips when app is inactive. Auto-stops when the directory has no tagged files.
+        Skips when app is inactive or feature is disabled.
         """
         if not self._app_is_active or not self._color_tag_enabled:
             return
@@ -965,6 +965,10 @@ class FileSystemModel(QAbstractTableModel):
         for row in changed_rows:
             idx = self.index(row, col)
             self.dataChanged.emit(idx, idx, [])
+
+        if changed_rows:
+            has_any_tag = any(v for v in self._color_tag_cache.values() if v)
+            self.color_tag_column_visibility_changed.emit(has_any_tag)
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()

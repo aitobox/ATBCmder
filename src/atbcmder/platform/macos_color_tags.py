@@ -83,11 +83,11 @@ def get_color_tags(path: str) -> list[str]:
         return []
 
     try:
-        from AppKit import NSURL, NSWorkspace  # type: ignore[import]
+        from Foundation import NSURL, NSURLTagNamesKey  # type: ignore[import]
 
         url = NSURL.fileURLWithPath_(path)
-        tags, _error = NSWorkspace.sharedWorkspace().tagsForItemAtURL_error_(url, None)
-        if tags:
+        success, tags, _error = url.getResourceValue_forKey_error_(None, NSURLTagNamesKey, None)
+        if success and tags:
             return list(tags)
         return []
     except Exception:  # noqa: BLE001 — never propagate to caller

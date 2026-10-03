@@ -7764,6 +7764,8 @@ class MainWindow(QMainWindow):
         self._window_edge_resize.dispose()
 
         for panel in (self.left_panel, self.right_panel):
+            if hasattr(panel, "is_quick_view_active") and panel.is_quick_view_active():
+                panel.set_quick_view_mode(False)
             for tab in panel.tabs:
                 if getattr(tab, "model", None):
                     tab.model.shutdown()

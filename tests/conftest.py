@@ -313,6 +313,8 @@ def _cleanup_main_windows():
     for obj in list(_TRACKED_MAIN_WINDOWS):
         try:
             for p in [getattr(obj, "left_panel", None), getattr(obj, "right_panel", None)]:
+                if p and hasattr(p, "is_quick_view_active") and p.is_quick_view_active():
+                    p.set_quick_view_mode(False)
                 if p and hasattr(p, "tabs"):
                     for tab in p.tabs:
                         if hasattr(tab, "model") and tab.model:
@@ -425,7 +427,7 @@ def _cleanup_main_windows():
     # Clean up all top-level widgets that may have been created during the test
     try:
         from PySide6.QtWidgets import QApplication
-        from PySide6.QtCore import QEvent
+        from PySide6.QtCore import QEvent, QThread
         app = QApplication.instance()
         if app:
             for w in list(app.topLevelWidgets()):
@@ -442,6 +444,17 @@ def _cleanup_main_windows():
                     if hasattr(w, "_editor_left") and hasattr(w, "_editor_right"):
                         w._editor_left.set_modified(False)
                         w._editor_right.set_modified(False)
+                    if hasattr(w, "cleanup") and callable(w.cleanup):
+                        w.cleanup()
+                    for th in w.findChildren(QThread):
+                        if th.isRunning():
+                            if hasattr(th, "cancel") and callable(th.cancel):
+                                th.cancel()
+                            th.requestInterruption()
+                            th.wait(200)
+                            if th.isRunning():
+                                th.terminate()
+                                th.wait(200)
                     w.close()
                     w.deleteLater()
                 except Exception:

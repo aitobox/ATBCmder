@@ -10,7 +10,7 @@ import os
 import stat
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal, QEvent
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QLabel,
     QGroupBox, QFormLayout, QCheckBox, QFrame, QStyle, QApplication
@@ -37,6 +37,12 @@ class HashWorker(QThread):
     def __init__(self, filepath: str, parent=None) -> None:
         super().__init__(parent)
         self.filepath = filepath
+        self._cancelled: bool = False
+
+    def cancel(self) -> None:
+        """Cooperatively request cancellation of hash worker."""
+        self._cancelled = True
+        self.requestInterruption()
 
     def run(self) -> None:
         md5 = hashlib.md5()
@@ -44,11 +50,15 @@ class HashWorker(QThread):
         try:
             with open(self.filepath, "rb") as f:
                 while chunk := f.read(65536):
+                    if self._cancelled or self.isInterruptionRequested():
+                        return
                     md5.update(chunk)
                     sha256.update(chunk)
-            self.finished_hash.emit(md5.hexdigest(), sha256.hexdigest())
+            if not self._cancelled and not self.isInterruptionRequested():
+                self.finished_hash.emit(md5.hexdigest(), sha256.hexdigest())
         except Exception:
-            self.finished_hash.emit("N/A", "N/A")
+            if not self._cancelled and not self.isInterruptionRequested():
+                self.finished_hash.emit("N/A", "N/A")
 
 
 class QuickViewPropertiesWidget(QWidget):
@@ -214,9 +224,8 @@ class QuickViewPropertiesWidget(QWidget):
             self.chk_other_x.setChecked(bool(mode & stat.S_IXOTH))
 
             # Hashes / directory stats
-            if self._hash_worker and self._hash_worker.isRunning():
-                self._hash_worker.terminate()
-                self._hash_worker.wait()
+            if self._hash_worker:
+                self.cleanup()
 
             if os.path.isfile(filepath):
                 self.lbl_md5_val.setText(tr("Calculating..."))
@@ -254,10 +263,29 @@ class QuickViewPropertiesWidget(QWidget):
         return f"{size:.1f} PB"
 
     def cleanup(self) -> None:
-        if self._hash_worker and self._hash_worker.isRunning():
-            self._hash_worker.terminate()
-            self._hash_worker.wait()
+        """Safely cancel background hash worker and wait for termination."""
+        if self._hash_worker:
+            worker = self._hash_worker
             self._hash_worker = None
+            try:
+                worker.finished_hash.disconnect(self._on_hash_finished)
+            except (RuntimeError, TypeError):
+                pass
+            worker.cancel()
+            if worker.isRunning():
+                worker.wait(300)
+                if worker.isRunning():
+                    worker.terminate()
+                    worker.wait(200)
+
+    def closeEvent(self, event) -> None:
+        self.cleanup()
+        super().closeEvent(event)
+
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DeferredDelete:
+            self.cleanup()
+        return super().event(event)
 
     def retranslate_ui(self) -> None:
         self.meta_group.setTitle(tr("Metadata"))

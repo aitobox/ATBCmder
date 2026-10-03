@@ -11,9 +11,13 @@ def test_quick_view_properties_widget_load_file(qapp, tmp_path):
     test_file.write_text("hello world")
     
     widget = QuickViewPropertiesWidget()
-    widget.load_file(str(test_file))
-    assert widget.filepath == str(test_file)
-    assert widget.lbl_full_path_val.text() == str(test_file)
+    try:
+        widget.load_file(str(test_file))
+        assert widget.filepath == str(test_file)
+        assert widget.lbl_full_path_val.text() == str(test_file)
+    finally:
+        widget.cleanup()
+        widget.close()
 
 def test_quick_view_container_load_text_file(qapp, tmp_path):
     test_file = tmp_path / "test.py"

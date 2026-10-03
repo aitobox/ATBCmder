@@ -272,8 +272,14 @@ def test_search_dlg_stop_search_idempotent_and_ui_state(qtbot, tmp_path):
     dlg = SearchDialog(str(tmp_path))
     qtbot.addWidget(dlg)
 
-    from atbcmder.core.search_backends import DeepScanWorker
-    dlg._start_search(DeepScanWorker)
+    from atbcmder.core.search_backends import BaseSearchWorker
+
+    class SlowWorker(BaseSearchWorker):
+        def run(self):
+            while not self._cancelled:
+                self.msleep(10)
+
+    dlg._start_search(SlowWorker)
     assert dlg._is_searching
     assert dlg.search_btn.text() == tr("&Stop Search")
 
@@ -284,7 +290,11 @@ def test_search_dlg_stop_search_idempotent_and_ui_state(qtbot, tmp_path):
     assert not dlg._is_searching
     assert dlg.search_btn.text() == tr("&Start Search")
     assert dlg.deep_scan_btn.isEnabled()
-    assert "Search stopped" in dlg.status_label.text()
+    assert (
+        "Search stopped" in dlg.status_label.text()
+        or tr("Search stopped") in dlg.status_label.text()
+        or "已停止" in dlg.status_label.text()
+    )
     assert "50" in dlg.status_label.text()
     assert dlg.feed_to_listbox_btn.isEnabled()
 

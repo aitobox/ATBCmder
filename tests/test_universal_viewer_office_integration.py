@@ -38,14 +38,18 @@ def test_quick_view_panel_routing(tmp_path, qapp: QApplication) -> None:
     pptx_f.write_bytes(b"PK\x03\x04")
 
     qc = QuickViewContainer()
-    panel_csv = qc._create_viewer_panel(".csv", str(csv_f))
-    assert isinstance(panel_csv, SpreadsheetPanel)
+    try:
+        panel_csv = qc._create_viewer_panel(".csv", str(csv_f))
+        assert isinstance(panel_csv, SpreadsheetPanel)
 
-    panel_docx = qc._create_viewer_panel(".docx", str(docx_f))
-    assert isinstance(panel_docx, DocumentPanel)
+        panel_docx = qc._create_viewer_panel(".docx", str(docx_f))
+        assert isinstance(panel_docx, DocumentPanel)
 
-    panel_pptx = qc._create_viewer_panel(".pptx", str(pptx_f))
-    assert isinstance(panel_pptx, PresentationPanel)
+        panel_pptx = qc._create_viewer_panel(".pptx", str(pptx_f))
+        assert isinstance(panel_pptx, PresentationPanel)
+    finally:
+        qc.cleanup()
+        qc.close()
 
 
 def test_dialog_opens_csv(tmp_path, qapp: QApplication) -> None:

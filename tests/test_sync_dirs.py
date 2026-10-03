@@ -1324,6 +1324,102 @@ class TestSyncDialogAdvancedUI:
         assert hasattr(dlg, "lbl_skipped")
         assert "5" in dlg.lbl_skipped.text()
 
+    def test_selection_and_scroll_preserved_on_filter_apply(self, qtbot, twin_dirs):
+        """Test that selected items and scroll position are preserved across filter reapplications."""
+        from PySide6.QtCore import Qt
+        left, right = twin_dirs
+        for i in range(10):
+            (left / f"file_{i:02d}.txt").write_text(f"content {i}")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 10, timeout=20000)
+
+        # Select rows 2 and 5
+        dlg.table.selectRow(2)
+        dlg.table.selectRow(5)
+        sel_paths = {
+            dlg.table.item(idx.row(), 0).data(Qt.ItemDataRole.UserRole)
+            for idx in dlg.table.selectedIndexes()
+            if idx.column() == 0
+        }
+        assert len(sel_paths) >= 1
+
+        # Set vertical scrollbar
+        dlg.table.verticalScrollBar().setValue(3)
+        saved_scroll = dlg.table.verticalScrollBar().value()
+
+        # Reapply display filter
+        dlg._apply_display_filter()
+
+        new_sel_paths = {
+            dlg.table.item(idx.row(), 0).data(Qt.ItemDataRole.UserRole)
+            for idx in dlg.table.selectedIndexes()
+            if idx.column() == 0
+        }
+        assert new_sel_paths == sel_paths
+        assert dlg.table.verticalScrollBar().value() == saved_scroll
+        dlg.close()
+
+    def test_context_menu_reveal_in_finder(self, qtbot, twin_dirs, monkeypatch):
+        """Test that right-click context menu includes Reveal in Finder / File Manager action."""
+        from PySide6.QtWidgets import QMenu
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("left")
+        (right / "f2.txt").write_text("right")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 2, timeout=20000)
+
+        # Select row 0 and construct menu
+        dlg.table.selectRow(0)
+        executed_menu = None
+
+        class MockMenu(QMenu):
+            def exec(self, *args):
+                nonlocal executed_menu
+                executed_menu = self
+                return None
+
+        monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg.QMenu", MockMenu)
+
+        from PySide6.QtCore import QPoint
+        dlg._show_context_menu(QPoint(10, 10))
+
+        assert executed_menu is not None
+        menu_actions = [a.text() for a in executed_menu.actions()]
+        assert any("File Manager" in a or "Finder" in a for a in menu_actions)
+        dlg.close()
+
+    def test_sync_finished_partial_error_triggers_recompare(self, qtbot, twin_dirs, monkeypatch):
+        """Test that _on_sync_finished triggers re-compare when partial items succeeded despite errors."""
+        from atbcmder.ui.sync_dirs_dlg import SyncErrorsDialog
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("left")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        dlg.exec_worker = SyncExecuteWorker(dlg.diffs, str(left), str(right))
+        dlg.exec_worker.success_count = 1
+        dlg.exec_worker.errors = ["Some error"]
+
+        monkeypatch.setattr(SyncErrorsDialog, "exec", lambda self: 1)
+        recompare_called = []
+        monkeypatch.setattr(dlg, "_on_compare", lambda: recompare_called.append(True))
+
+        dlg._on_sync_finished(False, "Sync failed with 1 error", 1)
+
+        assert dlg.has_synced is True
+        assert len(recompare_called) == 1
+        dlg.close()
+
+
 
 
 

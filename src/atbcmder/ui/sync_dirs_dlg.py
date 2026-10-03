@@ -10,10 +10,12 @@ import os
 import shutil
 import filecmp
 import stat
+import subprocess
+import sys
 import threading
 from typing import NamedTuple
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal, QItemSelection, QItemSelectionModel
 from PySide6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QTableWidgetItem, QProgressBar, QGroupBox,
@@ -95,6 +97,22 @@ def _format_mtime(mtime: float) -> str:
     fmt = Config().get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S")
     dt = datetime.datetime.fromtimestamp(mtime)
     return dt.strftime(fmt)
+
+
+def _reveal_in_finder(path: str) -> None:
+    """Reveal the specified path in system file manager."""
+    if not os.path.lexists(path):
+        return
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(["open", "-R", path], check=False)
+        elif sys.platform == "win32":
+            subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+        else:
+            target = path if os.path.isdir(path) else os.path.dirname(path)
+            subprocess.run(["xdg-open", target], check=False)
+    except Exception as e:
+        log_operation(f"Failed to reveal {path}: {e}", [LogCategory.FILE_SYSTEM], LogStatus.ERROR)
 
 
 class SyncCompareWorker(QThread):
@@ -537,6 +555,7 @@ class SyncExecuteWorker(QThread):
         self._overwrite_all = False
         self._skip_all = False
         self.errors: list[str] = []
+        self.success_count = 0
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -611,7 +630,7 @@ class SyncExecuteWorker(QThread):
 
     def run(self) -> None:
         total = len(self.diffs)
-        success_count = 0
+        self.success_count = 0
         candidate_right_dirs: set[str] = set()
         candidate_left_dirs: set[str] = set()
 
@@ -669,7 +688,7 @@ class SyncExecuteWorker(QThread):
                             [LogCategory.COPY_MOVE_LINK],
                             LogStatus.SUCCESS,
                         )
-                        success_count += 1
+                        self.success_count += 1
                 elif diff.operation == OP_COPY_LEFT:
                     if os.path.lexists(diff.right_path):
                         if (
@@ -717,7 +736,7 @@ class SyncExecuteWorker(QThread):
                             [LogCategory.COPY_MOVE_LINK],
                             LogStatus.SUCCESS,
                         )
-                        success_count += 1
+                        self.success_count += 1
                 elif diff.operation == OP_DELETE_RIGHT:
                     if os.path.lexists(diff.right_path):
                         candidate_right_dirs.add(os.path.dirname(diff.right_path))
@@ -731,7 +750,7 @@ class SyncExecuteWorker(QThread):
                             categories,
                             LogStatus.SUCCESS,
                         )
-                        success_count += 1
+                        self.success_count += 1
                 elif diff.operation == OP_DELETE_LEFT:
                     if os.path.lexists(diff.left_path):
                         candidate_left_dirs.add(os.path.dirname(diff.left_path))
@@ -745,7 +764,7 @@ class SyncExecuteWorker(QThread):
                             categories,
                             LogStatus.SUCCESS,
                         )
-                        success_count += 1
+                        self.success_count += 1
                 elif diff.operation == OP_DELETE_BOTH:
                     if os.path.lexists(diff.left_path):
                         candidate_left_dirs.add(os.path.dirname(diff.left_path))
@@ -761,7 +780,7 @@ class SyncExecuteWorker(QThread):
                         categories,
                         LogStatus.SUCCESS,
                     )
-                    success_count += 1
+                    self.success_count += 1
                 elif diff.operation in (OP_DO_NOTHING, OP_EQUAL, OP_CONFLICT):
                     pass
             except Exception as e:
@@ -779,8 +798,8 @@ class SyncExecuteWorker(QThread):
         if self._cancelled:
             self.finished_sync.emit(False, tr("Cancelled."), error_count)
         else:
-            noun = ntr("item", "items", success_count)
-            msg = tr("Synchronized %d %s successfully.") % (success_count, noun)
+            noun = ntr("item", "items", self.success_count)
+            msg = tr("Synchronized %d %s successfully.") % (self.success_count, noun)
             if error_count > 0:
                 err_noun = ntr("error", "errors", error_count)
                 msg += " " + tr("%d %s occurred.") % (error_count, err_noun)
@@ -1475,7 +1494,17 @@ class SyncDirsDialog(QDialog):
         return item.description
 
     def _apply_display_filter(self, _state: int = 0) -> None:
-        """Rebuild table rows matching the display filter checkboxes."""
+        """Rebuild table rows matching the display filter checkboxes, preserving selection and scroll position."""
+        # Preserve selection and scroll position
+        selected_paths: set[str] = set()
+        for idx in self.table.selectedIndexes():
+            if idx.column() == 0:
+                item_0 = self.table.item(idx.row(), 0)
+                if item_0:
+                    val = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
+                    selected_paths.add(val)
+        v_scroll = self.table.verticalScrollBar().value()
+
         show_ops: set[str] = set()
         if self.show_copy_right_cb.isChecked():
             show_ops.add(OP_COPY_RIGHT)
@@ -1551,6 +1580,24 @@ class SyncDirsDialog(QDialog):
                 col_item.setForeground(row_color)
 
         self.table.setSortingEnabled(True)
+
+        # Restore selection and scroll position
+        if selected_paths and self.table.model():
+            selection = QItemSelection()
+            for r in range(self.table.rowCount()):
+                item_0 = self.table.item(r, 0)
+                if item_0:
+                    val = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
+                    if val in selected_paths:
+                        selection.select(
+                            self.table.model().index(r, 0),
+                            self.table.model().index(r, self.table.columnCount() - 1),
+                        )
+            self.table.selectionModel().select(
+                selection,
+                QItemSelectionModel.SelectionFlag.ClearAndSelect
+            )
+        self.table.verticalScrollBar().setValue(v_scroll)
 
     def _on_asymmetric_changed(self, _state: int) -> None:
         """Update items in self.diffs when asymmetric checkbox is toggled (no disk I/O)."""
@@ -1897,6 +1944,17 @@ class SyncDirsDialog(QDialog):
         act_dn.triggered.connect(lambda: apply_op(OP_DO_NOTHING))
 
         menu.addSeparator()
+        rev_left_label = tr("Reveal Left in Finder") if sys.platform == "darwin" else tr("Show Left in File Manager")
+        act_rev_l = menu.addAction(rev_left_label)
+        act_rev_l.setEnabled(bool(l_exists))
+        act_rev_l.triggered.connect(lambda: _reveal_in_finder(first_diff.left_path))
+
+        rev_right_label = tr("Reveal Right in Finder") if sys.platform == "darwin" else tr("Show Right in File Manager")
+        act_rev_r = menu.addAction(rev_right_label)
+        act_rev_r.setEnabled(bool(r_exists))
+        act_rev_r.triggered.connect(lambda: _reveal_in_finder(first_diff.right_path))
+
+        menu.addSeparator()
         act_copy = menu.addAction(tr("Copy to Clipboard") + " (Ctrl+C)")
         act_copy.triggered.connect(self._copy_selection_to_clipboard)
 
@@ -2008,6 +2066,9 @@ class SyncDirsDialog(QDialog):
             else:
                 QMessageBox.warning(self, tr("Synchronization Results"), message)
             self.status_lbl.setText(tr("Ready."))
+            if self.exec_worker and getattr(self.exec_worker, "success_count", 0) > 0:
+                self.has_synced = True
+                self._on_compare()
 
     def _on_stop(self) -> None:
         if self.comp_worker and self.comp_worker.isRunning():
@@ -2021,7 +2082,8 @@ class SyncDirsDialog(QDialog):
         self.stop_btn.setEnabled(False)
         self.settings_group.setEnabled(True)
         self.progress_bar.setVisible(False)
-        self.status_lbl.setText(tr("Operation stopped."))
+        self._update_status_bar()
+        self.status_lbl.setText(self.status_lbl.text() + " — " + tr("Operation stopped."))
 
     def closeEvent(self, event) -> None:
         self._on_stop()

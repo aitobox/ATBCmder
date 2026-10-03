@@ -1174,6 +1174,157 @@ class TestSyncDialogAdvancedUI:
         assert dlg.stop_btn.isEnabled() is False
         dlg.close()
 
+    def test_swap_dirs_button_and_recompare(self, qtbot, twin_dirs):
+        """Test that swap_btn swaps left and right directory paths and re-compares."""
+        left, right = twin_dirs
+        (left / "only_in_left.txt").write_text("left")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        assert dlg.diffs[0].operation == OP_COPY_RIGHT
+
+        # Click swap_btn
+        assert hasattr(dlg, "swap_btn")
+        dlg.swap_btn.click()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        # Left and Right paths should be swapped
+        assert dlg.left_dir_edit.text() == str(right)
+        assert dlg.right_dir_edit.text() == str(left)
+        # Now only_in_left.txt is on the right side -> operation should be copy left
+        assert dlg.diffs[0].operation == OP_COPY_LEFT
+        dlg.close()
+
+    def test_dynamic_status_bar_and_delete_both_count(self, qtbot, twin_dirs):
+        """Test that modifying item operations dynamically recalculates status bar and sync_btn."""
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("left")
+        (right / "f2.txt").write_text("right")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 2, timeout=20000)
+
+        # Check status bar includes Delete Both count
+        assert "Delete Both: 0" in dlg.status_lbl.text()
+        assert dlg.sync_btn.isEnabled() is True
+
+        # Manually change both items to OP_DO_NOTHING via cycling or context action
+        dlg._cycle_operation(dlg.diffs[0], 0)  # cycle first item
+        # Cycle until both are DO_NOTHING
+        for idx in range(len(dlg.diffs)):
+            item = dlg.diffs[idx]
+            new_item = item._replace(operation=OP_DO_NOTHING)
+            dlg.diffs[idx] = new_item
+        dlg._apply_display_filter()
+        dlg._update_status_bar()
+
+        # sync_btn should now be disabled because 0 actionable items remain
+        assert dlg.sync_btn.isEnabled() is False
+
+        # Set an item to OP_DELETE_BOTH
+        dlg.diffs[0] = dlg.diffs[0]._replace(operation=OP_DELETE_BOTH)
+        dlg._apply_display_filter()
+        dlg._update_status_bar()
+
+        assert "Delete Both: 1" in dlg.status_lbl.text()
+        assert dlg.sync_btn.isEnabled() is True
+        dlg.close()
+
+    def test_whole_row_coloring(self, qtbot, twin_dirs):
+        """Test that all 7 columns in table row are colored with the operation's theme color."""
+        from PySide6.QtGui import QColor
+        left, right = twin_dirs
+        (left / "f_copy_r.txt").write_text("data")
+        (right / "f_copy_l.txt").write_text("data")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 2, timeout=20000)
+
+        # Find row for copy right
+        row_cr = None
+        row_cl = None
+        for r in range(dlg.table.rowCount()):
+            op_text = dlg.table.item(r, 3).text()
+            if op_text == OP_COPY_RIGHT:
+                row_cr = r
+            elif op_text == OP_COPY_LEFT:
+                row_cl = r
+
+        assert row_cr is not None
+        assert row_cl is not None
+
+        # Verify all 7 columns for copy right row have green foreground (0, 128, 0)
+        expected_green = QColor(0, 128, 0)
+        for c in range(7):
+            cell_item = dlg.table.item(row_cr, c)
+            assert cell_item.foreground().color() == expected_green
+
+        # Verify all 7 columns for copy left row have blue foreground (0, 102, 204)
+        expected_blue = QColor(0, 102, 204)
+        for c in range(7):
+            cell_item = dlg.table.item(row_cl, c)
+            assert cell_item.foreground().color() == expected_blue
+
+        dlg.close()
+
+    def test_keyboard_shortcuts_f5_delete_esc(self, qtbot, twin_dirs):
+        """Test F5 (re-compare), Delete (mark delete), and Esc (close/stop)."""
+        from PySide6.QtCore import QEvent, Qt
+        from PySide6.QtGui import QKeyEvent
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("left")
+        (right / "f1.txt").write_text("right")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        # Select row 0 and press Delete key
+        dlg.table.selectRow(0)
+        del_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Delete, Qt.KeyboardModifier.NoModifier)
+        dlg.keyPressEvent(del_event)
+
+        # Item should now be marked for deletion (OP_DELETE_BOTH since symmetric and exists on both)
+        assert dlg.diffs[0].operation == OP_DELETE_BOTH
+        assert "Delete Both: 1" in dlg.status_lbl.text()
+
+        # Press F5 to re-compare -> should trigger comparison and restore diff
+        f5_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F5, Qt.KeyboardModifier.NoModifier)
+        dlg.keyPressEvent(f5_event)
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled(), timeout=20000)
+
+        # Press Esc -> should close dialog
+        esc_event = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+        dlg.keyPressEvent(esc_event)
+        assert not dlg.isVisible()
+
+    def test_perform_dialog_shows_skipped_conflicts_count(self, twin_dirs):
+        """Test that SyncPerformDialog renders skipped/conflicts summary if skipped_count > 0."""
+        from atbcmder.ui.sync_dirs_dlg import SyncPerformDialog
+        left, right = twin_dirs
+        diff = SyncDiffItem(
+            rel_path="f.txt",
+            operation=OP_COPY_RIGHT,
+            description="Copy to Right",
+            left_path=str(left / "f.txt"),
+            right_path=str(right / "f.txt"),
+            left_size=10,
+            right_size=-1,
+        )
+
+        dlg = SyncPerformDialog([diff], str(left), str(right), skipped_count=5)
+        assert hasattr(dlg, "lbl_skipped")
+        assert "5" in dlg.lbl_skipped.text()
+
+
 
 
 

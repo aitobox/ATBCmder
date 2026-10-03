@@ -859,10 +859,12 @@ class SyncPerformDialog(QDialog):
         left_dir: str,
         right_dir: str,
         parent=None,
+        skipped_count: int = 0,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("Synchronize"))
-        self.resize(540, 340)
+        self.resize(540, 360)
+        self.skipped_count = skipped_count
 
         self.copy_r = sum(1 for d in diffs if d.operation == OP_COPY_RIGHT)
         self.copy_l = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
@@ -937,6 +939,14 @@ class SyncPerformDialog(QDialog):
         self.chk_confirm_overwrites.setChecked(self.overwrites > 0)
         self.chk_confirm_overwrites.setEnabled(self.overwrites > 0)
         ops_layout.addWidget(self.chk_confirm_overwrites)
+
+        if self.skipped_count > 0:
+            self.lbl_skipped = QLabel(
+                tr("Skipped / Conflicts: %d items (will not be synchronized)") % self.skipped_count,
+                self,
+            )
+            self.lbl_skipped.setStyleSheet("color: #888888; font-style: italic;")
+            ops_layout.addWidget(self.lbl_skipped)
 
         layout.addWidget(ops_gb)
 
@@ -1036,6 +1046,14 @@ class SyncDirsDialog(QDialog):
         self.left_browse_btn.clicked.connect(self._browse_left_dir)
         dir_layout.addWidget(self.left_dir_edit)
         dir_layout.addWidget(self.left_browse_btn)
+
+        # Swap button
+        self.swap_btn = QPushButton("⇄", self)
+        self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
+        self.swap_btn.setFixedWidth(32)
+        self.swap_btn.setStyleSheet("padding: 2px 4px;")
+        self.swap_btn.clicked.connect(self._on_swap_dirs)
+        dir_layout.addWidget(self.swap_btn)
 
         # Right directory box
         dir_layout.addWidget(QLabel(tr("Right:"), self))
@@ -1302,6 +1320,14 @@ class SyncDirsDialog(QDialog):
         if path:
             self.right_dir_edit.setText(os.path.abspath(path))
 
+    def _on_swap_dirs(self) -> None:
+        """Swap left and right directories and automatically re-compare."""
+        left_val = self.left_dir_edit.text()
+        right_val = self.right_dir_edit.text()
+        self.left_dir_edit.setText(right_val)
+        self.right_dir_edit.setText(left_val)
+        self._on_compare()
+
     # ------------------------------------------------------------------
     # ------------------------------------------------------------------
     # Comparison Workflow
@@ -1372,34 +1398,61 @@ class SyncDirsDialog(QDialog):
             )
 
         self._apply_display_filter()
+        self._update_status_bar()
 
-        # Update statistics bar
+    # ------------------------------------------------------------------
+    # Display and Filtering
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _color_for_op(op: str) -> QColor:
+        """Return theme color for operation type."""
+        if op == OP_COPY_RIGHT:
+            return QColor(0, 128, 0)
+        elif op == OP_COPY_LEFT:
+            return QColor(0, 102, 204)
+        elif op in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
+            return QColor(204, 0, 0)
+        elif op == OP_CONFLICT:
+            return QColor(255, 69, 0)
+        elif op == OP_DO_NOTHING:
+            return QColor(128, 128, 128)
+        elif op == OP_EQUAL:
+            return QColor(100, 100, 100)
+        return QColor(0, 0, 0)
+
+    def _update_status_bar(self) -> None:
+        """Dynamically recalculate status bar statistics and sync button state."""
+        diffs = self.diffs
         total = len(diffs)
         equal_cnt = sum(1 for d in diffs if d.operation == OP_EQUAL)
         copy_r_cnt = sum(1 for d in diffs if d.operation == OP_COPY_RIGHT)
         copy_l_cnt = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
         del_r_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_RIGHT)
         del_l_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_LEFT)
+        del_b_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_BOTH)
         conflict_cnt = sum(1 for d in diffs if d.operation in (OP_CONFLICT, OP_DO_NOTHING))
 
         status_text = (
-            tr("Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, Conflict/Skip: %d)")
-            % (total, equal_cnt, copy_r_cnt, copy_l_cnt, del_r_cnt, conflict_cnt)
+            tr(
+                "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+            )
+            % (total, equal_cnt, copy_r_cnt, copy_l_cnt, del_r_cnt, del_l_cnt, del_b_cnt, conflict_cnt)
         )
         if self.comp_worker and self.comp_worker.permission_errors:
             status_text += " " + tr("[Warning: %d paths permission denied]") % len(self.comp_worker.permission_errors)
         self.status_lbl.setText(status_text)
 
-        # Enable sync if there are actionable items
         actionable = [
             d for d in diffs
             if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH)
         ]
-        self.sync_btn.setEnabled(len(actionable) > 0)
-
-    # ------------------------------------------------------------------
-    # Display and Filtering
-    # ------------------------------------------------------------------
+        is_worker_running = (
+            (self.comp_worker is not None and self.comp_worker.isRunning())
+            or (self.exec_worker is not None and self.exec_worker.isRunning())
+        )
+        if not is_worker_running:
+            self.sync_btn.setEnabled(len(actionable) > 0)
 
     def _detail_for_item(self, item: SyncDiffItem) -> str:
         """Return human-readable description for table status column."""
@@ -1453,6 +1506,8 @@ class SyncDirsDialog(QDialog):
         bold_font.setBold(True)
 
         for idx, diff in enumerate(visible):
+            row_color = self._color_for_op(diff.operation)
+
             # 0: Relative Path
             p_item = SyncTableWidgetItem(diff.rel_path)
             p_item.setData(Qt.ItemDataRole.UserRole, diff.rel_path)
@@ -1474,18 +1529,6 @@ class SyncDirsDialog(QDialog):
             dir_item.setData(Qt.ItemDataRole.UserRole, diff.operation)
             dir_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             dir_item.setFont(bold_font)
-
-            if diff.operation == OP_COPY_RIGHT:
-                dir_item.setForeground(QColor(0, 128, 0))
-            elif diff.operation == OP_COPY_LEFT:
-                dir_item.setForeground(QColor(0, 102, 204))
-            elif diff.operation in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
-                dir_item.setForeground(QColor(204, 0, 0))
-            elif diff.operation == OP_CONFLICT:
-                dir_item.setForeground(QColor(255, 69, 0))
-            elif diff.operation == OP_DO_NOTHING:
-                dir_item.setForeground(QColor(128, 128, 128))
-
             self.table.setItem(idx, 3, dir_item)
 
             # 4: Right Date
@@ -1503,6 +1546,9 @@ class SyncDirsDialog(QDialog):
             st_item = SyncTableWidgetItem(self._detail_for_item(diff))
             st_item.setData(Qt.ItemDataRole.UserRole, self._detail_for_item(diff))
             self.table.setItem(idx, 6, st_item)
+
+            for col_item in (p_item, ls_item, ld_item, dir_item, rd_item, rs_item, st_item):
+                col_item.setForeground(row_color)
 
         self.table.setSortingEnabled(True)
 
@@ -1532,6 +1578,7 @@ class SyncDirsDialog(QDialog):
                 updated.append(d)
         self.diffs = updated
         self._apply_display_filter()
+        self._update_status_bar()
 
     # ------------------------------------------------------------------
     # User Actions: Double Click, Space, Context Menu
@@ -1587,18 +1634,18 @@ class SyncDirsDialog(QDialog):
             bold_font = dir_item.font()
             bold_font.setBold(True)
             dir_item.setFont(bold_font)
-            if next_op == OP_COPY_RIGHT:
-                dir_item.setForeground(QColor(0, 128, 0))
-            elif next_op == OP_COPY_LEFT:
-                dir_item.setForeground(QColor(0, 102, 204))
-            elif next_op in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
-                dir_item.setForeground(QColor(204, 0, 0))
-            elif next_op == OP_DO_NOTHING:
-                dir_item.setForeground(QColor(128, 128, 128))
 
         st_item = self.table.item(row, 6)
         if st_item:
             st_item.setText(self._detail_for_item(new_item))
+
+        row_color = self._color_for_op(next_op)
+        for col_idx in range(self.table.columnCount()):
+            item_col = self.table.item(row, col_idx)
+            if item_col:
+                item_col.setForeground(row_color)
+
+        self._update_status_bar()
 
     def _open_diff_or_view(self, item: SyncDiffItem) -> None:
         """Launch DiffViewerDialog if both exist, or UniversalViewerDialog if one exists."""
@@ -1679,6 +1726,7 @@ class SyncDirsDialog(QDialog):
                             self.diffs[i] = new_item
                             break
         self._apply_display_filter()
+        self._update_status_bar()
 
     def _restore_default_directions(self, selected_rows: list[int]) -> None:
         for r in selected_rows:
@@ -1693,9 +1741,10 @@ class SyncDirsDialog(QDialog):
                             self.diffs[i] = new_item
                             break
         self._apply_display_filter()
+        self._update_status_bar()
 
     def keyPressEvent(self, event) -> None:
-        """Handle keyboard navigation: Space (cycle), Enter (diff), F3 (view), F2 (diff), Ctrl+C (clipboard)."""
+        """Handle keyboard navigation: Space (cycle), Enter (diff), F3 (view), F2 (diff), Ctrl+C (clipboard), F5/Ctrl+R (compare), Del (delete), Esc (stop/close)."""
         if event.key() == Qt.Key.Key_Space:
             selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
             for row in selected_rows:
@@ -1733,6 +1782,50 @@ class SyncDirsDialog(QDialog):
             and event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier)
         ):
             self._copy_selection_to_clipboard()
+            return
+        elif event.key() == Qt.Key.Key_F5 or (
+            event.key() == Qt.Key.Key_R
+            and event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier)
+        ):
+            if self.compare_btn.isEnabled():
+                self._on_compare()
+            return
+        elif event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
+            selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+            if selected_rows:
+                asymmetric = self.asymmetric_cb.isChecked()
+                for row in selected_rows:
+                    rel_item = self.table.item(row, 0)
+                    if rel_item:
+                        rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+                        item = next((d for d in self.diffs if d.rel_path == rel_path), None)
+                        if item and item.operation != OP_EQUAL:
+                            if asymmetric:
+                                target_op = OP_DELETE_RIGHT
+                            else:
+                                if item.left_size >= 0 and item.right_size >= 0:
+                                    target_op = OP_DELETE_BOTH
+                                elif item.left_size >= 0:
+                                    target_op = OP_DELETE_LEFT
+                                else:
+                                    target_op = OP_DELETE_RIGHT
+                            new_item = item._replace(operation=target_op)
+                            for i, d in enumerate(self.diffs):
+                                if d.rel_path == rel_path:
+                                    self.diffs[i] = new_item
+                                    break
+                self._apply_display_filter()
+                self._update_status_bar()
+            return
+        elif event.key() == Qt.Key.Key_Escape:
+            is_worker_running = (
+                (self.comp_worker is not None and self.comp_worker.isRunning())
+                or (self.exec_worker is not None and self.exec_worker.isRunning())
+            )
+            if is_worker_running:
+                self._on_stop()
+            else:
+                self.reject()
             return
 
         super().keyPressEvent(event)
@@ -1792,6 +1885,7 @@ class SyncDirsDialog(QDialog):
                                 self.diffs[i] = new_item
                                 break
             self._apply_display_filter()
+            self._update_status_bar()
 
         act_cr.triggered.connect(lambda: apply_op(OP_COPY_RIGHT))
         act_cl.triggered.connect(lambda: apply_op(OP_COPY_LEFT))
@@ -1822,7 +1916,10 @@ class SyncDirsDialog(QDialog):
             QMessageBox.information(self, tr("Nothing to Synchronize"), tr("No files are marked for copying or deletion."))
             return
 
-        perform_dlg = SyncPerformDialog(actionable, self.left_dir, self.right_dir, self)
+        skipped_count = sum(1 for d in self.diffs if d.operation in (OP_CONFLICT, OP_DO_NOTHING))
+        perform_dlg = SyncPerformDialog(
+            actionable, self.left_dir, self.right_dir, self, skipped_count=skipped_count
+        )
         if perform_dlg.exec() != QDialog.DialogCode.Accepted:
             return
 
@@ -1961,6 +2058,7 @@ class SyncDirsDialog(QDialog):
             self.only_selected_cb.setText(tr("Only selected"))
         self.filter_label.setText(tr("Filter:"))
         self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
+        self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
         self.show_copy_left_cb.setText(tr("← Copy Left"))
         self.show_delete_cb.setText(tr("✕ Delete"))

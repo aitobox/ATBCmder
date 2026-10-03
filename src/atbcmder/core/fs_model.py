@@ -2203,6 +2203,8 @@ class FileSystemModel(QAbstractTableModel):
 
         self._update_attr_snapshot()
         self._emit_selection_changed()
+        # Refresh color tag cache after directory content changes
+        self._start_tag_loader()
 
     def _on_load_error(self, msg: str, path: str, token: int = -1) -> None:
         if token != -1 and token != self._loader_token:

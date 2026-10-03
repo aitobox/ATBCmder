@@ -90,6 +90,7 @@ The status capsule (`320px` wide) displays three real-time telemetry metrics upd
 ### 2.2 Interactive Popover (`StatusPopup`)
 
 Clicking anywhere on the status capsule opens a non-modal floating **Status Popover**:
+
 - **Hardware Telemetry**: View combined percentages for CPU, Memory, GPU, and Battery status (including charge percentage and charging state).
 - **Filesystem Mounts**: Lists all mounted local APFS containers and external drives with free space and total capacity bars.
 - **Top 5 Processes**: Highlights the five highest resource-consuming processes by CPU percentage and memory footprint.
@@ -98,6 +99,7 @@ Clicking anywhere on the status capsule opens a non-modal floating **Status Popo
 ### 2.3 Configuring Capsule Visibility
 
 If you prefer a distraction-free toolbar with only file navigation controls:
+
 1. Open **Preferences** (`⌘,` / **Configuration ➔ Options...**).
 2. Select **General** in the left sidebar.
 3. Under **Display & Layout**, toggle the checkbox:
@@ -318,6 +320,7 @@ When scanning for application components, ATBCmder searches the following standa
 ### 6.3 Apple System Integrity & Safety Guardrails
 
 To prevent accidental system destabilization:
+
 - **System App Protection**: Built-in macOS system applications (Safari, Finder, Preview, Music, System Settings, etc.) are protected with a read-only lock icon and cannot be uninstalled.
 - **Running Process Detection**: If an application or its helper daemon is currently active, ATBCmder prompts you to quit the application gracefully before uninstallation proceeds.
 - **Trash-First Protocol**: All uninstalled items are moved to the macOS Trash by default rather than immediately unlinked from disk, allowing full recovery if needed.

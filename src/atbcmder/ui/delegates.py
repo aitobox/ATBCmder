@@ -504,3 +504,63 @@ class ThumbnailItemDelegate(RenameDelegate):
             painter.drawLine(cx - 1, cy + 3, cx + 4, cy - 3)
 
             painter.restore()
+
+
+class ColorTagDelegate(QStyledItemDelegate):
+    """Delegate that paints macOS Finder color tag dots in the color_tag column (col 7).
+
+    Draws up to 3 filled anti-aliased circles per cell, one per Finder color tag.
+    Only tags present in ``MACOS_FINDER_TAGS`` are painted; custom user tags are skipped.
+    On non-macOS platforms the column is hidden so this delegate is never called.
+    """
+
+    _DOT_DIAMETER = 10
+    _DOT_SPACING = 13   # center-to-center distance
+    _MAX_DOTS = 3
+    _COL_WIDTH = 44
+
+    def paint(
+        self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> None:
+        if not index.isValid():
+            return
+
+        tags = index.data(Qt.ItemDataRole.DisplayRole)
+        if not tags or not isinstance(tags, list):
+            return
+
+        try:
+            from atbcmder.platform.macos_color_tags import MACOS_FINDER_TAGS
+        except ImportError:
+            return
+
+        # Filter to only color tags we know how to paint
+        color_tags = [t for t in tags if t in MACOS_FINDER_TAGS][: self._MAX_DOTS]
+        if not color_tags:
+            return
+
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+
+        rect = option.rect
+        cy = rect.center().y()
+        d = self._DOT_DIAMETER
+        r = d // 2
+
+        # Centre the group of dots horizontally in the cell
+        total_w = len(color_tags) * self._DOT_SPACING - (self._DOT_SPACING - d)
+        start_x = rect.left() + (rect.width() - total_w) // 2
+
+        for i, tag_name in enumerate(color_tags):
+            rgb = MACOS_FINDER_TAGS[tag_name]
+            color = QColor(rgb[0], rgb[1], rgb[2])
+            painter.setBrush(QBrush(color))
+            cx = start_x + i * self._DOT_SPACING + r
+            painter.drawEllipse(cx - r, cy - r, d, d)
+
+        painter.restore()
+
+    def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> "QSize":  # type: ignore[override]
+        from PySide6.QtCore import QSize
+        return QSize(self._COL_WIDTH, option.rect.height() if option.rect.height() > 0 else 22)

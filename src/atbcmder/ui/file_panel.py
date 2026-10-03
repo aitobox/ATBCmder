@@ -29,7 +29,7 @@ from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_n
 from ..core.session_manager import TabState, PanelState
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
-from .delegates import RenameDelegate, MacFileItemDelegate, MacComboBoxDelegate
+from .delegates import RenameDelegate, MacFileItemDelegate, MacComboBoxDelegate, ColorTagDelegate
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
@@ -99,6 +99,12 @@ class FileTableView(QTableView):
             self._apply_column_widths()
             if "path" in COL_IDX:
                 self.setColumnHidden(COL_IDX["path"], True)
+            # Color tag column: register delegate, hide on non-macOS
+            if "color_tag" in COL_IDX:
+                import sys as _sys
+                self.setItemDelegateForColumn(COL_IDX["color_tag"], ColorTagDelegate(self))
+                if _sys.platform != "darwin":
+                    self.setColumnHidden(COL_IDX["color_tag"], True)
         finally:
             self._auto_fitting = False
 
@@ -275,7 +281,7 @@ class FileTableView(QTableView):
     # Column width: auto-fit vs fixed
     # ------------------------------------------------------------------
 
-    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200}
+    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200, 7: 44}
     _MIN_WIDTH = 24
     _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
 

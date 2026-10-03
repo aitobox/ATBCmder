@@ -16,7 +16,7 @@
     <watch_only_foreground Value="false"/>
     <watch_exclude_dirs Value="false"/>
     <exclude_dirs_list Value=""/>
-    <attr_poll_interval Value="1"/>
+    <attr_poll_interval Value="30"/>
   </Item>
   <Item Key="panels">
     <left_path Value="/Volumes"/>
@@ -71,6 +71,8 @@
     <updated_files_position Value="no_change"/>
     <datetime_format_long Value="%Y-%m-%d %H:%M:%S"/>
     <datetime_format_sync Value="%Y.%m.%d %H:%M:%S"/>
+    <show_color_tags Value="false"/>
+    <color_tag_sync_interval_ms Value="30000"/>
   </Item>
   <Item Key="operations">
     <confirm_delete Value="true"/>

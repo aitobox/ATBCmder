@@ -96,7 +96,7 @@ _DEFAULTS: dict[str, Any] = {
         "watch_only_foreground": False,
         "watch_exclude_dirs": False,
         "exclude_dirs_list": "",
-        "attr_poll_interval": 5,
+        "attr_poll_interval": 30,
     },
     "panels": {
         "left_path": _default_panel_path(),
@@ -126,6 +126,8 @@ _DEFAULTS: dict[str, Any] = {
         "updated_files_position": "no_change",
         "datetime_format_long": "%Y-%m-%d %H:%M:%S",
         "datetime_format_sync": "%Y.%m.%d %H:%M:%S",
+        "show_color_tags": False,
+        "color_tag_sync_interval_ms": 30000,
     },
     "operations": {
         "confirm_delete": True,
@@ -549,6 +551,17 @@ class Config:
                     elif legacy_val is False:
                         view_data["auto_fit_mode"] = "fixed"
                     del view_data["auto_fit_columns"]
+                    needs_save = True
+
+                # Migration: attr_poll_interval <= 1 -> 30
+                auto_refresh = self._data.get("auto_refresh", {})
+                if isinstance(auto_refresh, dict) and auto_refresh.get("attr_poll_interval", 30) <= 1:
+                    auto_refresh["attr_poll_interval"] = 30
+                    needs_save = True
+
+                # Migration: color_tag_sync_interval_ms == 2000 -> 30000
+                if isinstance(view_data, dict) and view_data.get("color_tag_sync_interval_ms") == 2000:
+                    view_data["color_tag_sync_interval_ms"] = 30000
                     needs_save = True
                 
                 if needs_save:

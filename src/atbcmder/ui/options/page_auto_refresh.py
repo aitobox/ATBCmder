@@ -24,7 +24,7 @@ class AutoRefreshPage(BaseOptionsPage):
         poll_layout = QHBoxLayout()
         self.lbl_poll = QLabel(tr("Polling interval (seconds):"))
         self.sp_poll = QSpinBox()
-        self.sp_poll.setRange(1, 60)
+        self.sp_poll.setRange(1, 300)
         poll_layout.addWidget(self.lbl_poll)
         poll_layout.addWidget(self.sp_poll)
         poll_layout.addStretch()
@@ -71,7 +71,7 @@ class AutoRefreshPage(BaseOptionsPage):
     def load_settings(self) -> None:
         self.cb_file_name.setChecked(self._cfg.get("auto_refresh", "watch_file_name_change", default=True))
         self.cb_attributes.setChecked(self._cfg.get("auto_refresh", "watch_attributes_change", default=True))
-        self.sp_poll.setValue(self._cfg.get("auto_refresh", "attr_poll_interval", default=5))
+        self.sp_poll.setValue(self._cfg.get("auto_refresh", "attr_poll_interval", default=30))
         self.cb_foreground.setChecked(self._cfg.get("auto_refresh", "watch_only_foreground", default=False))
         self.cb_exclude.setChecked(self._cfg.get("auto_refresh", "watch_exclude_dirs", default=False))
         self.txt_exclude.setPlainText(self._cfg.get("auto_refresh", "exclude_dirs_list", default=""))
@@ -90,5 +90,6 @@ class AutoRefreshPage(BaseOptionsPage):
         self._cfg.set("auto_refresh", "watch_only_foreground", self.cb_foreground.isChecked())
         self._cfg.set("auto_refresh", "watch_exclude_dirs", self.cb_exclude.isChecked())
         self._cfg.set("auto_refresh", "exclude_dirs_list", self.txt_exclude.toPlainText())
+        self._cfg.save()
         
         self.mark_clean()

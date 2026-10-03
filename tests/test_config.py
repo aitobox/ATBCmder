@@ -236,7 +236,8 @@ def test_auto_refresh_defaults():
     assert cfg.get("auto_refresh", "watch_only_foreground") is False
     assert cfg.get("auto_refresh", "watch_exclude_dirs") is False
     assert cfg.get("auto_refresh", "exclude_dirs_list") == ""
-    assert cfg.get("auto_refresh", "attr_poll_interval") == 5
+    assert cfg.get("auto_refresh", "attr_poll_interval") == 30
+    assert cfg.get("view", "color_tag_sync_interval_ms") == 30000
 
 
 def test_write_xml_public(tmp_path):

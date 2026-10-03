@@ -909,13 +909,12 @@ class FileSystemModel(QAbstractTableModel):
             self._color_tag_poll_timer.stop()
             return
         cfg = Config()
-        interval_ms: int = int(cfg.get("view", "color_tag_sync_interval_ms", default=2000))
+        interval_ms: int = int(cfg.get("view", "color_tag_sync_interval_ms", default=30000))
         if interval_ms <= 0:
             self._color_tag_poll_timer.stop()
         else:
-            self._color_tag_poll_timer.setInterval(interval_ms)
-            if not self._color_tag_poll_timer.isActive():
-                self._color_tag_poll_timer.start()
+            self._color_tag_poll_timer.stop()
+            self._color_tag_poll_timer.start(interval_ms)
 
     # Viewport range injected by FilePanel so polling is restricted to visible rows
     _viewport_rows: tuple[int, int] | None = None
@@ -973,13 +972,13 @@ class FileSystemModel(QAbstractTableModel):
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
         if cfg.get("auto_refresh", "watch_attributes_change"):
-            interval = cfg.get("auto_refresh", "attr_poll_interval", default=5)
-            self._attr_poll_timer.setInterval(interval * 1000)
+            interval = cfg.get("auto_refresh", "attr_poll_interval", default=30)
+            self._attr_poll_timer.stop()
             if self._flat_view or not os.path.isdir(self._path) or self._is_path_excluded(self._path) or self._file_op_in_progress:
-                self._attr_poll_timer.stop()
-            elif not self._attr_poll_timer.isActive():
+                pass
+            else:
                 self._update_attr_snapshot()
-                self._attr_poll_timer.start()
+                self._attr_poll_timer.start(interval * 1000)
         else:
             self._attr_poll_timer.stop()
         self._update_watcher_path()
@@ -1006,14 +1005,14 @@ class FileSystemModel(QAbstractTableModel):
             self.color_tag_column_visibility_changed.emit(False)
             return
 
-        # Feature just enabled (or re-enabled): re-scan current entries
+        # Always re-apply polling interval immediately
+        self._apply_color_tag_poll_config()
+
+        # Feature enabled: re-scan or update visibility
         has_tags = any(v for v in self._color_tag_cache.values() if v)
         if has_tags:
-            # Tags already cached — just show the column and start polling
             self.color_tag_column_visibility_changed.emit(True)
-            self._apply_color_tag_poll_config()
         else:
-            # Need a fresh background scan to populate the cache
             self._start_tag_loader()
 
     def _update_watcher_path(self) -> None:
@@ -1125,8 +1124,19 @@ class FileSystemModel(QAbstractTableModel):
         try:
             self._attr_poll_timer.stop()
             self._refresh_timer.stop()
+            self._color_tag_poll_timer.stop()
         except (TypeError, RuntimeError, AttributeError):
             pass
+
+        if getattr(self, "_tag_loader", None) is not None:
+            try:
+                self._tag_loader.blockSignals(True)
+                if is_thread_running(self._tag_loader):
+                    self._tag_loader.requestInterruption()
+                    self._tag_loader.wait(200)
+            except (TypeError, RuntimeError, Exception):
+                pass
+            self._tag_loader = None
 
         try:
             self._watcher.blockSignals(True)

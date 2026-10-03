@@ -117,8 +117,8 @@ class FileViewPage(BaseOptionsPage):
 
         self._color_tag_interval_label = QLabel()
         self._color_tag_interval_spin = QDoubleSpinBox()
-        self._color_tag_interval_spin.setRange(0, 30)
-        self._color_tag_interval_spin.setSingleStep(0.5)
+        self._color_tag_interval_spin.setRange(0, 300)
+        self._color_tag_interval_spin.setSingleStep(1.0)
         self._color_tag_interval_spin.setDecimals(1)
         self._color_tag_interval_spin.setSuffix(" s")
         self._color_tag_interval_spin.setSpecialValueText(tr("Disabled"))
@@ -211,7 +211,7 @@ class FileViewPage(BaseOptionsPage):
         # Color tags (macOS only) — default OFF
         color_tag_enabled = bool(cfg.get("view", "show_color_tags", default=False))
         self._color_tag_check.setChecked(color_tag_enabled)
-        interval_s = float(cfg.get("view", "color_tag_sync_interval_ms", default=2000)) / 1000.0
+        interval_s = float(cfg.get("view", "color_tag_sync_interval_ms", default=30000)) / 1000.0
         self._color_tag_interval_spin.setValue(interval_s)
         self._on_color_tag_toggled(color_tag_enabled)
         self.mark_clean()

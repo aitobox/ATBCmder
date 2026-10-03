@@ -15,7 +15,7 @@
     <watch_only_foreground Value="false"/>
     <watch_exclude_dirs Value="false"/>
     <exclude_dirs_list Value=""/>
-    <attr_poll_interval Value="1"/>
+    <attr_poll_interval Value="30"/>
   </auto_refresh>
   <panels>
     <left_path Value="/System/Volumes/Data/Users/"/>

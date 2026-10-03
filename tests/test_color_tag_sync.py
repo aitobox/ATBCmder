@@ -20,14 +20,14 @@ class TestColorTagPollTimer:
         assert hasattr(model, "_color_tag_poll_timer")
 
     def test_poll_timer_interval_from_config(self, qtbot) -> None:
-        """Timer interval matches color_tag_sync_interval_ms config (default 2000)."""
+        """Timer interval matches color_tag_sync_interval_ms config (default 30000)."""
         from atbcmder.core.fs_model import FileSystemModel
         model = FileSystemModel()
         # Enable the feature then apply config so timer is configured
         model._color_tag_enabled = True
         model._apply_color_tag_poll_config()
-        # Default interval should be 2000ms
-        assert model._color_tag_poll_timer.interval() == 2000
+        # Default interval should be 30000ms (30s)
+        assert model._color_tag_poll_timer.interval() == 30000
 
     def test_poll_timer_disabled_when_interval_zero(self, qtbot) -> None:
         """When color_tag_sync_interval_ms=0, timer should not be active."""
@@ -165,3 +165,30 @@ class TestColorTagSyncConfig:
         from atbcmder.core.fs_model import FileSystemModel
         model = FileSystemModel()
         assert hasattr(model, "_poll_color_tags")
+
+    def test_apply_color_tag_config_updates_timer_immediately_when_changed(self, qtbot) -> None:
+        """When color_tag_sync_interval_ms changes (e.g. to 10s), the timer updates immediately."""
+        from atbcmder.core.fs_model import FileSystemModel
+        from atbcmder.core.config import Config
+
+        cfg = Config()
+        cfg.set("view", "show_color_tags", True)
+        cfg.set("view", "color_tag_sync_interval_ms", 30000)
+
+        model = FileSystemModel()
+        model.apply_color_tag_config()
+        if sys.platform == "darwin":
+            assert model._color_tag_poll_timer.interval() == 30000
+
+            # User changes to 10s (10000ms)
+            cfg.set("view", "color_tag_sync_interval_ms", 10000)
+            model.apply_color_tag_config()
+            assert model._color_tag_poll_timer.interval() == 10000
+        model.shutdown()
+
+    def test_page_fileview_spinbox_allows_up_to_300s(self, qtbot) -> None:
+        """The Live-sync interval spinbox in File Views options page allows up to 300s."""
+        from atbcmder.ui.options.page_fileview import FileViewPage
+        page = FileViewPage()
+        assert page._color_tag_interval_spin.maximum() >= 300.0
+        page.deleteLater()

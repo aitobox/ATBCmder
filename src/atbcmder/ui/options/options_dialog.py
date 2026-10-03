@@ -227,3 +227,6 @@ class OptionsDialog(QDialog):
         new_theme = Config().get("ui", "theme", default="stylish")
         if new_theme != old_theme:
             self._original_theme = new_theme
+
+        # Persist all options changes to disk
+        Config().save()

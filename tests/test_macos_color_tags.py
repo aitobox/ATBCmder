@@ -143,9 +143,8 @@ class TestGetColorTags:
 
     def test_returns_empty_for_vfs_path(self) -> None:
         """VFS paths should return [] immediately without any system call."""
-        from atbcmder.platform import macos_color_tags as mod
-        with patch.object(mod, "get_color_tags", wraps=mod.get_color_tags) as wrapped:
-            result = mod.get_color_tags("vfs://archive.zip/somefile.txt")
+        from atbcmder.platform.macos_color_tags import get_color_tags
+        result = get_color_tags("vfs://archive.zip/somefile.txt")
         assert result == []
 
     def test_returns_empty_on_non_macos(self) -> None:

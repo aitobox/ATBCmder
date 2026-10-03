@@ -17,7 +17,8 @@ from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QTableWidgetItem, QProgressBar, QGroupBox,
-    QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu, QComboBox
+    QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu, QComboBox,
+    QPlainTextEdit
 )
 from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
 
@@ -123,6 +124,7 @@ class SyncCompareWorker(QThread):
         self.selected_items = list(selected_items) if selected_items else []
         self._cancelled = False
         self.permission_errors: list[str] = []
+        self._scanned_count: int = 0
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -152,9 +154,11 @@ class SyncCompareWorker(QThread):
         r_dir = os.path.join(right_base, rel_path) if rel_path else right_base
 
         try:
-            self.progress.emit(tr("Comparing: %s") % (rel_path or "/"))
+            self.progress.emit(
+                tr("Comparing: %s (%d items)") % (rel_path or "/", self._scanned_count)
+            )
         except (TypeError, ValueError):
-            self.progress.emit(f"Comparing: {rel_path or '/'}")
+            self.progress.emit(f"Comparing: {rel_path or '/'} ({self._scanned_count} items)")
 
         # Gather directory entries safely, handling permission errors explicitly
         try:
@@ -217,6 +221,7 @@ class SyncCompareWorker(QThread):
                 elif not l_is_dir and not r_is_dir:
                     if not self._matches_filter(item):
                         continue
+                    self._scanned_count += 1
                     self._compare_files(item_rel, l_path, r_path, results)
                 else:
                     # One side is directory, other side is regular file/symlink
@@ -281,6 +286,7 @@ class SyncCompareWorker(QThread):
                 else:
                     if not self._matches_filter(item):
                         continue
+                    self._scanned_count += 1
                     results.append(
                         SyncDiffItem(
                             rel_path=item_rel,
@@ -344,6 +350,7 @@ class SyncCompareWorker(QThread):
                 else:
                     if not self._matches_filter(item):
                         continue
+                    self._scanned_count += 1
                     op = OP_DELETE_RIGHT if self.asymmetric else OP_COPY_LEFT
                     results.append(
                         SyncDiffItem(
@@ -960,6 +967,34 @@ class SyncPerformDialog(QDialog):
         return self.chk_confirm_overwrites.isChecked()
 
 
+class SyncErrorsDialog(QDialog):
+    """Scrollable error report dialog shown after a sync with failures."""
+    def __init__(self, errors: list[str], summary: str, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(tr("Sync Errors Summary"))
+        self.resize(640, 400)
+        layout = QVBoxLayout(self)
+        lbl = QLabel(summary, self)
+        lbl.setWordWrap(True)
+        layout.addWidget(lbl)
+        self._error_text = QPlainTextEdit(self)
+        self._error_text.setReadOnly(True)
+        self._error_text.setPlainText("\n".join(errors))
+        layout.addWidget(self._error_text)
+        btn_layout = QHBoxLayout()
+        copy_btn = QPushButton(tr("Copy All"), self)
+        copy_btn.clicked.connect(self._copy_all)
+        close_btn = QPushButton(tr("Close"), self)
+        close_btn.clicked.connect(self.accept)
+        btn_layout.addWidget(copy_btn)
+        btn_layout.addStretch()
+        btn_layout.addWidget(close_btn)
+        layout.addLayout(btn_layout)
+
+    def _copy_all(self) -> None:
+        QApplication.clipboard().setText(self._error_text.toPlainText())
+
+
 class SyncDirsDialog(QDialog):
     """
     Directory synchronization tool window (cm_SyncDirs).
@@ -1356,7 +1391,10 @@ class SyncDirsDialog(QDialog):
         self.status_lbl.setText(status_text)
 
         # Enable sync if there are actionable items
-        actionable = [d for d in diffs if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT)]
+        actionable = [
+            d for d in diffs
+            if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH)
+        ]
         self.sync_btn.setEnabled(len(actionable) > 0)
 
     # ------------------------------------------------------------------
@@ -1469,24 +1507,26 @@ class SyncDirsDialog(QDialog):
         self.table.setSortingEnabled(True)
 
     def _on_asymmetric_changed(self, _state: int) -> None:
-        """Update items in self.diffs when asymmetric checkbox is toggled."""
+        """Update items in self.diffs when asymmetric checkbox is toggled (no disk I/O)."""
         asymmetric = self.asymmetric_cb.isChecked()
         updated = []
         for d in self.diffs:
-            if not os.path.lexists(d.left_path) and os.path.lexists(d.right_path):
-                # Right-only file
+            # Right-only item: left_size < 0 and not a left-side directory
+            if d.left_size < 0 and not getattr(d, "left_is_dir", False):
                 new_op = OP_DELETE_RIGHT if asymmetric else OP_COPY_LEFT
                 new_desc = tr("Left missing")
                 updated.append(d._replace(operation=new_op, description=new_desc))
             elif (
-                os.path.lexists(d.left_path)
-                and os.path.lexists(d.right_path)
+                d.left_size >= 0
+                and d.right_size >= 0
                 and d.right_mtime > d.left_mtime
                 and d.operation in (OP_COPY_LEFT, OP_DO_NOTHING)
             ):
-                # Right is newer
                 new_op = OP_DO_NOTHING if asymmetric else OP_COPY_LEFT
-                new_desc = tr("Right is newer (skipped in asymmetric)") if asymmetric else tr("Right is newer")
+                new_desc = (
+                    tr("Right is newer (skipped in asymmetric)") if asymmetric
+                    else tr("Right is newer")
+                )
                 updated.append(d._replace(operation=new_op, description=new_desc))
             else:
                 updated.append(d)
@@ -1849,21 +1889,27 @@ class SyncDirsDialog(QDialog):
             self.progress_bar.setValue(int(((idx + 1) / total) * 100))
 
     def _on_sync_finished(self, success: bool, message: str, error_count: int) -> None:
+        # Always restore UI state
         self.compare_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.settings_group.setEnabled(True)
         self.progress_bar.setVisible(False)
-
+        # Re-evaluate actionable items to restore sync_btn state
+        actionable = [
+            d for d in self.diffs
+            if d.operation in (OP_COPY_RIGHT, OP_COPY_LEFT, OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH)
+        ]
+        self.sync_btn.setEnabled(len(actionable) > 0)
         if success:
             self.has_synced = True
-            QMessageBox.information(self, tr("Synchronization Completed"), message)
-            # Re-compare automatically to show updated state
-            self._on_compare()
+            if error_count == 0:
+                QMessageBox.information(self, tr("Synchronization Completed"), message)
+            self._on_compare()  # Re-compare to show updated state
         else:
-            detail_text = message
-            if self.exec_worker and self.exec_worker.errors:
-                detail_text += "\n\n" + "\n".join(self.exec_worker.errors[:20])
-            QMessageBox.warning(self, tr("Synchronization Results"), detail_text)
+            if error_count > 0 and self.exec_worker and self.exec_worker.errors:
+                SyncErrorsDialog(self.exec_worker.errors, message, self).exec()
+            else:
+                QMessageBox.warning(self, tr("Synchronization Results"), message)
             self.status_lbl.setText(tr("Ready."))
 
     def _on_stop(self) -> None:

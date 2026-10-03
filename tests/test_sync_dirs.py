@@ -18,6 +18,7 @@ from atbcmder.ui.sync_dirs_dlg import (
     SyncDiffItem,
     SyncTableWidgetItem,
     SyncPerformDialog,
+    SyncErrorsDialog,
     OverwriteConfirmDialog,
     SyncDirsDialog,
     OP_EQUAL,
@@ -1004,6 +1005,174 @@ class TestSyncDialogAdvancedUI:
         assert dlg2.filter_edit.currentText() == "*.py"
         assert dlg2.filter_edit.findText("*.py") != -1
         dlg2.close()
+
+    def test_sync_error_button_recovery_and_errors_dialog(self, qtbot, twin_dirs, monkeypatch):
+        """Test that sync_btn and compare_btn are properly recovered on sync error."""
+        from atbcmder.ui.sync_dirs_dlg import SyncErrorsDialog
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("data")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        # Simulate sync running state and subsequent error
+        dlg.sync_btn.setEnabled(False)
+        dlg.stop_btn.setEnabled(True)
+        dlg.exec_worker = SyncExecuteWorker(dlg.diffs, str(left), str(right))
+        dlg.exec_worker.errors = ["Error writing /test/file1: Permission denied", "Error 2: Disk full"]
+
+        dialogs_opened = []
+        monkeypatch.setattr(SyncErrorsDialog, "exec", lambda self: dialogs_opened.append(self) or 1)
+        monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg.QMessageBox.warning", lambda *a, **kw: None)
+
+        dlg._on_sync_finished(False, "Sync failed with errors", 2)
+
+        assert dlg.compare_btn.isEnabled() is True
+        assert dlg.stop_btn.isEnabled() is False
+        assert dlg.sync_btn.isEnabled() is True
+        assert len(dialogs_opened) == 1
+        dlg.close()
+
+    def test_sync_errors_dialog_widget(self, qtbot):
+        """Test SyncErrorsDialog display, clipboard copy, and close button."""
+        from PySide6.QtWidgets import QApplication
+        errors = [
+            "Error copying /src/a.txt -> /dst/a.txt: Permission denied",
+            "Error deleting /dst/b.txt: File not found",
+        ]
+        summary = "Sync encountered 2 errors"
+        dlg = SyncErrorsDialog(errors, summary)
+        qtbot.addWidget(dlg)
+
+        assert "Sync Errors Summary" in dlg.windowTitle()
+        assert dlg._error_text.toPlainText() == "\n".join(errors)
+        assert dlg._error_text.isReadOnly() is True
+
+        # Test Copy All
+        dlg._copy_all()
+        assert QApplication.clipboard().text() == "\n".join(errors)
+
+        dlg.accept()
+
+    def test_asymmetric_toggle_pure_state_no_io(self, qtbot, twin_dirs, monkeypatch):
+        """Test that toggling asymmetric checkbox does not perform disk I/O and updates diffs correctly."""
+        left, right = twin_dirs
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        # Set up synthetic diffs:
+        # 1. Right-only file: left_size < 0, left_is_dir is False
+        d_right_only = SyncDiffItem(
+            rel_path="right_only.txt",
+            operation=OP_COPY_LEFT,
+            description="Left missing",
+            left_path=str(left / "right_only.txt"),
+            right_path=str(right / "right_only.txt"),
+            left_size=-1,
+            left_mtime=0.0,
+            right_size=10,
+            right_mtime=100.0,
+            left_is_dir=False,
+            right_is_dir=False,
+        )
+        # 2. Right is newer: left_size >= 0, right_size >= 0, right_mtime > left_mtime
+        d_right_newer = SyncDiffItem(
+            rel_path="right_newer.txt",
+            operation=OP_COPY_LEFT,
+            description="Right is newer",
+            left_path=str(left / "right_newer.txt"),
+            right_path=str(right / "right_newer.txt"),
+            left_size=10,
+            left_mtime=50.0,
+            right_size=10,
+            right_mtime=100.0,
+            left_is_dir=False,
+            right_is_dir=False,
+        )
+        # 3. Equal item: should not change
+        d_equal = SyncDiffItem(
+            rel_path="equal.txt",
+            operation=OP_EQUAL,
+            description="Equal",
+            left_path=str(left / "equal.txt"),
+            right_path=str(right / "equal.txt"),
+            left_size=10,
+            left_mtime=100.0,
+            right_size=10,
+            right_mtime=100.0,
+            left_is_dir=False,
+            right_is_dir=False,
+        )
+        dlg.diffs = [d_right_only, d_right_newer, d_equal]
+        dlg._apply_display_filter()
+
+        # Monkeypatch os.path.lexists to forbid disk I/O during toggle
+        def fail_on_lexists(*args, **kwargs):
+            raise AssertionError("Disk I/O detected in _on_asymmetric_changed!")
+        monkeypatch.setattr(os.path, "lexists", fail_on_lexists)
+
+        # Toggle asymmetric ON
+        dlg.asymmetric_cb.setChecked(True)
+        assert dlg.diffs[0].operation == OP_DELETE_RIGHT
+        assert dlg.diffs[1].operation == OP_DO_NOTHING
+        assert "skipped in asymmetric" in dlg.diffs[1].description
+        assert dlg.diffs[2].operation == OP_EQUAL
+
+        # Toggle asymmetric OFF
+        dlg.asymmetric_cb.setChecked(False)
+        assert dlg.diffs[0].operation == OP_COPY_LEFT
+        assert dlg.diffs[1].operation == OP_COPY_LEFT
+        assert dlg.diffs[1].description == "Right is newer"
+        assert dlg.diffs[2].operation == OP_EQUAL
+
+        dlg.close()
+
+    def test_compare_worker_progress_counter(self, twin_dirs):
+        """Test that SyncCompareWorker counts scanned items and emits progress with count."""
+        left, right = twin_dirs
+        for i in range(5):
+            (left / f"file_{i}.txt").write_text(f"content {i}")
+            (right / f"file_{i}.txt").write_text(f"content {i}")
+
+        worker = SyncCompareWorker(
+            left_dir=str(left),
+            right_dir=str(right),
+            recursive=True,
+            by_content=False,
+            ignore_date=False,
+        )
+        progress_messages = []
+        worker.progress.connect(progress_messages.append)
+        worker.run()
+
+        assert worker._scanned_count == 5
+        assert len(progress_messages) >= 1
+        # Check that progress message contains item count format
+        assert any("items)" in msg for msg in progress_messages)
+
+    def test_sync_finished_no_actionable_items_disables_sync_btn(self, qtbot, twin_dirs, monkeypatch):
+        """Test that _on_sync_finished disables sync_btn if there are no actionable items remaining."""
+        left, right = twin_dirs
+        (left / "same.txt").write_text("data")
+        (right / "same.txt").write_text("data")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        # Items are equal -> no actionable items
+        dlg.sync_btn.setEnabled(True)  # simulate prior state
+        monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg.QMessageBox.warning", lambda *a, **kw: None)
+
+        dlg._on_sync_finished(False, "Sync finished with no actionable items", 0)
+
+        assert dlg.sync_btn.isEnabled() is False
+        assert dlg.compare_btn.isEnabled() is True
+        assert dlg.stop_btn.isEnabled() is False
+        dlg.close()
 
 
 

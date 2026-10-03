@@ -44,6 +44,7 @@ COLUMNS = {
     "permissions": (4, "Permissions"),
     "owner":       (5, "Owner"),
     "path":        (6, "Path"),
+    "color_tag":   (7, "Tag"),
 }
 COL_IDX = {name: info[0] for name, info in COLUMNS.items()}
 _COL_KEYS = [info[1] for info in sorted(COLUMNS.values(), key=lambda x: x[0])]  # untranslated source keys
@@ -73,6 +74,7 @@ def _col_names() -> list[str]:
         tr("Permissions"),
         tr("Owner"),
         tr("Path"),
+        tr("Tag"),
     ]
 
 
@@ -685,6 +687,41 @@ def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, t
     except RuntimeError:
         pass
 
+
+class ColorTagLoader(QThread):
+    """Background worker: reads macOS Finder color tags for a list of file entries."""
+
+    tags_ready = Signal(dict)
+
+    def __init__(self, entries: list, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._entries = list(entries)
+
+    def run(self) -> None:
+        result: dict[str, list[str]] = {}
+        if sys.platform != "darwin":
+            self.tags_ready.emit(result)
+            return
+        try:
+            from atbcmder.platform.macos_color_tags import get_color_tags
+        except ImportError:
+            self.tags_ready.emit(result)
+            return
+        for entry in self._entries:
+            if self.isInterruptionRequested():
+                break
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if not path or not isinstance(path, str):
+                continue
+            if path.startswith("vfs://") or entry.name == "..":
+                continue
+            try:
+                result[path] = get_color_tags(path)
+            except Exception:  # noqa: BLE001
+                result[path] = []
+        self.tags_ready.emit(result)
+
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     status_changed = Signal(str)
@@ -767,6 +804,9 @@ class FileSystemModel(QAbstractTableModel):
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
+        # Color tag cache (Issues #21-25): path → list of Finder tag names
+        self._color_tag_cache: dict[str, list[str]] = {}
+        self._tag_loader: ColorTagLoader | None = None
 
     # ------------------------------------------------------------------
     # Qt model interface
@@ -786,6 +826,26 @@ class FileSystemModel(QAbstractTableModel):
                 self._watcher.removePaths(watched)
         else:
             self.apply_auto_refresh_config()
+
+    # ------------------------------------------------------------------
+    # Color tag background loading (Issues #21-25)
+    # ------------------------------------------------------------------
+
+    def _start_tag_loader(self) -> None:
+        if self._tag_loader is not None and self._tag_loader.isRunning():
+            self._tag_loader.requestInterruption()
+            self._tag_loader.wait(500)
+        self._color_tag_cache.clear()
+        loader = ColorTagLoader(list(self._entries), self)
+        loader.tags_ready.connect(self._on_tags_ready)
+        self._tag_loader = loader
+        loader.start()
+
+    def _on_tags_ready(self, tags: dict) -> None:
+        self._color_tag_cache.update(tags)
+        if self._entries:
+            col = COL_IDX.get("color_tag", 7)
+            self.dataChanged.emit(self.index(0, col), self.index(len(self._entries) - 1, col), [])
 
     def apply_auto_refresh_config(self) -> None:
         cfg = Config()
@@ -2267,6 +2327,12 @@ class FileSystemModel(QAbstractTableModel):
                 return (prefix, e.owner, _name_key(e.pinyin_full), _name_key(e.name))
             elif col == COL_IDX.get("path", 6):
                 return (prefix, e.rel_dir, _name_key(e.name))
+            elif col == COL_IDX.get("color_tag", 7):
+                from atbcmder.core.sorting import ColorTagSortKey
+                path = getattr(e, "path", None) or getattr(e, "full_path", None)
+                tags = self._color_tag_cache.get(path, []) if path else []
+                # Use a tuple so Python can fall back to name comparison
+                return (prefix, ColorTagSortKey(tags), _name_key(e.name))
             return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
 
         if self._entries and self._entries[0].name == "..":

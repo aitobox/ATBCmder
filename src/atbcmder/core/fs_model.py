@@ -740,6 +740,7 @@ class FileSystemModel(QAbstractTableModel):
     selection_changed = Signal(int, int)  # selected_count, total_count
     cursor_restored = Signal(int)         # new_row
     flat_view_changed = Signal(bool)      # emitted whenever _flat_view toggles
+    color_tag_column_visibility_changed = Signal(bool)  # True = show, False = hide
 
     @property
     def _is_loading_flag(self) -> bool:
@@ -813,14 +814,19 @@ class FileSystemModel(QAbstractTableModel):
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
         self.apply_auto_refresh_config()
+        # Color tag feature flag — read from config (default OFF)
+        self._color_tag_enabled: bool = bool(
+            self._cfg.get("view", "show_color_tags", default=False)
+        )
         # Color tag cache + background loader (Issues #21/#22)
         self._color_tag_cache: dict[str, list[str]] = {}
         self._tag_loader: ColorTagLoader | None = None
-        # Live-sync polling timer (Issue #24)
+        # Live-sync polling timer (Issue #24); only starts if feature is enabled
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
         self._color_tag_poll_timer.timeout.connect(self._poll_color_tags)
-        self._apply_color_tag_poll_config()
+        if self._color_tag_enabled:
+            self._apply_color_tag_poll_config()
 
     # ------------------------------------------------------------------
     # Qt model interface
@@ -846,7 +852,12 @@ class FileSystemModel(QAbstractTableModel):
     # ------------------------------------------------------------------
 
     def _start_tag_loader(self) -> None:
-        """Cancel any running ColorTagLoader and start a new one for current entries."""
+        """Cancel any running ColorTagLoader and start a new one for current entries.
+
+        No-op when the color tag feature is disabled in config.
+        """
+        if not self._color_tag_enabled or sys.platform != "darwin":
+            return
         if self._tag_loader is not None and self._tag_loader.isRunning():
             self._tag_loader.requestInterruption()
             self._tag_loader.wait(500)
@@ -858,17 +869,33 @@ class FileSystemModel(QAbstractTableModel):
         loader.start()
 
     def _on_tags_ready(self, tags: dict) -> None:
-        """Receive completed tag dict from ColorTagLoader, update cache, emit dataChanged."""
+        """Receive completed tag dict; update cache, auto-show/hide column, control polling.
+
+        - If any file has a tag → show col 7 + start polling
+        - If no files have tags  → hide col 7 + stop polling (saves CPU)
+        """
         self._color_tag_cache.update(tags)
+        col = COL_IDX.get("color_tag", 7)
+
+        # Determine whether any file in the current view has a tag
+        has_any_tag = any(
+            v for v in self._color_tag_cache.values() if v
+        )
+        self.color_tag_column_visibility_changed.emit(has_any_tag)
+
+        if has_any_tag:
+            self._apply_color_tag_poll_config()
+        else:
+            self._color_tag_poll_timer.stop()
+
         if self._entries:
-            col = COL_IDX.get("color_tag", 7)
             top_left = self.index(0, col)
             bottom_right = self.index(len(self._entries) - 1, col)
             self.dataChanged.emit(top_left, bottom_right, [])
 
     def _apply_color_tag_poll_config(self) -> None:
         """Read config and start/stop the color tag polling timer accordingly."""
-        if sys.platform != "darwin":
+        if not self._color_tag_enabled or sys.platform != "darwin":
             self._color_tag_poll_timer.stop()
             return
         cfg = Config()
@@ -880,13 +907,19 @@ class FileSystemModel(QAbstractTableModel):
             if not self._color_tag_poll_timer.isActive():
                 self._color_tag_poll_timer.start()
 
-    def _poll_color_tags(self) -> None:
-        """Polling tick: re-read tags for visible entries; emit dataChanged for changed rows only.
+    # Viewport range injected by FilePanel so polling is restricted to visible rows
+    _viewport_rows: tuple[int, int] | None = None
 
-        Skips polling when the application window is not active (minimized/hidden)
-        to avoid wasting CPU.
+    def set_viewport_rows(self, first: int, last: int) -> None:
+        """Called by FilePanel after scroll/resize to inform the model of visible rows."""
+        self._viewport_rows = (first, last)
+
+    def _poll_color_tags(self) -> None:
+        """Polling tick: re-read tags only for currently visible (viewport) rows.
+
+        Skips when app is inactive. Auto-stops when the directory has no tagged files.
         """
-        if not self._app_is_active:
+        if not self._app_is_active or not self._color_tag_enabled:
             return
         if sys.platform != "darwin":
             return
@@ -898,7 +931,12 @@ class FileSystemModel(QAbstractTableModel):
         col = COL_IDX.get("color_tag", 7)
         changed_rows: list[int] = []
 
-        for row, entry in enumerate(self._entries):
+        # Restrict to viewport rows when available; fall back to full list
+        vp = self._viewport_rows
+        rows_to_check = range(vp[0], min(vp[1] + 1, len(self._entries))) if vp else range(len(self._entries))
+
+        for row in rows_to_check:
+            entry = self._entries[row]
             if entry.name == "..":
                 continue
             path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
@@ -1170,6 +1208,18 @@ class FileSystemModel(QAbstractTableModel):
                     return self._color_tag_cache.get(path, [])
                 return []
             return self._cell_text(entry, col)
+
+        if role == Qt.ItemDataRole.ToolTipRole and col == COL_IDX.get("color_tag", 7):
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            tags = self._color_tag_cache.get(path, []) if path else []
+            if tags:
+                from atbcmder.platform.macos_color_tags import MACOS_FINDER_TAGS
+                # Show known color tags; append any custom tags as-is
+                known = [t for t in tags if t in MACOS_FINDER_TAGS]
+                custom = [t for t in tags if t not in MACOS_FINDER_TAGS]
+                all_names = known + custom
+                return ", ".join(all_names)
+            return tr("No tag")
 
         if role == Qt.ItemDataRole.DecorationRole and col == 0:
             # Respect the "show_icons" setting — return None to suppress icons.

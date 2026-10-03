@@ -1,6 +1,8 @@
 """File view advanced options page — sorting, case sensitivity, date format."""
 from __future__ import annotations
 
+import sys
+
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QLineEdit,
                                 QVBoxLayout, QGroupBox, QLabel, QDoubleSpinBox)
 
@@ -103,6 +105,31 @@ class FileViewPage(BaseOptionsPage):
         dt_form.addRow(self._hint)
 
         layout.addWidget(self._dt_group)
+
+        # Color tags group (macOS only)
+        self._color_tag_group = QGroupBox()
+        color_tag_form = QFormLayout(self._color_tag_group)
+
+        self._color_tag_check = QCheckBox()
+        self._color_tag_check.toggled.connect(self.mark_dirty)
+        self._color_tag_check.toggled.connect(self._on_color_tag_toggled)
+        color_tag_form.addRow(self._color_tag_check)
+
+        self._color_tag_interval_label = QLabel()
+        self._color_tag_interval_spin = QDoubleSpinBox()
+        self._color_tag_interval_spin.setRange(0, 30)
+        self._color_tag_interval_spin.setSingleStep(0.5)
+        self._color_tag_interval_spin.setDecimals(1)
+        self._color_tag_interval_spin.setSuffix(" s")
+        self._color_tag_interval_spin.setSpecialValueText(tr("Disabled"))
+        self._color_tag_interval_spin.valueChanged.connect(self.mark_dirty)
+        color_tag_form.addRow(self._color_tag_interval_label, self._color_tag_interval_spin)
+
+        # Only show on macOS
+        if sys.platform != "darwin":
+            self._color_tag_group.setVisible(False)
+
+        layout.addWidget(self._color_tag_group)
         layout.addStretch()
 
         self.retranslate_ui()
@@ -142,6 +169,16 @@ class FileViewPage(BaseOptionsPage):
             "file panel to set fixed widths; they are saved automatically."
         ))
 
+        self._color_tag_group.setTitle(tr("Color Tags (macOS)"))
+        self._color_tag_check.setText(tr("Show macOS Finder color tags in file panel"))
+        self._color_tag_interval_label.setText(tr("Live-sync interval:"))
+        self._color_tag_interval_spin.setSpecialValueText(tr("Disabled"))
+
+    def _on_color_tag_toggled(self, checked: bool) -> None:
+        """Enable/disable the sync interval spinbox based on the feature toggle."""
+        self._color_tag_interval_label.setEnabled(checked)
+        self._color_tag_interval_spin.setEnabled(checked)
+
     def _combo_idx(self, combo: QComboBox, value: str) -> int:
         idx = combo.findText(value)
         return idx if idx >= 0 else 0
@@ -170,6 +207,13 @@ class FileViewPage(BaseOptionsPage):
         idx = self._autofit_mode_combo.findData(mode)
         self._autofit_mode_combo.setCurrentIndex(idx if idx >= 0 else 0)
         self._padding_spin.setValue(float(cfg.get("view", "auto_fit_padding", default=1.0)))
+
+        # Color tags (macOS only) — default OFF
+        color_tag_enabled = bool(cfg.get("view", "show_color_tags", default=False))
+        self._color_tag_check.setChecked(color_tag_enabled)
+        interval_s = float(cfg.get("view", "color_tag_sync_interval_ms", default=2000)) / 1000.0
+        self._color_tag_interval_spin.setValue(interval_s)
+        self._on_color_tag_toggled(color_tag_enabled)
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -187,5 +231,9 @@ class FileViewPage(BaseOptionsPage):
         cfg.set("view", "datetime_format_sync", self._sync_dt_edit.text())
         cfg.set("view", "auto_fit_mode", self._autofit_mode_combo.currentData())
         cfg.set("view", "auto_fit_padding", float(self._padding_spin.value()))
+        # Color tags
+        cfg.set("view", "show_color_tags", self._color_tag_check.isChecked())
+        interval_ms = int(self._color_tag_interval_spin.value() * 1000)
+        cfg.set("view", "color_tag_sync_interval_ms", interval_ms)
         cfg.save()
         self.mark_clean()

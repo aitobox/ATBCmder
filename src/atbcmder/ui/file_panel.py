@@ -99,12 +99,17 @@ class FileTableView(QTableView):
             self._apply_column_widths()
             if "path" in COL_IDX:
                 self.setColumnHidden(COL_IDX["path"], True)
-            # Color tag column: register delegate, hide on non-macOS
+            # Color tag column: register delegate; hidden by default,
+            # auto-shown only when the current directory has tagged files.
             if "color_tag" in COL_IDX:
                 import sys as _sys
                 self.setItemDelegateForColumn(COL_IDX["color_tag"], ColorTagDelegate(self))
-                if _sys.platform != "darwin":
-                    self.setColumnHidden(COL_IDX["color_tag"], True)
+                # Always start hidden — _on_color_tag_column_visibility will show it when needed
+                self.setColumnHidden(COL_IDX["color_tag"], True)
+                if _sys.platform == "darwin":
+                    model.color_tag_column_visibility_changed.connect(
+                        self._on_color_tag_column_visibility
+                    )
         finally:
             self._auto_fitting = False
 
@@ -116,7 +121,9 @@ class FileTableView(QTableView):
         self._persist_timer.setSingleShot(True)
         self._persist_timer.setInterval(300)
         self._persist_timer.timeout.connect(self._persist_widths)
-        
+        # Viewport tracking: keep model informed of visible rows for targeted polling
+        self.verticalScrollBar().valueChanged.connect(self._update_viewport_rows)
+
         # Enable sorting
         self.setSortingEnabled(True)
         self.sortByColumn(0, Qt.SortOrder.AscendingOrder)
@@ -289,6 +296,30 @@ class FileTableView(QTableView):
         QToolTip.hideText()
         self._saved_vscroll = self.verticalScrollBar().value()
         self._saved_hscroll = self.horizontalScrollBar().value()
+
+    def _on_color_tag_column_visibility(self, visible: bool) -> None:
+        """Show or hide col 7 based on whether the current directory has tagged files."""
+        if "color_tag" not in COL_IDX:
+            return
+        col = COL_IDX["color_tag"]
+        self.setColumnHidden(col, not visible)
+        if visible:
+            # Ensure the column has its correct width the first time it appears
+            if self.columnWidth(col) < 20:
+                self.setColumnWidth(col, self._FALLBACK_WIDTHS.get(col, 44))
+
+    def _update_viewport_rows(self) -> None:
+        """Notify the model of the currently visible row range for viewport-targeted polling."""
+        model = self.model()
+        if model is None or not hasattr(model, "set_viewport_rows"):
+            return
+        vp = self.viewport()
+        top_idx = self.indexAt(vp.rect().topLeft())
+        bottom_idx = self.indexAt(vp.rect().bottomLeft())
+        first = top_idx.row() if top_idx.isValid() else 0
+        last = bottom_idx.row() if bottom_idx.isValid() else model.rowCount() - 1
+        if first >= 0 and last >= first:
+            model.set_viewport_rows(first, last)
 
     def _on_model_reset(self) -> None:
         """Re-apply column widths and restore scroll position after a directory load/filter reset."""
@@ -565,6 +596,10 @@ class FileTableView(QTableView):
             self._right_click_timer.stop()
         super().mouseReleaseEvent(event)
 
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_viewport_rows()
 
     def mousePressEvent(self, event) -> None:
         pos = event.position().toPoint()

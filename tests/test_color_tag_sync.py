@@ -23,6 +23,9 @@ class TestColorTagPollTimer:
         """Timer interval matches color_tag_sync_interval_ms config (default 2000)."""
         from atbcmder.core.fs_model import FileSystemModel
         model = FileSystemModel()
+        # Enable the feature then apply config so timer is configured
+        model._color_tag_enabled = True
+        model._apply_color_tag_poll_config()
         # Default interval should be 2000ms
         assert model._color_tag_poll_timer.interval() == 2000
 
@@ -32,6 +35,7 @@ class TestColorTagPollTimer:
         from atbcmder.core.config import Config
 
         model = FileSystemModel()
+        model._color_tag_enabled = True
         with patch.object(Config, "get", side_effect=lambda *a, **kw: 0 if "color_tag_sync" in str(a) else kw.get("default")):
             model._apply_color_tag_poll_config()
         assert not model._color_tag_poll_timer.isActive()
@@ -53,6 +57,7 @@ class TestColorTagPollTick:
         import types, unittest.mock as _mock
 
         model = FileSystemModel()
+        model._color_tag_enabled = True  # feature must be on for polling to run
         e1 = FileEntry.virtual(name="a.txt", path="/fake/a.txt")
         e2 = FileEntry.virtual(name="b.txt", path="/fake/b.txt")
         model.beginResetModel()
@@ -87,6 +92,7 @@ class TestColorTagPollTick:
         from atbcmder.core.fs_model import FileSystemModel, FileEntry
 
         model = FileSystemModel()
+        model._color_tag_enabled = True
         e1 = FileEntry.virtual(name="a.txt", path="/fake/a.txt")
         model.beginResetModel()
         model._all_entries = [e1]
@@ -107,6 +113,7 @@ class TestColorTagPollTick:
         import types, unittest.mock as _mock
 
         model = FileSystemModel()
+        model._color_tag_enabled = True  # enable feature for polling to run
         e1 = FileEntry.virtual(name="c.txt", path="/fake/c.txt")
         model.beginResetModel()
         model._all_entries = [e1]
@@ -128,6 +135,7 @@ class TestColorTagPollTick:
         import types, unittest.mock as _mock
 
         model = FileSystemModel()
+        model._color_tag_enabled = True
         dotdot = FileEntry.virtual(name="..", path="/fake")
         vfs_entry = FileEntry.virtual(name="file.zip", path="vfs://archive.zip/file.zip")
         model.beginResetModel()

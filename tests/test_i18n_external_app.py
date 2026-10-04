@@ -32,6 +32,9 @@ class TestI18nTranslations:
         assert tr("Edit — No Built-in Editor") == "编辑 — 无内置编辑器"
         assert tr("View — No Built-in Viewer") == "查看 — 无内置查看器"
         assert tr("Open in Hex Mode") == "以十六进制模式打开"
+        assert tr("Open in Text Mode") == "以文本模式打开"
+        assert tr("Open with built-in text viewer") == "使用内置文本查看器打开"
+        assert tr("Open with built-in text editor") == "使用内置文本编辑器打开"
         assert tr("Select Application") == "选择应用程序"
         assert tr("Browse…") == "浏览…"
 
@@ -50,6 +53,8 @@ class TestI18nTranslations:
         assert tr("(internal)") == "(内置)"
 
     def test_external_app_dialog_i18n(self, qapp, zh_cn_locale):
+        from atbcmder.ui.external_app_dialog import ExternalAppChoice
+
         dlg = ExternalAppDialog(
             filepath="/tmp/document.pages",
             app_name="Preview",
@@ -58,18 +63,34 @@ class TestI18nTranslations:
         )
         assert dlg.windowTitle() == "查看 — 无内置查看器"
         assert "以十六进制模式打开" in dlg._btn_hex.text()
+        assert "以文本模式打开" in dlg._btn_text.text()
+        assert dlg._btn_text.toolTip() == "使用内置文本查看器打开"
         assert "浏览…" in dlg._btn_browse.text()
         assert "Preview" in dlg._btn_open.text()
         assert "使用" in dlg._btn_open.text() or "查看" in dlg._btn_open.text()
 
+        # Test clicking text button
+        dlg._on_text()
+        assert dlg.choice == ExternalAppChoice.OPEN_TEXT
+
     def test_no_external_app_dialog_i18n(self, qapp, zh_cn_locale):
+        from atbcmder.ui.external_app_dialog import ExternalAppChoice
+
         dlg = NoExternalAppDialog(
             filepath="/tmp/unknown.xyz",
             mode="edit",
         )
         assert dlg.windowTitle() == "编辑 — 未找到可用程序"
         assert "以十六进制模式打开" in dlg._btn_hex.text()
+        assert "以文本模式打开" in dlg._btn_text.text()
+        assert dlg._btn_text.isDefault() is True
+        assert dlg._btn_browse.isDefault() is False
+        assert dlg._btn_text.toolTip() == "使用内置文本编辑器打开"
         assert "浏览…" in dlg._btn_browse.text()
+
+        # Test clicking text button
+        dlg._on_text()
+        assert dlg.choice == ExternalAppChoice.OPEN_TEXT
 
     def test_association_edit_dialog_i18n(self, qapp, zh_cn_locale):
         dlg = AssociationEditDialog(is_new=True)
@@ -110,3 +131,40 @@ class TestI18nTranslations:
             assert tr("Add File Association") != ""
         finally:
             _apply_language(old_lang)
+
+
+class TestMainWindowFallback:
+    def test_open_text_fallback_view_mode(self, qapp):
+        from unittest.mock import MagicMock, patch
+        from atbcmder.ui.main_window import MainWindow
+
+        win = MainWindow.__new__(MainWindow)
+        win._get_panel_file_list = MagicMock(return_value=["/tmp/test.lrc"])
+        win._show_viewer = MagicMock()
+
+        with patch("atbcmder.ui.main_window.UniversalViewerDialog") as mock_viewer_cls:
+            mock_viewer = MagicMock()
+            mock_viewer_cls.return_value = mock_viewer
+            win._open_text_fallback("/tmp/test.lrc", mode="view")
+
+            mock_viewer_cls.assert_called_once_with("/tmp/test.lrc", win, file_list=["/tmp/test.lrc"])
+            win._show_viewer.assert_called_once_with(mock_viewer)
+            mock_viewer._set_hex_mode.assert_called_once_with(False)
+
+    def test_open_text_fallback_edit_mode(self, qapp):
+        from unittest.mock import MagicMock, patch
+        from atbcmder.ui.main_window import MainWindow
+
+        win = MainWindow.__new__(MainWindow)
+        win._show_editor = MagicMock()
+        win._on_editor_file_saved = MagicMock()
+
+        with patch("atbcmder.ui.main_window.EditorDialog") as mock_editor_cls:
+            mock_editor = MagicMock()
+            mock_editor_cls.return_value = mock_editor
+            win._open_text_fallback("/tmp/test.lrc", mode="edit")
+
+            mock_editor_cls.assert_called_once_with("/tmp/test.lrc", win)
+            win._show_editor.assert_called_once_with(mock_editor)
+            mock_editor.file_saved.connect.assert_called_once_with(win._on_editor_file_saved)
+

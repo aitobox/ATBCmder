@@ -31,6 +31,7 @@ class ExternalAppChoice(Enum):
     """The user's choice in the ExternalAppDialog."""
     OPEN_EXTERNAL = auto()   # Open with the suggested external app
     OPEN_CUSTOM = auto()     # Open with a user-selected custom app
+    OPEN_TEXT = auto()       # Open with built-in text viewer/editor
     OPEN_HEX = auto()        # Open with built-in hex viewer/editor
     CANCEL = auto()          # Cancel, do nothing
 
@@ -204,6 +205,13 @@ class ExternalAppDialog(QDialog):
         self._btn_browse.setToolTip(tr("Choose a different application"))
         self._btn_browse.clicked.connect(self._on_browse)
 
+        self._btn_text = QPushButton(tr("Open in Text Mode"), self)
+        if self._mode == "edit":
+            self._btn_text.setToolTip(tr("Open with built-in text editor"))
+        else:
+            self._btn_text.setToolTip(tr("Open with built-in text viewer"))
+        self._btn_text.clicked.connect(self._on_text)
+
         self._btn_hex = QPushButton(tr("Open in Hex Mode"), self)
         self._btn_hex.setToolTip(tr("Open with built-in hex viewer"))
         self._btn_hex.clicked.connect(self._on_hex)
@@ -214,6 +222,7 @@ class ExternalAppDialog(QDialog):
         btn_layout.addStretch()
         btn_layout.addWidget(self._btn_open)
         btn_layout.addWidget(self._btn_browse)
+        btn_layout.addWidget(self._btn_text)
         btn_layout.addWidget(self._btn_hex)
         btn_layout.addWidget(self._btn_cancel)
         layout.addLayout(btn_layout)
@@ -254,6 +263,11 @@ class ExternalAppDialog(QDialog):
             tr("Remember this choice so that next time, the file opens directly in %s.")
             % name
         )
+
+    def _on_text(self) -> None:
+        self._choice = ExternalAppChoice.OPEN_TEXT
+        self._remember = False
+        self.accept()
 
     def _on_hex(self) -> None:
         self._choice = ExternalAppChoice.OPEN_HEX
@@ -341,8 +355,15 @@ class NoExternalAppDialog(QDialog):
         btn_layout = QHBoxLayout()
         btn_layout.setSpacing(8)
 
+        self._btn_text = QPushButton(tr("Open in Text Mode"), self)
+        self._btn_text.setDefault(True)
+        if self._mode == "edit":
+            self._btn_text.setToolTip(tr("Open with built-in text editor"))
+        else:
+            self._btn_text.setToolTip(tr("Open with built-in text viewer"))
+        self._btn_text.clicked.connect(self._on_text)
+
         self._btn_browse = QPushButton(tr("Browse…"), self)
-        self._btn_browse.setDefault(True)
         self._btn_browse.setToolTip(tr("Choose an application to open this file"))
         self._btn_browse.clicked.connect(self._on_browse)
 
@@ -353,6 +374,7 @@ class NoExternalAppDialog(QDialog):
         self._btn_cancel.clicked.connect(self.reject)
 
         btn_layout.addStretch()
+        btn_layout.addWidget(self._btn_text)
         btn_layout.addWidget(self._btn_browse)
         btn_layout.addWidget(self._btn_hex)
         btn_layout.addWidget(self._btn_cancel)
@@ -418,6 +440,10 @@ class NoExternalAppDialog(QDialog):
     def _on_open_custom(self) -> None:
         self._choice = ExternalAppChoice.OPEN_CUSTOM
         self._remember = self._remember_cb.isChecked()
+        self.accept()
+
+    def _on_text(self) -> None:
+        self._choice = ExternalAppChoice.OPEN_TEXT
         self.accept()
 
     def _on_hex(self) -> None:

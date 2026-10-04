@@ -2870,6 +2870,9 @@ class MainWindow(QMainWindow):
                     )
                 return True
 
+            elif dlg.choice == ExternalAppChoice.OPEN_TEXT:
+                self._open_text_fallback(local_filepath, mode)
+                return True
             elif dlg.choice == ExternalAppChoice.OPEN_HEX:
                 self._open_hex_fallback(local_filepath, mode)
                 return True
@@ -2898,9 +2901,24 @@ class MainWindow(QMainWindow):
                         tr("Failed to launch %s. The application may have been moved or deleted.")
                         % final_name,
                     )
+            elif dlg.choice == ExternalAppChoice.OPEN_TEXT:
+                self._open_text_fallback(local_filepath, mode)
             elif dlg.choice == ExternalAppChoice.OPEN_HEX:
                 self._open_hex_fallback(local_filepath, mode)
             return True
+
+    def _open_text_fallback(self, filepath: str, mode: str = "view") -> None:
+        """Open *filepath* in the built-in text viewer or editor."""
+        if mode == "view":
+            file_list = self._get_panel_file_list()
+            viewer = UniversalViewerDialog(filepath, self, file_list=file_list)
+            self._show_viewer(viewer)
+            # Switch to text mode after the viewer is shown
+            viewer._set_hex_mode(False)
+        else:
+            editor = EditorDialog(filepath, self)
+            editor.file_saved.connect(self._on_editor_file_saved)
+            self._show_editor(editor)
 
     def _open_hex_fallback(self, filepath: str, mode: str = "view") -> None:
         """Open *filepath* in the built-in hex viewer as a last resort."""

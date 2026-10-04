@@ -294,6 +294,22 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
         'Limit comparison only to the files and folders selected in the main panel': 'Vergleich auf die im '
                                                                                      'Hauptfenster ausgewählten '
                                                                                      'Dateien und Ordner beschränken',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': 'Vergleich '
+                                                                                                                                            'auf '
+                                                                                                                                            'die '
+                                                                                                                                            'im '
+                                                                                                                                            'Hauptpanel '
+                                                                                                                                            'ausgewählten '
+                                                                                                                                            'Dateien '
+                                                                                                                                            'und '
+                                                                                                                                            'Ordner '
+                                                                                                                                            'beschränken '
+                                                                                                                                            '(deaktiviert, '
+                                                                                                                                            'da '
+                                                                                                                                            'keine '
+                                                                                                                                            'Dateien '
+                                                                                                                                            'ausgewählt '
+                                                                                                                                            'wurden)',
         'Manual Brush': 'Manueller Pinsel',
         'More toolbar actions': 'Weitere Symbolleisten-Aktionen',
         'Mosaic': 'Mosaik',
@@ -701,6 +717,26 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
                                                                                      'los archivos y carpetas '
                                                                                      'seleccionados en el panel '
                                                                                      'principal',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': 'Limitar '
+                                                                                                                                            'la '
+                                                                                                                                            'comparación '
+                                                                                                                                            'solo '
+                                                                                                                                            'a '
+                                                                                                                                            'los '
+                                                                                                                                            'archivos '
+                                                                                                                                            'y '
+                                                                                                                                            'carpetas '
+                                                                                                                                            'seleccionados '
+                                                                                                                                            'en '
+                                                                                                                                            'el '
+                                                                                                                                            'panel '
+                                                                                                                                            'principal '
+                                                                                                                                            '(desactivado '
+                                                                                                                                            'porque '
+                                                                                                                                            'no '
+                                                                                                                                            'hay '
+                                                                                                                                            'archivos '
+                                                                                                                                            'seleccionados)',
         'Manual Brush': 'Pincel manual',
         'Mosaic': 'Mosaico',
         'Nothing to Synchronize': 'Sin diferencias (no se requiere sincronización)',
@@ -1233,6 +1269,24 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
                                                                                      'fichiers et dossiers '
                                                                                      'sélectionnés dans le panneau '
                                                                                      'principal',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': 'Limiter '
+                                                                                                                                            'la '
+                                                                                                                                            'comparaison '
+                                                                                                                                            'aux '
+                                                                                                                                            'fichiers '
+                                                                                                                                            'et '
+                                                                                                                                            'dossiers '
+                                                                                                                                            'sélectionnés '
+                                                                                                                                            'dans '
+                                                                                                                                            'le '
+                                                                                                                                            'panneau '
+                                                                                                                                            'principal '
+                                                                                                                                            '(désactivé '
+                                                                                                                                            'car '
+                                                                                                                                            'aucun '
+                                                                                                                                            'fichier '
+                                                                                                                                            "n'est "
+                                                                                                                                            'sélectionné)',
         'Manual Brush': 'Pinceau manuel',
         'More toolbar actions': "Plus d'actions de barre d'outils",
         'Mosaic': 'Mosaïque',
@@ -1693,6 +1747,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
         'Left missing': '右側のみ存在',
         'Left:': '左側:',
         'Limit comparison only to the files and folders selected in the main panel': 'メインパネルで現在選択されているファイルやフォルダーのみを対象に比較',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': 'メインパネルで現在選択されているファイルとフォルダーのみを比較します '
+                                                                                                                                            '(パネルでファイルが選択されていないため無効)',
         'Manual Brush': 'ブラシ除去',
         'More toolbar actions': 'その他のツールバー操作',
         'Mosaic': 'モザイク',
@@ -1976,6 +2032,17 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
         'Left:': '왼쪽:',
         'Limit comparison only to the files and folders selected in the main panel': '전체 탐색 대신 메인 패널에서 현재 선택한 파일 및 폴더만 '
                                                                                      '비교',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': '기본 '
+                                                                                                                                            '패널에서 '
+                                                                                                                                            '선택한 '
+                                                                                                                                            '파일 '
+                                                                                                                                            '및 '
+                                                                                                                                            '폴더만 '
+                                                                                                                                            '비교합니다 '
+                                                                                                                                            '(선택한 '
+                                                                                                                                            '파일이 '
+                                                                                                                                            '없어 '
+                                                                                                                                            '비활성화됨)',
         'Manual Brush': '브러시 제거',
         'Mosaic': '모자이크',
         'Nothing to Synchronize': '차이 없음 (동기화 불필요)',
@@ -2418,6 +2485,21 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
         'Left:': 'Слева:',
         'Limit comparison only to the files and folders selected in the main panel': 'Сравнивать только файлы и папки, '
                                                                                      'выбранные в главной панели',
+        'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': 'Сравнивать '
+                                                                                                                                            'только '
+                                                                                                                                            'файлы '
+                                                                                                                                            'и '
+                                                                                                                                            'папки, '
+                                                                                                                                            'выбранные '
+                                                                                                                                            'в '
+                                                                                                                                            'главной '
+                                                                                                                                            'панели '
+                                                                                                                                            '(отключено, '
+                                                                                                                                            'так '
+                                                                                                                                            'как '
+                                                                                                                                            'файлы '
+                                                                                                                                            'не '
+                                                                                                                                            'выбраны)',
         'Manual Brush': 'Ручная кисть',
         'More toolbar actions': 'Другие действия панели',
         'Mosaic': 'Мозаика',
@@ -2819,6 +2901,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
            'Left:': '左侧:',
            'Light': '浅色模式',
            'Limit comparison only to the files and folders selected in the main panel': '只比对主面板中当前选中的文件和文件夹，不用扫整盘',
+           'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': '只比对主面板中当前选中的文件和文件夹（当前面板未选中任何文件，已禁用）',
            'Load saved tab': '加载已保存标签页',
            'LoggingSetup': '日志记录设置',
            'Make Directory': '新建目录',
@@ -3216,6 +3299,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
            'Left:': '左側:',
            'Light': '淺色模式',
            'Limit comparison only to the files and folders selected in the main panel': '只比對主面板中目前選取的檔案和資料夾，不用掃整盤',
+           'Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)': '只比對主面板中目前選取的檔案與資料夾（目前面板未選取任何檔案，已停用）',
            'Load saved tab': '載入已儲存分頁',
            'LoggingSetup': '紀錄檔設定',
            'Make Directory': '建立目錄',

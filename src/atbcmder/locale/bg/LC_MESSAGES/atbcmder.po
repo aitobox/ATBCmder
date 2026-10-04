@@ -6119,6 +6119,14 @@ msgstr ""
 "Ограничете сравнението само до файловете и папките, избрани в гл"
 "авния панел"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Ограничете сравнението само до файловете и папките, избрани в гл"
+"авния панел (деактивирано, защото в панела не са избрани файлове"
+")"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

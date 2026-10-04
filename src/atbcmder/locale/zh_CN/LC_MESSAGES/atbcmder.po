@@ -6001,6 +6001,11 @@ msgid ""
 "ain panel"
 msgstr "只比对主面板中当前选中的文件和文件夹，不用扫整盘"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr "只比对主面板中当前选中的文件和文件夹（当前面板未选中任何文件，已禁用）"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

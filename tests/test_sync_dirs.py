@@ -966,11 +966,11 @@ class TestSyncDialogAdvancedUI:
         assert dlg2.asymmetric_cb.isChecked() is True
         assert dlg2.filter_edit.currentText() == "*.log;*.tmp"
 
-        # Test interlocking: checking by_content disables ignore_date
+        # Test independent options: checking by_content does NOT disable ignore_date
         dlg2.content_cb.setChecked(True)
-        assert dlg2.ignore_date_cb.isEnabled() is False
-        dlg2.content_cb.setChecked(False)
         assert dlg2.ignore_date_cb.isEnabled() is True
+        dlg2.ignore_date_cb.setChecked(True)
+        assert dlg2.ignore_date_cb.isChecked() is True
         dlg2.close()
 
     def test_sync_dialog_filter_history_and_display_settings_persistence(self, qtbot, twin_dirs):
@@ -1634,6 +1634,7 @@ class TestSyncDialogAdvancedUI:
         assert "Scan both directories" in dlg.compare_btn.toolTip()
         assert "Recursively dive into all subdirectories" in dlg.recursive_cb.toolTip()
         assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
+        assert "disabled because no files were selected" in dlg.only_selected_cb.toolTip()
 
         # Switch to zh_CN
         setup_i18n(language="zh_CN")
@@ -1665,7 +1666,7 @@ class TestSyncDialogAdvancedUI:
         assert "逐字节比对文件内容" in dlg.content_cb.toolTip()
         assert "不看修改时间" in dlg.ignore_date_cb.toolTip()
         assert "以左边为准做单向镜像" in dlg.asymmetric_cb.toolTip()
-        assert "只比对主面板中当前选中" in dlg.only_selected_cb.toolTip()
+        assert "当前面板未选中任何文件" in dlg.only_selected_cb.toolTip()
         assert "开始全面扫描比对两边目录" in dlg.compare_btn.toolTip()
         assert "打开同步执行窗口" in dlg.sync_btn.toolTip()
         assert "立刻叫停当前正在进行" in dlg.stop_btn.toolTip()

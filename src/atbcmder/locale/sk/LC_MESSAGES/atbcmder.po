@@ -6095,6 +6095,14 @@ msgstr ""
 "Obmedzte porovnávanie iba na súbory a priečinky vybraté na hlavn"
 "om paneli"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Obmedziť porovnávanie iba na súbory a priečinky vybraté na hlavn"
+"om paneli (zakázané, pretože na paneli neboli vybraté žiadne súb"
+"ory)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

@@ -4685,6 +4685,13 @@ msgid ""
 "ain panel"
 msgstr "قصر المقارنة فقط على الملفات والمجلدات المحددة في اللوحة الرئيسية"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"قصر المقارنة فقط على الملفات والمجلدات المحددة في اللوحة الرئيسي"
+"ة (معطل لأنه لم يتم تحديد أي ملفات في اللوحة)"
+
 msgid "Line"
 msgstr "سطر"
 

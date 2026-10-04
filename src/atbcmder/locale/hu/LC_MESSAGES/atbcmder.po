@@ -6113,6 +6113,14 @@ msgstr ""
 "Az összehasonlítást csak a fő panelen kiválasztott fájlokra és m"
 "appákra korlátozza"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Az összehasonlítást csak a fő panelen kiválasztott fájlokra és m"
+"appákra korlátozza (le van tiltva, mert a panelen nincs kiválasz"
+"tva fájl)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

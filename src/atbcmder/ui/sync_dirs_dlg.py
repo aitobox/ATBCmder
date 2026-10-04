@@ -1108,6 +1108,7 @@ class SyncDirsDialog(QDialog):
         # -- Settings group --
         self.settings_group = QGroupBox(tr("Synchronize Settings"), self)
         settings_layout = QHBoxLayout(self.settings_group)
+        settings_layout.setSpacing(18)
 
         self.recursive_cb = QCheckBox(tr("Compare subdirectories"), self.settings_group)
         self.recursive_cb.setToolTip(tr("Recursively dive into all subdirectories to compare files across every nested level"))
@@ -1117,7 +1118,6 @@ class SyncDirsDialog(QDialog):
         self.content_cb.setToolTip(tr("Perform byte-by-byte content comparison; slower, but catches differing files even if dates match"))
         self.ignore_date_cb = QCheckBox(tr("Ignore date"), self.settings_group)
         self.ignore_date_cb.setToolTip(tr("Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones"))
-        self.content_cb.toggled.connect(self._on_content_toggled)
         self.asymmetric_cb = QCheckBox(
             tr("Asymmetric (Left -> Right Mirror)"), self.settings_group
         )
@@ -1125,14 +1125,17 @@ class SyncDirsDialog(QDialog):
         self.asymmetric_cb.stateChanged.connect(self._on_asymmetric_changed)
 
         self.only_selected_cb = QCheckBox(tr("Only selected"), self.settings_group)
-        self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         if self.selected_items:
             self.only_selected_cb.setChecked(True)
             self.only_selected_cb.setEnabled(True)
             self.only_selected_cb.setText(safe_tr("Only selected (%d)", len(self.selected_items)))
+            self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         else:
             self.only_selected_cb.setChecked(False)
             self.only_selected_cb.setEnabled(False)
+            self.only_selected_cb.setToolTip(
+                tr("Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)")
+            )
         self.only_selected_cb.stateChanged.connect(self._on_only_selected_changed)
 
         self.filter_label = QLabel(tr("Filter:"), self.settings_group)
@@ -1157,6 +1160,7 @@ class SyncDirsDialog(QDialog):
 
         # -- Display filter check buttons --
         filter_bar = QHBoxLayout()
+        filter_bar.setSpacing(16)
         self.show_label = QLabel(tr("Show:"), self)
         filter_bar.addWidget(self.show_label)
 
@@ -1272,13 +1276,8 @@ class SyncDirsDialog(QDialog):
         self._load_settings()
 
     # ------------------------------------------------------------------
-    # Settings Persistence & Option Interlocking
+    # Settings Persistence
     # ------------------------------------------------------------------
-
-    def _on_content_toggled(self, checked: bool) -> None:
-        self.ignore_date_cb.setEnabled(not checked)
-        if checked:
-            self.ignore_date_cb.setChecked(False)
 
     def _load_settings(self) -> None:
         """Load sync dialog settings and filter history from Config."""
@@ -1296,16 +1295,9 @@ class SyncDirsDialog(QDialog):
 
         self.recursive_cb.setChecked(_get_bool("recursive", True))
         self.asymmetric_cb.setChecked(_get_bool("asymmetric", False))
-
-        content_checked = _get_bool("by_content", False)
-        ignore_date_checked = _get_bool("ignore_date", False)
-        self.content_cb.setChecked(content_checked)
-        if content_checked:
-            self.ignore_date_cb.setEnabled(False)
-            self.ignore_date_cb.setChecked(False)
-        else:
-            self.ignore_date_cb.setEnabled(True)
-            self.ignore_date_cb.setChecked(ignore_date_checked)
+        self.content_cb.setChecked(_get_bool("by_content", False))
+        self.ignore_date_cb.setChecked(_get_bool("ignore_date", False))
+        self.ignore_date_cb.setEnabled(True)
 
         self.show_copy_right_cb.setChecked(_get_bool("show_copy_right", True))
         self.show_copy_left_cb.setChecked(_get_bool("show_copy_left", True))
@@ -2316,9 +2308,12 @@ class SyncDirsDialog(QDialog):
         self.asymmetric_cb.setToolTip(tr("Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left"))
         if self.selected_items:
             self.only_selected_cb.setText(safe_tr("Only selected (%d)", len(self.selected_items)))
+            self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         else:
             self.only_selected_cb.setText(tr("Only selected"))
-        self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
+            self.only_selected_cb.setToolTip(
+                tr("Limit comparison only to the files and folders selected in the main panel (disabled because no files were selected in the panel)")
+            )
         self.filter_label.setText(tr("Filter:"))
         self.filter_edit.setToolTip(
             tr("Wildcard filter: patterns before '|' are included, and patterns after '|' are excluded from comparison. For example, '*.*|*.tmp;*.bak' compares all files while completely skipping any *.tmp and *.bak files.")

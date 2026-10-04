@@ -6129,6 +6129,14 @@ msgstr ""
 "Limiteu la comparació només als fitxers i carpetes seleccionats "
 "al tauler principal"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Limiteu la comparació només als fitxers i carpetes seleccionats "
+"al tauler principal (desactivat perquè no s'ha seleccionat cap f"
+"itxer al tauler)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

@@ -6148,6 +6148,14 @@ msgstr ""
 "Περιορίστε τη σύγκριση μόνο στα αρχεία και τους φακέλους που έχο"
 "υν επιλεγεί στον κύριο πίνακα"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Περιορίστε τη σύγκριση μόνο στα αρχεία και τους φακέλους που έχο"
+"υν επιλεγεί στον κύριο πίνακα (απενεργοποιήθηκε επειδή δεν επιλέ"
+"χθηκαν αρχεία στον πίνακα)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

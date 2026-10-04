@@ -6080,6 +6080,13 @@ msgid ""
 "ain panel"
 msgstr "Omezte srovnání pouze na soubory a složky vybrané na hlavním panelu"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Omezit porovnání pouze na soubory a složky vybrané na hlavním pa"
+"nelu (vypnuto, protože v panelu nebyly vybrány žádné soubory)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

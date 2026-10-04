@@ -6097,6 +6097,14 @@ msgstr ""
 "Karşılaştırmayı yalnızca ana panelde seçilen dosya ve klasörlerl"
 "e sınırlayın"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Karşılaştırmayı yalnızca ana panelde seçilen dosya ve klasörlerl"
+"e sınırlayın (panelde hiçbir dosya seçilmediğinden devre dışı bı"
+"rakıldı)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

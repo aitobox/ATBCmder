@@ -6101,6 +6101,14 @@ msgstr ""
 "Ограничите поређење само на датотеке и фасцикле изабране на глав"
 "ном панелу"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Ограничите поређење само на датотеке и фасцикле изабране на глав"
+"ном панелу (онемогућено јер ниједна датотека није изабрана на та"
+"бли)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

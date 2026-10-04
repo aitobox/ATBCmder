@@ -6102,6 +6102,13 @@ msgid ""
 "ain panel"
 msgstr "Сравнивать только файлы и папки, выбранные в главной панели"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Сравнивать только файлы и папки, выбранные в главной панели (отк"
+"лючено, так как файлы не выбраны)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

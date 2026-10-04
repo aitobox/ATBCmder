@@ -6112,6 +6112,14 @@ msgstr ""
 "Beperk de vergelijking alleen tot de bestanden en mappen die in "
 "het hoofdpaneel zijn geselecteerd"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Beperk de vergelijking alleen tot de bestanden en mappen die zij"
+"n geselecteerd in het hoofdpaneel (uitgeschakeld omdat er geen b"
+"estanden zijn geselecteerd in het paneel)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

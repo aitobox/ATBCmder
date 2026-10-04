@@ -6121,6 +6121,14 @@ msgstr ""
 "Limitați comparația numai la fișierele și folderele selectate în"
 " panoul principal"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Limitați compararea numai la fișierele și folderele selectate în"
+" panoul principal (dezactivat deoarece nu au fost selectate fiși"
+"ere în panoul)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

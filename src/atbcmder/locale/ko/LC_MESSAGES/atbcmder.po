@@ -5999,6 +5999,11 @@ msgid ""
 "ain panel"
 msgstr "전체 탐색 대신 메인 패널에서 현재 선택한 파일 및 폴더만 비교"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr "기본 패널에서 선택한 파일 및 폴더만 비교합니다 (선택한 파일이 없어 비활성화됨)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

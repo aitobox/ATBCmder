@@ -6125,6 +6125,14 @@ msgstr ""
 "Limite a comparação apenas aos arquivos e pastas selecionados no"
 " painel principal"
 
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel (disabled because no files were selected in the panel)"
+msgstr ""
+"Limitar a comparação apenas aos arquivos e pastas selecionados n"
+"o painel principal (desativado porque nenhum arquivo foi selecio"
+"nado no painel)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"

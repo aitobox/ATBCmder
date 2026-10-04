@@ -347,6 +347,9 @@ class ArchiveDialog(QDialog):
         self.btn_layout.addStretch()
         self.btn_layout.addWidget(self.btn_box)
 
+        from .rich_tooltip import attach_rich_tooltip
+        attach_rich_tooltip(self.start_btn, "dlg_archive_start")
+
         layout.addLayout(self.btn_layout)
 
         self.start_btn.setFocus()

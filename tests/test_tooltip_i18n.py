@@ -39,6 +39,27 @@ def test_tooltip_chinese_translation(qapp: QApplication) -> None:
         assert search is not None
         assert "搜索" in search.title
 
+        # Check dialog controls
+        search_start = get_tooltip_data("dlg_search_start")
+        assert search_start is not None
+        assert search_start.title == "开始搜索"
+
+        mrename_start = get_tooltip_data("dlg_mrename_start")
+        assert mrename_start is not None
+        assert mrename_start.title == "开始重命名"
+
+        archive_start = get_tooltip_data("dlg_archive_start")
+        assert archive_start is not None
+        assert archive_start.title == "开始归档操作"
+
+        sync_compare = get_tooltip_data("dlg_sync_compare")
+        assert sync_compare is not None
+        assert sync_compare.title == "比较目录"
+
+        sync_sync = get_tooltip_data("dlg_sync_sync")
+        assert sync_sync is not None
+        assert sync_sync.title == "同步文件"
+
         # Check learn more translation
         learn_more = tr("Learn more ↗")
         assert "了解更多" in learn_more or "查看在线帮助" in learn_more
@@ -82,3 +103,25 @@ def test_tooltip_tier1_languages(qapp: QApplication, lang: str, expected_f3_titl
         assert data.description != ""
     finally:
         change_language("en")
+
+
+@pytest.mark.parametrize("lang,expected_search_start", [
+    ("zh_CN", "开始搜索"),
+    ("zh_TW", "開始搜尋"),
+    ("ja", "検索を開始"),
+    ("de", "Suche starten"),
+    ("fr", "Démarrer la recherche"),
+    ("es", "Iniciar búsqueda"),
+    ("ru", "Начать поиск"),
+    ("ko", "검색 시작"),
+])
+def test_dialog_tooltips_tier1_languages(qapp: QApplication, lang: str, expected_search_start: str) -> None:
+    change_language(lang)
+    try:
+        data = get_tooltip_data("dlg_search_start")
+        assert data is not None
+        assert data.title == expected_search_start
+        assert data.description != ""
+    finally:
+        change_language("en")
+

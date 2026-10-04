@@ -1291,6 +1291,20 @@ msgstr ""
 "griff auf wichtige Ordner benötigt. Bitte klicken Sie auf die Sc"
 "haltflächen unten, um den Zugriff zu gewähren."
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr ""
+"Dateien in das gewählte Archivformat komprimieren oder ausgewähl"
+"te Archive entpacken."
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr ""
+"Suche nach Dateien gemäß den angegebenen Kriterien in den ausgew"
+"ählten Verzeichnissen starten."
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "Anfang (Name muss mit dem ersten eingegebenen Zeichen beginnen)"
@@ -4213,6 +4227,13 @@ msgstr "Führen Sie den DOS-Befehl aus"
 msgid "Execute Shell Command"
 msgstr "Shell-Befehl ausführen"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr ""
+"Stapel-Umbenennung aller Dateien gemäß dem aktuellen Muster und "
+"den Ersetzungsregeln ausführen."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "Shell-Befehl ausführen"
@@ -4585,6 +4606,9 @@ msgstr "Favoritenkonfiguration"
 
 msgid "Feed to &listbox"
 msgstr "In &Listbox einfügen"
+
+msgid "Feed to Listbox"
+msgstr "In Dateiliste ausgeben"
 
 msgid "Feed to listbox"
 msgstr "In Liste übernehmen"
@@ -7926,6 +7950,13 @@ msgstr ""
 "Byte-für-Byte-Inhaltsvergleich durchführen; langsamer, erkennt U"
 "nterschiede aber auch bei gleichem Datum"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr ""
+"Führt eine umfassende Inhaltsprüfung und Indizierung über Unterv"
+"erzeichnisse hinweg durch."
+
 msgid "Permission Denied"
 msgstr "Zugriff verweigert"
 
@@ -9172,6 +9203,13 @@ msgstr "System scannen"
 msgid "Scan both directories and list all differences between them"
 msgstr "Beide Verzeichnisse scannen und alle Unterschiede auflisten"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr ""
+"Beide Verzeichnisse scannen, um neue, fehlende, identische und g"
+"eänderte Dateien zu erkennen."
+
 msgid "Scan completed insights will appear here..."
 msgstr "Die Erkenntnisse zum abgeschlossenen Scan werden hier angezeigt ..."
 
@@ -9833,6 +9871,13 @@ msgstr "Semantik: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "Ausgewählte per E-Mail senden"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr ""
+"Überträgt alle Suchergebnisse als virtuelle Dateiliste in das ak"
+"tive Dateipanel."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10857,13 +10902,19 @@ msgstr "Tabellenkalkulationen"
 msgid "Start"
 msgstr "Start"
 
+msgid "Start Archive Operation"
+msgstr "Archivierungsvorgang starten"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "Beginnen Sie bei:"
 
 #: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
-msgstr "Starten Sie Umbenennen"
+msgstr "Umbenennen starten"
+
+msgid "Start Search"
+msgstr "Suche starten"
 
 msgid "Start Synchronization"
 msgstr "Synchronisation starten"
@@ -11122,6 +11173,9 @@ msgstr "Verzeichnisse synchronisieren"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "Verzeichnisliste synchronisieren"
+
+msgid "Synchronize Files"
+msgstr "Dateien synchronisieren"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11754,6 +11808,14 @@ msgstr "Übertragungsrecht"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "Übertragung erfolgreich abgeschlossen"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr ""
+"Dateien übertragen, aktualisieren und löschen, um Verzeichnisse "
+"basierend auf dem Vergleichsergebnis zu spiegeln oder synchronis"
+"ieren."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

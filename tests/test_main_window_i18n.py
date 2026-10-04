@@ -222,3 +222,30 @@ def test_main_window_fkeys_dynamic_retranslation(qapp):
         if shiboken6.isValid(window):
             shiboken6.delete(window)
         qapp.processEvents()
+
+
+def test_menu_actions_tooltips_and_visibility(qapp):
+    """Verify that menu actions have tooltips and statusTips populated and menus have tooltips enabled."""
+    from atbcmder.ui.main_window import MainWindow
+
+    i18n.change_language("zh_CN")
+    window = MainWindow()
+    try:
+        # Check that top-level menus have toolTipsVisible set
+        assert window.tools_menu.toolTipsVisible() is True
+
+        # Check that registered commands in _cmd_actions have toolTip and statusTip
+        search_actions = window._cmd_actions.get("cm_Search", [])
+        assert len(search_actions) > 0
+        search_act = search_actions[0]
+        assert "搜索" in search_act.toolTip()
+        assert len(search_act.statusTip()) > 0
+    finally:
+        i18n.change_language("en")
+        window._i18n_unsub()
+        window.setParent(None)
+        import shiboken6
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()
+

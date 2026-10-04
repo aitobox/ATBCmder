@@ -193,6 +193,14 @@ class SearchDialog(QDialog):
         btn_layout.addWidget(self.go_to_btn)
         btn_layout.addWidget(self.feed_to_listbox_btn)
         btn_layout.addStretch()
+
+        from .rich_tooltip import attach_rich_tooltip
+        attach_rich_tooltip(self.search_btn, "dlg_search_start")
+        attach_rich_tooltip(self.deep_scan_btn, "dlg_search_deep")
+        attach_rich_tooltip(self.view_btn, "fkey_F3")
+        attach_rich_tooltip(self.edit_btn, "fkey_F4")
+        attach_rich_tooltip(self.feed_to_listbox_btn, "dlg_search_feed")
+
         
         results_layout.addLayout(btn_layout)
         splitter.addWidget(results_widget)

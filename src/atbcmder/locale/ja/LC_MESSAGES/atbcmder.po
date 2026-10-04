@@ -1240,6 +1240,16 @@ msgstr ""
 "す。\n\nファイルマネージャーとして正常に機能するには、重要なフォルダーへのアクセス許可が必要です。以下のボタンをクリックして"
 "アクセスを許可してください。"
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr "選択した形式への圧縮、または指定アーカイブの展開を開始します。"
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr "選択したディレクトリで指定条件に一致するファイルの検索を開始します。"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "先頭 (名前は最初に入力した文字で始まる必要があります)"
@@ -3084,7 +3094,7 @@ msgstr "フォントサイズを小さくする"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr "詳細スキャン"
+msgstr "ディープスキャン"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4097,6 +4107,11 @@ msgstr "DOSコマンドを実行する"
 msgid "Execute Shell Command"
 msgstr "シェルコマンドの実行"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr "現在のパターンおよび置換ルールに従って全ファイルの一括名前変更を実行します。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "シェルコマンドを実行する"
@@ -4463,6 +4478,9 @@ msgstr "お気に入りの設定"
 
 msgid "Feed to &listbox"
 msgstr "リストボックスへ送付(&l)"
+
+msgid "Feed to Listbox"
+msgstr "リストボックスへ出力"
 
 msgid "Feed to listbox"
 msgstr "パネルに送る"
@@ -7723,6 +7741,11 @@ msgid ""
 "fering files even if dates match"
 msgstr "バイト単位でファイル内容を比較。少し時間はかかりますが、日付が一致していても違いを検出"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr "サブディレクトリ全体の詳細なコンテンツ検査と走査を実行します。"
+
 msgid "Permission Denied"
 msgstr "アクセスが拒否されました"
 
@@ -8936,6 +8959,11 @@ msgstr "システムをスキャン"
 msgid "Scan both directories and list all differences between them"
 msgstr "両方のディレクトリをスキャンしてすべてのファイル差分を一覧表示"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr "両方のディレクトリをスキャンし、新規・欠落・同一・変更されたファイルを検出します。"
+
 msgid "Scan completed insights will appear here..."
 msgstr "スキャンが完了した分析情報がここに表示されます..."
 
@@ -9560,6 +9588,11 @@ msgstr "セマンティック: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "選択したものを電子メールで送信"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr "すべての検索結果をアクティブなパネルに仮想ファイル一覧として転送します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10566,13 +10599,19 @@ msgstr "スプレッドシート"
 msgid "Start"
 msgstr "開始"
 
+msgid "Start Archive Operation"
+msgstr "アーカイブ処理を開始"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "開始時刻:"
 
 #: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
-msgstr "名前の変更を開始"
+msgstr "名前変更を開始"
+
+msgid "Start Search"
+msgstr "検索を開始"
 
 msgid "Start Synchronization"
 msgstr "同期を開始"
@@ -10826,6 +10865,9 @@ msgstr "ディレクトリの同期"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "ディレクトリリストを同期する"
+
+msgid "Synchronize Files"
+msgstr "ファイルを同期"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11428,6 +11470,11 @@ msgstr "譲渡権"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "転送が正常に完了しました"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr "比較結果に基づいてファイルの転送・更新・削除を行い、ディレクトリをミラーまたは同期します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

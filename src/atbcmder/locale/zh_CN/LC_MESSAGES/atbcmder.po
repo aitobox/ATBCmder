@@ -1229,6 +1229,16 @@ msgstr ""
 "因为此版本的 ATBCmder 是通过 Mac App Store 分发的，所以它在一个安全的沙盒中运行。\n\n为了能够作为文"
 "件管理器正常工作，它需要您的权限来访问关键文件夹。请点击下方的按钮授予访问权限。"
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr "开始将文件压缩为指定格式，或解压选定的归档文件。"
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr "在指定目录中按设定条件开始查找匹配的文件。"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "开头 (名称必须以第一个输入的字符开头)"
@@ -4103,6 +4113,11 @@ msgstr "执行 DOS 命令"
 msgid "Execute Shell Command"
 msgstr "执行 Shell 命令"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr "按当前设定的规则与替换模式批量执行所有文件重命名。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "执行 Shell 命令"
@@ -4466,6 +4481,9 @@ msgstr "收藏夹配置"
 
 msgid "Feed to &listbox"
 msgstr "发送到列表框 (&L)"
+
+msgid "Feed to Listbox"
+msgstr "输出至列表框"
 
 msgid "Feed to listbox"
 msgstr "在面板中列出"
@@ -7748,6 +7766,11 @@ msgid ""
 "fering files even if dates match"
 msgstr "逐字节比对文件内容；速度稍慢，但就算修改时间完全一样也能找出内容差异"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr "对子目录执行全面的内容检查与深入遍历检索。"
+
 msgid "Permission Denied"
 msgstr "权限被拒绝"
 
@@ -8970,6 +8993,11 @@ msgstr "扫描系统"
 msgid "Scan both directories and list all differences between them"
 msgstr "开始全面扫描比对两边目录，找出所有差异文件"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr "扫描双侧目录，检测新增、缺失、相同及已修改的文件。"
+
 msgid "Scan complete. %1 items found (%2)."
 msgstr "扫描完成。发现 %1 项 (%2)。"
 
@@ -9570,6 +9598,11 @@ msgstr "语义: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "通过邮件发送选中项"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr "将所有搜索结果发送至当前活动面板作为虚拟文件列表浏览。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10578,6 +10611,9 @@ msgstr "电子表格"
 msgid "Start"
 msgstr "Start"
 
+msgid "Start Archive Operation"
+msgstr "开始归档操作"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "开始于:"
@@ -10588,6 +10624,9 @@ msgstr "开始重命名"
 
 msgid "Start Scan"
 msgstr "开始扫描"
+
+msgid "Start Search"
+msgstr "开始搜索"
 
 msgid "Start Synchronization"
 msgstr "开始同步"
@@ -10843,6 +10882,9 @@ msgstr "同步目录"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "同步目录列表"
+
+msgid "Synchronize Files"
+msgstr "同步文件"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11448,6 +11490,11 @@ msgstr "传输至右侧面板"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "转移成功完成"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr "根据比较结果传输、更新和删除文件，以实现目录镜像或双向同步。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

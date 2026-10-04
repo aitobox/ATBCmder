@@ -224,3 +224,36 @@ def test_manager_screen_boundary_positioning(qapp):
         hide_rich_tooltip()
         btn.close()
 
+
+def test_manager_auto_hide_and_keypress_dismissal(qapp):
+    from PySide6.QtGui import QKeyEvent
+    mgr = RichToolTipManager.instance()
+    btn = QPushButton("Dismiss Test")
+    btn.show()
+    attach_rich_tooltip(btn, "fkey_F3")
+    mgr.show_for_widget(btn, getattr(btn, "_rich_tooltip_data"))
+    mgr._do_show_tooltip()
+    tip = mgr.get_widget()
+    assert tip.isVisible()
+    assert mgr._auto_hide_timer.isActive()
+
+    # KeyPress dismissal (e.g. Esc)
+    key_ev = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+    mgr.eventFilter(btn, key_ev)
+    assert not tip.isVisible()
+    assert not mgr._auto_hide_timer.isActive()
+
+    btn.close()
+
+
+def test_interactive_tooltip_theme_adaptation(qapp):
+    tip = InteractiveToolTip()
+    data = TooltipData("Theme Test", "Checking adaptive theme styling.", "⌘T", "https://cmder.aitobox.com")
+    tip.set_data(data)
+    assert tip.isVisible() is False
+    assert tip.title_label.text() == "Theme Test"
+    # Call apply_theme directly to verify it executes cleanly
+    tip.apply_theme()
+    assert tip.styleSheet() != ""
+
+

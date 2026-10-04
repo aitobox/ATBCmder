@@ -1276,6 +1276,18 @@ msgstr ""
 "шение на доступ к важным папкам. Нажмите кнопки ниже, чтобы пред"
 "оставить доступ."
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr ""
+"Начать сжатие файлов в выбранный формат архива или распаковку вы"
+"бранных архивов."
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr "Начать поиск файлов по указанным критериям в выбранных каталогах."
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "Начало (имя должно начинаться с первого введенного символа)"
@@ -4183,6 +4195,13 @@ msgstr "Выполнить команду DOS"
 msgid "Execute Shell Command"
 msgstr "Выполнить команду оболочки"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr ""
+"Выполнить пакетное переименование всех файлов по текущему шаблон"
+"у и правилам замены."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "Выполнить команду оболочки"
@@ -4553,6 +4572,9 @@ msgstr "Настройка избранного"
 
 msgid "Feed to &listbox"
 msgstr "Фай&лы на панель"
+
+msgid "Feed to Listbox"
+msgstr "Вывести в список"
 
 msgid "Feed to listbox"
 msgstr "Вывести на панель"
@@ -7871,6 +7893,11 @@ msgstr ""
 "Побайтовое сравнение содержимого; медленнее, но находит различия"
 ", даже если даты совпадают"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr "Выполнить полную проверку содержимого и индексацию подкаталогов."
+
 msgid "Permission Denied"
 msgstr "Доступ запрещен"
 
@@ -9108,6 +9135,13 @@ msgstr "Сканировать систему"
 msgid "Scan both directories and list all differences between them"
 msgstr "Просканировать оба каталога и вывести список всех различий"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr ""
+"Сканировать оба каталога для обнаружения новых, отсутствующих, и"
+"дентичных и изменённых файлов."
+
 msgid "Scan completed insights will appear here..."
 msgstr "Здесь появятся результаты сканирования."
 
@@ -9760,6 +9794,13 @@ msgstr "Семантика: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "Отправить выбранное по электронной почте"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr ""
+"Отправить все результаты поиска в активную панель в виде виртуал"
+"ьного списка файлов."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10780,6 +10821,9 @@ msgstr "Таблицы"
 msgid "Start"
 msgstr "Старт"
 
+msgid "Start Archive Operation"
+msgstr "Начать операцию с архивом"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "Начать с:"
@@ -10787,6 +10831,9 @@ msgstr "Начать с:"
 #: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
 msgstr "Начать переименование"
+
+msgid "Start Search"
+msgstr "Начать поиск"
 
 msgid "Start Synchronization"
 msgstr "Начать синхронизацию"
@@ -11044,6 +11091,9 @@ msgstr "Синхронизация каталогов"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "Синхронизировать список каталогов"
+
+msgid "Synchronize Files"
+msgstr "Синхронизировать файлы"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11669,6 +11719,13 @@ msgstr "Право передачи"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "Передача завершена успешно"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr ""
+"Переносить, обновлять и удалять файлы для зеркалирования или син"
+"хронизации каталогов по результатам сравнения."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

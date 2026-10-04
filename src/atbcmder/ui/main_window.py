@@ -1509,6 +1509,16 @@ class MainWindow(QMainWindow):
 
         def add_act(cmd_id: str, action: QAction) -> None:
             self._cmd_actions.setdefault(cmd_id, []).append(action)
+            tip_data = get_tooltip_data(cmd_id)
+            if tip_data:
+                action.setToolTip(f"{tip_data.title}\n{tip_data.description}")
+                action.setStatusTip(tip_data.description)
+            else:
+                from ..core.cmd_registry import get_registry
+                info = get_registry().get_info(cmd_id)
+                if info and info.description:
+                    action.setToolTip(tr(info.description))  # i18n: dynamic
+                    action.setStatusTip(tr(info.description))  # i18n: dynamic
 
         # 1. File Menu
         file_menu = menubar.addMenu(tr("File"))
@@ -2235,6 +2245,24 @@ class MainWindow(QMainWindow):
         # Listen for hotkey changes
         from atbcmder.core.hotkeys import HotkeySignals
         HotkeySignals().hotkeys_changed.connect(self._sync_menu_shortcuts)
+
+        # Enable tooltips on all top-level menus and submenus
+        all_menus = [
+            file_menu,
+            mark_menu,
+            commands_menu,
+            show_menu,
+            network_menu,
+            self._saved_connections_menu,
+            tabs_menu,
+            self._fav_menu,
+            self.tools_menu,
+            config_menu,
+            help_menu,
+        ]
+        for m in all_menus:
+            if m:
+                m.setToolTipsVisible(True)
 
     def _sync_menu_shortcuts(self) -> None:
         from atbcmder.core.hotkeys import HotkeyManager

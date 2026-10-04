@@ -1240,6 +1240,16 @@ msgstr ""
 "파일 관리자로 제대로 작동하려면 중요한 폴더에 액세스할 수 있는 권한이 필요합니다. 아래 버튼을 클릭하여 접근을 허"
 "용해 주세요."
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr "선택한 형식으로 파일을 압축하거나 선택한 아카이브의 압축 해제를 시작합니다."
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr "선택한 디렉터리에서 지정된 조건과 일치하는 파일 검색을 시작합니다."
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "시작(이름은 처음 입력한 문자로 시작해야 함)"
@@ -4095,6 +4105,11 @@ msgstr "DOS 명령 실행"
 msgid "Execute Shell Command"
 msgstr "쉘 명령 실행"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr "현재 패턴 및 치환 규칙에 따라 모든 파일의 일괄 이름 변경을 실행합니다."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "쉘 명령 실행"
@@ -4461,6 +4476,9 @@ msgstr "즐겨찾기 구성"
 
 msgid "Feed to &listbox"
 msgstr "목록 상자에 피드(&L)"
+
+msgid "Feed to Listbox"
+msgstr "목록창으로 보내기"
 
 msgid "Feed to listbox"
 msgstr "목록으로 보내기"
@@ -7715,6 +7733,11 @@ msgid ""
 "fering files even if dates match"
 msgstr "바이트 단위로 파일 내용을 비교합니다. 속도는 다소 느리지만 수정 시간이 같아도 내용 차이를 감지합니다"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr "하위 디렉터리 전체를 대상으로 포괄적인 내용 검사 및 인덱싱을 수행합니다."
+
 msgid "Permission Denied"
 msgstr "접근 권한이 없습니다"
 
@@ -8928,6 +8951,11 @@ msgstr "시스템 검사"
 msgid "Scan both directories and list all differences between them"
 msgstr "양쪽 디렉터리를 스캔하여 모든 파일 차이점을 목록으로 표시"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr "양쪽 디렉터리를 스캔하여 신규, 누락, 동일 및 수정된 파일을 감지합니다."
+
 msgid "Scan completed insights will appear here..."
 msgstr "스캔이 완료된 통계가 여기에 표시됩니다..."
 
@@ -9550,6 +9578,11 @@ msgstr "의미: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "선택한 항목을 이메일로 보내기"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr "모든 검색 결과를 활성 파일 패널에 가상 파일 목록으로 전송합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10556,13 +10589,19 @@ msgstr "스프레드시트"
 msgid "Start"
 msgstr "시작"
 
+msgid "Start Archive Operation"
+msgstr "압축 작업 시작"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "시작 시간:"
 
 #: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
-msgstr "이름 바꾸기 시작"
+msgstr "이름 변경 시작"
+
+msgid "Start Search"
+msgstr "검색 시작"
 
 msgid "Start Synchronization"
 msgstr "동기화 시작"
@@ -10816,6 +10855,9 @@ msgstr "디렉터리 동기화"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "디렉토리 목록 동기화"
+
+msgid "Synchronize Files"
+msgstr "파일 동기화"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11418,6 +11460,11 @@ msgstr "양도권"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "전송이 성공적으로 완료되었습니다"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr "비교 결과에 따라 파일을 전송, 업데이트, 삭제하여 디렉터리를 미러링하거나 동기화합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

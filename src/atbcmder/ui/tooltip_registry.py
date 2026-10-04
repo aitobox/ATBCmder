@@ -163,6 +163,49 @@ def _build_definitions() -> dict[str, TooltipData]:
             shortcut="",
             doc_url=f"{base_url}/docs/features#navigation",
         ),
+        # Dialog Controls (Search, Multi-Rename, Archive, Sync)
+        "dlg_search_start": TooltipData(
+            title=tr("Start Search"),
+            description=tr("Begin searching for files matching the specified criteria in the selected directories."),
+            shortcut="Enter",
+            doc_url=f"{base_url}/docs/features#search",
+        ),
+        "dlg_search_deep": TooltipData(
+            title=tr("Deep Scan"),
+            description=tr("Perform comprehensive content inspection and indexing across subdirectories."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#search",
+        ),
+        "dlg_search_feed": TooltipData(
+            title=tr("Feed to Listbox"),
+            description=tr("Send all search results into the active file panel as a virtual search result list."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#search",
+        ),
+        "dlg_mrename_start": TooltipData(
+            title=tr("Start Rename"),
+            description=tr("Execute batch renaming across all files according to current pattern and replacement rules."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "dlg_archive_start": TooltipData(
+            title=tr("Start Archive Operation"),
+            description=tr("Begin compressing files into the chosen archive format or extracting selected archives."),
+            shortcut="Enter",
+            doc_url=f"{base_url}/docs/features#archives",
+        ),
+        "dlg_sync_compare": TooltipData(
+            title=tr("Compare Directories"),
+            description=tr("Scan both directories to detect new, missing, identical, and modified files."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "dlg_sync_sync": TooltipData(
+            title=tr("Synchronize Files"),
+            description=tr("Transfer, update, and delete files to mirror or synchronize directories based on comparison results."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
     }
 
 

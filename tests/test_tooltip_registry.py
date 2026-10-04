@@ -43,10 +43,29 @@ def test_registry_contains_middle_and_breadcrumbs():
         assert len(data.description) > 0
 
 
-def test_get_tooltip_data_missing_key():
+def test_registry_contains_dialog_controls() -> None:
+    dialog_keys = [
+        "dlg_search_start",
+        "dlg_search_deep",
+        "dlg_search_feed",
+        "dlg_mrename_start",
+        "dlg_archive_start",
+        "dlg_sync_compare",
+        "dlg_sync_sync",
+    ]
+    for key in dialog_keys:
+        data = get_tooltip_data(key)
+        assert data is not None, f"Missing definition for {key}"
+        assert len(data.title) > 0
+        assert len(data.description) > 0
+        assert data.doc_url.startswith("https://cmder.aitobox.com")
+
+
+def test_get_tooltip_data_missing_key() -> None:
     assert get_tooltip_data("non_existent_key") is None
 
 
-def test_tooltip_definitions_dict():
+def test_tooltip_definitions_dict() -> None:
     assert isinstance(TOOLTIP_DEFINITIONS, dict)
     assert len(TOOLTIP_DEFINITIONS) > 0
+

@@ -1,8 +1,15 @@
 import pytest
-from PySide6.QtWidgets import QWidget
+from atbcmder.core.i18n import change_language
 from atbcmder.ui.middle_toolbar import MiddleToolBar
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar, SegmentButton, DriveButton
 from atbcmder.ui.main_window import MainWindow
+
+
+@pytest.fixture(autouse=True)
+def reset_locale():
+    change_language("en")
+    yield
+    change_language("en")
 
 
 def test_middle_toolbar_rich_tooltips(qapp):

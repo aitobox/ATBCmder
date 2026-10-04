@@ -1262,6 +1262,11 @@ class SyncDirsDialog(QDialog):
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
 
+        from .rich_tooltip import attach_rich_tooltip
+        attach_rich_tooltip(self.compare_btn, "dlg_sync_compare")
+        attach_rich_tooltip(self.sync_btn, "dlg_sync_sync")
+
+
         self.btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
         if close_btn:

@@ -154,6 +154,9 @@ class MultiRenameDialog(QDialog):
         btn_layout.addStretch()
         btn_layout.addWidget(self.close_btn)
         btn_layout.addWidget(self.start_btn)
+
+        from .rich_tooltip import attach_rich_tooltip
+        attach_rich_tooltip(self.start_btn, "dlg_mrename_start")
         
         layout.addLayout(btn_layout)
         

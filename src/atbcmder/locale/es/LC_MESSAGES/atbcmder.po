@@ -1283,6 +1283,20 @@ msgstr ""
 "ta su permiso para acceder a carpetas críticas. Haga clic en los"
 " botones a continuación para otorgar acceso."
 
+msgid ""
+"Begin compressing files into the chosen archive format or extrac"
+"ting selected archives."
+msgstr ""
+"Comenzar a comprimir archivos en el formato elegido o extraer lo"
+"s archivos seleccionados."
+
+msgid ""
+"Begin searching for files matching the specified criteria in the"
+" selected directories."
+msgstr ""
+"Comenzar la búsqueda de archivos según los criterios especificad"
+"os en los directorios seleccionados."
+
 #: src/atbcmder/ui/options/page_quicksearch.py:87
 msgid "Beginning (name must start with first typed character)"
 msgstr "Comienzo (el nombre debe comenzar con el primer carácter escrito)"
@@ -3168,7 +3182,7 @@ msgstr "Disminuir el tamaño de fuente"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr "Análisis profundo"
+msgstr "Escaneo profundo"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4203,6 +4217,13 @@ msgstr "Ejecutar comando DOS"
 msgid "Execute Shell Command"
 msgstr "Ejecutar comando Shell"
 
+msgid ""
+"Execute batch renaming across all files according to current pat"
+"tern and replacement rules."
+msgstr ""
+"Ejecutar el cambio de nombre masivo de todos los archivos según "
+"el patrón y las reglas de reemplazo."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:95
 msgid "Execute shell command"
 msgstr "Ejecutar comando de shell"
@@ -4574,6 +4595,9 @@ msgstr "Configuración de favoritos"
 
 msgid "Feed to &listbox"
 msgstr "En&listar"
+
+msgid "Feed to Listbox"
+msgstr "Enviar a la lista"
 
 msgid "Feed to listbox"
 msgstr "Enviar a la lista"
@@ -7909,6 +7933,13 @@ msgstr ""
 "Comparar contenido byte a byte; más lento, pero detecta diferenc"
 "ias aunque las fechas coincidan"
 
+msgid ""
+"Perform comprehensive content inspection and indexing across sub"
+"directories."
+msgstr ""
+"Realizar inspección exhaustiva de contenido e indexación en todo"
+"s los subdirectorios."
+
 msgid "Permission Denied"
 msgstr "Permiso denegado"
 
@@ -9151,6 +9182,13 @@ msgstr ""
 "Escanear ambos directorios y listar todas las diferencias encont"
 "radas"
 
+msgid ""
+"Scan both directories to detect new, missing, identical, and mod"
+"ified files."
+msgstr ""
+"Escanear ambos directorios para detectar archivos nuevos, ausent"
+"es, idénticos y modificados."
+
 msgid "Scan completed insights will appear here..."
 msgstr "La información del escaneo completado aparecerá aquí..."
 
@@ -9808,6 +9846,13 @@ msgstr "Semántico: %s"
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
 msgstr "Enviar seleccionados por correo electrónico"
+
+msgid ""
+"Send all search results into the active file panel as a virtual "
+"search result list."
+msgstr ""
+"Enviar todos los resultados de búsqueda al panel activo como una"
+" lista virtual de archivos."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
 msgid "SendByEmail"
@@ -10832,6 +10877,9 @@ msgstr "Hojas de cálculo"
 msgid "Start"
 msgstr "Comenzar"
 
+msgid "Start Archive Operation"
+msgstr "Iniciar operación de archivo"
+
 #: src/atbcmder/ui/multi_rename.py:77 src/atbcmder/ui/multi_rename.py:327
 msgid "Start At:"
 msgstr "Empezar en:"
@@ -10839,6 +10887,9 @@ msgstr "Empezar en:"
 #: src/atbcmder/ui/multi_rename.py:132 src/atbcmder/ui/multi_rename.py:335
 msgid "Start Rename"
 msgstr "Iniciar cambio de nombre"
+
+msgid "Start Search"
+msgstr "Iniciar búsqueda"
 
 msgid "Start Synchronization"
 msgstr "Iniciar sincronización"
@@ -11097,6 +11148,9 @@ msgstr "Sincronizar directorios"
 #: src/atbcmder/ui/options/page_hotkeys.py:462
 msgid "Synchronize Directory List"
 msgstr "Sincronizar lista de directorios"
+
+msgid "Synchronize Files"
+msgstr "Sincronizar archivos"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:271 src/atbcmder/ui/sync_dirs_dlg.py:445
 msgid "Synchronize Settings"
@@ -11726,6 +11780,13 @@ msgstr "Derecho de transferencia"
 #: src/atbcmder/core/stream_copy_worker.py:369
 msgid "Transfer completed successfully"
 msgstr "Transferencia completada exitosamente"
+
+msgid ""
+"Transfer, update, and delete files to mirror or synchronize dire"
+"ctories based on comparison results."
+msgstr ""
+"Transferir, actualizar y eliminar archivos para duplicar o sincr"
+"onizar directorios según los resultados."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"

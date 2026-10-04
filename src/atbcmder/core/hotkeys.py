@@ -69,15 +69,23 @@ class HotkeyManager:
 
     @staticmethod
     def _normalize_key(key: str) -> str:
-        """Normalize key sequence, mapping Cmd+ to Ctrl+ for macOS compatibility."""
+        """Normalize key sequence, mapping Cmd+ to Ctrl+ for macOS compatibility and Num keypad keys."""
         if not key:
             return ""
-        return (
+        import re
+        k = (
             key.replace("Cmd+", "Ctrl+")
             .replace("cmd+", "Ctrl+")
             .replace("Option+", "Alt+")
             .replace("option+", "Alt+")
-            .replace("Num+", "")
+        )
+        # Strip Num+ prefix when followed by an arrow/letter key name (e.g. Num+Up -> Up)
+        k = re.sub(r"Num\+(?=[A-Za-z])", "", k)
+        return (
+            k.replace("Num+", "+")
+            .replace("Num-", "-")
+            .replace("Num*", "*")
+            .replace("Num/", "/")
         )
 
 

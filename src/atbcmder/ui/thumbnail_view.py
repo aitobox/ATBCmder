@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import tr
-from .delegates import RenameDelegate, ThumbnailItemDelegate
+from .delegates import RenameDelegate, ThumbnailItemDelegate, safe_hide_tooltip
 
 
 class ThumbnailView(QListView):
@@ -97,8 +97,8 @@ class ThumbnailView(QListView):
         # Signal wiring
         self.doubleClicked.connect(self._on_double_clicked)
         self.selectionModel().currentChanged.connect(self._on_current_changed)
-        self.verticalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
-        self.horizontalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
+        self.verticalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
+        self.horizontalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
 
     def _apply_sizes(self, thumb_size: int) -> None:
         self._current_thumb_size = max(self.MIN_THUMB_SIZE, min(self.MAX_THUMB_SIZE, thumb_size))
@@ -127,6 +127,7 @@ class ThumbnailView(QListView):
     # -- signal handlers (mirror FileTableView) ------------------------------
 
     def _on_double_clicked(self, index: QModelIndex) -> None:
+        safe_hide_tooltip()
         if not index.isValid():
             return
         entry = self.model().entry_at(index.row())
@@ -139,10 +140,12 @@ class ThumbnailView(QListView):
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(True)
         self.viewport().update()
+        if self.currentIndex().isValid():
+            self._check_and_show_selection_tooltip()
 
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)
-        QToolTip.hideText()
+        safe_hide_tooltip()
         model = self.model()
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
@@ -160,13 +163,13 @@ class ThumbnailView(QListView):
         else:
             self.model().set_active_row(-1)
             self._anchor_row = -1
-            QToolTip.hideText()
+            safe_hide_tooltip()
 
     def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> bool:
         if index is None:
             index = self.currentIndex()
         if not index.isValid():
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
         m = self.model()
@@ -177,12 +180,12 @@ class ThumbnailView(QListView):
             entry = m.data(index, Qt.ItemDataRole.UserRole)
 
         if not entry or getattr(entry, "name", "") == "..":
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
         rect = self.visualRect(index)
         if not rect.isValid() or rect.width() <= 0:
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
         opt = QStyleOptionViewItem()
@@ -200,7 +203,7 @@ class ThumbnailView(QListView):
                     global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
                     QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
                     return True
-        QToolTip.hideText()
+        safe_hide_tooltip()
         return False
 
     def _on_right_click_timeout(self) -> None:
@@ -211,6 +214,10 @@ class ThumbnailView(QListView):
                 while panel and type(panel).__name__ != "FilePanel":
                     panel = panel.parent()
                 window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
+
+    def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
+        safe_hide_tooltip()
+        return super().edit(index, trigger, event)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         index = self.indexAt(event.position().toPoint())
@@ -537,6 +544,8 @@ class ThumbnailView(QListView):
             self._right_click_timer.stop()
 
         super().mouseReleaseEvent(event)
+        if event.button() == Qt.MouseButton.LeftButton and not getattr(self, "_is_background_click", False):
+            QTimer.singleShot(0, self._check_and_show_selection_tooltip)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         from atbcmder.ui.drag_helper import DragPayloadHelper

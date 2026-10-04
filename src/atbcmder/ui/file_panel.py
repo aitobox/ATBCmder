@@ -29,7 +29,13 @@ from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_n
 from ..core.session_manager import TabState, PanelState
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
-from .delegates import RenameDelegate, MacFileItemDelegate, MacComboBoxDelegate, ColorTagDelegate
+from .delegates import (
+    RenameDelegate,
+    MacFileItemDelegate,
+    MacComboBoxDelegate,
+    ColorTagDelegate,
+    safe_hide_tooltip,
+)
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
@@ -137,8 +143,8 @@ class FileTableView(QTableView):
         # Connect signals
         self.doubleClicked.connect(self._on_double_clicked)
         self.selectionModel().currentChanged.connect(self._on_current_changed)
-        self.verticalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
-        self.horizontalScrollBar().valueChanged.connect(lambda *_: QToolTip.hideText())
+        self.verticalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
+        self.horizontalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
 
         self._right_click_timer = QTimer(self)
         self._right_click_timer.setSingleShot(True)
@@ -179,6 +185,7 @@ class FileTableView(QTableView):
             elif etype == QEvent.Type.MouseButtonRelease:
                 if getattr(event, "button", None) and event.button() == Qt.MouseButton.LeftButton:
                     self._header_mouse_pressed = False
+                    QTimer.singleShot(0, self._check_and_show_selection_tooltip)
         return super().eventFilter(watched, event)
 
     def _on_right_click_timeout(self) -> None:
@@ -195,6 +202,7 @@ class FileTableView(QTableView):
 
         
     def _on_double_clicked(self, index: QModelIndex) -> None:
+        safe_hide_tooltip()
         if not index.isValid():
             return
         entry = self.model().entry_at(index.row())
@@ -207,11 +215,13 @@ class FileTableView(QTableView):
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(True)
         self.viewport().update()
+        if self.currentIndex().isValid():
+            self._check_and_show_selection_tooltip()
 
     def focusOutEvent(self, event: QEvent) -> None:
         self._header_mouse_pressed = False
         super().focusOutEvent(event)
-        QToolTip.hideText()
+        safe_hide_tooltip()
         model = self.model()
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
@@ -229,30 +239,38 @@ class FileTableView(QTableView):
         else:
             self.model().set_active_row(-1)
             self._anchor_row = -1
-            QToolTip.hideText()
+            safe_hide_tooltip()
 
     def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> bool:
         if index is None:
             index = self.currentIndex()
         if not index.isValid():
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
-        name_idx = index.siblingAtColumn(0) if hasattr(index, "siblingAtColumn") else self.model().index(index.row(), 0)
+        name_col = COL_IDX.get("name", 0)
+        name_idx = index.siblingAtColumn(name_col) if hasattr(index, "siblingAtColumn") else self.model().index(index.row(), name_col)
         m = self.model()
         entry = None
-        if hasattr(m, "entry_at"):
+        if hasattr(m, "mapToSource"):
+            src_idx = m.mapToSource(name_idx)
+            src_model = m.sourceModel()
+            if hasattr(src_model, "entry_at"):
+                entry = src_model.entry_at(src_idx.row())
+            elif hasattr(src_model, "data"):
+                entry = src_model.data(src_idx, Qt.ItemDataRole.UserRole)
+        elif hasattr(m, "entry_at"):
             entry = m.entry_at(name_idx.row())
         elif hasattr(m, "data"):
             entry = m.data(name_idx, Qt.ItemDataRole.UserRole)
 
         if not entry or getattr(entry, "name", "") == "..":
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
         rect = self.visualRect(name_idx)
         if not rect.isValid() or rect.width() <= 0:
-            QToolTip.hideText()
+            safe_hide_tooltip()
             return False
 
         opt = QStyleOptionViewItem()
@@ -268,9 +286,10 @@ class FileTableView(QTableView):
                 full_text = str(name_idx.data(Qt.ItemDataRole.DisplayRole) or entry.name or "")
                 if full_text:
                     global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
-                    QToolTip.showText(global_pos, full_text, self.viewport(), rect, 3000)
+                    row_rect = QRect(0, rect.y(), max(self.viewport().width(), rect.width()), rect.height())
+                    QToolTip.showText(global_pos, full_text, self.viewport(), row_rect, 3000)
                     return True
-        QToolTip.hideText()
+        safe_hide_tooltip()
         return False
 
     def set_brief_view(self, enabled: bool) -> None:
@@ -295,7 +314,7 @@ class FileTableView(QTableView):
     _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
 
     def _on_model_about_to_reset(self) -> None:
-        QToolTip.hideText()
+        safe_hide_tooltip()
         self._saved_vscroll = self.verticalScrollBar().value()
         self._saved_hscroll = self.horizontalScrollBar().value()
 
@@ -431,7 +450,7 @@ class FileTableView(QTableView):
             self._auto_fitting = False
 
     def _on_section_resized(self, logical: int, old: int, new: int) -> None:
-        if self._init_done and new != old:
+        if self._init_done and new != old and not self._header_mouse_pressed:
             self._check_and_show_selection_tooltip()
         # Ignore our own programmatic resizes (auto-fit / restore) and any
         # no-op emissions (Qt can fire with old == new).
@@ -499,6 +518,7 @@ class FileTableView(QTableView):
         return None
 
     def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
+        safe_hide_tooltip()
         if super().edit(index, trigger, event):
             model = self.model()
             from PySide6.QtCore import QSortFilterProxyModel
@@ -606,6 +626,8 @@ class FileTableView(QTableView):
         if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
             self._right_click_timer.stop()
         super().mouseReleaseEvent(event)
+        if event.button() == Qt.MouseButton.LeftButton and not self._is_background_click:
+            QTimer.singleShot(0, self._check_and_show_selection_tooltip)
 
 
     def resizeEvent(self, event) -> None:

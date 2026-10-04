@@ -219,3 +219,210 @@ def test_cjk_filename_hover_tooltip(app):
     assert QToolTip.text() == long_cn
 
     view.close()
+
+
+def test_tooltip_on_hover_row_other_columns(app):
+    """Hovering on other columns (e.g. extension) on a truncated row also triggers full name tooltip."""
+    model = FileSystemModel()
+    long_name = "this_is_a_very_long_file_name_that_will_definitely_be_truncated.txt"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = FileTableView(model)
+    delegate = MacFileItemDelegate(view)
+    view.setItemDelegate(delegate)
+    view.setColumnWidth(0, 50)
+    view.show()
+    app.processEvents()
+
+    # Column 1 (ext)
+    idx_col1 = model.index(0, 1)
+    opt = QStyleOptionViewItem()
+    view.initViewItemOption(opt)
+    opt.rect = view.visualRect(idx_col1)
+    pos = opt.rect.center()
+    event = QHelpEvent(QEvent.Type.ToolTip, pos, view.viewport().mapToGlobal(pos))
+
+    ret = delegate.helpEvent(event, view, opt, idx_col1)
+    assert ret is True
+    assert QToolTip.text() == long_name
+
+    view.close()
+
+
+def test_selection_tooltip_on_mouse_release(app):
+    """Clicking to select a truncated item shows tooltip on mouse release."""
+    from PySide6.QtGui import QMouseEvent
+
+    model = FileSystemModel()
+    long_name = "an_extremely_long_file_name_to_test_mouse_release_tooltip.txt"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = FileTableView(model)
+    view.setColumnWidth(0, 50)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    rect = view.visualRect(idx)
+    pos = rect.center()
+
+    press_ev = QMouseEvent(
+        QMouseEvent.Type.MouseButtonPress,
+        pos,
+        view.viewport().mapToGlobal(pos),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    release_ev = QMouseEvent(
+        QMouseEvent.Type.MouseButtonRelease,
+        pos,
+        view.viewport().mapToGlobal(pos),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+
+    view.setFocus()
+    view.mousePressEvent(press_ev)
+    view.mouseReleaseEvent(release_ev)
+    app.processEvents()
+
+    # Process events to allow QTimer.singleShot(0, ...) to execute
+    for _ in range(10):
+        app.processEvents()
+        if QToolTip.isVisible():
+            break
+
+    assert QToolTip.isVisible()
+    assert QToolTip.text() == long_name
+
+    view.close()
+
+
+def test_tooltip_hidden_on_rename_editor(app):
+    """Entering rename edit mode hides any active tooltip."""
+    from PySide6.QtWidgets import QStyleOptionViewItem
+
+    model = FileSystemModel()
+    long_name = "filename_to_rename_without_tooltip_obscuring.txt"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = FileTableView(model)
+    view.setColumnWidth(0, 50)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    view.setCurrentIndex(idx)
+    view._check_and_show_selection_tooltip(idx)
+    assert QToolTip.isVisible()
+
+    # Enter edit mode
+    view.edit(idx)
+    assert not QToolTip.isVisible()
+
+    view.close()
+
+
+def test_tooltip_restored_on_focus_in(app):
+    """Switching panel focus back to table view restores tooltip for truncated item."""
+    from PySide6.QtGui import QFocusEvent
+
+    model = FileSystemModel()
+    long_name = "filename_to_restore_tooltip_on_focus_in.txt"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = FileTableView(model)
+    view.setColumnWidth(0, 50)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    view.setCurrentIndex(idx)
+
+    # Focus out hides tooltip
+    focus_out = QFocusEvent(QEvent.Type.FocusOut)
+    view.focusOutEvent(focus_out)
+    assert not QToolTip.isVisible()
+
+    # Focus in restores tooltip
+    focus_in = QFocusEvent(QEvent.Type.FocusIn)
+    view.focusInEvent(focus_in)
+    assert QToolTip.isVisible()
+    assert QToolTip.text() == long_name
+
+    view.close()
+
+
+def test_tooltip_hidden_on_double_click(app):
+    """Double clicking an entry dismisses tooltip."""
+    model = FileSystemModel()
+    long_name = "filename_to_double_click_test.txt"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = FileTableView(model)
+    view.setColumnWidth(0, 50)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    view.setCurrentIndex(idx)
+    view._check_and_show_selection_tooltip(idx)
+    assert QToolTip.isVisible()
+
+    view._on_double_clicked(idx)
+    app.processEvents()
+    assert not QToolTip.isVisible()
+
+    view.close()
+
+
+def test_thumbnail_view_selection_tooltip_on_mouse_release(app):
+    """Clicking to select a truncated card in ThumbnailView shows tooltip on mouse release."""
+    from PySide6.QtGui import QMouseEvent
+
+    model = FileSystemModel()
+    long_name = "an_excessively_long_filename_that_overflows_thumbnail_card_boundaries.png"
+    model._entries = [FileEntry.virtual(long_name, is_dir=False)]
+
+    view = ThumbnailView(model)
+    view.show()
+    app.processEvents()
+
+    idx = model.index(0, 0)
+    rect = view.visualRect(idx)
+    pos = rect.center()
+
+    press_ev = QMouseEvent(
+        QMouseEvent.Type.MouseButtonPress,
+        pos,
+        view.viewport().mapToGlobal(pos),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    release_ev = QMouseEvent(
+        QMouseEvent.Type.MouseButtonRelease,
+        pos,
+        view.viewport().mapToGlobal(pos),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+
+    view.setFocus()
+    view.mousePressEvent(press_ev)
+    view.mouseReleaseEvent(release_ev)
+    app.processEvents()
+
+    for _ in range(10):
+        app.processEvents()
+        if QToolTip.isVisible():
+            break
+
+    assert QToolTip.isVisible()
+    assert QToolTip.text() == long_name
+
+    view.close()
+

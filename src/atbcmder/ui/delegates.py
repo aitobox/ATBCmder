@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QEvent, QModelIndex
+from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect
 from PySide6.QtWidgets import (
     QWidget,
     QStyledItemDelegate,
@@ -8,10 +8,22 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QToolTip,
     QAbstractItemView,
+    QApplication,
 )
 
 from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush
 from atbcmder.core.config import Config
+
+
+def safe_hide_tooltip() -> None:
+    """Robustly hide QToolTip across macOS and other platforms."""
+    QToolTip.hideText()
+    app = QApplication.instance()
+    if app:
+        for w in app.topLevelWidgets():
+            if w.inherits("QLabel") and w.objectName() == "qtooltip_label":
+                w.hide()
+
 
 class RenameDelegate(QStyledItemDelegate):
     """Custom delegate to handle visual cut feedback (opacity) and prevent QAbstractItemView from intercepting Home/End keys while renaming."""
@@ -50,6 +62,12 @@ class RenameDelegate(QStyledItemDelegate):
         else:
             super().paint(painter, option, index)
 
+    def createEditor(
+        self, parent: QWidget, option: QStyleOptionViewItem, index: QModelIndex
+    ) -> QWidget:
+        safe_hide_tooltip()
+        return super().createEditor(parent, option, index)
+
     def updateEditorGeometry(
         self, editor: QWidget, option: QStyleOptionViewItem, index: QModelIndex
     ) -> None:
@@ -87,26 +105,31 @@ class RenameDelegate(QStyledItemDelegate):
 
         if event.type() == QEvent.Type.ToolTip:
             model = index.model()
+            row = index.row()
+            from atbcmder.core.fs_model import COL_IDX
+            name_col = COL_IDX.get("name", 0)
+            name_idx = index.siblingAtColumn(name_col) if hasattr(index, "siblingAtColumn") else model.index(row, name_col)
+
             entry = None
             if hasattr(model, "mapToSource"):
-                src_idx = model.mapToSource(index)
+                src_idx = model.mapToSource(name_idx)
                 src_model = model.sourceModel()
                 if hasattr(src_model, "entry_at"):
                     entry = src_model.entry_at(src_idx.row())
                 elif hasattr(src_model, "data"):
                     entry = src_model.data(src_idx, Qt.ItemDataRole.UserRole)
             elif hasattr(model, "entry_at"):
-                entry = model.entry_at(index.row())
+                entry = model.entry_at(row)
             elif hasattr(model, "data"):
-                entry = model.data(index, Qt.ItemDataRole.UserRole)
+                entry = model.data(name_idx, Qt.ItemDataRole.UserRole)
 
             if entry and getattr(entry, "name", "") == "..":
-                QToolTip.hideText()
+                safe_hide_tooltip()
                 return False
 
-            full_text = str(index.data(Qt.ItemDataRole.DisplayRole) or (entry.name if entry else "") or "")
-            if not full_text:
-                QToolTip.hideText()
+            full_name = str(name_idx.data(Qt.ItemDataRole.DisplayRole) or (entry.name if entry else "") or "")
+            if not full_name:
+                safe_hide_tooltip()
                 return False
 
             # Use a clean option without rect to avoid CJK wrapping bug:
@@ -115,21 +138,43 @@ class RenameDelegate(QStyledItemDelegate):
             # causing truncation detection to silently fail for Chinese/Japanese/Korean names.
             opt_for_hint = QStyleOptionViewItem()
             view.initViewItemOption(opt_for_hint)
-            needed_w = self.sizeHint(opt_for_hint, index).width()
-            if needed_w > option.rect.width():
-                global_pos = getattr(event, "globalPos", None)
-                if callable(global_pos):
-                    pos = global_pos()
-                elif global_pos is not None:
-                    pos = global_pos
-                else:
-                    pos = view.viewport().mapToGlobal(option.rect.bottomLeft())
-                target_view = view.viewport() if hasattr(view, "viewport") else view
-                QToolTip.showText(pos, full_text, target_view, option.rect)
-                return True
+            name_delegate = (
+                view.itemDelegateForIndex(name_idx)
+                if hasattr(view, "itemDelegateForIndex")
+                else self
+            )
+            needed_w = name_delegate.sizeHint(opt_for_hint, name_idx).width()
+
+            # Name column's visible width
+            name_rect = view.visualRect(name_idx) if hasattr(view, "visualRect") else option.rect
+            name_w = name_rect.width() if (name_rect.isValid() and name_rect.width() > 0) else option.rect.width()
+            is_name_truncated = (needed_w > name_w)
+
+            target_view = view.viewport() if hasattr(view, "viewport") else view
+            global_pos = getattr(event, "globalPos", None)
+            if callable(global_pos):
+                pos = global_pos()
+            elif global_pos is not None:
+                pos = global_pos
             else:
-                QToolTip.hideText()
-                return False
+                pos = target_view.mapToGlobal(option.rect.bottomLeft())
+
+            if is_name_truncated:
+                row_rect = QRect(0, option.rect.y(), max(target_view.width(), name_w), option.rect.height())
+                QToolTip.showText(pos, full_name, target_view, row_rect)
+                return True
+
+            # If name is not truncated, check if current hovered cell itself is truncated (e.g. wide Path column)
+            if index.column() != name_col:
+                cur_w = self.sizeHint(opt_for_hint, index).width()
+                if cur_w > option.rect.width():
+                    cur_text = str(index.data(Qt.ItemDataRole.DisplayRole) or "")
+                    if cur_text:
+                        QToolTip.showText(pos, cur_text, target_view, option.rect)
+                        return True
+
+            safe_hide_tooltip()
+            return False
 
         return super().helpEvent(event, view, option, index)
 

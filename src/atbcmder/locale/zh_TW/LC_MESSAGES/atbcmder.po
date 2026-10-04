@@ -1001,7 +1001,7 @@ msgid ""
 msgstr "確定僅刪除「%2」的 %1 個殘留檔案嗎？\n\n主要應用程式套件將保持不變。"
 
 msgid "Are you sure you want to delete the selected associations?"
-msgstr "您確定要刪除選取的檔案關聯嗎？"
+msgstr "確定要刪除選取的檔案關聯嗎？"
 
 msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
 msgstr "確定要強制結束程序「%1」（PID: %2）嗎？"
@@ -1018,7 +1018,7 @@ msgid ""
 msgstr "確定要永久清理 %1 個項目（%2）嗎？\n此動作無法復原。"
 
 msgid "Are you sure you want to restore factory default file associations?"
-msgstr "您確定要還原原廠預設的檔案關聯嗎？"
+msgstr "確定要還原原廠預設檔案關聯嗎？"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:387
 msgid "Are you sure you want to synchronize the directories?"
@@ -1196,6 +1196,11 @@ msgstr "工具栏檔案 (*.bar);;所有檔案 (*)"
 msgid "Bar size:"
 msgstr "栏大小:"
 
+msgid ""
+"Batch rename multiple files using numbered sequences, string rep"
+"lacements, and regex patterns."
+msgstr "使用編號序列、字串取代與正規表示式批次重新命名多個檔案。"
+
 msgid "Battery"
 msgstr "電池"
 
@@ -1257,6 +1262,9 @@ msgstr "右下角"
 
 msgid "Bridge Unavailable"
 msgstr "特權服務橋接不可用"
+
+msgid "Brief View"
+msgstr "精簡清單"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:109
 msgid "Brief View Mode"
@@ -2046,6 +2054,9 @@ msgstr "完成及後續步驟"
 msgid "Completion candidates:"
 msgstr "补全候选项:"
 
+msgid "Compress selected items into ZIP, 7z, TAR, or GZ archives."
+msgstr "將選取的項目壓縮為 ZIP、7z、TAR 或 GZ 封存檔。"
+
 #: src/atbcmder/ui/options/page_packer.py:108
 msgid "Compression"
 msgstr "壓縮"
@@ -2237,6 +2248,11 @@ msgstr "設定檢視器"
 #: src/atbcmder/ui/main_window.py:5274
 msgid "Configure an AI provider before using Semantic Filter."
 msgstr "使用語意篩選前，請先在偏好設定中配置 AI 服務商。"
+
+msgid ""
+"Configure appearance, keyboard shortcuts, file associations, and"
+" plugin extensions."
+msgstr "設定外觀、鍵盤快速鍵、檔案關聯與外掛模組擴充功能。"
 
 msgid "Configure directory hotlist"
 msgstr "設定常用路徑清單"
@@ -2609,6 +2625,9 @@ msgstr "複製檔案"
 msgid "Copy filename to clipboard"
 msgstr "複製檔案名稱至剪貼簿"
 
+msgid "Copy files (F5 / Fn+F5 on macOS)"
+msgstr "複製檔案（macOS 上為 F5 / Fn+F5）"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:47
 msgid "Copy full file path to clipboard"
 msgstr "複製檔案完整路徑至剪貼簿"
@@ -2645,6 +2664,11 @@ msgstr "複製所選的「%s」？"
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
 msgstr "複製所選檔案"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue and collision resolution."
+msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列與衝突處理。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
@@ -2859,6 +2883,9 @@ msgstr "建立壓縮檔案:"
 msgid "Create directory"
 msgstr "建立目錄"
 
+msgid "Create directory (F7 / Fn+F7 on macOS)"
+msgstr "建立目錄（macOS 上的 F7 / Fn+F7）"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:109
 msgid "Create file link"
 msgstr "建立檔案連結"
@@ -2866,6 +2893,11 @@ msgstr "建立檔案連結"
 #: src/atbcmder/core/commands/dummy_i18n.py:140
 msgid "Create hard link"
 msgstr "建立永久連結"
+
+msgid ""
+"Create one or multiple nested directories at the current path (e"
+".g. src/utils)."
+msgstr "在目前路徑下建立單個或多層巢狀目錄（例如 src/utils）。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
@@ -3112,6 +3144,9 @@ msgstr "確定要刪除連線「%s」嗎？"
 msgid "Delete favorite tab set '%s'?"
 msgstr "刪除最喜歡的選項卡集“%s”？"
 
+msgid "Delete files (F8 / Fn+F8 on macOS)"
+msgstr "刪除檔案（macOS 上的 F8 / Fn+F8）"
+
 msgid "Delete from Left"
 msgstr "從左側刪除"
 
@@ -3225,6 +3260,9 @@ msgstr "取消選擇目前面板中的所有項目"
 msgid "Deselected"
 msgstr "已取消選擇"
 
+msgid "Detailed Columns"
+msgstr "詳細資訊"
+
 msgid "Detailed Columns View"
 msgstr "詳細欄位視圖"
 
@@ -3316,6 +3354,9 @@ msgstr "常用路徑清單 (可拖曳重新排序)"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
 msgid "Directory Playlist"
 msgstr "目錄播放列表"
+
+msgid "Directory Segment"
+msgstr "目錄層級"
 
 msgid "Directory Tree View"
 msgstr "目錄樹視圖"
@@ -3470,6 +3511,17 @@ msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
 "he main toolbar"
 msgstr "在主工具列顯示緊湊的系統資源監視器 (CPU、記憶體、網路)"
+
+msgid ""
+"Display full file metadata including size, modification date, an"
+"d permissions."
+msgstr "顯示完整的檔案中繼資料，包含大小、修改日期與權限。"
+
+msgid "Display items in a compact multi-column list layout."
+msgstr "以精簡的多欄清單版面配置顯示項目。"
+
+msgid "Display photo and media thumbnails in an adaptive grid."
+msgstr "在自適應格線中顯示相片與媒體縮圖。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Do Any Cm Command"
@@ -3697,6 +3749,9 @@ msgstr "作为纯文字編輯"
 #: src/atbcmder/core/commands/dummy_i18n.py:79
 msgid "Edit file"
 msgstr "編輯檔案"
+
+msgid "Edit file (F4 / Fn+F4 on macOS)"
+msgstr "編輯檔案（macOS 上為 F4 / Fn+F4）"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:86
 msgid "Edit script"
@@ -3979,6 +4034,11 @@ msgstr "精确名稱匹配"
 msgid "Exchange Panels"
 msgstr "交换面板"
 
+msgid ""
+"Exchange directories, tabs, and selection state between left and"
+" right panels."
+msgstr "在左右兩側面板之間對調目錄、分頁與選取狀態。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:93
 msgid "Exchange left/right panels"
 msgstr "交换左侧/右侧面板"
@@ -4040,6 +4100,9 @@ msgstr "已存在:"
 msgid "Exit"
 msgstr "退出"
 
+msgid "Exit ATBCmder"
+msgstr "結束 ATBCmder"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:190
 msgid "Exit Application"
 msgstr "退出套用程序"
@@ -4055,6 +4118,9 @@ msgstr "退出查看器"
 #: src/atbcmder/core/commands/dummy_i18n.py:96
 msgid "Exit application"
 msgstr "結束應用程式"
+
+msgid "Exit application (F10 / Fn+F10 on macOS)"
+msgstr "退出應用程式（macOS 上為 F10 / Fn+F10）"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:97
 msgid "ExitGracefully"
@@ -4714,6 +4780,11 @@ msgstr "尋找上一个"
 msgid "Find Previous"
 msgstr "尋找上一个"
 
+msgid ""
+"Find files by filename pattern, regex, text content, file size, "
+"or modified dates."
+msgstr "依檔名萬用字元、正規表示式、文字內容、檔案大小或修改日期搜尋檔案。"
+
 #: src/atbcmder/ui/search_dlg.py:82 src/atbcmder/ui/search_dlg.py:265
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Find text inside files..."
@@ -5119,6 +5190,11 @@ msgid ""
 "'..' at the top of the file list."
 msgstr "返回上層目錄。\n\n快捷鍵: Backspace\n或按兩下檔案清單頂部的 '..'。"
 
+msgid ""
+"Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
+"\nOr double-click '..' at the top of the file list."
+msgstr "轉到父目錄。\n\n快速鍵：退格| ⌘↑ (Command+向上鍵)\n或雙擊文件列表頂部的“..”。"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:228
 msgid "Go to Previous Drive"
 msgstr "转到上一个驱动器"
@@ -5322,6 +5398,11 @@ msgstr "未获得焦点时隱藏过滤面板"
 msgid "Hide matching items"
 msgstr "隱藏匹配項目"
 
+msgid ""
+"Highlight missing, extra, and modified files between the left an"
+"d right panels."
+msgstr "標示左右兩側面板之間遺失、多餘與已修改的檔案。"
+
 msgid "History Back"
 msgstr "歷史回顧"
 
@@ -5342,6 +5423,9 @@ msgstr "歷程上一項"
 #: src/atbcmder/ui/file_panel.py:1191
 msgid "Home (~)"
 msgstr "用户目錄 (~)"
+
+msgid "Home Directory"
+msgstr "家目錄"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew 快取"
@@ -5656,6 +5740,17 @@ msgstr "向后跳转"
 msgid "Jump Forward"
 msgstr "向前跳转"
 
+msgid "Jump directly to the current user's home folder (~)."
+msgstr "直接跳轉至目前使用者的個人專屬資料夾（~）。"
+
+msgid "Jump directly to the system root volume (/ )."
+msgstr "直接跳轉至系統根目錄磁碟區（/）。"
+
+msgid ""
+"Jump directly to this folder level. Right-click to copy path or "
+"open terminal."
+msgstr "直接跳轉至此資料夾階層。按一下右鍵可複製路徑或開啟終端機。"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
 msgstr "保留儲存設定修改以供下次会话使用"
@@ -5752,6 +5847,9 @@ msgstr "啟動失敗"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "布局配置"
+
+msgid "Learn more ↗"
+msgstr "了解更多 ↗"
 
 msgid "Left Date"
 msgstr "左側時間"
@@ -6373,6 +6471,9 @@ msgstr "馬賽克"
 msgid "Mount Point"
 msgstr "掛載點"
 
+msgid "Mounted Volume"
+msgstr "已掛載磁碟區"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:280
 msgid "Mouse Options"
 msgstr "鼠标选项"
@@ -6388,7 +6489,7 @@ msgid "Move"
 msgstr "移動"
 
 msgid "Move / Rename"
-msgstr "移動/重命名"
+msgstr "移動 / 重新命名"
 
 #: src/atbcmder/ui/options/page_hotlist.py:45
 #: src/atbcmder/ui/options/page_toolbar.py:216
@@ -6436,6 +6537,16 @@ msgstr "移動所選的「%s」？"
 msgid "Move selected files"
 msgstr "移動所選檔案"
 
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete immediately."
+msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除。"
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr "將選取的項目移至對向面板，或在原地重新命名（無需跨磁碟複製資料）。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
 msgstr "將分頁向左移"
@@ -6454,6 +6565,9 @@ msgstr "移至垃圾桶"
 #: src/atbcmder/core/commands/dummy_i18n.py:191
 msgid "Move without confirmation"
 msgstr "直接移動 (無須確認)"
+
+msgid "Move/Rename files (F6 / Fn+F6 on macOS)"
+msgstr "移動/重新命名檔案（macOS 上的 F6 / Fn+F6）"
 
 #: src/atbcmder/core/file_ops.py:599
 msgid "Moved"
@@ -6481,7 +6595,7 @@ msgstr "批量重命名组"
 #: src/atbcmder/ui/options/page_hotkeys.py:286
 #: src/atbcmder/ui/options/page_hotkeys.py:605
 msgid "Multi-Rename Tool"
-msgstr "批量重命名工具"
+msgstr "批次重新命名工具"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:195
 msgid "Multi-rename tool"
@@ -6544,6 +6658,9 @@ msgstr "導航至父目錄"
 #: src/atbcmder/core/commands/dummy_i18n.py:136
 msgid "Navigate up"
 msgstr "向上导航"
+
+msgid "Navigate up one level in the folder hierarchy."
+msgstr "在資料夾階層中往上一層。"
 
 msgid "Navigation"
 msgstr "導航"
@@ -7147,6 +7264,9 @@ msgstr "在系統中開啟（Ctrl+O）"
 msgid "Open in Terminal"
 msgstr "在終端機中打開"
 
+msgid "Open in Text Mode"
+msgstr "以文字模式開啟"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:156
 msgid "Open in left panel"
 msgstr "開啟在左侧面板"
@@ -7166,6 +7286,16 @@ msgid ""
 "Open pre-flight dialog to preview and execute the file copy and "
 "delete operations"
 msgstr "打開同步執行視窗，最後確認並執行選定的複製和刪除操作"
+
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr "在內建程式碼與文字編輯器中開啟選取的檔案，支援尋找/取代、行號顯示與多分頁編輯。"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr "在唯讀檢視器中開啟選取的檔案。支援語法標記、十六進位、影像、Markdown 與音訊預覽。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -7191,6 +7321,12 @@ msgstr "使用系統關聯程式開啟"
 
 msgid "Open with built-in hex viewer"
 msgstr "使用內建十六進位檢視器開啟"
+
+msgid "Open with built-in text editor"
+msgstr "使用內建文字編輯器開啟"
+
+msgid "Open with built-in text viewer"
+msgstr "使用內建文字檢視器開啟"
 
 #: src/atbcmder/ui/permission_onboarding.py:163
 #: src/atbcmder/ui/permission_onboarding.py:193
@@ -7448,6 +7584,9 @@ msgstr "页面尺寸 (第 1 页):"
 #: src/atbcmder/ui/options/page_editor.py:109
 msgid "Parameters:"
 msgstr "參數:"
+
+msgid "Parent Directory"
+msgstr "上層目錄"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Password Protected"
@@ -8086,6 +8225,9 @@ msgstr "重新整理且不清除選擇"
 msgid "Refresh file list"
 msgstr "重新整理檔案列表"
 
+msgid "Refresh file list (F9 / Fn+F9 on macOS)"
+msgstr "刷新檔案清單（macOS 上為 F9 / Fn+F9）"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:270
 msgid "Refresh network connections"
 msgstr "重新整理網路連線"
@@ -8128,6 +8270,11 @@ msgstr "Reload"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "重新載入檔案"
+
+msgid ""
+"Reload directory contents, file attributes, and disk storage sta"
+"ts to reflect filesystem updates."
+msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計，以反映檔案系統變更。"
 
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
@@ -8454,6 +8601,9 @@ msgstr "風險"
 msgid "Root (/)"
 msgstr "根目錄 (/)"
 
+msgid "Root Directory"
+msgstr "根目錄"
+
 #: src/atbcmder/ui/permission_onboarding.py:135
 msgid "Root Directory Access Granted"
 msgstr "已授予根目錄访问權限"
@@ -8650,6 +8800,11 @@ msgstr "儲存標籤组"
 msgid "Save Tabs to File"
 msgstr "将標籤页儲存到檔案"
 
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr "儲存作用中分頁、開啟的目錄與視窗配置，然後正常結束應用程式。"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
 msgstr "儲存並連線至此伺服器"
@@ -8800,6 +8955,9 @@ msgstr "搜尋配置"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "搜尋文档 (Ctrl+F)"
+
+msgid "Search Files"
+msgstr "搜尋檔案"
 
 msgid "Search Results"
 msgstr "搜尋結果"
@@ -10488,6 +10646,9 @@ msgstr "在面板间切换焦点"
 msgid "Swap Left and Right directories and re-compare"
 msgstr "對調左右目錄位置並立即重新比對"
 
+msgid "Swap Panels"
+msgstr "對調面板"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "交换焦点之间面板"
@@ -10501,6 +10662,11 @@ msgstr "開關活動面板"
 
 msgid "Switch Between Tabs"
 msgstr "在選項卡之間切換"
+
+msgid ""
+"Switch the panel to this mounted disk or volume. Displays free s"
+"pace indicator."
+msgstr "將面板切換至此掛載的磁碟或磁碟區。顯示可用空間指示條。"
 
 #: src/atbcmder/ui/main_window.py:1663
 msgid "Switch to &Previous Tab"
@@ -10546,6 +10712,9 @@ msgstr "同步資料夾(&C)..."
 
 msgid "Sync Errors Summary"
 msgstr "同步錯誤摘要"
+
+msgid "Sync Paths"
+msgstr "同步路徑"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -10593,6 +10762,11 @@ msgstr "同步从目錄"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "同步目錄"
+
+msgid ""
+"Synchronize the opposite panel's directory into the current acti"
+"ve panel."
+msgstr "將對向面板的目錄路徑同步至目前作用中的面板。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:465
 msgid "Synchronize with External Tool"
@@ -10900,6 +11074,9 @@ msgstr "縮圖視圖"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:993
 msgid "Thumbnails"
 msgstr "縮圖"
+
+msgid "Thumbnails View"
+msgstr "縮圖檢視"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:471
 msgid "Thumbnails View Mode"
@@ -11409,6 +11586,9 @@ msgstr "全部取消標記"
 msgid "UnmarkEverything"
 msgstr "取消選取全部項目"
 
+msgid "Unpack archive contents into the active or opposite panel."
+msgstr "將封存檔內容解壓縮至使用中或對向面板。"
+
 #: src/atbcmder/ui/editor/window.py:1005
 msgid "Unsaved Changes"
 msgstr "未儲存的更改"
@@ -11627,7 +11807,7 @@ msgstr "查看更新日志"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:490
 msgid "View File"
-msgstr "查看檔案"
+msgstr "檢視檔案"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:492
 msgid "View File Details"
@@ -11672,6 +11852,9 @@ msgstr "作為壓縮檔瀏覽"
 #: src/atbcmder/core/commands/dummy_i18n.py:401
 msgid "View file"
 msgstr "查看檔案"
+
+msgid "View file (F3 / Fn+F3 on macOS)"
+msgstr "查看檔案（macOS 上為 F3 / Fn+F3）"
 
 msgid "View in Activity Monitor…"
 msgstr "在活動監視器中檢視…"
@@ -12251,7 +12434,7 @@ msgstr "● 已修改"
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"
 ". Go to Tools → Grant Filesystem Access… to fix this."
-msgstr "⚠ 尚未授與完整磁碟取用權限，部分系統與個人資料夾可能無法存取。請前往工具 → 授與完整磁碟取用權限… 進行授權。"
+msgstr "⚠ 尚未授與完整磁碟取用權限，部分系統與個人資料夾可能無法存取。請前往 工具 → 授與完整磁碟取用權限… 進行授權。"
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr "⚠️ 已達到流媒體限制 (50MB)。使用滑桿進一步導航。"
@@ -12314,22 +12497,4 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
-
-# 
-msgid ""
-msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <zh_TW@li.org>\nLanguage: zh_TW\nMIME-Vers"
-"ion: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Trans"
-"fer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "Open in Text Mode"
-msgstr "以文字模式開啟"
-
-msgid "Open with built-in text viewer"
-msgstr "使用內建文字檢視器開啟"
-
-msgid "Open with built-in text editor"
-msgstr "使用內建文字編輯器開啟"
 

@@ -2698,6 +2698,11 @@ msgstr "선택한 파일 복사"
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue (macOS: Fn+F5)."
+msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다 (macOS: Fn+F5)."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue and collision resolution."
 msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다. 백그라운드 대기열 및 충돌 처리를 지원합니다."
 
@@ -2929,6 +2934,11 @@ msgid ""
 "Create one or multiple nested directories at the current path (e"
 ".g. src/utils)."
 msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다(예: src/utils)."
+
+msgid ""
+"Create one or multiple nested directories at the current path (m"
+"acOS: Fn+F7)."
+msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다 (macOS: Fn+F7)."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
@@ -6583,8 +6593,18 @@ msgstr "선택한 파일 이동"
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete (macOS: Fn+F8)."
+msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 영구 삭제됩니다 (macOS: Fn+F8)."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete immediately."
 msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 즉시 영구 삭제됩니다."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks (macOS: Fn+F6)."
+msgstr "선택한 항목을 반대쪽 패널로 이동하거나 디스크 간 복사 없이 이름을 바꿉니다 (macOS: Fn+F6)."
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7334,8 +7354,20 @@ msgstr "동기화 실행 대화상자를 열어 복사 및 삭제 작업을 최�
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+msgstr "선택한 파일을 내장 텍스트 편집기에서 엽니다. 찾기/바꾸기, 줄 번호, 다중 탭 편집 지원 (macOS: Fn+F4)."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/"
 "replace, line numbers, and multi-tab editing."
 msgstr "선택한 파일을 내장 텍스트 편집기에서 엽니다. 찾기/바꾸기, 줄 번호, 다중 탭 편집을 지원합니다."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+msgstr ""
+"선택한 파일을 읽기 전용 뷰어에서 엽니다. 구문 강조, 16진수, 이미지, 마크다운 및 오디오 미리보기 지원 (ma"
+"cOS: Fn+F3)."
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8327,6 +8359,11 @@ msgstr "파일 다시 불러오기"
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
+"ts (macOS: Fn+F9)."
+msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침합니다 (macOS: Fn+F9)."
+
+msgid ""
+"Reload directory contents, file attributes, and disk storage sta"
 "ts to reflect filesystem updates."
 msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침하여 최신 상태를 반영합니다."
 
@@ -8855,6 +8892,11 @@ msgstr "탭 저장"
 #: src/atbcmder/ui/file_panel.py:1367
 msgid "Save Tabs to File"
 msgstr "탭을 파일에 저장"
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application (macOS: Fn+F10)."
+msgstr "활성 탭, 열려 있는 디렉터리 및 창 레이아웃을 저장하고 종료합니다 (macOS: Fn+F10)."
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"

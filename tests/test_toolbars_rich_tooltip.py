@@ -52,9 +52,14 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
     win = MainWindow()
     found_search = False
     found_rename = False
+    from atbcmder.ui.rich_tooltip import RichToolTipManager
+    from PySide6.QtCore import QEvent
+
     for act in win.main_toolbar.actions():
         w = win.main_toolbar.widgetForAction(act)
         if w and hasattr(w, "_rich_tooltip_data"):
+            tip_ev = QEvent(QEvent.Type.ToolTip)
+            assert RichToolTipManager.instance().eventFilter(w, tip_ev) is True
             data = w._rich_tooltip_data
             if data.title == "Search Files":
                 found_search = True

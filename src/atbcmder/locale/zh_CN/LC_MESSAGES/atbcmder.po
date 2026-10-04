@@ -2691,6 +2691,11 @@ msgstr "复制所选文件"
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue (macOS: Fn+F5)."
+msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列（macOS: Fn+F5）。"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue and collision resolution."
 msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列与文件冲突处理。"
 
@@ -2922,6 +2927,11 @@ msgid ""
 "Create one or multiple nested directories at the current path (e"
 ".g. src/utils)."
 msgstr "在当前路径下创建单个或多层嵌套目录（例如 src/utils）。"
+
+msgid ""
+"Create one or multiple nested directories at the current path (m"
+"acOS: Fn+F7)."
+msgstr "在当前路径下创建单个或多层嵌套目录（macOS: Fn+F7）。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
@@ -6603,8 +6613,18 @@ msgstr "移动所选文件"
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete (macOS: Fn+F8)."
+msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除（macOS: Fn+F8）。"
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete immediately."
 msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除。"
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks (macOS: Fn+F6)."
+msgstr "将选定项目移动到对面面板，或就地重命名（无需跨磁盘复制数据，macOS: Fn+F6）。"
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7366,8 +7386,18 @@ msgstr "打开同步执行窗口，最后确认并执行选定的复制和删除
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+msgstr "在内置代码和文本编辑器中打开选定文件，支持查找/替换、行号显示和多标签页编辑（macOS: Fn+F4）。"
+
+msgid ""
+"Open selected file in built-in code and text editor with search/"
 "replace, line numbers, and multi-tab editing."
 msgstr "在内置代码和文本编辑器中打开选定文件，支持查找/替换、行号显示和多标签页编辑。"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+msgstr "在只读查看器中打开选定文件。支持语法高亮、十六进制、图像、Markdown 和音频预览（macOS: Fn+F3）。"
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8360,6 +8390,11 @@ msgstr "重新加载文件"
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
+"ts (macOS: Fn+F9)."
+msgstr "重新加载目录内容、文件属性和磁盘空间统计（macOS: Fn+F9）。"
+
+msgid ""
+"Reload directory contents, file attributes, and disk storage sta"
 "ts to reflect filesystem updates."
 msgstr "重新加载目录内容、文件属性和磁盘空间统计，以反映文件系统的最新变动。"
 
@@ -8894,6 +8929,11 @@ msgstr "保存标签组"
 #: src/atbcmder/ui/file_panel.py:1367
 msgid "Save Tabs to File"
 msgstr "将标签页保存到文件"
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application (macOS: Fn+F10)."
+msgstr "保存活动标签页、打开的目录与窗口布局，然后安全退出应用程序（macOS: Fn+F10）。"
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"

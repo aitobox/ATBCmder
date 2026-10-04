@@ -258,9 +258,16 @@ class RichToolTipManager(QObject):
 
         if isinstance(watched, QWidget):
             if event.type() == QEvent.Type.ToolTip:
-                # Suppress native tooltip for widgets that have rich tooltip attached
-                if getattr(watched, "_rich_tooltip_data", None):
-                    return True
+                # Suppress native tooltip for widgets or ancestors that have rich tooltip attached
+                w: Optional[QWidget] = watched
+                while w is not None:
+                    if getattr(w, "_rich_tooltip_data", None):
+                        from PySide6.QtWidgets import QToolTip
+                        QToolTip.hideText()
+                        event.accept()
+                        return True
+                    parent = w.parent()
+                    w = parent if isinstance(parent, QWidget) else None
             elif event.type() == QEvent.Type.Enter:
                 data = getattr(watched, "_rich_tooltip_data", None)
                 if data:
@@ -285,7 +292,13 @@ def attach_rich_tooltip(target: QWidget, key_or_data: Union[str, TooltipData]) -
         return
 
     setattr(target, "_rich_tooltip_data", data)
-    target.setToolTip(f"{data.title} ({data.shortcut})\n{data.description}" if data.shortcut else f"{data.title}\n{data.description}")
+    target.setProperty("_rich_tooltip_data", data)
+    # Clear native Qt tooltip to eliminate duplicate tooltips
+    target.setToolTip("")
+    if hasattr(target, "defaultAction"):
+        act = target.defaultAction()
+        if act is not None:
+            act.setToolTip("")
     mgr = RichToolTipManager.instance()
     target.removeEventFilter(mgr)
     target.installEventFilter(mgr)

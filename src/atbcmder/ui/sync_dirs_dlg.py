@@ -2355,9 +2355,10 @@ class SyncDirsDialog(QDialog):
         if dir_header:
             dir_header.setToolTip(tr("Double-click to change sync action"))
         self.compare_btn.setText(tr("Compare"))
-        self.compare_btn.setToolTip(tr("Scan both directories and list all differences between them"))
+        from .rich_tooltip import update_rich_tooltip
+        update_rich_tooltip(self.compare_btn, "dlg_sync_compare")
         self.sync_btn.setText(tr("Synchronize"))
-        self.sync_btn.setToolTip(tr("Open pre-flight dialog to preview and execute the file copy and delete operations"))
+        update_rich_tooltip(self.sync_btn, "dlg_sync_sync")
         self.stop_btn.setText(tr("Stop"))
         self.stop_btn.setToolTip(tr("Immediately cancel the ongoing directory comparison or file synchronization"))
         close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)

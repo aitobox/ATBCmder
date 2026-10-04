@@ -2700,6 +2700,11 @@ msgstr "選択したファイルをコピー"
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue (macOS: Fn+F5)."
+msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします（macOS: Fn+F5）。"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue and collision resolution."
 msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします。バックグラウンドキューと競合解決に対応しています。"
 
@@ -2931,6 +2936,11 @@ msgid ""
 "Create one or multiple nested directories at the current path (e"
 ".g. src/utils)."
 msgstr "現在のパスに単一または階層化されたディレクトリを作成します（例: src/utils）。"
+
+msgid ""
+"Create one or multiple nested directories at the current path (m"
+"acOS: Fn+F7)."
+msgstr "現在のパスに単一または階層化されたディレクトリを作成します（macOS: Fn+F7）。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
@@ -6587,8 +6597,18 @@ msgstr "選択したファイルを移動"
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete (macOS: Fn+F8)."
+msgstr "選択したファイルをゴミ箱に移動します。Shift キーで完全に削除（macOS: Fn+F8）。"
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete immediately."
 msgstr "選択したファイルをゴミ箱に移動します。Shift キーを押しながら実行すると完全に削除します。"
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks (macOS: Fn+F6)."
+msgstr "選択した項目を反対側のパネルに移動するか、その場で名前を変更します（macOS: Fn+F6）。"
 
 msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
@@ -7340,8 +7360,20 @@ msgstr "確認ダイアログを開き、マークされたコピーや削除を
 
 msgid ""
 "Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+msgstr "選択したファイルを内蔵エディタで開きます。検索/置換、行番号表示、マルチタブ編集に対応（macOS: Fn+F4）。"
+
+msgid ""
+"Open selected file in built-in code and text editor with search/"
 "replace, line numbers, and multi-tab editing."
 msgstr "選択したファイルを内蔵エディタで開きます。検索/置換、行番号表示、マルチタブ編集に対応しています。"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+msgstr ""
+"選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応"
+"（macOS: Fn+F3）。"
 
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
@@ -8335,6 +8367,11 @@ msgstr "ファイルを再読み込み"
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
+"ts (macOS: Fn+F9)."
+msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みします（macOS: Fn+F9）。"
+
+msgid ""
+"Reload directory contents, file attributes, and disk storage sta"
 "ts to reflect filesystem updates."
 msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みして最新状態を反映します。"
 
@@ -8863,6 +8900,11 @@ msgstr "タブを保存"
 #: src/atbcmder/ui/file_panel.py:1367
 msgid "Save Tabs to File"
 msgstr "タブをファイルに保存"
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application (macOS: Fn+F10)."
+msgstr "アクティブなタブ、開いているディレクトリ、レイアウトを保存して終了します（macOS: Fn+F10）。"
 
 msgid ""
 "Save active tabs, open directories, and window layout, then clea"

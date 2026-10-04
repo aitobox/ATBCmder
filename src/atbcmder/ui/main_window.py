@@ -1329,6 +1329,7 @@ class MainWindow(QMainWindow):
                         self.main_toolbar.addAction(action)
                         cid = item.command_id or action.property("command_id")
                         if cid and get_tooltip_data(cid):
+                            action.setToolTip("")
                             tb_widget = self.main_toolbar.widgetForAction(action)
                             if tb_widget:
                                 attach_rich_tooltip(tb_widget, cid)
@@ -1438,11 +1439,14 @@ class MainWindow(QMainWindow):
         # Append primary shortcut in dual format to tooltip if available
         tip_text = translated_desc
         if item.command_id:
-            from atbcmder.core.hotkeys import HotkeyManager
-            from atbcmder.utils.shortcut_formatter import format_dual_shortcut
-            keys = HotkeyManager().keys_for_command(item.command_id, "Main")
-            if keys:
-                tip_text = f"{translated_desc} ({format_dual_shortcut(keys[0])})"
+            if get_tooltip_data(item.command_id):
+                tip_text = ""
+            else:
+                from atbcmder.core.hotkeys import HotkeyManager
+                from atbcmder.utils.shortcut_formatter import format_dual_shortcut
+                keys = HotkeyManager().keys_for_command(item.command_id, "Main")
+                if keys:
+                    tip_text = f"{translated_desc} ({format_dual_shortcut(keys[0])})"
 
         action.setToolTip(tip_text)
         action.setStatusTip(translated_desc)
@@ -2289,6 +2293,9 @@ class MainWindow(QMainWindow):
             from atbcmder.utils.shortcut_formatter import format_dual_shortcut
             for action in actions:
                 if action.property("is_toolbar_action"):
+                    if get_tooltip_data(cmd):
+                        action.setToolTip("")
+                        continue
                     base_desc = action.property("base_desc")
                     if not base_desc:
                         global_info = get_registry().get_info(cmd)
@@ -2593,7 +2600,6 @@ class MainWindow(QMainWindow):
         for initial_label, msgid, tip_desc, slot in fkeys:
             btn = QPushButton(initial_label, getattr(self, "fkeys_widget", self))
             btn.setObjectName("FKeyButton")
-            btn.setToolTip(tip_desc)
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)

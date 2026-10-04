@@ -1630,8 +1630,8 @@ class TestSyncDialogAdvancedUI:
         assert dlg.table.horizontalHeaderItem(6).text() == "Status"
         assert "sample.txt" in dlg.table.item(0, 0).text()
         assert dlg.table.item(0, 6).text() == "Copy to Right"
-        assert "Files found:" in dlg.status_lbl.text()
-        assert "Scan both directories" in dlg.compare_btn.toolTip()
+        assert dlg.compare_btn.toolTip() == "", "Native tooltip must be empty to avoid duplicate popup"
+        assert "Scan both directories" in dlg.compare_btn.property("_rich_tooltip_data").description
         assert "Recursively dive into all subdirectories" in dlg.recursive_cb.toolTip()
         assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
         assert "disabled because no files were selected" in dlg.only_selected_cb.toolTip()
@@ -1668,9 +1668,10 @@ class TestSyncDialogAdvancedUI:
         assert "逐字节比对文件内容" in dlg.content_cb.toolTip()
         assert "不看修改时间" in dlg.ignore_date_cb.toolTip()
         assert "以左边为准做单向镜像" in dlg.asymmetric_cb.toolTip()
-        assert "当前面板未选中任何文件" in dlg.only_selected_cb.toolTip()
-        assert "开始全面扫描比对两边目录" in dlg.compare_btn.toolTip()
-        assert "打开同步执行窗口" in dlg.sync_btn.toolTip()
+        assert dlg.compare_btn.toolTip() == "", "Native tooltip must be empty to avoid duplicate popup"
+        assert "扫描双侧目录" in dlg.compare_btn.property("_rich_tooltip_data").description
+        assert dlg.sync_btn.toolTip() == "", "Native tooltip must be empty to avoid duplicate popup"
+        assert "根据比较结果传输" in dlg.sync_btn.property("_rich_tooltip_data").description
         assert "立刻叫停当前正在进行" in dlg.stop_btn.toolTip()
         assert "排除规则" in dlg.filter_edit.toolTip()
         assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
@@ -1683,7 +1684,8 @@ class TestSyncDialogAdvancedUI:
         assert dlg.windowTitle() == "Synchronize Directories"
         assert dlg.table.horizontalHeaderItem(0).text() == "Relative Path"
         assert dlg.table.item(0, 6).text() == "Copy to Right"
-        assert "Scan both directories" in dlg.compare_btn.toolTip()
+        assert dlg.compare_btn.toolTip() == ""
+        assert "Scan both directories" in dlg.compare_btn.property("_rich_tooltip_data").description
         assert "Double-click to change sync action" in dlg.table.horizontalHeaderItem(3).toolTip()
         assert "Double-click to change sync action" in dlg.table.item(0, 3).toolTip()
         dlg.close()

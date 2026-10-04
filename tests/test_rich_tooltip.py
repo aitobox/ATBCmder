@@ -45,15 +45,17 @@ def test_attach_and_update_rich_tooltip(qapp):
     btn = QPushButton("Test Button")
     attach_rich_tooltip(btn, "fkey_F3")
 
-    # Verify fallback plain tooltip is set
-    fallback = btn.toolTip()
-    assert "View File" in fallback
-    assert "F3" in fallback
+    # Verify native tooltip is suppressed (empty string) to prevent duplicate tooltips
+    assert btn.toolTip() == ""
+    data = getattr(btn, "_rich_tooltip_data")
+    assert data.title == "View File"
+    assert "F3" in data.shortcut
 
     # Update tooltip
     update_rich_tooltip(btn, "fkey_F4")
-    new_fallback = btn.toolTip()
-    assert "Edit File" in new_fallback
+    assert btn.toolTip() == ""
+    new_data = getattr(btn, "_rich_tooltip_data")
+    assert new_data.title == "Edit File"
 
 
 def test_attach_with_direct_tooltip_data(qapp):
@@ -66,7 +68,7 @@ def test_attach_with_direct_tooltip_data(qapp):
     )
     attach_rich_tooltip(btn, data)
     assert getattr(btn, "_rich_tooltip_data") == data
-    assert "Custom Action" in btn.toolTip()
+    assert btn.toolTip() == ""
 
 
 def test_attach_with_invalid_key_does_not_crash(qapp):

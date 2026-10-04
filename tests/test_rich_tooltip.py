@@ -247,13 +247,41 @@ def test_manager_auto_hide_and_keypress_dismissal(qapp):
 
 
 def test_interactive_tooltip_theme_adaptation(qapp):
+    from PySide6.QtGui import QColor, QPalette
     tip = InteractiveToolTip()
     data = TooltipData("Theme Test", "Checking adaptive theme styling.", "⌘T", "https://cmder.aitobox.com")
     tip.set_data(data)
     assert tip.isVisible() is False
     assert tip.title_label.text() == "Theme Test"
-    # Call apply_theme directly to verify it executes cleanly
+
+    # Dark mode test
+    pal = qapp.palette()
+    pal.setColor(QPalette.ColorRole.Window, QColor(30, 30, 30))
+    qapp.setPalette(pal)
     tip.apply_theme()
-    assert tip.styleSheet() != ""
+    assert "0.80" in tip.styleSheet()
+    assert "rgba(30, 30, 32, 0.80)" in tip.styleSheet()
+    tip.show()
+    p_dark = tip.grab().toImage().pixel(20, 20)
+    a_d = (p_dark >> 24) & 0xFF
+    assert abs(a_d - 204) <= 2  # 80% opacity
+
+    # Light mode test
+    pal.setColor(QPalette.ColorRole.Window, QColor(240, 240, 240))
+    qapp.setPalette(pal)
+    tip.apply_theme()
+    assert "0.80" in tip.styleSheet()
+    assert "rgba(250, 250, 252, 0.80)" in tip.styleSheet()
+    tip.show()
+    p_light = tip.grab().toImage().pixel(20, 20)
+    a_l = (p_light >> 24) & 0xFF
+    assert abs(a_l - 204) <= 2  # 80% opacity
+
+    # Corner rounded transparency check
+    p_corner = tip.grab().toImage().pixel(0, 0)
+    assert ((p_corner >> 24) & 0xFF) == 0
+
+    tip.close()
+
 
 

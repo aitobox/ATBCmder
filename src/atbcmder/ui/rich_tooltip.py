@@ -6,12 +6,14 @@ from typing import Optional, Union
 
 import shiboken6
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QTimer, QUrl, Qt
-from PySide6.QtGui import QCursor, QDesktopServices, QGuiApplication, QPalette
+from PySide6.QtGui import QCursor, QDesktopServices, QGuiApplication, QPainter, QPaintEvent, QPalette
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QStyle,
+    QStyleOption,
     QVBoxLayout,
     QWidget,
 )
@@ -32,6 +34,7 @@ class InteractiveToolTip(QFrame):
         )
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setMouseTracking(True)
         self._doc_url: str = ""
 
@@ -67,8 +70,14 @@ class InteractiveToolTip(QFrame):
 
         self.apply_theme()
 
+    def paintEvent(self, event: QPaintEvent) -> None:
+        opt = QStyleOption()
+        opt.initFrom(self)
+        painter = QPainter(self)
+        self.style().drawPrimitive(QStyle.PrimitiveElement.PE_Widget, opt, painter, self)
+
     def apply_theme(self) -> None:
-        """Apply dynamic light or dark styling matching application palette."""
+        """Apply dynamic light or dark styling matching application palette with 80% opacity."""
         is_dark = True
         app = QApplication.instance()
         if app is not None:
@@ -79,7 +88,7 @@ class InteractiveToolTip(QFrame):
         if is_dark:
             self.setStyleSheet("""
                 InteractiveToolTip {
-                    background-color: rgba(36, 36, 38, 0.96);
+                    background-color: rgba(30, 30, 32, 0.80);
                     border: 1px solid rgba(255, 255, 255, 0.18);
                     border-radius: 8px;
                 }
@@ -88,7 +97,7 @@ class InteractiveToolTip(QFrame):
             self.title_label.setStyleSheet("font-weight: 600; font-size: 13px; color: #FFFFFF;")
             self.shortcut_badge.setStyleSheet("""
                 background-color: rgba(255, 255, 255, 0.12);
-                border: 1px solid rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.20);
                 border-radius: 4px;
                 padding: 2px 5px;
                 font-size: 11px;
@@ -100,7 +109,7 @@ class InteractiveToolTip(QFrame):
         else:
             self.setStyleSheet("""
                 InteractiveToolTip {
-                    background-color: rgba(255, 255, 255, 0.97);
+                    background-color: rgba(250, 250, 252, 0.80);
                     border: 1px solid rgba(0, 0, 0, 0.15);
                     border-radius: 8px;
                 }

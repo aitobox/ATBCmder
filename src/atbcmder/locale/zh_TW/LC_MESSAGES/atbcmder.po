@@ -49,7 +49,7 @@ msgid "%1 applications"
 msgstr "%1 個應用程式"
 
 msgid "%d %s occurred."
-msgstr "發生了 %d %s。"
+msgstr "發生 %d 次%s。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -827,6 +827,9 @@ msgstr "進階过滤器"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "高级功能（存档、搜索、同步、网络）"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "已將全部 %d 個比較項目複製到剪貼簿。"
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1139,6 +1142,9 @@ msgstr "作者:"
 msgid "Auto Refresh"
 msgstr "自動重新整理"
 
+msgid "Auto indent"
+msgstr "自動縮排"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "自動複製選擇"
@@ -1371,6 +1377,9 @@ msgstr "CRC/模式"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV 檔案 (*.csv);;所有檔案 (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV 檔案 (*.csv);;文字報告 (*.txt);;所有檔案 (*)"
@@ -1895,6 +1904,10 @@ msgstr "CocoaPods 快取"
 msgid "Collapse All"
 msgstr "全部折疊"
 
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Color Tags (macOS)"
+msgstr "顏色標籤 (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2065,6 +2078,9 @@ msgstr "比較 檔案"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "正在比較: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "正在比較: %s (%d 項)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2345,7 +2361,10 @@ msgid "Confirm file overwrite conflicts"
 msgstr "確認檔案覆寫冲突"
 
 msgid "Confirm overwrite of existing files"
-msgstr "確認覆蓋現有檔案"
+msgstr "覆蓋現有檔案前確認"
+
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "覆蓋現有檔案前確認 (將覆蓋 %d 個檔案)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
@@ -2478,6 +2497,12 @@ msgstr "複製"
 msgid "Copy (to clipboard)"
 msgstr "複製 (到剪贴板)"
 
+msgid "Copy All"
+msgstr "全部複製"
+
+msgid "Copy All to Clipboard"
+msgstr "複製全部到剪貼簿"
+
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
 msgstr "複製缓冲区"
@@ -2579,7 +2604,7 @@ msgstr "複製选定檔案名"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:151
 msgid "Copy Selected to Clipboard"
-msgstr "複製选定项到剪贴板"
+msgstr "複製選取項目到剪貼簿"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:174
 msgid "Copy Selection"
@@ -3180,6 +3205,15 @@ msgstr "从右侧刪除"
 msgid "Delete from Right (%d %s)"
 msgstr "從右側刪除 (%d %s)"
 
+msgid "Delete on Both"
+msgstr "兩側均刪除"
+
+msgid "Delete on Both (%d %s)"
+msgstr "兩側均刪除 (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "兩側均刪除 (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "在左側刪除 (-X)"
 
@@ -3311,7 +3345,7 @@ msgid "Dir/File Conflict"
 msgstr "目錄/檔案冲突"
 
 msgid "Dir/File Conflict Warning"
-msgstr "資料夾/檔案衝突警告"
+msgstr "目錄/檔案衝突警告"
 
 msgid "Direction"
 msgstr "方向"
@@ -3414,6 +3448,10 @@ msgstr "DirectoryLoader：沒有為方案「%s」註冊驅動程式"
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "禁用自動重新整理"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Disabled"
+msgstr "已停用"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3652,6 +3690,9 @@ msgstr "複製目前標籤页"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "複製选中的连接"
+
+msgid "Duplicates"
+msgstr "重複項"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4146,6 +4187,12 @@ msgstr ""
 "遠端網路連線（網路→快速連線...）。請造訪 <a href=\"https://cmder.aitobox.com\">cmd"
 "er.aitobox.com</a> 取得指南。"
 
+msgid "Export / Copy"
+msgstr "匯出 / 複製"
+
+msgid "Export Comparison to CSV"
+msgstr "匯出比較結果為 CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4161,12 +4208,21 @@ msgstr "匯出失敗"
 msgid "Export Report..."
 msgstr "匯出報告..."
 
+msgid "Export Succeeded"
+msgstr "匯出成功"
+
 msgid "Export Successful"
 msgstr "匯出成功"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "导出 配置 到 檔案"
+
+msgid "Export to CSV..."
+msgstr "匯出為 CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "已成功匯出 %d 項至:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4630,6 +4686,13 @@ msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
 "ht: %d, Conflict/Skip: %d)"
 msgstr "找到的檔案：%d（等於：%d，→ 右：%d，← 左：%d，刪除右：%d，衝突/跳過：%d）"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"找到檔案: %d  (相同: %d, → 複製到右側: %d, ← 複製到左側: %d, 刪除右側: %d, 刪除左側: %d,"
+" 兩側均刪除: %d, 衝突/略過: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -5690,7 +5753,7 @@ msgstr "無效的正規表示式: %s"
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
 msgid "Invert Selection"
-msgstr "反向選擇"
+msgstr "反向選取"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:175
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5834,7 +5897,7 @@ msgid "Left Size"
 msgstr "左尺寸"
 
 msgid "Left directory does not exist:\n%s"
-msgstr "左側目錄不存在：\n%s"
+msgstr "左側目錄不存在:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -5926,6 +5989,10 @@ msgstr "列表视图模式"
 #: src/atbcmder/core/commands/dummy_i18n.py:157
 msgid "List view"
 msgstr "列表 视图"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Live-sync interval:"
+msgstr "即時同步間隔："
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
@@ -6982,6 +7049,10 @@ msgstr "不排序"
 msgid "No special cleanup recommendations for this directory."
 msgstr "該目錄暫無特殊清理建議。"
 
+#: src/atbcmder/core/fs_model.py
+msgid "No tag"
+msgstr "無標籤"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7017,6 +7088,9 @@ msgstr "未連接"
 
 msgid "Notebook file is empty or missing."
 msgstr "筆記本文件為空或遺失。"
+
+msgid "Nothing to Export"
+msgstr "沒有可匯出的內容"
 
 msgid "Nothing to Synchronize"
 msgstr "沒有什麼需要同步的"
@@ -7067,13 +7141,13 @@ msgid ""
 "One or more operations replace a directory with a file or a file"
 " with a directory.\nExisting target items will be replaced. Do y"
 "ou want to continue?"
-msgstr "有一項或多項操作將以檔案取代資料夾或以資料夾取代檔案。\n現有目標項目將被取代。是否繼續？"
+msgstr "一項或多項操作將以檔案取代目錄或以目錄取代檔案。\n目標位置的現有項目將被取代。是否繼續？"
 
 msgid "Only selected"
-msgstr "僅同步選取項目"
+msgstr "僅選取項目"
 
 msgid "Only selected (%d)"
-msgstr "僅同步選取項目 (%d)"
+msgstr "僅選取項目 (%d)"
 
 msgid "Opacity:"
 msgstr "不透明度:"
@@ -8478,6 +8552,12 @@ msgstr "正在還原... 请稍候。"
 msgid "Reuse existing tab when possible"
 msgstr "尽可能重复使用现有標籤"
 
+msgid "Reveal Left in Finder"
+msgstr "在 Finder 中顯示左側項目"
+
+msgid "Reveal Right in Finder"
+msgstr "在 Finder 中顯示右側項目"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "在 Finder 中顯示"
@@ -8522,7 +8602,7 @@ msgid "Right Size"
 msgstr "合適的尺寸"
 
 msgid "Right directory does not exist:\n%s"
-msgstr "正確的目錄不存在：\n%s"
+msgstr "右側目錄不存在:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
@@ -9364,7 +9444,7 @@ msgid "Selected items"
 msgstr "选定的項目"
 
 msgid "Selection"
-msgstr "選擇"
+msgstr "選取"
 
 #: src/atbcmder/ui/main_window.py:5486
 msgid "Selection cleared"
@@ -9747,6 +9827,9 @@ msgstr "顯示水平標籤"
 msgid "Show Latest Only"
 msgstr "僅顯示最新的"
 
+msgid "Show Left in File Manager"
+msgstr "在檔案管理器中顯示左側項目"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -9808,6 +9891,9 @@ msgstr "顯示快速过滤器栏"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "顯示重命名对话框"
+
+msgid "Show Right in File Manager"
+msgstr "在檔案管理器中顯示右側項目"
 
 msgid "Show Schema DDL"
 msgstr "顯示架構 DDL"
@@ -9917,6 +10003,10 @@ msgstr "顯示隱藏的路徑段"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "顯示 日志 視窗"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Show macOS Finder color tags in file panel"
+msgstr "在檔案面板中顯示 macOS Finder 顏色標籤"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10107,6 +10197,9 @@ msgstr "單一浮水印"
 msgid "Single Page"
 msgstr "单页"
 
+msgid "Singles"
+msgstr "單打"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10155,6 +10248,9 @@ msgstr "跳過/不執行任何操作 (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "全部跳過"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "略過 / 衝突: %d 項 (將不會同步)"
 
 msgid "Slide %d / %d"
 msgstr "投影片 %d / %d"
@@ -10565,6 +10661,9 @@ msgstr "交換 / 記憶體壓力:"
 msgid "Swap Focus Between Panels"
 msgstr "在面板间切换焦点"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "交換左右目錄並重新比較"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "交换 焦点 之间 面板"
@@ -10620,6 +10719,9 @@ msgstr "符号链接"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "同步檔案夹(&C)..."
+
+msgid "Sync Errors Summary"
+msgstr "同步錯誤摘要"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -10677,7 +10779,7 @@ msgstr "与外部工具同步"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:241
 msgid "Synchronized %d %s successfully."
-msgstr "成功同步了 %d 个 %s。"
+msgstr "已成功同步 %d 個%s。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
@@ -10920,8 +11022,11 @@ msgid ""
 "type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
 "d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"無法確定主機「{host}」的真實性。\n\n密鑰類型：{key_type}\n指紋：{fp}\n\n您想連線並信任該主機嗎？\n"
-"密鑰將保存到 ~/.ssh/known_hosts。"
+"無法確定主機「{host}」的真實性。\n\n密鑰類型：{key_type}\n指紋：{fp}\n\n您想連線並信任該主機嗎？\"
+"n密鑰將保存到 ~/.ssh/known_hosts。"
+
+msgid "The comparison list is currently empty."
+msgstr "比較列表目前為空。"
 
 msgid "The directory '%1' does not exist."
 msgstr "目錄「%1」不存在。"
@@ -11967,6 +12072,9 @@ msgstr "線寬:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "通配符過濾器，例如*.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "萬用字元篩選器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "視窗位置和會話已儲存"
 
@@ -12130,12 +12238,15 @@ msgid ""
 ", [h][m][s]=Time"
 msgstr "[N]=名稱, [N1-5]=字符 1-5, [E]=扩展名, [C]=计数器, [Y][M][D]=日期, [h][m][s]=时间"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[選取: %d / %d 項, 左側: %s, 右側: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[语义] %s $"
 
 msgid "[Warning: %d paths permission denied]"
-msgstr "[警告: %d 個路徑權限不足]"
+msgstr "[警告: %d 個路徑權限不足被拒絕]"
 
 msgid "bytes"
 msgstr "位元組"
@@ -12271,6 +12382,9 @@ msgstr "• 從右側刪除：%d 項"
 msgid "… and %d more"
 msgstr "… 以及另外 %d 个"
 
+msgid "← Copy Left"
+msgstr "← 向左複製"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← 向左複製/向右刪除"
 
@@ -12283,6 +12397,9 @@ msgstr "← 上一个"
 
 msgid "→ Copy Right"
 msgstr "→ 版權"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ 衝突/跳過"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12336,6 +12453,9 @@ msgstr "⚠️ 已達到流媒體限制 (50MB)。使用滑桿進一步導航。"
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight 搜尋中..."
 
+msgid "✕ Delete"
+msgstr "✕ 刪除"
+
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ 已啟用 ATBCmder Pro"
 
@@ -12387,23 +12507,4 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Color Tags (macOS)"
-msgstr "顏色標籤 (macOS)"
-
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Show macOS Finder color tags in file panel"
-msgstr "在檔案面板中顯示 macOS Finder 顏色標籤"
-
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Live-sync interval:"
-msgstr "即時同步間隔："
-
-#: src/atbcmder/ui/options/page_fileview.py
-msgid "Disabled"
-msgstr "已停用"
-
-#: src/atbcmder/core/fs_model.py
-msgid "No tag"
-msgstr "無標籤"
 

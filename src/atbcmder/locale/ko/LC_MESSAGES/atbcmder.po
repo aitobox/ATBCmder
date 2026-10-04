@@ -49,7 +49,7 @@ msgid "%1 applications"
 msgstr "%1개의 애플리케이션"
 
 msgid "%d %s occurred."
-msgstr "%d %s이(가) 발생했습니다."
+msgstr "%d개 %s이(가) 발생했습니다."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -839,6 +839,9 @@ msgstr "고급 필터"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "고급 기능(아카이브, 검색, 동기화, 네트워크)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "모든 %d개 비교 항목이 클립보드에 복사되었습니다."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1157,6 +1160,9 @@ msgstr "작성자:"
 msgid "Auto Refresh"
 msgstr "자동 새로고침"
 
+msgid "Auto indent"
+msgstr "자동 들여쓰기"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "자동 복사 선택"
@@ -1390,6 +1396,9 @@ msgstr "CRC/모드"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF(윈도우)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV 파일(*.csv);;모든 파일(*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV 파일(*.csv);;텍스트 보고서(*.txt);;모든 파일(*)"
@@ -1916,6 +1925,9 @@ msgstr "CocoaPod 캐시"
 msgid "Collapse All"
 msgstr "모두 축소"
 
+msgid "Color Tags (macOS)"
+msgstr "색상 태그(macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2086,6 +2098,9 @@ msgstr "파일 비교"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "비교 중: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "비교 중: %s (%d개 항목)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2368,6 +2383,9 @@ msgstr "파일 덮어쓰기 충돌 확인"
 msgid "Confirm overwrite of existing files"
 msgstr "기존 파일 덮어쓰기 확인"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "기존 파일 덮어쓰기 확인 (%d개 덮어씀)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2499,6 +2517,12 @@ msgstr "복사"
 msgid "Copy (to clipboard)"
 msgstr "복사(클립보드로)"
 
+msgid "Copy All"
+msgstr "모두 복사"
+
+msgid "Copy All to Clipboard"
+msgstr "전체 클립보드로 복사"
+
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
 msgstr "버퍼 복사"
@@ -2600,7 +2624,7 @@ msgstr "선택한 파일 이름 복사"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:151
 msgid "Copy Selected to Clipboard"
-msgstr "선택한 항목을 클립보드에 복사"
+msgstr "선택 항목 클립보드로 복사"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:174
 msgid "Copy Selection"
@@ -3201,6 +3225,15 @@ msgstr "오른쪽에서 삭제"
 msgid "Delete from Right (%d %s)"
 msgstr "오른쪽에서 삭제(%d %s)"
 
+msgid "Delete on Both"
+msgstr "양쪽 모두에서 삭제"
+
+msgid "Delete on Both (%d %s)"
+msgstr "양쪽 모두에서 삭제 (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "양쪽 모두에서 삭제 (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "왼쪽에서 삭제(-X)"
 
@@ -3435,6 +3468,9 @@ msgstr "DirectoryLoader: '%s' 구성표에 등록된 드라이버가 없습니�
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "자동 새로고침 비활성화"
+
+msgid "Disabled"
+msgstr "장애인"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3673,6 +3709,9 @@ msgstr "현재 탭 복제"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "선택한 연결 복제"
+
+msgid "Duplicates"
+msgstr "중복"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4170,6 +4209,12 @@ msgstr ""
 "보려면 <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을"
 " 방문하세요."
 
+msgid "Export / Copy"
+msgstr "내보내기 / 복사"
+
+msgid "Export Comparison to CSV"
+msgstr "비교 결과를 CSV로 내보내기"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4185,12 +4230,21 @@ msgstr "내보내기 실패"
 msgid "Export Report..."
 msgstr "보고서 내보내기..."
 
+msgid "Export Succeeded"
+msgstr "내보내기가 성공했습니다"
+
 msgid "Export Successful"
 msgstr "내보내기 성공"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "구성을 파일로 내보내기"
+
+msgid "Export to CSV..."
+msgstr "CSV로 내보내기..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d개 항목을 다음 위치로 성공적으로 내보냈습니다:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4654,6 +4708,13 @@ msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
 "ht: %d, Conflict/Skip: %d)"
 msgstr "찾은 파일: %d(동일: %d, → 오른쪽: %d, ← 왼쪽: %d, 오른쪽 삭제: %d, 충돌/건너뛰기: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"발견된 파일: %d  (일치: %d, → 오른쪽: %d, ← 왼쪽: %d, 오른쪽 삭제: %d, 왼쪽 삭제: %d,"
+" 양쪽 삭제: %d, 충돌/건너뜀: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -5858,7 +5919,7 @@ msgid "Left Size"
 msgstr "왼쪽 크기"
 
 msgid "Left directory does not exist:\n%s"
-msgstr "왼쪽 디렉토리가 존재하지 않습니다:\n%s"
+msgstr "왼쪽 디렉터리가 존재하지 않습니다:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -5950,6 +6011,9 @@ msgstr "목록 보기 모드"
 #: src/atbcmder/core/commands/dummy_i18n.py:157
 msgid "List view"
 msgstr "목록 보기"
+
+msgid "Live-sync interval:"
+msgstr "실시간 동기화 간격:"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
@@ -7008,6 +7072,9 @@ msgstr "정렬 없음"
 msgid "No special cleanup recommendations for this directory."
 msgstr "이 디렉터리에 대한 특별한 정리 권장 사항은 없습니다."
 
+msgid "No tag"
+msgstr "태그 없음"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7043,6 +7110,9 @@ msgstr "연결되지 않음"
 
 msgid "Notebook file is empty or missing."
 msgstr "노트북 파일이 비어 있거나 없습니다."
+
+msgid "Nothing to Export"
+msgstr "내보낼 항목이 없습니다."
 
 msgid "Nothing to Synchronize"
 msgstr "동기화할 항목이 없습니다."
@@ -7094,14 +7164,14 @@ msgid ""
 " with a directory.\nExisting target items will be replaced. Do y"
 "ou want to continue?"
 msgstr ""
-"하나 이상의 작업이 디렉터리를 파일로 바꾸거나 파일을 디렉터리로 바꿉니다.\n기존 대상 아이템이 교체됩니다. 계속하"
-"시겠습니까?"
+"하나 이상의 작업에서 디렉터리를 파일로 대체하거나 파일을 디렉터리로 대체합니다.\n기존 대상 항목이 대체됩니다. 계"
+"속하시겠습니까?"
 
 msgid "Only selected"
-msgstr "선택한 것만"
+msgstr "선택 항목만"
 
 msgid "Only selected (%d)"
-msgstr "선택됨(%d)"
+msgstr "선택 항목만 (%d)"
 
 msgid "Opacity:"
 msgstr "불투명도:"
@@ -8510,6 +8580,12 @@ msgstr "재개하는 중... 잠시 기다려 주세요."
 msgid "Reuse existing tab when possible"
 msgstr "가능한 경우 기존 탭 재사용"
 
+msgid "Reveal Left in Finder"
+msgstr "Finder에서 왼쪽 항목 보기"
+
+msgid "Reveal Right in Finder"
+msgstr "Finder에서 오른쪽 항목 보기"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Finder에서 보기"
@@ -8554,7 +8630,7 @@ msgid "Right Size"
 msgstr "적당한 크기"
 
 msgid "Right directory does not exist:\n%s"
-msgstr "올바른 디렉토리가 존재하지 않습니다:\n%s"
+msgstr "오른쪽 디렉터리가 존재하지 않습니다:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
@@ -9815,6 +9891,9 @@ msgstr "가로 탭 표시"
 msgid "Show Latest Only"
 msgstr "최신만 표시"
 
+msgid "Show Left in File Manager"
+msgstr "파일 관리자에서 왼쪽 항목 보기"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -9876,6 +9955,9 @@ msgstr "빠른 필터 표시줄 표시"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "이름 바꾸기 대화 상자 표시"
+
+msgid "Show Right in File Manager"
+msgstr "파일 관리자에서 오른쪽 항목 보기"
 
 msgid "Show Schema DDL"
 msgstr "스키마 DDL 표시"
@@ -9985,6 +10067,9 @@ msgstr "숨겨진 경로 세그먼트 표시"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "로그 창 표시"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "파일 패널에 macOS Finder 색상 태그 표시"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10175,6 +10260,9 @@ msgstr "단일 마크"
 msgid "Single Page"
 msgstr "단일 페이지"
 
+msgid "Singles"
+msgstr "싱글"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10223,6 +10311,9 @@ msgstr "건너뛰기/아무 작업도 수행하지 않음(--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "모두 건너뛰기"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "건너뜀 / 충돌: %d개 항목 (동기화되지 않음)"
 
 msgid "Slide %d / %d"
 msgstr "슬라이드 %d/%d"
@@ -10633,6 +10724,9 @@ msgstr "스왑/압력:"
 msgid "Swap Focus Between Panels"
 msgstr "패널 간 포커스 교환"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "좌우 디렉터리를 맞바꾸고 다시 비교"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "패널 간 포커스 교환"
@@ -10688,6 +10782,9 @@ msgstr "심볼릭 링크"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "디렉터리 동기화(&C)..."
+
+msgid "Sync Errors Summary"
+msgstr "동기화 오류 요약"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -10745,7 +10842,7 @@ msgstr "외부 도구와 동기화"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:241
 msgid "Synchronized %d %s successfully."
-msgstr "%d %s을(를) 성공적으로 동기화했습니다."
+msgstr "%d개 %s을(를) 성공적으로 동기화했습니다."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
@@ -10991,6 +11088,9 @@ msgid ""
 msgstr ""
 "호스트 '{host}'의 신뢰성을 설정할 수 없습니다.\n\n키 유형: {key_type}\n지문: {fp}\n\n"
 "이 호스트를 연결하고 신뢰하시겠습니까?\n키는 ~/.ssh/known_hosts에 저장됩니다."
+
+msgid "The comparison list is currently empty."
+msgstr "현재 비교 목록이 비어 있습니다."
 
 msgid "The directory '%1' does not exist."
 msgstr "'%1' 디렉터리가 존재하지 않습니다."
@@ -12044,6 +12144,9 @@ msgstr "선 굵기:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "와일드카드 필터(예: *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "와일드카드 필터 (예: *.py;*.txt 또는 *.txt | temp*;*.bak)"
+
 msgid "Window position and session saved"
 msgstr "창 위치 및 세션이 저장되었습니다."
 
@@ -12213,12 +12316,15 @@ msgid ""
 ", [h][m][s]=Time"
 msgstr "[N]=이름, [N1-5]=문자 1-5, [E]=외부, [C]=카운터, [Y][M][D]=날짜, [h][m][s]=시간"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[선택됨: %d / %d 항목, 왼쪽: %s, 오른쪽: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[의미] %s $"
 
 msgid "[Warning: %d paths permission denied]"
-msgstr "[경고: %d 경로 권한이 거부되었습니다.]"
+msgstr "[경고: %d개 경로의 접근 권한이 거부됨]"
 
 msgid "bytes"
 msgstr "바이트"
@@ -12354,6 +12460,9 @@ msgstr "• 오른쪽부터 삭제: %d개 항목"
 msgid "… and %d more"
 msgstr "...그리고 %d개 더"
 
+msgid "← Copy Left"
+msgstr "← 왼쪽으로 복사"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← 왼쪽 복사 / 오른쪽 삭제"
 
@@ -12366,6 +12475,9 @@ msgstr "← 이전"
 
 msgid "→ Copy Right"
 msgstr "→ 복사 권리"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ 충돌/건너뛰기"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12420,6 +12532,9 @@ msgstr "⚠️ 스트림 한도(50MB)에 도달했습니다. 더 자세히 탐�
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ 스포트라이트 검색..."
+
+msgid "✕ Delete"
+msgstr "✕ 삭제"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCMder Pro 활성화됨"

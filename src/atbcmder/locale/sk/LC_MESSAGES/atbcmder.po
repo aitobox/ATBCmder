@@ -850,6 +850,9 @@ msgstr "Pokročilé filtre"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Pokročilé funkcie (archívy, vyhľadávanie, synchronizácia, sieť)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Všetky položky na porovnanie (%d) boli skopírované do schránky."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1181,6 +1184,9 @@ msgstr "autor:"
 msgid "Auto Refresh"
 msgstr "Automatické obnovenie"
 
+msgid "Auto indent"
+msgstr "Automatické odsadenie"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Výber automatického kopírovania"
@@ -1416,6 +1422,9 @@ msgstr "CRC / Režim"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "Súbory CSV (*.csv);;Všetky súbory (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Súbory CSV (*.csv);;Textový prehľad (*.txt);;Všetky súbory (*)"
@@ -1949,6 +1958,9 @@ msgstr "Cache CocoaPods"
 msgid "Collapse All"
 msgstr "Zbaliť všetko"
 
+msgid "Color Tags (macOS)"
+msgstr "Farebné štítky (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2119,6 +2131,9 @@ msgstr "Porovnať súbory"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Porovnanie: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Porovnanie: %s (%d položiek)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2404,6 +2419,9 @@ msgstr "Potvrďte konflikty pri prepisovaní súborov"
 msgid "Confirm overwrite of existing files"
 msgstr "Potvrďte prepísanie existujúcich súborov"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "Potvrďte prepísanie existujúcich súborov (%d bude prepísaných)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2538,6 +2556,12 @@ msgstr "Kopírovať"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Kopírovať (do schránky)"
+
+msgid "Copy All"
+msgstr "Kopírovať všetko"
+
+msgid "Copy All to Clipboard"
+msgstr "Skopírovať všetko do schránky"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3251,6 +3275,15 @@ msgstr "Odstrániť sprava"
 msgid "Delete from Right (%d %s)"
 msgstr "Odstrániť sprava (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Odstrániť na oboch"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Odstrániť na oboch (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Odstrániť na oboch (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Odstrániť vľavo (-X)"
 
@@ -3489,6 +3522,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Zakázať automatické obnovenie"
+
+msgid "Disabled"
+msgstr "Zakázané"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3733,6 +3769,9 @@ msgstr "Duplikovať aktuálnu kartu"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Duplikovať vybraté pripojenie"
+
+msgid "Duplicates"
+msgstr "Duplikáty"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4237,6 +4276,12 @@ msgstr ""
 "e...). Sprievodcov nájdete na stránke <a href=\"https://cmder.ai"
 "tobox.com\">cmder.aitobox.com</a>."
 
+msgid "Export / Copy"
+msgstr "Exportovať / kopírovať"
+
+msgid "Export Comparison to CSV"
+msgstr "Exportovať porovnanie do CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4252,12 +4297,21 @@ msgstr "Export zlyhal"
 msgid "Export Report..."
 msgstr "Exportovať správu..."
 
+msgid "Export Succeeded"
+msgstr "Export bol úspešný"
+
 msgid "Export Successful"
 msgstr "Export bol úspešný"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Export konfigurácie do súboru"
+
+msgid "Export to CSV..."
+msgstr "Exportovať do CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d položky boli úspešne exportované do:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4729,6 +4783,14 @@ msgid ""
 msgstr ""
 "Nájdené súbory: %d (rovná sa: %d, → vpravo: %d, ← vľavo: %d, vpr"
 "avo odstrániť: %d, konflikt/preskočiť: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Nájdené súbory: %d (Rovná sa: %d, → Vpravo: %d, ← Vľavo: %d, Zma"
+"zať vpravo: %d, Zmazať vľavo: %d, Zmazať oboje: %d, Konflikt/Pre"
+"skočiť: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6041,6 +6103,9 @@ msgstr "Režim zobrazenia zoznamu"
 msgid "List view"
 msgstr "Zobrazenie zoznamu"
 
+msgid "Live-sync interval:"
+msgstr "Interval živej synchronizácie:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7112,6 +7177,9 @@ msgstr "Žiadne triedenie"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Žiadne špeciálne odporúčania na čistenie pre tento adresár."
 
+msgid "No tag"
+msgstr "Žiadna značka"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7147,6 +7215,9 @@ msgstr "Nepripojené"
 
 msgid "Notebook file is empty or missing."
 msgstr "Súbor poznámkového bloku je prázdny alebo chýba."
+
+msgid "Nothing to Export"
+msgstr "Nič na export"
 
 msgid "Nothing to Synchronize"
 msgstr "Nič na synchronizáciu"
@@ -8626,6 +8697,12 @@ msgstr "Obnovuje sa... Čakajte prosím."
 msgid "Reuse existing tab when possible"
 msgstr "Znovu-použiť existujúce karty, ak je to možné"
 
+msgid "Reveal Left in Finder"
+msgstr "Odhaliť ľavú stranu vo Finderi"
+
+msgid "Reveal Right in Finder"
+msgstr "Odhaliť priamo vo Finderi"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Odhaliť vo Finderi"
@@ -9970,6 +10047,9 @@ msgstr "Zobraziť vodorovné karty"
 msgid "Show Latest Only"
 msgstr "Zobraziť len najnovšie"
 
+msgid "Show Left in File Manager"
+msgstr "Zobraziť ľavú stranu v Správcovi súborov"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10031,6 +10111,9 @@ msgstr "Zobraziť panel rýchleho filtra"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Zobraziť dialógové okno premenovania"
+
+msgid "Show Right in File Manager"
+msgstr "Zobraziť vpravo v Správcovi súborov"
 
 msgid "Show Schema DDL"
 msgstr "Zobraziť schému DDL"
@@ -10140,6 +10223,9 @@ msgstr "Zobraziť skryté segmenty cesty"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Zobraziť okno denníka"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Zobraziť farebné značky macOS Finder na paneli súborov"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10334,6 +10420,9 @@ msgstr "Single Mark"
 msgid "Single Page"
 msgstr "Jedna strana"
 
+msgid "Singles"
+msgstr "nezadaní"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10382,6 +10471,9 @@ msgstr "Preskočiť / Nerobiť nič (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Preskočiť všetko"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Vynechané/konflikty: %d položiek (nebudú synchronizované)"
 
 msgid "Slide %d / %d"
 msgstr "Snímka %d / %d"
@@ -10792,6 +10884,9 @@ msgstr "Výmena / tlak:"
 msgid "Swap Focus Between Panels"
 msgstr "Vymeňte zaostrenie medzi panelmi"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Vymeňte ľavý a pravý adresár a znova porovnajte"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Vymeňte zameranie medzi panelmi"
@@ -10847,6 +10942,9 @@ msgstr "Symbolické odkazy"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Syn&chronizovať priečinky..."
+
+msgid "Sync Errors Summary"
+msgstr "Súhrn chýb synchronizácie"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11160,6 +11258,9 @@ msgstr ""
 "Autentickosť hostiteľa '{host}' sa nedá zistiť.\n\nTyp kľúča: {k"
 "ey_type}\nOdtlačok prsta: {fp}\n\nChcete sa pripojiť a dôverovať"
 " tomuto hostiteľovi?\nKľúč sa uloží do ~/.ssh/known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "Porovnávací zoznam je momentálne prázdny."
 
 msgid "The directory '%1' does not exist."
 msgstr "Adresár '%1' neexistuje."
@@ -12232,6 +12333,11 @@ msgstr "šírka:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Filter zástupných znakov, napr. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr ""
+"Filter zástupných znakov, napr. *.py;*.txt alebo *.txt | temp*;*"
+".bak"
+
 msgid "Window position and session saved"
 msgstr "Pozícia okna a relácia boli uložené"
 
@@ -12412,6 +12518,9 @@ msgstr ""
 "[N]=Meno, [N1-5]=Znaky 1-5, [E]=Ext, [C]=Počítadlo, [Y][M][D]=Dá"
 "tum, [h][m][s]=Čas"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Vybraté: %d / %d položky, vľavo: %s, vpravo: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Sémantické] %s $"
@@ -12559,6 +12668,9 @@ msgstr "• Odstrániť sprava: %d položiek"
 msgid "… and %d more"
 msgstr "… a %d ďalších"
 
+msgid "← Copy Left"
+msgstr "← Kopírovať doľava"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Kopírovať vľavo / Odstrániť vpravo"
 
@@ -12571,6 +12683,9 @@ msgstr "← Predchádzajúci"
 
 msgid "→ Copy Right"
 msgstr "→ Kopírovať vpravo"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Konflikt / Preskočenie"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12628,6 +12743,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight vyhľadávanie..."
+
+msgid "✕ Delete"
+msgstr "✕ Odstrániť"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro je aktivovaný"

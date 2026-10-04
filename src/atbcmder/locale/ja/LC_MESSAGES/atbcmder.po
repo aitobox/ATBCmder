@@ -49,7 +49,7 @@ msgid "%1 applications"
 msgstr "%1 件のアプリケーション"
 
 msgid "%d %s occurred."
-msgstr "%d %s が発生しました。"
+msgstr "%d 件の%sが発生しました。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:25
 msgid "%d B"
@@ -840,6 +840,9 @@ msgstr "高度なフィルター"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Advanced features (archives, search, sync, network)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "すべての比較項目 (%d 件) をクリップボードにコピーしました。"
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1158,6 +1161,9 @@ msgstr "著者:"
 msgid "Auto Refresh"
 msgstr "自動更新"
 
+msgid "Auto indent"
+msgstr "自動インデント"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "自動コピー選択"
@@ -1391,6 +1397,9 @@ msgstr "CRC / モード"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV ファイル (*.csv);;すべてのファイル (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV ファイル (*.csv);;テキスト レポート (*.txt);;すべてのファイル (*)"
@@ -1917,6 +1926,9 @@ msgstr "CocoaPods キャッシュ"
 msgid "Collapse All"
 msgstr "すべて折りたたむ"
 
+msgid "Color Tags (macOS)"
+msgstr "カラータグ (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2087,6 +2099,9 @@ msgstr "ファイルの比較"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "比較中: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "比較中: %s (%d 件)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2369,7 +2384,10 @@ msgid "Confirm file overwrite conflicts"
 msgstr "ファイル上書きの競合を確認する"
 
 msgid "Confirm overwrite of existing files"
-msgstr "既存ファイルの上書きを確認する"
+msgstr "既存ファイルを上書きする前に確認"
+
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "既存ファイルを上書きする前に確認 (%d 件が上書きされます)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
@@ -2502,6 +2520,12 @@ msgstr "コピー"
 msgid "Copy (to clipboard)"
 msgstr "コピー (クリップボードに)"
 
+msgid "Copy All"
+msgstr "すべてコピー"
+
+msgid "Copy All to Clipboard"
+msgstr "すべてクリップボードにコピー"
+
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
 msgstr "コピーバッファ"
@@ -2603,7 +2627,7 @@ msgstr "選択したファイル名をコピー"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:151
 msgid "Copy Selected to Clipboard"
-msgstr "選択したものをクリップボードにコピー"
+msgstr "選択項目をクリップボードにコピー"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:174
 msgid "Copy Selection"
@@ -3204,6 +3228,15 @@ msgstr "右から削除"
 msgid "Delete from Right (%d %s)"
 msgstr "右側から削除 (%d %s)"
 
+msgid "Delete on Both"
+msgstr "両方で削除"
+
+msgid "Delete on Both (%d %s)"
+msgstr "両方で削除 (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "両方で削除 (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "左側で削除 (-X)"
 
@@ -3335,7 +3368,7 @@ msgid "Dir/File Conflict"
 msgstr "ディレクトリ/ファイルの競合"
 
 msgid "Dir/File Conflict Warning"
-msgstr "ディレクトリ/ファイルの競合警告"
+msgstr "ディレクトリ/ファイルの競合の警告"
 
 msgid "Direction"
 msgstr "方向"
@@ -3438,6 +3471,9 @@ msgstr "DirectoryLoader: スキーム '%s' にドライバーが登録されて�
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "自動更新を無効にする"
+
+msgid "Disabled"
+msgstr "障害者"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3676,6 +3712,9 @@ msgstr "現在のタブを複製"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "選択した接続を複製します"
+
+msgid "Duplicates"
+msgstr "重複"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4173,6 +4212,12 @@ msgstr ""
 "ク → クイック接続...) をご覧ください。ガイドについては、<a href=\"https://cmder.aitobox."
 "com\">cmder.aitobox.com</a> にアクセスしてください。"
 
+msgid "Export / Copy"
+msgstr "エクスポート / コピー"
+
+msgid "Export Comparison to CSV"
+msgstr "比較結果を CSV にエクスポート"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4188,12 +4233,21 @@ msgstr "エクスポートに失敗しました"
 msgid "Export Report..."
 msgstr "レポートをエクスポート..."
 
+msgid "Export Succeeded"
+msgstr "エクスポートに成功しました"
+
 msgid "Export Successful"
 msgstr "エクスポートに成功しました"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "設定をファイルにエクスポート"
+
+msgid "Export to CSV..."
+msgstr "CSV にエクスポート..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d 件の項目を正常にエクスポートしました:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4657,6 +4711,13 @@ msgid ""
 "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
 "ht: %d, Conflict/Skip: %d)"
 msgstr "見つかったファイル: %d (等しい: %d、→ 右: %d、← 左: %d、右を削除: %d、競合/スキップ: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"検出ファイル: %d  (一致: %d, → 右へコピー: %d, ← 左へコピー: %d, 右側を削除: %d, 左側を削除:"
+" %d, 両方を削除: %d, 競合/スキップ: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -5719,7 +5780,7 @@ msgstr "無効な正規表現: %s"
 #: src/atbcmder/ui/main_window.py:1323
 #: src/atbcmder/ui/options/page_hotkeys.py:268
 msgid "Invert Selection"
-msgstr "選択の反転"
+msgstr "選択を反転"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:175
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5863,7 +5924,7 @@ msgid "Left Size"
 msgstr "左のサイズ"
 
 msgid "Left directory does not exist:\n%s"
-msgstr "左のディレクトリは存在しません:\n%s"
+msgstr "左側のディレクトリが存在しません:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -5955,6 +6016,9 @@ msgstr "リストビューモード"
 #: src/atbcmder/core/commands/dummy_i18n.py:157
 msgid "List view"
 msgstr "リストビュー"
+
+msgid "Live-sync interval:"
+msgstr "ライブ同期間隔:"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
@@ -7015,6 +7079,9 @@ msgstr "ソートなし"
 msgid "No special cleanup recommendations for this directory."
 msgstr "このディレクトリに対する特別なクリーンアップの推奨事項はありません。"
 
+msgid "No tag"
+msgstr "タグなし"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7050,6 +7117,9 @@ msgstr "接続されていません"
 
 msgid "Notebook file is empty or missing."
 msgstr "ノートブック ファイルが空であるか、見つかりません。"
+
+msgid "Nothing to Export"
+msgstr "エクスポートするものがありません"
 
 msgid "Nothing to Synchronize"
 msgstr "同期するものがありません"
@@ -7101,8 +7171,8 @@ msgid ""
 " with a directory.\nExisting target items will be replaced. Do y"
 "ou want to continue?"
 msgstr ""
-"1つ以上の操作で、ディレクトリがファイルで置換されるか、ファイルがディレクトリで置換されます。\n既存の対象項目は置き換えられま"
-"す。続行しますか？"
+"1つ以上の操作でディレクトリがファイルに、またはファイルがディレクトリに置き換えられます。\n既存のターゲット項目は上書き置換さ"
+"れます。続行しますか？"
 
 msgid "Only selected"
 msgstr "選択項目のみ"
@@ -7355,7 +7425,7 @@ msgstr "ユーザーによって操作が停止されました。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:435
 msgid "Operation stopped."
-msgstr "動作が停止しました。"
+msgstr "操作が停止されました。"
 
 #: src/atbcmder/ui/options/page_operations.py:22
 msgid "Operations"
@@ -8517,6 +8587,12 @@ msgstr "再開します...お待ちください。"
 msgid "Reuse existing tab when possible"
 msgstr "可能であれば既存のタブを再利用する"
 
+msgid "Reveal Left in Finder"
+msgstr "Finder で左側を表示"
+
+msgid "Reveal Right in Finder"
+msgstr "Finder で右側を表示"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Finder で表示"
@@ -8561,7 +8637,7 @@ msgid "Right Size"
 msgstr "適切なサイズ"
 
 msgid "Right directory does not exist:\n%s"
-msgstr "正しいディレクトリが存在しません:\n%s"
+msgstr "右側のディレクトリが存在しません:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
@@ -9824,6 +9900,9 @@ msgstr "水平タブを表示"
 msgid "Show Latest Only"
 msgstr "最新のみを表示"
 
+msgid "Show Left in File Manager"
+msgstr "ファイルマネージャーで左側を表示"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -9885,6 +9964,9 @@ msgstr "クイックフィルターバーを表示"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "名前変更ダイアログを表示"
+
+msgid "Show Right in File Manager"
+msgstr "ファイルマネージャーで右側を表示"
 
 msgid "Show Schema DDL"
 msgstr "スキーマ DDL を表示"
@@ -9994,6 +10076,9 @@ msgstr "非表示のパスセグメントを表示"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "ログウィンドウを表示する"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "ファイルパネルにmacOS Finderのカラータグを表示する"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10184,6 +10269,9 @@ msgstr "単一マーク"
 msgid "Single Page"
 msgstr "単一ページ"
 
+msgid "Singles"
+msgstr "シングル"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10232,6 +10320,9 @@ msgstr "スキップ / 何もしない (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "すべてスキップ"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "スキップ / 競合: %d 件 (同期されません)"
 
 msgid "Slide %d / %d"
 msgstr "スライド %d / %d"
@@ -10642,6 +10733,9 @@ msgstr "スワップ/プレッシャー:"
 msgid "Swap Focus Between Panels"
 msgstr "パネル間でフォーカスを交換する"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "左右のディレクトリを入れ替えて再比較"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "パネル間でフォーカスを交換する"
@@ -10697,6 +10791,9 @@ msgstr "シンボリックリンク"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "ディレクトリの同期…"
+
+msgid "Sync Errors Summary"
+msgstr "同期エラーの概要"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -10754,7 +10851,7 @@ msgstr "外部ツールと同期する"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:241
 msgid "Synchronized %d %s successfully."
-msgstr "%d %s を正常に同期しました。"
+msgstr "%d 個の%sを正常に同期しました。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
@@ -11000,6 +11097,9 @@ msgid ""
 msgstr ""
 "ホスト「{host}」の信頼性を確立できません。\n\nキーのタイプ: {key_type}\n指紋: {fp}\n\nこのホス"
 "トに接続して信頼しますか?\nキーは ~/.ssh/known_hosts に保存されます。"
+
+msgid "The comparison list is currently empty."
+msgstr "比較リストは現在空です。"
 
 msgid "The directory '%1' does not exist."
 msgstr "ディレクトリ「%1」は存在しません。"
@@ -12053,6 +12153,9 @@ msgstr "線幅:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "ワイルドカードフィルター、例: *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "ワイルドカードフィルター (例: *.py;*.txt または *.txt | temp*;*.bak)"
+
 msgid "Window position and session saved"
 msgstr "ウィンドウの位置とセッションが保存されました"
 
@@ -12222,12 +12325,15 @@ msgid ""
 ", [h][m][s]=Time"
 msgstr "[N]=名前、[N1-5]=文字1～5、[E]=内線、[C]=カウンター、[Y][M][D]=日付、[h][m][s]=時刻"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[選択: %d / %d 件, 左: %s, 右: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[セマンティック] %s $"
 
 msgid "[Warning: %d paths permission denied]"
-msgstr "[警告: %d 個のパスでアクセス拒否]"
+msgstr "[警告: %d 個のパスへのアクセスが拒否されました]"
 
 msgid "bytes"
 msgstr "バイト"
@@ -12365,6 +12471,9 @@ msgstr "• 右から削除: %d 個のアイテム"
 msgid "… and %d more"
 msgstr "…そしてさらに %d"
 
+msgid "← Copy Left"
+msgstr "← 左にコピー"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← 左をコピー / 右を削除"
 
@@ -12377,6 +12486,9 @@ msgstr "← 前へ"
 
 msgid "→ Copy Right"
 msgstr "→ コピー権"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ 競合 / スキップ"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12431,6 +12543,9 @@ msgstr "⚠️ ストリーム制限 (50MB) に達しました。スライダー
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ スポットライト検索..."
+
+msgid "✕ Delete"
+msgstr "✕ 削除"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro がアクティベートされました"

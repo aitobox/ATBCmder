@@ -850,6 +850,9 @@ msgstr "Napredni filtri"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Napredne značajke (arhive, pretraživanje, sinkronizacija, mreža)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Sve %d stavke za usporedbu kopirane su u međuspremnik."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1185,6 +1188,9 @@ msgstr "Autor:"
 msgid "Auto Refresh"
 msgstr "Automatsko osvježavanje"
 
+msgid "Auto indent"
+msgstr "Automatsko uvlačenje"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Odabir automatskog kopiranja"
@@ -1420,6 +1426,9 @@ msgstr "CRC / način rada"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV datoteke (*.csv);;Sve datoteke (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV datoteke (*.csv);;Tekstualno izvješće (*.txt);;Sve datoteke (*)"
@@ -1959,6 +1968,9 @@ msgstr "Spremišta za CocoaPods"
 msgid "Collapse All"
 msgstr "Sažmi sve"
 
+msgid "Color Tags (macOS)"
+msgstr "Oznake boja (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2129,6 +2141,9 @@ msgstr "Usporedi datoteke"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Uspoređivanje: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Uspoređivanje: %s (%d stavke)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2416,6 +2431,9 @@ msgstr "Potvrdite sukobe prepisivanja datoteke"
 msgid "Confirm overwrite of existing files"
 msgstr "Potvrdite prepisivanje postojećih datoteka"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "Potvrda prepisivanja postojećih datoteka (%d će biti prebrisano)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2550,6 +2568,12 @@ msgstr "Kopiraj"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Kopiraj (u međuspremnik)"
+
+msgid "Copy All"
+msgstr "Kopiraj sve"
+
+msgid "Copy All to Clipboard"
+msgstr "Kopiraj sve u međuspremnik"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3263,6 +3287,15 @@ msgstr "Izbriši s desne strane"
 msgid "Delete from Right (%d %s)"
 msgstr "Izbriši s desna (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Izbriši na oba"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Izbriši na oba (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Izbriši na oba (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Izbriši lijevo (-X)"
 
@@ -3501,6 +3534,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Onemogući automatsko osvježavanje"
+
+msgid "Disabled"
+msgstr "Onesposobljeno"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3743,6 +3779,9 @@ msgstr "Dupliciraj trenutnu karticu"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Dupliciraj odabranu vezu"
+
+msgid "Duplicates"
+msgstr "Duplikati"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4247,6 +4286,12 @@ msgstr ""
 "nje...). Posjetite <a href=\"https://cmder.aitobox.com\">cmder.a"
 "itobox.com</a> za vodiče."
 
+msgid "Export / Copy"
+msgstr "Izvoz / Kopiranje"
+
+msgid "Export Comparison to CSV"
+msgstr "Izvezi usporedbu u CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4262,12 +4307,21 @@ msgstr "Izvoz nije uspio"
 msgid "Export Report..."
 msgstr "Izvezi izvješće..."
 
+msgid "Export Succeeded"
+msgstr "Izvoz je uspio"
+
 msgid "Export Successful"
 msgstr "Izvoz uspješan"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Izvezi konfiguraciju u datoteku"
+
+msgid "Export to CSV..."
+msgstr "Izvezi u CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d stavke su uspješno izvezene u:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4739,6 +4793,14 @@ msgid ""
 msgstr ""
 "Pronađene datoteke: %d (jednako: %d, → desno: %d, ← lijevo: %d, "
 "brisanje desno: %d, sukob/preskakanje: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Pronađene datoteke: %d (jednako: %d, → desno: %d, ← lijevo: %d, "
+"brisanje desno: %d, brisanje lijevo: %d, brisanje oba: %d, sukob"
+"/preskakanje: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6053,6 +6115,9 @@ msgstr "Način prikaza popisa"
 msgid "List view"
 msgstr "Prikaz popisa"
 
+msgid "Live-sync interval:"
+msgstr "Interval sinkronizacije uživo:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7124,6 +7189,9 @@ msgstr "Nema sortiranja"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Nema posebnih preporuka za čišćenje ovog imenika."
 
+msgid "No tag"
+msgstr "Bez oznake"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7159,6 +7227,9 @@ msgstr "Nije povezano"
 
 msgid "Notebook file is empty or missing."
 msgstr "Datoteka bilježnice je prazna ili nedostaje."
+
+msgid "Nothing to Export"
+msgstr "Ništa za izvoz"
 
 msgid "Nothing to Synchronize"
 msgstr "Ništa za sinkronizaciju"
@@ -8638,6 +8709,12 @@ msgstr "Nastavak... Molimo pričekajte."
 msgid "Reuse existing tab when possible"
 msgstr "Ponovno upotrijebite postojeću karticu kada je to moguće"
 
+msgid "Reveal Left in Finder"
+msgstr "Otkrij lijevo u Finderu"
+
+msgid "Reveal Right in Finder"
+msgstr "Otkrij desno u Finderu"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Otkrij u Finderu"
@@ -9983,6 +10060,9 @@ msgstr "Prikaži vodoravne kartice"
 msgid "Show Latest Only"
 msgstr "Prikaži samo najnovije"
 
+msgid "Show Left in File Manager"
+msgstr "Prikaži lijevo u Upravitelju datoteka"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10044,6 +10124,9 @@ msgstr "Prikaži traku brzog filtra"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Prikaži dijaloški okvir za preimenovanje"
+
+msgid "Show Right in File Manager"
+msgstr "Prikaži desno u Upravitelju datoteka"
 
 msgid "Show Schema DDL"
 msgstr "Prikaži DDL sheme"
@@ -10153,6 +10236,9 @@ msgstr "Prikaži skrivene segmente staze"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Prikaži prozor dnevnika"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Prikaži oznake boja macOS Findera na ploči datoteka"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10349,6 +10435,9 @@ msgstr "Samac Mark"
 msgid "Single Page"
 msgstr "Jedna stranica"
 
+msgid "Singles"
+msgstr "Samci"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10397,6 +10486,9 @@ msgstr "Preskoči / Ne radi ništa (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Preskoči sve"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Preskočeno/sukobi: %d stavke (neće biti sinkronizirane)"
 
 msgid "Slide %d / %d"
 msgstr "Slajd %d / %d"
@@ -10807,6 +10899,9 @@ msgstr "Zamjena / pritisak:"
 msgid "Swap Focus Between Panels"
 msgstr "Zamijeni fokus između panela"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Zamijenite lijevi i desni direktorij i ponovno usporedite"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Zamijeni fokus između panela"
@@ -10862,6 +10957,9 @@ msgstr "Simboličke veze"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Usklađivanje mapa..."
+
+msgid "Sync Errors Summary"
+msgstr "Sažetak pogrešaka sinkronizacije"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11177,6 +11275,9 @@ msgstr ""
 "a: {key_type}\nOtisak prsta: {fp}\n\nŽelite li se povezati i vje"
 "rovati ovom domaćinu?\nKljuč će biti spremljen u ~/.ssh/known_ho"
 "sts."
+
+msgid "The comparison list is currently empty."
+msgstr "Lista za usporedbu trenutno je prazna."
 
 msgid "The directory '%1' does not exist."
 msgstr "Direktorij '%1' ne postoji."
@@ -12250,6 +12351,9 @@ msgstr "širina:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Filtar zamjenskih znakova, npr. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Filtar zamjenskih znakova, npr. *.py;*.txt ili *.txt | temp*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "Položaj prozora i sesija su spremljeni"
 
@@ -12428,6 +12532,9 @@ msgstr ""
 "[N]=Ime, [N1-5]=Znakovi 1-5, [E]=Ext, [C]=Brojač, [Y][M][D]=Datu"
 "m, [h][m][s]=Vrijeme"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Odabrano: %d / %d stavki, lijevo: %s, desno: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Semantički] %s $"
@@ -12573,6 +12680,9 @@ msgstr "• Izbriši zdesna: %d stavke"
 msgid "… and %d more"
 msgstr "… i još %d"
 
+msgid "← Copy Left"
+msgstr "← Kopiraj lijevo"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Kopiraj lijevo / Izbriši desno"
 
@@ -12585,6 +12695,9 @@ msgstr "← Prethodno"
 
 msgid "→ Copy Right"
 msgstr "→ Kopiraj desno"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Sukob / Preskoči"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12642,6 +12755,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Pretraživanje u centru pažnje..."
+
+msgid "✕ Delete"
+msgstr "✕ Izbriši"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro aktiviran"

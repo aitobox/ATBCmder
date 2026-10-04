@@ -658,6 +658,9 @@ msgstr "مرشحات متقدمة"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "الميزات المتقدمة (الأرشفة، البحث، المزامنة، الشبكة)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "تم نسخ كافة عناصر المقارنة البالغ عددها %d إلى الحافظة."
+
 msgid "All Files (*)"
 msgstr "كافة الملفات (*)"
 
@@ -938,6 +941,9 @@ msgstr "المؤلف:"
 msgid "Auto Refresh"
 msgstr "التحديث التلقائي"
 
+msgid "Auto indent"
+msgstr "مسافة بادئة تلقائية"
+
 msgid "Auto-copy selection"
 msgstr "اختيار النسخ التلقائي"
 
@@ -1128,6 +1134,9 @@ msgstr "اتفاقية حقوق الطفل/الوضع"
 
 msgid "CRLF (Windows)"
 msgstr "CRLF (ويندوز)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "ملفات CSV (*.csv)؛؛كافة الملفات (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
@@ -1516,6 +1525,9 @@ msgstr "CocoaPods Caches"
 msgid "Collapse All"
 msgstr "طي الكل"
 
+msgid "Color Tags (macOS)"
+msgstr "علامات الألوان (نظام التشغيل MacOS)"
+
 msgid "Color Theme"
 msgstr "موضوع اللون"
 
@@ -1641,6 +1653,9 @@ msgstr "قارن الملفات"
 
 msgid "Comparing: %s"
 msgstr "المقارنة: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "المقارنة: %s (%d عنصر)"
 
 msgid ""
 "Completely remove applications along with their hidden configura"
@@ -1855,6 +1870,9 @@ msgstr "تأكيد تعارضات الكتابة فوق الملف"
 msgid "Confirm overwrite of existing files"
 msgstr "تأكيد الكتابة فوق الملفات الموجودة"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "تأكيد الكتابة فوق الملفات الموجودة (سيتم الكتابة فوق %d)"
+
 msgid "Conflict (%s)"
 msgstr "تعارض (%s)"
 
@@ -1947,6 +1965,12 @@ msgstr "نسخ"
 
 msgid "Copy (to clipboard)"
 msgstr "نسخ (إلى الحافظة)"
+
+msgid "Copy All"
+msgstr "نسخ الكل"
+
+msgid "Copy All to Clipboard"
+msgstr "انسخ الكل إلى الحافظة"
 
 msgid "Copy Buffer"
 msgstr "نسخ المخزن المؤقت"
@@ -2513,6 +2537,15 @@ msgstr "حذف من اليمين"
 msgid "Delete from Right (%d %s)"
 msgstr "حذف من اليمين (%d %s)"
 
+msgid "Delete on Both"
+msgstr "حذف على حد سواء"
+
+msgid "Delete on Both (%d %s)"
+msgstr "حذف على كليهما (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "الحذف على كليهما (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "الحذف على اليسار (-X)"
 
@@ -2702,6 +2735,9 @@ msgstr "DirectoryLoader: لا يوجد برنامج تشغيل مسجل للنظ
 
 msgid "Disable auto-refresh"
 msgstr "تعطيل التحديث التلقائي"
+
+msgid "Disabled"
+msgstr "معطل"
 
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "هل تريد تجاهل التغييرات غير المحفوظة وإعادة تحميل الملف من القرص؟"
@@ -2909,6 +2945,9 @@ msgstr "مضاعفة التبويب"
 
 msgid "Duplicate selected connection"
 msgstr "تكرار الاتصال المحدد"
+
+msgid "Duplicates"
+msgstr "التكرارات"
 
 msgid "Duplicatetab"
 msgstr "علامة تبويب مكررة"
@@ -3278,6 +3317,12 @@ msgstr ""
 "ة ← الاتصال السريع...). تفضل بزيارة <a href=\"https://cmder.aito"
 "box.com\">cmder.aitobox.com</a> للحصول على الأدلة."
 
+msgid "Export / Copy"
+msgstr "تصدير / نسخ"
+
+msgid "Export Comparison to CSV"
+msgstr "تصدير المقارنة إلى CSV"
+
 msgid "Export Configuration"
 msgstr "تكوين التصدير"
 
@@ -3290,11 +3335,20 @@ msgstr "Export Failed"
 msgid "Export Report..."
 msgstr "Export Report..."
 
+msgid "Export Succeeded"
+msgstr "نجح التصدير"
+
 msgid "Export Successful"
 msgstr "Export Successful"
 
 msgid "Export configuration to file"
 msgstr "تصدير التكوين إلى ملف"
+
+msgid "Export to CSV..."
+msgstr "تصدير إلى CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "تم تصدير %d عنصر بنجاح إلى:\n%s"
 
 msgid "Ext"
 msgstr "الامتداد"
@@ -3653,6 +3707,14 @@ msgid ""
 msgstr ""
 "الملفات التي تم العثور عليها: %d (يساوي: %d، → اليمين: %d، ← الي"
 "سار: %d، حذف اليمين: %d، التعارض/التخطي: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"الملفات التي تم العثور عليها: %d (يساوي: %d، → اليمين: %d، ← الي"
+"سار: %d، حذف اليمين: %d، حذف اليسار: %d، حذف كلاهما: %d، التعارض"
+"/التخطي: %d)"
 
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr "الملفات: %d، المجلدات: %d، الحجم: %s (%d بايت)"
@@ -4633,6 +4695,9 @@ msgstr "وضع عرض القائمة"
 msgid "List view"
 msgstr "عرض القائمة"
 
+msgid "Live-sync interval:"
+msgstr "الفاصل الزمني للمزامنة المباشرة:"
+
 msgid "Ln %d, Col %d"
 msgstr "Ln %d، العمود %d"
 
@@ -5427,6 +5492,9 @@ msgstr "لا يوجد فرز"
 msgid "No special cleanup recommendations for this directory."
 msgstr "No special cleanup recommendations for this directory."
 
+msgid "No tag"
+msgstr "لا توجد علامة"
+
 msgid "No track selected"
 msgstr "لم يتم تحديد أي مسار"
 
@@ -5456,6 +5524,9 @@ msgstr "مختلف"
 
 msgid "Notebook file is empty or missing."
 msgstr "ملف دفتر الملاحظات فارغ أو مفقود."
+
+msgid "Nothing to Export"
+msgstr "لا شيء للتصدير"
 
 msgid "Nothing to Synchronize"
 msgstr "لا شيء للمزامنة"
@@ -6534,6 +6605,12 @@ msgstr "جارٍ الاستئناف... الرجاء الانتظار."
 msgid "Reuse existing tab when possible"
 msgstr "أعد استخدام علامة التبويب الحالية عندما يكون ذلك ممكنًا"
 
+msgid "Reveal Left in Finder"
+msgstr "كشف اليسار في الباحث"
+
+msgid "Reveal Right in Finder"
+msgstr "كشف الحق في الباحث"
+
 msgid "Reveal in Finder"
 msgstr "Reveal in Finder"
 
@@ -7588,6 +7665,9 @@ msgstr "إظهار علامات التبويب الأفقية"
 msgid "Show Latest Only"
 msgstr "عرض الأحدث فقط"
 
+msgid "Show Left in File Manager"
+msgstr "إظهار اليسار في مدير الملفات"
+
 msgid "Show Main Window"
 msgstr "إظهار النافذة الرئيسية"
 
@@ -7632,6 +7712,9 @@ msgstr "إظهار شريط التصفية السريع"
 
 msgid "Show Rename Dialog"
 msgstr "إظهار مربع حوار إعادة التسمية"
+
+msgid "Show Right in File Manager"
+msgstr "إظهار الحق في إدارة الملفات"
 
 msgid "Show Schema DDL"
 msgstr "عرض مخطط DDL"
@@ -7716,6 +7799,9 @@ msgstr "إظهار أجزاء المسار المخفية"
 
 msgid "Show log window"
 msgstr "إظهار نافذة السجل"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "إظهار علامات الألوان لـ macOS Finder في لوحة الملفات"
 
 msgid "Show only valid environment variables"
 msgstr "إظهار متغيرات البيئة الصالحة فقط"
@@ -7868,6 +7954,9 @@ msgstr "علامة واحدة"
 msgid "Single Page"
 msgstr "صفحة واحدة"
 
+msgid "Singles"
+msgstr "الفردي"
+
 msgid "Size"
 msgstr "الحجم"
 
@@ -7891,6 +7980,9 @@ msgstr "تخطي / عدم القيام بأي شيء (--)"
 
 msgid "Skip All"
 msgstr "تخطي الكل"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "تم تخطي / التعارضات: %d عنصر (لن تتم مزامنتها)"
 
 msgid "Slide %d / %d"
 msgstr "الشريحة %d / %d"
@@ -8186,6 +8278,9 @@ msgstr "Swap / Pressure:"
 msgid "Swap Focus Between Panels"
 msgstr "تبديل التركيز بين اللوحات"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "قم بتبديل الدلائل اليسرى واليمنى وأعد المقارنة"
+
 msgid "Swap focus between panels"
 msgstr "تبديل التركيز بين اللوحات"
 
@@ -8230,6 +8325,9 @@ msgstr "روابط رمزية"
 
 msgid "Syn&chronize dirs..."
 msgstr "&مزامنة ومزامنة التوجيهات..."
+
+msgid "Sync Errors Summary"
+msgstr "ملخص أخطاء المزامنة"
 
 msgid "Sync dirs format:"
 msgstr "تنسيق المزامنة:"
@@ -8483,6 +8581,9 @@ msgstr ""
 "لا يمكن التحقق من صحة المضيف '{host}'.\n\nنوع المفتاح: {key_type"
 "}\nبصمة الإصبع: {fp}\n\nهل تريد الاتصال بهذا المضيف والثقة به؟\n"
 "سيتم حفظ المفتاح في ~/.ssh/known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "قائمة المقارنة فارغة حاليا."
 
 msgid "The directory '%1' does not exist."
 msgstr "The directory '%1' does not exist."
@@ -9304,6 +9405,11 @@ msgstr "العرض:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "عامل تصفية أحرف البدل، على سبيل المثال. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr ""
+"عامل تصفية أحرف البدل، على سبيل المثال. *.py;*.txt أو *.txt | در"
+"جة الحرارة*;*.باك"
+
 msgid "Window position and session saved"
 msgstr "تم حفظ موضع النافذة والجلسة"
 
@@ -9428,6 +9534,9 @@ msgstr ""
 "[N]=الاسم، [N1-5]=الأحرف 1-5، [E]= تحويلة، [C]=العداد، [Y] [M] ["
 "D] = التاريخ، [h] [m] [s] = الوقت"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[محدد: %d / %d عنصر، اليسار: %s، اليمين: %s]"
+
 msgid "[Semantic] %s $"
 msgstr "[الدلالي] %s $"
 
@@ -9550,6 +9659,9 @@ msgstr "• حذف من اليمين: %d عنصر"
 msgid "… and %d more"
 msgstr "... و%d أكثر"
 
+msgid "← Copy Left"
+msgstr "← انسخ لليسار"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← نسخ لليسار / حذف لليمين"
 
@@ -9561,6 +9673,9 @@ msgstr "← السابق"
 
 msgid "→ Copy Right"
 msgstr "→ نسخ الحق"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ الصراع / التخطي"
 
 msgid "⏪ 10s"
 msgstr "⏪ 10 ثواني"
@@ -9604,6 +9719,9 @@ msgstr ""
 
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ البحث في الأضواء..."
+
+msgid "✕ Delete"
+msgstr "✕ حذف"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ تم تفعيل ATBCmder Pro"

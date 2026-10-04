@@ -854,6 +854,9 @@ msgstr "Filtre avansate"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Funcții avansate (arhive, căutare, sincronizare, rețea)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Toate %d elemente de comparație au fost copiate în clipboard."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1187,6 +1190,9 @@ msgstr "Autor:"
 msgid "Auto Refresh"
 msgstr "Reîmprospătare automată"
 
+msgid "Auto indent"
+msgstr "Indentare automată"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Auto-copy selection"
@@ -1422,6 +1428,9 @@ msgstr "CRC / Mod"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "Fișiere CSV (*.csv);;Toate fișierele (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Fișiere CSV (*.csv);;Raport text (*.txt);;Toate fișierele (*)"
@@ -1960,6 +1969,9 @@ msgstr "Cache-uri CocoaPods"
 msgid "Collapse All"
 msgstr "Restrângeți totul"
 
+msgid "Color Tags (macOS)"
+msgstr "Etichete de culoare (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2130,6 +2142,9 @@ msgstr "CompareFiles"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Comparare: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Comparare: %s (%d articole)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2415,6 +2430,9 @@ msgstr "Confirmați conflictele de suprascriere a fișierelor"
 msgid "Confirm overwrite of existing files"
 msgstr "Confirmați suprascrierea fișierelor existente"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "Confirmați suprascrierea fișierelor existente (%d va fi suprascris)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2549,6 +2567,12 @@ msgstr "Copiază"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Copy (to clipboard)"
+
+msgid "Copy All"
+msgstr "Copiați tot"
+
+msgid "Copy All to Clipboard"
+msgstr "Copiați totul în Clipboard"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3262,6 +3286,15 @@ msgstr "Șterge din dreapta"
 msgid "Delete from Right (%d %s)"
 msgstr "Ștergeți din dreapta (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Șterge pe Ambele"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Ștergeți pe Ambele (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Ștergeți pe ambele (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Șterge din stânga (-X)"
 
@@ -3500,6 +3533,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Dezactivați reîmprospătarea automată"
+
+msgid "Disabled"
+msgstr "Dezactivat"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3748,6 +3784,9 @@ msgstr "Duplicați fila curentă"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Duplicați conexiunea selectată"
+
+msgid "Duplicates"
+msgstr "Duplicate"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4254,6 +4293,12 @@ msgstr ""
 ".). Accesați <a href=\"https://cmder.aitobox.com\">cmder.aitobox"
 ".com</a> pentru ghiduri."
 
+msgid "Export / Copy"
+msgstr "Export/Copie"
+
+msgid "Export Comparison to CSV"
+msgstr "Exportați comparația în CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4269,12 +4314,21 @@ msgstr "Export eșuat"
 msgid "Export Report..."
 msgstr "Export raport..."
 
+msgid "Export Succeeded"
+msgstr "Export reușit"
+
 msgid "Export Successful"
 msgstr "Export cu succes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Exportați configurația în fișier"
+
+msgid "Export to CSV..."
+msgstr "Exportați în CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "Au exportat %d articole cu succes în:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4750,6 +4804,14 @@ msgid ""
 msgstr ""
 "Fișiere găsite: %d (Egal: %d, → Dreapta: %d, ← Stânga: %d, Șterg"
 "eți dreapta: %d, Conflict/Omitere: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Fișiere găsite: %d (Egal: %d, → Dreapta: %d, ← Stânga: %d, Șterg"
+"eți Dreapta: %d, Ștergeți Stânga: %d, Ștergeți Ambele: %d, Confl"
+"ict/Omiteți: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6067,6 +6129,9 @@ msgstr "Modul de vizualizare listă"
 msgid "List view"
 msgstr "Vizualizare listă"
 
+msgid "Live-sync interval:"
+msgstr "Interval de sincronizare live:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7139,6 +7204,9 @@ msgstr "No sorting"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Nu există recomandări speciale de curățare pentru acest director."
 
+msgid "No tag"
+msgstr "Fără etichetă"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7174,6 +7242,9 @@ msgstr "Nu este conectat"
 
 msgid "Notebook file is empty or missing."
 msgstr "Fișierul blocnotesului este gol sau lipsește."
+
+msgid "Nothing to Export"
+msgstr "Nimic de exportat"
 
 msgid "Nothing to Synchronize"
 msgstr "Nimic de sincronizat"
@@ -8661,6 +8732,12 @@ msgstr "Se reia... Vă rugăm să așteptați."
 msgid "Reuse existing tab when possible"
 msgstr "Reutilizați fila existentă atunci când este posibil"
 
+msgid "Reveal Left in Finder"
+msgstr "Dezvăluie stânga în Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Dezvăluie dreapta în Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Dezvăluie în Finder"
@@ -10016,6 +10093,9 @@ msgstr "Show Horizontal Tabs"
 msgid "Show Latest Only"
 msgstr "Afișați numai cele mai recente"
 
+msgid "Show Left in File Manager"
+msgstr "Afișați stânga în Manager de fișiere"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10077,6 +10157,9 @@ msgstr "Afișați bara de filtrare rapidă"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Afișați caseta de dialog Redenumire"
+
+msgid "Show Right in File Manager"
+msgstr "Afișați dreapta în File Manager"
 
 msgid "Show Schema DDL"
 msgstr "Afișați schema DDL"
@@ -10186,6 +10269,9 @@ msgstr "Afișați segmentele de drum ascunse"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Afișează fereastra de jurnal"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Afișați etichetele de culoare macOS Finder în panoul de fișiere"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10386,6 +10472,9 @@ msgstr "Marca unică"
 msgid "Single Page"
 msgstr "O singură pagină"
 
+msgid "Singles"
+msgstr "Single"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10434,6 +10523,9 @@ msgstr "Sari peste / Nu face nimic (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Sari peste toate"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Omis/Conflicte: %d elemente (nu vor fi sincronizate)"
 
 msgid "Slide %d / %d"
 msgstr "Slide %d/%d"
@@ -10846,6 +10938,9 @@ msgstr "Schimbare / Presiune:"
 msgid "Swap Focus Between Panels"
 msgstr "Schimbați focalizarea între panouri"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Schimbați directoarele stânga și dreapta și comparați din nou"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Schimbați focalizarea între panouri"
@@ -10901,6 +10996,9 @@ msgstr "Legături simbolice"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Se sincronizează dosarele..."
+
+msgid "Sync Errors Summary"
+msgstr "Rezumatul erorilor de sincronizare"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11216,6 +11314,9 @@ msgstr ""
 "ie: {key_type}\nAmprentă: {fp}\n\nDoriți să vă conectați și să a"
 "veți încredere în această gazdă?\nCheia va fi salvată în ~/.ssh/"
 "known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "Lista de comparație este în prezent goală."
 
 msgid "The directory '%1' does not exist."
 msgstr "Directorul „%1” nu există."
@@ -12299,6 +12400,9 @@ msgstr "latime:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Filtru wildcard, de ex. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Filtru wildcard, de ex. *.py;*.txt sau *.txt | temp.*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "Poziția ferestrei și sesiunea au fost salvate"
 
@@ -12479,6 +12583,9 @@ msgstr ""
 "[N]=Nume, [N1-5]=Caractere 1-5, [E]=Ext, [C]=Contor, [Y][M][D]=D"
 "ata, [h][m][s]=Ora"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Selectat: %d / %d articole, stânga: %s, dreapta: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Semantic] %s $"
@@ -12625,6 +12732,9 @@ msgstr "• Ștergeți din dreapta: %d articole"
 msgid "… and %d more"
 msgstr "… și încă %d"
 
+msgid "← Copy Left"
+msgstr "← Copiere la stânga"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Copiere stânga / Ștergere dreapta"
 
@@ -12637,6 +12747,9 @@ msgstr "← Precedent"
 
 msgid "→ Copy Right"
 msgstr "→ Copy Right"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Conflict / Omite"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12694,6 +12807,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Se caută în atenție..."
+
+msgid "✕ Delete"
+msgstr "✕ Ștergeți"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro activat"

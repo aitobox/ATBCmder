@@ -853,6 +853,9 @@ msgstr "Расширенные фильтры"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Расширенные функции (архивы, поиск, синхронизация, сеть)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Все %d элементов сравнения скопированы в буфер обмена."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1187,6 +1190,9 @@ msgstr "Автор:"
 msgid "Auto Refresh"
 msgstr "Автоматическое обновление"
 
+msgid "Auto indent"
+msgstr "Автоматический отступ"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Выбор автокопирования"
@@ -1422,6 +1428,9 @@ msgstr "CRC / Режим"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV-файлы (*.csv);;Все файлы (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Файлы CSV (*.csv);;Текстовый отчет (*.txt);;Все файлы (*)"
@@ -1953,6 +1962,9 @@ msgstr "Кэши CocoaPods"
 msgid "Collapse All"
 msgstr "Свернуть все"
 
+msgid "Color Tags (macOS)"
+msgstr "Цветные метки (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2128,6 +2140,9 @@ msgstr "Сравнить файлы"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Сравнение: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Сравнение: %s (%d элементов)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2415,6 +2430,9 @@ msgstr "Подтвердите конфликты перезаписи файл�
 msgid "Confirm overwrite of existing files"
 msgstr "Подтверждать перезапись существующих файлов"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "Подтверждать перезапись существующих файлов (%d будет перезаписано)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2549,6 +2567,12 @@ msgstr "&Копировать"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Копировать (в буфер обмена)"
+
+msgid "Copy All"
+msgstr "Копировать все"
+
+msgid "Copy All to Clipboard"
+msgstr "Копировать всё в буфер обмена"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3262,6 +3286,15 @@ msgstr "Удалить справа"
 msgid "Delete from Right (%d %s)"
 msgstr "Удалить справа (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Удалить с обеих сторон"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Удалить с обеих сторон (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Удалить с обеих сторон (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Удалить слева (-X)"
 
@@ -3393,7 +3426,7 @@ msgid "Dir/File Conflict"
 msgstr "Конфликт каталога/файла"
 
 msgid "Dir/File Conflict Warning"
-msgstr "Конфликт папки и файла"
+msgstr "Предупреждение о конфликте каталога и файла"
 
 msgid "Direction"
 msgstr "Направление"
@@ -3498,6 +3531,9 @@ msgstr "DirectoryLoader: для схемы «%s» не зарегистриро�
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Отключить автоматическое обновление"
+
+msgid "Disabled"
+msgstr "Отключено"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3741,6 +3777,9 @@ msgstr "Дублировать текущую вкладку"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Дублировать выбранное соединение"
+
+msgid "Duplicates"
+msgstr "Дубликаты"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4246,6 +4285,12 @@ msgstr ""
 "одключение...). Посетите <a href=\"https://cmder.aitobox.com\">c"
 "mder.aitobox.com</a> для получения руководств."
 
+msgid "Export / Copy"
+msgstr "Экспорт / Копирование"
+
+msgid "Export Comparison to CSV"
+msgstr "Экспорт сравнения в CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4261,12 +4306,21 @@ msgstr "Экспорт не выполнен"
 msgid "Export Report..."
 msgstr "Экспортный отчет..."
 
+msgid "Export Succeeded"
+msgstr "Экспорт выполнен успешно"
+
 msgid "Export Successful"
 msgstr "Экспорт успешный"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Экспортировать конфигурацию в файл"
+
+msgid "Export to CSV..."
+msgstr "Экспорт в CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "Успешно экспортировано %d элементов в:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4738,6 +4792,14 @@ msgid ""
 msgstr ""
 "Найдены файлы: %d (Равно: %d, → Справа: %d, ← Слева: %d, Удалить"
 " справа: %d, Конфликт/Пропуск: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Найдено файлов: %d  (Одинаковые: %d, → Вправо: %d, ← Влево: %d, "
+"Удалить справа: %d, Удалить слева: %d, Удалить с обеих: %d, Конф"
+"ликт/Пропуск: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6049,6 +6111,9 @@ msgstr "Режим просмотра списка"
 msgid "List view"
 msgstr "Просмотр списка"
 
+msgid "Live-sync interval:"
+msgstr "Интервал прямой синхронизации:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7120,6 +7185,9 @@ msgstr "Нет сортировки"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Никаких специальных рекомендаций по очистке этого каталога нет."
 
+msgid "No tag"
+msgstr "Нет тега"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7155,6 +7223,9 @@ msgstr "Не подключено"
 
 msgid "Notebook file is empty or missing."
 msgstr "Файл блокнота пуст или отсутствует."
+
+msgid "Nothing to Export"
+msgstr "Ничего экспортировать"
 
 msgid "Nothing to Synchronize"
 msgstr "Нечего синхронизировать"
@@ -7206,8 +7277,9 @@ msgid ""
 " with a directory.\nExisting target items will be replaced. Do y"
 "ou want to continue?"
 msgstr ""
-"Одна или несколько операций заменяют папку файлом или наоборот.\"
-"nСуществующие элементы будут заменены. Продолжить?"
+"Одна или несколько операций заменяют каталог файлом или файл кат"
+"алогом.\nСуществующие целевые элементы будут заменены. Продолжит"
+"ь?"
 
 msgid "Only selected"
 msgstr "Только выбранные"
@@ -8637,6 +8709,12 @@ msgstr "Возобновление... Пожалуйста, подождите."
 msgid "Reuse existing tab when possible"
 msgstr "По возможности использовать существующие вкладки"
 
+msgid "Reveal Left in Finder"
+msgstr "Показать слева в Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Показать справа в Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Показать в Finder"
@@ -9598,7 +9676,7 @@ msgid "Selected items"
 msgstr "Выбранные товары"
 
 msgid "Selection"
-msgstr "Выбор"
+msgstr "Выделение"
 
 #: src/atbcmder/ui/main_window.py:5486
 msgid "Selection cleared"
@@ -9981,6 +10059,9 @@ msgstr "Показать горизонтальные вкладки"
 msgid "Show Latest Only"
 msgstr "Показать только последние"
 
+msgid "Show Left in File Manager"
+msgstr "Показать слева в файловом менеджере"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10042,6 +10123,9 @@ msgstr "Показать панель быстрого фильтра"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Показать диалог переименования"
+
+msgid "Show Right in File Manager"
+msgstr "Показать справа в файловом менеджере"
 
 msgid "Show Schema DDL"
 msgstr "Показать схему DDL"
@@ -10151,6 +10235,9 @@ msgstr "Показать скрытые сегменты пути"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Показать окно лога"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Показывать цветные теги macOS Finder на панели файлов"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10347,6 +10434,9 @@ msgstr "Одиночный знак"
 msgid "Single Page"
 msgstr "Одна страница"
 
+msgid "Singles"
+msgstr "Одиночные игры"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10395,6 +10485,9 @@ msgstr "Пропустить / Ничего не делать (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Пропустить все"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Пропущено / Конфликты: %d элементов (не будут синхронизированы)"
 
 msgid "Slide %d / %d"
 msgstr "Слайд %d / %d"
@@ -10805,6 +10898,9 @@ msgstr "Обмен/Давление:"
 msgid "Swap Focus Between Panels"
 msgstr "Переключение фокуса между панелями"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Поменять местами левый и правый каталоги и повторить сравнение"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Переключить фокус между панелями"
@@ -10860,6 +10956,9 @@ msgstr "Символические ссылки"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "&Синхронизировать каталоги..."
+
+msgid "Sync Errors Summary"
+msgstr "Сводка ошибок синхронизации"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -10917,7 +11016,7 @@ msgstr "Синхронизировать с внешним инструмент�
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:241
 msgid "Synchronized %d %s successfully."
-msgstr "%d %s успешно синхронизированы."
+msgstr "Успешно синхронизировано %d %s."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
@@ -11174,6 +11273,9 @@ msgstr ""
 "ча: {key_type}\nОтпечаток пальца: {fp}\n\nВы хотите подключиться"
 " и доверять этому хосту?\nКлюч будет сохранен в ~/.ssh/known_hos"
 "ts."
+
+msgid "The comparison list is currently empty."
+msgstr "Список сравнения на данный момент пуст."
 
 msgid "The directory '%1' does not exist."
 msgstr "Каталог «%1» не существует."
@@ -12248,6 +12350,9 @@ msgstr "Толщина:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Фильтр подстановочных знаков, например. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Маска фильтра, например *.py;*.txt или *.txt | temp*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "Положение окна и сеанс сохранены."
 
@@ -12428,12 +12533,15 @@ msgstr ""
 "[N]=Имя, [N1-5]=Символы 1-5, [E]=Внутр., [C]=Счетчик, [Y][M][D]="
 "Дата, [ч][м][с]=Время"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Выделено: %d / %d элементов, Слева: %s, Справа: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Семантика] %s $"
 
 msgid "[Warning: %d paths permission denied]"
-msgstr "[Предупреждение: доступ запрещен для %d путей]"
+msgstr "[Предупреждение: отказано в доступе к %d путям]"
 
 msgid "bytes"
 msgstr "байты"
@@ -12576,6 +12684,9 @@ msgstr "• Удалить справа: %d элементов."
 msgid "… and %d more"
 msgstr "… и еще %d"
 
+msgid "← Copy Left"
+msgstr "← Копировать слева"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Копировать слева / Удалить справа"
 
@@ -12588,6 +12699,9 @@ msgstr "← Пред."
 
 msgid "→ Copy Right"
 msgstr "→ Копирование прав"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Конфликт/Пропуск"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12644,6 +12758,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Поиск в центре внимания..."
+
+msgid "✕ Delete"
+msgstr "✕ Удалить"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro активирован"

@@ -859,6 +859,9 @@ msgstr "Filtres avançats"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Funcions avançades (arxius, cerca, sincronització, xarxa)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "S'han copiat tots els %d elements de comparació al porta-retalls."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1193,6 +1196,9 @@ msgstr "Autor:"
 msgid "Auto Refresh"
 msgstr "Actualització automàtica"
 
+msgid "Auto indent"
+msgstr "Sagnat automàtic"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Selecció de còpia automàtica"
@@ -1430,6 +1436,9 @@ msgstr "CRC / Mode"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "Fitxers CSV (*.csv);;Tots els fitxers (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Fitxers CSV (*.csv);;Informe de text (*.txt);;Tots els fitxers (*)"
@@ -1970,6 +1979,9 @@ msgstr "Caches de CocoaPods"
 msgid "Collapse All"
 msgstr "Col·laps tot"
 
+msgid "Color Tags (macOS)"
+msgstr "Etiquetes de color (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2140,6 +2152,9 @@ msgstr "CompareFiles"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Comparant: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Comparant: %s (%d elements)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2425,6 +2440,11 @@ msgstr "Confirmeu els conflictes de sobreescritura de fitxers"
 msgid "Confirm overwrite of existing files"
 msgstr "Confirmeu la sobreescritura dels fitxers existents"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr ""
+"Confirmeu la sobreescritura dels fitxers existents (se sobreescr"
+"iurà %d)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2559,6 +2579,12 @@ msgstr "Copia"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Copia (al porta-retalls)"
+
+msgid "Copy All"
+msgstr "Copia-ho tot"
+
+msgid "Copy All to Clipboard"
+msgstr "Copia-ho tot al porta-retalls"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3272,6 +3298,15 @@ msgstr "Suprimeix de la dreta"
 msgid "Delete from Right (%d %s)"
 msgstr "Suprimeix de la dreta (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Suprimeix ambdós"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Suprimeix ambdós (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Suprimeix ambdós (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Suprimeix a l'esquerra (-X)"
 
@@ -3512,6 +3547,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Desactiva l'actualització automàtica"
+
+msgid "Disabled"
+msgstr "Inhabilitat"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3762,6 +3800,9 @@ msgstr "Duplica la pestanya actual"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Duplica la connexió seleccionada"
+
+msgid "Duplicates"
+msgstr "Duplicats"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4266,6 +4307,12 @@ msgstr ""
 "u <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> pe"
 "r obtenir guies."
 
+msgid "Export / Copy"
+msgstr "Exporta / Còpia"
+
+msgid "Export Comparison to CSV"
+msgstr "Exporta la comparació a CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4281,12 +4328,21 @@ msgstr "Ha fallat l'exportació"
 msgid "Export Report..."
 msgstr "Exporta l'informe..."
 
+msgid "Export Succeeded"
+msgstr "Exportació correcta"
+
 msgid "Export Successful"
 msgstr "Exportació correcta"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Export configuration to file"
+
+msgid "Export to CSV..."
+msgstr "Exporta a CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "S'han exportat %d elements correctament a:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4758,6 +4814,14 @@ msgid ""
 msgstr ""
 "Fitxers trobats: %d (Igual: %d, → Dreta: %d, ← Esquerra: %d, Sup"
 "rimeix dreta: %d, Conflicte/Omet: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Fitxers trobats: %d (Igual: %d, → Dreta: %d, ← Esquerra: %d, Sup"
+"rimir dreta: %d, Suprimir esquerre: %d, Suprimir tots dos: %d, C"
+"onflicte/Saltar: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6074,6 +6138,9 @@ msgstr "Mode de visualització de llista"
 msgid "List view"
 msgstr "Vista de llista"
 
+msgid "Live-sync interval:"
+msgstr "Interval de sincronització en directe:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7148,6 +7215,9 @@ msgstr "Sense classificació"
 msgid "No special cleanup recommendations for this directory."
 msgstr "No hi ha recomanacions especials de neteja per a aquest directori."
 
+msgid "No tag"
+msgstr "Sense etiqueta"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7183,6 +7253,9 @@ msgstr "No connectat"
 
 msgid "Notebook file is empty or missing."
 msgstr "L'arxiu del bloc de notes està buit o falta."
+
+msgid "Nothing to Export"
+msgstr "Res a exportar"
 
 msgid "Nothing to Synchronize"
 msgstr "Res a sincronitzar"
@@ -8666,6 +8739,12 @@ msgstr "S'està reprenent... Espereu."
 msgid "Reuse existing tab when possible"
 msgstr "Reutilitza la pestanya existent quan sigui possible"
 
+msgid "Reveal Left in Finder"
+msgstr "Mostra l'esquerra al Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Revela a la dreta al Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Revela al Finder"
@@ -10022,6 +10101,9 @@ msgstr "Mostra les pestanyes horitzontals"
 msgid "Show Latest Only"
 msgstr "Mostra només els últims"
 
+msgid "Show Left in File Manager"
+msgstr "Mostra l'esquerra al Gestor de fitxers"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10083,6 +10165,9 @@ msgstr "Mostra la barra de filtre ràpid"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Mostra el diàleg de canvi de nom"
+
+msgid "Show Right in File Manager"
+msgstr "Mostra la dreta al Gestor de fitxers"
 
 msgid "Show Schema DDL"
 msgstr "Mostra l'esquema DDL"
@@ -10192,6 +10277,9 @@ msgstr "Mostra els segments de camí ocults"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Mostra la finestra de registre"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Mostra les etiquetes de color del macOS Finder al tauler de fitxers"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10392,6 +10480,9 @@ msgstr "Marca única"
 msgid "Single Page"
 msgstr "Pàgina única"
 
+msgid "Singles"
+msgstr "Solters"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10440,6 +10531,9 @@ msgstr "Saltar/No fer res (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Omet-ho tot"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Omès/Conflictes: %d elements (no es sincronitzaran)"
 
 msgid "Slide %d / %d"
 msgstr "Diapositiva %d/%d"
@@ -10850,6 +10944,9 @@ msgstr "Intercanvi / Pressió:"
 msgid "Swap Focus Between Panels"
 msgstr "Canvia el focus entre panells"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Canvia els directoris esquerre i dret i torna a comparar"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Canvia el focus entre els panells"
@@ -10905,6 +11002,9 @@ msgstr "Enllaços simbòlics"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Sin&cronitzar directoris..."
+
+msgid "Sync Errors Summary"
+msgstr "Resum d'errors de sincronització"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11222,6 +11322,9 @@ msgstr ""
 "us de clau: {key_type}\nempremta digital: {fp}\n\nVols connectar"
 "-te i confiar en aquest amfitrió?\nLa clau es desarà a ~/.ssh/kn"
 "own_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "La llista de comparació està buida actualment."
 
 msgid "The directory '%1' does not exist."
 msgstr "El directori '%1' no existeix."
@@ -12310,6 +12413,9 @@ msgstr "Amplada:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Filtre de comodí, p. ex. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Filtre de comodí, p. ex. *.py;*.txt o *.txt | temp.*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "La posició de la finestra i la sessió s'han desat"
 
@@ -12490,6 +12596,9 @@ msgstr ""
 "[N]=Nom, [N1-5]=Caracters 1-5, [E]=Ext, [C]=Comptador, [Y][M][D]"
 "=Data, [h][m][s]=Hora"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Seleccionats: %d / %d elements, esquerra: %s, dreta: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Semàntica] %s $"
@@ -12638,6 +12747,9 @@ msgstr "• Suprimeix de la dreta: %d elements"
 msgid "… and %d more"
 msgstr "… i %d més"
 
+msgid "← Copy Left"
+msgstr "← Còpia a l'esquerra"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Copia a l'esquerra / Esborra a la dreta"
 
@@ -12650,6 +12762,9 @@ msgstr "← Anterior"
 
 msgid "→ Copy Right"
 msgstr "→ Còpia correctament"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Conflicte / Saltar"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12707,6 +12822,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Cerca de focus..."
+
+msgid "✕ Delete"
+msgstr "✕ Eliminar"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro activat"

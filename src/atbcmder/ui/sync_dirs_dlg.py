@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
 
 from ..core.config import Config
-from ..core.i18n import ntr, tr
+from ..core.i18n import ntr, tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, log_operation
 from .diff_viewer import DiffViewerDialog
 from .universal_viewer import UniversalViewerDialog
@@ -188,12 +188,9 @@ class SyncCompareWorker(QThread):
         l_dir = os.path.join(left_base, rel_path) if rel_path else left_base
         r_dir = os.path.join(right_base, rel_path) if rel_path else right_base
 
-        try:
-            self.progress.emit(
-                tr("Comparing: %s (%d items)") % (rel_path or "/", self._scanned_count)
-            )
-        except (TypeError, ValueError):
-            self.progress.emit(f"Comparing: {rel_path or '/'} ({self._scanned_count} items)")
+        self.progress.emit(
+            safe_tr("Comparing: %s (%d items)", rel_path or "/", self._scanned_count)
+        )
 
         # Gather directory entries safely, handling permission errors explicitly
         try:
@@ -816,10 +813,10 @@ class SyncExecuteWorker(QThread):
             self.finished_sync.emit(False, tr("Cancelled."), error_count)
         else:
             noun = ntr("item", "items", self.success_count)
-            msg = tr("Synchronized %d %s successfully.") % (self.success_count, noun)
+            msg = safe_tr("Synchronized %d %s successfully.", self.success_count, noun)
             if error_count > 0:
                 err_noun = ntr("error", "errors", error_count)
-                msg += " " + tr("%d %s occurred.") % (error_count, err_noun)
+                msg += " " + safe_tr("%d %s occurred.", error_count, err_noun)
             self.finished_sync.emit(error_count == 0, msg, error_count)
 
 
@@ -933,44 +930,45 @@ class SyncPerformDialog(QDialog):
         ops_layout = QVBoxLayout(ops_gb)
 
         self.chk_copy_right = QCheckBox(
-            tr("Copy Left -> Right (%d %s)") % (self.copy_r, ntr("item", "items", self.copy_r)), self
+            safe_tr("Copy Left -> Right (%d %s)", self.copy_r, ntr("item", "items", self.copy_r)), self
         )
         self.chk_copy_right.setChecked(self.copy_r > 0)
         self.chk_copy_right.setEnabled(self.copy_r > 0)
         ops_layout.addWidget(self.chk_copy_right)
 
         self.chk_copy_left = QCheckBox(
-            tr("Copy Right -> Left (%d %s)") % (self.copy_l, ntr("item", "items", self.copy_l)), self
+            safe_tr("Copy Right -> Left (%d %s)", self.copy_l, ntr("item", "items", self.copy_l)), self
         )
         self.chk_copy_left.setChecked(self.copy_l > 0)
         self.chk_copy_left.setEnabled(self.copy_l > 0)
         ops_layout.addWidget(self.chk_copy_left)
 
         self.chk_delete_right = QCheckBox(
-            tr("Delete from Right (%d %s)") % (self.del_r, ntr("item", "items", self.del_r)), self
+            safe_tr("Delete from Right (%d %s)", self.del_r, ntr("item", "items", self.del_r)), self
         )
         self.chk_delete_right.setChecked(self.del_r > 0)
         self.chk_delete_right.setEnabled(self.del_r > 0)
         ops_layout.addWidget(self.chk_delete_right)
 
         self.chk_delete_left = QCheckBox(
-            tr("Delete from Left (%d %s)") % (self.del_l, ntr("item", "items", self.del_l)), self
+            safe_tr("Delete from Left (%d %s)", self.del_l, ntr("item", "items", self.del_l)), self
         )
         self.chk_delete_left.setChecked(self.del_l > 0)
         self.chk_delete_left.setEnabled(self.del_l > 0)
         ops_layout.addWidget(self.chk_delete_left)
 
         self.chk_delete_both = QCheckBox(
-            tr("Delete on Both (%d %s)") % (self.del_b, ntr("item", "items", self.del_b)), self
+            safe_tr("Delete on Both (%d %s)", self.del_b, ntr("item", "items", self.del_b)), self
         )
         self.chk_delete_both.setChecked(self.del_b > 0)
         self.chk_delete_both.setEnabled(self.del_b > 0)
         ops_layout.addWidget(self.chk_delete_both)
 
         # Overwrite confirm
-        ov_text = tr("Confirm overwrite of existing files")
         if self.overwrites > 0:
-            ov_text += f" ({self.overwrites} " + tr("will be overwritten") + ")"
+            ov_text = safe_tr("Confirm overwrite of existing files (%d will be overwritten)", self.overwrites)
+        else:
+            ov_text = tr("Confirm overwrite of existing files")
         self.chk_confirm_overwrites = QCheckBox(ov_text, self)
         self.chk_confirm_overwrites.setChecked(self.overwrites > 0)
         self.chk_confirm_overwrites.setEnabled(self.overwrites > 0)
@@ -978,7 +976,7 @@ class SyncPerformDialog(QDialog):
 
         if self.skipped_count > 0:
             self.lbl_skipped = QLabel(
-                tr("Skipped / Conflicts: %d items (will not be synchronized)") % self.skipped_count,
+                safe_tr("Skipped / Conflicts: %d items (will not be synchronized)", self.skipped_count),
                 self,
             )
             self.lbl_skipped.setStyleSheet("color: #888888; font-style: italic;")
@@ -1074,7 +1072,8 @@ class SyncDirsDialog(QDialog):
         dir_layout = QHBoxLayout()
 
         # Left directory box
-        dir_layout.addWidget(QLabel(tr("Left:"), self))
+        self.left_label = QLabel(tr("Left:"), self)
+        dir_layout.addWidget(self.left_label)
         self.left_dir_edit = QLineEdit(self.left_dir, self)
         self.left_browse_btn = QPushButton("...", self)
         self.left_browse_btn.setFixedWidth(30)
@@ -1092,7 +1091,8 @@ class SyncDirsDialog(QDialog):
         dir_layout.addWidget(self.swap_btn)
 
         # Right directory box
-        dir_layout.addWidget(QLabel(tr("Right:"), self))
+        self.right_label = QLabel(tr("Right:"), self)
+        dir_layout.addWidget(self.right_label)
         self.right_dir_edit = QLineEdit(self.right_dir, self)
         self.right_browse_btn = QPushButton("...", self)
         self.right_browse_btn.setFixedWidth(30)
@@ -1122,7 +1122,7 @@ class SyncDirsDialog(QDialog):
         if self.selected_items:
             self.only_selected_cb.setChecked(True)
             self.only_selected_cb.setEnabled(True)
-            self.only_selected_cb.setText(tr("Only selected (%d)") % len(self.selected_items))
+            self.only_selected_cb.setText(safe_tr("Only selected (%d)", len(self.selected_items)))
         else:
             self.only_selected_cb.setChecked(False)
             self.only_selected_cb.setEnabled(False)
@@ -1133,7 +1133,7 @@ class SyncDirsDialog(QDialog):
         self.filter_edit.setEditable(True)
         self.filter_edit.setInsertPolicy(QComboBox.InsertPolicy.InsertAtTop)
         self.filter_edit.setFixedWidth(140)
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"))
 
         settings_layout.addWidget(self.recursive_cb)
         settings_layout.addWidget(self.content_cb)
@@ -1148,7 +1148,8 @@ class SyncDirsDialog(QDialog):
 
         # -- Display filter check buttons --
         filter_bar = QHBoxLayout()
-        filter_bar.addWidget(QLabel(tr("Show:"), self))
+        self.show_label = QLabel(tr("Show:"), self)
+        filter_bar.addWidget(self.show_label)
 
         self.show_copy_right_cb = QCheckBox(tr("→ Copy Right"), self)
         self.show_copy_right_cb.setChecked(True)
@@ -1403,10 +1404,10 @@ class SyncDirsDialog(QDialog):
                 self.filter_edit.removeItem(self.filter_edit.count() - 1)
 
         if not os.path.isdir(self.left_dir):
-            QMessageBox.warning(self, tr("Invalid Directory"), tr("Left directory does not exist:\n%s") % self.left_dir)
+            QMessageBox.warning(self, tr("Invalid Directory"), safe_tr("Left directory does not exist:\n%s", self.left_dir))
             return
         if not os.path.isdir(self.right_dir):
-            QMessageBox.warning(self, tr("Invalid Directory"), tr("Right directory does not exist:\n%s") % self.right_dir)
+            QMessageBox.warning(self, tr("Invalid Directory"), safe_tr("Right directory does not exist:\n%s", self.right_dir))
             return
 
         self.table.setSortingEnabled(False)
@@ -1484,14 +1485,19 @@ class SyncDirsDialog(QDialog):
         del_b_cnt = sum(1 for d in diffs if d.operation == OP_DELETE_BOTH)
         conflict_cnt = sum(1 for d in diffs if d.operation in (OP_CONFLICT, OP_DO_NOTHING))
 
-        status_text = (
-            tr(
-                "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
-            )
-            % (total, equal_cnt, copy_r_cnt, copy_l_cnt, del_r_cnt, del_l_cnt, del_b_cnt, conflict_cnt)
+        status_text = safe_tr(
+            "Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)",
+            total,
+            equal_cnt,
+            copy_r_cnt,
+            copy_l_cnt,
+            del_r_cnt,
+            del_l_cnt,
+            del_b_cnt,
+            conflict_cnt,
         )
         if self.comp_worker and self.comp_worker.permission_errors:
-            status_text += " " + tr("[Warning: %d paths permission denied]") % len(self.comp_worker.permission_errors)
+            status_text += " " + safe_tr("[Warning: %d paths permission denied]", len(self.comp_worker.permission_errors))
 
         # Selected items live statistics
         selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
@@ -1508,7 +1514,8 @@ class SyncDirsDialog(QDialog):
                             sel_l_bytes += diff_match.left_size
                         if diff_match.right_size > 0:
                             sel_r_bytes += diff_match.right_size
-            status_text += "  " + tr("[Selected: %d / %d items, Left: %s, Right: %s]") % (
+            status_text += "  " + safe_tr(
+                "[Selected: %d / %d items, Left: %s, Right: %s]",
                 len(selected_rows),
                 total,
                 _format_file_size(sel_l_bytes),
@@ -1545,9 +1552,9 @@ class SyncDirsDialog(QDialog):
         elif item.operation == OP_DELETE_BOTH:
             return tr("Delete on Both")
         elif item.operation == OP_CONFLICT:
-            return tr("Conflict (%s)") % item.description
+            return safe_tr("Conflict (%s)", item.description)
         elif item.operation == OP_DO_NOTHING:
-            return tr("Skip (%s)") % item.description
+            return safe_tr("Skip (%s)", item.description)
         elif item.operation == OP_EQUAL:
             return tr("Equal")
         return item.description
@@ -1848,7 +1855,7 @@ class SyncDirsDialog(QDialog):
             lines.append("\t".join(row_vals))
         text = "\n".join(lines)
         QApplication.clipboard().setText(text)
-        self.status_lbl.setText(tr("All %d comparison items copied to clipboard.") % self.table.rowCount())
+        self.status_lbl.setText(safe_tr("All %d comparison items copied to clipboard.", self.table.rowCount()))
 
     def _export_to_csv(self) -> None:
         """Export comparison results to a CSV file."""
@@ -1879,7 +1886,7 @@ class SyncDirsDialog(QDialog):
             QMessageBox.information(
                 self,
                 tr("Export Succeeded"),
-                tr("Exported %d items successfully to:\n%s") % (self.table.rowCount(), file_path),
+                safe_tr("Exported %d items successfully to:\n%s", self.table.rowCount(), file_path),
             )
         except Exception as e:
             QMessageBox.critical(self, tr("Export Failed"), str(e))
@@ -2201,7 +2208,7 @@ class SyncDirsDialog(QDialog):
         event.set()
 
     def _on_sync_progress(self, filename: str, idx: int, total: int) -> None:
-        self.status_lbl.setText(tr("Synchronizing: %s") % filename)
+        self.status_lbl.setText(safe_tr("Synchronizing: %s", filename))
         if total > 0:
             self.progress_bar.setValue(int(((idx + 1) / total) * 100))
 
@@ -2271,18 +2278,21 @@ class SyncDirsDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Synchronize Directories"))
+        self.left_label.setText(tr("Left:"))
+        self.right_label.setText(tr("Right:"))
         self.settings_group.setTitle(tr("Synchronize Settings"))
         self.recursive_cb.setText(tr("Compare subdirectories"))
         self.content_cb.setText(tr("Compare by content"))
         self.ignore_date_cb.setText(tr("Ignore date"))
         self.asymmetric_cb.setText(tr("Asymmetric (Left -> Right Mirror)"))
         if self.selected_items:
-            self.only_selected_cb.setText(tr("Only selected (%d)") % len(self.selected_items))
+            self.only_selected_cb.setText(safe_tr("Only selected (%d)", len(self.selected_items)))
         else:
             self.only_selected_cb.setText(tr("Only selected"))
         self.filter_label.setText(tr("Filter:"))
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt"))
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"))
         self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
+        self.show_label.setText(tr("Show:"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
         self.show_copy_left_cb.setText(tr("← Copy Left"))
         self.show_delete_cb.setText(tr("✕ Delete"))
@@ -2302,3 +2312,19 @@ class SyncDirsDialog(QDialog):
         self.compare_btn.setText(tr("Compare"))
         self.sync_btn.setText(tr("Synchronize"))
         self.stop_btn.setText(tr("Stop"))
+        close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
+        if close_btn:
+            close_btn.setText(tr("Close"))
+
+        # Retranslate status column in existing table rows
+        for row in range(self.table.rowCount()):
+            item_0 = self.table.item(row, 0)
+            if item_0:
+                rel_p = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
+                diff_match = next((d for d in self.diffs if d.rel_path == rel_p), None)
+                if diff_match:
+                    st_item = self.table.item(row, 6)
+                    if st_item:
+                        st_item.setText(self._detail_for_item(diff_match))
+
+        self._update_status_bar()

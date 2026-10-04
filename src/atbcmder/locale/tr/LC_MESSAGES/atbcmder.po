@@ -847,6 +847,9 @@ msgstr "Gelişmiş Filtreler"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Gelişmiş özellikler (arşivler, arama, senkronizasyon, ağ)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "%d karşılaştırma öğesinin tümü panoya kopyalandı."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1182,6 +1185,9 @@ msgstr "Yazar:"
 msgid "Auto Refresh"
 msgstr "Otomatik Yenileme"
 
+msgid "Auto indent"
+msgstr "Otomatik girinti"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Otomatik kopyalama seçimi"
@@ -1417,6 +1423,9 @@ msgstr "CRC / Mod"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV Dosyaları (*.csv);;Tüm Dosyalar (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV Dosyaları (*.csv);;Metin Raporu (*.txt);;Tüm Dosyalar (*)"
@@ -1950,6 +1959,9 @@ msgstr "CocoaPod'lar Önbellekleri"
 msgid "Collapse All"
 msgstr "Tümünü Daralt"
 
+msgid "Color Tags (macOS)"
+msgstr "Renkli Etiketler (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2122,6 +2134,9 @@ msgstr "Dosyaları Karşılaştır"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Karşılaştırma: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Karşılaştırılıyor: %s (%d öğe)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2409,6 +2424,11 @@ msgstr "Dosyanın üzerine yazma çakışmalarını onaylayın"
 msgid "Confirm overwrite of existing files"
 msgstr "Mevcut dosyaların üzerine yazmayı onaylayın"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr ""
+"Mevcut dosyaların üzerine yazmayı onaylayın (%d'nin üzerine yazı"
+"lacaktır)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2543,6 +2563,12 @@ msgstr "Kopyala"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Kopyala (panoya)"
+
+msgid "Copy All"
+msgstr "Tümünü Kopyala"
+
+msgid "Copy All to Clipboard"
+msgstr "Tümünü Panoya Kopyala"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3252,6 +3278,15 @@ msgstr "Sağdan Sil"
 msgid "Delete from Right (%d %s)"
 msgstr "Sağdan Sil (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Her İkisinde de Sil"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Her İkisinde de Sil (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Her İkisinde de Sil (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Soldaki Sil (-X)"
 
@@ -3488,6 +3523,9 @@ msgstr "DirectoryLoader: '%s' şeması için kayıtlı sürücü yok"
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Otomatik yenilemeyi devre dışı bırak"
+
+msgid "Disabled"
+msgstr "Devre dışı"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3734,6 +3772,9 @@ msgstr "Geçerli Sekmeyi Çoğalt"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Seçilen bağlantıyı kopyala"
+
+msgid "Duplicates"
+msgstr "Kopyalar"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4238,6 +4279,12 @@ msgstr ""
 "<a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adre"
 "sini ziyaret edin."
 
+msgid "Export / Copy"
+msgstr "Dışa Aktar / Kopyala"
+
+msgid "Export Comparison to CSV"
+msgstr "Karşılaştırmayı CSV'ye Aktar"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4253,12 +4300,21 @@ msgstr "Dışa Aktarma Başarısız"
 msgid "Export Report..."
 msgstr "Raporu Dışa Aktar..."
 
+msgid "Export Succeeded"
+msgstr "Dışa Aktarma Başarılı"
+
 msgid "Export Successful"
 msgstr "Dışa Aktarma Başarılı"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Yapılandırmayı dosyaya aktar"
+
+msgid "Export to CSV..."
+msgstr "CSV'ye aktar..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d öğe başarıyla şuraya aktarıldı:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4728,6 +4784,13 @@ msgid ""
 msgstr ""
 "Bulunan dosyalar: %d (Eşit: %d, → Sağ: %d, ← Sol: %d, Sağa Sil: "
 "%d, Çakışma/Atla: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Bulunan dosyalar: %d (Eşit: %d, → Sağ: %d, ← Sol: %d, Sağa Sil: "
+"%d, Sola Sil: %d, Her İkisini de Sil: %d, Çakışma/Atla: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6040,6 +6103,9 @@ msgstr "Liste Görünümü Modu"
 msgid "List view"
 msgstr "Liste görünümü"
 
+msgid "Live-sync interval:"
+msgstr "Canlı senkronizasyon aralığı:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7107,6 +7173,9 @@ msgstr "Sıralama yok"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Bu dizin için özel bir temizleme önerisi yok."
 
+msgid "No tag"
+msgstr "Etiket yok"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7142,6 +7211,9 @@ msgstr "Bağlı değil"
 
 msgid "Notebook file is empty or missing."
 msgstr "Not defteri dosyası boş veya eksik."
+
+msgid "Nothing to Export"
+msgstr "Dışa Aktarılacak Bir Şey Yok"
 
 msgid "Nothing to Synchronize"
 msgstr "Senkronize edilecek hiçbir şey yok"
@@ -8621,6 +8693,12 @@ msgstr "Sürdürülüyor... Lütfen bekleyin."
 msgid "Reuse existing tab when possible"
 msgstr "Mümkün olduğunda mevcut sekmeyi yeniden kullanın"
 
+msgid "Reveal Left in Finder"
+msgstr "Finder'da Solu Göster"
+
+msgid "Reveal Right in Finder"
+msgstr "Finder'da Hakkı Göster"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Finder'da Göster"
@@ -9965,6 +10043,9 @@ msgstr "Yatay Sekmeleri Göster"
 msgid "Show Latest Only"
 msgstr "Yalnızca En Sonuncuyu Göster"
 
+msgid "Show Left in File Manager"
+msgstr "Dosya Yöneticisinde Solu Göster"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10026,6 +10107,9 @@ msgstr "Hızlı Filtre Çubuğunu Göster"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Yeniden Adlandırma İletişim Kutusunu Göster"
+
+msgid "Show Right in File Manager"
+msgstr "Dosya Yöneticisinde Sağda Göster"
 
 msgid "Show Schema DDL"
 msgstr "Şema DDL'yi Göster"
@@ -10135,6 +10219,9 @@ msgstr "Gizli yol bölümlerini göster"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Günlük penceresini göster"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Dosya panelinde macOS Finder renk etiketlerini göster"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10329,6 +10416,9 @@ msgstr "Tek İşaret"
 msgid "Single Page"
 msgstr "Tek Sayfa"
 
+msgid "Singles"
+msgstr "Bekarlar"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10377,6 +10467,9 @@ msgstr "Atla / Hiçbir Şey Yapma (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Tümünü Atla"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Atlandı / Çakışmalar: %d öğe (senkronize edilmeyecek)"
 
 msgid "Slide %d / %d"
 msgstr "%d / %d kaydır"
@@ -10787,6 +10880,9 @@ msgstr "Değişim / Basınç:"
 msgid "Swap Focus Between Panels"
 msgstr "Odağı Paneller Arasında Değiştir"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Sol ve Sağ dizinleri değiştirin ve yeniden karşılaştırın"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Odağı paneller arasında değiştir"
@@ -10842,6 +10938,9 @@ msgstr "Sembolik bağlantılar"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "&Dizinleri senkronize et..."
+
+msgid "Sync Errors Summary"
+msgstr "Senkronizasyon Hataları Özeti"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11153,6 +11252,9 @@ msgstr ""
 "tar türü: {key_type}\nParmak izi: {fp}\n\nBu ana bilgisayara bağ"
 "lanıp güvenmek istiyor musunuz?\nAnahtar ~/.ssh/known_hosts'a ka"
 "ydedilecektir."
+
+msgid "The comparison list is currently empty."
+msgstr "Karşılaştırma listesi şu anda boş."
 
 msgid "The directory '%1' does not exist."
 msgstr "'%1' dizini mevcut değil."
@@ -12227,6 +12329,11 @@ msgstr "Genişlik:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Joker karakter filtresi, ör. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr ""
+"Joker karakter filtresi, ör. *.py;*.txt veya *.txt | sıcaklık*;*"
+".bak"
+
 msgid "Window position and session saved"
 msgstr "Pencere konumu ve oturum kaydedildi"
 
@@ -12405,6 +12512,9 @@ msgstr ""
 "[N]=Ad, [N1-5]=Karakter 1-5, [E]=Harici, [C]=Sayaç, [Y][M][D]=Ta"
 "rih, [h][m][s]=Zaman"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Seçili: %d / %d öğe, Sol: %s, Sağ: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Anlamsal] %s $"
@@ -12551,6 +12661,9 @@ msgstr "• Sağdan Sil: %d öğe"
 msgid "… and %d more"
 msgstr "… ve %d tane daha"
 
+msgid "← Copy Left"
+msgstr "← Sola Kopyala"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Sola Kopyala / Sağa Sil"
 
@@ -12563,6 +12676,9 @@ msgstr "← Önceki"
 
 msgid "→ Copy Right"
 msgstr "→ Sağa Kopyala"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Çakışma / Atlama"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12620,6 +12736,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight aranıyor..."
+
+msgid "✕ Delete"
+msgstr "✕ Sil"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro Aktifleştirildi"

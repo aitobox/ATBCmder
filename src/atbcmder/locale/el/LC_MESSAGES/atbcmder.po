@@ -856,6 +856,9 @@ msgstr "Προηγμένα φίλτρα"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Προηγμένες λειτουργίες (αρχεία, αναζήτηση, συγχρονισμός, δίκτυο)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Και τα %d στοιχεία σύγκρισης αντιγράφηκαν στο πρόχειρο."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1197,6 +1200,9 @@ msgstr "Συγγραφέας:"
 msgid "Auto Refresh"
 msgstr "Αυτόματη ανανέωση"
 
+msgid "Auto indent"
+msgstr "Αυτόματη εσοχή"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Επιλογή αυτόματης αντιγραφής"
@@ -1438,6 +1444,9 @@ msgstr "CRC / Λειτουργία"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "Αρχεία CSV (*.csv);;Όλα τα αρχεία (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "Αρχεία CSV (*.csv);;Αναφορά κειμένου (*.txt);;Όλα τα αρχεία (*)"
@@ -1978,6 +1987,9 @@ msgstr "CocoaPods Caches"
 msgid "Collapse All"
 msgstr "Σύμπτυξη όλων"
 
+msgid "Color Tags (macOS)"
+msgstr "Ετικέτες χρώματος (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2150,6 +2162,9 @@ msgstr "Συγκρίνετε Αρχεία"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Σύγκριση: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Σύγκριση: %s (%d στοιχεία)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2435,6 +2450,11 @@ msgstr "Confirm file overwrite conflicts"
 msgid "Confirm overwrite of existing files"
 msgstr "Επιβεβαιώστε την αντικατάσταση των υπαρχόντων αρχείων"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr ""
+"Επιβεβαιώστε την αντικατάσταση υπαρχόντων αρχείων (το %d θα αντι"
+"κατασταθεί)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2570,6 +2590,12 @@ msgstr "Αντιγραφή"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Αντιγραφή (στο πρόχειρο)"
+
+msgid "Copy All"
+msgstr "Αντιγραφή όλων"
+
+msgid "Copy All to Clipboard"
+msgstr "Αντιγραφή όλων στο Πρόχειρο"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3287,6 +3313,15 @@ msgstr "Διαγραφή από δεξιά"
 msgid "Delete from Right (%d %s)"
 msgstr "Διαγραφή από τα δεξιά (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Διαγραφή και στα δύο"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Διαγραφή και στα δύο (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Διαγραφή και στα δύο (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Διαγραφή στα αριστερά (-X)"
 
@@ -3525,6 +3560,9 @@ msgstr ""
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Απενεργοποιήστε την αυτόματη ανανέωση"
+
+msgid "Disabled"
+msgstr "ΑμεΑ"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3773,6 +3811,9 @@ msgstr "Διπλότυπη τρέχουσα καρτέλα"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Διπλότυπο επιλεγμένης σύνδεσης"
+
+msgid "Duplicates"
+msgstr "Αντίγραφα"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4280,6 +4321,12 @@ msgstr ""
 "κτυο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\""
 "https://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
+msgid "Export / Copy"
+msgstr "Εξαγωγή / Αντιγραφή"
+
+msgid "Export Comparison to CSV"
+msgstr "Εξαγωγή σύγκρισης σε CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4295,12 +4342,21 @@ msgstr "Η εξαγωγή απέτυχε"
 msgid "Export Report..."
 msgstr "Αναφορά εξαγωγής..."
 
+msgid "Export Succeeded"
+msgstr "Η εξαγωγή ολοκληρώθηκε"
+
 msgid "Export Successful"
 msgstr "Η εξαγωγή ολοκληρώθηκε με επιτυχία"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Εξαγωγή διαμόρφωσης σε αρχείο"
+
+msgid "Export to CSV..."
+msgstr "Εξαγωγή σε CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "Έγινε επιτυχής εξαγωγή %d στοιχείων σε:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4774,6 +4830,14 @@ msgid ""
 msgstr ""
 "Βρέθηκαν αρχεία: %d (Ίσο: %d, → Δεξιά: %d, ← Αριστερά: %d, Διαγρ"
 "αφή Δεξιά: %d, Σύγκρουση/Παράλειψη: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Βρέθηκαν αρχεία: %d (Ίσο: %d, → Δεξιά: %d, ← Αριστερά: %d, Διαγρ"
+"αφή Δεξιά: %d, Διαγραφή Αριστερά: %d, Διαγραφή και των δύο: %d, "
+"Σύγκρουση/Παράλειψη: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6092,6 +6156,9 @@ msgstr "Λειτουργία προβολής λίστας"
 msgid "List view"
 msgstr "Προβολή λίστας"
 
+msgid "Live-sync interval:"
+msgstr "Διάστημα ζωντανού συγχρονισμού:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7168,6 +7235,9 @@ msgstr "Χωρίς ταξινόμηση"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Δεν υπάρχουν ειδικές προτάσεις καθαρισμού για αυτόν τον κατάλογο."
 
+msgid "No tag"
+msgstr "Χωρίς ετικέτα"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7203,6 +7273,9 @@ msgstr "Δεν είναι συνδεδεμένο"
 
 msgid "Notebook file is empty or missing."
 msgstr "Το αρχείο σημειωματάριου είναι κενό ή λείπει."
+
+msgid "Nothing to Export"
+msgstr "Δεν υπάρχει τίποτα για εξαγωγή"
 
 msgid "Nothing to Synchronize"
 msgstr "Δεν υπάρχει τίποτα για συγχρονισμό"
@@ -8689,6 +8762,12 @@ msgstr "Συνέχιση... Περιμένετε."
 msgid "Reuse existing tab when possible"
 msgstr "Επαναχρησιμοποίηση υπάρχουσας καρτέλας όταν αυτό είναι δυνατό"
 
+msgid "Reveal Left in Finder"
+msgstr "Αποκάλυψη Αριστερά στο Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Reveal Right στο Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Αποκάλυψη στο Finder"
@@ -10046,6 +10125,9 @@ msgstr "Εμφάνιση οριζόντιων καρτελών"
 msgid "Show Latest Only"
 msgstr "Εμφάνιση μόνο των τελευταίων"
 
+msgid "Show Left in File Manager"
+msgstr "Εμφάνιση Αριστερά στη Διαχείριση αρχείων"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10107,6 +10189,9 @@ msgstr "Εμφάνιση γραμμής γρήγορης φίλτρου"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Εμφάνιση διαλόγου Μετονομασίας"
+
+msgid "Show Right in File Manager"
+msgstr "Εμφάνιση δεξιά στη Διαχείριση αρχείων"
 
 msgid "Show Schema DDL"
 msgstr "Εμφάνιση σχήματος DDL"
@@ -10216,6 +10301,9 @@ msgstr "Εμφάνιση κρυφών τμημάτων διαδρομής"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Εμφάνιση παραθύρου καταγραφής"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Εμφάνιση ετικετών χρώματος του macOS Finder στον πίνακα αρχείων"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10416,6 +10504,9 @@ msgstr "Μονόσημο"
 msgid "Single Page"
 msgstr "Ενιαία Σελίδα"
 
+msgid "Singles"
+msgstr "Singles"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10464,6 +10555,9 @@ msgstr "Παράλειψη / Μην κάνετε τίποτα (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Παράλειψη όλων"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Παράλειψη / Διένεξη: %d στοιχεία (δεν θα συγχρονιστούν)"
 
 msgid "Slide %d / %d"
 msgstr "Διαφάνεια %d / %d"
@@ -10876,6 +10970,9 @@ msgstr "Ανταλλαγή / Πίεση:"
 msgid "Swap Focus Between Panels"
 msgstr "Εναλλαγή εστίασης μεταξύ των πάνελ"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Αλλάξτε αριστερό και δεξιό κατάλογο και συγκρίνετε ξανά"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Εναλλάξτε την εστίαση μεταξύ των πάνελ"
@@ -10931,6 +11028,9 @@ msgstr "Συμβολικοί σύνδεσμοι"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Συγχρονισμός καταλόγων..."
+
+msgid "Sync Errors Summary"
+msgstr "Σύνοψη σφαλμάτων συγχρονισμού"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11246,6 +11346,9 @@ msgstr ""
 "εξακριβωθεί.\n\nΤύπος κλειδιού: {key_type}\nΔακτυλικό αποτύπωμα:"
 " {fp}\n\nΘέλετε να συνδεθείτε και να εμπιστευτείτε αυτόν τον οικ"
 "οδεσπότη;\nΤο κλειδί θα αποθηκευτεί στο ~/.ssh/known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "Η λίστα σύγκρισης είναι αυτή τη στιγμή κενή."
 
 msgid "The directory '%1' does not exist."
 msgstr "Ο κατάλογος '%1' δεν υπάρχει."
@@ -12332,6 +12435,9 @@ msgstr "Πλάτος:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt ή *.txt | θερμ*;*.μπακ"
+
 msgid "Window position and session saved"
 msgstr "Η θέση του παραθύρου και η περίοδος λειτουργίας αποθηκεύτηκαν"
 
@@ -12512,6 +12618,9 @@ msgstr ""
 "[N]=Όνομα, [N1-5]=Χάρτες 1-5, [E]=Έξοδος, [C]=Μετρητής, [Y][M][D"
 "]=Ημερομηνία, [h][m][s]=Ώρα"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Επιλεγμένα: %d / %d στοιχεία, Αριστερά: %s, Δεξιά: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Σημασιολογική] %s $"
@@ -12662,6 +12771,9 @@ msgstr "• Διαγραφή από τα δεξιά: %d στοιχεία"
 msgid "… and %d more"
 msgstr "… και %d ακόμη"
 
+msgid "← Copy Left"
+msgstr "← Αντιγραφή Αριστερά"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Αντιγραφή Αριστερά / Διαγραφή Δεξιά"
 
@@ -12674,6 +12786,9 @@ msgstr "← Προηγούμενο"
 
 msgid "→ Copy Right"
 msgstr "→ Αντιγραφή δεξιά"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Σύγκρουση / Παράλειψη"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12731,6 +12846,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Αναζήτηση στο επίκεντρο..."
+
+msgid "✕ Delete"
+msgstr "✕ Διαγραφή"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ Ενεργοποιήθηκε το ATBCmder Pro"

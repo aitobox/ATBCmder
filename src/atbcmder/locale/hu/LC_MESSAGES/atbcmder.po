@@ -855,6 +855,9 @@ msgstr "Speciális szűrők"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Speciális funkciók (archívum, keresés, szinkronizálás, hálózat)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Mind a %d összehasonlító elem a vágólapra másolva."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1190,6 +1193,9 @@ msgstr "Szerző:"
 msgid "Auto Refresh"
 msgstr "Automatikus frissítés"
 
+msgid "Auto indent"
+msgstr "Automatikus behúzás"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Kijelölés automatikus másolása"
@@ -1427,6 +1433,9 @@ msgstr "CRC / mód"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV-fájlok (*.csv);;Minden fájl (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV-fájlok (*.csv);;Szöveges jelentés (*.txt);;Minden fájl (*)"
@@ -1959,6 +1968,9 @@ msgstr "CocoaPods gyorsítótárak"
 msgid "Collapse All"
 msgstr "Összes összecsukása"
 
+msgid "Color Tags (macOS)"
+msgstr "Színcímkék (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2131,6 +2143,9 @@ msgstr "Fájlok összehasonlítása"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Összehasonlítás: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Összehasonlítás: %s (%d elem)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2418,6 +2433,9 @@ msgstr "Fájl felülírási konfliktusok megerősítése"
 msgid "Confirm overwrite of existing files"
 msgstr "Erősítse meg a meglévő fájlok felülírását"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr "Meglévő fájlok felülírásának megerősítése (%d felülírásra kerül)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2552,6 +2570,12 @@ msgstr "Másolás"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Másolás (vágólapra)"
+
+msgid "Copy All"
+msgstr "Összes másolása"
+
+msgid "Copy All to Clipboard"
+msgstr "Az összes másolása a vágólapra"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3265,6 +3289,15 @@ msgstr "Törlés jobbról"
 msgid "Delete from Right (%d %s)"
 msgstr "Törlés jobbról (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Törlés mindkettőnél"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Törlés mindkettőn (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Törlés mindkettőn (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Törlés a bal oldalon (-X)"
 
@@ -3501,6 +3534,9 @@ msgstr "DirectoryLoader: nincs meghajtó regisztrálva a '%s' sémához"
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Az automatikus frissítés letiltása"
+
+msgid "Disabled"
+msgstr "Letiltva"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3747,6 +3783,9 @@ msgstr "Az aktuális lap megkettőzése"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Kijelölt kapcsolat duplikálása"
+
+msgid "Duplicates"
+msgstr "Ismétlődések"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4251,6 +4290,12 @@ msgstr ""
 "atlakozás...). Útmutatókért keresse fel a <a href=\"https://cmde"
 "r.aitobox.com\">cmder.aitobox.com</a> webhelyet."
 
+msgid "Export / Copy"
+msgstr "Exportálás / Másolás"
+
+msgid "Export Comparison to CSV"
+msgstr "Összehasonlítás exportálása CSV formátumba"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4266,12 +4311,21 @@ msgstr "Az exportálás sikertelen"
 msgid "Export Report..."
 msgstr "Jelentés exportálása..."
 
+msgid "Export Succeeded"
+msgstr "Az exportálás sikerült"
+
 msgid "Export Successful"
 msgstr "Az exportálás sikeres"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Konfiguráció exportálása fájlba"
+
+msgid "Export to CSV..."
+msgstr "Exportálás CSV-be..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d elem sikeresen exportálva ide:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4745,6 +4799,14 @@ msgid ""
 msgstr ""
 "Talált fájlok: %d (Egyenlő: %d, → Jobbra: %d, ← Balra: %d, Törlé"
 "s Jobbra: %d, Ütközés/kihagyás: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Talált fájlok: %d (Egyenlő: %d, → Jobbra: %d, ← Balra: %d, Törlé"
+"s Jobbra: %d, Törlés Balról: %d, Mindkettő törlése: %d, Ütközés/"
+"kihagyás: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6059,6 +6121,9 @@ msgstr "Listanézet mód"
 msgid "List view"
 msgstr "Listanézet"
 
+msgid "Live-sync interval:"
+msgstr "Élő szinkronizálási időköz:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7129,6 +7194,9 @@ msgstr "Nincs rendezés"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Nincsenek speciális tisztítási javaslatok ehhez a könyvtárhoz."
 
+msgid "No tag"
+msgstr "Nincs címke"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7164,6 +7232,9 @@ msgstr "Nincs csatlakoztatva"
 
 msgid "Notebook file is empty or missing."
 msgstr "A jegyzetfüzet fájl üres vagy hiányzik."
+
+msgid "Nothing to Export"
+msgstr "Semmi exportálandó"
 
 msgid "Nothing to Synchronize"
 msgstr "Nincs mit szinkronizálni"
@@ -8650,6 +8721,12 @@ msgstr "Folytatás... Kérjük, várjon."
 msgid "Reuse existing tab when possible"
 msgstr "Meglévő lap újrafelhasználása lehetőség szerint"
 
+msgid "Reveal Left in Finder"
+msgstr "Mutasd fel a Bal oldalt a Finderben"
+
+msgid "Reveal Right in Finder"
+msgstr "Jelenítse meg közvetlenül a Finderben"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Fedezd fel a Finderben"
@@ -10007,6 +10084,9 @@ msgstr "Vízszintes lapok megjelenítése"
 msgid "Show Latest Only"
 msgstr "Csak a legújabb megjelenítése"
 
+msgid "Show Left in File Manager"
+msgstr "Bal oldal megjelenítése a Fájlkezelőben"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10068,6 +10148,9 @@ msgstr "Gyors szűrősáv megjelenítése"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Átnevezési párbeszédpanel megjelenítése"
+
+msgid "Show Right in File Manager"
+msgstr "Jobb megjelenítése a Fájlkezelőben"
 
 msgid "Show Schema DDL"
 msgstr "Séma DDL megjelenítése"
@@ -10177,6 +10260,9 @@ msgstr "Rejtett útvonalszegmensek megjelenítése"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Naplóablak"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "A macOS Finder színcímkéinek megjelenítése a fájlpanelen"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10373,6 +10459,9 @@ msgstr "Egyetlen Mark"
 msgid "Single Page"
 msgstr "Egyetlen oldal"
 
+msgid "Singles"
+msgstr "Szinglik"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10421,6 +10510,9 @@ msgstr "Kihagy / ne csinálj semmit (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Mindent kihagy"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Kihagyva / Ütközések: %d elem (nem lesz szinkronizálva)"
 
 msgid "Slide %d / %d"
 msgstr "%d / %d dia"
@@ -10833,6 +10925,11 @@ msgstr "Csere / nyomás:"
 msgid "Swap Focus Between Panels"
 msgstr "Cserélje ki a fókuszt a panelek között"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr ""
+"Cserélje fel a bal és a jobb oldali könyvtárakat, és hasonlítsa "
+"össze újra"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Fókusz váltása a panelek között"
@@ -10888,6 +10985,9 @@ msgstr "Szimbolikus linkek"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Könyvtárak szinkronizálása..."
+
+msgid "Sync Errors Summary"
+msgstr "Szinkronizálási hibák összegzése"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11200,6 +11300,9 @@ msgstr ""
 "típus: {key_type}\nUjjlenyomat: {fp}\n\nSzeretnél csatlakozni és"
 " megbízni ebben a gazdagépben?\nA kulcs a ~/.ssh/known_hosts map"
 "pába kerül mentésre."
+
+msgid "The comparison list is currently empty."
+msgstr "Az összehasonlító lista jelenleg üres."
 
 msgid "The directory '%1' does not exist."
 msgstr "A '%1' könyvtár nem létezik."
@@ -12274,6 +12377,11 @@ msgstr "Szélesség:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Helyettesítő karakter szűrő, pl. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr ""
+"Helyettesítő karakter szűrő, pl. *.py;*.txt vagy *.txt | temp*;*"
+".bak"
+
 msgid "Window position and session saved"
 msgstr "Az ablak pozíciója és munkamenete mentve"
 
@@ -12452,6 +12560,9 @@ msgstr ""
 "[N]=Név, [N1-5]=Karakterek 1-5, [E]=Kiterjesztés, [C]=Számláló, "
 "[Y][M][D]=Dátum, [h][m][s]=Idő"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Kiválasztva: %d / %d elem, balra: %s, jobbra: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Szemantikus] %s $"
@@ -12602,6 +12713,9 @@ msgstr "• Törlés jobbról: %d elem"
 msgid "… and %d more"
 msgstr "… és további %d"
 
+msgid "← Copy Left"
+msgstr "← Másolás balra"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Másolás balra / Törlés jobbra"
 
@@ -12614,6 +12728,9 @@ msgstr "← Előző"
 
 msgid "→ Copy Right"
 msgstr "→ Másolás jobbra"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Konfliktus / Kihagyás"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12671,6 +12788,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Reflektorfényben keres..."
+
+msgid "✕ Delete"
+msgstr "✕ Törlés"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ Az ATBCmder Pro aktiválva"

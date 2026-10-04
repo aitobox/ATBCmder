@@ -856,6 +856,9 @@ msgstr "Geavanceerde filters"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Geavanceerde functies (archieven, zoeken, synchroniseren, netwerk)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Alle %d vergelijkingsitems gekopieerd naar het klembord."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1190,6 +1193,9 @@ msgstr "Auteur:"
 msgid "Auto Refresh"
 msgstr "Automatisch vernieuwen"
 
+msgid "Auto indent"
+msgstr "Automatisch inspringen"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Selectie automatisch kopiëren"
@@ -1425,6 +1431,9 @@ msgstr "CRC / Modus"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV-bestanden (*.csv);;Alle bestanden (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV-bestanden (*.csv);;Tekstrapport (*.txt);;Alle bestanden (*)"
@@ -1960,6 +1969,9 @@ msgstr "CacaoPods-caches"
 msgid "Collapse All"
 msgstr "Alles samenvouwen"
 
+msgid "Color Tags (macOS)"
+msgstr "Kleurtags (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2132,6 +2144,9 @@ msgstr "Vergelijk bestanden"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Vergelijken: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Vergelijken: %s (%d items)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2417,6 +2432,11 @@ msgstr "Bevestig conflicten over het overschrijven van bestanden"
 msgid "Confirm overwrite of existing files"
 msgstr "Bevestig het overschrijven van bestaande bestanden"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr ""
+"Bevestig het overschrijven van bestaande bestanden (%d wordt ove"
+"rschreven)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2551,6 +2571,12 @@ msgstr "Kopiëren"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Kopiëren (naar klembord)"
+
+msgid "Copy All"
+msgstr "Kopieer alles"
+
+msgid "Copy All to Clipboard"
+msgstr "Kopieer alles naar het klembord"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3264,6 +3290,15 @@ msgstr "Verwijder van rechts"
 msgid "Delete from Right (%d %s)"
 msgstr "Verwijderen van rechts (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Verwijder op beide"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Verwijder op beide (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Verwijderen op beide (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Links verwijderen (-X)"
 
@@ -3500,6 +3535,9 @@ msgstr "DirectoryLoader: geen bestuurder geregistreerd voor schema '%s'"
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Schakel automatisch vernieuwen uit"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3746,6 +3784,9 @@ msgstr "Dupliceer het huidige tabblad"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Dupliceer de geselecteerde verbinding"
+
+msgid "Duplicates"
+msgstr "Duplicaten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4250,6 +4291,12 @@ msgstr ""
 ".). Bezoek <a href=\"https://cmder.aitobox.com\">cmder.aitobox.c"
 "om</a> voor handleidingen."
 
+msgid "Export / Copy"
+msgstr "Exporteren / kopiëren"
+
+msgid "Export Comparison to CSV"
+msgstr "Vergelijking exporteren naar CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4265,12 +4312,21 @@ msgstr "Exporteren mislukt"
 msgid "Export Report..."
 msgstr "Rapport exporteren..."
 
+msgid "Export Succeeded"
+msgstr "Exporteren is gelukt"
+
 msgid "Export Successful"
 msgstr "Exporteren succesvol"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Configuratie exporteren naar bestand"
+
+msgid "Export to CSV..."
+msgstr "Exporteren naar CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d items succesvol geëxporteerd naar:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4742,6 +4798,14 @@ msgid ""
 msgstr ""
 "Gevonden bestanden: %d (Gelijk: %d, → Rechts: %d, ← Links: %d, R"
 "echts verwijderen: %d, Conflict/Overslaan: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Gevonden bestanden: %d (Gelijk: %d, → Rechts: %d, ← Links: %d, R"
+"echts verwijderen: %d, Links verwijderen: %d, Beide verwijderen:"
+" %d, Conflict/overslaan: %d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6056,6 +6120,9 @@ msgstr "Lijstweergavemodus"
 msgid "List view"
 msgstr "Lijstweergave"
 
+msgid "Live-sync interval:"
+msgstr "Live-synchronisatie-interval:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7130,6 +7197,9 @@ msgstr "Geen sortering"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Geen speciale opruimaanbevelingen voor deze map."
 
+msgid "No tag"
+msgstr "Geen label"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7165,6 +7235,9 @@ msgstr "Niet verbonden"
 
 msgid "Notebook file is empty or missing."
 msgstr "Notebook-bestand is leeg of ontbreekt."
+
+msgid "Nothing to Export"
+msgstr "Niets om te exporteren"
 
 msgid "Nothing to Synchronize"
 msgstr "Niets om te synchroniseren"
@@ -8644,6 +8717,12 @@ msgstr "Hervatten... Een ogenblik geduld."
 msgid "Reuse existing tab when possible"
 msgstr "Hergebruik bestaand tabblad wanneer mogelijk"
 
+msgid "Reveal Left in Finder"
+msgstr "Onthul links in Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Onthullen rechtstreeks in Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Onthul in Finder"
@@ -9989,6 +10068,9 @@ msgstr "Horizontale tabbladen weergeven"
 msgid "Show Latest Only"
 msgstr "Alleen de nieuwste tonen"
 
+msgid "Show Left in File Manager"
+msgstr "Links weergeven in Bestandsbeheer"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10050,6 +10132,9 @@ msgstr "Toon snelle filterbalk"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Dialoogvenster Naam wijzigen weergeven"
+
+msgid "Show Right in File Manager"
+msgstr "Recht weergeven in Bestandsbeheer"
 
 msgid "Show Schema DDL"
 msgstr "Schema DDL weergeven"
@@ -10159,6 +10244,9 @@ msgstr "Toon verborgen padsegmenten"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Toon logvenster"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Toon macOS Finder-kleurtags in het bestandspaneel"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10355,6 +10443,9 @@ msgstr "Enkel merk"
 msgid "Single Page"
 msgstr "Enkele pagina"
 
+msgid "Singles"
+msgstr "Alleenstaanden"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10403,6 +10494,9 @@ msgstr "Overslaan/niets doen (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Alles overslaan"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr "Overgeslagen / Conflicten: %d items (wordt niet gesynchroniseerd)"
 
 msgid "Slide %d / %d"
 msgstr "Schuif %d / %d"
@@ -10813,6 +10907,9 @@ msgstr "Wisselen / druk:"
 msgid "Swap Focus Between Panels"
 msgstr "Wissel de focus tussen panelen"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Wissel de linkse en rechtse mappen om en vergelijk opnieuw"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Wissel de focus tussen panelen"
@@ -10868,6 +10965,9 @@ msgstr "Symbolische koppelingen"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Synchroniseer mappen..."
+
+msgid "Sync Errors Summary"
+msgstr "Samenvatting van synchronisatiefouten"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11182,6 +11282,9 @@ msgstr ""
 "\n\nSleuteltype: {key_type}\nVingerafdruk: {fp}\n\nWilt u verbin"
 "ding maken en deze host vertrouwen?\nDe sleutel wordt opgeslagen"
 " in ~/.ssh/known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "De vergelijkingslijst is momenteel leeg."
 
 msgid "The directory '%1' does not exist."
 msgstr "De map '%1' bestaat niet."
@@ -12258,6 +12361,9 @@ msgstr "Breedte:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Wildcard-filter, b.v. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Wildcard-filter, b.v. *.py;*.txt of *.txt | temp*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "Raampositie en sessie opgeslagen"
 
@@ -12436,6 +12542,9 @@ msgstr ""
 "[N]=Naam, [N1-5]=Karakters 1-5, [E]=Ext, [C]=Teller, [Y][M][D]=D"
 "atum, [h][m][s]=Tijd"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Geselecteerd: %d / %d items, Links: %s, Rechts: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Semantisch] %s $"
@@ -12584,6 +12693,9 @@ msgstr "• Verwijderen van rechts: %d items"
 msgid "… and %d more"
 msgstr "… en %d meer"
 
+msgid "← Copy Left"
+msgstr "← Kopieer links"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Links kopiëren / Rechts verwijderen"
 
@@ -12596,6 +12708,9 @@ msgstr "← Vorige"
 
 msgid "→ Copy Right"
 msgstr "→ Kopieerrecht"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Conflict / Overslaan"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12653,6 +12768,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight-zoeken..."
+
+msgid "✕ Delete"
+msgstr "✕ Verwijderen"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ATBCmder Pro geactiveerd"

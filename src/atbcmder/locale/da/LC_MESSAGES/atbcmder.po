@@ -848,6 +848,9 @@ msgstr "Avancerede filtre"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Avancerede funktioner (arkiver, søgning, synkronisering, netværk)"
 
+msgid "All %d comparison items copied to clipboard."
+msgstr "Alle %d sammenligningselementer er kopieret til udklipsholder."
+
 #: src/atbcmder/ui/archive_dlg.py:321
 #: src/atbcmder/ui/editor/window.py:572
 msgid "All Files (*)"
@@ -1182,6 +1185,9 @@ msgstr "Forfatter:"
 msgid "Auto Refresh"
 msgstr "Automatisk opdatering"
 
+msgid "Auto indent"
+msgstr "Automatisk indrykning"
+
 #: src/atbcmder/ui/options/page_viewer.py:154
 msgid "Auto-copy selection"
 msgstr "Auto-kopi valg"
@@ -1417,6 +1423,9 @@ msgstr "CRC / tilstand"
 #: src/atbcmder/ui/editor/status_bar.py:388
 msgid "CRLF (Windows)"
 msgstr "CRLF (Windows)"
+
+msgid "CSV Files (*.csv);;All Files (*)"
+msgstr "CSV-filer (*.csv);;Alle filer (*)"
 
 msgid "CSV Files (*.csv);;Text Report (*.txt);;All Files (*)"
 msgstr "CSV-filer (*.csv);;Tekstrapport (*.txt);;Alle filer (*)"
@@ -1946,6 +1955,9 @@ msgstr "CocoaPods caches"
 msgid "Collapse All"
 msgstr "Skjul alle"
 
+msgid "Color Tags (macOS)"
+msgstr "Farvemærker (macOS)"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:192
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:989
 msgid "Color Theme"
@@ -2118,6 +2130,9 @@ msgstr "Sammenlign filer"
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Sammenligner: %s"
+
+msgid "Comparing: %s (%d items)"
+msgstr "Sammenligner: %s (%d varer)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -2403,6 +2418,11 @@ msgstr "Bekræft filoverskrivningskonflikter"
 msgid "Confirm overwrite of existing files"
 msgstr "Bekræft overskrivning af eksisterende filer"
 
+msgid "Confirm overwrite of existing files (%d will be overwritten)"
+msgstr ""
+"Bekræft overskrivning af eksisterende filer (%d vil blive oversk"
+"revet)"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:120
 #: src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -2537,6 +2557,12 @@ msgstr "Kopier"
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
 msgstr "Kopiér (til udklipsholder)"
+
+msgid "Copy All"
+msgstr "Kopier alle"
+
+msgid "Copy All to Clipboard"
+msgstr "Kopier alle til udklipsholder"
 
 #: src/atbcmder/ui/options/page_operations.py:161
 msgid "Copy Buffer"
@@ -3246,6 +3272,15 @@ msgstr "Slet fra højre"
 msgid "Delete from Right (%d %s)"
 msgstr "Slet fra højre (%d %s)"
 
+msgid "Delete on Both"
+msgstr "Slet på begge"
+
+msgid "Delete on Both (%d %s)"
+msgstr "Slet på begge (%d %s)"
+
+msgid "Delete on Both (X-X)"
+msgstr "Slet på begge (X-X)"
+
 msgid "Delete on Left (-X)"
 msgstr "Slet til venstre (-X)"
 
@@ -3482,6 +3517,9 @@ msgstr "DirectoryLoader: ingen driver registreret til skemaet '%s'"
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
 msgstr "Deaktiver automatisk opdatering"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3722,6 +3760,9 @@ msgstr "Dupliker aktuel fane"
 #: src/atbcmder/ui/connection_manager_dialog.py:283
 msgid "Duplicate selected connection"
 msgstr "Dupliker valgt forbindelse"
+
+msgid "Duplicates"
+msgstr "Dubletter"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4225,6 +4266,12 @@ msgstr ""
 "ttps://cmder.aitobox.com\">cmder.aitobox.com</a> for at få vejle"
 "dninger."
 
+msgid "Export / Copy"
+msgstr "Eksporter / Kopier"
+
+msgid "Export Comparison to CSV"
+msgstr "Eksporter sammenligning til CSV"
+
 #: src/atbcmder/ui/main_window.py:4858
 #: src/atbcmder/ui/main_window.py:4865
 #: src/atbcmder/ui/options/page_hotkeys.py:193
@@ -4240,12 +4287,21 @@ msgstr "Eksport mislykkedes"
 msgid "Export Report..."
 msgstr "Eksporter rapport..."
 
+msgid "Export Succeeded"
+msgstr "Eksporten lykkedes"
+
 msgid "Export Successful"
 msgstr "Eksporten lykkedes"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:99
 msgid "Export configuration to file"
 msgstr "Eksporter konfiguration til fil"
+
+msgid "Export to CSV..."
+msgstr "Eksporter til CSV..."
+
+msgid "Exported %d items successfully to:\n%s"
+msgstr "%d elementer blev eksporteret til:\n%s"
 
 #: src/atbcmder/core/fs_model.py:70
 #: src/atbcmder/core/vfs_table_model.py:245
@@ -4717,6 +4773,14 @@ msgid ""
 msgstr ""
 "Fundne filer: %d (Lige med: %d, → Højre: %d, ← Venstre: %d, Slet"
 " højre: %d, Konflikt/Spring: %d)"
+
+msgid ""
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
+"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+msgstr ""
+"Fundne filer: %d (Lige med: %d, → Højre: %d, ← Venstre: %d, Slet"
+" højre: %d, Slet Venstre: %d, Slet begge: %d, Konflikt/Spring: %"
+"d)"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -6028,6 +6092,9 @@ msgstr "Listevisningstilstand"
 msgid "List view"
 msgstr "Listevisning"
 
+msgid "Live-sync interval:"
+msgstr "Live-synkroniseringsinterval:"
+
 #: src/atbcmder/ui/universal_viewer/status_bar.py:185
 #: src/atbcmder/ui/editor/status_bar.py:291
 msgid "Ln %d, Col %d"
@@ -7093,6 +7160,9 @@ msgstr "Ingen sortering"
 msgid "No special cleanup recommendations for this directory."
 msgstr "Ingen særlige oprydningsanbefalinger for denne mappe."
 
+msgid "No tag"
+msgstr "Intet mærke"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7128,6 +7198,9 @@ msgstr "Ikke forbundet"
 
 msgid "Notebook file is empty or missing."
 msgstr "Notesbogsfilen er tom eller mangler."
+
+msgid "Nothing to Export"
+msgstr "Intet at eksportere"
 
 msgid "Nothing to Synchronize"
 msgstr "Intet at synkronisere"
@@ -8605,6 +8678,12 @@ msgstr "Genoptager... Vent venligst."
 msgid "Reuse existing tab when possible"
 msgstr "&Genbrug eksisterende faneblad, hvis muligt"
 
+msgid "Reveal Left in Finder"
+msgstr "Afslør venstre i Finder"
+
+msgid "Reveal Right in Finder"
+msgstr "Afslør lige i Finder"
+
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
 msgstr "Afsløre i Finder"
@@ -9940,6 +10019,9 @@ msgstr "Vis vandrette faner"
 msgid "Show Latest Only"
 msgstr "Vis kun seneste"
 
+msgid "Show Left in File Manager"
+msgstr "Vis venstre i filhåndtering"
+
 #: src/atbcmder/ui/main_window.py:651
 #: src/atbcmder/ui/main_window.py:704
 #: src/atbcmder/ui/main_window.py:987
@@ -10001,6 +10083,9 @@ msgstr "Vis hurtigfilterbjælke"
 #: src/atbcmder/ui/options/page_hotkeys.py:433
 msgid "Show Rename Dialog"
 msgstr "Vis dialogboksen Omdøb"
+
+msgid "Show Right in File Manager"
+msgstr "Vis højre i filhåndtering"
 
 msgid "Show Schema DDL"
 msgstr "Vis skema DDL"
@@ -10110,6 +10195,9 @@ msgstr "Vis skjulte stisegmenter"
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
 msgstr "Vis logvindue"
+
+msgid "Show macOS Finder color tags in file panel"
+msgstr "Vis macOS Finder-farvemærker i filpanelet"
 
 #: src/atbcmder/ui/options/page_hotlist.py:92
 msgid "Show only valid environment variables"
@@ -10302,6 +10390,9 @@ msgstr "Enkelt mærke"
 msgid "Single Page"
 msgstr "Enkelt side"
 
+msgid "Singles"
+msgstr "Singler"
+
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
 #: src/atbcmder/core/tree_model.py:137
@@ -10350,6 +10441,11 @@ msgstr "Spring over/gør ingenting (--)"
 #: src/atbcmder/ui/dialogs.py:302
 msgid "Skip All"
 msgstr "Spring alle over"
+
+msgid "Skipped / Conflicts: %d items (will not be synchronized)"
+msgstr ""
+"Springet over/konflikter: %d elementer (vil ikke blive synkronis"
+"eret)"
 
 msgid "Slide %d / %d"
 msgstr "Slide %d / %d"
@@ -10760,6 +10856,9 @@ msgstr "Udskiftning/tryk:"
 msgid "Swap Focus Between Panels"
 msgstr "Skift fokus mellem paneler"
 
+msgid "Swap Left and Right directories and re-compare"
+msgstr "Skift venstre og højre mapper og sammenlign igen"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Skift fokus mellem paneler"
@@ -10815,6 +10914,9 @@ msgstr "Symbolske links"
 #: src/atbcmder/ui/main_window.py:1438
 msgid "Syn&chronize dirs..."
 msgstr "Synkroniser mapper..."
+
+msgid "Sync Errors Summary"
+msgstr "Oversigt over synkroniseringsfejl"
 
 #: src/atbcmder/ui/options/page_fileview.py:134
 msgid "Sync dirs format:"
@@ -11127,6 +11229,9 @@ msgstr ""
 "Ægtheden af værten '{host}' kan ikke fastslås.\n\nNøgletype: {ke"
 "y_type}\nFingeraftryk: {fp}\n\nVil du oprette forbindelse og sto"
 "le på denne vært?\nNøglen vil blive gemt i ~/.ssh/known_hosts."
+
+msgid "The comparison list is currently empty."
+msgstr "Sammenligningslisten er i øjeblikket tom."
 
 msgid "The directory '%1' does not exist."
 msgstr "Mappen '%1' eksisterer ikke."
@@ -12200,6 +12305,9 @@ msgstr "Bredde:"
 msgid "Wildcard filter, e.g. *.py;*.txt"
 msgstr "Wildcard-filter, f.eks. *.py;*.txt"
 
+msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
+msgstr "Wildcard-filter, f.eks. *.py;*.txt eller *.txt | temp*;*.bak"
+
 msgid "Window position and session saved"
 msgstr "Vinduesposition og session gemt"
 
@@ -12378,6 +12486,9 @@ msgstr ""
 "[N]=Navn, [N1-5]=tegn 1-5, [E]=Ext, [C]=Tæller, [Y][M][D]=Dato, "
 "[h][m][s]=Tid"
 
+msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
+msgstr "[Valgt: %d / %d elementer, venstre: %s, højre: %s]"
+
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
 msgstr "[Semantisk] %s $"
@@ -12525,6 +12636,9 @@ msgstr "• Slet fra højre: %d elementer"
 msgid "… and %d more"
 msgstr "… og %d mere"
 
+msgid "← Copy Left"
+msgstr "← Kopi til venstre"
+
 msgid "← Copy Left / Delete Right"
 msgstr "← Kopier venstre / slet højre"
 
@@ -12537,6 +12651,9 @@ msgstr "← Forrige"
 
 msgid "→ Copy Right"
 msgstr "→ Kopier til højre"
+
+msgid "≠ Conflict / Skip"
+msgstr "≠ Konflikt / Spring over"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429
@@ -12593,6 +12710,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight søger..."
+
+msgid "✕ Delete"
+msgstr "✕ Slet"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ ATBCmder Pro aktiveret"

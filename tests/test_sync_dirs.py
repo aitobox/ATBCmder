@@ -1612,6 +1612,51 @@ class TestSyncDialogAdvancedUI:
         assert selected_rows == [0, 1, 2, 3]
         dlg.close()
 
+    def test_sync_dirs_dialog_retranslate_ui(self, qtbot, twin_dirs):
+        """Verify dynamic retranslation of dialog title, controls, table headers, and rows."""
+        from atbcmder.core.i18n import setup as setup_i18n
+
+        left, right = twin_dirs
+        (left / "sample.txt").write_text("hello")
+
+        setup_i18n(language="en")
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 1, timeout=20000)
+
+        assert dlg.windowTitle() == "Synchronize Directories"
+        assert dlg.table.horizontalHeaderItem(0).text() == "Relative Path"
+        assert dlg.table.horizontalHeaderItem(6).text() == "Status"
+        assert "sample.txt" in dlg.table.item(0, 0).text()
+        assert dlg.table.item(0, 6).text() == "Copy to Right"
+        assert "Files found:" in dlg.status_lbl.text()
+
+        # Switch to zh_CN
+        setup_i18n(language="zh_CN")
+        dlg.retranslate_ui()
+
+        assert dlg.windowTitle() == "同步目录"
+        assert dlg.table.horizontalHeaderItem(0).text() == "相对路径"
+        assert dlg.table.horizontalHeaderItem(6).text() == "状态"
+        assert dlg.left_label.text() == "左："
+        assert dlg.right_label.text() == "右："
+        assert dlg.show_label.text() == "显示："
+        assert dlg.compare_btn.text() == "比较"
+        assert dlg.sync_btn.text() == "同步"
+        assert dlg.stop_btn.text() == "停止"
+        assert dlg.table.item(0, 6).text() == "复制到右侧"
+        assert "找到文件:" in dlg.status_lbl.text()
+
+        # Switch back to English to restore test environment
+        setup_i18n(language="en")
+        dlg.retranslate_ui()
+        assert dlg.windowTitle() == "Synchronize Directories"
+        assert dlg.table.horizontalHeaderItem(0).text() == "Relative Path"
+        assert dlg.table.item(0, 6).text() == "Copy to Right"
+        dlg.close()
+
+
 
 
 

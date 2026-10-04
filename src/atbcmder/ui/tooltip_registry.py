@@ -1,0 +1,175 @@
+"""Central tooltip and documentation link metadata registry."""
+from __future__ import annotations
+
+from typing import NamedTuple, Optional
+
+from atbcmder.core.i18n import tr
+
+
+class TooltipData(NamedTuple):
+    title: str
+    description: str
+    shortcut: str
+    doc_url: str
+
+
+def _build_definitions() -> dict[str, TooltipData]:
+    base_url = "https://cmder.aitobox.com"
+    return {
+        # Fx bar
+        "fkey_F3": TooltipData(
+            title=tr("View File"),
+            description=tr("Open selected file in read-only viewer. Supports syntax highlighting, hex, images, markdown, and audio preview."),
+            shortcut="F3",
+            doc_url=f"{base_url}/docs/features#viewer",
+        ),
+        "fkey_F4": TooltipData(
+            title=tr("Edit File"),
+            description=tr("Open selected file in built-in code and text editor with search/replace, line numbers, and multi-tab editing."),
+            shortcut="F4",
+            doc_url=f"{base_url}/docs/features#editor",
+        ),
+        "fkey_F5": TooltipData(
+            title=tr("Copy Files"),
+            description=tr("Copy selected files and folders to the opposite panel or a custom target with background queue and collision resolution."),
+            shortcut="F5",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "fkey_F6": TooltipData(
+            title=tr("Move / Rename"),
+            description=tr("Move selected items to the opposite panel, or rename in-place without copying data across disks."),
+            shortcut="F6",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "fkey_F7": TooltipData(
+            title=tr("Create Directory"),
+            description=tr("Create one or multiple nested directories at the current path (e.g. src/utils)."),
+            shortcut="F7",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "fkey_F8": TooltipData(
+            title=tr("Delete Files"),
+            description=tr("Move selected files to the system Trash. Hold Shift to permanently delete immediately."),
+            shortcut="F8",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "fkey_F9": TooltipData(
+            title=tr("Refresh List"),
+            description=tr("Reload directory contents, file attributes, and disk storage stats to reflect filesystem updates."),
+            shortcut="F9",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "fkey_F10": TooltipData(
+            title=tr("Exit ATBCmder"),
+            description=tr("Save active tabs, open directories, and window layout, then cleanly quit the application."),
+            shortcut="F10",
+            doc_url=f"{base_url}/docs",
+        ),
+        # Main Toolbar
+        "cm_ChangeDirToParent": TooltipData(
+            title=tr("Parent Directory"),
+            description=tr("Navigate up one level in the folder hierarchy."),
+            shortcut="Backspace",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
+        "cm_ChangeDirToHome": TooltipData(
+            title=tr("Home Directory"),
+            description=tr("Jump directly to the current user's home folder (~)."),
+            shortcut="⌘~",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
+        "cm_ChangeDirToRoot": TooltipData(
+            title=tr("Root Directory"),
+            description=tr("Jump directly to the system root volume (/ )."),
+            shortcut="⌘\\",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
+        "cm_BriefView": TooltipData(
+            title=tr("Brief View"),
+            description=tr("Display items in a compact multi-column list layout."),
+            shortcut="Ctrl+1",
+            doc_url=f"{base_url}/docs/features#views",
+        ),
+        "cm_ColumnsView": TooltipData(
+            title=tr("Detailed Columns"),
+            description=tr("Display full file metadata including size, modification date, and permissions."),
+            shortcut="Ctrl+2",
+            doc_url=f"{base_url}/docs/features#views",
+        ),
+        "cm_ThumbnailsView": TooltipData(
+            title=tr("Thumbnails View"),
+            description=tr("Display photo and media thumbnails in an adaptive grid."),
+            shortcut="Ctrl+3",
+            doc_url=f"{base_url}/docs/features#views",
+        ),
+        "cm_Search": TooltipData(
+            title=tr("Search Files"),
+            description=tr("Find files by filename pattern, regex, text content, file size, or modified dates."),
+            shortcut="⌘F",
+            doc_url=f"{base_url}/docs/features#search",
+        ),
+        "cm_MultiRename": TooltipData(
+            title=tr("Multi-Rename Tool"),
+            description=tr("Batch rename multiple files using numbered sequences, string replacements, and regex patterns."),
+            shortcut="⌘M",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "cm_PackFiles": TooltipData(
+            title=tr("Pack Files"),
+            description=tr("Compress selected items into ZIP, 7z, TAR, or GZ archives."),
+            shortcut="⌥F5",
+            doc_url=f"{base_url}/docs/features#archives",
+        ),
+        "cm_ExtractFiles": TooltipData(
+            title=tr("Extract Files"),
+            description=tr("Unpack archive contents into the active or opposite panel."),
+            shortcut="⌥F9",
+            doc_url=f"{base_url}/docs/features#archives",
+        ),
+        "cm_CompareDirs": TooltipData(
+            title=tr("Compare Directories"),
+            description=tr("Highlight missing, extra, and modified files between the left and right panels."),
+            shortcut="Ctrl+Shift+C",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "cm_Options": TooltipData(
+            title=tr("Preferences"),
+            description=tr("Configure appearance, keyboard shortcuts, file associations, and plugin extensions."),
+            shortcut="⌘,",
+            doc_url=f"{base_url}/docs/features#config",
+        ),
+        # Middle Toolbar & Breadcrumbs
+        "mid_equal": TooltipData(
+            title=tr("Sync Paths"),
+            description=tr("Synchronize the opposite panel's directory into the current active panel."),
+            shortcut="=",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "mid_swap": TooltipData(
+            title=tr("Swap Panels"),
+            description=tr("Exchange directories, tabs, and selection state between left and right panels."),
+            shortcut="Ctrl+U",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "breadcrumb_seg": TooltipData(
+            title=tr("Directory Segment"),
+            description=tr("Jump directly to this folder level. Right-click to copy path or open terminal."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
+        "drive_button": TooltipData(
+            title=tr("Mounted Volume"),
+            description=tr("Switch the panel to this mounted disk or volume. Displays free space indicator."),
+            shortcut="",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
+    }
+
+
+TOOLTIP_DEFINITIONS: dict[str, TooltipData] = _build_definitions()
+
+
+def get_tooltip_data(key: str) -> Optional[TooltipData]:
+    """Retrieve tooltip metadata by key. Re-evaluates translations dynamically."""
+    defs = _build_definitions()
+    return defs.get(key)

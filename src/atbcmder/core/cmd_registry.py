@@ -40,6 +40,42 @@ class CommandInfo:
     handler: Optional[Callable[..., Any]] = field(default=None, repr=False)
 
 
+def _normalize_and_deduplicate_shortcuts(shortcuts: list[str] | str | None) -> list[str]:
+    """Normalize and deduplicate shortcuts, preserving insertion order with canonical casing."""
+    if not shortcuts:
+        return []
+    if isinstance(shortcuts, str):
+        raw_list = [shortcuts]
+    else:
+        raw_list = list(shortcuts)
+
+    import re
+    from atbcmder.core.hotkeys import HotkeyManager
+
+    seen: set[str] = set()
+    result: list[str] = []
+    for sc in raw_list:
+        if not sc or not sc.strip():
+            continue
+        cleaned = sc.strip()
+        norm = HotkeyManager._normalize_key(cleaned)
+        # Canonicalize modifier casing
+        norm = re.sub(r'(?i)\bctrl\+', 'Ctrl+', norm)
+        norm = re.sub(r'(?i)\balt\+', 'Alt+', norm)
+        norm = re.sub(r'(?i)\bshift\+', 'Shift+', norm)
+        norm = re.sub(r'(?i)\bmeta\+', 'Meta+', norm)
+        parts = norm.split("+")
+        if parts and len(parts[-1]) == 1 and parts[-1].islower():
+            parts[-1] = parts[-1].upper()
+        canonical = "+".join(parts)
+
+        norm_lower = canonical.lower()
+        if norm_lower not in seen:
+            seen.add(norm_lower)
+            result.append(canonical)
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
@@ -74,23 +110,30 @@ class CommandRegistry(QObject):
     ) -> None:
         """Register a callback for *name* with metadata."""
         if default_shortcuts is None:
-            default_shortcuts = [default_shortcut] if default_shortcut else []
+            raw_shortcuts = [default_shortcut] if default_shortcut else []
         elif isinstance(default_shortcuts, str):
-            default_shortcuts = [default_shortcuts]
+            raw_shortcuts = [default_shortcuts]
+        else:
+            raw_shortcuts = default_shortcuts
+
+        deduped_shortcuts = _normalize_and_deduplicate_shortcuts(raw_shortcuts)
             
         self._commands[name] = CommandInfo(
             id=name,
             description=description,
             category=category,
-            default_shortcuts=default_shortcuts,
+            default_shortcuts=deduped_shortcuts,
             hotkey_context=hotkey_context,
             icon_name=icon_name,
             status=status,
             handler=callback,
         )
-        for sc in default_shortcuts:
+        for sc in deduped_shortcuts:
             if sc:
                 self._shortcut_map[sc.strip().lower()] = name
+
+    # Alias for register()
+    register_command = register
 
     def register_stub(
         self,
@@ -105,26 +148,31 @@ class CommandRegistry(QObject):
     ) -> None:
         """Register a stub command that does nothing (not yet implemented)."""
         if default_shortcuts is None:
-            default_shortcuts = [default_shortcut] if default_shortcut else []
+            raw_shortcuts = [default_shortcut] if default_shortcut else []
         elif isinstance(default_shortcuts, str):
-            default_shortcuts = [default_shortcuts]
+            raw_shortcuts = [default_shortcuts]
+        else:
+            raw_shortcuts = default_shortcuts
+
+        deduped_shortcuts = _normalize_and_deduplicate_shortcuts(raw_shortcuts)
             
         self._commands[name] = CommandInfo(
             id=name,
             description=description,
             category=category,
-            default_shortcuts=default_shortcuts,
+            default_shortcuts=deduped_shortcuts,
             hotkey_context=hotkey_context,
             icon_name=icon_name,
             status="stub",
             handler=_stub_handler,
         )
-        for sc in default_shortcuts:
+        for sc in deduped_shortcuts:
             if sc:
                 self._shortcut_map[sc.strip().lower()] = name
 
     def register_info(self, info: CommandInfo) -> None:
         """Register a pre-built :class:`CommandInfo`."""
+        info.default_shortcuts = _normalize_and_deduplicate_shortcuts(info.default_shortcuts)
         self._commands[info.id] = info
         for sc in info.default_shortcuts:
             if sc:
@@ -164,7 +212,11 @@ class CommandRegistry(QObject):
 
     def get_command_by_shortcut(self, shortcut: str) -> Optional[CommandInfo]:
         """Return the CommandInfo matching shortcut via O(1) index lookup."""
-        cmd_id = self._shortcut_map.get(shortcut.strip().lower())
+        from atbcmder.core.hotkeys import HotkeyManager
+        norm = HotkeyManager._normalize_key(shortcut).strip().lower()
+        cmd_id = self._shortcut_map.get(norm)
+        if not cmd_id:
+            cmd_id = self._shortcut_map.get(shortcut.strip().lower())
         if cmd_id:
             return self._commands.get(cmd_id)
         return None

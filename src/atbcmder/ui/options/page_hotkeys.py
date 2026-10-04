@@ -635,12 +635,17 @@ class HotkeysPage(QWidget):
         self.table.setRowCount(0)
         bindings = self._bindings.get(context, {})
         
-        # Group keys by command
+        # Group keys by command (deduplicating normalized representations)
         cmd_to_keys = {}
         for key, cmd in bindings.items():
+            norm_key = HotkeyManager._normalize_key(key)
+            if not norm_key:
+                continue
             if cmd not in cmd_to_keys:
                 cmd_to_keys[cmd] = []
-            cmd_to_keys[cmd].append(key)
+            existing_norms = [HotkeyManager._normalize_key(k).lower() for k in cmd_to_keys[cmd]]
+            if norm_key.lower() not in existing_norms:
+                cmd_to_keys[cmd].append(norm_key)
             
         from atbcmder.core.cmd_registry import get_registry
         reg = get_registry()
@@ -658,6 +663,8 @@ class HotkeysPage(QWidget):
             keys = cmd_to_keys.get(cmd, [])
             pri_key = keys[0] if len(keys) > 0 else ""
             sec_key = keys[1] if len(keys) > 1 else ""
+            if sec_key and HotkeyManager._normalize_key(sec_key).lower() == HotkeyManager._normalize_key(pri_key).lower():
+                sec_key = ""
             
             pri_item = QTableWidgetItem(pri_key)
             if pri_key:
@@ -728,7 +735,7 @@ class HotkeysPage(QWidget):
             # Bind new keys
             if new_pri:
                 self._bindings[ctx][new_pri] = cmd
-            if new_sec and new_sec != new_pri:
+            if new_sec and HotkeyManager._normalize_key(new_sec).lower() != HotkeyManager._normalize_key(new_pri).lower():
                 self._bindings[ctx][new_sec] = cmd
                 
             self._on_context_changed(self.context_combo.currentIndex())
@@ -797,7 +804,8 @@ class HotkeysPage(QWidget):
 
             for key, cur_cmd in cur_bindings.items():
                 if key not in def_bindings:
-                    overrides[key] = cur_cmd
+                    if cur_cmd:
+                        overrides[key] = cur_cmd
 
             if overrides:
                 self.mgr._user_overrides[ctx] = overrides
@@ -875,5 +883,7 @@ class HotkeyEditDialog(QDialog):
         from atbcmder.core.hotkeys import HotkeyManager
         seq_pri = HotkeyManager._normalize_key(seq_pri)
         seq_sec = HotkeyManager._normalize_key(seq_sec)
+        if seq_sec and seq_sec.lower() == seq_pri.lower():
+            seq_sec = ""
             
         return cmd, seq_pri, seq_sec

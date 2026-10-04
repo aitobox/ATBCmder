@@ -855,44 +855,214 @@ def build_curriculum(
             banner_title="Drive & Volume Selector" if not is_zh else "驱动器与卷切换选择器",
             banner_shortcut="⌥F1",
         )
+
+        def _show_drive_combo_popup():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "drive_combo"):
+                window.left_panel.drive_combo.showPopup()
+
         director.add_action(
-            "Act 4.2: Enter Document Subdirectory",
+            "Act 4.2: Open Drive Combo Dropdown",
+            1800,
+            _show_drive_combo_popup,
+            banner_title="Drive Selector: Mounted Volumes & Disks" if not is_zh else "驱动器下拉列表：已挂载卷与磁盘",
+            banner_shortcut="⌥F1",
+        )
+
+        def _switch_drive_to_root():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "drive_combo"):
+                combo = window.left_panel.drive_combo
+                if hasattr(combo, "hidePopup"):
+                    combo.hidePopup()
+                root_idx = -1
+                for i in range(combo.count()):
+                    data = combo.itemData(i)
+                    if data == "/" or "root" in combo.itemText(i).lower():
+                        root_idx = i
+                        break
+                if root_idx >= 0:
+                    combo.setCurrentIndex(root_idx)
+                elif hasattr(window.left_panel, "current_model"):
+                    model = window.left_panel.current_model()
+                    if model:
+                        model.navigate_to("/")
+
+        director.add_action(
+            "Act 4.3: Switch Drive via Drive Combo to Root",
+            2000,
+            _switch_drive_to_root,
+            banner_title="Drive Selector: Switched to Root Volume (/)" if not is_zh else "驱动器切换：已切换至系统根卷 (/)",
+            banner_shortcut="⌥F1",
+        )
+
+        def _switch_drive_to_secondary():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "drive_combo"):
+                combo = window.left_panel.drive_combo
+                if hasattr(combo, "hidePopup"):
+                    combo.hidePopup()
+                target_idx = -1
+                for i in range(combo.count()):
+                    data = str(combo.itemData(i) or "")
+                    if data.startswith("/Volumes") and data != "/":
+                        target_idx = i
+                        break
+                if target_idx < 0:
+                    home_dir = os.path.expanduser("~")
+                    for i in range(combo.count()):
+                        data = str(combo.itemData(i) or "")
+                        if data == home_dir or "home" in combo.itemText(i).lower():
+                            target_idx = i
+                            break
+                if target_idx < 0 and combo.count() > 1:
+                    target_idx = 1
+                if target_idx >= 0:
+                    combo.setCurrentIndex(target_idx)
+
+        director.add_action(
+            "Act 4.4: Switch Drive via Drive Combo to Secondary Volume / Home",
+            2200,
+            _switch_drive_to_secondary,
+            banner_title="Drive Selector: Dynamic Storage Capacity & Free Space" if not is_zh else "驱动器指标：动态可用空间与容量进度",
+            banner_shortcut="⌥F1",
+        )
+
+        def _click_btn_home():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "btn_home"):
+                window.left_panel.btn_home.click()
+            elif hasattr(window, "left_panel") and hasattr(window.left_panel, "_on_btn_home_clicked"):
+                window.left_panel._on_btn_home_clicked()
+
+        director.add_action(
+            "Act 4.5: Drive Bar Shortcut Button: Jump to Home",
+            1800,
+            _click_btn_home,
+            banner_title="Drive Bar Shortcut: Jump to Home Directory (~)" if not is_zh else "驱动器快捷按钮：跳转至用户家目录 (~)",
+            banner_shortcut="~",
+        )
+
+        def _click_btn_root():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "btn_root"):
+                window.left_panel.btn_root.click()
+            elif hasattr(window, "left_panel") and hasattr(window.left_panel, "_on_btn_root_clicked"):
+                window.left_panel._on_btn_root_clicked()
+
+        director.add_action(
+            "Act 4.6: Drive Bar Shortcut Button: Jump to Root",
+            1800,
+            _click_btn_root,
+            banner_title="Drive Bar Shortcut: Jump to Root Directory (/)" if not is_zh else "驱动器快捷按钮：跳转至系统根目录 (/)",
+            banner_shortcut="⌃\\",
+        )
+
+        def _click_btn_up():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "btn_up"):
+                window.left_panel.btn_up.click()
+            elif hasattr(window, "left_panel") and hasattr(window.left_panel, "_on_btn_up_clicked"):
+                window.left_panel._on_btn_up_clicked()
+
+        director.add_action(
+            "Act 4.7: Drive Bar Shortcut Button: Navigate to Parent",
+            1500,
+            _click_btn_up,
+            banner_title="Drive Bar Shortcut: Navigate to Parent Directory" if not is_zh else "驱动器快捷按钮：返回上级目录",
+            banner_shortcut="⌘↑",
+        )
+
+        def _restore_demo_left():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "current_model"):
+                m = window.left_panel.current_model()
+                if m:
+                    m.navigate_to(left_path)
+
+        director.add_action(
+            "Act 4.8: Restore Demo Work Volume & Directory",
+            1600,
+            _restore_demo_left,
+            banner_title="Restored Demo Work Volume & Directory" if not is_zh else "已切回演示工作卷目录",
+        )
+
+        def _enter_doc_subdir():
+            doc_path = os.path.join(left_path, "document")
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "current_model"):
+                m = window.left_panel.current_model()
+                if m and os.path.isdir(doc_path):
+                    m.navigate_to(doc_path)
+
+        director.add_action(
+            "Act 4.9: Enter Document Subdirectory",
             1200,
-            lambda: window.left_panel.current_model().navigate_to(os.path.join(left_path, "document")),
+            _enter_doc_subdir,
             banner_title="Entering document/ Subdirectory" if not is_zh else "进入 document/ 子文件夹",
         )
         director.add_action(
-            "Act 4.3: Navigate to Parent Step",
+            "Act 4.10: Navigate to Parent Step",
             1200,
             lambda: show_tutorial_step(window, "nav_parent"),
             banner_title="Go to Parent Directory" if not is_zh else "返回上级目录",
             banner_shortcut="⌘↑",
         )
+        def _exec_parent():
+            if hasattr(window, "execute_command"):
+                try:
+                    window.execute_command("cm_ChangeDirToParent")
+                    return
+                except Exception:
+                    pass
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "current_model"):
+                m = window.left_panel.current_model()
+                if m:
+                    m.navigate_parent()
+                    return
+            try:
+                reg.execute("cm_ChangeDirToParent")
+            except Exception:
+                pass
+
         director.add_action(
-            "Act 4.4: Go to Parent Directory",
+            "Act 4.11: Go to Parent Directory",
             1500,
-            lambda: reg.execute("cm_ChangeDirToParent"),
+            _exec_parent,
             banner_title="Returned to Parent Directory" if not is_zh else "已返回上级目录",
             banner_shortcut="⌘↑",
         )
         director.add_action(
-            "Act 4.5: History Back Step",
+            "Act 4.12: History Back Step",
             1200,
             lambda: show_tutorial_step(window, "nav_history_prev"),
             banner_title="History Navigation Back" if not is_zh else "历史路径后退",
             banner_shortcut="⌘[",
         )
+
+        def _exec_history_prev():
+            if hasattr(window, "execute_command"):
+                try:
+                    window.execute_command("cm_ViewHistoryPrev")
+                    return
+                except Exception:
+                    pass
+            try:
+                reg.execute("cm_ViewHistoryPrev")
+            except Exception:
+                pass
+
         director.add_action(
-            "Act 4.6: History Back to Document",
+            "Act 4.13: History Back to Document",
             1500,
-            lambda: reg.execute("cm_ViewHistoryPrev"),
+            _exec_history_prev,
             banner_title="Navigated Back to document/" if not is_zh else "已后退回到 document/ 目录",
             banner_shortcut="⌘[",
         )
+        def _return_to_left_root():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "current_model"):
+                m = window.left_panel.current_model()
+                if m:
+                    m.navigate_to(left_path)
+                    return
+            _exec_parent()
+
         director.add_action(
-            "Act 4.7: Return to Left Root",
+            "Act 4.14: Return to Left Root",
             1000,
-            lambda: reg.execute("cm_ChangeDirToParent"),
+            _return_to_left_root,
             banner_title="Return to Root" if not is_zh else "返回根目录",
         )
 

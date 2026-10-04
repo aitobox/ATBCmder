@@ -730,60 +730,136 @@ def build_curriculum(
         )
         director.add_action(
             "Act 5.3: Switch to Thumbnails View",
-            3200,
+            3000,
             lambda: reg.execute("cm_ThumbnailsView"),
             banner_title="Gallery: Rich Image Thumbnails" if not is_zh else "画廊：高画质图片缩略图网格",
             banner_shortcut="⌘⇧F1",
         )
         director.add_action(
-            "Act 5.4: Flat View Step",
+            "Act 5.4: Brief View Step",
+            1200,
+            lambda: None,
+            banner_title="Switch to Brief View" if not is_zh else "切换为紧凑多列视图",
+            banner_shortcut="⌘F1",
+        )
+        director.add_action(
+            "Act 5.5: Switch to Brief View",
+            2200,
+            lambda: reg.execute("cm_BriefView"),
+            banner_title="Brief View: Compact Multi-Column File Listing" if not is_zh else "紧凑视图：整洁高效的多列文件名网格",
+            banner_shortcut="⌘F1",
+        )
+        director.add_action(
+            "Act 5.6: Flat View Step",
             1200,
             lambda: show_tutorial_step(window, "view_flat"),
             banner_title="Switch to Flat (Branch) View" if not is_zh else "切换为平面分支视图",
             banner_shortcut="⌘B",
         )
         director.add_action(
-            "Act 5.5: Switch to Flat View",
+            "Act 5.7: Switch to Flat View",
             2200,
             lambda: reg.execute("cm_FlatView"),
             banner_title="Flat View: Unified Subdirectory Listing" if not is_zh else "平面视图：递归汇总所有子文件夹",
             banner_shortcut="⌘B",
         )
         director.add_action(
-            "Act 5.6: Detailed Columns View Step",
+            "Act 5.8: Detailed Columns View Step",
             1200,
             lambda: show_tutorial_step(window, "view_columns"),
             banner_title="Switch to Detailed Columns View" if not is_zh else "切换为详细列表视图",
             banner_shortcut="⌘F2",
         )
         director.add_action(
-            "Act 5.7: Switch to Columns View",
+            "Act 5.9: Switch to Columns View",
             1800,
             lambda: reg.execute("cm_ColumnsView"),
             banner_title="Detailed View: Attributes, Size, Dates" if not is_zh else "详细列表：完整文件属性、尺寸与日期",
             banner_shortcut="⌘F2",
         )
         director.add_action(
-            "Act 5.8: Horizontal / Vertical Layout Step",
+            "Act 5.10: Directory Tree View Step",
+            1200,
+            lambda: show_tutorial_step(window, "view_tree"),
+            banner_title="Directory Tree Navigation" if not is_zh else "目录树形导航视图",
+            banner_shortcut="⌘⇧F8",
+        )
+        director.add_action(
+            "Act 5.11: Single Panel Tree View",
+            2400,
+            lambda: reg.execute("cm_TreeView"),
+            banner_title="Single Panel Tree View (Directory Hierarchy)" if not is_zh else "单面板树形视图：层级目录导航",
+            banner_shortcut="⌘⇧F8",
+        )
+        director.add_action(
+            "Act 5.12: Dual-Panel Split Tree View",
+            2400,
+            lambda: reg.execute("cm_TreeViewBoth"),
+            banner_title="Dual-Panel Split Tree View: Synchronized Trees" if not is_zh else "双侧联动树形视图：左右目录树与文件列表并存",
+        )
+
+        def _setup_asymmetric_combo():
+            left_tab = window.left_panel.current_tab()
+            right_tab = window.right_panel.current_tab()
+            if left_tab:
+                left_tab.set_tree_mode("split")
+            if right_tab:
+                right_tab.set_tree_mode("none")
+                right_tab.set_view_mode("thumbnail")
+                img_dir = os.path.join(left_path, "images")
+                if os.path.isdir(img_dir):
+                    window.right_panel.current_model().navigate_to(img_dir)
+
+        director.add_action(
+            "Act 5.13: Asymmetric Combo Layout",
+            2800,
+            _setup_asymmetric_combo,
+            banner_title="Asymmetric Layout: Tree View + Gallery Grid" if not is_zh else "非对称复合布局：左侧分屏目录树 + 右侧缩略图画廊",
+        )
+        director.add_action(
+            "Act 5.14: Horizontal / Vertical Layout Step",
             1200,
             lambda: show_tutorial_step(window, "view_layout"),
             banner_title="Toggle Horizontal / Vertical Split" if not is_zh else "切换水平/垂直面板分屏",
         )
         director.add_action(
-            "Act 5.9: Split Horizontally",
+            "Act 5.15: Split Horizontally",
             2000,
             lambda: reg.execute("cm_HorizontalPanels"),
             banner_title="Horizontal Panels Split Mode" if not is_zh else "水平上下双面板布局",
+            banner_shortcut="⌘⇧H",
         )
+
+        def _restore_normal():
+            if getattr(window, "_horizontal_mode", False):
+                reg.execute("cm_HorizontalPanels")
+            left_tab = window.left_panel.current_tab()
+            right_tab = window.right_panel.current_tab()
+            if left_tab:
+                left_tab.set_tree_mode("none")
+                left_tab.set_view_mode("columns")
+                left_tab.set_flat_view(False)
+            if right_tab:
+                right_tab.set_tree_mode("none")
+                right_tab.set_view_mode("columns")
+                right_tab.set_flat_view(False)
+                if os.path.isdir(right_path):
+                    window.right_panel.current_model().navigate_to(right_path)
+
         director.add_action(
-            "Act 5.10: Restore Vertical Split",
-            1200,
-            lambda: reg.execute("cm_HorizontalPanels"),
-            banner_title="Restored Vertical Dual Panels" if not is_zh else "恢复垂直左右双面板布局",
+            "Act 5.16: Restore Layout and View Modes",
+            1500,
+            _restore_normal,
+            banner_title="Restored Vertical Split & Standard Columns View" if not is_zh else "恢复垂直双面板与标准详细列表视图",
         )
 
     def run_act_6():
         def _show_f3():
+            curr = window.left_panel.current_model().current_path
+            if not curr.endswith("images"):
+                img_dir = os.path.join(left_path, "images")
+                if os.path.isdir(img_dir):
+                    window.left_panel.current_model().navigate_to(img_dir)
             select_entry_by_name(window.left_panel, "Surface Pro X.jpg")
             show_tutorial_step(window, "inspect_viewer")
         director.add_action(

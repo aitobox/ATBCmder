@@ -4,7 +4,7 @@ from collections.abc import Generator
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from atbcmder.core.i18n import change_language, tr
+from atbcmder.core.i18n import change_language
 from atbcmder.ui.tooltip_registry import _build_definitions, get_tooltip_data
 
 
@@ -59,10 +59,6 @@ def test_tooltip_chinese_translation(qapp: QApplication) -> None:
         sync_sync = get_tooltip_data("dlg_sync_sync")
         assert sync_sync is not None
         assert sync_sync.title == "同步文件"
-
-        # Check learn more translation
-        learn_more = tr("Learn more ↗")
-        assert "了解更多" in learn_more or "查看在线帮助" in learn_more
     finally:
         change_language("en")
 

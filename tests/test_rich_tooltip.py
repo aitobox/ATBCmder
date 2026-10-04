@@ -25,7 +25,6 @@ def test_interactive_tooltip_widget_content(qapp):
     assert tip.title_label.text() == "Test Feature"
     assert tip.desc_label.text() == "A vivid test description for rich tooltip."
     assert "⌘T" in tip.shortcut_badge.text()
-    assert "https://cmder.aitobox.com/docs/test" in tip.link_label.text()
 
 
 def test_interactive_tooltip_without_shortcut_or_url(qapp):
@@ -40,7 +39,6 @@ def test_interactive_tooltip_without_shortcut_or_url(qapp):
 
     assert tip.title_label.text() == "Simple Feature"
     assert not tip.shortcut_badge.isVisible()
-    assert not tip.link_label.isVisible()
 
 
 def test_attach_and_update_rich_tooltip(qapp):
@@ -75,25 +73,6 @@ def test_attach_with_invalid_key_does_not_crash(qapp):
     btn = QPushButton("Invalid Key Button")
     attach_rich_tooltip(btn, "non_existent_key_xyz")
     assert not hasattr(btn, "_rich_tooltip_data")
-
-
-def test_link_activation_opens_url(qapp, monkeypatch):
-    data = TooltipData(
-        title="Test",
-        description="Desc",
-        shortcut="",
-        doc_url="https://cmder.aitobox.com/docs/test",
-    )
-    tip = InteractiveToolTip()
-    tip.set_data(data)
-
-    opened_urls = []
-    from PySide6.QtGui import QDesktopServices
-    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened_urls.append(url.toString()))
-
-    tip._on_link_activated("https://cmder.aitobox.com/docs/test")
-    assert len(opened_urls) == 1
-    assert opened_urls[0] == "https://cmder.aitobox.com/docs/test"
 
 
 def test_manager_singleton_and_event_filter(qapp):

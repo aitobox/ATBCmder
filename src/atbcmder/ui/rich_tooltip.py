@@ -1,12 +1,12 @@
-"""Interactive Rich Tooltip component with clickable links and hover grace periods."""
+"""Interactive Rich Tooltip component with hover grace periods and theme adaptation."""
 from __future__ import annotations
 
 import weakref
 from typing import Optional, Union
 
 import shiboken6
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QTimer, QUrl, Qt
-from PySide6.QtGui import QCursor, QDesktopServices, QGuiApplication, QPainter, QPaintEvent, QPalette
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QTimer, Qt
+from PySide6.QtGui import QCursor, QGuiApplication, QPainter, QPaintEvent, QPalette
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -18,12 +18,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
 from atbcmder.ui.tooltip_registry import TooltipData, get_tooltip_data
 
 
 class InteractiveToolTip(QFrame):
-    """Floating card tooltip displaying title, shortcut badge, description, and doc link."""
+    """Floating card tooltip displaying title, shortcut badge, and description."""
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(
@@ -36,7 +35,6 @@ class InteractiveToolTip(QFrame):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setMouseTracking(True)
-        self._doc_url: str = ""
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 10, 12, 10)
@@ -61,12 +59,6 @@ class InteractiveToolTip(QFrame):
         self.desc_label.setWordWrap(True)
         self.desc_label.setMaximumWidth(280)
         layout.addWidget(self.desc_label)
-
-        # Footer Link
-        self.link_label = QLabel(self)
-        self.link_label.setOpenExternalLinks(False)
-        self.link_label.linkActivated.connect(self._on_link_activated)
-        layout.addWidget(self.link_label)
 
         self.apply_theme()
 
@@ -105,7 +97,6 @@ class InteractiveToolTip(QFrame):
                 color: #E5E5EA;
             """)
             self.desc_label.setStyleSheet("font-size: 12px; line-height: 1.4; color: #D1D1D6;")
-            self.link_label.setStyleSheet("font-size: 11px; color: #0A84FF;")
         else:
             self.setStyleSheet("""
                 InteractiveToolTip {
@@ -126,10 +117,8 @@ class InteractiveToolTip(QFrame):
                 color: #3A3A3C;
             """)
             self.desc_label.setStyleSheet("font-size: 12px; line-height: 1.4; color: #3A3A3C;")
-            self.link_label.setStyleSheet("font-size: 11px; color: #007AFF;")
 
     def set_data(self, data: TooltipData) -> None:
-        self._doc_url = data.doc_url
         self.apply_theme()
         self.title_label.setText(data.title)
         if data.shortcut:
@@ -139,23 +128,7 @@ class InteractiveToolTip(QFrame):
             self.shortcut_badge.setVisible(False)
 
         self.desc_label.setText(data.description)
-        if data.doc_url:
-            learn_more = tr("Learn more ↗")
-            is_dark = True
-            app = QApplication.instance()
-            if app is not None:
-                bg = app.palette().color(QPalette.ColorRole.Window)
-                is_dark = (0.299 * bg.red() + 0.587 * bg.green() + 0.114 * bg.blue()) < 128
-            link_color = "#0A84FF" if is_dark else "#007AFF"
-            self.link_label.setText(f'<a href="{data.doc_url}" style="color: {link_color}; text-decoration: none;">{learn_more}</a>')
-            self.link_label.setVisible(True)
-        else:
-            self.link_label.setVisible(False)
         self.adjustSize()
-
-    def _on_link_activated(self, link: str) -> None:
-        RichToolTipManager.instance().hide_tooltip()
-        QDesktopServices.openUrl(QUrl(link))
 
 
 class RichToolTipManager(QObject):

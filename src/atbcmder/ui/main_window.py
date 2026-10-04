@@ -1414,9 +1414,20 @@ class MainWindow(QMainWindow):
         translated_desc = tr(description)  # i18n: dynamic
         action_text = tr(item.label_override) if item.label_override else translated_desc  # i18n: dynamic
         action = QAction(icon, action_text, parent)
-        action.setToolTip(translated_desc)
-        action.setStatusTip(translated_desc)
         action.setProperty("is_toolbar_action", True)
+        action.setProperty("base_desc", translated_desc)
+
+        # Append primary shortcut in dual format to tooltip if available
+        tip_text = translated_desc
+        if item.command_id:
+            from atbcmder.core.hotkeys import HotkeyManager
+            from atbcmder.utils.shortcut_formatter import format_dual_shortcut
+            keys = HotkeyManager().keys_for_command(item.command_id, "Main")
+            if keys:
+                tip_text = f"{translated_desc} ({format_dual_shortcut(keys[0])})"
+
+        action.setToolTip(tip_text)
+        action.setStatusTip(translated_desc)
 
         if item.item_type == "button" and item.command_id:
             CHECKABLE = {"cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView", "cm_FlatView"}
@@ -2227,6 +2238,19 @@ class MainWindow(QMainWindow):
             # Clear shortcuts on duplicate actions to prevent ambiguity
             for action in actions[1:]:
                 action.setShortcut(QKeySequence())
+
+            # Update toolbar action tooltips with primary shortcut in dual format
+            from atbcmder.utils.shortcut_formatter import format_dual_shortcut
+            for action in actions:
+                if action.property("is_toolbar_action"):
+                    base_desc = action.property("base_desc")
+                    if not base_desc:
+                        global_info = get_registry().get_info(cmd)
+                        base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)
+                    if keys:
+                        action.setToolTip(f"{base_desc} ({format_dual_shortcut(keys[0])})")
+                    else:
+                        action.setToolTip(base_desc)
 
     def _build_favorites_menu(self) -> None:
         self._fav_menu.clear()

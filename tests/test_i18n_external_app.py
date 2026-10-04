@@ -69,11 +69,18 @@ class TestI18nTranslations:
         assert "Preview" in dlg._btn_open.text()
         assert "使用" in dlg._btn_open.text() or "查看" in dlg._btn_open.text()
 
+        # Verify button layout order: [Open] [Text] [Hex] [Browse] [Cancel]
+        from PySide6.QtWidgets import QHBoxLayout
+        btn_layout = dlg.findChild(QHBoxLayout)
+        widgets = [btn_layout.itemAt(i).widget() for i in range(btn_layout.count()) if btn_layout.itemAt(i).widget()]
+        assert widgets == [dlg._btn_open, dlg._btn_text, dlg._btn_hex, dlg._btn_browse, dlg._btn_cancel]
+
         # Test clicking text button
         dlg._on_text()
         assert dlg.choice == ExternalAppChoice.OPEN_TEXT
 
     def test_no_external_app_dialog_i18n(self, qapp, zh_cn_locale):
+        from PySide6.QtWidgets import QHBoxLayout
         from atbcmder.ui.external_app_dialog import ExternalAppChoice
 
         dlg = NoExternalAppDialog(
@@ -87,6 +94,11 @@ class TestI18nTranslations:
         assert dlg._btn_browse.isDefault() is False
         assert dlg._btn_text.toolTip() == "使用内置文本编辑器打开"
         assert "浏览…" in dlg._btn_browse.text()
+
+        # Verify button layout order: [Text] [Hex] [Browse] [Cancel]
+        btn_layout = dlg.findChild(QHBoxLayout)
+        widgets = [btn_layout.itemAt(i).widget() for i in range(btn_layout.count()) if btn_layout.itemAt(i).widget()]
+        assert widgets == [dlg._btn_text, dlg._btn_hex, dlg._btn_browse, dlg._btn_cancel]
 
         # Test clicking text button
         dlg._on_text()

@@ -221,9 +221,9 @@ class ExternalAppDialog(QDialog):
 
         btn_layout.addStretch()
         btn_layout.addWidget(self._btn_open)
-        btn_layout.addWidget(self._btn_browse)
         btn_layout.addWidget(self._btn_text)
         btn_layout.addWidget(self._btn_hex)
+        btn_layout.addWidget(self._btn_browse)
         btn_layout.addWidget(self._btn_cancel)
         layout.addLayout(btn_layout)
 
@@ -375,8 +375,8 @@ class NoExternalAppDialog(QDialog):
 
         btn_layout.addStretch()
         btn_layout.addWidget(self._btn_text)
-        btn_layout.addWidget(self._btn_browse)
         btn_layout.addWidget(self._btn_hex)
+        btn_layout.addWidget(self._btn_browse)
         btn_layout.addWidget(self._btn_cancel)
         layout.addLayout(btn_layout)
 

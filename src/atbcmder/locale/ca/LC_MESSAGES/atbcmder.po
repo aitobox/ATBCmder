@@ -2074,6 +2074,13 @@ msgstr "Comparar fitxers"
 msgid "Compare Files by Content"
 msgstr "Compara fitxers per contingut"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Compareu i sincronitzeu fitxers i subdirectoris entre els panell"
+"s esquerre i dret."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Compara per &continguts"
@@ -2774,6 +2781,9 @@ msgstr "Voleu copiar %s seleccionat?"
 msgid "Copy selected files"
 msgstr "Copia els fitxers seleccionats"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Copieu els fitxers i carpetes seleccionats al tauler de destinació."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2980,6 +2990,9 @@ msgstr "Crea un enllaç simbòlic"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Creeu un fitxer de registre:"
+
+msgid "Create a new directory at the current path."
+msgstr "Creeu un directori nou al camí actual."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3301,6 +3314,9 @@ msgstr "Suprimeix la connexió seleccionada"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Suprimeix els fitxers seleccionats"
+
+msgid "Delete selected files and folders."
+msgstr "Suprimeix els fitxers i carpetes seleccionats."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3632,6 +3648,13 @@ msgstr "Ignora el diàleg"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Descarta el diàleg i continua la prova"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Mostra tots els fitxers de la carpeta actual i les seves subcarp"
+"etes en una única llista plana."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5038,6 +5061,9 @@ msgstr "Ample d'ajust"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Arreglat"
+
+msgid "Flat View"
+msgstr "Vista plana"
 
 msgid "Flat View (Branch View)"
 msgstr "Vista plana (vista de branca)"
@@ -6747,6 +6773,9 @@ msgstr "Voleu moure %s seleccionat?"
 msgid "Move selected files"
 msgstr "Mou els fitxers seleccionats"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Mou els fitxers i carpetes seleccionats al tauler de destinació."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7446,6 +7475,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Obriu la barrera de la pestanya"
 
+msgid "Open Terminal"
+msgstr "Obre el terminal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Obre la finestra del terminal"
@@ -7531,6 +7563,9 @@ msgstr ""
 "b cerca/substitució, números de línia i edició de diverses pesta"
 "nyes (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Obriu el fitxer seleccionat a l'editor."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7538,6 +7573,14 @@ msgstr ""
 "Obre el fitxer seleccionat al visualitzador de només lectura. Ad"
 "met ressaltat de sintaxi, hexadecimal, imatges, rebaixa i vista "
 "prèvia d'àudio (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Obre el fitxer seleccionat al visualitzador."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Obriu l'emulador de terminal del sistema a la ruta del directori"
+" actual."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8479,6 +8522,9 @@ msgstr "Actualitza la llista"
 msgid "Refresh Network Drive"
 msgstr "Actualitza la unitat de xarxa"
 
+msgid "Refresh Panel"
+msgstr "Tauler d'actualització"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Actualitza la llista d'arbres"
@@ -8536,6 +8582,13 @@ msgstr "Torna a carregar"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Torna a carregar el fitxer"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Torneu a carregar la llista de directoris actual, les mides dels"
+" fitxers i la informació d'emmagatzematge."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8642,6 +8695,9 @@ msgstr "Canvia el nom del fitxer seleccionat"
 
 msgid "Rename selected file (inline)"
 msgstr "Canvia el nom del fitxer seleccionat (en línia)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Canvieu el nom del fitxer o la carpeta seleccionats al seu lloc."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10329,6 +10385,9 @@ msgstr "Mostra el registre de canvis"
 msgid "Show command line history"
 msgstr "Mostra l'historial de la línia d'ordres"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Mostra els atributs i els permisos detallats dels fitxers."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Mostra l'historial del directori"
@@ -11048,6 +11107,13 @@ msgstr "Canvia els directoris esquerre i dret i torna a comparar"
 msgid "Swap Panels"
 msgstr "Intercanvi de panells"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Canvia directoris, pestanyes i estat de selecció entre els panel"
+"ls esquerre i dret."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Canvia el focus entre els panells"
@@ -11166,6 +11232,13 @@ msgstr "Sincronitza el directori d'esclaus"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Sincronitzar directoris"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Sincronitzeu el directori del tauler oposat perquè coincideixi a"
+"mb el tauler actiu actual."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11337,6 +11410,9 @@ msgstr "Destinació = Origen"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Destí = directori font"
+
+msgid "Target Equal Source"
+msgstr "Font igual d'objectiu"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "El fitxer de destinació ja existeix. Sobreescriure?"

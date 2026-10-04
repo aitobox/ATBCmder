@@ -2047,6 +2047,13 @@ msgstr "Sammenlign filer"
 msgid "Compare Files by Content"
 msgstr "Sammenlign filer etter innhold"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Sammenlign og synkroniser filer og underkataloger mellom venstre"
+" og høyre panel."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "&Samanlikn innhald"
@@ -2745,6 +2752,9 @@ msgstr "Vil du kopiere valgte %s?"
 msgid "Copy selected files"
 msgstr "Kopier valgte filer"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Kopier valgte filer og mapper til målpanelet."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2951,6 +2961,9 @@ msgstr "Lag symbolsk kobling"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Lag en loggfil:"
+
+msgid "Create a new directory at the current path."
+msgstr "Opprett en ny katalog på gjeldende bane."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3268,6 +3281,9 @@ msgstr "Slett valgt tilkobling"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Slett valgte filer"
+
+msgid "Delete selected files and folders."
+msgstr "Slett valgte filer og mapper."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3595,6 +3611,13 @@ msgstr "Avvis dialog"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Avvis dialogen og fortsett prøveversjonen"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Vis alle filene fra gjeldende mappe og dens undermapper i en enk"
+"elt flat liste."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4989,6 +5012,9 @@ msgstr "Tilpass bredde"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Fikset"
+
+msgid "Flat View"
+msgstr "Flat utsikt"
 
 msgid "Flat View (Branch View)"
 msgstr "Flat View (Brench View)"
@@ -6686,6 +6712,9 @@ msgstr "Flytte valgte %s?"
 msgid "Move selected files"
 msgstr "Flytt valgte filer"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Flytt valgte filer og mapper til målpanelet."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7381,6 +7410,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Åpne Tab Barrier"
 
+msgid "Open Terminal"
+msgstr "Åpne Terminal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Åpne terminalvinduet"
@@ -7463,6 +7495,9 @@ msgstr ""
 "Åpne valgt fil i innebygd kode- og tekstredigering med søk/ersta"
 "tt, linjenumre og redigering av flere faner (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Åpne valgt fil i redigeringsprogrammet."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7470,6 +7505,12 @@ msgstr ""
 "Åpne valgt fil i skrivebeskyttet visningsprogram. Støtter syntak"
 "sutheving, hex, bilder, markdown og forhåndsvisning av lyd (macO"
 "S: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Åpne valgt fil i visningsprogrammet."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "Åpne systemterminalemulator ved gjeldende katalogbane."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8409,6 +8450,9 @@ msgstr "Oppdater liste"
 msgid "Refresh Network Drive"
 msgstr "Oppdater nettverksstasjonen"
 
+msgid "Refresh Panel"
+msgstr "Oppdater panel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Oppdater trelisten"
@@ -8466,6 +8510,13 @@ msgstr "Last inn på nytt"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Last inn filen på nytt"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Last inn gjeldende katalogoppføring, filstørrelser og lagringsin"
+"formasjon på nytt."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8569,6 +8620,9 @@ msgstr "Gi nytt navn til valgt fil"
 
 msgid "Rename selected file (inline)"
 msgstr "Gi nytt navn til valgt fil (innebygd)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Gi nytt navn til valgt fil eller mappe på plass."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10234,6 +10288,9 @@ msgstr "Vis endringslogg"
 msgid "Show command line history"
 msgstr "Vis kommandolinjehistorikk"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Vis detaljerte filattributter og tillatelser."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Vis kataloghistorikk"
@@ -10944,6 +11001,13 @@ msgstr "Bytt venstre og høyre kataloger og sammenlign på nytt"
 msgid "Swap Panels"
 msgstr "Bytt paneler"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Bytt kataloger, faner og valgtilstand mellom venstre og høyre pa"
+"nel."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Bytt fokus mellom paneler"
@@ -11062,6 +11126,13 @@ msgstr "Synkroniser Slave Directory"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Synkroniser kataloger"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Synkroniser den motsatte panelkatalogen for å matche gjeldende a"
+"ktive panel."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11229,6 +11300,9 @@ msgstr "Mål &= kjelde"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Mål = kildekatalog"
+
+msgid "Target Equal Source"
+msgstr "Mål lik kilde"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Målfilen eksisterer allerede. Vil du overskrive?"

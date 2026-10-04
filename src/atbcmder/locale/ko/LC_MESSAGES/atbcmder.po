@@ -2013,6 +2013,11 @@ msgstr "파일 비교"
 msgid "Compare Files by Content"
 msgstr "콘텐츠별로 파일 비교"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr "좌우 패널 간 파일 및 하위 디렉터리를 비교하고 동기화합니다."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "내용별 비교(&C)"
@@ -2696,6 +2701,9 @@ msgstr "선택한 '%s'을(를) 복사하시겠습니까?"
 msgid "Copy selected files"
 msgstr "선택한 파일 복사"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "선택한 파일과 폴더를 대상 패널로 복사합니다."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2879,7 +2887,7 @@ msgstr "하드 링크 만들기(&H)..."
 #: src/atbcmder/ui/main_window.py:1208 src/atbcmder/ui/main_window.py:3476
 #: src/atbcmder/ui/options/page_hotkeys.py:279
 msgid "Create Directory"
-msgstr "디렉터리 생성"
+msgstr "디렉터리 만들기"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:203
 msgid "Create File Link"
@@ -2903,6 +2911,9 @@ msgstr "심볼릭 링크 생성"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "로그 파일 생성:"
+
+msgid "Create a new directory at the current path."
+msgstr "현재 경로에 새 디렉터리를 만듭니다."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3223,6 +3234,9 @@ msgstr "선택한 연결 삭제"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "선택한 파일 삭제"
+
+msgid "Delete selected files and folders."
+msgstr "선택한 파일과 폴더를 삭제합니다."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3546,6 +3560,11 @@ msgstr "대화상자 닫기"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "대화상자를 닫고 체험판을 계속하세요."
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr "현재 폴더 및 모든 하위 폴더의 파일을 하나의 플랫 목록으로 표시합니다."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4072,7 +4091,7 @@ msgstr "정확한 이름 일치"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:187
 msgid "Exchange Panels"
-msgstr "패널 교환"
+msgstr "패널 맞바꾸기"
 
 msgid ""
 "Exchange directories, tabs, and selection state between left and"
@@ -4914,6 +4933,9 @@ msgstr "너비에 맞춤"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "고정"
+
+msgid "Flat View"
+msgstr "단일 플랫 보기"
 
 msgid "Flat View (Branch View)"
 msgstr "플랫 보기 (모든 하위 폴더 펼치기)"
@@ -6591,6 +6613,9 @@ msgstr "선택한 '%s'을(를) 이동하시겠습니까?"
 msgid "Move selected files"
 msgstr "선택한 파일 이동"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "선택한 파일과 폴더를 대상 패널로 이동합니다."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7279,6 +7304,9 @@ msgstr "시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스�
 msgid "Open Tab Barrier"
 msgstr "오픈 탭 장벽"
 
+msgid "Open Terminal"
+msgstr "터미널 열기"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "터미널 창 열기"
@@ -7362,6 +7390,9 @@ msgid ""
 "replace, line numbers, and multi-tab editing."
 msgstr "선택한 파일을 내장 텍스트 편집기에서 엽니다. 찾기/바꾸기, 줄 번호, 다중 탭 편집을 지원합니다."
 
+msgid "Open selected file in editor."
+msgstr "선택한 파일을 내장 편집기에서 엽니다."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7373,6 +7404,12 @@ msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview."
 msgstr "선택한 파일을 읽기 전용 뷰어에서 엽니다. 구문 강조, 16진수, 이미지, 마크다운 및 오디오 미리보기를 지원합니다."
+
+msgid "Open selected file in viewer."
+msgstr "선택한 파일을 뷰어에서 엽니다."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "현재 디렉터리 경로에서 시스템 터미널을 엽니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8299,6 +8336,9 @@ msgstr "목록 새로고침"
 msgid "Refresh Network Drive"
 msgstr "네트워크 드라이브 새로 고침"
 
+msgid "Refresh Panel"
+msgstr "패널 새로 고침"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "트리 목록 새로 고침"
@@ -8356,6 +8396,11 @@ msgstr "새로고침"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "파일 다시 불러오기"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr "현재 디렉터리 목록, 파일 크기 및 디스크 정보를 다시 로드합니다."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8462,6 +8507,9 @@ msgstr "선택한 파일 이름 바꾸기"
 
 msgid "Rename selected file (inline)"
 msgstr "선택한 파일 이름 바꾸기(인라인)"
+
+msgid "Rename selected file or folder in place."
+msgstr "선택한 파일 또는 폴더의 이름을 현재 위치에서 바꿉니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10094,6 +10142,9 @@ msgstr "변경 내역 표시"
 msgid "Show command line history"
 msgstr "명령줄 기록 표시"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "자세한 파일 속성 및 권한 대화상자를 표시합니다."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "디렉터리 방문 기록 표시"
@@ -10796,6 +10847,11 @@ msgstr "좌우 디렉터리를 맞바꾸고 즉시 다시 비교"
 msgid "Swap Panels"
 msgstr "패널 맞바꾸기"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr "좌우 패널의 폴더, 탭 및 선택 상태를 맞바꿉니다."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "패널 간 포커스 교환"
@@ -10912,6 +10968,11 @@ msgstr "슬레이브 디렉터리 동기화"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "디렉터리 동기화"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr "반대쪽 패널의 경로를 현재 활성 패널과 일치하도록 동기화합니다."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11069,6 +11130,9 @@ msgstr "대상 = 원본(&=)"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "대상 = 소스 디렉터리"
+
+msgid "Target Equal Source"
+msgstr "대상 경로를 원본과 동일하게"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "대상 파일이 이미 존재합니다. 덮어쓰시겠습니까?"

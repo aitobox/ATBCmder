@@ -2063,6 +2063,13 @@ msgstr "Comparați fișiere"
 msgid "Compare Files by Content"
 msgstr "Comparați fișierele după conținut"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Comparați și sincronizați fișierele și subdirectoarele între pan"
+"ourile din stânga și din dreapta."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Compară după &Conținut"
@@ -2762,6 +2769,9 @@ msgstr "Copiați %s selectat?"
 msgid "Copy selected files"
 msgstr "Copy selected files"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Copiați fișierele și folderele selectate în panoul de destinație."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2968,6 +2978,9 @@ msgstr "Creați o legătură simbolică"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Creați un fișier jurnal:"
+
+msgid "Create a new directory at the current path."
+msgstr "Creați un director nou la calea curentă."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3289,6 +3302,9 @@ msgstr "Ștergeți conexiunea selectată"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Ștergeți fișierele selectate"
+
+msgid "Delete selected files and folders."
+msgstr "Ștergeți fișierele și folderele selectate."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3618,6 +3634,13 @@ msgstr "Închideți dialogul"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Închideți dialogul și continuați încercarea"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Afișați toate fișierele din folderul curent și subfolderele sale"
+" într-o singură listă plată."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5027,6 +5050,9 @@ msgstr "Lățimea de potrivire"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Fix"
+
+msgid "Flat View"
+msgstr "Vedere plată"
 
 msgid "Flat View (Branch View)"
 msgstr "Vedere plată (vedere ramuri)"
@@ -6735,6 +6761,9 @@ msgstr "Mutați %s selectat?"
 msgid "Move selected files"
 msgstr "Mutați fișierele selectate"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Mutați fișierele și folderele selectate în panoul de destinație."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7435,6 +7464,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Deschideți bariera file"
 
+msgid "Open Terminal"
+msgstr "Deschideți terminalul"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Deschideți fereastra terminalului"
@@ -7520,6 +7552,9 @@ msgstr ""
 "text cu căutare/înlocuire, numere de rând și editare în mai mult"
 "e file (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Deschideți fișierul selectat în editor."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7527,6 +7562,14 @@ msgstr ""
 "Deschideți fișierul selectat în vizualizatorul numai pentru citi"
 "re. Acceptă evidențierea de sintaxă, hexadecimal, imagini, markd"
 "own și previzualizare audio (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Deschideți fișierul selectat în vizualizator."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Deschideți emulator de terminal de sistem la calea directorului "
+"curent."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8470,6 +8513,9 @@ msgstr "Actualizează lista"
 msgid "Refresh Network Drive"
 msgstr "Refresh Network Drive"
 
+msgid "Refresh Panel"
+msgstr "Panoul de reîmprospătare"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Refresh Tree List"
@@ -8527,6 +8573,13 @@ msgstr "Reîncărcați"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Reîncărcați fișierul"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Reîncărcați lista curentă de directoare, dimensiunile fișierelor"
+" și informațiile de stocare."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8632,6 +8685,9 @@ msgstr "Redenumiți fișierul selectat"
 
 msgid "Rename selected file (inline)"
 msgstr "Redenumiți fișierul selectat (inline)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Redenumiți fișierul sau folderul selectat."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10315,6 +10371,9 @@ msgstr "Afișează jurnalul de modificări"
 msgid "Show command line history"
 msgstr "Afișează istoricul liniei de comandă"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Afișați atributele și permisiunile detaliate ale fișierului."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Afișează istoricul directorului"
@@ -11042,6 +11101,13 @@ msgstr "Schimbați directoarele stânga și dreapta și comparați din nou"
 msgid "Swap Panels"
 msgstr "Schimbați panouri"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Schimbați directoarele, filele și starea de selecție între panou"
+"rile din stânga și din dreapta."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Schimbați focalizarea între panouri"
@@ -11160,6 +11226,13 @@ msgstr "Sincronizați directorul slave"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Sincronizați directoare"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Sincronizați directorul panoului opus pentru a se potrivi cu pan"
+"oul activ curent."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11327,6 +11400,9 @@ msgstr "Țintă &= Sursă"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Țintă = directorul sursă"
+
+msgid "Target Equal Source"
+msgstr "Sursă egală țintă"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Fișierul țintă există deja. Suprascrie?"

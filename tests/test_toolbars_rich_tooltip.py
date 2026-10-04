@@ -52,19 +52,66 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
     win = MainWindow()
     found_search = False
     found_rename = False
+    found_exchange = False
     from atbcmder.ui.rich_tooltip import RichToolTipManager
     from PySide6.QtCore import QEvent
 
     for act in win.main_toolbar.actions():
         w = win.main_toolbar.widgetForAction(act)
-        if w and hasattr(w, "_rich_tooltip_data"):
-            tip_ev = QEvent(QEvent.Type.ToolTip)
-            assert RichToolTipManager.instance().eventFilter(w, tip_ev) is True
-            data = w._rich_tooltip_data
-            if data.title == "Search Files":
-                found_search = True
-            elif data.title == "Multi-Rename Tool":
-                found_rename = True
+        if w:
+            # Verify widget tooltip is explicitly cleared so native tooltip does not pop up
+            assert w.toolTip().strip() == "", f"Toolbar widget for {act.text()} should have empty toolTip"
+            if hasattr(w, "_rich_tooltip_data"):
+                tip_ev = QEvent(QEvent.Type.ToolTip)
+                assert RichToolTipManager.instance().eventFilter(w, tip_ev) is True
+                data = w._rich_tooltip_data
+                if data.title == "Search Files":
+                    found_search = True
+                elif data.title == "Multi-Rename Tool":
+                    found_rename = True
+                elif data.title == "Exchange Panels":
+                    found_exchange = True
+                    assert "⌘U / Ctrl+U" in data.shortcut
     assert found_search, "Search button should have rich tooltip data"
     assert found_rename, "Multi-Rename button should have rich tooltip data"
+    assert found_exchange, "Exchange Panels button should have rich tooltip data"
     win.close()
+
+
+def test_main_toolbar_dynamic_fallback(qapp, monkeypatch):
+    monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
+    from atbcmder.core.toolbar_manager import ToolbarItem
+    from atbcmder.core.cmd_registry import get_registry
+
+    reg = get_registry()
+    test_cid = "cm_TestDynamicToolbarButton"
+    reg.register_stub(
+        test_cid,
+        description="Dynamic Toolbar Button",
+        category="Test",
+        default_shortcuts=["Ctrl+Shift+T"],
+        hotkey_context="Main",
+    )
+
+    win = MainWindow()
+    # Add a custom item to the toolbar
+    item = ToolbarItem(item_type="button", command_id=test_cid, icon_name="document-new")
+    win.toolbar_mgr.get_toolbar("main").items.append(item)
+    win.populate_toolbar()
+
+    found_dynamic = False
+    for act in win.main_toolbar.actions():
+        if act.property("command_id") == test_cid:
+            w = win.main_toolbar.widgetForAction(act)
+            assert w is not None
+            assert hasattr(w, "_rich_tooltip_data")
+            data = w._rich_tooltip_data
+            assert data.title == "Dynamic Toolbar Button"
+            assert data.description == "Dynamic Toolbar Button"
+            assert "Ctrl+Shift+T" in data.shortcut or "⌘⇧T" in data.shortcut
+            found_dynamic = True
+            break
+
+    assert found_dynamic, "Dynamic fallback item should be present with rich tooltip"
+    win.close()
+

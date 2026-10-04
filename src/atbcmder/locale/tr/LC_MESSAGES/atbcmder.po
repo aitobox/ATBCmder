@@ -2054,6 +2054,13 @@ msgstr "Dosyaları Karşılaştır"
 msgid "Compare Files by Content"
 msgstr "Dosyaları İçeriğe Göre Karşılaştırın"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Sol ve sağ paneller arasında dosyaları ve alt dizinleri karşılaş"
+"tırın ve senkronize edin."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Içeriğine göre karşılaştır"
@@ -2755,6 +2762,9 @@ msgstr "Seçilen %s kopyalansın mı?"
 msgid "Copy selected files"
 msgstr "Seçilen dosyaları kopyala"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Seçilen dosya ve klasörleri hedef panele kopyalayın."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2961,6 +2971,9 @@ msgstr "Sembolik Bağlantı Oluştur"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Bir günlük dosyası oluşturun:"
+
+msgid "Create a new directory at the current path."
+msgstr "Geçerli yolda yeni bir dizin oluşturun."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3282,6 +3295,9 @@ msgstr "Seçilen bağlantıyı sil"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Seçilen dosyaları sil"
+
+msgid "Delete selected files and folders."
+msgstr "Seçilen dosya ve klasörleri silin."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3609,6 +3625,13 @@ msgstr "İletişim kutusunu kapat"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Diyaloğu kapat ve denemeye devam et"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Geçerli klasördeki ve alt klasörlerindeki tüm dosyaları tek bir "
+"düz listede görüntüleyin."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5006,6 +5029,9 @@ msgstr "Genişliğe sığdır"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Sabit"
+
+msgid "Flat View"
+msgstr "Düz Görünüm"
 
 msgid "Flat View (Branch View)"
 msgstr "Düz Görünüm (Şube Görünümü)"
@@ -6707,6 +6733,9 @@ msgstr "Seçilen %s taşınsın mı?"
 msgid "Move selected files"
 msgstr "Seçilen dosyaları taşı"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Seçilen dosya ve klasörleri hedef panele taşıyın."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7401,6 +7430,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Sekme Bariyerini Aç"
 
+msgid "Open Terminal"
+msgstr "Terminali Aç"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Terminal Penceresini Aç"
@@ -7484,6 +7516,9 @@ msgstr ""
 "irme, satır numaraları ve çoklu sekme düzenlemeyle açın (macOS: "
 "Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Seçilen dosyayı düzenleyicide açın."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7491,6 +7526,12 @@ msgstr ""
 "Seçilen dosyayı salt okunur görüntüleyicide açın. Sözdizimi vurg"
 "ulamayı, altıgen, görüntüleri, işaretlemeyi ve ses önizlemesini "
 "destekler (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Seçili dosyayı görüntüleyicide açın."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "Geçerli dizin yolunda sistem terminal öykünücüsünü açın."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8430,6 +8471,9 @@ msgstr "Listeyi Yenile"
 msgid "Refresh Network Drive"
 msgstr "Ağ Sürücüsünü Yenile"
 
+msgid "Refresh Panel"
+msgstr "Paneli Yenile"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Ağaç Listesini Yenile"
@@ -8487,6 +8531,13 @@ msgstr "Yeniden yükle"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Dosyayı Yeniden Yükle"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Geçerli dizin listesini, dosya boyutlarını ve depolama bilgileri"
+"ni yeniden yükleyin."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8592,6 +8643,9 @@ msgstr "Seçilen dosyayı yeniden adlandır"
 
 msgid "Rename selected file (inline)"
 msgstr "Seçilen dosyayı yeniden adlandır (satır içi)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Seçilen dosyayı veya klasörü yerinde yeniden adlandırın."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10264,6 +10318,9 @@ msgstr "Değişiklik günlüğünü göster"
 msgid "Show command line history"
 msgstr "Komut satırı geçmişini göster"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Ayrıntılı dosya niteliklerini ve izinlerini göster."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Dizin geçmişini göster"
@@ -10980,6 +11037,13 @@ msgstr "Sol ve Sağ dizinleri değiştirin ve yeniden karşılaştırın"
 msgid "Swap Panels"
 msgstr "Panelleri Değiştir"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Sol ve sağ paneller arasında dizinleri, sekmeleri ve seçim durum"
+"unu değiştirin."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Odağı paneller arasında değiştir"
@@ -11098,6 +11162,13 @@ msgstr "Slave Dizinini Senkronize Et"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Dizinleri senkronize et"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Karşı panel dizinini geçerli etkin panelle eşleşecek şekilde sen"
+"kronize edin."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11261,6 +11332,9 @@ msgstr "Hedef &= Kaynak"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Hedef = kaynak dizin"
+
+msgid "Target Equal Source"
+msgstr "Eşit Kaynağı Hedefle"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Hedef dosya zaten mevcut. Üzerine yazılsın mı?"

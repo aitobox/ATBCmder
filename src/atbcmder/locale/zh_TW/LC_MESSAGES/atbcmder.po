@@ -1992,6 +1992,11 @@ msgstr "比較檔案"
 msgid "Compare Files by Content"
 msgstr "按內容比較檔案"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr "比較並同步左右兩側面板的檔案與子目錄。"
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "比較內容(&C)"
@@ -2675,6 +2680,9 @@ msgstr "複製所選的「%s」？"
 msgid "Copy selected files"
 msgstr "複製所選檔案"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "將選取的檔案與資料夾複製到目標面板。"
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2882,6 +2890,9 @@ msgstr "建立符号链接"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "建立日誌檔案："
+
+msgid "Create a new directory at the current path."
+msgstr "在目前路徑下建立新目錄。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3202,6 +3213,9 @@ msgstr "刪除所選連線"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "刪除所選檔案"
+
+msgid "Delete selected files and folders."
+msgstr "刪除選取的檔案與資料夾。"
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3526,6 +3540,11 @@ msgstr "關閉對話方塊"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "關閉對話方塊並繼續試用"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr "在單一扁平清單中顯示目前資料夾及其所有子資料夾中的檔案。"
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4052,7 +4071,7 @@ msgstr "精确名稱匹配"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:187
 msgid "Exchange Panels"
-msgstr "交换面板"
+msgstr "交換面板"
 
 msgid ""
 "Exchange directories, tabs, and selection state between left and"
@@ -4891,6 +4910,9 @@ msgstr "符合寬度"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "固定"
+
+msgid "Flat View"
+msgstr "扁平視圖"
 
 msgid "Flat View (Branch View)"
 msgstr "平鋪檢視 (展開所有子資料夾)"
@@ -6565,6 +6587,9 @@ msgstr "移動所選的「%s」？"
 msgid "Move selected files"
 msgstr "移動所選檔案"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "將選取的檔案與資料夾移動到目標面板。"
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7252,6 +7277,9 @@ msgstr "请開啟系统設定 → 隐私与安全性 → 完全磁盘访问權�
 msgid "Open Tab Barrier"
 msgstr "開啟標籤屏障"
 
+msgid "Open Terminal"
+msgstr "開啟終端機"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "開啟終端機視窗"
@@ -7335,6 +7363,9 @@ msgid ""
 "replace, line numbers, and multi-tab editing."
 msgstr "在內建程式碼與文字編輯器中開啟選取的檔案，支援尋找/取代、行號顯示與多分頁編輯。"
 
+msgid "Open selected file in editor."
+msgstr "在內建文字與程式碼編輯器中開啟選取的檔案。"
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7344,6 +7375,12 @@ msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview."
 msgstr "在唯讀檢視器中開啟選取的檔案。支援語法標記、十六進位、影像、Markdown 與音訊預覽。"
+
+msgid "Open selected file in viewer."
+msgstr "在唯讀檢視器中開啟選取的檔案。"
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "在目前目錄路徑下開啟系統終端機。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8266,6 +8303,9 @@ msgstr "重新整理清單"
 msgid "Refresh Network Drive"
 msgstr "重新整理网络驱动器"
 
+msgid "Refresh Panel"
+msgstr "重新整理面板"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "重新整理树列表"
@@ -8323,6 +8363,11 @@ msgstr "Reload"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "重新載入檔案"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr "重新載入目前目錄清單、檔案大小與儲存空間資訊。"
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8400,7 +8445,7 @@ msgstr "重命名錯誤"
 #: src/atbcmder/ui/main_window.py:3503
 #: src/atbcmder/ui/options/page_hotkeys.py:362
 msgid "Rename File"
-msgstr "重命名檔案"
+msgstr "重新命名檔案"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:363
 msgid "Rename File In-Place"
@@ -8429,6 +8474,9 @@ msgstr "重命名选中檔案"
 
 msgid "Rename selected file (inline)"
 msgstr "重新命名選定的檔案（內聯）"
+
+msgid "Rename selected file or folder in place."
+msgstr "就地重新命名選取的檔案或資料夾。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10025,6 +10073,9 @@ msgstr "顯示更新日志"
 msgid "Show command line history"
 msgstr "顯示命令列歷史記錄"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "顯示詳細的檔案屬性與權限對話方塊。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "顯示目錄歷程記錄"
@@ -10728,6 +10779,11 @@ msgstr "對調左右目錄位置並立即重新比對"
 msgid "Swap Panels"
 msgstr "對調面板"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr "交換左右兩側面板的目錄、分頁及選取狀態。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "交换焦点之间面板"
@@ -10844,6 +10900,11 @@ msgstr "同步从目錄"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "同步目錄"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr "將對側面板的目錄同步為目前使用中面板的路徑。"
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11000,6 +11061,9 @@ msgstr "目的 = 來源(&=)"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "目标 = 来源目錄"
+
+msgid "Target Equal Source"
+msgstr "目標路徑與來源路徑一致"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "目的端檔案已存在。是否覆寫？"

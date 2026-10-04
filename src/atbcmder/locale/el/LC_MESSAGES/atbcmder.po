@@ -2081,6 +2081,13 @@ msgstr "Συγκρίνετε αρχεία"
 msgid "Compare Files by Content"
 msgstr "Συγκρίνετε αρχεία ανά περιεχόμενο"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Συγκρίνετε και συγχρονίζετε αρχεία και υποκαταλόγους μεταξύ του "
+"αριστερού και του δεξιού πίνακα."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Σύγκριση κατά Περιεχόμενα"
@@ -2785,6 +2792,9 @@ msgstr "Αντιγραφή επιλεγμένων %s;"
 msgid "Copy selected files"
 msgstr "Αντιγραφή επιλεγμένων αρχείων"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Αντιγράψτε επιλεγμένα αρχεία και φακέλους στον πίνακα προορισμού."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2995,6 +3005,9 @@ msgstr "Δημιουργία συμβολικού συνδέσμου"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Δημιουργήστε ένα αρχείο καταγραφής:"
+
+msgid "Create a new directory at the current path."
+msgstr "Δημιουργήστε έναν νέο κατάλογο στην τρέχουσα διαδρομή."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3316,6 +3329,9 @@ msgstr "Διαγραφή επιλεγμένης σύνδεσης"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Διαγραφή επιλεγμένων αρχείων"
+
+msgid "Delete selected files and folders."
+msgstr "Διαγράψτε επιλεγμένα αρχεία και φακέλους."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3645,6 +3661,13 @@ msgstr "Παράβλεψη διαλόγου"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Παράβλεψη διαλόγου και συνέχιση της δοκιμής"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Εμφάνιση όλων των αρχείων από τον τρέχοντα φάκελο και τους υποφα"
+"κέλους του σε μια ενιαία επίπεδη λίστα."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5052,6 +5075,9 @@ msgstr "Προσαρμογή πλάτους"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Διορθώθηκε"
+
+msgid "Flat View"
+msgstr "Επίπεδη θέα"
 
 msgid "Flat View (Branch View)"
 msgstr "Επίπεδη θέα (Προβολή υποκαταστήματος)"
@@ -6763,6 +6789,11 @@ msgstr "Μετακίνηση επιλεγμένων %s;"
 msgid "Move selected files"
 msgstr "Μετακίνηση επιλεγμένων αρχείων"
 
+msgid "Move selected files and folders to destination panel."
+msgstr ""
+"Μετακινήστε τα επιλεγμένα αρχεία και φακέλους στον πίνακα προορι"
+"σμού."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7465,6 +7496,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Ανοίξτε το φράγμα καρτελών"
 
+msgid "Open Terminal"
+msgstr "Ανοίξτε το τερματικό"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Ανοίξτε το παράθυρο τερματικού"
@@ -7551,6 +7585,9 @@ msgstr ""
 "ίας κώδικα και κειμένου με αναζήτηση/αντικατάσταση, αριθμούς γρα"
 "μμών και επεξεργασία πολλών καρτελών (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Ανοίξτε το επιλεγμένο αρχείο στο πρόγραμμα επεξεργασίας."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7558,6 +7595,14 @@ msgstr ""
 "Ανοίξτε το επιλεγμένο αρχείο σε πρόγραμμα προβολής μόνο για ανάγ"
 "νωση. Υποστηρίζει επισήμανση σύνταξης, δεκαεξαδικό, εικόνες, σημ"
 "άδια και προεπισκόπηση ήχου (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Ανοίξτε το επιλεγμένο αρχείο στο πρόγραμμα προβολής."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Ανοίξτε τον εξομοιωτή τερματικού συστήματος στην τρέχουσα διαδρο"
+"μή καταλόγου."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8499,6 +8544,9 @@ msgstr "Ανανέωση λίστας"
 msgid "Refresh Network Drive"
 msgstr "Ανανεώστε τη μονάδα δίσκου δικτύου"
 
+msgid "Refresh Panel"
+msgstr "Πίνακας ανανέωσης"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Ανανέωση λίστας δέντρων"
@@ -8556,6 +8604,13 @@ msgstr "Επαναφόρτωση"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Επαναφόρτωση αρχείου"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Φορτώστε ξανά την τρέχουσα λίστα καταλόγου, τα μεγέθη αρχείων κα"
+"ι τις πληροφορίες αποθήκευσης."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8663,6 +8718,9 @@ msgstr "Μετονομάστε το επιλεγμένο αρχείο"
 
 msgid "Rename selected file (inline)"
 msgstr "Μετονομασία επιλεγμένου αρχείου (ενσωματωμένο)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Μετονομάστε το επιλεγμένο αρχείο ή φάκελο στη θέση του."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10351,6 +10409,9 @@ msgstr "Εμφάνιση αρχείου καταγραφής αλλαγών"
 msgid "Show command line history"
 msgstr "Εμφάνιση ιστορικού γραμμής εντολών"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Εμφάνιση λεπτομερών χαρακτηριστικών και δικαιωμάτων αρχείων."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Εμφάνιση ιστορικού καταλόγου"
@@ -11080,6 +11141,13 @@ msgstr "Αλλάξτε αριστερό και δεξιό κατάλογο κα�
 msgid "Swap Panels"
 msgstr "Ανταλλαγή πάνελ"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Εναλλαγή καταλόγων, καρτελών και κατάστασης επιλογής μεταξύ αρισ"
+"τερού και δεξιού πίνακα."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Εναλλάξτε την εστίαση μεταξύ των πάνελ"
@@ -11198,6 +11266,13 @@ msgstr "Συγχρονισμός καταλόγου Slave"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Συγχρονισμός καταλόγων"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Συγχρονίστε τον κατάλογο του απέναντι πίνακα για να ταιριάζει με"
+" τον τρέχοντα ενεργό πίνακα."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11367,6 +11442,9 @@ msgstr "Στόχος = Πηγή"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Στόχος = κατάλογος πηγής"
+
+msgid "Target Equal Source"
+msgstr "Στόχος ίσης πηγής"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Το αρχείο προορισμού υπάρχει ήδη. Αντικατάσταση;"

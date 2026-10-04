@@ -399,12 +399,9 @@ class MiddleToolBarWidget(QWidget):
 
                 if cmd_id:
                     btn.clicked.connect(lambda _, c=cmd_id: command_executor(c))
-                    if get_tooltip_data(cmd_id):
-                        attach_rich_tooltip(btn, cmd_id)
-                    elif cmd_id == "cm_TargetEqualSource":
-                        attach_rich_tooltip(btn, "mid_equal")
-                    elif cmd_id == "cm_Exchange":
-                        attach_rich_tooltip(btn, "mid_swap")
+                    data = get_tooltip_data(cmd_id)
+                    if data:
+                        attach_rich_tooltip(btn, data)
 
                 tooltip = tb_item.tooltip or tb_item.label_override
                 if not tooltip and cmd_info:
@@ -412,9 +409,19 @@ class MiddleToolBarWidget(QWidget):
                 if not tooltip:
                     tooltip = cmd_id
 
-                if tooltip and not getattr(btn, "_rich_tooltip_data", None):
-                    from atbcmder.core.i18n import tr
-                    btn.setToolTip(tr(tooltip))  # i18n: dynamic
+                if not getattr(btn, "_rich_tooltip_data", None) and tooltip:
+                    from atbcmder.ui.tooltip_registry import TooltipData
+                    attach_rich_tooltip(
+                        btn,
+                        TooltipData(
+                            title=tr(tooltip),  # i18n: dynamic
+                            description="",
+                            shortcut="",
+                            doc_url="https://cmder.aitobox.com/docs",
+                        ),
+                    )
+
+                btn.setToolTip("")
 
                 btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
                 self.layout.addWidget(btn)

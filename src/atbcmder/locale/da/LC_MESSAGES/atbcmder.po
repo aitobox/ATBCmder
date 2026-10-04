@@ -2049,6 +2049,13 @@ msgstr "Sammenlign filer"
 msgid "Compare Files by Content"
 msgstr "Sammenlign filer efter indhold"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Sammenlign og synkroniser filer og undermapper mellem venstre og"
+" højre panel."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Sammenlign &indhold..."
@@ -2751,6 +2758,9 @@ msgstr "Vil du kopiere valgte %s?"
 msgid "Copy selected files"
 msgstr "Kopier valgte filer"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Kopier valgte filer og mapper til destinationspanelet."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2957,6 +2967,9 @@ msgstr "Opret symbolsk link"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Opret en logfil:"
+
+msgid "Create a new directory at the current path."
+msgstr "Opret en ny mappe på den aktuelle sti."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3274,6 +3287,9 @@ msgstr "Slet den valgte forbindelse"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Slet valgte filer"
+
+msgid "Delete selected files and folders."
+msgstr "Slet valgte filer og mapper."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3599,6 +3615,13 @@ msgstr "Afvis dialog"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Luk dialogen og fortsæt prøveversionen"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Vis alle filer fra den aktuelle mappe og dens undermapper på en "
+"enkelt flad liste."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4992,6 +5015,9 @@ msgstr "Tilpas bredde"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Fast"
+
+msgid "Flat View"
+msgstr "Flad udsigt"
 
 msgid "Flat View (Branch View)"
 msgstr "Flad udsigt (filialudsigt)"
@@ -6692,6 +6718,9 @@ msgstr "Flytte valgte %s?"
 msgid "Move selected files"
 msgstr "Flyt valgte filer"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Flyt valgte filer og mapper til destinationspanelet."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7384,6 +7413,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Åbn fanebarrieren"
 
+msgid "Open Terminal"
+msgstr "Åbn Terminal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Åbn terminalvinduet"
@@ -7466,6 +7498,9 @@ msgstr ""
 "Åbn valgt fil i indbygget kode- og teksteditor med søg/erstat, l"
 "injenumre og redigering af flere faner (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Åbn den valgte fil i editoren."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7473,6 +7508,12 @@ msgstr ""
 "Åbn den valgte fil i skrivebeskyttet fremviser. Understøtter syn"
 "taksfremhævning, hex, billeder, markdown og lydeksempel (macOS: "
 "Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Åbn den valgte fil i fremviseren."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "Åbn systemterminalemulator ved den aktuelle mappesti."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8412,6 +8453,9 @@ msgstr "Opdater liste"
 msgid "Refresh Network Drive"
 msgstr "Opdater netværksdrev"
 
+msgid "Refresh Panel"
+msgstr "Opdater panel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Opdater træliste"
@@ -8469,6 +8513,13 @@ msgstr "Genindlæs"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Genindlæs fil"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Genindlæs den aktuelle mappeliste, filstørrelser og lageroplysni"
+"nger."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8572,6 +8623,9 @@ msgstr "Omdøb den valgte fil"
 
 msgid "Rename selected file (inline)"
 msgstr "Omdøb valgt fil (inline)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Omdøb den valgte fil eller mappe på plads."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10235,6 +10289,9 @@ msgstr "Vis ændringslog"
 msgid "Show command line history"
 msgstr "Vis kommandolinjehistorik"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Vis detaljerede filattributter og tilladelser."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Vis bibliotekshistorik"
@@ -10947,6 +11004,11 @@ msgstr "Skift venstre og højre mapper og sammenlign igen"
 msgid "Swap Panels"
 msgstr "Skift paneler"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr "Skift mapper, faner og valgtilstand mellem venstre og højre panel."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Skift fokus mellem paneler"
@@ -11065,6 +11127,13 @@ msgstr "Synkroniser Slave Directory"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Synkroniser mapper"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Synkroniser det modsatte panelbibliotek for at matche det aktuel"
+"le aktive panel."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11232,6 +11301,9 @@ msgstr "Mål &= kilde"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Mål = kildemappe"
+
+msgid "Target Equal Source"
+msgstr "Mål Lige Kilde"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Målfilen findes allerede. Overskrive?"

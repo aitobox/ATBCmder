@@ -2059,6 +2059,13 @@ msgstr "Упоредите датотеке"
 msgid "Compare Files by Content"
 msgstr "Упоредите датотеке по садржају"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Упоредите и синхронизујте датотеке и поддиректоријуме између лев"
+"ог и десног панела."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Упореди по &садржају"
@@ -2760,6 +2767,9 @@ msgstr "Копирати изабрани %с?"
 msgid "Copy selected files"
 msgstr "Копирајте изабране датотеке"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Копирајте изабране датотеке и фасцикле на одредишну таблу."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2966,6 +2976,9 @@ msgstr "Направите симболичку везу"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Направите датотеку евиденције:"
+
+msgid "Create a new directory at the current path."
+msgstr "Креирајте нови директоријум на тренутној путањи."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3287,6 +3300,9 @@ msgstr "Избришите изабрану везу"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Избришите изабране датотеке"
+
+msgid "Delete selected files and folders."
+msgstr "Избришите изабране датотеке и фасцикле."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3612,6 +3628,13 @@ msgstr "Одбаци дијалог"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Одбаците дијалог и наставите суђење"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Прикажите све датотеке из тренутног фолдера и његових подфолдера"
+" у једној равној листи."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5007,6 +5030,9 @@ msgstr "Фит видтх"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Фиксно"
+
+msgid "Flat View"
+msgstr "Флат Виев"
 
 msgid "Flat View (Branch View)"
 msgstr "Равни поглед (поглед на грану)"
@@ -6710,6 +6736,9 @@ msgstr "Желите ли да преместите изабрани %с?"
 msgid "Move selected files"
 msgstr "Премести изабране датотеке"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Преместите изабране датотеке и фасцикле на одредишну таблу."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7400,6 +7429,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Отворите картицу Барриер"
 
+msgid "Open Terminal"
+msgstr "Отворите терминал"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Отворите прозор терминала"
@@ -7483,6 +7515,9 @@ msgstr ""
 "а претрагом/заменом, бројевима редова и уређивањем на више карти"
 "ца (мацОС: Фн+Ф4)."
 
+msgid "Open selected file in editor."
+msgstr "Отворите изабрану датотеку у уређивачу."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7490,6 +7525,14 @@ msgstr ""
 "Отворите изабрану датотеку у прегледнику само за читање. Подржав"
 "а истицање синтаксе, хексадецимални, слике, смањење вредности и "
 "аудио преглед (мацОС: Фн+Ф3)."
+
+msgid "Open selected file in viewer."
+msgstr "Отворите изабрану датотеку у прегледнику."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Отворите емулатор системског терминала на тренутној путањи дирек"
+"торијума."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8428,6 +8471,9 @@ msgstr "Освежите листу"
 msgid "Refresh Network Drive"
 msgstr "Освежите мрежни диск"
 
+msgid "Refresh Panel"
+msgstr "Рефресх Панел"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Освежите листу стабала"
@@ -8485,6 +8531,13 @@ msgstr "Поново учитај"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Поново учитај датотеку"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Поново учитајте тренутну листу директоријума, величине датотека "
+"и информације о складиштењу."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8590,6 +8643,9 @@ msgstr "Преименујте изабрану датотеку"
 
 msgid "Rename selected file (inline)"
 msgstr "Преименујте изабрану датотеку (инлине)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Преименујте изабрану датотеку или фасциклу на месту."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10254,6 +10310,9 @@ msgstr "Прикажи дневник промена"
 msgid "Show command line history"
 msgstr "Прикажи историју командне линије"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Прикажи детаљне атрибуте датотеке и дозволе."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Прикажи историју директоријума"
@@ -10968,6 +11027,13 @@ msgstr "Замените леви и десни директоријум и по
 msgid "Swap Panels"
 msgstr "Свап Панелс"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Замените директоријуме, картице и стање избора између левог и де"
+"сног панела."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Замените фокус између панела"
@@ -11086,6 +11152,13 @@ msgstr "Синхронизујте славе именик"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Синхронизујте директоријуме"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Синхронизујте супротни директоријум панела да одговара тренутном"
+" активном панелу."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11251,6 +11324,9 @@ msgstr "Циљ &= извор"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Циљ = изворни директоријум"
+
+msgid "Target Equal Source"
+msgstr "Таргет Екуал Соурце"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Циљна датотека већ постоји. Заменити?"

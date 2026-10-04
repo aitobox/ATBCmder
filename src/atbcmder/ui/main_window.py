@@ -73,7 +73,7 @@ from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog, EditorWindow
 from .audio_player_dialog import AudioPlayerDialog
 from .rich_tooltip import attach_rich_tooltip, update_rich_tooltip
-from .tooltip_registry import get_tooltip_data
+from .tooltip_registry import TooltipData, get_tooltip_data
 from .search_dlg import SearchDialog
 from .multi_rename import MultiRenameDialog
 from .properties_dlg import PropertiesDialog
@@ -1158,6 +1158,10 @@ class MainWindow(QMainWindow):
                     was_blocked = act.blockSignals(True)
                     act.setChecked(checked)
                     act.blockSignals(was_blocked)
+                    if hasattr(self, 'main_toolbar') and self.main_toolbar:
+                        w = self.main_toolbar.widgetForAction(act)
+                        if w:
+                            w.setToolTip("")
 
         set_checked("cm_BriefView", is_brief)
         set_checked("cm_ColumnsView", is_cols)
@@ -1356,19 +1360,38 @@ class MainWindow(QMainWindow):
                         if action:
                             menu.addAction(action)
                     btn.setMenu(menu)
-                    if item.command_id and get_tooltip_data(item.command_id):
-                        attach_rich_tooltip(btn, item.command_id)
+                    btn.setToolTip("")
+                    cid = item.command_id
+                    data = get_tooltip_data(cid) if cid else None
+                    if not data and item.tooltip:
+                        data = TooltipData(
+                            title=tr(item.tooltip),  # i18n: dynamic
+                            description="",
+                            shortcut="",
+                            doc_url="https://cmder.aitobox.com/docs",
+                        )
+                    if data:
+                        attach_rich_tooltip(btn, data)
                     self.main_toolbar.addWidget(btn)
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:
                         self.main_toolbar.addAction(action)
-                        cid = item.command_id or action.property("command_id")
-                        if cid and get_tooltip_data(cid):
-                            action.setToolTip("")
-                            tb_widget = self.main_toolbar.widgetForAction(action)
-                            if tb_widget:
-                                attach_rich_tooltip(tb_widget, cid)
+                        action.setToolTip("")
+                        tb_widget = self.main_toolbar.widgetForAction(action)
+                        if tb_widget:
+                            tb_widget.setToolTip("")
+                            cid = item.command_id or action.property("command_id")
+                            data = get_tooltip_data(cid) if cid else None
+                            if not data and item.tooltip:
+                                data = TooltipData(
+                                    title=tr(item.tooltip),  # i18n: dynamic
+                                    description="",
+                                    shortcut="",
+                                    doc_url="https://cmder.aitobox.com/docs",
+                                )
+                            if data:
+                                attach_rich_tooltip(tb_widget, data)
 
         # Position right-side HUD widgets (System Status capsule & License badge)
         self._position_toolbar_right_widgets()
@@ -1472,19 +1495,8 @@ class MainWindow(QMainWindow):
         if item.command_id:
             action.setProperty("command_id", item.command_id)
 
-        # Append primary shortcut in dual format to tooltip if available
-        tip_text = translated_desc
-        if item.command_id:
-            if get_tooltip_data(item.command_id):
-                tip_text = ""
-            else:
-                from atbcmder.core.hotkeys import HotkeyManager
-                from atbcmder.utils.shortcut_formatter import format_dual_shortcut
-                keys = HotkeyManager().keys_for_command(item.command_id, "Main")
-                if keys:
-                    tip_text = f"{translated_desc} ({format_dual_shortcut(keys[0])})"
-
-        action.setToolTip(tip_text)
+        # Suppress native Qt tooltips on toolbar actions in favor of rich InteractiveToolTip cards
+        action.setToolTip("")
         action.setStatusTip(translated_desc)
 
         if item.item_type == "button" and item.command_id:
@@ -2381,17 +2393,8 @@ class MainWindow(QMainWindow):
             for action in valid_actions:
                 try:
                     if action.property("is_toolbar_action"):
-                        if get_tooltip_data(cmd):
-                            action.setToolTip("")
-                            continue
-                        base_desc = action.property("base_desc")
-                        if not base_desc:
-                            global_info = reg.get_info(canonical_cmd) or reg.get_info(cmd)
-                            base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)  # i18n: dynamic
-                        if keys:
-                            action.setToolTip(f"{base_desc} ({format_dual_shortcut(keys[0])})")
-                        else:
-                            action.setToolTip(base_desc)
+                        action.setToolTip("")
+                        continue
                 except (RuntimeError, ReferenceError):
                     pass
 

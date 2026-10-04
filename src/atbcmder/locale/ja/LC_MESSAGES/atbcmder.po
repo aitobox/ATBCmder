@@ -2013,6 +2013,11 @@ msgstr "ファイルを比較する"
 msgid "Compare Files by Content"
 msgstr "コンテンツごとにファイルを比較"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr "左右のパネル間でファイルとサブディレクトリを比較し同期します。"
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "内容で比較(&C)"
@@ -2698,6 +2703,9 @@ msgstr "選択した '%s' をコピーしますか？"
 msgid "Copy selected files"
 msgstr "選択したファイルをコピー"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "選択したファイルとフォルダーを対象パネルにコピーします。"
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2905,6 +2913,9 @@ msgstr "シンボリックリンクの作成"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "ログファイルを作成:"
+
+msgid "Create a new directory at the current path."
+msgstr "現在のパスに新しいディレクトリを作成します。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3225,6 +3236,9 @@ msgstr "選択した接続を削除"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "選択したファイルを削除"
+
+msgid "Delete selected files and folders."
+msgstr "選択したファイルとフォルダーを削除します。"
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3548,6 +3562,11 @@ msgstr "ダイアログを閉じる"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "ダイアログを閉じてトライアルを続行する"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr "現在のフォルダーとサブフォルダー内の全ファイルを単一リストに展開して表示します。"
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4074,7 +4093,7 @@ msgstr "完全な名前の一致"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:187
 msgid "Exchange Panels"
-msgstr "パネル交換"
+msgstr "パネルを交換"
 
 msgid ""
 "Exchange directories, tabs, and selection state between left and"
@@ -4916,6 +4935,9 @@ msgstr "幅に合わせる"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "修正済み"
+
+msgid "Flat View"
+msgstr "フラット表示"
 
 msgid "Flat View (Branch View)"
 msgstr "フラット表示 (すべての階層)"
@@ -6556,7 +6578,7 @@ msgstr "下に移動"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:281
 msgid "Move Files"
-msgstr "ファイルの移動"
+msgstr "ファイルを移動"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Move Tab Left"
@@ -6594,6 +6616,9 @@ msgstr "選択した '%s' を移動しますか？"
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
 msgstr "選択したファイルを移動"
+
+msgid "Move selected files and folders to destination panel."
+msgstr "選択したファイルとフォルダーを対象パネルに移動します。"
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7285,6 +7310,9 @@ msgstr "[システム設定] → [プライバシーとセキュリティ] → [
 msgid "Open Tab Barrier"
 msgstr "オープンタブバリア"
 
+msgid "Open Terminal"
+msgstr "ターミナルを開く"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "ターミナルウィンドウを開く"
@@ -7368,6 +7396,9 @@ msgid ""
 "replace, line numbers, and multi-tab editing."
 msgstr "選択したファイルを内蔵エディタで開きます。検索/置換、行番号表示、マルチタブ編集に対応しています。"
 
+msgid "Open selected file in editor."
+msgstr "選択したファイルを内蔵エディタで編集します。"
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7381,6 +7412,12 @@ msgid ""
 msgstr ""
 "選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応"
 "しています。"
+
+msgid "Open selected file in viewer."
+msgstr "選択したファイルを内蔵ビューアで表示します。"
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "現在のディレクトリパスでシステムターミナルを開きます。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8307,6 +8344,9 @@ msgstr "一覧を更新"
 msgid "Refresh Network Drive"
 msgstr "ネットワークドライブを更新する"
 
+msgid "Refresh Panel"
+msgstr "パネルを更新"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "ツリーリストを更新"
@@ -8364,6 +8404,11 @@ msgstr "リロード"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "ファイルを再読み込み"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr "現在のディレクトリ一覧、ファイルサイズ、ストレージ情報を再読み込みします。"
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8441,7 +8486,7 @@ msgstr "名前変更エラー"
 #: src/atbcmder/ui/main_window.py:3503
 #: src/atbcmder/ui/options/page_hotkeys.py:362
 msgid "Rename File"
-msgstr "ファイル名の変更"
+msgstr "ファイル名を変更"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:363
 msgid "Rename File In-Place"
@@ -8470,6 +8515,9 @@ msgstr "選択したファイルの名前を変更する"
 
 msgid "Rename selected file (inline)"
 msgstr "選択したファイルの名前を変更します (インライン)"
+
+msgid "Rename selected file or folder in place."
+msgstr "選択したファイルまたはフォルダーの名前を変更します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10104,6 +10152,9 @@ msgstr "変更ログを表示"
 msgid "Show command line history"
 msgstr "コマンドライン履歴を表示"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "ファイルの詳細な属性とアクセス権ダイアログを表示します。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "ディレクトリ履歴を表示"
@@ -10806,6 +10857,11 @@ msgstr "左右のディレクトリを入れ替えてすぐに再比較"
 msgid "Swap Panels"
 msgstr "パネルを入れ替え"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr "左右のパネルのディレクトリ、タブ、選択状態を入れ替えます。"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "パネル間でフォーカスを交換する"
@@ -10922,6 +10978,11 @@ msgstr "スレーブディレクトリを同期する"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "ディレクトリを同期する"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr "反対側パネルのディレクトリをアクティブパネルと同じパスに同期します。"
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11079,6 +11140,9 @@ msgstr "ターゲット = ソース(&=)"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "ターゲット = ソースディレクトリ"
+
+msgid "Target Equal Source"
+msgstr "対象＝元のパス"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "対象ファイルが既に存在します。上書きしますか？"

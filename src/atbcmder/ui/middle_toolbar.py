@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from PySide6.QtWidgets import (
-    QWidget, QBoxLayout, QToolButton, QFrame, QSizePolicy, QApplication
+    QWidget, QBoxLayout, QHBoxLayout, QToolButton, QFrame, QSizePolicy, QApplication
 )
 from PySide6.QtCore import Qt, Signal, QSize, QRect
 from PySide6.QtGui import QMouseEvent, QPainter, QColor
@@ -11,12 +11,55 @@ from atbcmder.core.toolbar_manager import ToolbarDef
 from atbcmder.ui.utils import get_action_icon
 from atbcmder.ui.segmented_control import MacSegmentedControl
 from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
+from atbcmder.ui.tooltip_registry import get_tooltip_data
+
+
+class MiddleToolBar(QWidget):
+    """
+    Middle toolbar component containing synchronization and panel swap buttons.
+    """
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._setup_ui()
+
+    def _setup_ui(self) -> None:
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(2)
+
+        self.btn_equal_left = QToolButton(self)
+        self.btn_equal_left.setText("=")
+        self.btn_equal_left.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_equal_left.setAutoRaise(True)
+
+        self.btn_equal_right = QToolButton(self)
+        self.btn_equal_right.setText("=")
+        self.btn_equal_right.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_equal_right.setAutoRaise(True)
+
+        self.btn_swap = QToolButton(self)
+        self.btn_swap.setText("<>")
+        self.btn_swap.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_swap.setAutoRaise(True)
+
+        attach_rich_tooltip(self.btn_equal_left, "mid_equal")
+        attach_rich_tooltip(self.btn_equal_right, "mid_equal")
+        attach_rich_tooltip(self.btn_swap, "mid_swap")
+
+        layout.addWidget(self.btn_equal_left)
+        layout.addWidget(self.btn_swap)
+        layout.addWidget(self.btn_equal_right)
+
+    def retranslate_ui(self, _lang: str = "") -> None:
+        update_rich_tooltip(self.btn_equal_left, "mid_equal")
+        update_rich_tooltip(self.btn_equal_right, "mid_equal")
+        update_rich_tooltip(self.btn_swap, "mid_swap")
 
 
 class MiddleToolBarWidget(QWidget):
     """
-    Middle column/row divider widget between the two file panels.
-
     Middle column/row divider widget between the two file panels.
     """
 
@@ -26,7 +69,7 @@ class MiddleToolBarWidget(QWidget):
     _SPLIT_CURSOR_H = Qt.CursorShape.SplitHCursor
     _SPLIT_CURSOR_V = Qt.CursorShape.SplitVCursor
 
-    def __init__(self, left_panel: QWidget, right_panel: QWidget,
+    def __init__(self, left_panel: QWidget | None = None, right_panel: QWidget | None = None,
                  parent: QWidget | None = None):
         super().__init__(parent)
         self._left_panel = left_panel
@@ -71,6 +114,12 @@ class MiddleToolBarWidget(QWidget):
     def retranslate_ui(self, _lang: str = "") -> None:
         try:
             self._update_tooltip()
+            if hasattr(self, "btn_equal_left"):
+                update_rich_tooltip(self.btn_equal_left, "mid_equal")
+            if hasattr(self, "btn_equal_right"):
+                update_rich_tooltip(self.btn_equal_right, "mid_equal")
+            if hasattr(self, "btn_swap"):
+                update_rich_tooltip(self.btn_swap, "mid_swap")
             if (getattr(self, "_last_toolbar_def", None) is not None
                     and getattr(self, "_last_command_executor", None) is not None):
                 self.populate(self._last_toolbar_def, self._last_command_executor, self._last_main_window)
@@ -350,6 +399,12 @@ class MiddleToolBarWidget(QWidget):
 
                 if cmd_id:
                     btn.clicked.connect(lambda _, c=cmd_id: command_executor(c))
+                    if get_tooltip_data(cmd_id):
+                        attach_rich_tooltip(btn, cmd_id)
+                    elif cmd_id == "cm_TargetEqualSource":
+                        attach_rich_tooltip(btn, "mid_equal")
+                    elif cmd_id == "cm_Exchange":
+                        attach_rich_tooltip(btn, "mid_swap")
 
                 tooltip = tb_item.tooltip or tb_item.label_override
                 if not tooltip and cmd_info:
@@ -357,7 +412,7 @@ class MiddleToolBarWidget(QWidget):
                 if not tooltip:
                     tooltip = cmd_id
 
-                if tooltip:
+                if tooltip and not getattr(btn, "_rich_tooltip_data", None):
                     from atbcmder.core.i18n import tr
                     btn.setToolTip(tr(tooltip))  # i18n: dynamic
 

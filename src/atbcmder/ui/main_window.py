@@ -73,8 +73,7 @@ from .image_viewer import ImageViewerDialog, is_image_file
 from .editor import EditorDialog, EditorWindow
 from .audio_player_dialog import AudioPlayerDialog
 from .rich_tooltip import attach_rich_tooltip, update_rich_tooltip
-
-# Advanced dialog imports
+from .tooltip_registry import get_tooltip_data
 from .search_dlg import SearchDialog
 from .multi_rename import MultiRenameDialog
 from .properties_dlg import PropertiesDialog
@@ -1321,11 +1320,18 @@ class MainWindow(QMainWindow):
                         if action:
                             menu.addAction(action)
                     btn.setMenu(menu)
+                    if item.command_id and get_tooltip_data(item.command_id):
+                        attach_rich_tooltip(btn, item.command_id)
                     self.main_toolbar.addWidget(btn)
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:
                         self.main_toolbar.addAction(action)
+                        cid = item.command_id or action.property("command_id")
+                        if cid and get_tooltip_data(cid):
+                            tb_widget = self.main_toolbar.widgetForAction(action)
+                            if tb_widget:
+                                attach_rich_tooltip(tb_widget, cid)
 
         # Position right-side HUD widgets (System Status capsule & License badge)
         self._position_toolbar_right_widgets()
@@ -1426,6 +1432,8 @@ class MainWindow(QMainWindow):
         action = QAction(icon, action_text, parent)
         action.setProperty("is_toolbar_action", True)
         action.setProperty("base_desc", translated_desc)
+        if item.command_id:
+            action.setProperty("command_id", item.command_id)
 
         # Append primary shortcut in dual format to tooltip if available
         tip_text = translated_desc

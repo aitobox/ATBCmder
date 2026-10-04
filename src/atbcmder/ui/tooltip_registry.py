@@ -172,4 +172,6 @@ TOOLTIP_DEFINITIONS: dict[str, TooltipData] = _build_definitions()
 def get_tooltip_data(key: str) -> Optional[TooltipData]:
     """Retrieve tooltip metadata by key. Re-evaluates translations dynamically."""
     defs = _build_definitions()
+    if key == "cm_FileSearch":
+        return defs.get("cm_Search")
     return defs.get(key)

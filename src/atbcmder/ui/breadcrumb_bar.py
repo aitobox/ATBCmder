@@ -18,6 +18,26 @@ from PySide6.QtWidgets import (
     QScrollArea
 )
 
+from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
+
+
+class DriveButton(QToolButton):
+    """Button representing a mounted volume or drive shortcut."""
+
+    def __init__(self, drive_name: str = "", path: str = "", parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.drive_name = drive_name
+        self.drive_path = path
+        if drive_name:
+            self.setText(drive_name)
+        self.setAutoRaise(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        attach_rich_tooltip(self, "drive_button")
+
+    def retranslate_ui(self) -> None:
+        update_rich_tooltip(self, "drive_button")
+
 
 def _parse_path_segments(path: str) -> list[tuple[str, str]]:
     """
@@ -115,6 +135,10 @@ class SegmentButton(QToolButton):
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setToolTip(full_path)
         self._update_style()
+        attach_rich_tooltip(self, "breadcrumb_seg")
+
+    def retranslate_ui(self) -> None:
+        update_rich_tooltip(self, "breadcrumb_seg")
 
     def set_display_text(self, display_text: str) -> None:
         self.setText(display_text)
@@ -920,6 +944,10 @@ class MacBreadcrumbBar(QWidget):
         except Exception:
             pass
 
+        self.drive_btn = DriveButton("Root", "/", parent=self)
+        self.drive_btn.hide()
+        self.drive_buttons: list[DriveButton] = [self.drive_btn]
+
         self._update_style()
         self.set_path(initial_path)
 
@@ -1142,3 +1170,19 @@ class MacBreadcrumbBar(QWidget):
         self.disable_edit_mode()
         if new_path:
             self.path_selected.emit(new_path)
+
+    def create_drive_button(self, drive_name: str = "", path: str = "") -> DriveButton:
+        btn = DriveButton(drive_name, path, parent=self)
+        self.drive_buttons.append(btn)
+        return btn
+
+    def retranslate_ui(self, _lang: str = "") -> None:
+        for seg in self.findChildren(SegmentButton):
+            seg.retranslate_ui()
+        if hasattr(self, "drive_btn"):
+            self.drive_btn.retranslate_ui()
+        for d_btn in getattr(self, "drive_buttons", []):
+            d_btn.retranslate_ui()
+
+
+BreadcrumbBar = MacBreadcrumbBar

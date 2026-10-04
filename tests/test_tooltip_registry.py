@@ -74,9 +74,9 @@ def test_registry_contains_new_core_commands():
     new_cmds = [
         ("cm_Exchange", "Exchange Panels", "⌘U / Ctrl+U"),
         ("cm_Refresh", "Refresh Panel", "⌘R / Ctrl+R"),
-        ("cm_FlatView", "Flat View", "Ctrl+B"),
+        ("cm_FlatView", "Flat View", "⌘B / Ctrl+B"),
         ("cm_SyncDirs", "Synchronize Directories", "⇧F12 / Shift+F12"),
-        ("cm_TargetEqualSource", "Target Equal Source", "="),
+        ("cm_TargetEqualSource", "Target Equal Source", "⌘← / Ctrl+Left"),
         ("cm_RunTerm", "Open Terminal", "⌘J / Ctrl+J"),
         ("cm_Copy", "Copy Files", "F5"),
         ("cm_Move", "Move Files", "F6"),
@@ -86,6 +86,10 @@ def test_registry_contains_new_core_commands():
         ("cm_View", "View File", "F3"),
         ("cm_Edit", "Edit File", "F4"),
         ("cm_FileProperties", "File Properties", "⌥↩ / Alt+Enter"),
+        ("cm_BriefView", "Brief View", "⌘F1 / Ctrl+F1"),
+        ("cm_ColumnsView", "Detailed Columns", "⌘F2 / Ctrl+F2"),
+        ("cm_ThumbnailsView", "Thumbnails View", "⇧⌘F1 / Ctrl+Shift+F1"),
+        ("cm_ChangeDirToHome", "Home Directory", "⇧⌘Home / Ctrl+Shift+Home"),
     ]
     for cmd, expected_title, expected_sc in new_cmds:
         data = get_tooltip_data(cmd)

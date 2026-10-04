@@ -309,6 +309,10 @@ CMD_ALIASES: dict[str, str] = {
     "cm_ChecksumCalc": "cm_CalculateChecksum",
     "cm_CheckSumVerify": "cm_VerifyChecksum",
     "cm_ChecksumVerify": "cm_VerifyChecksum",
+    "cm_HorizontalPanels": "cm_HorizontalFilePanels",
+    "cm_FileProperties": "cm_SetFileProperties",
+    "cm_Rename": "cm_RenameOnly",
+    "cm_CheckForUpdate": "cm_CheckForUpdates",
 }
 
 
@@ -2333,7 +2337,6 @@ class MainWindow(QMainWindow):
 
         mgr = HotkeyManager()
         reg = get_registry()
-        processed_actions = set()
 
         for cmd, actions in list(self._cmd_actions.items()):
             # Filter valid (non-deleted) QAction objects
@@ -2346,11 +2349,6 @@ class MainWindow(QMainWindow):
                     pass
             if not valid_actions:
                 continue
-
-            first_action = valid_actions[0]
-            if first_action in processed_actions:
-                continue
-            processed_actions.add(first_action)
 
             canonical_cmd = CMD_ALIASES.get(cmd, cmd)
             info = reg.get_info(canonical_cmd) or reg.get_info(cmd)
@@ -2374,27 +2372,14 @@ class MainWindow(QMainWindow):
             if sys.platform == "darwin" and canonical_cmd == "cm_ChangeDirToParent":
                 keys = sorted(keys, key=lambda k: 0 if k in ("Ctrl+Up", "Cmd+Up") else 1)
 
-            # Register all shortcuts on the first QAction so they all work
             qkeys = [QKeySequence(k) for k in keys]
-            try:
-                first_action.setShortcuts(qkeys)
-            except (RuntimeError, ReferenceError):
-                continue
-
-            # Clear shortcuts on duplicate actions to prevent ambiguity
-            for action in valid_actions[1:]:
-                try:
-                    action.setShortcut(QKeySequence())
-                except (RuntimeError, ReferenceError):
-                    pass
-
-            # Update toolbar action tooltips with primary shortcut in dual format
-            from atbcmder.utils.shortcut_formatter import format_dual_shortcut
             for action in valid_actions:
                 try:
                     if action.property("is_toolbar_action"):
+                        action.setShortcuts([])
                         action.setToolTip("")
-                        continue
+                    else:
+                        action.setShortcuts(qkeys)
                 except (RuntimeError, ReferenceError):
                     pass
 

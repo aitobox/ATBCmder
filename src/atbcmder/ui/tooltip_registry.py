@@ -75,7 +75,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_ChangeDirToHome": TooltipData(
             title=tr("Home Directory"),
             description=tr("Jump directly to the current user's home folder (~)."),
-            shortcut="⌘~ / Ctrl+Home",
+            shortcut="⇧⌘Home / Ctrl+Shift+Home",
             doc_url=f"{base_url}/docs/features#navigation",
         ),
         "cm_ChangeDirToRoot": TooltipData(
@@ -87,19 +87,19 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_BriefView": TooltipData(
             title=tr("Brief View"),
             description=tr("Display items in a compact multi-column list layout."),
-            shortcut="⌘1 / Ctrl+1",
+            shortcut="⌘F1 / Ctrl+F1",
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_ColumnsView": TooltipData(
             title=tr("Detailed Columns"),
             description=tr("Display full file metadata including size, modification date, and permissions."),
-            shortcut="⌘2 / Ctrl+2",
+            shortcut="⌘F2 / Ctrl+F2",
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_ThumbnailsView": TooltipData(
             title=tr("Thumbnails View"),
             description=tr("Display photo and media thumbnails in an adaptive grid."),
-            shortcut="⌘3 / Ctrl+3",
+            shortcut="⇧⌘F1 / Ctrl+Shift+F1",
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_Search": TooltipData(
@@ -129,7 +129,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_CompareDirs": TooltipData(
             title=tr("Compare Directories"),
             description=tr("Highlight missing, extra, and modified files between the left and right panels."),
-            shortcut="⌘⇧C / Ctrl+Shift+C",
+            shortcut="",
             doc_url=f"{base_url}/docs/features#tools",
         ),
         "cm_Options": TooltipData(
@@ -154,7 +154,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_FlatView": TooltipData(
             title=tr("Flat View"),
             description=tr("Display all files from the current folder and its subfolders in a single flat list."),
-            shortcut="Ctrl+B",
+            shortcut="⌘B / Ctrl+B",
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_SyncDirs": TooltipData(
@@ -166,7 +166,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_TargetEqualSource": TooltipData(
             title=tr("Target Equal Source"),
             description=tr("Synchronize the opposite panel directory to match the current active panel."),
-            shortcut="=",
+            shortcut="⌘← / Ctrl+Left",
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "cm_RunTerm": TooltipData(
@@ -300,6 +300,8 @@ ALIASES: dict[str, str] = {
     "cm_FileSearch": "cm_Search",
     "cm_SetFileProperties": "cm_FileProperties",
     "cm_RenameOnly": "cm_Rename",
+    "cm_CompareDirectories": "cm_CompareDirs",
+    "cm_HorizontalFilePanels": "cm_HorizontalPanels",
 }
 
 
@@ -334,7 +336,35 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
     canonical_key = ALIASES.get(key, key)
     defs = _build_definitions()
     data = defs.get(canonical_key)
+    if data is None and canonical_key != key:
+        data = defs.get(key)
+
     if data is not None:
+        if data.shortcut:
+            return data
+        # If static data has empty shortcut, check HotkeyManager for live binding
+        try:
+            from atbcmder.core.cmd_registry import get_registry
+            from atbcmder.core.hotkeys import HotkeyManager
+
+            reg = get_registry()
+            info = reg.get_info(canonical_key) or reg.get_info(key)
+            hk_mgr = HotkeyManager()
+            ctx = info.hotkey_context if info else "Main"
+            keys = hk_mgr.keys_for_command(canonical_key, ctx) or hk_mgr.keys_for_command(key, ctx)
+            if not keys and ctx != "Main":
+                keys = hk_mgr.keys_for_command(canonical_key, "Main") or hk_mgr.keys_for_command(key, "Main")
+            if not keys and ctx != "FilePanel":
+                keys = hk_mgr.keys_for_command(canonical_key, "FilePanel") or hk_mgr.keys_for_command(key, "FilePanel")
+            if keys:
+                return TooltipData(
+                    title=data.title,
+                    description=data.description,
+                    shortcut=format_badge_shortcut(keys[0]),
+                    doc_url=data.doc_url,
+                )
+        except Exception:
+            pass
         return data
 
     if not fallback:
@@ -346,12 +376,17 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
         from atbcmder.core.hotkeys import HotkeyManager
 
         reg = get_registry()
-        info = reg.get_info(key)
+        info = reg.get_info(canonical_key) or reg.get_info(key)
         if info:
             title_text = tr(info.description) if info.description else key  # i18n: dynamic
             desc_text = tr(info.description) if info.description else ""  # i18n: dynamic
             hk_mgr = HotkeyManager()
-            keys = hk_mgr.keys_for_command(key, info.hotkey_context or "Main")
+            ctx = info.hotkey_context if info else "Main"
+            keys = hk_mgr.keys_for_command(canonical_key, ctx) or hk_mgr.keys_for_command(key, ctx)
+            if not keys and ctx != "Main":
+                keys = hk_mgr.keys_for_command(canonical_key, "Main") or hk_mgr.keys_for_command(key, "Main")
+            if not keys and ctx != "FilePanel":
+                keys = hk_mgr.keys_for_command(canonical_key, "FilePanel") or hk_mgr.keys_for_command(key, "FilePanel")
             sc_str = ""
             if keys:
                 sc_str = format_badge_shortcut(keys[0])

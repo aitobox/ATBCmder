@@ -57,8 +57,8 @@ MODIFIER_NAMES_WIN: dict[str, str] = {
 }
 
 # Regex to check if text contains shortcut modifier
-SHORTCUT_MODIFIERS_RE = re.compile(r"\b(Ctrl|Control|Alt|Option|Command|Cmd|Meta)\b", re.IGNORECASE)
-ALREADY_DUAL_RE = re.compile(r"[⌘⌥⌃]")
+SHORTCUT_MODIFIERS_RE = re.compile(r"\b(Ctrl|Control|Alt|Option|Command|Cmd|Meta|Shift)\b", re.IGNORECASE)
+ALREADY_DUAL_RE = re.compile(r"[⌘⌥⌃⇧]")
 
 
 def _parse_shortcut_chord(chord: str) -> tuple[str, str, str] | None:

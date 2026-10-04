@@ -2063,6 +2063,13 @@ msgstr "Vergelijk bestanden"
 msgid "Compare Files by Content"
 msgstr "Vergelijk bestanden op inhoud"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Vergelijk en synchroniseer bestanden en submappen tussen linker-"
+" en rechterpanelen."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Vergelijk op inhoud"
@@ -2766,6 +2773,11 @@ msgstr "Geselecteerde %s kopiëren?"
 msgid "Copy selected files"
 msgstr "Kopieer geselecteerde bestanden"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr ""
+"Kopieer geselecteerde bestanden en mappen naar het bestemmingspa"
+"neel."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2973,6 +2985,9 @@ msgstr "Maak een symbolische link"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Maak een logbestand:"
+
+msgid "Create a new directory at the current path."
+msgstr "Maak een nieuwe map op het huidige pad."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3294,6 +3309,9 @@ msgstr "Geselecteerde verbinding verwijderen"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Verwijder geselecteerde bestanden"
+
+msgid "Delete selected files and folders."
+msgstr "Verwijder geselecteerde bestanden en mappen."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3621,6 +3639,13 @@ msgstr "Dialoogvenster sluiten"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Sluit het dialoogvenster af en ga door met de proefperiode"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Geef alle bestanden uit de huidige map en de submappen ervan wee"
+"r in één platte lijst."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5021,6 +5046,9 @@ msgstr "Pasbreedte"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Vast"
+
+msgid "Flat View"
+msgstr "Vlakke weergave"
 
 msgid "Flat View (Branch View)"
 msgstr "Vlakke weergave (takkenweergave)"
@@ -6724,6 +6752,11 @@ msgstr "Geselecteerde %s verplaatsen?"
 msgid "Move selected files"
 msgstr "Verplaats geselecteerde bestanden"
 
+msgid "Move selected files and folders to destination panel."
+msgstr ""
+"Verplaats geselecteerde bestanden en mappen naar het bestemmings"
+"paneel."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7426,6 +7459,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Open tabbladbarrière"
 
+msgid "Open Terminal"
+msgstr "Terminal openen"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Open het terminalvenster"
@@ -7509,6 +7545,9 @@ msgstr ""
 "itor met zoeken/vervangen, regelnummers en bewerken op meerdere "
 "tabbladen (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Open het geselecteerde bestand in de editor."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7516,6 +7555,12 @@ msgstr ""
 "Open het geselecteerde bestand in de alleen-lezen-viewer. Onders"
 "teunt syntaxisaccentuering, hex, afbeeldingen, markdown en audio"
 "voorbeeld (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Open het geselecteerde bestand in de viewer."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "Open de systeemterminalemulator op het huidige mappad."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8453,6 +8498,9 @@ msgstr "Lijst vernieuwen"
 msgid "Refresh Network Drive"
 msgstr "Ververs netwerkschijf"
 
+msgid "Refresh Panel"
+msgstr "Vernieuwingspaneel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Boomlijst vernieuwen"
@@ -8510,6 +8558,13 @@ msgstr "Herladen"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Bestand opnieuw laden"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Herlaad de huidige directorylijst, bestandsgroottes en opslaginf"
+"ormatie."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8615,6 +8670,9 @@ msgstr "Hernoem het geselecteerde bestand"
 
 msgid "Rename selected file (inline)"
 msgstr "Hernoem geselecteerd bestand (inline)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Hernoem het geselecteerde bestand of de map op zijn plaats."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10288,6 +10346,9 @@ msgstr "Wijzigingenlog tonen"
 msgid "Show command line history"
 msgstr "Toon opdrachtregelgeschiedenis"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Toon gedetailleerde bestandskenmerken en machtigingen."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Directorygeschiedenis weergeven"
@@ -11009,6 +11070,13 @@ msgstr "Wissel de linkse en rechtse mappen om en vergelijk opnieuw"
 msgid "Swap Panels"
 msgstr "Wissel panelen"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Wissel mappen, tabbladen en selectiestatussen tussen linker- en "
+"rechterpanelen."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Wissel de focus tussen panelen"
@@ -11127,6 +11195,13 @@ msgstr "Synchroniseer de slavedirectory"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Synchroniseer mappen"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Synchroniseer de tegenoverliggende paneeldirectory zodat deze ov"
+"ereenkomt met het huidige actieve paneel."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11295,6 +11370,9 @@ msgstr "Doel is bron"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Doel = bronmap"
+
+msgid "Target Equal Source"
+msgstr "Doel gelijke bron"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Doelbestand bestaat al. Overschrijven?"

@@ -2076,6 +2076,13 @@ msgstr "Confronta file"
 msgid "Compare Files by Content"
 msgstr "Confronta i file per contenuto"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Confronta e sincronizza file e sottodirectory tra i pannelli sin"
+"istro e destro."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Confronta per &Contenuti"
@@ -2776,6 +2783,11 @@ msgstr "Copia %s selezionato?"
 msgid "Copy selected files"
 msgstr "Copia i file selezionati"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr ""
+"Copia i file e le cartelle selezionati nel pannello di destinazi"
+"one."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2985,6 +2997,9 @@ msgstr "Crea collegamento simbolico"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Crea un file di registro:"
+
+msgid "Create a new directory at the current path."
+msgstr "Crea una nuova directory nel percorso corrente."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3308,6 +3323,9 @@ msgstr "Elimina la connessione selezionata"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Elimina i file selezionati"
+
+msgid "Delete selected files and folders."
+msgstr "Elimina file e cartelle selezionati."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3633,6 +3651,13 @@ msgstr "Ignora la finestra di dialogo"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Ignora la finestra di dialogo e continua la prova"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Visualizza tutti i file della cartella corrente e delle sue sott"
+"ocartelle in un unico elenco semplice."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5037,6 +5062,9 @@ msgstr "Adatta alla larghezza"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Risolto"
+
+msgid "Flat View"
+msgstr "Vista piatta"
 
 msgid "Flat View (Branch View)"
 msgstr "Vista piatta (vista ramo)"
@@ -6749,6 +6777,11 @@ msgstr "Spostare %s selezionato?"
 msgid "Move selected files"
 msgstr "Sposta i file selezionati"
 
+msgid "Move selected files and folders to destination panel."
+msgstr ""
+"Sposta i file e le cartelle selezionati nel pannello di destinaz"
+"ione."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7449,6 +7482,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Barriera scheda aperta"
 
+msgid "Open Terminal"
+msgstr "Apri Terminale"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Apri la finestra del terminale"
@@ -7532,6 +7568,9 @@ msgstr ""
 "esto con ricerca/sostituzione, numeri di riga e modifica a più s"
 "chede (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Apri il file selezionato nell'editor."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7539,6 +7578,14 @@ msgstr ""
 "Apri il file selezionato nel visualizzatore di sola lettura. Sup"
 "porta l'evidenziazione della sintassi, esadecimale, immagini, ma"
 "rkdown e anteprima audio (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Apri il file selezionato nel visualizzatore."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Apri l'emulatore di terminale di sistema nel percorso della dire"
+"ctory corrente."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8480,6 +8527,9 @@ msgstr "Aggiorna elenco"
 msgid "Refresh Network Drive"
 msgstr "Aggiorna l'unità di rete"
 
+msgid "Refresh Panel"
+msgstr "Aggiorna pannello"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Aggiorna elenco alberi"
@@ -8537,6 +8587,13 @@ msgstr "Ricarica"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Ricarica file"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Ricarica l'elenco della directory corrente, le dimensioni dei fi"
+"le e le informazioni di archiviazione."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8642,6 +8699,9 @@ msgstr "Rinomina il file selezionato"
 
 msgid "Rename selected file (inline)"
 msgstr "Rinomina il file selezionato (in linea)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Rinominare il file o la cartella selezionati sul posto."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10333,6 +10393,9 @@ msgstr "Mostra registro delle modifiche"
 msgid "Show command line history"
 msgstr "Mostra la cronologia della riga di comando"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Mostra attributi e autorizzazioni dettagliati dei file."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Mostra cronologia directory"
@@ -11052,6 +11115,13 @@ msgstr "Scambia le directory sinistra e destra e confronta nuovamente"
 msgid "Swap Panels"
 msgstr "Scambia pannelli"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Scambia directory, schede e stato di selezione tra i pannelli si"
+"nistro e destro."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Scambia focus tra i pannelli"
@@ -11170,6 +11240,13 @@ msgstr "Sincronizza la directory dello slave"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Sincronizzare le directory"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Sincronizza la directory del pannello opposto in modo che corris"
+"ponda al pannello attivo corrente."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11339,6 +11416,9 @@ msgstr "Destinazione &= Sorgente"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Destinazione = directory origine"
+
+msgid "Target Equal Source"
+msgstr "Obiettivo uguale fonte"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Il file di destinazione esiste già. Sovrascrivere?"

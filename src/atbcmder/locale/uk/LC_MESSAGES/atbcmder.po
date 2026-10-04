@@ -2053,6 +2053,13 @@ msgstr "Порівняти файли"
 msgid "Compare Files by Content"
 msgstr "Порівняти файли за вмістом"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Порівнюйте та синхронізуйте файли та підкаталоги між лівою та пр"
+"авою панелями."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Порівняти за &вмістом"
@@ -2754,6 +2761,9 @@ msgstr "Копіювати вибрані %s?"
 msgid "Copy selected files"
 msgstr "Копіювати вибрані файли"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Скопіюйте вибрані файли та папки на панель призначення."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2960,6 +2970,9 @@ msgstr "Створити символічне посилання"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Створіть файл журналу:"
+
+msgid "Create a new directory at the current path."
+msgstr "Створіть новий каталог за поточним шляхом."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3281,6 +3294,9 @@ msgstr "Видалити вибране підключення"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Видалити вибрані файли"
+
+msgid "Delete selected files and folders."
+msgstr "Видалити вибрані файли та папки."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3606,6 +3622,13 @@ msgstr "Закрити діалогове вікно"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Закрити діалогове вікно та продовжити пробну версію"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Відображати всі файли з поточної папки та її вкладених папок у є"
+"диному плоскому списку."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5000,6 +5023,9 @@ msgstr "Fit ширина"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Виправлено"
+
+msgid "Flat View"
+msgstr "Плоский вид"
 
 msgid "Flat View (Branch View)"
 msgstr "Плоский вигляд (вигляд гілки)"
@@ -6706,6 +6732,9 @@ msgstr "Перемістити вибрані %s?"
 msgid "Move selected files"
 msgstr "Перемістити вибрані файли"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Перемістити вибрані файли та папки на панель призначення."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7401,6 +7430,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Відкрийте панель вкладок"
 
+msgid "Open Terminal"
+msgstr "Відкрийте термінал"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Відкрийте вікно терміналу"
@@ -7484,6 +7516,9 @@ msgstr ""
 " пошуком/заміною, номерами рядків і редагуванням у кількох вклад"
 "ках (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Відкрийте вибраний файл у редакторі."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7491,6 +7526,14 @@ msgstr ""
 "Відкрити вибраний файл у засобі перегляду лише для читання. Підт"
 "римує підсвічування синтаксису, шістнадцятковий код, зображення,"
 " розмітку та попередній перегляд аудіо (macOS: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Відкрийте вибраний файл у програмі перегляду."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Відкрити системний емулятор терміналу за поточним шляхом до ката"
+"логу."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8430,6 +8473,9 @@ msgstr "Оновити список"
 msgid "Refresh Network Drive"
 msgstr "Оновити мережевий диск"
 
+msgid "Refresh Panel"
+msgstr "Оновити панель"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Оновити список дерева"
@@ -8487,6 +8533,13 @@ msgstr "Перезавантажити"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Перезавантажити файл"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Перезавантажити поточний список каталогу, розміри файлів і інфор"
+"мацію про зберігання."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8592,6 +8645,9 @@ msgstr "Перейменувати вибраний файл"
 
 msgid "Rename selected file (inline)"
 msgstr "Перейменувати вибраний файл (вбудований)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Перейменувати вибраний файл або папку на місці."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10264,6 +10320,9 @@ msgstr "Показати журнал змін"
 msgid "Show command line history"
 msgstr "Показати історію командного рядка"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Показати детальні атрибути файлів і дозволи."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Показати історію каталогу"
@@ -10978,6 +11037,13 @@ msgstr "Поміняйте лівий і правий каталоги та по
 msgid "Swap Panels"
 msgstr "Поміняти панелі"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Перемикайте каталоги, вкладки та стан вибору між лівою та правою"
+" панелями."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Перемикати фокус між панелями"
@@ -11096,6 +11162,13 @@ msgstr "Синхронізувати підлеглий каталог"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Синхронізація каталогів"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Синхронізуйте каталог протилежної панелі, щоб відповідати поточн"
+"ій активній панелі."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11263,6 +11336,9 @@ msgstr "Ціль &= Джерелу"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Ціль = вихідний каталог"
+
+msgid "Target Equal Source"
+msgstr "Цільове рівне джерело"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Цільовий файл уже існує. Перезаписати?"

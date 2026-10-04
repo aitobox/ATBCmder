@@ -2052,6 +2052,13 @@ msgstr "Porovnať súbory"
 msgid "Compare Files by Content"
 msgstr "Porovnajte súbory podľa obsahu"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Porovnajte a synchronizujte súbory a podadresáre medzi ľavým a p"
+"ravým panelom."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Porovnať po&dľa obsahu"
@@ -2751,6 +2758,9 @@ msgstr "Kopírovať vybraté %s?"
 msgid "Copy selected files"
 msgstr "Skopírujte vybrané súbory"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "Skopírujte vybrané súbory a priečinky na cieľový panel."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2957,6 +2967,9 @@ msgstr "Vytvorte symbolický odkaz"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Vytvorte súbor denníka:"
+
+msgid "Create a new directory at the current path."
+msgstr "Vytvorte nový adresár na aktuálnej ceste."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3278,6 +3291,9 @@ msgstr "Odstrániť vybrané pripojenie"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Vymazať vybrané súbory"
+
+msgid "Delete selected files and folders."
+msgstr "Odstráňte vybrané súbory a priečinky."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3605,6 +3621,13 @@ msgstr "Zavrieť dialógové okno"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Zavrieť dialóg a pokračovať v skúšaní"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Zobrazte všetky súbory z aktuálneho priečinka a jeho podpriečink"
+"ov v jednom plochom zozname."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -5005,6 +5028,9 @@ msgstr "Prispôsobiť šírku"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Opravené"
+
+msgid "Flat View"
+msgstr "Plochý pohľad"
 
 msgid "Flat View (Branch View)"
 msgstr "Plochý pohľad (pohľad na pobočku)"
@@ -6709,6 +6735,9 @@ msgstr "Presunúť vybraté %s?"
 msgid "Move selected files"
 msgstr "Presuňte vybrané súbory"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "Presuňte vybrané súbory a priečinky na cieľový panel."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -7405,6 +7434,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Otvorte bariéru kariet"
 
+msgid "Open Terminal"
+msgstr "Otvorte terminál"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Otvorte okno terminálu"
@@ -7488,6 +7520,9 @@ msgstr ""
 "u vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých ka"
 "rtách (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "Otvorte vybraný súbor v editore."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7495,6 +7530,14 @@ msgstr ""
 "Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zv"
 "ýrazňovanie syntaxe, hex, obrázky, markdown a ukážku zvuku (macO"
 "S: Fn+F3)."
+
+msgid "Open selected file in viewer."
+msgstr "Otvorte vybraný súbor v prehliadači."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr ""
+"Otvorte emulátor systémového terminálu na aktuálnej ceste k adre"
+"sáru."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8434,6 +8477,9 @@ msgstr "Obnoviť zoznam"
 msgid "Refresh Network Drive"
 msgstr "Obnovte sieťový disk"
 
+msgid "Refresh Panel"
+msgstr "Panel obnovenia"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Obnoviť zoznam stromov"
@@ -8491,6 +8537,13 @@ msgstr "Znovu načítať"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Znovu načítať súbor"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Znovu načítajte aktuálny zoznam adresárov, veľkosti súborov a in"
+"formácie o úložisku."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8596,6 +8649,9 @@ msgstr "Premenujte vybraný súbor"
 
 msgid "Rename selected file (inline)"
 msgstr "Premenovať vybraný súbor (inline)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Premenujte vybratý súbor alebo priečinok na mieste."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10268,6 +10324,9 @@ msgstr "Zobraziť protokol zmien"
 msgid "Show command line history"
 msgstr "Zobraziť históriu príkazového riadku"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Zobraziť podrobné atribúty súboru a povolenia."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Zobraziť históriu adresára"
@@ -10986,6 +11045,13 @@ msgstr "Vymeňte ľavý a pravý adresár a znova porovnajte"
 msgid "Swap Panels"
 msgstr "Vymeňte panely"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Prepínajte adresáre, karty a stav výberu medzi ľavým a pravým pa"
+"nelom."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Vymeňte zameranie medzi panelmi"
@@ -11104,6 +11170,13 @@ msgstr "Synchronizovať adresár Slave"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Synchronizujte adresáre"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr ""
+"Synchronizujte opačný adresár panela, aby zodpovedal aktuálnemu "
+"aktívnemu panelu."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11272,6 +11345,9 @@ msgstr "Cieľ &= Zdroj"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Cieľ = zdrojový adresár"
+
+msgid "Target Equal Source"
+msgstr "Cieľový rovnaký zdroj"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Cieľový súbor už existuje. Prepísať?"

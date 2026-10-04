@@ -138,6 +138,91 @@ def _build_definitions() -> dict[str, TooltipData]:
             shortcut="⌘,",
             doc_url=f"{base_url}/docs/features#config",
         ),
+        # Core Toolbar & Operations Commands
+        "cm_Exchange": TooltipData(
+            title=tr("Exchange Panels"),
+            description=tr("Swap directories, tabs, and selection state between left and right panels."),
+            shortcut="⌘U / Ctrl+U",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "cm_Refresh": TooltipData(
+            title=tr("Refresh Panel"),
+            description=tr("Reload current directory listing, file sizes, and storage information."),
+            shortcut="⌘R / Ctrl+R",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "cm_FlatView": TooltipData(
+            title=tr("Flat View"),
+            description=tr("Display all files from the current folder and its subfolders in a single flat list."),
+            shortcut="Ctrl+B",
+            doc_url=f"{base_url}/docs/features#views",
+        ),
+        "cm_SyncDirs": TooltipData(
+            title=tr("Synchronize Directories"),
+            description=tr("Compare and synchronize files and subdirectories between left and right panels."),
+            shortcut="⇧F12 / Shift+F12",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "cm_TargetEqualSource": TooltipData(
+            title=tr("Target Equal Source"),
+            description=tr("Synchronize the opposite panel directory to match the current active panel."),
+            shortcut="=",
+            doc_url=f"{base_url}/docs/features#panels",
+        ),
+        "cm_RunTerm": TooltipData(
+            title=tr("Open Terminal"),
+            description=tr("Open system terminal emulator at current directory path."),
+            shortcut="⌘J / Ctrl+J",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
+        "cm_Copy": TooltipData(
+            title=tr("Copy Files"),
+            description=tr("Copy selected files and folders to destination panel."),
+            shortcut="F5",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "cm_Move": TooltipData(
+            title=tr("Move Files"),
+            description=tr("Move selected files and folders to destination panel."),
+            shortcut="F6",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "cm_Delete": TooltipData(
+            title=tr("Delete Files"),
+            description=tr("Delete selected files and folders."),
+            shortcut="F8",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "cm_Rename": TooltipData(
+            title=tr("Rename File"),
+            description=tr("Rename selected file or folder in place."),
+            shortcut="⇧F6 / Shift+F6",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "cm_MkDir": TooltipData(
+            title=tr("Create Directory"),
+            description=tr("Create a new directory at the current path."),
+            shortcut="F7",
+            doc_url=f"{base_url}/docs/features#file-ops",
+        ),
+        "cm_View": TooltipData(
+            title=tr("View File"),
+            description=tr("Open selected file in viewer."),
+            shortcut="F3",
+            doc_url=f"{base_url}/docs/features#viewer",
+        ),
+        "cm_Edit": TooltipData(
+            title=tr("Edit File"),
+            description=tr("Open selected file in editor."),
+            shortcut="F4",
+            doc_url=f"{base_url}/docs/features#editor",
+        ),
+        "cm_FileProperties": TooltipData(
+            title=tr("File Properties"),
+            description=tr("Show detailed file attributes and permissions."),
+            shortcut="⌥↩ / Alt+Enter",
+            doc_url=f"{base_url}/docs/features#tools",
+        ),
         # Middle Toolbar & Breadcrumbs
         "mid_equal": TooltipData(
             title=tr("Sync Paths"),
@@ -211,10 +296,72 @@ def _build_definitions() -> dict[str, TooltipData]:
 
 TOOLTIP_DEFINITIONS: dict[str, TooltipData] = _build_definitions()
 
+ALIASES: dict[str, str] = {
+    "cm_FileSearch": "cm_Search",
+    "cm_SetFileProperties": "cm_FileProperties",
+    "cm_RenameOnly": "cm_Rename",
+}
 
-def get_tooltip_data(key: str) -> Optional[TooltipData]:
-    """Retrieve tooltip metadata by key. Re-evaluates translations dynamically."""
+
+def format_badge_shortcut(shortcut: str) -> str:
+    """Format shortcut string for badge display, combining Mac symbols and Win/Linux."""
+    if not shortcut:
+        return ""
+    if "/" in shortcut or any(sym in shortcut for sym in ("⌘", "⌥", "⌃", "⇧")):
+        return shortcut
+    try:
+        from atbcmder.utils.shortcut_formatter import _parse_shortcut_chord
+        parsed = _parse_shortcut_chord(shortcut)
+        if parsed:
+            win_str, mac_sym, _ = parsed
+            if mac_sym and win_str and mac_sym != win_str:
+                return f"{mac_sym} / {win_str}"
+            return mac_sym or win_str
+    except Exception:
+        pass
+    return shortcut
+
+
+def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
+    """Retrieve tooltip metadata by key. Re-evaluates translations dynamically.
+
+    If key is not in static definitions and fallback=True, dynamically constructs
+    TooltipData from CommandRegistry and HotkeyManager.
+    """
+    if not key:
+        return None
+
+    canonical_key = ALIASES.get(key, key)
     defs = _build_definitions()
-    if key == "cm_FileSearch":
-        return defs.get("cm_Search")
-    return defs.get(key)
+    data = defs.get(canonical_key)
+    if data is not None:
+        return data
+
+    if not fallback:
+        return None
+
+    # Dynamic fallback via CommandRegistry & HotkeyManager
+    try:
+        from atbcmder.core.cmd_registry import get_registry
+        from atbcmder.core.hotkeys import HotkeyManager
+
+        reg = get_registry()
+        info = reg.get_info(key)
+        if info:
+            title_text = tr(info.description) if info.description else key  # i18n: dynamic
+            desc_text = tr(info.description) if info.description else ""  # i18n: dynamic
+            hk_mgr = HotkeyManager()
+            keys = hk_mgr.keys_for_command(key, info.hotkey_context or "Main")
+            sc_str = ""
+            if keys:
+                sc_str = format_badge_shortcut(keys[0])
+            return TooltipData(
+                title=title_text,
+                description=desc_text,
+                shortcut=sc_str,
+                doc_url="https://cmder.aitobox.com/docs",
+            )
+    except Exception:
+        pass
+
+    return None

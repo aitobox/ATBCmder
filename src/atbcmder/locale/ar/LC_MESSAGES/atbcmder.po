@@ -1644,6 +1644,11 @@ msgstr "مقارنة الملفات"
 msgid "Compare Files by Content"
 msgstr "مقارنة الملفات حسب المحتوى"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr "مقارنة ومزامنة الملفات والأدلة الفرعية بين اللوحات اليسرى واليمنى."
+
 msgid "Compare by &Contents"
 msgstr "المقارنة حسب &المحتويات"
 
@@ -2188,6 +2193,9 @@ msgstr "هل تريد نسخ %s المحدد؟"
 msgid "Copy selected files"
 msgstr "نسخ الملفات المحددة"
 
+msgid "Copy selected files and folders to destination panel."
+msgstr "انسخ الملفات والمجلدات المحددة إلى لوحة الوجهة."
+
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
 "m target with background queue (macOS: Fn+F5)."
@@ -2366,6 +2374,9 @@ msgstr "إنشاء رابط رمزي"
 
 msgid "Create a log file:"
 msgstr "إنشاء ملف سجل:"
+
+msgid "Create a new directory at the current path."
+msgstr "قم بإنشاء دليل جديد في المسار الحالي."
 
 msgid "Create and Edit New File"
 msgstr "إنشاء وتحرير ملف جديد"
@@ -2626,6 +2637,9 @@ msgstr "حذف الاتصال المحدد"
 
 msgid "Delete selected files"
 msgstr "حذف الملفات المحددة"
+
+msgid "Delete selected files and folders."
+msgstr "حذف الملفات والمجلدات المحددة."
 
 msgid "Delete..."
 msgstr "حذف..."
@@ -2897,6 +2911,13 @@ msgstr "تجاهل مربع الحوار"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "تجاهل الحوار ومتابعة المحاكمة"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"عرض كافة الملفات من المجلد الحالي ومجلداته الفرعية في قائمة مسطح"
+"ة واحدة."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -3989,6 +4010,9 @@ msgstr "عرض مناسب"
 
 msgid "Fixed"
 msgstr "ثابت"
+
+msgid "Flat View"
+msgstr "عرض مسطح"
 
 msgid "Flat View (Branch View)"
 msgstr "إطلالة مسطحة (إطلالة فرعية)"
@@ -5300,6 +5324,9 @@ msgstr "هل تريد نقل %s المحدد؟"
 msgid "Move selected files"
 msgstr "نقل الملفات المحددة"
 
+msgid "Move selected files and folders to destination panel."
+msgstr "انقل الملفات والمجلدات المحددة إلى لوحة الوجهة."
+
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
 "ly delete (macOS: Fn+F8)."
@@ -5848,6 +5875,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "افتح حاجز علامات التبويب"
 
+msgid "Open Terminal"
+msgstr "افتح المحطة"
+
 msgid "Open Terminal Window"
 msgstr "افتح نافذة المحطة الطرفية"
 
@@ -5923,6 +5953,9 @@ msgstr ""
 "تخدام البحث/الاستبدال وأرقام الأسطر والتحرير متعدد علامات التبوي"
 "ب (macOS: Fn+F4)."
 
+msgid "Open selected file in editor."
+msgstr "افتح الملف المحدد في المحرر."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -5930,6 +5963,12 @@ msgstr ""
 "فتح الملف المحدد في عارض للقراءة فقط. يدعم تمييز بناء الجملة، وا"
 "لشكل السداسي، والصور، وتخفيض السعر، ومعاينة الصوت (macOS: Fn+F3)"
 "."
+
+msgid "Open selected file in viewer."
+msgstr "فتح الملف المحدد في العارض."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "افتح محاكي محطة النظام في مسار الدليل الحالي."
 
 msgid "Open tab"
 msgstr "افتح علامة التبويب"
@@ -6635,6 +6674,9 @@ msgstr "Refresh List"
 msgid "Refresh Network Drive"
 msgstr "تحديث محرك أقراص الشبكة"
 
+msgid "Refresh Panel"
+msgstr "لوحة التحديث"
+
 msgid "Refresh Tree List"
 msgstr "تحديث قائمة الشجرة"
 
@@ -6679,6 +6721,13 @@ msgstr "إعادة تحميل"
 
 msgid "Reload File"
 msgstr "إعادة تحميل الملف"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"قم بإعادة تحميل قائمة الدليل الحالية وأحجام الملفات ومعلومات الت"
+"خزين."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -6757,6 +6806,9 @@ msgstr "إعادة تسمية الملف المحدد"
 
 msgid "Rename selected file (inline)"
 msgstr "إعادة تسمية الملف المحدد (مضمن)"
+
+msgid "Rename selected file or folder in place."
+msgstr "إعادة تسمية الملف أو المجلد المحدد في مكانه."
 
 msgid "RenameNoDialog"
 msgstr "RenameNoDialog"
@@ -8076,6 +8128,9 @@ msgstr "عرض سجل التغيير"
 msgid "Show command line history"
 msgstr "عرض تاريخ سطر الأوامر"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "عرض سمات الملف التفصيلية والأذونات."
+
 msgid "Show directory history"
 msgstr "عرض تاريخ الدليل"
 
@@ -8627,6 +8682,13 @@ msgstr "قم بتبديل الدلائل اليسرى واليمنى وأعد ا
 msgid "Swap Panels"
 msgstr "لوحات المبادلة"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"قم بتبديل الدلائل وعلامات التبويب وحالة التحديد بين اللوحات اليم"
+"نى واليسرى."
+
 msgid "Swap focus between panels"
 msgstr "تبديل التركيز بين اللوحات"
 
@@ -8723,6 +8785,11 @@ msgstr "مزامنة دليل الرقيق"
 
 msgid "Synchronize directories"
 msgstr "مزامنة الدلائل"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr "قم بمزامنة دليل اللوحة المقابلة ليتوافق مع اللوحة النشطة الحالية."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -8870,6 +8937,9 @@ msgstr "الهدف &= المصدر"
 
 msgid "Target = source directory"
 msgstr "الهدف = الدليل المصدر"
+
+msgid "Target Equal Source"
+msgstr "الهدف المصدر المتساوي"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "الملف الهدف موجود بالفعل. الكتابة الفوقية؟"

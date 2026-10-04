@@ -2084,6 +2084,13 @@ msgstr "Comparer les fichiers"
 msgid "Compare Files by Content"
 msgstr "Comparer les fichiers par contenu"
 
+msgid ""
+"Compare and synchronize files and subdirectories between left an"
+"d right panels."
+msgstr ""
+"Comparer et synchroniser les fichiers et sous-répertoires entre "
+"les deux panneaux."
+
 #: src/atbcmder/ui/main_window.py:1253
 msgid "Compare by &Contents"
 msgstr "Comparer le contenu"
@@ -2601,7 +2608,7 @@ msgstr "Copier les noms de fichiers dans le presse-papiers"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:136
 msgid "Copy Files"
-msgstr "Copier des fichiers"
+msgstr "Copier les fichiers"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:142
 msgid "Copy Full File Path to Clipboard"
@@ -2789,6 +2796,11 @@ msgstr "Copier la sélection « %s » ?"
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
 msgstr "Copier les fichiers sélectionnés"
+
+msgid "Copy selected files and folders to destination panel."
+msgstr ""
+"Copier les fichiers et dossiers sélectionnés vers le panneau de "
+"destination."
 
 msgid ""
 "Copy selected files and folders to the opposite panel or a custo"
@@ -2982,7 +2994,7 @@ msgstr "Créer un lien d&ur (hardlink)"
 #: src/atbcmder/ui/main_window.py:1208 src/atbcmder/ui/main_window.py:3476
 #: src/atbcmder/ui/options/page_hotkeys.py:279
 msgid "Create Directory"
-msgstr "Créer un dossier"
+msgstr "Créer un répertoire"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:203
 msgid "Create File Link"
@@ -3006,6 +3018,9 @@ msgstr "Créer un lien symbolique"
 #: src/atbcmder/ui/options/page_log.py:147
 msgid "Create a log file:"
 msgstr "Créer un fichier journal :"
+
+msgid "Create a new directory at the current path."
+msgstr "Créer un nouveau répertoire à l emplacement actuel."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Create and Edit New File"
@@ -3265,7 +3280,7 @@ msgstr "Supprimer le répertoire vide"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:154
 msgid "Delete Files"
-msgstr "Supprimer des fichiers"
+msgstr "Supprimer les fichiers"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:155
 msgid "Delete Full Files List"
@@ -3334,6 +3349,9 @@ msgstr "Supprimer la connexion sélectionnée"
 #: src/atbcmder/core/commands/dummy_i18n.py:59
 msgid "Delete selected files"
 msgstr "Supprimer les fichiers sélectionnés"
+
+msgid "Delete selected files and folders."
+msgstr "Supprimer les fichiers et dossiers sélectionnés."
 
 #: src/atbcmder/ui/options/page_hotlist.py:41
 #: src/atbcmder/ui/options/page_favorite_tabs.py:56
@@ -3661,6 +3679,13 @@ msgstr "Fermer la boîte de dialogue"
 
 msgid "Dismiss dialog and continue trial"
 msgstr "Fermer la boîte de dialogue et continuer l'essai"
+
+msgid ""
+"Display all files from the current folder and its subfolders in "
+"a single flat list."
+msgstr ""
+"Afficher tous les fichiers du dossier et de ses sous-dossiers da"
+"ns une liste plate."
 
 msgid ""
 "Display compact system resource monitor (CPU, RAM, Network) on t"
@@ -4205,7 +4230,7 @@ msgstr "Correspondance exacte de nom"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:187
 msgid "Exchange Panels"
-msgstr "Panneaux d'échange"
+msgstr "Échanger les panneaux"
 
 msgid ""
 "Exchange directories, tabs, and selection state between left and"
@@ -5069,6 +5094,9 @@ msgstr "Ajuster à la largeur"
 #: src/atbcmder/ui/options/page_fileview.py:127
 msgid "Fixed"
 msgstr "Corrigé"
+
+msgid "Flat View"
+msgstr "Vue plate"
 
 msgid "Flat View (Branch View)"
 msgstr "Vue à plat (arborescence dépliée)"
@@ -6741,7 +6769,7 @@ msgstr "Descendre"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:281
 msgid "Move Files"
-msgstr "Déplacer des fichiers"
+msgstr "Déplacer les fichiers"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:283
 msgid "Move Tab Left"
@@ -6779,6 +6807,11 @@ msgstr "Déplacer la sélection « %s » ?"
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
 msgstr "Déplacer les fichiers sélectionnés"
+
+msgid "Move selected files and folders to destination panel."
+msgstr ""
+"Déplacer les fichiers et dossiers sélectionnés vers le panneau d"
+"e destination."
 
 msgid ""
 "Move selected files to the system Trash. Hold Shift to permanent"
@@ -7492,6 +7525,9 @@ msgstr ""
 msgid "Open Tab Barrier"
 msgstr "Barrière d'onglet ouvert"
 
+msgid "Open Terminal"
+msgstr "Ouvrir le terminal"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:370
 msgid "Open Terminal Window"
 msgstr "Ouvrir la fenêtre du terminal"
@@ -7581,6 +7617,9 @@ msgstr ""
 "Ouvrir le fichier dans l'éditeur de code intégré avec recherche/"
 "remplacement, numéros de ligne et onglets multiples."
 
+msgid "Open selected file in editor."
+msgstr "Ouvrir le fichier sélectionné dans l éditeur de texte."
+
 msgid ""
 "Open selected file in read-only viewer. Supports syntax highligh"
 "ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
@@ -7595,6 +7634,12 @@ msgstr ""
 "Ouvrir le fichier sélectionné dans le visualiseur en lecture seu"
 "le. Prend en charge la coloration syntaxique, l'hexadécimal, les"
 " images, Markdown et l'audio."
+
+msgid "Open selected file in viewer."
+msgstr "Ouvrir le fichier sélectionné dans la visionneuse."
+
+msgid "Open system terminal emulator at current directory path."
+msgstr "Ouvrir l émulateur de terminal système dans le répertoire actif."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
@@ -8538,6 +8583,9 @@ msgstr "Actualiser la liste"
 msgid "Refresh Network Drive"
 msgstr "Actualiser le lecteur réseau"
 
+msgid "Refresh Panel"
+msgstr "Actualiser le panneau"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:478
 msgid "Refresh Tree List"
 msgstr "Actualiser la liste de l'arborescence"
@@ -8595,6 +8643,13 @@ msgstr "Recharger"
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
 msgstr "Recharger le fichier"
+
+msgid ""
+"Reload current directory listing, file sizes, and storage inform"
+"ation."
+msgstr ""
+"Recharger la liste des fichiers, tailles et informations de stoc"
+"kage."
 
 msgid ""
 "Reload directory contents, file attributes, and disk storage sta"
@@ -8707,6 +8762,9 @@ msgstr "Renommer le fichier sélectionné"
 
 msgid "Rename selected file (inline)"
 msgstr "Renommer le fichier sélectionné (en ligne)"
+
+msgid "Rename selected file or folder in place."
+msgstr "Renommer sur place le fichier ou dossier sélectionné."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:273
 msgid "RenameNoDialog"
@@ -10404,6 +10462,9 @@ msgstr "Afficher le journal des modifications"
 msgid "Show command line history"
 msgstr "Afficher l'historique de la ligne de commande"
 
+msgid "Show detailed file attributes and permissions."
+msgstr "Afficher les attributs détaillés et les permissions du fichier."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:63
 msgid "Show directory history"
 msgstr "Afficher l'historique des dossiers"
@@ -11129,6 +11190,13 @@ msgstr "Permuter les répertoires gauche et droit et recomparer aussitôt"
 msgid "Swap Panels"
 msgstr "Permuter les panneaux"
 
+msgid ""
+"Swap directories, tabs, and selection state between left and rig"
+"ht panels."
+msgstr ""
+"Échanger les répertoires, onglets et la sélection entre les pann"
+"eaux gauche et droit."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
 msgstr "Échanger le focus entre les panneaux"
@@ -11247,6 +11315,11 @@ msgstr "Synchroniser le répertoire esclave"
 #: src/atbcmder/core/commands/dummy_i18n.py:373
 msgid "Synchronize directories"
 msgstr "Synchroniser les répertoires"
+
+msgid ""
+"Synchronize the opposite panel directory to match the current ac"
+"tive panel."
+msgstr "Synchroniser le répertoire du panneau opposé avec le panneau actif."
 
 msgid ""
 "Synchronize the opposite panel's directory into the current acti"
@@ -11417,6 +11490,9 @@ msgstr "Cible &= Source"
 #: src/atbcmder/core/commands/dummy_i18n.py:379
 msgid "Target = source directory"
 msgstr "Cible = répertoire source"
+
+msgid "Target Equal Source"
+msgstr "Cible = Source"
 
 msgid "Target file already exists. Overwrite?"
 msgstr "Le fichier de destination existe déjà. Remplacer ?"

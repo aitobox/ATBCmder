@@ -7,10 +7,10 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_NewTab", "New tab", ['Ctrl+T', 'Cmd+T'], "Main", "tab-new"),
+    ("cm_NewTab", "New tab", ['Ctrl+T'], "Main", "tab-new"),
     ("cm_NewTabLeft", "New tab in left panel", [], "Main", ""),
     ("cm_NewTabRight", "New tab in right panel", [], "Main", ""),
-    ("cm_CloseTab", "Close tab", ['Ctrl+W', 'Cmd+W'], "Main", "tab-close"),
+    ("cm_CloseTab", "Close tab", ['Ctrl+W'], "Main", "tab-close"),
     ("cm_CloseAllTabs", "Close all tabs", [], "Main", ""),
     ("cm_CloseOtherTabs", "Close other tabs", [], "Main", ""),
     ("cm_NextTab", "Next tab", ['Meta+Tab', 'Ctrl+Tab'], "Main", "go-next"),

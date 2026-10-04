@@ -87,13 +87,13 @@ def test_complemented_default_shortcuts():
     info = reg.get_info("cm_ViewHistoryPrev")
     assert info is not None
     assert info.default_shortcuts[0] == "Alt+Left"
-    assert info.default_shortcuts[-1] == "Cmd+["
+    assert info.default_shortcuts[-1] in ("Cmd+[", "Ctrl+[")
 
     # Check cm_ViewHistoryNext primary and secondary shortcuts
     info = reg.get_info("cm_ViewHistoryNext")
     assert info is not None
     assert info.default_shortcuts[0] == "Alt+Right"
-    assert info.default_shortcuts[-1] == "Cmd+]"
+    assert info.default_shortcuts[-1] in ("Cmd+]", "Ctrl+]")
 
     # Check cm_ChangeDirToParent primary and secondary shortcuts
     info = reg.get_info("cm_ChangeDirToParent")

@@ -81,6 +81,25 @@ class HotkeyManager:
         )
 
 
+    @classmethod
+    def get_default_bindings(cls) -> dict[str, dict[str, str]]:
+        """Return the built-in default bindings from CommandRegistry grouped by context."""
+        import atbcmder.core.commands
+        from .cmd_registry import get_registry
+        reg = get_registry()
+        defaults: dict[str, dict[str, str]] = {}
+        for cmd_id in reg.list_all():
+            info = reg.get_info(cmd_id)
+            if info and info.default_shortcuts:
+                ctx = info.hotkey_context
+                if ctx not in defaults:
+                    defaults[ctx] = {}
+                for key in info.default_shortcuts:
+                    norm_key = cls._normalize_key(key)
+                    if norm_key:
+                        defaults[ctx][norm_key] = cmd_id
+        return defaults
+
     def _load(self) -> None:
         # Ensure we start with clean contextual bindings
         self._bindings = {
@@ -95,17 +114,11 @@ class HotkeyManager:
         self._user_overrides = {}
 
         # 1. Load defaults from CommandRegistry
-        import atbcmder.core.commands
-        from .cmd_registry import get_registry
-        reg = get_registry()
-        for cmd_id in reg.list_all():
-            info = reg.get_info(cmd_id)
-            if info.default_shortcuts:
-                ctx = info.hotkey_context
-                if ctx not in self._bindings:
-                    self._bindings[ctx] = {}
-                for key in info.default_shortcuts:
-                    self._bindings[ctx][self._normalize_key(key)] = cmd_id
+        defaults = self.get_default_bindings()
+        for ctx, bindings in defaults.items():
+            if ctx not in self._bindings:
+                self._bindings[ctx] = {}
+            self._bindings[ctx].update(bindings)
 
         # 2. Apply user overrides from standalone XML
         self.load_user_hotkeys()
@@ -123,8 +136,8 @@ class HotkeyManager:
                 if ctx_name not in self._bindings:
                     self._bindings[ctx_name] = {}
                 for sc_node in ctx_node.findall("shortcut"):
-                    key = self._normalize_key(sc_node.attrib.get("key", ""))
-                    cmd = sc_node.attrib.get("command", "")
+                    key = self._normalize_key(sc_node.attrib.get("key", "").strip())
+                    cmd = sc_node.attrib.get("command", "").strip()
                     if not key:
                         continue
                     if cmd == "":
@@ -140,15 +153,46 @@ class HotkeyManager:
         path = hotkey_config_path()
         path.parent.mkdir(parents=True, exist_ok=True)
         from .version_manager import get_current_version
-        root = ET.Element("atbcmder_hotkeys", version="1.0", app_version=get_current_version())
+
+        defaults = self.get_default_bindings()
+
+        # Sanitize overrides: purge no-op and orphan unbinds, deduplicate normalized keys
+        sanitized_overrides: dict[str, dict[str, str]] = {}
         for ctx, bindings in self._user_overrides.items():
+            ctx_defaults = defaults.get(ctx, {})
+            clean_ctx_bindings: dict[str, str] = {}
+            for raw_key, cmd in bindings.items():
+                norm_key = self._normalize_key(raw_key.strip())
+                if not norm_key:
+                    continue
+                cmd_clean = cmd.strip()
+                def_cmd = ctx_defaults.get(norm_key)
+
+                # Purge if no-op override matching default
+                if cmd_clean and cmd_clean == def_cmd:
+                    continue
+                # Purge if unbind for a key that is not in defaults
+                if not cmd_clean and def_cmd is None:
+                    continue
+
+                clean_ctx_bindings[norm_key] = cmd_clean
+
+            if clean_ctx_bindings:
+                sanitized_overrides[ctx] = clean_ctx_bindings
+
+        self._user_overrides = sanitized_overrides
+
+        root = ET.Element("atbcmder_hotkeys", version="1.0", app_version=get_current_version())
+        for ctx in sorted(sanitized_overrides.keys()):
             ctx_elem = ET.SubElement(root, "context", name=ctx)
-            for key, cmd in bindings.items():
-                ET.SubElement(ctx_elem, "shortcut", key=key, command=cmd)
-        
-        xml_str = minidom.parseString(ET.tostring(root)).toprettyxml(indent="  ")
+            ctx_bindings = sanitized_overrides[ctx]
+            for key in sorted(ctx_bindings.keys()):
+                ET.SubElement(ctx_elem, "shortcut", key=key, command=ctx_bindings[key])
+
+        ET.indent(root, space="  ")
+        xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
         tmp_path = path.with_suffix(f"{path.suffix}.tmp")
-        tmp_path.write_text(xml_str, encoding="utf-8")
+        tmp_path.write_bytes(xml_bytes + b"\n")
         os.replace(tmp_path, path)
 
     def command_for_key(self, key_seq: str, context: str = "Main") -> str | None:

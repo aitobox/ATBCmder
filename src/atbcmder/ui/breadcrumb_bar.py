@@ -1179,8 +1179,6 @@ class MacBreadcrumbBar(QWidget):
     def retranslate_ui(self, _lang: str = "") -> None:
         for seg in self.findChildren(SegmentButton):
             seg.retranslate_ui()
-        if hasattr(self, "drive_btn"):
-            self.drive_btn.retranslate_ui()
         for d_btn in getattr(self, "drive_buttons", []):
             d_btn.retranslate_ui()
 

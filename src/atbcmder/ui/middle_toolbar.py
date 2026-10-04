@@ -70,7 +70,7 @@ class MiddleToolBarWidget(QWidget):
     _SPLIT_CURSOR_V = Qt.CursorShape.SplitVCursor
 
     def __init__(self, left_panel: QWidget | None = None, right_panel: QWidget | None = None,
-                 parent: QWidget | None = None):
+                 parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._left_panel = left_panel
         self._right_panel = right_panel

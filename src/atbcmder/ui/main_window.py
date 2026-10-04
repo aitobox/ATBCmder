@@ -2264,7 +2264,7 @@ class MainWindow(QMainWindow):
                     base_desc = action.property("base_desc")
                     if not base_desc:
                         global_info = get_registry().get_info(cmd)
-                        base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)
+                        base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)  # i18n: dynamic
                     if keys:
                         action.setToolTip(f"{base_desc} ({format_dual_shortcut(keys[0])})")
                     else:

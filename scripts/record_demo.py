@@ -468,22 +468,204 @@ def show_tutorial_step(window, step_id: str) -> None:
         hud.raise_()
 
 
+_FIXTURE_CACHE: dict[str, str] = {}
+
+
+def _resolve_preview_target(base_dir: str, subpath: str, fallback_ext: str | None = None) -> str | None:
+    """
+    Resolve target preview file path.
+    1. If os.path.join(base_dir, subpath) exists, return it.
+    2. Fallback to existing repository resources or test fixtures.
+    3. Generate a lightweight, valid fallback file in cache directory so demo/tests pass reliably.
+    """
+    candidate = os.path.join(base_dir, subpath)
+    if os.path.isfile(candidate):
+        return candidate
+
+    ext = fallback_ext or os.path.splitext(subpath)[1].lower()
+    if ext in _FIXTURE_CACHE and os.path.isfile(_FIXTURE_CACHE[ext]):
+        return _FIXTURE_CACHE[ext]
+
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    # 1. Look for known repository files
+    if ext in (".sh", ".bash"):
+        sh_path = os.path.join(repo_root, "scripts", "ATBCmder_py.sh")
+        if os.path.isfile(sh_path):
+            _FIXTURE_CACHE[ext] = sh_path
+            return sh_path
+    elif ext in (".xml",):
+        xml_path = os.path.join(repo_root, "src", "atbcmder", "resources", "default_config.xml")
+        if os.path.isfile(xml_path):
+            _FIXTURE_CACHE[ext] = xml_path
+            return xml_path
+    elif ext in (".png", ".jpg", ".jpeg"):
+        png_path = os.path.join(repo_root, "src", "atbcmder", "resources", "icons", "tray_icon.png")
+        if os.path.isfile(png_path):
+            _FIXTURE_CACHE[ext] = png_path
+            return png_path
+
+    # 2. Generate a valid, lightweight sample fixture in temp dir
+    import tempfile
+    fixtures_dir = os.path.join(tempfile.gettempdir(), "atbcmder_demo_fixtures")
+    os.makedirs(fixtures_dir, exist_ok=True)
+    basename = os.path.basename(subpath) or f"sample{ext}"
+    sample_file = os.path.join(fixtures_dir, basename)
+
+    if os.path.isfile(sample_file):
+        _FIXTURE_CACHE[ext] = sample_file
+        return sample_file
+
+    try:
+        if ext in (".jpg", ".jpeg", ".png"):
+            from PySide6.QtGui import QImage, QColor
+            img = QImage(200, 200, QImage.Format.Format_RGB32)
+            img.fill(QColor(40, 120, 200))
+            img.save(sample_file)
+        elif ext == ".pdf":
+            with open(sample_file, "wb") as f:
+                f.write(
+                    b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj "
+                    b"2 0 obj<</Type/Pages/Count 0/Kids[]>>endobj\n"
+                    b"xref\n0 3\n0000000000 65535 f \n0000000009 00000 n \n"
+                    b"0000000052 00000 n \ntrailer<</Size 3/Root 1 0 R>>\n"
+                    b"startxref\n108\n%%EOF\n"
+                )
+        elif ext == ".epub":
+            try:
+                from ebooklib import epub
+                book = epub.EpubBook()
+                book.set_identifier("sample_epub_fixture")
+                book.set_title("Demo Showcase EPUB")
+                book.set_language("en")
+                c1 = epub.EpubHtml(title="Chapter 1", file_name="c1.xhtml", lang="en")
+                c1.content = "<html><body><h1>Sample EPUB</h1><p>Demo showcase content</p></body></html>"
+                book.add_item(c1)
+                book.toc = (epub.Link("c1.xhtml", "Chapter 1", "c1"),)
+                book.add_item(epub.EpubNcx())
+                book.add_item(epub.EpubNav())
+                book.spine = ["nav", c1]
+                epub.write_epub(sample_file, book)
+            except Exception:
+                with open(sample_file, "wb") as f:
+                    f.write(b"PK\x05\x06" + b"\x00" * 18)
+        elif ext in (".xlsx", ".xls"):
+            try:
+                import openpyxl
+                wb = openpyxl.Workbook()
+                ws = wb.active
+                ws.title = "Showcase"
+                ws.append(["Item", "Category", "Rating"])
+                ws.append(["Surface Pro X", "Hardware", 4.8])
+                ws.append(["Animal Farm", "Book", 5.0])
+                wb.save(sample_file)
+            except Exception:
+                with open(sample_file, "wb") as f:
+                    f.write(b"dummy xlsx")
+        elif ext in (".mp3", ".wav"):
+            import wave, struct
+            wav_path = os.path.splitext(sample_file)[0] + ".wav"
+            with wave.open(wav_path, "w") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(22050)
+                w.writeframes(struct.pack("<h", 0) * 2000)
+            sample_file = wav_path
+        elif ext == ".mp4":
+            with open(sample_file, "wb") as f:
+                f.write(b"\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2mp41\x00\x00\x00\x08free")
+        elif ext == ".xml":
+            with open(sample_file, "w", encoding="utf-8") as f:
+                f.write('<?xml version="1.0" encoding="utf-8"?>\n<demo><viewer title="Universal File Viewer" format="xml"/></demo>\n')
+        elif ext in (".sh", ".bash"):
+            with open(sample_file, "w", encoding="utf-8") as f:
+                f.write('#!/bin/bash\n# ATBCmder Showcase Shell Script\necho "Universal Viewer Multi-Format"\n')
+        else:
+            with open(sample_file, "w", encoding="utf-8") as f:
+                f.write(f"Sample preview content for {ext}\n")
+
+        _FIXTURE_CACHE[ext] = sample_file
+        return sample_file
+    except Exception as e:
+        print(f"[Demo] Warning: Could not generate fixture for {subpath}: {e}")
+        return None
+
+
+_resolve_demo_file = _resolve_preview_target
+
+
+def open_preview_dialog(window, filepath: str) -> QWidget | None:
+    """Open a preview viewer dialog for filepath non-modally and track it on window."""
+    if not filepath or not os.path.exists(filepath):
+        return None
+
+    try:
+        from atbcmder.core.config import Config
+        cfg = Config()
+        if not cfg.get("viewer", "force_epub_reader", default=None):
+            cfg.set("viewer", "force_epub_reader", "simple")
+
+        from atbcmder.ui.universal_viewer import UniversalViewerDialog
+        dlg = UniversalViewerDialog(filepath, parent=window)
+        if hasattr(window, "_show_viewer"):
+            window._show_viewer(dlg)
+        else:
+            dlg.show()
+            if not hasattr(window, "_open_viewers") or not isinstance(getattr(window, "_open_viewers"), list):
+                window._open_viewers = []
+            window._open_viewers.append(dlg)
+
+        hud = getattr(window, "_demo_hud", None)
+        if hud and hasattr(hud, "isVisible") and hud.isVisible():
+            hud.raise_()
+        return dlg
+    except Exception as e:
+        print(f"[Demo] Error opening preview for {filepath}: {e}")
+        return None
+
+
 def close_dialogs(window) -> None:
     """Close any open viewer or editor dialogs."""
-    open_viewers = getattr(window, "_open_viewers", [])
-    while open_viewers:
-        v = open_viewers.pop()
+    open_viewers = getattr(window, "_open_viewers", None)
+    if isinstance(open_viewers, list):
+        while open_viewers:
+            v = open_viewers.pop()
+            try:
+                v.close()
+            except Exception:
+                pass
+
+    open_editors = getattr(window, "_open_editors", None)
+    if isinstance(open_editors, list):
+        while open_editors:
+            e = open_editors.pop()
+            try:
+                e.close()
+            except Exception:
+                pass
+
+    audio_player = getattr(window, "_active_audio_player", None)
+    if audio_player:
         try:
-            v.close()
+            audio_player.close()
         except Exception:
             pass
-    open_editors = getattr(window, "_open_editors", [])
-    while open_editors:
-        e = open_editors.pop()
-        try:
-            e.close()
-        except Exception:
-            pass
+        window._active_audio_player = None
+
+    try:
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance()
+        if app:
+            for widget in app.topLevelWidgets():
+                if widget is not window and hasattr(widget, "isVisible") and widget.isVisible():
+                    cls_name = widget.__class__.__name__
+                    if any(k in cls_name for k in ("Viewer", "Editor", "AudioPlayer", "Dialog")):
+                        try:
+                            widget.close()
+                        except Exception:
+                            pass
+    except Exception:
+        pass
 
 
 def build_curriculum(
@@ -855,67 +1037,241 @@ def build_curriculum(
 
     def run_act_6():
         def _show_f3():
-            curr = window.left_panel.current_model().current_path
-            if not curr.endswith("images"):
-                img_dir = os.path.join(left_path, "images")
-                if os.path.isdir(img_dir):
-                    window.left_panel.current_model().navigate_to(img_dir)
-            select_entry_by_name(window.left_panel, "Surface Pro X.jpg")
+            target = _resolve_preview_target(left_path, "images/Surface Pro X.jpg", ".jpg")
+            if target and os.path.exists(target):
+                parent_d = os.path.dirname(target)
+                if hasattr(window, "left_panel") and window.left_panel:
+                    m = window.left_panel.current_model()
+                    if m and os.path.isdir(parent_d):
+                        m.navigate_to(parent_d)
+                    select_entry_by_name(window.left_panel, os.path.basename(target))
             show_tutorial_step(window, "inspect_viewer")
+
         director.add_action(
             "Act 6.1: F3 Universal Viewer Step",
             1200,
             _show_f3,
-            banner_title="Universal File Viewer" if not is_zh else "万能文件查看器",
+            banner_title="Universal File Viewer (F3)" if not is_zh else "万能文件查看器 (F3)",
             banner_shortcut="F3",
         )
-        def _do_view():
-            select_entry_by_name(window.left_panel, "Surface Pro X.jpg")
-            window.cmd_View()
+
+        def _view_image():
+            target = _resolve_preview_target(left_path, "images/Surface Pro X.jpg", ".jpg")
+            if target:
+                open_preview_dialog(window, target)
 
         director.add_action(
-            "Act 6.2: Open F3 Universal Viewer",
-            2600,
-            _do_view,
-            banner_title="Universal Viewer: High-Res Image Preview" if not is_zh else "万能查看器：高清图片大图预览",
+            "Act 6.2: Open Format 1 - Image Preview",
+            2400,
+            _view_image,
+            banner_title="Universal Viewer: Format 1 - High-Res Image Preview" if not is_zh else "万能查看器：格式 1 - 高清图片预览",
             banner_shortcut="F3",
         )
+
         director.add_action(
-            "Act 6.3: Close F3 Viewer",
+            "Act 6.3: Close Image Viewer",
             800,
             lambda: close_dialogs(window),
-            banner_title="Closed Viewer Window" if not is_zh else "已关闭查看器窗口",
+            banner_title="Closed Image Viewer" if not is_zh else "已关闭图片查看器",
         )
-        def _prep_f4():
-            window.left_panel.current_model().navigate_to(os.path.join(left_path, "document"))
-            nav_delay = max(20, int(200 / director.speed))
-            QTimer.singleShot(nav_delay, lambda: select_entry_by_name(window.left_panel, "route.sh"))
-            show_tutorial_step(window, "inspect_editor")
-        director.add_action(
-            "Act 6.4: F4 Internal Editor Step",
-            1200,
-            _prep_f4,
-            banner_title="Internal Code & Text Editor" if not is_zh else "内置代码与文本编辑器",
-            banner_shortcut="F4",
-        )
-        def _do_edit():
-            select_entry_by_name(window.left_panel, "route.sh")
-            window.cmd_Edit()
+
+        def _view_code():
+            target = _resolve_preview_target(left_path, "document/route.sh", ".sh")
+            if target:
+                open_preview_dialog(window, target)
 
         director.add_action(
-            "Act 6.5: Open F4 Internal Editor",
+            "Act 6.4: Open Format 2 - Code & Script Viewer",
+            2400,
+            _view_code,
+            banner_title="Universal Viewer: Format 2 - Code & Script Syntax Highlighting" if not is_zh else "万能查看器：格式 2 - 代码与脚本语法高亮",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.5: Close Code Viewer",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed Code Viewer" if not is_zh else "已关闭代码查看器",
+        )
+
+        def _view_pdf():
+            target = _resolve_preview_target(left_path, "document/The-DALL·E-2-prompt-book-v1.02.pdf", ".pdf")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.6: Open Format 3 - PDF Document Preview",
+            2400,
+            _view_pdf,
+            banner_title="Universal Viewer: Format 3 - Multi-Page PDF Document" if not is_zh else "万能查看器：格式 3 - 多页 PDF 文档预览",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.7: Close PDF Viewer",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed PDF Viewer" if not is_zh else "已关闭 PDF 查看器",
+        )
+
+        def _view_epub():
+            target = _resolve_preview_target(left_path, "document/Animal Farm (George Orwell) (Z-Library).epub", ".epub")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.8: Open Format 4 - EPUB E-Book Reader",
+            2400,
+            _view_epub,
+            banner_title="Universal Viewer: Format 4 - EPUB E-Book Reader" if not is_zh else "万能查看器：格式 4 - EPUB 电子书阅读器",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.9: Close EPUB Viewer",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed EPUB Viewer" if not is_zh else "已关闭 EPUB 查看器",
+        )
+
+        def _view_xlsx():
+            target = _resolve_preview_target(left_path, "document/report_templates_Student Behavior Report Sheet.xlsx", ".xlsx")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.10: Open Format 5 - Spreadsheet Excel Grid",
+            2400,
+            _view_xlsx,
+            banner_title="Universal Viewer: Format 5 - Spreadsheet Excel Grid" if not is_zh else "万能查看器：格式 5 - 电子表格与数据网格",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.11: Close Spreadsheet Viewer",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed Spreadsheet Viewer" if not is_zh else "已关闭表格查看器",
+        )
+
+        def _view_audio():
+            target = _resolve_preview_target(left_path, "musics/Canon_violin／piano version.mp3", ".mp3")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.12: Open Format 6 - Audio Player Preview",
+            2400,
+            _view_audio,
+            banner_title="Universal Viewer: Format 6 - Audio Player Preview" if not is_zh else "万能查看器：格式 6 - 音频播放预览",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.13: Close Audio Player",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed Audio Player" if not is_zh else "已关闭音频播放器",
+        )
+
+        def _view_video():
+            target = _resolve_preview_target(left_path, "videos/tiktokio.com_Q9jgHB70JOAiFHb3xrhF.mp4", ".mp4")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.14: Open Format 7 - Video Player Preview",
+            2400,
+            _view_video,
+            banner_title="Universal Viewer: Format 7 - HD Video Player Preview" if not is_zh else "万能查看器：格式 7 - 高清视频播放器",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.15: Close Video Player",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed Video Player" if not is_zh else "已关闭视频播放器",
+        )
+
+        def _view_xml():
+            target = _resolve_preview_target(left_path, "testconfig/atbvfs.xml", ".xml")
+            if target:
+                open_preview_dialog(window, target)
+
+        director.add_action(
+            "Act 6.16: Open Format 8 - XML Configuration Preview",
+            2400,
+            _view_xml,
+            banner_title="Universal Viewer: Format 8 - XML Configuration Tree" if not is_zh else "万能查看器：格式 8 - XML 结构化配置树",
+            banner_shortcut="F3",
+        )
+
+        director.add_action(
+            "Act 6.17: Close XML Viewer",
+            800,
+            lambda: close_dialogs(window),
+            banner_title="Closed XML Viewer" if not is_zh else "已关闭 XML 查看器",
+        )
+
+        def _prep_f4():
+            target = _resolve_preview_target(left_path, "document/route.sh", ".sh")
+            if target and os.path.exists(target):
+                parent_d = os.path.dirname(target)
+                if hasattr(window, "left_panel") and window.left_panel:
+                    m = window.left_panel.current_model()
+                    if m and os.path.isdir(parent_d):
+                        m.navigate_to(parent_d)
+                    select_entry_by_name(window.left_panel, os.path.basename(target))
+            show_tutorial_step(window, "inspect_editor")
+
+        director.add_action(
+            "Act 6.18: F4 Internal Editor Step",
+            1200,
+            _prep_f4,
+            banner_title="Internal Code & Text Editor (F4)" if not is_zh else "内置代码与文本编辑器 (F4)",
+            banner_shortcut="F4",
+        )
+
+        def _do_edit():
+            target = _resolve_preview_target(left_path, "document/route.sh", ".sh")
+            if target and os.path.exists(target):
+                selected = (
+                    select_entry_by_name(window.left_panel, os.path.basename(target))
+                    if hasattr(window, "left_panel") and window.left_panel
+                    else False
+                )
+                if selected and hasattr(window, "cmd_Edit"):
+                    model = window.left_panel.current_model()
+                    view = window.left_panel.current_view()
+                    row = view.currentIndex().row() if view else -1
+                    entry = model.entry_at(row) if (model and row >= 0) else None
+                    if entry and not entry.is_dir and entry.name != "..":
+                        window.cmd_Edit()
+                        return
+                if hasattr(window, "_open_editor"):
+                    window._open_editor(target)
+
+        director.add_action(
+            "Act 6.19: Open F4 Internal Editor",
             2400,
             _do_edit,
             banner_title="Internal Editor: Syntax Highlighting & Line Numbers" if not is_zh else "内置编辑器：语法高亮与行号显示",
             banner_shortcut="F4",
         )
+
+        def _close_f4():
+            close_dialogs(window)
+            if hasattr(window, "left_panel") and window.left_panel:
+                m = window.left_panel.current_model()
+                if m and os.path.isdir(left_path):
+                    m.navigate_to(left_path)
+
         director.add_action(
-            "Act 6.6: Close F4 Editor & Return to Root",
+            "Act 6.20: Close F4 Editor & Return to Root",
             1000,
-            lambda: (
-                close_dialogs(window),
-                window.left_panel.current_model().navigate_to(left_path),
-            ),
+            _close_f4,
             banner_title="Closed Editor & Returned to Root" if not is_zh else "已关闭编辑器并返回根目录",
         )
 
@@ -1042,6 +1398,9 @@ def create_demo_config(
     <font_size Value="14"/>
     <language Value="{language}"/>
   </ui>
+  <viewer>
+    <force_epub_reader Value="simple"/>
+  </viewer>
 </doublecmd>
 """
     with open(config_file, "w", encoding="utf-8") as f:

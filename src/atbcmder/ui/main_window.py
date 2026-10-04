@@ -2016,6 +2016,7 @@ class MainWindow(QMainWindow):
         act_horiz.triggered.connect(self.cmd_HorizontalFilePanels)
         show_menu.addAction(act_horiz)
         add_act("cm_HorizontalFilePanels", act_horiz)
+        add_act("cm_HorizontalPanels", act_horiz)
         self.act_horiz = act_horiz
 
         # 5. Network Menu
@@ -5837,6 +5838,8 @@ class MainWindow(QMainWindow):
             self.panels_layout.setDirection(dir_mode)
             if hasattr(self, 'middle_toolbar_bar'):
                 self.middle_toolbar_bar.set_horizontal_panels_mode(checked)
+
+    cmd_HorizontalPanels = cmd_HorizontalFilePanels
 
     def _set_splitter_cursor(self) -> None:
         if not hasattr(self, "splitter"):

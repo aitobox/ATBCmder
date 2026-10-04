@@ -6232,12 +6232,15 @@ class MainWindow(QMainWindow):
 
     def cmd_FileAssoc(self) -> None:
         """Configure file associations."""
-        dlg = OptionsDialog(self)
-        try:
-            pass  # no file assoc page yet
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("File Associations")
+
+    def cmd_FileAssociation(self) -> None:
+        """Configure file associations (alias)."""
+        self.cmd_FileAssoc()
+
+    def cmd_OptionsFileAssociations(self) -> None:
+        """Configure file associations (alias)."""
+        self.cmd_FileAssoc()
 
 
 

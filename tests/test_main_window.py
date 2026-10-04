@@ -170,3 +170,24 @@ def test_cmd_delete_vfs_default_button_is_yes(main_win):
         assert widgets[1] == created_box.button(QMessageBox.StandardButton.No)
 
 
+def test_cmd_file_assoc_opens_file_associations_page(main_win):
+    with patch("atbcmder.ui.options.options_dialog.OptionsDialog.exec") as mock_exec, \
+         patch("atbcmder.ui.options.options_dialog.OptionsDialog._switch_to_page") as mock_switch:
+        main_win.cmd_FileAssoc()
+        mock_switch.assert_called_once_with("File Associations")
+
+
+def test_menu_file_assoc_action_triggers_file_associations(main_win):
+    with patch.object(main_win, "cmd_FileAssoc") as mock_cmd:
+        main_win.execute_command("cm_FileAssoc")
+        mock_cmd.assert_called_once()
+
+
+def test_file_assoc_aliases_trigger_file_associations(main_win):
+    with patch.object(main_win, "cmd_FileAssoc") as mock_cmd:
+        main_win.cmd_FileAssociation()
+        mock_cmd.assert_called_once()
+
+    with patch.object(main_win, "cmd_FileAssoc") as mock_cmd:
+        main_win.cmd_OptionsFileAssociations()
+        mock_cmd.assert_called_once()

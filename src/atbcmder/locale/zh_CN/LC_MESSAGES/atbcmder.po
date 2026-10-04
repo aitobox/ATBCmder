@@ -4545,7 +4545,7 @@ msgid "Feed to &listbox"
 msgstr "发送到列表框 (&L)"
 
 msgid "Feed to listbox"
-msgstr "发送到列表框"
+msgstr "在面板中列出"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5858,7 +5858,7 @@ msgstr "保持终端打开"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr "键"
+msgstr "按键"
 
 msgid "Key / Node"
 msgstr "键/节点"
@@ -10717,8 +10717,8 @@ msgstr "已成功移除 %1 的残留文件（释放 %2）。"
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "成功重命名 %d 个文件。"
-msgstr[1] ""
+msgstr[0] "成功重命名了 %d 个文件。"
+msgstr[1] "成功重命名了 %d 个文件。"
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12418,7 +12418,7 @@ msgstr "错误"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "文件"
-msgstr[1] ""
+msgstr[1] "文件"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12432,7 +12432,7 @@ msgstr "主机名或 IP"
 msgid "item"
 msgid_plural "items"
 msgstr[0] "项"
-msgstr[1] ""
+msgstr[1] "项"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

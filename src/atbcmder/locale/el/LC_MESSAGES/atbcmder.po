@@ -3186,7 +3186,7 @@ msgstr "Μειώστε το μέγεθος της γραμματοσειράς"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr ""
+msgstr "Βαθιά σάρωση"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4602,7 +4602,7 @@ msgid "Feed to &listbox"
 msgstr "Εμφάνιση σε λίστα"
 
 msgid "Feed to listbox"
-msgstr ""
+msgstr "Εξαγωγή στη λίστα"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5926,7 +5926,7 @@ msgstr "Διατηρήστε το τερματικό ανοιχτό"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr ""
+msgstr "Πλήκτρο"
 
 msgid "Key / Node"
 msgstr "Κλειδί / Κόμβος"
@@ -10783,7 +10783,7 @@ msgid "Stop Copy Operation"
 msgstr "Διακοπή λειτουργίας αντιγραφής"
 
 msgid "Stop Search"
-msgstr ""
+msgstr "Διακοπή αναζήτησης"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -10868,8 +10868,8 @@ msgstr "Καταργήθηκαν με επιτυχία τα υπολείμματ
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Μετονομάστηκε επιτυχώς %d αρχείο."
+msgstr[1] "Μετονομάστηκαν επιτυχώς %d αρχεία."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12588,8 +12588,8 @@ msgstr "σφάλμα"
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
 msgid_plural "files"
-msgstr[0] "Αρχείο"
-msgstr[1] ""
+msgstr[0] "αρχείο"
+msgstr[1] "αρχεία"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12602,8 +12602,8 @@ msgstr "όνομα κεντρικού υπολογιστή ή IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
 msgid_plural "items"
-msgstr[0] "Αντικείμενο"
-msgstr[1] ""
+msgstr[0] "στοιχείο"
+msgstr[1] "στοιχεία"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

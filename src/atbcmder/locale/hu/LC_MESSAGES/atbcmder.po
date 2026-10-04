@@ -3168,7 +3168,7 @@ msgstr "Csökkentse a betűméretet"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr ""
+msgstr "Mélykeresés"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4579,7 +4579,7 @@ msgid "Feed to &listbox"
 msgstr "Bevitel a &listába"
 
 msgid "Feed to listbox"
-msgstr ""
+msgstr "Átadás a listának"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5901,7 +5901,7 @@ msgstr "Terminál nyitva tartása"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr ""
+msgstr "Billentyű"
 
 msgid "Key / Node"
 msgstr "Kulcs/csomópont"
@@ -10729,7 +10729,7 @@ msgid "Stop Copy Operation"
 msgstr "A másolási művelet leállítása"
 
 msgid "Stop Search"
-msgstr ""
+msgstr "Keresés leállítása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -10815,7 +10815,7 @@ msgstr ""
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
 msgstr[0] "%d fájl sikeresen átnevezve."
-msgstr[1] ""
+msgstr[1] "%d fájl sikeresen átnevezve."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12522,7 +12522,7 @@ msgstr "hiba"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "fájl"
-msgstr[1] ""
+msgstr[1] "fájlok"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12536,7 +12536,7 @@ msgstr "hosztnév vagy IP"
 msgid "item"
 msgid_plural "items"
 msgstr[0] "elem"
-msgstr[1] ""
+msgstr[1] "elemek"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

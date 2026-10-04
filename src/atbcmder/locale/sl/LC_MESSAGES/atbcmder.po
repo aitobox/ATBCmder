@@ -3161,7 +3161,7 @@ msgstr "Zmanjšaj velikost pisave"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr ""
+msgstr "Globinsko pregledovanje"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4573,7 +4573,7 @@ msgid "Feed to &listbox"
 msgstr "Izpiši v &seznam"
 
 msgid "Feed to listbox"
-msgstr ""
+msgstr "Prenesi na seznam"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5894,7 +5894,7 @@ msgstr "Naj bo terminal odprt"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr ""
+msgstr "Tipka"
 
 msgid "Key / Node"
 msgstr "Ključ / vozlišče"
@@ -10707,7 +10707,7 @@ msgid "Stop Copy Operation"
 msgstr "Ustavi operacijo kopiranja"
 
 msgid "Stop Search"
-msgstr ""
+msgstr "Ustavi iskanje"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -10791,8 +10791,10 @@ msgstr "Uspešno odstranjeni ostanki za %1 (osvobojeno %2)."
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Uspešno preimenovana %d datoteka."
+msgstr[1] "Uspešno preimenovani %d datoteki."
+msgstr[2] "Uspešno preimenovane %d datoteke."
+msgstr[3] "Uspešno preimenovanih %d datotek."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12495,8 +12497,10 @@ msgstr "napaka"
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
 msgid_plural "files"
-msgstr[0] "Datoteka"
-msgstr[1] ""
+msgstr[0] "datoteka"
+msgstr[1] "datoteki"
+msgstr[2] "datoteke"
+msgstr[3] "datotek"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12509,8 +12513,10 @@ msgstr "ime gostitelja ali IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
 msgid_plural "items"
-msgstr[0] "Predmet"
-msgstr[1] ""
+msgstr[0] "element"
+msgstr[1] "elementa"
+msgstr[2] "elementi"
+msgstr[3] "elementov"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

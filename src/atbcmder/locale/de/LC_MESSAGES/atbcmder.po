@@ -3184,7 +3184,7 @@ msgstr "Schriftgröße verringern"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr ""
+msgstr "Tiefenscan"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4595,7 +4595,7 @@ msgid "Feed to &listbox"
 msgstr "In &Listbox einfügen"
 
 msgid "Feed to listbox"
-msgstr ""
+msgstr "In Liste übernehmen"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5920,7 +5920,7 @@ msgstr "Halten Sie das Terminal geöffnet"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr ""
+msgstr "Taste"
 
 msgid "Key / Node"
 msgstr "Schlüssel / Knoten"
@@ -10766,7 +10766,7 @@ msgid "Stop Copy Operation"
 msgstr "Stoppen Sie den Kopiervorgang"
 
 msgid "Stop Search"
-msgstr ""
+msgstr "Suche anhalten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -10850,8 +10850,8 @@ msgstr "Überreste für %1 erfolgreich entfernt (freigegeben %2)."
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Datei erfolgreich umbenannt."
+msgstr[1] "%d Dateien erfolgreich umbenannt."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12566,7 +12566,7 @@ msgstr "Fehler"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "Datei"
-msgstr[1] ""
+msgstr[1] "Dateien"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12579,8 +12579,8 @@ msgstr "Hostname oder IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
 msgid_plural "items"
-msgstr[0] "Eintrag"
-msgstr[1] ""
+msgstr[0] "Element"
+msgstr[1] "Elemente"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

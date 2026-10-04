@@ -3172,7 +3172,7 @@ msgstr "Disminueix la mida de la lletra"
 
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
-msgstr ""
+msgstr "Escaneig en profunditat"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:129
 #: src/atbcmder/ui/network_connection_dialog.py:71
@@ -4586,7 +4586,7 @@ msgid "Feed to &listbox"
 msgstr "Inclou a la llista"
 
 msgid "Feed to listbox"
-msgstr ""
+msgstr "Exporta a la llista"
 
 #: src/atbcmder/ui/main_window.py:1186 src/atbcmder/ui/main_window.py:2077
 #: src/atbcmder/core/tree_model.py:165
@@ -5909,7 +5909,7 @@ msgstr "Mantenir el terminal obert"
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
 msgid "Key"
-msgstr ""
+msgstr "Tecla"
 
 msgid "Key / Node"
 msgstr "Clau / Node"
@@ -10749,7 +10749,7 @@ msgid "Stop Copy Operation"
 msgstr "Atura l'operació de còpia"
 
 msgid "Stop Search"
-msgstr ""
+msgstr "Atura la cerca"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
@@ -10834,8 +10834,8 @@ msgstr "S'han eliminat correctament les restes de %1 (alliberats %2)."
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d fitxer rebatejat amb èxit."
+msgstr[1] "%d fitxers rebatejats amb èxit."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12551,8 +12551,8 @@ msgstr "error"
 #: src/atbcmder/ui/search_dlg.py:227
 msgid "file"
 msgid_plural "files"
-msgstr[0] "Fitxer"
-msgstr[1] ""
+msgstr[0] "fitxer"
+msgstr[1] "fitxers"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -12565,8 +12565,8 @@ msgstr "nom d'amfitrió o IP"
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
 msgid_plural "items"
-msgstr[0] "Element"
-msgstr[1] ""
+msgstr[0] "element"
+msgstr[1] "elements"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"

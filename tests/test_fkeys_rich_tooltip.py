@@ -11,17 +11,21 @@ from atbcmder.ui.main_window import MainWindow
 def test_fkeys_have_rich_tooltips(qapp, monkeypatch):
     monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
     window = MainWindow()
-    assert hasattr(window, "_fkey_buttons")
-    assert len(window._fkey_buttons) == 8
-    for item in window._fkey_buttons:
-        key_id, tip_desc, btn = item
-        data = getattr(btn, "_rich_tooltip_data", None)
-        assert data is not None, f"Button {btn.text()} has no rich tooltip data"
-        assert len(data.title) > 0
-        assert len(data.description) > 0
-        assert data.doc_url.startswith("https://cmder.aitobox.com")
-        assert data.shortcut in ["F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
-    window.close()
+    try:
+        assert hasattr(window, "_fkey_buttons")
+        assert len(window._fkey_buttons) == 8
+        for item in window._fkey_buttons:
+            key_id, tip_desc, btn = item
+            data = getattr(btn, "_rich_tooltip_data", None)
+            assert data is not None, f"Button {btn.text()} has no rich tooltip data"
+            assert len(data.title) > 0
+            assert len(data.description) > 0
+            assert data.doc_url.startswith("https://cmder.aitobox.com")
+            assert data.shortcut in ["F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+    finally:
+        if hasattr(window, "_i18n_unsub") and callable(window._i18n_unsub):
+            window._i18n_unsub()
+        window.close()
 
 
 def test_fkeys_rich_tooltip_dynamic_retranslation(qapp, monkeypatch):
@@ -42,4 +46,6 @@ def test_fkeys_rich_tooltip_dynamic_retranslation(qapp, monkeypatch):
         assert data_zh.title == "查看文件"
     finally:
         i18n.change_language("en")
+        if hasattr(window, "_i18n_unsub") and callable(window._i18n_unsub):
+            window._i18n_unsub()
         window.close()

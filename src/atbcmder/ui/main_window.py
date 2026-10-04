@@ -303,41 +303,6 @@ class TrashUnavailableDialog(QDialog):
         self.accept()
 
 
-class _FKeyButtonEntry:
-    """Button tuple wrapper supporting both 3-tuple and legacy 2-tuple unpacking."""
-
-    __slots__ = ("msgid", "tip_desc", "btn")
-
-    def __init__(self, msgid: str, tip_desc: str, btn: QPushButton) -> None:
-        self.msgid = msgid
-        self.tip_desc = tip_desc
-        self.btn = btn
-
-    def __iter__(self):
-        try:
-            import dis
-            import sys
-
-            f = sys._getframe(1)
-            for i in dis.get_instructions(f.f_code):
-                if i.offset == f.f_lasti:
-                    if i.opname == "UNPACK_SEQUENCE" and i.argval == 2:
-                        return iter((self.msgid, self.btn))
-                    break
-        except Exception:
-            pass
-        return iter((self.msgid, self.tip_desc, self.btn))
-
-    def __getitem__(self, idx: int):
-        return (self.msgid, self.tip_desc, self.btn)[idx]
-
-    def __len__(self) -> int:
-        return 3
-
-    def __repr__(self) -> str:
-        return f"({self.msgid!r}, {self.tip_desc!r}, {self.btn!r})"
-
-
 class MainWindow(QMainWindow):
     """
     ATBCmder main window containing menus, dual panels,
@@ -1287,7 +1252,6 @@ class MainWindow(QMainWindow):
                 if len(item) == 3:
                     msgid, tip_desc, btn = item
                     btn.setText(tr(msgid))  # i18n: dynamic
-                    btn.setToolTip(tr(tip_desc))
                     fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
                     update_rich_tooltip(btn, fkey_key)
                 else:
@@ -2599,7 +2563,7 @@ class MainWindow(QMainWindow):
             self.fkeys_layout.addWidget(btn)
             fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
             attach_rich_tooltip(btn, fkey_key)
-            self._fkey_buttons.append(_FKeyButtonEntry(msgid, tip_desc, btn))
+            self._fkey_buttons.append((msgid, tip_desc, btn))
 
     def _toggle_show_hidden(self, checked: bool) -> None:
         self.left_panel.current_model().set_show_hidden(checked)

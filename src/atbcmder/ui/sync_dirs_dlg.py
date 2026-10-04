@@ -1182,12 +1182,10 @@ class SyncDirsDialog(QDialog):
             tr("Status"),
         ])
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
-        self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
-        self.table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
-        self.table.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
-        self.table.horizontalHeader().setSectionResizeMode(6, QHeaderView.ResizeMode.ResizeToContents)
+        default_widths = [0, 90, 150, 60, 150, 90, 160]
+        for col in range(1, 7):
+            self.table.horizontalHeader().setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
+            self.table.setColumnWidth(col, default_widths[col])
 
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -1195,6 +1193,7 @@ class SyncDirsDialog(QDialog):
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._show_context_menu)
         self.table.cellDoubleClicked.connect(self._on_cell_double_clicked)
+        self.table.itemSelectionChanged.connect(self._on_table_selection_changed)
 
         layout.addWidget(self.table)
 
@@ -1295,8 +1294,19 @@ class SyncDirsDialog(QDialog):
             self.filter_edit.addItem(item)
         self.filter_edit.setCurrentText(last_filter)
 
+        win_w = cfg.get("sync_dirs", "window_width", default=1020)
+        win_h = cfg.get("sync_dirs", "window_height", default=600)
+        if isinstance(win_w, int) and isinstance(win_h, int) and win_w > 400 and win_h > 300:
+            self.resize(win_w, win_h)
+
+        col_widths = cfg.get("sync_dirs", "col_widths", default=[])
+        if isinstance(col_widths, list) and len(col_widths) == 7:
+            for col in range(1, 7):
+                if isinstance(col_widths[col], int) and col_widths[col] > 10:
+                    self.table.setColumnWidth(col, col_widths[col])
+
     def _save_settings(self) -> None:
-        """Save sync dialog settings and filter history to Config."""
+        """Save sync dialog settings, window geometry, column widths, and filter history to Config."""
         cfg = Config()
         cfg.set("sync_dirs", "recursive", self.recursive_cb.isChecked())
         cfg.set("sync_dirs", "by_content", self.content_cb.isChecked())
@@ -1309,6 +1319,11 @@ class SyncDirsDialog(QDialog):
         cfg.set("sync_dirs", "show_conflict", self.show_conflict_cb.isChecked())
         cfg.set("sync_dirs", "show_duplicates", self.show_duplicates_cb.isChecked())
         cfg.set("sync_dirs", "show_singles", self.show_singles_cb.isChecked())
+
+        cfg.set("sync_dirs", "window_width", self.width())
+        cfg.set("sync_dirs", "window_height", self.height())
+        col_widths = [self.table.columnWidth(i) for i in range(7)]
+        cfg.set("sync_dirs", "col_widths", col_widths)
 
         current_filter = self.filter_edit.currentText().strip() or "*.*"
         cfg.set("sync_dirs", "last_filter", current_filter)
@@ -1460,6 +1475,29 @@ class SyncDirsDialog(QDialog):
         )
         if self.comp_worker and self.comp_worker.permission_errors:
             status_text += " " + tr("[Warning: %d paths permission denied]") % len(self.comp_worker.permission_errors)
+
+        # Selected items live statistics
+        selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+        if selected_rows:
+            sel_l_bytes = 0
+            sel_r_bytes = 0
+            for r in selected_rows:
+                item_0 = self.table.item(r, 0)
+                if item_0:
+                    rel_p = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
+                    diff_match = next((d for d in self.diffs if d.rel_path == rel_p), None)
+                    if diff_match:
+                        if diff_match.left_size > 0:
+                            sel_l_bytes += diff_match.left_size
+                        if diff_match.right_size > 0:
+                            sel_r_bytes += diff_match.right_size
+            status_text += "  " + tr("[Selected: %d / %d items, Left: %s, Right: %s]") % (
+                len(selected_rows),
+                total,
+                _format_file_size(sel_l_bytes),
+                _format_file_size(sel_r_bytes),
+            )
+
         self.status_lbl.setText(status_text)
 
         actionable = [
@@ -1472,6 +1510,10 @@ class SyncDirsDialog(QDialog):
         )
         if not is_worker_running:
             self.sync_btn.setEnabled(len(actionable) > 0)
+
+    def _on_table_selection_changed(self) -> None:
+        """Update status bar when table row selection changes."""
+        self._update_status_bar()
 
     def _detail_for_item(self, item: SyncDiffItem) -> str:
         """Return human-readable description for table status column."""

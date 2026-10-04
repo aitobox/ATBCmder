@@ -1419,6 +1419,62 @@ class TestSyncDialogAdvancedUI:
         assert len(recompare_called) == 1
         dlg.close()
 
+    def test_selection_statistics_in_status_bar(self, qtbot, twin_dirs):
+        """Test that selecting rows dynamically updates the status bar with selected count and sizes."""
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("12345")  # 5 bytes
+        (right / "f1.txt").write_text("12345678")  # 8 bytes
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        assert "Selected:" not in dlg.status_lbl.text()
+
+        # Select row 0
+        dlg.table.selectRow(0)
+        assert "Selected: 1 / 1 items" in dlg.status_lbl.text()
+        assert "Left: 5 B" in dlg.status_lbl.text()
+        assert "Right: 8 B" in dlg.status_lbl.text()
+
+        # Clear selection
+        dlg.table.clearSelection()
+        assert "Selected:" not in dlg.status_lbl.text()
+        dlg.close()
+
+    def test_window_geometry_and_col_widths_persistence(self, qtbot, twin_dirs):
+        """Test that window width/height and column widths are saved and restored via Config."""
+        left, right = twin_dirs
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        dlg.resize(1150, 720)
+        dlg.table.setColumnWidth(1, 110)
+        dlg.table.setColumnWidth(2, 175)
+        dlg.close()
+
+        dlg2 = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg2)
+        assert dlg2.width() == 1150
+        assert dlg2.height() == 720
+        assert dlg2.table.columnWidth(1) == 110
+        assert dlg2.table.columnWidth(2) == 175
+        dlg2.close()
+
+    def test_column_resize_mode_interactive(self, qtbot, twin_dirs):
+        """Test that column 0 is Stretch and columns 1-6 are Interactive."""
+        from PySide6.QtWidgets import QHeaderView
+        left, right = twin_dirs
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+
+        assert dlg.table.horizontalHeader().sectionResizeMode(0) == QHeaderView.ResizeMode.Stretch
+        for col in range(1, 7):
+            assert dlg.table.horizontalHeader().sectionResizeMode(col) == QHeaderView.ResizeMode.Interactive
+        dlg.close()
+
+
 
 
 

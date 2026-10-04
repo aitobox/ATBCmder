@@ -643,6 +643,43 @@ def open_sync_dialog(window, left_dir: str, right_dir: str) -> QWidget | None:
         return None
 
 
+def open_multi_rename_dialog(window, filepaths: list[str]) -> QWidget | None:
+    """Open a Multi-Rename dialog non-modally and track it on window."""
+    try:
+        from atbcmder.ui.multi_rename import MultiRenameDialog
+        dlg = MultiRenameDialog(filepaths, parent=window)
+        dlg.show()
+        if not hasattr(window, "_open_viewers") or not isinstance(getattr(window, "_open_viewers"), list):
+            window._open_viewers = []
+        window._open_viewers.append(dlg)
+
+        hud = getattr(window, "_demo_hud", None)
+        if hud and hasattr(hud, "isVisible") and hud.isVisible():
+            hud.raise_()
+        return dlg
+    except Exception as e:
+        print(f"[Demo] Error opening multi-rename dialog: {e}")
+        return None
+
+
+def ensure_demo_zip_archive(target_dir: str) -> str:
+    """
+    Ensure ATBCmderScreenshot.zip exists in target_dir.
+    If absent, create a valid demo ZIP archive with representative files.
+    """
+    zip_path = os.path.join(target_dir, "ATBCmderScreenshot.zip")
+    if os.path.isfile(zip_path):
+        return zip_path
+
+    os.makedirs(target_dir, exist_ok=True)
+    import zipfile
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("screenshot_01.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82")
+        zf.writestr("screenshot_02.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82")
+        zf.writestr("release_notes.txt", "ATBCmder Dual-Panel File Manager Archive VFS Demo\n")
+    return zip_path
+
+
 def close_dialogs(window) -> None:
     """Close any open viewer or editor dialogs."""
     open_viewers = getattr(window, "_open_viewers", None)
@@ -1752,6 +1789,173 @@ def build_curriculum(
             banner_title="Restored Work Directories" if not is_zh else "已恢复工作目录",
         )
 
+    def run_act_10():
+        director.add_action(
+            "Act 10.1: Power Tools Showcase Overview",
+            1800,
+            lambda: None,
+            banner_title="Power Tools: Quick Filter, Multi-Rename & Archive VFS" if not is_zh else "高级生产力工具：快速过滤、批量重命名与压缩包浏览",
+            banner_shortcut="cm_QuickFilter",
+        )
+
+        def _open_quick_filter():
+            if hasattr(window, "active_panel") and window.active_panel:
+                window.active_panel.show_quick_filter()
+
+        director.add_action(
+            "Act 10.2: Activate Live Quick Filter",
+            1600,
+            _open_quick_filter,
+            banner_title="Instant Quick Filter: Real-time Panel Narrowing" if not is_zh else "即时快速过滤：实时筛选面板条目",
+            banner_shortcut="⌥⇧S / Alt+Shift+S",
+        )
+
+        def _type_quick_filter():
+            if hasattr(window, "active_panel") and window.active_panel:
+                overlay = getattr(window.active_panel, "quick_search_overlay", None)
+                if overlay and hasattr(overlay, "edit"):
+                    overlay.edit.setText("Surface")
+
+        director.add_action(
+            "Act 10.3: Live Keyword Filtering",
+            2200,
+            _type_quick_filter,
+            banner_title="Filtering Directory Listing: 'Surface'" if not is_zh else "按文件名关键字过滤：'Surface'",
+            banner_shortcut="Filter: Surface",
+        )
+
+        def _clear_quick_filter():
+            if hasattr(window, "active_panel") and window.active_panel:
+                window.active_panel._cancel_quick_search()
+
+        director.add_action(
+            "Act 10.4: Dismiss Quick Filter & Restore Listing",
+            1400,
+            _clear_quick_filter,
+            banner_title="Dismiss Filter & Restore Full Directory View" if not is_zh else "清空过滤，恢复完整目录视图",
+            banner_shortcut="Esc",
+        )
+
+        def _select_files_for_rename():
+            if hasattr(window, "active_panel") and window.active_panel:
+                model = window.active_panel.current_model()
+                view = window.active_panel.current_view()
+                if model:
+                    rows = [row for row in range(model.rowCount()) if model.entry_at(row) and model.entry_at(row).name != ".."][:3]
+                    if rows:
+                        model.select_indices(rows)
+                    if view:
+                        view.viewport().update()
+
+        director.add_action(
+            "Act 10.5: Multi-Select Files for Batch Rename",
+            1500,
+            _select_files_for_rename,
+            banner_title="Multi-Select Files for Batch Processing" if not is_zh else "选中多项文件准备批量重命名",
+            banner_shortcut="Insert / ⇧↓",
+        )
+
+        active_rename_dlg: list[QWidget] = []
+
+        def _open_multi_rename():
+            paths = []
+            if hasattr(window, "_get_selected_or_current_paths"):
+                paths = window._get_selected_or_current_paths()
+            if not paths and hasattr(window, "active_panel") and window.active_panel:
+                m = window.active_panel.current_model()
+                if m:
+                    paths = [e.path for e in m.entries if e.name != ".."][:3]
+            dlg = open_multi_rename_dialog(window, paths)
+            if dlg:
+                active_rename_dlg.append(dlg)
+
+        director.add_action(
+            "Act 10.6: Launch Multi-Rename Tool Dialog",
+            2000,
+            _open_multi_rename,
+            banner_title="Batch Multi-Rename Tool: Template & Rule Engine" if not is_zh else "批量重命名工具：模板与规则重命名引擎",
+            banner_shortcut="cm_MultiRename",
+        )
+
+        def _apply_rename_template():
+            dlg = active_rename_dlg[0] if active_rename_dlg else None
+            if dlg and hasattr(dlg, "name_mask"):
+                dlg.name_mask.setText("[C]_[N]")
+
+        director.add_action(
+            "Act 10.7: Apply Pattern Template & Live Preview",
+            2500,
+            _apply_rename_template,
+            banner_title="Live Pattern Preview: '[C]_[N]' Counter Prefix" if not is_zh else "实时规则预览：添加序号前缀 '[C]_[N]'",
+            banner_shortcut="[C]_[N]",
+        )
+
+        def _close_multi_rename():
+            if active_rename_dlg:
+                dlg = active_rename_dlg.pop()
+                try:
+                    dlg.close()
+                except Exception:
+                    pass
+            close_dialogs(window)
+            if hasattr(window, "active_panel") and window.active_panel:
+                m = window.active_panel.current_model()
+                if m:
+                    m.deselect_all()
+
+        director.add_action(
+            "Act 10.8: Safely Close Multi-Rename Dialog",
+            1200,
+            _close_multi_rename,
+            banner_title="Closed Multi-Rename Dialog (Non-destructive)" if not is_zh else "安全退出批量重命名窗口 (未修改物理文件)",
+            banner_shortcut="Esc",
+        )
+
+        def _enter_archive_vfs():
+            zip_file = ensure_demo_zip_archive(left_path)
+            if hasattr(window, "active_panel") and window.active_panel:
+                m = window.active_panel.current_model()
+                if m:
+                    m.navigate_to(f"vfs://{zip_file}/")
+
+        director.add_action(
+            "Act 10.9: Transparent Archive VFS Navigation",
+            2400,
+            _enter_archive_vfs,
+            banner_title="Transparent Archive VFS: Browse ZIP as Directory" if not is_zh else "透明压缩包虚拟文件系统：直接浏览 ZIP 内容",
+            banner_shortcut="Return / Enter",
+        )
+
+        def _browse_inside_zip():
+            if hasattr(window, "active_panel") and window.active_panel:
+                m = window.active_panel.current_model()
+                if m and m.rowCount() > 0:
+                    select_entry_by_name(window.active_panel, "screenshot_01.png")
+
+        director.add_action(
+            "Act 10.10: Browse Inside Virtual ZIP Archive",
+            2000,
+            _browse_inside_zip,
+            banner_title="Seamless File Navigation Inside Virtual Archive" if not is_zh else "压缩包内文件无缝浏览与预览",
+            banner_shortcut="vfs://...",
+        )
+
+        def _exit_archive_vfs():
+            if hasattr(window, "active_panel") and window.active_panel:
+                m = window.active_panel.current_model()
+                if m:
+                    m.navigate_parent()
+                    if m.current_path.startswith("vfs://"):
+                        m.navigate_to(left_path)
+
+        director.add_action(
+            "Act 10.11: Exit Archive VFS to Parent Directory",
+            1600,
+            _exit_archive_vfs,
+            banner_title="Navigate Back to Parent Directory" if not is_zh else "返回上级物理目录",
+            banner_shortcut="⌫ / Backspace",
+        )
+
     acts = [
         (1, run_act_1),
         (2, run_act_2),
@@ -1762,6 +1966,7 @@ def build_curriculum(
         (7, run_act_7),
         (8, run_act_8),
         (9, run_act_9),
+        (10, run_act_10),
     ]
 
     for act_num, act_func in acts:
@@ -1849,7 +2054,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="ATBCmder Automated Demo Screencast Runner")
     parser.add_argument("--countdown", type=int, default=5, help="Countdown seconds before starting (default: 5)")
     parser.add_argument("--speed", type=float, default=1.0, help="Timeline speed multiplier (e.g. 0.5 faster, 1.5 slower)")
-    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9], help="Record only a specific act (1-9)")
+    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], help="Record only a specific act (1-10)")
     parser.add_argument("--no-countdown", action="store_true", help="Skip countdown and start immediately")
     parser.add_argument("--keep-temp", action="store_true", help="Do not clean up copied files in temp on exit")
     parser.add_argument("--lang", type=str, default="en", choices=["en", "zh_CN"], help="UI language (default: en)")

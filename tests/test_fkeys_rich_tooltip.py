@@ -15,7 +15,7 @@ def test_fkeys_have_rich_tooltips(qapp, monkeypatch):
         assert hasattr(window, "_fkey_buttons")
         assert len(window._fkey_buttons) == 8
         for item in window._fkey_buttons:
-            key_id, tip_desc, btn = item
+            key_id, btn = item[0], item[-1]
             data = getattr(btn, "_rich_tooltip_data", None)
             assert data is not None, f"Button {btn.text()} has no rich tooltip data"
             assert len(data.title) > 0

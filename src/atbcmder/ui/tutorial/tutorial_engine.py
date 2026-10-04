@@ -511,7 +511,7 @@ class TutorialEngine(QObject):
             elif isinstance(fkeys, (list, tuple)):
                 for item in fkeys:
                     if isinstance(item, (tuple, list)) and len(item) >= 2:
-                        msgid, btn = item[0], item[1]
+                        msgid, btn = item[0], item[-1]
                         if key in str(msgid) and isinstance(btn, QWidget):
                             return btn
                     elif isinstance(item, QWidget):

@@ -165,7 +165,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp):
     window = MainWindow()
     try:
         # 1. Initial zh_CN labels
-        texts_zh = [btn.text() for _, _, btn in window._fkey_buttons]
+        texts_zh = [btn.text() for _, btn in window._fkey_buttons]
         assert "F3 查看" in texts_zh
         assert "F4 编辑" in texts_zh
         assert "F5 复制" in texts_zh
@@ -177,7 +177,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp):
 
         # 2. Dynamic live reload to English
         i18n.change_language("en")
-        texts_en = [btn.text() for _, _, btn in window._fkey_buttons]
+        texts_en = [btn.text() for _, btn in window._fkey_buttons]
         assert "F3 View" in texts_en
         assert "F4 Edit" in texts_en
         assert "F5 Copy" in texts_en
@@ -189,7 +189,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp):
 
         # 3. Dynamic live reload to Russian
         i18n.change_language("ru")
-        texts_ru = [btn.text() for _, _, btn in window._fkey_buttons]
+        texts_ru = [btn.text() for _, btn in window._fkey_buttons]
         assert "F3 Посмотреть" in texts_ru
         assert "F5 Копировать" in texts_ru
         assert "F10 Выход" in texts_ru
@@ -205,7 +205,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp):
             lang_page._lang_combo.setCurrentIndex(idx_zh)
             dlg._on_apply()
 
-            texts_zh_applied = [btn.text() for _, _, btn in window._fkey_buttons]
+            texts_zh_applied = [btn.text() for _, btn in window._fkey_buttons]
             assert "F3 查看" in texts_zh_applied
             assert "F5 复制" in texts_zh_applied
         finally:

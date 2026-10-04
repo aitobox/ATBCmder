@@ -2597,7 +2597,7 @@ class MainWindow(QMainWindow):
         ]
 
         self._fkey_buttons = []
-        for initial_label, msgid, tip_desc, slot in fkeys:
+        for initial_label, msgid, _tip_desc, slot in fkeys:
             btn = QPushButton(initial_label, getattr(self, "fkeys_widget", self))
             btn.setObjectName("FKeyButton")
             btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -2605,7 +2605,7 @@ class MainWindow(QMainWindow):
             self.fkeys_layout.addWidget(btn)
             fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
             attach_rich_tooltip(btn, fkey_key)
-            self._fkey_buttons.append((msgid, tip_desc, btn))
+            self._fkey_buttons.append((msgid, btn))
 
     def _toggle_show_hidden(self, checked: bool) -> None:
         self.left_panel.current_model().set_show_hidden(checked)

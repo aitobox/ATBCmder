@@ -7,7 +7,7 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_FTPConnect", "Connect to FTP", ['Ctrl+S'], "Main", "network-server"),
+    ("cm_FTPConnect", "Connect to FTP", [], "Main", "network-server"),
     ("cm_FTPDisconnect", "Disconnect FTP", [], "Main", "network-server-disconnect"),
     ("cm_FTPQuickConnect", "Quick FTP connect", [], "Main", ""),
     ("cm_SFTPConnect", "Connect via SFTP", [], "Main", ""),

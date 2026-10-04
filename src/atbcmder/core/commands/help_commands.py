@@ -7,7 +7,7 @@ from __future__ import annotations
 from atbcmder.core.cmd_registry import CommandRegistry
 
 _COMMANDS = [
-    ("cm_HelpIndex", "Help index", ['F1'], "Main", "help-contents"),
+    ("cm_HelpIndex", "Help index", [], "Main", "help-contents"),
     ("cm_HelpContents", "Help contents", ['F1'], "Main", "help-contents"),
     ("cm_Tutorial", "Interactive tutorial", [], "Main", "help-browser"),
     ("cm_HelpKeyboard", "Keyboard shortcuts help", [], "Main", "input-keyboard"),

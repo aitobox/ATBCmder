@@ -725,6 +725,25 @@ class MainWindow(QMainWindow):
         _bind("cm_VerifyChecksum", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
         _bind("cm_CheckSumVerify", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
         _bind("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
+        _bind("cm_ClearAll", lambda *args, **kwargs: self.cmd_ClearAll(*args, **kwargs))
+        _bind("cm_FullScreen", lambda *args, **kwargs: self.cmd_FullScreen(*args, **kwargs))
+        _bind("cm_Drives", lambda *args, **kwargs: self.cmd_Drives(*args, **kwargs))
+        _bind("cm_HelpContents", lambda *args, **kwargs: self.cmd_HelpContents(*args, **kwargs))
+        _bind("cm_FTPConnect", lambda *args, **kwargs: self.cmd_FTPConnect(*args, **kwargs))
+        _bind("cm_FileDiff", lambda *args, **kwargs: self.cmd_FileDiff(*args, **kwargs))
+        _bind("cm_CompareFiles", lambda *args, **kwargs: self.cmd_CompareFiles(*args, **kwargs))
+        _bind("cm_CompareByContent", lambda *args, **kwargs: self.cmd_CompareByContent(*args, **kwargs))
+        _bind("cm_NextTabCtrl", lambda *args, **kwargs: self.cmd_NextTabCtrl(*args, **kwargs))
+        _bind("cm_PrevTabCtrl", lambda *args, **kwargs: self.cmd_PrevTabCtrl(*args, **kwargs))
+        _bind("cm_NextTab", lambda *args, **kwargs: self.cmd_NextTab(*args, **kwargs))
+        _bind("cm_PrevTab", lambda *args, **kwargs: self.cmd_PrevTab(*args, **kwargs))
+        _bind("cm_FocusSwap", lambda *args, **kwargs: self.cmd_FocusSwap(*args, **kwargs))
+        _bind("cm_ToggleBetweenPanels", lambda *args, **kwargs: self.cmd_ToggleBetweenPanels(*args, **kwargs))
+        _bind("cm_GoToFirst", lambda *args, **kwargs: self.cmd_GoToFirst(*args, **kwargs))
+        _bind("cm_GoToLast", lambda *args, **kwargs: self.cmd_GoToLast(*args, **kwargs))
+        _bind("cm_GoToHome", lambda *args, **kwargs: self.cmd_GoToHome(*args, **kwargs))
+        _bind("cm_GoToRoot", lambda *args, **kwargs: self.cmd_GoToRoot(*args, **kwargs))
+        _bind("cm_GoToParent", lambda *args, **kwargs: self.cmd_GoToParent(*args, **kwargs))
 
         # Populate toolbar items
         self.toolbar_mgr = ToolbarManager()
@@ -4980,6 +4999,57 @@ class MainWindow(QMainWindow):
 
     def cmd_CheckSumVerify(self, *args, **kwargs) -> None:
         return self.cmd_ChecksumVerify(*args, **kwargs)
+
+    def cmd_FullScreen(self) -> None:
+        if self.isFullScreen():
+            self.showNormal()
+        else:
+            self.showFullScreen()
+
+    def cmd_Drives(self) -> None:
+        self.cmd_SrcOpenDrives()
+
+    def cmd_ClearAll(self) -> None:
+        self.cmd_MarkUnmarkAll()
+
+    def cmd_HelpContents(self) -> None:
+        self.cmd_HelpIndex()
+
+    def cmd_FTPConnect(self) -> None:
+        self.cmd_NetworkConnect()
+
+    def cmd_FileDiff(self) -> None:
+        self.cmd_CompareContents()
+
+    def cmd_CompareFiles(self) -> None:
+        self.cmd_CompareContents()
+
+    def cmd_CompareByContent(self) -> None:
+        self.cmd_CompareContents()
+
+    def cmd_NextTabCtrl(self) -> None:
+        self.cmd_NextTab()
+
+    def cmd_PrevTabCtrl(self) -> None:
+        self.cmd_PrevTab()
+
+    def cmd_GoToFirst(self) -> None:
+        self.cmd_GoToFirstEntry()
+
+    def cmd_GoToLast(self) -> None:
+        self.cmd_GoToLastEntry()
+
+    def cmd_GoToHome(self) -> None:
+        self.cmd_ChangeDirToHome()
+
+    def cmd_GoToRoot(self) -> None:
+        self.cmd_ChangeDirToRoot()
+
+    def cmd_GoToParent(self) -> None:
+        self.cmd_ChangeDirToParent()
+
+    def cmd_ToggleBetweenPanels(self) -> None:
+        self.toggle_panel_focus()
 
     def cmd_ShowMainMenu(self, checked: bool) -> None:
         self.menuBar().setVisible(checked)

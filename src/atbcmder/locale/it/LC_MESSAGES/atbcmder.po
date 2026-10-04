@@ -12512,6 +12512,17 @@ msgstr ""
 "Filtro con caratteri jolly, ad es. *.py;*.txt da includere oppur"
 "e *.txt | temp*;*.bak per escludere modelli"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filtro con caratteri jolly: modelli prima di '|' sono inclusi e "
+"i modelli dopo \"|\" sono esclusi dal confronto. Ad esempio, '*."
+"*|*.tmp;*.bak' confronta tutti i file ignorando completamente i "
+"file *.tmp e *.bak."
+
 msgid "Window position and session saved"
 msgstr "Posizione della finestra e sessione salvate"
 

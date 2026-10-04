@@ -12150,6 +12150,15 @@ msgid ""
 "bak to exclude patterns"
 msgstr "檔名萬用字元篩選，例如 *.py;*.txt；用管道符排除無用檔案，例如 *.* | *.tmp;*.bak"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"檔名萬用字元篩選：豎線 '|' 前為包含規則，豎線 '|' 後為排除規則。例如 '*.*|*.tmp;*.bak' 表示比對所有"
+"檔案，但排除全部 *.tmp 與 *.bak 暫存檔案不參與比對。"
+
 msgid "Window position and session saved"
 msgstr "視窗位置和會話已儲存"
 

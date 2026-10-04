@@ -12440,6 +12440,17 @@ msgstr ""
 "Filter zástupných znakov, napr. *.py;*.txt na zahrnutie alebo *."
 "txt | temp*;*.bak na vylúčenie vzorov"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filter zástupných znakov: vzory pred '|' sú zahrnuté a vzory za "
+"'|' sú vylúčené z porovnávania. Napríklad '*.*|*.tmp;*.bak' poro"
+"vnáva všetky súbory, pričom úplne vynecháva všetky súbory *.tmp "
+"a *.bak."
+
 msgid "Window position and session saved"
 msgstr "Pozícia okna a relácia boli uložené"
 

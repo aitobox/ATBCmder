@@ -9499,6 +9499,17 @@ msgstr ""
 "عامل تصفية أحرف البدل، على سبيل المثال. *.py;*.txt للتضمين، أو *"
 ".txt | temp*;*.bak لاستبعاد الأنماط"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"عامل تصفية أحرف البدل: الأنماط قبل '|' تم تضمينها، والأنماط بعد "
+"'|' يتم استبعادها من المقارنة. على سبيل المثال، يقوم '*.*|*.tmp;"
+"*.bak' بمقارنة جميع الملفات مع تخطي أي ملفات *.tmp و*.bak بشكل ك"
+"امل."
+
 msgid "Window position and session saved"
 msgstr "تم حفظ موضع النافذة والجلسة"
 

@@ -12231,6 +12231,15 @@ msgid ""
 "bak to exclude patterns"
 msgstr "ワイルドカードでファイル絞り込み (*.py;*.txt)。「|」の後に除外パターンを指定可能 (*.* | *.bak)"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"ワイルドカード絞り込み:「|」の前の一致ファイルを含め、「|」の後の一致ファイルを除外します。例えば「*.*|*.tmp;*.b"
+"ak」はすべてのファイルを比較対象にしつつ、*.tmp や *.bak ファイルを完全に除外して比較しません。"
+
 msgid "Window position and session saved"
 msgstr "ウィンドウの位置とセッションが保存されました"
 

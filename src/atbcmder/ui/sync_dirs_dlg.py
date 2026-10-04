@@ -1140,7 +1140,9 @@ class SyncDirsDialog(QDialog):
         self.filter_edit.setEditable(True)
         self.filter_edit.setInsertPolicy(QComboBox.InsertPolicy.InsertAtTop)
         self.filter_edit.setFixedWidth(140)
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns"))
+        self.filter_edit.setToolTip(
+            tr("Wildcard filter: patterns before '|' are included, and patterns after '|' are excluded from comparison. For example, '*.*|*.tmp;*.bak' compares all files while completely skipping any *.tmp and *.bak files.")
+        )
 
         settings_layout.addWidget(self.recursive_cb)
         settings_layout.addWidget(self.content_cb)
@@ -2318,7 +2320,9 @@ class SyncDirsDialog(QDialog):
             self.only_selected_cb.setText(tr("Only selected"))
         self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         self.filter_label.setText(tr("Filter:"))
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns"))
+        self.filter_edit.setToolTip(
+            tr("Wildcard filter: patterns before '|' are included, and patterns after '|' are excluded from comparison. For example, '*.*|*.tmp;*.bak' compares all files while completely skipping any *.tmp and *.bak files.")
+        )
         self.show_label.setText(tr("Show:"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
         self.show_copy_right_cb.setToolTip(tr("Show files that need to be copied or updated from Left to Right"))

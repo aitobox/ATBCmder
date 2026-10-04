@@ -12467,6 +12467,17 @@ msgstr ""
 "Wildcard-filter, b.v. *.py;*.txt om op te nemen, of *.txt | temp"
 "*;*.bak om patronen uit te sluiten"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Wildcardfilter: patronen vóór '|' zijn inbegrepen, en patronen n"
+"a '|' zijn uitgesloten van vergelijking. Met '*.*|*.tmp;*.bak' w"
+"orden bijvoorbeeld alle bestanden vergeleken, terwijl alle *.tmp"
+"- en *.bak-bestanden volledig worden overgeslagen."
+
 msgid "Window position and session saved"
 msgstr "Raampositie en sessie opgeslagen"
 

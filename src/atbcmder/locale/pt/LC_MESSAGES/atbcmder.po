@@ -12494,6 +12494,17 @@ msgstr ""
 "Filtro curinga, por ex. *.py;*.txt para incluir ou *.txt | temp*"
 ";*.bak para excluir padrões"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filtro curinga: padrões antes de '|' estão incluídos e padrões a"
+"pós '|' são excluídos da comparação. Por exemplo, '*.*|*.tmp;*.b"
+"ak' compara todos os arquivos enquanto ignora completamente quai"
+"squer arquivos *.tmp e *.bak."
+
 msgid "Window position and session saved"
 msgstr "Posição da janela e sessão salvas"
 

@@ -12420,6 +12420,16 @@ msgstr ""
 "Вилдцард филтер, нпр. *.пи;*.ткт за укључивање или *.ткт | темп*"
 ";*.бак да искључите обрасце"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Вилдцард филтер: обрасци пре '|' су укључени, а обрасци после '|"
+"' искључени су из поређења. На пример, '*.*|*.тмп;*.бак' упоређу"
+"је све датотеке док потпуно прескаче све *.тмп и *.бак датотеке."
+
 msgid "Window position and session saved"
 msgstr "Положај прозора и сесија су сачувани"
 

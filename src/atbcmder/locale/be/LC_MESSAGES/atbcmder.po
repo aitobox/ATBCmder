@@ -12442,6 +12442,17 @@ msgstr ""
 "Фільтр падстаноўных знакаў, напр. *.py;*.txt для ўключэння або *"
 ".txt | temp*;*.bak, каб выключыць шаблоны"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Фільтр падстаноўных знакаў: шаблоны перад '|' уключаны, і шаблон"
+"ы пасля '|' выключаюцца з параўнання. Напрыклад, '*.*|*.tmp;*.ba"
+"k' параўноўвае ўсе файлы, цалкам прапускаючы файлы *.tmp і *.bak"
+"."
+
 msgid "Window position and session saved"
 msgstr "Палажэнне акна і сеанс захаваны"
 

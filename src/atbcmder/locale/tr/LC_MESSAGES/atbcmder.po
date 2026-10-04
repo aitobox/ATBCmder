@@ -12434,6 +12434,17 @@ msgstr ""
 "Joker karakter filtresi, ör. *.py;*.txt ekleyin veya *.txt | tem"
 "p*;*.bak kalıpları hariç tutmak için"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Joker karakter filtresi: '|' öncesindeki desenler dahil edilir v"
+"e '|' sonrasındaki desenler karşılaştırmanın dışında tutulur. Ör"
+"neğin, '*.*|*.tmp;*.bak' tüm dosyaları karşılaştırırken *.tmp ve"
+" *.bak dosyalarını tamamen atlar."
+
 msgid "Window position and session saved"
 msgstr "Pencere konumu ve oturum kaydedildi"
 

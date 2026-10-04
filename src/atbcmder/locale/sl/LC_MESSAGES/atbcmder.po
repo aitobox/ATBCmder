@@ -12440,6 +12440,17 @@ msgstr ""
 "Filter nadomestnih znakov, npr. *.py;*.txt za vključitev ali *.t"
 "xt | temp*;*.bak za izključitev vzorcev"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filter nadomestnih znakov: vzorci pred '|' so vključeni in vzorc"
+"i za '|' so izključeni iz primerjave. Na primer, '*.*|*.tmp;*.ba"
+"k' primerja vse datoteke, medtem ko popolnoma preskoči vse datot"
+"eke *.tmp in *.bak."
+
 msgid "Window position and session saved"
 msgstr "Položaj okna in seja sta shranjena"
 

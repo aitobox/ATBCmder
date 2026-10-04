@@ -12548,6 +12548,17 @@ msgstr ""
 "Filtre avec jokers (*.py;*.txt) ; utilisez '|' pour exclure des "
 "motifs (*.* | *.bak;*.tmp)"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filtre avec jokers : les motifs avant '|' sont inclus, ceux aprè"
+"s '|' sont exclus de la comparaison. Par exemple, '*.*|*.tmp;*.b"
+"ak' compare tous les fichiers tout en ignorant complètement les "
+"fichiers *.tmp et *.bak."
+
 msgid "Window position and session saved"
 msgstr "Position de la fenêtre et session enregistrée"
 

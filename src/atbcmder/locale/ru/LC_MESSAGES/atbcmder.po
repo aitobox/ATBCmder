@@ -12450,6 +12450,17 @@ msgstr ""
 "Маска файлов (*.py;*.txt); символ '|' позволяет исключать шаблон"
 "ы (*.* | *.bak;*.tmp)"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Маска фильтра: шаблоны до '|' включаются, а шаблоны после '|' ис"
+"ключаются из сравнения. Например, '*.*|*.tmp;*.bak' сравнивает в"
+"се файлы, полностью исключая из проверки любые файлы *.tmp и *.b"
+"ak."
+
 msgid "Window position and session saved"
 msgstr "Положение окна и сеанс сохранены."
 

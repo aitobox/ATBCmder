@@ -12397,6 +12397,17 @@ msgstr ""
 "Jokertegn-filter, f.eks. *.py;*.txt å inkludere, eller *.txt | t"
 "emp*;*.bak for å ekskludere mønstre"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Jokertegnfilter: mønstre før '|' er inkludert, og mønstre etter "
+"'|' er utelukket fra sammenligning. For eksempel, '*.*|*.tmp;*.b"
+"ak' sammenligner alle filer mens de hopper over alle *.tmp- og *"
+".bak-filer."
+
 msgid "Window position and session saved"
 msgstr "Vinduposisjon og økt lagret"
 

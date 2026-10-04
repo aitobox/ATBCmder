@@ -12452,6 +12452,17 @@ msgstr ""
 "Filtar zamjenskih znakova, npr. *.py;*.txt za uključivanje ili *"
 ".txt | temp*;*.bak za isključivanje uzoraka"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filtar zamjenskih znakova: obrasci prije '|' su uključeni, a uzo"
+"rci iza '|' isključeni su iz usporedbe. Na primjer, '*.*|*.tmp;*"
+".bak' uspoređuje sve datoteke dok potpuno preskače sve *.tmp i *"
+".bak datoteke."
+
 msgid "Window position and session saved"
 msgstr "Položaj prozora i sesija su spremljeni"
 

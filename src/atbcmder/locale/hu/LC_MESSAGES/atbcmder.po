@@ -12482,6 +12482,17 @@ msgstr ""
 "Helyettesítő karakter szűrő, pl. *.py;*.txt tartalmazni, vagy *."
 "txt | temp*;*.bak a minták kizárásához"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Helyettesítő karakterszűrő: minták a '|' előtt szerepelnek benne"
+", és a minták a \"|\" után ki vannak zárva az összehasonlításból"
+". Például a '*.*|*.tmp;*.bak' összehasonlítja az összes fájlt, m"
+"iközben teljesen kihagy minden *.tmp és *.bak fájlt."
+
 msgid "Window position and session saved"
 msgstr "Az ablak pozíciója és munkamenete mentve"
 

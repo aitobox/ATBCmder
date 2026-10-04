@@ -12514,6 +12514,17 @@ msgstr ""
 "Filtre de comodí, p. ex. *.py;*.txt per incloure, o *.txt | temp"
 ".*;*.bak per excloure patrons"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Filtre comodí: patrons abans de '|' s'inclouen i els patrons des"
+"prés de '|' queden exclosos de la comparació. Per exemple, '*.*|"
+"*.tmp;*.bak' compara tots els fitxers mentre omet completament q"
+"ualsevol fitxer *.tmp i *.bak."
+
 msgid "Window position and session saved"
 msgstr "La posició de la finestra i la sessió s'han desat"
 

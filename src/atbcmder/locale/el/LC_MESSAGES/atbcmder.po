@@ -12546,6 +12546,17 @@ msgstr ""
 "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt για συμπερίληψη ή *.txt | temp"
 "*;*.bak για εξαίρεση μοτίβων"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Φίλτρο μπαλαντέρ: μοτίβα πριν από το '|' περιλαμβάνονται και μοτ"
+"ίβα μετά το '|' εξαιρούνται από τη σύγκριση. Για παράδειγμα, το "
+"'*.*|*.tmp;*.bak' συγκρίνει όλα τα αρχεία ενώ παραλείπει τελείως"
+" οποιαδήποτε αρχεία *.tmp και *.bak."
+
 msgid "Window position and session saved"
 msgstr "Η θέση του παραθύρου και η περίοδος λειτουργίας αποθηκεύτηκαν"
 

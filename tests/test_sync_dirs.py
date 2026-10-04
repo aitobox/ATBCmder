@@ -1633,6 +1633,7 @@ class TestSyncDialogAdvancedUI:
         assert "Files found:" in dlg.status_lbl.text()
         assert "Scan both directories" in dlg.compare_btn.toolTip()
         assert "Recursively dive into all subdirectories" in dlg.recursive_cb.toolTip()
+        assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
 
         # Switch to zh_CN
         setup_i18n(language="zh_CN")
@@ -1668,6 +1669,8 @@ class TestSyncDialogAdvancedUI:
         assert "开始全面扫描比对两边目录" in dlg.compare_btn.toolTip()
         assert "打开同步执行窗口" in dlg.sync_btn.toolTip()
         assert "立刻叫停当前正在进行" in dlg.stop_btn.toolTip()
+        assert "排除规则" in dlg.filter_edit.toolTip()
+        assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
 
         # Switch back to English to restore test environment
         setup_i18n(language="en")

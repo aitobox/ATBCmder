@@ -12224,6 +12224,15 @@ msgstr ""
 "와일드카드 파일 필터 (*.py;*.txt). '|' 기호 뒤에 제외할 패턴 지정 가능 (*.* | *.bak;*."
 "tmp)"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"와일드카드 필터: '|' 앞의 패턴은 포함하고, '|' 뒤의 패턴은 비교에서 제외합니다. 예를 들어 '*.*|*.t"
+"mp;*.bak'는 모든 파일을 비교하지만 *.tmp 및 *.bak 파일은 완전히 제외하여 비교하지 않습니다."
+
 msgid "Window position and session saved"
 msgstr "창 위치 및 세션이 저장되었습니다."
 

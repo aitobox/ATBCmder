@@ -12403,6 +12403,17 @@ msgstr ""
 "Wildcard-filter, f.eks. *.py;*.txt at inkludere, eller *.txt | t"
 "emp*;*.bak for at udelukke mønstre"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Wildcard-filter: mønstre før '|' er inkluderet, og mønstre efter"
+" '|' er udelukket fra sammenligning. For eksempel sammenligner '"
+"*.*|*.tmp;*.bak' alle filer, mens alle *.tmp- og *.bak-filer spr"
+"inges over."
+
 msgid "Window position and session saved"
 msgstr "Vinduesposition og session gemt"
 

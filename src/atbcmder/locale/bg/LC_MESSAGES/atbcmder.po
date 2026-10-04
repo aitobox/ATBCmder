@@ -12505,6 +12505,17 @@ msgstr ""
 "Филтър за заместващи символи, напр. *.py;*.txt за включване или "
 "*.txt | temp*;*.bak за изключване на модели"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"Филтър за заместващи знаци: шаблони преди '|' са включени и шабл"
+"они след '|' са изключени от сравнението. Например '*.*|*.tmp;*."
+"bak' сравнява всички файлове, като напълно пропуска всички *.tmp"
+" и *.bak файлове."
+
 msgid "Window position and session saved"
 msgstr "Позицията на прозореца и сесията са запазени"
 

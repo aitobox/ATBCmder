@@ -12254,6 +12254,15 @@ msgid ""
 "bak to exclude patterns"
 msgstr "文件名通配符过滤，例如 *.py;*.txt；用管道符排除无用文件，例如 *.* | *.tmp;*.bak"
 
+msgid ""
+"Wildcard filter: patterns before '|' are included, and patterns "
+"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
+"*.bak' compares all files while completely skipping any *.tmp an"
+"d *.bak files."
+msgstr ""
+"文件名通配符过滤：竖线 '|' 前为包含规则，竖线 '|' 后为排除规则。例如 '*.*|*.tmp;*.bak' 表示对比所有"
+"文件，但排除全部 *.tmp 和 *.bak 临时文件不参与比对。"
+
 msgid "Window position and session saved"
 msgstr "窗口位置和会话已保存"
 

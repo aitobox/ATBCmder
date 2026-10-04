@@ -438,6 +438,9 @@ class TestSyncDialogUI:
     def test_dialog_operation_cycling(self, qtbot, twin_dirs):
         left, right = twin_dirs
         (left / "f1.txt").write_text("aaa")
+        (right / "f1.txt").write_text("bbbb")
+        os.utime(str(left / "f1.txt"), (2000000000, 2000000000))
+        os.utime(str(right / "f1.txt"), (1000000000, 1000000000))
 
         dlg = SyncDirsDialog(str(left), str(right))
         qtbot.addWidget(dlg)
@@ -1473,6 +1476,69 @@ class TestSyncDialogAdvancedUI:
         for col in range(1, 7):
             assert dlg.table.horizontalHeader().sectionResizeMode(col) == QHeaderView.ResizeMode.Interactive
         dlg.close()
+
+    def test_context_aware_direction_cycling(self, qtbot, twin_dirs):
+        """Test that cycling operation is constrained to physically valid operations for left-only, right-only, and both."""
+        left, right = twin_dirs
+        (left / "only_left.txt").write_text("left")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        item = dlg.diffs[0]
+        assert item.operation == OP_COPY_RIGHT
+
+        # Left-only cycle sequence: OP_COPY_RIGHT -> OP_DO_NOTHING -> OP_DELETE_LEFT -> OP_COPY_RIGHT
+        dlg._cycle_operation(dlg.diffs[0], 0)
+        assert dlg.diffs[0].operation == OP_DO_NOTHING
+        dlg._cycle_operation(dlg.diffs[0], 0)
+        assert dlg.diffs[0].operation == OP_DELETE_LEFT
+        dlg._cycle_operation(dlg.diffs[0], 0)
+        assert dlg.diffs[0].operation == OP_COPY_RIGHT
+        dlg.close()
+
+    def test_filter_with_pipe_exclude_syntax(self, qtbot, twin_dirs):
+        """Test that file filter supports '|' exclusion syntax (e.g. '*.txt | temp* ; *.bak')."""
+        left, right = twin_dirs
+        (left / "good.txt").write_text("1")
+        (left / "temp_file.txt").write_text("2")
+        (left / "old.bak").write_text("3")
+        (left / "code.py").write_text("4")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg.filter_edit.setCurrentText("*.txt | temp* ; *.bak")
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled(), timeout=20000)
+
+        # Only good.txt should be matched
+        assert len(dlg.diffs) == 1
+        assert dlg.diffs[0].rel_path == "good.txt"
+        dlg.close()
+
+    def test_directory_row_double_click_opens_in_finder(self, qtbot, twin_dirs, monkeypatch):
+        """Test that double clicking or pressing Enter on a directory row reveals it in the file manager."""
+        left, right = twin_dirs
+        os.makedirs(left / "sub_folder", exist_ok=True)
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 1, timeout=20000)
+
+        assert dlg.diffs[0].is_directory is True
+
+        revealed_paths = []
+        monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg._reveal_in_finder", lambda p: revealed_paths.append(p))
+
+        # Double click col 0 on the directory row
+        dlg._on_cell_double_clicked(0, 0)
+        assert len(revealed_paths) == 1
+        assert "sub_folder" in revealed_paths[0]
+        dlg.close()
+
 
 
 

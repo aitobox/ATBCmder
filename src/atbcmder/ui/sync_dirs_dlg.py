@@ -148,11 +148,27 @@ class SyncCompareWorker(QThread):
         self._cancelled = True
 
     def _matches_filter(self, name: str) -> bool:
-        """Return True if *name* passes the file-name filter."""
+        """Return True if *name* passes the file-name filter, supporting '|' exclusion patterns."""
         if not self.file_filter or self.file_filter in ("*", "*.*"):
             return True
-        patterns = [p.strip() for p in self.file_filter.split(";") if p.strip()]
-        return any(fnmatch.fnmatch(name, pat) for pat in patterns)
+
+        if "|" in self.file_filter:
+            inc_part, _, exc_part = self.file_filter.partition("|")
+            inc_patterns = [p.strip() for p in inc_part.split(";") if p.strip()]
+            exc_patterns = [p.strip() for p in exc_part.split(";") if p.strip()]
+        else:
+            inc_patterns = [p.strip() for p in self.file_filter.split(";") if p.strip()]
+            exc_patterns = []
+
+        if inc_patterns:
+            if not any(fnmatch.fnmatch(name, pat) for pat in inc_patterns):
+                return False
+
+        if exc_patterns:
+            if any(fnmatch.fnmatch(name, pat) for pat in exc_patterns):
+                return False
+
+        return True
 
     def run(self) -> None:
         results: list[SyncDiffItem] = []
@@ -1699,15 +1715,31 @@ class SyncDirsDialog(QDialog):
             self._open_diff_or_view(diff_item)
 
     def _cycle_operation(self, item: SyncDiffItem, row: int) -> None:
-        """Cycle operation among allowed choices."""
+        """Cycle operation among allowed choices based on left/right side existence."""
         if item.operation == OP_EQUAL:
             return
 
+        has_left = (item.left_size >= 0 or getattr(item, "left_is_dir", False))
+        has_right = (item.right_size >= 0 or getattr(item, "right_is_dir", False))
+
+        if has_left and not has_right:
+            allowed_cycle = [OP_COPY_RIGHT, OP_DO_NOTHING, OP_DELETE_LEFT]
+        elif has_right and not has_left:
+            if self.asymmetric_cb.isChecked():
+                allowed_cycle = [OP_DELETE_RIGHT, OP_DO_NOTHING]
+            else:
+                allowed_cycle = [OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT]
+        else:
+            allowed_cycle = [
+                OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING,
+                OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH
+            ]
+
         try:
-            cur_idx = self._OP_CYCLE.index(item.operation)
-            next_op = self._OP_CYCLE[(cur_idx + 1) % len(self._OP_CYCLE)]
+            cur_idx = allowed_cycle.index(item.operation)
+            next_op = allowed_cycle[(cur_idx + 1) % len(allowed_cycle)]
         except ValueError:
-            next_op = OP_DO_NOTHING
+            next_op = allowed_cycle[0]
 
         # Update model
         new_item = item._replace(operation=next_op)
@@ -1737,7 +1769,14 @@ class SyncDirsDialog(QDialog):
         self._update_status_bar()
 
     def _open_diff_or_view(self, item: SyncDiffItem) -> None:
-        """Launch DiffViewerDialog if both exist, or UniversalViewerDialog if one exists."""
+        """Launch DiffViewerDialog/UniversalViewerDialog for files, or reveal directory in file manager."""
+        if item.is_directory or getattr(item, "left_is_dir", False) or getattr(item, "right_is_dir", False):
+            if os.path.lexists(item.left_path):
+                _reveal_in_finder(item.left_path)
+            elif os.path.lexists(item.right_path):
+                _reveal_in_finder(item.right_path)
+            return
+
         l_exists = os.path.lexists(item.left_path) and not item.is_directory
         r_exists = os.path.lexists(item.right_path) and not item.is_directory
 

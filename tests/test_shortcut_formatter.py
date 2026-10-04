@@ -179,3 +179,26 @@ class TestThemeManagerIntegration:
         res = tm.eventFilter(btn, ev)
         assert res is True
 
+
+class TestExtendedDualTooltips:
+    """Test extended areas: F-keys and Hotkeys settings page."""
+
+    def test_hotkeys_table_item_tooltips(self, qapp) -> None:
+        from atbcmder.ui.options.page_hotkeys import HotkeysPage
+
+        page = HotkeysPage()
+        page.load_settings()
+
+        # Find a row with a known shortcut, e.g., Ctrl+D or Ctrl+\
+        found = False
+        for row in range(page.table.rowCount()):
+            pri_item = page.table.item(row, 2)
+            if pri_item and pri_item.text() and "Ctrl" in pri_item.text():
+                tip = pri_item.toolTip()
+                assert "⌘" in tip
+                assert "Command" in tip
+                found = True
+                break
+        assert found, "Expected to find at least one shortcut with dual tooltip"
+
+

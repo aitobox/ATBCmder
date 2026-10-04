@@ -7,6 +7,7 @@ from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
+from atbcmder.utils.shortcut_formatter import format_dual_shortcut
 
 
 def _cmd_desc(cmd: str) -> str:
@@ -659,7 +660,11 @@ class HotkeysPage(QWidget):
             sec_key = keys[1] if len(keys) > 1 else ""
             
             pri_item = QTableWidgetItem(pri_key)
+            if pri_key:
+                pri_item.setToolTip(format_dual_shortcut(pri_key))
             sec_item = QTableWidgetItem(sec_key)
+            if sec_key:
+                sec_item.setToolTip(format_dual_shortcut(sec_key))
             
             self.table.setItem(row, 2, pri_item)
             self.table.setItem(row, 3, sec_item)

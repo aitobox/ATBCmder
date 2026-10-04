@@ -189,6 +189,8 @@ class RichToolTipManager(QObject):
             # If overflowing bottom, show above widget
             if pos.y() + tip.height() > screen_geo.bottom():
                 pos.setY(widget.mapToGlobal(QPoint(0, 0)).y() - tip.height() - 4)
+            if pos.y() < screen_geo.top():
+                pos.setY(screen_geo.top() + 4)
             # If overflowing right, shift left
             if pos.x() + tip.width() > screen_geo.right():
                 pos.setX(screen_geo.right() - tip.width() - 8)
@@ -242,6 +244,7 @@ def attach_rich_tooltip(target: QWidget, key_or_data: Union[str, TooltipData]) -
     setattr(target, "_rich_tooltip_data", data)
     target.setToolTip(f"{data.title} ({data.shortcut})\n{data.description}" if data.shortcut else f"{data.title}\n{data.description}")
     mgr = RichToolTipManager.instance()
+    target.removeEventFilter(mgr)
     target.installEventFilter(mgr)
 
 

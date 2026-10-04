@@ -1,17 +1,20 @@
 """Tests for tooltip internationalization and translation catalog syncing."""
+from collections.abc import Generator
+
 import pytest
+from PySide6.QtWidgets import QApplication
 
 from atbcmder.core.i18n import change_language, tr
-from atbcmder.ui.tooltip_registry import get_tooltip_data, _build_definitions
+from atbcmder.ui.tooltip_registry import _build_definitions, get_tooltip_data
 
 
 @pytest.fixture(autouse=True)
-def reset_locale():
+def reset_locale() -> Generator[None, None, None]:
     yield
     change_language("en")
 
 
-def test_tooltip_chinese_translation(qapp):
+def test_tooltip_chinese_translation(qapp: QApplication) -> None:
     change_language("zh_CN")
     try:
         data = get_tooltip_data("fkey_F3")
@@ -48,7 +51,7 @@ def test_tooltip_chinese_translation(qapp):
     assert data_en.title == "View File"
 
 
-def test_tooltip_all_keys_translated_in_chinese(qapp):
+def test_tooltip_all_keys_translated_in_chinese(qapp: QApplication) -> None:
     change_language("zh_CN")
     try:
         defs = _build_definitions()
@@ -70,7 +73,7 @@ def test_tooltip_all_keys_translated_in_chinese(qapp):
     ("ru", "Просмотр файла"),
     ("ko", "파일 보기"),
 ])
-def test_tooltip_tier1_languages(qapp, lang, expected_f3_title):
+def test_tooltip_tier1_languages(qapp: QApplication, lang: str, expected_f3_title: str) -> None:
     change_language(lang)
     try:
         data = get_tooltip_data("fkey_F3")

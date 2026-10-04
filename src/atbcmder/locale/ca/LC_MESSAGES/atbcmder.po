@@ -1965,6 +1965,9 @@ msgstr "Tanca la pestanya"
 msgid "Close tab on double-click"
 msgstr "Tanqueu la pestanya fent doble clic"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Tanqueu el diàleg de sincronització de directoris"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Tanca la finestra"
@@ -2119,6 +2122,13 @@ msgstr "Comparar per contingut"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "La comparació per contingut actualment només admet fitxers locals."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Compareu només per mida del fitxer i ignoreu les marques de temp"
+"s; ideal per a unitats FAT o fitxers copiats en zones horàries"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5709,6 +5719,13 @@ msgstr "Imatges"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Imatges (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Cancel·leu immediatament la comparació de directoris o la sincro"
+"nització de fitxers en curs"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6104,6 +6121,13 @@ msgstr "Llicència de per vida: compra única"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Llum"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Limiteu la comparació només als fitxers i carpetes seleccionats "
+"al tauler principal"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7481,6 +7505,13 @@ msgstr ""
 msgid "Open path from history"
 msgstr "Camí obert des de la història"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Obriu el diàleg previ al vol per previsualitzar i executar les o"
+"peracions de còpia i supressió de fitxers"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Obre la pestanya"
@@ -7881,6 +7912,13 @@ msgstr "Pausat"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "En pausa."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Realitzar una comparació de contingut byte a byte; més lent, per"
+"ò captura fitxers diferents encara que les dates coincideixin"
 
 msgid "Permission Denied"
 msgstr "Permís denegat"
@@ -8397,6 +8435,13 @@ msgstr "Reclamat: %1"
 
 msgid "Rectangle"
 msgstr "Rectangle"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Submergeix-te recursivament a tots els subdirectoris per compara"
+"r fitxers a tots els nivells imbricats"
 
 msgid "Redo"
 msgstr "Refer"
@@ -9122,6 +9167,11 @@ msgstr "Escaneja de totes maneres"
 msgid "Scan System"
 msgstr "Sistema d'escaneig"
 
+msgid "Scan both directories and list all differences between them"
+msgstr ""
+"Exploreu els dos directoris i enumereu totes les diferències ent"
+"re ells"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Les estadístiques completades de l'escaneig apareixeran aquí..."
 
@@ -9687,6 +9737,12 @@ msgstr "Seleccioneu el programa"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Seleccioneu el grup de pestanyes:"
+
+msgid "Select the source directory on the left"
+msgstr "Seleccioneu el directori font a l'esquerra"
+
+msgid "Select the target directory on the right"
+msgstr "Seleccioneu el directori de destinació a la dreta"
 
 msgid "SelectAll"
 msgstr "Seleccioneu-ho tot"
@@ -10263,6 +10319,23 @@ msgstr "Mostra la llista de unitats"
 msgid "Show file and directory icons"
 msgstr "Mostra les icones de fitxers i directoris"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "Mostra els fitxers marcats per suprimir-los a una o a dues cares"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Mostra fitxers completament idèntics a les dues cares"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Mostra els fitxers que existeixen a les dues cares, siguin idènt"
+"ics o diferents"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "Mostra els fitxers que cal copiar o actualitzar d'esquerra a dreta"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "Mostra els fitxers que cal copiar o actualitzar de dreta a esquerra"
+
 msgid "Show function key buttons"
 msgstr "Mostra els botons de les tecles de funció"
 
@@ -10273,6 +10346,13 @@ msgstr "Mostra fitxers i carpetes ocults"
 
 msgid "Show hidden path segments"
 msgstr "Mostra els segments de camí ocults"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Mostra elements amb conflictes (com ara fitxer o directori) o en"
+"trades omeses manualment"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10302,6 +10382,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Mostra o amaga els botons de les tecles de funció (F3-F10) a la "
 "part inferior"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Mostra els fitxers orfes que només existeixen en un costat"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10878,6 +10961,14 @@ msgstr "Estira les imatges"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Estireu només imatges grans"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Mirall estricte d'esquerra a dreta: els fitxers només a la dreta"
+" se suprimiran i els fitxers més nous a la dreta no es sobreescr"
+"iuran a l'esquerra"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12415,6 +12506,13 @@ msgstr "Filtre de comodí, p. ex. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Filtre de comodí, p. ex. *.py;*.txt o *.txt | temp.*;*.bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Filtre de comodí, p. ex. *.py;*.txt per incloure, o *.txt | temp"
+".*;*.bak per excloure patrons"
 
 msgid "Window position and session saved"
 msgstr "La posició de la finestra i la sessió s'han desat"

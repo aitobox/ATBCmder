@@ -1912,6 +1912,9 @@ msgstr "タブを閉じる"
 msgid "Close tab on double-click"
 msgstr "ダブルクリックでタブを閉じる"
 
+msgid "Close the directory synchronization dialog"
+msgstr "ディレクトリ同期ダイアログを閉じる"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "ウィンドウを閉じる"
@@ -2066,6 +2069,11 @@ msgstr "ファイル内容で比較"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "内容による比較は現在、ローカル ファイルのみをサポートしています。"
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr "日時は無視しサイズだけで比較。FATドライブやタイムゾーンをまたいだコピーに便利"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5600,6 +5608,11 @@ msgstr "画像"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "画像ファイル (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr "現在実行中の比較スキャンや同期処理を直ちに中止"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -5985,6 +5998,11 @@ msgstr "生涯ライセンス - 1 回限りの購入"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "ライト"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr "メインパネルで現在選択されているファイルやフォルダーのみを対象に比較"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7340,6 +7358,11 @@ msgstr "macOS アクティビティモニタを開いてシステムプロセス
 msgid "Open path from history"
 msgstr "歴史から道を開く"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr "確認ダイアログを開き、マークされたコピーや削除を安全に実行"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "タブを開く"
@@ -7736,6 +7759,11 @@ msgstr "一時停止"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "一時停止しました。"
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr "バイト単位でファイル内容を比較。少し時間はかかりますが、日付が一致していても違いを検出"
 
 msgid "Permission Denied"
 msgstr "アクセスが拒否されました"
@@ -8247,6 +8275,11 @@ msgstr "回収されました: %1"
 
 msgid "Rectangle"
 msgstr "矩形"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr "すべてのサブディレクトリを再帰的に巡回し、深い階層のファイルまで漏れなく比較"
 
 msgid "Redo"
 msgstr "やり直し"
@@ -8954,6 +8987,9 @@ msgstr "そのままスキャン"
 msgid "Scan System"
 msgstr "システムをスキャン"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "両方のディレクトリをスキャンしてすべてのファイル差分を一覧表示"
+
 msgid "Scan completed insights will appear here..."
 msgstr "スキャンが完了した分析情報がここに表示されます..."
 
@@ -9488,6 +9524,12 @@ msgstr "プログラムを選択する"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "タブセットを選択してください："
+
+msgid "Select the source directory on the left"
+msgstr "比べる元の左側ディレクトリを選択"
+
+msgid "Select the target directory on the right"
+msgstr "比べる対象の右側ディレクトリを選択"
 
 msgid "SelectAll"
 msgstr "すべて選択"
@@ -10062,6 +10104,21 @@ msgstr "ドライブリストを表示"
 msgid "Show file and directory icons"
 msgstr "ファイルとディレクトリのアイコンを表示する"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "削除対象としてマークされたファイルを表示 (片側または両側)"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "左右で完全に一致している、何もしなくてよいファイルを表示"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "左右両方に存在するファイルを表示 (同一・不一致を問わず)"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "左から右へコピーまたは更新が必要なファイルを表示"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "右から左へコピーまたは更新が必要なファイルを表示"
+
 msgid "Show function key buttons"
 msgstr "ファンクションキーボタンを表示"
 
@@ -10072,6 +10129,11 @@ msgstr "隠しファイルとフォルダーを表示する"
 
 msgid "Show hidden path segments"
 msgstr "非表示のパスセグメントを表示"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr "ファイルとフォルダーの不一致などの競合項目や、スキップ設定された項目を表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10097,6 +10159,9 @@ msgstr "下部のコマンドライン入力バーを表示または非表示に
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "下部のファンクション キー ボタン (F3 ～ F10) を表示または非表示にします。"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "片方にしか存在しない孤立ファイルを表示"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10668,6 +10733,11 @@ msgstr "ストレッチ画像"
 msgid "Stretch only large images"
 msgstr "大きな画像のみを引き伸ばす"
 
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr "左を基準にした一方向ミラーリング。右側のみのファイルは削除され、右側が新しくても左側には逆流しません"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
 msgstr "文字列からファイルへ"
@@ -10734,7 +10804,7 @@ msgid "Swap Focus Between Panels"
 msgstr "パネル間でフォーカスを交換する"
 
 msgid "Swap Left and Right directories and re-compare"
-msgstr "左右のディレクトリを入れ替えて再比較"
+msgstr "左右のディレクトリを入れ替えてすぐに再比較"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
@@ -12155,6 +12225,11 @@ msgstr "ワイルドカードフィルター、例: *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "ワイルドカードフィルター (例: *.py;*.txt または *.txt | temp*;*.bak)"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr "ワイルドカードでファイル絞り込み (*.py;*.txt)。「|」の後に除外パターンを指定可能 (*.* | *.bak)"
 
 msgid "Window position and session saved"
 msgstr "ウィンドウの位置とセッションが保存されました"

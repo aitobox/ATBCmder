@@ -1890,6 +1890,9 @@ msgstr "關閉標籤页"
 msgid "Close tab on double-click"
 msgstr "双击關閉標籤页"
 
+msgid "Close the directory synchronization dialog"
+msgstr "關閉目錄同步視窗"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "關閉 視窗"
@@ -2045,6 +2048,11 @@ msgstr "依檔案內容比較"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "按內容比較目前僅支援本機檔案。"
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr "不看修改時間，兩邊檔案大小一樣就視為完全相同；適合跨時區拷貝或時間錯亂的情況"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5573,6 +5581,11 @@ msgstr "图像"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "圖片檔案 (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr "立刻叫停目前正在進行的比對掃描或同步傳輸"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -5958,6 +5971,11 @@ msgstr "終身授權 — 一次性購買"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "淺色模式"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr "只比對主面板中目前選取的檔案和資料夾，不用掃整盤"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7309,6 +7327,11 @@ msgstr "開啟 macOS 活動監視器進行系統程序管理"
 msgid "Open path from history"
 msgstr "開啟 路徑 从 历史"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr "打開同步執行視窗，最後確認並執行選定的複製和刪除操作"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "開啟 標籤页"
@@ -7703,6 +7726,11 @@ msgstr "已暫停"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "已暫停。"
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr "逐位元組比對檔案內容；速度稍慢，但就算修改時間完全一樣也能找出內容差異"
 
 msgid "Permission Denied"
 msgstr "存取遭拒"
@@ -8212,6 +8240,11 @@ msgstr "已回收: %1"
 
 msgid "Rectangle"
 msgstr "矩形"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr "深入遞迴比對所有子目錄，連同深層巢狀檔案一併檢查"
 
 msgid "Redo"
 msgstr "重做"
@@ -8917,6 +8950,9 @@ msgstr "仍然掃描"
 msgid "Scan System"
 msgstr "掃描系統"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "開始全面掃描比對兩邊目錄，找出所有差異檔案"
+
 msgid "Scan completed insights will appear here..."
 msgstr "掃描完成後，分析洞察將顯示於此..."
 
@@ -9415,6 +9451,12 @@ msgstr "選擇程序"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "選擇標籤组："
+
+msgid "Select the source directory on the left"
+msgstr "選擇左側目錄作為比對源"
+
+msgid "Select the target directory on the right"
+msgstr "選擇右側目錄作為比對目標"
 
 msgid "SelectAll"
 msgstr "全選"
@@ -9989,6 +10031,21 @@ msgstr "顯示驱动器列表"
 msgid "Show file and directory icons"
 msgstr "顯示檔案和目錄圖示"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "顯示兩邊待刪除的孤立檔案或標記清理項"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "顯示兩邊完全一樣、無需任何同步操作的檔案"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "顯示兩邊同時存在的檔案（不管內容一不一樣）"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "顯示需要從左邊複製或覆蓋到右邊的檔案"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "顯示需要從右邊複製或覆蓋到左邊的檔案"
+
 msgid "Show function key buttons"
 msgstr "顯示功能鍵按鈕"
 
@@ -9999,6 +10056,11 @@ msgstr "顯示隱藏的檔案和檔案夹"
 
 msgid "Show hidden path segments"
 msgstr "顯示隱藏的路徑段"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr "顯示有衝突的項（比如一邊是檔案一邊是資料夾）或被手動略過不處理的檔案"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10025,6 +10087,9 @@ msgstr "顯示或隱藏底部命令列輸入列"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "顯示或隱藏底部的功能鍵按鈕（F3-F10）"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "顯示孤立檔案：那些只在左邊或者只在右邊單獨存在的檔案"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10596,6 +10661,11 @@ msgstr "拉伸图像"
 msgid "Stretch only large images"
 msgstr "仅拉伸大图像"
 
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr "以左邊為準做單向鏡像：右側多出來的檔案會被刪掉，右側較新的檔案也不會倒灌回左側"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
 msgstr "字符串 到 檔案"
@@ -10662,7 +10732,7 @@ msgid "Swap Focus Between Panels"
 msgstr "在面板间切换焦点"
 
 msgid "Swap Left and Right directories and re-compare"
-msgstr "交換左右目錄並重新比較"
+msgstr "對調左右目錄位置並立即重新比對"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
@@ -12074,6 +12144,11 @@ msgstr "通配符過濾器，例如*.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "萬用字元篩選器，例如 *.py;*.txt 或 *.txt | temp*;*.bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr "檔名萬用字元篩選，例如 *.py;*.txt；用管道符排除無用檔案，例如 *.* | *.tmp;*.bak"
 
 msgid "Window position and session saved"
 msgstr "視窗位置和會話已儲存"

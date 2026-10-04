@@ -1955,6 +1955,9 @@ msgstr "Închide fila"
 msgid "Close tab on double-click"
 msgstr "Închideți fila la dublu clic"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Închideți dialogul de sincronizare a directorului"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Închideți fereastra"
@@ -2109,6 +2112,14 @@ msgstr "Comparați după conținut"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "Compararea după conținut în prezent acceptă numai fișiere locale."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Comparați numai după dimensiunea fișierului și ignorați marcajel"
+"e de timp; ideal pentru unități FAT sau fișiere copiate în zonel"
+"e orare"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5702,6 +5713,13 @@ msgstr "Imagini"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Imagini (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Anulați imediat compararea directorului în curs sau sincronizare"
+"a fișierelor"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6095,6 +6113,13 @@ msgstr "Licență pe viață — Achiziție unică"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Lumină"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Limitați comparația numai la fișierele și folderele selectate în"
+" panoul principal"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7472,6 +7497,13 @@ msgstr ""
 msgid "Open path from history"
 msgstr "Calea deschisă din istorie"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Deschideți dialogul înainte de zbor pentru a previzualiza și exe"
+"cuta operațiunile de copiere și ștergere a fișierului"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Deschide fila"
@@ -7872,6 +7904,13 @@ msgstr "Pauzat"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Paused."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Efectuați compararea conținutului octet cu octet; mai lent, dar "
+"prinde fișiere diferite chiar dacă datele se potrivesc"
 
 msgid "Permission Denied"
 msgstr "Permisiune refuzată"
@@ -8390,6 +8429,13 @@ msgstr "Recuperat: %1"
 
 msgid "Rectangle"
 msgstr "dreptunghi"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Scufundați recursiv în toate subdirectoarele pentru a compara fi"
+"șierele de la fiecare nivel imbricat"
 
 msgid "Redo"
 msgstr "Reface"
@@ -9115,6 +9161,9 @@ msgstr "Scanează oricum"
 msgid "Scan System"
 msgstr "Sistem de scanare"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Scanați ambele directoare și enumerați toate diferențele dintre ele"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Perspectivele finalizate de scanare vor apărea aici..."
 
@@ -9681,6 +9730,12 @@ msgstr "Select program"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Selectați setul de file:"
+
+msgid "Select the source directory on the left"
+msgstr "Selectați directorul sursă din stânga"
+
+msgid "Select the target directory on the right"
+msgstr "Selectați directorul țintă din dreapta"
 
 msgid "SelectAll"
 msgstr "Selectați toate"
@@ -10255,6 +10310,29 @@ msgstr "Afișează lista cu mașini"
 msgid "Show file and directory icons"
 msgstr "Show file and directory icons"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Afișați fișierele marcate pentru ștergere pe una sau pe ambele p"
+"ărți"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Afișați fișiere care sunt complet identice pe ambele părți"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Afișați fișierele care există pe ambele părți, indiferent dacă s"
+"unt identice sau diferite"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Afișați fișierele care trebuie copiate sau actualizate de la stâ"
+"nga la dreapta"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Afișați fișierele care trebuie copiate sau actualizate de la dre"
+"apta la stânga"
+
 msgid "Show function key buttons"
 msgstr "Afișați butoanele tastelor funcționale"
 
@@ -10265,6 +10343,13 @@ msgstr "Show hidden files and folders"
 
 msgid "Show hidden path segments"
 msgstr "Afișați segmentele de drum ascunse"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Afișați elementele cu conflicte (cum ar fi fișier vs director) s"
+"au intrări omise manual"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10294,6 +10379,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Afișați sau ascundeți butoanele tastelor funcționale (F3-F10) în"
 " partea de jos"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Afișați fișierele orfane care există doar pe o singură parte"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10870,6 +10958,14 @@ msgstr "Imagini întinse"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Întindeți numai imagini mari"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Oglindă strictă de la stânga la dreapta: fișierele din dreapta v"
+"or fi șterse, iar fișierele mai noi din dreapta nu se vor supras"
+"crie din stânga"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12402,6 +12498,13 @@ msgstr "Filtru wildcard, de ex. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Filtru wildcard, de ex. *.py;*.txt sau *.txt | temp.*;*.bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Filtru wildcard, de ex. *.py;*.txt pentru a include sau *.txt | "
+"temp.*;*.bak pentru a exclude modele"
 
 msgid "Window position and session saved"
 msgstr "Poziția ferestrei și sesiunea au fost salvate"

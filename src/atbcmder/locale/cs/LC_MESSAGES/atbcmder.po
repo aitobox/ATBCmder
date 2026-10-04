@@ -1938,6 +1938,9 @@ msgstr "Zavřít kartu"
 msgid "Close tab on double-click"
 msgstr "Zavřít kartu poklepáním"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Zavřete dialogové okno synchronizace adresáře"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "CloseWindow"
@@ -2092,6 +2095,14 @@ msgstr "Porovnejte podle obsahu"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "Porovnat podle obsahu aktuálně podporuje pouze místní soubory."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Porovnávejte pouze podle velikosti souboru a ignorujte časová ra"
+"zítka; ideální pro jednotky FAT nebo soubory kopírované v různýc"
+"h časových pásmech"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5666,6 +5677,13 @@ msgstr "Obrázky"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Obrázky (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Okamžitě zrušte probíhající porovnávání adresářů nebo synchroniz"
+"aci souborů"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6056,6 +6074,11 @@ msgstr "Doživotní licence — jednorázový nákup"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Světlo"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr "Omezte srovnání pouze na soubory a složky vybrané na hlavním panelu"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7423,6 +7446,13 @@ msgstr "Otevřete macOS Activity Monitor pro správu systémových procesů"
 msgid "Open path from history"
 msgstr "Otevřená cesta z historie"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Chcete-li zobrazit náhled a provést operace kopírování a mazání "
+"souborů, otevřete dialogové okno před výstupem"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Otevřít kartu"
@@ -7823,6 +7853,13 @@ msgstr "Pozastaveno"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Pozastaveno."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Provádějte porovnání obsahu bajt po bajtu; pomalejší, ale zachyt"
+"í různé soubory, i když se data shodují"
 
 msgid "Permission Denied"
 msgstr "Povolení odepřeno"
@@ -8339,6 +8376,13 @@ msgstr "Obnoveno: %1"
 
 msgid "Rectangle"
 msgstr "Obdélník"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Rekurzivně se ponořte do všech podadresářů a porovnejte soubory "
+"na všech vnořených úrovních"
 
 msgid "Redo"
 msgstr "Znovu"
@@ -9053,6 +9097,9 @@ msgstr "Každopádně skenovat"
 msgid "Scan System"
 msgstr "Systém skenování"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Prohledejte oba adresáře a vypište všechny rozdíly mezi nimi"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Zde se zobrazí dokončené statistiky skenování..."
 
@@ -9612,6 +9659,12 @@ msgstr "Vyberte program"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Vybrat sadu karet:"
+
+msgid "Select the source directory on the left"
+msgstr "Vyberte zdrojový adresář vlevo"
+
+msgid "Select the target directory on the right"
+msgstr "Vpravo vyberte cílový adresář"
 
 msgid "SelectAll"
 msgstr "Vybrat vše"
@@ -10188,6 +10241,27 @@ msgstr "Zobrazit seznam disků"
 msgid "Show file and directory icons"
 msgstr "Zobrazit ikony souborů a adresářů"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "Zobrazit soubory označené ke smazání na jedné nebo obou stranách"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Zobrazit soubory, které jsou na obou stranách zcela identické"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Zobrazit soubory, které existují na obou stranách, ať už jsou to"
+"tožné nebo odlišné"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Zobrazte soubory, které je třeba zkopírovat nebo aktualizovat zl"
+"eva doprava"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Zobrazit soubory, které je třeba zkopírovat nebo aktualizovat zp"
+"rava doleva"
+
 msgid "Show function key buttons"
 msgstr "Zobrazit tlačítka funkčních kláves"
 
@@ -10198,6 +10272,13 @@ msgstr "Zobrazit skryté soubory a složky"
 
 msgid "Show hidden path segments"
 msgstr "Zobrazit skryté segmenty cesty"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Zobrazit položky s konflikty (jako soubor vs adresář) nebo ručně"
+" přeskočené položky"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10225,6 +10306,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Zobrazí nebo skryje tlačítka funkčních kláves (F3-F10) ve spodní"
 " části"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Zobrazit osiřelé soubory, které existují pouze na jedné straně"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10797,6 +10881,13 @@ msgstr "Roztáhnout obrázky"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Roztahujte pouze velké obrázky"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Přísné zrcadlení zleva doprava: soubory budou smazány pouze vpra"
+"vo a novější pravé soubory nebudou přepsány vlevo"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12319,6 +12410,13 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr ""
 "Filtr zástupných znaků, např. *.py;*.txt nebo *.txt | teplota*;*"
 ".bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Filtr zástupných znaků, např. *.py;*.txt pro zahrnutí nebo *.txt"
+" | temp*;*.bak pro vyloučení vzorů"
 
 msgid "Window position and session saved"
 msgstr "Pozice okna a relace uloženy"

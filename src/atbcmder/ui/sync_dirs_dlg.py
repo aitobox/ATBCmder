@@ -1076,6 +1076,7 @@ class SyncDirsDialog(QDialog):
         dir_layout.addWidget(self.left_label)
         self.left_dir_edit = QLineEdit(self.left_dir, self)
         self.left_browse_btn = QPushButton("...", self)
+        self.left_browse_btn.setToolTip(tr("Select the source directory on the left"))
         self.left_browse_btn.setFixedWidth(30)
         self.left_browse_btn.setStyleSheet("padding: 2px 4px;")
         self.left_browse_btn.clicked.connect(self._browse_left_dir)
@@ -1095,6 +1096,7 @@ class SyncDirsDialog(QDialog):
         dir_layout.addWidget(self.right_label)
         self.right_dir_edit = QLineEdit(self.right_dir, self)
         self.right_browse_btn = QPushButton("...", self)
+        self.right_browse_btn.setToolTip(tr("Select the target directory on the right"))
         self.right_browse_btn.setFixedWidth(30)
         self.right_browse_btn.setStyleSheet("padding: 2px 4px;")
         self.right_browse_btn.clicked.connect(self._browse_right_dir)
@@ -1108,17 +1110,22 @@ class SyncDirsDialog(QDialog):
         settings_layout = QHBoxLayout(self.settings_group)
 
         self.recursive_cb = QCheckBox(tr("Compare subdirectories"), self.settings_group)
+        self.recursive_cb.setToolTip(tr("Recursively dive into all subdirectories to compare files across every nested level"))
         self.recursive_cb.setChecked(True)
 
         self.content_cb = QCheckBox(tr("Compare by content"), self.settings_group)
+        self.content_cb.setToolTip(tr("Perform byte-by-byte content comparison; slower, but catches differing files even if dates match"))
         self.ignore_date_cb = QCheckBox(tr("Ignore date"), self.settings_group)
+        self.ignore_date_cb.setToolTip(tr("Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones"))
         self.content_cb.toggled.connect(self._on_content_toggled)
         self.asymmetric_cb = QCheckBox(
             tr("Asymmetric (Left -> Right Mirror)"), self.settings_group
         )
+        self.asymmetric_cb.setToolTip(tr("Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left"))
         self.asymmetric_cb.stateChanged.connect(self._on_asymmetric_changed)
 
         self.only_selected_cb = QCheckBox(tr("Only selected"), self.settings_group)
+        self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         if self.selected_items:
             self.only_selected_cb.setChecked(True)
             self.only_selected_cb.setEnabled(True)
@@ -1133,7 +1140,7 @@ class SyncDirsDialog(QDialog):
         self.filter_edit.setEditable(True)
         self.filter_edit.setInsertPolicy(QComboBox.InsertPolicy.InsertAtTop)
         self.filter_edit.setFixedWidth(140)
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"))
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns"))
 
         settings_layout.addWidget(self.recursive_cb)
         settings_layout.addWidget(self.content_cb)
@@ -1152,24 +1159,31 @@ class SyncDirsDialog(QDialog):
         filter_bar.addWidget(self.show_label)
 
         self.show_copy_right_cb = QCheckBox(tr("→ Copy Right"), self)
+        self.show_copy_right_cb.setToolTip(tr("Show files that need to be copied or updated from Left to Right"))
         self.show_copy_right_cb.setChecked(True)
 
         self.show_copy_left_cb = QCheckBox(tr("← Copy Left"), self)
+        self.show_copy_left_cb.setToolTip(tr("Show files that need to be copied or updated from Right to Left"))
         self.show_copy_left_cb.setChecked(True)
 
         self.show_delete_cb = QCheckBox(tr("✕ Delete"), self)
+        self.show_delete_cb.setToolTip(tr("Show files marked for deletion on either or both sides"))
         self.show_delete_cb.setChecked(True)
 
         self.show_equal_cb = QCheckBox(tr("= Equal"), self)
+        self.show_equal_cb.setToolTip(tr("Show files that are completely identical on both sides"))
         self.show_equal_cb.setChecked(False)
 
         self.show_conflict_cb = QCheckBox(tr("≠ Conflict / Skip"), self)
+        self.show_conflict_cb.setToolTip(tr("Show items with conflicts (like file vs directory) or manually skipped entries"))
         self.show_conflict_cb.setChecked(True)
 
         self.show_duplicates_cb = QCheckBox(tr("Duplicates"), self)
+        self.show_duplicates_cb.setToolTip(tr("Show files that exist on both sides, whether identical or different"))
         self.show_duplicates_cb.setChecked(True)
 
         self.show_singles_cb = QCheckBox(tr("Singles"), self)
+        self.show_singles_cb.setToolTip(tr("Show orphan files that exist on one side only"))
         self.show_singles_cb.setChecked(True)
 
         for cb in (
@@ -1226,17 +1240,23 @@ class SyncDirsDialog(QDialog):
         # -- Action buttons --
         btn_layout = QHBoxLayout()
         self.compare_btn = QPushButton(tr("Compare"), self)
+        self.compare_btn.setToolTip(tr("Scan both directories and list all differences between them"))
         self.compare_btn.clicked.connect(self._on_compare)
 
         self.sync_btn = QPushButton(tr("Synchronize"), self)
+        self.sync_btn.setToolTip(tr("Open pre-flight dialog to preview and execute the file copy and delete operations"))
         self.sync_btn.setEnabled(False)
         self.sync_btn.clicked.connect(self._on_sync)
 
         self.stop_btn = QPushButton(tr("Stop"), self)
+        self.stop_btn.setToolTip(tr("Immediately cancel the ongoing directory comparison or file synchronization"))
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
 
         self.btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
+        close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
+        if close_btn:
+            close_btn.setToolTip(tr("Close the directory synchronization dialog"))
         self.btn_box.rejected.connect(self.close)
 
         btn_layout.addWidget(self.compare_btn)
@@ -2280,26 +2300,40 @@ class SyncDirsDialog(QDialog):
         self.setWindowTitle(tr("Synchronize Directories"))
         self.left_label.setText(tr("Left:"))
         self.right_label.setText(tr("Right:"))
+        self.left_browse_btn.setToolTip(tr("Select the source directory on the left"))
+        self.right_browse_btn.setToolTip(tr("Select the target directory on the right"))
+        self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
         self.settings_group.setTitle(tr("Synchronize Settings"))
         self.recursive_cb.setText(tr("Compare subdirectories"))
+        self.recursive_cb.setToolTip(tr("Recursively dive into all subdirectories to compare files across every nested level"))
         self.content_cb.setText(tr("Compare by content"))
+        self.content_cb.setToolTip(tr("Perform byte-by-byte content comparison; slower, but catches differing files even if dates match"))
         self.ignore_date_cb.setText(tr("Ignore date"))
+        self.ignore_date_cb.setToolTip(tr("Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones"))
         self.asymmetric_cb.setText(tr("Asymmetric (Left -> Right Mirror)"))
+        self.asymmetric_cb.setToolTip(tr("Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left"))
         if self.selected_items:
             self.only_selected_cb.setText(safe_tr("Only selected (%d)", len(self.selected_items)))
         else:
             self.only_selected_cb.setText(tr("Only selected"))
+        self.only_selected_cb.setToolTip(tr("Limit comparison only to the files and folders selected in the main panel"))
         self.filter_label.setText(tr("Filter:"))
-        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"))
-        self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
+        self.filter_edit.setToolTip(tr("Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns"))
         self.show_label.setText(tr("Show:"))
         self.show_copy_right_cb.setText(tr("→ Copy Right"))
+        self.show_copy_right_cb.setToolTip(tr("Show files that need to be copied or updated from Left to Right"))
         self.show_copy_left_cb.setText(tr("← Copy Left"))
+        self.show_copy_left_cb.setToolTip(tr("Show files that need to be copied or updated from Right to Left"))
         self.show_delete_cb.setText(tr("✕ Delete"))
+        self.show_delete_cb.setToolTip(tr("Show files marked for deletion on either or both sides"))
         self.show_equal_cb.setText(tr("= Equal"))
+        self.show_equal_cb.setToolTip(tr("Show files that are completely identical on both sides"))
         self.show_conflict_cb.setText(tr("≠ Conflict / Skip"))
+        self.show_conflict_cb.setToolTip(tr("Show items with conflicts (like file vs directory) or manually skipped entries"))
         self.show_duplicates_cb.setText(tr("Duplicates"))
+        self.show_duplicates_cb.setToolTip(tr("Show files that exist on both sides, whether identical or different"))
         self.show_singles_cb.setText(tr("Singles"))
+        self.show_singles_cb.setToolTip(tr("Show orphan files that exist on one side only"))
         self.table.setHorizontalHeaderLabels([
             tr("Relative Path"),
             tr("Left Size"),
@@ -2310,11 +2344,15 @@ class SyncDirsDialog(QDialog):
             tr("Status"),
         ])
         self.compare_btn.setText(tr("Compare"))
+        self.compare_btn.setToolTip(tr("Scan both directories and list all differences between them"))
         self.sync_btn.setText(tr("Synchronize"))
+        self.sync_btn.setToolTip(tr("Open pre-flight dialog to preview and execute the file copy and delete operations"))
         self.stop_btn.setText(tr("Stop"))
+        self.stop_btn.setToolTip(tr("Immediately cancel the ongoing directory comparison or file synchronization"))
         close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
         if close_btn:
             close_btn.setText(tr("Close"))
+            close_btn.setToolTip(tr("Close the directory synchronization dialog"))
 
         # Retranslate status column in existing table rows
         for row in range(self.table.rowCount()):

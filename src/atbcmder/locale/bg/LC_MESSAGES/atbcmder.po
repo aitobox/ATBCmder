@@ -1957,6 +1957,9 @@ msgstr "Затваряне на раздела"
 msgid "Close tab on double-click"
 msgstr "Затворете раздела при двукратно щракване"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Затворете диалоговия прозорец за синхронизиране на директория"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "CloseWindow"
@@ -2111,6 +2114,14 @@ msgstr "Сравнете по съдържание"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "Сравнението по съдържание в момента поддържа само локални файлове."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Сравнете само по размер на файла и игнорирайте времевите отпечат"
+"ъци; идеален за FAT устройства или файлове, копирани през часови"
+" зони"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5702,6 +5713,13 @@ msgstr "Изображения"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Изображения (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Незабавно отменете текущото сравнение на директории или синхрони"
+"зиране на файлове"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6093,6 +6111,13 @@ msgstr "Доживотен лиценз — еднократна покупка"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "светлина"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Ограничете сравнението само до файловете и папките, избрани в гл"
+"авния панел"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7465,6 +7490,13 @@ msgstr "Отворете macOS Activity Monitor за управление на �
 msgid "Open path from history"
 msgstr "Отворен път от историята"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Отворете диалоговия прозорец преди полет, за да прегледате и изп"
+"ълните операциите за копиране и изтриване на файла"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Отворете раздела"
@@ -7865,6 +7897,13 @@ msgstr "Задържано"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "На пауза."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Извършване на сравнение на съдържание байт по байт; по-бавно, но"
+" улавя различни файлове, дори ако датите съвпадат"
 
 msgid "Permission Denied"
 msgstr "Разрешението е отказано"
@@ -8383,6 +8422,13 @@ msgstr "Възстановено: %1"
 
 msgid "Rectangle"
 msgstr "Правоъгълник"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Рекурсивно се потопете във всички поддиректории, за да сравните "
+"файлове на всяко вложено ниво"
 
 msgid "Redo"
 msgstr "Повторете"
@@ -9108,6 +9154,9 @@ msgstr "Сканирайте все пак"
 msgid "Scan System"
 msgstr "Сканираща система"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Сканирайте и двете директории и избройте всички разлики между тях"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Статистиката за завършеното сканиране ще се покаже тук..."
 
@@ -9675,6 +9724,12 @@ msgstr "Изберете програма"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Изберете набор от раздели:"
+
+msgid "Select the source directory on the left"
+msgstr "Изберете изходната директория отляво"
+
+msgid "Select the target directory on the right"
+msgstr "Изберете целевата директория вдясно"
 
 msgid "SelectAll"
 msgstr "Изберете всички"
@@ -10249,6 +10304,29 @@ msgstr "Показване на списък с устройства"
 msgid "Show file and directory icons"
 msgstr "Показване на икони на файлове и директории"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Показване на файлове, маркирани за изтриване от едната или от дв"
+"ете страни"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Показване на файлове, които са напълно идентични от двете страни"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Показване на файлове, които съществуват от двете страни, независ"
+"имо дали са идентични или различни"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Показване на файлове, които трябва да бъдат копирани или актуали"
+"зирани отляво надясно"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Показване на файлове, които трябва да бъдат копирани или актуали"
+"зирани от дясно на ляво"
+
 msgid "Show function key buttons"
 msgstr "Показване на бутоните на функционалните клавиши"
 
@@ -10259,6 +10337,13 @@ msgstr "Показване на скрити файлове и папки"
 
 msgid "Show hidden path segments"
 msgstr "Показване на скрити сегменти от пътя"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Показване на елементи с конфликти (като файл срещу директория) и"
+"ли ръчно пропуснати записи"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10288,6 +10373,11 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Показване или скриване на бутоните на функционалните клавиши (F3"
 "-F10) в долната част"
+
+msgid "Show orphan files that exist on one side only"
+msgstr ""
+"Показване на осиротели файлове, които съществуват само от едната"
+" страна"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10866,6 +10956,13 @@ msgstr "Разтеглени изображения"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Разтягайте само големи изображения"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Строго огледално отляво надясно: файловете само вдясно ще бъдат "
+"изтрити, а по-новите десни файлове няма да презапишат левия"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12400,6 +12497,13 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr ""
 "Филтър за заместващи символи, напр. *.py;*.txt или *.txt | темп*"
 ";*.бак"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Филтър за заместващи символи, напр. *.py;*.txt за включване или "
+"*.txt | temp*;*.bak за изключване на модели"
 
 msgid "Window position and session saved"
 msgstr "Позицията на прозореца и сесията са запазени"

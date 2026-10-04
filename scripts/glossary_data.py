@@ -81,11 +81,23 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': 'Bild auswählen...',
               'Clear': 'Löschen',
               'Close Locked Tab': 'Gesperrten Tab schließen',
+              'Close the directory synchronization dialog': 'Verzeichnissynchronisation-Fenster schließen',
               'CmdLineInPath': 'Befehlszeile im aktuellen Pfad',
               'Color:': 'Farbe:',
               'Coming soon': 'Demnächst verfügbar',
               'Compare by Content (Diff Viewer)': 'Nach Inhalt vergleichen (Diff-Viewer)',
               'Compare by content': 'Nach Dateiinhalt vergleichen',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': 'Nur '
+                                                                                                                        'Dateigröße '
+                                                                                                                        'vergleichen '
+                                                                                                                        'und '
+                                                                                                                        'Datumsangaben '
+                                                                                                                        'ignorieren; '
+                                                                                                                        'ideal '
+                                                                                                                        'für '
+                                                                                                                        'FAT-Laufwerke '
+                                                                                                                        'oder '
+                                                                                                                        'Zeitzonenwechsel',
               'Compare subdirectories': 'Unterverzeichnisse einbeziehen',
               'Comparing: %s (%d items)': 'Vergleiche: %s (%d Elemente)',
               'Confidential Stamp': 'Vertraulich-Stempel',
@@ -252,6 +264,11 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': 'Bildeditor',
               'Image Watermark': 'Bild-Wasserzeichen',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': 'Bilddateien (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': 'Laufenden '
+                                                                                             'Verzeichnisvergleich '
+                                                                                             'oder '
+                                                                                             'Synchronisationsvorgang '
+                                                                                             'sofort abbrechen',
               'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': 'In '
                                                                                                                                                                                                          'der '
                                                                                                                                                                                                          'Mac '
@@ -285,6 +302,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': 'Links ist neuer',
               'Left missing': 'Links fehlt (nur rechts)',
               'Left:': 'Links:',
+              'Limit comparison only to the files and folders selected in the main panel': 'Vergleich auf die im '
+                                                                                           'Hauptfenster ausgewählten '
+                                                                                           'Dateien und Ordner '
+                                                                                           'beschränken',
               'Manual Brush': 'Manueller Pinsel',
               'More toolbar actions': 'Weitere Symbolleisten-Aktionen',
               'Mosaic': 'Mosaik',
@@ -320,9 +341,25 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Open System Settings': 'Systemeinstellungen öffnen',
               'Open macOS Activity Monitor for system process management': 'macOS Aktivitätsanzeige zur '
                                                                            'Prozessverwaltung öffnen',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': 'Vorschau-Dialog '
+                                                                                                   'öffnen, um die '
+                                                                                                   'Kopiervorgänge und '
+                                                                                                   'Löschungen zu '
+                                                                                                   'bestätigen und '
+                                                                                                   'auszuführen',
               'Operation stopped.': 'Vorgang angehalten.',
               'Overwrite': 'Überschreiben',
               'Paths': 'Pfade',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': 'Byte-für-Byte-Inhaltsvergleich '
+                                                                                                                  'durchführen; '
+                                                                                                                  'langsamer, '
+                                                                                                                  'erkennt '
+                                                                                                                  'Unterschiede '
+                                                                                                                  'aber '
+                                                                                                                  'auch '
+                                                                                                                  'bei '
+                                                                                                                  'gleichem '
+                                                                                                                  'Datum',
               'Permission Denied': 'Zugriff verweigert',
               'Placement:': 'Platzierung:',
               'Portrait Beautify': 'Porträt verschönern',
@@ -333,6 +370,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               "Ready. Click 'Compare' to inspect directories.": 'Bereit. Klicken Sie auf „Vergleichen“, um '
                                                                 'Verzeichnisse zu analysieren.',
               'Rectangle': 'Rechteck',
+              'Recursively dive into all subdirectories to compare files across every nested level': 'Alle '
+                                                                                                     'Unterverzeichnisse '
+                                                                                                     'rekursiv '
+                                                                                                     'durchsuchen und '
+                                                                                                     'Dateien auf '
+                                                                                                     'jeder Ebene '
+                                                                                                     'vergleichen',
               'Redo': 'Wiederholen',
               'Removal Tools:': 'Entfernungswerkzeuge:',
               'Remove Watermark': 'Wasserzeichen entfernen',
@@ -357,15 +401,40 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'SaveFilePosition': 'Dateiposition speichern',
               'Scale:': 'Skalierung:',
               'Scan Anyway': 'Trotzdem scannen',
+              'Scan both directories and list all differences between them': 'Beide Verzeichnisse scannen und alle '
+                                                                             'Unterschiede auflisten',
               'Select Area': 'Bereich auswählen',
               'Select Left Directory': 'Linkes Verzeichnis auswählen',
               'Select Right Directory': 'Rechtes Verzeichnis auswählen',
+              'Select the source directory on the left': 'Quellverzeichnis auf der linken Seite auswählen',
+              'Select the target directory on the right': 'Zielverzeichnis auf der rechten Seite auswählen',
               'Selection': 'Auswahl',
               'SendByEmail': 'Per E-Mail senden',
               'SetLocale': 'Sprache/Region festlegen',
               'SetRelativePath': 'Relativen Pfad festlegen',
               'Show Left in File Manager': 'Linke Datei im Dateimanager anzeigen',
               'Show Right in File Manager': 'Rechte Datei im Dateimanager anzeigen',
+              'Show files marked for deletion on either or both sides': 'Dateien anzeigen, die auf einer oder beiden '
+                                                                        'Seiten gelöscht werden sollen',
+              'Show files that are completely identical on both sides': 'Dateien anzeigen, die auf beiden Seiten '
+                                                                        'völlig identisch sind',
+              'Show files that exist on both sides, whether identical or different': 'Dateien anzeigen, die auf beiden '
+                                                                                     'Seiten vorhanden sind (egal ob '
+                                                                                     'gleich oder verschieden)',
+              'Show files that need to be copied or updated from Left to Right': 'Dateien anzeigen, die von links nach '
+                                                                                 'rechts kopiert oder aktualisiert '
+                                                                                 'werden müssen',
+              'Show files that need to be copied or updated from Right to Left': 'Dateien anzeigen, die von rechts '
+                                                                                 'nach links kopiert oder aktualisiert '
+                                                                                 'werden müssen',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': 'Dateien mit '
+                                                                                                'Konflikten (z. B. '
+                                                                                                'Datei vs. Ordner) '
+                                                                                                'oder manuell '
+                                                                                                'übersprungene '
+                                                                                                'Einträge anzeigen',
+              'Show orphan files that exist on one side only': 'Einzeldateien anzeigen, die nur auf einer Seite '
+                                                               'vorhanden sind',
               'Show:': 'Anzeigen:',
               'ShowContextMenu': 'Kontextmenü anzeigen',
               'Single Mark': 'Einzelmarke',
@@ -379,8 +448,25 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Source:': 'Quelle:',
               'Start Synchronization': 'Synchronisation starten',
               'Straighten:': 'Begradigen:',
-              'Swap Left and Right directories and re-compare': 'Linkes und rechtes Verzeichnis tauschen und neu '
-                                                                'vergleichen',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': 'Exakte '
+                                                                                                                                   'Spiegelung '
+                                                                                                                                   'von '
+                                                                                                                                   'links '
+                                                                                                                                   'nach '
+                                                                                                                                   'rechts: '
+                                                                                                                                   'Rechts '
+                                                                                                                                   'überzählige '
+                                                                                                                                   'Dateien '
+                                                                                                                                   'werden '
+                                                                                                                                   'gelöscht, '
+                                                                                                                                   'neuere '
+                                                                                                                                   'rechte '
+                                                                                                                                   'Dateien '
+                                                                                                                                   'überschreiben '
+                                                                                                                                   'links '
+                                                                                                                                   'nicht',
+              'Swap Left and Right directories and re-compare': 'Linkes und rechtes Verzeichnis tauschen und sofort '
+                                                                'neu vergleichen',
               'Synchronize Directories': 'Verzeichnisse synchronisieren',
               'Synchronized %d %s successfully.': '%d %s erfolgreich synchronisiert.',
               'Synchronizing: %s': 'Synchronisiere: %s',
@@ -409,6 +495,17 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': 'Linienstärke:',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': 'Wildcard-Filter, z. B. *.py;*.txt oder *.txt '
                                                                          '| temp*;*.bak',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': 'Dateifilter '
+                                                                                                         'mit '
+                                                                                                         'Wildcards '
+                                                                                                         '(*.py;*.txt); '
+                                                                                                         "mit '|' "
+                                                                                                         'können '
+                                                                                                         'Muster '
+                                                                                                         'ausgeschlossen '
+                                                                                                         'werden (*.* '
+                                                                                                         '| '
+                                                                                                         '*.bak;*.tmp)',
               'Zoom In': 'Vergrößern',
               'Zoom Out': 'Verkleinern',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[Ausgewählt: %d / %d Elemente, Links: %s, Rechts: %s]',
@@ -482,11 +579,30 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': 'Elegir imagen...',
               'Clear': 'Borrar',
               'Close Locked Tab': 'Cerrar pestaña bloqueada',
+              'Close the directory synchronization dialog': 'Cerrar la ventana de sincronización de directorios',
               'CmdLineInPath': 'Línea de comandos en la ruta actual',
               'Color:': 'Color:',
               'Coming soon': 'Próximamente',
               'Compare by Content (Diff Viewer)': 'Comparar por contenido (Visor de diferencias)',
               'Compare by content': 'Comparar por contenido',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': 'Comparar '
+                                                                                                                        'solo '
+                                                                                                                        'por '
+                                                                                                                        'tamaño '
+                                                                                                                        'e '
+                                                                                                                        'ignorar '
+                                                                                                                        'marcas '
+                                                                                                                        'de '
+                                                                                                                        'tiempo; '
+                                                                                                                        'ideal '
+                                                                                                                        'para '
+                                                                                                                        'unidades '
+                                                                                                                        'FAT '
+                                                                                                                        'o '
+                                                                                                                        'copias '
+                                                                                                                        'entre '
+                                                                                                                        'zonas '
+                                                                                                                        'horarias',
               'Compare subdirectories': 'Incluir subdirectorios',
               'Comparing: %s (%d items)': 'Comparando: %s (%d elementos)',
               'Confidential Stamp': 'Sello confidencial',
@@ -569,6 +685,9 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': 'Editor de imágenes',
               'Image Watermark': 'Marca de imagen',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': 'Archivos de imagen (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': 'Cancelar de inmediato la '
+                                                                                             'comparación o '
+                                                                                             'sincronización en curso',
               'Intensity:': 'Intensidad:',
               'Invert Selection': 'Invertir selección',
               'Left Date': 'Fecha izquierda',
@@ -577,6 +696,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': 'Izquierda más reciente',
               'Left missing': 'Falta a la izquierda (solo a la derecha)',
               'Left:': 'Izquierda:',
+              'Limit comparison only to the files and folders selected in the main panel': 'Limitar la comparación '
+                                                                                           'solo a los archivos y '
+                                                                                           'carpetas seleccionados en '
+                                                                                           'el panel principal',
               'Manual Brush': 'Pincel manual',
               'Mosaic': 'Mosaico',
               'Nothing to Synchronize': 'Sin diferencias (no se requiere sincronización)',
@@ -608,8 +731,28 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Only selected': 'Solo seleccionados',
               'Only selected (%d)': 'Solo seleccionados (%d)',
               'Opacity:': 'Opacidad:',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': 'Abrir ventana de '
+                                                                                                   'confirmación para '
+                                                                                                   'previsualizar y '
+                                                                                                   'ejecutar las '
+                                                                                                   'operaciones de '
+                                                                                                   'copia y borrado',
               'Operation stopped.': 'Operación detenida.',
               'Overwrite': 'Sobrescribir',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': 'Comparar '
+                                                                                                                  'contenido '
+                                                                                                                  'byte '
+                                                                                                                  'a '
+                                                                                                                  'byte; '
+                                                                                                                  'más '
+                                                                                                                  'lento, '
+                                                                                                                  'pero '
+                                                                                                                  'detecta '
+                                                                                                                  'diferencias '
+                                                                                                                  'aunque '
+                                                                                                                  'las '
+                                                                                                                  'fechas '
+                                                                                                                  'coincidan',
               'Permission Denied': 'Permiso denegado',
               'Placement:': 'Ubicación:',
               'Portrait Beautify': 'Embellecimiento de retrato',
@@ -618,6 +761,14 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               "Ready. Click 'Compare' to inspect directories.": "Listo. Haga clic en 'Comparar' para examinar los "
                                                                 'directorios.',
               'Rectangle': 'Rectángulo',
+              'Recursively dive into all subdirectories to compare files across every nested level': 'Examinar '
+                                                                                                     'recursivamente '
+                                                                                                     'todos los '
+                                                                                                     'subdirectorios y '
+                                                                                                     'comparar '
+                                                                                                     'archivos en '
+                                                                                                     'todos los '
+                                                                                                     'niveles',
               'Redo': 'Rehacer',
               'Removal Tools:': 'Herramientas de eliminación:',
               'Remove Watermark': 'Quitar marca de agua',
@@ -641,15 +792,38 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Save Image As': 'Guardar imagen como...',
               'SaveFilePosition': 'Guardar posición del archivo',
               'Scale:': 'Escala:',
+              'Scan both directories and list all differences between them': 'Escanear ambos directorios y listar '
+                                                                             'todas las diferencias encontradas',
               'Select Area': 'Seleccionar área',
               'Select Left Directory': 'Seleccionar directorio izquierdo',
               'Select Right Directory': 'Seleccionar directorio derecho',
+              'Select the source directory on the left': 'Seleccionar el directorio de origen a la izquierda',
+              'Select the target directory on the right': 'Seleccionar el directorio de destino a la derecha',
               'Selection': 'Selección',
               'SendByEmail': 'Enviar por correo electrónico',
               'SetLocale': 'Establecer idioma',
               'SetRelativePath': 'Establecer ruta relativa',
               'Show Left in File Manager': 'Mostrar izquierda en el gestor de archivos',
               'Show Right in File Manager': 'Mostrar derecha en el gestor de archivos',
+              'Show files marked for deletion on either or both sides': 'Mostrar archivos marcados para eliminar en '
+                                                                        'uno o ambos lados',
+              'Show files that are completely identical on both sides': 'Mostrar archivos que son completamente '
+                                                                        'idénticos en ambos lados',
+              'Show files that exist on both sides, whether identical or different': 'Mostrar archivos presentes en '
+                                                                                     'ambos lados, sean idénticos o '
+                                                                                     'diferentes',
+              'Show files that need to be copied or updated from Left to Right': 'Mostrar archivos que deben copiarse '
+                                                                                 'o actualizarse de izquierda a '
+                                                                                 'derecha',
+              'Show files that need to be copied or updated from Right to Left': 'Mostrar archivos que deben copiarse '
+                                                                                 'o actualizarse de derecha a '
+                                                                                 'izquierda',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': 'Mostrar elementos con '
+                                                                                                'conflictos (p. ej. '
+                                                                                                'archivo frente a '
+                                                                                                'carpeta) o entradas '
+                                                                                                'omitidas',
+              'Show orphan files that exist on one side only': 'Mostrar archivos aislados que solo existen en un lado',
               'Show:': 'Mostrar:',
               'ShowContextMenu': 'Mostrar menú contextual',
               'Single Mark': 'Marca única',
@@ -662,8 +836,30 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Soft Enhance': 'Mejora suave',
               'Start Synchronization': 'Iniciar sincronización',
               'Straighten:': 'Enderezar:',
-              'Swap Left and Right directories and re-compare': 'Intercambiar directorios izquierdo y derecho y volver '
-                                                                'a comparar',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': 'Reflejo '
+                                                                                                                                   'estricto '
+                                                                                                                                   'de '
+                                                                                                                                   'izquierda '
+                                                                                                                                   'a '
+                                                                                                                                   'derecha: '
+                                                                                                                                   'se '
+                                                                                                                                   'eliminarán '
+                                                                                                                                   'los '
+                                                                                                                                   'archivos '
+                                                                                                                                   'solo '
+                                                                                                                                   'a '
+                                                                                                                                   'la '
+                                                                                                                                   'derecha '
+                                                                                                                                   'y '
+                                                                                                                                   'los '
+                                                                                                                                   'más '
+                                                                                                                                   'recientes '
+                                                                                                                                   'no '
+                                                                                                                                   'sobrescribirán '
+                                                                                                                                   'la '
+                                                                                                                                   'izquierda',
+              'Swap Left and Right directories and re-compare': 'Intercambiar directorios y volver a comparar de '
+                                                                'inmediato',
               'Synchronize Directories': 'Sincronizar directorios',
               'Synchronized %d %s successfully.': 'Se sincronizaron con éxito %d %s.',
               'Synchronizing: %s': 'Sincronizando: %s',
@@ -682,6 +878,14 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': 'Grosor:',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': 'Filtro de comodines, p. ej. *.py;*.txt o '
                                                                          '*.txt | temp*;*.bak',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': 'Filtro con '
+                                                                                                         'comodines '
+                                                                                                         '(*.py;*.txt); '
+                                                                                                         "use '|' para "
+                                                                                                         'excluir '
+                                                                                                         'patrones '
+                                                                                                         '(*.* | '
+                                                                                                         '*.bak;*.tmp)',
               'Zoom In': 'Acercar',
               'Zoom Out': 'Alejar',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[Seleccionados: %d / %d elementos, Izquierda: %s, '
@@ -777,11 +981,29 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': 'Choisir une image...',
               'Clear': 'Effacer',
               'Close Locked Tab': "Fermer l'onglet verrouillé",
+              'Close the directory synchronization dialog': 'Fermer la boîte de dialogue de synchronisation',
               'CmdLineInPath': 'Ligne de commande dans le chemin actif',
               'Color:': 'Couleur :',
               'Coming soon': 'Bientôt disponible',
               'Compare by Content (Diff Viewer)': 'Comparer par contenu (Visionneuse de diff)',
               'Compare by content': 'Comparer par contenu',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': 'Comparer '
+                                                                                                                        'uniquement '
+                                                                                                                        'par '
+                                                                                                                        'taille '
+                                                                                                                        'sans '
+                                                                                                                        'tenir '
+                                                                                                                        'compte '
+                                                                                                                        'des '
+                                                                                                                        'dates '
+                                                                                                                        '; '
+                                                                                                                        'idéal '
+                                                                                                                        'pour '
+                                                                                                                        'clés '
+                                                                                                                        'FAT '
+                                                                                                                        'ou '
+                                                                                                                        'copies '
+                                                                                                                        'inter-fuseaux',
               'Compare subdirectories': 'Inclure les sous-répertoires',
               'Comparing: %s (%d items)': 'Comparaison : %s (%d éléments)',
               'Confidential Stamp': 'Tampon confidentiel',
@@ -963,6 +1185,9 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': "Éditeur d'images",
               'Image Watermark': 'Filigrane image',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': 'Fichiers image (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': 'Annuler immédiatement la '
+                                                                                             'comparaison ou la '
+                                                                                             'synchronisation en cours',
               'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': 'Dans '
                                                                                                                                                                                                          "l'édition "
                                                                                                                                                                                                          'Mac '
@@ -994,6 +1219,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': 'Gauche plus récente',
               'Left missing': 'Absent à gauche (uniquement à droite)',
               'Left:': 'Gauche :',
+              'Limit comparison only to the files and folders selected in the main panel': 'Limiter la comparaison aux '
+                                                                                           'fichiers et dossiers '
+                                                                                           'sélectionnés dans le '
+                                                                                           'panneau principal',
               'Manual Brush': 'Pinceau manuel',
               'More toolbar actions': "Plus d'actions de barre d'outils",
               'Mosaic': 'Mosaïque',
@@ -1031,9 +1260,33 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Open System Settings': 'Ouvrir Réglages Système',
               'Open macOS Activity Monitor for system process management': "Ouvrir le Moniteur d'activité macOS pour "
                                                                            'la gestion des processus',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': 'Ouvrir le dialogue '
+                                                                                                   'de confirmation '
+                                                                                                   'pour prévisualiser '
+                                                                                                   'et exécuter les '
+                                                                                                   'copies et '
+                                                                                                   'suppressions',
               'Operation stopped.': 'Opération arrêtée.',
               'Overwrite': 'Écraser',
               'Paths': 'Chemins',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': 'Comparer '
+                                                                                                                  'le '
+                                                                                                                  'contenu '
+                                                                                                                  'octet '
+                                                                                                                  'par '
+                                                                                                                  'octet '
+                                                                                                                  '; '
+                                                                                                                  'plus '
+                                                                                                                  'lent, '
+                                                                                                                  'mais '
+                                                                                                                  'détecte '
+                                                                                                                  'les '
+                                                                                                                  'différences '
+                                                                                                                  'même '
+                                                                                                                  'si '
+                                                                                                                  'les '
+                                                                                                                  'dates '
+                                                                                                                  'coïncident',
               'Permission Denied': 'Accès refusé',
               'Placement:': 'Emplacement :',
               'Portrait Beautify': 'Embellissement de portrait',
@@ -1044,6 +1297,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               "Ready. Click 'Compare' to inspect directories.": 'Prêt. Cliquez sur « Comparer » pour inspecter les '
                                                                 'répertoires.',
               'Rectangle': 'Rectangle',
+              'Recursively dive into all subdirectories to compare files across every nested level': 'Parcourir '
+                                                                                                     'récursivement '
+                                                                                                     'tous les '
+                                                                                                     'sous-répertoires '
+                                                                                                     'et comparer les '
+                                                                                                     'fichiers à tous '
+                                                                                                     'les niveaux',
               'Redo': 'Rétablir',
               'Removal Tools:': 'Outils de suppression :',
               'Remove Watermark': 'Supprimer le filigrane',
@@ -1068,15 +1328,37 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'SaveFilePosition': 'Enregistrer la position du fichier',
               'Scale:': 'Échelle :',
               'Scan Anyway': 'Analyser quand même',
+              'Scan both directories and list all differences between them': 'Scanner les deux répertoires et lister '
+                                                                             'toutes les différences',
               'Select Area': 'Sélectionner la zone',
               'Select Left Directory': 'Sélectionner le répertoire gauche',
               'Select Right Directory': 'Sélectionner le répertoire droit',
+              'Select the source directory on the left': 'Sélectionner le répertoire source à gauche',
+              'Select the target directory on the right': 'Sélectionner le répertoire cible à droite',
               'Selection': 'Sélection',
               'SendByEmail': 'Envoyer par e-mail',
               'SetLocale': 'Définir la langue',
               'SetRelativePath': 'Définir le chemin relatif',
               'Show Left in File Manager': 'Afficher à gauche dans le gestionnaire de fichiers',
               'Show Right in File Manager': 'Afficher à droite dans le gestionnaire de fichiers',
+              'Show files marked for deletion on either or both sides': 'Afficher les fichiers marqués pour '
+                                                                        "suppression d'un côté ou des deux côtés",
+              'Show files that are completely identical on both sides': 'Afficher les fichiers parfaitement identiques '
+                                                                        'des deux côtés',
+              'Show files that exist on both sides, whether identical or different': 'Afficher les fichiers présents '
+                                                                                     "des deux côtés, qu'ils soient "
+                                                                                     'identiques ou non',
+              'Show files that need to be copied or updated from Left to Right': 'Afficher les fichiers à copier ou '
+                                                                                 'mettre à jour de gauche à droite',
+              'Show files that need to be copied or updated from Right to Left': 'Afficher les fichiers à copier ou '
+                                                                                 'mettre à jour de droite à gauche',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': 'Afficher les éléments '
+                                                                                                'en conflit (ex. '
+                                                                                                'fichier contre '
+                                                                                                'dossier) ou ignorés '
+                                                                                                'manuellement',
+              'Show orphan files that exist on one side only': "Afficher les fichiers isolés n'existant que d'un seul "
+                                                               'côté',
               'Show:': 'Afficher :',
               'ShowContextMenu': 'Afficher le menu contextuel',
               'Single Mark': 'Marque unique',
@@ -1090,8 +1372,32 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Source:': 'Source :',
               'Start Synchronization': 'Démarrer la synchronisation',
               'Straighten:': 'Redresser :',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': 'Miroir '
+                                                                                                                                   'strict '
+                                                                                                                                   'de '
+                                                                                                                                   'gauche '
+                                                                                                                                   'à '
+                                                                                                                                   'droite '
+                                                                                                                                   ': '
+                                                                                                                                   'les '
+                                                                                                                                   'fichiers '
+                                                                                                                                   'uniquement '
+                                                                                                                                   'à '
+                                                                                                                                   'droite '
+                                                                                                                                   'seront '
+                                                                                                                                   'supprimés, '
+                                                                                                                                   'et '
+                                                                                                                                   'les '
+                                                                                                                                   'plus '
+                                                                                                                                   'récents '
+                                                                                                                                   'à '
+                                                                                                                                   'droite '
+                                                                                                                                   "n'écraseront "
+                                                                                                                                   'pas '
+                                                                                                                                   'la '
+                                                                                                                                   'gauche',
               'Swap Left and Right directories and re-compare': 'Permuter les répertoires gauche et droit et '
-                                                                'recomparer',
+                                                                'recomparer aussitôt',
               'Synchronize Directories': 'Synchroniser les dossiers',
               'Synchronized %d %s successfully.': '%d %s synchronisé(s) avec succès.',
               'Synchronizing: %s': 'Synchronisation : %s',
@@ -1120,6 +1426,15 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': 'Épaisseur :',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': 'Filtre avec caractères génériques, ex. '
                                                                          '*.py;*.txt ou *.txt | temp*;*.bak',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': 'Filtre avec '
+                                                                                                         'jokers '
+                                                                                                         '(*.py;*.txt) '
+                                                                                                         '; utilisez '
+                                                                                                         "'|' pour "
+                                                                                                         'exclure des '
+                                                                                                         'motifs (*.* '
+                                                                                                         '| '
+                                                                                                         '*.bak;*.tmp)',
               'Zoom In': 'Zoom avant',
               'Zoom Out': 'Zoom arrière',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[Sélectionnés : %d / %d éléments, Gauche : %s, Droite '
@@ -1209,11 +1524,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': '画像を選択...',
               'Clear': 'クリア',
               'Close Locked Tab': 'ロックされたタブを閉じる',
+              'Close the directory synchronization dialog': 'ディレクトリ同期ダイアログを閉じる',
               'CmdLineInPath': '現在のパスでコマンドラインを開く',
               'Color:': 'カラー:',
               'Coming soon': '近日公開',
               'Compare by Content (Diff Viewer)': '内容の差分を比較 (差分ビューアー)',
               'Compare by content': 'ファイル内容で比較',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': '日時は無視しサイズだけで比較。FATドライブやタイムゾーンをまたいだコピーに便利',
               'Compare subdirectories': 'サブディレクトリを含める',
               'Comparing: %s (%d items)': '比較中: %s (%d 件)',
               'Confidential Stamp': '社外秘スタンプ',
@@ -1328,6 +1645,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': '画像エディター',
               'Image Watermark': '画像透かし',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': '画像ファイル (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': '現在実行中の比較スキャンや同期処理を直ちに中止',
               'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': 'Mac '
                                                                                                                                                                                                          'App '
                                                                                                                                                                                                          'Store '
@@ -1345,6 +1663,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': '左側が新しい',
               'Left missing': '右側のみ存在',
               'Left:': '左側:',
+              'Limit comparison only to the files and folders selected in the main panel': 'メインパネルで現在選択されているファイルやフォルダーのみを対象に比較',
               'Manual Brush': 'ブラシ除去',
               'More toolbar actions': 'その他のツールバー操作',
               'Mosaic': 'モザイク',
@@ -1358,9 +1677,11 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Opacity:': '不透明度:',
               'Open System Settings': 'システム設定を開く',
               'Open macOS Activity Monitor for system process management': 'macOS アクティビティモニタを開いてシステムプロセスを管理',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': '確認ダイアログを開き、マークされたコピーや削除を安全に実行',
               'Operation stopped.': '操作が停止されました。',
               'Overwrite': '上書き保存',
               'Paths': 'パス',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': 'バイト単位でファイル内容を比較。少し時間はかかりますが、日付が一致していても違いを検出',
               'Permission Denied': 'アクセスが拒否されました',
               'Placement:': '配置:',
               'Portrait Beautify': '美肌補正',
@@ -1370,6 +1691,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Re-check': '再確認',
               "Ready. Click 'Compare' to inspect directories.": '準備完了。「比較」をクリックしてディレクトリを比較します。',
               'Rectangle': '矩形',
+              'Recursively dive into all subdirectories to compare files across every nested level': 'すべてのサブディレクトリを再帰的に巡回し、深い階層のファイルまで漏れなく比較',
               'Redo': 'やり直し',
               'Removal Tools:': '除去ツール:',
               'Remove Watermark': '透かしを除去',
@@ -1394,15 +1716,25 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'SaveFilePosition': 'カーソル位置を保存',
               'Scale:': '縮小・拡大:',
               'Scan Anyway': 'そのままスキャン',
+              'Scan both directories and list all differences between them': '両方のディレクトリをスキャンしてすべてのファイル差分を一覧表示',
               'Select Area': '範囲選択',
               'Select Left Directory': '左側のディレクトリを選択',
               'Select Right Directory': '右側のディレクトリを選択',
+              'Select the source directory on the left': '比べる元の左側ディレクトリを選択',
+              'Select the target directory on the right': '比べる対象の右側ディレクトリを選択',
               'Selection': '選択',
               'SendByEmail': 'メールで送信',
               'SetLocale': '表示言語を設定',
               'SetRelativePath': '相対パスを設定',
               'Show Left in File Manager': 'ファイルマネージャーで左側を表示',
               'Show Right in File Manager': 'ファイルマネージャーで右側を表示',
+              'Show files marked for deletion on either or both sides': '削除対象としてマークされたファイルを表示 (片側または両側)',
+              'Show files that are completely identical on both sides': '左右で完全に一致している、何もしなくてよいファイルを表示',
+              'Show files that exist on both sides, whether identical or different': '左右両方に存在するファイルを表示 (同一・不一致を問わず)',
+              'Show files that need to be copied or updated from Left to Right': '左から右へコピーまたは更新が必要なファイルを表示',
+              'Show files that need to be copied or updated from Right to Left': '右から左へコピーまたは更新が必要なファイルを表示',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': 'ファイルとフォルダーの不一致などの競合項目や、スキップ設定された項目を表示',
+              'Show orphan files that exist on one side only': '片方にしか存在しない孤立ファイルを表示',
               'Show:': '表示:',
               'ShowContextMenu': 'コンテキストメニューを表示',
               'Single Mark': '単一マーク',
@@ -1415,7 +1747,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Source:': 'コピー元:',
               'Start Synchronization': '同期を開始',
               'Straighten:': '傾き補正:',
-              'Swap Left and Right directories and re-compare': '左右のディレクトリを入れ替えて再比較',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': '左を基準にした一方向ミラーリング。右側のみのファイルは削除され、右側が新しくても左側には逆流しません',
+              'Swap Left and Right directories and re-compare': '左右のディレクトリを入れ替えてすぐに再比較',
               'Synchronize Directories': 'ディレクトリの同期',
               'Synchronized %d %s successfully.': '%d 個の%sを正常に同期しました。',
               'Synchronizing: %s': '同期中: %s',
@@ -1440,6 +1773,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': '線幅:',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': 'ワイルドカードフィルター (例: *.py;*.txt または *.txt | '
                                                                          'temp*;*.bak)',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': 'ワイルドカードでファイル絞り込み '
+                                                                                                         '(*.py;*.txt)。「|」の後に除外パターンを指定可能 '
+                                                                                                         '(*.* | '
+                                                                                                         '*.bak)',
               'Zoom In': '拡大',
               'Zoom Out': '縮小',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[選択: %d / %d 件, 左: %s, 右: %s]',
@@ -1496,11 +1833,25 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': '이미지 선택...',
               'Clear': '지우기',
               'Close Locked Tab': '잠긴 탭 닫기',
+              'Close the directory synchronization dialog': '디렉터리 동기화 대화상자 닫기',
               'CmdLineInPath': '현재 경로에서 명령줄 실행',
               'Color:': '색상:',
               'Coming soon': '출시 예정',
               'Compare by Content (Diff Viewer)': '내용별 차이 비교 (비교 뷰어)',
               'Compare by content': '파일 내용으로 비교',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': '수정 '
+                                                                                                                        '시간을 '
+                                                                                                                        '무시하고 '
+                                                                                                                        '크기만 '
+                                                                                                                        '비교합니다. '
+                                                                                                                        'FAT '
+                                                                                                                        '드라이브나 '
+                                                                                                                        '시간대가 '
+                                                                                                                        '다른 '
+                                                                                                                        '곳에서 '
+                                                                                                                        '복사된 '
+                                                                                                                        '파일에 '
+                                                                                                                        '유용합니다',
               'Compare subdirectories': '하위 디렉터리 포함',
               'Comparing: %s (%d items)': '비교 중: %s (%d개 항목)',
               'Confidential Stamp': '기밀 문서 스탬프',
@@ -1581,6 +1932,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': '이미지 편집기',
               'Image Watermark': '이미지 워터마크',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': '이미지 파일 (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': '진행 중인 디렉터리 비교 또는 파일 동기화 '
+                                                                                             '작업을 즉시 중단',
               'Intensity:': '강도:',
               'Invert Selection': '선택 반전',
               'Left Date': '왼쪽 시간',
@@ -1589,6 +1942,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': '왼쪽이 더 최신',
               'Left missing': '왼쪽 없음 (오른쪽에만 존재)',
               'Left:': '왼쪽:',
+              'Limit comparison only to the files and folders selected in the main panel': '전체 탐색 대신 메인 패널에서 현재 선택한 파일 '
+                                                                                           '및 폴더만 비교',
               'Manual Brush': '브러시 제거',
               'Mosaic': '모자이크',
               'Nothing to Synchronize': '차이 없음 (동기화 불필요)',
@@ -1609,8 +1964,25 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Only selected': '선택 항목만',
               'Only selected (%d)': '선택 항목만 (%d)',
               'Opacity:': '불투명도:',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': '동기화 실행 대화상자를 열어 복사 '
+                                                                                                   '및 삭제 작업을 최종 확인 후 '
+                                                                                                   '실행',
               'Operation stopped.': '작업이 중지되었습니다.',
               'Overwrite': '덮어쓰기',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': '바이트 '
+                                                                                                                  '단위로 '
+                                                                                                                  '파일 '
+                                                                                                                  '내용을 '
+                                                                                                                  '비교합니다. '
+                                                                                                                  '속도는 '
+                                                                                                                  '다소 '
+                                                                                                                  '느리지만 '
+                                                                                                                  '수정 '
+                                                                                                                  '시간이 '
+                                                                                                                  '같아도 '
+                                                                                                                  '내용 '
+                                                                                                                  '차이를 '
+                                                                                                                  '감지합니다',
               'Permission Denied': '접근 권한이 없습니다',
               'Placement:': '배치:',
               'Portrait Beautify': '인물 보정',
@@ -1618,6 +1990,9 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Proportional': '비율 유지',
               "Ready. Click 'Compare' to inspect directories.": "준비 완료. '비교'를 클릭하여 양쪽 디렉터리를 비교하세요.",
               'Rectangle': '직사각형',
+              'Recursively dive into all subdirectories to compare files across every nested level': '모든 하위 디렉터리를 '
+                                                                                                     '재귀적으로 탐색하여 깊은 '
+                                                                                                     '계층의 파일까지 꼼꼼하게 비교',
               'Redo': '다시 실행',
               'Removal Tools:': '제거 도구:',
               'Remove Watermark': '워터마크 제거',
@@ -1641,15 +2016,26 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Save Image As': '다른 이름으로 이미지 저장',
               'SaveFilePosition': '파일 내 위치 저장',
               'Scale:': '비율:',
+              'Scan both directories and list all differences between them': '양쪽 디렉터리를 스캔하여 모든 파일 차이점을 목록으로 표시',
               'Select Area': '영역 선택',
               'Select Left Directory': '왼쪽 디렉터리 선택',
               'Select Right Directory': '오른쪽 디렉터리 선택',
+              'Select the source directory on the left': '비교할 원본 왼쪽 디렉터리 선택',
+              'Select the target directory on the right': '비교 대상 오른쪽 디렉터리 선택',
               'Selection': '선택',
               'SendByEmail': '이메일로 보내기',
               'SetLocale': '언어 설정',
               'SetRelativePath': '상대 경로 설정',
               'Show Left in File Manager': '파일 관리자에서 왼쪽 항목 보기',
               'Show Right in File Manager': '파일 관리자에서 오른쪽 항목 보기',
+              'Show files marked for deletion on either or both sides': '삭제 대상으로 지정된 파일 표시 (한쪽 또는 양쪽 모두)',
+              'Show files that are completely identical on both sides': '양쪽이 완전히 일치하여 어떤 동기화 작업도 필요 없는 파일 표시',
+              'Show files that exist on both sides, whether identical or different': '양쪽에 모두 존재하는 파일 표시 (내용 일치 여부 무관)',
+              'Show files that need to be copied or updated from Left to Right': '왼쪽에서 오른쪽으로 복사하거나 업데이트해야 하는 파일 표시',
+              'Show files that need to be copied or updated from Right to Left': '오른쪽에서 왼쪽으로 복사하거나 업데이트해야 하는 파일 표시',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': '파일 대 폴더 충돌이나 수동으로 건너뛴 '
+                                                                                                '항목 표시',
+              'Show orphan files that exist on one side only': '한쪽에만 존재하는 고아 파일 표시',
               'Show:': '표시:',
               'ShowContextMenu': '컨텍스트 메뉴 표시',
               'Single Mark': '단일 마크',
@@ -1661,7 +2047,21 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Soft Enhance': '부드러운 보정',
               'Start Synchronization': '동기화 시작',
               'Straighten:': '기울기 보정:',
-              'Swap Left and Right directories and re-compare': '좌우 디렉터리를 맞바꾸고 다시 비교',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': '왼쪽 '
+                                                                                                                                   '기준 '
+                                                                                                                                   '단방향 '
+                                                                                                                                   '미러링: '
+                                                                                                                                   '오른쪽에만 '
+                                                                                                                                   '있는 '
+                                                                                                                                   '파일은 '
+                                                                                                                                   '삭제되며 '
+                                                                                                                                   '오른쪽이 '
+                                                                                                                                   '더 '
+                                                                                                                                   '최신이어도 '
+                                                                                                                                   '왼쪽을 '
+                                                                                                                                   '덮어쓰지 '
+                                                                                                                                   '않습니다',
+              'Swap Left and Right directories and re-compare': '좌우 디렉터리를 맞바꾸고 즉시 다시 비교',
               'Synchronize Directories': '디렉터리 동기화',
               'Synchronized %d %s successfully.': '%d개 %s을(를) 성공적으로 동기화했습니다.',
               'Synchronizing: %s': '동기화 중: %s',
@@ -1680,6 +2080,12 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': '선 굵기:',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': '와일드카드 필터 (예: *.py;*.txt 또는 *.txt | '
                                                                          'temp*;*.bak)',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': '와일드카드 파일 필터 '
+                                                                                                         '(*.py;*.txt). '
+                                                                                                         "'|' 기호 뒤에 "
+                                                                                                         '제외할 패턴 지정 가능 '
+                                                                                                         '(*.* | '
+                                                                                                         '*.bak;*.tmp)',
               'Zoom In': '확대',
               'Zoom Out': '축소',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[선택됨: %d / %d 항목, 왼쪽: %s, 오른쪽: %s]',
@@ -1766,11 +2172,27 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Choose Image...': 'Выбрать изображение...',
               'Clear': 'Очистить',
               'Close Locked Tab': 'Закрыть заблокированную вкладку',
+              'Close the directory synchronization dialog': 'Закрыть окно синхронизации каталогов',
               'CmdLineInPath': 'Командная строка в текущем пути',
               'Color:': 'Цвет:',
               'Coming soon': 'Скоро появится',
               'Compare by Content (Diff Viewer)': 'Сравнить по содержимому (Просмотр различий)',
               'Compare by content': 'Сравнивать по содержимому',
+              'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': 'Сравнивать '
+                                                                                                                        'только '
+                                                                                                                        'по '
+                                                                                                                        'размеру, '
+                                                                                                                        'игнорируя '
+                                                                                                                        'время; '
+                                                                                                                        'полезно '
+                                                                                                                        'для '
+                                                                                                                        'дисков '
+                                                                                                                        'FAT '
+                                                                                                                        'или '
+                                                                                                                        'копирования '
+                                                                                                                        'между '
+                                                                                                                        'часовыми '
+                                                                                                                        'поясами',
               'Compare subdirectories': 'Включать подкаталоги',
               'Comparing: %s (%d items)': 'Сравнение: %s (%d элементов)',
               'Confidential Stamp': 'Штамп «Конфиденциально»',
@@ -1922,6 +2344,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Image Editor': 'Редактор изображений',
               'Image Watermark': 'Графический знак',
               'Images (*.png *.jpg *.jpeg *.bmp *.svg)': 'Файлы изображений (*.png *.jpg *.jpeg *.bmp *.svg)',
+              'Immediately cancel the ongoing directory comparison or file synchronization': 'Немедленно прервать '
+                                                                                             'текущее сравнение '
+                                                                                             'каталогов или процесс '
+                                                                                             'синхронизации',
               'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': 'В '
                                                                                                                                                                                                          'версии '
                                                                                                                                                                                                          'Mac '
@@ -1949,6 +2375,9 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Left is newer': 'Слева новее',
               'Left missing': 'Отсутствует слева (только справа)',
               'Left:': 'Слева:',
+              'Limit comparison only to the files and folders selected in the main panel': 'Сравнивать только файлы и '
+                                                                                           'папки, выбранные в главной '
+                                                                                           'панели',
               'Manual Brush': 'Ручная кисть',
               'More toolbar actions': 'Другие действия панели',
               'Mosaic': 'Мозаика',
@@ -1977,9 +2406,27 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Open System Settings': 'Открыть Системные настройки',
               'Open macOS Activity Monitor for system process management': 'Открыть Мониторинг системы macOS для '
                                                                            'управления процессами',
+              'Open pre-flight dialog to preview and execute the file copy and delete operations': 'Открыть окно '
+                                                                                                   'подтверждения для '
+                                                                                                   'проверки и '
+                                                                                                   'выполнения '
+                                                                                                   'операций '
+                                                                                                   'копирования и '
+                                                                                                   'удаления',
               'Operation stopped.': 'Операция остановлена.',
               'Overwrite': 'Перезаписать',
               'Paths': 'Пути',
+              'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': 'Побайтовое '
+                                                                                                                  'сравнение '
+                                                                                                                  'содержимого; '
+                                                                                                                  'медленнее, '
+                                                                                                                  'но '
+                                                                                                                  'находит '
+                                                                                                                  'различия, '
+                                                                                                                  'даже '
+                                                                                                                  'если '
+                                                                                                                  'даты '
+                                                                                                                  'совпадают',
               'Permission Denied': 'Доступ запрещен',
               'Placement:': 'Расположение:',
               'Portrait Beautify': 'Ретушь портрета',
@@ -1989,6 +2436,12 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Re-check': 'Проверить снова',
               "Ready. Click 'Compare' to inspect directories.": 'Готово. Нажмите «Сравнить» для анализа каталогов.',
               'Rectangle': 'Прямоугольник',
+              'Recursively dive into all subdirectories to compare files across every nested level': 'Рекурсивно '
+                                                                                                     'сканировать все '
+                                                                                                     'подкаталоги и '
+                                                                                                     'сравнивать файлы '
+                                                                                                     'на всех уровнях '
+                                                                                                     'вложенности',
               'Redo': 'Повторить',
               'Removal Tools:': 'Инструменты удаления:',
               'Remove Watermark': 'Удалить водяной знак',
@@ -2013,15 +2466,40 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'SaveFilePosition': 'Сохранить позицию в файле',
               'Scale:': 'Масштаб:',
               'Scan Anyway': 'Всё равно сканировать',
+              'Scan both directories and list all differences between them': 'Просканировать оба каталога и вывести '
+                                                                             'список всех различий',
               'Select Area': 'Выбрать область',
               'Select Left Directory': 'Выбрать левый каталог',
               'Select Right Directory': 'Выбрать правый каталог',
+              'Select the source directory on the left': 'Выбрать исходный каталог слева',
+              'Select the target directory on the right': 'Выбрать целевой каталог справа',
               'Selection': 'Выделение',
               'SendByEmail': 'Отправить по электронной почте',
               'SetLocale': 'Установить язык интерфейса',
               'SetRelativePath': 'Установить относительный путь',
               'Show Left in File Manager': 'Показать слева в файловом менеджере',
               'Show Right in File Manager': 'Показать справа в файловом менеджере',
+              'Show files marked for deletion on either or both sides': 'Показать файлы, помеченные для удаления на '
+                                                                        'одной или обеих сторонах',
+              'Show files that are completely identical on both sides': 'Показать файлы, которые полностью совпадают с '
+                                                                        'обеих сторон',
+              'Show files that exist on both sides, whether identical or different': 'Показать файлы, присутствующие с '
+                                                                                     'обеих сторон (независимо от '
+                                                                                     'различий)',
+              'Show files that need to be copied or updated from Left to Right': 'Показать файлы, которые нужно '
+                                                                                 'скопировать или обновить слева '
+                                                                                 'направо',
+              'Show files that need to be copied or updated from Right to Left': 'Показать файлы, которые нужно '
+                                                                                 'скопировать или обновить справа '
+                                                                                 'налево',
+              'Show items with conflicts (like file vs directory) or manually skipped entries': 'Показать '
+                                                                                                'конфликтующие '
+                                                                                                'элементы (например, '
+                                                                                                'файл и папка) или '
+                                                                                                'пропущенные вручную '
+                                                                                                'файлы',
+              'Show orphan files that exist on one side only': 'Показать одиночные файлы, существующие только на одной '
+                                                               'стороне',
               'Show:': 'Показать:',
               'ShowContextMenu': 'Показать контекстное меню',
               'Single Mark': 'Одиночный знак',
@@ -2035,8 +2513,24 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Source:': 'Источник:',
               'Start Synchronization': 'Начать синхронизацию',
               'Straighten:': 'Выравнивание:',
-              'Swap Left and Right directories and re-compare': 'Поменять местами левый и правый каталоги и повторить '
-                                                                'сравнение',
+              'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': 'Строгое '
+                                                                                                                                   'зеркалирование '
+                                                                                                                                   'слева '
+                                                                                                                                   'направо: '
+                                                                                                                                   'файлы '
+                                                                                                                                   'только '
+                                                                                                                                   'справа '
+                                                                                                                                   'будут '
+                                                                                                                                   'удалены, '
+                                                                                                                                   'а '
+                                                                                                                                   'более '
+                                                                                                                                   'новые '
+                                                                                                                                   'файлы '
+                                                                                                                                   'справа '
+                                                                                                                                   'не '
+                                                                                                                                   'перезапишут '
+                                                                                                                                   'левые',
+              'Swap Left and Right directories and re-compare': 'Поменять местами каталоги и сразу повторить сравнение',
               'Synchronize Directories': 'Синхронизация каталогов',
               'Synchronized %d %s successfully.': 'Успешно синхронизировано %d %s.',
               'Synchronizing: %s': 'Синхронизация: %s',
@@ -2063,6 +2557,14 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
               'Width:': 'Толщина:',
               'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': 'Маска фильтра, например *.py;*.txt или *.txt '
                                                                          '| temp*;*.bak',
+              'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': 'Маска файлов '
+                                                                                                         '(*.py;*.txt); '
+                                                                                                         "символ '|' "
+                                                                                                         'позволяет '
+                                                                                                         'исключать '
+                                                                                                         'шаблоны (*.* '
+                                                                                                         '| '
+                                                                                                         '*.bak;*.tmp)',
               'Zoom In': 'Увеличить',
               'Zoom Out': 'Уменьшить',
               '[Selected: %d / %d items, Left: %s, Right: %s]': '[Выделено: %d / %d элементов, Слева: %s, Справа: %s]',
@@ -2126,8 +2628,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Calculate Space': '计算占用空间',
                  'Classic': '经典风格',
                  'Close Locked Tab': '关闭锁定的标签页',
+                 'Close the directory synchronization dialog': '关闭目录同步窗口',
                  'Compare by Content (Diff Viewer)': '按内容对比差异 (文件对比器)',
                  'Compare by content': '按文件内容比较',
+                 'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': '不看修改时间，两边文件大小一样就视为完全相同；适合跨时区拷贝或时间错乱的情况',
                  'Compare subdirectories': '包含子目录',
                  'Comparing: %s (%d items)': '正在比较: %s (%d 项)',
                  'Config Directory Hot List': '配置常用路径收藏夹',
@@ -2232,6 +2736,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Horizontal File Panels': '水平排列双面板',
                  'Hotkey configuration': '快捷键配置',
                  'Ignore date': '忽略修改时间',
+                 'Immediately cancel the ongoing directory comparison or file synchronization': '立刻叫停当前正在进行的对比扫描或同步传输',
                  'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': '在 '
                                                                                                                                                                                                             'Mac '
                                                                                                                                                                                                             'App '
@@ -2257,6 +2762,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Left missing': '仅右侧存在',
                  'Left:': '左侧:',
                  'Light': '浅色模式',
+                 'Limit comparison only to the files and folders selected in the main panel': '只比对主面板中当前选中的文件和文件夹，不用扫整盘',
                  'Load saved tab': '加载已保存标签页',
                  'LoggingSetup': '日志记录设置',
                  'Make Directory': '新建目录',
@@ -2281,14 +2787,17 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Only selected (%d)': '仅选定项 (%d)',
                  'Open System Settings': '打开系统设置',
                  'Open macOS Activity Monitor for system process management': '打开 macOS 活动监视器进行系统进程管理',
+                 'Open pre-flight dialog to preview and execute the file copy and delete operations': '打开同步执行窗口，最后确认并执行选定的复制和删除操作',
                  'Open with associated program': '使用系统关联程序打开',
                  'Operation stopped.': '操作已停止。',
                  'Pack files into archive': '将选定文件打包为压缩包',
                  'Paths': '路径',
+                 'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': '逐字节比对文件内容；速度稍慢，但就算修改时间完全一样也能找出内容差异',
                  "Press '/' to activate command mode.": "按 '/' 激活命令模式。",
                  'Previous Difference': '上一处差异',
                  'Re-check': '重新检查',
                  "Ready. Click 'Compare' to inspect directories.": '就绪。点击“比较”开始比对两边目录。',
+                 'Recursively dive into all subdirectories to compare files across every nested level': '深入递归对比所有子目录，连同深层嵌套的文件一并检查',
                  'Refresh network connections': '刷新网络连接',
                  'Reveal Left in Finder': '在访达中显示左侧项',
                  'Reveal Right in Finder': '在访达中显示右侧项',
@@ -2302,9 +2811,12 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Right:': '右侧:',
                  'SaveFilePosition': '保存光标位置',
                  'Scan Anyway': '仍然扫描',
+                 'Scan both directories and list all differences between them': '开始全面扫描比对两边目录，找出所有差异文件',
                  'Script manager': '脚本管理器',
                  'Select Left Directory': '选择左侧目录',
                  'Select Right Directory': '选择右侧目录',
+                 'Select the source directory on the left': '选择左侧目录作为比对源',
+                 'Select the target directory on the right': '选择右侧目录作为比对目标',
                  'Selection': '选择',
                  'Semantic Filter': '语义智能筛选',
                  'SendByEmail': '通过电子邮件发送',
@@ -2331,6 +2843,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Show Progress Bar': '显示进度条',
                  'Show Right in File Manager': '在文件管理器中显示右侧项',
                  'Show Tab Bar': '显示标签栏',
+                 'Show files marked for deletion on either or both sides': '显示两边待删除的孤立文件或标记清理项',
+                 'Show files that are completely identical on both sides': '显示两边完全一样、无需任何同步操作的文件',
+                 'Show files that exist on both sides, whether identical or different': '显示两边同时存在的文件（不管内容一不一样）',
+                 'Show files that need to be copied or updated from Left to Right': '显示需要从左边复制或覆盖到右边的文件',
+                 'Show files that need to be copied or updated from Right to Left': '显示需要从右边复制或覆盖到左边的文件',
+                 'Show items with conflicts (like file vs directory) or manually skipped entries': '显示有冲突的项（比如一边是文件一边是文件夹）或被手动跳过不处理的文件',
+                 'Show orphan files that exist on one side only': '显示孤立文件：那些只在左边或者只在右边单独存在的文件',
                  'Show:': '显示:',
                  'ShowCheckBoxes': '显示复选框',
                  'ShowContextMenu': '显示右键上下文菜单',
@@ -2349,7 +2868,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Start Synchronization': '开始同步',
                  'Stretch Image': '拉伸图像',
                  'Stretch Only Large': '仅拉伸大图',
-                 'Swap Left and Right directories and re-compare': '交换左右目录并重新比较',
+                 'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': '以左边为准做单向镜像：右侧多出来的文件会被删掉，右侧较新的文件也不会倒灌回左侧',
+                 'Swap Left and Right directories and re-compare': '对调左右目录位置并立即重新比对',
                  'Swap focus between panels (alias)': '在双面板间切换焦点 (别名)',
                  'Synchronize Directories': '同步目录',
                  'Synchronized %d %s successfully.': '已成功同步 %d 个%s。',
@@ -2380,6 +2900,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'View in Activity Monitor…': '在活动监视器中查看…',
                  'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': '通配符过滤器，例如 *.py;*.txt 或 *.txt | '
                                                                             'temp*;*.bak',
+                 'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': '文件名通配符过滤，例如 '
+                                                                                                            '*.py;*.txt；用管道符排除无用文件，例如 '
+                                                                                                            '*.* | '
+                                                                                                            '*.tmp;*.bak',
                  'Wrap Text': '自动换行',
                  '[Selected: %d / %d items, Left: %s, Right: %s]': '[选中: %d / %d 项, 左侧: %s, 右侧: %s]',
                  '[Warning: %d paths permission denied]': '[警告: %d 个路径权限不足被拒绝]',
@@ -2458,10 +2982,12 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Classic': '經典風格',
                  'Clear': '清除',
                  'Close Locked Tab': '關閉鎖定的分頁',
+                 'Close the directory synchronization dialog': '關閉目錄同步視窗',
                  'Color:': '顏色:',
                  'Coming soon': '即將推出',
                  'Compare by Content (Diff Viewer)': '按內容比對差異 (檔案比對器)',
                  'Compare by content': '依檔案內容比較',
+                 'Compare by file size only and ignore timestamps; ideal for FAT drives or files copied across timezones': '不看修改時間，兩邊檔案大小一樣就視為完全相同；適合跨時區拷貝或時間錯亂的情況',
                  'Compare subdirectories': '包含子目錄',
                  'Comparing: %s (%d items)': '正在比較: %s (%d 項)',
                  'Confidential Stamp': '機密印章',
@@ -2596,6 +3122,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Image Editor': '圖片編輯器',
                  'Image Watermark': '圖片浮水印',
                  'Images (*.png *.jpg *.jpeg *.bmp *.svg)': '圖片檔案 (*.png *.jpg *.jpeg *.bmp *.svg)',
+                 'Immediately cancel the ongoing directory comparison or file synchronization': '立刻叫停目前正在進行的比對掃描或同步傳輸',
                  'In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n\nWould you like to open System Settings to grant access now?': '在 '
                                                                                                                                                                                                             'Mac '
                                                                                                                                                                                                             'App '
@@ -2622,6 +3149,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Left missing': '僅右側存在',
                  'Left:': '左側:',
                  'Light': '淺色模式',
+                 'Limit comparison only to the files and folders selected in the main panel': '只比對主面板中目前選取的檔案和資料夾，不用掃整盤',
                  'Load saved tab': '載入已儲存分頁',
                  'LoggingSetup': '紀錄檔設定',
                  'Make Directory': '建立目錄',
@@ -2649,11 +3177,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Opacity:': '不透明度:',
                  'Open System Settings': '開啟系統設定',
                  'Open macOS Activity Monitor for system process management': '開啟 macOS 活動監視器進行系統程序管理',
+                 'Open pre-flight dialog to preview and execute the file copy and delete operations': '打開同步執行視窗，最後確認並執行選定的複製和刪除操作',
                  'Open with associated program': '使用系統關聯程式開啟',
                  'Operation stopped.': '操作已停止。',
                  'Overwrite': '覆蓋',
                  'Pack files into archive': '將所選檔案打包為壓縮檔',
                  'Paths': '路徑',
+                 'Perform byte-by-byte content comparison; slower, but catches differing files even if dates match': '逐位元組比對檔案內容；速度稍慢，但就算修改時間完全一樣也能找出內容差異',
                  'Permission Denied': '存取遭拒',
                  'Placement:': '位置:',
                  'Portrait Beautify': '人像美化',
@@ -2664,6 +3194,7 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Re-check': '重新檢查',
                  "Ready. Click 'Compare' to inspect directories.": '就緒。點擊「比較」開始比對兩邊目錄。',
                  'Rectangle': '矩形',
+                 'Recursively dive into all subdirectories to compare files across every nested level': '深入遞迴比對所有子目錄，連同深層巢狀檔案一併檢查',
                  'Redo': '重做',
                  'Refresh network connections': '重新整理網路連線',
                  'Removal Tools:': '消除工具:',
@@ -2689,10 +3220,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'SaveFilePosition': '儲存游標位置',
                  'Scale:': '縮放:',
                  'Scan Anyway': '仍然掃描',
+                 'Scan both directories and list all differences between them': '開始全面掃描比對兩邊目錄，找出所有差異檔案',
                  'Script manager': '指令稿管理員',
                  'Select Area': '選擇區域',
                  'Select Left Directory': '選擇左側目錄',
                  'Select Right Directory': '選擇右側目錄',
+                 'Select the source directory on the left': '選擇左側目錄作為比對源',
+                 'Select the target directory on the right': '選擇右側目錄作為比對目標',
                  'Selection': '選取',
                  'Semantic Filter': '語意智慧篩選',
                  'SendByEmail': '透過電子郵件傳送',
@@ -2719,6 +3253,13 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Show Progress Bar': '顯示進度列',
                  'Show Right in File Manager': '在檔案管理器中顯示右側項目',
                  'Show Tab Bar': '顯示分頁列',
+                 'Show files marked for deletion on either or both sides': '顯示兩邊待刪除的孤立檔案或標記清理項',
+                 'Show files that are completely identical on both sides': '顯示兩邊完全一樣、無需任何同步操作的檔案',
+                 'Show files that exist on both sides, whether identical or different': '顯示兩邊同時存在的檔案（不管內容一不一樣）',
+                 'Show files that need to be copied or updated from Left to Right': '顯示需要從左邊複製或覆蓋到右邊的檔案',
+                 'Show files that need to be copied or updated from Right to Left': '顯示需要從右邊複製或覆蓋到左邊的檔案',
+                 'Show items with conflicts (like file vs directory) or manually skipped entries': '顯示有衝突的項（比如一邊是檔案一邊是資料夾）或被手動略過不處理的檔案',
+                 'Show orphan files that exist on one side only': '顯示孤立檔案：那些只在左邊或者只在右邊單獨存在的檔案',
                  'Show:': '顯示:',
                  'ShowCheckBoxes': '顯示核取方塊',
                  'ShowContextMenu': '顯示右鍵快顯功能表',
@@ -2742,7 +3283,8 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Straighten:': '傾斜校正:',
                  'Stretch Image': '拉伸影像',
                  'Stretch Only Large': '僅拉伸大圖',
-                 'Swap Left and Right directories and re-compare': '交換左右目錄並重新比較',
+                 'Strict mirror from Left to Right: right-only files will be deleted, and newer right files will not overwrite left': '以左邊為準做單向鏡像：右側多出來的檔案會被刪掉，右側較新的檔案也不會倒灌回左側',
+                 'Swap Left and Right directories and re-compare': '對調左右目錄位置並立即重新比對',
                  'Swap focus between panels (alias)': '在雙面板間切換焦點 (別名)',
                  'Synchronize Directories': '同步目錄',
                  'Synchronized %d %s successfully.': '已成功同步 %d 個%s。',
@@ -2784,6 +3326,10 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {   'de': {   '%d %s occurred.
                  'Width:': '線寬:',
                  'Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak': '萬用字元篩選器，例如 *.py;*.txt 或 *.txt | '
                                                                             'temp*;*.bak',
+                 'Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to exclude patterns': '檔名萬用字元篩選，例如 '
+                                                                                                            '*.py;*.txt；用管道符排除無用檔案，例如 '
+                                                                                                            '*.* | '
+                                                                                                            '*.tmp;*.bak',
                  'Wrap Text': '自動換行',
                  'Zoom In': '放大',
                  'Zoom Out': '縮小',

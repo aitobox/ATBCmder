@@ -1954,6 +1954,9 @@ msgstr "Fül bezárása"
 msgid "Close tab on double-click"
 msgstr "Fül bezárása dupla kattintással"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Zárja be a címtár-szinkronizálási párbeszédpanelt"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Ablak bezárása"
@@ -2110,6 +2113,14 @@ msgid "Compare by contents currently only supports local files."
 msgstr ""
 "A tartalom szerinti összehasonlítás jelenleg csak a helyi fájlok"
 "at támogatja."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Hasonlítsa össze csak fájlméret szerint, és hagyja figyelmen kív"
+"ül az időbélyegeket; ideális FAT-meghajtókhoz vagy időzónák közö"
+"tt másolt fájlokhoz"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5696,6 +5707,13 @@ msgstr "Képek"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Képek (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Azonnal szakítsa meg a folyamatban lévő könyvtár-összehasonlítás"
+"t vagy fájlszinkronizálást"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6087,6 +6105,13 @@ msgstr "Élettartamra szóló licenc – egyszeri vásárlás"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Fény"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Az összehasonlítást csak a fő panelen kiválasztott fájlokra és m"
+"appákra korlátozza"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7461,6 +7486,13 @@ msgstr ""
 msgid "Open path from history"
 msgstr "Útvonal megnyitása az előzményekből"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Nyissa meg a repülés előtti párbeszédpanelt a fájl másolási és t"
+"örlési műveleteinek előnézetéhez és végrehajtásához"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Lap megnyitása"
@@ -7861,6 +7893,13 @@ msgstr "Szüneteltetve"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Felfüggesztve."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Bájtonkénti tartalom-összehasonlítás végrehajtása; lassabb, de e"
+"lkapja a különböző fájlokat még akkor is, ha a dátumok egyeznek"
 
 msgid "Permission Denied"
 msgstr "Engedély megtagadva"
@@ -8379,6 +8418,13 @@ msgstr "Visszaigényelt: %1"
 
 msgid "Rectangle"
 msgstr "Téglalap"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Rekurzív módon búvárkodjon az összes alkönyvtárban, hogy minden "
+"beágyazott szinten összehasonlíthassa a fájlokat"
 
 msgid "Redo"
 msgstr "Újra"
@@ -9100,6 +9146,11 @@ msgstr "Scan Anyway"
 msgid "Scan System"
 msgstr "Scan System"
 
+msgid "Scan both directories and list all differences between them"
+msgstr ""
+"Vizsgálja meg mindkét könyvtárat, és sorolja fel a köztük lévő k"
+"ülönbségeket"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Itt jelennek meg a beolvasás befejezett statisztikák..."
 
@@ -9672,6 +9723,12 @@ msgstr "Program kiválasztása"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Fülkészlet kiválasztása:"
+
+msgid "Select the source directory on the left"
+msgstr "Válassza ki a forráskönyvtárat a bal oldalon"
+
+msgid "Select the target directory on the right"
+msgstr "Válassza ki a célkönyvtárat a jobb oldalon"
 
 msgid "SelectAll"
 msgstr "Select All"
@@ -10246,6 +10303,25 @@ msgstr "Meghajtólista"
 msgid "Show file and directory icons"
 msgstr "Fájl és könyvtár ikonok mutatása"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "Az egyik vagy mindkét oldalon törlésre jelölt fájlok megjelenítése"
+
+msgid "Show files that are completely identical on both sides"
+msgstr ""
+"Olyan fájlok megjelenítése, amelyek mindkét oldalon teljesen azo"
+"nosak"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Mindkét oldalon létező fájlok megjelenítése, függetlenül attól, "
+"hogy azonosak vagy eltérőek"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "Másolandó vagy frissítendő fájlok megjelenítése balról jobbra"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "Másolandó vagy frissítendő fájlok megjelenítése jobbról balra"
+
 msgid "Show function key buttons"
 msgstr "Funkcióbillentyűk gombjainak megjelenítése"
 
@@ -10256,6 +10332,13 @@ msgstr "Rejtett fájlok és mappák mutatása"
 
 msgid "Show hidden path segments"
 msgstr "Rejtett útvonalszegmensek megjelenítése"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Ütköző elemek (például fájl vs könyvtár) vagy manuálisan kihagyo"
+"tt bejegyzések megjelenítése"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10283,6 +10366,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "A funkcióbillentyűk gombjainak (F3-F10) megjelenítése vagy elrej"
 "tése alul"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Csak az egyik oldalon létező árva fájlok megjelenítése"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10857,6 +10943,13 @@ msgstr "Képek nyújtása"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Csak nagy képek nyújtása"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Szigorú tükör balról jobbra: a csak jobb oldali fájlok törlődnek"
+", és az újabb jobboldali fájlok nem írják felül a bal oldalt"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12381,6 +12474,13 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr ""
 "Helyettesítő karakter szűrő, pl. *.py;*.txt vagy *.txt | temp*;*"
 ".bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Helyettesítő karakter szűrő, pl. *.py;*.txt tartalmazni, vagy *."
+"txt | temp*;*.bak a minták kizárásához"
 
 msgid "Window position and session saved"
 msgstr "Az ablak pozíciója és munkamenete mentve"

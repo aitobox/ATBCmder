@@ -1911,6 +1911,9 @@ msgstr "탭 닫기"
 msgid "Close tab on double-click"
 msgstr "더블클릭 시 탭 닫기"
 
+msgid "Close the directory synchronization dialog"
+msgstr "디렉터리 동기화 대화상자 닫기"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "창 닫기"
@@ -2065,6 +2068,11 @@ msgstr "파일 내용으로 비교"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "내용별 비교는 현재 로컬 파일만 지원합니다."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr "수정 시간을 무시하고 크기만 비교합니다. FAT 드라이브나 시간대가 다른 곳에서 복사된 파일에 유용합니다"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5595,6 +5603,11 @@ msgstr "이미지"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "이미지 파일 (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr "진행 중인 디렉터리 비교 또는 파일 동기화 작업을 즉시 중단"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -5980,6 +5993,11 @@ msgstr "평생 라이선스 — 일회성 구매"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "빛"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr "전체 탐색 대신 메인 패널에서 현재 선택한 파일 및 폴더만 비교"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7333,6 +7351,11 @@ msgstr "시스템 프로세스 관리를 위해 macOS 활동 모니터 열기"
 msgid "Open path from history"
 msgstr "역사로부터 열린 길"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr "동기화 실행 대화상자를 열어 복사 및 삭제 작업을 최종 확인 후 실행"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "탭 열기"
@@ -7729,6 +7752,11 @@ msgstr "일시중지됨"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "일시중지되었습니다."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr "바이트 단위로 파일 내용을 비교합니다. 속도는 다소 느리지만 수정 시간이 같아도 내용 차이를 감지합니다"
 
 msgid "Permission Denied"
 msgstr "접근 권한이 없습니다"
@@ -8240,6 +8268,11 @@ msgstr "회수됨: %1"
 
 msgid "Rectangle"
 msgstr "직사각형"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr "모든 하위 디렉터리를 재귀적으로 탐색하여 깊은 계층의 파일까지 꼼꼼하게 비교"
 
 msgid "Redo"
 msgstr "다시 실행"
@@ -8947,6 +8980,9 @@ msgstr "어쨌든 스캔"
 msgid "Scan System"
 msgstr "시스템 검사"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "양쪽 디렉터리를 스캔하여 모든 파일 차이점을 목록으로 표시"
+
 msgid "Scan completed insights will appear here..."
 msgstr "스캔이 완료된 통계가 여기에 표시됩니다..."
 
@@ -9479,6 +9515,12 @@ msgstr "프로그램 선택"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "탭 세트 선택:"
+
+msgid "Select the source directory on the left"
+msgstr "비교할 원본 왼쪽 디렉터리 선택"
+
+msgid "Select the target directory on the right"
+msgstr "비교 대상 오른쪽 디렉터리 선택"
 
 msgid "SelectAll"
 msgstr "모두 선택"
@@ -10053,6 +10095,21 @@ msgstr "드라이브 목록 표시"
 msgid "Show file and directory icons"
 msgstr "파일 및 디렉터리 아이콘 표시"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "삭제 대상으로 지정된 파일 표시 (한쪽 또는 양쪽 모두)"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "양쪽이 완전히 일치하여 어떤 동기화 작업도 필요 없는 파일 표시"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "양쪽에 모두 존재하는 파일 표시 (내용 일치 여부 무관)"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "왼쪽에서 오른쪽으로 복사하거나 업데이트해야 하는 파일 표시"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "오른쪽에서 왼쪽으로 복사하거나 업데이트해야 하는 파일 표시"
+
 msgid "Show function key buttons"
 msgstr "기능 키 버튼 표시"
 
@@ -10063,6 +10120,11 @@ msgstr "숨겨진 파일 및 폴더 표시"
 
 msgid "Show hidden path segments"
 msgstr "숨겨진 경로 세그먼트 표시"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr "파일 대 폴더 충돌이나 수동으로 건너뛴 항목 표시"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10088,6 +10150,9 @@ msgstr "하단에 명령줄 입력 표시줄 표시 또는 숨기기"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "하단에 기능키 버튼(F3~F10) 표시 또는 숨기기"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "한쪽에만 존재하는 고아 파일 표시"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10659,6 +10724,11 @@ msgstr "이미지 늘이기"
 msgid "Stretch only large images"
 msgstr "큰 이미지만 늘이기"
 
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr "왼쪽 기준 단방향 미러링: 오른쪽에만 있는 파일은 삭제되며 오른쪽이 더 최신이어도 왼쪽을 덮어쓰지 않습니다"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
 msgstr "문자열로파일"
@@ -10725,7 +10795,7 @@ msgid "Swap Focus Between Panels"
 msgstr "패널 간 포커스 교환"
 
 msgid "Swap Left and Right directories and re-compare"
-msgstr "좌우 디렉터리를 맞바꾸고 다시 비교"
+msgstr "좌우 디렉터리를 맞바꾸고 즉시 다시 비교"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
 msgid "Swap focus between panels"
@@ -12146,6 +12216,13 @@ msgstr "와일드카드 필터(예: *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "와일드카드 필터 (예: *.py;*.txt 또는 *.txt | temp*;*.bak)"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"와일드카드 파일 필터 (*.py;*.txt). '|' 기호 뒤에 제외할 패턴 지정 가능 (*.* | *.bak;*."
+"tmp)"
 
 msgid "Window position and session saved"
 msgstr "창 위치 및 세션이 저장되었습니다."

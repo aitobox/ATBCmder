@@ -1513,6 +1513,9 @@ msgstr "إغلاق التبويب"
 msgid "Close tab on double-click"
 msgstr "إغلاق علامة التبويب عند النقر المزدوج"
 
+msgid "Close the directory synchronization dialog"
+msgstr "أغلق مربع حوار مزامنة الدليل"
+
 msgid "CloseWindow"
 msgstr "CloseWindow"
 
@@ -1629,6 +1632,13 @@ msgstr "قارن حسب المحتوى"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "المقارنة حسب المحتويات تدعم حاليًا الملفات المحلية فقط."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"قارن حسب حجم الملف فقط وتجاهل الطوابع الزمنية؛ مثالية لمحركات ال"
+"أقراص FAT أو الملفات المنسوخة عبر المناطق الزمنية"
 
 msgid "Compare directories"
 msgstr "قارن الدلائل"
@@ -4375,6 +4385,11 @@ msgstr "الصور"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "الصور (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr "قم بإلغاء مقارنة الدليل الجارية أو مزامنة الملفات على الفور"
+
 msgid "Import Configuration"
 msgstr "تكوين الاستيراد"
 
@@ -4664,6 +4679,11 @@ msgstr "ترخيص مدى الحياة — الشراء لمرة واحدة"
 
 msgid "Light"
 msgstr "ضوء"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr "قصر المقارنة فقط على الملفات والمجلدات المحددة في اللوحة الرئيسية"
 
 msgid "Line"
 msgstr "سطر"
@@ -5705,6 +5725,13 @@ msgstr "افتح مراقب نشاط macOS لإدارة عمليات النظا�
 msgid "Open path from history"
 msgstr "فتح الطريق من التاريخ"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"افتح مربع حوار ما قبل الرحلة لمعاينة عمليات نسخ الملف وحذفه وتنف"
+"يذها"
+
 msgid "Open tab"
 msgstr "افتح علامة التبويب"
 
@@ -5982,6 +6009,13 @@ msgstr "متوقف مؤقتًا"
 
 msgid "Paused."
 msgstr "متوقف مؤقتًا."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"إجراء مقارنة محتوى بايت بايت؛ أبطأ، لكنه يلتقط ملفات مختلفة حتى "
+"لو كانت التواريخ متطابقة"
 
 msgid "Permission Denied"
 msgstr "Permission Denied"
@@ -6356,6 +6390,13 @@ msgstr "Reclaimed: %1"
 
 msgid "Rectangle"
 msgstr "مستطيل"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"قم بالتعمق بشكل متكرر في جميع الدلائل الفرعية لمقارنة الملفات عب"
+"ر كل مستوى متداخل"
 
 msgid "Redo"
 msgstr "إعادة"
@@ -6902,6 +6943,9 @@ msgstr "المسح على أي حال"
 msgid "Scan System"
 msgstr "Scan System"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "قم بمسح كلا الدليلين وسرد كافة الاختلافات بينهما"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Scan completed insights will appear here..."
 
@@ -7354,6 +7398,12 @@ msgstr "حدد أو قم بإلغاء تحديد الملف"
 msgid "Select tab set:"
 msgstr "حدد مجموعة علامات التبويب:"
 
+msgid "Select the source directory on the left"
+msgstr "حدد الدليل المصدر على اليسار"
+
+msgid "Select the target directory on the right"
+msgstr "حدد الدليل الهدف على اليمين"
+
 msgid "SelectAll"
 msgstr "حدد الكل"
 
@@ -7788,6 +7838,21 @@ msgstr "إظهار قائمة محركات الأقراص"
 msgid "Show file and directory icons"
 msgstr "إظهار أيقونات الملفات والدليل"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "إظهار الملفات المحددة للحذف على أحد الجانبين أو كليهما"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "إظهار الملفات المتطابقة تمامًا من كلا الجانبين"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "إظهار الملفات الموجودة على الجانبين سواء كانت متطابقة أو مختلفة"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "إظهار الملفات التي تحتاج إلى نسخها أو تحديثها من اليسار إلى اليمين"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "إظهار الملفات التي تحتاج إلى نسخها أو تحديثها من اليمين إلى اليسار"
+
 msgid "Show function key buttons"
 msgstr "إظهار أزرار المفاتيح الوظيفية"
 
@@ -7796,6 +7861,13 @@ msgstr "إظهار الملفات والمجلدات المخفية"
 
 msgid "Show hidden path segments"
 msgstr "إظهار أجزاء المسار المخفية"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"إظهار العناصر التي بها تعارضات (مثل الملف مقابل الدليل) أو الإدخ"
+"الات التي تم تخطيها يدويًا"
 
 msgid "Show log window"
 msgstr "إظهار نافذة السجل"
@@ -7817,6 +7889,9 @@ msgstr "Show or hide the command line input bar at the bottom"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "Show or hide the function key buttons (F3-F10) at the bottom"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "إظهار الملفات اليتيمة الموجودة على جانب واحد فقط"
 
 msgid "Show path in hotlist popup"
 msgstr "إظهار المسار في القائمة المنبثقة الساخنة"
@@ -8229,6 +8304,13 @@ msgstr "تمتد الصور"
 
 msgid "Stretch only large images"
 msgstr "تمديد الصور الكبيرة فقط"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"مرآة صارمة من اليسار إلى اليمين: سيتم حذف الملفات اليمنى فقط، ول"
+"ن يتم استبدال الملفات اليمنى الأحدث باليسار"
 
 msgid "StringToFile"
 msgstr "StringToFile"
@@ -9409,6 +9491,13 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr ""
 "عامل تصفية أحرف البدل، على سبيل المثال. *.py;*.txt أو *.txt | در"
 "جة الحرارة*;*.باك"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"عامل تصفية أحرف البدل، على سبيل المثال. *.py;*.txt للتضمين، أو *"
+".txt | temp*;*.bak لاستبعاد الأنماط"
 
 msgid "Window position and session saved"
 msgstr "تم حفظ موضع النافذة والجلسة"

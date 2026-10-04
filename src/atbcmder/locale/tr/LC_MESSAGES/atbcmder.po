@@ -1945,6 +1945,9 @@ msgstr "Sekmeyi kapat"
 msgid "Close tab on double-click"
 msgstr "Çift tıklamayla sekmeyi kapat"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Dizin senkronizasyonu iletişim kutusunu kapat"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Pencereyi Kapat"
@@ -2101,6 +2104,14 @@ msgid "Compare by contents currently only supports local files."
 msgstr ""
 "İçeriğe göre karşılaştırma şu anda yalnızca yerel dosyaları dest"
 "eklemektedir."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Yalnızca dosya boyutuna göre karşılaştırın ve zaman damgalarını "
+"göz ardı edin; FAT sürücüleri veya farklı zaman dilimlerinde kop"
+"yalanan dosyalar için idealdir"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5680,6 +5691,13 @@ msgstr "Görseller"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Resimler (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Devam eden dizin karşılaştırmasını veya dosya senkronizasyonunu "
+"hemen iptal edin"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6071,6 +6089,13 @@ msgstr "Ömür Boyu Lisans — Tek Seferlik Satın Alma"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Işık"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Karşılaştırmayı yalnızca ana panelde seçilen dosya ve klasörlerl"
+"e sınırlayın"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7437,6 +7462,13 @@ msgstr "Sistem süreç yönetimi için macOS Activity Monitor'ü açın"
 msgid "Open path from history"
 msgstr "Geçmişten yolu aç"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Dosya kopyalama ve silme işlemlerini önizlemek ve yürütmek için "
+"uçuş öncesi iletişim kutusunu açın"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Sekmeyi aç"
@@ -7837,6 +7869,13 @@ msgstr "Duraklatıldı"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Duraklatıldı."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Bayt bayt içerik karşılaştırması yapın; daha yavaştır ancak tari"
+"hler eşleşse bile farklı dosyaları yakalar"
 
 msgid "Permission Denied"
 msgstr "İzin Reddedildi"
@@ -8351,6 +8390,13 @@ msgstr "Geri alındı: %1"
 
 msgid "Rectangle"
 msgstr "Dikdörtgen"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Her iç içe düzeydeki dosyaları karşılaştırmak için yinelemeli ol"
+"arak tüm alt dizinlere dalın"
 
 msgid "Redo"
 msgstr "Yinele"
@@ -9070,6 +9116,9 @@ msgstr "Yine de Tara"
 msgid "Scan System"
 msgstr "Tarama Sistemi"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Her iki dizini de tarayın ve aralarındaki tüm farkları listeleyin"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Taramanın tamamlandığı bilgiler burada görünecek..."
 
@@ -9629,6 +9678,12 @@ msgstr "Programı seç"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Sekme grubunu seçin:"
+
+msgid "Select the source directory on the left"
+msgstr "Soldaki kaynak dizini seçin"
+
+msgid "Select the target directory on the right"
+msgstr "Sağdaki hedef dizini seçin"
 
 msgid "SelectAll"
 msgstr "Tümünü Seç"
@@ -10205,6 +10260,27 @@ msgstr "Sürücü listesini göster"
 msgid "Show file and directory icons"
 msgstr "Dosya ve dizin simgelerini göster"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Silinmek üzere işaretlenmiş dosyaları bir tarafta veya her iki t"
+"arafta göster"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Her iki tarafta tamamen aynı olan dosyaları göster"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "Aynı veya farklı olsun, her iki tarafta bulunan dosyaları göster"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Kopyalanması veya güncellenmesi gereken dosyaları Soldan Sağa gö"
+"ster"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Kopyalanması veya güncellenmesi gereken dosyaları Sağdan Sola gö"
+"ster"
+
 msgid "Show function key buttons"
 msgstr "İşlev tuşu düğmelerini göster"
 
@@ -10215,6 +10291,13 @@ msgstr "Gizli dosya ve klasörleri göster"
 
 msgid "Show hidden path segments"
 msgstr "Gizli yol bölümlerini göster"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Çakışma içeren öğeleri (dosya ve dizin gibi) veya manuel olarak "
+"atlanan girişleri göster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10242,6 +10325,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Alt kısımdaki işlev tuşu düğmelerini (F3-F10) gösterin veya gizl"
 "eyin"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Yalnızca bir tarafta bulunan yetim dosyaları göster"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10814,6 +10900,13 @@ msgstr "Görselleri uzat"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Yalnızca büyük resimleri uzat"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Soldan Sağa tam yansıtma: yalnızca sağdaki dosyalar silinecek ve"
+" daha yeni sağ dosyalar soldaki dosyaların üzerine yazılmayacak"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12333,6 +12426,13 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr ""
 "Joker karakter filtresi, ör. *.py;*.txt veya *.txt | sıcaklık*;*"
 ".bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Joker karakter filtresi, ör. *.py;*.txt ekleyin veya *.txt | tem"
+"p*;*.bak kalıpları hariç tutmak için"
 
 msgid "Window position and session saved"
 msgstr "Pencere konumu ve oturum kaydedildi"

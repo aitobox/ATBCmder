@@ -1955,6 +1955,9 @@ msgstr "Tabblad sluiten"
 msgid "Close tab on double-click"
 msgstr "Sluit het tabblad door te dubbelklikken"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Sluit het dialoogvenster voor directorysynchronisatie"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "SluitVenster"
@@ -2111,6 +2114,14 @@ msgid "Compare by contents currently only supports local files."
 msgstr ""
 "Vergelijken op inhoud ondersteunt momenteel alleen lokale bestan"
 "den."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Vergelijk alleen op bestandsgrootte en negeer tijdstempels; idea"
+"al voor FAT-schijven of bestanden die tussen tijdzones zijn geko"
+"pieerd"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5695,6 +5706,13 @@ msgstr "Afbeeldingen"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Afbeeldingen (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Annuleer onmiddellijk de lopende directoryvergelijking of bestan"
+"dssynchronisatie"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6086,6 +6104,13 @@ msgstr "Levenslange licentie — eenmalige aankoop"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Licht"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Beperk de vergelijking alleen tot de bestanden en mappen die in "
+"het hoofdpaneel zijn geselecteerd"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7461,6 +7486,13 @@ msgstr "Open macOS Activity Monitor voor systeemprocesbeheer"
 msgid "Open path from history"
 msgstr "Open pad vanuit de geschiedenis"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Open het pre-flight-dialoogvenster om de kopieer- en verwijderbe"
+"werkingen van het bestand te bekijken en uit te voeren"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Tabblad openen"
@@ -7861,6 +7893,13 @@ msgstr "Gepauzeerd"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Gepauzeerd."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Voer byte-voor-byte inhoudsvergelijking uit; langzamer, maar van"
+"gt verschillende bestanden op, zelfs als de datums overeenkomen"
 
 msgid "Permission Denied"
 msgstr "Toestemming geweigerd"
@@ -8375,6 +8414,13 @@ msgstr "Teruggewonnen: %1"
 
 msgid "Rectangle"
 msgstr "Rechthoek"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Duik recursief in alle submappen om bestanden op elk genest nive"
+"au te vergelijken"
 
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"
@@ -9095,6 +9141,9 @@ msgstr "Hoe dan ook scannen"
 msgid "Scan System"
 msgstr "Scansysteem"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Scan beide mappen en vermeld alle verschillen ertussen"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Scan voltooide inzichten worden hier weergegeven..."
 
@@ -9656,6 +9705,12 @@ msgstr "Selecteer programma"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Selecteer tabbladgroep:"
+
+msgid "Select the source directory on the left"
+msgstr "Selecteer de bronmap aan de linkerkant"
+
+msgid "Select the target directory on the right"
+msgstr "Selecteer de doelmap aan de rechterkant"
 
 msgid "SelectAll"
 msgstr "Selecteer Alles"
@@ -10230,6 +10285,29 @@ msgstr "Drivelijst weergeven"
 msgid "Show file and directory icons"
 msgstr "Toon bestands- en mappictogrammen"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Toon bestanden die aan één of beide zijden zijn gemarkeerd voor "
+"verwijdering"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Toon bestanden die aan beide zijden volledig identiek zijn"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Toon bestanden die aan beide kanten bestaan, ongeacht of ze iden"
+"tiek of verschillend zijn"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Toon bestanden die moeten worden gekopieerd of bijgewerkt van li"
+"nks naar rechts"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Toon bestanden die moeten worden gekopieerd of bijgewerkt van re"
+"chts naar links"
+
 msgid "Show function key buttons"
 msgstr "Toon functietoetsknoppen"
 
@@ -10240,6 +10318,13 @@ msgstr "Toon verborgen bestanden en mappen"
 
 msgid "Show hidden path segments"
 msgstr "Toon verborgen padsegmenten"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Toon items met conflicten (zoals bestand versus map) of handmati"
+"g overgeslagen items"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10265,6 +10350,9 @@ msgstr "Toon of verberg de invoerbalk op de opdrachtregel onderaan"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "Toon of verberg de functietoetsknoppen (F3-F10) onderaan"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Toon weesbestanden die slechts aan één kant bestaan"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10841,6 +10929,14 @@ msgstr "Afbeeldingen uitrekken"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Rek alleen grote afbeeldingen uit"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Strikte spiegeling van links naar rechts: alleen rechtse bestand"
+"en worden verwijderd, en nieuwere rechtse bestanden zullen links"
+" niet overschrijven"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12363,6 +12459,13 @@ msgstr "Wildcard-filter, b.v. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Wildcard-filter, b.v. *.py;*.txt of *.txt | temp*;*.bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Wildcard-filter, b.v. *.py;*.txt om op te nemen, of *.txt | temp"
+"*;*.bak om patronen uit te sluiten"
 
 msgid "Window position and session saved"
 msgstr "Raampositie en sessie opgeslagen"

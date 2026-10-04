@@ -1631,6 +1631,8 @@ class TestSyncDialogAdvancedUI:
         assert "sample.txt" in dlg.table.item(0, 0).text()
         assert dlg.table.item(0, 6).text() == "Copy to Right"
         assert "Files found:" in dlg.status_lbl.text()
+        assert "Scan both directories" in dlg.compare_btn.toolTip()
+        assert "Recursively dive into all subdirectories" in dlg.recursive_cb.toolTip()
 
         # Switch to zh_CN
         setup_i18n(language="zh_CN")
@@ -1655,12 +1657,25 @@ class TestSyncDialogAdvancedUI:
         assert dlg.table.item(0, 6).text() == "复制到右侧"
         assert "找到文件:" in dlg.status_lbl.text()
 
+        # Verify lively tooltips in zh_CN
+        assert "选择左侧目录作为比对源" in dlg.left_browse_btn.toolTip()
+        assert "选择右侧目录作为比对目标" in dlg.right_browse_btn.toolTip()
+        assert "深入递归对比所有子目录" in dlg.recursive_cb.toolTip()
+        assert "逐字节比对文件内容" in dlg.content_cb.toolTip()
+        assert "不看修改时间" in dlg.ignore_date_cb.toolTip()
+        assert "以左边为准做单向镜像" in dlg.asymmetric_cb.toolTip()
+        assert "只比对主面板中当前选中" in dlg.only_selected_cb.toolTip()
+        assert "开始全面扫描比对两边目录" in dlg.compare_btn.toolTip()
+        assert "打开同步执行窗口" in dlg.sync_btn.toolTip()
+        assert "立刻叫停当前正在进行" in dlg.stop_btn.toolTip()
+
         # Switch back to English to restore test environment
         setup_i18n(language="en")
         dlg.retranslate_ui()
         assert dlg.windowTitle() == "Synchronize Directories"
         assert dlg.table.horizontalHeaderItem(0).text() == "Relative Path"
         assert dlg.table.item(0, 6).text() == "Copy to Right"
+        assert "Scan both directories" in dlg.compare_btn.toolTip()
         dlg.close()
 
 

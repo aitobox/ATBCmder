@@ -1951,6 +1951,9 @@ msgstr "Затвори картицу"
 msgid "Close tab on double-click"
 msgstr "Затворите картицу двоструким кликом"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Затворите дијалог за синхронизацију директоријума"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "ЦлосеВиндов"
@@ -2105,6 +2108,14 @@ msgstr "Упоредите по садржају"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "Поређење по садржају тренутно подржава само локалне датотеке."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Упоредите само по величини датотеке и занемарите временске ознак"
+"е; идеално за ФАТ дискове или датотеке копиране у различитим вре"
+"менским зонама"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5684,6 +5695,13 @@ msgstr "Слике"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Слике (*.пнг *.јпг *.јпег *.бмп *.свг)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Одмах откажите текуће поређење директоријума или синхронизацију "
+"датотека"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6075,6 +6093,13 @@ msgstr "Доживотна лиценца — једнократна купов�
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Светлост"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Ограничите поређење само на датотеке и фасцикле изабране на глав"
+"ном панелу"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7439,6 +7464,13 @@ msgstr "Отворите мацОС Ацтивити Монитор за упр�
 msgid "Open path from history"
 msgstr "Отворени пут из историје"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Отворите дијалог пре лета да бисте прегледали и извршили операци"
+"је копирања и брисања датотеке"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Отвори картицу"
@@ -7839,6 +7871,13 @@ msgstr "Zastanak"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Паузирано."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Извршите поређење садржаја бајт по бајт; спорије, али хвата разл"
+"ичите датотеке чак и ако се датуми подударају"
 
 msgid "Permission Denied"
 msgstr "Дозвола одбијена"
@@ -8352,6 +8391,13 @@ msgstr "Preuzeto: %1"
 
 msgid "Rectangle"
 msgstr "Правоугаоник"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Рекурзивно зароните у све поддиректоријуме да бисте упоредили да"
+"тотеке на сваком угнежђеном нивоу"
 
 msgid "Redo"
 msgstr "Понови"
@@ -9070,6 +9116,9 @@ msgstr "Свеједно скенирај"
 msgid "Scan System"
 msgstr "Сцан Систем"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Скенирајте оба директоријума и наведите све разлике између њих"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Завршени увиди скенирања ће се појавити овде..."
 
@@ -9624,6 +9673,12 @@ msgstr "Изаберите програм"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Izaberite skup kartica:"
+
+msgid "Select the source directory on the left"
+msgstr "Изаберите изворни директоријум са леве стране"
+
+msgid "Select the target directory on the right"
+msgstr "Изаберите циљни директоријум са десне стране"
 
 msgid "SelectAll"
 msgstr "Изабери све"
@@ -10198,6 +10253,23 @@ msgstr "Прикажи листу дискова"
 msgid "Show file and directory icons"
 msgstr "Прикажи иконе датотека и директоријума"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "Прикажи датотеке означене за брисање на једној или обе стране"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Прикажите датотеке које су потпуно идентичне са обе стране"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Прикажите датотеке које постоје на обе стране, било да су иденти"
+"чне или различите"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "Прикажи датотеке које треба копирати или ажурирати с лева на десно"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "Прикажи датотеке које треба копирати или ажурирати с десна на лево"
+
 msgid "Show function key buttons"
 msgstr "Прикажи дугмад функцијских тастера"
 
@@ -10208,6 +10280,13 @@ msgstr "Прикажи скривене датотеке и фасцикле"
 
 msgid "Show hidden path segments"
 msgstr "Прикажи скривене сегменте путање"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Прикажи ставке са неусаглашеностима (попут фајла у односу на дир"
+"екторијум) или ручно прескочених уноса"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10233,6 +10312,9 @@ msgstr "Прикажите или сакријте траку за унос ко
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "Прикажите или сакријте дугмад функцијских тастера (Ф3-Ф10) на дну"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Прикажи датотеке без родитеља које постоје само на једној страни"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10809,6 +10891,13 @@ msgstr "Растегните слике"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Растегните само велике слике"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Строго огледало с лева на десно: датотеке само са десне стране ћ"
+"е бити избрисане, а новији десни фајлови неће заменити леву"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12323,6 +12412,13 @@ msgstr "Вилдцард филтер, нпр. *.пи;*.ткт"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Вилдцард филтер, нпр. *.пи;*.ткт или *.ткт | темп*;*.бак"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Вилдцард филтер, нпр. *.пи;*.ткт за укључивање или *.ткт | темп*"
+";*.бак да искључите обрасце"
 
 msgid "Window position and session saved"
 msgstr "Положај прозора и сесија су сачувани"

@@ -1945,6 +1945,9 @@ msgstr "Закрити вкладку"
 msgid "Close tab on double-click"
 msgstr "Закрити вкладку подвійним клацанням"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Закрийте діалогове вікно синхронізації каталогу"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "CloseWindow"
@@ -2099,6 +2102,14 @@ msgstr "Порівняти за змістом"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "Порівняння за вмістом наразі підтримує лише локальні файли."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Порівнювати лише за розміром файлу та ігнорувати позначки часу; "
+"ідеально підходить для дисків FAT або файлів, скопійованих у різ"
+"них часових поясах"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5677,6 +5688,13 @@ msgstr "Зображення"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Зображення (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Негайно скасуйте поточне порівняння каталогів або синхронізацію "
+"файлів"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6068,6 +6086,13 @@ msgstr "Довічна ліцензія — одноразова покупка"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "світло"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Обмежте порівняння лише файлами та папками, вибраними на головні"
+"й панелі"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7440,6 +7465,13 @@ msgstr "Відкрийте macOS Activity Monitor для керування си
 msgid "Open path from history"
 msgstr "Відкритий шлях з історії"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Відкрийте діалогове вікно попередньої перевірки, щоб переглянути"
+" та виконати операції копіювання та видалення файлу"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Відкрити вкладку"
@@ -7840,6 +7872,13 @@ msgstr "Призупинено"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Призупинено."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Виконувати побайтове порівняння вмісту; повільніше, але ловить р"
+"ізні файли, навіть якщо дати збігаються"
 
 msgid "Permission Denied"
 msgstr "У дозволі відмовлено"
@@ -8356,6 +8395,13 @@ msgstr "Відновлено: %1"
 
 msgid "Rectangle"
 msgstr "Прямокутник"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Рекурсивно занурюйтеся в усі підкаталоги, щоб порівнювати файли "
+"на кожному вкладеному рівні"
 
 msgid "Redo"
 msgstr "Повторити"
@@ -9072,6 +9118,9 @@ msgstr "Усе одно сканувати"
 msgid "Scan System"
 msgstr "Система сканування"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Проскануйте обидва каталоги та перерахуйте всі відмінності між ними"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Статистика завершеного сканування з’явиться тут..."
 
@@ -9636,6 +9685,12 @@ msgstr "Виберіть програму"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Виберіть набір вкладок:"
+
+msgid "Select the source directory on the left"
+msgstr "Виберіть вихідний каталог ліворуч"
+
+msgid "Select the target directory on the right"
+msgstr "Виберіть цільовий каталог праворуч"
 
 msgid "SelectAll"
 msgstr "Вибрати все"
@@ -10210,6 +10265,23 @@ msgstr "Показати список дисків"
 msgid "Show file and directory icons"
 msgstr "Показати піктограми файлів і каталогів"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Показувати файли, позначені для видалення, з одного або з обох б"
+"оків"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Показати файли, які повністю ідентичні з обох сторін"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr "Показати файли, які існують з обох сторін, ідентичні чи різні"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "Показати файли, які потрібно скопіювати або оновити, зліва направо"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "Показати файли, які потрібно скопіювати або оновити, справа наліво"
+
 msgid "Show function key buttons"
 msgstr "Показати кнопки функціональних клавіш"
 
@@ -10220,6 +10292,13 @@ msgstr "Показати приховані файли та папки"
 
 msgid "Show hidden path segments"
 msgstr "Показати приховані сегменти шляху"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Показувати елементи з конфліктами (наприклад, файл і каталог) аб"
+"о вручну пропущені записи"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10245,6 +10324,9 @@ msgstr "Показати або приховати панель введення
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "Показати або приховати кнопки функціональних клавіш (F3-F10) внизу"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Показувати файли-сироти, які існують лише з одного боку"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10821,6 +10903,13 @@ msgstr "Розтягнути зображення"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Розтягуйте лише великі зображення"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Суворе дзеркальне відображення зліва направо: файли лише правого"
+" боку буде видалено, а нові праві файли не перезапишуть ліві"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12340,6 +12429,13 @@ msgstr "Фільтр підстановки, напр. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Фільтр підстановки, напр. *.py;*.txt або *.txt | темп*;*.бак"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Фільтр підстановки, напр. *.py;*.txt для включення або *.txt | t"
+"emp*;*.bak, щоб виключити шаблони"
 
 msgid "Window position and session saved"
 msgstr "Положення вікна та сеанс збережено"

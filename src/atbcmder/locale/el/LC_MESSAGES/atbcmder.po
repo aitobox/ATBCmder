@@ -1973,6 +1973,9 @@ msgstr "Κλείσιμο καρτέλας"
 msgid "Close tab on double-click"
 msgstr "Κλείστε την καρτέλα με διπλό κλικ"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Κλείστε το παράθυρο διαλόγου συγχρονισμού καταλόγου"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Κλείσιμο παραθύρου"
@@ -2129,6 +2132,14 @@ msgid "Compare by contents currently only supports local files."
 msgstr ""
 "Η σύγκριση κατά περιεχόμενο υποστηρίζει προς το παρόν μόνο τοπικ"
 "ά αρχεία."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Συγκρίνετε μόνο κατά μέγεθος αρχείου και αγνοήστε τις χρονικές σ"
+"ημάνσεις. ιδανικό για μονάδες FAT ή αρχεία που αντιγράφονται σε "
+"ζώνες ώρας"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5727,6 +5738,13 @@ msgstr "εικόνες"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Εικόνες (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Ακυρώστε αμέσως την τρέχουσα σύγκριση καταλόγου ή συγχρονισμό αρ"
+"χείων"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6122,6 +6140,13 @@ msgstr "Άδεια ζωής — Εφάπαξ αγορά"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Φως"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Περιορίστε τη σύγκριση μόνο στα αρχεία και τους φακέλους που έχο"
+"υν επιλεγεί στον κύριο πίνακα"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7502,6 +7527,14 @@ msgstr ""
 msgid "Open path from history"
 msgstr "Ανοιχτό μονοπάτι από την ιστορία"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Ανοίξτε το παράθυρο διαλόγου πριν από την πτήση για προεπισκόπησ"
+"η και εκτέλεση των λειτουργιών αντιγραφής και διαγραφής του αρχε"
+"ίου"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Άνοιγμα καρτέλας"
@@ -7902,6 +7935,13 @@ msgstr "Έχει παυθεί"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Σε παύση."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Εκτελέστε σύγκριση περιεχομένου byte-byte. πιο αργό, αλλά πιάνει"
+" διαφορετικά αρχεία ακόμα κι αν οι ημερομηνίες ταιριάζουν"
 
 msgid "Permission Denied"
 msgstr "Δεν επιτρέπεται η άδεια"
@@ -8418,6 +8458,13 @@ msgstr "Ανακτήθηκε: %1"
 
 msgid "Rectangle"
 msgstr "Ορθογώνιο"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Αναδρομικά βουτήξτε σε όλους τους υποκαταλόγους για να συγκρίνετ"
+"ε αρχεία σε κάθε ένθετο επίπεδο"
 
 msgid "Redo"
 msgstr "Επανάληψη"
@@ -9143,6 +9190,11 @@ msgstr "Σάρωση πάντως"
 msgid "Scan System"
 msgstr "Σύστημα σάρωσης"
 
+msgid "Scan both directories and list all differences between them"
+msgstr ""
+"Σαρώστε και τους δύο καταλόγους και απαριθμήστε όλες τις διαφορέ"
+"ς μεταξύ τους"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Οι ολοκληρωμένες πληροφορίες σάρωσης θα εμφανιστούν εδώ..."
 
@@ -9711,6 +9763,12 @@ msgstr "Επιλέξτε πρόγραμμα"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Επιλογή συνόλου καρτελών:"
+
+msgid "Select the source directory on the left"
+msgstr "Επιλέξτε τον κατάλογο προέλευσης στα αριστερά"
+
+msgid "Select the target directory on the right"
+msgstr "Επιλέξτε τον κατάλογο προορισμού στα δεξιά"
 
 msgid "SelectAll"
 msgstr "ΕπιλογήΌλων"
@@ -10287,6 +10345,31 @@ msgstr "Εμφάνιση λίστας μονάδων δίσκου"
 msgid "Show file and directory icons"
 msgstr "Εμφάνιση εικονιδίων αρχείου και καταλόγου"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr ""
+"Εμφάνιση αρχείων που έχουν επισημανθεί για διαγραφή και στις δύο"
+" πλευρές ή στις δύο πλευρές"
+
+msgid "Show files that are completely identical on both sides"
+msgstr ""
+"Εμφάνιση αρχείων που είναι εντελώς πανομοιότυπα και στις δύο πλε"
+"υρές"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Εμφάνιση αρχείων που υπάρχουν και στις δύο πλευρές, είτε είναι ί"
+"δια είτε διαφορετικά"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr ""
+"Εμφάνιση αρχείων που πρέπει να αντιγραφούν ή να ενημερωθούν από "
+"τα αριστερά προς τα δεξιά"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr ""
+"Εμφάνιση αρχείων που πρέπει να αντιγραφούν ή να ενημερωθούν από "
+"τα δεξιά προς τα αριστερά"
+
 msgid "Show function key buttons"
 msgstr "Εμφάνιση πλήκτρων λειτουργίας"
 
@@ -10297,6 +10380,13 @@ msgstr "Εμφάνιση κρυφών αρχείων και φακέλων"
 
 msgid "Show hidden path segments"
 msgstr "Εμφάνιση κρυφών τμημάτων διαδρομής"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Εμφάνιση στοιχείων με διενέξεις (όπως αρχείο έναντι καταλόγου) ή"
+" εγγραφές με μη αυτόματο παράβλεψη"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10326,6 +10416,9 @@ msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr ""
 "Εμφάνιση ή απόκρυψη των πλήκτρων των πλήκτρων λειτουργίας (F3-F1"
 "0) στο κάτω μέρος"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Εμφάνιση ορφανών αρχείων που υπάρχουν μόνο στη μία πλευρά"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10902,6 +10995,14 @@ msgstr "Τεντώστε τις εικόνες"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Επεκτείνετε μόνο μεγάλες εικόνες"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Αυστηρός καθρέφτης από τα αριστερά προς τα δεξιά: τα αρχεία μόνο"
+" δεξιά θα διαγραφούν και τα νεότερα δεξιά αρχεία δεν θα αντικατα"
+"σταθούν από τα αριστερά"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12437,6 +12538,13 @@ msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt ή *.txt | θερμ*;*.μπακ"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Φίλτρο μπαλαντέρ, π.χ. *.py;*.txt για συμπερίληψη ή *.txt | temp"
+"*;*.bak για εξαίρεση μοτίβων"
 
 msgid "Window position and session saved"
 msgstr "Η θέση του παραθύρου και η περίοδος λειτουργίας αποθηκεύτηκαν"

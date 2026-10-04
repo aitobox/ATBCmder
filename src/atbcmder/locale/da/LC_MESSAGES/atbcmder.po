@@ -1941,6 +1941,9 @@ msgstr "Luk fanen"
 msgid "Close tab on double-click"
 msgstr "Luk fanen ved dobbeltklik"
 
+msgid "Close the directory synchronization dialog"
+msgstr "Luk dialogboksen for bibliotekssynkronisering"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Luk vindue"
@@ -2097,6 +2100,13 @@ msgid "Compare by contents currently only supports local files."
 msgstr ""
 "Sammenlign efter indhold understøtter i øjeblikket kun lokale fi"
 "ler."
+
+msgid ""
+"Compare by file size only and ignore timestamps; ideal for FAT d"
+"rives or files copied across timezones"
+msgstr ""
+"Sammenlign kun efter filstørrelse og ignorer tidsstempler; ideel"
+" til FAT-drev eller filer kopieret på tværs af tidszoner"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
 msgid "Compare directories"
@@ -5670,6 +5680,13 @@ msgstr "Billeder"
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "Billeder (*.png *.jpg *.jpeg *.bmp *.svg)"
 
+msgid ""
+"Immediately cancel the ongoing directory comparison or file sync"
+"hronization"
+msgstr ""
+"Annuller øjeblikkeligt den igangværende mappesammenligning eller"
+" filsynkronisering"
+
 #: src/atbcmder/ui/main_window.py:4873
 #: src/atbcmder/ui/main_window.py:4878
 #: src/atbcmder/ui/main_window.py:4888
@@ -6060,6 +6077,13 @@ msgstr "Livstidslicens — Engangskøb"
 #: src/atbcmder/ui/options/page_general.py:96
 msgid "Light"
 msgstr "Lys"
+
+msgid ""
+"Limit comparison only to the files and folders selected in the m"
+"ain panel"
+msgstr ""
+"Begræns kun sammenligning til de filer og mapper, der er valgt i"
+" hovedpanelet"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
@@ -7424,6 +7448,13 @@ msgstr "Åbn macOS Activity Monitor for systemprocesstyring"
 msgid "Open path from history"
 msgstr "Åben vej fra historien"
 
+msgid ""
+"Open pre-flight dialog to preview and execute the file copy and "
+"delete operations"
+msgstr ""
+"Åbn pre-flight-dialogen for at få vist og udføre handlingerne fo"
+"r filkopiering og sletning"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:213
 msgid "Open tab"
 msgstr "Åbn fanen"
@@ -7824,6 +7855,13 @@ msgstr "Sat på pause"
 #: src/atbcmder/ui/dialogs.py:207
 msgid "Paused."
 msgstr "Pause."
+
+msgid ""
+"Perform byte-by-byte content comparison; slower, but catches dif"
+"fering files even if dates match"
+msgstr ""
+"Udfør byte-for-byte indhold sammenligning; langsommere, men fang"
+"er forskellige filer, selvom datoerne matcher"
 
 msgid "Permission Denied"
 msgstr "Tilladelse nægtet"
@@ -8338,6 +8376,13 @@ msgstr "Genvundet: %1"
 
 msgid "Rectangle"
 msgstr "Rektangel"
+
+msgid ""
+"Recursively dive into all subdirectories to compare files across"
+" every nested level"
+msgstr ""
+"Dyk rekursivt ned i alle undermapper for at sammenligne filer på"
+" tværs af alle indlejrede niveauer"
 
 msgid "Redo"
 msgstr "Gentag"
@@ -9052,6 +9097,9 @@ msgstr "Scan alligevel"
 msgid "Scan System"
 msgstr "Scan System"
 
+msgid "Scan both directories and list all differences between them"
+msgstr "Scan begge mapper og skriv alle forskelle mellem dem"
+
 msgid "Scan completed insights will appear here..."
 msgstr "Scan fuldførte indsigter vises her..."
 
@@ -9607,6 +9655,12 @@ msgstr "Vælg program"
 #: src/atbcmder/ui/main_window.py:4319
 msgid "Select tab set:"
 msgstr "Vælg fanesæt:"
+
+msgid "Select the source directory on the left"
+msgstr "Vælg kildebiblioteket til venstre"
+
+msgid "Select the target directory on the right"
+msgstr "Vælg målbiblioteket til højre"
 
 msgid "SelectAll"
 msgstr "Vælg Alle"
@@ -10181,6 +10235,23 @@ msgstr "Vis drevliste"
 msgid "Show file and directory icons"
 msgstr "Vis fil- og mappeikoner"
 
+msgid "Show files marked for deletion on either or both sides"
+msgstr "Vis filer markeret til sletning på den ene eller begge sider"
+
+msgid "Show files that are completely identical on both sides"
+msgstr "Vis filer, der er fuldstændig identiske på begge sider"
+
+msgid "Show files that exist on both sides, whether identical or different"
+msgstr ""
+"Vis filer, der findes på begge sider, uanset om de er identiske "
+"eller forskellige"
+
+msgid "Show files that need to be copied or updated from Left to Right"
+msgstr "Vis filer, der skal kopieres eller opdateres fra venstre mod højre"
+
+msgid "Show files that need to be copied or updated from Right to Left"
+msgstr "Vis filer, der skal kopieres eller opdateres fra højre til venstre"
+
 msgid "Show function key buttons"
 msgstr "Vis funktionstastknapper"
 
@@ -10191,6 +10262,13 @@ msgstr "Vis skjulte filer og mapper"
 
 msgid "Show hidden path segments"
 msgstr "Vis skjulte stisegmenter"
+
+msgid ""
+"Show items with conflicts (like file vs directory) or manually s"
+"kipped entries"
+msgstr ""
+"Vis elementer med konflikter (såsom fil vs bibliotek) eller manu"
+"elt overspringede poster"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
 msgid "Show log window"
@@ -10216,6 +10294,9 @@ msgstr "Vis eller skjul kommandolinjens inputlinje nederst"
 
 msgid "Show or hide the function key buttons (F3-F10) at the bottom"
 msgstr "Vis eller skjul funktionstastknapperne (F3-F10) nederst"
+
+msgid "Show orphan files that exist on one side only"
+msgstr "Vis forældreløse filer, der kun findes på den ene side"
 
 #: src/atbcmder/ui/options/page_hotlist.py:88
 msgid "Show path in hotlist popup"
@@ -10790,6 +10871,13 @@ msgstr "Stræk billeder"
 #: src/atbcmder/ui/options/page_viewer.py:158
 msgid "Stretch only large images"
 msgstr "Stræk kun store billeder"
+
+msgid ""
+"Strict mirror from Left to Right: right-only files will be delet"
+"ed, and newer right files will not overwrite left"
+msgstr ""
+"Streng spejling fra venstre til højre: filer, der kun er til høj"
+"re, slettes, og nyere højre filer vil ikke overskrive venstre"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
 msgid "StringToFile"
@@ -12307,6 +12395,13 @@ msgstr "Wildcard-filter, f.eks. *.py;*.txt"
 
 msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "Wildcard-filter, f.eks. *.py;*.txt eller *.txt | temp*;*.bak"
+
+msgid ""
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
+"bak to exclude patterns"
+msgstr ""
+"Wildcard-filter, f.eks. *.py;*.txt at inkludere, eller *.txt | t"
+"emp*;*.bak for at udelukke mønstre"
 
 msgid "Window position and session saved"
 msgstr "Vinduesposition og session gemt"

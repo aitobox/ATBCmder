@@ -3716,6 +3716,9 @@ msgstr "Concluído"
 msgid "Double-click action:"
 msgstr "Ação de clique duplo:"
 
+msgid "Double-click to change sync action"
+msgstr "Clique duas vezes para alterar a ação de sincronização"
+
 msgid "Double-click to edit"
 msgstr "Clique duas vezes para editar"
 

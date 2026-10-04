@@ -3703,6 +3703,9 @@ msgstr "Klaar"
 msgid "Double-click action:"
 msgstr "Dubbelklikactie:"
 
+msgid "Double-click to change sync action"
+msgstr "Dubbelklik om de synchronisatieactie te wijzigen"
+
 msgid "Double-click to edit"
 msgstr "Dubbelklik om te bewerken"
 

@@ -3693,6 +3693,9 @@ msgstr "Bitti"
 msgid "Double-click action:"
 msgstr "Çift tıklama eylemi:"
 
+msgid "Double-click to change sync action"
+msgstr "Senkronizasyon eylemini değiştirmek için çift tıklayın"
+
 msgid "Double-click to edit"
 msgstr "Düzenlemek için çift tıklayın"
 

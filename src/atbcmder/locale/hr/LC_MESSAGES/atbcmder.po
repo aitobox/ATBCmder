@@ -3702,6 +3702,9 @@ msgstr "Gotovo"
 msgid "Double-click action:"
 msgstr "Radnja dvostrukog klika:"
 
+msgid "Double-click to change sync action"
+msgstr "Dvaput kliknite za promjenu sinkronizacije"
+
 msgid "Double-click to edit"
 msgstr "Dvaput kliknite za uređivanje"
 

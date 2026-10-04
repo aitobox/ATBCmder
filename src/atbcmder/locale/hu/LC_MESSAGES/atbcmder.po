@@ -3704,6 +3704,9 @@ msgstr "Kész"
 msgid "Double-click action:"
 msgstr "Dupla kattintás akció:"
 
+msgid "Double-click to change sync action"
+msgstr "Kattintson duplán a szinkronizálási művelet módosításához"
+
 msgid "Double-click to edit"
 msgstr "Kattintson duplán a szerkesztéshez"
 

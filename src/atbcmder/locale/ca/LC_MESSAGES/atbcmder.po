@@ -3716,6 +3716,9 @@ msgstr "Fet"
 msgid "Double-click action:"
 msgstr "Acció de doble clic:"
 
+msgid "Double-click to change sync action"
+msgstr "Feu doble clic per canviar l'acció de sincronització"
+
 msgid "Double-click to edit"
 msgstr "Feu doble clic per editar"
 

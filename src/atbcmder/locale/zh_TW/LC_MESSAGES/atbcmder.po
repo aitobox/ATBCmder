@@ -3610,6 +3610,9 @@ msgstr "完成"
 msgid "Double-click action:"
 msgstr "双击操作:"
 
+msgid "Double-click to change sync action"
+msgstr "按兩下改變同步行為"
+
 msgid "Double-click to edit"
 msgstr "按兩下編輯文字"
 

@@ -3730,6 +3730,9 @@ msgstr "Έγινε"
 msgid "Double-click action:"
 msgstr "Ενέργεια διπλού κλικ:"
 
+msgid "Double-click to change sync action"
+msgstr "Κάντε διπλό κλικ για να αλλάξετε την ενέργεια συγχρονισμού"
+
 msgid "Double-click to edit"
 msgstr "Κάντε διπλό κλικ για επεξεργασία"
 

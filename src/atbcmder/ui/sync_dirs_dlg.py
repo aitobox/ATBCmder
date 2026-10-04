@@ -1219,6 +1219,9 @@ class SyncDirsDialog(QDialog):
             tr("Right Size"),
             tr("Status"),
         ])
+        dir_header = self.table.horizontalHeaderItem(3)
+        if dir_header:
+            dir_header.setToolTip(tr("Double-click to change sync action"))
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         default_widths = [0, 90, 150, 60, 150, 90, 160]
         for col in range(1, 7):
@@ -1638,6 +1641,7 @@ class SyncDirsDialog(QDialog):
             dir_item.setData(Qt.ItemDataRole.UserRole, diff.operation)
             dir_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             dir_item.setFont(bold_font)
+            dir_item.setToolTip(tr("Double-click to change sync action"))
             self.table.setItem(idx, 3, dir_item)
 
             # 4: Right Date
@@ -2342,6 +2346,9 @@ class SyncDirsDialog(QDialog):
             tr("Right Size"),
             tr("Status"),
         ])
+        dir_header = self.table.horizontalHeaderItem(3)
+        if dir_header:
+            dir_header.setToolTip(tr("Double-click to change sync action"))
         self.compare_btn.setText(tr("Compare"))
         self.compare_btn.setToolTip(tr("Scan both directories and list all differences between them"))
         self.sync_btn.setText(tr("Synchronize"))
@@ -2353,8 +2360,11 @@ class SyncDirsDialog(QDialog):
             close_btn.setText(tr("Close"))
             close_btn.setToolTip(tr("Close the directory synchronization dialog"))
 
-        # Retranslate status column in existing table rows
+        # Retranslate direction tooltip and status column in existing table rows
         for row in range(self.table.rowCount()):
+            dir_item = self.table.item(row, 3)
+            if dir_item:
+                dir_item.setToolTip(tr("Double-click to change sync action"))
             item_0 = self.table.item(row, 0)
             if item_0:
                 rel_p = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()

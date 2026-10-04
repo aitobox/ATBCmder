@@ -3632,6 +3632,9 @@ msgstr "完了"
 msgid "Double-click action:"
 msgstr "ダブルクリックアクション:"
 
+msgid "Double-click to change sync action"
+msgstr "ダブルクリックで同期動作を変更"
+
 msgid "Double-click to edit"
 msgstr "ダブルクリックで編集"
 

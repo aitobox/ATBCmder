@@ -3696,6 +3696,9 @@ msgstr "Gotowe"
 msgid "Double-click action:"
 msgstr "Akcja dwukrotnego kliknięcia:"
 
+msgid "Double-click to change sync action"
+msgstr "Kliknij dwukrotnie, aby zmienić akcję synchronizacji"
+
 msgid "Double-click to edit"
 msgstr "Kliknij dwukrotnie, aby edytować"
 

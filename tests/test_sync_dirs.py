@@ -1635,6 +1635,8 @@ class TestSyncDialogAdvancedUI:
         assert "Recursively dive into all subdirectories" in dlg.recursive_cb.toolTip()
         assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
         assert "disabled because no files were selected" in dlg.only_selected_cb.toolTip()
+        assert "Double-click to change sync action" in dlg.table.horizontalHeaderItem(3).toolTip()
+        assert "Double-click to change sync action" in dlg.table.item(0, 3).toolTip()
 
         # Switch to zh_CN
         setup_i18n(language="zh_CN")
@@ -1672,6 +1674,8 @@ class TestSyncDialogAdvancedUI:
         assert "立刻叫停当前正在进行" in dlg.stop_btn.toolTip()
         assert "排除规则" in dlg.filter_edit.toolTip()
         assert "*.*|*.tmp;*.bak" in dlg.filter_edit.toolTip()
+        assert "双击改变同步行为" in dlg.table.horizontalHeaderItem(3).toolTip()
+        assert "双击改变同步行为" in dlg.table.item(0, 3).toolTip()
 
         # Switch back to English to restore test environment
         setup_i18n(language="en")
@@ -1680,6 +1684,8 @@ class TestSyncDialogAdvancedUI:
         assert dlg.table.horizontalHeaderItem(0).text() == "Relative Path"
         assert dlg.table.item(0, 6).text() == "Copy to Right"
         assert "Scan both directories" in dlg.compare_btn.toolTip()
+        assert "Double-click to change sync action" in dlg.table.horizontalHeaderItem(3).toolTip()
+        assert "Double-click to change sync action" in dlg.table.item(0, 3).toolTip()
         dlg.close()
 
 

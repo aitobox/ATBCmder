@@ -3682,6 +3682,9 @@ msgstr "Færdig"
 msgid "Double-click action:"
 msgstr "Dobbeltklik handling:"
 
+msgid "Double-click to change sync action"
+msgstr "Dobbeltklik for at ændre synkroniseringshandling"
+
 msgid "Double-click to edit"
 msgstr "Dobbeltklik for at redigere"
 

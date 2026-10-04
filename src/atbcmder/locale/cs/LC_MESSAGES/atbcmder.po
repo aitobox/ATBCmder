@@ -3680,6 +3680,9 @@ msgstr "Hotovo"
 msgid "Double-click action:"
 msgstr "Akce dvojitým kliknutím:"
 
+msgid "Double-click to change sync action"
+msgstr "Poklepáním změníte akci synchronizace"
+
 msgid "Double-click to edit"
 msgstr "Poklepáním upravte"
 

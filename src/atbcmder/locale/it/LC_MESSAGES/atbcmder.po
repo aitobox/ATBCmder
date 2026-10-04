@@ -3715,6 +3715,9 @@ msgstr "Fatto"
 msgid "Double-click action:"
 msgstr "Azione doppio clic:"
 
+msgid "Double-click to change sync action"
+msgstr "Fare doppio clic per modificare l'azione di sincronizzazione"
+
 msgid "Double-click to edit"
 msgstr "Fare doppio clic per modificare"
 

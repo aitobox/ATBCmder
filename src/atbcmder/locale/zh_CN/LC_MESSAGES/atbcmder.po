@@ -3631,6 +3631,9 @@ msgstr "双击放大钻取，右键或退格键返回上层"
 msgid "Double-click action:"
 msgstr "双击操作:"
 
+msgid "Double-click to change sync action"
+msgstr "双击改变同步行为"
+
 msgid "Double-click to edit"
 msgstr "双击编辑文字"
 

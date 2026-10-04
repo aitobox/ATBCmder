@@ -3703,6 +3703,9 @@ msgstr "Gata"
 msgid "Double-click action:"
 msgstr "Faceți dublu clic pe acțiune:"
 
+msgid "Double-click to change sync action"
+msgstr "Faceți dublu clic pentru a schimba acțiunea de sincronizare"
+
 msgid "Double-click to edit"
 msgstr "Faceți dublu clic pentru a edita"
 

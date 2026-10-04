@@ -3698,6 +3698,9 @@ msgstr "Končano"
 msgid "Double-click action:"
 msgstr "Dejanje z dvojnim klikom:"
 
+msgid "Double-click to change sync action"
+msgstr "Dvokliknite, da spremenite dejanje sinhronizacije"
+
 msgid "Double-click to edit"
 msgstr "Dvakrat kliknite za urejanje"
 

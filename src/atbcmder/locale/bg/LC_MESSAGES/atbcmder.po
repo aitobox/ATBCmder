@@ -3709,6 +3709,9 @@ msgstr "Готово"
 msgid "Double-click action:"
 msgstr "Действие с двойно щракване:"
 
+msgid "Double-click to change sync action"
+msgstr "Щракнете двукратно, за да промените действието за синхронизиране"
+
 msgid "Double-click to edit"
 msgstr "Щракнете два пъти, за да редактирате"
 

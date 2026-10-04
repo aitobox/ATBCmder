@@ -2879,6 +2879,9 @@ msgstr "Done"
 msgid "Double-click action:"
 msgstr "إجراء النقر المزدوج:"
 
+msgid "Double-click to change sync action"
+msgstr "انقر نقرًا مزدوجًا لتغيير إجراء المزامنة"
+
 msgid "Double-click to edit"
 msgstr "انقر نقرًا مزدوجًا للتحرير"
 

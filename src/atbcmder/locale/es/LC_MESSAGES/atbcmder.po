@@ -3718,6 +3718,9 @@ msgstr "Listo"
 msgid "Double-click action:"
 msgstr "Acción de doble clic:"
 
+msgid "Double-click to change sync action"
+msgstr "Doble clic para cambiar la acción de sincronización"
+
 msgid "Double-click to edit"
 msgstr "Doble clic para editar"
 

@@ -26,6 +26,7 @@ from atbcmder.core.differ import (
     compute_inline_diff,
 )
 from atbcmder.core.i18n import tr
+from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
 
 # ---------------------------------------------------------------------------
@@ -411,12 +412,12 @@ class DiffViewerDialog(QDialog):
 
         # Save actions
         self._btn_save_left = QPushButton(tr("💾 Save Left"))
-        self._btn_save_left.setToolTip(tr("Save changes to left file (Ctrl+S when left focused)"))
+        self._btn_save_left.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to left file (Ctrl+S when left focused)")))
         self._btn_save_left.clicked.connect(lambda: self._save_file("left"))
         self._toolbar.addWidget(self._btn_save_left)
 
         self._btn_save_right = QPushButton(tr("💾 Save Right"))
-        self._btn_save_right.setToolTip(tr("Save changes to right file (Ctrl+S when right focused)"))
+        self._btn_save_right.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to right file (Ctrl+S when right focused)")))
         self._btn_save_right.clicked.connect(lambda: self._save_file("right"))
         self._toolbar.addWidget(self._btn_save_right)
 
@@ -424,39 +425,39 @@ class DiffViewerDialog(QDialog):
 
         # Copy hunk actions (vimdiff dp / do)
         self._btn_copy_l2r = QPushButton(tr("Copy to Right →"))
-        self._btn_copy_l2r.setToolTip(tr("Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / Alt+P)"))
+        self._btn_copy_l2r.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / Alt+P)")))
         self._btn_copy_l2r.clicked.connect(self._copy_left_to_right)
         self._toolbar.addWidget(self._btn_copy_l2r)
 
         self._btn_copy_r2l = QPushButton(tr("← Copy to Left"))
-        self._btn_copy_r2l.setToolTip(tr("Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / Alt+O)"))
+        self._btn_copy_r2l.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / Alt+O)")))
         self._btn_copy_r2l.clicked.connect(self._copy_right_to_left)
         self._toolbar.addWidget(self._btn_copy_r2l)
 
         self._toolbar.addSeparator()
 
         self._btn_first = QPushButton(tr("⏮ First"))
-        self._btn_first.setToolTip(tr("First difference (Ctrl+Home)"))
+        self._btn_first.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("First difference (Ctrl+Home)")))
         self._btn_first.clicked.connect(self._goto_first_hunk)
         self._toolbar.addWidget(self._btn_first)
 
         self._btn_prev = QPushButton(tr("← Prev"))
-        self._btn_prev.setToolTip(tr("Previous difference (Ctrl+Up / Alt+Up)"))
+        self._btn_prev.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Previous difference (Ctrl+Up / Alt+Up)")))
         self._btn_prev.clicked.connect(self._goto_prev_hunk)
         self._toolbar.addWidget(self._btn_prev)
 
         self._btn_next = QPushButton(tr("Next →"))
-        self._btn_next.setToolTip(tr("Next difference (Ctrl+Down / Alt+Down)"))
+        self._btn_next.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Next difference (Ctrl+Down / Alt+Down)")))
         self._btn_next.clicked.connect(self._goto_next_hunk)
         self._toolbar.addWidget(self._btn_next)
 
         self._btn_last = QPushButton(tr("⏭ Last"))
-        self._btn_last.setToolTip(tr("Last difference (Ctrl+End)"))
+        self._btn_last.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Last difference (Ctrl+End)")))
         self._btn_last.clicked.connect(self._goto_last_hunk)
         self._toolbar.addWidget(self._btn_last)
 
         self._btn_refresh = QPushButton(tr("🔄 Re-compare"))
-        self._btn_refresh.setToolTip(tr("Recalculate differences (F5 / Ctrl+R)"))
+        self._btn_refresh.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Recalculate differences (F5 / Ctrl+R)")))
         self._btn_refresh.clicked.connect(self._recompare_editors)
         self._toolbar.addWidget(self._btn_refresh)
 

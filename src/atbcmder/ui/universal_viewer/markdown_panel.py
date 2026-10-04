@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import tr
+from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -171,7 +172,7 @@ class MarkdownPanel(BaseViewerPanel):
         self.btn_toggle_outline = QPushButton(tr("Outline (Alt+O)"), top_bar)
         self.btn_toggle_outline.setCheckable(True)
         self.btn_toggle_outline.setChecked(True)
-        self.btn_toggle_outline.setToolTip(tr("Toggle Document Outline Sidebar (Alt+O)"))
+        self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
         tb_layout.addWidget(self.btn_toggle_outline)
 
         self.info_label = QLabel("", top_bar)
@@ -526,7 +527,7 @@ class MarkdownPanel(BaseViewerPanel):
 
     def retranslate_ui(self) -> None:
         self.btn_toggle_outline.setText(tr("Outline (Alt+O)"))
-        self.btn_toggle_outline.setToolTip(tr("Toggle Document Outline Sidebar (Alt+O)"))
+        self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
         self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
         self.empty_outline_lbl.setText(tr("(No outline headings)"))
         if self._is_preview_mode:

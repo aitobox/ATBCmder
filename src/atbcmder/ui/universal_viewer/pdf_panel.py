@@ -21,6 +21,7 @@ from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
 from atbcmder.core.i18n import tr
 from atbcmder.core.config import Config
+from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
 try:
     from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink
@@ -220,7 +221,7 @@ class PdfPanel(BaseViewerPanel):
         if fit_w_idx >= 0:
             self.zoom_combo.setCurrentIndex(fit_w_idx)
         self.zoom_combo.setCurrentText(tr("Fit width"))
-        self.zoom_combo.setToolTip(tr("Zoom Preset (Ctrl + Wheel)"))
+        self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Zoom Preset (Ctrl + Wheel)")))
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
         if self.zoom_combo.lineEdit():
             self.zoom_combo.lineEdit().returnPressed.connect(self._on_zoom_combo_activated)
@@ -300,7 +301,7 @@ class PdfPanel(BaseViewerPanel):
         self.search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.search_btn.setAutoDefault(False)
         self.search_btn.setCheckable(True)
-        self.search_btn.setToolTip(tr("Search Document (Ctrl+F)"))
+        self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search Document (Ctrl+F)")))
         self.search_btn.clicked.connect(self._toggle_search_bar)
         self.toolbar_layout.addWidget(self.search_btn)
 
@@ -308,7 +309,7 @@ class PdfPanel(BaseViewerPanel):
         self.props_btn = QPushButton(tr("Info"))
         self.props_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.props_btn.setAutoDefault(False)
-        self.props_btn.setToolTip(tr("Document Properties (Ctrl+I)"))
+        self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Document Properties (Ctrl+I)")))
         self.props_btn.clicked.connect(self.show_properties)
         self.toolbar_layout.addWidget(self.props_btn)
 
@@ -1072,7 +1073,7 @@ class PdfPanel(BaseViewerPanel):
         if hasattr(self, 'page_spin'):
             self.page_spin.setToolTip(tr("Page Number"))
         if hasattr(self, 'zoom_combo'):
-            self.zoom_combo.setToolTip(tr("Zoom Preset (Ctrl + Wheel)"))
+            self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Zoom Preset (Ctrl + Wheel)")))
             for i in range(self.zoom_combo.count()):
                 t = self.zoom_combo.itemText(i)
                 if "%" not in t:
@@ -1084,10 +1085,10 @@ class PdfPanel(BaseViewerPanel):
             self.zoom_slider.setToolTip(tr("Zoom Slider"))
         if hasattr(self, 'search_btn'):
             self.search_btn.setText(tr("Search"))
-            self.search_btn.setToolTip(tr("Search Document (Ctrl+F)"))
+            self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search Document (Ctrl+F)")))
         if hasattr(self, 'props_btn'):
             self.props_btn.setText(tr("Info"))
-            self.props_btn.setToolTip(tr("Document Properties (Ctrl+I)"))
+            self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Document Properties (Ctrl+I)")))
         if hasattr(self, 'search_lbl'):
             self.search_lbl.setText(tr("Find:"))
         if hasattr(self, 'search_input'):

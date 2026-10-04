@@ -1844,10 +1844,13 @@ class ThemeManager(QObject):
                     and not (obj.parentWidget() and isinstance(obj.parentWidget(), (QAbstractItemView, QHeaderView)))):
                 tip_text = obj.toolTip()
                 if tip_text:
+                    from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+                    tip_text = enhance_tooltip_with_dual_shortcuts(tip_text)
                     g_rect = QRect(obj.mapToGlobal(QPoint(0, 0)), obj.size())
                     font = QToolTip.font()
                     fm = QFontMetrics(font)
-                    tw = fm.horizontalAdvance(tip_text) + 28
+                    lines = tip_text.splitlines() or [tip_text]
+                    tw = max(fm.horizontalAdvance(line) for line in lines) + 28
                     target_x = g_rect.center().x() - tw // 2 - 21
                     target_y = g_rect.bottom() + 4
                     screen = obj.screen() if hasattr(obj, "screen") and obj.screen() else QApplication.primaryScreen()

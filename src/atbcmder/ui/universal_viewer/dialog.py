@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import on_language_changed, tr
+from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from .base_panel import BaseViewerPanel
 from .data_panel import DataPanel
@@ -104,14 +105,14 @@ class UniversalViewerDialog(QMainWindow):
         initial_wrap = bool(cfg.get("viewer", "wrap_text", default=False))
 
         self._action_wrap = QAction(get_app_icon_by_name("viewer-wrap", 20), tr("Wrap (Alt+W)"), self)
-        self._action_wrap.setToolTip(tr("Toggle Word Wrap (Alt+W)"))
+        self._action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Word Wrap (Alt+W)")))
         self._action_wrap.setCheckable(True)
         self._action_wrap.setChecked(initial_wrap)
         self._action_wrap.triggered.connect(self._toggle_word_wrap)
         self.toolbar.addAction(self._action_wrap)
 
         self._action_line_nums = QAction(get_app_icon_by_name("viewer-linenums", 20), tr("Line Numbers (Alt+L)"), self)
-        self._action_line_nums.setToolTip(tr("Toggle Line Numbers (Alt+L)"))
+        self._action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Line Numbers (Alt+L)")))
         self._action_line_nums.triggered.connect(self._toggle_line_numbers)
         self.toolbar.addAction(self._action_line_nums)
 
@@ -137,12 +138,12 @@ class UniversalViewerDialog(QMainWindow):
 
         # Search & navigation
         self._action_search = QAction(get_app_icon_by_name("viewer-search", 20), tr("Search (Ctrl+F)"), self)
-        self._action_search.setToolTip(tr("Search (Ctrl+F)"))
+        self._action_search.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search (Ctrl+F)")))
         self._action_search.triggered.connect(self._show_search_bar)
         self.toolbar.addAction(self._action_search)
 
         self._action_goto_line = QAction(get_app_icon_by_name("viewer-goto", 20), tr("Go to Line (Ctrl+G)"), self)
-        self._action_goto_line.setToolTip(tr("Go to Line (Ctrl+G)"))
+        self._action_goto_line.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Line (Ctrl+G)")))
         self._action_goto_line.triggered.connect(self._goto_line_dialog)
         self.toolbar.addAction(self._action_goto_line)
 
@@ -150,13 +151,13 @@ class UniversalViewerDialog(QMainWindow):
 
         # Open in System Default
         self._action_open_system = QAction(get_app_icon_by_name("viewer-system", 20), tr("Open in System (Ctrl+O)"), self)
-        self._action_open_system.setToolTip(tr("Open file in default system application (Ctrl+O)"))
+        self._action_open_system.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Open file in default system application (Ctrl+O)")))
         self._action_open_system.triggered.connect(self.open_with_system)
         self.toolbar.addAction(self._action_open_system)
 
         # Fullscreen
         self._action_fullscreen = QAction(get_app_icon_by_name("viewer-fullscreen", 20), tr("Fullscreen (F11)"), self)
-        self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
+        self._action_fullscreen.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Fullscreen (F11 / Alt+Enter)")))
         self._action_fullscreen.triggered.connect(self._toggle_fullscreen)
         self.toolbar.addAction(self._action_fullscreen)
 
@@ -187,10 +188,10 @@ class UniversalViewerDialog(QMainWindow):
         self._action_hex_mode.setToolTip(tr("Switch to Hex Mode (2)"))
         self._action_wrap.setText(tr("Wrap (Alt+W)"))
         self._action_wrap.setIcon(get_app_icon_by_name("viewer-wrap", 20))
-        self._action_wrap.setToolTip(tr("Toggle Word Wrap (Alt+W)"))
+        self._action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Word Wrap (Alt+W)")))
         self._action_line_nums.setText(tr("Line Numbers (Alt+L)"))
         self._action_line_nums.setIcon(get_app_icon_by_name("viewer-linenums", 20))
-        self._action_line_nums.setToolTip(tr("Toggle Line Numbers (Alt+L)"))
+        self._action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Line Numbers (Alt+L)")))
         self._action_tail.setText(tr("Tail (F5)"))
         self._action_tail.setIcon(get_app_icon_by_name("viewer-tail", 20))
         self._action_tail.setToolTip(tr("Toggle Tail Mode (F5)"))
@@ -202,16 +203,16 @@ class UniversalViewerDialog(QMainWindow):
         self._action_next.setToolTip(tr("Next File (N)"))
         self._action_search.setText(tr("Search (Ctrl+F)"))
         self._action_search.setIcon(get_app_icon_by_name("viewer-search", 20))
-        self._action_search.setToolTip(tr("Search (Ctrl+F)"))
+        self._action_search.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search (Ctrl+F)")))
         self._action_goto_line.setText(tr("Go to Line (Ctrl+G)"))
         self._action_goto_line.setIcon(get_app_icon_by_name("viewer-goto", 20))
-        self._action_goto_line.setToolTip(tr("Go to Line (Ctrl+G)"))
+        self._action_goto_line.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Line (Ctrl+G)")))
         self._action_fullscreen.setText(tr("Fullscreen (F11)"))
         self._action_fullscreen.setIcon(get_app_icon_by_name("viewer-fullscreen", 20))
-        self._action_fullscreen.setToolTip(tr("Toggle Fullscreen (F11 / Alt+Enter)"))
+        self._action_fullscreen.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Fullscreen (F11 / Alt+Enter)")))
         self._action_open_system.setText(tr("Open in System (Ctrl+O)"))
         self._action_open_system.setIcon(get_app_icon_by_name("viewer-system", 20))
-        self._action_open_system.setToolTip(tr("Open file in default system application (Ctrl+O)"))
+        self._action_open_system.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Open file in default system application (Ctrl+O)")))
 
         current = self.stack.currentWidget()
         if hasattr(current, "retranslate_ui"):

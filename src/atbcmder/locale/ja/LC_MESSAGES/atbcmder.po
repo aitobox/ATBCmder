@@ -536,7 +536,7 @@ msgstr ""
 "リを終了して再起動してみてください。</i>"
 
 msgid "= Equal"
-msgstr "= 等しい"
+msgstr "= 一致"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr "=== BINARY FILE (READ-ONLY) ==="
@@ -1128,7 +1128,7 @@ msgid "Asymmetric (Delete target if missing in source)"
 msgstr "非対称 (ソースにない場合はターゲットを削除)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "非対称 (左 -> 右ミラー)"
+msgstr "非対称 (左 -> 右のミラーリング)"
 
 msgid "Attachment saved successfully."
 msgstr "添付ファイルは正常に保存されました。"
@@ -2056,13 +2056,13 @@ msgid "Compare by &Contents"
 msgstr "内容で比較(&C)"
 
 msgid "Compare by Content (Diff Viewer)"
-msgstr "コンテンツごとに比較 (差分ビューア)"
+msgstr "内容の差分を比較 (差分ビューアー)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
-msgstr "内容で比較する"
+msgstr "ファイル内容で比較"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "内容による比較は現在、ローカル ファイルのみをサポートしています。"
@@ -2082,7 +2082,7 @@ msgstr "コンテンツごとにファイルを比較する"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "サブディレクトリの比較"
+msgstr "サブディレクトリを含める"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2398,7 +2398,7 @@ msgid "Conflict (%s)"
 msgstr "競合 (%s)"
 
 msgid "Conflict (same time, different content)"
-msgstr "衝突（同時、異なる内容）"
+msgstr "競合 (日時は一致、内容が不一致)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2575,7 +2575,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "左から右へコピー (%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "左 -> 右 (->) にコピーします。"
+msgstr "左から右へコピー (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2607,7 +2607,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "右から左へコピー (%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "右 -> 左 (<-) にコピー"
+msgstr "右から左へコピー (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3142,7 +3142,7 @@ msgid "Default Archive Format"
 msgstr "デフォルトのアーカイブ形式"
 
 msgid "Default Directions"
-msgstr "デフォルトの方向"
+msgstr "既定の方向に戻す"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3238,10 +3238,10 @@ msgid "Delete on Both (X-X)"
 msgstr "両方で削除 (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "左側で削除 (-X)"
+msgstr "左側のみ削除 (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "右側を削除 (X-)"
+msgstr "右側のみ削除 (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3356,7 +3356,7 @@ msgid "Difference %d of %d"
 msgstr "相违点 %d / %d"
 
 msgid "Different (date ignored)"
-msgstr "異なります (日付は無視されます)"
+msgstr "内容不一致 (日時は無視)"
 
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
@@ -3714,7 +3714,7 @@ msgid "Duplicate selected connection"
 msgstr "選択した接続を複製します"
 
 msgid "Duplicates"
-msgstr "重複"
+msgstr "両方に存在"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -3999,7 +3999,7 @@ msgstr "ワイルドカード パターンを入力してください (例: *.tx
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "等しい"
+msgstr "一致"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "反対側パネルと同じパスに移動します。\n\nショートカット: Ctrl+="
@@ -5568,7 +5568,7 @@ msgstr "空白を無視 (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "日付を無視"
+msgstr "更新日時を無視"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr "画像 '%s' に未保存の変更があります。\n閉じる前に保存しますか？"
@@ -5909,7 +5909,7 @@ msgid "Layout configuration"
 msgstr "レイアウト構成"
 
 msgid "Left Date"
-msgstr "残りの日付"
+msgstr "左の日時"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -5928,7 +5928,7 @@ msgstr "左側のディレクトリが存在しません:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
-msgstr "左が新しい"
+msgstr "左側が新しい"
 
 #: src/atbcmder/ui/options/page_viewer.py:152
 msgid "Left margin:"
@@ -5936,10 +5936,10 @@ msgstr "左余白:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "残っていない"
+msgstr "右側のみ存在"
 
 msgid "Left:"
-msgstr "左:"
+msgstr "左側:"
 
 #: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
@@ -7122,7 +7122,7 @@ msgid "Nothing to Export"
 msgstr "エクスポートするものがありません"
 
 msgid "Nothing to Synchronize"
-msgstr "同期するものがありません"
+msgstr "差異なし (同期の必要はありません)"
 
 msgid "Notice"
 msgstr "お知らせ"
@@ -8232,7 +8232,7 @@ msgid "Ready."
 msgstr "準備完了。"
 
 msgid "Ready. Click 'Compare' to inspect directories."
-msgstr "準備完了。 「比較」をクリックしてディレクトリを検査します。"
+msgstr "準備完了。「比較」をクリックしてディレクトリを比較します。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8598,7 +8598,7 @@ msgid "Reveal in Finder"
 msgstr "Finder で表示"
 
 msgid "Reverse Directions"
-msgstr "方向を反転"
+msgstr "同期の方向を反転"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8622,7 +8622,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "10 秒巻き戻し (左矢印)"
 
 msgid "Right Date"
-msgstr "正しい日付"
+msgstr "右の日時"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8634,17 +8634,17 @@ msgid "Right Open Drives"
 msgstr "右オープンドライブ"
 
 msgid "Right Size"
-msgstr "適切なサイズ"
+msgstr "右のサイズ"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "右側のディレクトリが存在しません:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
-msgstr "右が新しい"
+msgstr "右側が新しい"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "右の方が新しい（非対称でスキップ）"
+msgstr "右側が新しい (非対称モードのためスキップ)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8652,10 +8652,10 @@ msgstr "右マージン:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "右が欠けています"
+msgstr "左側のみ存在"
 
 msgid "Right:"
-msgstr "右："
+msgstr "右側:"
 
 msgid "Risk"
 msgstr "リスク"
@@ -9342,7 +9342,7 @@ msgid "Select Input File"
 msgstr "入力ファイルの選択"
 
 msgid "Select Left Directory"
-msgstr "左のディレクトリを選択"
+msgstr "左側のディレクトリを選択"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
@@ -9353,7 +9353,7 @@ msgid "Select Output Directory"
 msgstr "出力ディレクトリの選択"
 
 msgid "Select Right Directory"
-msgstr "適切なディレクトリを選択してください"
+msgstr "右側のディレクトリを選択"
 
 msgid "Select SSH Private Key"
 msgstr "SSH秘密キーを選択します"
@@ -10270,7 +10270,7 @@ msgid "Single Page"
 msgstr "単一ページ"
 
 msgid "Singles"
-msgstr "シングル"
+msgstr "片側のみ"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -10313,7 +10313,7 @@ msgid "Skip (%s)"
 msgstr "スキップ (%s)"
 
 msgid "Skip / Do Nothing (--)"
-msgstr "スキップ / 何もしない (--)"
+msgstr "スキップ / 処理しない (--)"
 
 #: src/atbcmder/ui/archive_dlg.py:401
 #: src/atbcmder/ui/dialogs.py:250
@@ -11933,7 +11933,7 @@ msgid "View Operations Panel"
 msgstr "操作パネルの表示"
 
 msgid "View Right File"
-msgstr "適切なファイルを表示する"
+msgstr "右側のファイルを表示"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:371
 msgid "View Runtime Properties"
@@ -12472,7 +12472,7 @@ msgid "… and %d more"
 msgstr "…そしてさらに %d"
 
 msgid "← Copy Left"
-msgstr "← 左にコピー"
+msgstr "← 左へコピー"
 
 msgid "← Copy Left / Delete Right"
 msgstr "← 左をコピー / 右を削除"
@@ -12485,10 +12485,10 @@ msgid "← Prev"
 msgstr "← 前へ"
 
 msgid "→ Copy Right"
-msgstr "→ コピー権"
+msgstr "→ 右へコピー"
 
 msgid "≠ Conflict / Skip"
-msgstr "≠ 競合 / スキップ"
+msgstr "≠ 競合/スキップ"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

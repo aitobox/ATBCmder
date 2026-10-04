@@ -538,7 +538,7 @@ msgstr ""
 "종료하고 다시 시작해 보세요.</i>"
 
 msgid "= Equal"
-msgstr "= 같음"
+msgstr "= 일치"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr "=== 바이너리 파일(읽기 전용) ==="
@@ -1127,7 +1127,7 @@ msgid "Asymmetric (Delete target if missing in source)"
 msgstr "비대칭(소스에 누락된 경우 대상 삭제)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "비대칭(왼쪽 -> 오른쪽 거울)"
+msgstr "단방향 미러 (왼쪽 -> 오른쪽)"
 
 msgid "Attachment saved successfully."
 msgstr "첨부파일이 성공적으로 저장되었습니다."
@@ -2055,13 +2055,13 @@ msgid "Compare by &Contents"
 msgstr "내용별 비교(&C)"
 
 msgid "Compare by Content (Diff Viewer)"
-msgstr "내용별 비교(Diff 뷰어)"
+msgstr "내용별 차이 비교 (비교 뷰어)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
-msgstr "내용별 비교"
+msgstr "파일 내용으로 비교"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "내용별 비교는 현재 로컬 파일만 지원합니다."
@@ -2081,7 +2081,7 @@ msgstr "콘텐츠별로 파일 비교"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "하위 디렉터리 비교"
+msgstr "하위 디렉터리 포함"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2395,7 +2395,7 @@ msgid "Conflict (%s)"
 msgstr "충돌(%s)"
 
 msgid "Conflict (same time, different content)"
-msgstr "충돌(동시, 다른 내용)"
+msgstr "충돌 (시간 동일, 내용 다름)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2572,7 +2572,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "왼쪽 -> 오른쪽으로 복사(%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "왼쪽 -> 오른쪽(->) 복사"
+msgstr "왼쪽에서 오른쪽으로 복사 (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2604,7 +2604,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "오른쪽으로 복사 -> 왼쪽으로 복사(%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "복사 오른쪽 -> 왼쪽(<-)"
+msgstr "오른쪽에서 왼쪽으로 복사 (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3139,7 +3139,7 @@ msgid "Default Archive Format"
 msgstr "기본 아카이브 형식"
 
 msgid "Default Directions"
-msgstr "기본 방향"
+msgstr "기본 동기화 방향으로 복원"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3235,10 +3235,10 @@ msgid "Delete on Both (X-X)"
 msgstr "양쪽 모두에서 삭제 (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "왼쪽에서 삭제(-X)"
+msgstr "왼쪽만 삭제 (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "오른쪽에서 삭제(X-)"
+msgstr "오른쪽만 삭제 (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3353,7 +3353,7 @@ msgid "Difference %d of %d"
 msgstr "차이점 %d / %d"
 
 msgid "Different (date ignored)"
-msgstr "다름(날짜 무시)"
+msgstr "내용 다름 (시간 무시됨)"
 
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
@@ -3711,7 +3711,7 @@ msgid "Duplicate selected connection"
 msgstr "선택한 연결 복제"
 
 msgid "Duplicates"
-msgstr "중복"
+msgstr "양쪽 모두 존재"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -3996,7 +3996,7 @@ msgstr "와일드카드 패턴 입력(예: *.txt):"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "같음"
+msgstr "일치"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "반대 패널 경로와 동일합니다.\n\n단축키: Ctrl+="
@@ -5563,7 +5563,7 @@ msgstr "공백 무시 (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "날짜 무시"
+msgstr "수정 시간 무시"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr "이미지 '%s'에 저장되지 않은 변경 사항이 있습니다.\n닫기 전에 저장하시겠습니까?"
@@ -5904,7 +5904,7 @@ msgid "Layout configuration"
 msgstr "레이아웃 구성"
 
 msgid "Left Date"
-msgstr "왼쪽 날짜"
+msgstr "왼쪽 시간"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -5931,7 +5931,7 @@ msgstr "왼쪽 여백:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "왼쪽 누락"
+msgstr "왼쪽 없음 (오른쪽에만 존재)"
 
 msgid "Left:"
 msgstr "왼쪽:"
@@ -7115,7 +7115,7 @@ msgid "Nothing to Export"
 msgstr "내보낼 항목이 없습니다."
 
 msgid "Nothing to Synchronize"
-msgstr "동기화할 항목이 없습니다."
+msgstr "차이 없음 (동기화 불필요)"
 
 msgid "Notice"
 msgstr "공지사항"
@@ -8225,7 +8225,7 @@ msgid "Ready."
 msgstr "준비되었습니다."
 
 msgid "Ready. Click 'Compare' to inspect directories."
-msgstr "준비되었습니다. 디렉토리를 검사하려면 '비교'를 클릭하세요."
+msgstr "준비 완료. '비교'를 클릭하여 양쪽 디렉터리를 비교하세요."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8591,7 +8591,7 @@ msgid "Reveal in Finder"
 msgstr "Finder에서 보기"
 
 msgid "Reverse Directions"
-msgstr "역방향"
+msgstr "동기화 방향 반전"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8615,7 +8615,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "10초 되감기(왼쪽 화살표)"
 
 msgid "Right Date"
-msgstr "올바른 날짜"
+msgstr "오른쪽 시간"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8627,17 +8627,17 @@ msgid "Right Open Drives"
 msgstr "오른쪽 열린 드라이브"
 
 msgid "Right Size"
-msgstr "적당한 크기"
+msgstr "오른쪽 크기"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "오른쪽 디렉터리가 존재하지 않습니다:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
-msgstr "오른쪽이 더 최신이에요"
+msgstr "오른쪽이 더 최신"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "오른쪽이 더 최신입니다(비대칭에서는 건너뛰었습니다)."
+msgstr "오른쪽이 더 최신 (단방향 미러 모드에서 건너뜀)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8645,7 +8645,7 @@ msgstr "오른쪽 여백:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "오른쪽 누락"
+msgstr "오른쪽 없음 (왼쪽에만 존재)"
 
 msgid "Right:"
 msgstr "오른쪽:"
@@ -9335,7 +9335,7 @@ msgid "Select Input File"
 msgstr "입력 파일 선택"
 
 msgid "Select Left Directory"
-msgstr "왼쪽 디렉토리 선택"
+msgstr "왼쪽 디렉터리 선택"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
@@ -9346,7 +9346,7 @@ msgid "Select Output Directory"
 msgstr "출력 디렉터리 선택"
 
 msgid "Select Right Directory"
-msgstr "올바른 디렉토리 선택"
+msgstr "오른쪽 디렉터리 선택"
 
 msgid "Select SSH Private Key"
 msgstr "SSH 개인 키 선택"
@@ -10147,7 +10147,7 @@ msgid "Show/Hide password"
 msgstr "비밀번호 표시/숨기기"
 
 msgid "Show:"
-msgstr "쇼:"
+msgstr "표시:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
@@ -10261,7 +10261,7 @@ msgid "Single Page"
 msgstr "단일 페이지"
 
 msgid "Singles"
-msgstr "싱글"
+msgstr "한쪽에만 존재"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -10304,7 +10304,7 @@ msgid "Skip (%s)"
 msgstr "건너뛰기(%s)"
 
 msgid "Skip / Do Nothing (--)"
-msgstr "건너뛰기/아무 작업도 수행하지 않음(--)"
+msgstr "건너뛰기 / 작업 안 함 (--)"
 
 #: src/atbcmder/ui/archive_dlg.py:401
 #: src/atbcmder/ui/dialogs.py:250
@@ -12474,10 +12474,10 @@ msgid "← Prev"
 msgstr "← 이전"
 
 msgid "→ Copy Right"
-msgstr "→ 복사 권리"
+msgstr "→ 오른쪽으로 복사"
 
 msgid "≠ Conflict / Skip"
-msgstr "≠ 충돌/건너뛰기"
+msgstr "≠ 충돌/건너뜀"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

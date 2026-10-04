@@ -547,7 +547,7 @@ msgstr ""
 "ter et de redémarrer l'application.</i>"
 
 msgid "= Equal"
-msgstr "= Égal"
+msgstr "= Identique"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr "=== FICHIER BINAIRE (LECTURE SEULE) ==="
@@ -1174,7 +1174,7 @@ msgstr ""
 "urce)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "Asymétrique (Miroir Gauche -> Droite)"
+msgstr "Asymétrique (Miroir gauche -> droite)"
 
 msgid "Attachment saved successfully."
 msgstr "Pièce jointe enregistrée avec succès."
@@ -2125,7 +2125,7 @@ msgid "Compare by &Contents"
 msgstr "Comparer le contenu"
 
 msgid "Compare by Content (Diff Viewer)"
-msgstr "Comparer par contenu (Diff Viewer)"
+msgstr "Comparer par contenu (Visionneuse de diff)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
@@ -2153,7 +2153,7 @@ msgstr "Comparer les fichiers par contenu"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "Comparer les sous-répertoires"
+msgstr "Inclure les sous-répertoires"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2472,7 +2472,7 @@ msgid "Conflict (%s)"
 msgstr "Conflit (%s)"
 
 msgid "Conflict (same time, different content)"
-msgstr "Conflit (même moment, contenu différent)"
+msgstr "Conflit (même date, contenu différent)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2653,7 +2653,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "Copier Gauche -> Droite (%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "Copier Gauche -> Droite (->)"
+msgstr "Copier de gauche à droite (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2685,7 +2685,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "Copier Droite -> Gauche (%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "Copier Droite -> Gauche (<-)"
+msgstr "Copier de droite à gauche (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3232,7 +3232,7 @@ msgid "Default Archive Format"
 msgstr "Format d'archive par défaut"
 
 msgid "Default Directions"
-msgstr "Directions par défaut"
+msgstr "Restaurer les directions par défaut"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3328,10 +3328,10 @@ msgid "Delete on Both (X-X)"
 msgstr "Supprimer des deux côtés (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "Supprimer à gauche (-X)"
+msgstr "Supprimer uniquement à gauche (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "Supprimer à droite (X-)"
+msgstr "Supprimer uniquement à droite (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3816,7 +3816,7 @@ msgid "Duplicate selected connection"
 msgstr "Dupliquer la connexion sélectionnée"
 
 msgid "Duplicates"
-msgstr "Doublons"
+msgstr "Présents des deux côtés"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4105,7 +4105,7 @@ msgstr "Saisissez un modèle de caractère générique (par exemple *.txt) :"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "Égal"
+msgstr "Identique"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "Identique au panneau opposé.\n\nRaccourci : Ctrl+="
@@ -4904,7 +4904,7 @@ msgid "Filter videos..."
 msgstr "Filtrer les vidéos..."
 
 msgid "Filter:"
-msgstr "Filtrer :"
+msgstr "Filtre :"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:113
 msgid "FilterByDate"
@@ -5699,7 +5699,7 @@ msgstr "Ignorer les &espaces"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "ignorer la date"
+msgstr "Ignorer la date de modification"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr ""
@@ -6047,7 +6047,7 @@ msgid "Layout configuration"
 msgstr "Configuration de la mise en page"
 
 msgid "Left Date"
-msgstr "Date de gauche"
+msgstr "Date gauche"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -6066,7 +6066,7 @@ msgstr "Le répertoire gauche n'existe pas :\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
-msgstr "La gauche est plus récente"
+msgstr "Gauche plus récente"
 
 #: src/atbcmder/ui/options/page_viewer.py:152
 msgid "Left margin:"
@@ -6074,10 +6074,10 @@ msgstr "Marge gauche :"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "Laissé disparu"
+msgstr "Absent à gauche (uniquement à droite)"
 
 msgid "Left:"
-msgstr "À gauche :"
+msgstr "Gauche :"
 
 #: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
@@ -7279,7 +7279,7 @@ msgid "Nothing to Export"
 msgstr "Rien à exporter"
 
 msgid "Nothing to Synchronize"
-msgstr "Rien à synchroniser"
+msgstr "Aucune différence (synchronisation inutile)"
 
 msgid "Notice"
 msgstr "Avis"
@@ -8403,7 +8403,7 @@ msgid "Ready."
 msgstr "Prêt."
 
 msgid "Ready. Click 'Compare' to inspect directories."
-msgstr "Prêt. Cliquez sur « Comparer » pour inspecter les répertoires."
+msgstr "Prêt. Cliquez sur « Comparer » pour inspecter les répertoires."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8777,7 +8777,7 @@ msgid "Reveal in Finder"
 msgstr "Afficher dans le Finder"
 
 msgid "Reverse Directions"
-msgstr "Inverser les directions"
+msgstr "Inverser les directions de synchronisation"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8801,7 +8801,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "Rembobiner 10 s (flèche gauche)"
 
 msgid "Right Date"
-msgstr "Bonne date"
+msgstr "Date droite"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8813,17 +8813,17 @@ msgid "Right Open Drives"
 msgstr "Lecteurs ouverts à droite"
 
 msgid "Right Size"
-msgstr "Bonne taille"
+msgstr "Taille droite"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "Le répertoire droit n'existe pas :\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
-msgstr "La droite est plus récente"
+msgstr "Droite plus récente"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "La droite est plus récente (sautée en asymétrique)"
+msgstr "Droite plus récente (ignoré en mode asymétrique)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8831,10 +8831,10 @@ msgstr "Marge de droite"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "Droit manquant"
+msgstr "Absent à droite (uniquement à gauche)"
 
 msgid "Right:"
-msgstr "À droite :"
+msgstr "Droite :"
 
 msgid "Risk"
 msgstr "Risque"
@@ -9560,7 +9560,7 @@ msgid "Select Input File"
 msgstr "Sélectionnez le fichier d'entrée"
 
 msgid "Select Left Directory"
-msgstr "Sélectionnez le répertoire de gauche"
+msgstr "Sélectionner le répertoire gauche"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
@@ -9571,7 +9571,7 @@ msgid "Select Output Directory"
 msgstr "Sélectionnez le répertoire de sortie"
 
 msgid "Select Right Directory"
-msgstr "Sélectionnez le bon répertoire"
+msgstr "Sélectionner le répertoire droit"
 
 msgid "Select SSH Private Key"
 msgstr "Sélectionnez la clé privée SSH"
@@ -10400,7 +10400,7 @@ msgid "Show/Hide password"
 msgstr "Afficher/Masquer le mot de passe"
 
 msgid "Show:"
-msgstr "Afficher :"
+msgstr "Afficher :"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
@@ -10518,7 +10518,7 @@ msgid "Single Page"
 msgstr "Page unique"
 
 msgid "Singles"
-msgstr "Célibataires"
+msgstr "Sur un seul côté"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -10561,7 +10561,7 @@ msgid "Skip (%s)"
 msgstr "Sauter (%s)"
 
 msgid "Skip / Do Nothing (--)"
-msgstr "Sauter / Ne rien faire (--)"
+msgstr "Ignorer / Ne rien faire (--)"
 
 #: src/atbcmder/ui/archive_dlg.py:401
 #: src/atbcmder/ui/dialogs.py:250
@@ -12784,7 +12784,7 @@ msgid "… and %d more"
 msgstr "… et %d plus"
 
 msgid "← Copy Left"
-msgstr "← Copier à gauche"
+msgstr "← Copier vers la gauche"
 
 msgid "← Copy Left / Delete Right"
 msgstr "← Copier à gauche / Supprimer à droite"
@@ -12797,10 +12797,10 @@ msgid "← Prev"
 msgstr "← Précédent"
 
 msgid "→ Copy Right"
-msgstr "→ Droit de copie"
+msgstr "→ Copier vers la droite"
 
 msgid "≠ Conflict / Skip"
-msgstr "≠ Conflit / Sauter"
+msgstr "≠ Conflit/Ignoré"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

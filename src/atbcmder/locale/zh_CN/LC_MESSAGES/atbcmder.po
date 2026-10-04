@@ -530,7 +530,7 @@ msgid ""
 msgstr "<i>✓ 已授予完全磁盘访问权限。若 ATBCmder 仍无法读取某些文件夹，请尝试退出并重新打开应用。</i>"
 
 msgid "= Equal"
-msgstr "= 等于"
+msgstr "= 完全相同"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr "=== 二进制文件（只读）==="
@@ -1118,7 +1118,7 @@ msgid "Asymmetric (Delete target if missing in source)"
 msgstr "非对称 (如果源中缺失则删除目标)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "不对称（左镜 -> 右镜）"
+msgstr "单向镜像 (左侧 -> 右侧)"
 
 msgid "Attachment saved successfully."
 msgstr "附件保存成功。"
@@ -2041,13 +2041,13 @@ msgid "Compare by &Contents"
 msgstr "比较内容(&C)"
 
 msgid "Compare by Content (Diff Viewer)"
-msgstr "按内容比较（差异查看器）"
+msgstr "按内容对比差异 (文件对比器)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
-msgstr "按内容比较"
+msgstr "按文件内容比较"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "按内容比较目前仅支持本地文件。"
@@ -2067,7 +2067,7 @@ msgstr "按内容比较文件"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "比较子目录"
+msgstr "包含子目录"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2382,7 +2382,7 @@ msgid "Conflict (%s)"
 msgstr "冲突（%s）"
 
 msgid "Conflict (same time, different content)"
-msgstr "冲突（同一时间，不同内容）"
+msgstr "冲突 (时间相同，内容不同)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2559,7 +2559,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "从左复制到右 (%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "向左复制 -> 向右复制 (->)"
+msgstr "从左复制到右 (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2591,7 +2591,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "从右复制到左 (%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "复制右 -> 左 (<-)"
+msgstr "从右复制到左 (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3126,7 +3126,7 @@ msgid "Default Archive Format"
 msgstr "默认压缩包格式"
 
 msgid "Default Directions"
-msgstr "默认方向"
+msgstr "恢复默认同步方向"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3222,10 +3222,10 @@ msgid "Delete on Both (X-X)"
 msgstr "两侧均删除 (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "在左侧删除 (-X)"
+msgstr "仅删除左侧 (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "删除右侧 (X-)"
+msgstr "仅删除右侧 (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3340,7 +3340,7 @@ msgid "Difference %d of %d"
 msgstr "差异 %d / %d"
 
 msgid "Different (date ignored)"
-msgstr "不同（忽略日期）"
+msgstr "内容不同 (已忽略时间)"
 
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
@@ -3355,7 +3355,7 @@ msgid "Dir/File Conflict Warning"
 msgstr "目录/文件冲突警告"
 
 msgid "Direction"
-msgstr "方向"
+msgstr "同步方向"
 
 #: src/atbcmder/ui/quick_search_overlay.py:47
 #: src/atbcmder/ui/options/page_quicksearch.py:91
@@ -3713,7 +3713,7 @@ msgid "Duplicate selected connection"
 msgstr "复制选中的连接"
 
 msgid "Duplicates"
-msgstr "重复项"
+msgstr "两侧共有"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -3998,7 +3998,7 @@ msgstr "输入通配符模式 (例如 *.txt):"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "等于"
+msgstr "完全相同"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "与对侧面板路径相同。\n\n快捷键: Ctrl+="
@@ -5562,7 +5562,7 @@ msgstr "忽略空格 (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "忽略日期"
+msgstr "忽略修改时间"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr "图片 '%s' 存在未保存的更改。\n是否在关闭前保存？"
@@ -5906,7 +5906,7 @@ msgid "Layout configuration"
 msgstr "布局 配置"
 
 msgid "Left Date"
-msgstr "离开日期"
+msgstr "左侧时间"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -5918,7 +5918,7 @@ msgid "Left Open Drives"
 msgstr "左侧打开驱动器"
 
 msgid "Left Size"
-msgstr "左尺寸"
+msgstr "左侧大小"
 
 msgid "Left directory does not exist:\n%s"
 msgstr "左侧目录不存在:\n%s"
@@ -5933,10 +5933,10 @@ msgstr "左边距:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "左侧缺失"
+msgstr "仅右侧存在"
 
 msgid "Left:"
-msgstr "左："
+msgstr "左侧:"
 
 #: src/atbcmder/ui/diff_viewer.py:282
 msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
@@ -7134,7 +7134,7 @@ msgid "Nothing to Export"
 msgstr "没有可导出的内容"
 
 msgid "Nothing to Synchronize"
-msgstr "没有什么需要同步的"
+msgstr "两边无差异，无需同步"
 
 msgid "Notice"
 msgstr "提示"
@@ -8254,7 +8254,7 @@ msgid "Ready."
 msgstr "就绪。"
 
 msgid "Ready. Click 'Compare' to inspect directories."
-msgstr "准备好了。单击“比较”以检查目录。"
+msgstr "就绪。点击“比较”开始比对两边目录。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8621,7 +8621,7 @@ msgid "Reveal in Finder"
 msgstr "在访达中显示"
 
 msgid "Reverse Directions"
-msgstr "反转方向"
+msgstr "反转同步方向"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8645,7 +8645,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "快退 10 秒 (方向左键)"
 
 msgid "Right Date"
-msgstr "正确的日期"
+msgstr "右侧时间"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8657,7 +8657,7 @@ msgid "Right Open Drives"
 msgstr "右侧打开驱动器"
 
 msgid "Right Size"
-msgstr "合适的尺寸"
+msgstr "右侧大小"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "右侧目录不存在:\n%s"
@@ -8667,7 +8667,7 @@ msgid "Right is newer"
 msgstr "右侧较新"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "右边较新（在不对称中跳过）"
+msgstr "右侧较新 (单向镜像模式下跳过)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8675,10 +8675,10 @@ msgstr "右边距:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "右侧缺失"
+msgstr "仅左侧存在"
 
 msgid "Right:"
-msgstr "右："
+msgstr "右侧:"
 
 msgid "Risk"
 msgstr "风险"
@@ -9372,7 +9372,7 @@ msgid "Select Output Directory"
 msgstr "选择输出目录"
 
 msgid "Select Right Directory"
-msgstr "选择正确的目录"
+msgstr "选择右侧目录"
 
 msgid "Select SSH Private Key"
 msgstr "选择 SSH 私钥"
@@ -10163,7 +10163,7 @@ msgid "Show/Hide password"
 msgstr "显示/隐藏密码"
 
 msgid "Show:"
-msgstr "显示："
+msgstr "显示:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:318
 msgid "ShowCheckBoxes"
@@ -10277,7 +10277,7 @@ msgid "Single Page"
 msgstr "单页"
 
 msgid "Singles"
-msgstr "单打"
+msgstr "单侧独有"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -10320,7 +10320,7 @@ msgid "Skip (%s)"
 msgstr "跳过（%s）"
 
 msgid "Skip / Do Nothing (--)"
-msgstr "跳过/不执行任何操作 (--)"
+msgstr "跳过 / 不处理 (--)"
 
 #: src/atbcmder/ui/archive_dlg.py:401
 #: src/atbcmder/ui/dialogs.py:250
@@ -11953,7 +11953,7 @@ msgid "View Operations Panel"
 msgstr "查看操作面板"
 
 msgid "View Right File"
-msgstr "查看正确的文件"
+msgstr "查看右侧文件"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:371
 msgid "View Runtime Properties"
@@ -12487,7 +12487,7 @@ msgid "… and %d more"
 msgstr "… 以及另外 %d 个"
 
 msgid "← Copy Left"
-msgstr "← 向左复制"
+msgstr "← 复制到左侧"
 
 msgid "← Copy Left / Delete Right"
 msgstr "← 向左复制/向右删除"
@@ -12500,7 +12500,7 @@ msgid "← Prev"
 msgstr "← 上一个"
 
 msgid "→ Copy Right"
-msgstr "→ 版权"
+msgstr "→ 复制到右侧"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ 冲突/跳过"
@@ -12558,7 +12558,7 @@ msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight 搜索中..."
 
 msgid "✕ Delete"
-msgstr "✕ 删除"
+msgstr "✕ 两侧均删"
 
 msgid "✨ ATBCmder Pro Activated"
 msgstr "✨ 已激活 ATBCmder Pro"

@@ -1174,7 +1174,7 @@ msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Asymmetrisch (Ziel löschen, wenn es in der Quelle fehlt)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "Asymmetrisch (linker -> rechter Spiegel)"
+msgstr "Asymmetrisch (Links -> Rechts spiegeln)"
 
 msgid "Attachment saved successfully."
 msgstr "Anhang erfolgreich gespeichert."
@@ -2120,13 +2120,13 @@ msgid "Compare by &Contents"
 msgstr "Vergleiche nach &Inhalt"
 
 msgid "Compare by Content (Diff Viewer)"
-msgstr "Nach Inhalt vergleichen (Diff Viewer)"
+msgstr "Nach Inhalt vergleichen (Diff-Viewer)"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:277
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
-msgstr "Vergleichen Sie nach Inhalt"
+msgstr "Nach Dateiinhalt vergleichen"
 
 msgid "Compare by contents currently only supports local files."
 msgstr "„Nach Inhalt vergleichen“ unterstützt derzeit nur lokale Dateien."
@@ -2146,7 +2146,7 @@ msgstr "Vergleichen Sie Dateien nach Inhalt"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "Unterverzeichnisse vergleichen"
+msgstr "Unterverzeichnisse einbeziehen"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2467,7 +2467,7 @@ msgid "Conflict (%s)"
 msgstr "Konflikt (%s)"
 
 msgid "Conflict (same time, different content)"
-msgstr "Konflikt (gleiche Zeit, unterschiedlicher Inhalt)"
+msgstr "Konflikt (gleiches Datum, anderer Inhalt)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2648,7 +2648,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "Links -> Rechts kopieren (%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "Nach links kopieren -> Rechts (->)"
+msgstr "Von links nach rechts kopieren (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2680,7 +2680,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "Rechts -> Links kopieren (%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "Nach rechts kopieren -> Links (<-)"
+msgstr "Von rechts nach links kopieren (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3227,7 +3227,7 @@ msgid "Default Archive Format"
 msgstr "Standardarchivformat"
 
 msgid "Default Directions"
-msgstr "Standardrichtungen"
+msgstr "Standardrichtungen wiederherstellen"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3323,10 +3323,10 @@ msgid "Delete on Both (X-X)"
 msgstr "Auf beiden Seiten löschen (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "Links löschen (-X)"
+msgstr "Nur links löschen (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "Rechts löschen (X-)"
+msgstr "Nur rechts löschen (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3441,7 +3441,7 @@ msgid "Difference %d of %d"
 msgstr "Unterschied %d von %d"
 
 msgid "Different (date ignored)"
-msgstr "Anders (Datum ignoriert)"
+msgstr "Ungleich (Datum ignoriert)"
 
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
@@ -3811,7 +3811,7 @@ msgid "Duplicate selected connection"
 msgstr "Ausgewählte Verbindung duplizieren"
 
 msgid "Duplicates"
-msgstr "Duplikate"
+msgstr "Auf beiden Seiten"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4102,7 +4102,7 @@ msgstr "Geben Sie ein Platzhaltermuster ein (z. B. *.txt):"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "Gleich"
+msgstr "Identisch"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr ""
@@ -5693,7 +5693,7 @@ msgstr "Whitespace ignorieren (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "Datum ignorieren"
+msgstr "Änderungsdatum ignorieren"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr ""
@@ -6043,7 +6043,7 @@ msgid "Layout configuration"
 msgstr "Layoutkonfiguration"
 
 msgid "Left Date"
-msgstr "Abreisedatum"
+msgstr "Linkes Datum"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -6070,7 +6070,7 @@ msgstr "Linker Rand:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "Wird vermisst"
+msgstr "Links fehlt (nur rechts)"
 
 msgid "Left:"
 msgstr "Links:"
@@ -7279,7 +7279,7 @@ msgid "Nothing to Export"
 msgstr "Nichts zum Exportieren"
 
 msgid "Nothing to Synchronize"
-msgstr "Nichts zu synchronisieren"
+msgstr "Keine Unterschiede (keine Synchronisation nötig)"
 
 msgid "Notice"
 msgstr "Hinweis"
@@ -8413,8 +8413,8 @@ msgstr "Bereit."
 
 msgid "Ready. Click 'Compare' to inspect directories."
 msgstr ""
-"Bereit. Klicken Sie auf „Vergleichen“, um Verzeichnisse zu überp"
-"rüfen."
+"Bereit. Klicken Sie auf „Vergleichen“, um Verzeichnisse zu analy"
+"sieren."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8784,7 +8784,7 @@ msgid "Reveal in Finder"
 msgstr "Im Finder anzeigen"
 
 msgid "Reverse Directions"
-msgstr "Richtungen umkehren"
+msgstr "Synchronisationsrichtung umkehren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8808,7 +8808,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "10 Sekunden zurückspulen (Linkspfeil)"
 
 msgid "Right Date"
-msgstr "Richtiges Datum"
+msgstr "Rechtes Datum"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8820,7 +8820,7 @@ msgid "Right Open Drives"
 msgstr "Rechte Laufwerke öffnen"
 
 msgid "Right Size"
-msgstr "Richtige Größe"
+msgstr "Rechte Größe"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "Rechtes Verzeichnis existiert nicht:\n%s"
@@ -8830,7 +8830,7 @@ msgid "Right is newer"
 msgstr "Rechts ist neuer"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "Rechts ist neuer (bei asymmetrischer Darstellung übersprungen)"
+msgstr "Rechts ist neuer (im asymmetrischen Modus übersprungen)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8838,10 +8838,10 @@ msgstr "Rechter Rand:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "Richtig fehlt"
+msgstr "Rechts fehlt (nur links)"
 
 msgid "Right:"
-msgstr "Richtig:"
+msgstr "Rechts:"
 
 msgid "Risk"
 msgstr "Risiko"
@@ -9559,7 +9559,7 @@ msgid "Select Input File"
 msgstr "Wählen Sie Eingabedatei"
 
 msgid "Select Left Directory"
-msgstr "Wählen Sie Linkes Verzeichnis"
+msgstr "Linkes Verzeichnis auswählen"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
@@ -9570,7 +9570,7 @@ msgid "Select Output Directory"
 msgstr "Wählen Sie Ausgabeverzeichnis"
 
 msgid "Select Right Directory"
-msgstr "Wählen Sie „Rechtes Verzeichnis“."
+msgstr "Rechtes Verzeichnis auswählen"
 
 msgid "Select SSH Private Key"
 msgstr "Wählen Sie den privaten SSH-Schlüssel aus"
@@ -10510,7 +10510,7 @@ msgid "Single Page"
 msgstr "Einzelne Seite"
 
 msgid "Singles"
-msgstr "Singles"
+msgstr "Nur auf einer Seite"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -12788,10 +12788,10 @@ msgid "← Prev"
 msgstr "← Zurück"
 
 msgid "→ Copy Right"
-msgstr "→ Rechts kopieren"
+msgstr "→ Nach rechts kopieren"
 
 msgid "≠ Conflict / Skip"
-msgstr "≠ Konflikt / Überspringen"
+msgstr "≠ Konflikt/Überspringen"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

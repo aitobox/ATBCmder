@@ -548,7 +548,7 @@ msgstr ""
 "резапустить приложение.</i>"
 
 msgid "= Equal"
-msgstr "= Равно"
+msgstr "= Одинаковые"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr "=== ДВОИЧНЫЙ ФАЙЛ (ТОЛЬКО ДЛЯ ЧТЕНИЯ) ==="
@@ -1157,7 +1157,7 @@ msgid "Asymmetric (Delete target if missing in source)"
 msgstr "Асимметричный (удалить цель, если она отсутствует в источнике)"
 
 msgid "Asymmetric (Left -> Right Mirror)"
-msgstr "Асимметричное (левое -> правое зеркало)"
+msgstr "Асимметрично (Зеркало слева направо)"
 
 msgid "Attachment saved successfully."
 msgstr "Вложение успешно сохранено."
@@ -2101,7 +2101,7 @@ msgstr "Сравнить по содержимому (Просмотр разл�
 #: src/atbcmder/ui/sync_dirs_dlg.py:447
 #: src/atbcmder/core/commands/dummy_i18n.py:37
 msgid "Compare by content"
-msgstr "Сравнить по содержанию"
+msgstr "Сравнивать по содержимому"
 
 msgid "Compare by contents currently only supports local files."
 msgstr ""
@@ -2123,7 +2123,7 @@ msgstr "Сравнить файлы по содержимому"
 #: src/atbcmder/ui/sync_dirs_dlg.py:446
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Compare subdirectories"
-msgstr "Сравнить подкаталоги"
+msgstr "Включать подкаталоги"
 
 #: src/atbcmder/ui/diff_viewer.py:154
 msgid "Compare — %s ↔ %s"
@@ -2442,7 +2442,7 @@ msgid "Conflict (%s)"
 msgstr "Конфликт (%s)"
 
 msgid "Conflict (same time, different content)"
-msgstr "Конфликт (то же время, разное содержание)"
+msgstr "Конфликт (одинаковое время, разное содержимое)"
 
 #: src/atbcmder/ui/options/page_operations.py:128
 msgid "Conflict Resolution"
@@ -2623,7 +2623,7 @@ msgid "Copy Left -> Right (%d %s)"
 msgstr "Копировать слева направо (%d %s)"
 
 msgid "Copy Left -> Right (->)"
-msgstr "Копировать влево -> вправо (->)"
+msgstr "Копировать слева направо (->)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:32
 msgid "Copy Left To Right"
@@ -2655,7 +2655,7 @@ msgid "Copy Right -> Left (%d %s)"
 msgstr "Копировать справа налево (%d %s)"
 
 msgid "Copy Right -> Left (<-)"
-msgstr "Копировать вправо -> влево (<-)"
+msgstr "Копировать справа налево (<-)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:149
 msgid "Copy Right Panel"
@@ -3200,7 +3200,7 @@ msgid "Default Archive Format"
 msgstr "Формат архива по умолчанию"
 
 msgid "Default Directions"
-msgstr "Направления по умолчанию"
+msgstr "Восстановить направления по умолчанию"
 
 #: src/atbcmder/ui/options/page_general.py:92
 msgid "Default Font Size:"
@@ -3296,10 +3296,10 @@ msgid "Delete on Both (X-X)"
 msgstr "Удалить с обеих сторон (X-X)"
 
 msgid "Delete on Left (-X)"
-msgstr "Удалить слева (-X)"
+msgstr "Удалить только слева (-X)"
 
 msgid "Delete on Right (X-)"
-msgstr "Удалить справа (X-)"
+msgstr "Удалить только справа (X-)"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:289
 msgid "Delete selected connection"
@@ -3414,7 +3414,7 @@ msgid "Difference %d of %d"
 msgstr "Отличие %d из %d"
 
 msgid "Different (date ignored)"
-msgstr "Разное (дата игнорируется)"
+msgstr "Различаются (дата проигнорирована)"
 
 #: src/atbcmder/ui/multi_rename.py:79
 #: src/atbcmder/ui/multi_rename.py:329
@@ -3779,7 +3779,7 @@ msgid "Duplicate selected connection"
 msgstr "Дублировать выбранное соединение"
 
 msgid "Duplicates"
-msgstr "Дубликаты"
+msgstr "С обеих сторон"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
@@ -4070,7 +4070,7 @@ msgstr "Введите шаблон подстановочного знака (�
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:109
 msgid "Equal"
-msgstr "Равный"
+msgstr "Одинаковый"
 
 msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
 msgstr "Уравнять путь с противоположной панелью.\n\nCtrl+="
@@ -5655,7 +5655,7 @@ msgstr "Игнорировать пробелы (&W)"
 #: src/atbcmder/ui/sync_dirs_dlg.py:278
 #: src/atbcmder/ui/sync_dirs_dlg.py:448
 msgid "Ignore date"
-msgstr "&игнорировать дату"
+msgstr "Игнорировать дату изменения"
 
 msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
 msgstr ""
@@ -6001,7 +6001,7 @@ msgid "Layout configuration"
 msgstr "Настройка компоновки"
 
 msgid "Left Date"
-msgstr "Оставшаяся дата"
+msgstr "Дата слева"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264
 #: src/atbcmder/ui/sync_dirs_dlg.py:443
@@ -6013,7 +6013,7 @@ msgid "Left Open Drives"
 msgstr "Левые открытые диски"
 
 msgid "Left Size"
-msgstr "Левый размер"
+msgstr "Размер слева"
 
 msgid "Left directory does not exist:\n%s"
 msgstr "Левый каталог не существует:\n%s"
@@ -6028,7 +6028,7 @@ msgstr "Левое поле:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:141
 msgid "Left missing"
-msgstr "Остался пропавшим без вести"
+msgstr "Отсутствует слева (только справа)"
 
 msgid "Left:"
 msgstr "Слева:"
@@ -7228,7 +7228,7 @@ msgid "Nothing to Export"
 msgstr "Ничего экспортировать"
 
 msgid "Nothing to Synchronize"
-msgstr "Нечего синхронизировать"
+msgstr "Нет различий (синхронизация не требуется)"
 
 msgid "Notice"
 msgstr "Уведомление"
@@ -8352,7 +8352,7 @@ msgid "Ready."
 msgstr "Готов."
 
 msgid "Ready. Click 'Compare' to inspect directories."
-msgstr "Готов. Нажмите «Сравнить», чтобы проверить каталоги."
+msgstr "Готово. Нажмите «Сравнить» для анализа каталогов."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294
 #: src/atbcmder/ui/sync_dirs_dlg.py:451
@@ -8720,7 +8720,7 @@ msgid "Reveal in Finder"
 msgstr "Показать в Finder"
 
 msgid "Reverse Directions"
-msgstr "Обратить направления"
+msgstr "Инвертировать направления синхронизации"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:455
 msgid "Reverse Sort Order"
@@ -8744,7 +8744,7 @@ msgid "Rewind 10s (Left Arrow)"
 msgstr "Перемотка назад на 10 секунд (стрелка влево)"
 
 msgid "Right Date"
-msgstr "Правильная дата"
+msgstr "Дата справа"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265
 #: src/atbcmder/ui/sync_dirs_dlg.py:444
@@ -8756,17 +8756,17 @@ msgid "Right Open Drives"
 msgstr "Право открытые диски"
 
 msgid "Right Size"
-msgstr "Правильный размер"
+msgstr "Размер справа"
 
 msgid "Right directory does not exist:\n%s"
 msgstr "Правый каталог не существует:\n%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
-msgstr "Правильно, новее"
+msgstr "Справа новее"
 
 msgid "Right is newer (skipped in asymmetric)"
-msgstr "Справа новее (пропускается в асимметричном виде)"
+msgstr "Справа новее (пропущено в асимметричном режиме)"
 
 #: src/atbcmder/ui/options/page_editor.py:116
 msgid "Right margin:"
@@ -8774,10 +8774,10 @@ msgstr "Правая граница:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:132
 msgid "Right missing"
-msgstr "Право отсутствует"
+msgstr "Отсутствует справа (только слева)"
 
 msgid "Right:"
-msgstr "Правильно:"
+msgstr "Справа:"
 
 msgid "Risk"
 msgstr "Риск"
@@ -9490,7 +9490,7 @@ msgid "Select Input File"
 msgstr "Выберите входной файл"
 
 msgid "Select Left Directory"
-msgstr "Выберите левый каталог"
+msgstr "Выбрать левый каталог"
 
 #: src/atbcmder/ui/main_window.py:1342
 msgid "Select Matching Extension"
@@ -9501,7 +9501,7 @@ msgid "Select Output Directory"
 msgstr "Выберите выходной каталог"
 
 msgid "Select Right Directory"
-msgstr "Выберите правильный каталог"
+msgstr "Выбрать правый каталог"
 
 msgid "Select SSH Private Key"
 msgstr "Выберите закрытый ключ SSH."
@@ -10435,7 +10435,7 @@ msgid "Single Page"
 msgstr "Одна страница"
 
 msgid "Singles"
-msgstr "Одиночные игры"
+msgstr "Только с одной стороны"
 
 #: src/atbcmder/ui/main_window.py:2049
 #: src/atbcmder/core/fs_model.py:71
@@ -12111,7 +12111,7 @@ msgid "View History Previous"
 msgstr "Просмотреть историю Предыдущий"
 
 msgid "View Left File"
-msgstr "Посмотреть левый файл"
+msgstr "Просмотреть левый файл"
 
 msgid "View Modes & Layout"
 msgstr "Режимы просмотра и макет"
@@ -12125,7 +12125,7 @@ msgid "View Operations Panel"
 msgstr "Просмотр панели управления"
 
 msgid "View Right File"
-msgstr "Просмотреть правильный файл"
+msgstr "Просмотреть правый файл"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:371
 msgid "View Runtime Properties"
@@ -12685,7 +12685,7 @@ msgid "… and %d more"
 msgstr "… и еще %d"
 
 msgid "← Copy Left"
-msgstr "← Копировать слева"
+msgstr "← Копировать влево"
 
 msgid "← Copy Left / Delete Right"
 msgstr "← Копировать слева / Удалить справа"
@@ -12698,7 +12698,7 @@ msgid "← Prev"
 msgstr "← Пред."
 
 msgid "→ Copy Right"
-msgstr "→ Копирование прав"
+msgstr "→ Копировать вправо"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Конфликт/Пропуск"

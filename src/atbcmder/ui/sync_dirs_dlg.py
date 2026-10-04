@@ -1262,6 +1262,11 @@ class SyncDirsDialog(QDialog):
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
 
+        # Convenience aliases for programmatic access & demo automation
+        self.btn_compare = self.compare_btn
+        self.btn_sync = self.sync_btn
+        self.btn_stop = self.stop_btn
+
         from .rich_tooltip import attach_rich_tooltip
         attach_rich_tooltip(self.compare_btn, "dlg_sync_compare")
         attach_rich_tooltip(self.sync_btn, "dlg_sync_sync")

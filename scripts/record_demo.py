@@ -624,6 +624,25 @@ def open_preview_dialog(window, filepath: str) -> QWidget | None:
         return None
 
 
+def open_sync_dialog(window, left_dir: str, right_dir: str) -> QWidget | None:
+    """Open a Directory Synchronization dialog non-modally and track it on window."""
+    try:
+        from atbcmder.ui.sync_dirs_dlg import SyncDirsDialog
+        dlg = SyncDirsDialog(left_dir, right_dir, parent=window)
+        dlg.show()
+        if not hasattr(window, "_open_viewers") or not isinstance(getattr(window, "_open_viewers"), list):
+            window._open_viewers = []
+        window._open_viewers.append(dlg)
+
+        hud = getattr(window, "_demo_hud", None)
+        if hud and hasattr(hud, "isVisible") and hud.isVisible():
+            hud.raise_()
+        return dlg
+    except Exception as e:
+        print(f"[Demo] Error opening sync dialog for {left_dir} and {right_dir}: {e}")
+        return None
+
+
 def close_dialogs(window) -> None:
     """Close any open viewer or editor dialogs."""
     open_viewers = getattr(window, "_open_viewers", None)
@@ -1489,6 +1508,102 @@ def build_curriculum(
             banner_title="Demo Finished! Press Esc to Exit" if not is_zh else "演练完成！按 Esc 退出",
         )
 
+    def run_act_8():
+        director.add_action(
+            "Act 8.1: Directory Synchronization Overview",
+            1600,
+            lambda: None,
+            banner_title="Directory Synchronization (cm_SyncDirs)" if not is_zh else "文件夹同步对比 (cm_SyncDirs)",
+            banner_shortcut="cm_SyncDirs",
+        )
+
+        active_sync_dlg: list[QWidget] = []
+
+        def _open_sync():
+            dlg = open_sync_dialog(window, left_path, right_path)
+            if dlg:
+                active_sync_dlg.append(dlg)
+
+        director.add_action(
+            "Act 8.2: Open Directory Synchronization Dialog",
+            2000,
+            _open_sync,
+            banner_title="Directory Synchronization: Side-by-Side Comparison" if not is_zh else "文件夹同步对比：双侧目录差异比对",
+            banner_shortcut="cm_SyncDirs",
+        )
+
+        def _run_compare():
+            dlg = active_sync_dlg[0] if active_sync_dlg else None
+            if dlg and hasattr(dlg, "compare_btn"):
+                dlg.compare_btn.click()
+
+        director.add_action(
+            "Act 8.3: Execute Directory Comparison Scan",
+            2600,
+            _run_compare,
+            banner_title="Scanning & Analyzing Directory Differences" if not is_zh else "正在执行双侧目录对比扫描",
+            banner_shortcut="Compare",
+        )
+
+        def _toggle_filters_equal():
+            dlg = active_sync_dlg[0] if active_sync_dlg else None
+            if dlg and hasattr(dlg, "show_equal_cb"):
+                dlg.show_equal_cb.setChecked(True)
+
+        director.add_action(
+            "Act 8.4: Filter Showcase: Show Identical / Equal Files",
+            2000,
+            _toggle_filters_equal,
+            banner_title="Filter: Display Identical / Equal Files" if not is_zh else "对比筛选：显示相同文件 (=)",
+        )
+
+        def _toggle_filters_diffs():
+            dlg = active_sync_dlg[0] if active_sync_dlg else None
+            if dlg:
+                if hasattr(dlg, "show_copy_right_cb"):
+                    dlg.show_copy_right_cb.setChecked(True)
+                if hasattr(dlg, "show_copy_left_cb"):
+                    dlg.show_copy_left_cb.setChecked(True)
+                if hasattr(dlg, "show_conflict_cb"):
+                    dlg.show_conflict_cb.setChecked(True)
+                if hasattr(dlg, "table") and dlg.table.rowCount() > 0:
+                    dlg.table.selectRow(0)
+
+        director.add_action(
+            "Act 8.5: Filter Showcase: Show Differences & Directional Actions",
+            2200,
+            _toggle_filters_diffs,
+            banner_title="Sync Actions: Directional Copy & Conflict Detection" if not is_zh else "同步操作：双向差异拷贝与冲突检测",
+        )
+
+        def _close_sync():
+            close_dialogs(window)
+            active_sync_dlg.clear()
+
+        director.add_action(
+            "Act 8.6: Close Directory Synchronization Dialog",
+            1000,
+            _close_sync,
+            banner_title="Comparison Complete · Sync Dialog Closed" if not is_zh else "对比演示完成 · 同步窗口已关闭",
+        )
+
+        def _return_home():
+            if hasattr(window, "left_panel") and hasattr(window.left_panel, "current_model"):
+                m = window.left_panel.current_model()
+                if m:
+                    m.navigate_to(left_path)
+            if hasattr(window, "right_panel") and hasattr(window.right_panel, "current_model"):
+                m = window.right_panel.current_model()
+                if m:
+                    m.navigate_to(right_path)
+
+        director.add_action(
+            "Act 8.7: Return to Demo Root Directory",
+            1000,
+            _return_home,
+            banner_title="Restored Work Directories" if not is_zh else "已恢复工作目录",
+        )
+
     acts = [
         (1, run_act_1),
         (2, run_act_2),
@@ -1497,6 +1612,7 @@ def build_curriculum(
         (5, run_act_5),
         (6, run_act_6),
         (7, run_act_7),
+        (8, run_act_8),
     ]
 
     for act_num, act_func in acts:
@@ -1584,7 +1700,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="ATBCmder Automated Demo Screencast Runner")
     parser.add_argument("--countdown", type=int, default=5, help="Countdown seconds before starting (default: 5)")
     parser.add_argument("--speed", type=float, default=1.0, help="Timeline speed multiplier (e.g. 0.5 faster, 1.5 slower)")
-    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7], help="Record only a specific act (1-7)")
+    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7, 8], help="Record only a specific act (1-8)")
     parser.add_argument("--no-countdown", action="store_true", help="Skip countdown and start immediately")
     parser.add_argument("--keep-temp", action="store_true", help="Do not clean up copied files in temp on exit")
     parser.add_argument("--lang", type=str, default="en", choices=["en", "zh_CN"], help="UI language (default: en)")

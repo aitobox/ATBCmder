@@ -1955,7 +1955,46 @@ class FilePanel(QWidget):
             ref_widget = self.path_edit
         menu.exec(ref_widget.mapToGlobal(ref_widget.rect().bottomLeft()))
 
+    def _sync_drive_combo_to_path(self, path: str) -> None:
+        """Synchronize the drive_combo selection to match the active path without triggering navigation."""
+        if not hasattr(self, "drive_combo") or self.drive_combo.count() == 0 or not path:
+            return
+        try:
+            norm_path = os.path.abspath(path)
+        except Exception:
+            return
+
+        best_idx = -1
+        best_len = -1
+
+        for i in range(self.drive_combo.count()):
+            data = self.drive_combo.itemData(i)
+            if not isinstance(data, str) or not data:
+                continue
+            try:
+                norm_data = os.path.abspath(data)
+            except Exception:
+                continue
+
+            # Check if norm_path is under norm_data (or exact match)
+            if norm_path == norm_data:
+                match_len = len(norm_data)
+            elif norm_path.startswith(norm_data.rstrip(os.sep) + os.sep):
+                match_len = len(norm_data)
+            else:
+                match_len = -1
+
+            if match_len > best_len:
+                best_len = match_len
+                best_idx = i
+
+        if best_idx >= 0 and self.drive_combo.currentIndex() != best_idx:
+            self.drive_combo.blockSignals(True)
+            self.drive_combo.setCurrentIndex(best_idx)
+            self.drive_combo.blockSignals(False)
+
     def _update_drive_info(self, path: str) -> None:
+        self._sync_drive_combo_to_path(path)
         from ..core.file_ops import get_disk_usage
         total, used, free = get_disk_usage(path)
         if total > 0:

@@ -4,6 +4,7 @@ Compares left and right paths, highlights differences, and synchronizes them.
 """
 from __future__ import annotations
 
+import csv
 import datetime
 import fnmatch
 import os
@@ -1834,6 +1835,71 @@ class SyncDirsDialog(QDialog):
         if lines:
             QApplication.clipboard().setText("\n".join(lines))
 
+    def _copy_all_to_clipboard(self) -> None:
+        """Copy all visible comparison table items to clipboard as TSV."""
+        lines = []
+        headers = [self.table.horizontalHeaderItem(col).text() for col in range(self.table.columnCount())]
+        lines.append("\t".join(headers))
+        for row in range(self.table.rowCount()):
+            row_vals = []
+            for col in range(self.table.columnCount()):
+                item = self.table.item(row, col)
+                row_vals.append(item.text() if item else "")
+            lines.append("\t".join(row_vals))
+        text = "\n".join(lines)
+        QApplication.clipboard().setText(text)
+        self.status_lbl.setText(tr("All %d comparison items copied to clipboard.") % self.table.rowCount())
+
+    def _export_to_csv(self) -> None:
+        """Export comparison results to a CSV file."""
+        if self.table.rowCount() == 0:
+            QMessageBox.information(self, tr("Nothing to Export"), tr("The comparison list is currently empty."))
+            return
+
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("Export Comparison to CSV"),
+            "",
+            tr("CSV Files (*.csv);;All Files (*)"),
+        )
+        if not file_path:
+            return
+
+        try:
+            with open(file_path, "w", newline="", encoding="utf-8-sig") as f:
+                writer = csv.writer(f)
+                headers = [self.table.horizontalHeaderItem(col).text() for col in range(self.table.columnCount())]
+                writer.writerow(headers)
+                for row in range(self.table.rowCount()):
+                    row_vals = []
+                    for col in range(self.table.columnCount()):
+                        item = self.table.item(row, col)
+                        row_vals.append(item.text() if item else "")
+                    writer.writerow(row_vals)
+            QMessageBox.information(
+                self,
+                tr("Export Succeeded"),
+                tr("Exported %d items successfully to:\n%s") % (self.table.rowCount(), file_path),
+            )
+        except Exception as e:
+            QMessageBox.critical(self, tr("Export Failed"), str(e))
+
+    def _select_all(self) -> None:
+        """Select all rows in the comparison table."""
+        self.table.selectAll()
+
+    def _invert_selection(self) -> None:
+        """Invert selection across table rows."""
+        sel_model = self.table.selectionModel()
+        new_sel = QItemSelection()
+        for r in range(self.table.rowCount()):
+            if not sel_model.isRowSelected(r, self.table.rootIndex()):
+                new_sel.select(
+                    self.table.model().index(r, 0),
+                    self.table.model().index(r, self.table.columnCount() - 1),
+                )
+        sel_model.select(new_sel, QItemSelectionModel.SelectionFlag.ClearAndSelect)
+
     def _reverse_directions(self, selected_rows: list[int]) -> None:
         reverse_map = {
             OP_COPY_RIGHT: OP_COPY_LEFT,
@@ -1945,6 +2011,9 @@ class SyncDirsDialog(QDialog):
                 self._apply_display_filter()
                 self._update_status_bar()
             return
+        elif event.key() == Qt.Key.Key_Asterisk:
+            self._invert_selection()
+            return
         elif event.key() == Qt.Key.Key_Escape:
             is_worker_running = (
                 (self.comp_worker is not None and self.comp_worker.isRunning())
@@ -2036,6 +2105,18 @@ class SyncDirsDialog(QDialog):
         act_rev_r.triggered.connect(lambda: _reveal_in_finder(first_diff.right_path))
 
         menu.addSeparator()
+
+        # Selection helpers submenu
+        sel_menu = menu.addMenu(tr("Selection"))
+        sel_menu.addAction(tr("Select All") + " (Ctrl+A)").triggered.connect(self._select_all)
+        sel_menu.addAction(tr("Invert Selection") + " (*)").triggered.connect(self._invert_selection)
+
+        # Export & Copy submenu
+        export_menu = menu.addMenu(tr("Export / Copy"))
+        export_menu.addAction(tr("Copy Selected to Clipboard") + " (Ctrl+C)").triggered.connect(self._copy_selection_to_clipboard)
+        export_menu.addAction(tr("Copy All to Clipboard")).triggered.connect(self._copy_all_to_clipboard)
+        export_menu.addAction(tr("Export to CSV...")).triggered.connect(self._export_to_csv)
+
         act_copy = menu.addAction(tr("Copy to Clipboard") + " (Ctrl+C)")
         act_copy.triggered.connect(self._copy_selection_to_clipboard)
 

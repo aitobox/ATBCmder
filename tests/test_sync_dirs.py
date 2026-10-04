@@ -1539,6 +1539,80 @@ class TestSyncDialogAdvancedUI:
         assert "sub_folder" in revealed_paths[0]
         dlg.close()
 
+    def test_copy_all_to_clipboard(self, qtbot, twin_dirs):
+        """Test copying all comparison results to clipboard as TSV."""
+        from PySide6.QtWidgets import QApplication
+        left, right = twin_dirs
+        (left / "f1.txt").write_text("1")
+        (right / "f2.txt").write_text("2")
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 2, timeout=20000)
+
+        dlg._copy_all_to_clipboard()
+        clip_text = QApplication.clipboard().text()
+        assert dlg.table.horizontalHeaderItem(0).text() in clip_text
+        assert "f1.txt" in clip_text
+        assert "f2.txt" in clip_text
+        dlg.close()
+
+    def test_export_to_csv(self, qtbot, twin_dirs, tmp_path, monkeypatch):
+        """Test exporting comparison results to a CSV file."""
+        from PySide6.QtWidgets import QFileDialog
+        left, right = twin_dirs
+        (left / "file_a.txt").write_text("aaa")
+        (right / "file_b.txt").write_text("bbb")
+
+        csv_out = str(tmp_path / "diff_report.csv")
+        monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **kw: (csv_out, "CSV Files (*.csv)"))
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and len(dlg.diffs) == 2, timeout=20000)
+
+        dlg._export_to_csv()
+        assert os.path.exists(csv_out)
+        with open(csv_out, "r", encoding="utf-8-sig") as f:
+            content = f.read()
+        assert dlg.table.horizontalHeaderItem(0).text() in content
+        assert "file_a.txt" in content
+        assert "file_b.txt" in content
+        dlg.close()
+
+    def test_selection_menu_select_all_and_invert(self, qtbot, twin_dirs):
+        """Test select all and invert selection helpers."""
+        from PySide6.QtCore import QItemSelectionModel
+        left, right = twin_dirs
+        for i in range(4):
+            (left / f"f{i}.txt").write_text(str(i))
+
+        dlg = SyncDirsDialog(str(left), str(right))
+        qtbot.addWidget(dlg)
+        dlg._on_compare()
+        qtbot.waitUntil(lambda: dlg.compare_btn.isEnabled() and dlg.table.rowCount() == 4, timeout=20000)
+
+        # Select rows 0 and 1
+        for r in (0, 1):
+            dlg.table.selectionModel().select(
+                dlg.table.model().index(r, 0),
+                QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows
+            )
+
+        # Invert selection -> rows 2 and 3 should be selected
+        dlg._invert_selection()
+        selected_rows = sorted({idx.row() for idx in dlg.table.selectedIndexes()})
+        assert selected_rows == [2, 3]
+
+        # Select all -> all 4 rows selected
+        dlg._select_all()
+        selected_rows = sorted({idx.row() for idx in dlg.table.selectedIndexes()})
+        assert selected_rows == [0, 1, 2, 3]
+        dlg.close()
+
+
 
 
 

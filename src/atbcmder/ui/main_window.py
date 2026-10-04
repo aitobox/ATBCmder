@@ -302,6 +302,16 @@ class TrashUnavailableDialog(QDialog):
         self.accept()
 
 
+CMD_ALIASES: dict[str, str] = {
+    "cm_MakeDir": "cm_MkDir",
+    "cm_ShowSysFiles": "cm_ShowHiddenFiles",
+    "cm_CheckSumCalc": "cm_CalculateChecksum",
+    "cm_ChecksumCalc": "cm_CalculateChecksum",
+    "cm_CheckSumVerify": "cm_VerifyChecksum",
+    "cm_ChecksumVerify": "cm_VerifyChecksum",
+}
+
+
 class MainWindow(QMainWindow):
     """
     ATBCmder main window containing menus, dual panels,
@@ -707,6 +717,13 @@ class MainWindow(QMainWindow):
         _bind("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
         _bind("toggle_panel_focus", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
         _bind("cm_MkDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
+        _bind("cm_MakeDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
+        _bind("cm_ShowHiddenFiles", lambda *args, **kwargs: self._toggle_show_hidden())
+        _bind("cm_ShowSysFiles", lambda *args, **kwargs: self._toggle_show_hidden())
+        _bind("cm_CalculateChecksum", lambda *args, **kwargs: self.cmd_ChecksumCalc(*args, **kwargs))
+        _bind("cm_CheckSumCalc", lambda *args, **kwargs: self.cmd_ChecksumCalc(*args, **kwargs))
+        _bind("cm_VerifyChecksum", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
+        _bind("cm_CheckSumVerify", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
         _bind("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
 
         # Populate toolbar items
@@ -1550,7 +1567,8 @@ class MainWindow(QMainWindow):
         act_mkdir = QAction(tr("Create Directory"), self)
         act_mkdir.triggered.connect(self.cmd_MakeDir)
         file_menu.addAction(act_mkdir)
-        add_act("cm_MakeDir", act_mkdir)
+        add_act("cm_MkDir", act_mkdir)
+        self._cmd_actions.setdefault("cm_MakeDir", []).append(act_mkdir)
 
         act_delete = QAction(tr("Delete"), self)
         act_delete.triggered.connect(self.cmd_Delete)
@@ -1627,12 +1645,14 @@ class MainWindow(QMainWindow):
         act_chk_calc = QAction(tr("Calculate Check&sum..."), self)
         act_chk_calc.triggered.connect(self.cmd_ChecksumCalc)
         file_menu.addAction(act_chk_calc)
-        add_act("cm_CheckSumCalc", act_chk_calc)
+        add_act("cm_CalculateChecksum", act_chk_calc)
+        self._cmd_actions.setdefault("cm_CheckSumCalc", []).append(act_chk_calc)
 
         act_chk_verify = QAction(tr("&Verify Checksum..."), self)
         act_chk_verify.triggered.connect(self.cmd_ChecksumVerify)
         file_menu.addAction(act_chk_verify)
-        add_act("cm_CheckSumVerify", act_chk_verify)
+        add_act("cm_VerifyChecksum", act_chk_verify)
+        self._cmd_actions.setdefault("cm_CheckSumVerify", []).append(act_chk_verify)
 
         file_menu.addSeparator()
 
@@ -1903,7 +1923,8 @@ class MainWindow(QMainWindow):
         act_show_hidden.setChecked(self._cfg.get("view", "show_hidden", default=False))
         act_show_hidden.triggered.connect(self._toggle_show_hidden)
         show_menu.addAction(act_show_hidden)
-        add_act("cm_ShowSysFiles", act_show_hidden)
+        add_act("cm_ShowHiddenFiles", act_show_hidden)
+        self._cmd_actions.setdefault("cm_ShowSysFiles", []).append(act_show_hidden)
 
         act_show_toolbar = QAction(tr("Show/Hide &Toolbar"), self, checkable=True)
         act_show_toolbar.setChecked(self._cfg.get("ui", "toolbar_visible", default=True))
@@ -2246,9 +2267,11 @@ class MainWindow(QMainWindow):
         # Sync all menu shortcuts
         self._sync_menu_shortcuts()
 
-        # Listen for hotkey changes
-        from atbcmder.core.hotkeys import HotkeySignals
-        HotkeySignals().hotkeys_changed.connect(self._sync_menu_shortcuts)
+        # Listen for hotkey changes (only connect once to prevent duplicate subscriptions on retranslate_ui)
+        if not getattr(self, "_hotkeys_connected", False):
+            from atbcmder.core.hotkeys import HotkeySignals
+            HotkeySignals().hotkeys_changed.connect(self._on_hotkeys_changed)
+            self._hotkeys_connected = True
 
         # Enable tooltips on all top-level menus and submenus
         all_menus = [
@@ -2268,42 +2291,89 @@ class MainWindow(QMainWindow):
             if m:
                 m.setToolTipsVisible(True)
 
+    def _on_hotkeys_changed(self) -> None:
+        self._sync_menu_shortcuts()
+
     def _sync_menu_shortcuts(self) -> None:
         from atbcmder.core.hotkeys import HotkeyManager
         from PySide6.QtGui import QKeySequence
+        from atbcmder.core.cmd_registry import get_registry
+
         mgr = HotkeyManager()
-        for cmd, actions in self._cmd_actions.items():
-            keys = mgr.keys_for_command(cmd, "Main")
-            if not actions:
+        reg = get_registry()
+        processed_actions = set()
+
+        for cmd, actions in list(self._cmd_actions.items()):
+            # Filter valid (non-deleted) QAction objects
+            valid_actions: list[QAction] = []
+            for a in actions:
+                try:
+                    _ = a.objectName()
+                    valid_actions.append(a)
+                except (RuntimeError, ReferenceError):
+                    pass
+            if not valid_actions:
                 continue
 
+            first_action = valid_actions[0]
+            if first_action in processed_actions:
+                continue
+            processed_actions.add(first_action)
+
+            canonical_cmd = CMD_ALIASES.get(cmd, cmd)
+            info = reg.get_info(canonical_cmd) or reg.get_info(cmd)
+            if info:
+                canonical_cmd = info.id
+
+            ctx = info.hotkey_context if info else None
+            keys: list[str] = []
+            if ctx:
+                keys = mgr.keys_for_command(canonical_cmd, ctx)
+            if not keys and ctx != "Main":
+                keys = mgr.keys_for_command(canonical_cmd, "Main")
+            if not keys and ctx != "FilePanel":
+                keys = mgr.keys_for_command(canonical_cmd, "FilePanel")
+
+            # Fallback to checking the alias command ID directly if keys not found
+            if not keys and cmd != canonical_cmd:
+                keys = mgr.keys_for_command(cmd, "Main") or mgr.keys_for_command(cmd, "FilePanel")
+
             # On macOS, ensure Cmd+Up is the primary display shortcut for parent directory
-            if sys.platform == "darwin" and cmd == "cm_ChangeDirToParent":
+            if sys.platform == "darwin" and canonical_cmd == "cm_ChangeDirToParent":
                 keys = sorted(keys, key=lambda k: 0 if k in ("Ctrl+Up", "Cmd+Up") else 1)
 
             # Register all shortcuts on the first QAction so they all work
             qkeys = [QKeySequence(k) for k in keys]
-            actions[0].setShortcuts(qkeys)
+            try:
+                first_action.setShortcuts(qkeys)
+            except (RuntimeError, ReferenceError):
+                continue
 
             # Clear shortcuts on duplicate actions to prevent ambiguity
-            for action in actions[1:]:
-                action.setShortcut(QKeySequence())
+            for action in valid_actions[1:]:
+                try:
+                    action.setShortcut(QKeySequence())
+                except (RuntimeError, ReferenceError):
+                    pass
 
             # Update toolbar action tooltips with primary shortcut in dual format
             from atbcmder.utils.shortcut_formatter import format_dual_shortcut
-            for action in actions:
-                if action.property("is_toolbar_action"):
-                    if get_tooltip_data(cmd):
-                        action.setToolTip("")
-                        continue
-                    base_desc = action.property("base_desc")
-                    if not base_desc:
-                        global_info = get_registry().get_info(cmd)
-                        base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)  # i18n: dynamic
-                    if keys:
-                        action.setToolTip(f"{base_desc} ({format_dual_shortcut(keys[0])})")
-                    else:
-                        action.setToolTip(base_desc)
+            for action in valid_actions:
+                try:
+                    if action.property("is_toolbar_action"):
+                        if get_tooltip_data(cmd):
+                            action.setToolTip("")
+                            continue
+                        base_desc = action.property("base_desc")
+                        if not base_desc:
+                            global_info = reg.get_info(canonical_cmd) or reg.get_info(cmd)
+                            base_desc = tr(global_info.description) if (global_info and global_info.description) else tr(cmd)  # i18n: dynamic
+                        if keys:
+                            action.setToolTip(f"{base_desc} ({format_dual_shortcut(keys[0])})")
+                        else:
+                            action.setToolTip(base_desc)
+                except (RuntimeError, ReferenceError):
+                    pass
 
     def _build_favorites_menu(self) -> None:
         self._fav_menu.clear()
@@ -2607,11 +2677,23 @@ class MainWindow(QMainWindow):
             attach_rich_tooltip(btn, fkey_key)
             self._fkey_buttons.append((msgid, btn))
 
-    def _toggle_show_hidden(self, checked: bool) -> None:
+    def _toggle_show_hidden(self, checked: bool | None = None) -> None:
+        if checked is None:
+            checked = not self._cfg.get("view", "show_hidden", default=False)
         self.left_panel.current_model().set_show_hidden(checked)
         self.right_panel.current_model().set_show_hidden(checked)
         self._cfg.set("view", "show_hidden", checked)
         self._cfg.save()
+        if hasattr(self, "_cmd_actions"):
+            for cmd_name in ("cm_ShowHiddenFiles", "cm_ShowSysFiles"):
+                for act in self._cmd_actions.get(cmd_name, []):
+                    try:
+                        if act.isCheckable() and act.isChecked() != checked:
+                            was_blocked = act.blockSignals(True)
+                            act.setChecked(checked)
+                            act.blockSignals(was_blocked)
+                    except (RuntimeError, ReferenceError):
+                        pass
 
     def cmd_VisButtonbar(self, checked: bool = True) -> None:
         self.main_toolbar.setVisible(checked)
@@ -4878,10 +4960,26 @@ class MainWindow(QMainWindow):
     def cmd_ContextMenu(self) -> None:
         pass
 
-    def cmd_ShowSysFiles(self, checked: bool) -> None:
-        self._cfg.set("view", "show_hidden", checked)
-        self.left_panel.current_model().refresh()
-        self.right_panel.current_model().refresh()
+    def cmd_ShowSysFiles(self, checked: bool | None = None) -> None:
+        self._toggle_show_hidden(checked)
+
+    def cmd_ShowHiddenFiles(self, checked: bool | None = None) -> None:
+        self._toggle_show_hidden(checked)
+
+    def cmd_MkDir(self, *args, **kwargs) -> None:
+        return self.cmd_MakeDir(*args, **kwargs)
+
+    def cmd_CalculateChecksum(self, *args, **kwargs) -> None:
+        return self.cmd_ChecksumCalc(*args, **kwargs)
+
+    def cmd_CheckSumCalc(self, *args, **kwargs) -> None:
+        return self.cmd_ChecksumCalc(*args, **kwargs)
+
+    def cmd_VerifyChecksum(self, *args, **kwargs) -> None:
+        return self.cmd_ChecksumVerify(*args, **kwargs)
+
+    def cmd_CheckSumVerify(self, *args, **kwargs) -> None:
+        return self.cmd_ChecksumVerify(*args, **kwargs)
 
     def cmd_ShowMainMenu(self, checked: bool) -> None:
         self.menuBar().setVisible(checked)

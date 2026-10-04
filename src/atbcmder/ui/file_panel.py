@@ -4,6 +4,7 @@ File panel containing path navigator, tab widget, and list of files.
 from __future__ import annotations
 
 import os
+from typing import Any
 from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
 from PySide6.QtGui import (
@@ -1884,7 +1885,7 @@ class FilePanel(QWidget):
     def _on_btn_equal_clicked(self) -> None:
         self.equal_clicked.emit()
 
-    def _show_bookmarks_menu(self) -> None:
+    def _show_bookmarks_menu(self) -> Any:
         win = self.window()
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_DirHotList")
@@ -1903,15 +1904,16 @@ class FilePanel(QWidget):
         )
         
         self._hotlist_popup.show_below(self.btn_hotlist)
+        return self._hotlist_popup
 
-    def _show_history_popup(self) -> None:
+    def _show_history_popup(self, non_blocking: bool = False) -> QMenu | None:
         """Popup a menu listing recent navigation history paths."""
         win = self.window()
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_DirHistory")
         model = self.current_model()
         if not model:
-            return
+            return None
         recent_paths = model._nav_history.get_recent_list(limit=20)
 
         menu = QMenu(self)
@@ -1953,7 +1955,12 @@ class FilePanel(QWidget):
             ref_widget = self.btn_history
         else:
             ref_widget = self.path_edit
-        menu.exec(ref_widget.mapToGlobal(ref_widget.rect().bottomLeft()))
+        pos = ref_widget.mapToGlobal(ref_widget.rect().bottomLeft())
+        if non_blocking:
+            menu.popup(pos)
+        else:
+            menu.exec(pos)
+        return menu
 
     def _sync_drive_combo_to_path(self, path: str) -> None:
         """Synchronize the drive_combo selection to match the active path without triggering navigation."""

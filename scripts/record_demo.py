@@ -1604,6 +1604,154 @@ def build_curriculum(
             banner_title="Restored Work Directories" if not is_zh else "已恢复工作目录",
         )
 
+    def run_act_9():
+        director.add_action(
+            "Act 9.1: Fast Navigation Overview",
+            1600,
+            lambda: None,
+            banner_title="Fast Navigation: Directory Hotlist & Breadcrumbs" if not is_zh else "快捷导航：目录收藏夹与面包屑路径",
+            banner_shortcut="cm_DirHotList",
+        )
+
+        active_hotlist: list[Any] = []
+
+        def _open_hotlist():
+            panel = getattr(window, "active_panel", None) or getattr(window, "left_panel", None)
+            if panel and hasattr(panel, "_show_bookmarks_menu"):
+                popup = panel._show_bookmarks_menu()
+                if popup:
+                    active_hotlist.append(popup)
+                    hud = getattr(window, "_demo_hud", None)
+                    if hud and hasattr(hud, "isVisible") and hud.isVisible():
+                        hud.raise_()
+
+        director.add_action(
+            "Act 9.2: Open Directory Hotlist Bookmarks (⌘D)",
+            2200,
+            _open_hotlist,
+            banner_title="Directory Hotlist: Bookmarked Locations & Search (⌘D)" if not is_zh else "目录收藏夹：常用书签与实时搜索 (⌘D)",
+            banner_shortcut="⌘D",
+        )
+
+        def _search_and_select_hotlist():
+            popup = active_hotlist[0] if active_hotlist else None
+            if popup and hasattr(popup, "search_edit"):
+                popup.search_edit.setText("Doc")
+                if hasattr(popup, "list_widget") and popup.list_widget.count() > 0:
+                    popup.list_widget.setCurrentRow(0)
+
+        director.add_action(
+            "Act 9.3: Search Bookmarks & Selection",
+            2000,
+            _search_and_select_hotlist,
+            banner_title="Filter Bookmarks & Fast Jump" if not is_zh else "快速筛选书签与跳转",
+        )
+
+        def _close_hotlist():
+            popup = active_hotlist[0] if active_hotlist else None
+            if popup:
+                try:
+                    popup.close()
+                except Exception:
+                    pass
+                active_hotlist.clear()
+
+        director.add_action(
+            "Act 9.4: Close Hotlist Popup",
+            800,
+            _close_hotlist,
+            banner_title="Hotlist Closed" if not is_zh else "收藏夹已关闭",
+        )
+
+        active_history_menu: list[Any] = []
+
+        def _open_history():
+            panel = getattr(window, "active_panel", None) or getattr(window, "left_panel", None)
+            if panel and hasattr(panel, "_show_history_popup"):
+                menu = panel._show_history_popup(non_blocking=True)
+                if menu:
+                    active_history_menu.append(menu)
+                    hud = getattr(window, "_demo_hud", None)
+                    if hud and hasattr(hud, "isVisible") and hud.isVisible():
+                        hud.raise_()
+
+        director.add_action(
+            "Act 9.5: Navigation History Menu (cm_DirHistory)",
+            2200,
+            _open_history,
+            banner_title="Directory Navigation History Menu" if not is_zh else "目录访问历史记录菜单",
+            banner_shortcut="cm_DirHistory",
+        )
+
+        def _close_history():
+            menu = active_history_menu[0] if active_history_menu else None
+            if menu:
+                try:
+                    menu.close()
+                except Exception:
+                    pass
+                active_history_menu.clear()
+
+        director.add_action(
+            "Act 9.6: Close History Menu",
+            800,
+            _close_history,
+            banner_title="History Menu Dismissed" if not is_zh else "历史菜单已关闭",
+        )
+
+        def _click_breadcrumb():
+            panel = getattr(window, "active_panel", None) or getattr(window, "left_panel", None)
+            if panel and hasattr(panel, "breadcrumb_bar"):
+                bar = panel.breadcrumb_bar
+                from atbcmder.ui.breadcrumb_bar import SegmentButton
+                seg_btns = bar.findChildren(SegmentButton)
+                if seg_btns and len(seg_btns) >= 2:
+                    seg_btns[0].click()
+
+        director.add_action(
+            "Act 9.7: Interactive Breadcrumb Segment Navigation",
+            2000,
+            _click_breadcrumb,
+            banner_title="Interactive Breadcrumb Bar: Click Segment to Navigate" if not is_zh else "交互式面包屑：点击路径分段快速跳转",
+            banner_shortcut="Breadcrumb",
+        )
+
+        def _toggle_breadcrumb_edit():
+            panel = getattr(window, "active_panel", None) or getattr(window, "left_panel", None)
+            if panel and hasattr(panel, "breadcrumb_bar"):
+                bar = panel.breadcrumb_bar
+                if hasattr(bar, "enable_edit_mode"):
+                    bar.enable_edit_mode()
+
+        director.add_action(
+            "Act 9.8: Breadcrumb Direct Path Edit Mode",
+            2000,
+            _toggle_breadcrumb_edit,
+            banner_title="Breadcrumb Bar: Direct Path Edit Mode" if not is_zh else "面包屑栏：直接文本路径编辑模式",
+        )
+
+        def _exit_breadcrumb_edit_and_restore():
+            panel = getattr(window, "active_panel", None) or getattr(window, "left_panel", None)
+            if panel and hasattr(panel, "breadcrumb_bar"):
+                bar = panel.breadcrumb_bar
+                if hasattr(bar, "disable_edit_mode"):
+                    bar.disable_edit_mode()
+            if panel and hasattr(panel, "current_model"):
+                m = panel.current_model()
+                if m:
+                    m.navigate_to(left_path)
+            if hasattr(window, "right_panel") and hasattr(window.right_panel, "current_model"):
+                rm = window.right_panel.current_model()
+                if rm:
+                    rm.navigate_to(right_path)
+
+        director.add_action(
+            "Act 9.9: Restore Navigation State",
+            1000,
+            _exit_breadcrumb_edit_and_restore,
+            banner_title="Restored Work Directories" if not is_zh else "已恢复工作目录",
+        )
+
     acts = [
         (1, run_act_1),
         (2, run_act_2),
@@ -1613,6 +1761,7 @@ def build_curriculum(
         (6, run_act_6),
         (7, run_act_7),
         (8, run_act_8),
+        (9, run_act_9),
     ]
 
     for act_num, act_func in acts:
@@ -1700,7 +1849,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="ATBCmder Automated Demo Screencast Runner")
     parser.add_argument("--countdown", type=int, default=5, help="Countdown seconds before starting (default: 5)")
     parser.add_argument("--speed", type=float, default=1.0, help="Timeline speed multiplier (e.g. 0.5 faster, 1.5 slower)")
-    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7, 8], help="Record only a specific act (1-8)")
+    parser.add_argument("--act", type=int, default=None, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9], help="Record only a specific act (1-9)")
     parser.add_argument("--no-countdown", action="store_true", help="Skip countdown and start immediately")
     parser.add_argument("--keep-temp", action="store_true", help="Do not clean up copied files in temp on exit")
     parser.add_argument("--lang", type=str, default="en", choices=["en", "zh_CN"], help="UI language (default: en)")

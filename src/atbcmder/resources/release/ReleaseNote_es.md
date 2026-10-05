@@ -1,7 +1,15 @@
-CurrentVersion: 2.2.0
+CurrentVersion: 2.3.0
 
 Release Note:
 ===========
+
+## 2.3.0 (2026-10-05)
+
+- Etiquetas de color nativas de macOS Finder y sincronización en vivo: Integración profunda con las API de macOS Foundation (`NSURLTagNamesKey`) y `NSWorkspace` para mostrar etiquetas de puntos de color en los paneles de archivos; compatible con ordenación según la jerarquía de Finder, sondeo del área visual cada 2 segundos para sincronización en tiempo real, columna configurable en Preferencias y localización completa de los nombres de colores
+- Renovación profunda de la sincronización de directorios (`cm_SyncDirs`): Rediseño estructural del panel eliminando bloqueos de interfaz e incorporando un diálogo específico de errores (`SyncErrorsDialog`); incluye intercambio de carpetas, eliminación bidireccional (`OP_DELETE_BOTH`), sintaxis de exclusión mediante pleca `|`, estadísticas de selección en directo, exportación a CSV, submenús de selección, «Mostrar en Finder» y persistencia de geometría de ventana y columnas
+- Tarjetas de información interactivas con efecto cristal esmerilado Apple HIG: Arquitectura centralizada de tooltips con diseño de cristal translúcido al 80 % adaptado a los modos claro y oscuro de macOS; cobertura unificada en barra principal, divisor, barra de navegación, teclas de función Fx y diálogos con distintivos de atajos nativos de macOS suprimiendo ventanas emergentes redundantes
+- Total conformidad con atajos nativos de macOS y eliminación de conflictos: Símbolos y descripciones de atajos adaptados fielmente a los estándares de macOS con estricta sincronización entre menús y barras de herramientas; resolución de conflictos históricos 1 a 1 y deduplicación automática en opciones, registro de comandos y almacenamiento XML
+- Cobertura de traducción del 100 % en 31 idiomas y ampliación de demostraciones: Se alcanzó el 100 % de cobertura lingüística y revisión exacta de formas plurales en los 31 idiomas; el visor universal de archivos (F3) incorpora el botón «Abrir en modo texto» y se despliega el nombre completo al pasar el ratón sobre archivos truncados; ampliación de scripts de demostración con filtro rápido, multirrenombrado, VFS de archivos comprimidos, sincronización y vista de árbol
 
 ## 2.2.0 (2026-10-03)
 

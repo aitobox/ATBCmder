@@ -72,24 +72,24 @@ def test_tooltip_definitions_dict() -> None:
 
 def test_registry_contains_new_core_commands():
     new_cmds = [
-        ("cm_Exchange", "Exchange Panels", "⌘U / Ctrl+U"),
-        ("cm_Refresh", "Refresh Panel", "⌘R / Ctrl+R"),
-        ("cm_FlatView", "Flat View", "⌘B / Ctrl+B"),
-        ("cm_SyncDirs", "Synchronize Directories", "⇧F12 / Shift+F12"),
-        ("cm_TargetEqualSource", "Target Equal Source", "⌘← / Ctrl+Left"),
-        ("cm_RunTerm", "Open Terminal", "⌘J / Ctrl+J"),
+        ("cm_Exchange", "Exchange Panels", "⌘U"),
+        ("cm_Refresh", "Refresh Panel", "⌘R"),
+        ("cm_FlatView", "Flat View", "⌘B"),
+        ("cm_SyncDirs", "Synchronize Directories", "⇧F12"),
+        ("cm_TargetEqualSource", "Target Equal Source", "⌘←"),
+        ("cm_RunTerm", "Open Terminal", "⌘J"),
         ("cm_Copy", "Copy Files", "F5"),
         ("cm_Move", "Move Files", "F6"),
         ("cm_Delete", "Delete Files", "F8"),
-        ("cm_Rename", "Rename File", "⇧F6 / Shift+F6"),
+        ("cm_Rename", "Rename File", "⇧F6"),
         ("cm_MkDir", "Create Directory", "F7"),
         ("cm_View", "View File", "F3"),
         ("cm_Edit", "Edit File", "F4"),
-        ("cm_FileProperties", "File Properties", "⌥↩ / Alt+Enter"),
-        ("cm_BriefView", "Brief View", "⌘F1 / Ctrl+F1"),
-        ("cm_ColumnsView", "Detailed Columns", "⌘F2 / Ctrl+F2"),
-        ("cm_ThumbnailsView", "Thumbnails View", "⇧⌘F1 / Ctrl+Shift+F1"),
-        ("cm_ChangeDirToHome", "Home Directory", "⇧⌘Home / Ctrl+Shift+Home"),
+        ("cm_FileProperties", "File Properties", "⌥↩"),
+        ("cm_BriefView", "Brief View", "⌘F1"),
+        ("cm_ColumnsView", "Detailed Columns", "⌘F2"),
+        ("cm_ThumbnailsView", "Thumbnails View", "⌘⇧F1"),
+        ("cm_ChangeDirToHome", "Home Directory", "⌘⇧Home"),
     ]
     for cmd, expected_title, expected_sc in new_cmds:
         data = get_tooltip_data(cmd)
@@ -124,16 +124,16 @@ def test_tooltip_dynamic_fallback():
     assert data is not None, "Dynamic fallback should generate TooltipData"
     assert data.title == "Custom Test Command Description"
     assert data.description == "Custom Test Command Description"
-    assert "Ctrl+K" in data.shortcut or "⌘K" in data.shortcut
+    assert data.shortcut == "⌘K"
 
 
 def test_format_badge_shortcut():
     from atbcmder.ui.tooltip_registry import format_badge_shortcut
 
     assert format_badge_shortcut("") == ""
-    assert format_badge_shortcut("⌘U / Ctrl+U") == "⌘U / Ctrl+U"
+    assert format_badge_shortcut("⌘U / Ctrl+U") == "⌘U"
     assert format_badge_shortcut("F5") == "F5"
-    assert "⌘U / Ctrl+U" in format_badge_shortcut("Ctrl+U")
-    assert "⌥↩ / Alt+Enter" in format_badge_shortcut("Alt+Enter")
+    assert format_badge_shortcut("Ctrl+U") == "⌘U"
+    assert format_badge_shortcut("Alt+Enter") == "⌥↩"
 
 

@@ -71,7 +71,7 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
                     found_rename = True
                 elif data.title == "Exchange Panels":
                     found_exchange = True
-                    assert "⌘U / Ctrl+U" in data.shortcut
+                    assert data.shortcut == "⌘U"
     assert found_search, "Search button should have rich tooltip data"
     assert found_rename, "Multi-Rename button should have rich tooltip data"
     assert found_exchange, "Exchange Panels button should have rich tooltip data"
@@ -108,7 +108,7 @@ def test_main_toolbar_dynamic_fallback(qapp, monkeypatch):
             data = w._rich_tooltip_data
             assert data.title == "Dynamic Toolbar Button"
             assert data.description == "Dynamic Toolbar Button"
-            assert "Ctrl+Shift+T" in data.shortcut or "⌘⇧T" in data.shortcut
+            assert data.shortcut == "⇧⌘T"
             found_dynamic = True
             break
 

@@ -674,6 +674,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "موجود بالفعل: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (حزمة)، Alt+F9 (استخراج)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (حزمة)، Alt+F8 (استخراج)"
 
@@ -2443,6 +2446,11 @@ msgstr ""
 "Ctrl+N (علامة تبويب جديدة)، Ctrl+W (علامة التبويب المغلقة)، Ctrl"
 "+Tab (علامة التبويب التالية)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (علامة تبويب جديدة)، Ctrl+W (علامة التبويب المغلقة)، Ctrl"
+"+Tab (علامة التبويب التالية)"
+
 msgid "Cu&t"
 msgstr "قص & ر"
 
@@ -2966,6 +2974,9 @@ msgstr "خصائص الوثيقة"
 msgid "Document Properties (Ctrl+I)"
 msgstr "خصائص المستند (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "خصائص المستند (⌘I)"
+
 msgid "Document is empty."
 msgstr "المستند فارغ."
 
@@ -3452,6 +3463,19 @@ msgstr ""
 "ة ← الاتصال السريع...). تفضل بزيارة <a href=\"https://cmder.aito"
 "box.com\">cmder.aitobox.com</a> للحصول على الأدلة."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"اكتشف المزيد من الميزات: أرشفة الملفات (ملف → حزمة الملفات...)، "
+"البحث عن النص الكامل (الأوامر → بحث... أو ⌥F7)، مزامنة المجلدات "
+"(الأوامر → مزامنة التوجيهات...)، واتصالات الشبكة عن بعد (الشبكة "
+"→ الاتصال السريع...). تفضل بزيارة <a href=\"https://cmder.aitobo"
+"x.com\">cmder.aitobox.com</a> للحصول على الأدلة."
+
 msgid "Export / Copy"
 msgstr "تصدير / نسخ"
 
@@ -3893,6 +3917,9 @@ msgstr "فشل التصفية: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "تصفية الملفات (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "تصفية الملفات (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "تصفية العناوين..."
 
@@ -3901,6 +3928,9 @@ msgstr "تصفية الرموز حسب الاسم..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "مفاتيح التصفية والقيم (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "مفاتيح التصفية والقيم (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "تصفية الجداول..."
@@ -4178,6 +4208,9 @@ msgstr "ملء الشاشة"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "ملء الشاشة (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "ملء الشاشة (F / ⌥↩)"
+
 msgid "Fullscreen (F11)"
 msgstr "ملء الشاشة (F11)"
 
@@ -4240,6 +4273,9 @@ msgstr "اذهب إلى الخط"
 
 msgid "Go to Line (Ctrl+G)"
 msgstr "الانتقال إلى السطر (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "انتقل إلى السطر (⌘G)"
 
 msgid "Go to Next Drive"
 msgstr "انتقل إلى محرك الأقراص التالي"
@@ -4871,6 +4907,9 @@ msgstr "سطر"
 
 msgid "Line Numbers (Alt+L)"
 msgstr "أرقام الأسطر (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "أرقام الأسطر (⌥L)"
 
 msgid "Line ending format (Click to change)"
 msgstr "تنسيق نهاية السطر (انقر للتغيير)"
@@ -5905,6 +5944,9 @@ msgstr "فتح علامات التبويب المفضلة"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "فتح الملف في تطبيق النظام الافتراضي (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "فتح الملف في تطبيق النظام الافتراضي (⌘O)"
+
 msgid "Open file/folder"
 msgstr "فتح ملف/مجلد"
 
@@ -5919,6 +5961,9 @@ msgstr "افتح في علامة تبويب جديدة"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "فتح في النظام (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "فتح في النظام (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "فتح في المحطة الطرفية"
@@ -6108,6 +6153,9 @@ msgstr "الآخرين"
 
 msgid "Outline (Alt+O)"
 msgstr "المخطط التفصيلي (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "المخطط التفصيلي (⌥O)"
 
 msgid "Output Destination:"
 msgstr "وجهة الإخراج:"
@@ -6399,6 +6447,9 @@ msgstr "معاينة"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "معاينة (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "معاينة (⌘⇧V)"
 
 msgid "Preview Contents:"
 msgstr "محتويات المعاينة:"
@@ -7281,11 +7332,17 @@ msgstr "بحث"
 msgid "Search (Ctrl+F)"
 msgstr "بحث (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "بحث (⌘F)"
+
 msgid "Search Configuration"
 msgstr "تكوين البحث"
 
 msgid "Search Document (Ctrl+F)"
 msgstr "البحث في المستند (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "البحث في المستند (⌘F)"
 
 msgid "Search Files"
 msgstr "البحث في الملفات"
@@ -8478,6 +8535,9 @@ msgstr "تم تطبيق الفرز"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "المصدر (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "المصدر (⌘⇧V)"
+
 msgid "Source code"
 msgstr "كود المصدر"
 
@@ -8880,6 +8940,9 @@ msgstr ""
 "علامة التبويب (لوحة التبديل)، Ctrl+R (تحديث)، Ctrl+D (قائمة التش"
 "غيل الساخنة)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "علامة التبويب (لوحة التبديل)، ⌘R (تحديث)، ⌘D (القائمة الساخنة)"
+
 msgid "Tab Appearance"
 msgstr "مظهر علامة التبويب"
 
@@ -9110,6 +9173,9 @@ msgstr "تبديل رؤية شريط الأزرار"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "تبديل الشريط الجانبي للمخطط التفصيلي للمستند (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "تبديل الشريط الجانبي للمخطط التفصيلي للمستند (⌥O)"
+
 msgid "Toggle File Selection"
 msgstr "تبديل اختيار الملف"
 
@@ -9122,6 +9188,9 @@ msgstr "تبديل الشاشة الكاملة"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "تبديل وضع ملء الشاشة (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "تبديل وضع ملء الشاشة (F11 / ⌥↩)"
+
 msgid "Toggle Fullscreen Console"
 msgstr "تبديل وحدة التحكم بملء الشاشة"
 
@@ -9130,6 +9199,9 @@ msgstr "تبديل الملفات المخفية"
 
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "تبديل أرقام الأسطر (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "تبديل أرقام الأسطر (⌥L)"
 
 msgid "Toggle Numlock"
 msgstr "تبديل نوملوك"
@@ -9157,6 +9229,9 @@ msgstr "تبديل وضع الذيل (F5)"
 
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "تبديل التفاف الكلمات (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "تبديل التفاف الكلمات (⌥W)"
 
 msgid "Toggle between panels"
 msgstr "التبديل بين اللوحات"
@@ -9899,6 +9974,9 @@ msgstr "التفاف"
 msgid "Wrap (Alt+W)"
 msgstr "التفاف (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "التفاف (⌥W)"
+
 msgid "Wrap Text"
 msgstr "التفاف النص"
 
@@ -9976,6 +10054,9 @@ msgstr "تصغير"
 
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "الإعداد المسبق للتكبير/التصغير (Ctrl + العجلة)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "الإعداد المسبق للتكبير/التصغير (⌘ + العجلة)"
 
 msgid "Zoom Slider"
 msgstr "تكبير المنزلق"
@@ -10148,6 +10229,23 @@ msgstr "→ نسخ الحق"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ الصراع / التخطي"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘، (التفضيلات)، حفظ الإعدادات، حفظ الموضع"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (الكل)، ⌘⇧A (عكس)، مسافة (تبديل)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (إعادة تسمية متعددة)، ⌘X (المجموع الاختباري)، ⌥↩ (الخصائص)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr ""
+"⌘T (علامة تبويب جديدة)، ⌘W (إغلاق علامة التبويب)، ⌃Tab (علامة ال"
+"تبويب التالية)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (حزمة)، ⌥F9 (مستخرج)"
 
 msgid "⏪ 10s"
 msgstr "⏪ 10 ثواني"

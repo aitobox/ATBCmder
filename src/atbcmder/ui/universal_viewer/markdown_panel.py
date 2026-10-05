@@ -5,6 +5,7 @@ import html
 import logging
 import os
 import re
+import sys
 from typing import Any, Optional
 
 from PySide6.QtCore import QUrl, Qt
@@ -169,10 +170,12 @@ class MarkdownPanel(BaseViewerPanel):
         tb_layout.setContentsMargins(8, 4, 12, 4)
         tb_layout.setSpacing(8)
 
-        self.btn_toggle_outline = QPushButton(tr("Outline (Alt+O)"), top_bar)
+        outline_text = tr("Outline (⌥O)") if sys.platform == "darwin" else tr("Outline (Alt+O)")
+        outline_tip = tr("Toggle Document Outline Sidebar (⌥O)") if sys.platform == "darwin" else tr("Toggle Document Outline Sidebar (Alt+O)")
+        self.btn_toggle_outline = QPushButton(outline_text, top_bar)
         self.btn_toggle_outline.setCheckable(True)
         self.btn_toggle_outline.setChecked(True)
-        self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
+        self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(outline_tip))
         tb_layout.addWidget(self.btn_toggle_outline)
 
         self.info_label = QLabel("", top_bar)
@@ -180,7 +183,8 @@ class MarkdownPanel(BaseViewerPanel):
         tb_layout.addWidget(self.info_label)
         tb_layout.addStretch(1)
 
-        self.btn_toggle_mode = QPushButton(tr("Source (Ctrl+Shift+V)"), top_bar)
+        mode_text = tr("Source (⌘⇧V)") if sys.platform == "darwin" else tr("Source (Ctrl+Shift+V)")
+        self.btn_toggle_mode = QPushButton(mode_text, top_bar)
         self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
         tb_layout.addWidget(self.btn_toggle_mode)
 
@@ -379,10 +383,10 @@ class MarkdownPanel(BaseViewerPanel):
         self._is_preview_mode = not self._is_preview_mode
         if self._is_preview_mode:
             self.stack.setCurrentIndex(0)
-            self.btn_toggle_mode.setText(tr("Source (Ctrl+Shift+V)"))
+            self.btn_toggle_mode.setText(tr("Source (⌘⇧V)") if sys.platform == "darwin" else tr("Source (Ctrl+Shift+V)"))
         else:
             self.stack.setCurrentIndex(1)
-            self.btn_toggle_mode.setText(tr("Preview (Ctrl+Shift+V)"))
+            self.btn_toggle_mode.setText(tr("Preview (⌘⇧V)") if sys.platform == "darwin" else tr("Preview (Ctrl+Shift+V)"))
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -526,11 +530,21 @@ class MarkdownPanel(BaseViewerPanel):
         self.info_label.setText("")
 
     def retranslate_ui(self) -> None:
-        self.btn_toggle_outline.setText(tr("Outline (Alt+O)"))
-        self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
-        self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
-        self.empty_outline_lbl.setText(tr("(No outline headings)"))
-        if self._is_preview_mode:
-            self.btn_toggle_mode.setText(tr("Source (Ctrl+Shift+V)"))
+        if sys.platform == "darwin":
+            self.btn_toggle_outline.setText(tr("Outline (⌥O)"))
+            self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (⌥O)")))
+            self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
+            self.empty_outline_lbl.setText(tr("(No outline headings)"))
+            if self._is_preview_mode:
+                self.btn_toggle_mode.setText(tr("Source (⌘⇧V)"))
+            else:
+                self.btn_toggle_mode.setText(tr("Preview (⌘⇧V)"))
         else:
-            self.btn_toggle_mode.setText(tr("Preview (Ctrl+Shift+V)"))
+            self.btn_toggle_outline.setText(tr("Outline (Alt+O)"))
+            self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
+            self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
+            self.empty_outline_lbl.setText(tr("(No outline headings)"))
+            if self._is_preview_mode:
+                self.btn_toggle_mode.setText(tr("Source (Ctrl+Shift+V)"))
+            else:
+                self.btn_toggle_mode.setText(tr("Preview (Ctrl+Shift+V)"))

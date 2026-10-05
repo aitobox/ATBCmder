@@ -249,3 +249,76 @@ def test_menu_actions_tooltips_and_visibility(qapp):
             shiboken6.delete(window)
         qapp.processEvents()
 
+
+def test_cmd_help_index_shortcuts(qapp, monkeypatch):
+    """Verify that cmd_HelpIndex displays macOS native shortcuts on darwin and standard shortcuts on other platforms."""
+    import sys
+    from PySide6.QtWidgets import QDialog, QTextBrowser
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setattr(QDialog, "exec", lambda self: None)
+
+    window = MainWindow()
+    try:
+        # 1. On macOS in zh_CN
+        i18n.change_language("zh_CN")
+        monkeypatch.setattr(sys, "platform", "darwin")
+        window.cmd_HelpIndex()
+        dlg = getattr(window, "_last_help_dialog", None)
+        assert dlg is not None
+        browser = dlg.findChild(QTextBrowser)
+        assert browser is not None
+        html_mac = browser.toHtml()
+        assert "⌘R (刷新)" in html_mac
+        assert "⌘T (新建标签页)" in html_mac
+        assert "⌘W (关闭标签页)" in html_mac
+        assert "⌃Tab (下一标签页)" in html_mac
+        assert "⌘A" in html_mac
+        assert "⌥F5" in html_mac
+        assert "⌥F9" in html_mac
+        assert "⌘M" in html_mac
+        assert "⌥↩" in html_mac
+        assert "⌘," in html_mac
+
+        # 2. On non-macOS (win32) in zh_CN
+        monkeypatch.setattr(sys, "platform", "win32")
+        window.cmd_HelpIndex()
+        dlg_win = getattr(window, "_last_help_dialog", None)
+        browser_win = dlg_win.findChild(QTextBrowser)
+        html_win = browser_win.toHtml()
+        assert "Ctrl+R (刷新)" in html_win
+        assert "Ctrl+T (新建标签页)" in html_win
+        assert "Ctrl+W (关闭标签页)" in html_win
+        assert "Ctrl+Tab (下一标签页)" in html_win
+        assert "Ctrl+A" in html_win
+        assert "Alt+F5" in html_win
+        assert "Alt+F9" in html_win
+        assert "Ctrl+M" in html_win
+
+        # 3. On macOS in English
+        i18n.change_language("en")
+        monkeypatch.setattr(sys, "platform", "darwin")
+        window.cmd_HelpIndex()
+        dlg_en = getattr(window, "_last_help_dialog", None)
+        browser_en = dlg_en.findChild(QTextBrowser)
+        html_en = browser_en.toHtml()
+        assert "⌘R (refresh)" in html_en
+        assert "⌘T (new tab)" in html_en
+        assert "⌘W (close tab)" in html_en
+        assert "⌃Tab (next tab)" in html_en
+        assert "⌘A (all)" in html_en
+        assert "⌥F5 (pack)" in html_en
+        assert "⌥F9 (extract)" in html_en
+        assert "⌘M (multi-rename)" in html_en
+        assert "⌥↩ (properties)" in html_en
+        assert "⌘, (Preferences)" in html_en
+    finally:
+        i18n.change_language("en")
+        window._i18n_unsub()
+        window.setParent(None)
+        import shiboken6
+        if shiboken6.isValid(window):
+            shiboken6.delete(window)
+        qapp.processEvents()
+
+

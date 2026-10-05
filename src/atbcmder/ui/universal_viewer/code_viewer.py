@@ -332,8 +332,8 @@ class CodeViewerWidget(QPlainTextEdit):
         return True
 
     def wheelEvent(self, event: QWheelEvent) -> None:
-        """Handle font zoom on Ctrl+Wheel."""
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+        """Handle font zoom on Ctrl/Cmd+Wheel."""
+        if event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier):
             delta = event.angleDelta().y()
             if delta > 0:
                 self.zoom_in()
@@ -344,8 +344,8 @@ class CodeViewerWidget(QPlainTextEdit):
             super().wheelEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
-        """Handle keyboard shortcuts for zooming (Ctrl+=, Ctrl+-, Ctrl+0)."""
-        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+        """Handle keyboard shortcuts for zooming (Ctrl/Cmd+=, Ctrl/Cmd+-, Ctrl/Cmd+0)."""
+        if event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier):
             if event.key() in (Qt.Key.Key_Plus, Qt.Key.Key_Equal):
                 self.zoom_in()
                 event.accept()

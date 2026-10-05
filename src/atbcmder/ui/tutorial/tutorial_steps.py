@@ -481,11 +481,20 @@ def get_tutorial_steps() -> list[TutorialStep]:
             id="advanced_portal",
             chapter="ch_advanced",
             title=tr("Advanced Capabilities"),
-            description=tr(
-                "Explore more features: File Archiving (File → Pack Files...), "
-                "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
-                "and Remote Network Connections (Network → Quick Connect...). "
-                'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
+            description=(
+                tr(
+                    "Explore more features: File Archiving (File → Pack Files...), "
+                    "Full-Text Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize dirs...), "
+                    "and Remote Network Connections (Network → Quick Connect...). "
+                    'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
+                )
+                if is_mac
+                else tr(
+                    "Explore more features: File Archiving (File → Pack Files...), "
+                    "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
+                    "and Remote Network Connections (Network → Quick Connect...). "
+                    'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
+                )
             ),
             target_name="window_center",
             mode="observe",

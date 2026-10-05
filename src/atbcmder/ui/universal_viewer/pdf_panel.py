@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import sys
 import time
 from typing import Optional, Dict, Any
 
@@ -221,7 +222,8 @@ class PdfPanel(BaseViewerPanel):
         if fit_w_idx >= 0:
             self.zoom_combo.setCurrentIndex(fit_w_idx)
         self.zoom_combo.setCurrentText(tr("Fit width"))
-        self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Zoom Preset (Ctrl + Wheel)")))
+        zoom_tip = tr("Zoom Preset (⌘ + Wheel)") if sys.platform == "darwin" else tr("Zoom Preset (Ctrl + Wheel)")
+        self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_tip))
         self.zoom_combo.activated.connect(self._on_zoom_combo_activated)
         if self.zoom_combo.lineEdit():
             self.zoom_combo.lineEdit().returnPressed.connect(self._on_zoom_combo_activated)
@@ -301,7 +303,8 @@ class PdfPanel(BaseViewerPanel):
         self.search_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.search_btn.setAutoDefault(False)
         self.search_btn.setCheckable(True)
-        self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search Document (Ctrl+F)")))
+        search_tip = tr("Search Document (⌘F)") if sys.platform == "darwin" else tr("Search Document (Ctrl+F)")
+        self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(search_tip))
         self.search_btn.clicked.connect(self._toggle_search_bar)
         self.toolbar_layout.addWidget(self.search_btn)
 
@@ -309,7 +312,8 @@ class PdfPanel(BaseViewerPanel):
         self.props_btn = QPushButton(tr("Info"))
         self.props_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.props_btn.setAutoDefault(False)
-        self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Document Properties (Ctrl+I)")))
+        props_tip = tr("Document Properties (⌘I)") if sys.platform == "darwin" else tr("Document Properties (Ctrl+I)")
+        self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(props_tip))
         self.props_btn.clicked.connect(self.show_properties)
         self.toolbar_layout.addWidget(self.props_btn)
 
@@ -1073,7 +1077,8 @@ class PdfPanel(BaseViewerPanel):
         if hasattr(self, 'page_spin'):
             self.page_spin.setToolTip(tr("Page Number"))
         if hasattr(self, 'zoom_combo'):
-            self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Zoom Preset (Ctrl + Wheel)")))
+            zoom_tip = tr("Zoom Preset (⌘ + Wheel)") if sys.platform == "darwin" else tr("Zoom Preset (Ctrl + Wheel)")
+            self.zoom_combo.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_tip))
             for i in range(self.zoom_combo.count()):
                 t = self.zoom_combo.itemText(i)
                 if "%" not in t:
@@ -1085,10 +1090,12 @@ class PdfPanel(BaseViewerPanel):
             self.zoom_slider.setToolTip(tr("Zoom Slider"))
         if hasattr(self, 'search_btn'):
             self.search_btn.setText(tr("Search"))
-            self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Search Document (Ctrl+F)")))
+            search_tip = tr("Search Document (⌘F)") if sys.platform == "darwin" else tr("Search Document (Ctrl+F)")
+            self.search_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(search_tip))
         if hasattr(self, 'props_btn'):
             self.props_btn.setText(tr("Info"))
-            self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Document Properties (Ctrl+I)")))
+            props_tip = tr("Document Properties (⌘I)") if sys.platform == "darwin" else tr("Document Properties (Ctrl+I)")
+            self.props_btn.setToolTip(enhance_tooltip_with_dual_shortcuts(props_tip))
         if hasattr(self, 'search_lbl'):
             self.search_lbl.setText(tr("Find:"))
         if hasattr(self, 'search_input'):

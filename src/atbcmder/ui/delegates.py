@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
     QApplication,
 )
 
-from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush
+from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase
 from atbcmder.core.config import Config
 
 
@@ -180,6 +180,25 @@ class RenameDelegate(QStyledItemDelegate):
 
 
 
+_MONO_FAMILIES: list[str] | None = None
+
+
+def _get_monospace_families() -> list[str]:
+    """Return available monospace font families on the current system, avoiding font alias warnings."""
+    global _MONO_FAMILIES
+    if _MONO_FAMILIES is None:
+        try:
+            available = set(QFontDatabase.families())
+            candidates = ["Menlo", "Monaco", "Consolas", "Courier New"]
+            valid = [f for f in candidates if f in available]
+            if not valid:
+                valid = list(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont).families())
+            _MONO_FAMILIES = valid
+        except Exception:
+            _MONO_FAMILIES = ["Menlo", "Monaco", "Courier New"]
+    return _MONO_FAMILIES
+
+
 class MacFileItemDelegate(RenameDelegate):
     """
     Delegate providing macOS native UI style rounded inset row selection
@@ -197,7 +216,7 @@ class MacFileItemDelegate(RenameDelegate):
         if col in (2, 3):
             font = option.font
             font.setStyleHint(QFont.StyleHint.Monospace)
-            font.setFamilies(["Menlo", "Monaco", "SF Mono", "Courier New", "monospace"])
+            font.setFamilies(_get_monospace_families())
             option.font = font
             if col == 2:  # Size column alignment
                 option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter

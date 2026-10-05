@@ -812,6 +812,9 @@ msgstr "所有檔案操作"
 msgid "Already exists: %s"
 msgstr "已存在：%s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (封裝)、Alt+F9 (解壓縮)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7（打包）、Alt+F8（提取）"
 
@@ -2968,6 +2971,9 @@ msgstr "Ctrl+M（多重重命名）、Ctrl+X（校验和）、Alt+Enter（属性
 msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+N (新增分頁), Ctrl+W (關閉分頁), Ctrl+Tab (下一分頁)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr "Ctrl+T (新增分頁), Ctrl+W (關閉分頁), Ctrl+Tab (下一分頁)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "剪切(&T)"
@@ -3595,6 +3601,9 @@ msgstr "文档屬性"
 msgid "Document Properties (Ctrl+I)"
 msgstr "文档屬性 (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "文件屬性 (⌘I)"
+
 msgid "Document is empty."
 msgstr "文檔為空。"
 
@@ -4200,6 +4209,17 @@ msgstr ""
 "遠端網路連線（網路→快速連線...）。請造訪 <a href=\"https://cmder.aitobox.com\">cmd"
 "er.aitobox.com</a> 取得指南。"
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"探索更多強大功能：壓縮打包（檔案 → 壓縮檔案...）、全文字搜尋（指令 → 搜尋... 或 ⌥F7）、目錄同步（指令 → 同步"
+"目錄...）以及遠端網路連線（網路 → 快速連線...）。造訪 <a href=\"https://cmder.aitobox."
+"com\">cmder.aitobox.com</a> 參閱完整指南。"
+
 msgid "Export / Copy"
 msgstr "匯出 / 複製"
 
@@ -4745,6 +4765,9 @@ msgstr "濾鏡處理失敗: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "過濾檔案（Ctrl+F）..."
 
+msgid "Filter files (⌘F)..."
+msgstr "篩選檔案 (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "過濾標題..."
 
@@ -4754,6 +4777,9 @@ msgstr "按名稱过滤圖示…"
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "過濾鍵和值 (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "篩選鍵與值 (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "過濾表..."
@@ -5109,6 +5135,9 @@ msgstr "全屏"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "全屏 (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "全螢幕 (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5201,6 +5230,9 @@ msgstr "跳至行"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "跳至行 (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "跳轉至行 (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -5992,6 +6024,9 @@ msgstr "只比對主面板中目前選取的檔案與資料夾（目前面板未
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "行号 (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "行號 (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7311,6 +7346,9 @@ msgstr "打開最喜歡的標籤"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "在預設系統應用程式中開啟檔案（Ctrl+O）"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "在預設系統應用程式中開啟檔案 (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "開啟檔案/檔案夹"
@@ -7326,6 +7364,9 @@ msgstr "在新分頁中開啟"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "在系統中開啟（Ctrl+O）"
+
+msgid "Open in System (⌘O)"
+msgstr "在系統中開啟 (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "在終端機中打開"
@@ -7566,6 +7607,9 @@ msgstr "其他"
 
 msgid "Outline (Alt+O)"
 msgstr "大綱（Alt+O）"
+
+msgid "Outline (⌥O)"
+msgstr "大綱 (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -7940,6 +7984,9 @@ msgstr "预览"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "預覽 (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "預覽 (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9063,6 +9110,9 @@ msgstr "搜尋"
 msgid "Search (Ctrl+F)"
 msgstr "搜尋 (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "搜尋 (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "搜尋配置"
@@ -9071,6 +9121,9 @@ msgstr "搜尋配置"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "搜尋文档 (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "搜尋文件 (⌘F)"
 
 msgid "Search Files"
 msgstr "搜尋檔案"
@@ -10524,6 +10577,9 @@ msgstr "已套用排序"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "來源 (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "原始碼 (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "源代码"
@@ -10991,6 +11047,9 @@ msgstr "分頁 '%s' 已鎖定。確定要關閉嗎？"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (切換面板), Ctrl+R (重新整理), Ctrl+D (常用目錄)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (切換面板), ⌘R (重新整理), ⌘D (常用路徑)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "標籤页外观"
@@ -11261,6 +11320,9 @@ msgstr "切换按钮栏可见性"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "切換文件大綱側邊欄 (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "切換文件大綱側邊欄 (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "切换檔案選擇"
@@ -11278,6 +11340,9 @@ msgstr "切换全屏"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "切換全螢幕 (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "切換全螢幕 (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "切換全螢幕終端控制台"
@@ -11291,6 +11356,9 @@ msgstr "切换隱藏檔案"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "切換行號 (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "切換行號 (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11330,6 +11398,9 @@ msgstr "切換即時追蹤模式 (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "切換自動換行 (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "切換自動換行 (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12253,6 +12324,9 @@ msgstr "是否覆寫此項目？"
 msgid "Wrap (Alt+W)"
 msgstr "换行 (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "換行 (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "自動換行"
@@ -12345,6 +12419,9 @@ msgstr "縮小"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "預設縮放 (Ctrl + 滾輪)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "預設縮放 (⌘ + 滾輪)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12541,6 +12618,21 @@ msgstr "→ 複製到右側"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ 衝突/略過"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (偏好設定)、儲存設定、儲存位置"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (全部)、⌘⇧A (反向選取)、Space (切換)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (批次重新命名)、⌘X (同位檢查碼)、⌥↩ (內容)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (新增分頁), ⌘W (關閉分頁), ⌃Tab (下一分頁)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (封裝)、⌥F9 (解壓縮)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import plistlib
+import sys
 from typing import Any, Optional
 
 from PySide6.QtCore import Qt
@@ -90,7 +91,8 @@ class DataPanel(BaseViewerPanel):
         tb_layout.setSpacing(6)
 
         self.filter_edit = QLineEdit(top_bar)
-        self.filter_edit.setPlaceholderText(tr("Filter keys & values (Ctrl+F)..."))
+        filter_holder = tr("Filter keys & values (⌘F)...") if sys.platform == "darwin" else tr("Filter keys & values (Ctrl+F)...")
+        self.filter_edit.setPlaceholderText(filter_holder)
         self.filter_edit.setClearButtonEnabled(True)
         tb_layout.addWidget(self.filter_edit, 1)
 
@@ -356,6 +358,7 @@ class DataPanel(BaseViewerPanel):
 
     def retranslate_ui(self) -> None:
         self.tree.setHeaderLabels([tr("Key / Node"), tr("Value"), tr("Type")])
-        self.filter_edit.setPlaceholderText(tr("Filter keys & values (Ctrl+F)..."))
+        filter_holder = tr("Filter keys & values (⌘F)...") if sys.platform == "darwin" else tr("Filter keys & values (Ctrl+F)...")
+        self.filter_edit.setPlaceholderText(filter_holder)
         self.btn_expand_all.setText(tr("Expand All"))
         self.btn_collapse_all.setText(tr("Collapse All"))

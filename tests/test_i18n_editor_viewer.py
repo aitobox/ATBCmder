@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
@@ -173,7 +174,18 @@ def test_universal_viewer_dialog_dynamic_i18n(tmp_path, qtbot):
         assert "View - view.txt" in dlg.windowTitle()
         assert dlg._action_text_mode.text() == "Text (1)"
         assert dlg._action_hex_mode.text() == "Hex (2)"
-        assert dlg._action_wrap.text() == "Wrap (Alt+W)"
+        if sys.platform == "darwin":
+            assert dlg._action_wrap.text() == "Wrap (⌥W)"
+            assert dlg._action_line_nums.text() == "Line Numbers (⌥L)"
+            assert dlg._action_search.text() == "Search (⌘F)"
+            assert dlg._action_goto_line.text() == "Go to Line (⌘G)"
+            assert dlg._action_open_system.text() == "Open in System (⌘O)"
+        else:
+            assert dlg._action_wrap.text() == "Wrap (Alt+W)"
+            assert dlg._action_line_nums.text() == "Line Numbers (Alt+L)"
+            assert dlg._action_search.text() == "Search (Ctrl+F)"
+            assert dlg._action_goto_line.text() == "Go to Line (Ctrl+G)"
+            assert dlg._action_open_system.text() == "Open in System (Ctrl+O)"
 
         # Switch language dynamically
         change_language("zh_CN")
@@ -181,8 +193,18 @@ def test_universal_viewer_dialog_dynamic_i18n(tmp_path, qtbot):
         assert "查看 - view.txt" in dlg.windowTitle()
         assert dlg._action_text_mode.text() == "文本 (1)"
         assert dlg._action_hex_mode.text() == "十六进制 (2)"
-        assert dlg._action_wrap.text() == "换行 (Alt+W)"
-        assert dlg._action_line_nums.text() == "行号 (Alt+L)"
+        if sys.platform == "darwin":
+            assert dlg._action_wrap.text() == "换行 (⌥W)"
+            assert dlg._action_line_nums.text() == "行号 (⌥L)"
+            assert dlg._action_search.text() == "搜索 (⌘F)"
+            assert dlg._action_goto_line.text() == "跳转到行 (⌘G)"
+            assert dlg._action_open_system.text() == "在系统中打开 (⌘O)"
+        else:
+            assert dlg._action_wrap.text() == "换行 (Alt+W)"
+            assert dlg._action_line_nums.text() == "行号 (Alt+L)"
+            assert dlg._action_search.text() == "搜索 (Ctrl+F)"
+            assert dlg._action_goto_line.text() == "跳转到行 (Ctrl+G)"
+            assert "在系统中打开" in dlg._action_open_system.text()
         assert dlg._action_tail.text() == "实时监听 (F5)"
 
         dlg.close()

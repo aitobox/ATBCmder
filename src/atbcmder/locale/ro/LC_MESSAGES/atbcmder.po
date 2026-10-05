@@ -840,6 +840,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Există deja: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (pachet), Alt+F9 (extras)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (pachet), Alt+F8 (extras)"
 
@@ -3057,6 +3060,11 @@ msgstr ""
 "Ctrl+N (filă nouă), Ctrl+W (închide fila), Ctrl+Tab (fila următo"
 "are)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (filă nouă), Ctrl+W (închide fila), Ctrl+Tab (fila următo"
+"are)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "&Taie"
@@ -3699,6 +3707,9 @@ msgstr "Proprietățile documentului"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Proprietăți document (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Proprietăți document (⌘I)"
+
 msgid "Document is empty."
 msgstr "Documentul este gol."
 
@@ -4324,6 +4335,20 @@ msgstr ""
 ".). Accesați <a href=\"https://cmder.aitobox.com\">cmder.aitobox"
 ".com</a> pentru ghiduri."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Explorați mai multe funcții: Arhivare fișiere (Fișier → Pachetar"
+"e fișiere...), Căutare text integral (Comenzi → Căutare... sau ⌥"
+"F7), Sincronizare foldere (Comenzi → Sincronizare directori...) "
+"și Conexiuni la rețea la distanță (Rețea → Conectare rapidă...)."
+" Accesați <a href=\"https://cmder.aitobox.com\">cmder.aitobox.co"
+"m</a> pentru ghiduri."
+
 msgid "Export / Copy"
 msgstr "Export/Copie"
 
@@ -4882,6 +4907,9 @@ msgstr "Filtrul eșuat: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Filtrați fișierele (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Filtrați fișierele (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Filtrați titlurile..."
 
@@ -4891,6 +4919,9 @@ msgstr "Filtrați pictogramele după nume..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Filtrați cheile și valorile (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Filtrați cheile și valorile (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Filtrați tabelele..."
@@ -5253,6 +5284,9 @@ msgstr "Ecran complet"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Ecran complet (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Ecran complet (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5346,6 +5380,9 @@ msgstr "Mergeți la Linie"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Accesați linia (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Accesați linia (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6161,6 +6198,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Numere de linie (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Numere de linie (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7498,6 +7538,9 @@ msgstr "Deschideți filele favorite"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Deschideți fișierul în aplicația implicită de sistem (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Deschideți fișierul în aplicația de sistem implicită (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Deschideți fișierul/dosarul"
@@ -7513,6 +7556,9 @@ msgstr "Deschideți în filă nouă"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Deschide în sistem (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Deschidere în sistem (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Deschideți în Terminal"
@@ -7759,6 +7805,9 @@ msgstr "Alţii"
 
 msgid "Outline (Alt+O)"
 msgstr "Contur (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Contur (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8148,6 +8197,9 @@ msgstr "Previzualizează"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Previzualizare (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Previzualizare (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9293,6 +9345,9 @@ msgstr "Caută"
 msgid "Search (Ctrl+F)"
 msgstr "Căutați (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Căutați (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Configurare căutare"
@@ -9301,6 +9356,9 @@ msgstr "Configurare căutare"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Căutați document (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Căutați document (⌘F)"
 
 msgid "Search Files"
 msgstr "Căutați fișiere"
@@ -10841,6 +10899,9 @@ msgstr "S-a aplicat sortarea"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Sursă (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Sursă (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Cod sursă"
@@ -11328,6 +11389,9 @@ msgstr ""
 "Tab (panou de comutare), Ctrl+R (reîmprospătare), Ctrl+D (listă "
 "fierbinte)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (panou de comutare), ⌘R (reîmprospătare), ⌘D (listă fierbinte)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Aspectul filei"
@@ -11619,6 +11683,9 @@ msgstr "Comutați Vizibilitatea barei de butoane"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Comutați bara laterală a conturului documentului (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Comutați bara laterală a conturului documentului (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Comutați selecția fișierului"
@@ -11636,6 +11703,9 @@ msgstr "Comutați Ecranul complet"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Comutați ecranul complet (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Comutați ecranul complet (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Toggle Fullscreen Console"
@@ -11649,6 +11719,9 @@ msgstr "Comutați fișierele ascunse"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Comutați numere de linie (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Comutați numere de linie (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11688,6 +11761,9 @@ msgstr "Comutați modul de coadă (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Comutați încadrarea cuvintelor (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Comutați încadrarea cuvintelor (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12638,6 +12714,9 @@ msgstr "Doriți să o suprascrieți?"
 msgid "Wrap (Alt+W)"
 msgstr "Wrap (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Înfășurare (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Wrap Text"
@@ -12745,6 +12824,9 @@ msgstr "Micșorați"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Presetare zoom (Ctrl + roată)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Presetare zoom (⌘ + roată)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12946,6 +13028,21 @@ msgstr "→ Copy Right"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Conflict / Omite"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Preferințe), Salvare setări, Salvare poziție"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (toate), ⌘⇧A (inversare), Spațiu (comutați)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (redenumire multiplă), ⌘X (sumă de verificare), ⌥↩ (proprietăți)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (filă nouă), ⌘W (închide fila), ⌃Tab (fila următoare)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (pachet), ⌥F9 (extras)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

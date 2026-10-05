@@ -841,6 +841,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Már létezik: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (csomag), Alt+F9 (kivonat)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (csomag), Alt+F8 (kivonat)"
 
@@ -3060,6 +3063,9 @@ msgstr ""
 msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+N (új lap), Ctrl+W (lap bezárása), Ctrl+Tab (következő lap)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr "Ctrl+T (új lap), Ctrl+W (lap bezárása), Ctrl+Tab (következő lap)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "K&ivágás"
@@ -3698,6 +3704,9 @@ msgstr "Dokumentum tulajdonságai"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Dokumentum tulajdonságai (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Dokumentum tulajdonságai (⌘I)"
+
 msgid "Document is empty."
 msgstr "A dokumentum üres."
 
@@ -4319,6 +4328,20 @@ msgstr ""
 "atlakozás...). Útmutatókért keresse fel a <a href=\"https://cmde"
 "r.aitobox.com\">cmder.aitobox.com</a> webhelyet."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
+"somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
+"vagy ⌥F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkroni"
+"zálása...) és Távoli hálózati kapcsolatok (Hálózat → Gyors csatl"
+"akozás...). Útmutatókért keresse fel a <a href=\"https://cmder.a"
+"itobox.com\">cmder.aitobox.com</a> webhelyet."
+
 msgid "Export / Copy"
 msgstr "Exportálás / Másolás"
 
@@ -4875,6 +4898,9 @@ msgstr "A szűrő sikertelen: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Fájlok szűrése (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Fájlok szűrése (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Címsorok szűrése..."
 
@@ -4884,6 +4910,9 @@ msgstr "Ikonok szűrése név alapján..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Kulcsok és értékek szűrése (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Kulcsok és értékek szűrése (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Táblázatok szűrése..."
@@ -5245,6 +5274,9 @@ msgstr "Teljes képernyő"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Teljes képernyő (F/Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Teljes képernyő (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5338,6 +5370,9 @@ msgstr "Menjen a Vonalhoz"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Ugrás a sorra (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Ugrás a sorra (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6150,6 +6185,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Sorszámok (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Sorszámok (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7485,6 +7523,9 @@ msgstr "Nyissa meg a kedvenc lapokat"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Fájl megnyitása az alapértelmezett rendszeralkalmazásban (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Fájl megnyitása az alapértelmezett rendszeralkalmazásban (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Fájl/mappa megnyitása"
@@ -7500,6 +7541,9 @@ msgstr "Megnyitás új lapon"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Megnyitás a rendszerben (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Megnyitás a rendszerben (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Megnyitás a terminálban"
@@ -7746,6 +7790,9 @@ msgstr "Egyebek"
 
 msgid "Outline (Alt+O)"
 msgstr "Vázlat (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Vázlat (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8133,6 +8180,9 @@ msgstr "Előnézet"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Előnézet (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Előnézet (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9281,6 +9331,9 @@ msgstr "Keresés"
 msgid "Search (Ctrl+F)"
 msgstr "Keresés (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Keresés (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Keresési beállítások"
@@ -9289,6 +9342,9 @@ msgstr "Keresési beállítások"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Dokumentum keresése (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Dokumentum keresése (⌘F)"
 
 msgid "Search Files"
 msgstr "Fájlok keresése"
@@ -10824,6 +10880,9 @@ msgstr "Rendezés alkalmazva"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Forrás (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Forrás (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Forráskód"
@@ -11311,6 +11370,9 @@ msgstr "A „%s” lap zárolva van. Tényleg be akarod zárni?"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (kapcsolópanel), Ctrl+R (frissítés), Ctrl+D (forrólista)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (kapcsolópanel), ⌘R (frissítés), ⌘D (forrólista)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Fül megjelenése"
@@ -11598,6 +11660,9 @@ msgstr "A gombsor láthatóságának váltása"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Dokumentumvázlat oldalsáv be- és kikapcsolása (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "A dokumentum vázlatának oldalsávja (⌥O) be- és kikapcsolása"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Fájlkiválasztás váltása"
@@ -11615,6 +11680,9 @@ msgstr "Teljes képernyő váltás"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Teljes képernyő váltása (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Teljes képernyő váltás (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Teljes képernyős konzol váltása"
@@ -11628,6 +11696,9 @@ msgstr "Rejtett fájlok váltása"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Sorszámok váltása (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Sorszámok váltása (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11667,6 +11738,9 @@ msgstr "Farok mód váltása (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Tördelés be- és kikapcsolása (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Tördelés (⌥W) be- és kikapcsolása"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12616,6 +12690,9 @@ msgstr "Szeretné felülírni?"
 msgid "Wrap (Alt+W)"
 msgstr "Burkolat (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Burkolat (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Szöveg tördelése"
@@ -12721,6 +12798,9 @@ msgstr "Kicsinyítés"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Előre beállított nagyítás (Ctrl + kerék)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Előre beállított zoom (⌘ + kerék)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12926,6 +13006,21 @@ msgstr "→ Másolás jobbra"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Konfliktus / Kihagyás"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Beállítások), Beállítások mentése, Pozíció mentése"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (összes), ⌘⇧A (fordított), szóköz (váltó)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (több átnevezés), ⌘X (ellenőrző összeg), ⌥↩ (tulajdonságok)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (új lap), ⌘W (lap bezárása), ⌃Tab (következő lap)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (csomag), ⌥F9 (kivonat)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

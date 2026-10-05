@@ -835,6 +835,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Вече съществува: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (пакет), Alt+F9 (извличане)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (пакет), Alt+F8 (извличане)"
 
@@ -3066,6 +3069,11 @@ msgstr ""
 "Ctrl+N (нов раздел), Ctrl+W (затваряне на раздел), Ctrl+Tab (сле"
 "дващ раздел)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (нов раздел), Ctrl+W (затваряне на раздел), Ctrl+Tab (сле"
+"дващ раздел)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "Изрязване"
@@ -3706,6 +3714,9 @@ msgstr "Свойства на документа"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Свойства на документа (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Свойства на документа (⌘I)"
+
 msgid "Document is empty."
 msgstr "Документът е празен."
 
@@ -4329,6 +4340,20 @@ msgstr ""
 "ане...). Посетете <a href=\"https://cmder.aitobox.com\">cmder.ai"
 "tobox.com</a> за ръководства."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Разгледайте още функции: Архивиране на файлове (Файл → Пакетиран"
+"е на файлове...), Търсене в пълен текст (Команди → Търсене... ил"
+"и ⌥F7), Синхронизиране на папки (Команди → Синхронизиране на дир"
+"ектории...) и Отдалечени мрежови връзки (Мрежа → Бързо свързване"
+"...). Посетете <a href=\"https://cmder.aitobox.com\">cmder.aitob"
+"ox.com</a> за ръководства."
+
 msgid "Export / Copy"
 msgstr "Експортиране / копиране"
 
@@ -4883,6 +4908,9 @@ msgstr "Филтърът е неуспешен: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Филтриране на файлове (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Филтриране на файлове (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Филтриране на заглавия..."
 
@@ -4892,6 +4920,9 @@ msgstr "Филтриране на иконите по име..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Филтриране на ключове и стойности (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Филтриране на ключове и стойности (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Филтриране на таблици..."
@@ -5253,6 +5284,9 @@ msgstr "Цял екран"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Цял екран (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Цял екран (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5346,6 +5380,9 @@ msgstr "Отидете на линия"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Отидете на ред (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Отидете на ред (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6159,6 +6196,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Номера на редове (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Номера на редове (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7494,6 +7534,9 @@ msgstr "Отворете любимите раздели"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Отваряне на файл в системно приложение по подразбиране (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Отваряне на файл в системно приложение по подразбиране (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Отворете файл/папка"
@@ -7509,6 +7552,9 @@ msgstr "Отворете в нов раздел"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Отваряне в системата (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Отваряне в системата (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Отворете в терминал"
@@ -7753,6 +7799,9 @@ msgstr "други"
 
 msgid "Outline (Alt+O)"
 msgstr "Контур (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Контур (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8142,6 +8191,9 @@ msgstr "Преглед"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Визуализация (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Визуализация (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9289,6 +9341,9 @@ msgstr "Търсене"
 msgid "Search (Ctrl+F)"
 msgstr "Търсене (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Търсене (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Настройка на търсенето"
@@ -9297,6 +9352,9 @@ msgstr "Настройка на търсенето"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Търсене на документ (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Търсене на документ (⌘F)"
 
 msgid "Search Files"
 msgstr "Търсене на файлове"
@@ -10841,6 +10899,9 @@ msgstr "Приложено е сортирането"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Източник (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Източник (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Изходен код"
@@ -11329,6 +11390,9 @@ msgstr ""
 "Tab (панел за превключване), Ctrl+R (опресняване), Ctrl+D (горещ"
 " списък)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Раздел (панел за превключване), ⌘R (опресняване), ⌘D (горещ списък)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Външен вид на раздела"
@@ -11618,6 +11682,9 @@ msgstr ""
 "Превключване на страничната лента на структурата на документа (A"
 "lt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Превключване на страничната лента на контура на документа (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Превключване на избора на файл"
@@ -11635,6 +11702,9 @@ msgstr "Превключване на цял екран"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Превключване на цял екран (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Превключване на цял екран (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Превключване на конзолата на цял екран"
@@ -11648,6 +11718,9 @@ msgstr "Превключване на скрити файлове"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Превключване на номерата на редовете (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Превключване на номерата на редовете (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11687,6 +11760,9 @@ msgstr "Превключване на опашния режим (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Превключване на пренасянето на думи (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Превключване на пренасяне на думи (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12644,6 +12720,9 @@ msgstr "Искате ли да го презапишете?"
 msgid "Wrap (Alt+W)"
 msgstr "Обвиване (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Обвиване (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Обвиване на текст"
@@ -12749,6 +12828,9 @@ msgstr "Намаляване"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Предварително зададено мащабиране (Ctrl + колело)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Предварително зададено мащабиране (⌘ + колелце)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12950,6 +13032,23 @@ msgstr "→ Копиране надясно"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Конфликт / Пропускане"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr ""
+"⌘, (Предпочитания), Запазване на настройките, Запазване на позиц"
+"ията"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (всички), ⌘⇧A (обръщане), интервал (превключване)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (многократно преименуване), ⌘X (контролна сума), ⌥↩ (свойства)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (нов раздел), ⌘W (затваряне на раздел), ⌃Tab (следващ раздел)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (пакет), ⌥F9 (екстракт)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

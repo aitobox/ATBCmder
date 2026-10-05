@@ -825,6 +825,9 @@ msgstr "모든 파일 작업"
 msgid "Already exists: %s"
 msgstr "이미 존재합니다: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5(압축), Alt+F9(압축 해제)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7(팩), Alt+F8(추출)"
 
@@ -2989,6 +2992,9 @@ msgstr "Ctrl+M(다중 이름 바꾸기), Ctrl+X(체크섬), Alt+Enter(속성)"
 msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+N (새 탭), Ctrl+W (탭 닫기), Ctrl+Tab (다음 탭)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr "Ctrl+T (새 탭), Ctrl+W (탭 닫기), Ctrl+Tab (다음 탭)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "잘라내기(&T)"
@@ -3615,6 +3621,9 @@ msgstr "문서 속성"
 msgid "Document Properties (Ctrl+I)"
 msgstr "문서 속성(Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "문서 속성 (⌘I)"
+
 msgid "Document is empty."
 msgstr "문서가 비어 있습니다."
 
@@ -4223,6 +4232,18 @@ msgstr ""
 "보려면 <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을"
 " 방문하세요."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"더 많은 기능 탐색: 파일 보관(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 ⌥F7), "
+"폴더 동기화(명령 → 디렉터리 동기화...) 및 원격 네트워크 연결(네트워크 → 빠른 연결...). 가이드를 보려면"
+" <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을 방문"
+"하세요."
+
 msgid "Export / Copy"
 msgstr "내보내기 / 복사"
 
@@ -4768,6 +4789,9 @@ msgstr "필터 적용 실패: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "파일 필터링(Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "파일 필터링 (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "필터 제목..."
 
@@ -4777,6 +4801,9 @@ msgstr "이름으로 아이콘 필터링…"
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "필터 키 및 값(Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "키 및 값 필터링 (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "테이블 필터링..."
@@ -5132,6 +5159,9 @@ msgstr "전체 화면"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "전체 화면(F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "전체 화면 (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5224,6 +5254,9 @@ msgstr "줄로 이동"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "줄로 이동 (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "줄 번호로 이동 (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6017,6 +6050,9 @@ msgstr "기본 패널에서 선택한 파일 및 폴더만 비교합니다 (선�
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "줄 번호(Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "줄 번호 (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7338,6 +7374,9 @@ msgstr "즐겨찾는 탭 열기"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "기본 시스템 응용 프로그램에서 파일 열기(Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "기본 시스템 응용 프로그램에서 파일 열기 (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "파일/폴더 열기"
@@ -7353,6 +7392,9 @@ msgstr "새 탭에서 열기"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "시스템에서 열기(Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "시스템에서 열기 (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "터미널에서 열기"
@@ -7597,6 +7639,9 @@ msgstr "기타"
 
 msgid "Outline (Alt+O)"
 msgstr "윤곽선(Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "개요 (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -7973,6 +8018,9 @@ msgstr "미리보기"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "미리보기(Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "미리보기 (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9098,6 +9146,9 @@ msgstr "검색"
 msgid "Search (Ctrl+F)"
 msgstr "검색(Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "검색 (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "검색 설정"
@@ -9106,6 +9157,9 @@ msgstr "검색 설정"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "문서 검색(Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "문서 검색 (⌘F)"
 
 msgid "Search Files"
 msgstr "파일 검색"
@@ -10592,6 +10646,9 @@ msgstr "정렬 적용됨"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "소스(Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "소스 (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "소스 코드"
@@ -11060,6 +11117,9 @@ msgstr "탭 '%s'이(가) 잠겨 있습니다. 정말 닫으시겠어요?"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (패널 전환), Ctrl+R (새로 고침), Ctrl+D (즐겨찾기)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (패널 전환), ⌘R (새로 고침), ⌘D (즐겨찾기)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "탭 모양"
@@ -11336,6 +11396,9 @@ msgstr "버튼 표시줄 가시성 전환"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "문서 개요 사이드바 전환(Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "문서 개요 사이드바 전환 (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "파일 선택 전환"
@@ -11353,6 +11416,9 @@ msgstr "전체 화면 전환"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "전체 화면 전환 (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "전체 화면 전환 (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "전체 화면 콘솔 전환"
@@ -11366,6 +11432,9 @@ msgstr "숨겨진 파일 전환"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "줄 번호 전환 (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "줄 번호 표시 전환 (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11405,6 +11474,9 @@ msgstr "실시간 추적(Tail) 모드 전환 (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "자동 줄 바꿈 전환 (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "자동 줄 바꿈 전환 (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12332,6 +12404,9 @@ msgstr "덮어쓰시겠습니까?"
 msgid "Wrap (Alt+W)"
 msgstr "줄 바꿈(Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "자동 줄 바꿈 (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "자동 줄 바꿈"
@@ -12430,6 +12505,9 @@ msgstr "축소"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "배율 프리셋 (Ctrl + 휠)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "확대/축소 프리셋 (⌘ + 휠)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12624,6 +12702,21 @@ msgstr "→ 오른쪽으로 복사"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ 충돌/건너뜀"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (환경 설정), 설정 저장, 위치 저장"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A(모두), ⌘⇧A(반전), Space(전환)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M(다중 이름 바꾸기), ⌘X(체크섬), ⌥↩(속성)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (새 탭), ⌘W (탭 닫기), ⌃Tab (다음 탭)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5(압축), ⌥F9(압축 해제)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

@@ -2142,17 +2142,19 @@ class SyncDirsDialog(QDialog):
         menu.addSeparator()
 
         # Selection helpers submenu
+        ctrl_a = " (⌘A)" if sys.platform == "darwin" else " (Ctrl+A)"
+        ctrl_c = " (⌘C)" if sys.platform == "darwin" else " (Ctrl+C)"
         sel_menu = menu.addMenu(tr("Selection"))
-        sel_menu.addAction(tr("Select All") + " (Ctrl+A)").triggered.connect(self._select_all)
+        sel_menu.addAction(tr("Select All") + ctrl_a).triggered.connect(self._select_all)
         sel_menu.addAction(tr("Invert Selection") + " (*)").triggered.connect(self._invert_selection)
 
         # Export & Copy submenu
         export_menu = menu.addMenu(tr("Export / Copy"))
-        export_menu.addAction(tr("Copy Selected to Clipboard") + " (Ctrl+C)").triggered.connect(self._copy_selection_to_clipboard)
+        export_menu.addAction(tr("Copy Selected to Clipboard") + ctrl_c).triggered.connect(self._copy_selection_to_clipboard)
         export_menu.addAction(tr("Copy All to Clipboard")).triggered.connect(self._copy_all_to_clipboard)
         export_menu.addAction(tr("Export to CSV...")).triggered.connect(self._export_to_csv)
 
-        act_copy = menu.addAction(tr("Copy to Clipboard") + " (Ctrl+C)")
+        act_copy = menu.addAction(tr("Copy to Clipboard") + ctrl_c)
         act_copy.triggered.connect(self._copy_selection_to_clipboard)
 
         menu.exec(self.table.viewport().mapToGlobal(pos))

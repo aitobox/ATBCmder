@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Optional
+import sys
 
 from PySide6.QtCore import Qt, QTimer, QPoint, Signal, QRectF
 from PySide6.QtGui import QPainter, QFont, QColor, QBrush, QPen, QAction, QIcon
@@ -354,7 +355,8 @@ class VideoOsdControls(QFrame):
         ctrl_row.addWidget(self.btn_playlist)
 
         self.btn_fullscreen = QPushButton("⛶", self)
-        self.btn_fullscreen.setToolTip(tr("Fullscreen (F / Alt+Enter)"))
+        fs_tip = tr("Fullscreen (F / ⌥↩)") if sys.platform == "darwin" else tr("Fullscreen (F / Alt+Enter)")
+        self.btn_fullscreen.setToolTip(fs_tip)
         self.btn_fullscreen.clicked.connect(self.fullscreen_toggled.emit)
         ctrl_row.addWidget(self.btn_fullscreen)
 
@@ -438,5 +440,6 @@ class VideoOsdControls(QFrame):
         self.btn_aspect.setToolTip(tr("Aspect Ratio (A)"))
         self.btn_snapshot.setToolTip(tr("Capture Snapshot (S)"))
         self.btn_playlist.setToolTip(tr("Directory Playlist"))
-        self.btn_fullscreen.setToolTip(tr("Fullscreen (F / Alt+Enter)"))
+        fs_tip = tr("Fullscreen (F / ⌥↩)") if sys.platform == "darwin" else tr("Fullscreen (F / Alt+Enter)")
+        self.btn_fullscreen.setToolTip(fs_tip)
         self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))

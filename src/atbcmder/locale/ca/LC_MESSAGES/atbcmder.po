@@ -845,6 +845,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Ja existeix: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (paquet), Alt+F9 (extreu)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (paquet), Alt+F8 (extreu)"
 
@@ -3069,6 +3072,11 @@ msgstr ""
 "Ctrl+N (pestanya nova), Ctrl+W (tanca la pestanya), Ctrl+Tab (pe"
 "stanya següent)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (pestanya nova), Ctrl+W (tanca la pestanya), Ctrl+Tab (pe"
+"stanya següent)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "Retalla"
@@ -3715,6 +3723,9 @@ msgstr "Propietats del document"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Propietats del document (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Propietats del document (⌘I)"
+
 msgid "Document is empty."
 msgstr "El document està buit."
 
@@ -4340,6 +4351,20 @@ msgstr ""
 "u <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> pe"
 "r obtenir guies."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Exploreu més funcions: Arxiu de fitxers (Fitxer → Empaquetar fit"
+"xers...), Cerca de text complet (Ordres → Cerca... o ⌥F7), Sincr"
+"onització de carpetes (Ordres → Sincronitza directoris...) i Con"
+"nexions de xarxa remotes (Xarxa → Connexió ràpida...). Visiteu <"
+"a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> per o"
+"btenir guies."
+
 msgid "Export / Copy"
 msgstr "Exporta / Còpia"
 
@@ -4894,6 +4919,9 @@ msgstr "El filtre ha fallat: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Filtra fitxers (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Filtra fitxers (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Filtra els títols..."
 
@@ -4903,6 +4931,9 @@ msgstr "Filtra les icones pel nom..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Filtra claus i valors (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Filtra claus i valors (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Filtra les taules..."
@@ -5264,6 +5295,9 @@ msgstr "Pantalla completa"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Pantalla completa (F/Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Pantalla completa (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5357,6 +5391,9 @@ msgstr "Aneu a la línia"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Vés a la línia (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Vés a la línia (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6171,6 +6208,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Números de línia (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Números de línia (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7509,6 +7549,9 @@ msgstr "Obriu les pestanyes preferides"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Obre el fitxer a l'aplicació del sistema predeterminada (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Obre el fitxer a l'aplicació del sistema predeterminada (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Obre fitxer/carpeta"
@@ -7524,6 +7567,9 @@ msgstr "Obre a una pestanya nova"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Obre al sistema (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Obre al sistema (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Obre a la terminal"
@@ -7770,6 +7816,9 @@ msgstr "Altres"
 
 msgid "Outline (Alt+O)"
 msgstr "Esquema (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Esquema (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8157,6 +8206,9 @@ msgstr "Vista prèvia"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Vista prèvia (Ctrl+Maj+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Vista prèvia (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9307,6 +9359,9 @@ msgstr "Cerca"
 msgid "Search (Ctrl+F)"
 msgstr "Cerca (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Cerca (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Configuració de cerca"
@@ -9315,6 +9370,9 @@ msgstr "Configuració de cerca"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Cerca document (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Cerca document (⌘F)"
 
 msgid "Search Files"
 msgstr "Cerca fitxers"
@@ -10849,6 +10907,9 @@ msgstr "S'ha aplicat l'ordenació"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Font (Ctrl+Maj+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Font (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Codi font"
@@ -11338,6 +11399,11 @@ msgstr ""
 "Pestanya (tauler de commutació), Ctrl+R (actualitzar), Ctrl+D (l"
 "lista de referència)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr ""
+"Pestanya (tauler de commutació), ⌘R (actualitzar), ⌘D (llista de"
+" referència)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Aparença de la pestanya"
@@ -11629,6 +11695,9 @@ msgstr "Commuta la visibilitat de la barra de botons"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Commuta la barra lateral del contorn del document (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Commuta la barra lateral del contorn del document (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Commuta la selecció de fitxers"
@@ -11646,6 +11715,9 @@ msgstr "Commuta la pantalla completa"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Commuta la pantalla completa (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Commuta la pantalla completa (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Commuta la consola de pantalla completa"
@@ -11659,6 +11731,9 @@ msgstr "Commuta els fitxers ocults"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Commuta els números de línia (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Commuta els números de línia (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11698,6 +11773,9 @@ msgstr "Canvia el mode de cua (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Commuta l'ajustament de paraula (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Commuta l'ajustament de paraules (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12653,6 +12731,9 @@ msgstr "Voleu sobreescriure-lo?"
 msgid "Wrap (Alt+W)"
 msgstr "Embolcall (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Embolcall (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Embolca el text"
@@ -12760,6 +12841,9 @@ msgstr "Allunya el zoom"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Zoom predefinit (Ctrl + Roda)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Zoom predefinit (⌘ + roda)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12963,6 +13047,23 @@ msgstr "→ Còpia correctament"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Conflicte / Saltar"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Preferències), Desa la configuració, Desa la posició"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (tots), ⌘⇧A (invertir), espai (commutador)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr ""
+"⌘M (canviar diversos noms), ⌘X (suma de comprovació), ⌥↩ (propie"
+"tats)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (pestanya nova), ⌘W (tanca la pestanya), ⌃Tab (pestanya següent)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (paquet), ⌥F9 (extracte)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

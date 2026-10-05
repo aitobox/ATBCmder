@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime
 import logging
 import os
+import sys
 import tarfile
 import zipfile
 from typing import Optional
@@ -117,7 +118,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         sc_layout.addStretch(1)
 
         self.filter_edit = QLineEdit(self.summary_card)
-        self.filter_edit.setPlaceholderText(tr("Filter files (Ctrl+F)..."))
+        filter_holder = tr("Filter files (⌘F)...") if sys.platform == "darwin" else tr("Filter files (Ctrl+F)...")
+        self.filter_edit.setPlaceholderText(filter_holder)
         self.filter_edit.setClearButtonEnabled(True)
         self.filter_edit.setMaximumWidth(260)
         sc_layout.addWidget(self.filter_edit)
@@ -398,7 +400,8 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         self.summary_stats_label.setText("")
 
     def retranslate_ui(self) -> None:
-        self.filter_edit.setPlaceholderText(tr("Filter files (Ctrl+F)..."))
+        filter_holder = tr("Filter files (⌘F)...") if sys.platform == "darwin" else tr("Filter files (Ctrl+F)...")
+        self.filter_edit.setPlaceholderText(filter_holder)
         self.tree.setHeaderLabels([
             tr("Name"),
             tr("Size"),

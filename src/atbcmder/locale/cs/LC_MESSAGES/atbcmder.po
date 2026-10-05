@@ -836,6 +836,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Již existuje: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (balení), Alt+F9 (extrakce)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (balení), Alt+F8 (extrakce)"
 
@@ -3038,6 +3041,9 @@ msgstr ""
 msgid "Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+N (nová karta), Ctrl+W (zavřít kartu), Ctrl+Tab (další karta)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr "Ctrl+T (nová karta), Ctrl+W (zavřít kartu), Ctrl+Tab (další karta)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "Vyjmout"
@@ -3674,6 +3680,9 @@ msgstr "Vlastnosti dokumentu"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Vlastnosti dokumentu (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Vlastnosti dokumentu (⌘I)"
+
 msgid "Document is empty."
 msgstr "Dokument je prázdný."
 
@@ -4291,6 +4300,20 @@ msgstr ""
 "y najdete na adrese <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a>."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Prozkoumejte další funkce: Archivace souborů (Soubor → Sbalit so"
+"ubory...), Fulltextové vyhledávání (Příkazy → Hledat... nebo ⌥F7"
+"), Synchronizace složek (Příkazy → Synchronizovat adresáře...) a"
+" Vzdálená síťová připojení (Síť → Rychlé připojení...). Návody n"
+"ajdete na adrese <a href=\"https://cmder.aitobox.com\">cmder.ait"
+"obox.com</a>."
+
 msgid "Export / Copy"
 msgstr "Export / Kopírování"
 
@@ -4845,6 +4868,9 @@ msgstr "Filtr selhal: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Filtrovat soubory (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Filtrovat soubory (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Filtrovat nadpisy..."
 
@@ -4854,6 +4880,9 @@ msgstr "Filtrovat ikony podle názvu…"
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Filtrovat klíče a hodnoty (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Filtrovat klíče a hodnoty (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Filtrovat tabulky..."
@@ -5215,6 +5244,9 @@ msgstr "Celá obrazovka"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Celá obrazovka (F / Alt + Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Celá obrazovka (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5308,6 +5340,9 @@ msgstr "Přejděte na Linku"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Přejít na řádek (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Přejít na řádek (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6114,6 +6149,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Čísla řádků (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Čísla řádků (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7443,6 +7481,9 @@ msgstr "Otevřete oblíbené karty"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Otevřít soubor ve výchozí systémové aplikaci (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Otevřít soubor ve výchozí systémové aplikaci (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Otevřete soubor/složku"
@@ -7458,6 +7499,9 @@ msgstr "Otevřít na nové kartě"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Otevřít v systému (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Otevřít v systému (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Otevřít v Terminálu"
@@ -7700,6 +7744,9 @@ msgstr "Ostatní"
 
 msgid "Outline (Alt+O)"
 msgstr "Obrys (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Obrys (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8087,6 +8134,9 @@ msgstr "Miniatury souborů"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Náhled (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Náhled (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9221,6 +9271,9 @@ msgstr "Hledat"
 msgid "Search (Ctrl+F)"
 msgstr "Hledat (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Hledat (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Nastavení vyhledávání"
@@ -9229,6 +9282,9 @@ msgstr "Nastavení vyhledávání"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Vyhledat dokument (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Vyhledat dokument (⌘F)"
 
 msgid "Search Files"
 msgstr "Hledat soubory"
@@ -10756,6 +10812,9 @@ msgstr "Bylo použito řazení"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Zdroj (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Zdroj (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Zdrojový kód"
@@ -11238,6 +11297,9 @@ msgstr "Karta '%s' je uzamčena. Opravdu to chcete zavřít?"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (přepínací panel), Ctrl+R (obnovení), Ctrl+D (horký seznam)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Tab (přepínací panel), ⌘R (obnovení), ⌘D (horký seznam)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Vzhled karty"
@@ -11523,6 +11585,9 @@ msgstr "Přepnout viditelnost panelu tlačítek"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Přepnout boční panel osnovy dokumentu (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Přepnout boční panel osnovy dokumentu (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Přepnout výběr souboru"
@@ -11540,6 +11605,9 @@ msgstr "Přepnout na celou obrazovku"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Přepnout na celou obrazovku (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Přepnout celou obrazovku (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Přepnout celoobrazovkovou konzolu"
@@ -11553,6 +11621,9 @@ msgstr "Přepnout skryté soubory"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Přepnout čísla řádků (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Přepnout čísla řádků (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11592,6 +11663,9 @@ msgstr "Přepnout režim ocasu (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Přepnout zalamování slov (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Přepnout zalamování slov (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12542,6 +12616,9 @@ msgstr "Chcete jej přepsat?"
 msgid "Wrap (Alt+W)"
 msgstr "Zalomit (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Zabalit (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Zalomit text"
@@ -12649,6 +12726,9 @@ msgstr "Oddálit"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Přednastavení zoomu (Ctrl + kolečko)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Předvolba přiblížení (⌘ + kolečko)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12851,6 +12931,23 @@ msgstr "→ Kopírovat vpravo"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Konflikt / Přeskočit"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Předvolby), Uložit nastavení, Uložit pozici"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (vše), ⌘⇧A (invertovat), mezerník (přepnout)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr ""
+"⌘M (vícenásobné přejmenování), ⌘X (kontrolní součet), ⌥↩ (vlastn"
+"osti)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (nová karta), ⌘W (zavřít kartu), ⌃Tab (další karta)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (balíček), ⌥F9 (extrakt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

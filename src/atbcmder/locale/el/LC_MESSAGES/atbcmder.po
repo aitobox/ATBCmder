@@ -842,6 +842,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Υπάρχει ήδη: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (συσκευασία), Alt+F9 (απόσπασμα)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (συσκευασία), Alt+F8 (απόσπασμα)"
 
@@ -3084,6 +3087,11 @@ msgstr ""
 "Ctrl+N (νέα καρτέλα), Ctrl+W (κλείσιμο καρτέλας), Ctrl+Tab (επόμ"
 "ενη καρτέλα)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (νέα καρτέλα), Ctrl+W (κλείσιμο καρτέλας), Ctrl+Tab (επόμ"
+"ενη καρτέλα)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "Αποκοπή"
@@ -3726,6 +3734,9 @@ msgstr "Ιδιότητες εγγράφου"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Ιδιότητες εγγράφου (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Ιδιότητες εγγράφου (⌘I)"
+
 msgid "Document is empty."
 msgstr "Το έγγραφο είναι κενό."
 
@@ -4352,6 +4363,20 @@ msgstr ""
 "κτυο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\""
 "https://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
+"ίο → Συσκευασία αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές"
+" → Αναζήτηση... ή ⌥F7), Συγχρονισμός φακέλων (Εντολές → Συγχρονι"
+"σμός διευθύνσεων...) και Απομακρυσμένες συνδέσεις δικτύου (Δίκτυ"
+"ο → Γρήγορη σύνδεση...). Επισκεφτείτε τη διεύθυνση <a href=\"htt"
+"ps://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
+
 msgid "Export / Copy"
 msgstr "Εξαγωγή / Αντιγραφή"
 
@@ -4908,6 +4933,9 @@ msgstr "Το φίλτρο απέτυχε: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Φιλτράρισμα αρχείων (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Φιλτράρισμα αρχείων (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Φιλτράρισμα επικεφαλίδων..."
 
@@ -4917,6 +4945,9 @@ msgstr "Φιλτράρισμα εικονιδίων με βάση το όνομ�
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Κλειδιά και τιμές φίλτρου (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Κλειδιά και τιμές φίλτρου (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Φιλτράρισμα πινάκων..."
@@ -5278,6 +5309,9 @@ msgstr "Πλήρης οθόνη"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Πλήρης οθόνη (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Πλήρης οθόνη (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5371,6 +5405,9 @@ msgstr "Μεταβείτε στη γραμμή"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Μετάβαση στη γραμμή (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Μετάβαση στη γραμμή (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6187,6 +6224,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Αριθμοί γραμμών (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Αριθμοί γραμμών (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7530,6 +7570,9 @@ msgstr "Ανοίξτε τις αγαπημένες καρτέλες"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Άνοιγμα αρχείου στην προεπιλεγμένη εφαρμογή συστήματος (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Άνοιγμα αρχείου στην προεπιλεγμένη εφαρμογή συστήματος (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Άνοιγμα αρχείου/φάκελου"
@@ -7545,6 +7588,9 @@ msgstr "Άνοιγμα σε Νέα καρτέλα"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Άνοιγμα στο σύστημα (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Άνοιγμα στο σύστημα (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Άνοιγμα στο τερματικό"
@@ -7792,6 +7838,9 @@ msgstr "Άλλα"
 
 msgid "Outline (Alt+O)"
 msgstr "Περίγραμμα (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Περίγραμμα (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8179,6 +8228,9 @@ msgstr "Προεπισκόπηση"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Προεπισκόπηση (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Προεπισκόπηση (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9328,6 +9380,9 @@ msgstr "Αναζήτηση"
 msgid "Search (Ctrl+F)"
 msgstr "Αναζήτηση (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Αναζήτηση (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Διαμόρφωση αναζήτησης"
@@ -9336,6 +9391,9 @@ msgstr "Διαμόρφωση αναζήτησης"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Αναζήτηση εγγράφου (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Αναζήτηση εγγράφου (⌘F)"
 
 msgid "Search Files"
 msgstr "Αναζήτηση αρχείων"
@@ -10881,6 +10939,9 @@ msgstr "Εφαρμόστηκε ταξινόμηση"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Πηγή (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Πηγή (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Πηγαίος κώδικας"
@@ -11370,6 +11431,9 @@ msgstr "Η καρτέλα '%s' είναι κλειδωμένη. Θέλετε π�
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Καρτέλα (πίνακας εναλλαγής), Ctrl+R (ανανέωση), Ctrl+D (hotlist)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Καρτέλα (πίνακας εναλλαγής), ⌘R (ανανέωση), ⌘D (hotlist)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Καρτέλα Εμφάνιση"
@@ -11661,6 +11725,9 @@ msgstr "Ορατότητα γραμμής κουμπιού εναλλαγής"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Εναλλαγή πλευρικής γραμμής περίγραμμα εγγράφου (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Εναλλαγή πλευρικής γραμμής περίγραμμα εγγράφων (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Εναλλαγή επιλογής αρχείου"
@@ -11678,6 +11745,9 @@ msgstr "Εναλλαγή πλήρους οθόνης"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Εναλλαγή πλήρους οθόνης (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Εναλλαγή πλήρους οθόνης (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Εναλλαγή Κονσόλας πλήρους οθόνης"
@@ -11691,6 +11761,9 @@ msgstr "Εναλλαγή κρυφών αρχείων"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Εναλλαγή αριθμών γραμμής (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Εναλλαγή αριθμών γραμμής (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11730,6 +11803,9 @@ msgstr "Εναλλαγή ουράς λειτουργίας (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Εναλλαγή αναδίπλωσης λέξεων (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Εναλλαγή αναδίπλωσης λέξεων (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12685,6 +12761,9 @@ msgstr "Θα θέλατε να το αντικαταστήσετε;"
 msgid "Wrap (Alt+W)"
 msgstr "Αναδίπλωση (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Περιτύλιγμα (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Αναδίπλωση κειμένου"
@@ -12792,6 +12871,9 @@ msgstr "Σμίκρυνση"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Προεπιλογή ζουμ (Ctrl + Τροχός)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Προεπιλογή ζουμ (⌘ + Τροχός)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12997,6 +13079,21 @@ msgstr "→ Αντιγραφή δεξιά"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Σύγκρουση / Παράλειψη"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Προτιμήσεις), Αποθήκευση ρυθμίσεων, Αποθήκευση θέσης"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (όλα), ⌘⇧A (ανάποδα), Κενό (εναλλαγή)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (πολλαπλή μετονομασία), ⌘X (άθροισμα ελέγχου), ⌥↩ (ιδιότητες)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (νέα καρτέλα), ⌘W (κλείσιμο καρτέλας), ⌃Tab (επόμενη καρτέλα)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (συσκευασία), ⌥F9 (εκχύλισμα)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

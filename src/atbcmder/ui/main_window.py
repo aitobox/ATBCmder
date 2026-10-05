@@ -5903,18 +5903,34 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(dlg)
         browser = QTextBrowser(dlg)
         browser.setOpenExternalLinks(True)
+
+        if sys.platform == "darwin":
+            nav_shortcuts = tr("Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)")
+            tab_shortcuts = tr("⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)")
+            sel_shortcuts = tr("⌘A (all), ⌘⇧A (invert), Space (toggle)")
+            arc_shortcuts = tr("⌥F5 (pack), ⌥F9 (extract)")
+            tool_shortcuts = tr("⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)")
+            cfg_shortcuts = tr("⌘, (Preferences), Save Settings, Save Position")
+        else:
+            nav_shortcuts = tr("Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)")
+            tab_shortcuts = tr("Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)")
+            sel_shortcuts = tr("Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)")
+            arc_shortcuts = tr("Alt+F5 (pack), Alt+F9 (extract)")
+            tool_shortcuts = tr("Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)")
+            cfg_shortcuts = tr("Preferences dialog, Save Settings, Save Position")
+
         browser.setHtml(f"""
 <h1>ATBCmder</h1>
 <h2>{tr("Help Index")}</h2>
 <ul>
 <li><b>{tr("File Operations")}</b> — {tr("F5 Copy, F6 Move, F8 Delete, F7 MkDir")}</li>
 <li><b>{tr("File Viewing/Editing")}</b> — {tr("F3 View, F4 Edit")}</li>
-<li><b>{tr("Navigation")}</b> — {tr("Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)")}</li>
-<li><b>{tr("Tab Management")}</b> — {tr("Ctrl+N (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)")}</li>
-<li><b>{tr("Selection")}</b> — {tr("Ctrl+A (all), Ctrl+Shift+A (invert), Insert (toggle)")}</li>
-<li><b>{tr("Archive")}</b> — {tr("Alt+F7 (pack), Alt+F8 (extract)")}</li>
-<li><b>{tr("Tools")}</b> — {tr("Ctrl+M (multi-rename), Ctrl+X (checksum), Alt+Enter (properties)")}</li>
-<li><b>{tr("Configuration")}</b> — {tr("Preferences dialog, Save Settings, Save Position")}</li>
+<li><b>{tr("Navigation")}</b> — {nav_shortcuts}</li>
+<li><b>{tr("Tab Management")}</b> — {tab_shortcuts}</li>
+<li><b>{tr("Selection")}</b> — {sel_shortcuts}</li>
+<li><b>{tr("Archive")}</b> — {arc_shortcuts}</li>
+<li><b>{tr("Tools")}</b> — {tool_shortcuts}</li>
+<li><b>{tr("Configuration")}</b> — {cfg_shortcuts}</li>
 </ul>
 <hr>
 <p>{tr("For full documentation, visit:")} <a href="https://cmder.aitobox.com">https://cmder.aitobox.com</a></p>
@@ -5923,6 +5939,7 @@ class MainWindow(QMainWindow):
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
         btn_box.rejected.connect(dlg.reject)
         layout.addWidget(btn_box)
+        self._last_help_dialog = dlg
         dlg.exec()
 
     def cmd_Tutorial(self) -> None:

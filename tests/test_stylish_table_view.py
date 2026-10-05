@@ -109,3 +109,21 @@ def test_mac_file_item_delegate_selection_colors(qtbot):
 
     ThemeManager.instance().apply("classic")
 
+
+def test_get_monospace_families_no_missing_fonts():
+    from atbcmder.ui.delegates import _get_monospace_families
+    from PySide6.QtGui import QFontDatabase
+
+    families = _get_monospace_families()
+    assert isinstance(families, list)
+    assert len(families) > 0
+    # Must not contain uninstalled or non-existent fonts like "SF Mono" or generic "monospace"
+    assert "SF Mono" not in families
+    assert "monospace" not in families
+
+    system_families = set(QFontDatabase.families())
+    # All returned families must actually exist in the font database
+    for family in families:
+        assert family in system_families
+
+

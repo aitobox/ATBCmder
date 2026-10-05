@@ -833,6 +833,9 @@ msgstr "TümDosyaİşlemleri"
 msgid "Already exists: %s"
 msgstr "Zaten mevcut: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (paket), Alt+F9 (çıkarma)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (paket), Alt+F8 (çıkarma)"
 
@@ -3050,6 +3053,11 @@ msgstr ""
 "Ctrl+N (yeni sekme), Ctrl+W (sekmeyi kapat), Ctrl+Sekme (sonraki"
 " sekme)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (yeni sekme), Ctrl+W (sekmeyi kapat), Ctrl+Sekme (sonraki"
+" sekme)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "K&es"
@@ -3690,6 +3698,9 @@ msgstr "Belge Özellikleri"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Belge Özellikleri (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Belge Özellikleri (⌘I)"
+
 msgid "Document is empty."
 msgstr "Belge boş."
 
@@ -4311,6 +4322,20 @@ msgstr ""
 "<a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adre"
 "sini ziyaret edin."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Daha fazla özelliği keşfedin: Dosya Arşivleme (Dosya → Dosyaları"
+" Paketle...), Tam Metin Arama (Komutlar → Ara... veya ⌥F7), Klas"
+"ör Senkronizasyonu (Komutlar → Dizinleri senkronize et...) ve Uz"
+"ak Ağ Bağlantıları (Ağ → Hızlı Bağlantı...). Kılavuzlar için <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adresin"
+"i ziyaret edin."
+
 msgid "Export / Copy"
 msgstr "Dışa Aktar / Kopyala"
 
@@ -4862,6 +4887,9 @@ msgstr "Filtre başarısız oldu: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Dosyaları filtrele (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Dosyaları filtrele (⌘F)..."
+
 msgid "Filter headings..."
 msgstr "Başlıkları filtrele..."
 
@@ -4871,6 +4899,9 @@ msgstr "Simgeleri ada göre filtreleyin…"
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Filtre tuşları ve değerler (Ctrl+F)..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Filtre anahtarları ve değerleri (⌘F)..."
 
 msgid "Filter tables..."
 msgstr "Tabloları filtrele..."
@@ -5232,6 +5263,9 @@ msgstr "Tam ekran"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Tam Ekran (F / Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Tam ekran (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5325,6 +5359,9 @@ msgstr "Hatta Git"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Satıra Git (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Hatta Git (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6136,6 +6173,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Satır Numaraları (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Satır Numaraları (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7464,6 +7504,9 @@ msgstr "Favori sekmeleri aç"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Dosyayı varsayılan sistem uygulamasında aç (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Dosyayı varsayılan sistem uygulamasında aç (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Dosyayı/klasörü aç"
@@ -7479,6 +7522,9 @@ msgstr "Yeni Sekmede Aç"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Sistemde Aç (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Sistemde Aç (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Terminalde Aç"
@@ -7721,6 +7767,9 @@ msgstr "Diğerleri"
 
 msgid "Outline (Alt+O)"
 msgstr "Anahat (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Anahat (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8106,6 +8155,9 @@ msgstr "Önizleme"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Önizleme (Ctrl+Üst Karakter+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Önizleme (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9245,6 +9297,9 @@ msgstr "Ara"
 msgid "Search (Ctrl+F)"
 msgstr "Ara (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Ara (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Arama Yapılandırması"
@@ -9253,6 +9308,9 @@ msgstr "Arama Yapılandırması"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Belge Ara (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Belge Ara (⌘F)"
 
 msgid "Search Files"
 msgstr "Dosyaları Ara"
@@ -10780,6 +10838,9 @@ msgstr "Sıralama uygulandı"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Kaynak (Ctrl+Üst Karakter+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Kaynak (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Kaynak kodu"
@@ -11260,6 +11321,9 @@ msgstr "'%s' sekmesi kilitli. Gerçekten kapatmak istiyor musun?"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Sekme (anahtar paneli), Ctrl+R (yenile), Ctrl+D (hotlist)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Sekme (anahtar paneli), ⌘R (yenileme), ⌘D (hotlist)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Sekme Görünümü"
@@ -11547,6 +11611,9 @@ msgstr "Düğme Çubuğu Görünürlüğünü Değiştir"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Belge Anahat Kenar Çubuğunu Değiştir (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Belge Anahat Kenar Çubuğunu Değiştir (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Dosya Seçimini Değiştir"
@@ -11564,6 +11631,9 @@ msgstr "Tam Ekrana Geçiş Yap"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Tam Ekrana Geçiş Yap (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Tam Ekrana Geçiş Yap (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Tam Ekran Konsolunu Değiştir"
@@ -11577,6 +11647,9 @@ msgstr "Gizli Dosyaları Değiştir"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Satır Numaralarını Değiştir (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Satır Numaralarını Değiştir (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11616,6 +11689,9 @@ msgstr "Kuyruk Modunu Değiştir (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Kelime Kaydırma'yı aç/kapat (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Kelime Kaydırmayı Aç/Kapat (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12563,6 +12639,9 @@ msgstr "Üzerine yazmak ister misiniz?"
 msgid "Wrap (Alt+W)"
 msgstr "Sar (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Sar (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Metni Sar"
@@ -12668,6 +12747,9 @@ msgstr "Uzaklaştır"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Yakınlaştırma Ön Ayarı (Ctrl + Tekerlek)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Yakınlaştırma Ön Ayarı (⌘ + Tekerlek)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12869,6 +12951,23 @@ msgstr "→ Sağa Kopyala"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Çakışma / Atlama"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Tercihler), Ayarları Kaydet, Konumu Kaydet"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (tümü), ⌘⇧A (ters çevir), Boşluk (geçiş)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr ""
+"⌘M (çoklu yeniden adlandırma), ⌘X (sağlama toplamı), ⌥↩ (özellik"
+"ler)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (yeni sekme), ⌘W (sekmeyi kapat), ⌃Sekme (sonraki sekme)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (paket), ⌥F9 (çıkar)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

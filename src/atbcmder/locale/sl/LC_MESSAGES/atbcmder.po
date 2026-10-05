@@ -838,6 +838,9 @@ msgstr "AllFileOperations"
 msgid "Already exists: %s"
 msgstr "Already exists: %s"
 
+msgid "Alt+F5 (pack), Alt+F9 (extract)"
+msgstr "Alt+F5 (paket), Alt+F9 (izvleček)"
+
 msgid "Alt+F7 (pack), Alt+F8 (extract)"
 msgstr "Alt+F7 (paket), Alt+F8 (izvleček)"
 
@@ -3054,6 +3057,11 @@ msgstr ""
 "Ctrl+N (nov zavihek), Ctrl+W (zapri zavihek), Ctrl+Tab (naslednj"
 "i zavihek)"
 
+msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
+msgstr ""
+"Ctrl+T (nov zavihek), Ctrl+W (zapri zavihek), Ctrl+Tab (naslednj"
+"i zavihek)"
+
 #: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "I&zreži"
@@ -3692,6 +3700,9 @@ msgstr "Lastnosti dokumenta"
 msgid "Document Properties (Ctrl+I)"
 msgstr "Lastnosti dokumenta (Ctrl+I)"
 
+msgid "Document Properties (⌘I)"
+msgstr "Lastnosti dokumenta (⌘I)"
+
 msgid "Document is empty."
 msgstr "Dokument je prazen."
 
@@ -4313,6 +4324,20 @@ msgstr ""
 ". Za vodnike obiščite <a href=\"https://cmder.aitobox.com\">cmde"
 "r.aitobox.com</a>."
 
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), and Remote Network Connections (Netw"
+"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
+"om\">cmder.aitobox.com</a> for guides."
+msgstr ""
+"Raziščite več funkcij: arhiviranje datotek (Datoteka → Pakiraj d"
+"atoteke ...), Iskanje po celotnem besedilu (Ukazi → Iskanje ... "
+"ali ⌥F7), Sinhronizacija map (Ukazi → Sinhroniziraj imenike ...)"
+" in oddaljene omrežne povezave (Omrežje → Hitra povezava ...). Z"
+"a vodnike obiščite <a href=\"https://cmder.aitobox.com\">cmder.a"
+"itobox.com</a>."
+
 msgid "Export / Copy"
 msgstr "Izvoz / kopiranje"
 
@@ -4867,6 +4892,9 @@ msgstr "Filter ni uspel: %s"
 msgid "Filter files (Ctrl+F)..."
 msgstr "Filtriraj datoteke (Ctrl+F)..."
 
+msgid "Filter files (⌘F)..."
+msgstr "Filtriraj datoteke (⌘F) ..."
+
 msgid "Filter headings..."
 msgstr "Filtriraj naslove ..."
 
@@ -4876,6 +4904,9 @@ msgstr "Filtriraj ikone po imenu ..."
 
 msgid "Filter keys & values (Ctrl+F)..."
 msgstr "Filtriraj ključe in vrednosti (Ctrl+F) ..."
+
+msgid "Filter keys & values (⌘F)..."
+msgstr "Ključi in vrednosti filtra (⌘F) ..."
 
 msgid "Filter tables..."
 msgstr "Filtriranje tabel ..."
@@ -5237,6 +5268,9 @@ msgstr "Cel zaslon"
 msgid "Fullscreen (F / Alt+Enter)"
 msgstr "Celozaslonski način (F/Alt+Enter)"
 
+msgid "Fullscreen (F / ⌥↩)"
+msgstr "Celozaslonski (F / ⌥↩)"
+
 #: src/atbcmder/ui/universal_viewer/dialog.py:133
 #: src/atbcmder/ui/universal_viewer/dialog.py:175
 msgid "Fullscreen (F11)"
@@ -5330,6 +5364,9 @@ msgstr "Pojdite na vrstico"
 #: src/atbcmder/ui/universal_viewer/dialog.py:174
 msgid "Go to Line (Ctrl+G)"
 msgstr "Pojdi na vrstico (Ctrl+G)"
+
+msgid "Go to Line (⌘G)"
+msgstr "Pojdi na vrstico (⌘G)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:225
 msgid "Go to Next Drive"
@@ -6141,6 +6178,9 @@ msgstr ""
 #: src/atbcmder/ui/universal_viewer/dialog.py:163
 msgid "Line Numbers (Alt+L)"
 msgstr "Številke vrstic (Alt+L)"
+
+msgid "Line Numbers (⌥L)"
+msgstr "Številke vrstic (⌥L)"
 
 #: src/atbcmder/ui/editor/status_bar.py:372
 msgid "Line ending format (Click to change)"
@@ -7473,6 +7513,9 @@ msgstr "Odprite priljubljene zavihke"
 msgid "Open file in default system application (Ctrl+O)"
 msgstr "Odpri datoteko v privzeti sistemski aplikaciji (Ctrl+O)"
 
+msgid "Open file in default system application (⌘O)"
+msgstr "Odpri datoteko v privzeti sistemski aplikaciji (⌘O)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:209
 msgid "Open file/folder"
 msgstr "Odpri datoteko/mapo"
@@ -7488,6 +7531,9 @@ msgstr "Odpri v novem zavihku"
 
 msgid "Open in System (Ctrl+O)"
 msgstr "Odpri v sistemu (Ctrl+O)"
+
+msgid "Open in System (⌘O)"
+msgstr "Odpri v sistemu (⌘O)"
 
 msgid "Open in Terminal"
 msgstr "Odprite v terminalu"
@@ -7730,6 +7776,9 @@ msgstr "Ostalo"
 
 msgid "Outline (Alt+O)"
 msgstr "Oris (Alt+O)"
+
+msgid "Outline (⌥O)"
+msgstr "Oris (⌥O)"
 
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
@@ -8113,6 +8162,9 @@ msgstr "Predogled"
 
 msgid "Preview (Ctrl+Shift+V)"
 msgstr "Predogled (Ctrl+Shift+V)"
+
+msgid "Preview (⌘⇧V)"
+msgstr "Predogled (⌘⇧V)"
 
 #: src/atbcmder/ui/archive_dlg.py:246 src/atbcmder/ui/archive_dlg.py:454
 msgid "Preview Contents:"
@@ -9250,6 +9302,9 @@ msgstr "Poišči"
 msgid "Search (Ctrl+F)"
 msgstr "Iskanje (Ctrl+F)"
 
+msgid "Search (⌘F)"
+msgstr "Iskanje (⌘F)"
+
 #: src/atbcmder/ui/main_window.py:4829
 msgid "Search Configuration"
 msgstr "Konfiguracija iskanja"
@@ -9258,6 +9313,9 @@ msgstr "Konfiguracija iskanja"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1019
 msgid "Search Document (Ctrl+F)"
 msgstr "Iskanje dokumenta (Ctrl+F)"
+
+msgid "Search Document (⌘F)"
+msgstr "Iskanje dokumenta (⌘F)"
 
 msgid "Search Files"
 msgstr "Iskanje datotek"
@@ -10781,6 +10839,9 @@ msgstr "Uporabljeno je razvrščanje"
 msgid "Source (Ctrl+Shift+V)"
 msgstr "Vir (Ctrl+Shift+V)"
 
+msgid "Source (⌘⇧V)"
+msgstr "Vir (⌘⇧V)"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Source code"
 msgstr "Izvorna koda"
@@ -11263,6 +11324,9 @@ msgstr "Zavihek »%s« je zaklenjen. Ali ga res želite zapreti?"
 msgid "Tab (switch panel), Ctrl+R (refresh), Ctrl+D (hotlist)"
 msgstr "Tab (preklopna plošča), Ctrl+R (osveži), Ctrl+D (vroč seznam)"
 
+msgid "Tab (switch panel), ⌘R (refresh), ⌘D (hotlist)"
+msgstr "Zavihek (preklopna plošča), ⌘R (osveži), ⌘D (seznam vročih)"
+
 #: src/atbcmder/ui/options/page_tabs.py:97
 msgid "Tab Appearance"
 msgstr "Videz zavihka"
@@ -11549,6 +11613,9 @@ msgstr "Preklopi vidnost vrstice gumbov"
 msgid "Toggle Document Outline Sidebar (Alt+O)"
 msgstr "Preklop stranske vrstice orisa dokumenta (Alt+O)"
 
+msgid "Toggle Document Outline Sidebar (⌥O)"
+msgstr "Preklopi stransko vrstico orisa dokumenta (⌥O)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:387
 msgid "Toggle File Selection"
 msgstr "Preklopi izbiro datoteke"
@@ -11566,6 +11633,9 @@ msgstr "Preklop na celoten zaslon"
 msgid "Toggle Fullscreen (F11 / Alt+Enter)"
 msgstr "Preklop na celozaslonski način (F11 / Alt+Enter)"
 
+msgid "Toggle Fullscreen (F11 / ⌥↩)"
+msgstr "Preklop na celozaslonski način (F11 / ⌥↩)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:92
 msgid "Toggle Fullscreen Console"
 msgstr "Preklop celozaslonske konzole"
@@ -11579,6 +11649,9 @@ msgstr "Preklopi skrite datoteke"
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
 msgstr "Preklopi številke vrstic (Alt+L)"
+
+msgid "Toggle Line Numbers (⌥L)"
+msgstr "Preklopi številke vrstic (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -11618,6 +11691,9 @@ msgstr "Preklopi repni način (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
 msgstr "Preklopi prelom besed (Alt+W)"
+
+msgid "Toggle Word Wrap (⌥W)"
+msgstr "Preklopi prelom besed (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -12564,6 +12640,9 @@ msgstr "Ali ga želite prepisati?"
 msgid "Wrap (Alt+W)"
 msgstr "Prelomi (Alt+W)"
 
+msgid "Wrap (⌥W)"
+msgstr "Ovitek (⌥W)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:98
 msgid "Wrap Text"
 msgstr "Prelomi besedilo"
@@ -12669,6 +12748,9 @@ msgstr "Pomanjšaj"
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
 msgid "Zoom Preset (Ctrl + Wheel)"
 msgstr "Prednastavitev povečave (Ctrl + kolesce)"
+
+msgid "Zoom Preset (⌘ + Wheel)"
+msgstr "Prednastavitev povečave (⌘ + kolesce)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:214
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1016
@@ -12870,6 +12952,21 @@ msgstr "→ Kopiraj desno"
 
 msgid "≠ Conflict / Skip"
 msgstr "≠ Konflikt / Preskok"
+
+msgid "⌘, (Preferences), Save Settings, Save Position"
+msgstr "⌘, (Nastavitve), Shrani nastavitve, Shrani položaj"
+
+msgid "⌘A (all), ⌘⇧A (invert), Space (toggle)"
+msgstr "⌘A (vse), ⌘⇧A (obrni), preslednica (preklop)"
+
+msgid "⌘M (multi-rename), ⌘X (checksum), ⌥↩ (properties)"
+msgstr "⌘M (večkratno preimenovanje), ⌘X (kontrolna vsota), ⌥↩ (lastnosti)"
+
+msgid "⌘T (new tab), ⌘W (close tab), ⌃Tab (next tab)"
+msgstr "⌘T (nov zavihek), ⌘W (zapri zavihek), ⌃Tab (naslednji zavihek)"
+
+msgid "⌥F5 (pack), ⌥F9 (extract)"
+msgstr "⌥F5 (paket), ⌥F9 (izvleček)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:281
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:429

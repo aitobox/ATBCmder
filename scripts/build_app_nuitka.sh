@@ -46,7 +46,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --macos-create-app-bundle \
     --macos-app-icon="$ICON_PATH" \
     --macos-app-name="$APP_NAME" \
-    --macos-app-version="2.3.0" \
+    --macos-app-version="2.3.1" \
     --macos-disable-console \
     --deployment \
     --lto=yes \

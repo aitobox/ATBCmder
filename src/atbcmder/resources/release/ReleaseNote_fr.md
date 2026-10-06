@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.0
+CurrentVersion: 2.3.1
 
 Release Note:
 ===========
+
+## 2.3.1 (2026-10-06)
+
+- Optimisation du guidage des permissions de sandbox et repositionnement intelligent : Lors de la demande d'accès complet au disque (FDA) et de l'ouverture des Réglages Système, le dialogue d'accueil s'ajuste et se déplace automatiquement sur la gauche de l'écran, s'affichant côte à côte avec la fenêtre macOS sans aucun chevauchement
+- Guide pas-à-pas limpide et rappel de redémarrage : Refonte complète des messages d'aide avec un guide numéroté en 4 étapes (repérer ou ajouter ATBCmder, activer le bouton, fermer et relancer l'application) rappelant clairement que l'accès complet prend effet après redémarrage
+- Synchronisation du glossaire et des 31 langues : Mise à jour du glossaire de localisation et recompilation de l'ensemble des catalogues `.po` et `.mo` pour les 31 langues prises en charge, garantissant une expérience fluide et soignée à l'international
 
 ## 2.3.0 (2026-10-05)
 

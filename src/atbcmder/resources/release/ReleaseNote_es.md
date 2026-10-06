@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.0
+CurrentVersion: 2.3.1
 
 Release Note:
 ===========
+
+## 2.3.1 (2026-10-06)
+
+- Optimización de la guía de permisos de sandbox y reposicionamiento inteligente de ventana: Al solicitar acceso total al disco (FDA) y abrir Ajustes del Sistema, el diálogo se redimensiona y se desplaza automáticamente hacia la izquierda de la pantalla, situándose en paralelo con la ventana de macOS sin solapamientos
+- Guía paso a paso clara y recordatorio de reinicio: Mensajes rediseñados con instrucciones numeradas del 1 al 4 (localizar o añadir ATBCmder, activar el interruptor, cerrar y reiniciar la aplicación) recordando con claridad que los permisos surten efecto tras el reinicio
+- Sincronización del glosario y catálogos de traducción en 31 idiomas: Actualización exhaustiva del glosario de términos y recompilación de los catálogos `.po` y `.mo` para los 31 idiomas admitidos, ofreciendo una experiencia de bienvenida impecable en todo el mundo
 
 ## 2.3.0 (2026-10-05)
 

@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.0
+CurrentVersion: 2.3.1
 
 Release Note:
 ===========
+
+## 2.3.1 (2026-10-06)
+
+- Optimierte Sandbox-Berechtigungsführung & intelligente Fensterplatzierung: Beim Anfordern des Festplattenvollzugriffs (FDA) und Öffnen der Systemeinstellungen passt sich der Dialog automatisch an und positioniert sich am linken Bildschirmrand, sodass er nahtlos neben dem macOS-Einstellungsfenster liegt, ohne dieses zu überdecken
+- Klare Schritt-für-Schritt-Anleitung & Neustart-Hinweis: Vollständig überarbeitete Hinweistexte mit einer einfachen 1-2-3-4-Anleitung (ATBCmder finden oder hinzufügen, Schalter aktivieren, App beenden und neu starten) sowie deutlichem Hinweis auf den erforderlichen Neustart zur Übernahme der Berechtigungen
+- Vollständige Glossar-Aktualisierung & Übersetzungssynchronisierung für 31 Sprachen: Aktualisierung des Übersetzungsglossars und Neukompilierung aller 31 Sprachkataloge (`.po`/`.mo`), um weltweit eine präzise und benutzerfreundliche Berechtigungsführung zu gewährleisten
 
 ## 2.3.0 (2026-10-05)
 

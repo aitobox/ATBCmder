@@ -557,20 +557,20 @@ msgstr ""
 msgid "<b>The destination directory already exists.</b><br><br>"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:142
+#: src/atbcmder/ui/permission_onboarding.py:163
 msgid ""
 "<i>Full Disk Access is a macOS permission for protected user dat"
 "a. After enabling it in System Settings, <b>quit and relaunch AT"
 "BCmder</b> for the permission to take effect.</i>"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:228
+#: src/atbcmder/ui/permission_onboarding.py:249
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
 "es to take full effect.</i>"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:136
+#: src/atbcmder/ui/permission_onboarding.py:157
 msgid ""
 "<i>✓ Full Disk Access is already granted. If ATBCmder still cann"
 "ot read some folders, try quitting and restarting the app.</i>"
@@ -691,11 +691,23 @@ msgid ""
 "tems between them."
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:71
+msgid ""
+"ATBCmder needs your permission to access:\n\n%s\n\nmacOS protect"
+"s some user data separately from normal filesystem permissions. "
+"You can open System Settings below and manually allow ATBCmder t"
+"o access protected data."
+msgstr ""
+
 #: src/atbcmder/ui/permission_onboarding.py:53
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
+"ATBCmder needs your permission to access:\n%s\n\n💡 Two switches "
+"to unlock full file superpowers:\n1. Full Disk Access (FDA) — un"
+"locks system-protected user data.\n2. External Disks (/Volumes) "
+"— frees you from the App Store sandbox for all folders.\n\nWe kn"
+"ow this 'two-step permission dance' feels a bit silly, but Apple"
+"'s strict sandbox guidelines leave us no choice. Thanks a millio"
+"n for your patience, awesome user! (つд⊂)"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:773
@@ -731,8 +743,8 @@ msgstr ""
 msgid "Absolute"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:373
-#: src/atbcmder/ui/permission_onboarding.py:402
+#: src/atbcmder/ui/permission_onboarding.py:394
+#: src/atbcmder/ui/permission_onboarding.py:423
 msgid "Access Denied"
 msgstr ""
 
@@ -1387,12 +1399,16 @@ msgstr ""
 msgid "Battery: N/A"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:59
+#: src/atbcmder/ui/permission_onboarding.py:62
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
+"Store, it runs inside a secure sandbox.\n\n💡 Two switches to unl"
+"ock full file superpowers:\n1. Full Disk Access (FDA) — unlocks "
+"system-protected user data.\n2. External Disks (/Volumes) — free"
+"s you from the App Store sandbox for all folders.\n\nWe know thi"
+"s 'two-step permission dance' feels a bit silly, but Apple's str"
+"ict sandbox guidelines leave us no choice. Thanks a million for "
+"your patience, awesome user! (つд⊂)"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:278
@@ -4181,7 +4197,7 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:166
+#: src/atbcmder/ui/permission_onboarding.py:187
 #: src/atbcmder/ui/system_tools/clean_panel.py:112
 msgid "Done"
 msgstr ""
@@ -4252,7 +4268,7 @@ msgstr ""
 msgid "Downloading:"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:84
+#: src/atbcmder/ui/permission_onboarding.py:96
 msgid "Drag Icon to Grant Full Disk Access…"
 msgstr ""
 
@@ -4961,7 +4977,7 @@ msgstr ""
 msgid "External Archive Programs"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:239
+#: src/atbcmder/ui/permission_onboarding.py:260
 msgid "External Disks Access Granted ✓"
 msgstr ""
 
@@ -5779,7 +5795,7 @@ msgstr ""
 msgid "Folder"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:242
+#: src/atbcmder/ui/permission_onboarding.py:263
 msgid "Folder Access Granted ✓"
 msgstr ""
 
@@ -5911,8 +5927,8 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:100
-#: src/atbcmder/ui/permission_onboarding.py:224
+#: src/atbcmder/ui/permission_onboarding.py:112
+#: src/atbcmder/ui/permission_onboarding.py:245
 msgid "Full Disk Access Granted ✓"
 msgstr ""
 
@@ -6181,12 +6197,12 @@ msgstr ""
 msgid "Grant Access in Settings…"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:115
+#: src/atbcmder/ui/permission_onboarding.py:127
 msgid "Grant Access to External Disks (/Volumes)"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:128
-#: src/atbcmder/ui/permission_onboarding.py:400
+#: src/atbcmder/ui/permission_onboarding.py:146
+#: src/atbcmder/ui/permission_onboarding.py:421
 msgid "Grant Access to Folder (%s)"
 msgstr ""
 
@@ -6196,7 +6212,7 @@ msgstr ""
 msgid "Grant Filesystem Access"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:348
+#: src/atbcmder/ui/permission_onboarding.py:369
 msgid "Grant Full Disk Access"
 msgstr ""
 
@@ -6726,6 +6742,10 @@ msgstr ""
 msgid ""
 "Jump directly to this folder level. Right-click to copy path or "
 "open terminal."
+msgstr ""
+
+#: src/atbcmder/ui/permission_onboarding.py:148
+msgid "Just passing by? Grants temporary access to this folder only."
 msgstr ""
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
@@ -8355,7 +8375,7 @@ msgstr ""
 msgid "Open File/Directory"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:101
+#: src/atbcmder/ui/permission_onboarding.py:113
 msgid "Open Full Disk Access Settings…"
 msgstr ""
 
@@ -8397,7 +8417,7 @@ msgstr ""
 msgid "Open System Settings"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:335
+#: src/atbcmder/ui/permission_onboarding.py:356
 msgid ""
 "Open System Settings → Privacy & Security → Full Disk Access, th"
 "en enable ATBCmder manually."
@@ -8583,18 +8603,18 @@ msgstr ""
 msgid "Open with built-in text viewer"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:385
+#: src/atbcmder/ui/permission_onboarding.py:406
 msgid "Opening file picker…"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:87
+#: src/atbcmder/ui/permission_onboarding.py:99
 msgid ""
 "Opens a floating panel with the ATBCmder icon.\nDrag the icon in"
 "to the Full Disk Access list in System Settings\nto grant permis"
 "sion without clicking [+]."
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:104
+#: src/atbcmder/ui/permission_onboarding.py:116
 msgid ""
 "Opens macOS System Settings → Privacy & Security → Full Disk Acc"
 "ess.\nmacOS requires this permission to be enabled manually."
@@ -9034,8 +9054,8 @@ msgstr ""
 msgid "Permission Denied"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:373
-#: src/atbcmder/ui/permission_onboarding.py:402
+#: src/atbcmder/ui/permission_onboarding.py:394
+#: src/atbcmder/ui/permission_onboarding.py:423
 msgid "Permission was not granted."
 msgstr ""
 
@@ -9614,6 +9634,13 @@ msgstr ""
 msgid "Reclaimed: %1"
 msgstr ""
 
+#: src/atbcmder/ui/permission_onboarding.py:130
+msgid ""
+"Recommended: One-click ticket to unlock all drives and folders a"
+"cross your Mac (/Volumes).\nSay goodbye to App Store sandbox pro"
+"mpts forever!"
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:327
 #: src/atbcmder/ui/image_editor.py:1608
 #: src/atbcmder/ui/image_editor.py:2303
@@ -9951,7 +9978,7 @@ msgstr ""
 msgid "Resize Image"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:157
+#: src/atbcmder/ui/permission_onboarding.py:178
 msgid "Restart ATBCmder Now"
 msgstr ""
 
@@ -12722,7 +12749,7 @@ msgstr ""
 msgid "System Overview"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:349
+#: src/atbcmder/ui/permission_onboarding.py:370
 msgid ""
 "System Settings has been opened.\n\nSteps:\n  1. In the Full Dis"
 "k Access list, find ATBCmder.\n     (If it is not listed, click "
@@ -13530,7 +13557,7 @@ msgstr ""
 msgid "UPPERCASE"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:334
+#: src/atbcmder/ui/permission_onboarding.py:355
 msgid "Unable to Open System Settings"
 msgstr ""
 
@@ -14506,7 +14533,7 @@ msgstr ""
 msgid "macOS Native (Stylish)"
 msgstr ""
 
-#: src/atbcmder/ui/permission_onboarding.py:66
+#: src/atbcmder/ui/permission_onboarding.py:78
 msgid ""
 "macOS protects some user data separately from normal filesystem "
 "permissions.\n\nYou can open System Settings below and manually "

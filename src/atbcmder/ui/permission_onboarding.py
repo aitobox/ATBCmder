@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from ..platform.macos import open_full_disk_access_settings, relaunch_app
 from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access, is_sandboxed
 from .drag_to_grant_panel import DragToGrantPanel
@@ -39,7 +39,7 @@ class PermissionOnboardingDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Grant Filesystem Access"))
         self.setModal(False)
-        self.resize(560, 380)
+        self.resize(580, 480)
         self.target_path = target_path
         self._sandboxed = is_sandboxed()
 
@@ -49,18 +49,30 @@ class PermissionOnboardingDialog(QDialog):
         lbl_title.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(lbl_title)
 
-        if target_path:
-            desc_text = tr(
-                "ATBCmder requires your permission to access the following location:\n\n"
-                "%s\n\n"
-                "Please choose an authorization option below to grant access."
-            ) % target_path
+        if target_path and self._sandboxed:
+            desc_text = safe_tr(
+                "ATBCmder needs your permission to access:\n%s\n\n"
+                "💡 Two switches to unlock full file superpowers:\n"
+                "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+                "2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n\n"
+                "We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)",
+                target_path,
+            )
         elif self._sandboxed:
             desc_text = tr(
                 "Because this version of ATBCmder is distributed via the Mac App Store, "
-                "it runs inside a secure Sandbox.\n\n"
-                "To function properly as a file manager, it needs your permission to access "
-                "critical folders. Please click the buttons below to grant access."
+                "it runs inside a secure sandbox.\n\n"
+                "💡 Two switches to unlock full file superpowers:\n"
+                "1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+                "2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n\n"
+                "We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)"
+            )
+        elif target_path:
+            desc_text = safe_tr(
+                "ATBCmder needs your permission to access:\n\n%s\n\n"
+                "macOS protects some user data separately from normal filesystem permissions. "
+                "You can open System Settings below and manually allow ATBCmder to access protected data.",
+                target_path,
             )
         else:
             desc_text = tr(
@@ -69,9 +81,9 @@ class PermissionOnboardingDialog(QDialog):
                 "protected data."
             )
 
-        lbl_desc = QLabel(desc_text)
-        lbl_desc.setWordWrap(True)
-        layout.addWidget(lbl_desc)
+        self.lbl_desc = QLabel(desc_text)
+        self.lbl_desc.setWordWrap(True)
+        layout.addWidget(self.lbl_desc)
 
         # Full Disk Access — directs user to System Settings (TCC permission,
         # cannot be granted via NSOpenPanel; this is the only correct approach).
@@ -114,6 +126,12 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_volumes: QPushButton | None = QPushButton(
                 tr("Grant Access to External Disks (/Volumes)")
             )
+            self.btn_volumes.setToolTip(
+                tr(
+                    "Recommended: One-click ticket to unlock all drives and folders across your Mac (/Volumes).\n"
+                    "Say goodbye to App Store sandbox prompts forever!"
+                )
+            )
             self.btn_volumes.clicked.connect(self._grant_volumes)
             layout.addWidget(self.btn_volumes)
         else:
@@ -126,6 +144,9 @@ class PermissionOnboardingDialog(QDialog):
             and self.target_path not in ("/", "/Volumes")
         ):
             self.btn_target = QPushButton(tr("Grant Access to Folder (%s)") % self.target_path)
+            self.btn_target.setToolTip(
+                tr("Just passing by? Grants temporary access to this folder only.")
+            )
             self.btn_target.clicked.connect(self._grant_target_deferred)
             layout.addWidget(self.btn_target)
         else:

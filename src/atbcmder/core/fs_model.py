@@ -714,6 +714,11 @@ class ColorTagLoader(QThread):
             self.tags_ready.emit(result)
             return
 
+        try:
+            import objc
+        except ImportError:
+            objc = None
+
         for entry in self._entries:
             if self.isInterruptionRequested():
                 break
@@ -723,7 +728,11 @@ class ColorTagLoader(QThread):
             if path.startswith("vfs://") or entry.name == "..":
                 continue
             try:
-                tags = get_color_tags(path)
+                if objc is not None and hasattr(objc, "autorelease_pool"):
+                    with objc.autorelease_pool():
+                        tags = get_color_tags(path)
+                else:
+                    tags = get_color_tags(path)
                 result[path] = tags
             except Exception:  # noqa: BLE001
                 result[path] = []
@@ -2771,9 +2780,17 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
             return ic
 
     if not entry.path.startswith("vfs://") and os.path.exists(entry.path):
+        cached = _icon_cache_get(entry.path)
+        if cached is not None:
+            return cached
         from PySide6.QtCore import QFileInfo
         info = QFileInfo(entry.path)
-        return provider.icon(info)
+        ic = provider.icon(info)
+        if not ic.isNull():
+            _icon_cache_set(entry.path, ic)
+            return ic
+        return ic
+
 
     cached = _icon_cache_get("__default_file__")
     if cached is not None:

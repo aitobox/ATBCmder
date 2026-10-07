@@ -1,60 +1,54 @@
-from .dialog import UniversalViewerDialog
-from .base_panel import BaseViewerPanel
-from .text_panel import TextPanel
-from .media_panel import MediaPanel
-from .document_panel import DocumentPanel
-from .spreadsheet_panel import SpreadsheetPanel
-from .presentation_panel import PresentationPanel
-from .data_panel import DataPanel
-from .sqlite_panel import SqlitePanel
-from .markdown_panel import MarkdownPanel
-from .archive_panel import ArchiveInspectorPanel
-from .font_panel import FontPanel
-from .email_panel import EmailPanel
-from .notebook_panel import NotebookPanel
-from .pdf_panel import PdfPanel
-from .pdf_password_dialog import PdfPasswordDialog
-from .pdf_properties_dialog import PdfPropertiesDialog
-from .pdf_thumbnail_list import PdfThumbnailList
-from .epub_panel import EpubPanel, SimpleEpubPanel, get_epub_panel_class
-from .footer_bar import CenteredFooterBar
-from .code_viewer import CodeViewerWidget
-from .highlighter_pygments import PygmentsHighlighter
-from .search_bar import ViewerSearchBar
-from .status_bar import ViewerStatusBar
-from .tail_watcher import FileTailWatcher
-from .file_navigator import ViewerFileNavigator
+import importlib
+from typing import Any
 
-__all__ = [
-    "UniversalViewerDialog",
-    "BaseViewerPanel",
-    "CenteredFooterBar",
-    "TextPanel",
-    "MediaPanel",
-    "DocumentPanel",
-    "SpreadsheetPanel",
-    "PresentationPanel",
-    "DataPanel",
-    "SqlitePanel",
-    "MarkdownPanel",
-    "ArchiveInspectorPanel",
-    "FontPanel",
-    "EmailPanel",
-    "NotebookPanel",
-    "PdfPanel",
-    "PdfPasswordDialog",
-    "PdfPropertiesDialog",
-    "PdfThumbnailList",
-    "EpubPanel",
-    "SimpleEpubPanel",
-    "get_epub_panel_class",
-    "CodeViewerWidget",
-    "PygmentsHighlighter",
-    "ViewerSearchBar",
-    "ViewerStatusBar",
-    "FileTailWatcher",
-    "ViewerFileNavigator",
-]
+# Fast exported symbol map for lazy loading
+_LAZY_EXPORTS: dict[str, str] = {
+    "UniversalViewerDialog": ".dialog",
+    "BaseViewerPanel": ".base_panel",
+    "CenteredFooterBar": ".footer_bar",
+    "TextPanel": ".text_panel",
+    "ImagePanel": ".image_panel",
+    "MediaPanel": ".media_panel",
+    "DocumentPanel": ".document_panel",
+    "SpreadsheetPanel": ".spreadsheet_panel",
+    "PresentationPanel": ".presentation_panel",
+    "DataPanel": ".data_panel",
+    "SqlitePanel": ".sqlite_panel",
+    "MarkdownPanel": ".markdown_panel",
+    "ArchiveInspectorPanel": ".archive_panel",
+    "FontPanel": ".font_panel",
+    "EmailPanel": ".email_panel",
+    "NotebookPanel": ".notebook_panel",
+    "PdfPanel": ".pdf_panel",
+    "PdfPasswordDialog": ".pdf_password_dialog",
+    "PdfPropertiesDialog": ".pdf_properties_dialog",
+    "PdfThumbnailList": ".pdf_thumbnail_list",
+    "EpubPanel": ".epub_panel",
+    "SimpleEpubPanel": ".epub_panel",
+    "get_epub_panel_class": ".epub_panel",
+    "CodeViewerWidget": ".code_viewer",
+    "PygmentsHighlighter": ".highlighter_pygments",
+    "ViewerSearchBar": ".search_bar",
+    "ViewerStatusBar": ".status_bar",
+    "FileTailWatcher": ".tail_watcher",
+    "ViewerFileNavigator": ".file_navigator",
+}
+
+__all__ = list(_LAZY_EXPORTS.keys())
+
+
+def __getattr__(name: str) -> Any:
+    if name in _LAZY_EXPORTS:
+        module = importlib.import_module(_LAZY_EXPORTS[name], __package__)
+        val = getattr(module, name)
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(list(globals().keys()) + __all__)
+
 
 
 

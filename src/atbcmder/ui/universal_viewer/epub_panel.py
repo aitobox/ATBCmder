@@ -34,17 +34,31 @@ try:
 except ImportError:
     EBOOK_AVAILABLE = False
 
-try:
-    from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
-    from PySide6.QtWebEngineCore import (  # noqa: F401
-        QWebEngineUrlSchemeHandler,
-        QWebEngineUrlRequestJob,
-        QWebEngineProfile,
-        QWebEnginePage,
-    )
-    WEBENGINE_AVAILABLE = True
-except ImportError:
-    WEBENGINE_AVAILABLE = False
+def _detect_webengine_available() -> bool:
+    import os
+    env_flag = os.environ.get("ATBCMDER_ENABLE_WEBENGINE", "").lower()
+    if env_flag in ("0", "false", "no"):
+        return False
+    from atbcmder.core.config import Config
+    force_reader = Config().get("viewer", "force_epub_reader", default=None)
+    if force_reader == "simple":
+        return False
+    # If not explicitly enabled, default to False to avoid Chromium 100MB footprint.
+    if env_flag not in ("1", "true", "yes") and force_reader != "webengine":
+        return False
+    try:
+        from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
+        from PySide6.QtWebEngineCore import (  # noqa: F401
+            QWebEngineUrlSchemeHandler,
+            QWebEngineUrlRequestJob,
+            QWebEngineProfile,
+            QWebEnginePage,
+        )
+        return True
+    except ImportError:
+        return False
+
+WEBENGINE_AVAILABLE = _detect_webengine_available()
 
 
 # ---------------------------------------------------------------------------

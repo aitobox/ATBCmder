@@ -295,7 +295,13 @@ def _cleanup_qthreadpool():
 
 @pytest.fixture(autouse=True)
 def _cleanup_i18n():
-    """Reset i18n subscribers and restore default English language after each test."""
+    """Reset i18n subscribers and restore default English language before and after each test."""
+    try:
+        from atbcmder.core import i18n
+        i18n._subscribers.clear()
+        i18n.change_language("en")
+    except Exception:
+        pass
     yield
     try:
         from atbcmder.core import i18n

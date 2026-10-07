@@ -133,19 +133,21 @@ def get_color_tags(path: str) -> list[str]:
         return []
 
     try:
+        import objc
         from Foundation import NSURL, NSURLTagNamesKey, NSURLLabelNumberKey  # type: ignore[import]
 
-        url = NSURL.fileURLWithPath_(path)
-        success, tags, _error = url.getResourceValue_forKey_error_(None, NSURLTagNamesKey, None)
-        if success and tags:
-            return list(tags)
+        with objc.autorelease_pool():
+            url = NSURL.fileURLWithPath_(path)
+            success, tags, _error = url.getResourceValue_forKey_error_(None, NSURLTagNamesKey, None)
+            if success and tags:
+                return list(tags)
 
-        # Fallback for files tagged with legacy Finder labels only
-        s_num, label_num, _ = url.getResourceValue_forKey_error_(None, NSURLLabelNumberKey, None)
-        if s_num and label_num in LABEL_NUMBER_TO_COLOR:
-            return [LABEL_NUMBER_TO_COLOR[label_num]]
+            # Fallback for files tagged with legacy Finder labels only
+            s_num, label_num, _ = url.getResourceValue_forKey_error_(None, NSURLLabelNumberKey, None)
+            if s_num and label_num in LABEL_NUMBER_TO_COLOR:
+                return [LABEL_NUMBER_TO_COLOR[label_num]]
 
-        return []
+            return []
     except Exception:  # noqa: BLE001 — never propagate to caller
         return []
 

@@ -20,17 +20,30 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
     return QColor("#2C2C2E")
 
 
+_symbol_icon_cache: dict[tuple[str, int, str], QIcon] = {}
+
+
+def clear_symbol_icon_cache() -> None:
+    """Clear the cached symbol vector icons."""
+    _symbol_icon_cache.clear()
+
+
 def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None) -> QIcon:
     """
-    Generate a crisp vector QIcon for the given symbol name.
+    Generate a crisp vector QIcon for the given symbol name with caching.
     """
+    icon_color = _get_theme_icon_color(color)
+    color_hex = icon_color.name(QColor.NameFormat.HexArgb)
+    cache_key = (name, size, color_hex)
+    if cache_key in _symbol_icon_cache:
+        return _symbol_icon_cache[cache_key]
+
     pixmap = QPixmap(size, size)
     pixmap.fill(Qt.GlobalColor.transparent)
 
     painter = QPainter(pixmap)
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-    icon_color = _get_theme_icon_color(color)
     pen = QPen(icon_color)
     pen.setCapStyle(Qt.PenCapStyle.RoundCap)
     pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
@@ -206,4 +219,8 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawRect(QRectF(s * 0.20, s * 0.20, s * 0.60, s * 0.60))
 
     painter.end()
-    return QIcon(pixmap)
+    icon = QIcon(pixmap)
+    if len(_symbol_icon_cache) >= 256:
+        _symbol_icon_cache.clear()
+    _symbol_icon_cache[cache_key] = icon
+    return icon

@@ -374,3 +374,20 @@ def test_editor_window_backward_compatibility_and_aliases(tmp_path: Path, qtbot)
     dlg.show()
     assert "compat.txt" in dlg.windowTitle()
     dlg.close()
+
+
+def test_editor_window_show_focuses_code_editor(tmp_path: Path, qtbot) -> None:
+    f = tmp_path / "focus_test.txt"
+    f.write_text("hello world", encoding="utf-8")
+
+    win = EditorWindow(str(f))
+    qtbot.addWidget(win)
+    win.show()
+    win.activateWindow()
+
+    # The editor must have focus and 1px cursor width on show
+    qtbot.waitUntil(lambda: win.code_editor.hasFocus(), timeout=5000)
+    assert win.code_editor.hasFocus() is True
+    assert win.code_editor.cursorWidth() == 1
+    win.close()
+

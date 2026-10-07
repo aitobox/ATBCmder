@@ -436,6 +436,15 @@ class UniversalViewerDialog(QMainWindow):
                 self.stack.setCurrentWidget(fallback)
                 fallback.load(self.filepath)
 
+        current = self.stack.currentWidget()
+        if current:
+            if hasattr(current, "code_viewer"):
+                current.code_viewer.setFocus()
+            elif hasattr(current, "browser"):
+                current.browser.setFocus()
+            else:
+                current.setFocus()
+
     def closeEvent(self, event) -> None:
         """Clean up background workers and unsubscribe event listeners."""
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
@@ -638,6 +647,13 @@ class UniversalViewerDialog(QMainWindow):
         if key == Qt.Key.Key_F5:
             if hasattr(current, "toggle_tail_mode"):
                 current.toggle_tail_mode()
+                event.accept()
+                return
+
+        # F6 (Toggle caret / cm_ShowCaret)
+        if key == Qt.Key.Key_F6:
+            if hasattr(current, "code_viewer") and hasattr(current.code_viewer, "toggle_caret"):
+                current.code_viewer.toggle_caret()
                 event.accept()
                 return
 

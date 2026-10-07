@@ -26,6 +26,7 @@ from PySide6.QtGui import (
     QCloseEvent,
     QColor,
     QKeySequence,
+    QShowEvent,
     QTextCursor,
     QTextFormat,
 )
@@ -1014,6 +1015,11 @@ class EditorWindow(QMainWindow):
         self._modal_loop = loop
         loop.exec()
         return 1
+
+    def showEvent(self, event: QShowEvent) -> None:
+        """Ensure code editor acquires focus and blinking cursor upon window display."""
+        super().showEvent(event)
+        self.code_editor.setFocus()
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Intercept window close to protect against losing unsaved changes."""

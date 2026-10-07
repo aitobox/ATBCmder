@@ -645,5 +645,50 @@ def test_image_viewer_dialog_esc_shortcut(tmp_path, qtbot, monkeypatch):
     assert len(closed) == 1
 
 
+def test_universal_viewer_dialog_focuses_code_viewer_with_caret(tmp_path, qtbot):
+    """Test that UniversalViewerDialog gives focus to code_viewer with visible 1px caret."""
+    txt_file = tmp_path / "hello.txt"
+    txt_file.write_text("Hello World Content\nSecond line")
+
+    dlg = UniversalViewerDialog(str(txt_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+    dlg.activateWindow()
+
+    panel = dlg.stack.currentWidget()
+    assert hasattr(panel, "code_viewer")
+    qtbot.waitUntil(lambda: panel.code_viewer.hasFocus(), timeout=5000)
+    assert panel.code_viewer.hasFocus() is True
+    assert panel.code_viewer.cursorWidth() == 1
+
+
+def test_universal_viewer_dialog_f6_toggles_caret(tmp_path, qtbot):
+    """Test that pressing F6 in UniversalViewerDialog toggles caret between 1px and 0px."""
+    from PySide6.QtGui import QKeyEvent
+
+    txt_file = tmp_path / "caret_f6.txt"
+    txt_file.write_text("Line 1\nLine 2")
+
+    dlg = UniversalViewerDialog(str(txt_file))
+    qtbot.addWidget(dlg)
+    dlg.show()
+    dlg.activateWindow()
+
+    panel = dlg.stack.currentWidget()
+    assert hasattr(panel, "code_viewer")
+    assert panel.code_viewer.cursorWidth() == 1
+
+    # Press F6 -> toggles caret off
+    f6_event = QKeyEvent(QKeyEvent.Type.KeyPress, Qt.Key.Key_F6, Qt.KeyboardModifier.NoModifier)
+    dlg.keyPressEvent(f6_event)
+    assert panel.code_viewer.cursorWidth() == 0
+
+    # Press F6 again -> toggles caret on
+    dlg.keyPressEvent(f6_event)
+    assert panel.code_viewer.cursorWidth() == 1
+
+
+
+
 
 

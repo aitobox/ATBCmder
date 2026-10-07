@@ -47,7 +47,7 @@ class CodeViewerWidget(QPlainTextEdit):
         self._is_word_wrap_enabled: bool = False
         self._default_font_size: int = self.DEFAULT_FONT_SIZE
         self._left_margin: int = 4
-        self._show_caret: bool = False
+        self._show_caret: bool = True
         self._auto_copy: bool = True
         self._max_text_width: int = 1024
 
@@ -110,13 +110,13 @@ class CodeViewerWidget(QPlainTextEdit):
         self.document().setDocumentMargin(self._left_margin)
         self.update_line_number_area_width(0)
 
-        show_caret = bool(cfg.get("viewer", "show_caret", default=False))
+        show_caret = bool(cfg.get("viewer", "show_caret", default=True))
         self._show_caret = show_caret
         if show_caret:
             self.setTextInteractionFlags(
                 Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.TextSelectableByKeyboard
             )
-            self.setCursorWidth(2)
+            self.setCursorWidth(1)
         else:
             self.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             self.setCursorWidth(0)
@@ -272,6 +272,22 @@ class CodeViewerWidget(QPlainTextEdit):
             self.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
         else:
             self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+
+    def toggle_caret(self, enabled: bool | None = None) -> None:
+        """Toggle or set whether caret is visible and keyboard selection is enabled."""
+        if enabled is None:
+            self._show_caret = not self._show_caret
+        else:
+            self._show_caret = enabled
+
+        if self._show_caret:
+            self.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.TextSelectableByKeyboard
+            )
+            self.setCursorWidth(1)
+        else:
+            self.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            self.setCursorWidth(0)
 
     @property
     def font_point_size(self) -> int:

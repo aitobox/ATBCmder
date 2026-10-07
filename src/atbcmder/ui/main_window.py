@@ -2792,6 +2792,14 @@ class MainWindow(QMainWindow):
         viewer.show()
         viewer.raise_()
         viewer.activateWindow()
+        current = viewer.stack.currentWidget() if hasattr(viewer, "stack") else None
+        if current:
+            if hasattr(current, "code_viewer"):
+                current.code_viewer.setFocus()
+            elif hasattr(current, "browser"):
+                current.browser.setFocus()
+            else:
+                current.setFocus()
 
     def _show_editor(self, editor: EditorWindow) -> None:
         """Show a non-modal editor window and track it so GC doesn't destroy it.
@@ -2813,6 +2821,8 @@ class MainWindow(QMainWindow):
         editor.show()
         editor.raise_()
         editor.activateWindow()
+        if hasattr(editor, "code_editor"):
+            editor.code_editor.setFocus()
 
     def _on_editor_file_saved(self, path: str = "") -> None:
         """Called when an EditorWindow saves a file."""

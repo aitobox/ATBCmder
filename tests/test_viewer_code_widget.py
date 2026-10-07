@@ -185,3 +185,23 @@ def test_code_viewer_line_number_paint(qtbot):
     widget._line_number_area.repaint()
     assert widget.line_number_area_width() > 0
 
+
+def test_code_viewer_caret_visibility_and_toggle(qtbot):
+    widget = CodeViewerWidget()
+    qtbot.addWidget(widget)
+
+    # By default, caret must be visible (1px) and keyboard selectable
+    assert widget.cursorWidth() == 1
+    assert widget.textInteractionFlags() & Qt.TextInteractionFlag.TextSelectableByKeyboard
+
+    # Toggle caret off
+    widget.toggle_caret(False)
+    assert widget.cursorWidth() == 0
+    assert not (widget.textInteractionFlags() & Qt.TextInteractionFlag.TextSelectableByKeyboard)
+
+    # Toggle caret back on
+    widget.toggle_caret(True)
+    assert widget.cursorWidth() == 1
+    assert widget.textInteractionFlags() & Qt.TextInteractionFlag.TextSelectableByKeyboard
+
+

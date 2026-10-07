@@ -215,7 +215,7 @@ _DEFAULTS: dict[str, Any] = {
         "max_code_size": 128,
         "left_margin": 4,
         "line_spacing": 0,
-        "show_caret": False,
+        "show_caret": True,
         "auto_copy": True,
         "font_name": "Menlo",
         "font_size": 14,

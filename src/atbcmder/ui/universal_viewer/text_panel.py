@@ -242,6 +242,7 @@ class TextPanel(BaseViewerPanel):
         self.code_viewer = CodeViewerWidget(self)
         self.code_viewer.setReadOnly(True)
         self.code_viewer.apply_viewer_settings()
+        self.setFocusProxy(self.code_viewer)
         # Backward-compatible alias
         self.text_edit = self.code_viewer
 
@@ -860,6 +861,8 @@ class TextPanel(BaseViewerPanel):
         self.status_bar.update_eol_format(eol)
 
         self.code_viewer.setPlainText(content)
+        self.code_viewer.moveCursor(QTextCursor.MoveOperation.Start)
+        self.code_viewer.ensureCursorVisible()
 
         # Calculate progress %
         if self._file_size > 0:

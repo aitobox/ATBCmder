@@ -90,7 +90,7 @@ def test_code_viewer_applies_settings(qtbot):
     assert widget.lineWrapMode() == QPlainTextEdit.LineWrapMode.WidgetWidth
     assert widget.is_word_wrap_enabled is True
     assert widget.document().documentMargin() == 16
-    assert widget.cursorWidth() == 2
+    assert widget.cursorWidth() == 1
     assert widget._max_text_width == 500
     assert widget._auto_copy is True
 

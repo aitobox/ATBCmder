@@ -31,6 +31,8 @@ class CodeEditorWidget(CodeViewerWidget):
     def __init__(self, parent: Optional[QWidget] = None, tab_size: int = DEFAULT_TAB_SIZE) -> None:
         super().__init__(parent)
         self.setReadOnly(False)
+        self.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
+        self.setCursorWidth(1)
         self._tab_size: int = max(1, tab_size)
         self._right_edge: int = 0
         self._block_indent: int = 0
@@ -41,8 +43,14 @@ class CodeEditorWidget(CodeViewerWidget):
         # Pygments syntax highlighter
         self.highlighter: PygmentsHighlighter = PygmentsHighlighter(self.document())
 
+    def apply_viewer_settings(self, cfg: Any = None) -> None:
+        """Override to prevent viewer settings (e.g. show_caret=False) from affecting editor."""
+        pass
+
     def apply_editor_settings(self, cfg: Any = None) -> None:
         """Apply editor configuration options from settings dialog."""
+        self.setCursorWidth(1)
+        self.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
         if cfg is None:
             try:
                 from ...core.config import Config

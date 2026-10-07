@@ -441,3 +441,22 @@ def test_code_editor_home_end_readonly_mode(qtbot):
     editor.keyPressEvent(end_event)
     assert editor.textCursor().position() == 17
 
+
+def test_code_editor_cursor_visibility_and_width(qtbot):
+    editor = CodeEditorWidget()
+    qtbot.addWidget(editor)
+
+    # Must be editable with 1px visible caret
+    assert editor.isReadOnly() is False
+    assert editor.cursorWidth() == 1
+    assert editor.textInteractionFlags() == Qt.TextInteractionFlag.TextEditorInteraction
+
+    # Viewer settings (which default to show_caret=False) must not reset cursor width to 0
+    editor.apply_viewer_settings()
+    assert editor.cursorWidth() == 1
+
+    # Editor settings must keep cursor width at 1
+    editor.apply_editor_settings()
+    assert editor.cursorWidth() == 1
+
+

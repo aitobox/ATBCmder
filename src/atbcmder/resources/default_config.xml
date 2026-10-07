@@ -483,7 +483,7 @@
     <max_code_size Value="128"/>
     <left_margin Value="4"/>
     <line_spacing Value="0"/>
-    <show_caret Value="false"/>
+    <show_caret Value="true"/>
     <auto_copy Value="true"/>
     <font_name Value="Menlo"/>
     <font_size Value="14"/>

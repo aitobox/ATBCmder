@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.1
+CurrentVersion: 2.3.2
 
 Release Note:
 ===========
+
+## 2.3.2 (2026-10-07)
+
+- Optimisation de la mémoire d'exécution PySide6 et compactage du tas sous macOS : Mise en place du chargement différé (lazy proxying) des dialogues secondaires volumineux (`_make_lazy_dialog`) et des exports PEP 562 pour alléger l'empreinte mémoire résidente ; isolation des appels Cocoa/PyObjC dans `objc.autorelease_pool()` éliminant toute accumulation de mémoire lors de la scrutation des étiquettes Finder ; intégration du compactage natif Darwin via `malloc_zone_pressure_relief` lors des périodes d'inactivité et à la fermeture des fenêtres ; limitation du gestionnaire de vignettes à 4 threads avec cache d'icônes optimisé
+- Curseur clignotant rétabli et focus automatique dans le visualiseur F3 et l'éditeur F4 : Correction des pertes de focus à l'ouverture en positionnant immédiatement le curseur dans la zone de texte pour une frappe instantanée au clavier ; rétablissement du curseur clignotant net de 1px, séparation des paramètres de curseur entre le visualiseur et l'éditeur, et ajout du raccourci F6 (`cm_ShowCaret`) pour basculer l'affichage du curseur dans le visualiseur universel
+- Sécurisation du cycle de vie des ressources et documentation à jour : Configuration de l'attribut `WA_DeleteOnClose` sur le visualiseur universel afin de libérer intégralement les ressources graphiques à la fermeture ; mise à jour du guide d'utilisation et des illustrations
 
 ## 2.3.1 (2026-10-06)
 

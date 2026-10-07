@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.1
+CurrentVersion: 2.3.2
 
 Release Note:
 ===========
+
+## 2.3.2 (2026-10-07)
+
+- PySide6-Laufzeitspeicheroptimierung & Darwin-Heap-Bereinigung: Einführung von Lazy-Proxying für umfangreiche Dialoge (`_make_lazy_dialog`) und PEP 562-Modulexporten zur deutlichen Reduzierung des Speicherbedarfs; Kapselung von Cocoa-Aufrufen in `objc.autorelease_pool()` zur Vermeidung schleichender Speicheranhäufung beim Finder-Tag-Polling; Integration der nativen Darwin-Speicherbereinigung (`malloc_zone_pressure_relief`) im Leerlauf und beim Schließen von Fenstern; Begrenzung des ThumbnailManagers auf 4 Threads sowie intelligentes Icon-Caching
+- Wiederherstellung des blinkenden Cursors & automatischer Fokus in F3-Betrachter und F4-Editor: Behebung von Fokusproblemen beim Öffnen des Betrachters oder Editors durch sofortige Fokussierung des Textpuffers für direkte Tastaturbedienung; Wiederherstellung des 1px blinkenden Cursors, Entkopplung der Cursor-Konfigurationen zwischen Betrachter und Editor sowie Unterstützung der Tastenkombination F6 (`cm_ShowCaret`) zum Umschalten der Cursor-Sichtbarkeit
+- Ressourcen-Lebenszyklus abgesichert & Dokumentation aktualisiert: Zuweisung von `WA_DeleteOnClose` für den Universal-Viewer zur vollständigen Freigabe von Grafikressourcen beim Schließen; Aktualisierung des Benutzerhandbuchs und der Dokumentationsgrafiken
 
 ## 2.3.1 (2026-10-06)
 

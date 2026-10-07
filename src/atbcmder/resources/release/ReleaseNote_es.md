@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.1
+CurrentVersion: 2.3.2
 
 Release Note:
 ===========
+
+## 2.3.2 (2026-10-07)
+
+- Optimización avanzada de memoria en tiempo de ejecución de PySide6 y compactación de memoria en macOS: Implementación de carga diferida mediante proxys (`_make_lazy_dialog`) y exportaciones PEP 562 para reducir drásticamente el consumo de memoria residente; encapsulación de llamadas a Cocoa/PyObjC en `objc.autorelease_pool()` para erradicar la fuga gradual de memoria durante el sondeo de etiquetas de Finder; integración del mecanismo nativo Darwin `malloc_zone_pressure_relief` para compactar el montón y devolver memoria al sistema en reposo o al cerrar ventanas; limitación de hilos del generador de miniaturas a 4 y optimización de caché de iconos
+- Restauración del cursor parpadeante y foco automático en el visor F3 y editor F4: Corrección de la pérdida de foco al abrir el visor y editor, situando automáticamente el foco en el búfer de texto para permitir la edición o navegación inmediata con el teclado; recuperación del cursor parpadeante de 1px visible, desacoplamiento de las opciones de cursor entre visor y editor, y atajo F6 (`cm_ShowCaret`) para alternar la visibilidad del cursor en el visor universal
+- Refuerzo del ciclo de vida de recursos y actualización de documentación: Incorporación del atributo `WA_DeleteOnClose` en el visor universal para garantizar la destrucción total del componente al cerrarse; actualización del manual de usuario y capturas ilustrativas
 
 ## 2.3.1 (2026-10-06)
 

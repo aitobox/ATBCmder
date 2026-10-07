@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.1
+CurrentVersion: 2.3.2
 
 Release Note:
 ===========
+
+## 2.3.2 (2026-10-07)
+
+- PySide6 Runtime Memory Optimization & Darwin Heap Compaction: Implemented lazy proxying for heavyweight secondary dialogs (`_make_lazy_dialog`) and PEP 562 module exports to dramatically reduce resident memory; wrapped Cocoa/PyObjC calls in `objc.autorelease_pool()` to eliminate memory accumulation during Finder color tag polling; added Darwin native heap compaction via `malloc_zone_pressure_relief` on idle timers and dialog closure; bounded ThumbnailManager to 4 worker threads with thread-safe decoding and multi-tier icon caching
+- Restored Blinking Caret & Automatic Focus in F3 Viewer & F4 Editor: Fixed focus loss upon opening the file viewer or editor by automatically focusing the text buffer upon activation for immediate keyboard interaction; restored the visible 1px blinking caret, decoupled viewer and editor caret settings, enabled caret display by default, and added F6 shortcut (`cm_ShowCaret`) to toggle caret visibility in Universal Viewer
+- Resource Lifecycle Hardening & Documentation Updates: Added `WA_DeleteOnClose` to Universal Viewer to guarantee complete widget destruction and memory reclamation on close; updated user guides and illustrative documentation assets
 
 ## 2.3.1 (2026-10-06)
 

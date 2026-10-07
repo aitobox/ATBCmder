@@ -491,6 +491,12 @@ class ImageViewerDialog(QMainWindow):
 
     def closeEvent(self, event) -> None:
         self._pixmap = QPixmap()
+        if hasattr(self, "_movie") and self._movie is not None:
+            try:
+                self._movie.stop()
+                self._movie = None
+            except Exception:
+                pass
         super().closeEvent(event)
         if event.isAccepted():
             self.closed.emit()

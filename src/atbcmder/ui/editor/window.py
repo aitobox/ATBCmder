@@ -1046,6 +1046,9 @@ class EditorWindow(QMainWindow):
                 self._unsubscribe_i18n()
             if self._modal_loop and self._modal_loop.isRunning():
                 self._modal_loop.quit()
+            if hasattr(self, "code_editor") and self.code_editor is not None:
+                self.code_editor.blockSignals(True)
+                self.code_editor.clear()
             self.closed.emit()
 
     def keyPressEvent(self, event: Any) -> None:

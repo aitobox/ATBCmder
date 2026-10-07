@@ -19,27 +19,130 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+import importlib
+
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from .base_panel import BaseViewerPanel
-from .data_panel import DataPanel
-from .document_panel import DocumentPanel
 from .file_navigator import ViewerFileNavigator
-from .image_panel import ImagePanel
-from .media_panel import MediaPanel
-from .pdf_panel import PdfPanel
-from .presentation_panel import PresentationPanel
-from .spreadsheet_panel import SpreadsheetPanel
-from .sqlite_panel import SqlitePanel
-from .markdown_panel import MarkdownPanel
-from .archive_panel import ArchiveInspectorPanel
-from .font_panel import FontPanel
-from .email_panel import EmailPanel
-from .notebook_panel import NotebookPanel
 from .text_panel import TextPanel
 
 _log = logging.getLogger(__name__)
+
+# Static extension-to-panel mapping for lazy module loading
+_EXT_TO_PANEL_MAP: dict[str, tuple[str, str]] = {
+    # ImagePanel
+    ".ico": ("image_panel", "ImagePanel"),
+    ".jfif": ("image_panel", "ImagePanel"),
+    ".webp": ("image_panel", "ImagePanel"),
+    ".svg": ("image_panel", "ImagePanel"),
+    ".bmp": ("image_panel", "ImagePanel"),
+    ".gif": ("image_panel", "ImagePanel"),
+    ".png": ("image_panel", "ImagePanel"),
+    ".jpg": ("image_panel", "ImagePanel"),
+    ".jpeg": ("image_panel", "ImagePanel"),
+    ".tiff": ("image_panel", "ImagePanel"),
+    ".tif": ("image_panel", "ImagePanel"),
+    ".heic": ("image_panel", "ImagePanel"),
+    ".heif": ("image_panel", "ImagePanel"),
+    ".cr2": ("image_panel", "ImagePanel"),
+    ".nef": ("image_panel", "ImagePanel"),
+    ".arw": ("image_panel", "ImagePanel"),
+    ".dng": ("image_panel", "ImagePanel"),
+    ".rw2": ("image_panel", "ImagePanel"),
+    ".orf": ("image_panel", "ImagePanel"),
+    ".psd": ("image_panel", "ImagePanel"),
+
+    # MediaPanel
+    ".mp3": ("media_panel", "MediaPanel"),
+    ".wav": ("media_panel", "MediaPanel"),
+    ".ogg": ("media_panel", "MediaPanel"),
+    ".flac": ("media_panel", "MediaPanel"),
+    ".m4a": ("media_panel", "MediaPanel"),
+    ".aac": ("media_panel", "MediaPanel"),
+    ".wma": ("media_panel", "MediaPanel"),
+    ".mp4": ("media_panel", "MediaPanel"),
+    ".mkv": ("media_panel", "MediaPanel"),
+    ".avi": ("media_panel", "MediaPanel"),
+    ".mov": ("media_panel", "MediaPanel"),
+    ".wmv": ("media_panel", "MediaPanel"),
+    ".webm": ("media_panel", "MediaPanel"),
+    ".m4v": ("media_panel", "MediaPanel"),
+    ".ts": ("media_panel", "MediaPanel"),
+    ".mp2": ("media_panel", "MediaPanel"),
+    ".flv": ("media_panel", "MediaPanel"),
+    ".opus": ("media_panel", "MediaPanel"),
+    ".ape": ("media_panel", "MediaPanel"),
+    ".aiff": ("media_panel", "MediaPanel"),
+
+    # SpreadsheetPanel
+    ".csv": ("spreadsheet_panel", "SpreadsheetPanel"),
+    ".tsv": ("spreadsheet_panel", "SpreadsheetPanel"),
+    ".xlsx": ("spreadsheet_panel", "SpreadsheetPanel"),
+    ".xls": ("spreadsheet_panel", "SpreadsheetPanel"),
+
+    # DocumentPanel
+    ".docx": ("document_panel", "DocumentPanel"),
+    ".doc": ("document_panel", "DocumentPanel"),
+    ".rtf": ("document_panel", "DocumentPanel"),
+    ".odt": ("document_panel", "DocumentPanel"),
+
+    # PresentationPanel
+    ".pptx": ("presentation_panel", "PresentationPanel"),
+    ".ppt": ("presentation_panel", "PresentationPanel"),
+
+    # SqlitePanel
+    ".sqlite": ("sqlite_panel", "SqlitePanel"),
+    ".sqlite3": ("sqlite_panel", "SqlitePanel"),
+    ".db": ("sqlite_panel", "SqlitePanel"),
+
+    # MarkdownPanel
+    ".md": ("markdown_panel", "MarkdownPanel"),
+    ".markdown": ("markdown_panel", "MarkdownPanel"),
+
+    # ArchiveInspectorPanel
+    ".zip": ("archive_panel", "ArchiveInspectorPanel"),
+    ".tar": ("archive_panel", "ArchiveInspectorPanel"),
+    ".gz": ("archive_panel", "ArchiveInspectorPanel"),
+    ".tgz": ("archive_panel", "ArchiveInspectorPanel"),
+    ".bz2": ("archive_panel", "ArchiveInspectorPanel"),
+    ".tbz2": ("archive_panel", "ArchiveInspectorPanel"),
+    ".xz": ("archive_panel", "ArchiveInspectorPanel"),
+    ".txz": ("archive_panel", "ArchiveInspectorPanel"),
+    ".7z": ("archive_panel", "ArchiveInspectorPanel"),
+    ".rar": ("archive_panel", "ArchiveInspectorPanel"),
+    ".iso": ("archive_panel", "ArchiveInspectorPanel"),
+    ".cpio": ("archive_panel", "ArchiveInspectorPanel"),
+    ".cab": ("archive_panel", "ArchiveInspectorPanel"),
+    ".lzma": ("archive_panel", "ArchiveInspectorPanel"),
+    ".zst": ("archive_panel", "ArchiveInspectorPanel"),
+    ".lz4": ("archive_panel", "ArchiveInspectorPanel"),
+    ".whl": ("archive_panel", "ArchiveInspectorPanel"),
+    ".jar": ("archive_panel", "ArchiveInspectorPanel"),
+    ".apk": ("archive_panel", "ArchiveInspectorPanel"),
+
+    # FontPanel
+    ".ttf": ("font_panel", "FontPanel"),
+    ".otf": ("font_panel", "FontPanel"),
+    ".woff": ("font_panel", "FontPanel"),
+    ".woff2": ("font_panel", "FontPanel"),
+    ".ttc": ("font_panel", "FontPanel"),
+
+    # EmailPanel
+    ".eml": ("email_panel", "EmailPanel"),
+
+    # NotebookPanel
+    ".ipynb": ("notebook_panel", "NotebookPanel"),
+
+    # DataPanel
+    ".json": ("data_panel", "DataPanel"),
+    ".toml": ("data_panel", "DataPanel"),
+    ".yaml": ("data_panel", "DataPanel"),
+    ".yml": ("data_panel", "DataPanel"),
+    ".xml": ("data_panel", "DataPanel"),
+    ".plist": ("data_panel", "DataPanel"),
+}
 
 
 class UniversalViewerDialog(QMainWindow):
@@ -258,42 +361,29 @@ class UniversalViewerDialog(QMainWindow):
             current.retranslate_ui()
 
     def _panel_class_for_ext(self, ext: str) -> type[BaseViewerPanel]:
-        """Determine panel class corresponding to file extension."""
-        if ext in ImagePanel.SUPPORTED_EXTENSIONS:
-            return ImagePanel
-        if ext in PdfPanel.SUPPORTED_EXTENSIONS:
+        """Determine panel class corresponding to file extension lazily."""
+        ext_lower = ext.lower()
+        if ext_lower == ".epub":
+            from .epub_panel import get_epub_panel_class
+            return get_epub_panel_class()
+
+        if ext_lower == ".pdf":
             try:
                 from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
+                from .pdf_panel import PdfPanel
                 return PdfPanel
             except ImportError:
-                pass
-        from .epub_panel import get_epub_panel_class, EpubPanel
-        if ext in EpubPanel.SUPPORTED_EXTENSIONS:
-            return get_epub_panel_class()
-        if ext in MediaPanel.SUPPORTED_EXTENSIONS:
-            return MediaPanel
-        if ext in SpreadsheetPanel.SUPPORTED_EXTENSIONS:
-            return SpreadsheetPanel
-        if ext in DocumentPanel.SUPPORTED_EXTENSIONS:
-            return DocumentPanel
-        if ext in PresentationPanel.SUPPORTED_EXTENSIONS:
-            return PresentationPanel
-        if ext in SqlitePanel.SUPPORTED_EXTENSIONS:
-            return SqlitePanel
-        if ext in MarkdownPanel.SUPPORTED_EXTENSIONS:
-            return MarkdownPanel
-        if ext in ArchiveInspectorPanel.SUPPORTED_EXTENSIONS:
-            return ArchiveInspectorPanel
-        if ext in FontPanel.SUPPORTED_EXTENSIONS:
-            return FontPanel
-        if ext in EmailPanel.SUPPORTED_EXTENSIONS:
-            return EmailPanel
-        if ext in NotebookPanel.SUPPORTED_EXTENSIONS:
-            return NotebookPanel
-        if ext in DataPanel.SUPPORTED_EXTENSIONS:
-            return DataPanel
-        if ext in TextPanel.SUPPORTED_EXTENSIONS:
-            return TextPanel
+                return TextPanel
+
+        entry = _EXT_TO_PANEL_MAP.get(ext_lower)
+        if entry:
+            mod_name, cls_name = entry
+            mod = importlib.import_module(f".{mod_name}", __package__)
+            item = getattr(mod, cls_name)
+            if callable(item) and not isinstance(item, type):
+                return item()
+            return item
+
         return TextPanel
 
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
@@ -308,13 +398,13 @@ class UniversalViewerDialog(QMainWindow):
         if not hasattr(self, "toolbar") or not self.toolbar:
             return
 
-        from .epub_panel import EpubPanel, SimpleEpubPanel
-        if isinstance(panel, (MediaPanel, PdfPanel, EpubPanel, SimpleEpubPanel)):
+        panel_type = type(panel).__name__ if panel else ""
+        if panel_type in ("MediaPanel", "PdfPanel", "EpubPanel", "SimpleEpubPanel"):
             self.toolbar.hide()
             return
 
         self.toolbar.show()
-        is_text = isinstance(panel, TextPanel)
+        is_text = panel_type == "TextPanel"
 
         # Text-only actions
         self._action_text_mode.setVisible(is_text)
@@ -451,7 +541,13 @@ class UniversalViewerDialog(QMainWindow):
                     widget.cleanup()
                 except Exception:
                     _log.exception("Error cleaning up panel %s", type(widget).__name__)
+            try:
+                widget.deleteLater()
+            except Exception:
+                pass
         super().closeEvent(event)
+        if event.isAccepted():
+            self.closed.emit()
 
     def open_with_system(self) -> bool:
         """Open the currently viewed file with the operating system default application."""
@@ -705,15 +801,3 @@ class UniversalViewerDialog(QMainWindow):
                 return
 
         super().keyPressEvent(event)
-
-    def closeEvent(self, event) -> None:
-        """Clean up active panel resources on close."""
-        current = self.stack.currentWidget()
-        if hasattr(current, "cleanup") and callable(getattr(current, "cleanup")):
-            try:
-                current.cleanup()
-            except Exception:
-                pass
-        super().closeEvent(event)
-        if event.isAccepted():
-            self.closed.emit()

@@ -14,9 +14,9 @@ import time
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Any
 
-from PySide6.QtCore import Qt, QObject, QThread, Signal, QSize
+from PySide6.QtCore import Qt, QObject, QThreadPool, QRunnable, Signal, QSize
 from PySide6.QtGui import QPixmap, QImage
 
 from atbcmder.core.config import Config
@@ -55,13 +55,17 @@ class ThumbnailRequest:
 # Thumbnail manager
 # ---------------------------------------------------------------------------
 
-class _ThumbnailWorker(QThread):
-    """Background worker that generates a single thumbnail."""
+class _ThumbnailSignals(QObject):
+    done = Signal(str, object)  # (filepath, pixmap or null)
 
-    done = Signal(str, QPixmap)  # (filepath, pixmap or null)
+
+class _ThumbnailRunnable(QRunnable):
+    """Background QRunnable worker that generates a single thumbnail."""
 
     def __init__(self, filepath: str, size: int, cache_dir: Path) -> None:
         super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _ThumbnailSignals()
         self._filepath = filepath
         self._size = size
         self._cache_dir = cache_dir
@@ -74,11 +78,11 @@ class _ThumbnailWorker(QThread):
         if self._cancelled:
             return
         try:
-            pixmap = ThumbnailManager._generate_image(self._filepath, self._size)
+            qimage = ThumbnailManager._generate_image(self._filepath, self._size)
         except Exception:
-            pixmap = None
+            qimage = None
         if not self._cancelled:
-            self.done.emit(self._filepath, pixmap or QPixmap())
+            self.signals.done.emit(self._filepath, qimage)
 
 
 class ThumbnailManager(QObject):
@@ -92,8 +96,11 @@ class ThumbnailManager(QObject):
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._memory_cache: OrderedDict[str, QPixmap] = OrderedDict()
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
-        # C3-1: track in-flight workers to avoid duplicate decode for same file
-        self._in_flight: dict[str, _ThumbnailWorker] = {}
+        # Dedicated bounded thread pool for thumbnail decoding
+        self._thread_pool = QThreadPool(self)
+        self._thread_pool.setMaxThreadCount(4)
+        # Track in-flight runnable workers to avoid duplicate decode for same file
+        self._in_flight: dict[str, _ThumbnailRunnable] = {}
 
     @property
     def _cache_order(self) -> list[str]:
@@ -137,13 +144,15 @@ class ThumbnailManager(QObject):
                 return pixmap
 
         # Generate
-        pixmap = self._generate(filepath, size)
-        if pixmap is not None:
+        qimage = self._generate(filepath, size)
+        if qimage is not None and not qimage.isNull():
+            pixmap = QPixmap.fromImage(qimage)
             # Save to disk
             pixmap.save(str(disk_path))
             self._store(cache_key, pixmap)
+            return pixmap
 
-        return pixmap
+        return None
 
     def request_async(self, filepath: str, size: int = DEFAULT_SIZE) -> None:
         """Generate thumbnail in background. Emits ``thumbnail_ready`` when done.
@@ -165,11 +174,17 @@ class ThumbnailManager(QObject):
         if key in self._in_flight:
             return
 
-        worker = _ThumbnailWorker(filepath, size, self._cache_dir)
-        self._in_flight[key] = worker
+        runnable = _ThumbnailRunnable(filepath, size, self._cache_dir)
+        self._in_flight[key] = runnable
 
-        def _on_done(path: str, pixmap: QPixmap) -> None:
+        def _on_done(path: str, qimage_or_pixmap: Any) -> None:
             self._in_flight.pop(key, None)
+            pixmap: Optional[QPixmap] = None
+            if isinstance(qimage_or_pixmap, QPixmap):
+                pixmap = qimage_or_pixmap
+            elif isinstance(qimage_or_pixmap, QImage) and not qimage_or_pixmap.isNull():
+                pixmap = QPixmap.fromImage(qimage_or_pixmap)
+
             if pixmap is not None and not pixmap.isNull():
                 try:
                     mtime = os.path.getmtime(path)
@@ -180,20 +195,24 @@ class ThumbnailManager(QObject):
                 disk_path = self._cache_dir / f"{req.cache_key()}.png"
                 if not disk_path.exists():
                     pixmap.save(str(disk_path))
-            self.thumbnail_ready.emit(path, pixmap)
+            self.thumbnail_ready.emit(path, pixmap or QPixmap())
 
-        worker.done.connect(_on_done, Qt.ConnectionType.QueuedConnection)
-        worker.start()
+        runnable.signals.done.connect(_on_done, Qt.ConnectionType.QueuedConnection)
+        self._thread_pool.start(runnable)
 
     def cancel_pending(self, prefix_path: str = "") -> None:
         """Cancel all pending workers whose filepath starts with *prefix_path*."""
         keys_to_cancel = [k for k in self._in_flight if not prefix_path or k.startswith(prefix_path)]
         for key in keys_to_cancel:
-            worker = self._in_flight.pop(key, None)
-            if worker is not None:
-                worker.cancel()
-                worker.quit()
-                worker.wait(200)
+            runnable = self._in_flight.pop(key, None)
+            if runnable is not None:
+                runnable.cancel()
+
+    def shutdown(self) -> None:
+        """Cancel pending tasks and wait for the thread pool to finish."""
+        self.cancel_pending()
+        self._thread_pool.clear()
+        self._thread_pool.waitForDone(200)
 
     def clear_cache(self) -> None:
         """Clear all cached thumbnails (memory + disk)."""
@@ -212,8 +231,8 @@ class ThumbnailManager(QObject):
 
     # --- generation ---
 
-    def _generate(self, filepath: str, size: int) -> Optional[QPixmap]:
-        """Generate a thumbnail from *filepath*."""
+    def _generate(self, filepath: str, size: int) -> Optional[QImage]:
+        """Generate a thumbnail image from *filepath*."""
         ext = Path(filepath).suffix.lower()
 
         if ext in SUPPORTED_EXTENSIONS:
@@ -221,8 +240,8 @@ class ThumbnailManager(QObject):
         return None
 
     @staticmethod
-    def _generate_image(filepath: str, size: int) -> Optional[QPixmap]:
-        """Generate an image thumbnail using PIL or QImage."""
+    def _generate_image(filepath: str, size: int) -> Optional[QImage]:
+        """Generate an image thumbnail using PIL or QImage (thread-safe, returns QImage)."""
         # Try PIL first
         try:
             from PIL import Image  # type: ignore[import-untyped]
@@ -230,16 +249,15 @@ class ThumbnailManager(QObject):
 
             img = Image.open(filepath)
             img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-            # Convert to QPixmap natively using ImageQt
-            qimage = ImageQt(img)
-            return QPixmap.fromImage(qimage)
+            # Convert to QImage natively using ImageQt
+            return QImage(ImageQt(img))
         except Exception as e:
             logging.debug("PIL thumbnail generation failed for %s: %s", filepath, e)
 
-        # Fall back to QPixmap directly
-        pixmap = QPixmap(filepath)
-        if not pixmap.isNull():
-            return pixmap.scaled(
+        # Fall back to QImage directly (thread-safe on worker threads)
+        qimg = QImage(filepath)
+        if not qimg.isNull():
+            return qimg.scaled(
                 size, size,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation,

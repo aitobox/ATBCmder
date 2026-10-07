@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
-from PySide6.QtMultimedia import QMediaPlayer
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
@@ -66,24 +65,71 @@ from ..utils.path_utils import expand_path, expand_user, real_home
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
+from typing import TYPE_CHECKING
+
 from .utils import get_action_icon, get_app_icon, get_tray_icon
-from .dialogs import AboutDialog, DirConflictDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog, ReleaseNotesDialog, WhatsNewDialog
-from .universal_viewer import UniversalViewerDialog
-from .image_viewer import ImageViewerDialog, is_image_file
-from .editor import EditorDialog, EditorWindow
-from .audio_player_dialog import AudioPlayerDialog
+from .dialogs import DirConflictDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
+from .image_viewer import is_image_file
 from .rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 from .tooltip_registry import TooltipData, get_tooltip_data
-from .search_dlg import SearchDialog
-from .multi_rename import MultiRenameDialog
-from .properties_dlg import PropertiesDialog
-from .checksum_dlg import ChecksumDialog
-from .split_link_dlg import SplitLinkDialog
-from .sync_dirs_dlg import SyncDirsDialog
-from .archive_dlg import ArchiveDialog
-from .diff_viewer import DiffViewerDialog
-from .copy_dialog import CopyDialog
-from .queue_viewer import QueueViewerDialog
+
+def _make_lazy_dialog(module_path: str, class_name: str):
+    """Create a lazy class proxy that loads the target class only on first instantiation or attr access.
+
+    This keeps app startup and initial import memory small while allowing tests to
+    patch `atbcmder.ui.main_window.<ClassName>` directly.
+    """
+    class _LazyMeta(type):
+        def __getattr__(cls, attr):
+            mod = __import__(module_path, fromlist=[class_name])
+            real = getattr(mod, class_name)
+            globals()[class_name] = real
+            return getattr(real, attr)
+
+        def __instancecheck__(cls, instance):
+            mod = __import__(module_path, fromlist=[class_name])
+            real = getattr(mod, class_name)
+            globals()[class_name] = real
+            return isinstance(instance, real)
+
+        def __subclasscheck__(cls, subclass):
+            mod = __import__(module_path, fromlist=[class_name])
+            real = getattr(mod, class_name)
+            globals()[class_name] = real
+            return issubclass(subclass, real)
+
+    class _LazyProxy(metaclass=_LazyMeta):
+        def __new__(cls, *args, **kwargs):
+            mod = __import__(module_path, fromlist=[class_name])
+            real = getattr(mod, class_name)
+            globals()[class_name] = real
+            return real(*args, **kwargs)
+
+    _LazyProxy.__name__ = class_name
+    _LazyProxy.__qualname__ = class_name
+    _LazyProxy.__doc__ = f"Lazy proxy for {module_path}.{class_name}"
+    return _LazyProxy
+
+
+UniversalViewerDialog = _make_lazy_dialog("atbcmder.ui.universal_viewer", "UniversalViewerDialog")
+ImageViewerDialog = _make_lazy_dialog("atbcmder.ui.image_viewer", "ImageViewerDialog")
+EditorDialog = _make_lazy_dialog("atbcmder.ui.editor", "EditorDialog")
+EditorWindow = _make_lazy_dialog("atbcmder.ui.editor", "EditorWindow")
+AudioPlayerDialog = _make_lazy_dialog("atbcmder.ui.audio_player_dialog", "AudioPlayerDialog")
+SearchDialog = _make_lazy_dialog("atbcmder.ui.search_dlg", "SearchDialog")
+MultiRenameDialog = _make_lazy_dialog("atbcmder.ui.multi_rename", "MultiRenameDialog")
+PropertiesDialog = _make_lazy_dialog("atbcmder.ui.properties_dlg", "PropertiesDialog")
+ChecksumDialog = _make_lazy_dialog("atbcmder.ui.checksum_dlg", "ChecksumDialog")
+SplitLinkDialog = _make_lazy_dialog("atbcmder.ui.split_link_dlg", "SplitLinkDialog")
+SyncDirsDialog = _make_lazy_dialog("atbcmder.ui.sync_dirs_dlg", "SyncDirsDialog")
+ArchiveDialog = _make_lazy_dialog("atbcmder.ui.archive_dlg", "ArchiveDialog")
+DiffViewerDialog = _make_lazy_dialog("atbcmder.ui.diff_viewer", "DiffViewerDialog")
+CopyDialog = _make_lazy_dialog("atbcmder.ui.copy_dialog", "CopyDialog")
+QueueViewerDialog = _make_lazy_dialog("atbcmder.ui.queue_viewer", "QueueViewerDialog")
+AboutDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "AboutDialog")
+ReleaseNotesDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "ReleaseNotesDialog")
+WhatsNewDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "WhatsNewDialog")
+
 from ..core.transfer_queue import TransferTask, get_queue_manager
 from ..vfs.session_cache import VFSSessionCache
 from ..vfs.base_network import parse_vfs_url, BaseNetworkVFS
@@ -508,6 +554,13 @@ class MainWindow(QMainWindow):
         self.left_panel.active_item_changed.connect(self._on_active_item_changed)
         self.right_panel.active_item_changed.connect(self._on_active_item_changed)
 
+        # Periodic background memory compaction timer (every 60 seconds)
+        from ..platform.macos_memory import compact_memory
+        self._memory_compaction_timer = QTimer(self)
+        self._memory_compaction_timer.setInterval(60000)
+        self._memory_compaction_timer.timeout.connect(compact_memory)
+        self._memory_compaction_timer.start()
+
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
         self.right_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
@@ -846,7 +899,6 @@ class MainWindow(QMainWindow):
                 return
         except ImportError:
             pass
-        from .dialogs import ReleaseNotesDialog
         dlg = ReleaseNotesDialog(self, from_version=from_version, target_version=__version__)
         dlg.exec()
 
@@ -2787,8 +2839,14 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed viewer widget (C++ object deleted): %s", exc)
         self._open_viewers = valid_viewers
         self._open_viewers.append(viewer)
+        def _on_viewer_closed(v=viewer) -> None:
+            if v in self._open_viewers:
+                self._open_viewers.remove(v)
+            from ..platform.macos_memory import compact_memory
+            QTimer.singleShot(200, compact_memory)
+
         if hasattr(viewer, "closed"):
-            viewer.closed.connect(lambda: self._open_viewers.remove(viewer) if viewer in self._open_viewers else None)
+            viewer.closed.connect(_on_viewer_closed)
         viewer.show()
         viewer.raise_()
         viewer.activateWindow()
@@ -2808,8 +2866,15 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed editor widget (C++ object deleted): %s", exc)
         self._open_editors = valid_editors
         self._open_editors.append(editor)
+
+        def _on_editor_closed(e=editor) -> None:
+            if e in self._open_editors:
+                self._open_editors.remove(e)
+            from ..platform.macos_memory import compact_memory
+            QTimer.singleShot(200, compact_memory)
+
         if hasattr(editor, "closed"):
-            editor.closed.connect(lambda: self._open_editors.remove(editor) if editor in self._open_editors else None)
+            editor.closed.connect(_on_editor_closed)
         editor.show()
         editor.raise_()
         editor.activateWindow()
@@ -3238,7 +3303,6 @@ class MainWindow(QMainWindow):
                         QDesktopServices.openUrl(QUrl.fromLocalFile(mounted_path))
                         return
 
-                    from atbcmder.ui.universal_viewer import UniversalViewerDialog
                     viewer = UniversalViewerDialog(mounted_path, self)
                     self._show_viewer(viewer)
                     return
@@ -3269,7 +3333,6 @@ class MainWindow(QMainWindow):
             QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path))
             return
 
-        from atbcmder.ui.universal_viewer import UniversalViewerDialog
         dlg = UniversalViewerDialog(tmp_path, self)
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         dlg.destroyed.connect(lambda: _cleanup_temp())
@@ -3843,6 +3906,7 @@ class MainWindow(QMainWindow):
             self._audio_prev_btn.setToolTip(tr("Previous Track"))
             self._audio_prev_btn.clicked.connect(lambda: self._active_audio_player.play_previous() if self._active_audio_player else None)
 
+            from PySide6.QtMultimedia import QMediaPlayer
             self._audio_play_btn = QToolButton()
             self._audio_play_btn.setText("⏸" if self._active_audio_player and self._active_audio_player.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState else "▶")
             self._audio_play_btn.setToolTip(tr("Play / Pause"))
@@ -3899,6 +3963,7 @@ class MainWindow(QMainWindow):
 
     def _update_audio_play_btn_state(self, state: QMediaPlayer.PlaybackState) -> None:
         if hasattr(self, '_audio_play_btn'):
+            from PySide6.QtMultimedia import QMediaPlayer
             self._audio_play_btn.setText("⏸" if state == QMediaPlayer.PlaybackState.PlayingState else "▶")
 
     def _update_audio_marquee(self) -> None:
@@ -5597,7 +5662,6 @@ class MainWindow(QMainWindow):
 
     def cmd_AddNewSearch(self) -> None:
         """Open a new independent search dialog instance."""
-        from .search_dlg import SearchDialog
         path = self.active_panel.current_model().current_path if self.active_panel.current_model() else os.getcwd()
         if path.startswith("search://"):
             from ..core.config import _default_panel_path
@@ -8101,3 +8165,20 @@ class MainWindow(QMainWindow):
         if event.isAccepted() and not getattr(self, "_skip_app_quit", False):
             self.hide()
             QTimer.singleShot(0, QApplication.instance().quit)
+
+
+# ------------------------------------------------------------------------------
+# Module-level PEP 562 lazy exports for dialog classes
+# ------------------------------------------------------------------------------
+_LAZY_MODULE_DIALOGS = {
+    "QMediaPlayer": lambda: __import__("PySide6.QtMultimedia", fromlist=["QMediaPlayer"]).QMediaPlayer,
+}
+
+
+def __getattr__(name: str):
+    if name in _LAZY_MODULE_DIALOGS:
+        val = _LAZY_MODULE_DIALOGS[name]()
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+

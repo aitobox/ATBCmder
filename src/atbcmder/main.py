@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import atexit
 import multiprocessing
+import os
 import sys
 
 # Patch six._SixMetaPathImporter for Python 3.12 + PySide6 shibokensupport compatibility
@@ -187,18 +188,31 @@ def main() -> None:
         sys.exit(0)
 
     # Register custom URL schemes before QApplication is created (Qt6 requirement).
-    # epub:// is used by EpubUrlSchemeHandler to serve in-EPUB resources.
-    try:
-        from PySide6.QtWebEngineCore import QWebEngineUrlScheme
-        _epub_scheme = QWebEngineUrlScheme(b"epub")
-        _epub_scheme.setFlags(
-            QWebEngineUrlScheme.Flag.SecureScheme
-            | QWebEngineUrlScheme.Flag.LocalScheme
-            | QWebEngineUrlScheme.Flag.LocalAccessAllowed
-        )
-        QWebEngineUrlScheme.registerScheme(_epub_scheme)
-    except ImportError:
-        pass  # PySide6-WebEngine not installed — EPUB viewer will show install hint
+    # epub:// is used by EpubUrlSchemeHandler to serve in-EPUB resources when WebEngine is enabled.
+    # To save ~100MB RAM, only register if WebEngine is explicitly enabled.
+    enable_webengine = (
+        os.environ.get("ATBCMDER_ENABLE_WEBENGINE", "").lower() in ("1", "true", "yes")
+        or any(arg.startswith("--epub-reader=webengine") for arg in sys.argv)
+    )
+    if not enable_webengine:
+        try:
+            from .core.config import Config
+            enable_webengine = (Config().get("viewer", "force_epub_reader", default=None) == "webengine")
+        except Exception:
+            pass
+
+    if enable_webengine:
+        try:
+            from PySide6.QtWebEngineCore import QWebEngineUrlScheme
+            _epub_scheme = QWebEngineUrlScheme(b"epub")
+            _epub_scheme.setFlags(
+                QWebEngineUrlScheme.Flag.SecureScheme
+                | QWebEngineUrlScheme.Flag.LocalScheme
+                | QWebEngineUrlScheme.Flag.LocalAccessAllowed
+            )
+            QWebEngineUrlScheme.registerScheme(_epub_scheme)
+        except ImportError:
+            pass  # PySide6-WebEngine not installed — EPUB viewer will show install hint
 
     app = QApplication(sys.argv)
 

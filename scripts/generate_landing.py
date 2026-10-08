@@ -291,7 +291,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <a href="#system-tools">系统工具</a>
             <a href="#instant-search">极速搜索</a>
         </nav>
-        <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-app-store">在 Mac App Store 下载</a>
+        <div style="display: flex; gap: 1rem;">
+            <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-app-store">在 Mac App Store 下载</a>
+            <a href="https://cmder.aitobox.com" target="_blank" class="btn-app-store" style="background-color: transparent; border: 1px solid var(--text-primary); color: var(--text-primary);">User Guide</a>
+        </div>
     </div>
 </header>
 
@@ -305,6 +308,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         
         <div class="hero-actions">
             <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-primary">在 Mac App Store 下载</a>
+            <a href="https://cmder.aitobox.com" target="_blank" class="btn-secondary">User Guide</a>
             <a href="#dual-panel" class="btn-secondary">探索 5 大核心工作流 ↓</a>
         </div>
 
@@ -499,7 +503,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <section class="conversion-banner">
         <div class="container">
             <h2>准备好升级你的 Mac 文件管理体验了吗？</h2>
-            <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-primary" style="background: white; color: var(--text-primary);">在 Mac App Store 下载</a>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-primary" style="background: white; color: var(--text-primary);">在 Mac App Store 下载</a>
+                <a href="https://cmder.aitobox.com" target="_blank" class="btn-primary" style="background: transparent; color: white; border: 1px solid white;">User Guide</a>
+            </div>
         </div>
     </section>
 </main>
@@ -507,10 +514,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <footer>
     <div class="container">
         <p>© 2026 ATBCmder. All rights reserved.</p>
-        <p style="margin-top: 1rem;">
-            <a href="https://github.com/doublecmd/doublecmd">GitHub Repo</a> | 
-            <a href="../guide/en/index.md">User Guide</a>
-        </p>
     </div>
 </footer>
 

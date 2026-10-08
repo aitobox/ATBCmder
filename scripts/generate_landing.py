@@ -283,7 +283,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
 <header>
     <div class="container header-content">
-        <div class="brand">ATBCmder <span class="version-pill">v1.0 macOS Native</span></div>
+        <div class="brand">ATBCmder <span class="version-pill">macOS Native</span></div>
         <nav>
             <a href="#dual-panel">双面板</a>
             <a href="#universal-preview">全能预览</a>

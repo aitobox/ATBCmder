@@ -1,1 +1,54 @@
-<meta http-equiv="refresh" content="0; url=docs/landing/index.html" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATBCmder - Redirecting...</title>
+    <script>
+        (function() {
+            // Supported locales in our system
+            const supportedLocales = ['en', 'zh_CN']; // We will dynamically update this list in Task 4
+
+            function getLocale() {
+                const userLang = navigator.language || navigator.userLanguage || 'en';
+                const normalized = userLang.replace('-', '_'); // e.g. zh-CN to zh_CN
+                
+                // Exact match (zh_CN)
+                if (supportedLocales.includes(normalized)) {
+                    return normalized;
+                }
+                
+                // Prefix match (fr_FR -> fr)
+                const prefix = normalized.split('_')[0];
+                if (supportedLocales.includes(prefix)) {
+                    return prefix;
+                }
+                
+                // Fallback
+                return 'en';
+            }
+
+            const targetLocale = getLocale();
+            window.location.replace('docs/landing/' + targetLocale + '/index.html');
+        })();
+    </script>
+    <style>
+        body { font-family: -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8fafc; color: #475569; }
+        .container { text-align: center; }
+        a { color: #0071e3; text-decoration: none; font-weight: 500; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Redirecting to your language...</h2>
+        <noscript>
+            <p>If you are not redirected automatically, please choose your language:</p>
+            <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                <li><a href="docs/landing/en/index.html">English</a></li>
+                <li><a href="docs/landing/zh_CN/index.html">简体中文</a></li>
+            </ul>
+        </noscript>
+    </div>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh_TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATBCmder — Two panels. Zero clicks. 專為 macOS 打造的高能雙面板檔案指揮中心</title>
+    <style>
+        :root {
+            --bg-base: #f8fafc;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1rem; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; text-align: center; }
+        p { font-size: 1.125rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto; }
+
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+            background: var(--bg-surface); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); padding: 1rem 0;
+        }
+
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .version-pill { font-size: 0.75rem; background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 1rem; color: #475569; }
+
+        nav { display: flex; gap: 1.5rem; }
+        nav a { text-decoration: none; color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: var(--accent-blue); }
+
+        .btn-app-store {
+            background-color: var(--text-primary); color: white; padding: 0.6rem 1.2rem;
+            border-radius: 2rem; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-app-store:hover { background-color: #000; transform: scale(1.02); }
+
+        .hero { padding-top: 8rem; padding-bottom: 5rem; text-align: center; }
+        .hero-banner {
+            display: inline-block; background: #e0f2fe; color: var(--accent-blue); padding: 0.5rem 1rem;
+            border-radius: 2rem; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem;
+        }
+        .hero p { margin-bottom: 2rem; }
+        .hero-actions { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; }
+        .btn-primary {
+            background-color: var(--accent-blue); color: white; padding: 0.8rem 1.5rem; border-radius: 2rem;
+            text-decoration: none; font-weight: 600; font-size: 1rem; transition: background-color 0.2s;
+        }
+        .btn-primary:hover { background-color: var(--accent-blue-hover); }
+        .btn-secondary {
+            background-color: white; color: var(--text-primary); border: 1px solid #cbd5e1; padding: 0.8rem 1.5rem;
+            border-radius: 2rem; text-decoration: none; font-weight: 600; font-size: 1rem; transition: border-color 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--text-primary); }
+
+        .mac-window {
+            background: white; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden; border: 1px solid rgba(0,0,0,0.1); position: relative; margin: 0 auto;
+        }
+        .title-bar { height: 38px; background: #f1f1f1; display: flex; align-items: center; padding: 0 1rem; border-bottom: 1px solid #ddd; }
+        .traffic-lights { display: flex; gap: 8px; }
+        .traffic-light { width: 12px; height: 12px; border-radius: 50%; }
+        .traffic-light.red { background: #ff5f56; }
+        .traffic-light.yellow { background: #ffbd2e; }
+        .traffic-light.green { background: #27c93f; }
+        .mac-window img { display: block; width: 100%; height: auto; cursor: zoom-in; transition: opacity 0.3s ease; }
+
+        .hotspot-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; margin-bottom: 2rem; }
+        .badge-hotspot {
+            background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.875rem;
+            font-weight: 500; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .theme-section { padding: 6rem 0; border-top: 1px solid #e2e8f0; }
+        .theme-section:nth-child(even) { background-color: white; }
+
+        .tabs-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .pill-tab {
+            background: #f1f5f9; border: none; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.875rem;
+            font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all 0.2s;
+        }
+        .pill-tab:hover { background: #e2e8f0; }
+        .pill-tab.active { background: var(--text-primary); color: white; }
+
+        .spec-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 4rem; }
+        .spec-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; }
+        .spec-card h3 { margin-bottom: 1rem; color: var(--text-primary); }
+        .spec-card p { font-size: 1rem; color: var(--text-secondary); margin: 0; }
+
+        .conversion-banner { background: var(--text-primary); color: white; padding: 6rem 0; text-align: center; }
+        .conversion-banner h2 { color: white; margin-bottom: 2rem; }
+        footer { background: #0f172a; color: #94a3b8; padding: 3rem 0; text-align: center; font-size: 0.875rem; }
+
+        .lightbox-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px); z-index: 1000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .lightbox-modal.active { opacity: 1; pointer-events: auto; }
+        .lightbox-content { max-width: 90%; max-height: 90%; position: relative; }
+        .lightbox-img { max-width: 100%; max-height: 90vh; border-radius: 8px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .lightbox-close { position: absolute; top: -40px; right: 0; background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+
+        @media (max-width: 768px) { nav { display: none; } .hero-actions { flex-direction: column; padding: 0 2rem; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="brand">ATBCmder <span class="version-pill">macOS Native</span></div>
+        <nav>
+            <a href="#dual-panel">雙面板</a>
+            <a href="#universal-preview">全能預覽</a>
+            <a href="#remote-vfs">遠端檔案</a>
+            <a href="#system-tools">系統工具</a>
+            <a href="#instant-search">極速搜尋</a>
+        </nav>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-app-store">在 Mac App Store 下載</a>
+            <a href="https://cmder.aitobox.com" target="_blank" class="btn-app-store" style="background-color: transparent; border: 1px solid var(--text-primary); color: var(--text-primary);">使用指南</a>
+            <a href="mailto:cmder@aitobox.com" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">聯絡我們</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero container">
+        <div class="hero-banner">🚀 專為 macOS 深度打造 · 原生支援 Apple Silicon (M1-M4) & Intel (x86_64) 雙架構 · 極客雙面板效率利器</div>
+        <h1>Two panels. Zero clicks.</h1>
+        <h2>重新掌控你的 Mac 檔案系統</h2>
+        <p>告別傳統 Finder 的視窗散亂與無休止的滑鼠拖曳。融合經典 Commander 全鍵盤盲操精髓與現代 macOS 視網膜設計，將數萬檔案調度、格式直讀與跨雲端資料協同，凝聚於指尖方寸。</p>
+        
+        <div class="hero-actions">
+            <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-primary">在 Mac App Store 下載</a>
+            <a href="https://cmder.aitobox.com" target="_blank" class="btn-secondary">使用指南</a>
+            <a href="#dual-panel" class="btn-secondary">探索 5 大核心工作流 ↓</a>
+        </div>
+
+        <div class="hotspot-container">
+            <span class="badge-hotspot">⚡ 100% 全鍵盤驅動 · 手不離鍵盤</span>
+            <span class="badge-hotspot">📁 30+ 格式毫秒免開預覽</span>
+            <span class="badge-hotspot">🌐 NAS / 遠端伺服器零延遲直連</span>
+        </div>
+
+        <div class="mac-window">
+            <div class="title-bar">
+                <div class="traffic-lights">
+                    <div class="traffic-light red"></div>
+                    <div class="traffic-light yellow"></div>
+                    <div class="traffic-light green"></div>
+                </div>
+            </div>
+            <img src="../../../resource/images/screenshots/dual_panel_list_and_thumbnails.png" alt="Hero Showcase" class="gallery-img">
+        </div>
+    </section>
+
+    <!-- Theme 1: Dual Panel -->
+    <section id="dual-panel" class="theme-section">
+        <div class="container">
+            <h2>雙列並驅，零次點擊。純鍵盤盲操重構檔案流轉速度</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Apple Silicon 和 Intel 架構雙端最佳化，帶來極致流暢的體驗。</p>
+            
+            <div class="hotspot-container">
+                <span class="badge-hotspot">[Tab] 焦點雙向瞬切</span>
+                <span class="badge-hotspot">[Cmd+B] 一秒穿透巢狀子目錄</span>
+                <span class="badge-hotspot">[Alt+F1/F2] 快速磁碟與卷宗選擇</span>
+            </div>
+
+            <div class="tabs-container" data-target="img-dual-panel">
+                <button class="pill-tab active" data-img="dual_panel_list_and_thumbnails.png">列表與縮圖</button>
+                <button class="pill-tab" data-img="vertical_split_tree_thumbnails.png">目錄樹 + 縮圖</button>
+                <button class="pill-tab" data-img="branch_view_flat_mode.png">平鋪穿透模式</button>
+                <button class="pill-tab" data-img="horizontal_split_thumbnails.png">上下水平分割</button>
+                <button class="pill-tab" data-img="dual_panel_tree_views.png">雙獨立目錄樹</button>
+                <button class="pill-tab" data-img="horizontal_split_quick_view.png">上下快速預覽</button>
+            </div>
+
+            <div class="mac-window">
+                <div class="title-bar">
+                    <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
+                </div>
+                <img id="img-dual-panel" src="../../../resource/images/screenshots/dual_panel_list_and_thumbnails.png" alt="Theme 1" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme 2: Universal Preview -->
+    <section id="universal-preview" class="theme-section">
+        <div class="container">
+            <h2>告別笨重獨立應用。輕敲按鍵，視網膜大圖、文件與影音躍然屏上</h2>
+            
+            <div class="hotspot-container">
+                <span class="badge-hotspot">[Cmd+Q / 空白鍵] 100ms 防手震即時預覽</span>
+                <span class="badge-hotspot">[F3] 30+ 格式原樣直讀</span>
+                <span class="badge-hotspot">[F4] 原生語法高亮編輯</span>
+            </div>
+
+            <div class="tabs-container" data-target="img-universal-preview">
+                <button class="pill-tab active" data-img="quick_view_image_preview.png">快速預覽</button>
+                <button class="pill-tab" data-img="pdf_document_viewer.png">PDF 文件</button>
+                <button class="pill-tab" data-img="excel_spreadsheet_viewer.png">Excel 試算表</button>
+                <button class="pill-tab" data-img="video_player_viewer.png">影片播放</button>
+                <button class="pill-tab" data-img="audio_player.png">音樂播放</button>
+                <button class="pill-tab" data-img="markdown_viewer_toc.png">Markdown 大綱</button>
+                <button class="pill-tab" data-img="epub_ebook_reader.png">EPUB 電子書</button>
+                <button class="pill-tab" data-img="sqlite_database_viewer.png">SQLite 資料庫</button>
+                <button class="pill-tab" data-img="image_editor.png">圖片標註編輯</button>
+                <button class="pill-tab" data-img="text_file_editor.png">程式碼純文字編輯</button>
+                <button class="pill-tab" data-img="image_viewer.png">圖片檢視器</button>
+                <button class="pill-tab" data-img="word_document_viewer.png">Word 文件</button>
+                <button class="pill-tab" data-img="markdown_source_editor.png">Markdown 原始碼編輯</button>
+                <button class="pill-tab" data-img="text_file_viewer.png">文字閱讀器</button>
+            </div>
+
+            <div class="mac-window">
+                <div class="title-bar">
+                    <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
+                </div>
+                <img id="img-universal-preview" src="../../../resource/images/screenshots/quick_view_image_preview.png" alt="Theme 2" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme 3: Remote VFS -->
+    <section id="remote-vfs" class="theme-section">
+        <div class="container">
+            <h2>本機、NAS 與雲端伺服器融於一處。如同存取本機磁碟般絲滑</h2>
+            
+            <div class="hotspot-container">
+                <span class="badge-hotspot">SSH 金鑰 / 密碼安全存取</span>
+                <span class="badge-hotspot">區域網路 SMB 自動探索</span>
+                <span class="badge-hotspot">多執行緒斷點續傳佇列</span>
+            </div>
+
+            <div class="tabs-container" data-target="img-remote-vfs">
+                <button class="pill-tab active" data-img="manage_network_connections.png">連線管理員</button>
+                <button class="pill-tab" data-img="chinese_ui_samba_remote_share.png">Samba 遠端共用實機</button>
+            </div>
+
+            <div class="mac-window">
+                <div class="title-bar">
+                    <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
+                </div>
+                <img id="img-remote-vfs" src="../../../resource/images/screenshots/manage_network_connections.png" alt="Theme 3" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme 4: System Tools -->
+    <section id="system-tools" class="theme-section">
+        <div class="container">
+            <h2>洞悉每一吉位元組。全盤空間全景透視、應用深度清理與精準同步</h2>
+            
+            <div class="hotspot-container">
+                <span class="badge-hotspot">毫秒級全盤大檔案透視</span>
+                <span class="badge-hotspot">殘留設定與快取連根拔起</span>
+                <span class="badge-hotspot">CRC32 / MD5 位元組級一致性校驗</span>
+            </div>
+
+            <div class="tabs-container" data-target="img-system-tools">
+                <button class="pill-tab active" data-img="disk_usage_analyzer.png">磁碟空間分析</button>
+                <button class="pill-tab" data-img="app_uninstaller.png">應用程式深度解除安裝</button>
+                <button class="pill-tab" data-img="system_cleaner.png">系統垃圾清理</button>
+                <button class="pill-tab" data-img="synchronize_directories.png">目錄雙向同步</button>
+                <button class="pill-tab" data-img="system_resource_monitor.png">系統硬體監視</button>
+                <button class="pill-tab" data-img="preferences_settings_dialog.png">偏好設定</button>
+            </div>
+
+            <div class="mac-window">
+                <div class="title-bar">
+                    <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
+                </div>
+                <img id="img-system-tools" src="../../../resource/images/screenshots/disk_usage_analyzer.png" alt="Theme 4" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme 5: Instant Search -->
+    <section id="instant-search" class="theme-section">
+        <div class="container">
+            <h2>千萬級檔案毫秒直達。指尖未離鍵盤，直奔思維目的地</h2>
+            
+            <div class="hotspot-container">
+                <span class="badge-hotspot">[Cmd+F] 多條件秒級比對</span>
+                <span class="badge-hotspot">[Ctrl+D] 常用目錄彈出書籤</span>
+                <span class="badge-hotspot">搜尋結果直接投送至列表箱操作</span>
+            </div>
+
+            <div class="tabs-container" data-target="img-instant-search">
+                <button class="pill-tab active" data-img="find_files_advanced_search.png">多條件複合搜尋</button>
+                <button class="pill-tab" data-img="directory_hotlist_bookmarks.png">常用目錄書籤</button>
+                <button class="pill-tab" data-img="directory_history_dropdown.png">歷史足跡回溯</button>
+                <button class="pill-tab" data-img="calculate_directory_sizes.png">目錄容量計算</button>
+                <button class="pill-tab" data-img="directory_history_with_menu_bar.png">帶選單列的歷史紀錄</button>
+            </div>
+
+            <div class="mac-window">
+                <div class="title-bar">
+                    <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
+                </div>
+                <img id="img-instant-search" src="../../../resource/images/screenshots/find_files_advanced_search.png" alt="Theme 5" class="gallery-img">
+            </div>
+
+            <!-- Specs Matrix -->
+            <div class="spec-matrix">
+                <div class="spec-card">
+                    <h3>雙架構原生支援</h3>
+                    <p>Apple Silicon (M1-M4) 與 Intel x86_64 全面原生最佳化。</p>
+                </div>
+                <div class="spec-card">
+                    <h3>系統相容要求</h3>
+                    <p>macOS 12.0 (Monterey) 至 macOS 15+ (Sequoia)。</p>
+                </div>
+                <div class="spec-card">
+                    <h3>官方安全保障</h3>
+                    <p>專享 Mac App Store 沙盒隔離、惡意程式碼公證與自動靜默升級。</p>
+                </div>
+                <div class="spec-card">
+                    <h3>雙矩陣鍵盤流</h3>
+                    <p>經典 Total Commander (F3-F10) 與原生 macOS (Cmd/Opt) 鍵位無縫切換。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="conversion-banner">
+        <div class="container">
+            <h2>準備好升級你的 Mac 檔案管理體驗了嗎？</h2>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="https://apps.apple.com/app/atbcmder/id6792398333" class="btn-primary" style="background: white; color: var(--text-primary);">在 Mac App Store 下載</a>
+                <a href="https://cmder.aitobox.com" target="_blank" class="btn-primary" style="background: transparent; color: white; border: 1px solid white;">使用指南</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 ATBCmder. All rights reserved.</p>
+    </div>
+</footer>
+
+<div class="lightbox-modal" id="lightbox">
+    <div class="lightbox-content">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <img src="" alt="Full Resolution" class="lightbox-img" id="lightbox-img">
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.tabs-container').forEach(container => {
+        const targetImgId = container.getAttribute('data-target');
+        const targetImg = document.getElementById(targetImgId);
+        const buttons = container.querySelectorAll('.pill-tab');
+        buttons.forEach(btn => {
+            const imgName = btn.getAttribute('data-img');
+            const preloader = new Image();
+            preloader.src = `../../../resource/images/screenshots/${imgName}`;
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                targetImg.style.opacity = '0.5';
+                setTimeout(() => {
+                    targetImg.src = `../../../resource/images/screenshots/${imgName}`;
+                    targetImg.alt = btn.innerText;
+                    targetImg.style.opacity = '1';
+                }, 150);
+            });
+        });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-img').forEach(img => {
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    const closeLightbox = () => {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    };
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+        if(e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') closeLightbox();
+    });
+
+    const sections = document.querySelectorAll('.theme-section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>

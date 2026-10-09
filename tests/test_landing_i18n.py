@@ -22,3 +22,8 @@ def test_generated_html_contains_correct_paths():
     assert "../../../resource/images/screenshots/" in html
     # Make sure we didn't accidentally use exactly ../../ instead of ../../../
     assert 'src="../../resource' not in html
+
+def test_landing_page_zh_fallback_logic():
+    with open("landing_page.html", "r", encoding="utf-8") as f:
+        content = f.read()
+    assert "prefix === 'zh'" in content

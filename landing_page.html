@@ -20,6 +20,7 @@
                 
                 // Prefix match (fr_FR -> fr)
                 const prefix = normalized.split('_')[0];
+                if (prefix === 'zh') return 'zh_CN';
                 if (supportedLocales.includes(prefix)) {
                     return prefix;
                 }

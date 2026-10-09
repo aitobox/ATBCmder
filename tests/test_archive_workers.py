@@ -68,3 +68,34 @@ def test_extract_worker_exception_closes_driver(tmp_path):
         worker.run()
         
     mock_driver.close.assert_called_once()
+
+
+def test_pack_worker_with_broken_and_directory_symlinks(tmp_path):
+    app = QApplication.instance() or QApplication([])
+    src_dir = tmp_path / "pack_src"
+    src_dir.mkdir()
+    (src_dir / "regular.txt").write_text("regular file")
+    
+    # Broken symlink
+    broken = src_dir / "broken_link"
+    broken.symlink_to(tmp_path / "no_such_target")
+    
+    # Real subfolder
+    sub = src_dir / "sub"
+    sub.mkdir()
+    (sub / "inner.txt").write_text("inner file")
+    
+    # Directory symlink
+    dir_link = src_dir / "dir_link"
+    dir_link.symlink_to(sub)
+    
+    out_zip = str(tmp_path / "result.zip")
+    worker = PackWorker([str(src_dir)], out_zip)
+    
+    results = []
+    worker.finished_pack.connect(lambda s, m: results.append((s, m)))
+    worker.run()
+    
+    assert len(results) == 1
+    assert results[0][0] is True
+

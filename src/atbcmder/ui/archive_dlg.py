@@ -48,19 +48,54 @@ class PackWorker(QThread):
                 for idx, src in enumerate(self.sources):
                     if self._cancelled: break
                     self.progress.emit(os.path.basename(src), idx, total)
-                    if os.path.isdir(src):
+                    if os.path.isdir(src) and not os.path.islink(src):
                         for root, dirs, files in os.walk(src):
                             if self._cancelled: break
-                            if not dirs and not files:
+                            symlink_dirs = []
+                            for d in list(dirs):
+                                d_path = os.path.join(root, d)
+                                if os.path.islink(d_path):
+                                    dirs.remove(d)
+                                    symlink_dirs.append(d)
+
+                            if not dirs and not files and not symlink_dirs:
                                 rel_path = os.path.relpath(root, os.path.dirname(src)).replace('\\', '/')
                                 if not rel_path.endswith('/'):
                                     rel_path += '/'
-                                driver.add_file(root, rel_path)
+                                try:
+                                    driver.add_file(root, rel_path)
+                                except Exception as e:
+                                    log_operation(
+                                        f"Pack empty dir warning {root}: {e}",
+                                        [LogCategory.PACK_UNPACK],
+                                        LogStatus.ERROR,
+                                    )
+
+                            for sd in symlink_dirs:
+                                if self._cancelled: break
+                                full_path = os.path.join(root, sd)
+                                rel_path = os.path.relpath(full_path, os.path.dirname(src))
+                                try:
+                                    driver.add_file(full_path, rel_path)
+                                except Exception as e:
+                                    log_operation(
+                                        f"Pack symlink warning {full_path}: {e}",
+                                        [LogCategory.PACK_UNPACK],
+                                        LogStatus.ERROR,
+                                    )
+
                             for file in files:
                                 if self._cancelled: break
                                 full_path = os.path.join(root, file)
                                 rel_path = os.path.relpath(full_path, os.path.dirname(src))
-                                driver.add_file(full_path, rel_path)
+                                try:
+                                    driver.add_file(full_path, rel_path)
+                                except (FileNotFoundError, PermissionError) as e:
+                                    log_operation(
+                                        f"Pack file warning {full_path}: {e}",
+                                        [LogCategory.PACK_UNPACK],
+                                        LogStatus.ERROR,
+                                    )
                     else:
                         driver.add_file(src, os.path.basename(src))
             finally:

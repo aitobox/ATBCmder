@@ -62,3 +62,37 @@ def test_sevenzip_driver_mocked(tmp_path, monkeypatch):
     
     with pytest.raises(ImportError, match="py7zr is required for 7z support"):
         SevenZipDriver(str(tmp_path / "test.7z"), "w")
+
+
+def test_zip_driver_symlinks(tmp_path):
+    target = tmp_path / "target.txt"
+    target.write_text("hello target")
+    
+    valid_link = tmp_path / "valid_link"
+    valid_link.symlink_to(target)
+    
+    broken_link = tmp_path / "broken_link"
+    broken_link.symlink_to(tmp_path / "non_existent.txt")
+    
+    zip_path = str(tmp_path / "test_symlinks.zip")
+    driver = ZipDriver(zip_path, "w")
+    driver.add_file(str(valid_link), "valid_link")
+    driver.add_file(str(broken_link), "broken_link")
+    driver.close()
+    
+    # Read & extract
+    driver = ZipDriver(zip_path, "r")
+    members = driver.get_members()
+    assert len(members) == 2
+    out_dir = tmp_path / "out_symlinks"
+    for m in members:
+        assert not m.is_dir
+        driver.extract_member(m, str(out_dir))
+    driver.close()
+    
+    ext_valid = out_dir / "valid_link"
+    ext_broken = out_dir / "broken_link"
+    assert ext_valid.is_symlink()
+    assert ext_valid.read_text() == "hello target"
+    assert ext_broken.is_symlink()
+

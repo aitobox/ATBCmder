@@ -2,6 +2,7 @@ import os
 import sys
 import zipfile
 import tarfile
+import stat
 import datetime
 import calendar
 from dataclasses import dataclass
@@ -55,6 +56,20 @@ class ZipDriver(ArchiveDriver):
                 self.arc.setpassword(password.encode('utf-8'))
         
     def add_file(self, src: str, arcname: str) -> None:
+        if os.path.islink(src):
+            try:
+                target = os.readlink(src)
+                cls = getattr(self.arc, 'zipinfo_cls', zipfile.ZipInfo)
+                zinfo = cls(arcname)
+                zinfo.create_system = 3  # Unix
+                lstat = os.lstat(src)
+                zinfo.external_attr = (stat.S_IFLNK | (lstat.st_mode & 0o777)) << 16
+                mtime = datetime.datetime.fromtimestamp(lstat.st_mtime)
+                zinfo.date_time = (mtime.year, mtime.month, mtime.day, mtime.hour, mtime.minute, mtime.second)
+                self.arc.writestr(zinfo, target)
+                return
+            except OSError:
+                pass
         self.arc.write(src, arcname)
         
     def get_members(self) -> list[ArchiveMember]:
@@ -68,16 +83,27 @@ class ZipDriver(ArchiveDriver):
                     mtime = dt.timestamp()
                 except ValueError:
                     pass
+            mode = info.external_attr >> 16
+            is_lnk = stat.S_ISLNK(mode) if mode else False
             members.append(ArchiveMember(
                 name=info.filename,
                 size=info.file_size,
-                is_dir=info.is_dir(),
+                is_dir=info.is_dir() and not is_lnk,
                 original_obj=info,
                 mtime=mtime
             ))
         return members
         
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        info = member.original_obj
+        if hasattr(info, 'external_attr') and stat.S_ISLNK(info.external_attr >> 16):
+            target = self.arc.read(info).decode("utf-8", errors="replace")
+            dest_path = os.path.join(dest, member.name)
+            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+            if os.path.lexists(dest_path):
+                os.remove(dest_path)
+            os.symlink(target, dest_path)
+            return
         self.arc.extract(member.original_obj, dest)
         
     def close(self) -> None:
@@ -98,7 +124,7 @@ class TarDriver(ArchiveDriver):
         self.arc = tarfile.open(path, m)
         
     def add_file(self, src: str, arcname: str) -> None:
-        self.arc.add(src, arcname=arcname)
+        self.arc.add(src, arcname=arcname, recursive=False)
         
     def get_members(self) -> list[ArchiveMember]:
         return [
@@ -138,6 +164,12 @@ class SevenZipDriver(ArchiveDriver):
         self.arc = py7zr.SevenZipFile(path, mode)
         
     def add_file(self, src: str, arcname: str) -> None:
+        if os.path.islink(src):
+            try:
+                self.arc.write(src, arcname)
+                return
+            except OSError:
+                return
         self.arc.write(src, arcname)
         
     def get_members(self) -> list[ArchiveMember]:

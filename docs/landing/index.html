@@ -324,7 +324,7 @@
                     <div class="traffic-light green"></div>
                 </div>
             </div>
-            <img src="../../resource/images/screenshots/dual_panel_list_and_thumbnails.png" alt="Hero Showcase" class="gallery-img">
+            <img src="images/screenshots/dual_panel_list_and_thumbnails.png" alt="Hero Showcase" class="gallery-img">
         </div>
     </section>
 
@@ -353,7 +353,7 @@
                 <div class="title-bar">
                     <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
                 </div>
-                <img id="img-dual-panel" src="../../resource/images/screenshots/dual_panel_list_and_thumbnails.png" alt="Theme 1" class="gallery-img">
+                <img id="img-dual-panel" src="images/screenshots/dual_panel_list_and_thumbnails.png" alt="Theme 1" class="gallery-img">
             </div>
         </div>
     </section>
@@ -390,7 +390,7 @@
                 <div class="title-bar">
                     <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
                 </div>
-                <img id="img-universal-preview" src="../../resource/images/screenshots/quick_view_image_preview.png" alt="Theme 2" class="gallery-img">
+                <img id="img-universal-preview" src="images/screenshots/quick_view_image_preview.png" alt="Theme 2" class="gallery-img">
             </div>
         </div>
     </section>
@@ -415,7 +415,7 @@
                 <div class="title-bar">
                     <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
                 </div>
-                <img id="img-remote-vfs" src="../../resource/images/screenshots/manage_network_connections.png" alt="Theme 3" class="gallery-img">
+                <img id="img-remote-vfs" src="images/screenshots/manage_network_connections.png" alt="Theme 3" class="gallery-img">
             </div>
         </div>
     </section>
@@ -444,7 +444,7 @@
                 <div class="title-bar">
                     <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
                 </div>
-                <img id="img-system-tools" src="../../resource/images/screenshots/disk_usage_analyzer.png" alt="Theme 4" class="gallery-img">
+                <img id="img-system-tools" src="images/screenshots/disk_usage_analyzer.png" alt="Theme 4" class="gallery-img">
             </div>
         </div>
     </section>
@@ -472,7 +472,7 @@
                 <div class="title-bar">
                     <div class="traffic-lights"><div class="traffic-light red"></div><div class="traffic-light yellow"></div><div class="traffic-light green"></div></div>
                 </div>
-                <img id="img-instant-search" src="../../resource/images/screenshots/find_files_advanced_search.png" alt="Theme 5" class="gallery-img">
+                <img id="img-instant-search" src="images/screenshots/find_files_advanced_search.png" alt="Theme 5" class="gallery-img">
             </div>
 
             <!-- Specs Matrix -->
@@ -534,7 +534,7 @@
         buttons.forEach(btn => {
             const imgName = btn.getAttribute('data-img');
             const preloader = new Image();
-            preloader.src = `../../resource/images/screenshots/${imgName}`;
+            preloader.src = `images/screenshots/${imgName}`;
             
             btn.addEventListener('click', () => {
                 // Update active class
@@ -544,7 +544,7 @@
                 // Update image
                 targetImg.style.opacity = '0.5';
                 setTimeout(() => {
-                    targetImg.src = `../../resource/images/screenshots/${imgName}`;
+                    targetImg.src = `images/screenshots/${imgName}`;
                     targetImg.alt = btn.innerText;
                     targetImg.style.opacity = '1';
                 }, 150);

@@ -11,3 +11,14 @@ def test_locales_json_exists_and_valid():
     # Check baseline keys
     assert "page_title" in data["en"]
     assert "hero_headline" in data["zh_CN"]
+
+def test_generator_outputs_html_files():
+    assert os.path.exists("docs/landing/zh_CN/index.html")
+    assert os.path.exists("docs/landing/en/index.html")
+
+def test_generated_html_contains_correct_paths():
+    with open("docs/landing/en/index.html", "r", encoding="utf-8") as f:
+        html = f.read()
+    assert "../../../resource/images/screenshots/" in html
+    # Make sure we didn't accidentally use exactly ../../ instead of ../../../
+    assert 'src="../../resource' not in html

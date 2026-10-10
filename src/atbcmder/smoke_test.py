@@ -1,0 +1,120 @@
+"""Smoke test module to verify package and bundle integrity.
+
+Validates that all critical lazily-loaded modules, dialogs, third-party libraries,
+and native assets are present and can be imported in the compiled binary.
+Designed to run headless and exit 0 on success, exit 1 on failure.
+"""
+from __future__ import annotations
+
+import importlib
+import sys
+from typing import NamedTuple
+
+
+class ModuleCheck(NamedTuple):
+    module: str
+    symbol: str | None = None
+    description: str = ""
+
+
+CRITICAL_CHECKS: list[ModuleCheck] = [
+    # Secondary UI dialogs (frequently lazy-loaded)
+    ModuleCheck("atbcmder.ui.copy_dialog", "CopyDialog", "Copy/Move Dialog (F5/F6)"),
+    ModuleCheck("atbcmder.ui.search_dlg", "SearchDialog", "Search Dialog (Alt+F7)"),
+    ModuleCheck("atbcmder.ui.sync_dirs_dlg", "SyncDirsDialog", "Sync Directories Dialog"),
+    ModuleCheck("atbcmder.ui.diff_viewer", "DiffViewerDialog", "File Compare/Diff Viewer"),
+    ModuleCheck("atbcmder.ui.multi_rename", "MultiRenameDialog", "Multi-Rename Dialog (Ctrl+M)"),
+    ModuleCheck("atbcmder.ui.properties_dlg", "PropertiesDialog", "Properties Dialog (Alt+Enter)"),
+    ModuleCheck("atbcmder.ui.archive_dlg", "ArchiveDialog", "Archive Pack/Unpack Dialog (Alt+F5)"),
+    ModuleCheck("atbcmder.ui.checksum_dlg", "ChecksumDialog", "Checksum Dialog"),
+    ModuleCheck("atbcmder.ui.split_link_dlg", "SplitLinkDialog", "Split/Combine Files Dialog"),
+    ModuleCheck("atbcmder.ui.queue_viewer", "QueueViewerDialog", "Background Queue Viewer"),
+    ModuleCheck("atbcmder.ui.audio_player_dialog", "AudioPlayerDialog", "Built-in Audio Player"),
+    ModuleCheck("atbcmder.ui.dialogs", "AboutDialog", "About Dialog"),
+    ModuleCheck("atbcmder.ui.dialogs", "ReleaseNotesDialog", "Release Notes Dialog"),
+    ModuleCheck("atbcmder.ui.dialogs", "WhatsNewDialog", "What's New Dialog"),
+
+    # Editor and Universal Viewer subsystems
+    ModuleCheck("atbcmder.ui.editor", "EditorWindow", "F4 Editor Window"),
+    ModuleCheck("atbcmder.ui.universal_viewer.dialog", "UniversalViewerDialog", "F3 Universal Viewer Dialog"),
+    ModuleCheck("atbcmder.ui.universal_viewer.document_panel", "DocumentPanel", "Word Document Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.presentation_panel", "PresentationPanel", "PPT Presentation Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.spreadsheet_panel", "SpreadsheetPanel", "Excel Spreadsheet Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.image_panel", "ImagePanel", "Image Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.media_panel", "MediaPanel", "Audio/Video Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.sqlite_panel", "SqlitePanel", "SQLite Database Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.markdown_panel", "MarkdownPanel", "Markdown Viewer Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.archive_panel", "ArchiveInspectorPanel", "Archive Inspector Panel"),
+    ModuleCheck("atbcmder.ui.universal_viewer.data_panel", "DataPanel", "JSON/YAML Data Viewer Panel"),
+
+    # Dynamic third-party libraries (must be present in standalone app bundle)
+    ModuleCheck("docx", "Document", "python-docx library"),
+    ModuleCheck("pptx", "Presentation", "python-pptx library"),
+    ModuleCheck("openpyxl", "load_workbook", "openpyxl library"),
+    ModuleCheck("xlrd", "open_workbook", "xlrd library"),
+    ModuleCheck("yaml", "safe_load", "PyYAML library"),
+    ModuleCheck("defusedxml", None, "defusedxml library"),
+    ModuleCheck("mutagen", None, "mutagen audio metadata library"),
+    ModuleCheck("markdown", "markdown", "Markdown parsing library"),
+    ModuleCheck("pygments", "highlight", "Pygments syntax highlighter"),
+    ModuleCheck("py7zr", "SevenZipFile", "py7zr 7z archive library"),
+    ModuleCheck("pyzipper", "AESZipFile", "pyzipper AES zip library"),
+    ModuleCheck("smbprotocol", None, "smbprotocol Samba network library"),
+    ModuleCheck("paramiko", "SSHClient", "paramiko SFTP library"),
+    ModuleCheck("fsspec", None, "fsspec file system spec library"),
+    ModuleCheck("webdav3.client", "Client", "webdavclient3 WebDAV library"),
+    ModuleCheck("pypinyin", "lazy_pinyin", "pypinyin Chinese Pinyin library"),
+    ModuleCheck("psutil", "Process", "psutil system monitoring library"),
+    ModuleCheck("keyring", "get_password", "keyring keychain library"),
+    ModuleCheck("send2trash", "send2trash", "Send2Trash library"),
+    ModuleCheck("PIL.Image", None, "Pillow image library"),
+    ModuleCheck("cv2", None, "OpenCV headless library"),
+    ModuleCheck("numpy", None, "NumPy library"),
+    ModuleCheck("chardet", "detect", "chardet encoding detection library"),
+
+    # Core engine & platform glue
+    ModuleCheck("atbcmder.core.elevation", None, "Privilege Elevation engine"),
+    ModuleCheck("atbcmder.tool.benchmark_tool", None, "Disk Benchmark tool"),
+    ModuleCheck("atbcmder.plugins.dsx.office_plugin", "OfficePlugin", "Office DSX Search plugin"),
+    ModuleCheck("atbcmder.scripting.lua_engine", "LuaEngine", "Lua Scripting engine"),
+    ModuleCheck("atbcmder.core.transfer_queue", "get_queue_manager", "Transfer Queue Manager"),
+    ModuleCheck("atbcmder.platform.macos_memory", "compact_memory", "macOS Memory Compaction"),
+    ModuleCheck("atbcmder.core.license_service", "LicenseService", "License Service"),
+]
+
+
+def run_smoke_test() -> int:
+    """Run all smoke test checks and report results."""
+    print("==================================================")
+    print("🚀 ATBCmder Post-Packaging Smoke Test (Headless)")
+    print("==================================================")
+
+    failed = []
+    passed = 0
+
+    for check in CRITICAL_CHECKS:
+        desc = check.description or check.module
+        try:
+            mod = importlib.import_module(check.module)
+            if check.symbol:
+                if not hasattr(mod, check.symbol):
+                    raise AttributeError(f"Module '{check.module}' has no attribute '{check.symbol}'")
+            passed += 1
+            print(f"  ✅ [PASS] {desc}")
+        except Exception as e:
+            failed.append((check, str(e)))
+            print(f"  ❌ [FAIL] {desc}: {e}")
+
+    print("--------------------------------------------------")
+    if failed:
+        print(f"❌ Smoke test FAILED: {len(failed)} of {len(CRITICAL_CHECKS)} checks failed!")
+        for check, err in failed:
+            print(f"   - {check.module} ({check.description}): {err}")
+        return 1
+
+    print(f"✅ Smoke test PASSED: All {passed} critical modules loaded successfully!")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run_smoke_test())

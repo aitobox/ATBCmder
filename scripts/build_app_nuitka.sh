@@ -55,6 +55,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --enable-plugin=pyside6 \
     --include-qt-plugins=sensible,multimedia \
     --noinclude-qt-translations \
+    --include-package=atbcmder \
     --include-package-data=atbcmder \
     --include-package-data=pypinyin \
     --include-package-data=qdarktheme \
@@ -78,6 +79,8 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=pygments \
     --include-package=mutagen \
     --include-package=yaml \
+    --include-package=docx \
+    --include-package=pptx \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \

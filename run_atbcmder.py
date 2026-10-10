@@ -12,6 +12,11 @@ if "--worker" in sys.argv:
     worker_main()
     sys.exit(0)
 
+# Fast-path for post-packaging bundle integrity verification.
+if "--smoke-test" in sys.argv:
+    from atbcmder.smoke_test import run_smoke_test
+    sys.exit(run_smoke_test())
+
 from atbcmder.main import main
 
 if __name__ == "__main__":

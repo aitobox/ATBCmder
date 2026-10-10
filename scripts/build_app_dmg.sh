@@ -179,6 +179,7 @@ build_single_arch() {
         --enable-plugin=pyside6 \
         --include-qt-plugins=sensible,multimedia \
         --noinclude-qt-translations \
+        --include-package=atbcmder \
         --include-package-data=atbcmder \
         --include-package-data=pypinyin \
         --include-package-data=qdarktheme \
@@ -202,6 +203,8 @@ build_single_arch() {
         --include-package=pygments \
         --include-package=mutagen \
         --include-package=yaml \
+        --include-package=docx \
+        --include-package=pptx \
         --include-package=openpyxl \
         --include-package=xlrd \
         --include-package=defusedxml \
@@ -367,6 +370,23 @@ EOF
     # ==========================================
     echo "🔍 [2.5/5] Post-build binary scan: patching itms-services in .app bundle..."
     python3 "$PROJECT_ROOT/scripts/patch_itms_services.py" "$APP_BUNDLE"
+
+    CAN_RUN_SMOKE=0
+    if [ "$TARGET_ARCH" = "$(uname -m)" ]; then
+        CAN_RUN_SMOKE=1
+    elif [ "$(uname -m)" = "arm64" ] && [ "$TARGET_ARCH" = "x86_64" ] && arch -x86_64 /usr/bin/true 2>/dev/null; then
+        CAN_RUN_SMOKE=1
+    fi
+
+    if [ "$CAN_RUN_SMOKE" = "1" ]; then
+        echo "🧪 [2.8/5] Running bundle integrity smoke test..."
+        "$APP_BUNDLE/Contents/MacOS/run_atbcmder" --smoke-test || {
+            echo "❌ Error: App bundle smoke test failed! Critical modules are missing." >&2
+            exit 1
+        }
+    else
+        echo "⚠️ [2.8/5] Skipping smoke test: cross-compiling $TARGET_ARCH on $(uname -m) without execution capability."
+    fi
 
     # ==========================================
     # 4. Deep Code Signing

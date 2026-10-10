@@ -46,6 +46,7 @@ from .icons import get_symbol_icon
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from ..utils.drive_utils import get_volume_info, get_drive_icon
 
 class FileTableView(QTableView):
     """
@@ -1481,7 +1482,7 @@ class DriveComboBox(QComboBox):
 
         max_item_width = self.width()
         for i in range(self.count()):
-            text = self.itemText(i)
+            text = self.itemData(i, Qt.ItemDataRole.UserRole + 2) or self.itemText(i)
             text_w = fm.horizontalAdvance(text)
             icon = self.itemIcon(i)
             icon_w = (self.iconSize().width() + 8) if not icon.isNull() else 0
@@ -1808,7 +1809,7 @@ class FilePanel(QWidget):
             import psutil
 
             # Filesystem types that are purely virtual / kernel bookkeeping
-            ignore_fs = {"devfs", "autofs", "nullfs", "synthfs"}
+            ignore_fs = {"devfs", "autofs", "nullfs", "synthfs", "devicefs"}
 
             # Mount-point prefixes that are internal macOS implementation details
             # and are not useful to end users in a file manager:
@@ -1831,27 +1832,65 @@ class FilePanel(QWidget):
                 if mp in seen_mounts:
                     continue
                 seen_mounts.add(mp)
-                self.drive_combo.addItem(f"[{p.device}] {mp}", mp)
+
+                vol_info = get_volume_info(mp, device=p.device, fstype=p.fstype)
+                is_net = p.fstype.lower() in ("smbfs", "nfs", "cifs", "afp")
+                icon = get_drive_icon(mp, is_network=is_net)
+                self.drive_combo.addItem(icon, vol_info.short_name, mp)
+                self.drive_combo.setItemData(
+                    self.drive_combo.count() - 1,
+                    vol_info.detail_name,
+                    Qt.ItemDataRole.UserRole + 2,
+                )
 
         except ImportError:
             # Fallback when psutil is unavailable
-            self.drive_combo.addItem(tr("Root (/)"), "/")
-            self.drive_combo.addItem(tr("Home (~)"), real_home())
+            root_info = get_volume_info("/")
+            self.drive_combo.addItem(get_drive_icon("/"), root_info.short_name, "/")
+            self.drive_combo.setItemData(
+                self.drive_combo.count() - 1,
+                root_info.detail_name,
+                Qt.ItemDataRole.UserRole + 2,
+            )
+
+            home_path = real_home()
+            home_info = get_volume_info(home_path)
+            self.drive_combo.addItem(get_drive_icon(home_path), home_info.short_name, home_path)
+            self.drive_combo.setItemData(
+                self.drive_combo.count() - 1,
+                home_info.detail_name,
+                Qt.ItemDataRole.UserRole + 2,
+            )
             try:
                 for vol in os.listdir("/Volumes"):
                     vol_path = os.path.join("/Volumes", vol)
                     if os.path.isdir(vol_path) and not vol.startswith("."):
-                        self.drive_combo.addItem(f"{tr('Vol')}: {vol}", vol_path)
+                        vol_info = get_volume_info(vol_path)
+                        self.drive_combo.addItem(get_drive_icon(vol_path), vol_info.short_name, vol_path)
+                        self.drive_combo.setItemData(
+                            self.drive_combo.count() - 1,
+                            vol_info.detail_name,
+                            Qt.ItemDataRole.UserRole + 2,
+                        )
             except OSError:
                 pass
-                
+
         try:
             from ..vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
             cm.load()
             for conn in cm.list_connections():
                 label = conn.label or conn.host
-                self.drive_combo.addItem(f"[{conn.scheme.upper()}] {label}", conn.uri)
+                scheme_upper = conn.scheme.upper()
+                short_text = f"[{scheme_upper}] {label}"
+                detail_text = f"[{scheme_upper}] {label} ({conn.uri})"
+                net_icon = get_drive_icon("", is_network=True)
+                self.drive_combo.addItem(net_icon, short_text, conn.uri)
+                self.drive_combo.setItemData(
+                    self.drive_combo.count() - 1,
+                    detail_text,
+                    Qt.ItemDataRole.UserRole + 2,
+                )
         except Exception:
             pass
             
@@ -1977,6 +2016,11 @@ class FilePanel(QWidget):
         for i in range(self.drive_combo.count()):
             data = self.drive_combo.itemData(i)
             if not isinstance(data, str) or not data:
+                continue
+            if data.startswith("vfs://") and path.startswith(data):
+                if len(data) > best_len:
+                    best_len = len(data)
+                    best_idx = i
                 continue
             try:
                 norm_data = os.path.abspath(data)

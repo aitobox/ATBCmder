@@ -396,7 +396,16 @@ class MacComboBoxDelegate(QStyledItemDelegate):
     """
     Custom delegate for QComboBox popup items ensuring identical macOS
     focus styling matching the file panel selection in both light and dark themes.
+    Also supports custom detailed subtitle/text (DETAIL_ROLE) for popup items.
     """
+    DETAIL_ROLE = Qt.ItemDataRole.UserRole + 2
+
+    def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+        super().initStyleOption(option, index)
+        detail = index.data(self.DETAIL_ROLE)
+        if detail:
+            option.text = str(detail)
+
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         from PySide6.QtWidgets import QStyle
 

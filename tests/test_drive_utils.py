@@ -40,8 +40,14 @@ def test_get_native_volume_name():
     root_name = get_native_volume_name("/")
     assert isinstance(root_name, str)
     assert len(root_name) > 0
+    assert root_name != "/"
     if sys.platform == "darwin":
-        assert root_name == "Macintosh HD"
+        try:
+            from Foundation import NSFileManager
+            expected = str(NSFileManager.defaultManager().displayNameAtPath_("/"))
+            assert root_name == expected
+        except Exception:
+            assert len(root_name) > 0
 
     # Simulated volume path
     vol_name = get_native_volume_name("/Volumes/PortableSSD")

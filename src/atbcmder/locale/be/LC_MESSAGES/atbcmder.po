@@ -881,6 +881,9 @@ msgstr "Пашыраныя фільтры"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Пашыраныя магчымасці (архівы, пошук, сінхранізацыя, сетка)"
 
+msgid "All %d archive operations failed."
+msgstr "Усе %d аперацыі архівавання не выкананы."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Усе %d элемента параўнання скапіраваны ў буфер абмену."
 
@@ -1212,6 +1215,9 @@ msgstr "Аўтар:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Аўтаматычнае абнаўленне"
+
+msgid "Auto Rename"
+msgstr "Аўтаматычнае перайменаванне"
 
 msgid "Auto indent"
 msgstr "Аўтаматычны водступ"
@@ -2232,6 +2238,9 @@ msgstr "Параўнанне: %s (%d элементаў)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Параўнанне скончана. Знойдзена %d адрозненняў."
 
+msgid "Completed %d archives, %d failed."
+msgstr "Завершана %d архіваў, %d няўдала."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3115,6 +3124,12 @@ msgstr ""
 "Стварыце адзін або некалькі ўкладзеных каталогаў на бягучым шлях"
 "у (macOS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Стварыце асобны архіў для кожнай тэчкі"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Стварыце асобны архіў для кожнага выбранага файла/тэчкі"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Стварыць сімвалічную спасылку"
@@ -3878,6 +3893,9 @@ msgstr "Перацягніце куды заўгодна, каб аўтарыз�
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Перацягніце “ATBCmder” у спіс\nвышэй, каб завяршыць аўтарызацыю"
+
+msgid "Drive"
+msgstr "Драйв"
 
 msgid "Drive and Volume Selector"
 msgstr "Выбар дыска і гучнасці"
@@ -11194,6 +11212,9 @@ msgstr "Поспех"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Ўдала скамбінаваныя дэталі."
+
+msgid "Successfully created %d archives."
+msgstr "Паспяхова створаны архівы: %d."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

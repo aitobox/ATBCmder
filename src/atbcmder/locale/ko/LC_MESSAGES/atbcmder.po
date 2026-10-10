@@ -861,6 +861,9 @@ msgstr "고급 필터"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "고급 기능(아카이브, 검색, 동기화, 네트워크)"
 
+msgid "All %d archive operations failed."
+msgstr "모든 %d개 압축 작업이 실패했습니다."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "모든 %d개 비교 항목이 클립보드에 복사되었습니다."
 
@@ -1178,6 +1181,9 @@ msgstr "작성자:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "자동 새로고침"
+
+msgid "Auto Rename"
+msgstr "자동으로 이름 변경"
 
 msgid "Auto indent"
 msgstr "자동 들여쓰기"
@@ -2170,6 +2176,9 @@ msgstr "비교 중: %s (%d개 항목)"
 msgid "Comparison finished. Found %d differences."
 msgstr "비교가 끝났습니다. %d개의 차이점을 발견했습니다."
 
+msgid "Completed %d archives, %d failed."
+msgstr "%d개 압축 완료, %d개 실패."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3044,6 +3053,12 @@ msgid ""
 "acOS: Fn+F7)."
 msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다 (macOS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "폴더마다 별도의 압축 파일 생성"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "선택한 각 파일/폴더별로 개별 압축 파일 생성"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "심볼릭 링크 생성"
@@ -3789,6 +3804,9 @@ msgstr "승인하려면 아무 곳이나 드래그하세요."
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "승인을 완료하려면 위의\n목록으로 “ATBCmder”를 드래그하세요."
+
+msgid "Drive"
+msgstr "드라이브"
 
 msgid "Drive and Volume Selector"
 msgstr "드라이브 및 볼륨 선택기"
@@ -10978,6 +10996,9 @@ msgstr "성공"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "부품을 성공적으로 결합했습니다."
+
+msgid "Successfully created %d archives."
+msgstr "%d개의 압축 파일이 성공적으로 생성되었습니다."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

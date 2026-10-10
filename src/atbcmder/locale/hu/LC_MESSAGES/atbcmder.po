@@ -887,6 +887,9 @@ msgstr "Speciális szűrők"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Speciális funkciók (archívum, keresés, szinkronizálás, hálózat)"
 
+msgid "All %d archive operations failed."
+msgstr "Mind a %d archiválási művelet meghiúsult."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Mind a %d összehasonlító elem a vágólapra másolva."
 
@@ -1221,6 +1224,9 @@ msgstr "Szerző:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatikus frissítés"
+
+msgid "Auto Rename"
+msgstr "Automatikus átnevezés"
 
 msgid "Auto indent"
 msgstr "Automatikus behúzás"
@@ -2243,6 +2249,9 @@ msgstr "Összehasonlítás: %s (%d elem)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Összehasonlítás befejeződött. %d különbség találva."
 
+msgid "Completed %d archives, %d failed."
+msgstr "%d archiválás befejezve, %d sikertelen."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3130,6 +3139,12 @@ msgstr ""
 "Hozzon létre egy vagy több beágyazott könyvtárat az aktuális elé"
 "rési úton (macOS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Hozzon létre külön archívumot minden mappához"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Hozzon létre külön archívumot minden kiválasztott fájlhoz/mappához"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Szimbolikus link létrehozása"
@@ -3891,6 +3906,9 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr ""
 "Húzza az „ATBCmder” elemet a fenti\nlistába az engedélyezés befe"
 "jezéséhez"
+
+msgid "Drive"
+msgstr "Hajtás"
 
 msgid "Drive and Volume Selector"
 msgstr "Meghajtó és hangerő választó"
@@ -11235,6 +11253,9 @@ msgstr "Sikerült"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "A részek sikeresen egyesítve."
+
+msgid "Successfully created %d archives."
+msgstr "%d archívum sikeresen létrehozva."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

@@ -888,6 +888,9 @@ msgstr "Filtre avansate"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Funcții avansate (arhive, căutare, sincronizare, rețea)"
 
+msgid "All %d archive operations failed."
+msgstr "Toate %d operațiuni de arhivare au eșuat."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Toate %d elemente de comparație au fost copiate în clipboard."
 
@@ -1220,6 +1223,9 @@ msgstr "Autor:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Reîmprospătare automată"
+
+msgid "Auto Rename"
+msgstr "Redenumire automată"
 
 msgid "Auto indent"
 msgstr "Indentare automată"
@@ -2246,6 +2252,9 @@ msgstr "Comparare: %s (%d articole)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Comparația s-a terminat. S-au găsit %d diferențe."
 
+msgid "Completed %d archives, %d failed."
+msgstr "Finalizate %d arhive, %d eșuate."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3129,6 +3138,12 @@ msgstr ""
 "Creați unul sau mai multe directoare imbricate în calea curentă "
 "(macOS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Creați o arhivă separată pentru fiecare folder"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Creați o arhivă separată pentru fiecare fișier/dosar selectat"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Create symbolic link"
@@ -3900,6 +3915,9 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr ""
 "Trageți „ATBCmder” în lista\nde mai sus pentru a finaliza autori"
 "zarea"
+
+msgid "Drive"
+msgstr "Conduceți"
 
 msgid "Drive and Volume Selector"
 msgstr "Drive și selector de volum"
@@ -11257,6 +11275,9 @@ msgstr "Succes"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Piese combinate cu succes."
+
+msgid "Successfully created %d archives."
+msgstr "Au fost create cu succes %d arhive."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

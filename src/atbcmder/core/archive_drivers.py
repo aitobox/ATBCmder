@@ -6,7 +6,7 @@ import stat
 import datetime
 import calendar
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 @dataclass
 class ArchiveMember:
@@ -22,7 +22,7 @@ class ArchiveDriver:
         self.mode = mode
         self.compression_level = compression_level
         self.password = password
-    def add_file(self, src: str, arcname: str) -> None: raise NotImplementedError
+    def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None: raise NotImplementedError
     def get_members(self) -> list[ArchiveMember]: raise NotImplementedError
     def extract_member(self, member: ArchiveMember, dest: str) -> None: raise NotImplementedError
     def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
@@ -55,7 +55,7 @@ class ZipDriver(ArchiveDriver):
             if password:
                 self.arc.setpassword(password.encode('utf-8'))
         
-    def add_file(self, src: str, arcname: str) -> None:
+    def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.islink(src):
             try:
                 target = os.readlink(src)
@@ -70,6 +70,21 @@ class ZipDriver(ArchiveDriver):
                 return
             except OSError:
                 pass
+        if os.path.isfile(src) and not os.path.islink(src) and progress_callback is not None:
+            file_size = os.path.getsize(src)
+            if file_size >= 1024 * 1024:
+                cls = getattr(self.arc, 'zipinfo_cls', zipfile.ZipInfo)
+                zinfo = cls.from_file(src, arcname)
+                with open(src, "rb") as f_in, self.arc.open(zinfo, "w") as f_out:
+                    while chunk := f_in.read(1024 * 1024):
+                        f_out.write(chunk)
+                        progress_callback(len(chunk))
+                return
+            else:
+                self.arc.write(src, arcname)
+                if file_size > 0:
+                    progress_callback(file_size)
+                return
         self.arc.write(src, arcname)
         
     def get_members(self) -> list[ArchiveMember]:
@@ -123,7 +138,29 @@ class TarDriver(ArchiveDriver):
             elif path.endswith(".xz"): m = "w:xz"
         self.arc = tarfile.open(path, m)
         
-    def add_file(self, src: str, arcname: str) -> None:
+    def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
+        if os.path.isfile(src) and not os.path.islink(src) and progress_callback is not None:
+            file_size = os.path.getsize(src)
+            if file_size >= 1024 * 1024:
+                tinfo = self.arc.gettarinfo(src, arcname=arcname)
+                class _ProgressFile:
+                    def __init__(self, f, cb):
+                        self._f = f
+                        self._cb = cb
+                    def read(self, size=-1):
+                        b = self._f.read(size)
+                        if b:
+                            self._cb(len(b))
+                        return b
+                with open(src, "rb") as f_in:
+                    pf = _ProgressFile(f_in, progress_callback)
+                    self.arc.addfile(tinfo, pf)
+                return
+            else:
+                self.arc.add(src, arcname=arcname, recursive=False)
+                if file_size > 0:
+                    progress_callback(file_size)
+                return
         self.arc.add(src, arcname=arcname, recursive=False)
         
     def get_members(self) -> list[ArchiveMember]:
@@ -163,7 +200,7 @@ class SevenZipDriver(ArchiveDriver):
             raise ImportError("py7zr is required for 7z support")
         self.arc = py7zr.SevenZipFile(path, mode)
         
-    def add_file(self, src: str, arcname: str) -> None:
+    def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.islink(src):
             try:
                 self.arc.write(src, arcname)
@@ -171,6 +208,8 @@ class SevenZipDriver(ArchiveDriver):
             except OSError:
                 return
         self.arc.write(src, arcname)
+        if progress_callback is not None and os.path.isfile(src) and not os.path.islink(src):
+            progress_callback(os.path.getsize(src))
         
     def get_members(self) -> list[ArchiveMember]:
         if hasattr(self.arc, 'list'):

@@ -842,6 +842,9 @@ msgstr "進階过滤器"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "高级功能（存档、搜索、同步、网络）"
 
+msgid "All %d archive operations failed."
+msgstr "全部 %d 個壓縮操作均失敗。"
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "已將全部 %d 個比較項目複製到剪貼簿。"
 
@@ -1153,6 +1156,9 @@ msgstr "作者:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "自動重新整理"
+
+msgid "Auto Rename"
+msgstr "自動重新命名"
 
 msgid "Auto indent"
 msgstr "自動縮排"
@@ -2140,6 +2146,9 @@ msgstr "正在比較: %s (%d 項)"
 msgid "Comparison finished. Found %d differences."
 msgstr "比較完成。找到 %d 处不同。"
 
+msgid "Completed %d archives, %d failed."
+msgstr "已完成 %d 個壓縮檔，%d 個失敗。"
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3014,6 +3023,12 @@ msgid ""
 "acOS: Fn+F7)."
 msgstr "在目前路徑下建立單個或多層巢狀目錄（macOS: Fn+F7）。"
 
+msgid "Create separate archive for each folder"
+msgstr "分別對每個資料夾封裝為獨立的壓縮檔"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "分別對每個選取的檔案/資料夾封裝為獨立壓縮檔"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "建立符號連結"
@@ -3760,6 +3775,9 @@ msgstr "按住任意位置拖曳以授權"
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "將「ATBCmder」拖入上方列表中\n即可完成授權"
+
+msgid "Drive"
+msgstr "驅動器"
 
 msgid "Drive and Volume Selector"
 msgstr "驅動器和音量選擇器"
@@ -10898,6 +10916,9 @@ msgstr "成功"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "成功合併了部分。"
+
+msgid "Successfully created %d archives."
+msgstr "成功建立 %d 個壓縮檔。"
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

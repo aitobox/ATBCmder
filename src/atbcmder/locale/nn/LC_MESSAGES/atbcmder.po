@@ -877,6 +877,9 @@ msgstr "Avanserte filtre"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Avanserte funksjoner (arkiver, søk, synkronisering, nettverk)"
 
+msgid "All %d archive operations failed."
+msgstr "Alle %d arkivoperasjoner mislyktes."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Alle %d sammenligningselementer er kopiert til utklippstavlen."
 
@@ -1208,6 +1211,9 @@ msgstr "Forfatter:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatisk oppdatering"
+
+msgid "Auto Rename"
+msgstr "Gi automatisk nytt navn"
 
 msgid "Auto indent"
 msgstr "Automatisk innrykk"
@@ -2221,6 +2227,9 @@ msgstr "Sammenligner: %s (%d elementer)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Sammenligningen avsluttet. Fant %d forskjeller."
 
+msgid "Completed %d archives, %d failed."
+msgstr "Fullførte %d arkiver, %d mislyktes."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3104,6 +3113,12 @@ msgstr ""
 "Opprett én eller flere nestede kataloger ved gjeldende bane (mac"
 "OS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Lag eget arkiv for hver mappe"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Lag eget arkiv for hver valgt fil/mappe"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Lag en symbolsk lenke"
@@ -3861,6 +3876,9 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr ""
 "Dra \"ATBCmder\" inn i listen\novenfor for å fullføre autorisasj"
 "onen"
+
+msgid "Drive"
+msgstr "Kjør"
 
 msgid "Drive and Volume Selector"
 msgstr "Stasjons- og volumvelger"
@@ -11148,6 +11166,9 @@ msgstr "Suksess"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Vellykket kombinert deler."
+
+msgid "Successfully created %d archives."
+msgstr "Vellykket opprettet %d arkiver."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

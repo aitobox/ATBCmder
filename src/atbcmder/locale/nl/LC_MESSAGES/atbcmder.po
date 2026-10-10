@@ -890,6 +890,9 @@ msgstr "Geavanceerde filters"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Geavanceerde functies (archieven, zoeken, synchroniseren, netwerk)"
 
+msgid "All %d archive operations failed."
+msgstr "Alle %d archiefbewerkingen zijn mislukt."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Alle %d vergelijkingsitems gekopieerd naar het klembord."
 
@@ -1223,6 +1226,9 @@ msgstr "Auteur:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatisch vernieuwen"
+
+msgid "Auto Rename"
+msgstr "Automatisch hernoemen"
 
 msgid "Auto indent"
 msgstr "Automatisch inspringen"
@@ -2248,6 +2254,9 @@ msgstr "Vergelijken: %s (%d items)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Vergelijking voltooid. %d verschillen gevonden."
 
+msgid "Completed %d archives, %d failed."
+msgstr "%d archieven voltooid, %d mislukt."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3136,6 +3145,12 @@ msgstr ""
 "Maak een of meerdere geneste mappen op het huidige pad (macOS: F"
 "n+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Maak voor elke map een afzonderlijk archief"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Creëer een apart archief voor elk geselecteerd bestand/map"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Maak een symbolische link"
@@ -3903,6 +3918,9 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr ""
 "Sleep “ATBCmder” naar de lijst\nhierboven om de autorisatie te v"
 "oltooien"
+
+msgid "Drive"
+msgstr "Rijd"
 
 msgid "Drive and Volume Selector"
 msgstr "Drive- en volumekiezer"
@@ -11228,6 +11246,9 @@ msgstr "Succes"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Onderdelen succesvol gecombineerd."
+
+msgid "Successfully created %d archives."
+msgstr "%d archieven aangemaakt."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

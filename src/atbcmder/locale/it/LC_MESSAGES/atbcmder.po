@@ -3145,6 +3145,9 @@ msgstr ""
 "Crea una o più directory nidificate nel percorso corrente (macOS"
 ": Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Crea un archivio separato per ogni cartella"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Crea collegamento simbolico"
@@ -3914,6 +3917,9 @@ msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr ""
 "Trascina \"ATBCmder\" nell'elenco\nsopra per completare l'autori"
 "zzazione"
+
+msgid "Drive"
+msgstr "Guidare"
 
 msgid "Drive and Volume Selector"
 msgstr "Selettore unità e volume"
@@ -11272,6 +11278,9 @@ msgstr "Successo"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Parti combinate con successo."
+
+msgid "Successfully created %d archives."
+msgstr "%d archivi creati con successo."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

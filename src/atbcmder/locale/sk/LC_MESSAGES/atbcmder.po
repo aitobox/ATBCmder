@@ -881,6 +881,9 @@ msgstr "Pokročilé filtre"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Pokročilé funkcie (archívy, vyhľadávanie, synchronizácia, sieť)"
 
+msgid "All %d archive operations failed."
+msgstr "Všetky %d archívne operácie zlyhali."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Všetky položky na porovnanie (%d) boli skopírované do schránky."
 
@@ -1211,6 +1214,9 @@ msgstr "autor:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatické obnovenie"
+
+msgid "Auto Rename"
+msgstr "Automatické premenovanie"
 
 msgid "Auto indent"
 msgstr "Automatické odsadenie"
@@ -2230,6 +2236,9 @@ msgstr "Porovnanie: %s (%d položiek)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Porovnanie ukončené. Našlo sa %d rozdielov."
 
+msgid "Completed %d archives, %d failed."
+msgstr "Dokončených %d archívov, %d zlyhalo."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3113,6 +3122,12 @@ msgstr ""
 "Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
 "ste (macOS: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Vytvorte samostatný archív pre každý priečinok"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Vytvorte samostatný archív pre každý vybraný súbor/priečinok"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Vytvorte symbolický odkaz"
@@ -3880,6 +3895,9 @@ msgstr "Potiahnite kamkoľvek na autorizáciu"
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Presuňte „ATBCmder“ do zoznamu\nvyššie a dokončite autorizáciu"
+
+msgid "Drive"
+msgstr "Drive"
 
 msgid "Drive and Volume Selector"
 msgstr "Disk a volič hlasitosti"
@@ -11198,6 +11216,9 @@ msgstr "Úspech"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Úspešne skombinované diely."
+
+msgid "Successfully created %d archives."
+msgstr "Úspešne vytvorených %d archívov."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

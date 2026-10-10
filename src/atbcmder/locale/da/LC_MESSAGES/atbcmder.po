@@ -877,6 +877,9 @@ msgstr "Avancerede filtre"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Avancerede funktioner (arkiver, søgning, synkronisering, netværk)"
 
+msgid "All %d archive operations failed."
+msgstr "Alle %d arkivhandlinger mislykkedes."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "Alle %d sammenligningselementer er kopieret til udklipsholder."
 
@@ -1210,6 +1213,9 @@ msgstr "Forfatter:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "Automatisk opdatering"
+
+msgid "Auto Rename"
+msgstr "Automatisk omdøb"
 
 msgid "Auto indent"
 msgstr "Automatisk indrykning"
@@ -2225,6 +2231,9 @@ msgstr "Sammenligner: %s (%d varer)"
 msgid "Comparison finished. Found %d differences."
 msgstr "Sammenligningen afsluttet. Fundet %d forskelle."
 
+msgid "Completed %d archives, %d failed."
+msgstr "Fuldførte %d arkiver, %d mislykkedes."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3110,6 +3119,12 @@ msgstr ""
 "Opret en eller flere indlejrede mapper på den aktuelle sti (macO"
 "S: Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "Opret separat arkiv for hver mappe"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "Opret separat arkiv for hver valgt fil/mappe"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "Opret symbolsk link"
@@ -3863,6 +3878,9 @@ msgstr "Træk hvor som helst for at godkende"
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "Træk \"ATBCmder\" til listen\novenfor for at fuldføre godkendelsen"
+
+msgid "Drive"
+msgstr "Kør"
 
 msgid "Drive and Volume Selector"
 msgstr "Drev og lydstyrkevælger"
@@ -11152,6 +11170,9 @@ msgstr "Succes"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Vellykket kombineret dele."
+
+msgid "Successfully created %d archives."
+msgstr "%d arkiver blev oprettet."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

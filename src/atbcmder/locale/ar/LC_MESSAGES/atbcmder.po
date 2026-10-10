@@ -719,6 +719,9 @@ msgstr "مرشحات متقدمة"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "الميزات المتقدمة (الأرشفة، البحث، المزامنة، الشبكة)"
 
+msgid "All %d archive operations failed."
+msgstr "فشلت كافة عمليات الأرشفة البالغ عددها %d."
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "تم نسخ كافة عناصر المقارنة البالغ عددها %d إلى الحافظة."
 
@@ -1004,6 +1007,9 @@ msgstr "المؤلف:"
 
 msgid "Auto Refresh"
 msgstr "التحديث التلقائي"
+
+msgid "Auto Rename"
+msgstr "إعادة تسمية تلقائية"
 
 msgid "Auto indent"
 msgstr "مسافة بادئة تلقائية"
@@ -1799,6 +1805,9 @@ msgstr "المقارنة: %s"
 msgid "Comparing: %s (%d items)"
 msgstr "المقارنة: %s (%d عنصر)"
 
+msgid "Completed %d archives, %d failed."
+msgstr "تم إكمال %d أرشيفات، وفشل %d."
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -2510,6 +2519,12 @@ msgstr ""
 "قم بإنشاء دليل واحد أو عدة أدلة متداخلة في المسار الحالي (macOS:"
 " Fn+F7)."
 
+msgid "Create separate archive for each folder"
+msgstr "إنشاء أرشيف منفصل لكل مجلد"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "إنشاء أرشيف منفصل لكل ملف/مجلد محدد"
+
 msgid "Create symbolic link"
 msgstr "إنشاء رابط رمزي"
 
@@ -3142,6 +3157,9 @@ msgstr "اسحب إلى أي مكان للتفويض"
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "اسحب \"ATBCmder\" إلى القائمة\nأعلاه لإكمال التفويض"
+
+msgid "Drive"
+msgstr "قيادة"
 
 msgid "Drive and Volume Selector"
 msgstr "محرك الأقراص وحجم محدد"
@@ -8834,6 +8852,9 @@ msgstr "النجاح"
 
 msgid "Successfully combined parts."
 msgstr "تم دمج الأجزاء بنجاح."
+
+msgid "Successfully created %d archives."
+msgstr "تم إنشاء %d من الأرشيفات بنجاح."
 
 msgid "Successfully created archive: %s"
 msgstr "تم إنشاء الأرشيف بنجاح: %s"

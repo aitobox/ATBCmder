@@ -7,14 +7,15 @@ from __future__ import annotations
 import os
 import zipfile
 import tarfile
+import time
 from PySide6.QtCore import Qt, QThread, Signal, QMutex, QWaitCondition
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QComboBox, QProgressBar, QGroupBox, QMessageBox,
-    QFileDialog, QDialogButtonBox, QFormLayout, QListWidget
+    QFileDialog, QDialogButtonBox, QFormLayout, QListWidget, QCheckBox
 )
 
-from ..core.i18n import tr
+from ..core.i18n import tr, safe_tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 
@@ -24,92 +25,213 @@ _LEVEL_LABELS = ["Normal (Deflated)", "Store", "Fast", "Maximum"]
 
 class PackWorker(QThread):
     """Background worker for archiving files."""
-    progress = Signal(str, int, int)  # current file, index, total
+    progress = Signal(str, int, int)  # current file, current_work, total_work
     finished_pack = Signal(bool, str)
+    conflict_detected = Signal(str)
 
-    def __init__(self, sources: list[str], dest_archive: str, compression_level: int = -1, password: str = None) -> None:
+    def __init__(
+        self,
+        sources: list[str],
+        dest_archive: str,
+        compression_level: int = -1,
+        password: str = None,
+        separate_archives: bool = False,
+        dest_dir: str = "",
+        archive_ext: str = ".zip",
+    ) -> None:
         super().__init__()
         self.sources = sources
         self.dest_archive = dest_archive
         self.compression_level = compression_level
         self.password = password
+        self.separate_archives = separate_archives
+        self.dest_dir = dest_dir
+        self.archive_ext = archive_ext
         self._cancelled = False
+        self._mutex = QMutex()
+        self._cond = QWaitCondition()
+        self._conflict_resolution = -1
+        self._overwrite_all = False
+        self._skip_all = False
 
     def cancel(self) -> None:
         self._cancelled = True
+        self.resolve_conflict(4)
 
-    def run(self) -> None:
+    def resolve_conflict(self, resolution: int) -> None:
+        self._mutex.lock()
+        self._conflict_resolution = resolution
+        self._cond.wakeAll()
+        self._mutex.unlock()
+
+    def _check_collision(self, dest_archive: str) -> tuple[str, bool]:
+        if not os.path.exists(dest_archive):
+            return dest_archive, True
+        if self._overwrite_all:
+            return dest_archive, True
+        if self._skip_all:
+            return dest_archive, False
+
+        self._mutex.lock()
+        self._conflict_resolution = -1
+        self._mutex.unlock()
+
+        self.conflict_detected.emit(dest_archive)
+
+        self._mutex.lock()
+        while self._conflict_resolution == -1 and not self._cancelled:
+            self._cond.wait(self._mutex)
+        res = self._conflict_resolution
+        self._mutex.unlock()
+
+        if self._cancelled or res == 4:
+            self.cancel()
+            return dest_archive, False
+        elif res == 0:
+            return dest_archive, True
+        elif res == 1:
+            return dest_archive, False
+        elif res == 2:
+            self._overwrite_all = True
+            return dest_archive, True
+        elif res == 3:
+            self._skip_all = True
+            return dest_archive, False
+        elif res == 5:
+            base, ext = os.path.splitext(dest_archive)
+            for multi_ext in [".tar.gz", ".tar.bz2", ".tar.xz"]:
+                if dest_archive.lower().endswith(multi_ext):
+                    base = dest_archive[:-len(multi_ext)]
+                    ext = multi_ext
+                    break
+            counter = 1
+            candidate = f"{base}_{counter}{ext}"
+            while os.path.exists(candidate):
+                counter += 1
+                candidate = f"{base}_{counter}{ext}"
+            return candidate, True
+        return dest_archive, True
+
+    def _collect_source_items(self, src: str) -> list[tuple[str, str, int]]:
+        src = os.path.normpath(src)
+        items: list[tuple[str, str, int]] = []
+        if os.path.isdir(src) and not os.path.islink(src):
+            for root, dirs, files in os.walk(src):
+                symlink_dirs = []
+                for d in list(dirs):
+                    d_path = os.path.join(root, d)
+                    if os.path.islink(d_path):
+                        dirs.remove(d)
+                        symlink_dirs.append(d)
+
+                if not dirs and not files and not symlink_dirs:
+                    rel_path = os.path.relpath(root, os.path.dirname(src)).replace('\\', '/')
+                    if not rel_path.endswith('/'):
+                        rel_path += '/'
+                    items.append((root, rel_path, 0))
+
+                for sd in symlink_dirs:
+                    full_path = os.path.join(root, sd)
+                    rel_path = os.path.relpath(full_path, os.path.dirname(src))
+                    items.append((full_path, rel_path, 0))
+
+                for file in files:
+                    full_path = os.path.join(root, file)
+                    rel_path = os.path.relpath(full_path, os.path.dirname(src))
+                    sz = 0
+                    if not os.path.islink(full_path):
+                        try:
+                            sz = os.path.getsize(full_path)
+                        except OSError:
+                            sz = 0
+                    items.append((full_path, rel_path, sz))
+        else:
+            sz = 0
+            if os.path.isfile(src) and not os.path.islink(src):
+                try:
+                    sz = os.path.getsize(src)
+                except OSError:
+                    sz = 0
+            items.append((src, os.path.basename(src), sz))
+        return items
+
+    def _emit_progress_throttled(self, filename: str, current: int, total: int, last_time: float) -> float:
+        now = time.monotonic()
+        if current == 0 or current >= total or (now - last_time) >= 0.03 or total <= 100:
+            self.progress.emit(filename, current, total)
+            return now
+        return last_time
+
+    def _run_single(self) -> None:
         try:
-            total = len(self.sources)
-            driver_cls = get_driver(self.dest_archive)
-            driver = driver_cls(self.dest_archive, "w", self.compression_level, password=self.password)
-            
+            final_archive, should_proceed = self._check_collision(self.dest_archive)
+            if not should_proceed or self._cancelled:
+                self.finished_pack.emit(False, tr("Cancelled."))
+                return
+
+            all_items: list[tuple[str, str, int]] = []
+            for src in self.sources:
+                all_items.extend(self._collect_source_items(src))
+
+            total_items = max(len(all_items), 1)
+            total_bytes = sum(sz for _, _, sz in all_items)
+            use_bytes = total_bytes > 0
+            total_work = total_bytes if use_bytes else total_items
+
+            driver_cls = get_driver(final_archive)
+            driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
+            processed_work = 0
+            last_time = 0.0
+
+            def on_chunk(chunk_len: int) -> None:
+                nonlocal processed_work, last_time
+                if use_bytes:
+                    processed_work += chunk_len
+                    last_time = self._emit_progress_throttled(os.path.basename(full_path), processed_work, total_work, last_time)
+
             try:
-                for idx, src in enumerate(self.sources):
+                for idx, (full_path, rel_path, file_size) in enumerate(all_items):
                     if self._cancelled: break
-                    self.progress.emit(os.path.basename(src), idx, total)
-                    if os.path.isdir(src) and not os.path.islink(src):
-                        for root, dirs, files in os.walk(src):
-                            if self._cancelled: break
-                            symlink_dirs = []
-                            for d in list(dirs):
-                                d_path = os.path.join(root, d)
-                                if os.path.islink(d_path):
-                                    dirs.remove(d)
-                                    symlink_dirs.append(d)
-
-                            if not dirs and not files and not symlink_dirs:
-                                rel_path = os.path.relpath(root, os.path.dirname(src)).replace('\\', '/')
-                                if not rel_path.endswith('/'):
-                                    rel_path += '/'
-                                try:
-                                    driver.add_file(root, rel_path)
-                                except Exception as e:
-                                    log_operation(
-                                        f"Pack empty dir warning {root}: {e}",
-                                        [LogCategory.PACK_UNPACK],
-                                        LogStatus.ERROR,
-                                    )
-
-                            for sd in symlink_dirs:
-                                if self._cancelled: break
-                                full_path = os.path.join(root, sd)
-                                rel_path = os.path.relpath(full_path, os.path.dirname(src))
-                                try:
-                                    driver.add_file(full_path, rel_path)
-                                except Exception as e:
-                                    log_operation(
-                                        f"Pack symlink warning {full_path}: {e}",
-                                        [LogCategory.PACK_UNPACK],
-                                        LogStatus.ERROR,
-                                    )
-
-                            for file in files:
-                                if self._cancelled: break
-                                full_path = os.path.join(root, file)
-                                rel_path = os.path.relpath(full_path, os.path.dirname(src))
-                                try:
-                                    driver.add_file(full_path, rel_path)
-                                except (FileNotFoundError, PermissionError) as e:
-                                    log_operation(
-                                        f"Pack file warning {full_path}: {e}",
-                                        [LogCategory.PACK_UNPACK],
-                                        LogStatus.ERROR,
-                                    )
+                    current = processed_work if use_bytes else idx
+                    last_time = self._emit_progress_throttled(os.path.basename(full_path), current, total_work, last_time)
+                    file_start_bytes = processed_work
+                    try:
+                        driver.add_file(full_path, rel_path, progress_callback=on_chunk)
+                    except (FileNotFoundError, PermissionError) as e:
+                        log_operation(
+                            f"Pack file warning {full_path}: {e}",
+                            [LogCategory.PACK_UNPACK],
+                            LogStatus.ERROR,
+                        )
+                    except Exception as e:
+                        log_operation(
+                            f"Pack warning {full_path}: {e}",
+                            [LogCategory.PACK_UNPACK],
+                            LogStatus.ERROR,
+                        )
+                    if use_bytes:
+                        if processed_work < file_start_bytes + file_size:
+                            processed_work = file_start_bytes + file_size
                     else:
-                        driver.add_file(src, os.path.basename(src))
+                        processed_work += 1
             finally:
                 driver.close()
-                
+
             if self._cancelled:
+                if os.path.exists(final_archive):
+                    try:
+                        os.remove(final_archive)
+                    except OSError:
+                        pass
                 self.finished_pack.emit(False, tr("Cancelled."))
             else:
+                self.progress.emit(os.path.basename(final_archive), total_work, total_work)
                 log_operation(
-                    f"Pack to file {self.dest_archive}",
+                    f"Pack to file {final_archive}",
                     [LogCategory.PACK_UNPACK],
                     LogStatus.SUCCESS,
                 )
-                self.finished_pack.emit(True, tr("Successfully created archive: %s") % os.path.basename(self.dest_archive))
+                self.finished_pack.emit(True, safe_tr("Successfully created archive: %s", os.path.basename(final_archive)))
         except Exception as e:
             log_operation(
                 f"Pack to file {self.dest_archive}: {e}",
@@ -117,6 +239,170 @@ class PackWorker(QThread):
                 LogStatus.ERROR,
             )
             self.finished_pack.emit(False, str(e))
+
+    def _run_separate(self) -> None:
+        total_sources = len(self.sources)
+        created_archives: list[str] = []
+        failed_count = 0
+        current_archive: str | None = None
+        used_archive_names: set[str] = set()
+
+        try:
+            os.makedirs(self.dest_dir, exist_ok=True)
+            sources_with_items: list[tuple[str, list[tuple[str, str, int]]]] = []
+            total_items = 0
+            total_bytes = 0
+            for src in self.sources:
+                items = self._collect_source_items(src)
+                sources_with_items.append((src, items))
+                total_items += len(items)
+                total_bytes += sum(sz for _, _, sz in items)
+
+            if total_items == 0:
+                total_items = 1
+
+            use_bytes = total_bytes > 0
+            total_work = total_bytes if use_bytes else total_items
+            processed_work = 0
+            last_time = 0.0
+
+            for src_idx, (src, items) in enumerate(sources_with_items):
+                if self._cancelled:
+                    break
+
+                if os.path.isdir(src) and not os.path.islink(src):
+                    base_name = os.path.basename(os.path.normpath(src)) or f"archive_{src_idx+1}"
+                else:
+                    file_name = os.path.basename(os.path.normpath(src))
+                    file_stem, _ = os.path.splitext(file_name)
+                    base_name = file_stem if file_stem else file_name
+
+                candidate_base = base_name
+                counter = 2
+                while candidate_base.lower() in used_archive_names:
+                    candidate_base = f"{base_name}_{counter}"
+                    counter += 1
+                used_archive_names.add(candidate_base.lower())
+                base_name = candidate_base
+
+                dest_archive = os.path.join(self.dest_dir, f"{base_name}{self.archive_ext}")
+
+                final_archive, should_proceed = self._check_collision(dest_archive)
+                if self._cancelled:
+                    break
+                if not should_proceed:
+                    item_bytes = sum(sz for _, _, sz in items)
+                    processed_work += item_bytes if use_bytes else len(items)
+                    continue
+
+                current_archive = final_archive
+
+                def on_chunk(chunk_len: int) -> None:
+                    nonlocal processed_work, last_time
+                    if use_bytes:
+                        processed_work += chunk_len
+                        last_time = self._emit_progress_throttled(display_name, processed_work, total_work, last_time)
+
+                try:
+                    driver_cls = get_driver(final_archive)
+                    driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
+                    try:
+                        for full_path, rel_path, file_size in items:
+                            if self._cancelled:
+                                break
+                            display_name = f"[{src_idx+1}/{total_sources}] {os.path.basename(full_path)}"
+                            current = processed_work if use_bytes else processed_work
+                            last_time = self._emit_progress_throttled(display_name, current, total_work, last_time)
+                            file_start = processed_work
+                            try:
+                                driver.add_file(full_path, rel_path, progress_callback=on_chunk)
+                            except (FileNotFoundError, PermissionError) as e:
+                                log_operation(
+                                    f"Pack file warning {full_path}: {e}",
+                                    [LogCategory.PACK_UNPACK],
+                                    LogStatus.ERROR,
+                                )
+                            except Exception as e:
+                                log_operation(
+                                    f"Pack warning {full_path}: {e}",
+                                    [LogCategory.PACK_UNPACK],
+                                    LogStatus.ERROR,
+                                )
+                            if use_bytes:
+                                if processed_work < file_start + file_size:
+                                    processed_work = file_start + file_size
+                            else:
+                                processed_work += 1
+                    finally:
+                        driver.close()
+
+                    if self._cancelled:
+                        if os.path.exists(final_archive):
+                            try:
+                                os.remove(final_archive)
+                            except OSError:
+                                pass
+                        break
+
+                    created_archives.append(final_archive)
+                    log_operation(
+                        f"Pack to file {final_archive}",
+                        [LogCategory.PACK_UNPACK],
+                        LogStatus.SUCCESS,
+                    )
+                except Exception as e:
+                    failed_count += 1
+                    if current_archive and os.path.exists(current_archive):
+                        try:
+                            os.remove(current_archive)
+                        except OSError:
+                            pass
+                    log_operation(
+                        f"Pack archive error for {src}: {e}",
+                        [LogCategory.PACK_UNPACK],
+                        LogStatus.ERROR,
+                    )
+                    item_bytes = sum(sz for _, _, sz in items)
+                    processed_work += item_bytes if use_bytes else len(items)
+                    continue
+
+            if self._cancelled:
+                self.finished_pack.emit(False, tr("Cancelled."))
+            else:
+                self.progress.emit(tr("Ready."), total_work, total_work)
+                if len(created_archives) > 1 and failed_count == 0:
+                    msg = safe_tr("Successfully created %d archives.", len(created_archives))
+                    self.finished_pack.emit(True, msg)
+                elif len(created_archives) == 1 and failed_count == 0:
+                    msg = safe_tr("Successfully created archive: %s", os.path.basename(created_archives[0]))
+                    self.finished_pack.emit(True, msg)
+                elif len(created_archives) > 0 and failed_count > 0:
+                    msg = safe_tr("Completed %d archives, %d failed.", len(created_archives), failed_count)
+                    self.finished_pack.emit(True, msg)
+                elif len(created_archives) == 0 and failed_count > 0:
+                    msg = safe_tr("All %d archive operations failed.", failed_count)
+                    self.finished_pack.emit(False, msg)
+                else:
+                    self.finished_pack.emit(False, tr("Operation stopped by user."))
+        except Exception as e:
+            if current_archive and os.path.exists(current_archive):
+                try:
+                    os.remove(current_archive)
+                except OSError:
+                    pass
+            log_operation(
+                f"Pack separate archives: {e}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
+            self.finished_pack.emit(False, str(e))
+
+    def run(self) -> None:
+        if self.separate_archives:
+            self._run_separate()
+        else:
+            self._run_single()
+
 
 
 class ExtractWorker(QThread):
@@ -191,6 +477,14 @@ class ExtractWorker(QThread):
                                 continue
                             elif res == 2: # Overwrite All
                                 overwrite_all = True
+                            elif res == 5: # Auto Rename
+                                base, ext = os.path.splitext(name)
+                                counter = 1
+                                new_name = f"{base}_{counter}{ext}"
+                                while os.path.exists(os.path.join(self.dest_dir, new_name)):
+                                    counter += 1
+                                    new_name = f"{base}_{counter}{ext}"
+                                member.name = new_name
                     
                     approved_members.append(member)
                     
@@ -312,6 +606,7 @@ class ArchiveDialog(QDialog):
 
             default_name = os.path.basename(sources[0]) if sources else "archive"
             default_archive = os.path.join(dest_dir, f"{default_name}{ext}")
+            self._single_archive_path = default_archive
             self.archive_input.setText(default_archive)
             self.label_create_archive = QLabel(tr("Create archive file:"))
             io_form.addRow(self.label_create_archive, archive_layout)
@@ -355,10 +650,20 @@ class ArchiveDialog(QDialog):
             self.label_password = QLabel(tr("Password:"))
             io_form.addRow(self.label_password, self.password_input)
 
+            self.cb_separate_archives = QCheckBox(tr("Create separate archive for each selected file/folder"), self)
+            has_multiple = len(sources) > 1
+            self.cb_separate_archives.setEnabled(has_multiple)
+            self.cb_separate_archives.toggled.connect(self._on_separate_archives_toggled)
+            io_form.addRow(self.cb_separate_archives)
+
         layout.addWidget(self.io_group)
 
         # Progress and controls
         self.progress_bar = QProgressBar(self)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.progress_bar.setTextVisible(True)
+        self.progress_bar.setFormat("%p%")
         self.progress_bar.setVisible(False)
         self.status_lbl = QLabel(tr("Ready."), self)
 
@@ -389,15 +694,46 @@ class ArchiveDialog(QDialog):
 
         self.start_btn.setFocus()
 
+    def _get_current_ext(self) -> str:
+        fmt = self.format_combo.currentText()
+        ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z"}
+        return ext_map.get(fmt, ".zip")
+
+    def _on_separate_archives_toggled(self, checked: bool) -> None:
+        ext = self._get_current_ext()
+        if checked:
+            current_text = self.archive_input.text()
+            if not current_text.endswith(f"*{ext}"):
+                self._single_archive_path = current_text
+            dest = self.dest_dir or os.path.dirname(current_text) or "."
+            self.archive_input.setText(os.path.join(dest, f"*{ext}"))
+        else:
+            dest = self.dest_dir or os.path.dirname(self._single_archive_path) or "."
+            restored = self._single_archive_path
+            for old_ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z"]:
+                if restored.endswith(old_ext):
+                    restored = restored[:-len(old_ext)]
+                    break
+            self.archive_input.setText(f"{restored}{ext}")
+
     def _browse_archive(self) -> None:
         if self.extract_mode:
             filename, _ = QFileDialog.getOpenFileName(self, tr("Select Archive"), self.archive_input.text(), tr("Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"))
+            if filename:
+                self.archive_input.setText(filename)
+                self._load_preview(filename)
+        elif hasattr(self, "cb_separate_archives") and self.cb_separate_archives.isChecked():
+            curr_dir = self.dest_dir or os.path.dirname(self.archive_input.text())
+            dir_path = QFileDialog.getExistingDirectory(self, tr("Select Destination Directory"), curr_dir)
+            if dir_path:
+                self.dest_dir = dir_path
+                ext = self._get_current_ext()
+                self.archive_input.setText(os.path.join(dir_path, f"*{ext}"))
         else:
             filename, _ = QFileDialog.getSaveFileName(self, tr("Save Archive"), self.archive_input.text(), tr("All Files (*)"))
-        if filename:
-            self.archive_input.setText(filename)
-            if self.extract_mode:
-                self._load_preview(filename)
+            if filename:
+                self.archive_input.setText(filename)
+                self._single_archive_path = filename
 
     def _load_preview(self, archive_path: str) -> None:
         self.preview_list.clear()
@@ -429,7 +765,17 @@ class ArchiveDialog(QDialog):
             
         fmt = self.format_combo.currentText()
         ext_map = {"ZIP": ".zip", "TAR": ".tar", "TAR.GZ": ".tar.gz", "TAR.BZ2": ".tar.bz2", "TAR.XZ": ".tar.xz", "7Z": ".7z"}
-        self.archive_input.setText(f"{base}{ext_map.get(fmt, '.zip')}")
+        new_ext = ext_map.get(fmt, ".zip")
+        self.archive_input.setText(f"{base}{new_ext}")
+
+        if hasattr(self, "_single_archive_path"):
+            single_base = self._single_archive_path
+            for ext in [".zip", ".tar.gz", ".tar.bz2", ".tar.xz", ".tar", ".7z"]:
+                if single_base.endswith(ext):
+                    single_base = single_base[:-len(ext)]
+                    break
+            self._single_archive_path = f"{single_base}{new_ext}"
+
         if not self.extract_mode and hasattr(self, 'password_input'):
             self.password_input.setEnabled(fmt == "ZIP")
 
@@ -465,23 +811,50 @@ class ArchiveDialog(QDialog):
             pwd = self.password_input.text() if self.format_combo.currentText() == "ZIP" else None
             if pwd == "": pwd = None
             
-            self.worker = PackWorker(self.sources, self.archive_input.text(), comp_level, password=pwd)
+            if hasattr(self, "cb_separate_archives") and self.cb_separate_archives.isChecked():
+                text = self.archive_input.text().strip()
+                if "*" in text or "?" in text:
+                    target_dir = os.path.dirname(text)
+                elif os.path.isdir(text):
+                    target_dir = text
+                else:
+                    target_dir = os.path.dirname(text) or self.dest_dir
+                if not target_dir:
+                    target_dir = self.dest_dir or "."
+
+                ext = self._get_current_ext()
+                self.worker = PackWorker(
+                    self.sources,
+                    "",
+                    comp_level,
+                    password=pwd,
+                    separate_archives=True,
+                    dest_dir=target_dir,
+                    archive_ext=ext,
+                )
+            else:
+                self.worker = PackWorker(self.sources, self.archive_input.text(), comp_level, password=pwd)
+
+            self.worker.conflict_detected.connect(self._on_conflict_detected)
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_pack.connect(self._on_worker_finished)
             
         self.worker.start()
 
+
     def _on_conflict_detected(self, filename: str) -> None:
         msg = QMessageBox(self)
         msg.setWindowTitle(tr("File Conflict"))
-        msg.setText(tr("File already exists: %s") % filename)
+        msg.setText(safe_tr("File already exists: %s", filename))
         msg.setInformativeText(tr("What would you like to do?"))
 
         btn_overwrite = msg.addButton(tr("Overwrite"), QMessageBox.ButtonRole.AcceptRole)
         btn_skip = msg.addButton(tr("Skip"), QMessageBox.ButtonRole.RejectRole)
         btn_overwrite_all = msg.addButton(tr("Overwrite All"), QMessageBox.ButtonRole.AcceptRole)
         btn_skip_all = msg.addButton(tr("Skip All"), QMessageBox.ButtonRole.RejectRole)
+        btn_auto_rename = msg.addButton(tr("Auto Rename"), QMessageBox.ButtonRole.AcceptRole)
         btn_cancel = msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+        msg.setDefaultButton(btn_skip)
         
         msg.exec()
         
@@ -494,28 +867,34 @@ class ArchiveDialog(QDialog):
             self.worker.resolve_conflict(2)
         elif clicked == btn_skip_all:
             self.worker.resolve_conflict(3)
+        elif clicked == btn_auto_rename:
+            self.worker.resolve_conflict(5)
         else:
             self.worker.resolve_conflict(4)
 
     def _on_progress(self, filename: str, idx: int, total: int) -> None:
-        self.status_lbl.setText(tr("Processing: %s") % filename)
+        self.status_lbl.setText(safe_tr("Processing: %s", filename))
         if total > 0:
-            self.progress_bar.setValue(int((idx / total) * 100))
+            pct = min(100, max(0, int((idx / total) * 100)))
+            self.progress_bar.setValue(pct)
 
     def _on_worker_finished(self, success: bool, message: str) -> None:
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
-        self.progress_bar.setVisible(False)
 
         if success:
+            self.progress_bar.setValue(100)
             QMessageBox.information(self, tr("Success"), message)
+            self.progress_bar.setVisible(False)
             self.accept()
         else:
+            self.progress_bar.setVisible(False)
             if message not in (tr("Cancelled."), tr("Operation stopped by user.")):
                 QMessageBox.critical(self, tr("Failed"), message)
                 self.status_lbl.setText(tr("Operation failed."))
             else:
                 self.status_lbl.setText(message)
+
 
     def _on_stop(self) -> None:
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
@@ -566,6 +945,9 @@ class ArchiveDialog(QDialog):
                 self.label_password.setText(tr("Password:"))
             if hasattr(self, "password_input"):
                 self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+            if hasattr(self, "cb_separate_archives"):
+                self.cb_separate_archives.setText(tr("Create separate archive for each selected file/folder"))
         self.status_lbl.setText(tr("Ready."))
         self.start_btn.setText(tr("Start"))
         self.stop_btn.setText(tr("Stop"))
+

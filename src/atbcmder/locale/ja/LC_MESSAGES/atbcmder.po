@@ -857,6 +857,9 @@ msgstr "高度なフィルター"
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Advanced features (archives, search, sync, network)"
 
+msgid "All %d archive operations failed."
+msgstr "全 %d 件のアーカイブ作成が失敗しました。"
+
 msgid "All %d comparison items copied to clipboard."
 msgstr "すべての比較項目 (%d 件) をクリップボードにコピーしました。"
 
@@ -1174,6 +1177,9 @@ msgstr "著者:"
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
 msgstr "自動更新"
+
+msgid "Auto Rename"
+msgstr "自動で名前を変更"
 
 msgid "Auto indent"
 msgstr "自動インデント"
@@ -2166,6 +2172,9 @@ msgstr "比較中: %s (%d 件)"
 msgid "Comparison finished. Found %d differences."
 msgstr "比較が終わりました。 %d 個の違いが見つかりました。"
 
+msgid "Completed %d archives, %d failed."
+msgstr "%d 個のアーカイブが完了し、%d 個が失敗しました。"
+
 msgid ""
 "Completely remove applications along with their hidden configura"
 "tion files, preferences, and remnant caches via Tools → Uninstal"
@@ -3042,6 +3051,12 @@ msgid ""
 "acOS: Fn+F7)."
 msgstr "現在のパスに単一または階層化されたディレクトリを作成します（macOS: Fn+F7）。"
 
+msgid "Create separate archive for each folder"
+msgstr "フォルダーごとに個別のアーカイブを作成"
+
+msgid "Create separate archive for each selected file/folder"
+msgstr "選択したファイル/フォルダーごとに個別のアーカイブを作成"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:371
 msgid "Create symbolic link"
 msgstr "シンボリックリンクを作成"
@@ -3787,6 +3802,9 @@ msgstr "任意の場所にドラッグして承認します"
 
 msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
 msgstr "「ATBCmder」を上のリスト\nにドラッグして認証を完了します"
+
+msgid "Drive"
+msgstr "ドライブ"
 
 msgid "Drive and Volume Selector"
 msgstr "ドライブとボリュームセレクター"
@@ -10984,6 +11002,9 @@ msgstr "成功"
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "パーツの組み合わせに成功しました。"
+
+msgid "Successfully created %d archives."
+msgstr "%d 個のアーカイブを正常に作成しました。"
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"

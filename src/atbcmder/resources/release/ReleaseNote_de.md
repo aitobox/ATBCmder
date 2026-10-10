@@ -1,7 +1,15 @@
-CurrentVersion: 2.3.2
+CurrentVersion: 2.3.3
 
 Release Note:
 ===========
+
+## 2.3.3 (2026-10-10)
+
+- Packer-Überarbeitung, separates Archivieren & Streaming-Fortschritt: Neue Option „Separates Archiv für jedes ausgewählte Element erstellen“ im Archivdialog für bequemes Stapelpacken; Streaming-Fortschrittsanzeige für große Dateien (≥1 MB) in Zip-, Tar- und 7z-Treibern; threadsichere Dateikonfliktbehandlung (Überschreiben, Überspringen, Automatisches Umbenennen, Abbrechen), Fehlertoleranz und sichere Symlink-Behandlung inklusive Synchronisierung aller 31 Sprachen
+- System-Tray-Geometrie & native globale macOS-Tastenkürzel gehärtet: Zuverlässige Wiederherstellung von Fensterposition, Größe und Maximierungsstatus beim Reaktivieren aus dem Tray; Tray-Kontextmenü stört den Hauptfensterfokus nicht mehr; Optimierung des globalen Aufruf-Tastenkürzels unter macOS mit Normalisierung von Option-Tasten und Hauptthread-Caching zur Vermeidung von macOS Sequoia-Assertionen; dynamischer Tray-Schalter in den Einstellungen
+- Laufwerksauswahl & Tooltips mit Speicherplatzanzeige aufgewertet: Anzeige nativer Volume-Bezeichnungen und System-Laufwerkssymbole direkt in der Laufwerksleiste; ausführliche Tooltip-Vorschau mit Mount-Pfad, Dateisystemtyp, freiem Speicherplatz und Gesamtkapazität
+- Nuitka-Build-Integrität & automatisierte Smoke-Tests: Ergänzung von `--include-package=atbcmder` in allen Build-Skripten beseitigt `ModuleNotFoundError` bei verzögert geladenen Dialogen; neuer Headless-Modus `--smoke-test` testet DMG-, App Store- und CI-Build-Artefakte vollautomatisch auf fehlerfreie Ausführbarkeit
+- Mehrsprachige offizielle Produkt-Landingpage veröffentlicht: Offizieller Webauftritt mit modernem Design und intelligentem Sprach-Router (Deutsch, Englisch, Chinesisch, Japanisch, Koreanisch) zur Präsentation der Zwei-Fenster-Produktivität und der nativen macOS-Ergonomie
 
 ## 2.3.2 (2026-10-07)
 

@@ -1,7 +1,15 @@
-CurrentVersion: 2.3.2
+CurrentVersion: 2.3.3
 
 Release Note:
 ===========
+
+## 2.3.3 (2026-10-10)
+
+- Renovación del compresor, archivado independiente y progreso en streaming: Opción «Crear un archivo comprimido independiente para cada elemento seleccionado» para empaquetar por lotes; seguimiento fluido del progreso en streaming para archivos grandes (≥1 MB) en Zip, Tar y 7z; resolución de colisiones segura para subprocesos (Sobrescribir, Omitir, Autorrenombrar, Cancelar), tolerancia a fallos y gestión fiable de enlaces simbólicos, con traducción en 31 idiomas
+- Restauración desde la bandeja del sistema y atajo global de macOS blindado: Restauración exacta de posición, tamaño y estado maximizado de la ventana al reactivarse desde la bandeja; el menú contextual no activa indebidamente la ventana principal; optimización del atajo global de apertura/ocultación en macOS con normalización de la tecla Option y caché en el hilo principal para erradicar aserciones en macOS Sequoia; opción dinámica de minimizar a la bandeja en Preferencias
+- Selector de unidades y ventanas de información de volumen mejoradas: Muestra etiquetas de volumen nativas e iconos de disco de hardware en la barra de unidades; cuadros emergentes detallados con punto de montaje, sistema de archivos, espacio libre y capacidad total
+- Integridad de compilación con Nuitka y pruebas de humo automatizadas: Inclusión de `--include-package=atbcmder` en todos los scripts de compilación para suprimir errores `ModuleNotFoundError` con diálogos de carga diferida; nuevo modo `--smoke-test` headless integrado en la generación de DMG, PKG de App Store e integración continua para garantizar paquetes infalibles
+- Estreno de la página web oficial multilingüe: Publicación del portal web oficial con enrutamiento inteligente de idiomas (español, inglés, chino, japonés, coreano) para mostrar la potencia del gestor de doble panel y la experiencia nativa en macOS
 
 ## 2.3.2 (2026-10-07)
 

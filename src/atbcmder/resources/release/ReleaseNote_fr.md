@@ -1,7 +1,15 @@
-CurrentVersion: 2.3.2
+CurrentVersion: 2.3.3
 
 Release Note:
 ===========
+
+## 2.3.3 (2026-10-10)
+
+- Refonte de la compression, archivage individuel et progression en continu : Ajout de l'option « Créer une archive distincte pour chaque élément sélectionné » permettant de compresser individuellement plusieurs éléments par lot ; suivi de progression en continu pour les gros fichiers (≥1 Mo) sur Zip, Tar et 7z ; gestion thread-safe des conflits de fichiers (Écraser, Ignorer, Renommer automatiquement, Annuler), tolérance aux erreurs et préservation des liens symboliques avec traduction dans les 31 langues
+- Restauration depuis la zone de notification et raccourci global macOS fiabilisé : Restauration exacte de la géométrie, de la position et de l'état maximisé de la fenêtre lors de la réactivation depuis la barre des menus/notification ; le menu contextuel du tray n'active plus indûment la fenêtre principale ; fiabilisation du raccourci global de bascule sous macOS par normalisation des touches Option et mise en cache sur le thread principal (évitant les assertions sous macOS Sequoia) ; bascule dynamique dans les Préférences
+- Sélecteur de lecteurs et infobulles détaillées des volumes : Intégration des noms de volumes natifs et des icônes de disques matériels dans la barre des lecteurs ; infobulles enrichies indiquant le point de montage, le système de fichiers, l'espace libre et la capacité totale
+- Intégrité des paquets Nuitka et tests de fumée automatisés : Ajout de `--include-package=atbcmder` dans tous les scripts de compilation pour éliminer définitivement toute erreur `ModuleNotFoundError` liée aux dialogues différés ; intégration d'un mode de validation sans tête `--smoke-test` exécuté automatiquement sur les DMG, PKG App Store et pipelines CI
+- Lancement de la page de présentation multilingue : Déploiement du site officiel de présentation du produit avec routeur linguistique intelligent (français, anglais, chinois, japonais, coréen) mettant en valeur la productivité du double panneau et l'intégration macOS
 
 ## 2.3.2 (2026-10-07)
 

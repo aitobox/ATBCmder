@@ -68,3 +68,192 @@ def test_main_window_dock_restore_on_app_state_change(qtbot):
     win._on_app_state_changed(Qt.ApplicationState.ApplicationActive)
     assert win.isVisible() is True
 
+
+def test_main_window_tray_restores_remembered_geometry(qtbot):
+    from PySide6.QtCore import QRect
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+
+    custom_rect = QRect(200, 150, 900, 600)
+    win.setGeometry(custom_rect)
+    # Simulate move/resize tracking
+    if hasattr(win, "_update_tracked_geometry"):
+        win._update_tracked_geometry()
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    win.restore_or_activate_window()
+    assert win.isVisible() is True
+    # The restored window geometry should match the remembered position and size
+    assert win.geometry().width() == custom_rect.width()
+    assert win.geometry().height() == custom_rect.height()
+    assert win.geometry().x() == custom_rect.x()
+    assert win.geometry().y() == custom_rect.y()
+
+
+def test_main_window_tray_restores_maximized_state(qtbot):
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+    win.showMaximized()
+
+    if hasattr(win, "_update_tracked_geometry"):
+        win._update_tracked_geometry()
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    win.restore_or_activate_window()
+    assert win.isVisible() is True
+    assert win.isMaximized() is True
+
+
+def test_main_window_collect_session_state_while_hidden_in_tray(qtbot):
+    from PySide6.QtCore import QRect
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+
+    custom_rect = QRect(180, 120, 880, 580)
+    win.setGeometry(custom_rect)
+    if hasattr(win, "_update_tracked_geometry"):
+        win._update_tracked_geometry()
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    state = win._collect_session_state()
+    assert state.window_width == custom_rect.width()
+    assert state.window_height == custom_rect.height()
+    assert state.window_x == custom_rect.x()
+    assert state.window_y == custom_rect.y()
+    assert state.maximized is False
+
+
+def test_main_window_tray_right_click_does_not_show_main_window(qtbot):
+    from PySide6.QtWidgets import QSystemTrayIcon
+    from PySide6.QtCore import Qt
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    # Simulate right click (Context) on tray icon
+    win._on_tray_icon_activated(QSystemTrayIcon.ActivationReason.Context)
+    # Simulate application activation triggered by activate_app()
+    win._on_app_state_changed(Qt.ApplicationState.ApplicationActive)
+    # The main window MUST remain hidden, not brought to foreground
+    assert win.isVisible() is False
+
+
+def test_qt_key_to_pynput_mapping():
+    from atbcmder.ui.main_window import _qt_key_to_pynput
+    import sys
+
+    if sys.platform == "darwin":
+        assert _qt_key_to_pynput("Ctrl+Alt+H") == "<cmd>+<alt>+h"
+        assert _qt_key_to_pynput("Option+Cmd+H") == "<alt>+<cmd>+h"
+        assert _qt_key_to_pynput("Meta+Shift+A") == "<ctrl>+<shift>+a"
+    else:
+        assert _qt_key_to_pynput("Ctrl+Alt+H") == "<ctrl>+<alt>+h"
+
+    assert _qt_key_to_pynput("") == ""
+    assert _qt_key_to_pynput("Ctrl+A,Ctrl+B") == ""
+
+
+def test_platform_global_hotkeys_darwin_canonical():
+    import sys
+    from atbcmder.ui.main_window import _PlatformGlobalHotKeys
+    from pynput.keyboard import Key, KeyCode
+
+    listener = _PlatformGlobalHotKeys({"<cmd>+<alt>+h": lambda: None})
+    # Non-KeyCode keys pass through unchanged
+    assert listener.canonical(Key.cmd) == Key.cmd
+    assert listener.canonical(Key.alt) == Key.alt
+
+    if sys.platform == "darwin":
+        # On macOS, Option+H produces KeyCode with char='˙' (dot above) and vk=4
+        dead_key = KeyCode(char="˙", vk=4)
+        canonical_key = listener.canonical(dead_key)
+        assert canonical_key == KeyCode.from_char("h")
+    else:
+        normal_key = KeyCode(char="H")
+        assert listener.canonical(normal_key) == KeyCode.from_char("h")
+
+
+def test_main_window_global_hotkey_toggle_and_debounce(qtbot):
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    Config().set("ui", "minimize_to_tray", True)
+    win._minimize_to_tray_enabled = True
+    win.show()
+
+    # 1. Start hidden in tray
+    win._hide_to_tray()
+    assert win.isVisible() is False
+
+    # 2. Trigger global hotkey -> window should be restored
+    win._last_hotkey_time = 0.0
+    win._on_global_hotkey()
+    assert win.isVisible() is True
+
+    # 3. Trigger immediately within debounce window -> should be ignored (remain visible)
+    win._on_global_hotkey()
+    assert win.isVisible() is True
+
+    # 4. Trigger after debounce interval with active window -> should hide to tray
+    import time
+    win._last_hotkey_time = time.monotonic() - 1.0
+    # Simulate window active
+    win.activateWindow()
+    win._on_global_hotkey()
+    assert win.isVisible() is False
+
+    win.close()
+
+
+def test_options_change_updates_minimize_to_tray_runtime(qtbot):
+    app = QApplication.instance() or QApplication([])
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    # Initially disabled
+    Config().set("ui", "minimize_to_tray", False)
+    win._minimize_to_tray_enabled = False
+    if win.hotkey_worker and win.hotkey_worker.isRunning():
+        win.hotkey_worker.stop()
+        win.hotkey_worker.wait(500)
+    win.hotkey_worker = None
+
+    # User enables it in Options dialog
+    Config().set("ui", "minimize_to_tray", True)
+    win._apply_options_changes()
+
+    assert win._minimize_to_tray_enabled is True
+    assert win.hotkey_worker is not None
+    assert win.hotkey_worker.isRunning() is True
+
+    # Cleanup worker thread and window
+    win.close()

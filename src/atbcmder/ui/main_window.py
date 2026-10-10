@@ -16,7 +16,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-from PySide6.QtCore import Qt, Signal, QPoint, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop
+from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
 from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
@@ -217,17 +217,22 @@ def _qt_key_to_pynput(qt_key: str) -> str:
     if sys.platform == "darwin":
         # On macOS the Ctrl/Meta names are reversed compared to physical keys
         MODIFIER_MAP: dict[str, str] = {
-            "Ctrl":  "<cmd>",    # Qt Ctrl = ⌘ Command
-            "Meta":  "<ctrl>",   # Qt Meta = ⌃ Control
-            "Alt":   "<alt>",    # Qt Alt  = ⌥ Option
-            "Shift": "<shift>",
+            "Ctrl":    "<cmd>",    # Qt Ctrl = ⌘ Command
+            "Cmd":     "<cmd>",
+            "Command": "<cmd>",
+            "Meta":    "<ctrl>",   # Qt Meta = ⌃ Control
+            "Alt":     "<alt>",    # Qt Alt  = ⌥ Option
+            "Option":  "<alt>",
+            "Opt":     "<alt>",
+            "Shift":   "<shift>",
         }
     else:
         MODIFIER_MAP = {
-            "Ctrl":  "<ctrl>",
-            "Meta":  "<alt>",
-            "Alt":   "<alt>",
-            "Shift": "<shift>",
+            "Ctrl":    "<ctrl>",
+            "Control": "<ctrl>",
+            "Meta":    "<alt>",
+            "Alt":     "<alt>",
+            "Shift":   "<shift>",
         }
 
     parts = qt_key.split("+")
@@ -243,8 +248,72 @@ def _qt_key_to_pynput(qt_key: str) -> str:
     return "+".join(result) if result else ""
 
 
-class GlobalHotkeyWorker(QThread):
-    """Background thread to listen for a global hotkey to toggle the main window."""
+try:
+    from pynput import keyboard as _pynput_keyboard
+    from pynput.keyboard import KeyCode as _pynput_KeyCode
+    _HAS_PYNPUT = True
+except ImportError:
+    _pynput_keyboard = None
+    _pynput_KeyCode = None
+    _HAS_PYNPUT = False
+
+
+_DARWIN_VK_TO_CHAR: dict[int, str] = {
+    0: "a", 1: "s", 2: "d", 3: "f", 4: "h", 5: "g", 6: "z", 7: "x", 8: "c", 9: "v",
+    11: "b", 12: "q", 13: "w", 14: "e", 15: "r", 16: "y", 17: "t", 18: "1", 19: "2",
+    20: "3", 21: "4", 22: "6", 23: "5", 24: "=", 25: "9", 26: "7", 27: "-", 28: "8",
+    29: "0", 30: "]", 31: "o", 32: "u", 33: "[", 34: "i", 35: "p", 37: "l", 38: "j",
+    39: "'", 40: "k", 41: ";", 42: "\\", 43: ",", 44: "/", 45: "n", 46: "m", 47: ".",
+    50: "`", 82: "0", 83: "1", 84: "2", 85: "3", 86: "4", 87: "5", 88: "6", 89: "7",
+    91: "8", 92: "9",
+}
+
+if sys.platform == "darwin" and _HAS_PYNPUT:
+    try:
+        from contextlib import contextmanager
+        import pynput._util.darwin as _pud
+        import pynput.keyboard._darwin as _pkd
+        with _pud.keycode_context() as _main_ctx:
+            _CACHED_DARWIN_KEY_CTX = _main_ctx
+
+        @contextmanager
+        def _safe_keycode_context():
+            yield _CACHED_DARWIN_KEY_CTX
+
+        _pud.keycode_context = _safe_keycode_context
+        _pkd.keycode_context = _safe_keycode_context
+    except Exception as e:
+        logger.debug("Failed to patch Darwin keycode_context: %s", e)
+
+
+if _HAS_PYNPUT and _pynput_keyboard is not None:
+    class _PlatformGlobalHotKeys(_pynput_keyboard.GlobalHotKeys):
+        """Custom GlobalHotKeys listener that normalizes macOS Option dead-keys.
+
+        On macOS, pressing Option (Alt) modifies characters into diacritics / symbols
+        (e.g. Option+H becomes '˙' U+02D9 instead of 'h'). In standard pynput,
+        canonical() keeps '˙', which fails to match hotkeys parsed as '<alt>+h'.
+        We map key.vk back to the base ASCII character on Darwin to ensure robust matching.
+        """
+        def canonical(self, key):
+            import sys
+            if _pynput_KeyCode is not None and isinstance(key, _pynput_KeyCode):
+                if sys.platform == "darwin" and key.vk is not None and key.vk in _DARWIN_VK_TO_CHAR:
+                    return _pynput_KeyCode.from_char(_DARWIN_VK_TO_CHAR[key.vk])
+                if key.char is not None:
+                    return _pynput_KeyCode.from_char(key.char.lower())
+            return key
+else:
+    class _PlatformGlobalHotKeys:  # type: ignore[no-redef]
+        def __init__(self, hotkeys, *args, **kwargs):
+            self.hotkeys = hotkeys
+
+        def canonical(self, key):
+            return key
+
+
+class GlobalHotkeyWorker(QObject):
+    """Background worker to listen for a global hotkey to toggle the main window."""
     hotkey_triggered = Signal()
 
     def __init__(self, hotkey_str: str, parent=None):
@@ -252,23 +321,38 @@ class GlobalHotkeyWorker(QThread):
         self.hotkey_str = hotkey_str
         self._listener = None
 
-    def run(self) -> None:
+    def start(self) -> None:
         try:
-            from pynput import keyboard
-            self._listener = keyboard.GlobalHotKeys({
+            if not _HAS_PYNPUT or _PlatformGlobalHotKeys is None:
+                logger.warning("pynput is not available, global hotkey listener disabled")
+                return
+            self._listener = _PlatformGlobalHotKeys({
                 self.hotkey_str: self._on_activate
             })
-            self._listener.run()
+            self._listener.daemon = True
+            self._listener.start()
         except Exception as e:
             logger.warning(f"Failed to start global hotkey listener: {e}")
+
+    def isRunning(self) -> bool:
+        return self._listener is not None and self._listener.is_alive()
 
     def _on_activate(self) -> None:
         self.hotkey_triggered.emit()
 
     def stop(self) -> None:
         if self._listener:
-            self._listener.stop()
+            try:
+                self._listener.stop()
+            except Exception as e:
+                logger.debug("Error stopping global hotkey listener: %s", e)
             self._listener = None
+
+    def wait(self, msecs: int = 1000) -> bool:
+        if self._listener is not None:
+            self._listener.join(timeout=msecs / 1000.0)
+            return not self._listener.is_alive()
+        return True
 
 
 class SemanticCommandEdit(QLineEdit):
@@ -380,6 +464,11 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(tr("ATBCmder"))
         # Freeze minimize-to-tray setting at startup so toggling it in options requires restart
         self._minimize_to_tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
+        self._last_normal_geometry: QRect | None = None
+        self._was_maximized: bool = False
+        self._is_restoring_from_tray: bool = False
+        self._tray_menu_active: bool = False
+        self._last_hotkey_time: float = 0.0
         # Register live re-translation: when language changes at runtime,
         # re-apply tr() to every widget tree under this window.
         self._i18n_unsub = i18n.on_language_changed(lambda _lang: retranslate_all())
@@ -496,7 +585,12 @@ class MainWindow(QMainWindow):
 
                 if session.window_width > 0 and session.window_height > 0:
                     self.resize(session.window_width, session.window_height)
+                    if session.window_x is not None and session.window_y is not None:
+                        self._last_normal_geometry = QRect(session.window_x, session.window_y, session.window_width, session.window_height)
+                    else:
+                        self._last_normal_geometry = QRect(self.x(), self.y(), session.window_width, session.window_height)
 
+                self._was_maximized = bool(session.maximized)
                 if session.maximized:
                     self.showMaximized()
 
@@ -880,6 +974,12 @@ class MainWindow(QMainWindow):
 
     def _on_global_hotkey(self) -> None:
         """Toggle the visibility of the main window."""
+        import time
+        now = time.monotonic()
+        if hasattr(self, "_last_hotkey_time") and (now - self._last_hotkey_time < 0.35):
+            return
+        self._last_hotkey_time = now
+
         if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
             self._hide_to_tray()
         else:
@@ -936,6 +1036,7 @@ class MainWindow(QMainWindow):
         self.action_tray_exit.triggered.connect(self.close)
         # We DO NOT setContextMenu(self.tray_menu) because on macOS Accessory mode,
         # native menus can get stuck. Instead, we popup manually on Context click.
+        self.tray_menu.aboutToHide.connect(self._on_tray_menu_hidden)
         self.tray_icon.activated.connect(self._on_tray_icon_activated)
 
     def _on_tray_icon_activated(self, reason) -> None:
@@ -945,20 +1046,72 @@ class MainWindow(QMainWindow):
             else:
                 self.restore_or_activate_window()
         elif reason == QSystemTrayIcon.ActivationReason.Context:
+            self._tray_menu_active = True
             if sys.platform == "darwin":
                 from ..platform.macos import activate_app
                 activate_app()
             from PySide6.QtGui import QCursor
             self.tray_menu.popup(QCursor.pos())
 
+    def _on_tray_menu_hidden(self) -> None:
+        QTimer.singleShot(250, self._clear_tray_menu_active)
+
+    def _clear_tray_menu_active(self) -> None:
+        self._tray_menu_active = False
+
+    def _update_tracked_geometry(self) -> None:
+        """Update tracked normal geometry and maximized state for reliable tray restore."""
+        if getattr(self, "_is_restoring_from_tray", False):
+            return
+        if self.isMaximized():
+            self._was_maximized = True
+        elif not self.isMinimized() and self.isVisible():
+            self._was_maximized = False
+            geo = self.normalGeometry() if self.isMaximized() else self.geometry()
+            if not geo.isEmpty():
+                self._last_normal_geometry = geo
+
+    def moveEvent(self, event) -> None:
+        super().moveEvent(event)
+        self._update_tracked_geometry()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_tracked_geometry()
+
     def _hide_to_tray(self) -> None:
+        self._update_tracked_geometry()
         self.hide()
 
     def restore_or_activate_window(self) -> None:
+        self._tray_menu_active = False
         if sys.platform == "darwin":
             from ..platform.macos import activate_app
             activate_app()
-        self.showNormal()
+
+        target_geom = self._last_normal_geometry
+        was_max = getattr(self, "_was_maximized", False)
+
+        self._is_restoring_from_tray = True
+        try:
+            if was_max:
+                self.showMaximized()
+            else:
+                self.showNormal()
+                if target_geom and not target_geom.isEmpty():
+                    from PySide6.QtGui import QGuiApplication
+                    pos = target_geom.topLeft()
+                    screen_valid = any(
+                        s.geometry().adjusted(-50, -50, 50, 50).contains(pos)
+                        for s in QGuiApplication.screens()
+                    )
+                    if screen_valid:
+                        self.setGeometry(target_geom)
+        finally:
+            self._is_restoring_from_tray = False
+
+        self._update_tracked_geometry()
+
         self.activateWindow()
         self.raise_()
         # Use repaint() (synchronous) instead of update() (queued) so the window
@@ -994,6 +1147,7 @@ class MainWindow(QMainWindow):
         super().showEvent(event)
         self._update_tray_visibility(is_visible=True)
         self._position_toolbar_right_widgets()
+        self._update_tracked_geometry()
 
     def hideEvent(self, event: QEvent) -> None:
         super().hideEvent(event)
@@ -1001,6 +1155,8 @@ class MainWindow(QMainWindow):
 
     def changeEvent(self, event: QEvent) -> None:
         if event.type() == QEvent.Type.WindowStateChange:
+            if not self.isMinimized():
+                self._update_tracked_geometry()
             if self.isMinimized() and self._minimize_to_tray_enabled:
                 # Delay hiding by 600ms to allow Cocoa minimize animation to complete,
                 # preventing a blank grey screen when restoring.
@@ -1235,6 +1391,8 @@ class MainWindow(QMainWindow):
                 if hasattr(tab, 'model') and tab.model:
                     tab.model.set_app_active(active)
         if active and not self.isVisible() and getattr(self, "_minimize_to_tray_enabled", False):
+            if getattr(self, "_tray_menu_active", False) or (hasattr(self, "tray_menu") and self.tray_menu.isVisible()):
+                return
             self.restore_or_activate_window()
 
     def _on_focus_changed(self, old: QWidget | None, now: QWidget | None) -> None:
@@ -4723,6 +4881,7 @@ class MainWindow(QMainWindow):
             self.active_panel.current_model().refresh()
 
     def _apply_options_changes(self) -> None:
+        self._minimize_to_tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
         self._update_tray_visibility()
         self._update_global_hotkey_status()
         self.left_panel.current_model().refresh()
@@ -6430,7 +6589,13 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _collect_session_state(self) -> SessionState:
-        geo = self.normalGeometry() if self.isMaximized() else self.geometry()
+        if (self.isHidden() or self.isMinimized()) and self._last_normal_geometry and not self._last_normal_geometry.isEmpty():
+            geo = self._last_normal_geometry
+            is_max = getattr(self, "_was_maximized", False)
+        else:
+            geo = self.normalGeometry() if self.isMaximized() else self.geometry()
+            is_max = self.isMaximized()
+
         ratio = 0.5
         if hasattr(self, 'splitter'):
             sizes = self.splitter.sizes()
@@ -6442,7 +6607,7 @@ class MainWindow(QMainWindow):
         return SessionState(
             window_x=geo.x(), window_y=geo.y(),
             window_width=geo.width(), window_height=geo.height(),
-            maximized=self.isMaximized(),
+            maximized=is_max,
             splitter_ratio=ratio,
             left=self.left_panel.collect_state(),
             right=self.right_panel.collect_state()
@@ -8079,9 +8244,14 @@ class MainWindow(QMainWindow):
         self._cfg.set("panels", "left_path", self.left_panel.current_model().current_path)
         self._cfg.set("panels", "right_path", self.right_panel.current_model().current_path)
 
-        self._cfg.set("window", "width", self.width())
-        self._cfg.set("window", "height", self.height())
-        self._cfg.set("window", "maximized", self.isMaximized())
+        if (self.isHidden() or self.isMinimized()) and self._last_normal_geometry and not self._last_normal_geometry.isEmpty():
+            self._cfg.set("window", "width", self._last_normal_geometry.width())
+            self._cfg.set("window", "height", self._last_normal_geometry.height())
+            self._cfg.set("window", "maximized", getattr(self, "_was_maximized", False))
+        else:
+            self._cfg.set("window", "width", self.width())
+            self._cfg.set("window", "height", self.height())
+            self._cfg.set("window", "maximized", self.isMaximized())
 
         if hasattr(self, 'splitter'):
             sizes = self.splitter.sizes()

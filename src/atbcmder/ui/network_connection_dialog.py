@@ -177,8 +177,18 @@ class CloudOAuthWorker(QThread):
             )
             account = tokens.get("account_id") or tokens.get("email") or "account"
             refresh_token = tokens.get("refresh_token") or ""
-            if refresh_token:
-                self._auth.save_tokens(self.provider, account, refresh_token)
+            if not refresh_token:
+                self.finished_auth.emit(
+                    False,
+                    "",
+                    tr(
+                        "Authorization failed: no refresh token received. "
+                        "Ensure the OAuth app is configured for offline access "
+                        "(access_type=offline for Google, token_access_type=offline for Dropbox)."
+                    ),
+                )
+                return
+            self._auth.save_tokens(self.provider, account, refresh_token)
             self.finished_auth.emit(True, account, "")
         except Exception as ex:
             self.finished_auth.emit(False, "", str(ex))

@@ -62,6 +62,15 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
+
+        # Ignore browser side-requests (favicon.ico, robots.txt, etc.) —
+        # only the /callback path carries a meaningful OAuth response.
+        if not parsed.path.startswith("/callback"):
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
         params = urllib.parse.parse_qs(parsed.query)
 
         code = params.get("code", [""])[0]
@@ -97,6 +106,7 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
         self.send_header("Connection", "close")
         self.end_headers()
         self.wfile.write(msg.encode("utf-8"))
+
 
 
 class CloudAuthManager:
@@ -171,18 +181,40 @@ class CloudAuthManager:
         }
 
     def wait_for_callback(self, server_info: dict[str, Any]) -> Optional[dict[str, Any]]:
-        """Wait synchronously for a single HTTP request on the loopback server."""
+        """Wait for the OAuth callback request on the loopback server.
+
+        Loops ``handle_request()`` until either a ``code`` or ``error`` is
+        received in *result_box*, or the overall timeout expires.  This is
+        necessary because browsers routinely fire extra requests
+        (``/favicon.ico``, ``/robots.txt``, preflight OPTIONS) before or after
+        the actual ``/callback?code=...`` request, which would cause a single
+        ``handle_request()`` call to be consumed by the wrong request.
+        """
+        import time as _time
+
         server: http.server.HTTPServer = server_info["server"]
         result_box: dict[str, Any] = server_info["result_box"]
         timeout: float = float(server_info.get("timeout", 300))
 
-        server.socket.settimeout(timeout)
+        deadline = _time.monotonic() + timeout
+        # Short per-request socket timeout so we can re-check the deadline.
+        server.socket.settimeout(min(timeout, 2.0))
+
         try:
-            server.handle_request()
-        except socket.timeout:
-            logger.info("Loopback OAuth server timed out waiting for browser callback")
-        except Exception as ex:
-            logger.warning("Error during OAuth callback handling: %s", ex)
+            while _time.monotonic() < deadline:
+                if "code" in result_box or "error" in result_box:
+                    break
+                remaining = deadline - _time.monotonic()
+                if remaining <= 0:
+                    break
+                server.socket.settimeout(min(remaining, 2.0))
+                try:
+                    server.handle_request()
+                except socket.timeout:
+                    pass  # no request yet — check deadline and loop
+                except Exception as ex:
+                    logger.warning("Error during OAuth callback handling: %s", ex)
+                    break
         finally:
             try:
                 server.server_close()

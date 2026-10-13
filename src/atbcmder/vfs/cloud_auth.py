@@ -23,12 +23,25 @@ logger = logging.getLogger(__name__)
 
 KEYRING_SERVICE = "ATBCmder_VFS"
 
-# Default open source / community credentials for desktop testing
-# Users can override these with their own Client ID & Secret in Advanced Settings
-DEFAULT_GDRIVE_CLIENT_ID = "483256080205-atbcmder.apps.googleusercontent.com"
-DEFAULT_GDRIVE_CLIENT_SECRET = "GOCSPX-atbcmder-mock-secret"
-DEFAULT_DROPBOX_APP_KEY = "atbcmder_dbx_key"
-DEFAULT_DROPBOX_APP_SECRET = "atbcmder_dbx_secret"
+# ---------------------------------------------------------------------------
+# IMPORTANT: Replace these with your real OAuth app credentials before shipping.
+# The values below are placeholders that will NOT work with Google or Dropbox.
+#
+# Google Drive:  https://console.cloud.google.com/apis/credentials
+#   - Create an "OAuth 2.0 Client ID" of type "Desktop app"
+#   - Enable the "Google Drive API" in the Google Cloud Console
+#
+# Dropbox:       https://www.dropbox.com/developers/apps
+#   - Create an app, set "Access type" to "Full Dropbox" or "App folder"
+#   - Add redirect URI: http://127.0.0.1  (Dropbox allows any loopback port)
+#
+# Users can also override credentials in the "Advanced Settings" section of
+# the Network Connection Dialog (custom_client_id / custom_client_secret).
+# ---------------------------------------------------------------------------
+DEFAULT_GDRIVE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+DEFAULT_GDRIVE_CLIENT_SECRET = "YOUR_GOOGLE_CLIENT_SECRET"
+DEFAULT_DROPBOX_APP_KEY = "YOUR_DROPBOX_APP_KEY"
+DEFAULT_DROPBOX_APP_SECRET = "YOUR_DROPBOX_APP_SECRET"
 
 GDRIVE_SCOPES = [
     "https://www.googleapis.com/auth/drive",
@@ -265,26 +278,46 @@ class CloudAuthManager:
 
             app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
             app_secret = custom_client_secret or DEFAULT_DROPBOX_APP_SECRET
-            flow = dropbox.DropboxOAuth2Flow(
-                consumer_key=app_key,
-                consumer_secret=app_secret,
-                redirect_uri=redirect_uri,
-                session={},
-                csrf_token_key="dropbox-auth-csrf-token",
-                token_access_type="offline",
+
+            # Exchange code for tokens directly — DropboxOAuth2Flow requires
+            # a real session store for CSRF; our loopback server validates state
+            # itself, so we call the token endpoint directly instead.
+            import urllib.request
+            import json as _json
+            import base64 as _b64
+
+            credentials = _b64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
+            token_data = urllib.parse.urlencode({
+                "code": code,
+                "grant_type": "authorization_code",
+                "redirect_uri": redirect_uri,
+            }).encode()
+            req = urllib.request.Request(
+                "https://api.dropboxapi.com/oauth2/token",
+                data=token_data,
+                headers={
+                    "Authorization": f"Basic {credentials}",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                method="POST",
             )
-            oauth_result = flow.finish({"code": code, "state": ""})
+            with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
+                token_resp: dict = _json.loads(resp.read().decode())
+
+            access_token = token_resp.get("access_token", "")
+            refresh_token = token_resp.get("refresh_token", "")
+
             email = "dropbox_user"
             try:
-                dbx = dropbox.Dropbox(oauth_result.access_token)
+                dbx = dropbox.Dropbox(access_token)
                 account_info = dbx.users_get_current_account()
                 email = account_info.email or account_info.account_id
             except Exception as e:
                 logger.warning("Could not fetch Dropbox user email: %s", e)
 
             return {
-                "refresh_token": oauth_result.refresh_token or "",
-                "access_token": oauth_result.access_token or "",
+                "refresh_token": refresh_token,
+                "access_token": access_token,
                 "account_id": email,
                 "email": email,
             }

@@ -134,7 +134,7 @@ class DropboxVFS(BaseNetworkVFS):
                     )
 
                 if getattr(res, "has_more", False):
-                    res = self._retry(lambda: self._client.files_list_folder_continue(res.cursor))
+                    res = self._retry(lambda r=res: self._client.files_list_folder_continue(r.cursor))
                 else:
                     break
 

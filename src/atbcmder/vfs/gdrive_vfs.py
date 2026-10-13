@@ -105,8 +105,22 @@ class GDriveVFS(BaseNetworkVFS):
                 client_secret=self._client_secret,
             )
             self._service = build("drive", "v3", credentials=creds)
+            # Eagerly probe to detect revoked/expired tokens at connect time
+            # rather than silently succeeding and failing on the first real call.
+            try:
+                self._service.about().get(fields="user").execute()
+            except Exception as probe_ex:
+                err_msg = str(probe_ex)
+                if "invalid_grant" in err_msg or "Token has been expired" in err_msg or "401" in err_msg:
+                    raise VFSAuthExpiredError(
+                        tr("Google Drive token has expired or been revoked for %s. "
+                           "Please re-authorize in Network Connection Manager.") % self._url.user
+                    )
+                raise
             self._connected = True
             return True
+        except VFSAuthExpiredError:
+            raise
         except Exception as ex:
             self.last_error = str(ex)
             return False
@@ -181,11 +195,11 @@ class GDriveVFS(BaseNetworkVFS):
 
             while True:
                 response = self._retry(
-                    lambda: self._service.files()
+                    lambda pt=page_token: self._service.files()
                     .list(
                         q=f"'{folder_id}' in parents and trashed = false",
                         fields="nextPageToken, files(id, name, mimeType, size, modifiedTime, webViewLink)",
-                        pageToken=page_token,
+                        pageToken=pt,
                         pageSize=1000,
                     )
                     .execute()

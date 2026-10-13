@@ -6,6 +6,8 @@ from PySide6.QtWidgets import (
     QComboBox, QCheckBox, QPushButton, QMessageBox, QDialogButtonBox, QWidget
 )
 from PySide6.QtGui import QDesktopServices
+from typing import Optional
+
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
 
 from ..vfs.registry import create_driver

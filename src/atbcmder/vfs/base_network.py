@@ -244,12 +244,24 @@ class BaseNetworkVFS(ABC):
     # --- helpers -------------------------------------------------------------
 
     def _retry(self, func, *args, **kwargs) -> Any:
-        """Execute *func* with retry logic."""
+        """Execute *func* with retry logic.
+
+        Non-retriable errors (e.g. :class:`~atbcmder.vfs.cloud_auth.VFSAuthExpiredError`)
+        are re-raised immediately without consuming retry attempts.
+        """
+        # Lazy import to avoid circular dependency: base_network ← cloud_auth
+        try:
+            from atbcmder.vfs.cloud_auth import VFSAuthExpiredError as _AuthErr
+        except ImportError:
+            _AuthErr = None  # type: ignore[assignment,misc]
+
         last_exc: Exception | None = None
         for attempt in range(self.MAX_RETRIES):
             try:
                 return func(*args, **kwargs)
             except Exception as exc:
+                if _AuthErr is not None and isinstance(exc, _AuthErr):
+                    raise  # auth errors are permanent — no point retrying
                 last_exc = exc
                 if attempt < self.MAX_RETRIES - 1:
                     time.sleep(2 ** attempt)  # exponential backoff

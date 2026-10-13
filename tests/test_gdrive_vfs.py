@@ -1,0 +1,133 @@
+"""
+Unit tests for GDriveVFS driver with Mock Google Drive API v3.
+"""
+
+from unittest.mock import MagicMock, patch
+import pytest
+
+from atbcmder.vfs.base_network import VFSURL, RemoteEntry
+from atbcmder.vfs.gdrive_vfs import GDriveVFS
+
+
+@pytest.fixture
+def mock_google_drive():
+    with patch("atbcmder.vfs.gdrive_vfs.build") as mock_build, \
+         patch("atbcmder.vfs.gdrive_vfs.Credentials") as mock_creds, \
+         patch("atbcmder.vfs.gdrive_vfs.CloudAuthManager") as mock_auth_cls:
+
+        mock_auth = MagicMock()
+        mock_auth.load_tokens.return_value = "mock_valid_refresh_token"
+        mock_auth_cls.return_value = mock_auth
+
+        service = MagicMock()
+        mock_build.return_value = service
+
+        yield service
+
+
+def test_gdrive_connect_and_listdir(mock_google_drive):
+    """Verify that GDriveVFS connects and lists files in root folder."""
+    files_mock = mock_google_drive.files.return_value
+    list_mock = files_mock.list.return_value
+    list_mock.execute.return_value = {
+        "files": [
+            {
+                "id": "folder_123",
+                "name": "Documents",
+                "mimeType": "application/vnd.google-apps.folder",
+                "modifiedTime": "2026-08-01T12:00:00Z",
+            },
+            {
+                "id": "file_456",
+                "name": "notes.txt",
+                "mimeType": "text/plain",
+                "size": "1024",
+                "modifiedTime": "2026-08-02T12:00:00Z",
+            },
+            {
+                "id": "gdoc_789",
+                "name": "Project Proposal",
+                "mimeType": "application/vnd.google-apps.document",
+                "modifiedTime": "2026-08-03T12:00:00Z",
+            },
+        ]
+    }
+
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+    assert vfs.is_connected is True
+
+    entries = vfs.listdir("/")
+    assert len(entries) == 3
+
+    # Folder
+    assert entries[0].name == "Documents"
+    assert entries[0].is_dir is True
+
+    # Plain text file
+    assert entries[1].name == "notes.txt"
+    assert entries[1].is_dir is False
+    assert entries[1].size == 1024
+
+    # Google Doc should have .docx appended
+    assert entries[2].name == "Project Proposal.docx"
+    assert entries[2].is_dir is False
+
+
+def test_gdrive_duplicate_filenames(mock_google_drive):
+    """Verify that multiple files with the same name are disambiguated with indexed names."""
+    files_mock = mock_google_drive.files.return_value
+    list_mock = files_mock.list.return_value
+    list_mock.execute.return_value = {
+        "files": [
+            {
+                "id": "file_1",
+                "name": "report.pdf",
+                "mimeType": "application/pdf",
+                "size": "500",
+                "modifiedTime": "2026-08-01T10:00:00Z",
+            },
+            {
+                "id": "file_2",
+                "name": "report.pdf",
+                "mimeType": "application/pdf",
+                "size": "600",
+                "modifiedTime": "2026-08-01T11:00:00Z",
+            },
+        ]
+    }
+
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    vfs.connect()
+    entries = vfs.listdir("/")
+    assert len(entries) == 2
+    assert entries[0].name == "report.pdf"
+    assert entries[1].name == "report (1).pdf"
+
+
+def test_gdrive_soft_delete(mock_google_drive):
+    """Verify that remove() calls update(trashed=True) instead of permanent delete."""
+    files_mock = mock_google_drive.files.return_value
+    # Simulate resolving file ID from listdir
+    list_mock = files_mock.list.return_value
+    list_mock.execute.return_value = {
+        "files": [
+            {
+                "id": "file_to_delete",
+                "name": "old_data.txt",
+                "mimeType": "text/plain",
+                "size": "200",
+            }
+        ]
+    }
+
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    vfs.connect()
+    vfs.listdir("/")
+
+    success = vfs.remove("/old_data.txt")
+    assert success is True
+    files_mock.update.assert_called_with(fileId="file_to_delete", body={"trashed": True})

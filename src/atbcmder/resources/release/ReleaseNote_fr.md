@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.3
+CurrentVersion: 2.3.4
 
 Release Note:
 ===========
+
+## 2.3.4 (2026-10-13)
+
+- Refonte de l'intégration des autorisations sandbox et flux d'autorisation unifié : Restauration et fusion de l'autorisation du dossier personnel (`~`) et des volumes externes (`/Volumes`) au sein d'un flux ergonomique à bouton unique (« Accorder les autorisations ») ; introduction d'un mécanisme de promotion de chemin qui élève automatiquement les requêtes d'accès des sous-dossiers vers la racine personnelle ou le volume et mémorise les signets de sécurité (security-scoped bookmarks), éliminant définitivement les invites d'autorisation répétées sous le bac à sable macOS
+- Traduction native des boutons de dialogue standard et approfondissement des 31 langues : Implémentation du traducteur `_GettextQtTranslator` pour intercepter et traduire dynamiquement via gettext les boutons standard Qt (Oui, Non, OK, Annuler, Enregistrer, Ne pas enregistrer, Appliquer, Fermer, Ouvrir, Réinitialiser) tout en supprimant les accélérateurs de raccourcis (`&`) ; ajout de la réactualisation dynamique de la langue (`retranslate_ui`) dans les préférences (barre d'outils, raccourcis, onglets favoris, rafraîchissement automatique), le gestionnaire de connexions et le visualiseur de file d'attente ; mise à jour et compilation des catalogues `.po`/`.mo` pour les 31 langues avec tests automatisés
 
 ## 2.3.3 (2026-10-10)
 

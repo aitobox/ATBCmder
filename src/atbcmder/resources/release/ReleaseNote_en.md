@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.3
+CurrentVersion: 2.3.4
 
 Release Note:
 ===========
+
+## 2.3.4 (2026-10-13)
+
+- Sandbox Permission Flow Overhaul & Unified Authorization Workflow: Restored and unified user Home (`~`) and `/Volumes` authorization into a streamlined single-button "Grant Permissions" onboarding workflow; introduced intelligent path promotion that automatically promotes subfolder access requests to the user home or volume root and persists security-scoped bookmarks, completely eliminating repetitive permission prompts under macOS App Store sandbox
+- Dialog Standard Buttons i18n & 31-Language Catalog Deepening: Implemented `_GettextQtTranslator` to dynamically intercept and translate Qt standard buttons (Yes, No, OK, Cancel, Save, Discard, Apply, Close, Open, Reset) via gettext with automatic shortcut accelerator stripping (`&Yes` -> `Yes`); enhanced options pages (Toolbar, Hotkeys, Favorite Tabs, Auto Refresh), Connection Manager, and Queue Viewer with full dynamic UI retranslation (`retranslate_ui`); updated and compiled `.po`/`.mo` catalogs across all 31 supported languages, backed by new automated tests
 
 ## 2.3.3 (2026-10-10)
 

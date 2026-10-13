@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.3
+CurrentVersion: 2.3.4
 
 Release Note:
 ===========
+
+## 2.3.4 (2026-10-13)
+
+- Überarbeitung der Sandbox-Berechtigungsführung & einheitlicher Autorisierungs-Workflow: Wiederherstellung und Zusammenführung der Autorisierung für das Benutzer-Homeverzeichnis (`~`) und externe Speicher (`/Volumes`) in einen intuitiven Ein-Klick-Workflow („Berechtigungen erteilen“); intelligenter Pfad-Erhöhungsmechanismus stuft Zugriffsanfragen für Unterordner automatisch auf das Stammverzeichnis hoch und speichert sicherheitsbezogene Bookmarks dauerhaft, wodurch wiederholte Berechtigungsabfragen in der macOS-Sandbox vollständig entfallen
+- Lokalisierung von Qt-Standard-Schaltflächen & Ausbau des Katalogs für 31 Sprachen: Implementierung von `_GettextQtTranslator`, um Qt-Standardschaltflächen (Ja, Nein, OK, Abbrechen, Speichern, Verwerfen, Anwenden, Schließen, Öffnen, Zurücksetzen) dynamisch über gettext zu übersetzen und Tastenkürzel-Präfixe (`&`) automatisch zu bereinigen; Erweiterung aller Einstellungsseiten (Symbolleiste, Tastenkürzel, Favoriten-Tabs, Automatische Aktualisierung) sowie des Verbindungsmanagers und der Warteschlangenanzeige um dynamische Sprachumschaltung (`retranslate_ui`); Aktualisierung und Neukompilierung der `.po`/`.mo`-Dateien für alle 31 Sprachen inklusive automatisierter Tests
 
 ## 2.3.3 (2026-10-10)
 

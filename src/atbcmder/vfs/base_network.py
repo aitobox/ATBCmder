@@ -45,6 +45,9 @@ class VFSURL:
     @property
     def uri(self) -> str:
         """Reconstruct the full vfs:// URI."""
+        if self.scheme in ("gdrive", "dropbox"):
+            userinfo = f"{self.user}" if self.user else ""
+            return f"vfs://{self.scheme}://{userinfo}{self.path}"
         userinfo = f"{self.user}@" if self.user else ""
         port_part = f":{self.port}" if self.port else ""
         return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{self.path}"
@@ -72,6 +75,15 @@ def parse_vfs_url(url: str) -> Optional[VFSURL]:
     path = parsed.path or "/"
     if not path.startswith("/"):
         path = "/" + path
+
+    # For cloud storage (gdrive, dropbox), authority represents account identifier (e.g. email)
+    if embedded_scheme in ("gdrive", "dropbox"):
+        if host and user:
+            user = f"{user}@{host}"
+            host = ""
+        elif host and not user:
+            user = host
+            host = ""
 
     return VFSURL(
         scheme=embedded_scheme,
@@ -129,6 +141,7 @@ class BaseNetworkVFS(ABC):
         "webdav": 80,
         "webdavs": 443,
         "gdrive": 443,
+        "dropbox": 443,
     }
 
     def __init__(self, url: VFSURL, password: str = "") -> None:

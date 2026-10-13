@@ -69,6 +69,11 @@ def _register_builtins() -> None:
         register_driver("gdrive", GDriveVFS)
     except ImportError:
         pass
+    try:
+        from atbcmder.vfs.dropbox_vfs import DropboxVFS
+        register_driver("dropbox", DropboxVFS)
+    except ImportError:
+        pass
 
 
 _register_builtins()

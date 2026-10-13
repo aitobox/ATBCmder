@@ -201,6 +201,52 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         if not self.driver.rename(path1, path2):
             raise OSError(f"Failed to move {path1} to {path2}")
 
+    def _open(
+        self,
+        path: str,
+        mode: str = "rb",
+        block_size: Any = None,
+        autocommit: bool = True,
+        cache_options: Any = None,
+        **kwargs: Any,
+    ) -> "io.RawIOBase":
+        """Open a remote file by downloading it into an in-memory buffer.
+
+        Only read modes are supported.  Write support would require implementing
+        an upload-on-close BufferedFile subclass; that is deferred until needed.
+        """
+        import io as _io
+        import tempfile as _tmp
+
+        if "w" in mode or "a" in mode or "x" in mode:
+            raise NotImplementedError(
+                f"CloudVFSAdapter._open does not support write mode '{mode}'. "
+                "Use driver.upload() directly."
+            )
+
+        with _tmp.NamedTemporaryFile(delete=False) as tmp:
+            tmp_path = tmp.name
+
+        try:
+            ok = self.driver.download(path, tmp_path)
+            if not ok:
+                err = getattr(self.driver, "last_error", "") or "download failed"
+                raise OSError(f"Cannot open {path}: {err}")
+            with open(tmp_path, "rb") as fh:
+                data = fh.read()
+        finally:
+            import os as _os
+            try:
+                _os.unlink(tmp_path)
+            except OSError:
+                pass
+
+        buf = _io.BytesIO(data)
+        if "b" not in mode:
+            import io as _io2
+            return _io2.TextIOWrapper(buf, encoding=kwargs.get("encoding", "utf-8"))
+        return buf  # type: ignore[return-value]
+
 
 class VFSManager:
     """

@@ -50,7 +50,11 @@ DOCS_EXPORT_MAP = {
 
 
 def _parse_iso_time(iso_str: str) -> float:
-    """Parse ISO-8601 string into unix timestamp float."""
+    """Parse ISO-8601 string into unix timestamp float.
+
+    Returns 0.0 (epoch) on any parse failure so files with unparseable
+    dates sort to the beginning rather than appearing "just modified".
+    """
     if not iso_str:
         return 0.0
     try:
@@ -59,7 +63,7 @@ def _parse_iso_time(iso_str: str) -> float:
         dt = datetime.fromisoformat(clean_str).replace(tzinfo=timezone.utc)
         return dt.timestamp()
     except Exception:
-        return time.time()
+        return 0.0
 
 
 class GDriveVFS(BaseNetworkVFS):

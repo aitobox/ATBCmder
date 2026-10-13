@@ -335,10 +335,18 @@ class NetworkConnectionDialog(QDialog):
 
     def _start_oauth_flow(self):
         scheme = self.scheme_combo.currentText()
+
+        # If a previous OAuth flow is still running, stop it before starting a new one.
+        if self.oauth_worker is not None and self.oauth_worker.isRunning():
+            self.oauth_worker.quit()
+            self.oauth_worker.wait(2000)
+
         self.oauth_btn.setEnabled(False)
         self.oauth_btn.setText(tr("Waiting for browser authorization..."))
         self.oauth_worker = CloudOAuthWorker(scheme)
         self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
+        # Automatically schedule Qt object deletion after the thread finishes.
+        self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
         self.oauth_worker.start()
 
     def _on_oauth_finished(self, success: bool, account: str, error: str):

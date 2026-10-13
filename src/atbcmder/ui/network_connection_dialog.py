@@ -296,6 +296,9 @@ class NetworkConnectionDialog(QDialog):
         self.pass_row_label.setVisible(not is_cloud)
         self.remember_cb.setVisible(not is_cloud)
 
+        self.key_edit.setEnabled(is_sftp)
+        self.key_btn.setEnabled(is_sftp)
+        self.key_row_label.setEnabled(is_sftp)
         self.key_edit.setVisible(is_sftp)
         self.key_btn.setVisible(is_sftp)
         self.key_row_label.setVisible(is_sftp)

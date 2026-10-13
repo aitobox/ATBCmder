@@ -73,7 +73,7 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
             msg = (
                 "<!DOCTYPE html><html><head><meta charset='utf-8'>"
                 "<title>ATBCmder Authorization</title></head>"
-                "<body style='font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; padding-top: 50px;'>"
+                "<body style='font-family: sans-serif; text-align: center; padding-top: 50px;'>"
                 f"<h2 style='color: #2e7d32;'>✓ {tr('Authorization Successful')}</h2>"
                 f"<p>{tr('You may close this browser window and return to ATBCmder.')}</p>"
                 "</body></html>"

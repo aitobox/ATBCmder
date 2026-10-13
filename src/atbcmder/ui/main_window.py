@@ -4517,9 +4517,12 @@ class MainWindow(QMainWindow):
         # Re-connect dialog control signals
         try:
             dialog.cancel_requested.connect(worker.cancel)
+        except (TypeError, RuntimeError, AttributeError):
+            pass
+        try:
             dialog.pause_requested.connect(worker.pause)
             dialog.resume_requested.connect(worker.resume)
-        except (TypeError, RuntimeError):
+        except (TypeError, RuntimeError, AttributeError):
             pass
 
         # Remove the indicator from the toolbar
@@ -6958,27 +6961,176 @@ class MainWindow(QMainWindow):
             self.left_panel.current_model().refresh()
             self.right_panel.current_model().refresh()
 
+    def _run_archive_dialog(
+        self,
+        sources: list[str],
+        dest_dir: str,
+        extract_mode: bool,
+        panels_to_refresh: list,
+    ) -> None:
+        """Show an ArchiveDialog and wire it to the background indicator mechanism.
+
+        The dialog is shown modally.  During the execution phase the user can click
+        «Background» to collapse it into the right panel's drive-bar mini indicator
+        (exactly the same as Copy/Move).  When the worker finishes in the background
+        the relevant panels are refreshed automatically.
+        """
+        op_label = tr("Extract") if extract_mode else tr("Pack")
+        dlg = ArchiveDialog(sources, dest_dir, extract_mode=extract_mode, parent=self)
+
+        # Wire background_requested so the machinery in _on_background_requested can
+        # grab the dialog AND the worker (via dlg.worker) once Start has been clicked.
+        # We use a lambda that defers reading dlg.worker until the signal fires (i.e.
+        # after _on_start has created the worker).
+        def _maybe_background() -> None:
+            worker = dlg.worker
+            if worker is None:
+                return
+            # Disconnect dialog controls from the worker (same pattern as copy/move).
+            try:
+                dlg.cancel_requested.disconnect()
+                dlg.pause_requested.disconnect()
+                dlg.resume_requested.disconnect()
+            except (TypeError, RuntimeError):
+                pass
+            # Hide the dialog.
+            dlg.accept()
+            # Register mini progress indicator in the drive bar.
+            self._add_archive_bg_indicator(worker, dlg, op_label, panels_to_refresh)
+
+        dlg.background_requested.connect(_maybe_background)
+
+        # Wire cancel/pause/resume signals for completeness (archive workers only support cancel).
+        def _wire_controls() -> None:
+            if dlg.worker is None:
+                return
+            try:
+                dlg.cancel_requested.connect(dlg.worker.cancel)
+            except (TypeError, RuntimeError):
+                pass
+
+        # Re-wire controls every time _on_start creates a new worker (retry scenario).
+        # We piggyback on the start_btn click signal.
+        dlg.start_btn.clicked.connect(_wire_controls)
+
+        # Show as a standard blocking exec — worker runs in QThread inside.
+        result = dlg.exec()
+
+        # If dialog accepted (success path in foreground), refresh panels.
+        if result == QDialog.DialogCode.Accepted:
+            for panel in panels_to_refresh:
+                if panel and panel.current_model():
+                    panel.current_model().refresh()
+
+    def _add_archive_bg_indicator(
+        self,
+        worker,
+        dialog,
+        title: str,
+        panels_to_refresh: list,
+    ) -> None:
+        """Register a backgrounded archive operation with the mini drive-bar indicator.
+
+        Reuses the generic _add_background_indicator machinery but also wires
+        the finished signal so panels are refreshed when the worker completes.
+        """
+        # Wire finished signal to refresh panels and remove indicator.
+        def _on_finished(success: bool, message: str) -> None:
+            # Find our bg entry and remove the indicator.
+            for entry in list(self._background_ops):
+                if entry.get("worker") is worker:
+                    self._remove_bg_indicator(entry)
+                    break
+            # Refresh panels.
+            for panel in panels_to_refresh:
+                try:
+                    if panel and panel.current_model():
+                        panel.current_model().refresh()
+                except RuntimeError:
+                    pass
+            # Show error notification if the worker failed.
+            if not success and message and message not in (tr("Cancelled."), tr("Operation stopped by user.")):
+                try:
+                    from PySide6.QtWidgets import QMessageBox
+                    QMessageBox.critical(self, tr("Operation Failed"), message)
+                except RuntimeError:
+                    pass
+
+        if hasattr(worker, "finished_pack"):
+            worker.finished_pack.connect(_on_finished)
+        if hasattr(worker, "finished_extract"):
+            worker.finished_extract.connect(_on_finished)
+
+        # Build the mini drive-bar indicator directly (same as _add_background_indicator)
+        # but keying bg_entry["worker"] on the actual worker thread so lifecycle tracking
+        # and _restore_bg_dialog work correctly.
+        from PySide6.QtWidgets import QWidget, QHBoxLayout, QProgressBar
+        from PySide6.QtWidgets import QToolButton
+
+        container = QWidget(self.right_panel)
+        container_layout = QHBoxLayout(container)
+        container_layout.setContentsMargins(2, 0, 2, 0)
+        container_layout.setSpacing(4)
+
+        btn = QToolButton(container)
+        btn.setText(f"{title}  0%")
+        btn.setToolTip(title)
+        btn.setAutoRaise(True)
+        btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+        mini_bar = QProgressBar(container)
+        mini_bar.setFixedWidth(50)
+        mini_bar.setFixedHeight(12)
+        mini_bar.setRange(0, 100)
+        mini_bar.setValue(0)
+        mini_bar.setTextVisible(False)
+
+        container_layout.addWidget(btn)
+        container_layout.addWidget(mini_bar)
+
+        bg_parent = self.right_panel.bg_ops_container
+        bg_parent.layout().addWidget(container)
+        bg_parent.setVisible(True)
+
+        bg_entry = {
+            "worker": worker,
+            "dialog": dialog,
+            "title": title,
+            "container": container,
+            "button": btn,
+            "progress_bar": mini_bar,
+        }
+        self._background_ops.append(bg_entry)
+
+        # Connect dialog's progress_updated to update the mini bar.
+        # Signal: progress_updated(bytes_done: float, bytes_total: float, current_file: str)
+        if hasattr(dialog, "progress_updated"):
+            dialog.progress_updated.connect(
+                lambda bd, bt, name, e=bg_entry: self._update_bg_progress(e, name, float(bd), float(bt))
+            )
+
+        # Click button → restore the full dialog.
+        btn.clicked.connect(lambda checked, e=bg_entry: self._restore_bg_dialog(e))
+
     def cmd_Pack(self) -> None:
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
         dest_dir = self._opposite_panel().current_model().current_path
-        dlg = ArchiveDialog(sources, dest_dir, extract_mode=False, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self._opposite_panel().current_model().refresh()
-            if self.active_panel and self.active_panel.current_model():
-                self.active_panel.current_model().refresh()
+        panels = [self._opposite_panel()]
+        if self.active_panel:
+            panels.append(self.active_panel)
+        self._run_archive_dialog(sources, dest_dir, extract_mode=False, panels_to_refresh=panels)
 
     def cmd_Extract(self) -> None:
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
         dest_dir = self._opposite_panel().current_model().current_path
-        dlg = ArchiveDialog(sources, dest_dir, extract_mode=True, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self._opposite_panel().current_model().refresh()
-            if self.active_panel and self.active_panel.current_model():
-                self.active_panel.current_model().refresh()
+        panels = [self._opposite_panel()]
+        if self.active_panel:
+            panels.append(self.active_panel)
+        self._run_archive_dialog(sources, dest_dir, extract_mode=True, panels_to_refresh=panels)
 
     def cmd_PackHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
         """Pack files defaulting to the directory of the selected files (for right-click context menu)."""
@@ -6994,13 +7146,13 @@ class MainWindow(QMainWindow):
             if not path.startswith("search://"):
                 dest_dir = path
 
-        dlg = ArchiveDialog(sources, dest_dir, extract_mode=False, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            if target_panel and target_panel.current_model():
-                target_panel.current_model().refresh()
-            opp = self._opposite_panel()
-            if opp and opp.current_model():
-                opp.current_model().refresh()
+        panels = []
+        if target_panel:
+            panels.append(target_panel)
+        opp = self._opposite_panel()
+        if opp:
+            panels.append(opp)
+        self._run_archive_dialog(sources, dest_dir, extract_mode=False, panels_to_refresh=panels)
 
     def cmd_ExtractHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
         """Extract archive defaulting to the directory of the archive (for right-click context menu)."""
@@ -7016,13 +7168,13 @@ class MainWindow(QMainWindow):
             if not path.startswith("search://"):
                 dest_dir = path
 
-        dlg = ArchiveDialog(sources, dest_dir, extract_mode=True, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            if target_panel and target_panel.current_model():
-                target_panel.current_model().refresh()
-            opp = self._opposite_panel()
-            if opp and opp.current_model():
-                opp.current_model().refresh()
+        panels = []
+        if target_panel:
+            panels.append(target_panel)
+        opp = self._opposite_panel()
+        if opp:
+            panels.append(opp)
+        self._run_archive_dialog(sources, dest_dir, extract_mode=True, panels_to_refresh=panels)
 
     # ------------------------------------------------------------------
     # Advanced Selection / Mark Wildcard Commands

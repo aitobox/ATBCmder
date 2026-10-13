@@ -534,7 +534,23 @@ class PreviewWorker(QThread):
 class ArchiveDialog(QDialog):
     """
     Archive Pack/Extract Dialog mimicking fpackdlg.pas/fextractdlg.pas.
+
+    Two-phase UX:
+      1. Configuration phase  — user sets parameters, clicks Start.
+      2. Execution phase      — progress bar visible; Background/Stop buttons shown.
+         Clicking Background hides the dialog and registers a mini-progress indicator
+         in the right panel's drive bar (reuses main_window background machinery).
     """
+
+    # Signals for compatibility with main_window _add_background_indicator / _restore_bg_dialog.
+    background_requested = Signal()
+    cancel_requested = Signal()
+    # pause/resume are no-ops for archive workers but declared for generic wiring.
+    pause_requested = Signal()
+    resume_requested = Signal()
+
+    # progress_updated(bytes_done, bytes_total, current_file) drives the mini progress bar.
+    progress_updated = Signal(float, float, str)
     def __init__(self, sources: list[str], dest_dir: str, extract_mode: bool = False, parent=None) -> None:
         super().__init__(parent)
         self.sources = sources
@@ -679,11 +695,17 @@ class ArchiveDialog(QDialog):
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
 
+        # Background button — visible only during execution phase (mirrors copy dialog UX).
+        self.bg_btn = QPushButton(tr("Background"), self)
+        self.bg_btn.setVisible(False)
+        self.bg_btn.clicked.connect(self.background_requested.emit)
+
         self.btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         self.btn_box.rejected.connect(self.reject)
 
         self.btn_layout.addWidget(self.start_btn)
         self.btn_layout.addWidget(self.stop_btn)
+        self.btn_layout.addWidget(self.bg_btn)
         self.btn_layout.addStretch()
         self.btn_layout.addWidget(self.btn_box)
 
@@ -782,9 +804,14 @@ class ArchiveDialog(QDialog):
     def _on_start(self) -> None:
         self.start_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
+        # Show Background button now that execution is running (mirrors copy dialog UX).
+        self.bg_btn.setVisible(True)
         self.progress_bar.setVisible(True)
         self.progress_bar.setValue(0)
-        
+        # Hide configuration UI to give more room to progress information.
+        self.io_group.setVisible(False)
+        self.adjustSize()
+
         if self.extract_mode:
             pwd = self.password_input.text()
             if pwd == "": pwd = None
@@ -807,10 +834,10 @@ class ArchiveDialog(QDialog):
             if lvl == 1: comp_level = 0
             elif lvl == 2: comp_level = 1
             elif lvl == 3: comp_level = 9
-            
+
             pwd = self.password_input.text() if self.format_combo.currentText() == "ZIP" else None
             if pwd == "": pwd = None
-            
+
             if hasattr(self, "cb_separate_archives") and self.cb_separate_archives.isChecked():
                 text = self.archive_input.text().strip()
                 if "*" in text or "?" in text:
@@ -838,8 +865,9 @@ class ArchiveDialog(QDialog):
             self.worker.conflict_detected.connect(self._on_conflict_detected)
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_pack.connect(self._on_worker_finished)
-            
+
         self.worker.start()
+
 
 
     def _on_conflict_detected(self, filename: str) -> None:
@@ -877,10 +905,14 @@ class ArchiveDialog(QDialog):
         if total > 0:
             pct = min(100, max(0, int((idx / total) * 100)))
             self.progress_bar.setValue(pct)
+        # Emit progress_updated so the mini panel indicator (bg_ops_container) also updates.
+        # Use item count as proxy for bytes_done/bytes_total (archive workers report items).
+        self.progress_updated.emit(float(idx), float(max(total, 1)), filename)
 
     def _on_worker_finished(self, success: bool, message: str) -> None:
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
+        self.bg_btn.setVisible(False)
 
         if success:
             self.progress_bar.setValue(100)
@@ -889,6 +921,9 @@ class ArchiveDialog(QDialog):
             self.accept()
         else:
             self.progress_bar.setVisible(False)
+            # Restore config UI so user can tweak settings and retry.
+            self.io_group.setVisible(True)
+            self.adjustSize()
             if message not in (tr("Cancelled."), tr("Operation stopped by user.")):
                 QMessageBox.critical(self, tr("Failed"), message)
                 self.status_lbl.setText(tr("Operation failed."))
@@ -902,7 +937,11 @@ class ArchiveDialog(QDialog):
             self.worker.wait(1000)
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
+        self.bg_btn.setVisible(False)
         self.progress_bar.setVisible(False)
+        # Restore config UI so user can tweak settings and retry.
+        self.io_group.setVisible(True)
+        self.adjustSize()
         self.status_lbl.setText(tr("Operation stopped by user."))
 
     def showEvent(self, event) -> None:
@@ -950,4 +989,5 @@ class ArchiveDialog(QDialog):
         self.status_lbl.setText(tr("Ready."))
         self.start_btn.setText(tr("Start"))
         self.stop_btn.setText(tr("Stop"))
+        self.bg_btn.setText(tr("Background"))
 

@@ -241,9 +241,9 @@ class SplitLinkDialog(QDialog):
         self.radio_split.toggled.connect(self._on_operation_toggled)
 
     def _browse_input(self) -> None:
-        file_filter = "All Files (*)"
+        file_filter = tr("All Files (*)")
         if self.radio_combine.isChecked():
-            file_filter = "First Split File (*.001)"
+            file_filter = tr("First Split File (*.001)")
         filename, _ = QFileDialog.getOpenFileName(
             self, tr("Select Input File"), self.input_input.text(), file_filter
         )

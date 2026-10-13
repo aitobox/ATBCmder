@@ -43,7 +43,8 @@ class IconPickerDialog(QDialog):
 
         # ── Search bar ───────────────────────────────────────────────────
         search_row = QHBoxLayout()
-        search_row.addWidget(QLabel(tr("Search:")))
+        self._search_label = QLabel(tr("Search:"))
+        search_row.addWidget(self._search_label)
         self._search = QLineEdit()
         self._search.setPlaceholderText(tr("Filter icons by name…"))
         self._search.setClearButtonEnabled(True)
@@ -73,9 +74,9 @@ class IconPickerDialog(QDialog):
         preview_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
         preview_layout.setSpacing(8)
 
-        preview_title = QLabel(tr("Preview"))
-        preview_title.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        preview_layout.addWidget(preview_title)
+        self._preview_title = QLabel(tr("Preview"))
+        self._preview_title.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        preview_layout.addWidget(self._preview_title)
 
         self._preview_btn = QToolButton()
         self._preview_btn.setIconSize(QSize(96, 96))
@@ -94,12 +95,12 @@ class IconPickerDialog(QDialog):
         root.addLayout(content, stretch=1)
 
         # ── Buttons ───────────────────────────────────────────────────────
-        btns = QDialogButtonBox(
+        self.btns = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
-        btns.accepted.connect(self.accept)
-        btns.rejected.connect(self.reject)
-        root.addWidget(btns)
+        self.btns.accepted.connect(self.accept)
+        self.btns.rejected.connect(self.reject)
+        root.addWidget(self.btns)
 
         # ── Load & wire ───────────────────────────────────────────────────
         self._load_icons()
@@ -108,6 +109,12 @@ class IconPickerDialog(QDialog):
         self._search.textChanged.connect(self._filter_icons)
         self.list_widget.itemDoubleClicked.connect(self.accept)
         self.list_widget.currentItemChanged.connect(self._on_selection_changed)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Select Icon"))
+        self._search_label.setText(tr("Search:"))
+        self._search.setPlaceholderText(tr("Filter icons by name…"))
+        self._preview_title.setText(tr("Preview"))
 
     def _load_icons(self) -> None:
         """Pre-load all icons from resources/icons and lucide/ into memory."""
@@ -181,13 +188,15 @@ class ToolbarEditorBase(QWidget):
         default_bar = 24 if self.config_section == "middle_toolbar" else 42
         default_icon = 24 if self.config_section == "middle_toolbar" else 38
         sliders_layout = QHBoxLayout()
-        sliders_layout.addWidget(QLabel(tr("Bar size:")))
+        self.bar_label = QLabel(tr("Bar size:"))
+        sliders_layout.addWidget(self.bar_label)
         self.bar_slider = QSlider(Qt.Orientation.Horizontal)
         self.bar_slider.setRange(16, 64)
         self.bar_slider.setValue(self.cfg.get(self.config_section, "bar_size", default=default_bar))
         sliders_layout.addWidget(self.bar_slider)
         
-        sliders_layout.addWidget(QLabel(tr("Icon size:")))
+        self.icon_label = QLabel(tr("Icon size:"))
+        sliders_layout.addWidget(self.icon_label)
         self.icon_slider = QSlider(Qt.Orientation.Horizontal)
         self.icon_slider.setRange(16, 64)
         self.icon_slider.setValue(self.cfg.get(self.config_section, "icon_size", default=default_icon))
@@ -260,7 +269,8 @@ class ToolbarEditorBase(QWidget):
             type_layout.addWidget(rb)
         self.rb_menu.hide()
         type_layout.addStretch()
-        form_layout.addRow("Type:", type_widget)
+        self._type_label = QLabel(tr("Type:"))
+        form_layout.addRow(self._type_label, type_widget)
         
         # Command ID fields
         self.command_id_widget = QWidget()
@@ -283,12 +293,14 @@ class ToolbarEditorBase(QWidget):
         self.command_id_ext = QLineEdit()
         self.command_id_ext.setObjectName("command_id_ext")
         cmd_id_layout.addWidget(self.command_id_ext)
-        form_layout.addRow(tr("Command:"), self.command_id_widget)
+        self._cmd_label = QLabel(tr("Command:"))
+        form_layout.addRow(self._cmd_label, self.command_id_widget)
         
         # Command Args
         self.command_args_edit = QLineEdit()
         self.command_args_edit.setObjectName("command_args_edit")
-        form_layout.addRow(tr("Args:"), self.command_args_edit)
+        self._args_label = QLabel(tr("Args:"))
+        form_layout.addRow(self._args_label, self.command_args_edit)
         
         # Icon
         self.icon_name_widget = QWidget()
@@ -305,17 +317,20 @@ class ToolbarEditorBase(QWidget):
         self.icon_choose_btn = self.btn_choose
         self.icon_choose_btn.setFixedWidth(80)
         icon_layout.addWidget(self.icon_choose_btn)
-        form_layout.addRow(tr("Icon:"), self.icon_name_widget)
+        self._icon_label = QLabel(tr("Icon:"))
+        form_layout.addRow(self._icon_label, self.icon_name_widget)
         
         # Label Override
         self.label_edit = QLineEdit()
         self.label_edit.setObjectName("label_edit")
-        form_layout.addRow(tr("Label:"), self.label_edit)
+        self._label_label = QLabel(tr("Label:"))
+        form_layout.addRow(self._label_label, self.label_edit)
         
         # Tooltip
         self.tooltip_edit = QLineEdit()
         self.tooltip_edit.setObjectName("tooltip_edit")
-        form_layout.addRow(tr("Tooltip:"), self.tooltip_edit)
+        self._tooltip_label = QLabel(tr("Tooltip:"))
+        form_layout.addRow(self._tooltip_label, self.tooltip_edit)
         
         layout.addWidget(self.form_group)
 
@@ -366,7 +381,7 @@ class ToolbarEditorBase(QWidget):
 
     def _update_item_text(self, node: QTreeWidgetItem, item: ToolbarItem) -> None:
         if item.item_type == "separator":
-            label = "--- Separator ---"
+            label = tr("--- Separator ---")
             node.setText(0, label)
             node.setIcon(0, get_action_icon(None, None))
             node.setText(1, "")
@@ -612,6 +627,40 @@ class ToolbarEditorBase(QWidget):
         for top_widget in QApplication.topLevelWidgets():
             self._apply_appearance(top_widget)
 
+    def retranslate_ui(self) -> None:
+        self.app_group.setTitle(tr("Appearance"))
+        self.bar_label.setText(tr("Bar size:"))
+        self.icon_label.setText(tr("Icon size:"))
+        self.flat_check.setText(tr("Flat buttons"))
+        self.captions_check.setText(tr("Show captions"))
+        self.tree.setHeaderLabels([tr("Command Label"), tr("Command Name"), tr("Tooltip")])
+        self.btn_add.setText(tr("Add"))
+        self.btn_remove.setText(tr("Remove"))
+        self.btn_move_up.setText(tr("Move Up"))
+        self.btn_move_down.setText(tr("Move Down"))
+        self.form_group.setTitle(tr("Properties"))
+        self.rb_sep.setText(tr("Separator"))
+        self.rb_int.setText(tr("Internal command"))
+        self.rb_ext.setText(tr("External command"))
+        self.rb_menu.setText(tr("Menu"))
+        self._type_label.setText(tr("Type:"))
+        self._cmd_label.setText(tr("Command:"))
+        self._args_label.setText(tr("Args:"))
+        self._icon_label.setText(tr("Icon:"))
+        self._label_label.setText(tr("Label:"))
+        self._tooltip_label.setText(tr("Tooltip:"))
+        self.icon_choose_btn.setText(tr("Choose..."))
+
+        def _refresh_node(node: QTreeWidgetItem) -> None:
+            item = node.data(0, Qt.ItemDataRole.UserRole)
+            if item:
+                self._update_item_text(node, item)
+            for i in range(node.childCount()):
+                _refresh_node(node.child(i))
+
+        for i in range(self.tree.topLevelItemCount()):
+            _refresh_node(self.tree.topLevelItem(i))
+
     def _apply_appearance(self, main_window) -> None:
         pass
 
@@ -635,6 +684,13 @@ class ToolbarOptionsPage(ToolbarEditorBase):
                 self.checks_layout.insertWidget(stretch_idx, self.show_status_capsule_check)
             else:
                 self.checks_layout.addWidget(self.show_status_capsule_check)
+
+    def retranslate_ui(self) -> None:
+        super().retranslate_ui()
+        self.show_status_capsule_check.setText(tr("Show system status capsule"))
+        self.show_status_capsule_check.setToolTip(
+            tr("Display compact system resource monitor (CPU, RAM, Network) on the main toolbar")
+        )
 
     def save_settings(self) -> None:
         self.cfg.set("ui", "status_widget_visible", self.show_status_capsule_check.isChecked())
@@ -675,6 +731,13 @@ class MiddleToolbarOptionsPage(ToolbarEditorBase):
         # Add checkbox to the top of the appearance group
         if hasattr(self, 'app_group') and self.app_group.layout():
             self.app_group.layout().insertWidget(0, self.show_toolbar_check)
+
+    def retranslate_ui(self) -> None:
+        super().retranslate_ui()
+        self.show_toolbar_check.setText(tr("Show vertical toolbar (restart required)"))
+        self.show_toolbar_check.setToolTip(
+            tr("Show vertical toolbar between file panels. Requires restarting ATBCmder to take effect.")
+        )
 
     def save_settings(self) -> None:
         super().save_settings()

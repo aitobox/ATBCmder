@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Prosessen avsluttet med kode %d]"
 
+msgid " (%d cores)"
+msgstr "(%d kjerner)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "bytes"
@@ -62,6 +65,9 @@ msgstr "%d celler (%d kode, %d markering)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d skilnader"
+
+msgid "%d files"
+msgstr "%d filer"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -143,9 +149,18 @@ msgstr "%s / %s Gratis"
 msgid "%s Progress"
 msgstr "%s Fremgang"
 
+msgid "%s bytes (%s)"
+msgstr "%s byte (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx hastighet"
+
+msgid "&Abort"
+msgstr "Avbryt"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -155,9 +170,15 @@ msgstr "&Om"
 msgid "&About Editor"
 msgstr "&Om Editor"
 
+msgid "&Apply"
+msgstr "Bruk"
+
+msgid "&Cancel"
+msgstr "Avbryt"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "&Lukk"
+msgstr "Lukk"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -177,6 +198,12 @@ msgstr "Kopier alle faner til motsatt panel (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Dyp skanning"
+
+msgid "&Discard"
+msgstr "Forkast"
+
+msgid "&Don't Save"
+msgstr "&Ikke lagre"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -212,11 +239,14 @@ msgstr "&Gå til linje..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "&Hjelp"
+msgstr "Hjelp"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Horisontal visning"
+
+msgid "&Ignore"
+msgstr "Ignorer"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -248,6 +278,15 @@ msgstr "&Nettverk"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "&Ny fane"
+
+msgid "&No"
+msgstr "Nei"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Opna"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -288,13 +327,19 @@ msgstr "&Omdøyp fane"
 msgid "&Replace..."
 msgstr "&Erstatt..."
 
+msgid "&Reset"
+msgstr "Nullstill"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Tilbakestill zoom"
 
+msgid "&Retry"
+msgstr "Prøv på nytt"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Lagr"
+msgstr "Lagra"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -354,6 +399,9 @@ msgstr "&Besøk ATBCmder-nettstedet"
 msgid "&Word Wrap"
 msgstr "&Wordbryting"
 
+msgid "&Yes"
+msgstr "Ja"
+
 msgid "(Document contains no readable content)"
 msgstr "(Dokumentet inneholder ikke lesbart innhold)"
 
@@ -391,8 +439,14 @@ msgstr "(ingen utvidelse)"
 msgid "(unknown)"
 msgstr "(ukjent)"
 
+msgid "--- Separator ---"
+msgstr "--- Separator ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d flere elementer)"
 
 msgid "... and %d more"
 msgstr "... og %d til"
@@ -703,6 +757,9 @@ msgstr "ATBSys bridge-kjørbar fil er utilgjengelig."
 msgid "ATBSys bridge is unavailable."
 msgstr "ATBSys-broen er utilgjengelig."
 
+msgid "Abort"
+msgstr "Avbryt"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Om"
@@ -1002,6 +1059,9 @@ msgstr "Søknader"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Applikasjoner (*.app);;Alle filer (*)"
 
+msgid "Apply"
+msgstr "Bruk"
+
 msgid "Apply Crop"
 msgstr "Påfør beskjæring"
 
@@ -1250,6 +1310,9 @@ msgstr "Auto-roter med EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Auto-tweak plugins ved oppstart"
 
+msgid "Available"
+msgstr "Tilgjengelig"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Gjennomsnittlig"
@@ -1320,6 +1383,9 @@ msgstr "Batteri"
 
 msgid "Battery:"
 msgstr "Batteri:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Batteri: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Batteri: N/A"
@@ -1493,6 +1559,12 @@ msgstr "Etter plugin"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "&Oppsett"
+
+msgid "CANCELLED"
+msgstr "KANSELLERT"
+
+msgid "COMPLETED"
+msgstr "FERDIG"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "KONFIDENSIELT / 机密文件"
@@ -3638,6 +3710,9 @@ msgstr "Deaktiver automatisk oppdatering"
 msgid "Disabled"
 msgstr "Deaktivert"
 
+msgid "Discard"
+msgstr "Forkast"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3805,6 +3880,9 @@ msgstr "Dokumentet er tomt."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Dokumenter"
+
+msgid "Don't Save"
+msgstr "Ikke lagre"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4271,6 +4349,9 @@ msgstr "Feil ved lesing av fil: %s"
 msgid "Error rendering: %s"
 msgstr "Feil ved gjengivelse: %s"
 
+msgid "Error:"
+msgstr "Feil:"
+
 msgid "Error: %1"
 msgstr "Feil: %1"
 
@@ -4591,6 +4672,9 @@ msgstr "F8 Slett"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Oppdater"
+
+msgid "FAILED"
+msgstr "MISLYKKES"
 
 msgid "FILTER"
 msgstr "FILTER"
@@ -4950,6 +5034,12 @@ msgstr "Filer: %d, Dirs: %d, Størrelse: %s (%d byte)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Filer: %d, Dirs: %d, Størrelse: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Filer: %s, Dirs: %s, størrelse: %s (%s byte)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Filer: %s, Dirs: %s, Størrelse: ??? (???)"
+
 msgid "Filter"
 msgstr "Filter"
 
@@ -5122,6 +5212,9 @@ msgstr "Først"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Første forskjell"
+
+msgid "First Split File (*.001)"
+msgstr "Første delte fil (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Første forskjell (Ctrl+Home)"
@@ -5384,6 +5477,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5705,6 +5801,9 @@ msgstr "Hex (2)"
 msgid "Hex View"
 msgstr "Hex View"
 
+msgid "Hide Details..."
+msgstr "Gøym detaljar …"
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Skjul hovedvinduet"
@@ -5816,6 +5915,9 @@ msgstr "Ikon:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Konfigurasjon av ikoner"
+
+msgid "Ignore"
+msgstr "Ignorer"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6187,6 +6289,9 @@ msgstr "Oppstart mislyktes"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Layoutkonfigurasjon"
+
+msgid "Left"
+msgstr "venstre"
 
 msgid "Left Date"
 msgstr "Venstre dato"
@@ -6974,6 +7079,9 @@ msgstr "Min server (valgfritt – automatisk generert hvis tom)"
 msgid "My Server (optional)"
 msgstr "Min server (valgfritt)"
 
+msgid "N&o to All"
+msgstr "Nei til alt"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7033,6 +7141,9 @@ msgstr "Nettverk og maskinvare"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "&Kopl frå nettverk"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Nettverk (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7238,6 +7349,9 @@ msgstr "NextView"
 msgid "Night Theme"
 msgstr "Natt tema"
 
+msgid "No"
+msgstr "Nei"
+
 msgid "No Bookmarks Found"
 msgstr "Ingen bokmerker funnet"
 
@@ -7335,6 +7449,9 @@ msgstr "Ingen mapper å berekna"
 msgid "No disk usage data available"
 msgstr "Ingen diskbruksdata tilgjengelig"
 
+msgid "No driver for scheme: %s"
+msgstr "Ingen driver for skjema: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Ingen driver funnet for skjemaet: %s"
@@ -7392,6 +7509,9 @@ msgstr "Ingen spesielle oppryddingsanbefalinger for denne katalogen."
 msgid "No tag"
 msgstr "Ingen tag"
 
+msgid "No to All"
+msgstr "Nei til alt"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7401,6 +7521,9 @@ msgstr "Ingen spor valgt"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Nominell"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7423,6 +7546,9 @@ msgstr "Ikke en katalog: %s"
 
 msgid "Not connected"
 msgstr "Ikke tilkoblet"
+
+msgid "Not implemented"
+msgstr "Ikke implementert"
 
 msgid "Notebook file is empty or missing."
 msgstr "Notatbokfilen er tom eller mangler."
@@ -7460,6 +7586,9 @@ msgstr "Oktal modus:"
 msgid "Off"
 msgstr "Av"
 
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Offset: %.1f MB / %.1f MB"
+
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
 msgstr "Offset: 0"
@@ -7491,7 +7620,7 @@ msgstr "Opasitet:"
 
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
-msgstr "Opn"
+msgstr "Opna"
 
 #: src/atbcmder/ui/main_window.py:1637
 msgid "Open &Folder in a New Tab"
@@ -8443,6 +8572,9 @@ msgstr "Kjøp livstidslisens via Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf er ikke tilgjengelig i dette miljøet."
 
+msgid "QUEUED"
+msgstr "I KØ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Kø #%d"
@@ -8546,6 +8678,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "LØPER"
 
 msgid "Ratio"
 msgstr "Forhold"
@@ -8898,7 +9033,7 @@ msgid "Reserve space"
 msgstr "Reserver plass"
 
 msgid "Reset"
-msgstr "Tilbakestill"
+msgstr "Nullstill"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -8933,6 +9068,9 @@ msgstr "Gjenopprett standardverktøylinje"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Gjenopprett standard UI-font"
+
+msgid "Restore Defaults"
+msgstr "Tilbakestill til standard"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -8990,6 +9128,9 @@ msgstr "Gjenopptatt fra %s"
 msgid "Resuming... Please wait."
 msgstr "Gjenopptar... Vennligst vent."
 
+msgid "Retry"
+msgstr "Prøv på nytt"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Gjenbruk eksisterande fane om mogleg"
@@ -9027,6 +9168,9 @@ msgstr "Omvendt rekkefølge"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Spole tilbake 10s (venstre pil)"
+
+msgid "Right"
+msgstr "Høyre"
 
 msgid "Right Date"
 msgstr "Riktig dato"
@@ -9185,9 +9329,18 @@ msgstr ""
 " søppel på en sikker måte. Inspiser elementer før sletting via V"
 "erktøy → Rengjør system..."
 
+msgid "Save"
+msgstr "Lagra"
+
+msgid "Save &All"
+msgstr "Lagra alt"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "&Lagr som..."
+
+msgid "Save All"
+msgstr "Lagra alt"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10299,6 +10452,9 @@ msgstr "Vis dialogboks for kopiering"
 msgid "Show Custom Fields Dialog"
 msgstr "Vis dialogboksen Egendefinerte felt"
 
+msgid "Show Details..."
+msgstr "Vis detaljar …"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Vis forskjeller"
@@ -11170,6 +11326,9 @@ msgstr "Emne:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Undertekster"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Undertekster (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12799,6 +12958,15 @@ msgstr "Skriv streng til fil"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML-støtte krever 'pyyaml'-bibliotek."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Yes to &All"
+msgstr "Ja til alt"
+
+msgid "Yes to All"
+msgstr "Ja til alt"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

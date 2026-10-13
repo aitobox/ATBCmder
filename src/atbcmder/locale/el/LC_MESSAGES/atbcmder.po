@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Έξοδος από τη διαδικασία με κωδικό %d]"
 
+msgid " (%d cores)"
+msgstr "(%d πυρήνες)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "byte"
@@ -62,6 +65,9 @@ msgstr "%d κελιά (%d κωδικός, %d σήμανση)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d διαφορές"
+
+msgid "%d files"
+msgstr "%d αρχεία"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -145,9 +151,18 @@ msgstr "%s / %s Δωρεάν"
 msgid "%s Progress"
 msgstr "%s Πρόοδος"
 
+msgid "%s bytes (%s)"
+msgstr "%s byte (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Ταχύτητα"
+
+msgid "&Abort"
+msgstr "Ματαίωση"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -156,6 +171,12 @@ msgstr "Σχετικά"
 #: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "&Σχετικά με το πρόγραμμα επεξεργασίας"
+
+msgid "&Apply"
+msgstr "Εφαρμογή"
+
+msgid "&Cancel"
+msgstr "Άκυρο"
 
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
@@ -179,6 +200,12 @@ msgstr "Αντιγραφή όλων των καρτελών στο αντίθε�
 
 msgid "&Deep Scan"
 msgstr "&Βαθιά σάρωση"
+
+msgid "&Discard"
+msgstr "Απόρριψη"
+
+msgid "&Don't Save"
+msgstr "Να μη γίνει αποθήκευση"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -220,6 +247,9 @@ msgstr "Βοήθεια"
 msgid "&Horizontal Panels Mode"
 msgstr "Λειτουργία οριζοντίων πάνελ"
 
+msgid "&Ignore"
+msgstr "Παράβλεψη"
+
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
 msgstr "&Εισαγωγή διαμόρφωσης..."
@@ -250,6 +280,15 @@ msgstr "Δίκτυο"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "Νέα Καρτέλα"
+
+msgid "&No"
+msgstr "Όχι"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Άνοιγμα"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -290,9 +329,15 @@ msgstr "Μετονομασία Καρτέλας"
 msgid "&Replace..."
 msgstr "&Αντικατάσταση..."
 
+msgid "&Reset"
+msgstr "Επαναφορά"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Επαναφορά ζουμ"
+
+msgid "&Retry"
+msgstr "Επανάληψη"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
@@ -356,6 +401,9 @@ msgstr "&Επισκεφτείτε τον ιστότοπο ATBCmder"
 msgid "&Word Wrap"
 msgstr "Αναδίπλωση κειμένου"
 
+msgid "&Yes"
+msgstr "Ναι"
+
 msgid "(Document contains no readable content)"
 msgstr "(Το έγγραφο δεν περιέχει αναγνώσιμο περιεχόμενο)"
 
@@ -393,8 +441,14 @@ msgstr "(χωρίς επέκταση)"
 msgid "(unknown)"
 msgstr "(άγνωστο)"
 
+msgid "--- Separator ---"
+msgstr "--- Διαχωριστής ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d ακόμη στοιχεία)"
 
 msgid "... and %d more"
 msgstr "... και %d ακόμη"
@@ -716,6 +770,9 @@ msgstr "Το εκτελέσιμο Bridge ATBSys δεν είναι διαθέσι
 msgid "ATBSys bridge is unavailable."
 msgstr "Η γέφυρα ATBSys δεν είναι διαθέσιμη."
 
+msgid "Abort"
+msgstr "Ματαίωση"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Περίπου"
@@ -1017,6 +1074,9 @@ msgstr "Εφαρμογές"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Εφαρμογές (*.app);;Όλα τα αρχεία (*)"
 
+msgid "Apply"
+msgstr "Εφαρμογή"
+
 msgid "Apply Crop"
 msgstr "Εφαρμογή Περικοπής"
 
@@ -1272,6 +1332,9 @@ msgstr "Αυτόματη περιστροφή με EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Αυτόματη προσαρμογή των προσθηκών κατά την εκκίνηση"
 
+msgid "Available"
+msgstr "Διαθέσιμο"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Μέσος όρος"
@@ -1344,6 +1407,9 @@ msgstr "Μπαταρία"
 
 msgid "Battery:"
 msgstr "Μπαταρία:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Μπαταρία: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Μπαταρία: N/A"
@@ -1526,6 +1592,12 @@ msgstr "Ανά πρόσθετο"
 msgid "C&onfiguration"
 msgstr "Διαμόρφωση"
 
+msgid "CANCELLED"
+msgstr "ΑΚΥΡΩΘΗΚΕ"
+
+msgid "COMPLETED"
+msgstr "ΟΛΟΚΛΗΡΩΜΕΝΟΣ"
+
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "ΕΜΠΙΣΤΕΥΤΙΚΟ / 机密文件"
 
@@ -1617,7 +1689,7 @@ msgstr "Ο υπολογισμός ακυρώθηκε"
 #: src/atbcmder/ui/network_connection_dialog.py:104
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:72
 msgid "Cancel"
-msgstr "Ακύρωση"
+msgstr "Άκυρο"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:28
 msgid "Cancel Close"
@@ -3699,6 +3771,9 @@ msgstr "Απενεργοποιήστε την αυτόματη ανανέωση"
 msgid "Disabled"
 msgstr "ΑμεΑ"
 
+msgid "Discard"
+msgstr "Απόρριψη"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3870,6 +3945,9 @@ msgstr "Το έγγραφο είναι κενό."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Έγγραφα"
+
+msgid "Don't Save"
+msgstr "Να μη γίνει αποθήκευση"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4341,6 +4419,9 @@ msgstr "Σφάλμα ανάγνωσης αρχείου: %s"
 msgid "Error rendering: %s"
 msgstr "Σφάλμα απόδοσης: %s"
 
+msgid "Error:"
+msgstr "Σφάλμα:"
+
 msgid "Error: %1"
 msgstr "Σφάλμα: %1"
 
@@ -4664,6 +4745,9 @@ msgstr "F8 Διαγραφή"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Ανανέωση"
+
+msgid "FAILED"
+msgstr "ΑΠΟΤΥΧΕ"
 
 msgid "FILTER"
 msgstr "ΦΙΛΤΡΟ"
@@ -5025,6 +5109,12 @@ msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: %s (%d byte)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Αρχεία: %d, Διεύθυνση: %d, Μέγεθος: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Αρχεία: %s, Διεύθυνση: %s, Μέγεθος: %s (%s byte)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Αρχεία: %s, Διεύθυνση: %s, Μέγεθος: ??? (???)"
+
 msgid "Filter"
 msgstr "Φίλτρο"
 
@@ -5197,6 +5287,9 @@ msgstr "Πρώτα"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Πρώτη Διαφορά"
+
+msgid "First Split File (*.001)"
+msgstr "First Split File (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Πρώτη διαφορά (Ctrl+Home)"
@@ -5459,6 +5552,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5781,6 +5877,9 @@ msgstr "Hex (2)"
 msgid "Hex View"
 msgstr "Hex View"
 
+msgid "Hide Details..."
+msgstr "Απόκρυψη λεπτομερειών..."
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Απόκρυψη Κύριου Παραθύρου"
@@ -5892,6 +5991,9 @@ msgstr "Εικονίδιο:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Διαμόρφωση εικονιδίων"
+
+msgid "Ignore"
+msgstr "Παράβλεψη"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6272,6 +6374,9 @@ msgstr "Η εκκίνηση απέτυχε"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Διαμόρφωση διάταξης"
+
+msgid "Left"
+msgstr "Αριστερά"
 
 msgid "Left Date"
 msgstr "Αριστερή ημερομηνία"
@@ -7069,6 +7174,9 @@ msgstr ""
 msgid "My Server (optional)"
 msgstr "Ο διακομιστής μου (προαιρετικό)"
 
+msgid "N&o to All"
+msgstr "&Όχι σε όλους"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7128,6 +7236,9 @@ msgstr "Δίκτυο & Υλικό"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Αποσύνδεση από το Δίκτυο"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Δίκτυο (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7333,6 +7444,9 @@ msgstr "Επόμενη Προβολή"
 msgid "Night Theme"
 msgstr "Θέμα νύχτας"
 
+msgid "No"
+msgstr "Όχι"
+
 msgid "No Bookmarks Found"
 msgstr "Δεν βρέθηκαν σελιδοδείκτες"
 
@@ -7432,6 +7546,9 @@ msgstr "Δεν υπάρχουν φάκελοι προς υπολογισμό"
 msgid "No disk usage data available"
 msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα χρήσης δίσκου"
 
+msgid "No driver for scheme: %s"
+msgstr "Δεν υπάρχει πρόγραμμα οδήγησης για το σχήμα: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Δεν βρέθηκε πρόγραμμα οδήγησης για το σχήμα: %s"
@@ -7491,6 +7608,9 @@ msgstr "Δεν υπάρχουν ειδικές προτάσεις καθαρισ
 msgid "No tag"
 msgstr "Χωρίς ετικέτα"
 
+msgid "No to All"
+msgstr "Όχι σε όλα"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7500,6 +7620,9 @@ msgstr "Δεν έχει επιλεγεί κομμάτι"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Ονομαστική"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7523,6 +7646,9 @@ msgstr "Δεν είναι κατάλογος: %s"
 msgid "Not connected"
 msgstr "Δεν είναι συνδεδεμένο"
 
+msgid "Not implemented"
+msgstr "Δεν εφαρμόζεται"
+
 msgid "Notebook file is empty or missing."
 msgstr "Το αρχείο σημειωματάριου είναι κενό ή λείπει."
 
@@ -7543,7 +7669,7 @@ msgstr "Numlock"
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:75
 msgid "OK"
-msgstr "ΟΚ"
+msgstr "OK"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
@@ -7558,6 +7684,9 @@ msgstr "Οκταδική λειτουργία:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Απενεργοποίηση"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Μετατόπιση: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8551,6 +8680,9 @@ msgstr "Αγοράστε ισόβια άδεια μέσω του Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "Το PySide6.QtPdf δεν είναι διαθέσιμο σε αυτό το περιβάλλον."
 
+msgid "QUEUED"
+msgstr "ΣΕ ΟΥΡΑ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Ουρά #%d"
@@ -8654,6 +8786,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "ΤΡΕΞΙΜΟ"
 
 msgid "Ratio"
 msgstr "Αναλογία"
@@ -9046,6 +9181,9 @@ msgstr "Επαναφορά προεπιλεγμένης γραμμής εργα�
 msgid "Restore Default UI Font"
 msgstr "Επαναφορά προεπιλεγμένης γραμματοσειράς διεπαφής χρήστη"
 
+msgid "Restore Defaults"
+msgstr "Επαναφορά προεπιλογών"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
 msgstr "Επαναφορά προηγούμενης επιλογής"
@@ -9102,6 +9240,9 @@ msgstr "Συνέχισε από %s"
 msgid "Resuming... Please wait."
 msgstr "Συνέχιση... Περιμένετε."
 
+msgid "Retry"
+msgstr "Επανάληψη"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Επαναχρησιμοποίηση υπάρχουσας καρτέλας όταν αυτό είναι δυνατό"
@@ -9139,6 +9280,9 @@ msgstr "Αντίστροφη Παραγγελία"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Rewind 10s (αριστερό βέλος)"
+
+msgid "Right"
+msgstr "Σωστά"
 
 msgid "Right Date"
 msgstr "Σωστή ημερομηνία"
@@ -9300,9 +9444,18 @@ msgstr ""
 "ό το Xcode και τον κάδο απορριμμάτων. Επιθεώρηση στοιχείων πριν "
 "από τη διαγραφή μέσω Εργαλείων → Καθαρισμός συστήματος..."
 
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Save &All"
+msgstr "Αποθήκευση &Όλων"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Αποθήκευση ως..."
+
+msgid "Save All"
+msgstr "Αποθήκευση όλων"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10434,6 +10587,9 @@ msgstr "Εμφάνιση διαλόγου αντιγραφής"
 msgid "Show Custom Fields Dialog"
 msgstr "Εμφάνιση διαλόγου προσαρμοσμένων πεδίων"
 
+msgid "Show Details..."
+msgstr "Εμφάνιση λεπτομερειών..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Εμφάνιση διαφορών"
@@ -11322,6 +11478,9 @@ msgstr "Θέμα:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Υπότιτλοι"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Υπότιτλοι (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12972,6 +13131,15 @@ msgstr "Γράψτε τη συμβολοσειρά σε αρχείο"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Η υποστήριξη YAML απαιτεί βιβλιοθήκη 'pyyaml'."
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "Yes to &All"
+msgstr "Ναι σε &Όλα"
+
+msgid "Yes to All"
+msgstr "Ναι σε όλα"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

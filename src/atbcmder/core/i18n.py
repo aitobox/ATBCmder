@@ -27,9 +27,219 @@ _translation = _gettext.NullTranslations()  # default: no-op translation
 _current_language: str = "en"
 _locale_dir: str = str(Path(__file__).parent.parent / "locale")
 _qt_translator: Optional[QTranslator] = None
+_qt_translator_app_id: Optional[int] = None
+
+# Canonical English source strings for Qt standard buttons (QDialogButtonBox / QMessageBox)
+_STANDARD_BUTTON_MAP: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("Ok", "OK", ("OK", "&OK")),
+    ("Cancel", "Cancel", ("Cancel", "&Cancel")),
+    ("Yes", "Yes", ("Yes", "&Yes")),
+    ("No", "No", ("No", "&No")),
+    ("Apply", "Apply", ("Apply", "&Apply")),
+    ("Save", "Save", ("Save", "&Save")),
+    ("SaveAll", "Save All", ("Save All", "Save &All")),
+    ("Open", "Open", ("Open", "&Open")),
+    ("Close", "Close", ("Close", "&Close")),
+    ("Discard", "Discard", ("Discard", "&Discard", "Don't Save", "&Don't Save")),
+    ("Reset", "Reset", ("Reset", "&Reset")),
+    ("RestoreDefaults", "Restore Defaults", ("Restore Defaults",)),
+    ("Help", "Help", ("Help", "&Help")),
+    ("YesToAll", "Yes to All", ("Yes to All", "Yes to &All")),
+    ("NoToAll", "No to All", ("No to All", "N&o to All")),
+    ("Abort", "Abort", ("Abort", "&Abort")),
+    ("Retry", "Retry", ("Retry", "&Retry")),
+    ("Ignore", "Ignore", ("Ignore", "&Ignore")),
+)
 
 # Subscribers notified on live language switches (see ``change_language``).
 _subscribers: list[Callable[[str], None]] = []
+
+
+class _GettextQtTranslator(QTranslator):
+    """Qt translator backed directly by ATBCmder's gettext catalog with optional qtbase fallback.
+
+    Ensures standard buttons in QMessageBox, QDialogButtonBox, QInputDialog, and QFileDialog
+    are always translated even in packaged Nuitka builds where Qt .qm files are excluded or
+    for locales lacking a dedicated qtbase_<lang>.qm file.
+    """
+
+    def __init__(self, parent: Optional[QCoreApplication] = None) -> None:
+        super().__init__(parent)
+        self._qm_translator = QTranslator(self)
+        self._qm_lang: str = ""
+
+    def load_qm(self, lang: str) -> None:
+        if lang == self._qm_lang:
+            return
+        self._qm_lang = lang
+        self._qm_translator = QTranslator(self)
+        if lang and not (lang == "en" or lang.startswith("en_")):
+            qm_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+            self._qm_translator.load(f"qtbase_{lang}", qm_dir)
+
+    def isEmpty(self) -> bool:
+        return False
+
+    def translate(
+        self,
+        context: str,
+        sourceText: str,
+        disambiguation: Optional[str] = None,
+        n: int = -1,
+    ) -> Optional[str]:
+        if not sourceText:
+            return None
+        if sourceText == "QT_LAYOUT_DIRECTION":
+            return "RTL" if _current_language.startswith("ar") else "LTR"
+        if _current_language in ("", "en") or _current_language.startswith("en_"):
+            return None
+
+        res = _translation.gettext(sourceText)
+        if res != sourceText:
+            return res
+        if "&" in sourceText:
+            cleaned = sourceText.replace("&", "")
+            res_clean = _translation.gettext(cleaned)
+            if res_clean != cleaned:
+                return res_clean
+
+        if not self._qm_translator.isEmpty():
+            qm_res = self._qm_translator.translate(context, sourceText, disambiguation, n)
+            if qm_res:
+                return qm_res
+        return None
+
+
+def _ensure_qt_translator() -> None:
+    """Ensure ``_GettextQtTranslator`` is installed on the active ``QCoreApplication``."""
+    global _qt_translator, _qt_translator_app_id
+    app = QCoreApplication.instance()
+    if app is None:
+        return
+
+    translator_valid = False
+    if _qt_translator is not None and _qt_translator_app_id == id(app):
+        try:
+            from shiboken6 import isValid  # type: ignore[import]
+            translator_valid = bool(isValid(_qt_translator))
+        except Exception:
+            translator_valid = True
+
+    if not translator_valid or _qt_translator is None:
+        _qt_translator = _GettextQtTranslator(app)
+        _qt_translator_app_id = id(app)
+        app.installTranslator(_qt_translator)
+
+    if isinstance(_qt_translator, _GettextQtTranslator):
+        _qt_translator.load_qm(_current_language)
+
+
+def _strip_accel_text(text: str) -> str:
+    import re
+    s = re.sub(r"\s*\(&[A-Za-z]\)", "", text)
+    return s.replace("&", "").strip()
+
+
+def retranslate_standard_buttons_in_widget(
+    widget: object,
+    prev_translations: Optional[dict[str, set[str]]] = None,
+) -> None:
+    """Update standard buttons on any QDialogButtonBox or QMessageBox inside *widget*.
+
+    Custom button labels set by application code (e.g. 'Start Synchronization' on
+    StandardButton.Ok) are preserved untouched.
+    """
+    try:
+        from PySide6.QtWidgets import QDialogButtonBox, QMessageBox, QWidget
+    except Exception:
+        return
+
+    if not isinstance(widget, QWidget):
+        return
+
+    try:
+        from shiboken6 import isValid  # type: ignore[import]
+        if not isValid(widget):
+            return
+    except Exception:
+        pass
+
+    boxes: list[QWidget] = []
+    if isinstance(widget, (QDialogButtonBox, QMessageBox)):
+        boxes.append(widget)
+    boxes.extend(widget.findChildren(QDialogButtonBox))
+    boxes.extend(widget.findChildren(QMessageBox))
+
+    seen_ids: set[int] = set()
+    for box in boxes:
+        box_id = id(box)
+        if box_id in seen_ids:
+            continue
+        seen_ids.add(box_id)
+
+        std_enum = (
+            QMessageBox.StandardButton
+            if isinstance(box, QMessageBox)
+            else QDialogButtonBox.StandardButton
+        )
+        for enum_name, canonical_src, variants in _STANDARD_BUTTON_MAP:
+            btn_flag = getattr(std_enum, enum_name, None)
+            if btn_flag is None:
+                continue
+            btn = box.button(btn_flag)  # type: ignore[attr-defined]
+            if btn is None:
+                continue
+
+            cur_text = btn.text()
+            cur_stripped = _strip_accel_text(cur_text)
+            last_auto = btn.property("_atb_std_btn_last_text")
+
+            known_texts: set[str] = {v for v in variants} | {v.replace("&", "") for v in variants}
+            if prev_translations and enum_name in prev_translations:
+                known_texts |= prev_translations[enum_name]
+
+            if last_auto is not None:
+                is_std = cur_text == last_auto or cur_stripped == _strip_accel_text(str(last_auto))
+            else:
+                is_std = cur_text in known_texts or cur_stripped in known_texts
+
+            if is_std:
+                new_text = (
+                    canonical_src
+                    if (_current_language in ("", "en") or _current_language.startswith("en_"))
+                    else tr(canonical_src)  # i18n: dynamic
+                )
+                btn.setProperty("_atb_std_btn_last_text", new_text)
+                if cur_text != new_text:
+                    btn.setText(new_text)
+
+
+def retranslate_all_standard_buttons(
+    prev_translations: Optional[dict[str, set[str]]] = None,
+) -> None:
+    """Retranslate standard buttons across all active top-level widgets."""
+    try:
+        from PySide6.QtWidgets import QApplication
+    except Exception:
+        return
+    app = QApplication.instance()
+    if app is None:
+        return
+    for top in app.topLevelWidgets():
+        retranslate_standard_buttons_in_widget(top, prev_translations=prev_translations)
+
+
+def _snapshot_standard_button_translations() -> dict[str, set[str]]:
+    """Capture the current language's standard button texts before switching languages."""
+    snap: dict[str, set[str]] = {}
+    for enum_name, canonical_src, variants in _STANDARD_BUTTON_MAP:
+        s: set[str] = set()
+        for v in (canonical_src, *variants):
+            t_val = tr(v)  # i18n: dynamic
+            s.add(t_val)
+            s.add(_strip_accel_text(t_val))
+        snap[enum_name] = s
+    return snap
 
 
 def _apply_language(lang: str) -> str:
@@ -39,6 +249,8 @@ def _apply_language(lang: str) -> str:
     is empty). Does **not** notify subscribers.
     """
     global _translation, _current_language
+
+    prev_std = _snapshot_standard_button_translations()
 
     try:
         translation = _gettext.translation(
@@ -56,21 +268,9 @@ def _apply_language(lang: str) -> str:
     # Install in builtins for convenience
     _translation.install()
 
-    # Update Qt standard translations
-    global _qt_translator
-    app = QCoreApplication.instance()
-    if app is not None:
-        if _qt_translator is not None:
-            app.removeTranslator(_qt_translator)
-            _qt_translator = None
-        
-        if lang:
-            translator = QTranslator()
-            qm_name = f"qtbase_{lang}"
-            qm_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
-            if translator.load(qm_name, qm_dir):
-                app.installTranslator(translator)
-                _qt_translator = translator
+    # Ensure Qt standard button translator is installed and updated
+    _ensure_qt_translator()
+    retranslate_all_standard_buttons(prev_translations=prev_std)
 
     return _current_language
 
@@ -125,7 +325,8 @@ def change_language(language: Optional[str]) -> str:
     """Switch to *language* at runtime and notify subscribers.
 
     If *language* equals the currently cached language (``_current_language``),
-    this is a no-op and subscribers are **not** fired.
+    this is a no-op and subscribers are **not** fired (though the Qt translator
+    is still ensured if ``QApplication`` was created after ``setup()``).
 
     Otherwise the translation is reloaded via :func:`_apply_language` and
     every registered subscriber is called with the resolved language code.
@@ -139,6 +340,8 @@ def change_language(language: Optional[str]) -> str:
         language = detect_system_language()
 
     if language == _current_language:
+        _ensure_qt_translator()
+        retranslate_all_standard_buttons()
         return _current_language
 
     resolved = _apply_language(language)

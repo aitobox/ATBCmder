@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QTextEdit, QVBoxLayout, QWidget
 )
 
-from ...core.i18n import tr
+from ...core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
@@ -780,7 +780,7 @@ class TextPanel(BaseViewerPanel):
         """Update pagination buttons and offset label."""
         mb_offset = (self._current_offset + self._loaded_bytes) / (1024 * 1024)
         mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
-        self.offset_label.setText(f"Offset: {mb_offset:.1f} MB / {mb_total:.1f} MB")
+        self.offset_label.setText(safe_tr("Offset: %.1f MB / %.1f MB", mb_offset, mb_total))
         self.prev_btn.setEnabled(self._current_offset > 0)
         self.next_btn.setEnabled(self._current_offset + self._loaded_bytes < self._file_size)
 

@@ -10,6 +10,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[进程已退出，代码 %d]"
 
+msgid " (%d cores)"
+msgstr "（%d 個核心）"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr " 字节"
@@ -61,6 +64,9 @@ msgstr "%d 個儲存格（%d 個代碼，%d 個降價）"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d 处不同"
+
+msgid "%d files"
+msgstr "%d 個檔案"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -142,9 +148,18 @@ msgstr "%s / %s 可用"
 msgid "%s Progress"
 msgstr "%s 進度"
 
+msgid "%s bytes (%s)"
+msgstr "%s 位元組 (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx 倍速"
+
+msgid "&Abort"
+msgstr "中止"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -154,9 +169,15 @@ msgstr "关于(&A)"
 msgid "&About Editor"
 msgstr "關於編輯器(&A)"
 
+msgid "&Apply"
+msgstr "套用"
+
+msgid "&Cancel"
+msgstr "取消"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "關閉(&C)"
+msgstr "關閉"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -176,6 +197,12 @@ msgstr "複製所有分頁至對側面板(&C)"
 
 msgid "&Deep Scan"
 msgstr "深入掃描(&D)"
+
+msgid "&Discard"
+msgstr "丟棄"
+
+msgid "&Don't Save"
+msgstr "不儲存"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -211,11 +238,14 @@ msgstr "移至行(&G)..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "帮助(&H)"
+msgstr "說明(&H)"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "水平雙面板模式(&H)"
+
+msgid "&Ignore"
+msgstr "忽略"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -247,6 +277,15 @@ msgstr "网络(&N)"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "新增分頁(&N)"
+
+msgid "&No"
+msgstr "否"
+
+msgid "&OK"
+msgstr "確定"
+
+msgid "&Open"
+msgstr "開啟"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -287,9 +326,15 @@ msgstr "重新命名分頁(&R)"
 msgid "&Replace..."
 msgstr "替換(&R)..."
 
+msgid "&Reset"
+msgstr "重設"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "重設縮放(&R)"
+
+msgid "&Retry"
+msgstr "重試"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
@@ -353,6 +398,9 @@ msgstr "访问 ATBCmder 网站(&V)"
 msgid "&Word Wrap"
 msgstr "自動换行(&W)"
 
+msgid "&Yes"
+msgstr "是"
+
 msgid "(Document contains no readable content)"
 msgstr "（文件不包含可讀內容）"
 
@@ -390,8 +438,14 @@ msgstr "(無副檔名)"
 msgid "(unknown)"
 msgstr "(未知)"
 
+msgid "--- Separator ---"
+msgstr "--- 分隔符號 ---"
+
 msgid "..."
 msgstr "…"
+
+msgid "... (%d more items)"
+msgstr "... (還有 %d 項)"
 
 msgid "... and %d more"
 msgstr "……還有 %d 個"
@@ -625,10 +679,10 @@ msgid ""
 "'s strict sandbox guidelines leave us no choice. Thanks a millio"
 "n for your patience, awesome user! (つд⊂)"
 msgstr ""
-"ATBCmder 需要您的授權才能存取：\n%s\n\n💡 只需完成以下兩類授權，即可解鎖軟體完全體功能：\n1. 完全磁碟取用"
-"權限 (FDA) —— 解鎖系統受保護的隱私資料；\n2. 個人主目錄 (~) 與外部磁碟 (/Volumes) —— 一次性打"
-"通桌面、下載、文件及外接硬碟，徹底告別沙盒逐個資料夾彈窗。\n\n雖然我們也知道這波「連環闖關」操作確實有點蠢，但為了完全符合蘋"
-"果 App Store 的沙盒審核規範，實在麻煩用戶大大多點兩下啦！(つд⊂)"
+"ATBCmder 需要您的許可才能存取以下位置：\n%s\n\n💡 兩步通關指南（解鎖完整檔案超能力）：\n1.「完全磁碟存取權"
+"限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes)」：一勞永逸解除 App Sto"
+"re 沙盒對全盤各目錄的存取限制。\n\n雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋果 App Store"
+" 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
@@ -663,10 +717,13 @@ msgstr ""
 "果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
 
 msgid "ATBSys bridge executable is unavailable."
-msgstr "ATBSys bridge 執行檔不可用。"
+msgstr "ATBSys 橋接程式無法使用。"
 
 msgid "ATBSys bridge is unavailable."
-msgstr "ATBSys bridge 不可用。"
+msgstr "ATBSys 橋接服務無法使用。"
+
+msgid "Abort"
+msgstr "中止"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -961,6 +1018,9 @@ msgstr "套用"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "應用程式 (*.app);;所有檔案 (*)"
 
+msgid "Apply"
+msgstr "套用"
+
 msgid "Apply Crop"
 msgstr "套用裁剪"
 
@@ -1195,6 +1255,9 @@ msgstr "根据 EXIF 自動旋转"
 msgid "Auto-tweak plugins on startup"
 msgstr "启动时自動调整插件"
 
+msgid "Available"
+msgstr "可用"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "平均"
@@ -1264,6 +1327,9 @@ msgstr "電池"
 msgid "Battery:"
 msgstr "電池:"
 
+msgid "Battery: %d%% (%s)"
+msgstr "電池：%d%% (%s)"
+
 msgid "Battery: N/A"
 msgstr "電池: 無"
 
@@ -1305,11 +1371,10 @@ msgid ""
 "ict sandbox guidelines leave us no choice. Thanks a million for "
 "your patience, awesome user! (つд⊂)"
 msgstr ""
-"由於此版本的 ATBCmder 透過 Mac App Store 發佈，它運行在蘋果嚴格的安全沙盒中。\n\n💡 只需完成以下兩"
-"類授權，即可解鎖軟體完全體功能：\n1. 完全磁碟取用權限 (FDA) —— 解鎖系統受保護的隱私資料；\n2. 個人主目錄 ("
-"~) 與外部磁碟 (/Volumes) —— 一次性打通桌面、下載、文件及外接硬碟，徹底告別沙盒逐個資料夾彈窗。\n\n雖然我們"
-"也知道這波「連環闖關」操作確實有點蠢，但為了完全符合蘋果 App Store 的沙盒審核規範，實在麻煩用戶大大多點兩下啦！(つд"
-"⊂)"
+"此版本 ATBCmder 透過 Mac App Store 發行，執行在嚴格的安全沙盒中。\n\n💡 兩步通關指南（解鎖完整檔案"
+"超能力）：\n1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes"
+")」：一勞永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n\n雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為"
+"了完全符合蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
 
 msgid ""
 "Begin compressing files into the chosen archive format or extrac"
@@ -1421,6 +1486,12 @@ msgstr "按插件"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "配置(&O)"
+
+msgid "CANCELLED"
+msgstr "已取消"
+
+msgid "COMPLETED"
+msgstr "已完成"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "CONFIDENTIAL / 機密文件"
@@ -3420,7 +3491,7 @@ msgstr "開發建置產物與相依性"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:603
 msgid "Differ"
-msgstr "Differ"
+msgstr "檔案比較器"
 
 #: src/atbcmder/ui/diff_viewer.py:318
 msgid "Difference %d of %d"
@@ -3542,11 +3613,14 @@ msgstr "DirectoryLoader：沒有為方案「%s」註冊驅動程式"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
-msgstr "禁用自動重新整理"
+msgstr "停用自動重新整理"
 
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Disabled"
 msgstr "已停用"
+
+msgid "Discard"
+msgstr "丟棄"
 
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
@@ -3708,6 +3782,9 @@ msgstr "文檔為空。"
 msgid "Documents"
 msgstr "文档"
 
+msgid "Don't Save"
+msgstr "不儲存"
+
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
 msgstr "完成"
@@ -3815,7 +3892,7 @@ msgstr "兩側共有"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:78
 msgid "Duplicatetab"
-msgstr "Duplicatetab"
+msgstr "複製分頁"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
@@ -3880,7 +3957,7 @@ msgstr "編輯尋找上一个"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:852
 msgid "Edit Hotkey"
-msgstr "編輯Hotkey"
+msgstr "編輯快速鍵"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:180
 msgid "Edit Script"
@@ -3956,7 +4033,7 @@ msgstr "文字編輯器"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:226
 msgid "Editor configuration"
-msgstr "Editor 配置"
+msgstr "編輯器配置"
 
 msgid "Edit…"
 msgstr "編輯…"
@@ -4167,6 +4244,9 @@ msgstr "讀取文件時發生錯誤：%s"
 msgid "Error rendering: %s"
 msgstr "渲染錯誤：%s"
 
+msgid "Error:"
+msgstr "錯誤："
+
 msgid "Error: %1"
 msgstr "錯誤: %1"
 
@@ -4239,7 +4319,7 @@ msgstr "直接執行系統指令。\n\n使用 'cd' 可快速變更面板目錄�
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
-msgstr "执行 DOSCommand"
+msgstr "執行系統命令"
 
 #: src/atbcmder/ui/main_window.py:5466
 msgid "Executed"
@@ -4460,7 +4540,7 @@ msgid "F5 Copy"
 msgstr "F5 複製"
 
 msgid "F5 Copy, F6 Move, F8 Delete, F7 MkDir"
-msgstr "F5 複製、F6 移動、F8 刪除、F7 MkDir"
+msgstr "F5 複製、F6 移動、F8 刪除、F7 新增資料夾"
 
 #: src/atbcmder/ui/main_window.py:2095
 msgid "F6 Move"
@@ -4477,6 +4557,9 @@ msgstr "F8 刪除"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 重新整理"
+
+msgid "FAILED"
+msgstr "失敗"
 
 msgid "FILTER"
 msgstr "過濾器"
@@ -4683,7 +4766,7 @@ msgstr "檔案屬性 / 屬性值"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:45
 msgid "File Save"
-msgstr "檔案Save"
+msgstr "儲存檔案"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:132
 msgid "File Size:"
@@ -4706,7 +4789,7 @@ msgstr "檔案关联"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:228
 msgid "File associations"
-msgstr "檔案 associations"
+msgstr "檔案關聯"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:254
 msgid "File character encoding (Click to change)"
@@ -4827,6 +4910,12 @@ msgstr "檔案: %d, 目錄: %d, 大小: %s (%d 字节)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "檔案: %d, 目錄: %d, 大小: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "檔案: %s, 目錄: %s, 大小: %s (%s 位元組)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "檔案: %s, 目錄: %s, 大小: ??? (???)"
+
 msgid "Filter"
 msgstr "篩選"
 
@@ -4857,7 +4946,7 @@ msgstr "过滤已清除"
 #: src/atbcmder/ui/semantic_help_dialog.py:37
 #: src/atbcmder/ui/options/page_hotkeys.py:592
 msgid "Filter commands..."
-msgstr "过滤commands..."
+msgstr "篩選命令..."
 
 msgid "Filter failed: %s"
 msgstr "濾鏡處理失敗: %s"
@@ -4997,6 +5086,9 @@ msgstr "第一个"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "第一處差異"
+
+msgid "First Split File (*.001)"
+msgstr "首個分割檔案 (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "首個差異 (Ctrl+Home)"
@@ -5160,7 +5252,7 @@ msgstr "查閱完整文件，請造訪："
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:41
 msgid "For the following paths and their subdirectories:"
-msgstr "对于以下路徑及其子目錄："
+msgstr "對以下路徑及其子目錄:"
 
 msgid "Force Kill Process"
 msgstr "強制結束程序"
@@ -5256,6 +5348,9 @@ msgstr "GPU"
 msgid "GPU:"
 msgstr "GPU:"
 
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU：%s (%.0f%%)"
+
 msgid "GPU: N/A"
 msgstr "GPU: 無"
 
@@ -5265,7 +5360,7 @@ msgstr "GUI 設定"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:126
 msgid "GUISettings"
-msgstr "GUISettings"
+msgstr "介面設定"
 
 #: src/atbcmder/ui/search_dlg.py:55 src/atbcmder/ui/search_dlg.py:260
 #: src/atbcmder/ui/options/page_fileview.py:15
@@ -5538,7 +5633,7 @@ msgstr "身高："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr "帮助"
+msgstr "說明"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -5570,6 +5665,9 @@ msgstr "十六進位 (2)"
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "十六進位视图"
+
+msgid "Hide Details..."
+msgstr "隱藏詳細資訊..."
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
@@ -5648,7 +5746,7 @@ msgstr "主机:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:591
 msgid "Hotkey Context:"
-msgstr "HotkeyContext:"
+msgstr "快速鍵上下文:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:232
 msgid "Hotkey configuration"
@@ -5681,6 +5779,9 @@ msgstr "圖示:"
 msgid "Icons configuration"
 msgstr "圖示配置"
 
+msgid "Ignore"
+msgstr "忽略"
+
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
 msgstr "忽略空行 (&B)"
@@ -5702,7 +5803,7 @@ msgstr "圖片 '%s' 存在未儲存的變更。\n是否在關閉前儲存？"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:55
 msgid "Image Center"
-msgstr "ImageCenter"
+msgstr "圖像居中"
 
 msgid "Image Editor"
 msgstr "圖片編輯器"
@@ -5878,7 +5979,7 @@ msgstr "內建查看器"
 
 #: src/atbcmder/ui/options/page_toolbar.py:240
 msgid "Internal command"
-msgstr "内部命令"
+msgstr "內部命令"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
@@ -5918,7 +6019,7 @@ msgstr "反转"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:56
 msgid "Invoke Editor"
-msgstr "InvokeEditor"
+msgstr "呼叫編輯器"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
@@ -6047,6 +6148,9 @@ msgstr "布局配置"
 
 msgid "Learn more ↗"
 msgstr "了解更多 ↗"
+
+msgid "Left"
+msgstr "左"
 
 msgid "Left Date"
 msgstr "左側時間"
@@ -6368,7 +6472,7 @@ msgstr "MD5："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:599
 msgid "Main"
-msgstr "Main"
+msgstr "主視窗"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:61
 msgid "Make Directory"
@@ -6831,6 +6935,9 @@ msgstr "我的服务器 (可选 — 为空则自動生成)"
 msgid "My Server (optional)"
 msgstr "我的服务器 (可选)"
 
+msgid "N&o to All"
+msgstr "全部否"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -6889,6 +6996,9 @@ msgstr "網路與硬體"
 msgid "Network &Disconnect"
 msgstr "中斷網路連線(&D)"
 
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "網路（%s）： ↓%s/s ↑%s/s"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
 msgstr "网络浏览器"
@@ -6903,11 +7013,11 @@ msgstr "網路虛擬檔案系統 (Network VFS)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:197
 msgid "Network connect (general)"
-msgstr "网络 连接 (general)"
+msgstr "網路連線 (常規)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:198
 msgid "Network disconnect (general)"
-msgstr "网络 断开连接 (general)"
+msgstr "網路斷開 (常規)"
 
 #: src/atbcmder/ui/main_window.py:4775
 msgid "Network disconnect is not yet implemented."
@@ -7091,6 +7201,9 @@ msgstr "下一个视图"
 msgid "Night Theme"
 msgstr "夜间主題"
 
+msgid "No"
+msgstr "否"
+
 msgid "No Bookmarks Found"
 msgstr "未找到書籤"
 
@@ -7183,6 +7296,9 @@ msgstr "没有要計算的目錄"
 msgid "No disk usage data available"
 msgstr "無磁碟佔用資料"
 
+msgid "No driver for scheme: %s"
+msgstr "沒有適用於通訊協定 %s 的驅動程式"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "未找到方案的驅動程式：%s"
@@ -7241,6 +7357,9 @@ msgstr "該目錄暫無特殊清理建議。"
 msgid "No tag"
 msgstr "無標籤"
 
+msgid "No to All"
+msgstr "全部否"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7251,6 +7370,9 @@ msgstr "未選擇曲目"
 msgid "NoFilter"
 msgstr "不过滤"
 
+msgid "Nominal"
+msgstr "正常"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
 msgstr "无"
@@ -7260,7 +7382,7 @@ msgstr "正常"
 
 #: src/atbcmder/ui/archive_dlg.py:275 src/atbcmder/ui/archive_dlg.py:464
 msgid "Normal (Deflated)"
-msgstr "正常 (Deflated)"
+msgstr "標準 (Deflate)"
 
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
@@ -7272,6 +7394,9 @@ msgstr "不是目錄：%s"
 
 msgid "Not connected"
 msgstr "未連接"
+
+msgid "Not implemented"
+msgstr "未實施"
 
 msgid "Notebook file is empty or missing."
 msgstr "筆記本文件為空或遺失。"
@@ -7308,6 +7433,9 @@ msgstr "八进制模式:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "關閉"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "偏移量: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8273,6 +8401,9 @@ msgstr "透過 Mac App Store 購買終身授權"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "此环境中不可用 PySide6.QtPdf。"
 
+msgid "QUEUED"
+msgstr "排隊中"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "队列 #%d"
@@ -8366,7 +8497,7 @@ msgstr "快速搜尋全選"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:267
 msgid "QuickSearch uncheckAll"
-msgstr "QuickSearch uncheckAll"
+msgstr "快速搜尋: 全部取消選取"
 
 msgid "RAM"
 msgstr "記憶體"
@@ -8376,6 +8507,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "執行中"
 
 msgid "Ratio"
 msgstr "比率"
@@ -8544,7 +8678,7 @@ msgstr "發布&註釋"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
-msgstr "Reload"
+msgstr "重新載入"
 
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
@@ -8611,7 +8745,7 @@ msgstr "移除浮水印"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Remove irrelevant 目錄 常用目錄列表"
+msgstr "移除無效的目錄收藏"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -8757,6 +8891,9 @@ msgstr "還原預設工具栏"
 msgid "Restore Default UI Font"
 msgstr "還原預設介面字型"
 
+msgid "Restore Defaults"
+msgstr "還原預設"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
 msgstr "還原之前的選擇"
@@ -8813,6 +8950,9 @@ msgstr "已从 %s 還原播放"
 msgid "Resuming... Please wait."
 msgstr "正在復原... 請稍候。"
 
+msgid "Retry"
+msgstr "重試"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "尽可能重复使用现有標籤"
@@ -8850,6 +8990,9 @@ msgstr "反向顺序"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "快退 10 秒 (方向左键)"
+
+msgid "Right"
+msgstr "右"
 
 msgid "Right Date"
 msgstr "右側時間"
@@ -8999,9 +9142,18 @@ msgid ""
 "ystem..."
 msgstr "安全掃描並清理系統快取、使用者日誌、Xcode 衍生資料與廢紙簍。清理前可透過 工具 → 系統清理... 逐項檢視內容。"
 
+msgid "Save"
+msgstr "儲存"
+
+msgid "Save &All"
+msgstr "全部儲存"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "另存为(&A)..."
+
+msgid "Save All"
+msgstr "全部儲存"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -9982,7 +10134,7 @@ msgstr "快捷键冲突"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:316
 msgid "ShortcutBar"
-msgstr "Shortcut Bar"
+msgstr "捷徑工具列"
 
 #: src/atbcmder/ui/main_window.py:1243
 msgid "Show &File Properties"
@@ -10052,6 +10204,9 @@ msgstr "顯示複製对话框"
 #: src/atbcmder/ui/options/page_hotkeys.py:412
 msgid "Show Custom Fields Dialog"
 msgstr "顯示自訂欄位對話方塊"
+
+msgid "Show Details..."
+msgstr "顯示詳細資訊..."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
@@ -10426,7 +10581,7 @@ msgstr "顯示差異"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:326
 msgid "ShowExtendedByPattern"
-msgstr "顯示 Extended 按 模式"
+msgstr "依模式展開顯示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:327
 msgid "ShowExtendedView"
@@ -10807,7 +10962,7 @@ msgstr "电子表格"
 #: src/atbcmder/ui/split_link_dlg.py:224 src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
-msgstr "Start"
+msgstr "開始"
 
 msgid "Start Archive Operation"
 msgstr "開始封存操作"
@@ -10917,6 +11072,9 @@ msgstr "主題:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "字幕"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "字幕檔案 (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -11361,8 +11519,8 @@ msgid ""
 "type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
 "d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"無法確定主機「{host}」的真實性。\n\n密鑰類型：{key_type}\n指紋：{fp}\n\n您想連線並信任該主機嗎？\"
-"\n密鑰將保存到 ~/.ssh/known_hosts。"
+"無法確認主機 '{host}' 的真實性。\n\n金鑰類型: {key_type}\n指紋: {fp}\n\n您想連線並信任該主"
+"機嗎？\n金鑰將儲存到 ~/.ssh/known_hosts。"
 
 msgid "The comparison list is currently empty."
 msgstr "比較列表目前為空。"
@@ -11712,7 +11870,7 @@ msgstr "根據比較結果傳輸、更新與刪除檔案，以實現目錄鏡像
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
 msgid "Translate"
-msgstr "Translate"
+msgstr "翻譯"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:477
 msgid "Translate Application"
@@ -12364,7 +12522,7 @@ msgstr "当目錄存在时(&D):"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:40
 msgid "When application is in the background"
-msgstr "当套用程序在后台运行时"
+msgstr "當應用程式處於背景時"
 
 #: src/atbcmder/ui/copy_dialog.py:157 src/atbcmder/ui/copy_dialog.py:378
 msgid "When cannot set &property:"
@@ -12388,11 +12546,11 @@ msgstr "当檔案存在时:"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:21
 msgid "When files are created, deleted or renamed"
-msgstr "当檔案被建立、刪除或重命名时"
+msgstr "當檔案被建立、刪除或重新命名時"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:22
 msgid "When size, date or attributes change"
-msgstr "当大小、日期或屬性改变时"
+msgstr "當大小、日期或屬性變更時"
 
 #: src/atbcmder/ui/options/page_fileview.py:140
 msgid ""
@@ -12495,6 +12653,15 @@ msgstr "写入字符串到檔案"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML 支援需要「pyyaml」函式庫。"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "Yes to &All"
+msgstr "全部是"
+
+msgid "Yes to All"
+msgstr "全部是"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
@@ -310,7 +310,7 @@ class DataPanel(BaseViewerPanel):
                     self._build_tree(v, item, depth + 1, curr_path)
             if len(data) > max_preview_items:
                 remaining = len(data) - max_preview_items
-                trunc_item = QTreeWidgetItem(parent_item, [f"... ({remaining} more items)", "", ""])
+                trunc_item = QTreeWidgetItem(parent_item, [safe_tr("... (%d more items)", remaining), "", ""])
                 trunc_item.setForeground(0, Qt.GlobalColor.gray)
                 self._all_items.append(trunc_item)
         else:

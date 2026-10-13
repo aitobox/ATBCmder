@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Proces afgesloten met code %d]"
 
+msgid " (%d cores)"
+msgstr "(%d kernen)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "bytes"
@@ -62,6 +65,9 @@ msgstr "%d cellen (%d code, %d prijsverlaging)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d verschillen"
+
+msgid "%d files"
+msgstr "%d bestanden"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -143,9 +149,18 @@ msgstr "%s / %s Gratis"
 msgid "%s Progress"
 msgstr "%s Vooruitgang"
 
+msgid "%s bytes (%s)"
+msgstr "%s bytes (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Snelheid"
+
+msgid "&Abort"
+msgstr "Afbreken"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -154,6 +169,12 @@ msgstr "Over"
 #: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "&Over Editor"
+
+msgid "&Apply"
+msgstr "Toepassen"
+
+msgid "&Cancel"
+msgstr "Annuleren"
 
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
@@ -177,6 +198,12 @@ msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Diepe scan"
+
+msgid "&Discard"
+msgstr "Verwerpen"
+
+msgid "&Don't Save"
+msgstr "&Niet opslaan"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -212,11 +239,14 @@ msgstr "&Ga naar lijn..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "&Hulp"
+msgstr "Help"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Horizontale paneelmodus"
+
+msgid "&Ignore"
+msgstr "Negeren"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -248,6 +278,15 @@ msgstr "Netwerk"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "&Nieuw tabblad"
+
+msgid "&No"
+msgstr "Nee"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Openen"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -288,13 +327,19 @@ msgstr "&Hernoemen-tabblad"
 msgid "&Replace..."
 msgstr "&Vervangen..."
 
+msgid "&Reset"
+msgstr "Reset"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Zoom opnieuw instellen"
 
+msgid "&Retry"
+msgstr "Opnieuw proberen"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Opslaan"
+msgstr "Opslaan"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -354,6 +399,9 @@ msgstr "&Bezoek de ATBCMder-website"
 msgid "&Word Wrap"
 msgstr "&Woordomloop"
 
+msgid "&Yes"
+msgstr "Ja"
+
 msgid "(Document contains no readable content)"
 msgstr "(Document bevat geen leesbare inhoud)"
 
@@ -391,8 +439,14 @@ msgstr "(geen verlenging)"
 msgid "(unknown)"
 msgstr "(onbekend)"
 
+msgid "--- Separator ---"
+msgstr "--- Scheidingsteken ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d meer artikelen)"
 
 msgid "... and %d more"
 msgstr "... en %d meer"
@@ -716,6 +770,9 @@ msgstr "Het uitvoerbare bestand ATBSys bridge is niet beschikbaar."
 msgid "ATBSys bridge is unavailable."
 msgstr "ATBSys-bridge is niet beschikbaar."
 
+msgid "Abort"
+msgstr "Afbreken"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Over"
@@ -1016,6 +1073,9 @@ msgstr "Toepassingen"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Applicaties (*.app);;Alle bestanden (*)"
 
+msgid "Apply"
+msgstr "Toepassen"
+
 msgid "Apply Crop"
 msgstr "Bijsnijden toepassen"
 
@@ -1265,6 +1325,9 @@ msgstr "Automatisch roteren door EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Plug-ins automatisch aanpassen bij het opstarten"
 
+msgid "Available"
+msgstr "Beschikbaar"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Gemiddeld"
@@ -1335,6 +1398,9 @@ msgstr "Batterij"
 
 msgid "Battery:"
 msgstr "Batterij:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Batterij: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Batterij: n.v.t"
@@ -1511,6 +1577,12 @@ msgstr "Op invoegsel"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "&Instellingen"
+
+msgid "CANCELLED"
+msgstr "GEANNULEERD"
+
+msgid "COMPLETED"
+msgstr "VOLTOOID"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "VERTROUWELIJK / 机密文件"
@@ -3676,6 +3748,9 @@ msgstr "Schakel automatisch vernieuwen uit"
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
+msgid "Discard"
+msgstr "Verwerpen"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3845,6 +3920,9 @@ msgstr "Document is leeg."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Documenten"
+
+msgid "Don't Save"
+msgstr "Niet opslaan"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4313,6 +4391,9 @@ msgstr "Fout bij lezen van bestand: %s"
 msgid "Error rendering: %s"
 msgstr "Foutweergave: %s"
 
+msgid "Error:"
+msgstr "Fout:"
+
 msgid "Error: %1"
 msgstr "Fout: %1"
 
@@ -4636,6 +4717,9 @@ msgstr "F8 Verwijderen"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Vernieuwen"
+
+msgid "FAILED"
+msgstr "MISLUKT"
 
 msgid "FILTER"
 msgstr "FILTER"
@@ -4995,6 +5079,12 @@ msgstr "Bestanden: %d, mappen: %d, grootte: %s (%d bytes)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Bestanden: %d, mappen: %d, grootte: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Bestanden: %s, mappen: %s, grootte: %s (%s bytes)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Bestanden: %s, mappen: %s, grootte: ??? (???)"
+
 msgid "Filter"
 msgstr "Filteren"
 
@@ -5167,6 +5257,9 @@ msgstr "Ten eerste"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Eerste verschil"
+
+msgid "First Split File (*.001)"
+msgstr "Eerste gesplitste bestand (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Eerste verschil (Ctrl+Home)"
@@ -5429,6 +5522,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: n.v.t"
@@ -5717,7 +5813,7 @@ msgstr "Hoogte:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr "Hulp"
+msgstr "Help"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -5749,6 +5845,9 @@ msgstr "Zeskant (2)"
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "Hex-weergave"
+
+msgid "Hide Details..."
+msgstr "Details verbergen..."
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
@@ -5861,6 +5960,9 @@ msgstr "Icoon:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Configuratie van pictogrammen"
+
+msgid "Ignore"
+msgstr "Negeren"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6235,6 +6337,9 @@ msgstr "Starten mislukt"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Lay-outconfiguratie"
+
+msgid "Left"
+msgstr "Links"
 
 msgid "Left Date"
 msgstr "Links Datum"
@@ -7027,6 +7132,9 @@ msgstr "Mijn server (optioneel — automatisch gegenereerd indien leeg)"
 msgid "My Server (optional)"
 msgstr "Mijn server (optioneel)"
 
+msgid "N&o to All"
+msgstr "Nee op alles"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7086,6 +7194,9 @@ msgstr "Netwerk en hardware"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Netwerk verbreken"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Netwerk (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7291,6 +7402,9 @@ msgstr "VolgendeBekijk"
 msgid "Night Theme"
 msgstr "Nacht thema"
 
+msgid "No"
+msgstr "Nee"
+
 msgid "No Bookmarks Found"
 msgstr "Geen bladwijzers gevonden"
 
@@ -7389,6 +7503,9 @@ msgstr "Geen mappen om te berekenen"
 msgid "No disk usage data available"
 msgstr "Er zijn geen gegevens over schijfgebruik beschikbaar"
 
+msgid "No driver for scheme: %s"
+msgstr "Geen stuurprogramma voor schema: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Geen stuurprogramma gevonden voor schema: %s"
@@ -7452,6 +7569,9 @@ msgstr "Geen speciale opruimaanbevelingen voor deze map."
 msgid "No tag"
 msgstr "Geen label"
 
+msgid "No to All"
+msgstr "Nee op alles"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7461,6 +7581,9 @@ msgstr "Geen nummer geselecteerd"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "GeenFilter"
+
+msgid "Nominal"
+msgstr "Nominaal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7484,6 +7607,9 @@ msgstr "Geen map: %s"
 msgid "Not connected"
 msgstr "Niet verbonden"
 
+msgid "Not implemented"
+msgstr "Niet geïmplementeerd"
+
 msgid "Notebook file is empty or missing."
 msgstr "Notebook-bestand is leeg of ontbreekt."
 
@@ -7504,7 +7630,7 @@ msgstr "Numlock"
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:75
 msgid "OK"
-msgstr "Oké"
+msgstr "OK"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
@@ -7519,6 +7645,9 @@ msgstr "Octale modus:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Uit"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Offset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8502,6 +8631,9 @@ msgstr "Koop een levenslange licentie via de Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf is niet beschikbaar in deze omgeving."
 
+msgid "QUEUED"
+msgstr "IN DE WACHTRIJ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Wachtrij #%d"
@@ -8605,6 +8737,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "RENNEN"
 
 msgid "Ratio"
 msgstr "Verhouding"
@@ -8959,7 +9094,7 @@ msgid "Reserve space"
 msgstr "Reserveer ruimte"
 
 msgid "Reset"
-msgstr "Opnieuw instellen"
+msgstr "Reset"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -8994,6 +9129,9 @@ msgstr "Standaardwerkbalk herstellen"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Herstel het standaard UI-lettertype"
+
+msgid "Restore Defaults"
+msgstr "Standaard herstellen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9051,6 +9189,9 @@ msgstr "Hervat vanaf %s"
 msgid "Resuming... Please wait."
 msgstr "Hervatten... Een ogenblik geduld."
 
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Hergebruik bestaand tabblad wanneer mogelijk"
@@ -9088,6 +9229,9 @@ msgstr "Omgekeerde volgorde"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "10 seconden terugspoelen (pijl naar links)"
+
+msgid "Right"
+msgstr "Juist"
 
 msgid "Right Date"
 msgstr "Juiste datum"
@@ -9246,9 +9390,18 @@ msgstr ""
 "ode afgeleide gegevens en prullenbak. Inspecteer items voordat u"
 " ze verwijdert via Extra → Systeem opschonen..."
 
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save &All"
+msgstr "Alles opslaan"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Opslaan &als..."
+
+msgid "Save All"
+msgstr "Alles opslaan"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10368,6 +10521,9 @@ msgstr "Dialoogvenster Kopiëren weergeven"
 msgid "Show Custom Fields Dialog"
 msgstr "Dialoogvenster Aangepaste velden weergeven"
 
+msgid "Show Details..."
+msgstr "Details tonen..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Toon verschillen"
@@ -11250,6 +11406,9 @@ msgstr "Onderwerp:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Ondertitels"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Ondertiteling (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12888,6 +13047,15 @@ msgstr "Tekenreeks naar bestand schrijven"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Voor YAML-ondersteuning is de 'pyyaml'-bibliotheek vereist."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Yes to &All"
+msgstr "Ja op alles"
+
+msgid "Yes to All"
+msgstr "Ja op alles"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

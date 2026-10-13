@@ -12,6 +12,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Proces bol ukončený s kódom %d]"
 
+msgid " (%d cores)"
+msgstr "(%d jadier)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "bajtov"
@@ -63,6 +66,9 @@ msgstr "%d buniek (%d kód, %d zníženie)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d rozdielov"
+
+msgid "%d files"
+msgstr "%d súborov"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -144,9 +150,18 @@ msgstr "%s / %s Voľné"
 msgid "%s Progress"
 msgstr "%s Pokrok"
 
+msgid "%s bytes (%s)"
+msgstr "%s bajtov (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Rýchlosť"
+
+msgid "&Abort"
+msgstr "Prerušiť"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -155,6 +170,12 @@ msgstr "O programe"
 #: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "&O editore"
+
+msgid "&Apply"
+msgstr "Použiť"
+
+msgid "&Cancel"
+msgstr "Zrušiť"
 
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
@@ -178,6 +199,12 @@ msgstr "Kopírovať všetky karty do protějšího panelu (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Hlboké skenovanie"
+
+msgid "&Discard"
+msgstr "Zahodiť"
+
+msgid "&Don't Save"
+msgstr "Neuložiť"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -213,11 +240,14 @@ msgstr "&Prejsť na linku..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "&Pomoc"
+msgstr "Pomocník"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Režim s horizontálnymi panelmi"
+
+msgid "&Ignore"
+msgstr "Ignorovať"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -249,6 +279,15 @@ msgstr "S&ieť"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "Nová karta"
+
+msgid "&No"
+msgstr "Nie"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Otvoriť"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -289,13 +328,19 @@ msgstr "Preme&novať kartu"
 msgid "&Replace..."
 msgstr "&Nahradiť..."
 
+msgid "&Reset"
+msgstr "Nastaviť pôvodné"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Obnoviť priblíženie"
 
+msgid "&Retry"
+msgstr "Skúsiť znova"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Uložiť"
+msgstr "Uložiť"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -355,6 +400,9 @@ msgstr "&Navštívte webovú stránku ATBCmder"
 msgid "&Word Wrap"
 msgstr "&Word Wrap"
 
+msgid "&Yes"
+msgstr "Áno"
+
 msgid "(Document contains no readable content)"
 msgstr "(Dokument neobsahuje žiadny čitateľný obsah)"
 
@@ -392,8 +440,14 @@ msgstr "(bez rozšírenia)"
 msgid "(unknown)"
 msgstr "(neznáme)"
 
+msgid "--- Separator ---"
+msgstr "--- Oddeľovač ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (ďalšie položky: %d)"
 
 msgid "... and %d more"
 msgstr "... a %d ďalších"
@@ -707,6 +761,9 @@ msgstr "Spustiteľný súbor mosta ATBSys nie je k dispozícii."
 msgid "ATBSys bridge is unavailable."
 msgstr "Most ATBSys nie je k dispozícii."
 
+msgid "Abort"
+msgstr "Prerušiť"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "O"
@@ -1008,6 +1065,9 @@ msgstr "Aplikácie"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Aplikácie (*.app);;Všetky súbory (*)"
 
+msgid "Apply"
+msgstr "Použiť"
+
 msgid "Apply Crop"
 msgstr "Použiť orezanie"
 
@@ -1253,6 +1313,9 @@ msgstr "Automatické otáčanie podľa EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Automatické ladenie doplnkov pri spustení"
 
+msgid "Available"
+msgstr "K dispozícii"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Priemerná"
@@ -1323,6 +1386,9 @@ msgstr "Batéria"
 
 msgid "Battery:"
 msgstr "Batéria:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Batéria: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Batéria: N/A"
@@ -1497,6 +1563,12 @@ msgstr "Podľa modulu"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "Kon&figurácia"
+
+msgid "CANCELLED"
+msgstr "ZRUŠENÉ"
+
+msgid "COMPLETED"
+msgstr "DOKONČENÉ"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "DÔVERNÉ / 机密文件"
@@ -3655,6 +3727,9 @@ msgstr "Zakázať automatické obnovenie"
 msgid "Disabled"
 msgstr "Zakázané"
 
+msgid "Discard"
+msgstr "Zahodiť"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Zahodiť neuložené zmeny a znova načítať súbor z disku?"
@@ -3824,6 +3899,9 @@ msgstr "Dokument je prázdny."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "dokumenty"
+
+msgid "Don't Save"
+msgstr "Neuložiť"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4290,6 +4368,9 @@ msgstr "Chyba pri čítaní súboru: %s"
 msgid "Error rendering: %s"
 msgstr "Chyba pri vykresľovaní: %s"
 
+msgid "Error:"
+msgstr "Chyba:"
+
 msgid "Error: %1"
 msgstr "Chyba: %1"
 
@@ -4613,6 +4694,9 @@ msgstr "F8 Odstrániť"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Obnoviť"
+
+msgid "FAILED"
+msgstr "ZLYHALO"
 
 msgid "FILTER"
 msgstr "FILTER"
@@ -4972,6 +5056,12 @@ msgstr "Súbory: %d, Adresáre: %d, Veľkosť: %s (%d bajtov)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Súbory: %d, Adresáre: %d, Veľkosť: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Súbory: %s, Adresáre: %s, Veľkosť: %s (%s bajtov)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Súbory: %s, Adresáre: %s, Veľkosť: ??? (???)"
+
 msgid "Filter"
 msgstr "Filter"
 
@@ -5144,6 +5234,9 @@ msgstr "Po prvé"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Prvý rozdiel"
+
+msgid "First Split File (*.001)"
+msgstr "Prvý rozdelený súbor (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Prvý rozdiel (Ctrl+Home)"
@@ -5406,6 +5499,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5695,7 +5791,7 @@ msgstr "výška:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr "Pomoc"
+msgstr "Pomocník"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -5727,6 +5823,9 @@ msgstr "Hexadecimálny (2)"
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "Hexadecimálny pohľad"
+
+msgid "Hide Details..."
+msgstr "Skryť detaily…"
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
@@ -5839,6 +5938,9 @@ msgstr "ikona:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Konfigurácia ikon"
+
+msgid "Ignore"
+msgstr "Ignorovať"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6211,6 +6313,9 @@ msgstr "Spustenie zlyhalo"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Konfigurácia rozloženia"
+
+msgid "Left"
+msgstr "Vľavo"
 
 msgid "Left Date"
 msgstr "Dátum vľavo"
@@ -7002,6 +7107,9 @@ msgstr "Môj server (voliteľné – automaticky vygenerované, ak je prázdne)"
 msgid "My Server (optional)"
 msgstr "Môj server (voliteľné)"
 
+msgid "N&o to All"
+msgstr "Nie pre všetko"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7059,6 +7167,9 @@ msgstr "Sieť a hardvér"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Odpojiť sieťový priečinok"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Sieť (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7264,6 +7375,9 @@ msgstr "NextView"
 msgid "Night Theme"
 msgstr "Nočná téma"
 
+msgid "No"
+msgstr "Nie"
+
 msgid "No Bookmarks Found"
 msgstr "Nenašli sa žiadne záložky"
 
@@ -7363,6 +7477,9 @@ msgstr "Žiadne adresáre na výpočet"
 msgid "No disk usage data available"
 msgstr "Nie sú k dispozícii žiadne údaje o využití disku"
 
+msgid "No driver for scheme: %s"
+msgstr "Žiadny ovládač pre schému: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Pre schému %s sa nenašiel žiadny ovládač"
@@ -7422,6 +7539,9 @@ msgstr "Žiadne špeciálne odporúčania na čistenie pre tento adresár."
 msgid "No tag"
 msgstr "Žiadna značka"
 
+msgid "No to All"
+msgstr "Nie pre všetko"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7431,6 +7551,9 @@ msgstr "Nie je vybratá žiadna stopa"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Nominálny"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7453,6 +7576,9 @@ msgstr "Nie je to adresár: %s"
 
 msgid "Not connected"
 msgstr "Nepripojené"
+
+msgid "Not implemented"
+msgstr "Neimplementované"
 
 msgid "Notebook file is empty or missing."
 msgstr "Súbor poznámkového bloku je prázdny alebo chýba."
@@ -7489,6 +7615,9 @@ msgstr "Osmičkový režim:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Vypnuté"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Posun: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8476,6 +8605,9 @@ msgstr "Zakúpte si doživotnú licenciu cez Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf nie je v tomto prostredí k dispozícii."
 
+msgid "QUEUED"
+msgstr "V RADU"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Poradie #%d"
@@ -8579,6 +8711,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "BEHAŤ"
 
 msgid "Ratio"
 msgstr "Pomer"
@@ -8933,7 +9068,7 @@ msgid "Reserve space"
 msgstr "Rezervovať miesto"
 
 msgid "Reset"
-msgstr "Resetovať"
+msgstr "Nastaviť pôvodné"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -8968,6 +9103,9 @@ msgstr "Obnoviť predvolený panel s nástrojmi"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Obnoviť predvolené písmo používateľského rozhrania"
+
+msgid "Restore Defaults"
+msgstr "Obnoviť štandardné"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9025,6 +9163,9 @@ msgstr "Obnovené z %s"
 msgid "Resuming... Please wait."
 msgstr "Obnovuje sa... Čakajte prosím."
 
+msgid "Retry"
+msgstr "Skúsiť znova"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Znovu-použiť existujúce karty, ak je to možné"
@@ -9062,6 +9203,9 @@ msgstr "Obrátené poradie"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Pretočiť o 10 s (šípka doľava)"
+
+msgid "Right"
+msgstr "Správne"
 
 msgid "Right Date"
 msgstr "Správny dátum"
@@ -9220,9 +9364,18 @@ msgstr ""
 "používateľov, údaje odvodené od Xcode a odpadky. Pred odstránení"
 "m skontrolujte položky cez Nástroje → Vyčistiť systém..."
 
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Save &All"
+msgstr "Uložiť všetko"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Uložiť &ako.."
+
+msgid "Save All"
+msgstr "Uložiť všetko"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10341,6 +10494,9 @@ msgstr "Zobraziť dialógové okno Kopírovať"
 msgid "Show Custom Fields Dialog"
 msgstr "Zobraziť dialógové okno Vlastné polia"
 
+msgid "Show Details..."
+msgstr "Zobraziť detaily…"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Zobraziť rozdiely"
@@ -11220,6 +11376,9 @@ msgstr "Predmet:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "titulky"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Titulky (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12852,6 +13011,15 @@ msgstr "Napíšte reťazec do súboru"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Podpora YAML vyžaduje knižnicu „pyyaml“."
+
+msgid "Yes"
+msgstr "Áno"
+
+msgid "Yes to &All"
+msgstr "Áno pre všetko"
+
+msgid "Yes to All"
+msgstr "Áno pre všetko"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

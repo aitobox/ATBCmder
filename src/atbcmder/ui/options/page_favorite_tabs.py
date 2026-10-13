@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet
 
 class FavoriteTabsPage(BaseOptionsPage):
@@ -55,6 +55,15 @@ class FavoriteTabsPage(BaseOptionsPage):
         self._btn_add.setText(tr("Add..."))
         self._btn_delete.setText(tr("Delete..."))
         self._btn_sort.setText(tr("Sort..."))
+        for i in range(self._tree.topLevelItemCount()):
+            top = self._tree.topLevelItem(i)
+            for j in range(top.childCount()):
+                child = top.child(j)
+                data = child.data(0, Qt.ItemDataRole.UserRole)
+                if data:
+                    side, tab = data
+                    prefix = tr("Left") if side == "left" else tr("Right")
+                    child.setText(0, safe_tr("%s: %s (%s)", prefix, tab.path, tab.lock_mode))
 
     def load_settings(self) -> None:
         self._tree.clear()
@@ -81,11 +90,13 @@ class FavoriteTabsPage(BaseOptionsPage):
         top.setFlags(top.flags() | Qt.ItemFlag.ItemIsDragEnabled | Qt.ItemFlag.ItemIsDropEnabled)
         
         for tab in fav_set.left_tabs:
-            child = QTreeWidgetItem(top, [f"Left: {tab.path} ({tab.lock_mode})"])
+            child = QTreeWidgetItem(top, [safe_tr("%s: %s (%s)", tr("Left"), tab.path, tab.lock_mode)])
+            child.setData(0, Qt.ItemDataRole.UserRole, ("left", tab))
             child.setFlags(child.flags() & ~Qt.ItemFlag.ItemIsDragEnabled & ~Qt.ItemFlag.ItemIsDropEnabled)
             
         for tab in fav_set.right_tabs:
-            child = QTreeWidgetItem(top, [f"Right: {tab.path} ({tab.lock_mode})"])
+            child = QTreeWidgetItem(top, [safe_tr("%s: %s (%s)", tr("Right"), tab.path, tab.lock_mode)])
+            child.setData(0, Qt.ItemDataRole.UserRole, ("right", tab))
             child.setFlags(child.flags() & ~Qt.ItemFlag.ItemIsDragEnabled & ~Qt.ItemFlag.ItemIsDropEnabled)
 
     def _update_buttons(self) -> None:

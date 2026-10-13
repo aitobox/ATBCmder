@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Processo encerrado com código %d]"
 
+msgid " (%d cores)"
+msgstr "(%d núcleos)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "bytes"
@@ -62,6 +65,9 @@ msgstr "%d células (%d código, %d redução)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d diferenças"
+
+msgid "%d files"
+msgstr "%d arquivos"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -145,9 +151,18 @@ msgstr "%s / %s grátis"
 msgid "%s Progress"
 msgstr "%s Progresso"
 
+msgid "%s bytes (%s)"
+msgstr "%s bytes (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Velocidade"
+
+msgid "&Abort"
+msgstr "Cancelar"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -157,9 +172,15 @@ msgstr "&Sobre"
 msgid "&About Editor"
 msgstr "&Sobre o Editor"
 
+msgid "&Apply"
+msgstr "Aplicar"
+
+msgid "&Cancel"
+msgstr "Cancelar"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "&Fechar"
+msgstr "Fechar"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -179,6 +200,12 @@ msgstr "Copiar todas as abas para o painel oposto (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Verificação profunda"
+
+msgid "&Discard"
+msgstr "Descartar"
+
+msgid "&Don't Save"
+msgstr "&Não salvar"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -214,11 +241,14 @@ msgstr "&Vá para a linha..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "A&juda"
+msgstr "Ajuda"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Modo Painéis &horizontais."
+
+msgid "&Ignore"
+msgstr "Ignorar"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -250,6 +280,15 @@ msgstr "Rede"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "&Nova Guia"
+
+msgid "&No"
+msgstr "Não"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Abrir"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -290,13 +329,19 @@ msgstr "&Renomear Guia"
 msgid "&Replace..."
 msgstr "&Substituir..."
 
+msgid "&Reset"
+msgstr "Restaurar"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Redefinir zoom"
 
+msgid "&Retry"
+msgstr "Repetir"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Salvar"
+msgstr "Salvar"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -356,6 +401,9 @@ msgstr "&Visite o site da ATBCmder"
 msgid "&Word Wrap"
 msgstr "&Quebra de palavras"
 
+msgid "&Yes"
+msgstr "Sim"
+
 msgid "(Document contains no readable content)"
 msgstr "(O documento não contém conteúdo legível)"
 
@@ -393,8 +441,14 @@ msgstr "(sem extensão)"
 msgid "(unknown)"
 msgstr "(desconhecido)"
 
+msgid "--- Separator ---"
+msgstr "--- Separador ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d mais itens)"
 
 msgid "... and %d more"
 msgstr "... e %d mais"
@@ -712,6 +766,9 @@ msgstr "O executável da ponte ATBSys não está disponível."
 msgid "ATBSys bridge is unavailable."
 msgstr "A ponte ATBSys não está disponível."
 
+msgid "Abort"
+msgstr "Cancelar"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Sobre"
@@ -1015,6 +1072,9 @@ msgstr "Aplicativos"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Aplicativos (*.app);;Todos os arquivos (*)"
 
+msgid "Apply"
+msgstr "Aplicar"
+
 msgid "Apply Crop"
 msgstr "Aplicar corte"
 
@@ -1267,6 +1327,9 @@ msgstr "Rotação automática por EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Plug-ins de ajuste automático na inicialização"
 
+msgid "Available"
+msgstr "Disponível"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Média"
@@ -1337,6 +1400,9 @@ msgstr "Bateria"
 
 msgid "Battery:"
 msgstr "Bateria:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Bateria: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Bateria: N/A"
@@ -1514,6 +1580,12 @@ msgstr "Por plug-in"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "C&onfiguração"
+
+msgid "CANCELLED"
+msgstr "CANCELADO"
+
+msgid "COMPLETED"
+msgstr "CONCLUÍDO"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "CONFIDENCIAL / 机密文件"
@@ -3685,6 +3757,9 @@ msgstr "Desativar atualização automática"
 msgid "Disabled"
 msgstr "Desativado"
 
+msgid "Discard"
+msgstr "Descartar"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Descartar alterações não salvas e recarregar o arquivo do disco?"
@@ -3855,6 +3930,9 @@ msgstr "O documento está vazio."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Documentos"
+
+msgid "Don't Save"
+msgstr "Não salve"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4323,6 +4401,9 @@ msgstr "Erro ao ler arquivo: %s"
 msgid "Error rendering: %s"
 msgstr "Erro ao renderizar: %s"
 
+msgid "Error:"
+msgstr "Erro:"
+
 msgid "Error: %1"
 msgstr "Erro: %1"
 
@@ -4646,6 +4727,9 @@ msgstr "F8 Excluir"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Atualizar"
+
+msgid "FAILED"
+msgstr "FALHA"
 
 msgid "FILTER"
 msgstr "FILTRO"
@@ -5003,6 +5087,12 @@ msgstr "Arquivos: %d, Dirs: %d, Tamanho: %s (%d bytes)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Arquivos: %d, Dirs: %d, Tamanho: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Arquivos: %s, Dirs: %s, Tamanho: %s (%s bytes)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Arquivos: %s, Dirs: %s, Tamanho: ??? (???)"
+
 msgid "Filter"
 msgstr "Filtro"
 
@@ -5175,6 +5265,9 @@ msgstr "Primeiro"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Primeira diferença"
+
+msgid "First Split File (*.001)"
+msgstr "Primeiro arquivo dividido (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Primeira diferença (Ctrl+Home)"
@@ -5437,6 +5530,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5759,6 +5855,9 @@ msgstr "Hex (2)"
 msgid "Hex View"
 msgstr "Visualização hexadecimal"
 
+msgid "Hide Details..."
+msgstr "Ocultar detalhes..."
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Ocultar janela principal"
@@ -5870,6 +5969,9 @@ msgstr "Ícone:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Configuração de ícones"
+
+msgid "Ignore"
+msgstr "Ignorar"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6246,6 +6348,9 @@ msgstr "Falha na inicialização"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Configuração de layout"
+
+msgid "Left"
+msgstr "Esquerda"
 
 msgid "Left Date"
 msgstr "Data Esquerda"
@@ -7038,6 +7143,9 @@ msgstr ""
 msgid "My Server (optional)"
 msgstr "Meu servidor (opcional)"
 
+msgid "N&o to All"
+msgstr "Não para tudo"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7097,6 +7205,9 @@ msgstr "Rede e Hardware"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Descone&ctar da rede"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Rede (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7302,6 +7413,9 @@ msgstr "PróximoVer"
 msgid "Night Theme"
 msgstr "Tema noturno"
 
+msgid "No"
+msgstr "Não"
+
 msgid "No Bookmarks Found"
 msgstr "Nenhum marcador encontrado"
 
@@ -7400,6 +7514,9 @@ msgstr "Nenhum diretório para calcular"
 msgid "No disk usage data available"
 msgstr "Nenhum dado de uso de disco disponível"
 
+msgid "No driver for scheme: %s"
+msgstr "Nenhum driver para o esquema: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Nenhum driver encontrado para o esquema: %s"
@@ -7461,6 +7578,9 @@ msgstr "Nenhuma recomendação especial de limpeza para este diretório."
 msgid "No tag"
 msgstr "Sem etiqueta"
 
+msgid "No to All"
+msgstr "Não para tudo"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7470,6 +7590,9 @@ msgstr "Nenhuma faixa selecionada"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "Sem filtro"
+
+msgid "Nominal"
+msgstr "Nominal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7492,6 +7615,9 @@ msgstr "Não é um diretório: %s"
 
 msgid "Not connected"
 msgstr "Não conectado"
+
+msgid "Not implemented"
+msgstr "Não implementado"
 
 msgid "Notebook file is empty or missing."
 msgstr "O arquivo do notebook está vazio ou ausente."
@@ -7528,6 +7654,9 @@ msgstr "Modo octal:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Desligado"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Offset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8517,6 +8646,9 @@ msgstr "Compre licença vitalícia através da Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf não está disponível neste ambiente."
 
+msgid "QUEUED"
+msgstr "NA FILA"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Fila #%d"
@@ -8620,6 +8752,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "CORRIDA"
 
 msgid "Ratio"
 msgstr "Proporção"
@@ -8974,7 +9109,7 @@ msgid "Reserve space"
 msgstr "Reservar espaço"
 
 msgid "Reset"
-msgstr "Redefinir"
+msgstr "Restaurar"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -9009,6 +9144,9 @@ msgstr "Restaurar barra de ferramentas padrão"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Restaurar fonte de interface padrão"
+
+msgid "Restore Defaults"
+msgstr "Restaurar padrões"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9066,6 +9204,9 @@ msgstr "Retomado de %s"
 msgid "Resuming... Please wait."
 msgstr "Retomando... Aguarde."
 
+msgid "Retry"
+msgstr "Repetir"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Reusar guia existente quando possível"
@@ -9103,6 +9244,9 @@ msgstr "Ordem reversa"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Retroceder 10s (seta para a esquerda)"
+
+msgid "Right"
+msgstr "Certo"
 
 msgid "Right Date"
 msgstr "Data certa"
@@ -9261,9 +9405,18 @@ msgstr ""
 " usuários, dados derivados do Xcode e lixo. Inspecione os itens "
 "antes de excluí-los em Ferramentas → Limpar sistema..."
 
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Save &All"
+msgstr "Salvar tudo"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Sal&var como..."
+
+msgid "Save All"
+msgstr "Salvar tudo"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10390,6 +10543,9 @@ msgstr "Mostrar caixa de diálogo Copiar"
 msgid "Show Custom Fields Dialog"
 msgstr "Mostrar caixa de diálogo de campos personalizados"
 
+msgid "Show Details..."
+msgstr "Mostrar detalhes..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Mostrar diferenças"
@@ -11272,6 +11428,9 @@ msgstr "Assunto:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Legendas"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Legendas (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12912,6 +13071,15 @@ msgstr "Gravar string no arquivo"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "O suporte YAML requer a biblioteca 'pyyaml'."
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "Yes to &All"
+msgstr "Sim para tudo"
+
+msgid "Yes to All"
+msgstr "Sim para tudo"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

@@ -21,7 +21,14 @@ def _apply_strong_focus(widget):
             return
     except ImportError:
         pass
-    
+
+    try:
+        from ..core.i18n import _ensure_qt_translator, retranslate_standard_buttons_in_widget
+        _ensure_qt_translator()
+        retranslate_standard_buttons_in_widget(widget)
+    except Exception:
+        pass
+
     # 1. Gather all buttons in the dialog
     buttons = []
     if hasattr(widget, "buttons"):

@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[تم الخروج من العملية بالكود %d]"
 
+msgid " (%d cores)"
+msgstr "(%d مركز)"
+
 msgid " bytes"
 msgstr "بايت"
 
@@ -55,6 +58,9 @@ msgstr "%d خلية (%d كود، %d تخفيض)"
 
 msgid "%d differences"
 msgstr "%d اختلافات"
+
+msgid "%d files"
+msgstr "%d ملف"
 
 msgid "%d files, %d folders"
 msgstr "%d ملفات، %d مجلدات"
@@ -126,8 +132,17 @@ msgstr "%s / %s مجاني"
 msgid "%s Progress"
 msgstr "تقدم %s"
 
+msgid "%s bytes (%s)"
+msgstr "%s بايت (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 msgid "%sx Speed"
 msgstr "سرعة %sx"
+
+msgid "&Abort"
+msgstr "أجهض"
 
 msgid "&About"
 msgstr "&حول"
@@ -135,8 +150,14 @@ msgstr "&حول"
 msgid "&About Editor"
 msgstr "&حول المحرر"
 
+msgid "&Apply"
+msgstr "طبّق"
+
+msgid "&Cancel"
+msgstr "ألغِ"
+
 msgid "&Close"
-msgstr "&إغلاق"
+msgstr "أغلق"
 
 msgid "&Close Tab"
 msgstr "&إغلاق علامة التبويب"
@@ -152,6 +173,12 @@ msgstr "&انسخ كافة علامات التبويب إلى اللوحة ال�
 
 msgid "&Deep Scan"
 msgstr "& المسح العميق"
+
+msgid "&Discard"
+msgstr "ارفض"
+
+msgid "&Don't Save"
+msgstr "&عدم الحفظ"
 
 msgid "&Edit"
 msgstr "&تحرير"
@@ -178,10 +205,13 @@ msgid "&Go to Line..."
 msgstr "&انتقل إلى السطر..."
 
 msgid "&Help"
-msgstr "&مساعدة"
+msgstr "مساعدة"
 
 msgid "&Horizontal Panels Mode"
 msgstr "&وضع اللوحات الأفقية"
+
+msgid "&Ignore"
+msgstr "تجاهل"
 
 msgid "&Import Configuration..."
 msgstr "&استيراد التكوين..."
@@ -206,6 +236,15 @@ msgstr "&الشبكة"
 
 msgid "&New Tab"
 msgstr "&علامة تبويب جديدة"
+
+msgid "&No"
+msgstr "لا"
+
+msgid "&OK"
+msgstr "حسنًا"
+
+msgid "&Open"
+msgstr "افتح"
 
 msgid "&Pack Files..."
 msgstr "&حزم الملفات..."
@@ -237,11 +276,17 @@ msgstr "&إعادة تسمية علامة التبويب"
 msgid "&Replace..."
 msgstr "&استبدال..."
 
+msgid "&Reset"
+msgstr "صفّر"
+
 msgid "&Reset Zoom"
 msgstr "&إعادة ضبط التكبير/التصغير"
 
+msgid "&Retry"
+msgstr "حاول مجدّدًا"
+
 msgid "&Save"
-msgstr "&حفظ"
+msgstr "احفظ"
 
 msgid "&Save Tabs to File"
 msgstr "&حفظ علامات التبويب في ملف"
@@ -288,6 +333,9 @@ msgstr "&زيارة موقع ATBCmder"
 msgid "&Word Wrap"
 msgstr "&التفاف الكلمات"
 
+msgid "&Yes"
+msgstr "نعم"
+
 msgid "(Document contains no readable content)"
 msgstr "(لا يحتوي المستند على محتوى قابل للقراءة)"
 
@@ -321,8 +369,14 @@ msgstr "(بدون تمديد)"
 msgid "(unknown)"
 msgstr "(غير معروف)"
 
+msgid "--- Separator ---"
+msgstr "--- فاصل ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d عنصر إضافي)"
 
 msgid "... and %d more"
 msgstr "... و%d أكثر"
@@ -590,6 +644,9 @@ msgstr "ATBSys bridge executable is unavailable."
 msgid "ATBSys bridge is unavailable."
 msgstr "ATBSys bridge is unavailable."
 
+msgid "Abort"
+msgstr "أجهض"
+
 msgid "About"
 msgstr "حول"
 
@@ -839,7 +896,7 @@ msgid "Applications (*.app);;All Files (*)"
 msgstr "التطبيقات (*.app)؛؛جميع الملفات (*)"
 
 msgid "Apply"
-msgstr "تطبيق"
+msgstr "طبّق"
 
 msgid "Apply Crop"
 msgstr "تطبيق المحاصيل"
@@ -1035,6 +1092,9 @@ msgstr "التدوير التلقائي بواسطة EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "تعديل المكونات الإضافية تلقائيًا عند بدء التشغيل"
 
+msgid "Available"
+msgstr "متاح"
+
 msgid "Average"
 msgstr "متوسط"
 
@@ -1092,6 +1152,9 @@ msgstr "Battery"
 
 msgid "Battery:"
 msgstr "Battery:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "البطارية: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Battery: N/A"
@@ -1247,6 +1310,12 @@ msgstr "بواسطة البرنامج المساعد"
 msgid "C&onfiguration"
 msgstr "&التهيئة"
 
+msgid "CANCELLED"
+msgstr "تم الإلغاء"
+
+msgid "COMPLETED"
+msgstr "مكتمل"
+
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "سري / 机密文件"
 
@@ -1314,7 +1383,7 @@ msgid "Calculation cancelled"
 msgstr "تم إلغاء الحساب"
 
 msgid "Cancel"
-msgstr "إلغاء"
+msgstr "ألغِ"
 
 msgid "Cancel Close"
 msgstr "إلغاء إغلاق"
@@ -1590,7 +1659,7 @@ msgid "ClientParameters"
 msgstr "معلمات العميل"
 
 msgid "Close"
-msgstr "إغلاق"
+msgstr "أغلق"
 
 msgid "Close &All Tabs"
 msgstr "إغلاق &جميع علامات التبويب"
@@ -2952,6 +3021,9 @@ msgstr "تعطيل التحديث التلقائي"
 msgid "Disabled"
 msgstr "معطل"
 
+msgid "Discard"
+msgstr "ارفض"
+
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "هل تريد تجاهل التغييرات غير المحفوظة وإعادة تحميل الملف من القرص؟"
 
@@ -3098,6 +3170,9 @@ msgstr "المستند فارغ."
 
 msgid "Documents"
 msgstr "المستندات"
+
+msgid "Don't Save"
+msgstr "لا تحفظ"
 
 msgid "Done"
 msgstr "Done"
@@ -3464,6 +3539,9 @@ msgstr "خطأ في قراءة الملف: %s"
 msgid "Error rendering: %s"
 msgstr "خطأ في العرض: %s"
 
+msgid "Error:"
+msgstr "خطأ:"
+
 msgid "Error: %1"
 msgstr "Error: %1"
 
@@ -3717,6 +3795,9 @@ msgstr "F8 حذف"
 
 msgid "F9 Refresh"
 msgstr "تحديث F9"
+
+msgid "FAILED"
+msgstr "فشل"
 
 msgid "FILTER"
 msgstr "مرشح"
@@ -4006,6 +4087,12 @@ msgstr "الملفات: %d، المجلدات: %d، الحجم: %s (%d بايت)
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "الملفات: %d، المجلدات: %d، الحجم: ؟؟؟ (؟؟؟)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "الملفات: %s، المجلدات: %s، الحجم: %s (%s بايت)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "الملفات: %s، المجلدات: %s، الحجم: ؟؟؟ (؟؟؟)"
+
 msgid "Filter"
 msgstr "تصفية"
 
@@ -4135,6 +4222,9 @@ msgstr "أولا"
 
 msgid "First Difference"
 msgstr "الفرق الأول"
+
+msgid "First Split File (*.001)"
+msgstr "ملف الانقسام الأول (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "الفرق الأول (Ctrl+Home)"
@@ -4344,6 +4434,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "وحدة معالجة الرسومات: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -4578,6 +4671,9 @@ msgstr "هيكس (2)"
 msgid "Hex View"
 msgstr "عرض سداسي عشري"
 
+msgid "Hide Details..."
+msgstr "أخفِ التّفاصيل..."
+
 msgid "Hide Main Window"
 msgstr "إخفاء النافذة الرئيسية"
 
@@ -4671,6 +4767,9 @@ msgstr "الرمز:"
 
 msgid "Icons configuration"
 msgstr "تكوين الأيقونات"
+
+msgid "Ignore"
+msgstr "تجاهل"
 
 msgid "Ignore &blank lines"
 msgstr "تجاهل &الأسطر الفارغة"
@@ -5568,6 +5667,9 @@ msgstr "الخادم الخاص بي (اختياري — يتم إنشاؤه ت�
 msgid "My Server (optional)"
 msgstr "الخادم الخاص بي (اختياري)"
 
+msgid "N&o to All"
+msgstr "لا للكلّ"
+
 msgid "N/A"
 msgstr "لا يوجد"
 
@@ -5618,6 +5720,9 @@ msgstr "Network & Hardware"
 
 msgid "Network &Disconnect"
 msgstr "&الشبكة وقطع الاتصال"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "الشبكة (%s): ↓%s/s ↑%s/s"
 
 msgid "Network Browser"
 msgstr "متصفح الشبكة"
@@ -5760,6 +5865,9 @@ msgstr "العرض التالي"
 msgid "Night Theme"
 msgstr "موضوع الليل"
 
+msgid "No"
+msgstr "لا"
+
 msgid "No Bookmarks Found"
 msgstr "لم يتم العثور على إشارات مرجعية"
 
@@ -5845,6 +5953,9 @@ msgstr "لا توجد أدلة لحساب"
 msgid "No disk usage data available"
 msgstr "No disk usage data available"
 
+msgid "No driver for scheme: %s"
+msgstr "لا يوجد برنامج تشغيل للنظام: %s"
+
 msgid "No driver found for scheme: %s"
 msgstr "لم يتم العثور على برنامج تشغيل للنظام: %s"
 
@@ -5895,11 +6006,17 @@ msgstr "No special cleanup recommendations for this directory."
 msgid "No tag"
 msgstr "لا توجد علامة"
 
+msgid "No to All"
+msgstr "لا للكلّ"
+
 msgid "No track selected"
 msgstr "لم يتم تحديد أي مسار"
 
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "الاسمية"
 
 msgid "None"
 msgstr "لا شيء"
@@ -5921,6 +6038,9 @@ msgstr "غير متصل"
 
 msgid "Not equal"
 msgstr "مختلف"
+
+msgid "Not implemented"
+msgstr "لم يتم تنفيذه"
 
 msgid "Notebook file is empty or missing."
 msgstr "ملف دفتر الملاحظات فارغ أو مفقود."
@@ -5949,6 +6069,9 @@ msgstr "الوضع الثماني:"
 msgid "Off"
 msgstr "إيقاف"
 
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "الإزاحة: %.1f ميجابايت / %.1f ميجابايت"
+
 msgid "Offset: 0"
 msgstr "الإزاحة: 0"
 
@@ -5976,7 +6099,7 @@ msgid "Opacity:"
 msgstr "العتامة:"
 
 msgid "Open"
-msgstr "مفتوح"
+msgstr "افتح"
 
 msgid "Open &Folder in a New Tab"
 msgstr "افتح &مجلدًا في علامة تبويب جديدة"
@@ -6710,6 +6833,9 @@ msgstr "قم بشراء ترخيص مدى الحياة عبر Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf غير متوفر في هذه البيئة."
 
+msgid "QUEUED"
+msgstr "في قائمة الانتظار"
+
 msgid "Queue #%d"
 msgstr "قائمة الانتظار #%d"
 
@@ -6796,6 +6922,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "الجري"
 
 msgid "Ratio"
 msgstr "نسبة"
@@ -7059,7 +7188,7 @@ msgid "Reserve space"
 msgstr "حجز المساحة"
 
 msgid "Reset"
-msgstr "إعادة تعيين"
+msgstr "صفّر"
 
 msgid "Reset All"
 msgstr "إعادة ضبط الكل"
@@ -7087,6 +7216,9 @@ msgstr "استعادة شريط الأدوات الافتراضي"
 
 msgid "Restore Default UI Font"
 msgstr "استعادة خط واجهة المستخدم الافتراضي"
+
+msgid "Restore Defaults"
+msgstr "استعد الافتراضيّات"
 
 msgid "Restore Previous Selection"
 msgstr "استعادة التحديد السابق"
@@ -7132,6 +7264,9 @@ msgstr "تم الاستئناف من %s"
 
 msgid "Resuming... Please wait."
 msgstr "جارٍ الاستئناف... الرجاء الانتظار."
+
+msgid "Retry"
+msgstr "حاول مجدّدًا"
 
 msgid "Reuse existing tab when possible"
 msgstr "أعد استخدام علامة التبويب الحالية عندما يكون ذلك ممكنًا"
@@ -7292,8 +7427,17 @@ msgstr ""
 "ta, and trash. Inspect items before deletion via Tools → Clean S"
 "ystem..."
 
+msgid "Save"
+msgstr "احفظ"
+
+msgid "Save &All"
+msgstr "احفظ الكلّ"
+
 msgid "Save &As..."
 msgstr "حفظ &باسم..."
+
+msgid "Save All"
+msgstr "احفظ الكلّ"
 
 msgid "Save All Tabs"
 msgstr "حفظ كافة علامات التبويب"
@@ -8187,6 +8331,9 @@ msgstr "إظهار مربع حوار النسخ"
 msgid "Show Custom Fields Dialog"
 msgstr "إظهار مربع حوار الحقول المخصصة"
 
+msgid "Show Details..."
+msgstr "أظهر التّفاصيل..."
+
 msgid "Show Differences"
 msgstr "إظهار الاختلافات"
 
@@ -8861,6 +9008,9 @@ msgstr "الموضوع:"
 
 msgid "Subtitles"
 msgstr "ترجمات"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "الترجمة (*.srt *.vtt)"
 
 msgid "Subtitles (C / V)"
 msgstr "ترجمات (C / V)"
@@ -10158,6 +10308,15 @@ msgstr "اكتب سلسلة إلى ملف"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "يتطلب دعم YAML مكتبة \"pyyaml\"."
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "Yes to &All"
+msgstr "نعم للكلّ"
+
+msgid "Yes to All"
+msgstr "نعم للكلّ"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

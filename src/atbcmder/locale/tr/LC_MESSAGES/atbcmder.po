@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[%d koduyla işlemden çıkıldı]"
 
+msgid " (%d cores)"
+msgstr "(%d çekirdek)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "bayt"
@@ -62,6 +65,9 @@ msgstr "%d hücre (%d kod, %d işaretleme)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d fark"
+
+msgid "%d files"
+msgstr "%d dosya"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -143,9 +149,18 @@ msgstr "%s / %s Ücretsiz"
 msgid "%s Progress"
 msgstr "%s İlerleme"
 
+msgid "%s bytes (%s)"
+msgstr "%s bayt (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Hız"
+
+msgid "&Abort"
+msgstr "İptal Et"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -154,6 +169,12 @@ msgstr "&Hakkında"
 #: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "&Düzenleyici Hakkında"
+
+msgid "&Apply"
+msgstr "Uygula"
+
+msgid "&Cancel"
+msgstr "İptal"
 
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
@@ -177,6 +198,12 @@ msgstr "Tüm sekmeleri karşı panele kopyala (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Derin Tarama"
+
+msgid "&Discard"
+msgstr "At"
+
+msgid "&Don't Save"
+msgstr "&Kaydetme"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -212,11 +239,14 @@ msgstr "&Hat'a Git..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "&Yardım"
+msgstr "Yardım"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Panoları yatay bölme modu"
+
+msgid "&Ignore"
+msgstr "Yok Say"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -248,6 +278,15 @@ msgstr "Ağ"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "&Yeni Sekme"
+
+msgid "&No"
+msgstr "Hayır"
+
+msgid "&OK"
+msgstr "Tamam"
+
+msgid "&Open"
+msgstr "Aç"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -288,9 +327,15 @@ msgstr "Sekmeyi &Yeniden Adlandır"
 msgid "&Replace..."
 msgstr "&Değiştir..."
 
+msgid "&Reset"
+msgstr "Sıfırla"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Yakınlaştırmayı Sıfırla"
+
+msgid "&Retry"
+msgstr "Yeniden Dene"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
@@ -354,6 +399,9 @@ msgstr "&ATBCmder Web Sitesini Ziyaret Edin"
 msgid "&Word Wrap"
 msgstr "&Kelime Kaydırma"
 
+msgid "&Yes"
+msgstr "Evet"
+
 msgid "(Document contains no readable content)"
 msgstr "(Belge okunabilir içerik içermiyor)"
 
@@ -391,8 +439,14 @@ msgstr "(uzatma yok)"
 msgid "(unknown)"
 msgstr "(bilinmiyor)"
 
+msgid "--- Separator ---"
+msgstr "--- Ayırıcı ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d öğe daha)"
 
 msgid "... and %d more"
 msgstr "... ve %d tane daha"
@@ -706,6 +760,9 @@ msgstr "ATBSys köprüsünün yürütülebilir dosyası kullanılamıyor."
 msgid "ATBSys bridge is unavailable."
 msgstr "ATBSys köprüsü kullanılamıyor."
 
+msgid "Abort"
+msgstr "İptal Et"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Hakkında"
@@ -1007,6 +1064,9 @@ msgstr "Uygulamalar"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Uygulamalar (*.app);;Tüm Dosyalar (*)"
 
+msgid "Apply"
+msgstr "Uygula"
+
 msgid "Apply Crop"
 msgstr "Kırpma Uygula"
 
@@ -1256,6 +1316,9 @@ msgstr "EXIF'e göre otomatik döndürme"
 msgid "Auto-tweak plugins on startup"
 msgstr "Başlangıçta eklentileri otomatik olarak ayarla"
 
+msgid "Available"
+msgstr "Mevcut"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Ortalama"
@@ -1327,6 +1390,9 @@ msgstr "Pil"
 
 msgid "Battery:"
 msgstr "Pil:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Pil: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Pil: Yok"
@@ -1501,6 +1567,12 @@ msgstr "Eklentiye göre"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "&Yapılandır"
+
+msgid "CANCELLED"
+msgstr "İPTAL EDİLDİ"
+
+msgid "COMPLETED"
+msgstr "TAMAMLANDI"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "GİZLİ / GİZLİ"
@@ -3659,6 +3731,9 @@ msgstr "Otomatik yenilemeyi devre dışı bırak"
 msgid "Disabled"
 msgstr "Devre dışı"
 
+msgid "Discard"
+msgstr "At"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3830,6 +3905,9 @@ msgstr "Belge boş."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Belgeler"
+
+msgid "Don't Save"
+msgstr "Kaydetme"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4296,6 +4374,9 @@ msgstr "Dosya okunurken hata oluştu: %s"
 msgid "Error rendering: %s"
 msgstr "Oluşturma hatası: %s"
 
+msgid "Error:"
+msgstr "Hata:"
+
 msgid "Error: %1"
 msgstr "Hata: %1"
 
@@ -4619,6 +4700,9 @@ msgstr "F8 Sil"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Yenile"
+
+msgid "FAILED"
+msgstr "BAŞARISIZ"
 
 msgid "FILTER"
 msgstr "FİLTRE"
@@ -4975,6 +5059,12 @@ msgstr "Dosyalar: %d, Dizinler: %d, Boyut: %s (%d bayt)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Dosyalar: %d, Dizinler: %d, Boyut: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Dosyalar: %s, Dizinler: %s, Boyut: %s (%s bayt)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Dosyalar: %s, Dizinler: %s, Boyut: ??? (???)"
+
 msgid "Filter"
 msgstr "Filtre"
 
@@ -5147,6 +5237,9 @@ msgstr "İlk"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Birinci Fark"
+
+msgid "First Split File (*.001)"
+msgstr "İlk Bölünmüş Dosya (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "İlk fark (Ctrl+Home)"
@@ -5409,6 +5502,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: Yok"
@@ -5730,6 +5826,9 @@ msgstr "Altıgen (2)"
 msgid "Hex View"
 msgstr "Onaltılı Görünüm"
 
+msgid "Hide Details..."
+msgstr "Ayrıntıları Gizle…"
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Ana Pencereyi Gizle"
@@ -5841,6 +5940,9 @@ msgstr "Simge:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Simge yapılandırması"
+
+msgid "Ignore"
+msgstr "Yok Say"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6215,6 +6317,9 @@ msgstr "Başlatma Başarısız"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Düzen yapılandırması"
+
+msgid "Left"
+msgstr "Sol"
 
 msgid "Left Date"
 msgstr "Ayrılma Tarihi"
@@ -7002,6 +7107,9 @@ msgstr "Sunucum (isteğe bağlı — boşsa otomatik olarak oluşturulur)"
 msgid "My Server (optional)"
 msgstr "Sunucum (isteğe bağlı)"
 
+msgid "N&o to All"
+msgstr "Tümüne Hayır"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7061,6 +7169,9 @@ msgstr "Ağ ve Donanım"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Ağ  &Bağlantısını kes"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Ağ (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7264,6 +7375,9 @@ msgstr "Sonraki Görünüm"
 msgid "Night Theme"
 msgstr "Gece Teması"
 
+msgid "No"
+msgstr "Hayır"
+
 msgid "No Bookmarks Found"
 msgstr "Yer İşareti Bulunamadı"
 
@@ -7361,6 +7475,9 @@ msgstr "Hesaplanacak dizin yok"
 msgid "No disk usage data available"
 msgstr "Disk kullanım verisi yok"
 
+msgid "No driver for scheme: %s"
+msgstr "Şema için sürücü yok: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Şema için sürücü bulunamadı: %s"
@@ -7420,6 +7537,9 @@ msgstr "Bu dizin için özel bir temizleme önerisi yok."
 msgid "No tag"
 msgstr "Etiket yok"
 
+msgid "No to All"
+msgstr "Tümüne Hayır"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7429,6 +7549,9 @@ msgstr "Parça seçilmedi"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "Filtre Yok"
+
+msgid "Nominal"
+msgstr "Nominal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7452,6 +7575,9 @@ msgstr "Bir dizin değil: %s"
 msgid "Not connected"
 msgstr "Bağlı değil"
 
+msgid "Not implemented"
+msgstr "Uygulanmadı"
+
 msgid "Notebook file is empty or missing."
 msgstr "Not defteri dosyası boş veya eksik."
 
@@ -7472,7 +7598,7 @@ msgstr "Numlock"
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:75
 msgid "OK"
-msgstr "tamam"
+msgstr "Tamam"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
@@ -7487,6 +7613,9 @@ msgstr "Sekizli Mod:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Kapalı"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Ofset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -7519,7 +7648,7 @@ msgstr "Opaklık:"
 
 #: src/atbcmder/ui/main_window.py:1947
 msgid "Open"
-msgstr "Açık"
+msgstr "Aç"
 
 #: src/atbcmder/ui/main_window.py:1637
 msgid "Open &Folder in a New Tab"
@@ -8472,6 +8601,9 @@ msgstr "Mac App Store'dan ömür boyu lisans satın alın"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf bu ortamda mevcut değildir."
 
+msgid "QUEUED"
+msgstr "Sıraya alındı"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Sıra #%d"
@@ -8575,6 +8707,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "KOŞU"
 
 msgid "Ratio"
 msgstr "Oran"
@@ -8965,6 +9100,9 @@ msgstr "Varsayılan Araç Çubuğunu Geri Yükle"
 msgid "Restore Default UI Font"
 msgstr "Varsayılan Kullanıcı Arayüzü Yazı Tipini Geri Yükle"
 
+msgid "Restore Defaults"
+msgstr "Öntanımlıları Geri Yükle"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
 msgstr "Önceki Seçimi Geri Yükle"
@@ -9021,6 +9159,9 @@ msgstr "%s tarihinden itibaren devam ettirildi"
 msgid "Resuming... Please wait."
 msgstr "Sürdürülüyor... Lütfen bekleyin."
 
+msgid "Retry"
+msgstr "Yeniden Dene"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Mümkün olduğunda mevcut sekmeyi yeniden kullanın"
@@ -9058,6 +9199,9 @@ msgstr "Ters Sıralama"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "10 saniye geri sarma (Sol Ok)"
+
+msgid "Right"
+msgstr "Sağ"
 
 msgid "Right Date"
 msgstr "Doğru Tarih"
@@ -9217,9 +9361,18 @@ msgstr ""
 "n. Öğeleri silmeden önce Araçlar → Sistemi Temizle... yoluyla in"
 "celeyin."
 
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Save &All"
+msgstr "Tümünü Kaydet"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Farklı &Kaydet..."
+
+msgid "Save All"
+msgstr "Tümünü Kaydet"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10337,6 +10490,9 @@ msgstr "Kopyalama İletişim Kutusunu Göster"
 msgid "Show Custom Fields Dialog"
 msgstr "Özel Alanlar İletişim Kutusunu Göster"
 
+msgid "Show Details..."
+msgstr "Ayrıntıları Göster…"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Farklılıkları Göster"
@@ -11214,6 +11370,9 @@ msgstr "Konu:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Altyazılar"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Altyazılar (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12844,6 +13003,15 @@ msgstr "Dizeyi Dosyaya Yaz"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML desteği 'pyyaml' kütüphanesini gerektirir."
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "Yes to &All"
+msgstr "Tümüne Evet"
+
+msgid "Yes to All"
+msgstr "Tümüne Evet"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

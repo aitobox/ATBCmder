@@ -127,9 +127,17 @@ class QueueViewerDialog(QDialog):
             empty = self._empty_states[i]
             lst.clear()
             for task in q.tasks:
-                text = f"[{task.status.upper()}] {task.description}"
+                status_map = {
+                    STATUS_QUEUED: tr("QUEUED"),
+                    STATUS_RUNNING: tr("RUNNING"),
+                    STATUS_COMPLETED: tr("COMPLETED"),
+                    STATUS_FAILED: tr("FAILED"),
+                    STATUS_CANCELLED: tr("CANCELLED"),
+                }
+                status_str = status_map.get(task.status, task.status.upper())
+                text = f"[{status_str}] {task.description}"
                 if task.status == STATUS_FAILED and task.error_msg:
-                    text += f"\n  Error: {task.error_msg}"
+                    text += f"\n  {tr('Error:')} {task.error_msg}"
                 item = QListWidgetItem(text)
                 hex_color = status_colors.get(task.status)
                 if hex_color:

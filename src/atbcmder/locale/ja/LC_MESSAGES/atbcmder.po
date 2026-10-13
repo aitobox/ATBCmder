@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[プロセスはコード %d で終了しました]"
 
+msgid " (%d cores)"
+msgstr "(%d コア)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "バイト"
@@ -62,6 +65,9 @@ msgstr "%d セル (%d コード、%d マークダウン)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d 個の相违点"
+
+msgid "%d files"
+msgstr "%d ファイル"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -143,9 +149,18 @@ msgstr "%s / %s 無料"
 msgid "%s Progress"
 msgstr "%s の進行状況"
 
+msgid "%s bytes (%s)"
+msgstr "%s バイト (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx 速度"
+
+msgid "&Abort"
+msgstr "中止"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -155,9 +170,15 @@ msgstr "本製品について(&A)"
 msgid "&About Editor"
 msgstr "エディターについて(&A)"
 
+msgid "&Apply"
+msgstr "適用"
+
+msgid "&Cancel"
+msgstr "キャンセル"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "閉じる(&C)"
+msgstr "閉じる"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -177,6 +198,12 @@ msgstr "反対側のパネルへ全タブをコピー(&C)"
 
 msgid "&Deep Scan"
 msgstr "ディープスキャン(&D)"
+
+msgid "&Discard"
+msgstr "変更を破棄"
+
+msgid "&Don't Save"
+msgstr "保存しない"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -212,11 +239,14 @@ msgstr "指定行へ移動(&G)..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "ヘルプ(&H)"
+msgstr "ヘルプ"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "水平パネル表示(&H)"
+
+msgid "&Ignore"
+msgstr "無視"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -248,6 +278,15 @@ msgstr "ネットワーク(&N)"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "新規タブ(&N)"
+
+msgid "&No"
+msgstr "いいえ"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "開く"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -288,13 +327,19 @@ msgstr "タブの名前を変更(&R)"
 msgid "&Replace..."
 msgstr "置換(&R)..."
 
+msgid "&Reset"
+msgstr "リセット"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "拡大率をリセット(&R)"
 
+msgid "&Retry"
+msgstr "再試行"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "保存(&S)"
+msgstr "保存"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -354,6 +399,9 @@ msgstr "ATBCmder Web サイトにアクセス(&V)"
 msgid "&Word Wrap"
 msgstr "ワードラップ(&W)"
 
+msgid "&Yes"
+msgstr "はい"
+
 msgid "(Document contains no readable content)"
 msgstr "(Document contains no readable content)"
 
@@ -391,8 +439,14 @@ msgstr "(延長なし)"
 msgid "(unknown)"
 msgstr "(不明)"
 
+msgid "--- Separator ---"
+msgstr "--- セパレータ ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d 個以上のアイテム)"
 
 msgid "... and %d more"
 msgstr "...あと %d 個"
@@ -682,6 +736,9 @@ msgstr "ATBSys ブリッジ実行可能ファイルは使用できません。"
 
 msgid "ATBSys bridge is unavailable."
 msgstr "ATBSys ブリッジが使用できません。"
+
+msgid "Abort"
+msgstr "中止"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
@@ -980,6 +1037,9 @@ msgstr "アプリケーション"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "アプリケーション (*.app);;すべてのファイル (*)"
 
+msgid "Apply"
+msgstr "適用"
+
 msgid "Apply Crop"
 msgstr "トリミングを適用"
 
@@ -1216,6 +1276,9 @@ msgstr "EXIFによる自動回転"
 msgid "Auto-tweak plugins on startup"
 msgstr "起動時にプラグインを自動調整する"
 
+msgid "Available"
+msgstr "利用可能"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "平均"
@@ -1284,6 +1347,9 @@ msgstr "バッテリー"
 
 msgid "Battery:"
 msgstr "バッテリー:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "バッテリー: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "バッテリー: 該当なし"
@@ -1445,6 +1511,12 @@ msgstr "プラグインにより"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "構成設定(&o)"
+
+msgid "CANCELLED"
+msgstr "キャンセルされました"
+
+msgid "COMPLETED"
+msgstr "完了しました"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "CONFIDENTIAL / 社外秘"
@@ -3574,6 +3646,9 @@ msgstr "自動更新を無効にする"
 msgid "Disabled"
 msgstr "障害者"
 
+msgid "Discard"
+msgstr "変更を破棄"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "未保存の変更を破棄してディスクから再読み込みしますか？"
@@ -3733,6 +3808,9 @@ msgstr "ドキュメントが空です。"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "書類"
+
+msgid "Don't Save"
+msgstr "保存しない"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4193,6 +4271,9 @@ msgstr "ファイル読み取りエラー: %s"
 msgid "Error rendering: %s"
 msgstr "レンダリングエラー: %s"
 
+msgid "Error:"
+msgstr "エラー:"
+
 msgid "Error: %1"
 msgstr "エラー: %1"
 
@@ -4507,6 +4588,9 @@ msgstr "F8 削除"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 更新"
+
+msgid "FAILED"
+msgstr "失敗しました"
 
 msgid "FILTER"
 msgstr "フィルター"
@@ -4857,6 +4941,12 @@ msgstr "ファイル: %d、ディレクトリ: %d、サイズ: %s (%d バイト)
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "ファイル: %d、ディレクトリ: %d、サイズ: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "ファイル: %s、ディレクトリ: %s、サイズ: %s (%s バイト)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "ファイル: %s、ディレクトリ: %s、サイズ: ??? (???)"
+
 msgid "Filter"
 msgstr "フィルター"
 
@@ -5027,6 +5117,9 @@ msgstr "まず"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "最初の違い"
+
+msgid "First Split File (*.001)"
+msgstr "最初の分割ファイル (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "最初の差分 (Ctrl+Home)"
@@ -5285,6 +5378,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: 該当なし"
@@ -5605,6 +5701,9 @@ msgstr "ヘックス (2)"
 msgid "Hex View"
 msgstr "ヘックスビュー"
 
+msgid "Hide Details..."
+msgstr "詳細を隠す..."
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "メインウィンドウを隠す"
@@ -5714,6 +5813,9 @@ msgstr "アイコン:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "アイコンの構成"
+
+msgid "Ignore"
+msgstr "無視"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6081,6 +6183,9 @@ msgstr "レイアウト構成"
 
 msgid "Learn more ↗"
 msgstr "詳細を見る ↗"
+
+msgid "Left"
+msgstr "左"
 
 msgid "Left Date"
 msgstr "左の日時"
@@ -6866,6 +6971,9 @@ msgstr "My Server (オプション - 空白の場合は自動生成)"
 msgid "My Server (optional)"
 msgstr "私のサーバー (オプション)"
 
+msgid "N&o to All"
+msgstr "全ていいえ"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -6923,6 +7031,9 @@ msgstr "ネットワークとハードウェア"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "ネットワーク切断(&D)"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "ネットワーク (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7126,6 +7237,9 @@ msgstr "次のビュー"
 msgid "Night Theme"
 msgstr "夜のテーマ"
 
+msgid "No"
+msgstr "いいえ"
+
 msgid "No Bookmarks Found"
 msgstr "ブックマークが見つかりませんでした"
 
@@ -7220,6 +7334,9 @@ msgstr "計算するディレクトリはありません"
 msgid "No disk usage data available"
 msgstr "利用可能なディスク使用量データがありません"
 
+msgid "No driver for scheme: %s"
+msgstr "スキームのドライバーがありません: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "スキームのドライバーが見つかりません: %s"
@@ -7277,6 +7394,9 @@ msgstr "このディレクトリに対する特別なクリーンアップの推
 msgid "No tag"
 msgstr "タグなし"
 
+msgid "No to All"
+msgstr "すべていいえ"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7286,6 +7406,9 @@ msgstr "トラックが選択されていません"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "フィルターなし"
+
+msgid "Nominal"
+msgstr "公称"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7308,6 +7431,9 @@ msgstr "ディレクトリではありません: %s"
 
 msgid "Not connected"
 msgstr "接続されていません"
+
+msgid "Not implemented"
+msgstr "未実装"
 
 msgid "Notebook file is empty or missing."
 msgstr "ノートブック ファイルが空であるか、見つかりません。"
@@ -7344,6 +7470,9 @@ msgstr "8 進数モード:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "オフ"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "オフセット: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8319,6 +8448,9 @@ msgstr "Mac App Store 経由で永久ライセンスを購入する"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "この環境では PySide6.QtPdf は利用できません。"
 
+msgid "QUEUED"
+msgstr "待機中"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "キュー #%d"
@@ -8422,6 +8554,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "ランニング中"
 
 msgid "Ratio"
 msgstr "比率"
@@ -8805,6 +8940,9 @@ msgstr "デフォルトのツールバーを復元"
 msgid "Restore Default UI Font"
 msgstr "デフォルトの UI フォントを復元する"
 
+msgid "Restore Defaults"
+msgstr "デフォルトに戻す"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
 msgstr "以前の選択を復元"
@@ -8861,6 +8999,9 @@ msgstr "%sから再開"
 msgid "Resuming... Please wait."
 msgstr "再開中... しばらくお待ちください。"
 
+msgid "Retry"
+msgstr "再試行"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "可能であれば既存のタブを再利用する"
@@ -8898,6 +9039,9 @@ msgstr "逆注文"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "10 秒巻き戻し (左矢印)"
+
+msgid "Right"
+msgstr "右"
 
 msgid "Right Date"
 msgstr "右の日時"
@@ -9049,9 +9193,18 @@ msgstr ""
 "システム キャッシュ、ユーザー ログ、Xcode 派生データ、ゴミ箱を安全にスキャンしてクリーンアップします。削除する前に、[ツ"
 "ール] → [システムのクリーンアップ...] で項目を検査します。"
 
+msgid "Save"
+msgstr "保存"
+
+msgid "Save &All"
+msgstr "すべて保存"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "名前を付けて保存(&A)…"
+
+msgid "Save All"
+msgstr "すべて保存"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10139,6 +10292,9 @@ msgstr "コピーダイアログを表示"
 msgid "Show Custom Fields Dialog"
 msgstr "カスタムフィールドダイアログを表示"
 
+msgid "Show Details..."
+msgstr "詳細を表示..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "違いを表示"
@@ -11002,6 +11158,9 @@ msgstr "件名:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "字幕"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "字幕 (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12589,6 +12748,15 @@ msgstr "文字列をファイルに書き込む"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML サポートには「pyyaml」ライブラリが必要です。"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "Yes to &All"
+msgstr "全てはい"
+
+msgid "Yes to All"
+msgstr "すべてはい"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

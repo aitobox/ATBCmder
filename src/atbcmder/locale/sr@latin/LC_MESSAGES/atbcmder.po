@@ -12,6 +12,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Процес је завршен са кодом %д]"
 
+msgid " (%d cores)"
+msgstr " (%d cores)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "бајтова"
@@ -63,6 +66,9 @@ msgstr "%d cells (%d code, %d markdown)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d razlika"
+
+msgid "%d files"
+msgstr "%d files"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -146,9 +152,18 @@ msgstr "%с / %с Бесплатно"
 msgid "%s Progress"
 msgstr "%с Напредак"
 
+msgid "%s bytes (%s)"
+msgstr "%s bytes (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Speed"
+
+msgid "&Abort"
+msgstr "Prekini"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -158,9 +173,15 @@ msgstr "&O programu"
 msgid "&About Editor"
 msgstr "&О уређивачу"
 
+msgid "&Apply"
+msgstr "Primeni"
+
+msgid "&Cancel"
+msgstr "Otkaži"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "&Zatvori"
+msgstr "Zatvori"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -180,6 +201,12 @@ msgstr "Kopiraj sve kartice na suprotni panel (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Дееп Сцан"
+
+msgid "&Discard"
+msgstr "Odbaci"
+
+msgid "&Don't Save"
+msgstr "Nemoj sačuvati"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -215,11 +242,14 @@ msgstr "&Иди на линију..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "&Pomoć"
+msgstr "Pomoć"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Vodoravan prikaz površi"
+
+msgid "&Ignore"
+msgstr "Ignoriši"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -251,6 +281,15 @@ msgstr "Mreža"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "&Novi list"
+
+msgid "&No"
+msgstr "Ne"
+
+msgid "&OK"
+msgstr "U redu"
+
+msgid "&Open"
+msgstr "Otvori"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -291,13 +330,19 @@ msgstr "&Preimenuj list"
 msgid "&Replace..."
 msgstr "&Замени..."
 
+msgid "&Reset"
+msgstr "Resetuj"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Ресетуј зум"
 
+msgid "&Retry"
+msgstr "Pokušaj ponovo"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Sačuvaj"
+msgstr "Sačuvaj"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -357,6 +402,9 @@ msgstr "&Посетите веб локацију АТБЦмдер"
 msgid "&Word Wrap"
 msgstr "&Ворд Врап"
 
+msgid "&Yes"
+msgstr "Da"
+
 msgid "(Document contains no readable content)"
 msgstr "(Документ не садржи читљив садржај)"
 
@@ -394,8 +442,14 @@ msgstr "(без проширења)"
 msgid "(unknown)"
 msgstr "(непознато)"
 
+msgid "--- Separator ---"
+msgstr "--- Сепаратор ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d more items)"
 
 msgid "... and %d more"
 msgstr "... and %d more"
@@ -706,6 +760,9 @@ msgstr "АТБСис бридге извршна датотека није до�
 msgid "ATBSys bridge is unavailable."
 msgstr "АТБСис мост је недоступан."
 
+msgid "Abort"
+msgstr "Prekini"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Абоут"
@@ -1007,6 +1064,9 @@ msgstr "Апликације"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Апликације (*.апп);;Све датотеке (*)"
 
+msgid "Apply"
+msgstr "Primeni"
+
 msgid "Apply Crop"
 msgstr "Примени Цроп"
 
@@ -1257,6 +1317,9 @@ msgstr "Аутоматско ротирање помоћу ЕКСИФ-а"
 msgid "Auto-tweak plugins on startup"
 msgstr "Аутоматско подешавање додатака при покретању"
 
+msgid "Available"
+msgstr "Доступан"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Просечно"
@@ -1327,6 +1390,9 @@ msgstr "Батерија"
 
 msgid "Battery:"
 msgstr "батерија:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Battery: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Батерија: Н/А"
@@ -1501,6 +1567,12 @@ msgstr "Би плугин"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "&Postavke"
+
+msgid "CANCELLED"
+msgstr "ОТКАЗАНО"
+
+msgid "COMPLETED"
+msgstr "ЦОМПЛЕТЕД"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "ЦОНФИДЕНТИАЛ / 机密文件"
@@ -3659,6 +3731,9 @@ msgstr "Онемогућите аутоматско освежавање"
 msgid "Disabled"
 msgstr "Онемогућено"
 
+msgid "Discard"
+msgstr "Odbaci"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Одбацити несачуване промене и поново учитати датотеку са диска?"
@@ -3826,6 +3901,9 @@ msgstr "Документ је празан."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Документи"
+
+msgid "Don't Save"
+msgstr "Nemoj sačuvati"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4290,6 +4368,9 @@ msgstr "Грешка при читању датотеке: %с"
 msgid "Error rendering: %s"
 msgstr "Error rendering: %s"
 
+msgid "Error:"
+msgstr "Грешка:"
+
 msgid "Error: %1"
 msgstr "Greška: %1"
 
@@ -4613,6 +4694,9 @@ msgstr "Ф8 Избриши"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "Ф9 Освежи"
+
+msgid "FAILED"
+msgstr "ФАИЛЕД"
 
 msgid "FILTER"
 msgstr "ФИЛТЕР"
@@ -4971,6 +5055,12 @@ msgstr "Датотеке: %д, Дирс: %д, Величина: %с (%д бај�
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Фајлови: %д, Дирс: %д, Величина: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Files: %s, Dirs: %s, Size: ??? (???)"
+
 msgid "Filter"
 msgstr "Филтер"
 
@@ -5143,6 +5233,9 @@ msgstr "Прво"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Прва разлика"
+
+msgid "First Split File (*.001)"
+msgstr "Прва подељена датотека (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Прва разлика (Цтрл+Хоме)"
@@ -5405,6 +5498,9 @@ msgstr "ГПУ"
 
 msgid "GPU:"
 msgstr "ГПУ:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "ГПУ: Н/А"
@@ -5693,7 +5789,7 @@ msgstr "Висина:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr "Помоћ"
+msgstr "Pomoć"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -5725,6 +5821,9 @@ msgstr "Хек (2)"
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "Хек Виев"
+
+msgid "Hide Details..."
+msgstr "Sakrij detalje..."
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
@@ -5837,6 +5936,9 @@ msgstr "Икона:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Конфигурација икона"
+
+msgid "Ignore"
+msgstr "Ignoriši"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6211,6 +6313,9 @@ msgstr "Покретање није успело"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Конфигурација распореда"
+
+msgid "Left"
+msgstr "Лево"
 
 msgid "Left Date"
 msgstr "Лефт Дате"
@@ -7000,6 +7105,9 @@ msgstr "Мој сервер (опционо — аутоматски генер�
 msgid "My Server (optional)"
 msgstr "Мој сервер (опционо)"
 
+msgid "N&o to All"
+msgstr "Н&о за све"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7057,6 +7165,9 @@ msgstr "Мрежа и хардвер"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Prekini mrežnu &vezu"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Network (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7260,6 +7371,9 @@ msgstr "НектВиев"
 msgid "Night Theme"
 msgstr "Нигхт Тхеме"
 
+msgid "No"
+msgstr "Ne"
+
 msgid "No Bookmarks Found"
 msgstr "Нема пронађених обележивача"
 
@@ -7357,6 +7471,9 @@ msgstr "Nema direktorijuma za proračun"
 msgid "No disk usage data available"
 msgstr "Нема доступних података о коришћењу диска"
 
+msgid "No driver for scheme: %s"
+msgstr "No driver for scheme: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Није пронађен драјвер за шему: %с"
@@ -7414,6 +7531,9 @@ msgstr "Нема посебних препорука за чишћење ово�
 msgid "No tag"
 msgstr "Нема ознаке"
 
+msgid "No to All"
+msgstr "Ne za sve"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7423,6 +7543,9 @@ msgstr "Није изабрана ниједна нумера"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "НоФилтер"
+
+msgid "Nominal"
+msgstr "Номинална"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7446,6 +7569,9 @@ msgstr "Није директоријум: %с"
 msgid "Not connected"
 msgstr "Није повезан"
 
+msgid "Not implemented"
+msgstr "Није имплементирано"
+
 msgid "Notebook file is empty or missing."
 msgstr "Датотека бележнице је празна или недостаје."
 
@@ -7466,7 +7592,7 @@ msgstr "Нумлоцк"
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:75
 msgid "OK"
-msgstr "ОК"
+msgstr "U redu"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
@@ -7481,6 +7607,9 @@ msgstr "Октални режим:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Офф"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Offset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8467,6 +8596,9 @@ msgstr "Купите доживотну лиценцу преко Мац Апп 
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "ПиСиде6.КтПдф није доступан у овом окружењу."
 
+msgid "QUEUED"
+msgstr "У ЧЕКУ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Ред чекања #%д"
@@ -8570,6 +8702,9 @@ msgstr "РГБ"
 
 msgid "RGBA"
 msgstr "РГБА"
+
+msgid "RUNNING"
+msgstr "РУННИНГ"
 
 msgid "Ratio"
 msgstr "Ратио"
@@ -8924,7 +9059,7 @@ msgid "Reserve space"
 msgstr "Резервишите простор"
 
 msgid "Reset"
-msgstr "Ресетуј"
+msgstr "Resetuj"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -8959,6 +9094,9 @@ msgstr "Врати подразумевану траку са алаткама"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Врати подразумевани фонт корисничког интерфејса"
+
+msgid "Restore Defaults"
+msgstr "Vrati podrazumevano"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9016,6 +9154,9 @@ msgstr "Resumed from %s"
 msgid "Resuming... Please wait."
 msgstr "Наставак... Молимо сачекајте."
 
+msgid "Retry"
+msgstr "Pokušaj ponovo"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Поново користите постојећу картицу када је то могуће"
@@ -9053,6 +9194,9 @@ msgstr "РеверсеОрдер"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Премотавање 10с (стрелица улево)"
+
+msgid "Right"
+msgstr "Тачно"
 
 msgid "Right Date"
 msgstr "Прави датум"
@@ -9209,9 +9353,18 @@ msgstr ""
 "e evidencije, Kscode izvedene podatke i smeće. Pregledajte stavk"
 "e pre brisanja preko Alatke → Očisti sistem..."
 
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Save &All"
+msgstr "Сачувај &све"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Sačuvaj &kao..."
+
+msgid "Save All"
+msgstr "Sačuvaj sve"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10324,6 +10477,9 @@ msgstr "Прикажи дијалог за копирање"
 msgid "Show Custom Fields Dialog"
 msgstr "Прикажи дијалог прилагођених поља"
 
+msgid "Show Details..."
+msgstr "Prikaži detalje..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Покажи разлике"
@@ -11199,6 +11355,9 @@ msgstr "Предмет:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Субтитлес"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Титлови (*.срт *.втт)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12825,6 +12984,15 @@ msgstr "Напишите стринг у датотеку"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "ИАМЛ подршка захтева 'пииамл' библиотеку."
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Yes to &All"
+msgstr "Да за &Све"
+
+msgid "Yes to All"
+msgstr "Da za sve"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

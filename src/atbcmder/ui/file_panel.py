@@ -25,7 +25,7 @@ from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.vfs_table_model import VfsTableModel
 from ..core.file_ops import rename_file
 from ..core.hotkeys import HotkeyManager
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from ..core.session_manager import TabState, PanelState
 from .thumbnail_view import ThumbnailView
@@ -2419,7 +2419,7 @@ class FilePanel(QWidget):
         self.tab_widget.addTab(tab, tab_title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
-            self.tab_widget.setTabToolTip(idx, f"{len(filepaths)} files")
+            self.tab_widget.setTabToolTip(idx, safe_tr("%d files", len(filepaths)))
         self.tab_widget.setCurrentWidget(tab)
         self._update_tab_bar_visibility()
         tab.model.set_search_results(filepaths, search_name=title)

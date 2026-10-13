@@ -12,6 +12,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Процес завершено з кодом %d]"
 
+msgid " (%d cores)"
+msgstr "(%d ядер)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "байтів"
@@ -63,6 +66,9 @@ msgstr "%d клітинок (%d код, %d уцінка)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d відмінностей"
+
+msgid "%d files"
+msgstr "%d файлів"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -144,9 +150,18 @@ msgstr "%s / %s безкоштовно"
 msgid "%s Progress"
 msgstr "Прогрес %s"
 
+msgid "%s bytes (%s)"
+msgstr "%s байт (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx швидкість"
+
+msgid "&Abort"
+msgstr "Перервати"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -156,9 +171,15 @@ msgstr "Пр&о програму"
 msgid "&About Editor"
 msgstr "&Про редактор"
 
+msgid "&Apply"
+msgstr "Застосувати"
+
+msgid "&Cancel"
+msgstr "Скасувати"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "&Закрити"
+msgstr "Закрити"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -178,6 +199,12 @@ msgstr "Копіювати всі вкладки на протилежну па�
 
 msgid "&Deep Scan"
 msgstr "&Глибоке сканування"
+
+msgid "&Discard"
+msgstr "Відхилити"
+
+msgid "&Don't Save"
+msgstr "&Не зберігати"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -213,11 +240,14 @@ msgstr "&Перейти до рядка..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "До&відка"
+msgstr "Довідка"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Горизонтальне розміщення панелей"
+
+msgid "&Ignore"
+msgstr "Ігнорувати"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -249,6 +279,15 @@ msgstr "Мережа"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "Н&ова вкладка"
+
+msgid "&No"
+msgstr "Ні"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Відкрити"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -289,13 +328,19 @@ msgstr "Перей&менувати вкладку"
 msgid "&Replace..."
 msgstr "&Замінити..."
 
+msgid "&Reset"
+msgstr "Скинути"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Скинути масштаб"
 
+msgid "&Retry"
+msgstr "Повторити"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "Збере&гти"
+msgstr "Зберегти"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -355,6 +400,9 @@ msgstr "&Відвідайте веб-сайт ATBCmder"
 msgid "&Word Wrap"
 msgstr "&Перенесення слів"
 
+msgid "&Yes"
+msgstr "Так"
+
 msgid "(Document contains no readable content)"
 msgstr "(Документ не містить читабельного вмісту)"
 
@@ -392,8 +440,14 @@ msgstr "(без розширення)"
 msgid "(unknown)"
 msgstr "(невідомо)"
 
+msgid "--- Separator ---"
+msgstr "--- Роздільник ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (ще %d елементів)"
 
 msgid "... and %d more"
 msgstr "... і ще %d"
@@ -706,6 +760,9 @@ msgstr "Виконуваний файл мосту ATBSys недоступний
 msgid "ATBSys bridge is unavailable."
 msgstr "Міст ATBSys недоступний."
 
+msgid "Abort"
+msgstr "Перервати"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "про"
@@ -1007,6 +1064,9 @@ msgstr "Додатки"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Програми (*.app);;Усі файли (*)"
 
+msgid "Apply"
+msgstr "Застосувати"
+
 msgid "Apply Crop"
 msgstr "Застосувати кадрування"
 
@@ -1252,6 +1312,9 @@ msgstr "Автоматичне обертання за EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Автоматичне налаштування плагінів під час запуску"
 
+msgid "Available"
+msgstr "в наявності"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Середній"
@@ -1322,6 +1385,9 @@ msgstr "акумулятор"
 
 msgid "Battery:"
 msgstr "Батарея:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Акумулятор: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Батарея: N/A"
@@ -1497,6 +1563,12 @@ msgstr "Плагіни"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "&Налаштування"
+
+msgid "CANCELLED"
+msgstr "СКАСУВАНО"
+
+msgid "COMPLETED"
+msgstr "ЗАВЕРШЕНО"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "КОНФІДЕНЦІЙНО / 机密文件"
@@ -3656,6 +3728,9 @@ msgstr "Вимкнути автоматичне оновлення"
 msgid "Disabled"
 msgstr "Вимкнено"
 
+msgid "Discard"
+msgstr "Відхилити"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr "Скасувати незбережені зміни та перезавантажити файл із диска?"
@@ -3821,6 +3896,9 @@ msgstr "Документ порожній."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Документи"
+
+msgid "Don't Save"
+msgstr "Не зберігайте"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4285,6 +4363,9 @@ msgstr "Помилка читання файлу: %s"
 msgid "Error rendering: %s"
 msgstr "Помилка відтворення: %s"
 
+msgid "Error:"
+msgstr "Помилка:"
+
 msgid "Error: %1"
 msgstr "Помилка: %1"
 
@@ -4608,6 +4689,9 @@ msgstr "F8 Видалити"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Оновити"
+
+msgid "FAILED"
+msgstr "ПОМИЛКА"
 
 msgid "FILTER"
 msgstr "ФІЛЬТР"
@@ -4967,6 +5051,12 @@ msgstr "Файли: %d, напрямки: %d, розмір: %s (%d байт)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Файли: %d, напрямки: %d, розмір: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Файли: %s, напрямки: %s, розмір: %s (%s байтів)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Файли: %s, напрямки: %s, розмір: ??? (???)"
+
 msgid "Filter"
 msgstr "фільтр"
 
@@ -5139,6 +5229,9 @@ msgstr "перше"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Перша відмінність"
+
+msgid "First Split File (*.001)"
+msgstr "Перший розділений файл (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Перша відмінність (Ctrl+Home)"
@@ -5401,6 +5494,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "Графічний процесор: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "Графічний процесор: немає"
@@ -5723,6 +5819,9 @@ msgstr "Шестигранник (2)"
 msgid "Hex View"
 msgstr "Шістнадцятковий вигляд"
 
+msgid "Hide Details..."
+msgstr "Приховати деталі..."
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Приховати головне вікно"
@@ -5834,6 +5933,9 @@ msgstr "Значок:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Конфігурація значків"
+
+msgid "Ignore"
+msgstr "Ігнорувати"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6208,6 +6310,9 @@ msgstr "Не вдалося запустити"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Конфігурація макета"
+
+msgid "Left"
+msgstr "Ліворуч"
 
 msgid "Left Date"
 msgstr "Залишена дата"
@@ -7001,6 +7106,9 @@ msgstr ""
 msgid "My Server (optional)"
 msgstr "Мій сервер (необов'язково)"
 
+msgid "N&o to All"
+msgstr "Ні для всіх"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7058,6 +7166,9 @@ msgstr "Мережа та обладнання"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Розірвати з'є&днання"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Мережа (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7261,6 +7372,9 @@ msgstr "NextView"
 msgid "Night Theme"
 msgstr "Нічна тема"
 
+msgid "No"
+msgstr "Ні"
+
 msgid "No Bookmarks Found"
 msgstr "Закладок не знайдено"
 
@@ -7359,6 +7473,9 @@ msgstr "Немає каталогів для обчислення"
 msgid "No disk usage data available"
 msgstr "Немає даних про використання диска"
 
+msgid "No driver for scheme: %s"
+msgstr "Немає драйвера для схеми: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Не знайдено драйвера для схеми: %s"
@@ -7418,6 +7535,9 @@ msgstr "Немає спеціальних рекомендацій щодо оч
 msgid "No tag"
 msgstr "Без тегу"
 
+msgid "No to All"
+msgstr "Ні для всіх"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7427,6 +7547,9 @@ msgstr "Доріжка не вибрана"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Іменний"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7450,6 +7573,9 @@ msgstr "Не каталог: %s"
 msgid "Not connected"
 msgstr "Не підключено"
 
+msgid "Not implemented"
+msgstr "Не реалізовано"
+
 msgid "Notebook file is empty or missing."
 msgstr "Файл блокнота порожній або відсутній."
 
@@ -7470,7 +7596,7 @@ msgstr "Numlock"
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:75
 msgid "OK"
-msgstr "добре"
+msgstr "OK"
 
 #: src/atbcmder/ui/main_window.py:3652
 msgid "Occupied Space"
@@ -7485,6 +7611,9 @@ msgstr "Вісімковий режим:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Вимкнено"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Зсув: %.1f МБ / %.1f МБ"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8472,6 +8601,9 @@ msgstr "Придбайте довічну ліцензію через Mac App St
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf недоступний у цьому середовищі."
 
+msgid "QUEUED"
+msgstr "У ЧЕРГІ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Черга #%d"
@@ -8575,6 +8707,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "БІГ"
 
 msgid "Ratio"
 msgstr "співвідношення"
@@ -8965,6 +9100,9 @@ msgstr "Відновити панель інструментів за замов
 msgid "Restore Default UI Font"
 msgstr "Відновити шрифт інтерфейсу за замовчуванням"
 
+msgid "Restore Defaults"
+msgstr "Відновити типово"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
 msgstr "Відновити попередній вибір"
@@ -9021,6 +9159,9 @@ msgstr "Відновлено з %s"
 msgid "Resuming... Please wait."
 msgstr "Відновлення... Будь ласка, зачекайте."
 
+msgid "Retry"
+msgstr "Повторити"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "По можливості використовувати існуючі вкладки"
@@ -9058,6 +9199,9 @@ msgstr "Зворотний порядок"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Перемотати на 10 с (стрілка вліво)"
+
+msgid "Right"
+msgstr "правильно"
 
 msgid "Right Date"
 msgstr "Правильна дата"
@@ -9216,9 +9360,18 @@ msgstr ""
 "в, дані, отримані від Xcode, і кошик. Перевірте елементи перед в"
 "идаленням за допомогою Інструменти → Очистити систему..."
 
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Save &All"
+msgstr "Зберегти все"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Зберегти &як.."
+
+msgid "Save All"
+msgstr "Зберегти все"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10337,6 +10490,9 @@ msgstr "Показати діалогове вікно копіювання"
 msgid "Show Custom Fields Dialog"
 msgstr "Показати діалогове вікно спеціальних полів"
 
+msgid "Show Details..."
+msgstr "Показати деталі..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Показати відмінності"
@@ -11212,6 +11368,9 @@ msgstr "Тема:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Субтитри"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Субтитри (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12843,6 +13002,15 @@ msgstr "Записати рядок у файл"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Для підтримки YAML потрібна бібліотека 'pyyaml'."
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "Yes to &All"
+msgstr "Так для всіх"
+
+msgid "Yes to All"
+msgstr "Так для всіх"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

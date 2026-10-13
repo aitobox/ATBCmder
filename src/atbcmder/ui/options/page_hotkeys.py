@@ -508,7 +508,15 @@ def _cmd_desc(cmd: str) -> str:
     desc = _DESC.get(cmd)
     if desc is not None:
         return desc
-        
+
+    try:
+        from atbcmder.core.commands import get_registry
+        info = get_registry().get_info(cmd)
+        if info and info.description:
+            return tr(info.description)  # i18n: dynamic
+    except Exception:
+        pass
+
     if cmd.startswith("cm_"):
         import re
         name = cmd[3:]
@@ -610,11 +618,16 @@ class HotkeysPage(QWidget):
             if key in ctx_map:
                 self.context_combo.setItemText(i, ctx_map[key])
 
-        # Refresh tooltips on visible rows
+        # Refresh descriptions and tooltips on visible rows
         for row in range(self.table.rowCount()):
             item = self.table.item(row, 0)
             if item:
-                item.setToolTip(_cmd_desc(item.text()))
+                desc_text = _cmd_desc(item.text())
+                item.setToolTip(desc_text)
+                desc_item = self.table.item(row, 1)
+                if desc_item:
+                    desc_item.setText(desc_text)
+                    desc_item.setToolTip(desc_text)
 
     def load_settings(self) -> None:
         # Load local copy from HotkeyManager
@@ -872,6 +885,7 @@ class HotkeyEditDialog(QDialog):
         self._command_label.setText(tr("Command:"))
         self._primary_label.setText(tr("Primary Shortcut:"))
         self._secondary_label.setText(tr("Secondary Shortcut:"))
+        self.command_label_value.setText(f"{self._raw_command} - {_cmd_desc(self._raw_command)}")
 
     def get_data(self) -> tuple[str, str, str]:
         cmd = self._raw_command

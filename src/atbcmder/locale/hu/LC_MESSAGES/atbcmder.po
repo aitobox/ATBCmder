@@ -11,6 +11,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[A folyamat kilépett a következő kóddal: %d]"
 
+msgid " (%d cores)"
+msgstr "(%d mag)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr " bájt"
@@ -62,6 +65,9 @@ msgstr "%d cella (%d kód, %d leértékelés)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d különbség"
+
+msgid "%d files"
+msgstr "%d fájl"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -145,9 +151,18 @@ msgstr "%s / %s Ingyenes"
 msgid "%s Progress"
 msgstr "%s Folyamat"
 
+msgid "%s bytes (%s)"
+msgstr "%s bájt (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Sebesség"
+
+msgid "&Abort"
+msgstr "Megszakítás"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -157,9 +172,15 @@ msgstr "&Névjegy"
 msgid "&About Editor"
 msgstr "&A Szerkesztőről"
 
+msgid "&Apply"
+msgstr "Alkalmaz"
+
+msgid "&Cancel"
+msgstr "Mégse"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "&Bezárás"
+msgstr "Bezárás"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -179,6 +200,12 @@ msgstr "Összes fül másolása a szemközti panelre (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Mély vizsgálat"
+
+msgid "&Discard"
+msgstr "Eldobás"
+
+msgid "&Don't Save"
+msgstr "&Ne mentse"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -220,6 +247,9 @@ msgstr "Súgó"
 msgid "&Horizontal Panels Mode"
 msgstr "&Vízszintes panel mód"
 
+msgid "&Ignore"
+msgstr "Mellőzés"
+
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
 msgstr "Konfiguráció importálása(&I)..."
@@ -250,6 +280,15 @@ msgstr "Háló&zat"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "Új &lap"
+
+msgid "&No"
+msgstr "Nem"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Megnyitás"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -290,13 +329,19 @@ msgstr "Lap át&nevezése"
 msgid "&Replace..."
 msgstr "&Csere..."
 
+msgid "&Reset"
+msgstr "Visszaállítás"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&A nagyítás visszaállítása"
 
+msgid "&Retry"
+msgstr "Újra"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Mentés"
+msgstr "Mentés"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -356,6 +401,9 @@ msgstr "Látogassa meg az ATBCmder weboldalát(&V)"
 msgid "&Word Wrap"
 msgstr "&Szótördelés"
 
+msgid "&Yes"
+msgstr "Igen"
+
 msgid "(Document contains no readable content)"
 msgstr "(A dokumentum nem tartalmaz olvasható tartalmat)"
 
@@ -393,8 +441,14 @@ msgstr "(nincs kiterjesztés)"
 msgid "(unknown)"
 msgstr "(ismeretlen)"
 
+msgid "--- Separator ---"
+msgstr "--- Elválasztó ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (%d további elem)"
 
 msgid "... and %d more"
 msgstr "... és további %d"
@@ -713,6 +767,9 @@ msgstr "Az ATBSys híd végrehajtható fájlja nem érhető el."
 msgid "ATBSys bridge is unavailable."
 msgstr "Az ATBSys híd nem érhető el."
 
+msgid "Abort"
+msgstr "Megszakítás"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Körülbelül"
@@ -1013,6 +1070,9 @@ msgstr "Alkalmazások"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Alkalmazások (*.app);;Minden fájl (*)"
 
+msgid "Apply"
+msgstr "Alkalmaz"
+
 msgid "Apply Crop"
 msgstr "Alkalmazza a Vágást"
 
@@ -1263,6 +1323,9 @@ msgstr "Automatikus forgatás EXIF szerint"
 msgid "Auto-tweak plugins on startup"
 msgstr "Bővítmények automatikus finomhangolása indításkor"
 
+msgid "Available"
+msgstr "Elérhető"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Átlagos"
@@ -1333,6 +1396,9 @@ msgstr "Akkumulátor"
 
 msgid "Battery:"
 msgstr "Akkumulátor:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Akkumulátor: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Akkumulátor: N/A"
@@ -1509,6 +1575,12 @@ msgstr "Bővítmény szerint"
 #: src/atbcmder/ui/main_window.py:1720
 msgid "C&onfiguration"
 msgstr "B&eállítások"
+
+msgid "CANCELLED"
+msgstr "LEMONDVA"
+
+msgid "COMPLETED"
+msgstr "ELKÉSZÜLT"
 
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "BIZALMAS / 机密文件"
@@ -3666,6 +3738,9 @@ msgstr "Az automatikus frissítés letiltása"
 msgid "Disabled"
 msgstr "Letiltva"
 
+msgid "Discard"
+msgstr "Eldobás"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3835,6 +3910,9 @@ msgstr "A dokumentum üres."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Dokumentumok"
+
+msgid "Don't Save"
+msgstr "Ne mentse"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4301,6 +4379,9 @@ msgstr "Hiba a következő fájl olvasásakor: %s"
 msgid "Error rendering: %s"
 msgstr "Hiba a megjelenítés során: %s"
 
+msgid "Error:"
+msgstr "Hiba:"
+
 msgid "Error: %1"
 msgstr "Hiba: %1"
 
@@ -4624,6 +4705,9 @@ msgstr "F8 Törlés"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Frissítés"
+
+msgid "FAILED"
+msgstr "SIKERTELEN"
 
 msgid "FILTER"
 msgstr "SZŰRÉS"
@@ -4985,6 +5069,12 @@ msgstr "Fájlok: %d, Könyvtárak: %d, Méret: %s (%d bájt)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Fájlok: %d, Könyvtárak: %d, Méret: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Fájlok: %s, Irányítók: %s, Méret: %s (%s bájt)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Fájlok: %s, Direk: %s, Méret: ??? (???)"
+
 msgid "Filter"
 msgstr "Szűrés"
 
@@ -5157,6 +5247,9 @@ msgstr "Először is"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Első különbség"
+
+msgid "First Split File (*.001)"
+msgstr "Első felosztott fájl (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Első különbség (Ctrl+Home)"
@@ -5419,6 +5512,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5708,7 +5804,7 @@ msgstr "Magasság:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
-msgstr "Segítség"
+msgstr "Súgó"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:236
 msgid "Help Contents"
@@ -5740,6 +5836,9 @@ msgstr "Hex (2)"
 #: src/atbcmder/ui/viewer.py:43 src/atbcmder/ui/viewer.py:75
 msgid "Hex View"
 msgstr "Hex nézet"
+
+msgid "Hide Details..."
+msgstr "Részletek elrejtése…"
 
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
@@ -5852,6 +5951,9 @@ msgstr "Ikon:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Ikonok beállítása"
+
+msgid "Ignore"
+msgstr "Mellőzés"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6228,6 +6330,9 @@ msgstr "Az indítás nem sikerült"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Elrendezés konfigurációja"
+
+msgid "Left"
+msgstr "Balra"
 
 msgid "Left Date"
 msgstr "Bal dátum"
@@ -7019,6 +7124,9 @@ msgstr "Saját szerver (opcionális — automatikusan generálva, ha üres)"
 msgid "My Server (optional)"
 msgstr "Saját szerver (opcionális)"
 
+msgid "N&o to All"
+msgstr "Nem, mindre"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7078,6 +7186,9 @@ msgstr "Hálózat és hardver"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "Hálózat &leválasztás"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Hálózat (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7283,6 +7394,9 @@ msgstr "Következőnézet"
 msgid "Night Theme"
 msgstr "Éjszakai téma"
 
+msgid "No"
+msgstr "Nem"
+
 msgid "No Bookmarks Found"
 msgstr "Nem találhatók könyvjelzők"
 
@@ -7380,6 +7494,9 @@ msgstr "Nincsenek könyvtárak a számításhoz"
 msgid "No disk usage data available"
 msgstr "Nem állnak rendelkezésre lemezhasználati adatok"
 
+msgid "No driver for scheme: %s"
+msgstr "Nincs illesztőprogram a sémához: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Nem található illesztőprogram a következő sémához: %s"
@@ -7439,6 +7556,9 @@ msgstr "Nincsenek speciális tisztítási javaslatok ehhez a könyvtárhoz."
 msgid "No tag"
 msgstr "Nincs címke"
 
+msgid "No to All"
+msgstr "Nem, mindre"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7448,6 +7568,9 @@ msgstr "Nincs kiválasztott sáv"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Névleges"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7470,6 +7593,9 @@ msgstr "Nem könyvtár: %s"
 
 msgid "Not connected"
 msgstr "Nincs csatlakoztatva"
+
+msgid "Not implemented"
+msgstr "Nincs végrehajtva"
 
 msgid "Notebook file is empty or missing."
 msgstr "A jegyzetfüzet fájl üres vagy hiányzik."
@@ -7506,6 +7632,9 @@ msgstr "Oktális mód:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Ki"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Eltolás: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8498,6 +8627,9 @@ msgstr "Vásároljon életre szóló licencet a Mac App Store-on keresztül"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "A PySide6.QtPdf nem érhető el ebben a környezetben."
 
+msgid "QUEUED"
+msgstr "SORBAN"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "%d. Várólista"
@@ -8601,6 +8733,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "FUTÁS"
 
 msgid "Ratio"
 msgstr "Arány"
@@ -8957,7 +9092,7 @@ msgid "Reserve space"
 msgstr "Helyfoglalás"
 
 msgid "Reset"
-msgstr "Reset"
+msgstr "Visszaállítás"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -8992,6 +9127,9 @@ msgstr "Alapértelmezett eszköztár visszaállítása"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Visszaállítja az alapértelmezett felhasználói felület betűtípust"
+
+msgid "Restore Defaults"
+msgstr "Alapértelmezések visszaállítása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9049,6 +9187,9 @@ msgstr "Folytatás innen: %s"
 msgid "Resuming... Please wait."
 msgstr "Folytatás... Kérjük, várjon."
 
+msgid "Retry"
+msgstr "Újra"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Meglévő lap újrafelhasználása lehetőség szerint"
@@ -9086,6 +9227,9 @@ msgstr "ReverseOrder"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "10 mp visszatekerése (balra nyíl)"
+
+msgid "Right"
+msgstr "Igaz"
 
 msgid "Right Date"
 msgstr "Helyes dátum"
@@ -9247,9 +9391,18 @@ msgstr ""
 "s a szemetet. A törlés előtt ellenőrizze az elemeket az Eszközök"
 " → Rendszer tisztítása..."
 
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Save &All"
+msgstr "Összes mentése"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Mentés &másként..."
+
+msgid "Save All"
+msgstr "Összes mentése"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10380,6 +10533,9 @@ msgstr "Másolás párbeszédpanel megjelenítése"
 msgid "Show Custom Fields Dialog"
 msgstr "Egyéni mezők párbeszédpanel megjelenítése"
 
+msgid "Show Details..."
+msgstr "Részletek megjelenítése…"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Különbségek megjelenítése"
@@ -11257,6 +11413,9 @@ msgstr "Tárgy:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Feliratok"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Feliratok (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12896,6 +13055,15 @@ msgstr "Írja be a karakterláncot a fájlba"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "A YAML támogatásához 'pyyaml' könyvtár szükséges."
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "Yes to &All"
+msgstr "Igen, mindre"
+
+msgid "Yes to All"
+msgstr "Igen, mindre"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

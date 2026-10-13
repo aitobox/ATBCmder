@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 
 # ---------------------------------------------------------------------------
@@ -74,7 +74,7 @@ class _TestWorker(QThread):
     def run(self) -> None:
         url_obj = parse_vfs_url(self._uri)
         if not url_obj:
-            self.done.emit(False, "Invalid URI")
+            self.done.emit(False, tr("Invalid URI"))
             return
         if self._password:
             url_obj.password = self._password
@@ -85,7 +85,7 @@ class _TestWorker(QThread):
                 kwargs["private_key"] = self._private_key
         driver = create_driver(url_obj, **kwargs)
         if not driver:
-            self.done.emit(False, f"No driver for scheme: {url_obj.scheme}")
+            self.done.emit(False, safe_tr("No driver for scheme: %s", url_obj.scheme))
             return
         try:
             ok = driver.connect()

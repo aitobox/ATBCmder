@@ -12,6 +12,9 @@ msgstr ""
 msgid "\n[Process exited with code %d]"
 msgstr "\n[Proces ieșit cu codul %d]"
 
+msgid " (%d cores)"
+msgstr "(%d nuclee)"
+
 #: src/atbcmder/ui/options/page_general.py:88
 msgid " bytes"
 msgstr "octeți"
@@ -63,6 +66,9 @@ msgstr "%d celule (%d cod, %d reducere)"
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
 msgstr "%d diferențe"
+
+msgid "%d files"
+msgstr "%d fișiere"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
@@ -146,9 +152,18 @@ msgstr "%s / %s gratuit"
 msgid "%s Progress"
 msgstr "%s progres"
 
+msgid "%s bytes (%s)"
+msgstr "%s octeți (%s)"
+
+msgid "%s: %s (%s)"
+msgstr "%s: %s (%s)"
+
 #: src/atbcmder/ui/universal_viewer/media_panel.py:395
 msgid "%sx Speed"
 msgstr "%sx Viteză"
+
+msgid "&Abort"
+msgstr "Renunță"
 
 #: src/atbcmder/ui/main_window.py:1819
 msgid "&About"
@@ -158,9 +173,15 @@ msgstr "Despre (&a)"
 msgid "&About Editor"
 msgstr "&Despre Editor"
 
+msgid "&Apply"
+msgstr "Aplică"
+
+msgid "&Cancel"
+msgstr "Anulare"
+
 #: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
-msgstr "În&chide"
+msgstr "Închide"
 
 #: src/atbcmder/ui/main_window.py:1642
 msgid "&Close Tab"
@@ -180,6 +201,12 @@ msgstr "Copiază toate filele în panoul opus (&C)"
 
 msgid "&Deep Scan"
 msgstr "&Scanare profundă"
+
+msgid "&Discard"
+msgstr "Renunță"
+
+msgid "&Don't Save"
+msgstr "Nu salva"
 
 #: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
@@ -215,11 +242,14 @@ msgstr "&Mergeți la linie..."
 #: src/atbcmder/ui/main_window.py:1791 src/atbcmder/ui/editor/window.py:308
 #: src/atbcmder/ui/editor/window.py:1080
 msgid "&Help"
-msgstr "Ajutor (&h)"
+msgstr "Ajutor"
 
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Mod Panou Orizontal (&h)"
+
+msgid "&Ignore"
+msgstr "Ignoră"
 
 #: src/atbcmder/ui/main_window.py:1760
 msgid "&Import Configuration..."
@@ -251,6 +281,15 @@ msgstr "Rețea"
 #: src/atbcmder/ui/main_window.py:1627
 msgid "&New Tab"
 msgstr "Filă &Nouă"
+
+msgid "&No"
+msgstr "Nu"
+
+msgid "&OK"
+msgstr "OK"
+
+msgid "&Open"
+msgstr "Deschide"
 
 #: src/atbcmder/ui/main_window.py:1265
 msgid "&Pack Files..."
@@ -291,13 +330,19 @@ msgstr "&Redenumește Fila"
 msgid "&Replace..."
 msgstr "&Înlocuiește..."
 
+msgid "&Reset"
+msgstr "Resetează"
+
 #: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "&Resetați zoomul"
 
+msgid "&Retry"
+msgstr "Reîncearcă"
+
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
-msgstr "&Salvează"
+msgstr "Salvează"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -357,6 +402,9 @@ msgstr "&Vizitați site-ul web ATBCmder"
 msgid "&Word Wrap"
 msgstr "&Wort Wrap"
 
+msgid "&Yes"
+msgstr "Da"
+
 msgid "(Document contains no readable content)"
 msgstr "(Documentul nu conține conținut care poate fi citit)"
 
@@ -394,8 +442,14 @@ msgstr "(fără extensie)"
 msgid "(unknown)"
 msgstr "(necunoscut)"
 
+msgid "--- Separator ---"
+msgstr "--- Separator ---"
+
 msgid "..."
 msgstr "..."
+
+msgid "... (%d more items)"
+msgstr "... (încă %d articole)"
 
 msgid "... and %d more"
 msgstr "... și încă %d"
@@ -714,6 +768,9 @@ msgstr "Executabilul ATBSys bridge nu este disponibil."
 msgid "ATBSys bridge is unavailable."
 msgstr "Puntea ATBSys nu este disponibilă."
 
+msgid "Abort"
+msgstr "Renunță"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:141
 msgid "About"
 msgstr "Despre"
@@ -1014,6 +1071,9 @@ msgstr "Aplicații"
 msgid "Applications (*.app);;All Files (*)"
 msgstr "Aplicații (*.app);;Toate fișierele (*)"
 
+msgid "Apply"
+msgstr "Aplică"
+
 msgid "Apply Crop"
 msgstr "Aplicați Crop"
 
@@ -1262,6 +1322,9 @@ msgstr "Auto-rotate by EXIF"
 msgid "Auto-tweak plugins on startup"
 msgstr "Modificați automat pluginurile la pornire"
 
+msgid "Available"
+msgstr "Disponibil"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Average"
 msgstr "Medie"
@@ -1332,6 +1395,9 @@ msgstr "Bateria"
 
 msgid "Battery:"
 msgstr "baterie:"
+
+msgid "Battery: %d%% (%s)"
+msgstr "Baterie: %d%% (%s)"
 
 msgid "Battery: N/A"
 msgstr "Baterie: N/A"
@@ -1509,6 +1575,12 @@ msgstr "By plugin"
 msgid "C&onfiguration"
 msgstr "C&onfigurare"
 
+msgid "CANCELLED"
+msgstr "ANULAT"
+
+msgid "COMPLETED"
+msgstr "COMPLETAT"
+
 msgid "CONFIDENTIAL / 机密文件"
 msgstr "CONFIDENȚIAL / 机密文件"
 
@@ -1600,7 +1672,7 @@ msgstr "Calcul anulat"
 #: src/atbcmder/ui/network_connection_dialog.py:104
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:72
 msgid "Cancel"
-msgstr "Renunță"
+msgstr "Anulare"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:28
 msgid "Cancel Close"
@@ -3671,6 +3743,9 @@ msgstr "Dezactivați reîmprospătarea automată"
 msgid "Disabled"
 msgstr "Dezactivat"
 
+msgid "Discard"
+msgstr "Renunță"
+
 #: src/atbcmder/ui/editor/window.py:592
 msgid "Discard unsaved changes and reload file from disk?"
 msgstr ""
@@ -3842,6 +3917,9 @@ msgstr "Documentul este gol."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Documents"
 msgstr "Documente"
+
+msgid "Don't Save"
+msgstr "Nu salva"
 
 #: src/atbcmder/ui/permission_onboarding.py:119
 msgid "Done"
@@ -4312,6 +4390,9 @@ msgstr "Eroare la citirea fișierului: %s"
 msgid "Error rendering: %s"
 msgstr "Eroare la redare: %s"
 
+msgid "Error:"
+msgstr "Eroare:"
+
 msgid "Error: %1"
 msgstr "Eroare: %1"
 
@@ -4635,6 +4716,9 @@ msgstr "F8 Șterge"
 #: src/atbcmder/ui/main_window.py:2098
 msgid "F9 Refresh"
 msgstr "F9 Reîmprospătare"
+
+msgid "FAILED"
+msgstr "A ESCUT"
 
 msgid "FILTER"
 msgstr "FILTRU"
@@ -4998,6 +5082,12 @@ msgstr "Fișiere: %d, Dirs: %d, Dimensiune: %s (%d octeți)"
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
 msgstr "Fișiere: %d, Dirs: %d, Dimensiune: ??? (???)"
 
+msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
+msgstr "Fișiere: %s, Dirs: %s, Dimensiune: %s (%s octeți)"
+
+msgid "Files: %s, Dirs: %s, Size: ??? (???)"
+msgstr "Fișiere: %s, Dirs: %s, Dimensiune: ??? (???)"
+
 msgid "Filter"
 msgstr "Filtru"
 
@@ -5171,6 +5261,9 @@ msgstr "În primul rând"
 #: src/atbcmder/ui/options/page_hotkeys.py:49
 msgid "First Difference"
 msgstr "Prima Diferență"
+
+msgid "First Split File (*.001)"
+msgstr "Primul fișier împărțit (*.001)"
 
 msgid "First difference (Ctrl+Home)"
 msgstr "Prima diferență (Ctrl+Home)"
@@ -5433,6 +5526,9 @@ msgstr "GPU"
 
 msgid "GPU:"
 msgstr "GPU:"
+
+msgid "GPU: %s (%.0f%%)"
+msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
 msgstr "GPU: N/A"
@@ -5756,6 +5852,9 @@ msgstr "hexagonal (2)"
 msgid "Hex View"
 msgstr "Vedere hexagonală"
 
+msgid "Hide Details..."
+msgstr "Ascunde detalii..."
+
 #: src/atbcmder/ui/main_window.py:702
 msgid "Hide Main Window"
 msgstr "Ascunde fereastra principală"
@@ -5867,6 +5966,9 @@ msgstr "Pictogramă:"
 #: src/atbcmder/core/commands/dummy_i18n.py:234
 msgid "Icons configuration"
 msgstr "Configurarea pictogramelor"
+
+msgid "Ignore"
+msgstr "Ignoră"
 
 #: src/atbcmder/ui/diff_viewer.py:186
 msgid "Ignore &blank lines"
@@ -6243,6 +6345,9 @@ msgstr "Lansare eșuată"
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
 msgstr "Configurare aspect"
+
+msgid "Left"
+msgstr "Stânga"
 
 msgid "Left Date"
 msgstr "Data stângă"
@@ -7033,6 +7138,9 @@ msgstr "Serverul meu (opțional – generat automat dacă este gol)"
 msgid "My Server (optional)"
 msgstr "Serverul meu (opțional)"
 
+msgid "N&o to All"
+msgstr "N&o tuturor"
+
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
@@ -7092,6 +7200,9 @@ msgstr "Rețea și hardware"
 #: src/atbcmder/ui/main_window.py:1613
 msgid "Network &Disconnect"
 msgstr "&Deconectare Rețea"
+
+msgid "Network (%s): ↓%s/s ↑%s/s"
+msgstr "Rețea (%s): ↓%s/s ↑%s/s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:287
 msgid "Network Browser"
@@ -7297,6 +7408,9 @@ msgstr "NextView"
 msgid "Night Theme"
 msgstr "Tema de noapte"
 
+msgid "No"
+msgstr "Nu"
+
 msgid "No Bookmarks Found"
 msgstr "Nu au fost găsite marcaje"
 
@@ -7396,6 +7510,9 @@ msgstr "Nu există directoare de calculat"
 msgid "No disk usage data available"
 msgstr "Nu sunt disponibile date despre utilizarea discului"
 
+msgid "No driver for scheme: %s"
+msgstr "Niciun driver pentru schema: %s"
+
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
 msgstr "Nu a fost găsit niciun driver pentru schema: %s"
@@ -7455,6 +7572,9 @@ msgstr "Nu există recomandări speciale de curățare pentru acest director."
 msgid "No tag"
 msgstr "Fără etichetă"
 
+msgid "No to All"
+msgstr "Nu pentru toate"
+
 #: src/atbcmder/ui/audio_player_dialog.py:161
 #: src/atbcmder/ui/audio_player_dialog.py:402
 #: src/atbcmder/ui/audio_player_dialog.py:403
@@ -7464,6 +7584,9 @@ msgstr "No track selected"
 #: src/atbcmder/core/commands/dummy_i18n.py:207
 msgid "NoFilter"
 msgstr "NoFilter"
+
+msgid "Nominal"
+msgstr "Nominal"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "None"
@@ -7486,6 +7609,9 @@ msgstr "Nu este un director: %s"
 
 msgid "Not connected"
 msgstr "Nu este conectat"
+
+msgid "Not implemented"
+msgstr "Nu este implementat"
 
 msgid "Notebook file is empty or missing."
 msgstr "Fișierul blocnotesului este gol sau lipsește."
@@ -7522,6 +7648,9 @@ msgstr "Modul octal:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:409
 msgid "Off"
 msgstr "Oprit"
+
+msgid "Offset: %.1f MB / %.1f MB"
+msgstr "Offset: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8517,6 +8646,9 @@ msgstr "Achiziționați licență pe viață prin Mac App Store"
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf nu este disponibil în acest mediu."
 
+msgid "QUEUED"
+msgstr "ÎN COAZĂ"
+
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
 msgstr "Coada #%d"
@@ -8620,6 +8752,9 @@ msgstr "RGB"
 
 msgid "RGBA"
 msgstr "RGBA"
+
+msgid "RUNNING"
+msgstr "ALLERARE"
 
 msgid "Ratio"
 msgstr "Raport"
@@ -8974,7 +9109,7 @@ msgid "Reserve space"
 msgstr "Rezervă spațiu"
 
 msgid "Reset"
-msgstr "Resetați"
+msgstr "Resetează"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:72
 msgid "Reset All"
@@ -9009,6 +9144,9 @@ msgstr "Restaurați bara de instrumente implicită"
 #: src/atbcmder/ui/options/page_hotkeys.py:482
 msgid "Restore Default UI Font"
 msgstr "Restabiliți fontul UI implicit"
+
+msgid "Restore Defaults"
+msgstr "Restabilește valorile implicite"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:364
 msgid "Restore Previous Selection"
@@ -9066,6 +9204,9 @@ msgstr "Reluat de la %s"
 msgid "Resuming... Please wait."
 msgstr "Se reia... Vă rugăm să așteptați."
 
+msgid "Retry"
+msgstr "Reîncearcă"
+
 #: src/atbcmder/ui/options/page_tabs.py:94
 msgid "Reuse existing tab when possible"
 msgstr "Reutilizați fila existentă atunci când este posibil"
@@ -9103,6 +9244,9 @@ msgstr "Comandă inversă"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:430
 msgid "Rewind 10s (Left Arrow)"
 msgstr "Derulați înapoi cu 10 secunde (săgeată la stânga)"
+
+msgid "Right"
+msgstr "Corect"
 
 msgid "Right Date"
 msgstr "Data corectă"
@@ -9264,9 +9408,18 @@ msgstr ""
 "nspectați elementele înainte de ștergere prin Instrumente → Cură"
 "țare sistem..."
 
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Save &All"
+msgstr "Salvați &Toate"
+
 #: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "Salvare C&a.."
+
+msgid "Save All"
+msgstr "Salvează tot"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:381
 msgid "Save All Tabs"
@@ -10393,6 +10546,9 @@ msgstr "Afișați dialogul de copiere"
 msgid "Show Custom Fields Dialog"
 msgstr "Show Custom Fields Dialog"
 
+msgid "Show Details..."
+msgstr "Afișează detalii..."
+
 #: src/atbcmder/ui/options/page_hotkeys.py:413
 msgid "Show Differences"
 msgstr "Show Differences"
@@ -11279,6 +11435,9 @@ msgstr "Subiect:"
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:436
 msgid "Subtitles"
 msgstr "Subtitrări"
+
+msgid "Subtitles (*.srt *.vtt)"
+msgstr "Subtitrări (*.srt *.vtt)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:327
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:437
@@ -12922,6 +13081,15 @@ msgstr "Scrieți șirul în fișier"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Suportul YAML necesită biblioteca „pyyaml”."
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "Yes to &All"
+msgstr "Da la &Toate"
+
+msgid "Yes to All"
+msgstr "Da pentru toate"
 
 msgid ""
 "You are currently in your 90-day free trial period (%d days rema"

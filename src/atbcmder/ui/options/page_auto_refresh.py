@@ -64,6 +64,15 @@ class AutoRefreshPage(BaseOptionsPage):
         self.load_settings()
         self.mark_clean()
         
+    def retranslate_ui(self) -> None:
+        self.gb_enable.setTitle(tr("Refresh file list"))
+        self.cb_file_name.setText(tr("When files are created, deleted or renamed"))
+        self.cb_attributes.setText(tr("When size, date or attributes change"))
+        self.lbl_poll.setText(tr("Polling interval (seconds):"))
+        self.gb_disable.setTitle(tr("Disable auto-refresh"))
+        self.cb_foreground.setText(tr("When application is in the background"))
+        self.cb_exclude.setText(tr("For the following paths and their subdirectories:"))
+
     def _on_enable_changed(self) -> None:
         enabled = self.cb_file_name.isChecked() or self.cb_attributes.isChecked()
         self.gb_disable.setEnabled(enabled)

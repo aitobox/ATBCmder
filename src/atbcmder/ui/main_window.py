@@ -2651,7 +2651,7 @@ class MainWindow(QMainWindow):
             app_filter = "Applications (*.app)"
         else:
             default_dir = str(Path.home())
-            app_filter = "All Files (*)"
+            app_filter = tr("All Files (*)")
 
         app_path, _ = QFileDialog.getOpenFileName(
             self, tr("Select Application"), default_dir, app_filter
@@ -5485,14 +5485,18 @@ class MainWindow(QMainWindow):
             if model.current_path != current_path:
                 return
             if self._dcs_size >= 0:
-                msg = (
-                    f"Files: {self._dcs_files}, Dirs: {self._dcs_dirs}, "
-                    f"Size: {_format_size(self._dcs_size)} ({self._dcs_size} bytes)"
+                msg = safe_tr(
+                    "Files: %s, Dirs: %s, Size: %s (%s bytes)",
+                    self._dcs_files,
+                    self._dcs_dirs,
+                    _format_size(self._dcs_size),
+                    self._dcs_size,
                 )
             else:
-                msg = (
-                    f"Files: {self._dcs_files}, Dirs: {self._dcs_dirs}, "
-                    "Size: ??? (???)"
+                msg = safe_tr(
+                    "Files: %s, Dirs: %s, Size: ??? (???)",
+                    self._dcs_files,
+                    self._dcs_dirs,
                 )
             self._show_panel_message(msg, 5000)
             _cleanup()
@@ -6369,10 +6373,10 @@ class MainWindow(QMainWindow):
         table = QTableWidget(0, 3, dlg)
         table.setHorizontalHeaderLabels([tr("Type"), tr("Description"), tr("Status")])
         items = [
-            ("Archive (zip/7z/tar)", tr("Read-only archive VFS"), "Available"),
-            ("FTP/SFTP", tr("Network VFS"), "Not implemented"),
-            ("Samba", tr("SMB VFS"), "Not implemented"),
-            ("WebDAV", tr("WebDAV VFS"), "Not implemented"),
+            ("Archive (zip/7z/tar)", tr("Read-only archive VFS"), tr("Available")),
+            ("FTP/SFTP", tr("Network VFS"), tr("Not implemented")),
+            ("Samba", tr("SMB VFS"), tr("Not implemented")),
+            ("WebDAV", tr("WebDAV VFS"), tr("Not implemented")),
         ]
         for row, (typ, desc, status) in enumerate(items):
             table.insertRow(row)

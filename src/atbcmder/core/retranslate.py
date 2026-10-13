@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QApplication, QWidget
 
+from .i18n import _ensure_qt_translator, retranslate_standard_buttons_in_widget
+
 
 def retranslate_all() -> None:
     """Re-apply translations to every top-level widget tree.
@@ -23,11 +25,13 @@ def retranslate_all() -> None:
     app = QApplication.instance()
     if app is None:
         return
+    _ensure_qt_translator()
     for top in app.topLevelWidgets():
         _walk(top)
 
 
 def _walk(w: QWidget) -> None:
+    retranslate_standard_buttons_in_widget(w)
     method = getattr(w, "retranslate_ui", None)
     if callable(method):
         method()

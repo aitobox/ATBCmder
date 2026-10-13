@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QGroupBox, QFormLayout, QCheckBox, QFrame, QStyle, QApplication
 )
 
-from ..core.i18n import tr, on_language_changed
+from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
 from .universal_viewer.dialog import UniversalViewerDialog
 from .universal_viewer.text_panel import TextPanel
@@ -202,7 +202,7 @@ class QuickViewPropertiesWidget(QWidget):
             if os.path.isdir(filepath):
                 self.lbl_size_val.setText(tr("Directory"))
             else:
-                self.lbl_size_val.setText(f"{size_bytes:,} bytes ({self._format_size(size_bytes)})")
+                self.lbl_size_val.setText(safe_tr("%s bytes (%s)", f"{size_bytes:,}", self._format_size(size_bytes)))
 
             mtime_str = datetime.datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
             atime_str = datetime.datetime.fromtimestamp(st.st_atime).strftime("%Y-%m-%d %H:%M:%S")

@@ -132,7 +132,7 @@ class SemanticFilterPage(BaseOptionsPage):
         provider_form = QFormLayout(self._provider_group)
         self._provider_combo = QComboBox(self._provider_group)
         for key, display_name in _PROVIDERS:
-            self._provider_combo.addItem(display_name, key)
+            self._provider_combo.addItem(tr(display_name), key)  # i18n: dynamic
         self._model_combo = QComboBox(self._provider_group)
         self._model_combo.setEditable(True)
         self._base_url_edit = QLineEdit(self._provider_group)
@@ -198,6 +198,12 @@ class SemanticFilterPage(BaseOptionsPage):
         self._timeouts_group.setTitle(tr("Timeouts"))
         self._ai_timeout_label.setText(tr("AI request (seconds):"))
         self._mdfind_timeout_label.setText(tr("Spotlight search (seconds):"))
+        for i in range(self._provider_combo.count()):
+            key = self._provider_combo.itemData(i)
+            for p_key, p_name in _PROVIDERS:
+                if p_key == key:
+                    self._provider_combo.setItemText(i, tr(p_name))  # i18n: dynamic
+                    break
 
     def _provider_key(self) -> str:
         return str(self._provider_combo.currentData() or "gemini")

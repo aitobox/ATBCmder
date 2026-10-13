@@ -530,7 +530,7 @@ class MediaPanel(BaseViewerPanel):
             path, _ = QFileDialog.getOpenFileName(
                 self, tr("Select Subtitle File"),
                 os.path.dirname(self.filepath),
-                "Subtitles (*.srt *.vtt)"
+                tr("Subtitles (*.srt *.vtt)")
             )
             if path and os.path.exists(path):
                 if path not in self.subtitle_paths:

@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
 
 logger = logging.getLogger(__name__)
@@ -281,7 +281,7 @@ class StatusPopup(QWidget):
         cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
         cpu_round = int(round(cpu_usage))
         model_name = snap.cpu.model.strip() if snap.cpu.model else tr("CPU")
-        cores_suffix = f" ({snap.cpu.cores} cores)" if snap.cpu.cores > 0 else ""
+        cores_suffix = safe_tr(" (%d cores)", snap.cpu.cores) if snap.cpu.cores > 0 else ""
         self.cpu_title_label.setText(f"{model_name}{cores_suffix}")
         self.cpu_usage_label.setText(f"{cpu_round}%")
         self.cpu_bar.setValue(cpu_round)
@@ -291,7 +291,7 @@ class StatusPopup(QWidget):
         mem_pct = snap.memory.percent
         used_gb = snap.memory.used_gb
         total_gb = snap.memory.total_gb
-        pressure = snap.memory.pressure.strip().capitalize() if snap.memory.pressure else "Nominal"
+        pressure = tr(snap.memory.pressure.strip().capitalize()) if snap.memory.pressure else tr("Nominal")  # i18n: dynamic
         self.mem_title_label.setText(f"{tr('Memory')} ({pressure})")
         self.mem_usage_label.setText(f"{used_gb:.1f} GB / {total_gb:.1f} GB ({int(round(mem_pct))}%)")
         self.mem_bar.setValue(int(round(mem_pct)))
@@ -300,14 +300,14 @@ class StatusPopup(QWidget):
         # 3. GPU
         if snap.gpu and (snap.gpu.model or snap.gpu.usage > 0):
             gpu_name = snap.gpu.model or tr("GPU")
-            self.gpu_label.setText(f"GPU: {gpu_name} ({snap.gpu.usage:.0f}%)")
+            self.gpu_label.setText(safe_tr("GPU: %s (%.0f%%)", gpu_name, snap.gpu.usage))
         else:
             self.gpu_label.setText(tr("GPU: N/A"))
 
         # 4. Battery
         if snap.battery and snap.battery.pct > 0:
             batt_state = tr("Charging") if snap.battery.charging else tr("Battery")
-            self.battery_label.setText(f"Battery: {snap.battery.pct}% ({batt_state})")
+            self.battery_label.setText(safe_tr("Battery: %d%% (%s)", snap.battery.pct, batt_state))
         else:
             self.battery_label.setText(tr("Battery: N/A"))
 
@@ -315,7 +315,7 @@ class StatusPopup(QWidget):
         rx_str = format_rate_compact(snap.network.rx_bps)
         tx_str = format_rate_compact(snap.network.tx_bps)
         iface = snap.network.interface or "en0"
-        self.net_label.setText(f"Network ({iface}): ↓{rx_str}/s ↑{tx_str}/s")
+        self.net_label.setText(safe_tr("Network (%s): ↓%s/s ↑%s/s", iface, rx_str, tx_str))
 
         # 6. Disks
         self._update_disks(snap.disk)

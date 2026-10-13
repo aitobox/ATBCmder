@@ -5635,6 +5635,9 @@ msgstr "Vai al file successivo"
 msgid "GotoPrevFile"
 msgstr "Vai al file precedente"
 
+msgid "Grant Access"
+msgstr "Concedi accesso"
+
 msgid "Grant Access in Settings…"
 msgstr "Concedi l'accesso nelle Impostazioni..."
 
@@ -5646,6 +5649,9 @@ msgstr "Concedere l'accesso ai dischi esterni (/Volumi)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Concedi l'accesso alla cartella (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Concedi accesso alla cartella Inizio (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5795,6 +5801,9 @@ msgstr "Casa (~)"
 
 msgid "Home Directory"
 msgstr "Directory principale"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Accesso alla cartella Inizio concesso ✓"
 
 msgid "Homebrew Caches"
 msgstr "Cache fatte in casa"
@@ -8228,6 +8237,13 @@ msgstr "Giocare"
 msgid "Playlist (%d videos)"
 msgstr "Playlist (%d video)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Fai clic su «Concedi accesso» in basso a destra per autorizzare "
+"questa directory:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Seguire il passaggio del tutorial prima di utilizzare questa sco"
@@ -8679,6 +8695,13 @@ msgstr ""
 "Consigliato: sblocca permanentemente tutte le unità e le cartell"
 "e nel sistema (/Volumes).\nIgnora la sandbox dell'App Store in m"
 "odo che non ti venga richiesto di nuovo."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Consigliato: Sblocca l’intera cartella utente (Scrivania, Downlo"
+"ad, Documenti, Immagini, ecc.) con un solo clic!"
 
 msgid "Rectangle"
 msgstr "Rettangolo"

@@ -5618,6 +5618,9 @@ msgstr "Przejdź do następnego pliku"
 msgid "GotoPrevFile"
 msgstr "Przejdź do pliku Prev"
 
+msgid "Grant Access"
+msgstr "Przyznaj dostęp"
+
 msgid "Grant Access in Settings…"
 msgstr "Przyznaj dostęp w Ustawieniach…"
 
@@ -5629,6 +5632,9 @@ msgstr "Przyznaj dostęp do dysków zewnętrznych (/woluminów)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Przyznaj dostęp do folderu (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Przyznaj dostęp do katalogu domowego (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5778,6 +5784,9 @@ msgstr "Strona główna (~)"
 
 msgid "Home Directory"
 msgstr "Katalog domowy"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Przyznano dostęp do katalogu domowego ✓"
 
 msgid "Homebrew Caches"
 msgstr "Pamięci podręczne Homebrew"
@@ -8199,6 +8208,13 @@ msgstr "Gra"
 msgid "Playlist (%d videos)"
 msgstr "Playlista (%d filmów)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Kliknij „Przyznaj dostęp” w prawym dolnym rogu, aby autoryzować "
+"ten katalog:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Przed użyciem tego skrótu wykonaj krok samouczka."
 
@@ -8648,6 +8664,13 @@ msgstr ""
 "Zalecane: Trwale odblokowuje wszystkie dyski i foldery w systemi"
 "e (/Volumes).\nOmija piaskownicę App Store, więc nie będziesz ju"
 "ż otrzymywać monitów."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Zalecane: Odblokowuje cały katalog domowy (Biurko, Pobrane, Doku"
+"menty, Obrazki itp.) jednym kliknięciem!"
 
 msgid "Rectangle"
 msgstr "Prostokąt"

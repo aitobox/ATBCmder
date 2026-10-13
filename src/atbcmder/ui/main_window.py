@@ -501,13 +501,23 @@ class MainWindow(QMainWindow):
         left_path = self._cfg.get("panels", "left_path", default=_safe_fallback)
         right_path = self._cfg.get("panels", "right_path", default=_safe_fallback)
 
-        from ..platform.macos_sandbox import is_dir_readable
+        from ..platform.macos_sandbox import is_dir_readable, is_sandboxed
+        from ..utils.path_utils import real_home
+        _real_home = real_home() if is_sandboxed() else None
         for _label, _path_val in [("left", left_path), ("right", right_path)]:
-            if not is_dir_readable(_path_val):
-                if _label == "left":
-                    left_path = _safe_fallback
-                else:
-                    right_path = _safe_fallback
+            if (
+                _real_home
+                and "/Library/Containers/" in _path_val
+                and _path_val.rstrip("/").endswith("/Data")
+                and is_dir_readable(_real_home)
+            ):
+                _path_val = _real_home
+            elif not is_dir_readable(_path_val):
+                _path_val = _safe_fallback
+            if _label == "left":
+                left_path = _path_val
+            else:
+                right_path = _path_val
 
         self.left_panel = FilePanel(left_path, self, side="left")
         self.right_panel = FilePanel(right_path, self, side="right")

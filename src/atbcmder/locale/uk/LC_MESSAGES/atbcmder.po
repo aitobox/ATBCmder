@@ -5605,6 +5605,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Надати доступ"
+
 msgid "Grant Access in Settings…"
 msgstr "Надати доступ у налаштуваннях…"
 
@@ -5616,6 +5619,9 @@ msgstr "Надати доступ до зовнішніх дисків (/том�
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Надати доступ до папки (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Надати доступ до домашньої папки (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5765,6 +5771,9 @@ msgstr "Головна (~)"
 
 msgid "Home Directory"
 msgstr "Домашній каталог"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Доступ до домашньої папки надано ✓"
 
 msgid "Homebrew Caches"
 msgstr "Домашні схованки"
@@ -8182,6 +8191,13 @@ msgstr "Граючи"
 msgid "Playlist (%d videos)"
 msgstr "Список відтворення (%d відео)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Натисніть «Надати доступ» у правому нижньому куті, щоб дозволити"
+" доступ до цієї папки:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Перш ніж використовувати цей ярлик, виконайте кроки підручника."
 
@@ -8633,6 +8649,13 @@ msgstr ""
 "Рекомендовано: назавжди розблоковує всі диски та папки в системі"
 " (/Volumes).\nОбходить пісочницю App Store, тому вам більше не з"
 "’являтиметься запит."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Рекомендовано: відкриває доступ до всієї домашньої папки (Робочи"
+"й стіл, Завантаження, Документи, Зображення тощо) в один клік!"
 
 msgid "Rectangle"
 msgstr "Прямокутник"

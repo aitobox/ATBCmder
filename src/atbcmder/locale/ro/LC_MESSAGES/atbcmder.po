@@ -5638,6 +5638,9 @@ msgstr "Mergeți la fișierul următor"
 msgid "GotoPrevFile"
 msgstr "Mergeți la fișierul precedent"
 
+msgid "Grant Access"
+msgstr "Acordă acces"
+
 msgid "Grant Access in Settings…"
 msgstr "Acordați acces în Setări..."
 
@@ -5649,6 +5652,9 @@ msgstr "Acordați acces la discuri externe (/Volume)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Acordați acces la dosar (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Acordă acces la dosarul personal (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5798,6 +5804,9 @@ msgstr "Acasă (~)"
 
 msgid "Home Directory"
 msgstr "Director de acasă"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Acces la dosarul personal acordat ✓"
 
 msgid "Homebrew Caches"
 msgstr "Cache-uri homebrew"
@@ -8225,6 +8234,13 @@ msgstr "Jucând"
 msgid "Playlist (%d videos)"
 msgstr "Lista de redare (%d videoclipuri)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Apăsați pe „Acordă acces” în dreapta jos pentru a autoriza acest"
+" director:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Vă rugăm să urmați pasul tutorial înainte de a utiliza această c"
@@ -8678,6 +8694,13 @@ msgstr ""
 "Recomandat: deblochează definitiv toate unitățile și folderele d"
 "in sistem (/Volumes).\nOcolește sandbox-ul App Store, astfel înc"
 "ât să nu vi se solicite din nou."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Recomandat: Deblochează întregul dosar personal (Desktop, Descăr"
+"cări, Documente, Imagini etc.) cu un singur clic!"
 
 msgid "Rectangle"
 msgstr "dreptunghi"

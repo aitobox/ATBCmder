@@ -5487,6 +5487,9 @@ msgstr "다음파일로 이동"
 msgid "GotoPrevFile"
 msgstr "이전파일로 이동"
 
+msgid "Grant Access"
+msgstr "접근 권한 부여"
+
 msgid "Grant Access in Settings…"
 msgstr "설정에서 액세스 권한을 부여하세요…"
 
@@ -5498,6 +5501,9 @@ msgstr "외부 디스크 접근 권한 부여 (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "폴더(%s)에 대한 액세스 권한 부여"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "홈 디렉터리(~) 접근 권한 부여"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5645,6 +5651,9 @@ msgstr "집 (~)"
 
 msgid "Home Directory"
 msgstr "홈 디렉터리"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "홈 디렉터리 접근 권한 부여됨 ✓"
 
 msgid "Homebrew Caches"
 msgstr "홈브류 캐시"
@@ -8032,6 +8041,11 @@ msgstr "재생 중"
 msgid "Playlist (%d videos)"
 msgstr "재생목록(%d개의 동영상)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr "오른쪽 하단의 '접근 권한 부여' 버튼을 바로 클릭하여 이 디렉터리를 승인해 주세요:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "이 단축키를 사용하기 전에 튜토리얼 단계를 따르십시오."
 
@@ -8476,6 +8490,11 @@ msgid ""
 msgstr ""
 "권장: 시스템(/Volumes) 전체의 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\nApp Store 샌드"
 "박스를 우회하므로 다시 메시지가 표시되지 않습니다."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr "추천: 데스크탑, 다운로드, 문서, 사진 등 홈 폴더 전체를 원클릭으로 한 번에 잠금 해제합니다!"
 
 msgid "Rectangle"
 msgstr "직사각형"

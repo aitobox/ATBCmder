@@ -27,9 +27,12 @@ def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, _no_
     # btn_root has been removed (Guideline 2.4.5v — no root/admin access requests)
     assert not hasattr(dialog, "btn_root")
     assert dialog.btn_fda.isEnabled()
+    assert dialog.btn_home is not None
+    assert dialog.btn_home.isEnabled()
     assert dialog.btn_volumes is not None
     assert dialog.btn_volumes.isEnabled()
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
+    assert dialog.btn_home.text() == tr("Grant Access to Home Directory (~)")
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
 
@@ -41,6 +44,7 @@ def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, 
     qtbot.addWidget(dialog)
 
     assert not hasattr(dialog, "btn_root")
+    assert dialog.btn_home is None
     assert dialog.btn_volumes is None
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
     mock_get_manager.assert_not_called()
@@ -57,6 +61,42 @@ def test_permission_dialog_fda_already_granted(mock_get_manager, _mock_sandboxed
 
     assert dialog.btn_fda.text() == tr("Full Disk Access Granted ✓")
     assert not dialog.btn_fda.isEnabled()
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
+@patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
+def test_grant_home_success_emits_signal_and_covers_subfolders(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
+    """Granting Home (~) covers subfolders like ~/Desktop without showing a narrow btn_target."""
+    import os
+    from atbcmder.utils.path_utils import real_home
+
+    home = real_home()
+    desktop = os.path.join(home, "Desktop")
+
+    mock_mgr = mock_get_manager.return_value
+    granted_paths = set()
+    mock_mgr.has_access_to.side_effect = lambda path: any(
+        os.path.commonpath((os.path.abspath(path), os.path.abspath(g))) == os.path.abspath(g)
+        for g in granted_paths
+    )
+    mock_mgr.request_access.side_effect = lambda path, _dialog: not granted_paths.add(path)
+
+    dialog = PermissionOnboardingDialog(target_path=desktop)
+    qtbot.addWidget(dialog)
+
+    # Subfolder inside ~ is promoted to real_home(), so no redundant narrow btn_target is shown
+    assert dialog.btn_target is None
+    assert dialog.btn_home is not None
+
+    received = []
+    dialog.access_granted.connect(received.append)
+    qtbot.mouseClick(dialog.btn_home, Qt.MouseButton.LeftButton)
+
+    assert not dialog.btn_home.isEnabled()
+    assert dialog.btn_home.text() == tr("Home Directory Access Granted ✓")
+    mock_mgr.request_access.assert_called_once_with(home, dialog)
+    assert received == [home]
 
 
 @_NO_FDA
@@ -233,6 +273,9 @@ def test_permission_dialog_i18n_multilingual():
         "Drag Icon to Grant Full Disk Access…",
         "Opens a floating panel with the ATBCmder icon.\nDrag the icon into the Full Disk Access list in System Settings\nto grant permission without clicking [+].",
         "Full Disk Access Granted ✓",
+        "Grant Access to Home Directory (~)",
+        "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents, Pictures, etc.) in one click!",
+        "Home Directory Access Granted ✓",
         "<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>",
         "<i>Full Disk Access is a macOS permission for protected user data. After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the permission to take effect.</i>",
         "Restart ATBCmder Now",

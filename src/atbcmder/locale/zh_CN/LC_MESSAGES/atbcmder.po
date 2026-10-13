@@ -625,10 +625,10 @@ msgid ""
 "'s strict sandbox guidelines leave us no choice. Thanks a millio"
 "n for your patience, awesome user! (つд⊂)"
 msgstr ""
-"ATBCmder 需要您的许可才能访问以下位置：\n%s\n\n💡 两步通关指南（解锁完整文件超能力）：\n1.「完全磁盘访问权"
-"限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问权限 (/Volumes)」：一劳永逸解除 App Sto"
-"re 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流程看起来稍微有点儿蠢，但为了完全符合苹果 App Stor"
-"e 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用户大大了 (つд⊂)！"
+"ATBCmder 需要您的授权才能访问：\n%s\n\n💡 只需完成以下两类授权，即可解锁软件完全体功能：\n1. 完全磁盘访问"
+"权限 (FDA) —— 解锁系统受保护的隐私数据；\n2. 个人主目录 (~) 与外部磁盘 (/Volumes) —— 一次性打"
+"通桌面、下载、文稿及外接硬盘，彻底告别沙盒逐个文件夹弹窗。\n\n虽然我们也知道这波“连环闯关”操作确实有点儿蠢，但为了完全符合"
+"苹果 App Store 的沙盒审核规范，实在麻烦用户大大多点两下啦！(つд⊂)"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
@@ -1314,10 +1314,11 @@ msgid ""
 "ict sandbox guidelines leave us no choice. Thanks a million for "
 "your patience, awesome user! (つд⊂)"
 msgstr ""
-"此版本 ATBCmder 通过 Mac App Store 分发，运行在严格的安全沙盒中。\n\n💡 两步通关指南（解锁完整文件"
-"超能力）：\n1.「完全磁盘访问权限 (FDA)」：解锁系统保护的数据与隐私目录。\n2.「外部磁盘访问权限 (/Volumes"
-")」：一劳永逸解除 App Store 沙盒对全盘各目录的访问限制。\n\n虽然我知道这个‘双重授权’流程看起来稍微有点儿蠢，但"
-"为了完全符合苹果 App Store 极其严苛的审核规范、同时又能给您自由访问文件的完整体验，实在麻烦用户大大了 (つд⊂)！"
+"由于此版本的 ATBCmder 通过 Mac App Store 分发，它运行在苹果严格的安全沙盒中。\n\n💡 只需完成以下两"
+"类授权，即可解锁软件完全体功能：\n1. 完全磁盘访问权限 (FDA) —— 解锁系统受保护的隐私数据；\n2. 个人主目录 ("
+"~) 与外部磁盘 (/Volumes) —— 一次性打通桌面、下载、文稿及外接硬盘，彻底告别沙盒逐个文件夹弹窗。\n\n虽然我们"
+"也知道这波“连环闯关”操作确实有点儿蠢，但为了完全符合苹果 App Store 的沙盒审核规范，实在麻烦用户大大多点两下啦！(つ"
+"д⊂)"
 
 msgid ""
 "Begin compressing files into the chosen archive format or extrac"
@@ -5480,6 +5481,9 @@ msgstr "跳转至下一个文件"
 msgid "GotoPrevFile"
 msgstr "跳转至上一个文件"
 
+msgid "Grant Access"
+msgstr "授予访问权限"
+
 msgid "Grant Access in Settings…"
 msgstr "前往系统设置授权…"
 
@@ -5491,6 +5495,9 @@ msgstr "授予外部磁盘访问权限 (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "授予文件夹访问权限 (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "授予个人主目录访问权限 (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5638,6 +5645,9 @@ msgstr "用户目录 (~)"
 
 msgid "Home Directory"
 msgstr "主目录"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "已授予个人主目录访问权限 ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew 缓存"
@@ -8053,6 +8063,11 @@ msgstr "正在播放"
 msgid "Playlist (%d videos)"
 msgstr "播放列表 (%d 个视频)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr "请直接点击右下角“授予访问权限”按钮，解锁此目录：\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "请先完成当前教程步骤，再使用此快捷键。"
 
@@ -8496,6 +8511,11 @@ msgid ""
 "he system (/Volumes).\nBypasses the App Store sandbox so you won"
 "'t be prompted again."
 msgstr "推荐：永久解锁系统所有磁盘与文件夹的访问权限 (/Volumes)。\n跨越 App Store 沙盒限制，以后无需再次授权。"
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr "强烈推荐：一键解锁您的整个个人主目录（桌面、下载、文稿、图片等所有常用文件夹），告别逐个文件夹重复弹窗！"
 
 msgid "Rectangle"
 msgstr "矩形"

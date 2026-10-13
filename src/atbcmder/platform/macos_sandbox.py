@@ -135,6 +135,113 @@ def has_full_disk_access() -> bool:
 
 
 # ---------------------------------------------------------------------------
+# Path resolution & promotion helpers
+# ---------------------------------------------------------------------------
+
+_HIDDEN_SYSTEM_PREFIXES = (
+    "/opt",
+    "/etc",
+    "/private",
+    "/var",
+    "/tmp",
+    "/usr",
+    "/bin",
+    "/sbin",
+)
+
+
+def resolve_sandbox_path(path: str) -> str:
+    """Return the canonical real path, resolving symlinks safely."""
+    if not path or path.startswith("vfs://"):
+        return path
+    abs_path = os.path.abspath(path)
+    try:
+        real = os.path.realpath(abs_path)
+        if real:
+            return real
+    except OSError:
+        pass
+    return abs_path
+
+
+def promote_grant_path(path: str) -> str:
+    """Promote a narrow directory path to its top-level grantable root.
+
+    - Any path inside the user's real Home directory (``real_home()``, e.g.
+      ``~/Desktop``, ``~/Downloads``, or symlinks inside the sandbox
+      container ``Data/``) is promoted to ``real_home()`` so a single grant
+      unlocks all personal folders at once.
+    - Any path inside ``/Volumes/...`` is promoted to ``/Volumes`` (or the
+      volume mount root if ``/Volumes`` is already bookmarked).
+    - All other paths are returned as-is.
+    """
+    if not path or path.startswith("vfs://"):
+        return path
+
+    from ..utils.path_utils import real_home  # noqa: PLC0415
+
+    home = os.path.abspath(real_home())
+    abs_path = os.path.abspath(path)
+    real_path = resolve_sandbox_path(abs_path)
+
+    for candidate in (real_path, abs_path):
+        try:
+            if home and os.path.commonpath((candidate, home)) == home:
+                return home
+        except ValueError:
+            pass
+
+    for candidate in (real_path, abs_path):
+        try:
+            if os.path.commonpath((candidate, "/Volumes")) == "/Volumes":
+                mgr = get_bookmark_manager()
+                if not mgr.has_access_to("/Volumes"):
+                    return "/Volumes"
+                rel = os.path.relpath(candidate, "/Volumes")
+                if rel and rel != ".":
+                    top_vol = rel.split(os.sep, 1)[0]
+                    return os.path.join("/Volumes", top_vol)
+                return "/Volumes"
+        except ValueError:
+            pass
+
+    return path
+
+
+def _is_hidden_or_system_path(path: str) -> bool:
+    """Return True if *path* (or an ancestor) is hidden in Finder/NSOpenPanel."""
+    if not path or path == "/Volumes":
+        return False
+    import stat  # noqa: PLC0415
+
+    for candidate in {os.path.abspath(path), resolve_sandbox_path(path)}:
+        if candidate == "/Volumes":
+            continue
+        parts = Path(candidate).parts
+        if any(p.startswith(".") for p in parts):
+            return True
+        for prefix in _HIDDEN_SYSTEM_PREFIXES:
+            try:
+                if os.path.commonpath((candidate, prefix)) == prefix:
+                    return True
+            except ValueError:
+                pass
+        cur = candidate
+        while cur and cur != "/":
+            try:
+                st = os.stat(cur)
+                if getattr(st, "st_flags", 0) & getattr(stat, "UF_HIDDEN", 0x8000):
+                    return True
+            except OSError:
+                pass
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                break
+            cur = parent
+    return False
+
+
+# ---------------------------------------------------------------------------
 # Bookmark flags (Apple Foundation constants; defined statically to avoid
 # loading PyObjC Foundation during application startup)
 # ---------------------------------------------------------------------------
@@ -225,8 +332,8 @@ class SandboxBookmarkManager:
                 except Exception as inner_exc:  # noqa: BLE001
                     print(f"[SandboxBookmarkManager] Skipping bookmark for {path!r}: {inner_exc}")
 
-            # Prune any bookmarks that failed to resolve.
-            if len(valid_bookmarks) != len(self._bookmarks):
+            # Prune or update any bookmarks that changed or failed to resolve.
+            if valid_bookmarks != self._bookmarks:
                 self._bookmarks = valid_bookmarks
                 self._save()
 
@@ -252,15 +359,21 @@ class SandboxBookmarkManager:
         try:
             from AppKit import NSOpenPanel, NSModalResponseOK  # type: ignore[import]
             from Foundation import NSURL  # type: ignore[import]
+            from ..core.i18n import safe_tr, tr  # noqa: PLC0415
 
             panel = NSOpenPanel.openPanel()
             panel.setCanChooseFiles_(False)
             panel.setCanChooseDirectories_(True)
             panel.setAllowsMultipleSelection_(False)
+            if _is_hidden_or_system_path(path):
+                panel.setShowsHiddenFiles_(True)
             panel.setMessage_(
-                f"Please grant ATBCmder access to this directory:\n{path}"
+                safe_tr(
+                    "Please click 'Grant Access' at the bottom-right to authorize this directory:\n%s",
+                    path,
+                )
             )
-            panel.setPrompt_("Grant Access")
+            panel.setPrompt_(tr("Grant Access"))
 
             url = NSURL.fileURLWithPath_(path)
             panel.setDirectoryURL_(url)
@@ -301,14 +414,18 @@ class SandboxBookmarkManager:
 
     def has_access_to(self, path: str) -> bool:
         """Return whether an App Sandbox bookmark covers *path*."""
-        target = os.path.abspath(path)
+        if not path:
+            return False
+        targets = {os.path.abspath(path), resolve_sandbox_path(path)}
         for bookmarked_path in self._bookmarks:
-            granted = os.path.abspath(bookmarked_path)
-            try:
-                if os.path.commonpath((target, granted)) == granted:
-                    return True
-            except ValueError:
-                continue
+            granted_set = {os.path.abspath(bookmarked_path), resolve_sandbox_path(bookmarked_path)}
+            for target in targets:
+                for granted in granted_set:
+                    try:
+                        if os.path.commonpath((target, granted)) == granted:
+                            return True
+                    except ValueError:
+                        continue
         return False
 
     def _save(self) -> None:

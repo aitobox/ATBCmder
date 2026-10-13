@@ -5616,6 +5616,9 @@ msgstr "Idi na sljedeću datoteku"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Odobri pristup"
+
 msgid "Grant Access in Settings…"
 msgstr "Odobrite pristup u postavkama…"
 
@@ -5627,6 +5630,9 @@ msgstr "Odobri pristup vanjskim diskovima (/svezovima)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Odobri pristup mapi (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Odobri pristup početnoj mapi (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5776,6 +5782,9 @@ msgstr "Početna (~)"
 
 msgid "Home Directory"
 msgstr "Domaći imenik"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Pristup početnoj mapi odobren ✓"
 
 msgid "Homebrew Caches"
 msgstr "Domaći spremnici"
@@ -8191,6 +8200,13 @@ msgstr "Igranje"
 msgid "Playlist (%d videos)"
 msgstr "Popis za reprodukciju (%d videozapisa)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Kliknite „Odobri pristup” dolje desno za autorizaciju ovog direk"
+"torija:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Prije korištenja ovog prečaca slijedite upute u uputama."
 
@@ -8640,6 +8656,13 @@ msgstr ""
 "Preporučeno: trajno otključava sve diskove i mape u cijelom sust"
 "avu (/Volumes).\nZaobilazi pješčano okruženje App Storea tako da"
 " više nećete biti upitani."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Preporučeno: Otključava cijelu vašu osobnu mapu (Radna površina,"
+" Preuzimanja, Dokumenti, Slike itd.) jednim klikom!"
 
 msgid "Rectangle"
 msgstr "Pravokutnik"

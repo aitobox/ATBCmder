@@ -5632,6 +5632,9 @@ msgstr "Ga naarVolgendeBestand"
 msgid "GotoPrevFile"
 msgstr "Ga naarVorigeBestand"
 
+msgid "Grant Access"
+msgstr "Toegang verlenen"
+
 msgid "Grant Access in Settings…"
 msgstr "Toegang verlenen in Instellingen…"
 
@@ -5643,6 +5646,9 @@ msgstr "Toegang verlenen tot externe schijven (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Toegang verlenen tot map (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Toegang tot thuismap (~) verlenen"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5792,6 +5798,9 @@ msgstr "Thuis (~)"
 
 msgid "Home Directory"
 msgstr "Thuismap"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Toegang tot thuismap verleend ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew-caches"
@@ -8214,6 +8223,13 @@ msgstr "Spelen"
 msgid "Playlist (%d videos)"
 msgstr "Afspeellijst (%d video's)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Klik rechtsonder op 'Toegang verlenen' om deze map te autorisere"
+"n:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Volg de tutorialstap voordat u deze snelkoppeling gebruikt."
 
@@ -8663,6 +8679,13 @@ msgstr ""
 "Aanbevolen: Ontgrendelt permanent alle schijven en mappen op het"
 " systeem (/Volumes).\nOmzeilt de App Store-sandbox, zodat u niet"
 " opnieuw wordt gevraagd."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Aanbevolen: Ontgrendelt je volledige thuismap (Bureaublad, Downl"
+"oads, Documenten, Afbeeldingen, enz.) met één klik!"
 
 msgid "Rectangle"
 msgstr "Rechthoek"

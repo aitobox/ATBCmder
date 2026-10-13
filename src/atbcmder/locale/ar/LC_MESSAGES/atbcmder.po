@@ -4491,6 +4491,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "منح الوصول"
+
 msgid "Grant Access in Settings…"
 msgstr "منح الوصول في الإعدادات..."
 
@@ -4499,6 +4502,9 @@ msgstr "منح الوصول إلى الأقراص الخارجية (/ المجل
 
 msgid "Grant Access to Folder (%s)"
 msgstr "منح الوصول إلى المجلد (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "منح صلاحية الوصول إلى المجلد الرئيسي (~)"
 
 msgid "Grant Access to Root Directory (/)"
 msgstr "منح الوصول إلى الدليل الجذر (/)"
@@ -4614,6 +4620,9 @@ msgstr "الصفحة الرئيسية (~)"
 
 msgid "Home Directory"
 msgstr "دليل المنزل"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "تم منح الوصول إلى المجلد الرئيسي ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew Caches"
@@ -6484,6 +6493,11 @@ msgstr "اللعب"
 msgid "Playlist (%d videos)"
 msgstr "قائمة التشغيل (%d مقطع فيديو)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr "يرجى النقر على «منح الوصول» في أسفل اليمين لتفويض هذا المجلد:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "يرجى اتباع الخطوة التعليمية قبل استخدام هذا الاختصار."
 
@@ -6833,6 +6847,13 @@ msgstr ""
 "موصى به: إلغاء تأمين جميع محركات الأقراص والمجلدات عبر النظام بش"
 "كل دائم (/وحدات التخزين).\nيتجاوز وضع الحماية لـ App Store حتى ل"
 "ا تتم مطالبتك مرة أخرى."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"موصى به: يفتح المجلد الرئيسي بالكامل (سطح المكتب، التنزيلات، الم"
+"ستندات، الصور، إلخ) بنقرة واحدة!"
 
 msgid "Rectangle"
 msgstr "مستطيل"

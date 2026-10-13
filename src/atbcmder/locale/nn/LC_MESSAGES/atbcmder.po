@@ -5587,6 +5587,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "Gå til forrige fil"
 
+msgid "Grant Access"
+msgstr "Gje tilgang"
+
 msgid "Grant Access in Settings…"
 msgstr "Gi tilgang i Innstillinger..."
 
@@ -5598,6 +5601,9 @@ msgstr "Gi tilgang til eksterne disker (/volumer)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Gi tilgang til mappe (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Gje tilgang til heimemappa (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5747,6 +5753,9 @@ msgstr "Hjem (~)"
 
 msgid "Home Directory"
 msgstr "Hjemmekatalog"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Tilgang til heimemappa er gjeven ✓"
 
 msgid "Homebrew Caches"
 msgstr "Hjemmebrygget cacher"
@@ -8155,6 +8164,13 @@ msgstr "Spiller"
 msgid "Playlist (%d videos)"
 msgstr "Spilleliste (%d videoer)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Klikk på «Gje tilgang»inst nede til høgre for å godkjenne denne "
+"mappa:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Følg veiledningstrinnet før du bruker denne snarveien."
 
@@ -8604,6 +8620,13 @@ msgstr ""
 "Anbefalt: Låser opp alle stasjoner og mapper på tvers av systeme"
 "t permanent (/volumer).\nOmgår App Store-sandkassen slik at du i"
 "kke blir spurt igjen."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Tilrådd: Låser opp heile heimemappa di (Skrivebord, Nedlastingar"
+", Dokument, Bilete osb.) med eitt klikk!"
 
 msgid "Rectangle"
 msgstr "Rektangel"

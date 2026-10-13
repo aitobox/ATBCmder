@@ -5610,6 +5610,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Udeliť prístup"
+
 msgid "Grant Access in Settings…"
 msgstr "Udeliť prístup v Nastaveniach…"
 
@@ -5621,6 +5624,9 @@ msgstr "Udeliť prístup k externým diskom (/zväzky)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Udeliť prístup k priečinku (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Udeliť prístup k domovskému priečinku (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5770,6 +5776,9 @@ msgstr "Domov (~)"
 
 msgid "Home Directory"
 msgstr "Domovský adresár"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Prístup k domovskému priečinku udelený ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew cache"
@@ -8188,6 +8197,13 @@ msgstr "Prehrávanie"
 msgid "Playlist (%d videos)"
 msgstr "Zoznam videí (%d videí)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Kliknutím na „Udeliť prístup“ vpravo dole povoľte tento priečino"
+"k:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Pred použitím tejto skratky postupujte podľa návodu."
 
@@ -8637,6 +8653,13 @@ msgstr ""
 "Odporúčané: Natrvalo odomkne všetky jednotky a priečinky v systé"
 "me (/Volumes).\nObíde karanténu App Store, takže sa vám už nebud"
 "e zobrazovať výzva."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Odporúčané: Jedným kliknutím odomkne celý váš domovský priečinok"
+" (Plocha, Stiahnuté, Dokumenty, Obrázky atď.)!"
 
 msgid "Rectangle"
 msgstr "Obdĺžnik"

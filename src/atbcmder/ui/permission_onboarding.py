@@ -14,7 +14,13 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr
 from ..platform.macos import open_full_disk_access_settings, relaunch_app
-from ..platform.macos_sandbox import get_bookmark_manager, has_full_disk_access, is_sandboxed
+from ..platform.macos_sandbox import (
+    get_bookmark_manager,
+    has_full_disk_access,
+    is_sandboxed,
+    promote_grant_path,
+)
+from ..utils.path_utils import real_home
 from .drag_to_grant_panel import DragToGrantPanel
 
 
@@ -39,8 +45,10 @@ class PermissionOnboardingDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Grant Filesystem Access"))
         self.setModal(False)
-        self.resize(580, 480)
+        self.resize(580, 500)
         self.target_path = target_path
+        self._home_path = real_home()
+        self._promoted_target = promote_grant_path(target_path) if target_path else None
         self._sandboxed = is_sandboxed()
 
         layout = QVBoxLayout(self)
@@ -123,6 +131,17 @@ class PermissionOnboardingDialog(QDialog):
         layout.addWidget(self.btn_fda)
 
         if self._sandboxed:
+            self.btn_home: QPushButton | None = QPushButton(
+                tr("Grant Access to Home Directory (~)")
+            )
+            self.btn_home.setToolTip(
+                tr(
+                    "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents, Pictures, etc.) in one click!"
+                )
+            )
+            self.btn_home.clicked.connect(self._grant_home)
+            layout.addWidget(self.btn_home)
+
             self.btn_volumes: QPushButton | None = QPushButton(
                 tr("Grant Access to External Disks (/Volumes)")
             )
@@ -135,15 +154,16 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_volumes.clicked.connect(self._grant_volumes)
             layout.addWidget(self.btn_volumes)
         else:
+            self.btn_home = None
             self.btn_volumes = None
 
-        # --- Specific target folder via NSOpenPanel (non-root only) ---
+        # --- Specific target folder via NSOpenPanel (only when outside ~ and /Volumes) ---
         if (
             self._sandboxed
-            and self.target_path
-            and self.target_path not in ("/", "/Volumes")
+            and self._promoted_target
+            and self._promoted_target not in ("/", "/Volumes", self._home_path)
         ):
-            self.btn_target = QPushButton(tr("Grant Access to Folder (%s)") % self.target_path)
+            self.btn_target = QPushButton(tr("Grant Access to Folder (%s)") % self._promoted_target)
             self.btn_target.setToolTip(
                 tr("Just passing by? Grants temporary access to this folder only.")
             )
@@ -256,10 +276,14 @@ class PermissionOnboardingDialog(QDialog):
     def _update_button_states(self) -> None:
         if self._sandboxed:
             mgr = get_bookmark_manager()
+            if self.btn_home and mgr.has_access_to(self._home_path):
+                self.btn_home.setText(tr("Home Directory Access Granted ✓"))
+                self.btn_home.setEnabled(False)
             if self.btn_volumes and mgr.has_access_to("/Volumes"):
                 self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
                 self.btn_volumes.setEnabled(False)
-            if self.btn_target and self.target_path and mgr.has_access_to(self.target_path):
+            target_check = self._promoted_target or self.target_path
+            if self.btn_target and target_check and mgr.has_access_to(target_check):
                 self.btn_target.setText(tr("Folder Access Granted ✓"))
                 self.btn_target.setEnabled(False)
 
@@ -383,6 +407,15 @@ class PermissionOnboardingDialog(QDialog):
         # (some users enable it without restarting when the process already has the token).
         self._update_button_states()
 
+    def _grant_home(self) -> None:
+        mgr = get_bookmark_manager()
+        if mgr.request_access(self._home_path, self):
+            self._update_button_states()
+            self.access_granted.emit(self._home_path)
+            self._auto_accept_if_target_granted()
+        else:
+            QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
+
     def _grant_volumes(self) -> None:
         mgr = get_bookmark_manager()
         if mgr.request_access("/Volumes", self):
@@ -407,18 +440,19 @@ class PermissionOnboardingDialog(QDialog):
         QTimer.singleShot(0, self._grant_target)
 
     def _grant_target(self) -> None:
-        if not self.target_path:
+        target = self._promoted_target or self.target_path
+        if not target:
             return
         mgr = get_bookmark_manager()
-        granted = mgr.request_access(self.target_path, self)
+        granted = mgr.request_access(target, self)
         if granted:
             self._update_button_states()
-            self.access_granted.emit(self.target_path)
+            self.access_granted.emit(target)
             self._auto_accept_if_target_granted()
         else:
             # Re-enable button so user can try again
             if self.btn_target:
-                self.btn_target.setText(tr("Grant Access to Folder (%s)") % self.target_path)
+                self.btn_target.setText(tr("Grant Access to Folder (%s)") % target)
                 self.btn_target.setEnabled(True)
             QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 
@@ -426,10 +460,14 @@ class PermissionOnboardingDialog(QDialog):
         """Close the dialog automatically when the target access is now granted.
 
         Only auto-closes when the dialog was triggered by a specific path
-        (i.e., ``target_path`` is set).  When opened manually from the menu
-        without a path, the user may want to grant multiple permissions so
-        we leave it open and let them click Done.
+        (i.e., ``target_path`` is set) and that path is now covered by a
+        bookmark.  When opened manually from the menu without a path, the
+        user may want to grant multiple permissions so we leave it open.
         """
         if self.target_path:
-            # Brief delay so the user can see the "✓ Granted" button state.
-            QTimer.singleShot(400, self.accept)
+            mgr = get_bookmark_manager()
+            if mgr.has_access_to(self.target_path) or (
+                self._promoted_target and mgr.has_access_to(self._promoted_target)
+            ):
+                # Brief delay so the user can see the "✓ Granted" button state.
+                QTimer.singleShot(400, self.accept)

@@ -5647,6 +5647,9 @@ msgstr "Vés al fitxer següent"
 msgid "GotoPrevFile"
 msgstr "Vés al fitxer anterior"
 
+msgid "Grant Access"
+msgstr "Concedeix accés"
+
 msgid "Grant Access in Settings…"
 msgstr "Concedeix accés a Configuració..."
 
@@ -5658,6 +5661,9 @@ msgstr "Concedeix accés a discs externs (/Volums)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Concedeix accés a la carpeta (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Concedeix accés a la carpeta d’inici (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5807,6 +5813,9 @@ msgstr "Inici (~)"
 
 msgid "Home Directory"
 msgstr "Directori d'inici"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Accés a la carpeta d’inici concedit ✓"
 
 msgid "Homebrew Caches"
 msgstr "Caches Homebrew"
@@ -8235,6 +8244,13 @@ msgstr "Jugant"
 msgid "Playlist (%d videos)"
 msgstr "Llista de reproducció (%d vídeos)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Fes clic a «Concedeix accés» a baix a la dreta per autoritzar aq"
+"uest directori:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Si us plau, seguiu el pas del tutorial abans d'utilitzar aquesta"
@@ -8686,6 +8702,13 @@ msgstr ""
 "Recomanat: desbloqueja permanentment totes les unitats i carpete"
 "s del sistema (/Volums).\nOmet la zona de proves de l'App Store "
 "perquè no se't torni a demanar."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Recomanat: Desbloqueja tota la teva carpeta personal (Escriptori"
+", Baixades, Documents, Imatges, etc.) amb un sol clic!"
 
 msgid "Rectangle"
 msgstr "Rectangle"

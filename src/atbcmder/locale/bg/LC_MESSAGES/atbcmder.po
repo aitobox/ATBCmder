@@ -5634,6 +5634,9 @@ msgstr "Към следващия файл"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Предоставяне на достъп"
+
 msgid "Grant Access in Settings…"
 msgstr "Разрешете достъп в настройките..."
 
@@ -5645,6 +5648,9 @@ msgstr "Предоставяне на достъп до външни диско�
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Предоставяне на достъп до папка (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Предоставяне на достъп до домашната папка (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5794,6 +5800,9 @@ msgstr "Начало (~)"
 
 msgid "Home Directory"
 msgstr "Домашен указател"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Достъпът до домашната папка е предоставен ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew Caches"
@@ -8215,6 +8224,13 @@ msgstr "Играя"
 msgid "Playlist (%d videos)"
 msgstr "Плейлист (%d видеоклипа)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Моля, щракнете върху „Предоставяне на достъп“ долу вдясно, за да"
+" разрешите тази папка:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Моля, следвайте стъпката на урока, преди да използвате този пряк"
@@ -8668,6 +8684,13 @@ msgstr ""
 "Препоръчително: Отключва за постоянно всички дискове и папки в с"
 "истемата (/томове).\nЗаобикаля пясъчната среда на App Store, так"
 "а че няма да бъдете подканвани отново."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Препоръчително: Отключва цялата ви домашна папка (Работен плот, "
+"Изтегляния, Документи, Картини и др.) с един клик!"
 
 msgid "Rectangle"
 msgstr "Правоъгълник"

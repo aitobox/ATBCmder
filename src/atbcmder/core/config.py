@@ -67,15 +67,25 @@ def _default_panel_path() -> str:
     """Return a safe default path for file panels.
 
     In the macOS App Sandbox the user's home directory is not accessible
-    without an explicit security-scoped bookmark.  Return the sandbox
-    container ``Data`` directory instead – it is always readable/writable
-    without any entitlements.  Outside the sandbox, fall back to
-    ``Path.home()`` as before.
+    without an explicit security-scoped bookmark.  If the real user home
+    directory is already readable (via a restored bookmark), return it;
+    otherwise return the sandbox container ``Data`` directory which is
+    always readable/writable without any entitlements.  Outside the
+    sandbox, fall back to ``Path.home()`` as before.
     """
-    if sys.platform == "darwin" and "APP_SANDBOX_CONTAINER_ID" in os.environ:
-        container = os.path.expanduser(
-            "~/Library/Containers/com.aitobox.atbcmder/Data"
-        )
+    if sys.platform == "darwin" and (
+        "APP_SANDBOX_CONTAINER_ID" in os.environ
+        or "/Library/Containers/" in os.environ.get("HOME", "")
+    ):
+        try:
+            from ..utils.path_utils import real_home  # noqa: PLC0415
+            from ..platform.macos_sandbox import is_dir_readable  # noqa: PLC0415
+            real = real_home()
+            if real and is_dir_readable(real):
+                return real
+        except Exception:
+            pass
+        container = os.path.expanduser("~")
         if os.path.isdir(container):
             return container
     return str(Path.home())

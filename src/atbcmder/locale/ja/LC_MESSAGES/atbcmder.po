@@ -5487,6 +5487,9 @@ msgstr "次のファイルに移動"
 msgid "GotoPrevFile"
 msgstr "前のファイルに移動"
 
+msgid "Grant Access"
+msgstr "アクセスを許可"
+
 msgid "Grant Access in Settings…"
 msgstr "システム設定でアクセスを許可…"
 
@@ -5498,6 +5501,9 @@ msgstr "外部ディスクへのアクセスを許可 (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "フォルダー (%s) へのアクセスを許可します"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "ホームディレクトリ (~) へのアクセスを許可"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5645,6 +5651,9 @@ msgstr "ホーム (~)"
 
 msgid "Home Directory"
 msgstr "ホームディレクトリ"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "ホームディレクトリのアクセス許可済み ✓"
 
 msgid "Homebrew Caches"
 msgstr "自作キャッシュ"
@@ -8036,6 +8045,11 @@ msgstr "再生中"
 msgid "Playlist (%d videos)"
 msgstr "プレイリスト (%d 個のビデオ)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr "右下の「アクセスを許可」ボタンをそのままクリックして、このディレクトリを許可してください：\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "このショートカットを使用する前に、チュートリアルの手順に従ってください。"
 
@@ -8480,6 +8494,11 @@ msgid ""
 msgstr ""
 "推奨：システム全体のすべてのドライブとフォルダへのアクセスを恒久的に許可します (/Volumes)。\nApp Store サ"
 "ンドボックスを迂回し、以降の再許可が不要になります。"
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr "おすすめ：デスクトップ、ダウンロード、書類、ピクチャなどホーム内の全フォルダをワンクリックで一括解放します！"
 
 msgid "Rectangle"
 msgstr "矩形"

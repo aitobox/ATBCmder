@@ -5681,6 +5681,9 @@ msgstr "Aller au fichier suivant"
 msgid "GotoPrevFile"
 msgstr "Aller au fichier précédent"
 
+msgid "Grant Access"
+msgstr "Autoriser l’accès"
+
 msgid "Grant Access in Settings…"
 msgstr "Autoriser dans Réglages Système…"
 
@@ -5692,6 +5695,9 @@ msgstr "Accorder l'accès aux disques externes (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Accorder l'accès au dossier (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Autoriser l’accès au dossier de départ (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5843,6 +5849,9 @@ msgstr "Accueil (~)"
 
 msgid "Home Directory"
 msgstr "Dossier personnel"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Accès au dossier de départ accordé ✓"
 
 msgid "Homebrew Caches"
 msgstr "Caches homebrews"
@@ -8297,6 +8306,13 @@ msgstr "Lecture en cours"
 msgid "Playlist (%d videos)"
 msgstr "Liste de lecture (%d vidéos)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Veuillez cliquer sur « Autoriser l’accès » en bas à droite pour "
+"autoriser ce répertoire :\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Veuillez suivre l'étape du didacticiel avant d'utiliser ce racco"
@@ -8750,6 +8766,13 @@ msgstr ""
 "Recommandé : déverrouille de façon permanente tous les disques e"
 "t dossiers du système (/Volumes).\nContourne le bac à sable App "
 "Store pour éviter les invites futures."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Recommandé : Déverrouille tout votre dossier personnel (Bureau, "
+"Téléchargements, Documents, Images, etc.) en un clic !"
 
 msgid "Rectangle"
 msgstr "Rectangle"

@@ -5608,6 +5608,9 @@ msgstr "ГотоНектФиле"
 msgid "GotoPrevFile"
 msgstr "ГотоПревФиле"
 
+msgid "Grant Access"
+msgstr "Одобри приступ"
+
 msgid "Grant Access in Settings…"
 msgstr "Одобре приступ у подешавањима…"
 
@@ -5619,6 +5622,9 @@ msgstr "Одобре приступ спољним дисковима (/Волу
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Одобре приступ фасцикли (%с)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Одобри приступ почетној фасцикли (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5768,6 +5774,9 @@ msgstr "Почетна (~)"
 
 msgid "Home Directory"
 msgstr "Хоме Дирецтори"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Приступ почетној фасцикли одобрен ✓"
 
 msgid "Homebrew Caches"
 msgstr "Хомебрев Цацхес"
@@ -8180,6 +8189,13 @@ msgstr "Играње"
 msgid "Playlist (%d videos)"
 msgstr "Playlist (%d videos)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Кликните на „Одобри приступ” доле десно да овластите овај директ"
+"оријум:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Молимо вас да пратите корак упутства пре коришћења ове пречице."
 
@@ -8628,6 +8644,13 @@ msgstr ""
 "Препоручено: Трајно откључава све диск јединице и фасцикле широм"
 " система (/Волумес).\nЗаобилази заштићено окружење Апп Сторе-а т"
 "ако да се од вас неће поново тражити."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Препоручено: Једним кликом откључава целу личну фасциклу (Радна "
+"површина, Преузимања, Документи, Слике итд.)!"
 
 msgid "Rectangle"
 msgstr "Правоугаоник"

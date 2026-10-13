@@ -5662,6 +5662,9 @@ msgstr "Gehe zur nächsten Datei"
 msgid "GotoPrevFile"
 msgstr "GehezuVorherigeDatei"
 
+msgid "Grant Access"
+msgstr "Zugriff gewähren"
+
 msgid "Grant Access in Settings…"
 msgstr "Zugriff in Systemeinstellungen gewähren…"
 
@@ -5673,6 +5676,9 @@ msgstr "Zugriff auf externe Laufwerke gewähren (/Volumes)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Zugriff auf Ordner gewähren (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Zugriff auf Benutzerordner (~) gewähren"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5822,6 +5828,9 @@ msgstr "Startseite (~)"
 
 msgid "Home Directory"
 msgstr "Benutzerverzeichnis"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Zugriff auf Benutzerordner gewährt ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew-Caches"
@@ -8286,6 +8295,13 @@ msgstr "Wiedergabe..."
 msgid "Playlist (%d videos)"
 msgstr "Playlist (%d Videos)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Bitte klicken Sie unten rechts auf „Zugriff gewähren“, um diesen"
+" Ordner freizugeben:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Bitte folgen Sie dem Tutorial-Schritt, bevor Sie diese Verknüpfu"
@@ -8746,6 +8762,13 @@ msgstr ""
 "Empfohlen: Schaltet alle Laufwerke und Ordner im System dauerhaf"
 "t frei (/Volumes).\nUmgeht die App Sandbox, sodass keine weitere"
 "n Abfragen nötig sind."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Empfohlen: Schaltet Ihren gesamten Benutzerordner (Schreibtisch,"
+" Downloads, Dokumente, Bilder usw.) mit einem Klick frei!"
 
 msgid "Rectangle"
 msgstr "Rechteck"

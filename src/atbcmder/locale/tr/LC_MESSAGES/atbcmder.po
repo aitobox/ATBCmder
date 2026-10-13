@@ -5612,6 +5612,9 @@ msgstr "SonrakiDosyaya Git"
 msgid "GotoPrevFile"
 msgstr "ÖncekiDosyaya Git"
 
+msgid "Grant Access"
+msgstr "Erişim İzni Ver"
+
 msgid "Grant Access in Settings…"
 msgstr "Ayarlar'da Erişim Ver…"
 
@@ -5623,6 +5626,9 @@ msgstr "Harici Disklere (/Birimlere) Erişim Verme"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Klasöre Erişim Ver (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Ana Klasöre (~) Erişim İzni Ver"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5772,6 +5778,9 @@ msgstr "Anasayfa (~)"
 
 msgid "Home Directory"
 msgstr "Ana Dizin"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Ana Klasör Erişimi Verildi ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew Önbellekleri"
@@ -8184,6 +8193,13 @@ msgstr "Oynanıyor"
 msgid "Playlist (%d videos)"
 msgstr "Oynatma listesi (%d video)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Bu dizini yetkilendirmek için lütfen sağ alttaki 'Erişim İzni Ve"
+"r' düğmesine tıklayın:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Bu kısayolu kullanmadan önce lütfen eğitim adımını izleyin."
 
@@ -8633,6 +8649,13 @@ msgstr ""
 "Önerilen: Sistemdeki (/Volumes) tüm sürücülerin ve klasörlerin k"
 "ilidini kalıcı olarak açar.\nApp Store korumalı alanını atlar, b"
 "öylece tekrar sorulmazsınız."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Önerilen: Tüm Ana klasörünüzün (Masaüstü, İndirilenler, Belgeler"
+", Resimler vb.) kilidini tek tıkla açar!"
 
 msgid "Rectangle"
 msgstr "Dikdörtgen"

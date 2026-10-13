@@ -349,11 +349,27 @@ def main() -> None:
 
     if show_sandbox_onboarding:
         from .ui.permission_onboarding import PermissionOnboardingDialog
+        from .platform.macos_sandbox import is_dir_readable
+        from .utils.path_utils import real_home
 
         dlg = PermissionOnboardingDialog(window)
         dlg.exec()
         cfg.set("sandbox_first_run_done", True)
         cfg.save()
+
+        # If the user granted Home access during first-run onboarding,
+        # upgrade panels that started on the sandbox container Data fallback.
+        _real_home = real_home()
+        if _real_home and is_dir_readable(_real_home):
+            for _panel in (getattr(window, "left_panel", None), getattr(window, "right_panel", None)):
+                if _panel is not None:
+                    _model = _panel.current_model()
+                    if (
+                        _model
+                        and "/Library/Containers/" in _model.current_path
+                        and _model.current_path.rstrip("/").endswith("/Data")
+                    ):
+                        _model.navigate_to(_real_home, push_history=False)
     elif is_sandboxed():
         # Not first run, but check FDA on every launch.
         # If FDA is still not granted, show a non-blocking status bar reminder

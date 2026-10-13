@@ -5608,6 +5608,9 @@ msgstr "Перайсці да наступнага файла"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Даць доступ"
+
 msgid "Grant Access in Settings…"
 msgstr "Дайце доступ у наладах…"
 
@@ -5619,6 +5622,9 @@ msgstr "Даць доступ да знешніх дыскаў (/тамоў)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Даць доступ да папкі (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Даць доступ да хатняй папкі (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5768,6 +5774,9 @@ msgstr "Галоўная (~)"
 
 msgid "Home Directory"
 msgstr "Хатні даведнік"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Доступ да хатняй папкі прадастаўлены ✓"
 
 msgid "Homebrew Caches"
 msgstr "Хатнія кэшы"
@@ -8186,6 +8195,13 @@ msgstr "Гуляючы"
 msgid "Playlist (%d videos)"
 msgstr "Спіс прайгравання (%d відэа)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Націсніце «Даць доступ» унізе справа, каб дазволіць доступ да гэ"
+"тай папкі:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Калі ласка, выканайце крок падручніка перад выкарыстаннем гэтага"
@@ -8637,6 +8653,13 @@ msgstr ""
 "Рэкамендуецца: назаўсёды разблакуе ўсе дыскі і тэчкі ў сістэме ("
 "/Vome).\nАбыходзіць пясочніцу App Store, таму вам больш не будзе"
 " прапаноўвацца."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Рэкамендуецца: адкрывае доступ да ўсёй хатняй папкі (Працоўны ст"
+"ол, Спампоўкі, Дакументы, Выявы і г.д.) у адзін клік!"
 
 msgid "Rectangle"
 msgstr "Прастакутнік"

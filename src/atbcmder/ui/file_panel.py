@@ -2669,40 +2669,45 @@ class FilePanel(QWidget):
             if model:
                 path = model.current_path
 
-                # Fast-path: if Full Disk Access is already active, the
-                # PermissionError is stale (e.g., from before a restart).
-                # Re-check actual readability and retry without showing a dialog.
+                # Fast-path: if the directory is already readable (e.g. stale
+                # error or bookmark just activated), retry without showing a dialog.
                 from ..platform.macos_sandbox import has_full_disk_access
-                if has_full_disk_access() and is_dir_readable(path):
-                    model.refresh()
-                    return
-
-                from .permission_onboarding import PermissionOnboardingDialog
-                dlg = PermissionOnboardingDialog(self, target_path=path)
-
-                # Auto-refresh as soon as access is granted (the dialog auto-closes
-                # 400 ms later, but the refresh fires as soon as the signal is emitted).
-                def _on_access_granted(granted_path: str) -> None:
-                    m = self.current_model()
-                    if m and is_dir_readable(m.current_path):
-                        m.refresh()
-
-                dlg.access_granted.connect(_on_access_granted)
-                dlg.exec()
-
-                # Also refresh after dialog closes in case access became available
-                # via a path that did not emit access_granted (e.g. user granted FDA
-                # and restarted while the dialog was still open).
                 if is_dir_readable(path):
                     model.refresh()
                     return
 
-                # User cancelled or did not grant access → fall back to safe sandbox container path
-                from ..core.config import _default_panel_path
-                fallback = _default_panel_path()
-                if fallback != path:
-                    model.navigate_to(fallback)
-                return
+                # If both Full Disk Access and a Sandbox Bookmark already cover
+                # this path yet reading still fails (e.g. root-owned POSIX 0700
+                # directory like /var/root), the onboarding dialog has nothing
+                # left to grant — fall through to status bar message and fallback.
+                mgr = get_bookmark_manager()
+                if not (has_full_disk_access() and mgr.has_access_to(path)):
+                    from .permission_onboarding import PermissionOnboardingDialog
+                    dlg = PermissionOnboardingDialog(self, target_path=path)
+
+                    # Auto-refresh as soon as access is granted (the dialog auto-closes
+                    # 400 ms later, but the refresh fires as soon as the signal is emitted).
+                    def _on_access_granted(granted_path: str) -> None:
+                        m = self.current_model()
+                        if m and is_dir_readable(m.current_path):
+                            m.refresh()
+
+                    dlg.access_granted.connect(_on_access_granted)
+                    dlg.exec()
+
+                    # Also refresh after dialog closes in case access became available
+                    # via a path that did not emit access_granted (e.g. user granted FDA
+                    # and restarted while the dialog was still open).
+                    if is_dir_readable(path):
+                        model.refresh()
+                        return
+
+                    # User cancelled or did not grant access → fall back to safe path
+                    from ..core.config import _default_panel_path
+                    fallback = _default_panel_path()
+                    if fallback != path:
+                        model.navigate_to(fallback)
+                    return
 
         # Non-sandbox error: show non-blocking status message on panel status bar
         self.show_status_message(tr("Error loading directory: %s") % msg, timeout_ms=5000)

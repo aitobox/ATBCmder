@@ -5663,6 +5663,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "GotoPrevFile"
 
+msgid "Grant Access"
+msgstr "Παραχώρηση πρόσβασης"
+
 msgid "Grant Access in Settings…"
 msgstr "Παραχωρήστε πρόσβαση στις Ρυθμίσεις…"
 
@@ -5674,6 +5677,9 @@ msgstr "Παραχωρήστε πρόσβαση σε εξωτερικούς δί
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Εκχώρηση πρόσβασης σε φάκελο (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Παραχώρηση πρόσβασης στον αρχικό φάκελο (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5823,6 +5829,9 @@ msgstr "Αρχική σελίδα (~)"
 
 msgid "Home Directory"
 msgstr "Αρχική Κατάλογος"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Η πρόσβαση στον αρχικό φάκελο παραχωρήθηκε ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew Caches"
@@ -8261,6 +8270,13 @@ msgstr "Παίζοντας"
 msgid "Playlist (%d videos)"
 msgstr "Λίστα αναπαραγωγής (%d βίντεο)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Κάντε κλικ στην «Παραχώρηση πρόσβασης» κάτω δεξιά για να εξουσιο"
+"δοτήσετε αυτόν τον κατάλογο:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Ακολουθήστε το βήμα εκμάθησης προτού χρησιμοποιήσετε αυτήν τη συ"
@@ -8712,6 +8728,13 @@ msgstr ""
 "Συνιστάται: Ξεκλειδώνει μόνιμα όλες τις μονάδες δίσκου και τους "
 "φακέλους στο σύστημα (/Τόμοι).\nΠαρακάμπτει το περιβάλλον δοκιμώ"
 "ν του App Store, ώστε να μην σας ζητηθεί ξανά."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Συνιστάται: Ξεκλειδώνει ολόκληρο τον προσωπικό σας φάκελο (Γραφε"
+"ίο εργασίας, Λήψεις, Έγγραφα, Εικόνες κ.λπ.) με ένα κλικ!"
 
 msgid "Rectangle"
 msgstr "Ορθογώνιο"

@@ -5623,6 +5623,9 @@ msgstr "GotoNextFile"
 msgid "GotoPrevFile"
 msgstr "Ugrás az Előző fájlhoz"
 
+msgid "Grant Access"
+msgstr "Hozzáférés megadása"
+
 msgid "Grant Access in Settings…"
 msgstr "Hozzáférés engedélyezése a Beállításokban…"
 
@@ -5634,6 +5637,9 @@ msgstr "Hozzáférés biztosítása külső lemezekhez (/kötetekhez)"
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
 msgstr "Hozzáférés engedélyezése a mappához (%s)"
+
+msgid "Grant Access to Home Directory (~)"
+msgstr "Hozzáférés megadása a saját mappához (~)"
 
 #: src/atbcmder/ui/permission_onboarding.py:64
 #: src/atbcmder/ui/permission_onboarding.py:172
@@ -5783,6 +5789,9 @@ msgstr "Otthon (~)"
 
 msgid "Home Directory"
 msgstr "Home Directory"
+
+msgid "Home Directory Access Granted ✓"
+msgstr "Saját mappa hozzáférése megadva ✓"
 
 msgid "Homebrew Caches"
 msgstr "Homebrew gyorsítótárak"
@@ -8208,6 +8217,13 @@ msgstr "Játék"
 msgid "Playlist (%d videos)"
 msgstr "Lejátszási lista (%d videó)"
 
+msgid ""
+"Please click 'Grant Access' at the bottom-right to authorize thi"
+"s directory:\n%s"
+msgstr ""
+"Kattintson a jobb alsó sarokban található „Hozzáférés megadása” "
+"gombra a mappa engedélyezéséhez:\n%s"
+
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 "Kérjük, kövesse az oktatóprogram lépését a parancsikon használat"
@@ -8661,6 +8677,13 @@ msgstr ""
 "Javasolt: Véglegesen feloldja a rendszer összes meghajtóját és m"
 "appáját (/Kötet).\nMegkerüli az App Store sandboxot, így nem fog"
 " többé kérni."
+
+msgid ""
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
+", Documents, Pictures, etc.) in one click!"
+msgstr ""
+"Ajánlott: Egyetlen kattintással feloldja a teljes saját mappát ("
+"Íróasztal, Letöltések, Dokumentumok, Képek stb.)!"
 
 msgid "Rectangle"
 msgstr "Téglalap"

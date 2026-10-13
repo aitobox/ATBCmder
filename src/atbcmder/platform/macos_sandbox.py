@@ -314,7 +314,15 @@ class SandboxBookmarkManager:
                         )
                     )
                     if url and not error:
-                        resolved_path: str = url.path() or path
+                        raw_path = None
+                        try:
+                            if callable(getattr(url, "path", None)):
+                                raw_path = url.path()
+                            else:
+                                raw_path = getattr(url, "path", None)
+                        except Exception:
+                            pass
+                        resolved_path: str = raw_path if isinstance(raw_path, str) and raw_path else path
                         if url.startAccessingSecurityScopedResource():
                             self._accessed_urls.append(url)
                         # After successful resolution, check for staleness
@@ -399,7 +407,15 @@ class SandboxBookmarkManager:
 
             # Convert NSData -> bytes using bytes() builtin (PyObjC ≥ 9 compatible).
             b_data: bytes = bytes(bookmark_data)
-            resolved_path: str = selected_url.path()
+            raw_path = None
+            try:
+                if callable(getattr(selected_url, "path", None)):
+                    raw_path = selected_url.path()
+                else:
+                    raw_path = getattr(selected_url, "path", None)
+            except Exception:
+                pass
+            resolved_path: str = raw_path if isinstance(raw_path, str) and raw_path else path
             self._bookmarks[resolved_path] = b_data
             self._save()
 
@@ -435,8 +451,13 @@ class SandboxBookmarkManager:
 
             # Ensure parent directory exists.
             self._bookmarks_file.parent.mkdir(parents=True, exist_ok=True)
+            clean_bookmarks = {
+                str(k): bytes(v) if not isinstance(v, bytes) else v
+                for k, v in self._bookmarks.items()
+                if isinstance(k, str)
+            }
             with open(self._bookmarks_file, "wb") as fh:
-                plistlib.dump(self._bookmarks, fh)
+                plistlib.dump(clean_bookmarks, fh)
         except Exception as exc:  # noqa: BLE001
             print(f"[SandboxBookmarkManager] Error saving bookmarks: {exc}")
 

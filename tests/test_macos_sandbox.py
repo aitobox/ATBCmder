@@ -197,6 +197,7 @@ class TestRestoreAllMocked:
 
         mock_url = MagicMock()
         mock_url.startAccessingSecurityScopedResource.return_value = True
+        mock_url.path.return_value = "/mnt/nas"
 
         mock_nsdata = MagicMock()
         mock_nsdata_cls = MagicMock()
@@ -216,6 +217,73 @@ class TestRestoreAllMocked:
 
         assert "/mnt/nas" in mgr._bookmarks
         assert len(mgr._accessed_urls) == 1
+
+    def test_restore_all_falls_back_when_url_path_is_none_or_non_string(self, tmp_path, monkeypatch):
+        """When resolved url.path() is None or non-string, path falls back to the original key."""
+        monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
+        mgr = self._make_manager(tmp_path, monkeypatch)
+
+        test_data = b"\xde\xad\xbe\xef"
+        with open(mgr._bookmarks_file, "wb") as fh:
+            plistlib.dump({"/mnt/nas": test_data}, fh)
+
+        mock_url = MagicMock()
+        mock_url.startAccessingSecurityScopedResource.return_value = True
+        mock_url.path.return_value = None
+
+        mock_nsdata = MagicMock()
+        mock_nsdata_cls = MagicMock()
+        mock_nsdata_cls.dataWithBytes_length_.return_value = mock_nsdata
+
+        mock_nsurl_cls = MagicMock()
+        mock_nsurl_cls.URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error_.return_value = (
+            mock_url, False, None
+        )
+
+        foundation_mock = MagicMock()
+        foundation_mock.NSURL = mock_nsurl_cls
+        foundation_mock.NSData = mock_nsdata_cls
+
+        with patch.dict("sys.modules", {"Foundation": foundation_mock}):
+            mgr.restore_all()
+
+        assert "/mnt/nas" in mgr._bookmarks
+        assert len(mgr._accessed_urls) == 1
+
+    def test_restore_all_updates_canonicalized_path(self, tmp_path, monkeypatch):
+        """When resolved url.path() returns a new path, the bookmarks key and plist are updated."""
+        monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
+        mgr = self._make_manager(tmp_path, monkeypatch)
+
+        test_data = b"\xde\xad\xbe\xef"
+        with open(mgr._bookmarks_file, "wb") as fh:
+            plistlib.dump({"/mnt/nas": test_data}, fh)
+
+        mock_url = MagicMock()
+        mock_url.startAccessingSecurityScopedResource.return_value = True
+        mock_url.path.return_value = "/System/Volumes/Data/mnt/nas"
+
+        mock_nsdata = MagicMock()
+        mock_nsdata_cls = MagicMock()
+        mock_nsdata_cls.dataWithBytes_length_.return_value = mock_nsdata
+
+        mock_nsurl_cls = MagicMock()
+        mock_nsurl_cls.URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error_.return_value = (
+            mock_url, False, None
+        )
+
+        foundation_mock = MagicMock()
+        foundation_mock.NSURL = mock_nsurl_cls
+        foundation_mock.NSData = mock_nsdata_cls
+
+        with patch.dict("sys.modules", {"Foundation": foundation_mock}):
+            mgr.restore_all()
+
+        assert "/System/Volumes/Data/mnt/nas" in mgr._bookmarks
+        assert "/mnt/nas" not in mgr._bookmarks
+        with open(mgr._bookmarks_file, "rb") as fh:
+            saved = plistlib.load(fh)
+        assert "/System/Volumes/Data/mnt/nas" in saved
 
     def test_restore_all_prunes_stale_bookmarks(self, tmp_path, monkeypatch):
         """Bookmarks that fail to resolve are pruned and plist is re-saved."""

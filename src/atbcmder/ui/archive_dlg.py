@@ -434,26 +434,31 @@ class ExtractWorker(QThread):
 
     def run(self) -> None:
         try:
+            from atbcmder.core.archive_drivers import SevenZipDriver
             driver_cls = get_driver(self.archive_path)
             driver = driver_cls(self.archive_path, "r", password=self.password)
             
             try:
                 members = driver.get_members()
-                total = len(members)
+                total = max(len(members), 1)
                 
                 skip_all = False
                 overwrite_all = self.overwrite_by_default
+                is_batch = isinstance(driver, SevenZipDriver)
                 
                 approved_members = []
                 for idx, member in enumerate(members):
-                    if self._cancelled: break
+                    if self._cancelled:
+                        break
                     
-                    name = os.path.relpath(os.path.normpath(os.path.join('/', member.name)), '/')
+                    raw_name = member.name if isinstance(getattr(member, "name", None), str) else str(getattr(member, "name", ""))
+                    name = os.path.relpath(os.path.normpath(os.path.join('/', raw_name)), '/')
                     self.progress.emit(name, idx, total)
                     
                     dest_path = os.path.join(self.dest_dir, name)
                     if os.path.exists(dest_path) and not os.path.isdir(dest_path):
-                        if skip_all: continue
+                        if skip_all:
+                            continue
                         if not overwrite_all:
                             self._mutex.lock()
                             self._conflict_resolution = -1
@@ -462,12 +467,12 @@ class ExtractWorker(QThread):
                             self.conflict_detected.emit(name)
                             
                             self._mutex.lock()
-                            if self._conflict_resolution == -1:
+                            while self._conflict_resolution == -1 and not self._cancelled:
                                 self._cond.wait(self._mutex)
                             res = self._conflict_resolution
                             self._mutex.unlock()
                             
-                            if res == 4: # Cancel
+                            if self._cancelled or res == 4: # Cancel
                                 self._cancelled = True
                                 break
                             elif res == 1: # Skip
@@ -485,11 +490,21 @@ class ExtractWorker(QThread):
                                     counter += 1
                                     new_name = f"{base}_{counter}{ext}"
                                 member.name = new_name
+                                if hasattr(member, "original_obj"):
+                                    if hasattr(member.original_obj, "filename"):
+                                        member.original_obj.filename = new_name
+                                    elif hasattr(member.original_obj, "name"):
+                                        member.original_obj.name = new_name
                     
-                    approved_members.append(member)
+                    if is_batch:
+                        approved_members.append(member)
+                    else:
+                        driver.extract_member(member, self.dest_dir)
+                        self.progress.emit(name, idx + 1, total)
                     
-                if not self._cancelled and approved_members:
+                if not self._cancelled and is_batch and approved_members:
                     driver.extract_members(approved_members, self.dest_dir)
+                    self.progress.emit(os.path.basename(self.archive_path), total, total)
             finally:
                 driver.close()
                 
@@ -559,6 +574,7 @@ class ArchiveDialog(QDialog):
         self.setWindowTitle(tr("Extract Files") if extract_mode else tr("Pack Files"))
         self.resize(500, 280)
         self.worker = None
+        self._is_backgrounded: bool = False
 
         layout = QVBoxLayout(self)
 
@@ -802,8 +818,11 @@ class ArchiveDialog(QDialog):
             self.password_input.setEnabled(fmt == "ZIP")
 
     def _on_start(self) -> None:
+        self._is_backgrounded = False
         self.start_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
+        # Disable Close button during execution so only Stop and Background are active.
+        self.btn_box.setEnabled(False)
         # Show Background button now that execution is running (mirrors copy dialog UX).
         self.bg_btn.setVisible(True)
         self.progress_bar.setVisible(True)
@@ -868,10 +887,9 @@ class ArchiveDialog(QDialog):
 
         self.worker.start()
 
-
-
     def _on_conflict_detected(self, filename: str) -> None:
-        msg = QMessageBox(self)
+        parent_widget = self if self.isVisible() else (self.parentWidget() or self)
+        msg = QMessageBox(parent_widget)
         msg.setWindowTitle(tr("File Conflict"))
         msg.setText(safe_tr("File already exists: %s", filename))
         msg.setInformativeText(tr("What would you like to do?"))
@@ -913,6 +931,16 @@ class ArchiveDialog(QDialog):
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.bg_btn.setVisible(False)
+        self.btn_box.setEnabled(True)
+
+        if self._is_backgrounded:
+            # In background mode, completion is silent on success and error dialogs
+            # are handled by MainWindow._add_archive_bg_indicator to avoid double popups.
+            self.progress_bar.setValue(100 if success else 0)
+            self.progress_bar.setVisible(False)
+            if not success:
+                self.io_group.setVisible(True)
+            return
 
         if success:
             self.progress_bar.setValue(100)
@@ -930,26 +958,38 @@ class ArchiveDialog(QDialog):
             else:
                 self.status_lbl.setText(message)
 
-
     def _on_stop(self) -> None:
+        self._is_backgrounded = False
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
             self.worker.cancel()
             self.worker.wait(1000)
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.bg_btn.setVisible(False)
+        self.btn_box.setEnabled(True)
         self.progress_bar.setVisible(False)
         # Restore config UI so user can tweak settings and retry.
         self.io_group.setVisible(True)
         self.adjustSize()
         self.status_lbl.setText(tr("Operation stopped by user."))
 
+    def reject(self) -> None:
+        if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
+            self._is_backgrounded = False
+            self.worker.cancel()
+            self.worker.wait(1000)
+        super().reject()
+
     def showEvent(self, event) -> None:
         super().showEvent(event)
-        self.start_btn.setFocus()
+        if self.start_btn.isEnabled():
+            self.start_btn.setFocus()
+        elif self.stop_btn.isEnabled():
+            self.stop_btn.setFocus()
 
     def closeEvent(self, event) -> None:
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
+            self._is_backgrounded = False
             self.worker.cancel()
             self.worker.wait(1000)
         super().closeEvent(event)

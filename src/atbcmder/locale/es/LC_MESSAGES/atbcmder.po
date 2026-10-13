@@ -4654,6 +4654,9 @@ msgstr "Comando externo"
 msgid "External command line execution"
 msgstr "Ejecución en línea de comandos externa"
 
+msgid "Extract"
+msgstr "Extraer"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Extraer archivos"
@@ -8168,6 +8171,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Comprimir"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

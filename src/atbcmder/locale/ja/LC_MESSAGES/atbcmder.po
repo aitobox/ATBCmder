@@ -4507,6 +4507,9 @@ msgstr "外部コマンド"
 msgid "External command line execution"
 msgstr "外部コマンドラインの実行"
 
+msgid "Extract"
+msgstr "展開"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "ファイルを展開"
@@ -7941,6 +7944,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "圧縮"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

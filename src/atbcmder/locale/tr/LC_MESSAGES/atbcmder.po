@@ -4619,6 +4619,9 @@ msgstr "Harici komut"
 msgid "External command line execution"
 msgstr "Harici komut satırı yürütme"
 
+msgid "Extract"
+msgstr "Çıkart"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Dosyaları Çıkart"
@@ -8083,6 +8086,9 @@ msgstr "PDF'ler"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Paket"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

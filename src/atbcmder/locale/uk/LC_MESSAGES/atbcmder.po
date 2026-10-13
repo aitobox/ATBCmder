@@ -4608,6 +4608,9 @@ msgstr "Зовнішня команда"
 msgid "External command line execution"
 msgstr "Виконання зовнішньої команди"
 
+msgid "Extract"
+msgstr "Екстракт"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Розпакувати файли"
@@ -8083,6 +8086,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "упаковка"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

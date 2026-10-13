@@ -4595,6 +4595,9 @@ msgstr "Ekstern kommando"
 msgid "External command line execution"
 msgstr "Udf&ørelse af ekstern kommandolinje"
 
+msgid "Extract"
+msgstr "Uddrag"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Udpak filer"
@@ -8058,6 +8061,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Pak"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

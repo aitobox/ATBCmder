@@ -4594,6 +4594,9 @@ msgstr "Externí příkaz"
 msgid "External command line execution"
 msgstr "Spuštění externího příkazového řádku"
 
+msgid "Extract"
+msgstr "Extrakt"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Extrahovat soubory"
@@ -8057,6 +8060,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Pack"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

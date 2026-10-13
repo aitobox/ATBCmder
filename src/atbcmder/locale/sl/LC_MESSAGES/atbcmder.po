@@ -4617,6 +4617,9 @@ msgstr "Zunanji ukaz"
 msgid "External command line execution"
 msgstr "Zunanje izvajanje ukazne vrstice"
 
+msgid "Extract"
+msgstr "Izvleček"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Ekstrahiraj datoteke"
@@ -8088,6 +8091,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Pack"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

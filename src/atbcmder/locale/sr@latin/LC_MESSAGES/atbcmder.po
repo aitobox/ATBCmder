@@ -4613,6 +4613,9 @@ msgstr "Екстерна команда"
 msgid "External command line execution"
 msgstr "Екстерно извршавање командне линије"
 
+msgid "Extract"
+msgstr "Екстракт"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Ектрацт Филес"
@@ -8079,6 +8082,9 @@ msgstr "ПДФ"
 
 msgid "PID"
 msgstr "ПИД"
+
+msgid "Pack"
+msgstr "Пацк"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

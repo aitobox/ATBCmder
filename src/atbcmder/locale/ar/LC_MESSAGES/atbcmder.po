@@ -3730,6 +3730,9 @@ msgstr "أمر خارجي"
 msgid "External command line execution"
 msgstr "تنفيذ سطر الأوامر الخارجي"
 
+msgid "Extract"
+msgstr "استخراج"
+
 msgid "Extract Files"
 msgstr "استخراج الملفات"
 
@@ -6437,6 +6440,9 @@ msgstr "قوات الدفاع الشعبي"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "حزمة"
 
 msgid "Pack Files"
 msgstr "حزمة الملفات"

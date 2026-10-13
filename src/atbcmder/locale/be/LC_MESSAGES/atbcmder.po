@@ -4611,6 +4611,9 @@ msgstr "Знешняя каманда"
 msgid "External command line execution"
 msgstr "Выкананне вонкавага загаднага радка"
 
+msgid "Extract"
+msgstr "Вытрымка"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Выманне файлаў"
@@ -8085,6 +8088,9 @@ msgstr "PDF"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Пакаваць"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

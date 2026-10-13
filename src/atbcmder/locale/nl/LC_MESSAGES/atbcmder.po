@@ -4636,6 +4636,9 @@ msgstr "Externe opdracht"
 msgid "External command line execution"
 msgstr "Externe uitvoering van opdrachtregel"
 
+msgid "Extract"
+msgstr "Uittreksel"
+
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Extract Files"
 msgstr "Bestanden uitpakken"
@@ -8115,6 +8118,9 @@ msgstr "Pdf"
 
 msgid "PID"
 msgstr "PID"
+
+msgid "Pack"
+msgstr "Pak"
 
 #: src/atbcmder/ui/archive_dlg.py:213 src/atbcmder/ui/archive_dlg.py:446
 msgid "Pack Files"

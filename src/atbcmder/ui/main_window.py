@@ -4514,6 +4514,9 @@ class MainWindow(QMainWindow):
         if not worker or not dialog:
             return
 
+        if hasattr(dialog, "_is_backgrounded"):
+            dialog._is_backgrounded = False
+
         # Re-connect dialog control signals
         try:
             dialog.cancel_requested.connect(worker.cancel)
@@ -6986,6 +6989,7 @@ class MainWindow(QMainWindow):
             worker = dlg.worker
             if worker is None:
                 return
+            dlg._is_backgrounded = True
             # Disconnect dialog controls from the worker (same pattern as copy/move).
             try:
                 dlg.cancel_requested.disconnect()
@@ -7016,8 +7020,8 @@ class MainWindow(QMainWindow):
         # Show as a standard blocking exec — worker runs in QThread inside.
         result = dlg.exec()
 
-        # If dialog accepted (success path in foreground), refresh panels.
-        if result == QDialog.DialogCode.Accepted:
+        # If dialog accepted in foreground (not merely hidden into background), refresh panels.
+        if result == QDialog.DialogCode.Accepted and getattr(dlg, "_is_backgrounded", False) is not True:
             for panel in panels_to_refresh:
                 if panel and panel.current_model():
                     panel.current_model().refresh()
@@ -7034,32 +7038,48 @@ class MainWindow(QMainWindow):
         Reuses the generic _add_background_indicator machinery but also wires
         the finished signal so panels are refreshed when the worker completes.
         """
-        # Wire finished signal to refresh panels and remove indicator.
-        def _on_finished(success: bool, message: str) -> None:
-            # Find our bg entry and remove the indicator.
-            for entry in list(self._background_ops):
-                if entry.get("worker") is worker:
-                    self._remove_bg_indicator(entry)
-                    break
-            # Refresh panels.
-            for panel in panels_to_refresh:
-                try:
-                    if panel and panel.current_model():
-                        panel.current_model().refresh()
-                except RuntimeError:
-                    pass
-            # Show error notification if the worker failed.
-            if not success and message and message not in (tr("Cancelled."), tr("Operation stopped by user.")):
-                try:
-                    from PySide6.QtWidgets import QMessageBox
-                    QMessageBox.critical(self, tr("Operation Failed"), message)
-                except RuntimeError:
-                    pass
+        # Remove any stale indicator for the same worker (e.g. if re-backgrounded).
+        for existing in list(self._background_ops):
+            if existing.get("worker") is worker:
+                self._remove_bg_indicator(existing)
 
-        if hasattr(worker, "finished_pack"):
-            worker.finished_pack.connect(_on_finished)
-        if hasattr(worker, "finished_extract"):
-            worker.finished_extract.connect(_on_finished)
+        # Wire finished signal once per worker to refresh panels and remove indicator.
+        if getattr(worker, "_bg_finish_wired", False) is not True:
+            try:
+                worker._bg_finish_wired = True
+            except AttributeError:
+                pass
+
+            def _on_finished(success: bool, message: str) -> None:
+                # Find our bg entry and remove the indicator.
+                for entry in list(self._background_ops):
+                    if entry.get("worker") is worker:
+                        self._remove_bg_indicator(entry)
+                        break
+                # Refresh panels.
+                for panel in panels_to_refresh:
+                    try:
+                        if panel and panel.current_model():
+                            panel.current_model().refresh()
+                    except RuntimeError:
+                        pass
+                # Show error notification only if still backgrounded (foreground dialog shows its own).
+                if (
+                    not success
+                    and getattr(dialog, "_is_backgrounded", True) is not False
+                    and message
+                    and message not in (tr("Cancelled."), tr("Operation stopped by user."))
+                ):
+                    try:
+                        from PySide6.QtWidgets import QMessageBox
+                        QMessageBox.critical(self, tr("Operation Failed"), message)
+                    except RuntimeError:
+                        pass
+
+            if hasattr(worker, "finished_pack"):
+                worker.finished_pack.connect(_on_finished)
+            if hasattr(worker, "finished_extract"):
+                worker.finished_extract.connect(_on_finished)
 
         # Build the mini drive-bar indicator directly (same as _add_background_indicator)
         # but keying bg_entry["worker"] on the actual worker thread so lifecycle tracking
@@ -7067,13 +7087,22 @@ class MainWindow(QMainWindow):
         from PySide6.QtWidgets import QWidget, QHBoxLayout, QProgressBar
         from PySide6.QtWidgets import QToolButton
 
+        initial_pct = 0
+        if hasattr(dialog, "progress_bar") and hasattr(dialog.progress_bar, "value"):
+            try:
+                val = dialog.progress_bar.value()
+                if isinstance(val, int):
+                    initial_pct = max(0, min(100, val))
+            except Exception:
+                pass
+
         container = QWidget(self.right_panel)
         container_layout = QHBoxLayout(container)
         container_layout.setContentsMargins(2, 0, 2, 0)
         container_layout.setSpacing(4)
 
         btn = QToolButton(container)
-        btn.setText(f"{title}  0%")
+        btn.setText(f"{title}  {initial_pct}%")
         btn.setToolTip(title)
         btn.setAutoRaise(True)
         btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
@@ -7082,7 +7111,7 @@ class MainWindow(QMainWindow):
         mini_bar.setFixedWidth(50)
         mini_bar.setFixedHeight(12)
         mini_bar.setRange(0, 100)
-        mini_bar.setValue(0)
+        mini_bar.setValue(initial_pct)
         mini_bar.setTextVisible(False)
 
         container_layout.addWidget(btn)

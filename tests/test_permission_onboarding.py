@@ -27,12 +27,9 @@ def test_permission_dialog_sandbox_state(mock_get_manager, _mock_sandboxed, _no_
     # btn_root has been removed (Guideline 2.4.5v — no root/admin access requests)
     assert not hasattr(dialog, "btn_root")
     assert dialog.btn_fda.isEnabled()
-    assert dialog.btn_home is not None
-    assert dialog.btn_home.isEnabled()
     assert dialog.btn_volumes is not None
     assert dialog.btn_volumes.isEnabled()
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
-    assert dialog.btn_home.text() == tr("Grant Access to Home Directory (~)")
     assert dialog.btn_volumes.text() == tr("Grant Access to External Disks (/Volumes)")
 
 
@@ -44,7 +41,6 @@ def test_permission_dialog_non_sandbox_state(mock_get_manager, _mock_sandboxed, 
     qtbot.addWidget(dialog)
 
     assert not hasattr(dialog, "btn_root")
-    assert dialog.btn_home is None
     assert dialog.btn_volumes is None
     assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
     mock_get_manager.assert_not_called()
@@ -66,8 +62,8 @@ def test_permission_dialog_fda_already_granted(mock_get_manager, _mock_sandboxed
 @_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
-def test_grant_home_success_emits_signal_and_covers_subfolders(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
-    """Granting Home (~) covers subfolders like ~/Desktop without showing a narrow btn_target."""
+def test_grant_volumes_chains_home_and_covers_subfolders(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
+    """Clicking btn_volumes grants /Volumes and chains Home (~) so subfolders like ~/Desktop are covered."""
     import os
     from atbcmder.utils.path_utils import real_home
 
@@ -87,23 +83,25 @@ def test_grant_home_success_emits_signal_and_covers_subfolders(mock_get_manager,
 
     # Subfolder inside ~ is promoted to real_home(), so no redundant narrow btn_target is shown
     assert dialog.btn_target is None
-    assert dialog.btn_home is not None
+    assert dialog.btn_volumes is not None
 
     received = []
     dialog.access_granted.connect(received.append)
-    qtbot.mouseClick(dialog.btn_home, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(dialog.btn_volumes, Qt.MouseButton.LeftButton)
 
-    assert not dialog.btn_home.isEnabled()
-    assert dialog.btn_home.text() == tr("Home Directory Access Granted ✓")
-    mock_mgr.request_access.assert_called_once_with(home, dialog)
-    assert received == [home]
+    assert not dialog.btn_volumes.isEnabled()
+    assert dialog.btn_volumes.text() == tr("External Disks Access Granted ✓")
+    assert received == ["/Volumes", home]
 
 
 @_NO_FDA
 @patch("atbcmder.ui.permission_onboarding.is_sandboxed", return_value=True)
 @patch("atbcmder.ui.permission_onboarding.get_bookmark_manager")
 def test_grant_volumes_success_emits_signal(mock_get_manager, _mock_sandboxed, _no_fda, qtbot):
-    """Successful /Volumes grant emits access_granted signal."""
+    """Successful /Volumes grant emits access_granted signal for /Volumes and Home (~)."""
+    from atbcmder.utils.path_utils import real_home
+
+    home = real_home()
     mock_mgr = mock_get_manager.return_value
     granted_paths = set()
     mock_mgr.has_access_to.side_effect = lambda path: path in granted_paths
@@ -120,8 +118,7 @@ def test_grant_volumes_success_emits_signal(mock_get_manager, _mock_sandboxed, _
 
     assert not dialog.btn_volumes.isEnabled()
     assert dialog.btn_volumes.text() == tr("External Disks Access Granted ✓")
-    mock_mgr.request_access.assert_called_once_with("/Volumes", dialog)
-    assert received == ["/Volumes"]
+    assert received == ["/Volumes", home]
 
 
 @_NO_FDA

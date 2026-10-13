@@ -131,17 +131,6 @@ class PermissionOnboardingDialog(QDialog):
         layout.addWidget(self.btn_fda)
 
         if self._sandboxed:
-            self.btn_home: QPushButton | None = QPushButton(
-                tr("Grant Access to Home Directory (~)")
-            )
-            self.btn_home.setToolTip(
-                tr(
-                    "Recommended: Unlocks your entire Home folder (Desktop, Downloads, Documents, Pictures, etc.) in one click!"
-                )
-            )
-            self.btn_home.clicked.connect(self._grant_home)
-            layout.addWidget(self.btn_home)
-
             self.btn_volumes: QPushButton | None = QPushButton(
                 tr("Grant Access to External Disks (/Volumes)")
             )
@@ -154,7 +143,6 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_volumes.clicked.connect(self._grant_volumes)
             layout.addWidget(self.btn_volumes)
         else:
-            self.btn_home = None
             self.btn_volumes = None
 
         # --- Specific target folder via NSOpenPanel (only when outside ~ and /Volumes) ---
@@ -276,12 +264,15 @@ class PermissionOnboardingDialog(QDialog):
     def _update_button_states(self) -> None:
         if self._sandboxed:
             mgr = get_bookmark_manager()
-            if self.btn_home and mgr.has_access_to(self._home_path):
-                self.btn_home.setText(tr("Home Directory Access Granted ✓"))
-                self.btn_home.setEnabled(False)
-            if self.btn_volumes and mgr.has_access_to("/Volumes"):
-                self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
-                self.btn_volumes.setEnabled(False)
+            has_vol = mgr.has_access_to("/Volumes")
+            has_home = mgr.has_access_to(self._home_path)
+            if self.btn_volumes:
+                if has_vol and has_home:
+                    self.btn_volumes.setText(tr("External Disks Access Granted ✓"))
+                    self.btn_volumes.setEnabled(False)
+                elif has_vol and not has_home:
+                    self.btn_volumes.setText(tr("Grant Access to Home Directory (~)"))
+                    self.btn_volumes.setEnabled(True)
             target_check = self._promoted_target or self.target_path
             if self.btn_target and target_check and mgr.has_access_to(target_check):
                 self.btn_target.setText(tr("Folder Access Granted ✓"))
@@ -407,24 +398,36 @@ class PermissionOnboardingDialog(QDialog):
         # (some users enable it without restarting when the process already has the token).
         self._update_button_states()
 
-    def _grant_home(self) -> None:
-        mgr = get_bookmark_manager()
-        if mgr.request_access(self._home_path, self):
-            self._update_button_states()
-            self.access_granted.emit(self._home_path)
-            self._auto_accept_if_target_granted()
-        else:
-            QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
-
     def _grant_volumes(self) -> None:
         mgr = get_bookmark_manager()
-        if mgr.request_access("/Volumes", self):
-            self._update_button_states()
-            self.access_granted.emit("/Volumes")
-            # Auto-close and let the caller refresh if it was opened from a file panel.
+        granted_any = False
+
+        # Step 1: Request /Volumes if not already granted.
+        # (If the user selects 'Macintosh HD' inside /Volumes, this single step
+        # resolves to '/' and unlocks both /Volumes and ~ simultaneously!)
+        if not mgr.has_access_to("/Volumes"):
+            if mgr.request_access("/Volumes", self):
+                granted_any = True
+                self.access_granted.emit("/Volumes")
+            else:
+                QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
+                return
+
+        # Step 2: If Personal Home (~) is still not covered (e.g. user clicked
+        # Grant Access directly on /Volumes without selecting Macintosh HD),
+        # automatically chain the Home directory request so both are unlocked
+        # from this single button click.
+        if not mgr.has_access_to(self._home_path):
+            if mgr.request_access(self._home_path, self):
+                granted_any = True
+                self.access_granted.emit(self._home_path)
+            elif not granted_any:
+                QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
+                return
+
+        self._update_button_states()
+        if granted_any:
             self._auto_accept_if_target_granted()
-        else:
-            QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 
     def _grant_target_deferred(self) -> None:
         """Defer the NSOpenPanel call so the Qt event loop is idle first.

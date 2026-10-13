@@ -108,21 +108,33 @@ class CloudAuthManager:
     # --- Keyring Token Persistence -------------------------------------------
 
     def save_tokens(self, provider: str, account_id: str, refresh_token: str) -> None:
-        """Store the refresh token securely in the OS keychain."""
+        """Store the refresh token securely in the OS keychain.
+
+        Raises :class:`RuntimeError` if the keyring backend is unavailable so
+        callers can surface the failure to the user rather than silently losing
+        the token.
+        """
         if not HAS_KEYRING:
-            logger.warning("keyring module not available, cannot securely persist token")
-            return
-        key = f"{provider.lower()}:{account_id.lower()}:refresh_token"
+            raise RuntimeError(
+                tr(
+                    "The 'keyring' module is not available. "
+                    "OAuth tokens cannot be saved securely. "
+                    "Install it with: pip install keyring"
+                )
+            )
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
         try:
             keyring.set_password(KEYRING_SERVICE, key, refresh_token)
         except Exception as ex:
-            logger.error("Failed to save cloud token to keyring: %s", ex)
+            raise RuntimeError(
+                tr("Failed to save cloud token to keyring: %s") % ex
+            ) from ex
 
     def load_tokens(self, provider: str, account_id: str) -> Optional[str]:
         """Retrieve the refresh token from the OS keychain."""
         if not HAS_KEYRING:
             return None
-        key = f"{provider.lower()}:{account_id.lower()}:refresh_token"
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
         try:
             return keyring.get_password(KEYRING_SERVICE, key)
         except Exception as ex:
@@ -133,7 +145,7 @@ class CloudAuthManager:
         """Delete the refresh token from the OS keychain."""
         if not HAS_KEYRING:
             return
-        key = f"{provider.lower()}:{account_id.lower()}:refresh_token"
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
         try:
             keyring.delete_password(KEYRING_SERVICE, key)
         except Exception:

@@ -379,21 +379,28 @@ class NetworkConnectionDialog(QDialog):
         port = 0
         if self.port_edit.text().strip().isdigit():
             port = int(self.port_edit.text().strip())
-            
+
         label = self.label_edit.text().strip()
         scheme = self.scheme_combo.currentText()
+        is_cloud = scheme in ("gdrive", "dropbox")
+
+        # Normalize cloud account email: strip whitespace and lowercase so
+        # the Keychain key always matches regardless of how the user typed it.
+        raw_user = self.user_edit.text().strip()
+        user = raw_user.lower() if is_cloud else raw_user
+
         if not label:
-            if scheme in ("gdrive", "dropbox"):
-                label = f"{scheme.upper()} ({self.user_edit.text()})"
+            if is_cloud:
+                label = f"{scheme.upper()} ({user})"
             else:
-                label = f"{self.user_edit.text()}@{self.host_edit.text()}"
-            
+                label = f"{user}@{self.host_edit.text()}"
+
         return ConnectionConfig(
             label=label,
             scheme=scheme,
             host=self.host_edit.text().strip(),
             port=port,
-            user=self.user_edit.text().strip(),
+            user=user,
             password=self.pass_edit.text(),
             remote_path=self.path_edit.text().strip() or "/",
             save_password=self.remember_cb.isChecked(),

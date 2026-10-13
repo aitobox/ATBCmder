@@ -501,3 +501,14 @@ class NetworkConnectionDialog(QDialog):
             
         super().accept()
 
+    def closeEvent(self, event) -> None:
+        """Stop the OAuth worker thread (and its loopback server) on dialog close.
+
+        Without this, closing the dialog mid-OAuth flow would leave the loopback
+        HTTP server running for up to 5 minutes (the configured timeout).
+        """
+        if self.oauth_worker is not None and self.oauth_worker.isRunning():
+            self.oauth_worker.quit()
+            self.oauth_worker.wait(2000)
+        super().closeEvent(event)
+

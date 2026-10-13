@@ -273,6 +273,22 @@ class GDriveVFS(BaseNetworkVFS):
 
     # --- File Transfer --------------------------------------------------------
 
+    def _find_child_id(self, parent_id: str, name: str) -> Optional[str]:
+        """Return the fileId of the first non-trashed child with *name* in *parent_id*, or None."""
+        try:
+            # Escape single-quotes in the name per GDrive query syntax
+            safe_name = name.replace("'", "\\'")
+            q = (
+                f"'{parent_id}' in parents"
+                f" and name = '{safe_name}'"
+                f" and trashed = false"
+            )
+            resp = self._service.files().list(q=q, fields="files(id)", pageSize=1).execute()
+            files = resp.get("files", [])
+            return files[0]["id"] if files else None
+        except Exception:
+            return None
+
     def download(
         self,
         remote_path: str,
@@ -335,12 +351,28 @@ class GDriveVFS(BaseNetworkVFS):
             return False
 
         try:
-            file_metadata = {
-                "name": target_name,
-                "parents": [parent_id],
-            }
             media = MediaFileUpload(local_path, resumable=True)
-            request = self._service.files().create(body=file_metadata, media_body=media, fields="id")
+
+            # Check if a file with the same name already exists in the parent.
+            # GDrive allows multiple files with the same name; we use update()
+            # to overwrite rather than create(), which would produce a duplicate.
+            existing_id = self._find_child_id(parent_id, target_name)
+
+            if existing_id:
+                # Update content of the existing file (name / parents unchanged).
+                request = self._service.files().update(
+                    fileId=existing_id,
+                    media_body=media,
+                    fields="id",
+                )
+            else:
+                file_metadata = {
+                    "name": target_name,
+                    "parents": [parent_id],
+                }
+                request = self._service.files().create(
+                    body=file_metadata, media_body=media, fields="id"
+                )
 
             response = None
             while response is None:

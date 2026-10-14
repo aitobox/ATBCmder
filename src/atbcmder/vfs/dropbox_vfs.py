@@ -31,6 +31,8 @@ from atbcmder.vfs.cloud_auth import (
     DEFAULT_DROPBOX_APP_KEY,
     DEFAULT_DROPBOX_APP_SECRET,
     VFSAuthExpiredError,
+    get_client_credentials,
+    is_placeholder_credential,
 )
 from atbcmder.core.i18n import tr
 
@@ -50,9 +52,30 @@ class DropboxVFS(BaseNetworkVFS):
         custom_client_secret: str = "",
     ) -> None:
         super().__init__(url, password)
-        self._app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
-        self._app_secret = custom_client_secret or DEFAULT_DROPBOX_APP_SECRET
+        cid = (custom_client_id or "").strip()
+        sec = (custom_client_secret or "").strip()
+
+        if not cid or is_placeholder_credential(cid):
+            # Check ConnectionManager for saved credentials matching this user
+            try:
+                from atbcmder.vfs.connection_manager import ConnectionManager
+                cm = ConnectionManager()
+                for conn in cm.list_connections():
+                    if conn.scheme == "dropbox" and (conn.user == url.user or not conn.user or not url.user):
+                        if conn.custom_client_id and not is_placeholder_credential(conn.custom_client_id):
+                            cid = conn.custom_client_id.strip()
+                            sec = conn.custom_client_secret.strip()
+                            break
+            except Exception:
+                pass
+
+        if not cid or is_placeholder_credential(cid):
+            cid, sec = get_client_credentials("dropbox", cid, sec)
+
+        self._app_key = cid or DEFAULT_DROPBOX_APP_KEY
+        self._app_secret = sec or DEFAULT_DROPBOX_APP_SECRET
         self._client: Any = None
+
 
     def connect(self) -> bool:
         if not HAS_DROPBOX:

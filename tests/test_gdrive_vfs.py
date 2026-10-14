@@ -131,3 +131,48 @@ def test_gdrive_soft_delete(mock_google_drive):
     success = vfs.remove("/old_data.txt")
     assert success is True
     files_mock.update.assert_called_with(fileId="file_to_delete", body={"trashed": True})
+
+
+def test_gdrive_credentials_from_connection_manager(mock_google_drive, monkeypatch):
+    """Verify that GDriveVFS resolves custom_client_id from ConnectionManager when not passed."""
+    from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
+
+    test_conn = ConnectionConfig(
+        label="My GDrive",
+        scheme="gdrive",
+        user="test_cm_user@gmail.com",
+        custom_client_id="my-custom-cid.apps.googleusercontent.com",
+        custom_client_secret="my-custom-sec",
+    )
+    monkeypatch.setattr(ConnectionManager, "list_connections", lambda self: [test_conn])
+
+    url = VFSURL(scheme="gdrive", user="test_cm_user@gmail.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs._client_id == "my-custom-cid.apps.googleusercontent.com"
+    assert vfs._client_secret == "my-custom-sec"
+
+
+def test_session_cache_passes_cloud_credentials(mock_google_drive, monkeypatch):
+    """Verify that VFSSessionCache.get_or_connect passes custom_client_id and secret."""
+    from atbcmder.vfs.connection_manager import ConnectionConfig, ConnectionManager
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    test_conn = ConnectionConfig(
+        label="Cloud Connection",
+        scheme="gdrive",
+        user="cloud_user@gmail.com",
+        custom_client_id="cm-client-id-999.apps.googleusercontent.com",
+        custom_client_secret="cm-secret-888",
+    )
+    monkeypatch.setattr(ConnectionManager, "list_connections", lambda self: [test_conn])
+
+    uri = "vfs://gdrive://cloud_user@gmail.com/"
+    driver = VFSSessionCache.get_or_connect(uri)
+    try:
+        assert driver is not None
+        assert driver.is_connected is True
+        assert driver._client_id == "cm-client-id-999.apps.googleusercontent.com"
+        assert driver._client_secret == "cm-secret-888"
+    finally:
+        VFSSessionCache.disconnect(uri)
+

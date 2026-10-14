@@ -24,6 +24,8 @@ from atbcmder.vfs.cloud_auth import (
     DEFAULT_GDRIVE_CLIENT_ID,
     DEFAULT_GDRIVE_CLIENT_SECRET,
     VFSAuthExpiredError,
+    get_client_credentials,
+    is_placeholder_credential,
 )
 from atbcmder.core.i18n import tr
 
@@ -77,12 +79,33 @@ class GDriveVFS(BaseNetworkVFS):
         custom_client_secret: str = "",
     ) -> None:
         super().__init__(url, password)
-        self._client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
-        self._client_secret = custom_client_secret or DEFAULT_GDRIVE_CLIENT_SECRET
+        cid = (custom_client_id or "").strip()
+        sec = (custom_client_secret or "").strip()
+
+        if not cid or is_placeholder_credential(cid):
+            # Check ConnectionManager for saved credentials matching this user
+            try:
+                from atbcmder.vfs.connection_manager import ConnectionManager
+                cm = ConnectionManager()
+                for conn in cm.list_connections():
+                    if conn.scheme == "gdrive" and (conn.user == url.user or not conn.user or not url.user):
+                        if conn.custom_client_id and not is_placeholder_credential(conn.custom_client_id):
+                            cid = conn.custom_client_id.strip()
+                            sec = conn.custom_client_secret.strip()
+                            break
+            except Exception:
+                pass
+
+        if not cid or is_placeholder_credential(cid):
+            cid, sec = get_client_credentials("gdrive", cid, sec)
+
+        self._client_id = cid or DEFAULT_GDRIVE_CLIENT_ID
+        self._client_secret = sec or DEFAULT_GDRIVE_CLIENT_SECRET
         self._service: Any = None
         self._path_cache: dict[str, str] = {"/": "root", "": "root"}
         self._meta_cache: dict[str, dict] = {}
         self._dir_entries_cache: dict[str, list[RemoteEntry]] = {}
+
 
     def connect(self) -> bool:
         if not HAS_GOOGLE_API:
@@ -111,16 +134,27 @@ class GDriveVFS(BaseNetworkVFS):
             self._service = build("drive", "v3", credentials=creds)
             # Eagerly probe to detect revoked/expired tokens at connect time
             # rather than silently succeeding and failing on the first real call.
-            try:
-                self._service.about().get(fields="user").execute()
-            except Exception as probe_ex:
-                err_msg = str(probe_ex)
-                if "invalid_grant" in err_msg or "Token has been expired" in err_msg or "401" in err_msg:
-                    raise VFSAuthExpiredError(
-                        tr("Google Drive token has expired or been revoked for %s. "
-                           "Please re-authorize in Network Connection Manager.") % self._url.user
-                    )
-                raise
+            probe_success = False
+            last_probe_err: Optional[Exception] = None
+            for attempt in range(self.MAX_RETRIES):
+                try:
+                    self._service.about().get(fields="user").execute()
+                    probe_success = True
+                    break
+                except Exception as probe_ex:
+                    err_msg = str(probe_ex)
+                    if "invalid_grant" in err_msg or "Token has been expired" in err_msg or "401" in err_msg:
+                        raise VFSAuthExpiredError(
+                            tr("Google Drive token has expired or been revoked for %s. "
+                               "Please re-authorize in Network Connection Manager.") % self._url.user
+                        )
+                    last_probe_err = probe_ex
+                    if attempt < self.MAX_RETRIES - 1:
+                        time.sleep(0.5)
+
+            if not probe_success and last_probe_err:
+                raise last_probe_err
+
             self._connected = True
             return True
         except VFSAuthExpiredError:

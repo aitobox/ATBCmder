@@ -11,6 +11,8 @@ class _VFSSessionCache:
         self._sessions: dict[str, BaseNetworkVFS] = {}
         self._temp_passwords: dict[str, str] = {}
         self._temp_private_keys: dict[str, str] = {}
+        self._temp_client_credentials: dict[str, tuple[str, str]] = {}
+        self.last_error: str = ""
         self._lock = threading.Lock()
 
     def _get_key(self, url_obj) -> str:
@@ -36,6 +38,18 @@ class _VFSSessionCache:
             key = self._get_key(url_obj)
             with self._lock:
                 self._temp_private_keys[key] = private_key
+
+    def register_temp_client_credentials(self, uri: str, client_id: str, client_secret: str) -> None:
+        url_obj = parse_vfs_url(uri)
+        if url_obj:
+            key = self._get_key(url_obj)
+            with self._lock:
+                self._temp_client_credentials[key] = (client_id, client_secret)
+
+    def get_temp_client_credentials(self, key: str) -> tuple[str, str]:
+        """Return the temporary (session-only) client credentials for *key*, or ('', '')."""
+        with self._lock:
+            return self._temp_client_credentials.get(key, ("", ""))
 
 
     # --- Issue 6: public accessor methods (avoids callers touching private attrs) ---
@@ -92,6 +106,7 @@ class _VFSSessionCache:
             return list(self._temp_private_keys.items())
 
     def get_or_connect(self, uri: str) -> Optional[BaseNetworkVFS]:
+        self.last_error = ""
         url_obj = parse_vfs_url(uri)
         if not url_obj:
             return None
@@ -107,17 +122,27 @@ class _VFSSessionCache:
                 if key in self._temp_private_keys:
                     url_obj.private_key = self._temp_private_keys[key]
 
-
-        # Look up password and private_key from ConnectionManager
+        # Look up password, private_key, and cloud client credentials from ConnectionManager
         # password is read via get_password(label) from keyring
+        matched_conn = None
         try:
             from atbcmder.vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
             for conn in cm.list_connections():
-                if (conn.scheme == url_obj.scheme and
+                if url_obj.scheme in ("gdrive", "dropbox"):
+                    is_match = (
+                        conn.scheme == url_obj.scheme and
+                        (conn.user == url_obj.user or not conn.user or not url_obj.user)
+                    )
+                else:
+                    is_match = (
+                        conn.scheme == url_obj.scheme and
                         conn.host == url_obj.host and
                         (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
-                        conn.port == url_obj.port):
+                        conn.port == url_obj.port
+                    )
+                if is_match:
+                    matched_conn = conn
                     if not url_obj.password:
                         pwd = cm.get_password(conn.label)  # reads from keyring
                         if pwd:
@@ -140,6 +165,20 @@ class _VFSSessionCache:
         kwargs = {}
         if url_obj.scheme == "sftp" and url_obj.private_key:
             kwargs["private_key"] = url_obj.private_key
+
+        if url_obj.scheme in ("gdrive", "dropbox"):
+            custom_cid = ""
+            custom_sec = ""
+            with self._lock:
+                if key in self._temp_client_credentials:
+                    custom_cid, custom_sec = self._temp_client_credentials[key]
+            if not custom_cid and matched_conn:
+                custom_cid = getattr(matched_conn, "custom_client_id", "")
+                custom_sec = getattr(matched_conn, "custom_client_secret", "")
+            if custom_cid:
+                kwargs["custom_client_id"] = custom_cid
+            if custom_sec:
+                kwargs["custom_client_secret"] = custom_sec
 
         driver = create_driver(url_obj, **kwargs)
         if driver and driver.connect():
@@ -166,6 +205,13 @@ class _VFSSessionCache:
                 except Exception:
                     pass
             return active_driver
+
+        if driver:
+            self.last_error = getattr(driver, "last_error", "") or ""
+            try:
+                driver.close()
+            except Exception:
+                pass
         return None
 
     def disconnect(self, uri: str) -> None:

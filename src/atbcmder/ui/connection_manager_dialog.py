@@ -35,11 +35,21 @@ class _TestWorker(QThread):
     done = Signal(bool, str)
     _host_key_confirm = Signal(str, str, str)  # hostname, fingerprint, key_type
 
-    def __init__(self, uri: str, password: str, private_key: str = "", parent_widget=None) -> None:
+    def __init__(
+        self,
+        uri: str,
+        password: str,
+        private_key: str = "",
+        custom_client_id: str = "",
+        custom_client_secret: str = "",
+        parent_widget=None,
+    ) -> None:
         super().__init__()
         self._uri = uri
         self._password = password
         self._private_key = private_key
+        self._custom_client_id = custom_client_id
+        self._custom_client_secret = custom_client_secret
         self._parent_widget = parent_widget
         self._host_key_decision: bool = False
 
@@ -85,6 +95,11 @@ class _TestWorker(QThread):
             kwargs["host_key_callback"] = self._host_key_callback
             if self._private_key:
                 kwargs["private_key"] = self._private_key
+        elif url_obj.scheme in ("gdrive", "dropbox"):
+            if self._custom_client_id:
+                kwargs["custom_client_id"] = self._custom_client_id
+            if self._custom_client_secret:
+                kwargs["custom_client_secret"] = self._custom_client_secret
         driver = create_driver(url_obj, **kwargs)
         if not driver:
             self.done.emit(False, safe_tr("No driver for scheme: %s", url_obj.scheme))
@@ -798,6 +813,8 @@ class ConnectionManagerDialog(QDialog):
             cfg.uri,
             cfg.password,
             private_key=cfg.private_key,
+            custom_client_id=cfg.custom_client_id,
+            custom_client_secret=cfg.custom_client_secret,
             parent_widget=self,
         )
         self._test_worker.done.connect(self._on_test_done)
@@ -821,6 +838,8 @@ class ConnectionManagerDialog(QDialog):
             VFSSessionCache.register_temp_password(cfg.uri, cfg.password)
         if cfg.private_key:
             VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
+        if cfg.custom_client_id:
+            VFSSessionCache.register_temp_client_credentials(cfg.uri, cfg.custom_client_id, cfg.custom_client_secret)
         self.connect_uri = cfg.uri
         self.accept()
 

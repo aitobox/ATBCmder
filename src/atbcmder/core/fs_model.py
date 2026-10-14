@@ -549,9 +549,12 @@ class DirectoryLoader(QThread):
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
         if not driver:
+            err = getattr(VFSSessionCache, "last_error", "")
             if scheme == "smb" and (not url_obj or url_obj.path in ("/", "//", "")):
                 host_str = url_obj.host if url_obj else "host"
                 msg = tr("SMB connection requires a share name in path (e.g. smb://%s/ShareName)") % host_str
+            elif err:
+                msg = f"{tr('Could not connect to network server \'%s\'. Check host, credentials, or path.') % vfs_uri} ({err})"
             else:
                 msg = tr("Could not connect to network server '%s'. Check host, credentials, or path.") % vfs_uri
             self.error.emit(msg, vfs_uri)

@@ -95,18 +95,23 @@ def test_connection_manager_edit_panel_cloud_form_adaptation(qapp):
     assert panel.port_edit.isHidden()
     assert panel.remember_cb.isHidden()
     assert not panel.oauth_btn.isHidden()
+    assert not panel.client_id_edit.isHidden()
+    assert not panel.client_secret_edit.isHidden()
     assert panel.user_row_label.text() in ("Account:", "账号:")
 
     # Switch to Dropbox
     panel.scheme_combo.setCurrentText("dropbox")
     assert panel.host_edit.isHidden()
     assert not panel.oauth_btn.isHidden()
+    assert not panel.client_id_edit.isHidden()
 
     # Switch back to WebDAV
     panel.scheme_combo.setCurrentText("webdav")
     assert not panel.host_edit.isHidden()
     assert not panel.pass_edit.isHidden()
     assert panel.oauth_btn.isHidden()
+    assert panel.client_id_edit.isHidden()
+    assert panel.client_secret_edit.isHidden()
     assert panel.user_row_label.text() in ("Username:", "用户名:")
 
 
@@ -116,11 +121,15 @@ def test_connection_manager_edit_panel_build_cloud_config(qapp):
     panel.setEnabled(True)
     panel.scheme_combo.setCurrentText("gdrive")
     panel.user_edit.setText("  TestUser@Gmail.Com  ")
+    panel.client_id_edit.setText("my_client_id_999")
+    panel.client_secret_edit.setText("my_secret_888")
     cfg = panel.build()
 
     assert cfg.scheme == "gdrive"
     assert cfg.user == "testuser@gmail.com"
     assert cfg.label == "GDRIVE (testuser@gmail.com)"
+    assert cfg.custom_client_id == "my_client_id_999"
+    assert cfg.custom_client_secret == "my_secret_888"
 
 
 def test_connection_manager_edit_panel_private_key(qapp):
@@ -212,3 +221,24 @@ def test_connection_manager_dialog_save_and_connect_cloud(qapp, monkeypatch):
 
     dlg._on_connect()
     assert dlg.connect_uri == "vfs://gdrive://user@gmail.com/Documents"
+
+
+def test_connection_manager_dialog_start_oauth_guards_against_placeholder(qapp, monkeypatch):
+    """Clicking Log in with Browser when client_id is placeholder shows warning in ConnectionManagerDialog."""
+    from PySide6.QtWidgets import QMessageBox
+
+    warn_called = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda parent, title, text: warn_called.append((title, text)))
+    monkeypatch.delenv("GOOGLE_CLIENT_ID", raising=False)
+    monkeypatch.delenv("ATBCMDER_GDRIVE_CLIENT_ID", raising=False)
+
+    dlg = ConnectionManagerDialog()
+    dlg._edit.setEnabled(True)
+    dlg._edit.scheme_combo.setCurrentText("gdrive")
+    dlg._edit.client_id_edit.clear()
+
+    dlg._edit._start_oauth_flow()
+    assert len(warn_called) == 1
+    assert "OAuth Credentials Required" in warn_called[0][0]
+    assert dlg._edit.oauth_worker is None
+

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import http.server
 import logging
+import os
 import socket
 import threading
 import urllib.parse
@@ -36,7 +37,8 @@ KEYRING_SERVICE = "ATBCmder_VFS"
 #   - Add redirect URI: http://127.0.0.1  (Dropbox allows any loopback port)
 #
 # Users can also override credentials in the "Advanced Settings" section of
-# the Network Connection Dialog (custom_client_id / custom_client_secret).
+# the Network Connection Dialog (custom_client_id / custom_client_secret),
+# or via environment variables (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET).
 # ---------------------------------------------------------------------------
 DEFAULT_GDRIVE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
 DEFAULT_GDRIVE_CLIENT_SECRET = "YOUR_GOOGLE_CLIENT_SECRET"
@@ -46,6 +48,89 @@ DEFAULT_DROPBOX_APP_SECRET = "YOUR_DROPBOX_APP_SECRET"
 GDRIVE_SCOPES = [
     "https://www.googleapis.com/auth/drive",
 ]
+
+
+def is_placeholder_credential(val: Optional[str]) -> bool:
+    """Return True if the credential is empty or an unconfigured placeholder."""
+    if not val:
+        return True
+    v = val.strip()
+    if not v:
+        return True
+    return (
+        v.startswith("YOUR_")
+        or "YOUR_GOOGLE" in v
+        or "YOUR_DROPBOX" in v
+        or v == "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+        or v == "YOUR_GOOGLE_CLIENT_SECRET"
+        or v == "YOUR_DROPBOX_APP_KEY"
+        or v == "YOUR_DROPBOX_APP_SECRET"
+    )
+
+
+def get_client_credentials(
+    provider: str,
+    custom_client_id: str = "",
+    custom_client_secret: str = "",
+) -> tuple[str, str]:
+    """
+    Resolve client credentials for a given cloud provider in prioritized order:
+    1. custom_client_id / custom_client_secret passed directly (if not placeholder)
+    2. Environment variables (ATBCMDER_*, GOOGLE_*, DROPBOX_*)
+    3. Application Config (atbcmder.xml)
+    4. Default constants (which may be placeholders)
+    """
+    provider = provider.lower()
+    cid = (custom_client_id or "").strip()
+    sec = (custom_client_secret or "").strip()
+
+    if cid and not is_placeholder_credential(cid):
+        return cid, sec
+
+    def _env(keys: list[str]) -> str:
+        for k in keys:
+            val = os.environ.get(k, "").strip()
+            if val and not is_placeholder_credential(val):
+                return val
+        return ""
+
+    if provider == "gdrive":
+        env_cid = _env(["ATBCMDER_GDRIVE_CLIENT_ID", "GOOGLE_CLIENT_ID", "GDRIVE_CLIENT_ID"])
+        env_sec = _env(["ATBCMDER_GDRIVE_CLIENT_SECRET", "GOOGLE_CLIENT_SECRET", "GDRIVE_CLIENT_SECRET"])
+        if env_cid:
+            return env_cid, env_sec
+
+        try:
+            from atbcmder.core.config import Config
+            cfg = Config()
+            cfg_cid = (cfg.get("network", "gdrive_client_id", default="") or "").strip()
+            cfg_sec = (cfg.get("network", "gdrive_client_secret", default="") or "").strip()
+            if cfg_cid and not is_placeholder_credential(cfg_cid):
+                return cfg_cid, cfg_sec
+        except Exception:
+            pass
+
+        return DEFAULT_GDRIVE_CLIENT_ID, DEFAULT_GDRIVE_CLIENT_SECRET
+
+    elif provider == "dropbox":
+        env_cid = _env(["ATBCMDER_DROPBOX_APP_KEY", "DROPBOX_APP_KEY"])
+        env_sec = _env(["ATBCMDER_DROPBOX_APP_SECRET", "DROPBOX_APP_SECRET"])
+        if env_cid:
+            return env_cid, env_sec
+
+        try:
+            from atbcmder.core.config import Config
+            cfg = Config()
+            cfg_cid = (cfg.get("network", "dropbox_app_key", default="") or "").strip()
+            cfg_sec = (cfg.get("network", "dropbox_app_secret", default="") or "").strip()
+            if cfg_cid and not is_placeholder_credential(cfg_cid):
+                return cfg_cid, cfg_sec
+        except Exception:
+            pass
+
+        return DEFAULT_DROPBOX_APP_KEY, DEFAULT_DROPBOX_APP_SECRET
+
+    return "", ""
 
 
 class VFSAuthExpiredError(Exception):
@@ -237,8 +322,17 @@ class CloudAuthManager:
     ) -> str:
         """Generate the authorization URL to open in the user's browser."""
         provider = provider.lower()
+        client_id, client_secret = get_client_credentials(
+            provider, custom_client_id=custom_client_id, custom_client_secret=custom_client_secret
+        )
+
+        if is_placeholder_credential(client_id):
+            raise ValueError(
+                tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID in settings or environment.")
+                % provider
+            )
+
         if provider == "gdrive":
-            client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
             params = {
                 "client_id": client_id,
                 "redirect_uri": redirect_uri,
@@ -251,9 +345,8 @@ class CloudAuthManager:
             return f"https://accounts.google.com/o/oauth2/v2/auth?{urllib.parse.urlencode(params)}"
 
         elif provider == "dropbox":
-            app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
             params = {
-                "client_id": app_key,
+                "client_id": client_id,
                 "redirect_uri": redirect_uri,
                 "response_type": "code",
                 "token_access_type": "offline",
@@ -273,14 +366,22 @@ class CloudAuthManager:
     ) -> dict[str, Any]:
         """Exchange the authorization code for access and refresh tokens."""
         provider = provider.lower()
+        client_id, client_secret = get_client_credentials(
+            provider, custom_client_id=custom_client_id, custom_client_secret=custom_client_secret
+        )
+
+        if is_placeholder_credential(client_id):
+            raise ValueError(
+                tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID.")
+                % provider
+            )
+
         if provider == "gdrive":
             try:
                 from google_auth_oauthlib.flow import Flow
             except ImportError as ex:
                 raise ImportError("google_auth_oauthlib is required for Google Drive authentication") from ex
 
-            client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
-            client_secret = custom_client_secret or DEFAULT_GDRIVE_CLIENT_SECRET
             client_config = {
                 "installed": {
                     "client_id": client_id,
@@ -320,8 +421,8 @@ class CloudAuthManager:
             except ImportError as ex:
                 raise ImportError("dropbox is required for Dropbox authentication") from ex
 
-            app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
-            app_secret = custom_client_secret or DEFAULT_DROPBOX_APP_SECRET
+            app_key = client_id
+            app_secret = client_secret
 
             # Exchange code for tokens directly — DropboxOAuth2Flow requires
             # a real session store for CSRF; our loopback server validates state

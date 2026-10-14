@@ -12,7 +12,7 @@ from PySide6.QtCore import Qt, QThread, Signal, QUrl
 
 from ..vfs.registry import create_driver
 from ..vfs.base_network import parse_vfs_url
-from ..vfs.cloud_auth import CloudAuthManager
+from ..vfs.cloud_auth import CloudAuthManager, get_client_credentials, is_placeholder_credential
 from ..core.i18n import tr
 
 
@@ -244,6 +244,14 @@ class NetworkConnectionDialog(QDialog):
         oauth_layout.addStretch()
         self.oauth_row_label = QLabel(tr("OAuth:"))
 
+        self.client_id_edit = QLineEdit()
+        self.client_id_row_label = QLabel(tr("Client ID:"))
+        self.client_secret_edit = QLineEdit()
+        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.client_secret_row_label = QLabel(tr("Client Secret:"))
+        self.oauth_help_label = QLabel()
+        self.oauth_help_label.setOpenExternalLinks(True)
+
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
         
@@ -265,6 +273,9 @@ class NetworkConnectionDialog(QDialog):
         form.addRow(self.pass_row_label, self.pass_edit)
         form.addRow(self.key_row_label, key_box)
         form.addRow(self.oauth_row_label, self.oauth_box)
+        form.addRow(self.client_id_row_label, self.client_id_edit)
+        form.addRow(self.client_secret_row_label, self.client_secret_edit)
+        form.addRow("", self.oauth_help_label)
         form.addRow(self.path_row_label, self.path_edit)
         form.addRow("", self.remember_cb)
 
@@ -318,11 +329,39 @@ class NetworkConnectionDialog(QDialog):
         self.oauth_box.setVisible(is_cloud)
         self.oauth_btn.setVisible(is_cloud)
         self.oauth_row_label.setVisible(is_cloud)
+        self.client_id_edit.setVisible(is_cloud)
+        self.client_id_row_label.setVisible(is_cloud)
+        self.client_secret_edit.setVisible(is_cloud)
+        self.client_secret_row_label.setVisible(is_cloud)
+        self.oauth_help_label.setVisible(is_cloud)
 
         if is_cloud:
             self.user_row_label.setText(tr("Account:"))
             self.user_edit.setPlaceholderText(tr("Authorized Account Email"))
             self._update_oauth_status(scheme)
+            if scheme == "gdrive":
+                self.client_id_row_label.setText(tr("Client ID:"))
+                self.client_secret_row_label.setText(tr("Client Secret:"))
+                self.client_id_edit.setPlaceholderText(tr("Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"))
+                self.client_secret_edit.setPlaceholderText(tr("Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"))
+                self.oauth_help_label.setText(
+                    tr('<a href="https://console.cloud.google.com/apis/credentials">Create OAuth 2.0 credentials in Google Cloud Console</a>')
+                )
+            else:
+                self.client_id_row_label.setText(tr("App Key:"))
+                self.client_secret_row_label.setText(tr("App Secret:"))
+                self.client_id_edit.setPlaceholderText(tr("Dropbox App Key (or via DROPBOX_APP_KEY)"))
+                self.client_secret_edit.setPlaceholderText(tr("Dropbox App Secret (or via DROPBOX_APP_SECRET)"))
+                self.oauth_help_label.setText(
+                    tr('<a href="https://www.dropbox.com/developers/apps">Create app in Dropbox App Console</a>')
+                )
+
+            if not self.client_id_edit.text():
+                cid, sec = get_client_credentials(scheme)
+                if not is_placeholder_credential(cid):
+                    self.client_id_edit.setText(cid)
+                    if sec and not is_placeholder_credential(sec):
+                        self.client_secret_edit.setText(sec)
         else:
             self.user_row_label.setText(tr("Username:"))
             self.user_edit.setPlaceholderText("")
@@ -345,6 +384,28 @@ class NetworkConnectionDialog(QDialog):
 
     def _start_oauth_flow(self):
         scheme = self.scheme_combo.currentText()
+        custom_cid = self.client_id_edit.text().strip()
+        custom_sec = self.client_secret_edit.text().strip()
+
+        cid, sec = get_client_credentials(scheme, custom_cid, custom_sec)
+        if is_placeholder_credential(cid):
+            if scheme == "gdrive":
+                msg = tr(
+                    "Google Drive requires a registered OAuth 2.0 Client ID.\n\n"
+                    "To authorize access:\n"
+                    "1. Visit Google Cloud Console (https://console.cloud.google.com/apis/credentials)\n"
+                    "2. Create an OAuth 2.0 Client ID for 'Desktop application'\n"
+                    "3. Enable the Google Drive API in your Google Cloud project\n"
+                    "4. Enter your Client ID and Client Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment)."
+                )
+            else:
+                msg = tr(
+                    "Dropbox requires a registered App Key.\n\n"
+                    "Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+                )
+            QMessageBox.warning(self, tr("OAuth Credentials Required"), msg)
+            self.client_id_edit.setFocus()
+            return
 
         # If a previous OAuth flow is still running, stop it before starting a new one.
         if self.oauth_worker is not None and self.oauth_worker.isRunning():
@@ -353,7 +414,7 @@ class NetworkConnectionDialog(QDialog):
 
         self.oauth_btn.setEnabled(False)
         self.oauth_btn.setText(tr("Waiting for browser authorization..."))
-        self.oauth_worker = CloudOAuthWorker(scheme)
+        self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
         self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
         # Automatically schedule Qt object deletion after the thread finishes.
         self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
@@ -389,6 +450,8 @@ class NetworkConnectionDialog(QDialog):
         self.user_edit.setText(conn.user)
         self.pass_edit.setText(conn.password)
         self.key_edit.setText(getattr(conn, "private_key", "") or "")
+        self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
+        self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
         self.path_edit.setText(conn.remote_path)
         self.remember_cb.setChecked(conn.save_password)
         self._on_scheme_changed(conn.scheme)
@@ -423,6 +486,8 @@ class NetworkConnectionDialog(QDialog):
             remote_path=self.path_edit.text().strip() or "/",
             save_password=self.remember_cb.isChecked(),
             private_key=self.key_edit.text().strip(),
+            custom_client_id=self.client_id_edit.text().strip(),
+            custom_client_secret=self.client_secret_edit.text().strip(),
         )
 
     def _validate_config(self, cfg: ConnectionConfig) -> bool:

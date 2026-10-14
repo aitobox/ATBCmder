@@ -43,6 +43,8 @@ class ConnectionConfig:
     passive_mode: bool = True     # FTP passive mode
     verify_ssl: bool = True       # WebDAV/FTPS SSL verification
     private_key: str = ""         # SSH private key path (SFTP)
+    custom_client_id: str = ""    # Custom OAuth Client ID / App Key
+    custom_client_secret: str = "" # Custom OAuth Client Secret / App Secret
 
     @property
     def uri(self) -> str:

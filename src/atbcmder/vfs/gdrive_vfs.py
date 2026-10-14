@@ -492,10 +492,10 @@ class GDriveVFS(BaseNetworkVFS):
                     if status and progress_callback:
                         progress_callback(int(status.resumable_progress), int(status.total_size or 0))
 
-                if response and response.get("id"):
-                    self._path_cache[norm] = response["id"]
                 self._storage_quota_time = 0.0  # Force quota refresh next time
                 self._invalidate_dir(parent_dir)
+                if response and response.get("id"):
+                    self._path_cache[norm] = response["id"]
                 return True
             except Exception as ex:
                 self.last_error = str(ex)
@@ -527,9 +527,9 @@ class GDriveVFS(BaseNetworkVFS):
                 }
                 res = self._service.files().create(body=meta, fields="id").execute()
                 new_id = res.get("id")
+                self._invalidate_dir(parent_dir)
                 if new_id:
                     self._path_cache[norm] = new_id
-                self._invalidate_dir(parent_dir)
                 return True
             except Exception as ex:
                 self.last_error = str(ex)

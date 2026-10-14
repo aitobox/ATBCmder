@@ -327,4 +327,69 @@ def test_fs_model_navigate_parent_avoids_double_slash(monkeypatch):
     assert not navigated_paths[0].endswith("//")
 
 
+def test_gdrive_mkdir_root_and_cache(mock_google_drive):
+    """Verify that mkdir('/') returns True immediately, and mkdir('/newdir') caches folder id."""
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    # Root mkdir should succeed without API call
+    assert vfs.mkdir("/") is True
+
+    # Subdirectory mkdir
+    create_mock = mock_google_drive.files.return_value.create.return_value
+    create_mock.execute.return_value = {"id": "new_created_folder_id"}
+
+    assert vfs.mkdir("/NewFolder") is True
+    assert vfs._path_cache.get("/NewFolder") == "new_created_folder_id"
+
+
+def test_gdrive_upload_populates_path_cache(mock_google_drive, tmp_path):
+    """Verify that upload caches the resulting file id and invalidates quota timestamp."""
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    local_test_file = tmp_path / "test_upload.txt"
+    local_test_file.write_text("Upload content")
+
+    files_mock = mock_google_drive.files.return_value
+    list_mock = files_mock.list.return_value
+    list_mock.execute.return_value = {"files": []}  # No existing child
+
+    create_mock = files_mock.create.return_value
+    create_mock.next_chunk.return_value = (None, {"id": "uploaded_file_id_999"})
+
+    assert vfs.upload(str(local_test_file), "/test_upload.txt") is True
+    assert vfs._path_cache.get("/test_upload.txt") == "uploaded_file_id_999"
+    assert vfs._storage_quota_time == 0.0
+
+
+def test_gdrive_get_disk_usage_ttl(mock_google_drive):
+    """Verify that get_disk_usage caches quota and respects TTL."""
+    import time
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    about_mock = mock_google_drive.about.return_value.get.return_value
+    about_mock.execute.return_value = {
+        "storageQuota": {"limit": "20000000000", "usage": "10000000000"}
+    }
+
+    # Initial query
+    vfs.get_disk_usage()
+    assert about_mock.execute.call_count == 1
+
+    # Second query immediately within TTL - should NOT call execute again
+    vfs.get_disk_usage()
+    assert about_mock.execute.call_count == 1
+
+    # Invalidate TTL
+    vfs._storage_quota_time = time.time() - 35.0
+    vfs.get_disk_usage()
+    assert about_mock.execute.call_count == 2
+
+
+
 

@@ -46,7 +46,7 @@ from .icons import get_symbol_icon
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
-from ..utils.drive_utils import get_volume_info, get_drive_icon
+from ..utils.drive_utils import get_volume_info, get_drive_icon, get_cloud_drives
 
 class FileTableView(QTableView):
     """
@@ -1876,6 +1876,20 @@ class FilePanel(QWidget):
                 pass
 
         try:
+            for cloud in get_cloud_drives():
+                c_icon = get_drive_icon(cloud.mountpoint)
+                short_text = f"☁️ {cloud.short_name}"
+                detail_text = f"☁️ {cloud.detail_name}"
+                self.drive_combo.addItem(c_icon, short_text, cloud.mountpoint)
+                self.drive_combo.setItemData(
+                    self.drive_combo.count() - 1,
+                    detail_text,
+                    Qt.ItemDataRole.UserRole + 2,
+                )
+        except Exception:
+            pass
+
+        try:
             from ..vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
             cm.load()
@@ -2028,12 +2042,19 @@ class FilePanel(QWidget):
                 continue
 
             # Check if norm_path is under norm_data (or exact match)
-            if norm_path == norm_data:
-                match_len = len(norm_data)
-            elif norm_path.startswith(norm_data.rstrip(os.sep) + os.sep):
+            if norm_path == norm_data or norm_path.startswith(norm_data.rstrip(os.sep) + os.sep):
                 match_len = len(norm_data)
             else:
-                match_len = -1
+                # Also check realpath in case one is a symlink (e.g. ~/OneDrive -> ~/Library/CloudStorage/OneDrive-个人)
+                try:
+                    real_path = os.path.realpath(norm_path)
+                    real_data = os.path.realpath(norm_data)
+                    if real_path == real_data or real_path.startswith(real_data.rstrip(os.sep) + os.sep):
+                        match_len = len(real_data)
+                    else:
+                        match_len = -1
+                except Exception:
+                    match_len = -1
 
             if match_len > best_len:
                 best_len = match_len

@@ -136,3 +136,96 @@ def test_file_panel_drive_refresh_two_state(qtbot, tmp_path):
     # Test sync to root
     panel._sync_drive_combo_to_path("/")
     assert combo.currentData() == "/"
+
+
+def test_get_cloud_drives_real_environment():
+    from atbcmder.utils.drive_utils import get_cloud_drives
+    drives = get_cloud_drives()
+    assert isinstance(drives, list)
+    seen_paths = set()
+    for d in drives:
+        assert isinstance(d, VolumeInfo)
+        assert d.fstype == "Cloud"
+        assert os.path.exists(d.mountpoint)
+        real_p = os.path.realpath(d.mountpoint)
+        assert real_p not in seen_paths, f"Duplicate cloud drive found: {d.mountpoint}"
+        seen_paths.add(real_p)
+        assert "(" not in d.short_name or not d.short_name.endswith(")") or "20" not in d.short_name
+
+
+def test_get_cloud_drives_mocked(tmp_path, monkeypatch):
+    import re
+    from atbcmder.utils.drive_utils import get_cloud_drives
+
+    fake_home = tmp_path / "user"
+    fake_home.mkdir()
+
+    # Setup mock CloudStorage
+    fake_cs = fake_home / "Library" / "CloudStorage"
+    fake_cs.mkdir(parents=True)
+    (fake_cs / "OneDrive-Work").mkdir()
+    (fake_cs / "Dropbox").mkdir()
+    (fake_cs / "iCloud云盘-iCloudDrive (2025-01-01 12:00)").mkdir()  # Archived snapshot
+    (fake_cs / ".DS_Store").write_text("mock")
+
+    # Setup mock iCloud Drive
+    fake_icloud = fake_home / "Library" / "Mobile Documents" / "com~apple~CloudDocs"
+    fake_icloud.mkdir(parents=True)
+
+    # Setup symlink in user home
+    symlink_onedrive = fake_home / "OneDrive"
+    try:
+        symlink_onedrive.symlink_to(fake_cs / "OneDrive-Work")
+    except OSError:
+        pass
+
+    monkeypatch.setattr(os.path, "expanduser", lambda p: (str(fake_home) + p[1:]) if p.startswith("~") else p)
+
+    # Force darwin platform behavior for this test
+    monkeypatch.setattr(sys, "platform", "darwin")
+
+    drives = get_cloud_drives()
+    names = [d.short_name for d in drives]
+    mounts = [d.mountpoint for d in drives]
+
+    # Should include iCloud Drive, OneDrive-Work, Dropbox
+    assert any("iCloud" in n for n in names)
+    assert any("OneDrive-Work" in n for n in names)
+    assert any("Dropbox" in n for n in names)
+
+    # Archived snapshot should be excluded
+    assert not any("2025-01-01" in m for m in mounts)
+    assert not any(".DS_Store" in m for m in mounts)
+
+    # Should deduplicate symlink
+    assert len(drives) == 3
+
+
+def test_file_panel_refresh_includes_cloud_drives(qtbot, tmp_path):
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    combo = panel.drive_combo
+    cloud_items = []
+    for i in range(combo.count()):
+        text = combo.itemText(i)
+        if text.startswith("☁️"):
+            cloud_items.append((text, combo.itemData(i)))
+
+    from atbcmder.utils.drive_utils import get_cloud_drives
+    expected_clouds = get_cloud_drives()
+    if expected_clouds:
+        assert len(cloud_items) == len(expected_clouds)
+        first_cloud_path = expected_clouds[0].mountpoint
+        panel._sync_drive_combo_to_path(first_cloud_path)
+        assert combo.currentData() == first_cloud_path
+        assert combo.currentText().startswith("☁️")
+
+        # Test symlink sync if ~/OneDrive exists on user's machine
+        symlink_od = os.path.expanduser("~/OneDrive")
+        if os.path.islink(symlink_od):
+            panel._sync_drive_combo_to_path(symlink_od)
+            assert combo.currentText().startswith("☁️")
+
+
+

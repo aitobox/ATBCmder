@@ -4,8 +4,10 @@ VFSManager: Singleton management and caching of fsspec filesystems.
 
 from __future__ import annotations
 
+import io
 import os
 import posixpath
+import tempfile
 import threading
 import urllib.parse
 from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
@@ -153,6 +155,140 @@ DEFAULT_PORTS: Dict[str, int] = {
 }
 
 
+class _CloudVFSWriteFile(io.RawIOBase):
+    """File-like writable buffer that uploads to remote VFS upon closing."""
+
+    def __init__(self, adapter: "CloudVFSAdapter", path: str, mode: str = "wb") -> None:
+        super().__init__()
+        self.adapter = adapter
+        self.path = path
+        self.mode = mode
+        self._temp_file = tempfile.NamedTemporaryFile(mode="wb", delete=False)
+        self._tmp_path = self._temp_file.name
+        self._closed = False
+        self._aborted = False
+
+    def write(self, b: bytes | bytearray | memoryview) -> int:
+        if self._closed:
+            raise ValueError("I/O operation on closed file")
+        return self._temp_file.write(b)
+
+    def flush(self) -> None:
+        if not self._closed:
+            self._temp_file.flush()
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        return self._temp_file.seek(offset, whence)
+
+    def tell(self) -> int:
+        return self._temp_file.tell()
+
+    def abort(self) -> None:
+        """Mark as aborted so nothing is uploaded on close."""
+        self._aborted = True
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            self._temp_file.close()
+            if not self._aborted:
+                ok = self.adapter.driver.upload(self._tmp_path, self.path)
+                if not ok:
+                    err = getattr(self.adapter.driver, "last_error", "") or "upload failed"
+                    raise OSError(f"Failed to upload to {self.path}: {err}")
+                if hasattr(self.adapter, "invalidate_cache"):
+                    self.adapter.invalidate_cache(posixpath.dirname(self.path))
+        finally:
+            try:
+                os.unlink(self._tmp_path)
+            except OSError:
+                pass
+
+    @property
+    def closed(self) -> bool:
+        return self._closed
+
+    def readable(self) -> bool:
+        return False
+
+    def writable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def __enter__(self) -> "_CloudVFSWriteFile":
+        return self
+
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        if exc_type is not None:
+            self.abort()
+        self.close()
+
+
+class _CloudVFSReadFile(io.RawIOBase):
+    """File-like readable stream backed by a temporary file that unlinks on close."""
+
+    def __init__(self, tmp_path: str, mode: str = "rb") -> None:
+        super().__init__()
+        self._tmp_path = tmp_path
+        self._file = open(tmp_path, "rb")
+        self._closed = False
+
+    def read(self, size: int = -1) -> bytes:
+        if self._closed:
+            raise ValueError("I/O operation on closed file")
+        return self._file.read(size)
+
+    def readinto(self, b: Any) -> int:
+        if self._closed:
+            raise ValueError("I/O operation on closed file")
+        return self._file.readinto(b)
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        if self._closed:
+            raise ValueError("I/O operation on closed file")
+        return self._file.seek(offset, whence)
+
+    def tell(self) -> int:
+        if self._closed:
+            raise ValueError("I/O operation on closed file")
+        return self._file.tell()
+
+    def readable(self) -> bool:
+        return True
+
+    def writable(self) -> bool:
+        return False
+
+    def seekable(self) -> bool:
+        return True
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            self._file.close()
+        finally:
+            try:
+                os.unlink(self._tmp_path)
+            except OSError:
+                pass
+
+    @property
+    def closed(self) -> bool:
+        return self._closed
+
+    def __enter__(self) -> "_CloudVFSReadFile":
+        return self
+
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        self.close()
+
+
 class CloudVFSAdapter(fsspec.AbstractFileSystem):
     """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS) to AbstractFileSystem."""
 
@@ -205,15 +341,41 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
 
     def rm_file(self, path: str) -> None:
         if not self.driver.remove(path):
-            raise OSError(f"Failed to delete {path}")
+            err = getattr(self.driver, "last_error", "") or "delete failed"
+            raise OSError(f"Failed to delete {path}: {err}")
+        self.invalidate_cache(posixpath.dirname(path))
 
     def rm(self, path: str, recursive: bool = False, maxdepth: Any = None) -> None:
         if not self.driver.remove(path):
-            raise OSError(f"Failed to delete {path}")
+            err = getattr(self.driver, "last_error", "") or "delete failed"
+            raise OSError(f"Failed to delete {path}: {err}")
+        self.invalidate_cache(posixpath.dirname(path))
 
     def mkdir(self, path: str, create_parents: bool = True, **kwargs: Any) -> None:
+        if not path or path in ("/", ""):
+            return
+        if create_parents:
+            self.makedirs(path, exist_ok=True)
+            return
         if not self.driver.mkdir(path):
-            raise OSError(f"Failed to create directory {path}")
+            err = getattr(self.driver, "last_error", "") or "mkdir failed"
+            raise OSError(f"Failed to create directory {path}: {err}")
+        self.invalidate_cache(posixpath.dirname(path))
+
+    def makedirs(self, path: str, exist_ok: bool = True) -> None:
+        if not path or path in ("/", ""):
+            return
+        if exist_ok and self.exists(path):
+            return
+        if hasattr(self.driver, "makedirs"):
+            if not self.driver.makedirs(path):
+                err = getattr(self.driver, "last_error", "") or "makedirs failed"
+                raise OSError(f"Failed to create directories {path}: {err}")
+        else:
+            if not self.driver.mkdir(path):
+                err = getattr(self.driver, "last_error", "") or "mkdir failed"
+                raise OSError(f"Failed to create directory {path}: {err}")
+        self.invalidate_cache(posixpath.dirname(path))
 
     def mv(self, path1: str, path2: str, **kwargs: Any) -> None:
         if not self.driver.rename(path1, path2):
@@ -227,43 +389,30 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         autocommit: bool = True,
         cache_options: Any = None,
         **kwargs: Any,
-    ) -> "io.RawIOBase":
-        """Open a remote file by downloading it into an in-memory buffer.
-
-        Only read modes are supported.  Write support would require implementing
-        an upload-on-close BufferedFile subclass; that is deferred until needed.
-        """
-        import io as _io
-        import tempfile as _tmp
-
+    ) -> Any:
+        """Open a remote file for reading or writing."""
         if "w" in mode or "a" in mode or "x" in mode:
-            raise NotImplementedError(
-                f"CloudVFSAdapter._open does not support write mode '{mode}'. "
-                "Use driver.upload() directly."
-            )
+            writer = _CloudVFSWriteFile(self, path, mode=mode)
+            if "b" not in mode:
+                return io.TextIOWrapper(writer, encoding=kwargs.get("encoding", "utf-8"))
+            return writer
 
-        with _tmp.NamedTemporaryFile(delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(delete=False) as tmp:
             tmp_path = tmp.name
 
-        try:
-            ok = self.driver.download(path, tmp_path)
-            if not ok:
-                err = getattr(self.driver, "last_error", "") or "download failed"
-                raise OSError(f"Cannot open {path}: {err}")
-            with open(tmp_path, "rb") as fh:
-                data = fh.read()
-        finally:
-            import os as _os
+        ok = self.driver.download(path, tmp_path)
+        if not ok:
+            err = getattr(self.driver, "last_error", "") or "download failed"
             try:
-                _os.unlink(tmp_path)
+                os.unlink(tmp_path)
             except OSError:
                 pass
+            raise OSError(f"Cannot open {path}: {err}")
 
-        buf = _io.BytesIO(data)
+        reader = _CloudVFSReadFile(tmp_path, mode=mode)
         if "b" not in mode:
-            import io as _io2
-            return _io2.TextIOWrapper(buf, encoding=kwargs.get("encoding", "utf-8"))
-        return buf  # type: ignore[return-value]
+            return io.TextIOWrapper(reader, encoding=kwargs.get("encoding", "utf-8"))
+        return reader
 
 
 class VFSManager:

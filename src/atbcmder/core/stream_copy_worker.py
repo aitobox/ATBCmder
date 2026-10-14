@@ -24,6 +24,16 @@ class CancelledError(Exception):
     pass
 
 
+def _is_local_fs(fs: Any) -> bool:
+    """Check if filesystem represents a local OS filesystem."""
+    proto = getattr(fs, "protocol", None)
+    if proto == "file":
+        return True
+    if isinstance(proto, (list, tuple)) and "file" in proto:
+        return True
+    return fs.__class__.__name__ == "LocalFileSystem"
+
+
 def stream_copy_file(
     src_fs: AbstractFileSystem,
     src_path: str,
@@ -34,10 +44,66 @@ def stream_copy_file(
 ) -> None:
     """
     Copy a single file from src_fs at src_path to dst_fs at dst_path in streaming chunks.
+    Optimizes with direct driver upload/download when one side is local and the other is a Cloud VFS.
     """
     dst_dir = posixpath.dirname(dst_path)
     if dst_dir and not dst_fs.exists(dst_dir):
         dst_fs.makedirs(dst_dir, exist_ok=True)
+
+    is_src_local = _is_local_fs(src_fs)
+    is_dst_local = _is_local_fs(dst_fs)
+
+    # Fast-path 1: Direct upload from local filesystem to Cloud VFS driver
+    if is_src_local and hasattr(dst_fs, "driver") and hasattr(dst_fs.driver, "upload"):
+        last_offset = 0
+        cancelled = False
+
+        def upload_progress(current_bytes: int, total_bytes: int) -> None:
+            nonlocal last_offset, cancelled
+            delta = current_bytes - last_offset
+            if delta > 0:
+                last_offset = current_bytes
+                if progress_callback:
+                    try:
+                        progress_callback(delta)
+                    except CancelledError:
+                        cancelled = True
+                        raise
+
+        ok = dst_fs.driver.upload(src_path, dst_path, progress_callback=upload_progress if progress_callback else None)
+        if cancelled:
+            raise CancelledError()
+        if not ok:
+            err = getattr(dst_fs.driver, "last_error", "") or tr("upload failed")
+            raise OSError(f"{tr('Failed to upload file:')} {src_path} -> {dst_path}: {err}")
+        if hasattr(dst_fs, "invalidate_cache"):
+            dst_fs.invalidate_cache(posixpath.dirname(dst_path))
+        return
+
+    # Fast-path 2: Direct download from Cloud VFS driver to local filesystem
+    if is_dst_local and hasattr(src_fs, "driver") and hasattr(src_fs.driver, "download"):
+        last_offset = 0
+        cancelled = False
+
+        def download_progress(current_bytes: int, total_bytes: int) -> None:
+            nonlocal last_offset, cancelled
+            delta = current_bytes - last_offset
+            if delta > 0:
+                last_offset = current_bytes
+                if progress_callback:
+                    try:
+                        progress_callback(delta)
+                    except CancelledError:
+                        cancelled = True
+                        raise
+
+        ok = src_fs.driver.download(src_path, dst_path, progress_callback=download_progress if progress_callback else None)
+        if cancelled:
+            raise CancelledError()
+        if not ok:
+            err = getattr(src_fs.driver, "last_error", "") or tr("download failed")
+            raise OSError(f"{tr('Failed to download file:')} {src_path} -> {dst_path}: {err}")
+        return
 
     with src_fs.open(src_path, "rb") as sf, dst_fs.open(dst_path, "wb") as df:
         while True:
@@ -47,6 +113,7 @@ def stream_copy_file(
             df.write(chunk)
             if progress_callback:
                 progress_callback(len(chunk))
+
 
 
 class StreamCopyWorker(BaseTransferWorker):

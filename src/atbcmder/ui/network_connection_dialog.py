@@ -367,7 +367,8 @@ class NetworkConnectionDialog(QDialog):
                     "Ensure Google Drive API is enabled in your project;\n"
                     "Click Create Credentials -> OAuth client ID;\n"
                     "Select Desktop app as Application type;\n"
-                    "Copy the generated Client ID and Client Secret."
+                    "Copy the generated Client ID and Client Secret.\n\n"
+                    "Note: In the browser authorization step, Google will show a security warning. This is normal. Expand options and click 'Continue anyway' to proceed."
                 )
                 self.oauth_help_label.setToolTip(tip)
                 self.client_id_edit.setToolTip(tip)
@@ -467,6 +468,8 @@ class NetworkConnectionDialog(QDialog):
 
         self.oauth_btn.setEnabled(False)
         self.oauth_btn.setText(tr("Waiting for browser authorization..."))
+        if scheme == "gdrive":
+            self.oauth_status_label.setText(tr("Browser opened. If a security warning appears, expand options and click 'Continue anyway'."))
         self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
         self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
         # Automatically schedule Qt object deletion after the thread finishes.

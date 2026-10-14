@@ -134,8 +134,8 @@ class GDriveVFS(BaseNetworkVFS):
     def get_disk_usage(self, path: str = "") -> tuple[int, int, int]:
         """Return (total, used, free) in bytes from Google Drive storage quota."""
         with self._lock:
-            # If cached quota is present, return immediately without blocking UI
-            if self._storage_quota[0] > 0 or self._storage_quota[1] > 0:
+            # If cached quota is fresh (< 30 seconds), return immediately without blocking UI
+            if (self._storage_quota[0] > 0 or self._storage_quota[1] > 0) and (time.time() - self._storage_quota_time < 30.0):
                 return self._storage_quota
             if self._connected and self._service:
                 try:
@@ -386,8 +386,8 @@ class GDriveVFS(BaseNetworkVFS):
         """Return the fileId of the first non-trashed child with *name* in *parent_id*, or None."""
         with self._lock:
             try:
-                # Escape single-quotes in the name per GDrive query syntax
-                safe_name = name.replace("'", "\\'")
+                # Escape backslashes and single-quotes in the name per GDrive query syntax
+                safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
                 q = (
                     f"'{parent_id}' in parents"
                     f" and name = '{safe_name}'"
@@ -492,6 +492,9 @@ class GDriveVFS(BaseNetworkVFS):
                     if status and progress_callback:
                         progress_callback(int(status.resumable_progress), int(status.total_size or 0))
 
+                if response and response.get("id"):
+                    self._path_cache[norm] = response["id"]
+                self._storage_quota_time = 0.0  # Force quota refresh next time
                 self._invalidate_dir(parent_dir)
                 return True
             except Exception as ex:
@@ -506,6 +509,9 @@ class GDriveVFS(BaseNetworkVFS):
                 return False
 
             norm = self._normalize_path(path)
+            if norm == "/":
+                return True
+
             parent_dir = posixpath.dirname(norm)
             folder_name = posixpath.basename(norm)
 
@@ -519,7 +525,10 @@ class GDriveVFS(BaseNetworkVFS):
                     "mimeType": "application/vnd.google-apps.folder",
                     "parents": [parent_id],
                 }
-                self._service.files().create(body=meta, fields="id").execute()
+                res = self._service.files().create(body=meta, fields="id").execute()
+                new_id = res.get("id")
+                if new_id:
+                    self._path_cache[norm] = new_id
                 self._invalidate_dir(parent_dir)
                 return True
             except Exception as ex:
@@ -539,6 +548,7 @@ class GDriveVFS(BaseNetworkVFS):
 
             try:
                 self._service.files().update(fileId=file_id, body={"trashed": True}).execute()
+                self._storage_quota_time = 0.0  # Force quota refresh next time
                 self._invalidate_dir(posixpath.dirname(norm))
                 return True
             except Exception as ex:

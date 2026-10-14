@@ -374,10 +374,18 @@ Now that you have your keys, connecting ATBCmder takes just a few clicks:
    - *(Optional tip: You can also click the blue helper link `Create OAuth 2.0 credentials in Google Cloud Console` directly below the secret field to jump to Google Cloud at any time).*
 4. Click the **Authorize** (or **Re-authorize...**) button.
    - ATBCmder will automatically open your default web browser to Google's official sign-in page.
+   - **Important Security Warning Prompt (Normal & Expected)**:  
+     Because you created a private developer client ID in your own Google Cloud project rather than downloading a commercial marketplace application, Google will display a security warning screen stating *"Google hasn't verified this app"* (Google 尚未验证此应用 / 存在安全风险).  
+     **This is completely normal and safe.** In your browser, simply expand the options (click **Advanced** / **高级**), and click **"Go to app (unsafe)" / "Continue anyway"** (仍然继续 / 转到应用) to proceed with authorization.
    - Select your Google account and review the requested permissions (Read/Write access to Google Drive).
    - Click **Continue / Allow**.
    - Once approved, the browser will confirm success. Return to ATBCmder, and you will see:  
      `✓ Authorized (your_account@gmail.com)`!
+
+> [!NOTE]
+> **Why Does Google Show a Security Risk / Unverified App Warning?**  
+> When the browser pops up Google's official authorization page, Google displays a prompt warning that the application has not been verified. This is completely standard for self-created OAuth credentials. Since you created the credentials yourself in your own Google Cloud Console and only you hold the keys, your account and files remain 100% secure and private. In the browser, expand the options (click **Advanced** / 高级) and click **"Go to app (unsafe)" / "Continue anyway"** (仍然继续) to proceed to the next authorization step.
+
 5. Click **💾 Save** to bookmark this connection, then click **🔗 Connect** (or double-click the connection in the left list).
 6. A new panel tab immediately opens pointing to:
    ```

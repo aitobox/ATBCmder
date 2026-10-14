@@ -109,8 +109,41 @@ class GDriveVFS(BaseNetworkVFS):
         self._path_cache: dict[str, str] = {"/": "root", "": "root"}
         self._meta_cache: dict[str, dict] = {}
         self._dir_entries_cache: dict[str, list[RemoteEntry]] = {}
+        self._storage_quota: tuple[int, int, int] = (0, 0, 0)
+        self._storage_quota_time: float = 0.0
         self._lock = threading.RLock()
 
+
+    def _update_storage_quota_from_dict(self, quota: dict[str, Any]) -> None:
+        if not quota:
+            return
+        limit_raw = quota.get("limit")
+        usage_raw = quota.get("usage")
+        try:
+            limit = int(limit_raw) if limit_raw is not None else 0
+        except (ValueError, TypeError):
+            limit = 0
+        try:
+            usage = int(usage_raw) if usage_raw is not None else 0
+        except (ValueError, TypeError):
+            usage = 0
+        free = max(0, limit - usage) if limit > 0 else 0
+        self._storage_quota = (limit, usage, free)
+        self._storage_quota_time = time.time()
+
+    def get_disk_usage(self, path: str = "") -> tuple[int, int, int]:
+        """Return (total, used, free) in bytes from Google Drive storage quota."""
+        with self._lock:
+            # If cached quota is present, return immediately without blocking UI
+            if self._storage_quota[0] > 0 or self._storage_quota[1] > 0:
+                return self._storage_quota
+            if self._connected and self._service:
+                try:
+                    resp = self._service.about().get(fields="storageQuota").execute()
+                    self._update_storage_quota_from_dict(resp.get("storageQuota", {}))
+                except Exception as ex:
+                    logger.debug("GDriveVFS.get_disk_usage failed: %s", ex)
+            return self._storage_quota
 
     def connect(self) -> bool:
         with self._lock:
@@ -144,7 +177,8 @@ class GDriveVFS(BaseNetworkVFS):
                 last_probe_err: Optional[Exception] = None
                 for attempt in range(self.MAX_RETRIES):
                     try:
-                        self._service.about().get(fields="user").execute()
+                        resp = self._service.about().get(fields="user,storageQuota").execute()
+                        self._update_storage_quota_from_dict(resp.get("storageQuota", {}))
                         probe_success = True
                         break
                     except Exception as probe_ex:
@@ -176,19 +210,25 @@ class GDriveVFS(BaseNetworkVFS):
             self._path_cache = {"/": "root", "": "root"}
             self._meta_cache.clear()
             self._dir_entries_cache.clear()
+            self._storage_quota = (0, 0, 0)
+            self._storage_quota_time = 0.0
 
     # --- Path Resolution & Caching -------------------------------------------
 
     def _normalize_path(self, path: str) -> str:
-        p = path.strip()
+        import re
+        p = re.sub(r"/+", "/", path.strip())
         if not p.startswith("/"):
             p = "/" + p
-        return posixpath.normpath(p)
+        norm = posixpath.normpath(p)
+        return "/" if norm in ("//", "") else norm
 
     def _resolve_id(self, path: str) -> Optional[str]:
         """Resolve a virtual POSIX path to a Google Drive fileId."""
         with self._lock:
             norm = self._normalize_path(path)
+            if norm == "/":
+                return "root"
             if norm in self._path_cache:
                 return self._path_cache[norm]
 
@@ -253,6 +293,13 @@ class GDriveVFS(BaseNetworkVFS):
                 return []
 
             try:
+                if time.time() - self._storage_quota_time > 120 and self._service:
+                    try:
+                        q_resp = self._service.about().get(fields="storageQuota").execute()
+                        self._update_storage_quota_from_dict(q_resp.get("storageQuota", {}))
+                    except Exception:
+                        pass
+
                 entries: list[RemoteEntry] = []
                 name_counts: dict[str, int] = {}
                 page_token = None

@@ -2019,10 +2019,9 @@ class FilePanel(QWidget):
         """Synchronize the drive_combo selection to match the active path without triggering navigation."""
         if not hasattr(self, "drive_combo") or self.drive_combo.count() == 0 or not path:
             return
-        try:
-            norm_path = os.path.abspath(path)
-        except Exception:
-            return
+
+        is_vfs = path.startswith("vfs://")
+        clean_path = path.rstrip("/")
 
         best_idx = -1
         best_len = -1
@@ -2031,12 +2030,21 @@ class FilePanel(QWidget):
             data = self.drive_combo.itemData(i)
             if not isinstance(data, str) or not data:
                 continue
-            if data.startswith("vfs://") and path.startswith(data):
-                if len(data) > best_len:
-                    best_len = len(data)
-                    best_idx = i
+
+            if is_vfs:
+                if data.startswith("vfs://"):
+                    clean_data = data.rstrip("/")
+                    if clean_path == clean_data or clean_path.startswith(clean_data + "/"):
+                        if len(clean_data) > best_len:
+                            best_len = len(clean_data)
+                            best_idx = i
                 continue
+
+            if data.startswith("vfs://"):
+                continue
+
             try:
+                norm_path = os.path.abspath(path)
                 norm_data = os.path.abspath(data)
             except Exception:
                 continue
@@ -2076,6 +2084,12 @@ class FilePanel(QWidget):
             self.drive_info_label.setText(tr("%s / %s Free") % (f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.set_usage(used, total)
+        elif used > 0:
+            _GB = 1_000_000_000
+            used_gb = used / _GB
+            self.drive_info_label.setText(tr("%s Used") % f"{used_gb:.1f}GB")
+            if hasattr(self, "storage_meter") and self.storage_meter:
+                self.storage_meter.set_usage(used, 0)
         else:
             self.drive_info_label.setText("")
             if hasattr(self, "storage_meter") and self.storage_meter:
@@ -2464,6 +2478,8 @@ class FilePanel(QWidget):
             else:
                 self._loading_timer.stop()
                 self.loading_bar.hide()
+                if hasattr(tab, "model") and hasattr(tab.model, "current_path"):
+                    self._update_drive_info(tab.model.current_path)
 
     def _on_model_error(self, error_msg: str) -> None:
         import logging

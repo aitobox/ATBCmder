@@ -45,12 +45,16 @@ class VFSURL:
     @property
     def uri(self) -> str:
         """Reconstruct the full vfs:// URI."""
+        import re
+        clean_path = re.sub(r"/+", "/", self.path) if self.path else "/"
+        if not clean_path.startswith("/"):
+            clean_path = "/" + clean_path
         if self.scheme in ("gdrive", "dropbox"):
             userinfo = f"{self.user}" if self.user else ""
-            return f"vfs://{self.scheme}://{userinfo}{self.path}"
+            return f"vfs://{self.scheme}://{userinfo}{clean_path}"
         userinfo = f"{self.user}@" if self.user else ""
         port_part = f":{self.port}" if self.port else ""
-        return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{self.path}"
+        return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{clean_path}"
 
 
 def parse_vfs_url(url: str) -> Optional[VFSURL]:
@@ -72,7 +76,9 @@ def parse_vfs_url(url: str) -> Optional[VFSURL]:
     password = parsed.password or ""
     host = parsed.hostname or ""
     port = parsed.port or 0
-    path = parsed.path or "/"
+    raw_path = parsed.path or "/"
+    import re
+    path = re.sub(r"/+", "/", raw_path)
     if not path.startswith("/"):
         path = "/" + path
 
@@ -240,6 +246,10 @@ class BaseNetworkVFS(ABC):
     def rename(self, old_path: str, new_path: str) -> bool:
         """Rename/mmove a remote file or directory."""
         ...
+
+    def get_disk_usage(self, path: str = "") -> tuple[int, int, int]:
+        """Return (total, used, free) in bytes, or (0, 0, 0) if unsupported."""
+        return (0, 0, 0)
 
     # --- helpers -------------------------------------------------------------
 

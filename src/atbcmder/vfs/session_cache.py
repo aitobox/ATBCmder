@@ -105,6 +105,18 @@ class _VFSSessionCache:
         with self._lock:
             return list(self._temp_private_keys.items())
 
+    def get_session(self, uri: str) -> Optional[BaseNetworkVFS]:
+        """Return the active connected driver for *uri*, or None (never blocks/connects)."""
+        url_obj = parse_vfs_url(uri)
+        if not url_obj:
+            return None
+        key = self._get_key(url_obj)
+        with self._lock:
+            driver = self._sessions.get(key)
+            if driver and getattr(driver, "is_connected", False):
+                return driver
+        return None
+
     def get_or_connect(self, uri: str) -> Optional[BaseNetworkVFS]:
         self.last_error = ""
         url_obj = parse_vfs_url(uri)

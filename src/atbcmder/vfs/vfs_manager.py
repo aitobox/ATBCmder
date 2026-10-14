@@ -381,7 +381,11 @@ class VFSManager:
             password = parsed.password or ""
             host = parsed.hostname or ""
             port = parsed.port or DEFAULT_PORTS.get(scheme)
-            clean_path = parsed.path or "/"
+            raw_path = parsed.path or "/"
+            import re
+            clean_path = re.sub(r"/+", "/", raw_path)
+            if not clean_path.startswith("/"):
+                clean_path = "/" + clean_path
 
             if not password:
                 password = _resolve_password(scheme, host, user, port)

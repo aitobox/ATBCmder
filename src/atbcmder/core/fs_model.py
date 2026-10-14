@@ -542,8 +542,9 @@ class DirectoryLoader(QThread):
             if url_obj:
                 remote_path = url_obj.path.rstrip("/")
                 if remote_path and remote_path != "/":
-                    parent_path = remote_path.rsplit("/", 1)[0] or "/"
-                    new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                    parent_dir = remote_path.rsplit("/", 1)[0]
+                    target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
+                    new_url = dataclasses.replace(url_obj, path=target_path)
                     parent_uri = new_url.uri
                     entries.insert(0, FileEntry.virtual(name='..', is_dir=True, path=parent_uri, size=-1, mtime=0.0))
 
@@ -620,8 +621,9 @@ class DirectoryLoader(QThread):
         if url_obj:
             remote_path = url_obj.path.rstrip("/")
             if remote_path and remote_path != "/":
-                parent_path = remote_path.rsplit("/", 1)[0] or "/"
-                new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                parent_dir = remote_path.rsplit("/", 1)[0]
+                target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
+                new_url = dataclasses.replace(url_obj, path=target_path)
                 parent_uri = new_url.uri
                 entries.insert(0, FileEntry.virtual(name='..', is_dir=True, path=parent_uri, size=-1, mtime=0.0))
 
@@ -1573,8 +1575,9 @@ class FileSystemModel(QAbstractTableModel):
                     if not remote_path or remote_path == "/":
                         # Already at root — cannot go higher within this VFS
                         return
-                    parent_path = remote_path.rsplit("/", 1)[0] or "/"
-                    new_url = dataclasses.replace(url_obj, path=parent_path + "/")
+                    parent_dir = remote_path.rsplit("/", 1)[0]
+                    target_path = "/" if not parent_dir or parent_dir == "/" else f"{parent_dir}/"
+                    new_url = dataclasses.replace(url_obj, path=target_path)
                     parent_uri = new_url.uri
                     self._save_cursor_for_path(parent_uri, self._path.rstrip("/").rsplit("/", 1)[-1])
                     self.navigate_to(parent_uri)

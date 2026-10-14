@@ -1247,7 +1247,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
 
 
 def get_disk_usage(path: str) -> tuple[int, int, int]:
-    """Returns (total, used, free) in bytes with 64-bit filesystem and network mount support.
+    """Returns (total, used, free) in bytes with 64-bit filesystem, network mount, and VFS support.
 
     On macOS the values are sourced from ``NSFileManager``'s NSURL volume resource
     keys so they match what the system "Storage" panel shows:
@@ -1255,8 +1255,29 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
     * ``NSURLVolumeAvailableCapacityKey``             — available including purgeable
 
     Falls back to ``statfs64`` (ctypes) then ``shutil.disk_usage`` on error or on
-    non-macOS platforms.
+    non-macOS platforms. For VFS paths, queries active VFS session drivers.
     """
+    if not path:
+        return 0, 0, 0
+
+    if path.startswith("smb://"):
+        path = "vfs://" + path
+
+    if path.startswith("vfs://"):
+        try:
+            from atbcmder.vfs.session_cache import VFSSessionCache
+            driver = VFSSessionCache.get_session(path)
+            if driver and getattr(driver, "is_connected", False):
+                if hasattr(driver, "get_disk_usage"):
+                    res = driver.get_disk_usage(path)
+                    if res and (res[0] > 0 or res[1] > 0 or res[2] > 0):
+                        return res
+                if hasattr(driver, "local_mount_path") and getattr(driver, "local_mount_path", None):
+                    return get_disk_usage(driver.local_mount_path)
+        except Exception:
+            pass
+        return 0, 0, 0
+
     import platform
 
     if platform.system() == "Darwin":

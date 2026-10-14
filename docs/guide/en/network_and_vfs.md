@@ -313,6 +313,95 @@ Built on `webdavclient3`, this driver provides bidirectional file synchronizatio
 
 ---
 
+### 6.3 Google Drive Cloud Storage: Plain-English Setup Guide
+
+Managing Google Drive through a web browser often feels sluggish when uploading large files or organizing dozens of nested folders. Furthermore, the official Google Drive desktop app typically tries to sync entire folder trees to your local Mac SSD, consuming valuable storage space.
+
+ATBCmder solves this by treating **Google Drive as a live virtual drive (`gdrive://`)**. You can browse your remote Google Drive folders directly inside the dual-panel interface, preview cloud files with `F3`, and copy files between your Mac and Google Drive with `F5`—**without downloading your entire cloud drive to your computer**.
+
+![Google Drive Connection Setup and Cloud Browsing](images/network_vfs_gdrive.png)  
+*Figure 6.5: Connecting to Google Drive via Connection Manager with OAuth2 client credentials and browsing cloud files alongside local folders in the dual-panel view.*
+
+#### Why Do I Need a "Client ID" and "Client Secret"?
+To protect your privacy and security, Google does not permit third-party desktop apps to ask for your Google account password directly. Instead, Google uses **OAuth 2.0 authorization**.
+
+By creating your own free OAuth credentials in the Google Cloud Console:
+- **100% Private & Direct**: Your data flows directly between your Mac and Google's official servers. No third party or intermediary server ever sees your files or credentials.
+- **Dedicated Speed & Quota**: You get your own private API bandwidth without sharing rate limits with thousands of other users.
+- **Revocable Anytime**: You remain in total control. You can revoke ATBCmder's access with a single click in your Google Account security dashboard at any time.
+
+Setting this up takes **less than 3 minutes**, and you only ever have to do it once!
+
+---
+
+#### Step 1: Create Free Credentials in Google Cloud (Takes 2 Minutes)
+
+1. Open [Google Cloud Console — Credentials](https://console.cloud.google.com/apis/credentials) in your web browser and sign in with your Google account.
+2. **Select or Create a Project**:
+   - At the top of the page, click the project dropdown.
+   - If you do not have a project yet, click **New Project**, name it anything you like (e.g., `ATBCmder`), and click **Create**.
+3. **Enable the Google Drive API**:
+   - In the left sidebar or top search bar, go to **Enabled APIs & services** (or click **+ ENABLE APIS AND SERVICES**).
+   - Search for **Google Drive API**, click it, and click the blue **Enable** button.
+4. **Configure the OAuth Consent Screen** *(if prompted)*:
+   - If this is your first time creating credentials, Google may prompt you to configure the consent screen:
+     - Select **External** and click **Create**.
+     - Fill in an App name (e.g., `ATBCmder`) and enter your email address for user support and developer contact.
+     - Click **Save and Continue** through the remaining screens.
+5. **Create your Desktop Credentials**:
+   - Return to **APIs & Services ➔ Credentials**.
+   - Click **+ Create Credentials** at the top of the screen and choose **OAuth client ID**.
+   - In the **Application type** dropdown, select **Desktop app** (桌面应用).
+   - In the **Name** field, enter `ATBCmder Desktop` (or any friendly name).
+   - Click **Create**.
+6. **Copy Your Keys**:
+   - A dialog will appear displaying your **Client ID** (ending in `.apps.googleusercontent.com`) and your **Client Secret**.
+   - Copy both strings (or keep the browser tab open—you can also view or copy them at any time later from the Credentials page).
+
+---
+
+#### Step 2: Add Google Drive in ATBCmder
+
+Now that you have your keys, connecting ATBCmder takes just a few clicks:
+
+1. In ATBCmder, open **Network ➔ Manage Connections...** from the top menu bar.
+2. Click the **`+ New`** button in the lower-left corner to start a new profile.
+3. In the **Connection Details** form on the right:
+   - **Label**: Enter a memorable name (e.g., `Google Drive` or `Work Drive`).
+   - **Protocol**: Select **`gdrive`** from the dropdown menu.
+   - **Client ID**: Paste the Client ID you copied from Google Cloud.
+   - **Client Secret**: Paste the Client Secret you copied from Google Cloud.
+   - *(Optional tip: You can also click the blue helper link `Create OAuth 2.0 credentials in Google Cloud Console` directly below the secret field to jump to Google Cloud at any time).*
+4. Click the **Authorize** (or **Re-authorize...**) button.
+   - ATBCmder will automatically open your default web browser to Google's official sign-in page.
+   - Select your Google account and review the requested permissions (Read/Write access to Google Drive).
+   - Click **Continue / Allow**.
+   - Once approved, the browser will confirm success. Return to ATBCmder, and you will see:  
+     `✓ Authorized (your_account@gmail.com)`!
+5. Click **💾 Save** to bookmark this connection, then click **🔗 Connect** (or double-click the connection in the left list).
+6. A new panel tab immediately opens pointing to:
+   ```
+   vfs://gdrive://your_account@gmail.com//
+   ```
+   All your Google Drive files and folders are now right in front of you!
+
+---
+
+#### Step 3: Working with Google Drive Like a Local Drive
+
+Once connected, Google Drive behaves just like any normal folder:
+
+- **Browse & Preview**: Double-click or press `Enter` to open folders. Select any image, PDF, code file, or document and press **`F3`** to preview it instantly in the Universal Lister without saving it locally.
+- **Upload (`F5`)**: Select files or folders in your local panel (e.g., your `Downloads` folder) and press **`F5`** to upload them straight to the current Google Drive directory.
+- **Download (`F5`)**: Highlight files in your Google Drive panel and press **`F5`** to download them into your local target folder.
+- **Drag & Drop**: Drag files and folders between the local panel and the Google Drive panel with your mouse.
+- **Instant Refresh (`F9` / `Ctrl+R`)**: If a colleague shares a new file or you make changes via your phone, press **`F9`** (or click the **Refresh** button on the toolbar) to fetch the latest cloud changes instantly.
+- **Live Cloud Storage Meter**: The status capsule in the top-right toolbar displays your Google Drive storage quota in real time (e.g., `259.7 GB free of 994.7 GB`), keeping you informed of your remaining cloud capacity at a glance.
+- **Multiple Accounts**: You can add multiple Google Drive profiles in the Connection Manager (e.g., `Personal Drive` and `Work Drive`). You can even open one account in the Left Panel and another in the Right Panel to transfer files directly between them!
+- **Zero Plaintext Credentials**: Your Client Secret and OAuth authentication tokens are stored securely in the **macOS System Keychain** (`ATBCmder_VFS`) backed by Apple's Secure Enclave. They are never written to disk in plain text.
+
+---
+
 ## 7. Quick Connect vs. Connection Manager
 
 ATBCmder provides two flexible mechanisms for connecting to remote hosts: **Quick Connect** for fast, temporary sessions, and **Connection Manager** for persistent, categorized server bookmarks.

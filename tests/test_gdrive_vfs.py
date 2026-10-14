@@ -239,3 +239,92 @@ def test_gdrive_refresh_does_not_wipe_panel_on_error(qtbot, mock_google_drive, m
     assert "Connection reset by peer" in errors_caught[0]
 
 
+def test_gdrive_root_double_slash_navigation(mock_google_drive):
+    """Verify listdir with double/triple slashes correctly normalizes to root folder."""
+    files_mock = mock_google_drive.files.return_value
+    list_mock = files_mock.list.return_value
+    list_mock.execute.return_value = {
+        "files": [
+            {
+                "id": "file_root_1",
+                "name": "root_item.txt",
+                "mimeType": "text/plain",
+                "size": "512",
+                "modifiedTime": "2026-08-01T12:00:00Z",
+            }
+        ]
+    }
+
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    # Test resolving // and listdir on //
+    assert vfs._normalize_path("//") == "/"
+    assert vfs._normalize_path("///") == "/"
+    assert vfs._resolve_id("//") == "root"
+
+    entries = vfs.listdir("//")
+    assert len(entries) == 1
+    assert entries[0].name == "root_item.txt"
+    assert vfs.last_error == ""
+
+
+def test_gdrive_storage_quota(mock_google_drive):
+    """Verify that GDriveVFS correctly fetches and parses storageQuota."""
+    about_mock = mock_google_drive.about.return_value
+    get_mock = about_mock.get.return_value
+    get_mock.execute.return_value = {
+        "user": {"emailAddress": "test@gmail.com"},
+        "storageQuota": {
+            "limit": "15000000000",
+            "usage": "5000000000",
+            "usageInDrive": "3000000000",
+        }
+    }
+
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    assert vfs.connect() is True
+
+    total, used, free = vfs.get_disk_usage()
+    assert total == 15000000000
+    assert used == 5000000000
+    assert free == 10000000000
+
+
+def test_get_disk_usage_vfs_integration(monkeypatch):
+    """Verify that file_ops.get_disk_usage queries active VFS session drivers."""
+    from atbcmder.core.file_ops import get_disk_usage
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    mock_driver = MagicMock()
+    mock_driver.is_connected = True
+    mock_driver.get_disk_usage.return_value = (100000000000, 20000000000, 80000000000)
+
+    monkeypatch.setattr(VFSSessionCache, "get_session", lambda uri: mock_driver)
+
+    total, used, free = get_disk_usage("vfs://gdrive://test@gmail.com/subfolder")
+    assert total == 100000000000
+    assert used == 20000000000
+    assert free == 80000000000
+    mock_driver.get_disk_usage.assert_called_once_with("vfs://gdrive://test@gmail.com/subfolder")
+
+
+def test_fs_model_navigate_parent_avoids_double_slash(monkeypatch):
+    """Verify that navigate_parent on a first-level folder navigates to root / and not //."""
+    from atbcmder.core.fs_model import FileSystemModel
+
+    model = FileSystemModel()
+    model._path = "vfs://gdrive://test@gmail.com/ATBCmder"
+
+    navigated_paths = []
+    monkeypatch.setattr(model, "navigate_to", lambda p, push_history=True: navigated_paths.append(p))
+
+    model.navigate_parent()
+    assert len(navigated_paths) == 1
+    assert navigated_paths[0] == "vfs://gdrive://test@gmail.com/"
+    assert not navigated_paths[0].endswith("//")
+
+
+

@@ -19,6 +19,16 @@ def test_mac_storage_meter(qtbot):
     assert "TB" in meter.text()
     assert meter.percentage() == 70
 
+    # Unlimited cloud quota (total = 0, used > 0)
+    meter.set_usage(used_bytes=5 * 1000**3, total_bytes=0)
+    assert "5.0 GB used" in meter.text()
+    assert meter.percentage() == 0
+
+    # Zero quota (total = 0, used = 0)
+    meter.set_usage(used_bytes=0, total_bytes=0)
+    assert meter.text() == "0 GB free of 0 GB"
+    assert meter.percentage() == 0
+
     # Verify theme switching
     for theme in ["classic", "stylish", "dark", "light"]:
         ThemeManager.instance().apply(theme)

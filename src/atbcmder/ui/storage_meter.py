@@ -93,6 +93,14 @@ class MacStorageMeter(QWidget):
                 free_gb = free_bytes / _GB
                 total_gb = total_bytes / _GB
                 self._display_text = f"{free_gb:.1f} GB free of {total_gb:.1f} GB"
+        elif used_bytes > 0:
+            self._pct = 0
+            if used_bytes >= _TB:
+                used_tb = used_bytes / _TB
+                self._display_text = f"{used_tb:.1f} TB used"
+            else:
+                used_gb = used_bytes / _GB
+                self._display_text = f"{used_gb:.1f} GB used"
         else:
             self._pct = 0
             self._display_text = "0 GB free of 0 GB"

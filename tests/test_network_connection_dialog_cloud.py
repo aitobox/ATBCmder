@@ -145,4 +145,24 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         set_language("en")
 
 
+def test_network_connection_dialog_oauth_row_ordered_below_credentials(qapp):
+    from PySide6.QtWidgets import QFormLayout
+    dlg = NetworkConnectionDialog()
+    dlg.scheme_combo.setCurrentText("gdrive")
+    form = dlg.findChild(QFormLayout)
+    assert form is not None
+
+    cid_row = form.getWidgetPosition(dlg.client_id_edit)[0]
+    csec_row = form.getWidgetPosition(dlg.client_secret_edit)[0]
+    help_row = form.getWidgetPosition(dlg.oauth_help_label)[0]
+    oauth_row = form.getWidgetPosition(dlg.oauth_box)[0]
+    user_row = form.getWidgetPosition(dlg.user_edit)[0]
+
+    assert cid_row < csec_row
+    assert csec_row < help_row
+    assert help_row < oauth_row
+    assert oauth_row < user_row
+
+
+
 

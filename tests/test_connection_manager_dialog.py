@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QFormLayout
 from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
 from atbcmder.vfs.connection_manager import ConnectionConfig
 
@@ -105,3 +105,23 @@ def test_on_connect_aborts_on_duplicate_label(qapp, mock_vfs_config, monkeypatch
 
     assert len(warn_boxes) == 1
     assert "already exists" in warn_boxes[0][1]
+
+
+def test_oauth_button_row_ordered_below_credentials(qapp, mock_vfs_config):
+    dlg = ConnectionManagerDialog()
+    dlg._on_new()
+    dlg._edit.scheme_combo.setCurrentText("gdrive")
+    form = dlg._edit.findChild(QFormLayout)
+    assert form is not None
+
+    cid_row = form.getWidgetPosition(dlg._edit.client_id_edit)[0]
+    csec_row = form.getWidgetPosition(dlg._edit.client_secret_edit)[0]
+    help_row = form.getWidgetPosition(dlg._edit.oauth_help_label)[0]
+    oauth_row = form.getWidgetPosition(dlg._edit.oauth_box)[0]
+    user_row = form.getWidgetPosition(dlg._edit.user_edit)[0]
+
+    assert cid_row < csec_row
+    assert csec_row < help_row
+    assert help_row < oauth_row
+    assert oauth_row < user_row
+

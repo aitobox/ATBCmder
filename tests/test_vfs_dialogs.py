@@ -66,9 +66,61 @@ def test_network_connection_dialog_private_key_wiring(qapp):
     assert dlg.key_edit.isEnabled()
 
 
-def test_connection_manager_dialog_no_gdrive():
-    """'gdrive' should not be in ConnectionManagerDialog default schemes."""
-    assert "gdrive" not in _SCHEME_DEFAULTS
+def test_connection_manager_dialog_gdrive():
+    """'gdrive' and 'dropbox' should be in ConnectionManagerDialog default schemes."""
+    assert "gdrive" in _SCHEME_DEFAULTS
+    assert "dropbox" in _SCHEME_DEFAULTS
+
+
+def test_connection_manager_edit_panel_cloud_form_adaptation(qapp):
+    """_EditPanel in ConnectionManagerDialog should adapt form dynamically for cloud drives."""
+    panel = _EditPanel()
+    panel.show()
+    panel.setEnabled(True)
+
+    # Initially default or SFTP
+    panel.scheme_combo.setCurrentText("sftp")
+    assert not panel.host_edit.isHidden()
+    assert not panel.pass_edit.isHidden()
+    assert not panel.port_edit.isHidden()
+    assert not panel.remember_cb.isHidden()
+    assert hasattr(panel, "oauth_btn")
+    assert panel.oauth_btn.isHidden()
+    assert panel.user_row_label.text() in ("Username:", "用户名:")
+
+    # Switch to Google Drive
+    panel.scheme_combo.setCurrentText("gdrive")
+    assert panel.host_edit.isHidden()
+    assert panel.pass_edit.isHidden()
+    assert panel.port_edit.isHidden()
+    assert panel.remember_cb.isHidden()
+    assert not panel.oauth_btn.isHidden()
+    assert panel.user_row_label.text() in ("Account:", "账号:")
+
+    # Switch to Dropbox
+    panel.scheme_combo.setCurrentText("dropbox")
+    assert panel.host_edit.isHidden()
+    assert not panel.oauth_btn.isHidden()
+
+    # Switch back to WebDAV
+    panel.scheme_combo.setCurrentText("webdav")
+    assert not panel.host_edit.isHidden()
+    assert not panel.pass_edit.isHidden()
+    assert panel.oauth_btn.isHidden()
+    assert panel.user_row_label.text() in ("Username:", "用户名:")
+
+
+def test_connection_manager_edit_panel_build_cloud_config(qapp):
+    """_EditPanel.build() should normalize cloud account email and default label."""
+    panel = _EditPanel()
+    panel.setEnabled(True)
+    panel.scheme_combo.setCurrentText("gdrive")
+    panel.user_edit.setText("  TestUser@Gmail.Com  ")
+    cfg = panel.build()
+
+    assert cfg.scheme == "gdrive"
+    assert cfg.user == "testuser@gmail.com"
+    assert cfg.label == "GDRIVE (testuser@gmail.com)"
 
 
 def test_connection_manager_edit_panel_private_key(qapp):
@@ -125,3 +177,38 @@ def test_connection_test_worker_passes_private_key():
     assert "kwargs" in captured
     assert captured["kwargs"].get("private_key") == "/my/ssh/key"
     assert "host_key_callback" in captured["kwargs"]
+
+
+def test_connection_manager_cloud_validation(qapp, monkeypatch):
+    """ConnectionManagerDialog._validate_config handles cloud schemes properly."""
+    dlg = ConnectionManagerDialog()
+
+    # 1. Cloud scheme without user -> should fail validation
+    cfg_no_user = ConnectionConfig(label="GDrive", scheme="gdrive", user="")
+    assert dlg._validate_config(cfg_no_user) is False
+
+    # 2. Cloud scheme with unauthorized user -> should fail validation
+    monkeypatch.setattr("atbcmder.vfs.cloud_auth.CloudAuthManager.load_tokens", lambda self, s, u: None)
+    cfg_unauth = ConnectionConfig(label="GDrive", scheme="gdrive", user="unauth@gmail.com")
+    assert dlg._validate_config(cfg_unauth) is False
+
+    # 3. Cloud scheme with authorized user -> should pass validation (host is not required)
+    monkeypatch.setattr("atbcmder.vfs.cloud_auth.CloudAuthManager.load_tokens", lambda self, s, u: "mock_token")
+    cfg_auth = ConnectionConfig(label="GDrive", scheme="gdrive", user="auth@gmail.com", host="")
+    assert dlg._validate_config(cfg_auth) is True
+
+    # 4. Standard scheme without host -> should fail validation
+    cfg_std_no_host = ConnectionConfig(label="SFTP", scheme="sftp", host="")
+    assert dlg._validate_config(cfg_std_no_host) is False
+
+
+def test_connection_manager_dialog_save_and_connect_cloud(qapp, monkeypatch):
+    """ConnectionManagerDialog._on_connect sets connect_uri for cloud connections."""
+    monkeypatch.setattr("atbcmder.vfs.cloud_auth.CloudAuthManager.load_tokens", lambda self, s, u: "mock_token")
+    dlg = ConnectionManagerDialog()
+    dlg._edit.scheme_combo.setCurrentText("gdrive")
+    dlg._edit.user_edit.setText("user@gmail.com")
+    dlg._edit.path_edit.setText("/Documents")
+
+    dlg._on_connect()
+    assert dlg.connect_uri == "vfs://gdrive://user@gmail.com/Documents"

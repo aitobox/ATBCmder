@@ -8,6 +8,7 @@ names, file system indicators, and native system icons across macOS, Linux, and 
 from __future__ import annotations
 
 import os
+import re
 import sys
 from dataclasses import dataclass
 from typing import Optional
@@ -16,7 +17,7 @@ from PySide6.QtCore import QFileInfo
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QFileIconProvider
 
-from ..locale import tr
+from ..core.i18n import tr
 
 
 _ICON_PROVIDER: Optional[QFileIconProvider] = None
@@ -163,3 +164,127 @@ def get_drive_icon(path: str = "", is_network: bool = False) -> QIcon:
             return icon
 
     return _ICON_PROVIDER.icon(QFileIconProvider.IconType.Drive)
+
+
+_ARCHIVE_SNAPSHOT_PATTERN = re.compile(
+    r"\(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}.*?\)|(?:\barchive\b|\bbackup\b)",
+    re.IGNORECASE,
+)
+
+
+def _detect_cloud_provider(name: str, path: str) -> str:
+    """Infer the cloud provider identifier from directory name or path."""
+    combined = (name + " " + path).lower()
+    if "icloud" in combined:
+        return "icloud"
+    if "onedrive" in combined:
+        return "onedrive"
+    if "dropbox" in combined:
+        return "dropbox"
+    if "google" in combined or "gdrive" in combined:
+        return "gdrive"
+    if "box" in combined:
+        return "box"
+    if "nextcloud" in combined:
+        return "nextcloud"
+    if "owncloud" in combined:
+        return "owncloud"
+    return "cloud"
+
+
+def get_cloud_drives() -> list[VolumeInfo]:
+    """
+    Detect locally synced cloud storage drives across macOS, Windows, and Linux.
+
+    Supports:
+    - macOS:
+      - iCloud Drive (~/Library/Mobile Documents/com~apple~CloudDocs)
+      - FileProvider domains (~/Library/CloudStorage/*, e.g. OneDrive, Dropbox, Google Drive, Box)
+      - Common home folder sync directories (~/OneDrive, ~/Dropbox, etc.)
+    - Windows:
+      - %OneDrive%, %OneDriveConsumer%, %OneDriveCommercial%
+      - %UserProfile%/Dropbox, %UserProfile%/iCloudDrive, etc.
+    - Linux:
+      - ~/Dropbox, ~/Nextcloud, ~/ownCloud
+
+    Returns a list of VolumeInfo with fstype="Cloud" and deduplicated by real path.
+    """
+    results: list[VolumeInfo] = []
+    seen_realpaths: set[str] = set()
+
+    def _add_drive(path: str, default_name: str = "") -> None:
+        try:
+            if not os.path.isdir(path):
+                return
+            real_p = os.path.realpath(path)
+            if real_p in seen_realpaths:
+                return
+            seen_realpaths.add(real_p)
+
+            native_name = get_native_volume_name(path)
+            if native_name and native_name != "com~apple~CloudDocs" and not native_name.startswith("/"):
+                short_name = native_name
+            else:
+                short_name = default_name or tr("Cloud Drive")
+
+            provider = _detect_cloud_provider(short_name, path)
+            fs_label = tr("Cloud")
+            detail_name = f"{short_name} ({path}) · {fs_label}"
+
+            results.append(
+                VolumeInfo(
+                    mountpoint=path,
+                    short_name=short_name,
+                    detail_name=detail_name,
+                    fstype="Cloud",
+                    device=provider,
+                )
+            )
+        except OSError:
+            pass
+
+    # 1. macOS specific locations
+    if sys.platform == "darwin":
+        # iCloud Drive live sync directory
+        icloud_path = os.path.expanduser("~/Library/Mobile Documents/com~apple~CloudDocs")
+        if os.path.isdir(icloud_path):
+            _add_drive(icloud_path, tr("iCloud Drive"))
+
+        # macOS FileProvider CloudStorage directory (macOS 12+)
+        cs_dir = os.path.expanduser("~/Library/CloudStorage")
+        if os.path.isdir(cs_dir):
+            try:
+                for entry in sorted(os.listdir(cs_dir)):
+                    if entry.startswith("."):
+                        continue
+                    if _ARCHIVE_SNAPSHOT_PATTERN.search(entry):
+                        continue
+                    entry_path = os.path.join(cs_dir, entry)
+                    if os.path.isdir(entry_path):
+                        _add_drive(entry_path, entry)
+            except OSError:
+                pass
+
+    # 2. Windows specific locations
+    elif sys.platform == "win32":
+        for env_var in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
+            val = os.environ.get(env_var)
+            if val and os.path.isdir(val):
+                _add_drive(val, os.path.basename(val) or "OneDrive")
+
+    # 3. Standard user home directories (cross-platform fallback)
+    home_sync_names = [
+        ("OneDrive", "OneDrive"),
+        ("Dropbox", "Dropbox"),
+        ("Google Drive", "Google Drive"),
+        ("Nextcloud", "Nextcloud"),
+        ("ownCloud", "ownCloud"),
+        ("iCloudDrive", tr("iCloud Drive")),
+    ]
+    for folder_name, label in home_sync_names:
+        p = os.path.expanduser(f"~/{folder_name}")
+        if os.path.isdir(p):
+            _add_drive(p, label)
+
+    return results
+

@@ -501,6 +501,20 @@ msgstr "7za/7z パス:"
 msgid "<DIR>"
 msgstr "<ディレクトリ>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Go"
+"ogle Cloud Console で OAuth 2.0 認証情報を作成する</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Dropbox アプリ "
+"コンソールでアプリを作成する</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>目的地情報:</b> %s<br><br>"
@@ -765,6 +779,12 @@ msgstr "絶対"
 msgid "Access Denied"
 msgstr "アクセスが拒否されました"
 
+msgid "Account Required"
+msgstr "アカウントが必要です"
+
+msgid "Account:"
+msgstr "アカウント:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "タブ 1 に切り替え"
@@ -989,6 +1009,9 @@ msgstr "注釈とモザイク"
 msgid "Annotations (%d)"
 msgstr "注釈 (%d)"
 
+msgid "App Key:"
+msgstr "アプリキー:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1003,6 +1026,9 @@ msgid ""
 msgstr ""
 "App Sandbox の通知: App Store 版では、ユーザーキャッシュ、ログ、ゴミ箱のスキャンとクリーンアップにフルデ"
 "ィスクアクセスが必要です。"
+
+msgid "App Secret:"
+msgstr "アプリの秘密:"
 
 msgid "App path unknown"
 msgstr "アプリのパスが不明"
@@ -1230,9 +1256,36 @@ msgstr "オーディオの再生"
 msgid "Audit Banner"
 msgstr "監査用バナー"
 
+msgid "Authentication Failed"
+msgstr "認証に失敗しました"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "著者:"
+
+msgid "Authorization Failed"
+msgstr "認証に失敗しました"
+
+msgid "Authorization Successful"
+msgstr "認可成功"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"認証に失敗しました: リフレッシュ トークンを受信しませんでした。 OAuth アプリがオフライン アクセス用に構成されているこ"
+"とを確認します (Google の場合は access_type=offline、Dropbox の場合は token_acce"
+"ss_type=offline)。"
+
+msgid "Authorization timed out or was cancelled."
+msgstr "認証がタイムアウトしたか、キャンセルされました。"
+
+msgid "Authorization was cancelled or timed out."
+msgstr "認証がキャンセルされたかタイムアウトになりました。"
+
+msgid "Authorized Account Email"
+msgstr "承認されたアカウントのメールアドレス"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -1948,9 +2001,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "クリックして ATBCmder Pro ライセンスをアップグレードまたは管理します"
 
+msgid "Client ID:"
+msgstr "クライアントID:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "クライアントパラメータ"
+
+msgid "Client Secret:"
+msgstr "クライアントシークレット:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2046,6 +2105,12 @@ msgstr "ディレクトリ同期ダイアログを閉じる"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "ウィンドウを閉じる"
+
+msgid "Cloud"
+msgstr "クラウド"
+
+msgid "Cloud Drive"
+msgstr "クラウドドライブ"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3892,6 +3957,21 @@ msgstr "ドライブとボリュームセレクター"
 msgid "Drop readonly flag"
 msgstr "読み取り専用フラグを削除します"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox アプリ キー (または DROPBOX_APP_KEY 経由)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox アプリ シークレット (または DROPBOX_APP_SECRET 経由)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox には登録済みのアプリ キーが必要です。\n\n以下のフィールドに Dropbox アプリ キーとシークレットを入"
+"力してください (または、ご使用の環境で DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定してく"
+"ださい)。"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4680,6 +4760,9 @@ msgstr "ソース ファイル '%s' を削除できませんでした: %s"
 msgid "Failed to save attachment: %s"
 msgstr "添付ファイルを保存できませんでした: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "クラウド トークンをキーリングに保存できませんでした: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "ファイル '%s' を保存できませんでした:\n%s"
 
@@ -4849,6 +4932,9 @@ msgstr "ファイルが空か、見つかりません。"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "ファイル名のパターン:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "ファイルが Google ドライブ上に見つかりません: %s"
 
 msgid "File not found: %s"
 msgstr "ファイルが見つかりません: %s"
@@ -5577,6 +5663,35 @@ msgstr "前のファイルに移動"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "ルートディレクトリに移動します"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google ドライブには、登録された OAuth 2.0 クライアント ID が必要です。\n\nアクセスを許可するには:\n"
+"1. Google Cloud コンソール (https://console.cloud.google.com/apis/cre"
+"dentials) にアクセスします。\n2. 「デスクトップ アプリケーション」の OAuth 2.0 クライアント ID を"
+"作成します。\n3. Google Cloud プロジェクトで Google Drive API を有効にする\n4. 以下のフ"
+"ィールドにクライアント ID とクライアント シークレットを入力します (または、ご使用の環境で GOOGLE_CLIENT_I"
+"D と GOOGLE_CLIENT_SECRET をエクスポートします)。"
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Google ドライブ トークンは有効期限が切れたか、%s に対して取り消されました。ネットワーク接続マネージャーで再認証してく"
+"ださい。"
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth クライアント ID (または GOOGLE_CLIENT_ID 経由)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth クライアント シークレット (または GOOGLE_CLIENT_SECRET 経由)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6434,6 +6549,9 @@ msgstr "ログファイル"
 #: src/atbcmder/ui/options/page_log.py:197
 msgid "Log files (*.log);;All files (*)"
 msgstr "ログ ファイル (*.log);;すべてのファイル (*)"
+
+msgid "Log in with Browser..."
+msgstr "ブラウザでログイン..."
 
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
@@ -7296,6 +7414,16 @@ msgstr "アクティブな検索ダイアログはありません。"
 msgid "No application selected"
 msgstr "アプリケーションが選択されていません"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr "%s の認証トークンが見つかりません。ネットワーク接続マネージャーで認証してください。"
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr "%s の認証トークンが見つかりません。 「ブラウザでログイン...」をクリックしてください。"
+
 msgid "No bookmarks match your search."
 msgstr "検索に一致するブックマークはありません。"
 
@@ -7424,6 +7552,9 @@ msgstr "通常"
 msgid "Normal (Deflated)"
 msgstr "通常 (デフレート)"
 
+msgid "Not Authorized"
+msgstr "認可されていません"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "利用できません"
@@ -7453,6 +7584,22 @@ msgstr "お知らせ"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "ナムロック"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr "OAuth クライアント ID が %s に対して構成されていません。設定または環境で有効なクライアント ID を指定してください。"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr "OAuth クライアント ID が %s に対して構成されていません。有効なクライアント ID を入力してください。"
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth 認証情報が必要です"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7611,6 +7758,27 @@ msgstr "バーファイルを開く"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "ファイルを開くアプリケーション"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"[Dropbox App Console](https://www.dropbox.com/developers/apps) を"
+"開きます；\nFull Dropbox アクセス権を持つアプリを作成します；\nリダイレクト URI を追加: http://1"
+"27.0.0.1；\n生成された App Key と App Secret をコピーします。"
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"[Google Cloud Console 認証情報](https://console.cloud.google.com/api"
+"s/credentials) を開きます；\nプロジェクトで Google Drive API が有効になっていることを確認しま"
+"す；\n「認証情報を作成」->「OAuth クライアント ID」をクリックします；\nアプリケーションの種類で「デスクトップ ア"
+"プリ」を選択します；\n生成されたクライアント ID とクライアント シークレットをコピーします。"
 
 msgid "Open a New Tab"
 msgstr "新しいタブを開く"
@@ -8188,6 +8356,11 @@ msgstr "右下の「アクセスを許可」ボタンをそのままクリック
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "このショートカットを使用する前に、チュートリアルの手順に従ってください。"
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr "接続する前にブラウザでログインしてアカウントを認証してください。"
+
 msgid "Please select an item to move to Trash."
 msgstr "ゴミ箱に移動する項目を選択してください。"
 
@@ -8570,6 +8743,9 @@ msgstr "比率"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "順序を逆転(&v)"
+
+msgid "Re-authorize..."
+msgstr "再認証..."
 
 msgid "Re-check"
 msgstr "再確認"
@@ -9608,6 +9784,9 @@ msgstr "安全な削除 (ワイプ)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "完全消去 (復元不能)"
+
+msgid "Security Check Failed"
+msgstr "セキュリティチェックに失敗しました"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11183,6 +11362,9 @@ msgstr "字幕オフ"
 msgid "Success"
 msgstr "成功"
 
+msgid "Successfully authorized account: %s"
+msgstr "アカウントが正常に承認されました: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "パーツの組み合わせに成功しました。"
@@ -11517,6 +11699,9 @@ msgstr "ターゲット = ソースディレクトリ"
 msgid "Target Equal Source"
 msgstr "対象＝元のパス"
 
+msgid "Target directory does not exist: %s"
+msgstr "ターゲット ディレクトリが存在しません: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "対象ファイルが既に存在します。上書きしますか？"
 
@@ -11606,6 +11791,13 @@ msgstr "テキストファイル (*.txt);;すべてのファイル (*)"
 
 msgid "Text Watermark"
 msgstr "テキスト透かし"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"「キーリング」モジュールは使用できません。 OAuth トークンは安全に保存できません。 pip install キーリングでイ"
+"ンストールします。"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12580,6 +12772,9 @@ msgstr "WLXプラグイン構成"
 msgid "Wait time before open:"
 msgstr "オープンまでの待ち時間："
 
+msgid "Waiting for browser authorization..."
+msgstr "ブラウザの認証を待っています..."
+
 msgid "Warning"
 msgstr "注意"
 
@@ -12793,6 +12988,9 @@ msgid ""
 "pporting ATBCmder development!"
 msgstr "ATBCmder Pro に永久にアクセスできます。\nATBCmder の開発をサポートしていただきありがとうございます。"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "このブラウザ ウィンドウを閉じて、ATBCmder に戻ってください。"
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -12896,6 +13094,11 @@ msgstr "cd: ディレクトリが見つかりません: %s"
 msgid "days"
 msgstr "日"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr "Dropbox VFS には、dropbox パッケージが必要です。インストール方法: pip install Dropbox"
+
 msgid "e.g. *.ext"
 msgstr "例: *.ext"
 
@@ -12930,6 +13133,13 @@ msgid_plural "files"
 msgstr[0] "ファイル"
 msgstr[1] ""
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Google ドライブには google-api-python-client が必要です。インストール方法: pip insta"
+"ll google-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzipのパス:"
@@ -12937,6 +13147,9 @@ msgstr "gzipのパス:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "ホスト名またはIP"
+
+msgid "iCloud Drive"
+msgstr "iCloudドライブ"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13105,6 +13318,9 @@ msgstr "⚠️ ストリーム制限 (50MB) に達しました。スライダー
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ スポットライト検索..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ 承認済み (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ 削除"

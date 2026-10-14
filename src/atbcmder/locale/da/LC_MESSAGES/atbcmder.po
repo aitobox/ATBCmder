@@ -501,6 +501,21 @@ msgstr "7za/7z sti:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Op"
+"ret OAuth 2.0-legitimationsoplysninger i Google Cloud Console</a"
+">"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Opret app i "
+"Dropbox App Console</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Destinationsoplysninger:</b> %s<br><br>"
@@ -785,6 +800,12 @@ msgstr "Absolut"
 msgid "Access Denied"
 msgstr "Adgang nægtet"
 
+msgid "Account Required"
+msgstr "Konto påkrævet"
+
+msgid "Account:"
+msgstr "Konto:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Aktiver fane efter indeks 1"
@@ -1010,6 +1031,9 @@ msgstr "Annoteringer og mosaik"
 msgid "Annotations (%d)"
 msgstr "Annoteringer (%d)"
 
+msgid "App Key:"
+msgstr "App nøgle:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1025,6 +1049,9 @@ msgid ""
 msgstr ""
 "App Sandbox-meddelelse: I App Store-udgaven kræves fuld diskadga"
 "ng for at opdage og rense brugercaches, logfiler og papirkurven."
+
+msgid "App Secret:"
+msgstr "Appens hemmelighed:"
 
 msgid "App path unknown"
 msgstr "App-sti ukendt"
@@ -1266,9 +1293,36 @@ msgstr "Lydafspilning"
 msgid "Audit Banner"
 msgstr "Revisionsbanner"
 
+msgid "Authentication Failed"
+msgstr "Godkendelse mislykkedes"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Forfatter:"
+
+msgid "Authorization Failed"
+msgstr "Godkendelse mislykkedes"
+
+msgid "Authorization Successful"
+msgstr "Godkendelse gennemført"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Godkendelse mislykkedes: Intet opdateringstoken modtaget. Sørg f"
+"or, at OAuth-appen er konfigureret til offlineadgang (access_typ"
+"e=offline for Google, token_access_type=offline for Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Godkendelsen fik timeout eller blev annulleret."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Godkendelsen blev annulleret eller timeout."
+
+msgid "Authorized Account Email"
+msgstr "Autoriseret konto-e-mail"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2001,9 +2055,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "Klik for at opgradere eller administrere ATBCmder Pro-licens"
 
+msgid "Client ID:"
+msgstr "Kunde-id:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Klientparametre"
+
+msgid "Client Secret:"
+msgstr "Klienthemmelighed:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2099,6 +2159,12 @@ msgstr "Luk dialogboksen for bibliotekssynkronisering"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Luk vindue"
+
+msgid "Cloud"
+msgstr "Sky"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3968,6 +4034,21 @@ msgstr "Drev og lydstyrkevælger"
 msgid "Drop readonly flag"
 msgstr "Slip skrivebeskyttet flag"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox App Key (eller via DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox App Secret (eller via DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox kræver en registreret appnøgle.\n\nIndtast venligst din "
+"Dropbox-appnøgle og -hemmelighed i felterne nedenfor (eller inds"
+"til DROPBOX_APP_KEY og DROPBOX_APP_SECRET i dit miljø)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4770,6 +4851,9 @@ msgstr "Kunne ikke fjerne kildefilen '%s': %s"
 msgid "Failed to save attachment: %s"
 msgstr "Kunne ikke gemme vedhæftet fil: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Kunne ikke gemme skytoken til nøglering: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Kunne ikke gemme filen '%s':\n%s"
 
@@ -4941,6 +5025,9 @@ msgstr "Filen er tom eller mangler."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Filnavne mønster:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Filen blev ikke fundet på Google Drev: %s"
 
 msgid "File not found: %s"
 msgstr "Filen blev ikke fundet: %s"
@@ -5681,6 +5768,36 @@ msgstr "Gå til forrige fil"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Gå til rodbiblioteket"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google Drev kræver et registreret OAuth 2.0-klient-id.\n\nSådan "
+"autoriserer du adgang:\n1. Besøg Google Cloud Console (https://c"
+"onsole.cloud.google.com/apis/credentials)\n2. Opret et OAuth 2.0"
+"-klient-id til 'Desktop application'\n3. Aktiver Google Drive AP"
+"I i dit Google Cloud-projekt\n4. Indtast dit klient-id og klient"
+"hemmelighed i felterne nedenfor (eller eksporter GOOGLE_CLIENT_I"
+"D og GOOGLE_CLIENT_SECRET i dit miljø)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Google Drev-token er udløbet eller blevet tilbagekaldt for %s. G"
+"enautoriser venligst i Network Connection Manager."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth-klient-id (eller via GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth-klienthemmelighed (eller via GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6554,6 +6671,9 @@ msgstr "Logfiler"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Logfiler (*.log);;Alle filer (*)"
 
+msgid "Log in with Browser..."
+msgstr "Log ind med browser..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Log informationsmeddelelser"
@@ -7412,6 +7532,20 @@ msgstr "Ingen aktive søgedialoger."
 msgid "No application selected"
 msgstr "Ingen applikation valgt"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Der blev ikke fundet nogen godkendelsestoken for %s. Godkend ven"
+"ligst i Network Connection Manager."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Der blev ikke fundet nogen godkendelsestoken for %s. Klik venlig"
+"st på 'Log ind med browser...'."
+
 msgid "No bookmarks match your search."
 msgstr "Ingen bogmærker matcher din søgning."
 
@@ -7543,6 +7677,9 @@ msgstr "Normal"
 msgid "Normal (Deflated)"
 msgstr "Normal (deflateret)"
 
+msgid "Not Authorized"
+msgstr "Ikke autoriseret"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Ikke tilgængelig"
@@ -7572,6 +7709,26 @@ msgstr "Bemærk"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"OAuth-klient-id er ikke konfigureret til %s. Angiv et gyldigt kl"
+"ient-id i indstillinger eller miljø."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"OAuth-klient-id er ikke konfigureret til %s. Angiv et gyldigt kl"
+"ient-id."
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth-legitimationsoplysninger påkrævet"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7733,6 +7890,29 @@ msgstr "Åbn bar-fil"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Åbn med..."
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Åbn [Dropbox App Console](https://www.dropbox.com/developers/app"
+"s);\nOpret en app med fuld Dropbox-adgang;\nTilføj omdirigerings"
+"-URI: http://127.0.0.1;\nKopier den genererede appnøgle og apphe"
+"mmelighed."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Åbn [Google Cloud Console-legitimationsoplysninger](https://cons"
+"ole.cloud.google.com/apis/credentials);\nSørg for, at Google Dri"
+"ve API er aktiveret i dit projekt;\nKlik på Opret legitimationso"
+"plysninger -> OAuth-klient-id;\nVælg Desktop app som applikation"
+"stype;\nKopier det genererede klient-id og klienthemmelighed."
 
 msgid "Open a New Tab"
 msgstr "Åbn en ny fane"
@@ -8313,6 +8493,13 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Følg vejledningen, før du bruger denne genvej."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Log venligst ind med browseren for at godkende din konto, før du"
+" opretter forbindelse."
+
 msgid "Please select an item to move to Trash."
 msgstr "Vælg venligst et element, der skal flyttes til papirkurven."
 
@@ -8698,6 +8885,9 @@ msgstr "Forhold"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "O&mvendt sortering"
+
+msgid "Re-authorize..."
+msgstr "Genautoriser..."
 
 msgid "Re-check"
 msgstr "Tjek igen"
@@ -9749,6 +9939,9 @@ msgstr "Sikker sletning (slet)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Slet sikkert (slet)"
+
+msgid "Security Check Failed"
+msgstr "Sikkerhedstjek mislykkedes"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11355,6 +11548,9 @@ msgstr "Undertekster fra"
 msgid "Success"
 msgstr "Succes"
 
+msgid "Successfully authorized account: %s"
+msgstr "Godkendt konto: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Vellykket kombineret dele."
@@ -11703,6 +11899,9 @@ msgstr "Mål = kildemappe"
 msgid "Target Equal Source"
 msgstr "Mål Lige Kilde"
 
+msgid "Target directory does not exist: %s"
+msgstr "Målbiblioteket findes ikke: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Målfilen findes allerede. Overskrive?"
 
@@ -11792,6 +11991,13 @@ msgstr "Tekstfiler (*.txt);;Alle filer (*)"
 
 msgid "Text Watermark"
 msgstr "Tekst vandmærke"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"'Nøglering'-modulet er ikke tilgængeligt. OAuth-tokens kan ikke "
+"gemmes sikkert. Installer den med: pip install nøglering"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12784,6 +12990,9 @@ msgstr "WLX plugin konfiguration"
 msgid "Wait time before open:"
 msgstr "Ventetid før åbning:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Venter på browsergodkendelse..."
+
 msgid "Warning"
 msgstr "Advarsel"
 
@@ -13012,6 +13221,9 @@ msgstr ""
 "Du har fuld livstidsadgang til ATBCmder Pro.\nTak fordi du støtt"
 "er udviklingen af ​​ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Du kan lukke dette browservindue og vende tilbage til ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13116,6 +13328,13 @@ msgstr "cd: bibliotek ikke fundet: %s"
 msgid "days"
 msgstr "dage"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"dropbox-pakke er påkrævet til Dropbox VFS. Installer med: pip in"
+"stall dropbox"
+
 msgid "e.g. *.ext"
 msgstr "f.eks. *.ext"
 
@@ -13153,6 +13372,13 @@ msgid_plural "files"
 msgstr[0] "fil"
 msgstr[1] "filer"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"google-api-python-client er påkrævet til Google Drev. Installer "
+"med: pip installer google-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip sti:"
@@ -13160,6 +13386,9 @@ msgstr "gzip sti:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "værtsnavn eller IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13331,6 +13560,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight søger..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Autoriseret (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Slet"

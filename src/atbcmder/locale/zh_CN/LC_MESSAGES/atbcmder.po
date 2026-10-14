@@ -500,6 +500,20 @@ msgstr "7za/7z 路径:"
 msgid "<DIR>"
 msgstr "<目录>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">在 "
+"Google Cloud Console 中创建 OAuth 2.0 凭据</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">在 Dropbox 应用"
+"控制台中创建应用</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>目标信息:</b> %s<br><br>"
@@ -750,6 +764,12 @@ msgstr "绝对路径"
 msgid "Access Denied"
 msgstr "访问被拒绝"
 
+msgid "Account Required"
+msgstr "需要帐户"
+
+msgid "Account:"
+msgstr "帐号："
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "切换到标签页 1"
@@ -978,6 +998,9 @@ msgstr "标注与马赛克"
 msgid "Annotations (%d)"
 msgstr "标注 (%d)"
 
+msgid "App Key:"
+msgstr "应用程序密钥："
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -990,6 +1013,9 @@ msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s required to discover and clean user caches, logs, and trash."
 msgstr "App Sandbox 提示：在 App Store 版本中，需要完全磁盘访问权限才能发现并清理用户缓存、日志与废纸篓。"
+
+msgid "App Secret:"
+msgstr "应用秘密："
 
 msgid "App path unknown"
 msgstr "应用程序路径未知"
@@ -1218,9 +1244,35 @@ msgstr "正在播放音频"
 msgid "Audit Banner"
 msgstr "审核横幅"
 
+msgid "Authentication Failed"
+msgstr "认证失败"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "作者:"
+
+msgid "Authorization Failed"
+msgstr "授权失败"
+
+msgid "Authorization Successful"
+msgstr "授权成功"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"授权失败：未收到刷新令牌。确保 OAuth 应用程序配置为离线访问（对于 Google，access_type=offline；"
+"对于 Dropbox，token_access_type=offline）。"
+
+msgid "Authorization timed out or was cancelled."
+msgstr "授权超时或被取消。"
+
+msgid "Authorization was cancelled or timed out."
+msgstr "授权被取消或超时。"
+
+msgid "Authorized Account Email"
+msgstr "授权账户邮箱"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -1941,9 +1993,15 @@ msgstr "点击面板上方的磁盘选择按钮，或按 %s（左侧 ⌥F1，右
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "点击升级或管理 ATBCmder Pro 授权"
 
+msgid "Client ID:"
+msgstr "客户编号："
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "客户端参数"
+
+msgid "Client Secret:"
+msgstr "客户秘密："
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2032,6 +2090,12 @@ msgstr "关闭目录同步窗口"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "关闭窗口"
+
+msgid "Cloud"
+msgstr "云"
+
+msgid "Cloud Drive"
+msgstr "云盘"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3893,6 +3957,20 @@ msgstr "磁盘与驱动器选择"
 msgid "Drop readonly flag"
 msgstr "移除只读标记"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox 应用密钥（或通过 DROPBOX_APP_KEY）"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox 应用程序密钥（或通过 DROPBOX_APP_SECRET）"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox 需要注册的应用程序密钥。\n\n请在下面的字段中输入您的 Dropbox 应用密钥和密码（或在您的环境中设置 D"
+"ROPBOX_APP_KEY 和 DROPBOX_APP_SECRET）。"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4677,6 +4755,9 @@ msgstr "删除源文件 '%s' 失败：%s"
 msgid "Failed to save attachment: %s"
 msgstr "无法保存附件：%s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "无法将云令牌保存到密钥环：%s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "无法保存文件“%s”：\n%s"
 
@@ -4846,6 +4927,9 @@ msgstr "文件为空或丢失。"
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "文件名模式:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "在 Google 云端硬盘上找不到文件：%s"
 
 msgid "File not found: %s"
 msgstr "未找到文件：%s"
@@ -5570,6 +5654,32 @@ msgstr "转到上一个文件"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "转到根目录"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google 云端硬盘需要注册的 OAuth 2.0 客户端 ID。\n\n授权访问：\n1. 访问 Google Cloud "
+"Console (https://console.cloud.google.com/apis/credentials)\n2. "
+"为“桌面应用程序”创建 OAuth 2.0 客户端 ID\n3. 在您的 Google Cloud 项目中启用 Google D"
+"rive API\n4. 在下面的字段中输入您的客户端 ID 和客户端密钥（或在您的环境中导出 GOOGLE_CLIENT_ID"
+" 和 GOOGLE_CLIENT_SECRET）。"
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr "%s 的 Google 云端硬盘令牌已过期或被撤销。请在网络连接管理器中重新授权。"
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth 客户端 ID（或通过 GOOGLE_CLIENT_ID）"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth 客户端密钥（或通过 GOOGLE_CLIENT_SECRET）"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6431,6 +6541,9 @@ msgstr "日志文件"
 #: src/atbcmder/ui/options/page_log.py:197
 msgid "Log files (*.log);;All files (*)"
 msgstr "日志文件 (*.log);;所有文件 (*)"
+
+msgid "Log in with Browser..."
+msgstr "使用浏览器登录..."
 
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
@@ -7308,6 +7421,16 @@ msgstr "没有活跃的搜索对话框。"
 msgid "No application selected"
 msgstr "未选择应用程序"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr "找不到 %s 的授权令牌。请在网络连接管理器中进行身份验证。"
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr "找不到 %s 的授权令牌。请点击“使用浏览器登录...”。"
+
 #: src/atbcmder/ui/hotlist_popup.py:141
 msgid "No bookmarks match your search."
 msgstr "未找到匹配的路径收藏。"
@@ -7436,6 +7559,9 @@ msgstr "正常"
 msgid "Normal (Deflated)"
 msgstr "标准 (Deflate)"
 
+msgid "Not Authorized"
+msgstr "未授权"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "不可用"
@@ -7465,6 +7591,22 @@ msgstr "提示"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "数字锁定"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr "没有为 %s 配置 OAuth 客户端 ID。请在设置或环境中提供有效的客户端 ID。"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr "没有为 %s 配置 OAuth 客户端 ID。请提供有效的客户 ID。"
+
+msgid "OAuth Credentials Required"
+msgstr "需要 OAuth 凭据"
+
+msgid "OAuth:"
+msgstr "OAuth："
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7627,6 +7769,27 @@ msgstr "打开工具栏文件"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "打开方式"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"打开 [Dropbox App 控制台](https://www.dropbox.com/developers/apps)；\n"
+"创建具有 Full Dropbox 访问权限的应用；\n添加重定向 URI：http://127.0.0.1；\n复制生成的 A"
+"pp Key 和 App Secret 即可。"
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"打开 [Google Cloud Console 凭据管理](https://console.cloud.google.com/"
+"apis/credentials)；\n确保已在项目中启用了 Google Drive API；\n点击 创建凭据 -> OAu"
+"th 客户端 ID；\n应用类型选择 桌面应用 (Desktop app)；\n创建后复制生成的 客户端 ID 和 客户端密钥 "
+"即可。"
 
 msgid "Open a New Tab"
 msgstr "打开新标签页"
@@ -8205,6 +8368,11 @@ msgstr "请直接点击右下角“授予访问权限”按钮，解锁此目录
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "请先完成当前教程步骤，再使用此快捷键。"
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr "连接前请使用浏览器登录以授权您的帐户。"
+
 msgid "Please select an item to move to Trash."
 msgstr "请选择要移至废纸篓的项目。"
 
@@ -8588,6 +8756,9 @@ msgstr "比率"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "反向排序(&V)"
+
+msgid "Re-authorize..."
+msgstr "重新授权..."
 
 msgid "Re-check"
 msgstr "重新检查"
@@ -9639,6 +9810,9 @@ msgstr "安全删除 (擦除)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "安全擦除 (彻底粉碎)"
+
+msgid "Security Check Failed"
+msgstr "安全检查失败"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11187,6 +11361,9 @@ msgstr "关闭字幕"
 msgid "Success"
 msgstr "成功"
 
+msgid "Successfully authorized account: %s"
+msgstr "成功授权帐户：%s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "成功合并了部分。"
@@ -11533,6 +11710,9 @@ msgstr "目标 = 来源目录"
 msgid "Target Equal Source"
 msgstr "目标路径与源路径一致"
 
+msgid "Target directory does not exist: %s"
+msgstr "目标目录不存在：%s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "目标文件已存在。是否覆盖？"
 
@@ -11622,6 +11802,11 @@ msgstr "文本文件 (*.txt);;所有文件 (*)"
 
 msgid "Text Watermark"
 msgstr "文字水印"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr "“密钥环”模块不可用。 OAuth 令牌无法安全保存。使用以下命令安装：pip install keyring"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12594,6 +12779,9 @@ msgstr "WLX 插件 配置"
 msgid "Wait time before open:"
 msgstr "打开前的等待时间:"
 
+msgid "Waiting for browser authorization..."
+msgstr "等待浏览器授权..."
+
 msgid "Warning"
 msgstr "警告"
 
@@ -12806,6 +12994,9 @@ msgid ""
 "pporting ATBCmder development!"
 msgstr "您已拥有 ATBCmder Pro 的终身使用权限。\n感谢您对 ATBCmder 开发的支持！"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "您可以关闭此浏览器窗口并返回 ATBCmder。"
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -12907,6 +13098,11 @@ msgstr "cd: 未找到目录: %s"
 msgid "days"
 msgstr "天"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr "Dropbox VFS 需要 dropbox 软件包。安装方式：pip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "例如 *.ext"
 
@@ -12941,6 +13137,13 @@ msgid_plural "files"
 msgstr[0] "文件"
 msgstr[1] "文件"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Google Drive 需要 google-api-python-client。安装方式： pip install googl"
+"e-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip 路径:"
@@ -12948,6 +13151,9 @@ msgstr "gzip 路径:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "主机名或 IP"
+
+msgid "iCloud Drive"
+msgstr "i云盘"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13112,6 +13318,9 @@ msgstr "⚠️ 已达到串流限制 (50MB)。使用滑块进一步导航。"
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight 搜索中..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ 已授权（%s）"
 
 msgid "✕ Delete"
 msgstr "✕ 两侧均删"

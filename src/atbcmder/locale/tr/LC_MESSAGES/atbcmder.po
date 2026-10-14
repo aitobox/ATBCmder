@@ -501,6 +501,20 @@ msgstr "7za/7z yolu:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Go"
+"ogle Cloud Console'da OAuth 2.0 kimlik bilgileri oluşturun</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Dropbox Uygu"
+"lama Konsolu'nda uygulama oluşturma</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Hedef bilgisi:</b> %s<br><br>"
@@ -788,6 +802,12 @@ msgstr "Mutlak"
 msgid "Access Denied"
 msgstr "Erişim Reddedildi"
 
+msgid "Account Required"
+msgstr "Hesap Gerekli"
+
+msgid "Account:"
+msgstr "Hesap:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Dizine Göre Sekmeyi Etkinleştir 1"
@@ -1014,6 +1034,9 @@ msgstr "Ek Açıklamalar ve Mozaik"
 msgid "Annotations (%d)"
 msgstr "Ek açıklamalar (%d)"
 
+msgid "App Key:"
+msgstr "Uygulama Anahtarı:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1030,6 +1053,9 @@ msgstr ""
 "Uygulama Korumalı Alan Bildirimi: App Store sürümünde, kullanıcı"
 " önbelleklerini, günlüklerini ve çöp kutularını keşfetmek ve tem"
 "izlemek için Tam Disk Erişimi gereklidir."
+
+msgid "App Secret:"
+msgstr "Uygulama Sırrı:"
 
 msgid "App path unknown"
 msgstr "Uygulama yolu bilinmiyor"
@@ -1270,9 +1296,37 @@ msgstr "Ses Çalma"
 msgid "Audit Banner"
 msgstr "Denetim Banner'ı"
 
+msgid "Authentication Failed"
+msgstr "Kimlik Doğrulama Başarısız"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Yazar:"
+
+msgid "Authorization Failed"
+msgstr "Yetkilendirme Başarısız"
+
+msgid "Authorization Successful"
+msgstr "Yetkilendirme Başarılı"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Yetkilendirme başarısız oldu: yenileme jetonu alınmadı. OAuth uy"
+"gulamasının çevrimdışı erişim için yapılandırıldığından emin olu"
+"n (access_type=Google için çevrimdışı, token_access_type=Dropbox"
+" için çevrimdışı)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Yetkilendirme zaman aşımına uğradı veya iptal edildi."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Yetkilendirme iptal edildi veya zaman aşımına uğradı."
+
+msgid "Authorized Account Email"
+msgstr "Yetkili Hesap E-postası"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2011,9 +2065,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "ATBCmder Pro lisansını yükseltmek veya yönetmek için tıklayın"
 
+msgid "Client ID:"
+msgstr "Müşteri Kimliği:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "İstemci Parametreleri"
+
+msgid "Client Secret:"
+msgstr "Müşteri Sırrı:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2109,6 +2169,12 @@ msgstr "Dizin senkronizasyonu iletişim kutusunu kapat"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Pencereyi Kapat"
+
+msgid "Cloud"
+msgstr "Bulut"
+
+msgid "Cloud Drive"
+msgstr "Bulut Sürücüsü"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3991,6 +4057,22 @@ msgstr "Sürücü ve Ses Seviyesi Seçici"
 msgid "Drop readonly flag"
 msgstr "Salt okunur bayrağını bırak"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox Uygulama Anahtarı (veya DROPBOX_APP_KEY aracılığıyla)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox Uygulama Sırrı (veya DROPBOX_APP_SECRET aracılığıyla)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox kayıtlı bir Uygulama Anahtarı gerektirir.\n\nLütfen Drop"
+"box Uygulama Anahtarınızı ve Sırrınızı aşağıdaki alanlara girin "
+"(veya ortamınızda DROPBOX_APP_KEY ve DROPBOX_APP_SECRET'i ayarla"
+"yın)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4792,6 +4874,9 @@ msgstr "'%s' kaynak dosyası kaldırılamadı: %s"
 msgid "Failed to save attachment: %s"
 msgstr "Ek kaydedilemedi: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Bulut jetonu anahtarlığa kaydedilemedi: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "'%s' dosyası kaydedilemedi:\n%s"
 
@@ -4963,6 +5048,9 @@ msgstr "Dosya boş veya eksik."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Dosya adları modeli:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Dosya Google Drive'da bulunamadı: %s"
 
 msgid "File not found: %s"
 msgstr "Dosya bulunamadı: %s"
@@ -5702,6 +5790,37 @@ msgstr "Önceki dosyaya git"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Kök dizine git"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google Drive, kayıtlı bir OAuth 2.0 İstemci Kimliği gerektirir.\"
+"n\nErişime izin vermek için:\n1. Google Cloud Console'u ziyaret "
+"edin (https://console.cloud.google.com/apis/credentials)\n2. 'Ma"
+"saüstü uygulaması' için bir OAuth 2.0 İstemci Kimliği oluşturun\"
+"n3. Google Cloud projenizde Google Drive API'sini etkinleştirin\"
+"n4. Müşteri Kimliğinizi ve Müşteri Sırrınızı aşağıdaki alanlara "
+"girin (veya GOOGLE_CLIENT_ID ve GOOGLE_CLIENT_SECRET'i ortamınız"
+"a aktarın)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"%s için Google Drive belirtecinin süresi doldu veya iptal edildi"
+". Lütfen Ağ Bağlantı Yöneticisi'nde yeniden yetkilendirin."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth İstemci Kimliği (veya GOOGLE_CLIENT_ID aracılığıyla)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth İstemci Sırrı (veya GOOGLE_CLIENT_SECRET aracılığıyla)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6576,6 +6695,9 @@ msgstr "Günlük dosyaları"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Günlük dosyaları (*.log);;Tüm dosyalar (*)"
 
+msgid "Log in with Browser..."
+msgstr "Tarayıcı ile oturum açın..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Bilgi mesajlarını günlüğe kaydet"
@@ -7434,6 +7556,20 @@ msgstr "Aktif arama penceresi yok."
 msgid "No application selected"
 msgstr "Hiçbir uygulama seçilmedi"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"%s için yetkilendirme belirteci bulunamadı. Lütfen Ağ Bağlantı Y"
+"öneticisi'nde kimlik doğrulaması yapın."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"%s için yetkilendirme belirteci bulunamadı. Lütfen 'Tarayıcıyla "
+"Giriş Yap...' seçeneğini tıklayın."
+
 msgid "No bookmarks match your search."
 msgstr "Aramanızla eşleşen yer işareti yok."
 
@@ -7567,6 +7703,9 @@ msgstr "normal"
 msgid "Normal (Deflated)"
 msgstr "Normal (Sönük)"
 
+msgid "Not Authorized"
+msgstr "Yetkili Değil"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Mevcut Değil"
@@ -7596,6 +7735,26 @@ msgstr "Uyarı"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"OAuth İstemci Kimliği %s için yapılandırılmadı. Lütfen ayarlarda"
+" veya ortamda geçerli bir İstemci Kimliği sağlayın."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"OAuth İstemci Kimliği %s için yapılandırılmadı. Lütfen geçerli b"
+"ir Müşteri Kimliği sağlayın."
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth Kimlik Bilgileri Gerekli"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7757,6 +7916,30 @@ msgstr "Çubuk Dosyasını Aç"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Birlikte aç..."
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"[Dropbox Uygulama Konsolu'nu](https://www.dropbox.com/developers"
+"/apps) açın;\nTam Dropbox erişimine sahip bir uygulama oluşturun"
+";\nYönlendirme URI'sini ekleyin: http://127.0.0.1;\nOluşturulan "
+"Uygulama Anahtarını ve Uygulama Sırrını kopyalayın."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"[Google Cloud Console Kimlik Bilgilerini](https://console.cloud."
+"google.com/apis/credentials) açın;\nProjenizde Google Drive API'"
+"sinin etkinleştirildiğinden emin olun;\nKimlik Bilgileri Oluştur"
+" -> OAuth istemci kimliği'ni tıklayın;\nUygulama türü olarak Mas"
+"aüstü uygulamasını seçin;\nOluşturulan İstemci Kimliğini ve İste"
+"mci Sırrını kopyalayın."
 
 msgid "Open a New Tab"
 msgstr "Yeni Sekme Aç"
@@ -8338,6 +8521,13 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Bu kısayolu kullanmadan önce lütfen eğitim adımını izleyin."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Bağlanmadan önce hesabınızı yetkilendirmek için lütfen tarayıcıy"
+"la oturum açın."
+
 msgid "Please select an item to move to Trash."
 msgstr "Lütfen Çöp Kutusuna taşınacak bir öğe seçin."
 
@@ -8723,6 +8913,9 @@ msgstr "Oran"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Te&rs Sırala"
+
+msgid "Re-authorize..."
+msgstr "Yeniden yetkilendir..."
 
 msgid "Re-check"
 msgstr "Tekrar kontrol et"
@@ -9779,6 +9972,9 @@ msgstr "Güvenli Silme (Silme)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Güvenli bir şekilde silin (silin)"
+
+msgid "Security Check Failed"
+msgstr "Güvenlik Kontrolü Başarısız"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11395,6 +11591,9 @@ msgstr "Altyazı Kapalı"
 msgid "Success"
 msgstr "Başarı"
 
+msgid "Successfully authorized account: %s"
+msgstr "Hesap başarıyla yetkilendirildi: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Parçaları başarıyla birleştirdi."
@@ -11741,6 +11940,9 @@ msgstr "Hedef = kaynak dizin"
 msgid "Target Equal Source"
 msgstr "Eşit Kaynağı Hedefle"
 
+msgid "Target directory does not exist: %s"
+msgstr "Hedef dizin mevcut değil: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Hedef dosya zaten mevcut. Üzerine yazılsın mı?"
 
@@ -11830,6 +12032,13 @@ msgstr "Metin Dosyaları (*.txt);;Tüm Dosyalar (*)"
 
 msgid "Text Watermark"
 msgstr "Metin Filigranı"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"'Anahtarlık' modülü mevcut değil. OAuth belirteçleri güvenli bir"
+" şekilde kaydedilemez. Şununla yükleyin: pip kurulum anahtarlığı"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12822,6 +13031,9 @@ msgstr "WLX eklenti yapılandırması"
 msgid "Wait time before open:"
 msgstr "Açmadan önce bekleme süresi:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Tarayıcı yetkilendirmesi bekleniyor..."
+
 msgid "Warning"
 msgstr "Uyarı"
 
@@ -13054,6 +13266,9 @@ msgstr ""
 "ATBCmder Pro'ya ömür boyu tam erişiminiz var.\nATBCmder gelişimi"
 "ni desteklediğiniz için teşekkür ederiz!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Bu tarayıcı penceresini kapatabilir ve ATBCmder'a dönebilirsiniz."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13158,6 +13373,13 @@ msgstr "cd: dizin bulunamadı: %s"
 msgid "days"
 msgstr "günler"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"Dropbox VFS için dropbox paketi gereklidir. Şununla yükleyin: pi"
+"p install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "örneğin *.ext"
 
@@ -13193,6 +13415,14 @@ msgid_plural "files"
 msgstr[0] "dosya"
 msgstr[1] ""
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Google Drive için google-api-python-client gereklidir. Şununla y"
+"ükleyin: pip install google-api-python-client google-auth-oauthl"
+"ib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip yolu:"
@@ -13200,6 +13430,9 @@ msgstr "gzip yolu:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "ana bilgisayar adı veya IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Sürücüsü"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13375,6 +13608,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight aranıyor..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Yetkili (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Sil"

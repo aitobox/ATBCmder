@@ -423,6 +423,20 @@ msgstr "مسار 7za/7z:"
 msgid "<DIR>"
 msgstr "<دير>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">إن"
+"شاء بيانات اعتماد OAuth 2.0 في Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">إنشاء تطبيق "
+"في Dropbox App Console</a>"
+
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>معلومات الوجهة:</b> %s<br><br>"
 
@@ -662,6 +676,12 @@ msgstr "مطلق"
 msgid "Access Denied"
 msgstr "تم رفض الوصول"
 
+msgid "Account Required"
+msgstr "الحساب مطلوب"
+
+msgid "Account:"
+msgstr "الحساب:"
+
 msgid "Activate Tab By Index 1"
 msgstr "تنشيط علامة التبويب حسب الفهرس 1"
 
@@ -848,6 +868,9 @@ msgstr "الشروح والفسيفساء"
 msgid "Annotations (%d)"
 msgstr "التعليقات التوضيحية (%d)"
 
+msgid "App Key:"
+msgstr "مفتاح التطبيق:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -864,6 +887,9 @@ msgstr ""
 "إشعار وضع الحماية للتطبيق: في إصدار App Store، يلزم الوصول الكام"
 "ل إلى القرص لاكتشاف ذاكرة التخزين المؤقت والسجلات والمهملات للمس"
 "تخدم وتنظيفها."
+
+msgid "App Secret:"
+msgstr "سر التطبيق:"
 
 msgid "App path unknown"
 msgstr "App path unknown"
@@ -1059,8 +1085,35 @@ msgstr "تشغيل الصوت"
 msgid "Audit Banner"
 msgstr "راية التدقيق"
 
+msgid "Authentication Failed"
+msgstr "فشلت المصادقة"
+
 msgid "Author:"
 msgstr "المؤلف:"
+
+msgid "Authorization Failed"
+msgstr "فشل التفويض"
+
+msgid "Authorization Successful"
+msgstr "تم التفويض بنجاح"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"فشل التفويض: لم يتم استلام رمز التحديث. تأكد من تكوين تطبيق OAut"
+"h للوصول دون اتصال (access_type=offline لـ Google، token_access_"
+"type=offline لـ Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "انتهت مهلة التفويض أو تم إلغاؤه."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "تم إلغاء التفويض أو انتهاء مهلته."
+
+msgid "Authorized Account Email"
+msgstr "البريد الإلكتروني للحساب المعتمد"
 
 msgid "Auto Refresh"
 msgstr "التحديث التلقائي"
@@ -1652,8 +1705,14 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "انقر لترقية ترخيص ATBCmder Pro أو إدارته"
 
+msgid "Client ID:"
+msgstr "معرف العميل:"
+
 msgid "Client Parameters"
 msgstr "معلمات العميل"
+
+msgid "Client Secret:"
+msgstr "سر العميل:"
 
 msgid "ClientParameters"
 msgstr "معلمات العميل"
@@ -1720,6 +1779,12 @@ msgstr "أغلق مربع حوار مزامنة الدليل"
 
 msgid "CloseWindow"
 msgstr "CloseWindow"
+
+msgid "Cloud"
+msgstr "سحابة"
+
+msgid "Cloud Drive"
+msgstr "محرك السحابة"
 
 msgid "CmdLineInPath"
 msgstr "كمدلينينباث"
@@ -3242,6 +3307,21 @@ msgstr "محرك الأقراص وحجم محدد"
 msgid "Drop readonly flag"
 msgstr "إسقاط علامة للقراءة فقط"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "مفتاح تطبيق Dropbox (أو عبر DROBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "سر تطبيق Dropbox (أو عبر DROBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"يتطلب Dropbox مفتاح تطبيق مسجل.\n\nالرجاء إدخال مفتاح تطبيق Drop"
+"box والسر في الحقول أدناه (أو قم بتعيين DROBOX_APP_KEY وDROPBOX_"
+"APP_SECRET في بيئتك)."
+
 msgid "Dual View"
 msgstr "عرض مزدوج"
 
@@ -3874,6 +3954,9 @@ msgstr "فشل في إزالة الملف المصدر '%s': %s"
 msgid "Failed to save attachment: %s"
 msgstr "فشل حفظ المرفق: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "فشل حفظ رمز السحابة في حلقة المفاتيح: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "فشل حفظ الملف '%s':\n%s"
 
@@ -4012,6 +4095,9 @@ msgstr "اسم الملف"
 
 msgid "File names pattern:"
 msgstr "نمط أسماء الملفات:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "الملف غير موجود على Google Drive: %s"
 
 msgid "File not found: %s"
 msgstr "لم يتم العثور على الملف: %s"
@@ -4580,6 +4666,36 @@ msgstr "انتقل إلى الملف السابق"
 
 msgid "Go to root directory"
 msgstr "انتقل إلى الدليل الجذر"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"يتطلب Google Drive معرف عميل OAuth 2.0 مسجلاً.\n\nللسماح بالوصول"
+":\n1. تفضل بزيارة Google Cloud Console (https://console.cloud.go"
+"ogle.com/apis/credentials)\n2. قم بإنشاء معرف عميل OAuth 2.0 لـ "
+"\"تطبيق سطح المكتب\"\n3. قم بتمكين Google Drive API في مشروع Goo"
+"gle Cloud الخاص بك\n4. أدخل معرف العميل وسر العميل في الحقول أدن"
+"اه (أو قم بتصدير GOOGLE_CLIENT_ID وGOOGLE_CLIENT_SECRET في بيئتك"
+")."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"لقد انتهت صلاحية رمز Google Drive المميز أو تم إبطاله لمدة %s. ا"
+"لرجاء إعادة التفويض في إدارة اتصال الشبكة."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "معرف عميل Google OAuth (أو عبر GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "سر عميل Google OAuth (أو عبر GOOGLE_CLIENT_SECRET)"
 
 msgid "GotoNextFile"
 msgstr "GotoNextFile"
@@ -5261,6 +5377,9 @@ msgstr "ملفات السجل"
 msgid "Log files (*.log);;All files (*)"
 msgstr "ملفات السجل (*.log)؛؛جميع الملفات (*)"
 
+msgid "Log in with Browser..."
+msgstr "تسجيل الدخول بالمتصفح..."
+
 msgid "Log information messages"
 msgstr "تسجيل رسائل المعلومات"
 
@@ -5919,6 +6038,20 @@ msgstr "لا توجد مربعات حوار بحث نشطة."
 msgid "No application selected"
 msgstr "No application selected"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"لم يتم العثور على رمز ترخيص مميز لـ %s. الرجاء المصادقة في إدارة"
+" اتصال الشبكة."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"لم يتم العثور على رمز ترخيص مميز لـ %s. الرجاء النقر فوق \"تسجيل"
+" الدخول باستخدام المتصفح...\"."
+
 msgid "No bookmarks match your search."
 msgstr "لا توجد إشارات مرجعية تطابق بحثك."
 
@@ -6030,6 +6163,9 @@ msgstr "Normal"
 msgid "Normal (Deflated)"
 msgstr "عادي (مفرغ)"
 
+msgid "Not Authorized"
+msgstr "غير مصرح به"
+
 msgid "Not Available"
 msgstr "غير متوفر"
 
@@ -6059,6 +6195,24 @@ msgstr "Notice"
 
 msgid "Numlock"
 msgstr "نوملوك"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"لم يتم تكوين معرف عميل OAuth لـ %s. يرجى تقديم معرف عميل صالح في"
+" الإعدادات أو البيئة."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr "لم يتم تكوين معرف عميل OAuth لـ %s. يرجى تقديم معرف عميل صالح."
+
+msgid "OAuth Credentials Required"
+msgstr "مطلوب بيانات اعتماد OAuth"
+
+msgid "OAuth:"
+msgstr "مصادقة:"
 
 msgid "OK"
 msgstr "حسنًا"
@@ -6185,6 +6339,29 @@ msgstr "افتح ملف شريط الأدوات"
 
 msgid "Open With"
 msgstr "فتح باستخدام"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"افتح [وحدة تحكم تطبيقات Dropbox](https://www.dropbox.com/develop"
+"ers/apps)؛\nإنشاء تطبيق يتمتع بإمكانية الوصول الكامل إلى Dropbox"
+"؛\nأضف عنوان URI لإعادة التوجيه: http://127.0.0.1;\nانسخ مفتاح ا"
+"لتطبيق الذي تم إنشاؤه وسر التطبيق."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"افتح [بيانات اعتماد Google Cloud Console](https://console.cloud."
+"google.com/apis/credentials)؛\nتأكد من تمكين Google Drive API في"
+" مشروعك؛\nانقر فوق إنشاء بيانات الاعتماد -> معرف عميل OAuth؛\nحد"
+"د تطبيق سطح المكتب كنوع التطبيق؛\nانسخ معرف العميل وسر العميل ال"
+"ذي تم إنشاؤه."
 
 msgid "Open a New Tab"
 msgstr "افتح علامة تبويب جديدة"
@@ -6630,6 +6807,11 @@ msgstr "يرجى النقر على «منح الوصول» في أسفل الي�
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "يرجى اتباع الخطوة التعليمية قبل استخدام هذا الاختصار."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr "يرجى تسجيل الدخول باستخدام المتصفح لتخويل حسابك قبل الاتصال."
+
 msgid "Please select an item to move to Trash."
 msgstr "Please select an item to move to Trash."
 
@@ -6937,6 +7119,9 @@ msgstr "نسبة"
 
 msgid "Re&verse Order"
 msgstr "&ترتيب عكسي وعكسي"
+
+msgid "Re-authorize..."
+msgstr "إعادة التفويض..."
 
 msgid "Re-check"
 msgstr "أعد الفحص"
@@ -7759,6 +7944,9 @@ msgstr "الحذف الآمن (المسح)..."
 
 msgid "Securely delete (wipe)"
 msgstr "حذف (مسح) بشكل آمن"
+
+msgid "Security Check Failed"
+msgstr "فشل فحص الأمان"
 
 msgid "Security:"
 msgstr "الأمان:"
@@ -9027,6 +9215,9 @@ msgstr "ترجمات معطلة"
 msgid "Success"
 msgstr "النجاح"
 
+msgid "Successfully authorized account: %s"
+msgstr "تم اعتماد الحساب بنجاح: %s"
+
 msgid "Successfully combined parts."
 msgstr "تم دمج الأجزاء بنجاح."
 
@@ -9327,6 +9518,9 @@ msgstr "الهدف = الدليل المصدر"
 msgid "Target Equal Source"
 msgstr "الهدف المصدر المتساوي"
 
+msgid "Target directory does not exist: %s"
+msgstr "الدليل الهدف غير موجود: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "الملف الهدف موجود بالفعل. الكتابة الفوقية؟"
 
@@ -9392,6 +9586,13 @@ msgstr "الملفات النصية (*.txt)؛؛كافة الملفات (*)"
 
 msgid "Text Watermark"
 msgstr "العلامة المائية النصية"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"وحدة \"حلقة المفاتيح\" غير متوفرة. لا يمكن حفظ رموز OAuth بشكل آ"
+"من. تثبيته مع: حلقة مفاتيح تثبيت النقطة"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -10168,6 +10369,9 @@ msgstr "تكوين البرنامج المساعد WLX"
 msgid "Wait time before open:"
 msgstr "وقت الانتظار قبل الفتح:"
 
+msgid "Waiting for browser authorization..."
+msgstr "في انتظار ترخيص المتصفح..."
+
 msgid "Warning"
 msgstr "Warning"
 
@@ -10357,6 +10561,9 @@ msgstr ""
 "لديك حق الوصول الكامل مدى الحياة إلى ATBCmder Pro.\nشكرًا لك على"
 " دعم تطوير ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "يمكنك إغلاق نافذة المتصفح هذه والعودة إلى ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -10439,6 +10646,13 @@ msgstr "القرص المضغوط: لم يتم العثور على الدليل:
 msgid "days"
 msgstr "أيام"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"حزمة Dropbox مطلوبة لـ Dropbox VFS. التثبيت باستخدام: pip instal"
+"l dropbox"
+
 msgid "e.g. *.ext"
 msgstr "على سبيل المثال * تحويلة"
 
@@ -10466,11 +10680,21 @@ msgid_plural "files"
 msgstr[0] "ملفات"
 msgstr[1] "ملف"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"مطلوب google-api-python-client لـ Google Drive. التثبيت باستخدام"
+": pip install google-api-python-client google-auth-oauthlib"
+
 msgid "gzip path:"
 msgstr "مسار جي زيب:"
 
 msgid "hostname or IP"
 msgstr "اسم المضيف أو IP"
+
+msgid "iCloud Drive"
+msgstr "آي كلاود درايف"
 
 msgid "ignore date"
 msgstr "تجاهل التاريخ"
@@ -10621,6 +10845,9 @@ msgstr ""
 
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ البحث في الأضواء..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ المعتمد (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ حذف"

@@ -506,6 +506,20 @@ msgstr "Calea 7za/7z:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eați acreditări OAuth 2.0 în Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Creați o apl"
+"icație în Consola de aplicații Dropbox</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Informații despre destinație:</b> %s<br><br>"
@@ -796,6 +810,12 @@ msgstr "Absolut"
 msgid "Access Denied"
 msgstr "Acces refuzat"
 
+msgid "Account Required"
+msgstr "Cont necesar"
+
+msgid "Account:"
+msgstr "Cont:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Activați fila după index 1"
@@ -1021,6 +1041,9 @@ msgstr "Adnotări și mozaic"
 msgid "Annotations (%d)"
 msgstr "Adnotări (%d)"
 
+msgid "App Key:"
+msgstr "Cheia aplicației:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1037,6 +1060,9 @@ msgstr ""
 "Notă privind aplicația Sandbox: în ediția App Store, este necesa"
 "r acces complet la disc pentru a descoperi și curăța cache-urile"
 ", jurnalele și coșul de gunoi ale utilizatorilor."
+
+msgid "App Secret:"
+msgstr "Secretul aplicației:"
 
 msgid "App path unknown"
 msgstr "Calea aplicației necunoscută"
@@ -1276,9 +1302,37 @@ msgstr "Redare audio"
 msgid "Audit Banner"
 msgstr "Banner de audit"
 
+msgid "Authentication Failed"
+msgstr "Autentificarea eșuată"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Autor:"
+
+msgid "Authorization Failed"
+msgstr "Autorizarea a eșuat"
+
+msgid "Authorization Successful"
+msgstr "Autorizare reușită"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Autorizarea nu a reușit: nu s-a primit niciun simbol de reîmpros"
+"pătare. Asigurați-vă că aplicația OAuth este configurată pentru "
+"acces offline (access_type=offline pentru Google, token_access_t"
+"ype=offline pentru Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Autorizarea a expirat sau a fost anulată."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Autorizarea a fost anulată sau a expirat."
+
+msgid "Authorized Account Email"
+msgstr "E-mail de cont autorizat"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2023,9 +2077,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "Faceți clic pentru a actualiza sau a gestiona licența ATBCmder Pro"
 
+msgid "Client ID:"
+msgstr "ID client:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Parametrii clientului"
+
+msgid "Client Secret:"
+msgstr "Secretul clientului:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2121,6 +2181,12 @@ msgstr "Închideți dialogul de sincronizare a directorului"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Închideți fereastra"
+
+msgid "Cloud"
+msgstr "nor"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -4005,6 +4071,22 @@ msgstr "Drive și selector de volum"
 msgid "Drop readonly flag"
 msgstr "Aruncă steag numai în citire"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Cheia aplicației Dropbox (sau prin DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Secretul aplicației Dropbox (sau prin DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox necesită o cheie de aplicație înregistrată.\n\nIntroduce"
+"ți cheia și secretul aplicației Dropbox în câmpurile de mai jos "
+"(sau setați DROPBOX_APP_KEY și DROPBOX_APP_SECRET în mediul dvs."
+")."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4812,6 +4894,9 @@ msgstr "Nu s-a putut elimina fișierul sursă „%s”: %s"
 msgid "Failed to save attachment: %s"
 msgstr "Nu s-a salvat atașamentul: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Nu s-a putut salva indicativul cloud în setul de chei: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Nu s-a salvat fișierul „%s”:\n%s"
 
@@ -4983,6 +5068,9 @@ msgstr "Fișierul este gol sau lipsește."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Model de nume de fișiere:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Fișierul nu a fost găsit pe Google Drive: %s"
 
 msgid "File not found: %s"
 msgstr "Fișierul nu a fost găsit: %s"
@@ -5728,6 +5816,34 @@ msgstr "Accesați fișierul anterior"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Accesați directorul rădăcină"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google Drive necesită un ID de client OAuth 2.0 înregistrat.\n\n"
+"Pentru a autoriza accesul:\n1. Accesați Google Cloud Console (ht"
+"tps://console.cloud.google.com/apis/credentials)\n2. Creați un I"
+"D de client OAuth 2.0 pentru „Aplicație desktop”\n3. Activați AP"
+"I-ul Google Drive în proiectul dvs. Google Cloud\n4. Introduceți"
+" ID-ul dvs. de client și Secretul clientului în câmpurile de mai"
+" jos (sau exportați GOOGLE_CLIENT_ID și GOOGLE_CLIENT_SECRET în "
+"mediul dvs.)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Indicativul Google Drive a expirat sau a fost revocat pentru %s."
+" Vă rugăm să reautorizați în Network Connection Manager."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "ID de client Google OAuth (sau prin GOOGLE_CLIENT_ID)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -13453,6 +13569,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Se caută în atenție..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Autorizat (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Ștergeți"

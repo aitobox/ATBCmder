@@ -505,6 +505,20 @@ msgstr "Διαδρομή 7za/7z:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Δη"
+"μιουργία διαπιστευτηρίων OAuth 2.0 στο Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Δημιουργία ε"
+"φαρμογής στο Dropbox App Console</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Πληροφορίες προορισμού:</b> %s<br><br>"
@@ -798,6 +812,12 @@ msgstr "Απόλυτο"
 msgid "Access Denied"
 msgstr "Δεν επιτρέπεται η πρόσβαση"
 
+msgid "Account Required"
+msgstr "Απαιτείται λογαριασμός"
+
+msgid "Account:"
+msgstr "Λογαριασμός:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο 1"
@@ -1023,6 +1043,9 @@ msgstr "Σχολιασμοί & Μωσαϊκό"
 msgid "Annotations (%d)"
 msgstr "Σχολιασμοί (%d)"
 
+msgid "App Key:"
+msgstr "Κλειδί εφαρμογής:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1040,6 +1063,9 @@ msgstr ""
 "ρόσβαση στο δίσκο για τον εντοπισμό και τον καθαρισμό των κρυφών"
 " μνήμων, των αρχείων καταγραφής και των απορριμμάτων των χρηστών"
 "."
+
+msgid "App Secret:"
+msgstr "Μυστικό εφαρμογής:"
 
 msgid "App path unknown"
 msgstr "Άγνωστη διαδρομή εφαρμογής"
@@ -1286,9 +1312,37 @@ msgstr "Αναπαραγωγή ήχου"
 msgid "Audit Banner"
 msgstr "Έλεγχος Banner"
 
+msgid "Authentication Failed"
+msgstr "Ο έλεγχος ταυτότητας απέτυχε"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Συγγραφέας:"
+
+msgid "Authorization Failed"
+msgstr "Η εξουσιοδότηση απέτυχε"
+
+msgid "Authorization Successful"
+msgstr "Η εξουσιοδότηση ήταν επιτυχής"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Η εξουσιοδότηση απέτυχε: δεν ελήφθη διακριτικό ανανέωσης. Βεβαιω"
+"θείτε ότι η εφαρμογή OAuth έχει διαμορφωθεί για πρόσβαση εκτός σ"
+"ύνδεσης (access_type=offline για Google, token_access_type=offli"
+"ne για Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Η εξουσιοδότηση έληξε ή ακυρώθηκε."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Η εξουσιοδότηση ακυρώθηκε ή έληξε."
+
+msgid "Authorized Account Email"
+msgstr "Email εξουσιοδοτημένου λογαριασμού"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2042,9 +2096,15 @@ msgstr ""
 "Κάντε κλικ για να αναβαθμίσετε ή να διαχειριστείτε την άδεια ATB"
 "Cmder Pro"
 
+msgid "Client ID:"
+msgstr "Αναγνωριστικό πελάτη:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Παράμετροι πελάτη"
+
+msgid "Client Secret:"
+msgstr "Μυστικό πελάτη:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2140,6 +2200,12 @@ msgstr "Κλείστε το παράθυρο διαλόγου συγχρονισ
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Κλείσιμο παραθύρου"
+
+msgid "Cloud"
+msgstr "σύννεφο"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -4033,6 +4099,22 @@ msgstr "Επιλογέας μονάδας δίσκου και έντασης ή�
 msgid "Drop readonly flag"
 msgstr "Απόθεση σημαίας μόνο για ανάγνωση"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Κλειδί εφαρμογής Dropbox (ή μέσω DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Μυστικό εφαρμογής Dropbox (ή μέσω DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Το Dropbox απαιτεί ένα καταχωρημένο κλειδί εφαρμογής.\n\nΕισαγάγ"
+"ετε το κλειδί και το μυστικό της εφαρμογής Dropbox στα παρακάτω "
+"πεδία (ή ορίστε τα DROPBOX_APP_KEY και DROPBOX_APP_SECRET στο πε"
+"ριβάλλον σας)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4839,6 +4921,9 @@ msgstr "Απέτυχε η αφαίρεση του αρχείου πηγής '%s'
 msgid "Failed to save attachment: %s"
 msgstr "Αποτυχία αποθήκευσης συνημμένου: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Αποτυχία αποθήκευσης του διακριτικού cloud στο κλειδί: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Αποτυχία αποθήκευσης του αρχείου '%s':\n%s"
 
@@ -5010,6 +5095,9 @@ msgstr "Το αρχείο είναι κενό ή λείπει."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Μοτίβο ονομάτων αρχείων:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Το αρχείο δεν βρέθηκε στο Google Drive: %s"
 
 msgid "File not found: %s"
 msgstr "Το αρχείο δεν βρέθηκε: %s"
@@ -5753,6 +5841,38 @@ msgstr "Μεταβείτε στο προηγούμενο αρχείο"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Μεταβείτε στον ριζικό κατάλογο"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Το Google Drive απαιτεί ένα εγγεγραμμένο αναγνωριστικό πελάτη OA"
+"uth 2.0.\n\nΓια να εξουσιοδοτήσετε την πρόσβαση:\n1. Επισκεφτείτ"
+"ε το Google Cloud Console (https://console.cloud.google.com/apis"
+"/credentials)\n2. Δημιουργήστε ένα αναγνωριστικό πελάτη OAuth 2."
+"0 για \"Εφαρμογή επιφάνειας εργασίας\"\n3. Ενεργοποιήστε το API "
+"του Google Drive στο έργο σας στο Google Cloud\n4. Εισαγάγετε το"
+" Client ID και το Client Secret στα παρακάτω πεδία (ή εξάγετε το"
+" GOOGLE_CLIENT_ID και το GOOGLE_CLIENT_SECRET στο περιβάλλον σας"
+")."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Το διακριτικό του Google Drive έχει λήξει ή έχει ανακληθεί για %"
+"s. Κάντε εκ νέου εξουσιοδότηση στη Διαχείριση σύνδεσης δικτύου."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Αναγνωριστικό πελάτη Google OAuth (ή μέσω GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth Client Secret (ή μέσω GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6635,6 +6755,9 @@ msgstr "Αρχεία καταγραφής"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Αρχεία καταγραφής (*.log);;Όλα τα αρχεία (*)"
 
+msgid "Log in with Browser..."
+msgstr "Συνδεθείτε με το πρόγραμμα περιήγησης..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Μηνύματα καταγραφής πληροφοριών"
@@ -7503,6 +7626,20 @@ msgstr "Δεν υπάρχουν ενεργά παράθυρα διαλόγου �
 msgid "No application selected"
 msgstr "Δεν έχει επιλεγεί καμία εφαρμογή"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Δεν βρέθηκε διακριτικό εξουσιοδότησης για %s. Πραγματοποιήστε έλ"
+"εγχο ταυτότητας στο Network Connection Manager."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Δεν βρέθηκε διακριτικό εξουσιοδότησης για %s. Κάντε κλικ στο «Σύ"
+"νδεση με το πρόγραμμα περιήγησης...»."
+
 msgid "No bookmarks match your search."
 msgstr "Δεν υπάρχουν σελιδοδείκτες που να αντιστοιχούν στην αναζήτησή σας."
 
@@ -7638,6 +7775,9 @@ msgstr "Κανονικό"
 msgid "Normal (Deflated)"
 msgstr "Κανονικό (ξεφουσκωμένο)"
 
+msgid "Not Authorized"
+msgstr "Μη εξουσιοδοτημένο"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Μη Διαθέσιμο"
@@ -7667,6 +7807,27 @@ msgstr "Σημείωση"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"Το αναγνωριστικό πελάτη OAuth δεν έχει ρυθμιστεί για %s. Καταχωρ"
+"ίστε ένα έγκυρο αναγνωριστικό πελάτη στις ρυθμίσεις ή το περιβάλ"
+"λον."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"Το αναγνωριστικό πελάτη OAuth δεν έχει ρυθμιστεί για %s. Δώστε έ"
+"να έγκυρο αναγνωριστικό πελάτη."
+
+msgid "OAuth Credentials Required"
+msgstr "Απαιτούνται διαπιστευτήρια OAuth"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7829,6 +7990,30 @@ msgstr "Άνοιγμα αρχείου γραμμής"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Άνοιγμα με"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Ανοίξτε το [Dropbox App Console](https://www.dropbox.com/develop"
+"ers/apps);\nΔημιουργήστε μια εφαρμογή με πρόσβαση Full Dropbox.\"
+"nΠροσθήκη URI ανακατεύθυνσης: http://127.0.0.1;\nΑντιγράψτε το κ"
+"λειδί εφαρμογής και το μυστικό εφαρμογής που δημιουργήθηκε."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Ανοίξτε τα [Διαπιστευτήρια Google Cloud Console](https://console"
+".cloud.google.com/apis/credentials);\nΒεβαιωθείτε ότι το Google "
+"Drive API είναι ενεργοποιημένο στο έργο σας.\nΚάντε κλικ στην επ"
+"ιλογή Δημιουργία διαπιστευτηρίων -> Αναγνωριστικό πελάτη OAuth.\"
+"nΕπιλέξτε την εφαρμογή Desktop ως τύπο εφαρμογής.\nΑντιγράψτε το"
+" αναγνωριστικό πελάτη και το μυστικό πελάτη που δημιουργήθηκε."
 
 msgid "Open a New Tab"
 msgstr "Ανοίξτε μια νέα καρτέλα"
@@ -8417,6 +8602,13 @@ msgstr ""
 "Ακολουθήστε το βήμα εκμάθησης προτού χρησιμοποιήσετε αυτήν τη συ"
 "ντόμευση."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Συνδεθείτε με το πρόγραμμα περιήγησης για να εξουσιοδοτήσετε τον"
+" λογαριασμό σας πριν συνδεθείτε."
+
 msgid "Please select an item to move to Trash."
 msgstr "Επιλέξτε ένα στοιχείο για μετακίνηση στον Κάδο απορριμμάτων."
 
@@ -8802,6 +8994,9 @@ msgstr "Αναλογία"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Ανάποδη Σειρά"
+
+msgid "Re-authorize..."
+msgstr "Εκ νέου εξουσιοδότηση..."
 
 msgid "Re-check"
 msgstr "επανέλεγχο"
@@ -9870,6 +10065,9 @@ msgstr "Ασφαλής διαγραφή (διαγραφή)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Ασφαλής διαγραφή (σκουπίστε)"
+
+msgid "Security Check Failed"
+msgstr "Ο έλεγχος ασφαλείας απέτυχε"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11503,6 +11701,9 @@ msgstr "Υπότιτλοι απενεργοποιημένοι"
 msgid "Success"
 msgstr "Επιτυχία"
 
+msgid "Successfully authorized account: %s"
+msgstr "Ο λογαριασμός εξουσιοδοτήθηκε με επιτυχία: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Επιτυχής συνδυασμός εξαρτημάτων."
@@ -11857,6 +12058,9 @@ msgstr "Στόχος = κατάλογος πηγής"
 msgid "Target Equal Source"
 msgstr "Στόχος ίσης πηγής"
 
+msgid "Target directory does not exist: %s"
+msgstr "Ο κατάλογος στόχος δεν υπάρχει: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Το αρχείο προορισμού υπάρχει ήδη. Αντικατάσταση;"
 
@@ -11946,6 +12150,14 @@ msgstr "Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)"
 
 msgid "Text Watermark"
 msgstr "Υδατογράφημα κειμένου"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"Η μονάδα «μπρελόκ» δεν είναι διαθέσιμη. Τα διακριτικά OAuth δεν "
+"μπορούν να αποθηκευτούν με ασφάλεια. Εγκαταστήστε το με: μπρελόκ"
+" pip install"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12950,6 +13162,9 @@ msgstr "Ρύθμιση προσθήκης WLX"
 msgid "Wait time before open:"
 msgstr "Χρόνος αναμονής πριν ανοίξει:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Αναμονή για εξουσιοδότηση προγράμματος περιήγησης..."
+
 msgid "Warning"
 msgstr "Προειδοποίηση"
 
@@ -13182,6 +13397,11 @@ msgstr ""
 "Έχετε πλήρη ισόβια πρόσβαση στο ATBCmder Pro.\nΣας ευχαριστούμε "
 "που υποστηρίζετε την ανάπτυξη του ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr ""
+"Μπορείτε να κλείσετε αυτό το παράθυρο του προγράμματος περιήγηση"
+"ς και να επιστρέψετε στο ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13288,6 +13508,13 @@ msgstr "cd: ο κατάλογος δεν βρέθηκε: %s"
 msgid "days"
 msgstr "ημέρες"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"Το πακέτο dropbox απαιτείται για το Dropbox VFS. Εγκατάσταση με:"
+" pip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "π.χ. *.ext"
 
@@ -13325,6 +13552,14 @@ msgid_plural "files"
 msgstr[0] "αρχείο"
 msgstr[1] "αρχεία"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Το google-api-python-client απαιτείται για το Google Drive. Εγκα"
+"τάσταση με: pip install google-api-python-client google-auth-oau"
+"thlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "διαδρομή gzip:"
@@ -13332,6 +13567,9 @@ msgstr "διαδρομή gzip:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "όνομα κεντρικού υπολογιστή ή IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13507,6 +13745,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Αναζήτηση στο επίκεντρο..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Εξουσιοδοτημένο (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Διαγραφή"

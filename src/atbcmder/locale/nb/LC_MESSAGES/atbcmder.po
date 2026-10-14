@@ -5678,6 +5678,9 @@ msgstr "Gå til forrige fil"
 msgid "Go to root directory"
 msgstr "Gå til rotkatalogen"
 
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth-klienthemmelighet (eller via GOOGLE_CLIENT_SECRET)"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
 msgstr "GotoNextFile"
@@ -6547,6 +6550,9 @@ msgstr "Loggfiler"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Loggfiler (*.log);;Alle filer (*)"
 
+msgid "Log in with Browser..."
+msgstr "Logg inn med nettleser..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Logginformasjonsmeldinger"
@@ -7408,6 +7414,20 @@ msgstr "Ingen aktive søkedialoger."
 msgid "No application selected"
 msgstr "Ingen applikasjoner er valgt"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"No authorization token found for %s. Vennligst autentiser i Netw"
+"ork Connection Manager."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Fant ingen autorisasjonstoken for %s. Vennligst klikk \"Logg på "
+"med nettleser...\"."
+
 msgid "No bookmarks match your search."
 msgstr "Ingen bokmerker samsvarer med søket ditt."
 
@@ -7539,6 +7559,9 @@ msgstr "Normal"
 msgid "Normal (Deflated)"
 msgstr "Normal (deflatert)"
 
+msgid "Not Authorized"
+msgstr "Ikke autorisert"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Ikke tilgjengelig"
@@ -7568,6 +7591,26 @@ msgstr "Legg merke til"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"OAuth-klient-ID er ikke konfigurert for %s. Oppgi en gyldig klie"
+"nt-ID i innstillinger eller miljø."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"OAuth-klient-ID er ikke konfigurert for %s. Please provide a val"
+"id Client ID."
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth Credentials Required"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7729,6 +7772,28 @@ msgstr "Åpne bar-fil"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Åpn med"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Åpne [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Åpne [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nSørg for at Google Drive API er akt"
+"ivert i prosjektet ditt;\nClick Create Credentials -> OAuth clie"
+"nt ID;\nVelg Desktop-app som applikasjonstype;\nCopy the generat"
+"ed Client ID and Client Secret."
 
 msgid "Open a New Tab"
 msgstr "Åpne en ny fane"
@@ -8309,6 +8374,13 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Følg veiledningstrinnet før du bruker denne snarveien."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Logg på med nettleseren for å godkjenne kontoen din før du koble"
+"r til."
+
 msgid "Please select an item to move to Trash."
 msgstr "Velg et element som skal flyttes til papirkurven."
 
@@ -8694,6 +8766,9 @@ msgstr "Forhold"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "&Omvendt sortering"
+
+msgid "Re-authorize..."
+msgstr "Godkjenn på nytt..."
 
 msgid "Re-check"
 msgstr "Sjekk på nytt"
@@ -9745,6 +9820,9 @@ msgstr "Sikker sletting (tørk)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Slett sikkert (tørk)"
+
+msgid "Security Check Failed"
+msgstr "Sikkerhetssjekk mislyktes"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11349,6 +11427,9 @@ msgstr "Undertekster av"
 msgid "Success"
 msgstr "Suksess"
 
+msgid "Successfully authorized account: %s"
+msgstr "Vellykket autorisert konto: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Vellykket kombinert deler."
@@ -11699,6 +11780,9 @@ msgstr "Mål = kildekatalog"
 msgid "Target Equal Source"
 msgstr "Mål lik kilde"
 
+msgid "Target directory does not exist: %s"
+msgstr "Målkatalogen finnes ikke: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Målfilen eksisterer allerede. Vil du overskrive?"
 
@@ -11788,6 +11872,13 @@ msgstr "Tekstfiler (*.txt);;Alle filer (*)"
 
 msgid "Text Watermark"
 msgstr "Tekst Vannmerke"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"'Nøkkelring'-modulen er ikke tilgjengelig. OAuth-tokens kan ikke"
+" lagres sikkert. Installer den med: pip install nøkkelring"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12779,6 +12870,9 @@ msgstr "WLX-pluginkonfigurasjon"
 msgid "Wait time before open:"
 msgstr "Ventetid før åpning:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Venter på nettleserautorisasjon..."
+
 msgid "Warning"
 msgstr "Advarsel"
 
@@ -13007,6 +13101,9 @@ msgstr ""
 "Du har tilgang til ATBCmder Pro hele livet.\nTakk for at du støt"
 "ter utviklingen av ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Du kan lukke dette nettleservinduet og gå tilbake til ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13111,6 +13208,13 @@ msgstr "cd: katalog ikke funnet: %s"
 msgid "days"
 msgstr "dager"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"dropbox-pakke kreves for Dropbox VFS. Installer med: pip install"
+" dropbox"
+
 msgid "e.g. *.ext"
 msgstr "f.eks. *.ext"
 
@@ -13148,6 +13252,13 @@ msgid_plural "files"
 msgstr[0] "fil"
 msgstr[1] "filer"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"google-api-python-client kreves for Google Disk. Installer med: "
+"pip installer google-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip-bane:"
@@ -13155,6 +13266,9 @@ msgstr "gzip-bane:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "vertsnavn eller IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13326,6 +13440,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Søker i søkelyset..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Autorisert (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Slett"

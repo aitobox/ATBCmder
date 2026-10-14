@@ -501,6 +501,20 @@ msgstr "7za/7z 경로:"
 msgid "<DIR>"
 msgstr "<디렉터리>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Go"
+"ogle Cloud Console에서 OAuth 2.0 사용자 인증 정보 만들기</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Dropbox 앱 콘솔"
+"에서 앱 만들기</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>대상 정보:</b> %s<br><br>"
@@ -769,6 +783,12 @@ msgstr "절대"
 msgid "Access Denied"
 msgstr "접근 거부됨"
 
+msgid "Account Required"
+msgstr "계정 필요"
+
+msgid "Account:"
+msgstr "계정:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "탭 1로 전환"
@@ -993,6 +1013,9 @@ msgstr "주석 및 모자이크"
 msgid "Annotations (%d)"
 msgstr "주석 (%d)"
 
+msgid "App Key:"
+msgstr "앱 키:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1007,6 +1030,9 @@ msgid ""
 msgstr ""
 "앱 샌드박스 알림: App Store 에디션에서는 사용자 캐시, 로그 및 휴지통을 검색하고 정리하려면 전체 디스크 "
 "액세스가 필요합니다."
+
+msgid "App Secret:"
+msgstr "앱 비밀:"
 
 msgid "App path unknown"
 msgstr "앱 경로를 알 수 없음"
@@ -1234,9 +1260,36 @@ msgstr "오디오 재생"
 msgid "Audit Banner"
 msgstr "감사용 배너"
 
+msgid "Authentication Failed"
+msgstr "인증 실패"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "작성자:"
+
+msgid "Authorization Failed"
+msgstr "승인 실패"
+
+msgid "Authorization Successful"
+msgstr "승인 성공"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"인증 실패: 새로 고침 토큰을 받지 못했습니다. OAuth 앱이 오프라인 액세스용으로 구성되어 있는지 확인하세요(G"
+"oogle의 경우 access_type=offline, Dropbox의 경우 token_access_type=off"
+"line)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "승인 시간이 초과되었거나 취소되었습니다."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "승인이 취소되었거나 시간이 초과되었습니다."
+
+msgid "Authorized Account Email"
+msgstr "승인된 계정 이메일"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -1952,9 +2005,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "ATBCMder Pro 라이센스를 업그레이드하거나 관리하려면 클릭하세요."
 
+msgid "Client ID:"
+msgstr "클라이언트 ID:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "클라이언트 매개변수"
+
+msgid "Client Secret:"
+msgstr "클라이언트 비밀번호:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2050,6 +2109,12 @@ msgstr "디렉터리 동기화 대화상자 닫기"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "창 닫기"
+
+msgid "Cloud"
+msgstr "클라우드"
+
+msgid "Cloud Drive"
+msgstr "클라우드 드라이브"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3894,6 +3959,20 @@ msgstr "드라이브 및 볼륨 선택기"
 msgid "Drop readonly flag"
 msgstr "읽기 전용 플래그 삭제"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox 앱 키(또는 DROPBOX_APP_KEY를 통해)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox 앱 비밀(또는 DROPBOX_APP_SECRET을 통해)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox에는 등록된 앱 키가 필요합니다.\n\n아래 필드에 Dropbox 앱 키와 비밀번호를 입력하세요(또는 "
+"해당 환경에서 DROPBOX_APP_KEY 및 DROPBOX_APP_SECRET를 설정하세요)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4682,6 +4761,9 @@ msgstr "소스 파일 '%s'을(를) 제거하지 못했습니다: %s"
 msgid "Failed to save attachment: %s"
 msgstr "첨부 파일을 저장하지 못했습니다: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "클라우드 토큰을 키링에 저장하지 못했습니다: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "'%s' 파일을 저장하지 못했습니다:\n%s"
 
@@ -4851,6 +4933,9 @@ msgstr "파일이 비어 있거나 없습니다."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "파일 이름 패턴:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Google 드라이브에서 파일을 찾을 수 없습니다: %s"
 
 msgid "File not found: %s"
 msgstr "파일을 찾을 수 없습니다: %s"
@@ -5577,6 +5662,33 @@ msgstr "이전 파일로 이동"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "루트 디렉토리로 이동"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google 드라이브에는 등록된 OAuth 2.0 클라이언트 ID가 필요합니다.\n\n액세스를 승인하려면:\n1. "
+"구글 클라우드 콘솔(https://console.cloud.google.com/apis/credentials)을 방"
+"문하세요.\n2. '데스크톱 애플리케이션'용 OAuth 2.0 클라이언트 ID 생성\n3. Google Cloud "
+"프로젝트에서 Google Drive API를 활성화합니다.\n4. 아래 필드에 클라이언트 ID와 클라이언트 비밀번호"
+"를 입력하세요(또는 사용자 환경에서 GOOGLE_CLIENT_ID 및 GOOGLE_CLIENT_SECRET 내보내기"
+")."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr "%s에 대한 Google Drive 토큰이 만료되었거나 취소되었습니다. 네트워크 연결 관리자에서 다시 인증하세요."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth 클라이언트 ID(또는 GOOGLE_CLIENT_ID를 통해)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth 클라이언트 비밀번호(또는 GOOGLE_CLIENT_SECRET을 통해)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6434,6 +6546,9 @@ msgstr "로그 파일"
 #: src/atbcmder/ui/options/page_log.py:197
 msgid "Log files (*.log);;All files (*)"
 msgstr "로그 파일(*.log);;모든 파일(*)"
+
+msgid "Log in with Browser..."
+msgstr "브라우저로 로그인..."
 
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
@@ -7296,6 +7411,16 @@ msgstr "활성 검색 대화 상자가 없습니다."
 msgid "No application selected"
 msgstr "선택된 애플리케이션 없음"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr "%s에 대한 인증 토큰을 찾을 수 없습니다. 네트워크 연결 관리자에서 인증하세요."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr "%s에 대한 인증 토큰을 찾을 수 없습니다. '브라우저로 로그인...'을 클릭하세요."
+
 msgid "No bookmarks match your search."
 msgstr "검색어와 일치하는 북마크가 없습니다."
 
@@ -7422,6 +7547,9 @@ msgstr "보통"
 msgid "Normal (Deflated)"
 msgstr "일반 (압축됨)"
 
+msgid "Not Authorized"
+msgstr "승인되지 않음"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "사용할 수 없음"
@@ -7451,6 +7579,22 @@ msgstr "공지사항"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "숫자 잠금"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr "OAuth 클라이언트 ID가 %s에 대해 구성되지 않았습니다. 설정이나 환경에 유효한 클라이언트 ID를 입력하세요."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr "OAuth 클라이언트 ID가 %s에 대해 구성되지 않았습니다. 유효한 클라이언트 ID를 입력하세요."
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth 자격 증명 필요"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7609,6 +7753,27 @@ msgstr "바 파일 열기"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "다음으로 열기"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"[Dropbox App Console](https://www.dropbox.com/developers/apps)을 "
+"엽니다;\nFull Dropbox 액세스 권한이 있는 앱을 생성합니다;\n리디렉션 URI 추가: http://127"
+".0.0.1;\n생성된 App Key와 App Secret을 복사합니다."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.co"
+"m/apis/credentials)를 엽니다;\n프로젝트에서 Google Drive API가 활성화되어 있는지 확인"
+"합니다;\n사용자 인증 정보 만들기 -> OAuth 클라이언트 ID를 클릭합니다;\n애플리케이션 유형으로 데스크톱 "
+"앱(Desktop app)을 선택합니다;\n생성된 클라이언트 ID와 클라이언트 보안 비밀번호를 복사합니다."
 
 msgid "Open a New Tab"
 msgstr "새 탭 열기"
@@ -8184,6 +8349,11 @@ msgstr "오른쪽 하단의 '접근 권한 부여' 버튼을 바로 클릭하여
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "이 단축키를 사용하기 전에 튜토리얼 단계를 따르십시오."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr "연결하기 전에 브라우저로 로그인하여 계정을 인증하세요."
+
 msgid "Please select an item to move to Trash."
 msgstr "휴지통으로 이동할 항목을 선택하세요."
 
@@ -8566,6 +8736,9 @@ msgstr "비율"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "순서 반전(&V)"
+
+msgid "Re-authorize..."
+msgstr "재승인..."
 
 msgid "Re-check"
 msgstr "재확인"
@@ -9604,6 +9777,9 @@ msgstr "보안 삭제(완전 삭제)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "영구 완전 삭제 (와이프)"
+
+msgid "Security Check Failed"
+msgstr "보안 확인 실패"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11177,6 +11353,9 @@ msgstr "자막 끄기"
 msgid "Success"
 msgstr "성공"
 
+msgid "Successfully authorized account: %s"
+msgstr "성공적으로 인증된 계정: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "부품을 성공적으로 결합했습니다."
@@ -11511,6 +11690,9 @@ msgstr "대상 = 소스 디렉터리"
 msgid "Target Equal Source"
 msgstr "대상 경로를 원본과 동일하게"
 
+msgid "Target directory does not exist: %s"
+msgstr "대상 디렉터리가 존재하지 않습니다: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "대상 파일이 이미 존재합니다. 덮어쓰시겠습니까?"
 
@@ -11600,6 +11782,13 @@ msgstr "텍스트 파일 (*.txt);;모든 파일 (*)"
 
 msgid "Text Watermark"
 msgstr "텍스트 워터마크"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"'키링' 모듈을 사용할 수 없습니다. OAuth 토큰은 안전하게 저장할 수 없습니다. 다음으로 설치하세요: pip "
+"install keyring"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12572,6 +12761,9 @@ msgstr "WLX 플러그인 구성"
 msgid "Wait time before open:"
 msgstr "오픈 전 대기 시간:"
 
+msgid "Waiting for browser authorization..."
+msgstr "브라우저 승인을 기다리는 중..."
+
 msgid "Warning"
 msgstr "경고"
 
@@ -12789,6 +12981,9 @@ msgid ""
 "pporting ATBCmder development!"
 msgstr "ATBCMder Pro에 평생 액세스할 수 있습니다.\nATBcmder 개발을 지원해 주셔서 감사합니다!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "이 브라우저 창을 닫고 ATBCMder로 돌아갈 수 있습니다."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -12890,6 +13085,11 @@ msgstr "CD: 디렉터리를 찾을 수 없습니다: %s"
 msgid "days"
 msgstr "일"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr "Dropbox VFS에는 dropbox 패키지가 필요합니다. 설치 방법: pip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "예를 들어 *.ext"
 
@@ -12924,6 +13124,13 @@ msgid_plural "files"
 msgstr[0] "파일"
 msgstr[1] ""
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Google 드라이브에는 google-api-python-client가 필요합니다. 설치 방법: pip instal"
+"l google-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip 경로:"
@@ -12931,6 +13138,9 @@ msgstr "gzip 경로:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "호스트 이름 또는 IP"
+
+msgid "iCloud Drive"
+msgstr "아이클라우드 드라이브"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13097,6 +13307,9 @@ msgstr "⚠️ 스트림 한도(50MB)에 도달했습니다. 더 자세히 탐�
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ 스포트라이트 검색..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ 승인됨(%s)"
 
 msgid "✕ Delete"
 msgstr "✕ 삭제"

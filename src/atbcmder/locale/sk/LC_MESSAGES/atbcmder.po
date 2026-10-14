@@ -504,6 +504,20 @@ msgstr "Cesta 7za/7z:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Vy"
+"tvorte poverenia OAuth 2.0 v službe Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Vytvoriť apl"
+"ikáciu v konzole Dropbox App Console</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Informácie o cieli:</b> %s<br><br>"
@@ -789,6 +803,12 @@ msgstr "Absolútna"
 msgid "Access Denied"
 msgstr "Prístup odmietnutý"
 
+msgid "Account Required"
+msgstr "Vyžaduje sa účet"
+
+msgid "Account:"
+msgstr "účet:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Aktivovať kartu podľa indexu 1"
@@ -1015,6 +1035,9 @@ msgstr "Anotácie a mozaika"
 msgid "Annotations (%d)"
 msgstr "Anotácie (%d)"
 
+msgid "App Key:"
+msgstr "Kľúč aplikácie:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1031,6 +1054,9 @@ msgstr ""
 "Oznámenie App Sandbox: Vo vydaní App Store je potrebný úplný prí"
 "stup k disku na objavovanie a čistenie používateľských vyrovnáva"
 "cích pamätí, denníkov a koša."
+
+msgid "App Secret:"
+msgstr "Tajomstvo aplikácie:"
 
 msgid "App path unknown"
 msgstr "Cesta aplikácie neznáma"
@@ -1267,9 +1293,37 @@ msgstr "Prehrávanie zvuku"
 msgid "Audit Banner"
 msgstr "Banner auditu"
 
+msgid "Authentication Failed"
+msgstr "Autentifikácia zlyhala"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "autor:"
+
+msgid "Authorization Failed"
+msgstr "Autorizácia zlyhala"
+
+msgid "Authorization Successful"
+msgstr "Autorizácia bola úspešná"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Autorizácia zlyhala: nebol prijatý žiadny obnovovací token. Uist"
+"ite sa, že aplikácia OAuth je nakonfigurovaná na prístup offline"
+" (access_type=offline pre Google, token_access_type=offline pre "
+"Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Časový limit autorizácie vypršal alebo bola zrušená."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Autorizácia bola zrušená alebo vypršal časový limit."
+
+msgid "Authorized Account Email"
+msgstr "E-mail autorizovaného účtu"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2007,9 +2061,15 @@ msgstr ""
 "Kliknite, ak chcete aktualizovať alebo spravovať licenciu ATBCmd"
 "er Pro"
 
+msgid "Client ID:"
+msgstr "ID klienta:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Parametre klienta"
+
+msgid "Client Secret:"
+msgstr "Tajomstvo klienta:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2105,6 +2165,12 @@ msgstr "Zatvorte dialógové okno synchronizácie adresárov"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "CloseWindow"
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3985,6 +4051,21 @@ msgstr "Disk a volič hlasitosti"
 msgid "Drop readonly flag"
 msgstr "Zrušte príznak iba na čítanie"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Kľúč aplikácie Dropbox (alebo cez DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Tajomstvo aplikácie Dropbox (alebo cez DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox vyžaduje zaregistrovaný kľúč aplikácie.\n\nZadajte kľúč "
+"a tajný kľúč aplikácie Dropbox do polí nižšie (alebo nastavte DR"
+"OPBOX_APP_KEY a DROPBOX_APP_SECRET vo svojom prostredí)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4788,6 +4869,9 @@ msgstr "Nepodarilo sa odstrániť zdrojový súbor '%s': %s"
 msgid "Failed to save attachment: %s"
 msgstr "Prílohu sa nepodarilo uložiť: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Nepodarilo sa uložiť token cloudu do zväzku kľúčov: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Nepodarilo sa uložiť súbor '%s':\n%s"
 
@@ -4959,6 +5043,9 @@ msgstr "Súbor je prázdny alebo chýba."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Vzor názvov súborov:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Súbor sa nenašiel na Disku Google: %s"
 
 msgid "File not found: %s"
 msgstr "Súbor sa nenašiel: %s"
@@ -5700,6 +5787,37 @@ msgstr "Prejsť na predchádzajúci súbor"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Prejdite do koreňového adresára"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Disk Google vyžaduje zaregistrované ID klienta OAuth 2.0.\n\nAk "
+"chcete autorizovať prístup:\n1. Navštívte Google Cloud Console ("
+"https://console.cloud.google.com/apis/credentials)\n2. Vytvorte "
+"ID klienta OAuth 2.0 pre „aplikáciu pre stolné počítače“\n3. Pov"
+"oľte Google Drive API vo svojom projekte Google Cloud\n4. Zadajt"
+"e svoje ID klienta a tajný kľúč klienta do polí nižšie (alebo ex"
+"portujte GOOGLE_CLIENT_ID a GOOGLE_CLIENT_SECRET vo svojom prost"
+"redí)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Platnosť tokenu Disku Google vypršala alebo bol odvolaný pre %s."
+" Znova autorizujte v Správcovi sieťových pripojení."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "ID klienta Google OAuth (alebo cez GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Tajný kľúč klienta Google OAuth (alebo cez GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6574,6 +6692,9 @@ msgstr "Log súbory"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Súbory denníka (*.log);;Všetky súbory (*)"
 
+msgid "Log in with Browser..."
+msgstr "Prihláste sa pomocou prehliadača..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Zapisovať informačné správy"
@@ -7434,6 +7555,20 @@ msgstr "Žiadne aktívne vyhľadávacie dialógy."
 msgid "No application selected"
 msgstr "Nie je vybratá žiadna aplikácia"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Pre %s sa nenašiel žiadny autorizačný token. Overte sa v Správco"
+"vi sieťových pripojení."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Pre %s sa nenašiel žiadny autorizačný token. Kliknite na 'Prihlá"
+"siť sa pomocou prehliadača...'."
+
 msgid "No bookmarks match your search."
 msgstr "Vášmu vyhľadávaniu nezodpovedajú žiadne záložky."
 
@@ -7569,6 +7704,9 @@ msgstr "Normálne"
 msgid "Normal (Deflated)"
 msgstr "Normálny (vypustený)"
 
+msgid "Not Authorized"
+msgstr "Neoprávnené"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Nie je k dispozícii"
@@ -7598,6 +7736,26 @@ msgstr "Všimnite si"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"ID klienta OAuth nie je nakonfigurované pre %s. V nastaveniach a"
+"lebo prostredí uveďte platné ID klienta."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"ID klienta OAuth nie je nakonfigurované pre %s. Zadajte platné I"
+"D klienta."
+
+msgid "OAuth Credentials Required"
+msgstr "Vyžadujú sa poverenia OAuth"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7759,6 +7917,30 @@ msgstr "Otvoriť súbor panelu"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Otvoriť s"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Otvorte [Dropbox App Console] (https://www.dropbox.com/developer"
+"s/apps);\nVytvorte aplikáciu s úplným prístupom k Dropboxu;\nPri"
+"dať URI presmerovania: http://127.0.0.1;\nSkopírujte vygenerovan"
+"ý kľúč aplikácie a tajný kľúč aplikácie."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Otvorte [Google Cloud Console Credentials](https://console.cloud"
+".google.com/apis/credentials);\nUistite sa, že je vo vašom proje"
+"kte povolené rozhranie Google Drive API;\nKliknite na Vytvoriť p"
+"overenia -> ID klienta OAuth;\nAko typ aplikácie vyberte aplikác"
+"iu Desktop;\nSkopírujte vygenerované ID klienta a tajný kľúč kli"
+"enta."
 
 msgid "Open a New Tab"
 msgstr "Otvorte novú kartu"
@@ -8342,6 +8524,13 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Pred použitím tejto skratky postupujte podľa návodu."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Pred pripojením sa prihláste pomocou prehliadača a autorizujte s"
+"voj účet."
+
 msgid "Please select an item to move to Trash."
 msgstr "Vyberte položku, ktorú chcete presunúť do koša."
 
@@ -8727,6 +8916,9 @@ msgstr "Pomer"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Obrátiť poradie"
+
+msgid "Re-authorize..."
+msgstr "Znova autorizovať..."
 
 msgid "Re-check"
 msgstr "Znova skontrolujte"
@@ -9783,6 +9975,9 @@ msgstr "Bezpečné odstránenie (vymazanie)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Bezpečne odstrániť (vymazať)"
+
+msgid "Security Check Failed"
+msgstr "Bezpečnostná kontrola zlyhala"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11401,6 +11596,9 @@ msgstr "Titulky sú vypnuté"
 msgid "Success"
 msgstr "Úspech"
 
+msgid "Successfully authorized account: %s"
+msgstr "Úspešne autorizovaný účet: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Úspešne skombinované diely."
@@ -11752,6 +11950,9 @@ msgstr "Cieľ = zdrojový adresár"
 msgid "Target Equal Source"
 msgstr "Cieľový rovnaký zdroj"
 
+msgid "Target directory does not exist: %s"
+msgstr "Cieľový adresár neexistuje: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Cieľový súbor už existuje. Prepísať?"
 
@@ -11841,6 +12042,13 @@ msgstr "Textové súbory (*.txt);;Všetky súbory (*)"
 
 msgid "Text Watermark"
 msgstr "Textový vodoznak"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"Modul 'kľúčenka' nie je k dispozícii. Tokeny OAuth nie je možné "
+"bezpečne uložiť. Nainštalujte ho pomocou: pip install kľúčenka"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12830,6 +13038,9 @@ msgstr "Konfigurácia doplnku WLX"
 msgid "Wait time before open:"
 msgstr "Čakacia doba pred otvorením:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Čaká sa na autorizáciu prehliadača..."
+
 msgid "Warning"
 msgstr "Upozornenie"
 
@@ -13062,6 +13273,9 @@ msgstr ""
 "Máte plný doživotný prístup k ATBCmder Pro.\nĎakujeme, že podpor"
 "ujete vývoj ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Môžete zavrieť toto okno prehliadača a vrátiť sa do ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13168,6 +13382,13 @@ msgstr "cd: adresár nenájdený: %s"
 msgid "days"
 msgstr "dní"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"Pre Dropbox VFS je potrebný balík dropbox. Inštalovať pomocou: p"
+"ip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "napr. *.ext"
 
@@ -13205,6 +13426,14 @@ msgid_plural "files"
 msgstr[0] "súbor"
 msgstr[1] "súbory"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Pre Disk Google sa vyžaduje google-api-python-client. Inštalovať"
+" pomocou: pip install google-api-python-client google-auth-oauth"
+"lib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "cesta gzip:"
@@ -13212,6 +13441,9 @@ msgstr "cesta gzip:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "názov hostiteľa alebo IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13386,6 +13618,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Spotlight vyhľadávanie..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Autorizované (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Odstrániť"

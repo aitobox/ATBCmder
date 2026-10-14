@@ -505,6 +505,21 @@ msgstr "7za/7z útvonal:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">OA"
+"uth 2.0 hitelesítési adatok létrehozása a Google Cloud Console-b"
+"an</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Alkalmazás l"
+"étrehozása a Dropbox App Console-ban</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Cél információ:</b> %s<br><br>"
@@ -795,6 +810,12 @@ msgstr "Abszolút"
 msgid "Access Denied"
 msgstr "Hozzáférés megtagadva"
 
+msgid "Account Required"
+msgstr "Fiók szükséges"
+
+msgid "Account:"
+msgstr "Fiók:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Tabulátor aktiválása index szerint 1"
@@ -1020,6 +1041,9 @@ msgstr "Megjegyzések és mozaik"
 msgid "Annotations (%d)"
 msgstr "Megjegyzések (%d)"
 
+msgid "App Key:"
+msgstr "Alkalmazáskulcs:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1036,6 +1060,9 @@ msgstr ""
 "App Sandbox megjegyzés: Az App Store kiadásban teljes lemezhozzá"
 "férésre van szükség a felhasználói gyorsítótárak, naplók és kuka"
 " felderítéséhez és tisztításához."
+
+msgid "App Secret:"
+msgstr "Alkalmazás titka:"
 
 msgid "App path unknown"
 msgstr "Az alkalmazás elérési útja ismeretlen"
@@ -1277,9 +1304,37 @@ msgstr "Hanglejátszás"
 msgid "Audit Banner"
 msgstr "Audit Banner"
 
+msgid "Authentication Failed"
+msgstr "A hitelesítés sikertelen"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Szerző:"
+
+msgid "Authorization Failed"
+msgstr "Az engedélyezés nem sikerült"
+
+msgid "Authorization Successful"
+msgstr "Az engedélyezés sikeres"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Az engedélyezés sikertelen: nem érkezett frissítési token. Győző"
+"djön meg arról, hogy az OAuth alkalmazás offline hozzáférésre va"
+"n konfigurálva (access_type=offline a Google számára, token_acce"
+"ss_type=offline a Dropbox esetében)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Az engedélyezés lejárt vagy törölve lett."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Az engedélyezést törölték vagy időtúllépés történt."
+
+msgid "Authorized Account Email"
+msgstr "Engedélyezett fiók e-mail"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2018,9 +2073,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "Kattintson az ATBCmder Pro licenc frissítéséhez vagy kezeléséhez"
 
+msgid "Client ID:"
+msgstr "Ügyfél azonosító:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Ügyfél paraméterei"
+
+msgid "Client Secret:"
+msgstr "Ügyfél titka:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2116,6 +2177,12 @@ msgstr "Zárja be a címtár-szinkronizálási párbeszédpanelt"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Ablak bezárása"
+
+msgid "Cloud"
+msgstr "Felhő"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3996,6 +4063,22 @@ msgstr "Meghajtó és hangerő választó"
 msgid "Drop readonly flag"
 msgstr "Csak olvasható jelző eltávolítása"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Dropbox alkalmazáskulcs (vagy a DROPBOX_APP_KEY segítségével)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox App Secret (vagy a DROPBOX_APP_SECRET-en keresztül)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"A Dropboxhoz regisztrált alkalmazáskulcs szükséges.\n\nKérjük, a"
+"dja meg Dropbox alkalmazáskulcsát és titkos kódját az alábbi mez"
+"őkben (vagy állítsa be a DROPBOX_APP_KEY és DROPBOX_APP_SECRET é"
+"rtékeket a környezetében)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4801,6 +4884,9 @@ msgstr "Nem sikerült eltávolítani a(z) '%s' forrásfájlt: %s"
 msgid "Failed to save attachment: %s"
 msgstr "Nem sikerült menteni a mellékletet: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Nem sikerült a felhő tokent a kulcstartóba menteni: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Nem sikerült menteni a(z) '%s' fájlt:\n%s"
 
@@ -4972,6 +5058,9 @@ msgstr "A fájl üres vagy hiányzik."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Fájlnevek mintája:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "A fájl nem található a Google Drive-on: %s"
 
 msgid "File not found: %s"
 msgstr "A fájl nem található: %s"
@@ -5713,6 +5802,39 @@ msgstr "Ugrás az előző fájlra"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Menjen a gyökérkönyvtárba"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"A Google Drive-hoz regisztrált OAuth 2.0 ügyfél-azonosító szüksé"
+"ges.\n\nA hozzáférés engedélyezése:\n1. Keresse fel a Google Clo"
+"ud Console-t (https://console.cloud.google.com/apis/credentials)"
+"\n2. Hozzon létre egy OAuth 2.0 ügyfél-azonosítót az „Asztali al"
+"kalmazás” számára\n3. Engedélyezze a Google Drive API-t a Google"
+" Cloud projektben\n4. Adja meg ügyfél-azonosítóját és ügyféltitk"
+"át az alábbi mezőkben (vagy exportálja a GOOGLE_CLIENT_ID és a G"
+"OOGLE_CLIENT_SECRET kódot a környezetébe)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"A(z) %s Google Drive-token lejárt vagy visszavonták. Kérjük, eng"
+"edélyezze újra a Hálózati kapcsolatkezelőben."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth-ügyfélazonosító (vagy a GOOGLE_CLIENT_ID-n keresztül)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr ""
+"Google OAuth Client Secret (vagy a GOOGLE_CLIENT_SECRET-en keres"
+"ztül)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6591,6 +6713,9 @@ msgstr "Naplófájlok"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Naplófájlok (*.log);;Minden fájl (*)"
 
+msgid "Log in with Browser..."
+msgstr "Jelentkezzen be a böngészővel..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Információs üzenetek naplózása"
@@ -7453,6 +7578,20 @@ msgstr "Nincs aktív keresési párbeszédpanel."
 msgid "No application selected"
 msgstr "Nincs kiválasztva alkalmazás"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Nem található jogosultsági token a következőhöz: %s. Kérjük, hit"
+"elesítse a Hálózati kapcsolatkezelőben."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Nem található jogosultsági token a következőhöz: %s. Kérjük, kat"
+"tintson a \"Bejelentkezés a böngészővel...\" gombra."
+
 msgid "No bookmarks match your search."
 msgstr "Egyetlen könyvjelző sem felel meg a keresésnek."
 
@@ -7586,6 +7725,9 @@ msgstr "Normális"
 msgid "Normal (Deflated)"
 msgstr "Normál (Tömörített)"
 
+msgid "Not Authorized"
+msgstr "Nem engedélyezett"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Nem elérhető"
@@ -7615,6 +7757,27 @@ msgstr "Megjegyzés"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"Az OAuth-ügyfélazonosító nincs konfigurálva a következőhöz: %s. "
+"Adjon meg egy érvényes ügyfél-azonosítót a beállításokban vagy a"
+" környezetben."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"Az OAuth-ügyfélazonosító nincs konfigurálva a következőhöz: %s. "
+"Adjon meg egy érvényes ügyfél-azonosítót."
+
+msgid "OAuth Credentials Required"
+msgstr "OAuth hitelesítő adatok szükségesek"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7777,6 +7940,30 @@ msgstr "Eszköztár fájl megnyitása"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Társítás"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Nyissa meg a [Dropbox App Console-t] (https://www.dropbox.com/de"
+"velopers/apps);\nHozzon létre egy alkalmazást teljes Dropbox hoz"
+"záféréssel;\nÁtirányítási URI hozzáadása: http://127.0.0.1;\nMás"
+"olja ki a generált alkalmazáskulcsot és alkalmazástitkot."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Nyissa meg a [Google Cloud Console hitelesítő adatait](https://c"
+"onsole.cloud.google.com/apis/credentials);\nGyőződjön meg arról,"
+" hogy a Google Drive API engedélyezve van a projektben;\nKattint"
+"son a Hitelesítési adatok létrehozása -> OAuth-ügyfélazonosító e"
+"lemre;\nVálassza ki az Asztali alkalmazást Alkalmazástípusként;\"
+"nMásolja ki a generált ügyfél-azonosítót és ügyféltitkot."
 
 msgid "Open a New Tab"
 msgstr "Nyisson meg egy új lapot"
@@ -8364,6 +8551,13 @@ msgstr ""
 "Kérjük, kövesse az oktatóprogram lépését a parancsikon használat"
 "a előtt."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Kérjük, jelentkezzen be a böngészővel, hogy engedélyezze fiókját"
+" a csatlakozás előtt."
+
 msgid "Please select an item to move to Trash."
 msgstr "Kérjük, válasszon egy elemet a kukába helyezni."
 
@@ -8749,6 +8943,9 @@ msgstr "Arány"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Sorrend megfo&rdítása"
+
+msgid "Re-authorize..."
+msgstr "Újraengedélyezés..."
 
 msgid "Re-check"
 msgstr "Ellenőrizze újra"
@@ -9816,6 +10013,9 @@ msgstr "Biztonságos törlés (Megsemmisítés)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Biztonságos törlés (megsemmisítés)"
+
+msgid "Security Check Failed"
+msgstr "A biztonsági ellenőrzés sikertelen"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11438,6 +11638,9 @@ msgstr "Feliratok kikapcsolva"
 msgid "Success"
 msgstr "Sikerült"
 
+msgid "Successfully authorized account: %s"
+msgstr "Sikeresen engedélyezett fiók: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "A részek sikeresen egyesítve."
@@ -11791,6 +11994,9 @@ msgstr "Cél = forráskönyvtár"
 msgid "Target Equal Source"
 msgstr "Cél egyenlő forrás"
 
+msgid "Target directory does not exist: %s"
+msgstr "A célkönyvtár nem létezik: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "A célfájl már létezik. Átír?"
 
@@ -11880,6 +12086,14 @@ msgstr "Szöveges fájlok (*.txt);;Minden fájl (*)"
 
 msgid "Text Watermark"
 msgstr "Szöveg vízjel"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"A „kulcstartó” modul nem elérhető. Az OAuth-tokenek nem menthető"
+"k biztonságosan. Telepítse a következővel: pip install kulcstart"
+"ó"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12876,6 +13090,9 @@ msgstr "WLX bővítmény konfigurációja"
 msgid "Wait time before open:"
 msgstr "Várakozási idő megnyitás előtt:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Várakozás a böngésző engedélyezésére..."
+
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
@@ -13106,6 +13323,9 @@ msgstr ""
 "Teljes élethosszig tartó hozzáférése van az ATBCmder Pro-hoz.\nK"
 "öszönjük, hogy támogatja az ATBCmder fejlesztését!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Bezárhatja ezt a böngészőablakot, és visszatérhet az ATBCmderhez."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13210,6 +13430,13 @@ msgstr "cd: könyvtár nem található: %s"
 msgid "days"
 msgstr "napokon"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"dropbox csomag szükséges a Dropbox VFS-hez. Telepítés a következ"
+"ővel: pip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "pl. *.ext"
 
@@ -13249,6 +13476,14 @@ msgid_plural "files"
 msgstr[0] "fájl"
 msgstr[1] "fájlok"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"A google-api-python-client szükséges a Google Drive-hoz. Telepít"
+"és a következővel: pip install google-api-python-client google-a"
+"uth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip útvonal:"
@@ -13256,6 +13491,9 @@ msgstr "gzip útvonal:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "hosztnév vagy IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud meghajtó"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13429,6 +13667,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Reflektorfényben keres..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Engedélyezett (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Törlés"

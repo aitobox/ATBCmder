@@ -305,7 +305,20 @@ class _EditPanel(QWidget):
                 self.oauth_help_label.setText(
                     tr('<a href="https://console.cloud.google.com/apis/credentials">Create OAuth 2.0 credentials in Google Cloud Console</a>')
                 )
-            else:
+                tip = tr(
+                    "Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+                    "Ensure Google Drive API is enabled in your project;\n"
+                    "Click Create Credentials -> OAuth client ID;\n"
+                    "Select Desktop app as Application type;\n"
+                    "Copy the generated Client ID and Client Secret."
+                )
+                self.oauth_help_label.setToolTip(tip)
+                self.client_id_edit.setToolTip(tip)
+                self.client_id_row_label.setToolTip(tip)
+                self.client_secret_edit.setToolTip(tip)
+                self.client_secret_row_label.setToolTip(tip)
+                self.oauth_btn.setToolTip(tip)
+            elif scheme == "dropbox":
                 self.client_id_row_label.setText(tr("App Key:"))
                 self.client_secret_row_label.setText(tr("App Secret:"))
                 self.client_id_edit.setPlaceholderText(tr("Dropbox App Key (or via DROPBOX_APP_KEY)"))
@@ -313,6 +326,25 @@ class _EditPanel(QWidget):
                 self.oauth_help_label.setText(
                     tr('<a href="https://www.dropbox.com/developers/apps">Create app in Dropbox App Console</a>')
                 )
+                tip = tr(
+                    "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+                    "Create an app with Full Dropbox access;\n"
+                    "Add redirect URI: http://127.0.0.1;\n"
+                    "Copy the generated App Key and App Secret."
+                )
+                self.oauth_help_label.setToolTip(tip)
+                self.client_id_edit.setToolTip(tip)
+                self.client_id_row_label.setToolTip(tip)
+                self.client_secret_edit.setToolTip(tip)
+                self.client_secret_row_label.setToolTip(tip)
+                self.oauth_btn.setToolTip(tip)
+            else:
+                self.oauth_help_label.setToolTip("")
+                self.client_id_edit.setToolTip("")
+                self.client_id_row_label.setToolTip("")
+                self.client_secret_edit.setToolTip("")
+                self.client_secret_row_label.setToolTip("")
+                self.oauth_btn.setToolTip("")
 
             if not self.client_id_edit.text():
                 cid, sec = get_client_credentials(scheme)
@@ -323,6 +355,12 @@ class _EditPanel(QWidget):
         else:
             self.user_row_label.setText(tr("Username:"))
             self.user_edit.setPlaceholderText(tr("username"))
+            self.oauth_help_label.setToolTip("")
+            self.client_id_edit.setToolTip("")
+            self.client_id_row_label.setToolTip("")
+            self.client_secret_edit.setToolTip("")
+            self.client_secret_row_label.setToolTip("")
+            self.oauth_btn.setToolTip("")
 
         self.changed.emit()
 

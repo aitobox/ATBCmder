@@ -96,3 +96,53 @@ def test_dialog_start_oauth_guards_against_placeholder(qapp, monkeypatch):
     assert "OAuth Credentials Required" in warn_called[0][0]
     assert dlg.oauth_worker is None
 
+
+def test_dialog_gdrive_tooltip_and_i18n(qapp):
+    """Verify Google Drive setup step instructions in tooltip for both en and zh_CN."""
+    from atbcmder.core.i18n import set_language
+    from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
+
+    try:
+        set_language("en")
+        dlg = NetworkConnectionDialog()
+        dlg.scheme_combo.setCurrentText("gdrive")
+
+        en_tip = dlg.client_id_edit.toolTip()
+        assert "Google Cloud Console Credentials" in en_tip
+        assert "OAuth client ID" in en_tip
+        assert "Desktop app" in en_tip
+        assert dlg.oauth_help_label.toolTip() == en_tip
+        assert dlg.client_secret_edit.toolTip() == en_tip
+        assert dlg.oauth_btn.toolTip() == en_tip
+
+        # Switch away clears tooltip
+        dlg.scheme_combo.setCurrentText("sftp")
+        assert dlg.client_id_edit.toolTip() == ""
+        assert dlg.oauth_help_label.toolTip() == ""
+
+        # Test zh_CN
+        set_language("zh_CN")
+        dlg_zh = NetworkConnectionDialog()
+        dlg_zh.scheme_combo.setCurrentText("gdrive")
+
+        zh_tip = dlg_zh.client_id_edit.toolTip()
+        assert "打开 [Google Cloud Console 凭据管理]" in zh_tip
+        assert "Google Drive API" in zh_tip
+        assert "OAuth 客户端 ID" in zh_tip
+        assert "桌面应用 (Desktop app)" in zh_tip
+        assert "客户端密钥" in zh_tip
+        assert dlg_zh.oauth_help_label.toolTip() == zh_tip
+        assert dlg_zh.client_secret_edit.toolTip() == zh_tip
+
+        # Test ConnectionManagerDialog._EditPanel
+        cmd_dlg = ConnectionManagerDialog()
+        cmd_dlg._edit.scheme_combo.setCurrentText("gdrive")
+        panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
+        assert "打开 [Google Cloud Console 凭据管理]" in panel_tip
+        assert "桌面应用 (Desktop app)" in panel_tip
+        assert cmd_dlg._edit.oauth_help_label.toolTip() == panel_tip
+    finally:
+        set_language("en")
+
+
+

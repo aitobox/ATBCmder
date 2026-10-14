@@ -506,6 +506,20 @@ msgstr "Путь 7za/7z:"
 msgid "<DIR>"
 msgstr "<КАТАЛОГ>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Со"
+"здайте учетные данные OAuth 2.0 в Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Создать прил"
+"ожение в консоли приложений Dropbox</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Информация о пункте назначения:</b> %s<br><br>"
@@ -797,6 +811,12 @@ msgstr "Абсолютный"
 msgid "Access Denied"
 msgstr "Доступ запрещен"
 
+msgid "Account Required"
+msgstr "Требуется учетная запись"
+
+msgid "Account:"
+msgstr "Аккаунт:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Перейти на вкладку 1"
@@ -1023,6 +1043,9 @@ msgstr "Аннотации и мозаика"
 msgid "Annotations (%d)"
 msgstr "Аннотации (%d)"
 
+msgid "App Key:"
+msgstr "Ключ приложения:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1038,6 +1061,9 @@ msgid ""
 msgstr ""
 "Уведомление App Sandbox: В версии App Store требуется полный дос"
 "туп к диску для очистки кэшей, логов и корзины."
+
+msgid "App Secret:"
+msgstr "Секрет приложения:"
 
 msgid "App path unknown"
 msgstr "Путь к приложению неизвестен"
@@ -1276,9 +1302,36 @@ msgstr "Воспроизведение аудио"
 msgid "Audit Banner"
 msgstr "Баннер аудита"
 
+msgid "Authentication Failed"
+msgstr "Аутентификация не удалась"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Автор:"
+
+msgid "Authorization Failed"
+msgstr "Авторизация не удалась"
+
+msgid "Authorization Successful"
+msgstr "Авторизация прошла успешно"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Ошибка авторизации: токен обновления не получен. Убедитесь, что "
+"приложение OAuth настроено для автономного доступа (access_type="
+"offline для Google, token_access_type=offline для Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Время авторизации истекло или было отменено."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Авторизация была отменена или истекло время ожидания."
+
+msgid "Authorized Account Email"
+msgstr "Электронная почта авторизованного аккаунта"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2010,9 +2063,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "Нажмите, чтобы обновить лицензию ATBCmder Pro или управлять ею."
 
+msgid "Client ID:"
+msgstr "Идентификатор клиента:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Параметры клиента"
+
+msgid "Client Secret:"
+msgstr "Секрет клиента:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2108,6 +2167,12 @@ msgstr "Закрыть окно синхронизации каталогов"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "ЗакрытьОкно"
+
+msgid "Cloud"
+msgstr "Облако"
+
+msgid "Cloud Drive"
+msgstr "Облачный диск"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -4001,6 +4066,21 @@ msgstr "Селектор диска и тома"
 msgid "Drop readonly flag"
 msgstr "Удалить флаг «только для чтения»"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Ключ приложения Dropbox (или через DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Секрет приложения Dropbox (или через DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox требует зарегистрированного ключа приложения.\n\nВведите"
+" ключ и секрет вашего приложения Dropbox в поля ниже (или устано"
+"вите DROPBOX_APP_KEY и DROPBOX_APP_SECRET в своей среде)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4805,6 +4885,9 @@ msgstr "Не удалось удалить исходный файл «%s»: %s.
 msgid "Failed to save attachment: %s"
 msgstr "Не удалось сохранить вложение: %s."
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Не удалось сохранить облачный токен в связке ключей: %s."
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Не удалось сохранить файл «%s»:\n%s"
 
@@ -4976,6 +5059,9 @@ msgstr "Файл пуст или отсутствует."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Шаблон имен файлов:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Файл не найден на Google Диске: %s"
 
 msgid "File not found: %s"
 msgstr "Файл не найден: %s"
@@ -5716,6 +5802,38 @@ msgstr "Перейти к предыдущему файлу"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Перейти в корневой каталог"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Для Google Диска требуется зарегистрированный идентификатор клие"
+"нта OAuth 2.0.\n\nЧтобы разрешить доступ:\n1. Посетите Google Cl"
+"oud Console (https://console.cloud.google.com/apis/credentials)."
+"\n2. Создайте идентификатор клиента OAuth 2.0 для «Настольного п"
+"риложения».\n3. Включите API Google Диска в своем проекте Google"
+" Cloud.\n4. Введите свой идентификатор клиента и секрет клиента "
+"в поля ниже (или экспортируйте GOOGLE_CLIENT_ID и GOOGLE_CLIENT_"
+"SECRET в свою среду)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Срок действия токена Google Диска истек или он был отозван для %"
+"s. Пожалуйста, повторите авторизацию в диспетчере сетевых подклю"
+"чений."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Идентификатор клиента Google OAuth (или через GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Секрет клиента Google OAuth (или через GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6590,6 +6708,9 @@ msgstr "Файлы журналов"
 #: src/atbcmder/ui/options/page_log.py:197
 msgid "Log files (*.log);;All files (*)"
 msgstr "Файлы журналов (*.log);;Все файлы (*)"
+
+msgid "Log in with Browser..."
+msgstr "Войти через браузер..."
 
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
@@ -7466,6 +7587,20 @@ msgstr "Нет активных поисковых диалогов."
 msgid "No application selected"
 msgstr "Приложение не выбрано"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Токен авторизации для %s не найден. Пожалуйста, авторизуйтесь в "
+"диспетчере сетевых подключений."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Токен авторизации для %s не найден. Пожалуйста, нажмите «Войти ч"
+"ерез браузер...»."
+
 msgid "No bookmarks match your search."
 msgstr "Нет закладок, соответствующих вашему запросу."
 
@@ -7600,6 +7735,9 @@ msgstr "Обычно"
 msgid "Normal (Deflated)"
 msgstr "Обычное (сжатие)"
 
+msgid "Not Authorized"
+msgstr "Не авторизовано"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Недоступно"
@@ -7629,6 +7767,26 @@ msgstr "Уведомление"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Нумлок"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"Идентификатор клиента OAuth не настроен для %s. Укажите действит"
+"ельный идентификатор клиента в настройках или среде."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"Идентификатор клиента OAuth не настроен для %s. Укажите действит"
+"ельный идентификатор клиента."
+
+msgid "OAuth Credentials Required"
+msgstr "Требуются учетные данные OAuth"
+
+msgid "OAuth:"
+msgstr "ОАутент:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7790,6 +7948,30 @@ msgstr "Открыть файл панели"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Открыть с помощью"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Откройте [Консоль приложений Dropbox](https://www.dropbox.com/de"
+"velopers/apps);\nСоздайте приложение с полным доступом к Dropbox"
+";\nДобавьте URI перенаправления: http://127.0.0.1;\nСкопируйте с"
+"генерированные App Key и App Secret."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Откройте [Учетные данные Google Cloud Console](https://console.c"
+"loud.google.com/apis/credentials);\nУбедитесь, что в проекте вкл"
+"ючен Google Drive API;\nНажмите Создать учетные данные -> Иденти"
+"фикатор клиента OAuth;\nВыберите Desktop app (Классическое прило"
+"жение) в качестве типа приложения;\nСкопируйте сгенерированные И"
+"дентификатор клиента и Секрет клиента."
 
 msgid "Open a New Tab"
 msgstr "Открыть новую вкладку"
@@ -8384,6 +8566,13 @@ msgstr ""
 "Пожалуйста, следуйте инструкциям, прежде чем использовать этот я"
 "рлык."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Пожалуйста, войдите в систему с помощью браузера, чтобы авторизо"
+"вать свою учетную запись перед подключением."
+
 msgid "Please select an item to move to Trash."
 msgstr "Пожалуйста, выберите элемент, который нужно переместить в корзину."
 
@@ -8771,6 +8960,9 @@ msgstr "Соотношение"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "Обра&тный порядок"
+
+msgid "Re-authorize..."
+msgstr "Повторная авторизация..."
 
 msgid "Re-check"
 msgstr "Проверить снова"
@@ -9839,6 +10031,9 @@ msgstr "Безопасное удаление (очистка)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Безвозвратное удаление (затирание)"
+
+msgid "Security Check Failed"
+msgstr "Проверка безопасности не удалась"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11457,6 +11652,9 @@ msgstr "Субтитры выключены"
 msgid "Success"
 msgstr "Успех"
 
+msgid "Successfully authorized account: %s"
+msgstr "Успешно авторизована учетная запись: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Успешно соединили детали."
@@ -11806,6 +12004,9 @@ msgstr "Целевой = исходный каталог"
 msgid "Target Equal Source"
 msgstr "Целевой = Исходный"
 
+msgid "Target directory does not exist: %s"
+msgstr "Целевой каталог не существует: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Целевой файл уже существует. Перезаписать?"
 
@@ -11895,6 +12096,13 @@ msgstr "Текстовые файлы (*.txt);;Все файлы (*)"
 
 msgid "Text Watermark"
 msgstr "Текстовый водяной знак"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"Модуль «брелок» недоступен. Токены OAuth не могут быть надежно с"
+"охранены. Установите его с помощью: pip install keyring"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12891,6 +13099,9 @@ msgstr "Конфигурация плагина WLX"
 msgid "Wait time before open:"
 msgstr "Время ожидания до открытия:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Ожидание авторизации браузера..."
+
 msgid "Warning"
 msgstr "Предупреждение"
 
@@ -13119,6 +13330,9 @@ msgstr ""
 "У вас есть полный пожизненный доступ к ATBCmder Pro.\nБлагодарим"
 " вас за поддержку разработки ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Вы можете закрыть это окно браузера и вернуться в ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13225,6 +13439,13 @@ msgstr "компакт-диск: каталог не найден: %s"
 msgid "days"
 msgstr "дни"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"Для Dropbox VFS требуется пакет Dropbox. Установить с помощью: p"
+"ip install dropbox"
+
 msgid "e.g. *.ext"
 msgstr "например *.ext"
 
@@ -13262,6 +13483,14 @@ msgid_plural "files"
 msgstr[0] "файл"
 msgstr[1] "файла"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"Для Google Диска требуется google-api-python-client. Установите "
+"с помощью: pip install google-api-python-client google-auth-oaut"
+"hlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "Путь к gzip:"
@@ -13269,6 +13498,9 @@ msgstr "Путь к gzip:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "имя хоста или IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Диск"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13444,6 +13676,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Поиск в центре внимания..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Авторизовано (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Удалить"

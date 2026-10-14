@@ -504,6 +504,20 @@ msgstr "7za/7z put:"
 msgid "<DIR>"
 msgstr "<DIR>"
 
+msgid ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
+"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+msgstr ""
+"<a href=\"https://console.cloud.google.com/apis/credentials\">St"
+"vorite OAuth 2.0 vjerodajnice u Google Cloud Console</a>"
+
+msgid ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
+"n Dropbox App Console</a>"
+msgstr ""
+"<a href=\"https://www.dropbox.com/developers/apps\">Stvorite apl"
+"ikaciju u Dropbox App Console</a>"
+
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
 msgstr "<b>Informacije o odredištu:</b> %s<br><br>"
@@ -788,6 +802,12 @@ msgstr "Apsolutno"
 msgid "Access Denied"
 msgstr "Pristup odbijen"
 
+msgid "Account Required"
+msgstr "Potreban račun"
+
+msgid "Account:"
+msgstr "Račun:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:15
 msgid "Activate Tab By Index 1"
 msgstr "Aktiviraj karticu prema indeksu 1"
@@ -1013,6 +1033,9 @@ msgstr "Bilješke i mozaik"
 msgid "Annotations (%d)"
 msgstr "Bilješke (%d)"
 
+msgid "App Key:"
+msgstr "Ključ aplikacije:"
+
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s recommended to discover and clean application caches and remna"
@@ -1029,6 +1052,9 @@ msgstr ""
 "App Sandbox Napomena: U izdanju App Store, potpuni pristup disku"
 " je potreban za otkrivanje i čišćenje korisničkih predmemorija, "
 "zapisa i smeća."
+
+msgid "App Secret:"
+msgstr "Tajna aplikacije:"
 
 msgid "App path unknown"
 msgstr "Put aplikacije nepoznat"
@@ -1270,9 +1296,37 @@ msgstr "Audio reprodukcija"
 msgid "Audit Banner"
 msgstr "Banner revizije"
 
+msgid "Authentication Failed"
+msgstr "Provjera autentičnosti nije uspjela"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:97
 msgid "Author:"
 msgstr "Autor:"
+
+msgid "Authorization Failed"
+msgstr "Autorizacija nije uspjela"
+
+msgid "Authorization Successful"
+msgstr "Autorizacija uspjela"
+
+msgid ""
+"Authorization failed: no refresh token received. Ensure the OAut"
+"h app is configured for offline access (access_type=offline for "
+"Google, token_access_type=offline for Dropbox)."
+msgstr ""
+"Autorizacija nije uspjela: nije primljen token za osvježavanje. "
+"Provjerite je li aplikacija OAuth konfigurirana za izvanmrežni p"
+"ristup (access_type=offline za Google, token_access_type=offline"
+" za Dropbox)."
+
+msgid "Authorization timed out or was cancelled."
+msgstr "Autorizacija je istekla ili je otkazana."
+
+msgid "Authorization was cancelled or timed out."
+msgstr "Autorizacija je otkazana ili je isteklo."
+
+msgid "Authorized Account Email"
+msgstr "E-pošta autoriziranog računa"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:9
 msgid "Auto Refresh"
@@ -2015,9 +2069,15 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "Kliknite za nadogradnju ili upravljanje ATBCmder Pro licencom"
 
+msgid "Client ID:"
+msgstr "ID klijenta:"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "Parametri klijenta"
+
+msgid "Client Secret:"
+msgstr "Tajna klijenta:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -2113,6 +2173,12 @@ msgstr "Zatvorite dijaloški okvir za sinkronizaciju imenika"
 #: src/atbcmder/core/commands/dummy_i18n.py:33
 msgid "CloseWindow"
 msgstr "Zatvori prozor"
+
+msgid "Cloud"
+msgstr "oblak"
+
+msgid "Cloud Drive"
+msgstr "Cloud Drive"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:34
 msgid "CmdLineInPath"
@@ -3991,6 +4057,21 @@ msgstr "Birač pogona i glasnoće"
 msgid "Drop readonly flag"
 msgstr "Ispusti oznaku samo za čitanje"
 
+msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
+msgstr "Ključ aplikacije Dropbox (ili putem DROPBOX_APP_KEY)"
+
+msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
+msgstr "Dropbox App Secret (ili putem DROPBOX_APP_SECRET)"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
+"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
+"EY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox zahtijeva registrirani ključ aplikacije.\n\nUnesite klju"
+"č i tajnu aplikacije Dropbox u donja polja (ili postavite DROPBO"
+"X_APP_KEY i DROPBOX_APP_SECRET u svom okruženju)."
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
@@ -4794,6 +4875,9 @@ msgstr "Nije uspjelo uklanjanje izvorne datoteke '%s': %s"
 msgid "Failed to save attachment: %s"
 msgstr "Neuspjelo spremanje privitka: %s"
 
+msgid "Failed to save cloud token to keyring: %s"
+msgstr "Nije uspjelo spremanje tokena oblaka u privjesak ključeva: %s"
+
 msgid "Failed to save file '%s':\n%s"
 msgstr "Neuspješno spremanje datoteke '%s':\n%s"
 
@@ -4965,6 +5049,9 @@ msgstr "Datoteka je prazna ili nedostaje."
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr "Uzorak naziva datoteka:"
+
+msgid "File not found on Google Drive: %s"
+msgstr "Datoteka nije pronađena na Google disku: %s"
 
 msgid "File not found: %s"
 msgstr "Datoteka nije pronađena: %s"
@@ -5706,6 +5793,36 @@ msgstr "Idi na prethodnu datoteku"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Idite u korijenski direktorij"
+
+msgid ""
+"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
+"thorize access:\n1. Visit Google Cloud Console (https://console."
+"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
+"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
+"n your Google Cloud project\n4. Enter your Client ID and Client "
+"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
+"E_CLIENT_SECRET in your environment)."
+msgstr ""
+"Google Drive zahtijeva registrirani ID klijenta OAuth 2.0.\n\nZa"
+" autorizaciju pristupa:\n1. Posjetite Google Cloud Console (http"
+"s://console.cloud.google.com/apis/credentials)\n2. Napravite ID "
+"klijenta OAuth 2.0 za 'Desktop aplikaciju'\n3. Omogućite Google "
+"Drive API u svom Google Cloud projektu\n4. Unesite svoj ID klije"
+"nta i tajnu klijenta u donja polja (ili izvezite GOOGLE_CLIENT_I"
+"D i GOOGLE_CLIENT_SECRET u svoje okruženje)."
+
+msgid ""
+"Google Drive token has expired or been revoked for %s. Please re"
+"-authorize in Network Connection Manager."
+msgstr ""
+"Token Google diska je istekao ili je opozvan za %s. Molimo ponov"
+"no autorizirajte u Upravitelju mrežne veze."
+
+msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
+msgstr "Google OAuth ID klijenta (ili putem GOOGLE_CLIENT_ID)"
+
+msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
+msgstr "Google OAuth tajna klijenta (ili putem GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6579,6 +6696,9 @@ msgstr "Log datoteke"
 msgid "Log files (*.log);;All files (*)"
 msgstr "Dnevnici (*.log);;Sve datoteke (*)"
 
+msgid "Log in with Browser..."
+msgstr "Prijavite se putem preglednika..."
+
 #: src/atbcmder/ui/options/page_log.py:173
 msgid "Log information messages"
 msgstr "Poruke s informacijama o zapisniku"
@@ -7439,6 +7559,20 @@ msgstr "Nema aktivnih dijaloga pretraživanja."
 msgid "No application selected"
 msgstr "Nije odabrana nijedna aplikacija"
 
+msgid ""
+"No authorization token found for %s. Please authenticate in Netw"
+"ork Connection Manager."
+msgstr ""
+"Nije pronađen autorizacijski token za %s. Provjerite autentičnos"
+"t u Upravitelju mrežnih veza."
+
+msgid ""
+"No authorization token found for %s. Please click 'Log in with B"
+"rowser...'."
+msgstr ""
+"Nije pronađen autorizacijski token za %s. Kliknite na 'Prijavi s"
+"e preglednikom...'."
+
 msgid "No bookmarks match your search."
 msgstr "Nijedna oznaka ne odgovara vašem pretraživanju."
 
@@ -7574,6 +7708,9 @@ msgstr "normalno"
 msgid "Normal (Deflated)"
 msgstr "Normalno (ispuhano)"
 
+msgid "Not Authorized"
+msgstr "Nije ovlašteno"
+
 #: src/atbcmder/ui/main_window.py:2991
 msgid "Not Available"
 msgstr "Nije dostupno"
@@ -7603,6 +7740,26 @@ msgstr "Obavijest"
 #: src/atbcmder/core/commands/dummy_i18n.py:208
 msgid "Numlock"
 msgstr "Numlock"
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID in settings or environment."
+msgstr ""
+"ID OAuth klijenta nije konfiguriran za %s. Navedite važeći ID kl"
+"ijenta u postavkama ili okruženju."
+
+msgid ""
+"OAuth Client ID is not configured for %s. Please provide a valid"
+" Client ID."
+msgstr ""
+"ID OAuth klijenta nije konfiguriran za %s. Navedite važeći ID kl"
+"ijenta."
+
+msgid "OAuth Credentials Required"
+msgstr "Potrebne su vjerodajnice za OAuth"
+
+msgid "OAuth:"
+msgstr "OAuth:"
 
 #: src/atbcmder/ui/dialogs.py:39 src/atbcmder/ui/dialogs.py:55
 #: src/atbcmder/ui/dialogs.py:337 src/atbcmder/ui/dialogs.py:348
@@ -7764,6 +7921,29 @@ msgstr "Otvori datoteku trake"
 #: src/atbcmder/ui/main_window.py:1952
 msgid "Open With"
 msgstr "Otvori sa"
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
+" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+msgstr ""
+"Otvorite [Dropbox App Console](https://www.dropbox.com/developer"
+"s/apps);\nNapravite aplikaciju s potpunim pristupom Dropboxu;\nD"
+"odaj URI za preusmjeravanje: http://127.0.0.1;\nKopirajte generi"
+"rani App Key i App Secret."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"Otvorite [vjerodajnice Google Cloud Console](https://console.clo"
+"ud.google.com/apis/credentials);\nProvjerite je li Google Drive "
+"API omogućen u vašem projektu;\nKliknite Stvori vjerodajnice -> "
+"OAuth ID klijenta;\nOdaberite Desktop aplikaciju kao vrstu aplik"
+"acije;\nKopirajte generirani ID klijenta i Tajnu klijenta."
 
 msgid "Open a New Tab"
 msgstr "Otvorite novu karticu"
@@ -8345,6 +8525,13 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "Prije korištenja ovog prečaca slijedite upute u uputama."
 
+msgid ""
+"Please log in with browser to authorize your account before conn"
+"ecting."
+msgstr ""
+"Prijavite se s preglednikom kako biste autorizirali svoj račun p"
+"rije povezivanja."
+
 msgid "Please select an item to move to Trash."
 msgstr "Odaberite stavku koju želite premjestiti u smeće."
 
@@ -8730,6 +8917,9 @@ msgstr "Omjer"
 #: src/atbcmder/ui/main_window.py:1586
 msgid "Re&verse Order"
 msgstr "&Obrnuti redosled"
+
+msgid "Re-authorize..."
+msgstr "Ponovno autoriziraj..."
 
 msgid "Re-check"
 msgstr "Ponovo provjerite"
@@ -9790,6 +9980,9 @@ msgstr "Sigurno brisanje (brisanje)..."
 #: src/atbcmder/core/commands/dummy_i18n.py:412
 msgid "Securely delete (wipe)"
 msgstr "Sigurno brisanje (brisanje)"
+
+msgid "Security Check Failed"
+msgstr "Sigurnosna provjera nije uspjela"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Security:"
@@ -11405,6 +11598,9 @@ msgstr "Titlovi isključeni"
 msgid "Success"
 msgstr "Uspjeh"
 
+msgid "Successfully authorized account: %s"
+msgstr "Uspješno autoriziran račun: %s"
+
 #: src/atbcmder/ui/split_link_dlg.py:132
 msgid "Successfully combined parts."
 msgstr "Uspješno spojeni dijelovi."
@@ -11757,6 +11953,9 @@ msgstr "Cilj = izvorni direktorij"
 msgid "Target Equal Source"
 msgstr "Ciljni jednaki izvor"
 
+msgid "Target directory does not exist: %s"
+msgstr "Ciljni direktorij ne postoji: %s"
+
 msgid "Target file already exists. Overwrite?"
 msgstr "Ciljna datoteka već postoji. Prepisati?"
 
@@ -11846,6 +12045,14 @@ msgstr "Tekstualne datoteke (*.txt);;Sve datoteke (*)"
 
 msgid "Text Watermark"
 msgstr "Vodeni žig teksta"
+
+msgid ""
+"The 'keyring' module is not available. OAuth tokens cannot be sa"
+"ved securely. Install it with: pip install keyring"
+msgstr ""
+"Modul 'privjesak ključeva' nije dostupan. OAuth tokeni ne mogu s"
+"e sigurno spremiti. Instalirajte ga s: pip install privjesak za "
+"ključeve"
 
 msgid ""
 "The authenticity of host '{host}' cannot be established.\n\nKey "
@@ -12837,6 +13044,9 @@ msgstr "WLX konfiguracija dodatka"
 msgid "Wait time before open:"
 msgstr "Vrijeme čekanja prije otvaranja:"
 
+msgid "Waiting for browser authorization..."
+msgstr "Čeka se autorizacija preglednika..."
+
 msgid "Warning"
 msgstr "Upozorenje"
 
@@ -13067,6 +13277,9 @@ msgstr ""
 "Imate potpuni doživotni pristup ATBCmder Pro.\nHvala što podržav"
 "ate razvoj ATBCmder!"
 
+msgid "You may close this browser window and return to ATBCmder."
+msgstr "Možete zatvoriti ovaj prozor preglednika i vratiti se na ATBCmder."
+
 msgid ""
 "Your 90-day free trial has expired.\nAll features remain fully f"
 "unctional, but your support allows us to continue building ATBCm"
@@ -13171,6 +13384,13 @@ msgstr "cd: direktorij nije pronađen: %s"
 msgid "days"
 msgstr "dana"
 
+msgid ""
+"dropbox package is required for Dropbox VFS. Install with: pip i"
+"nstall dropbox"
+msgstr ""
+"dropbox paket je potreban za Dropbox VFS. Instalirajte s: pip in"
+"stall dropbox"
+
 msgid "e.g. *.ext"
 msgstr "npr. *.ext"
 
@@ -13206,6 +13426,13 @@ msgid_plural "files"
 msgstr[0] "datoteka"
 msgstr[1] "datoteke"
 
+msgid ""
+"google-api-python-client is required for Google Drive. Install w"
+"ith: pip install google-api-python-client google-auth-oauthlib"
+msgstr ""
+"google-api-python-client potreban je za Google disk. Instalirajt"
+"e s: pip install google-api-python-client google-auth-oauthlib"
+
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
 msgstr "gzip put:"
@@ -13213,6 +13440,9 @@ msgstr "gzip put:"
 #: src/atbcmder/ui/connection_manager_dialog.py:125
 msgid "hostname or IP"
 msgstr "ime hosta ili IP"
+
+msgid "iCloud Drive"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13385,6 +13615,9 @@ msgstr ""
 #: src/atbcmder/ui/search_dlg.py:173
 msgid "⚡️ Spotlight searching..."
 msgstr "⚡️ Pretraživanje u centru pažnje..."
+
+msgid "✓ Authorized (%s)"
+msgstr "✓ Ovlašteno (%s)"
 
 msgid "✕ Delete"
 msgstr "✕ Izbriši"

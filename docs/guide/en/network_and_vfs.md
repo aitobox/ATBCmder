@@ -338,7 +338,8 @@ Setting this up takes **less than 3 minutes**, and you only ever have to do it o
 
 1. Open [Google Cloud Console — Credentials](https://console.cloud.google.com/apis/credentials) in your web browser and sign in with your Google account.
 2. **Select or Create a Project**:
-   - At the top of the page, click the project dropdown.
+   - At the top of the page, click the organization / project dropdown.
+   - *(Tip for Organizations: If you have a Google Workspace or Cloud Identity organization such as `aitobox.com`, select that organization in the dropdown so the project is created under your company domain).*
    - If you do not have a project yet, click **New Project**, name it anything you like (e.g., `ATBCmder`), and click **Create**.
 3. **Enable the Google Drive API**:
    - In the left sidebar or top search bar, go to **Enabled APIs & services** (or click **+ ENABLE APIS AND SERVICES**).
@@ -346,7 +347,9 @@ Setting this up takes **less than 3 minutes**, and you only ever have to do it o
 4. **Configure the OAuth Consent Screen** *(if prompted)*:
    - If this is your first time creating credentials, Google may prompt you to configure the consent screen:
      - Select **External** and click **Create**.
-     - Fill in an App name (e.g., `ATBCmder`) and enter your email address for user support and developer contact.
+     - Fill in an **App name** (e.g., `ATBCmder`) and enter your email address for user support and developer contact.
+     - Under **App domain**, set the **Application home page** to your site (e.g., `https://cmder.aitobox.com`).
+     - Under **Authorized domains**, add your root domain (e.g., `aitobox.com`).
      - Click **Save and Continue** through the remaining screens.
 5. **Create your Desktop Credentials**:
    - Return to **APIs & Services ➔ Credentials**.
@@ -357,6 +360,38 @@ Setting this up takes **less than 3 minutes**, and you only ever have to do it o
 6. **Copy Your Keys**:
    - A dialog will appear displaying your **Client ID** (ending in `.apps.googleusercontent.com`) and your **Client Secret**.
    - Copy both strings (or keep the browser tab open—you can also view or copy them at any time later from the Credentials page).
+
+---
+
+#### Custom Branding: Understanding "Access Granted To" (访问权限授予对象)
+
+When you view connected third-party applications in your Google Account security center ([myaccount.google.com/connections](https://myaccount.google.com/connections)), Google displays an App Details card for ATBCmder:
+
+- **App Name**: `ATBCmder`
+- **Access granted to (访问权限授予对象)**: e.g., `aitobox.com` or `oplist.org`
+- **Homepage (首页)**: `https://cmder.aitobox.com`
+
+##### Why Does Google Show a Specific Organization Name?
+The **"Access granted to" (访问权限授予对象)** line is automatically determined by Google based on the **Google Cloud Organization** (or Google Workspace account) that owns the GCP project where your OAuth Client ID was created:
+- If your Client ID was created in a Google Cloud project under a third-party organization (such as `oplist.org`), Google will show that organization's domain to notify the user who owns the API client.
+- If the project was created under a personal Google account, Google displays your developer contact identity.
+
+##### How to Set the Granted Organization to Your Own Domain (e.g., `aitobox.com`)
+If you want Google's account security dashboard to display your own custom company domain (such as `aitobox.com`):
+
+1. **Create the Project under your Domain Organization**:
+   - In [Google Cloud Console](https://console.cloud.google.com/), log in with an account belonging to your company domain (e.g., `admin@aitobox.com`).
+   - In the top organization dropdown, ensure your domain (e.g., `aitobox.com`) is selected before creating the project.
+2. **Configure App Domain in OAuth Consent Screen**:
+   - Go to **APIs & Services ➔ OAuth consent screen**.
+   - Set **Application home page** to your official product page (e.g., `https://cmder.aitobox.com`).
+   - Add your root domain under **Authorized domains** (e.g., `aitobox.com`).
+   - Set your **User support email** and **Developer contact email** to your domain address.
+3. **Generate a New Desktop App Client ID**:
+   - Go to **APIs & Services ➔ Credentials** and create a new **OAuth client ID** of type **Desktop app**.
+4. **Update Keys in ATBCmder**:
+   - Paste the new Client ID and Client Secret into ATBCmder's Connection Manager, then click **Authorize / Re-authorize**.
+   - Google will now display your company domain (`aitobox.com`) as the granted recipient in your account security settings!
 
 ---
 

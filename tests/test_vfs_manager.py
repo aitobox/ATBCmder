@@ -172,3 +172,32 @@ def test_join_vfs_uri_chained_with_existing_path():
     result = join_vfs_uri(base, "child")
     assert "/existing/child" in result or "existing/child" in result
     assert "sftp://host/archive.zip" in result
+
+
+def test_cloud_vfs_adapter_ls_raises_on_driver_error():
+    from atbcmder.vfs.vfs_manager import CloudVFSAdapter
+    driver = MagicMock()
+    driver.listdir.return_value = []
+    driver.last_error = "Token expired or network error"
+    adapter = CloudVFSAdapter(driver)
+
+    with pytest.raises(OSError, match="Token expired or network error"):
+        adapter.ls("/")
+
+
+def test_cloud_vfs_adapter_invalidate_cache_delegates():
+    from atbcmder.vfs.vfs_manager import CloudVFSAdapter
+    driver = MagicMock()
+    adapter = CloudVFSAdapter(driver)
+    adapter.invalidate_cache("/test")
+    driver.invalidate_cache.assert_called_once_with("/test")
+
+
+def test_vfs_manager_cloud_get_fs_raises_when_unconnected(monkeypatch):
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    monkeypatch.setattr(VFSSessionCache, "get_or_connect", lambda uri: None)
+    monkeypatch.setattr(VFSSessionCache, "last_error", "OAuth failed")
+
+    mgr = VFSManager.get_instance()
+    with pytest.raises(ConnectionError, match="OAuth failed"):
+        mgr.get_fs("vfs://gdrive://test@gmail.com/")

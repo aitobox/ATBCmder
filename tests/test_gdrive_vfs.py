@@ -176,3 +176,66 @@ def test_session_cache_passes_cloud_credentials(mock_google_drive, monkeypatch):
     finally:
         VFSSessionCache.disconnect(uri)
 
+
+def test_gdrive_invalidate_cache(mock_google_drive):
+    """Verify invalidate_cache clears entries and path cache."""
+    url = VFSURL(scheme="gdrive", user="user@test.com", password="", host="", port=0, path="/")
+    vfs = GDriveVFS(url)
+    vfs._path_cache["/MyFolder"] = "folder_1"
+    vfs._path_cache["/MyFolder/file.txt"] = "file_1"
+    vfs._dir_entries_cache["/MyFolder"] = [RemoteEntry(name="file.txt", path="/MyFolder/file.txt", is_dir=False)]
+
+    # Invalidate subfolder
+    vfs.invalidate_cache("/MyFolder")
+    assert "/MyFolder" not in vfs._dir_entries_cache
+    assert "/MyFolder/file.txt" not in vfs._path_cache
+
+    # Invalidate root
+    vfs._path_cache["/root_file.txt"] = "file_2"
+    vfs.invalidate_cache("/")
+    assert "/root_file.txt" not in vfs._path_cache
+    assert vfs._path_cache.get("/") == "root"
+
+
+def test_gdrive_refresh_does_not_wipe_panel_on_error(qtbot, mock_google_drive, monkeypatch):
+    """Verify that when a refresh on Google Drive encounters an error, the panel entries are preserved."""
+    from atbcmder.core.fs_model import FileSystemModel, FileEntry
+    from atbcmder.vfs.session_cache import VFSSessionCache
+
+    uri = "vfs://gdrive://test_user@gmail.com/"
+    model = FileSystemModel()
+    model._path = uri
+
+    # Populate model with existing entries
+    initial_entry = FileEntry.virtual(name="My Document.docx", path=f"{uri}My Document.docx", size=1024)
+    model.beginResetModel()
+    model._all_entries = [initial_entry]
+    model._entries = [initial_entry]
+    model.endResetModel()
+
+    assert len(model.entries) == 1
+    assert model.entries[0].name == "My Document.docx"
+
+    # Now simulate a broken driver on refresh
+    broken_driver = MagicMock()
+    broken_driver.is_connected = True
+    broken_driver.listdir.return_value = []
+    broken_driver.last_error = "Connection reset by peer"
+    monkeypatch.setattr(VFSSessionCache, "get_or_connect", lambda u: broken_driver)
+
+    errors_caught = []
+    model.load_error.connect(lambda msg: errors_caught.append(msg))
+
+    # Trigger refresh
+    model.refresh()
+    # Wait for loader thread to finish
+    if model._loader:
+        qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+
+    # Panel entries MUST NOT be wiped empty!
+    assert len(model.entries) == 1
+    assert model.entries[0].name == "My Document.docx"
+    assert len(errors_caught) >= 1
+    assert "Connection reset by peer" in errors_caught[0]
+
+

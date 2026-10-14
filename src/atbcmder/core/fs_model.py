@@ -274,6 +274,7 @@ class DirectoryLoader(QThread):
         self._excludes = excludes if excludes is not None else set(self._DEFAULT_EXCLUDES)
         self._batch_size = batch_size
         self._cancelled = False
+        self._has_error = False
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -288,16 +289,15 @@ class DirectoryLoader(QThread):
             pass
 
     def run(self) -> None:
+        if self._cancelled:
+            return
         if self._path.startswith("vfs://"):
             self._load_vfs()
             return
-        if self._is_network_vfs_uri(self._path):
+        if self._is_network_vfs_uri(self._path) or self._path.startswith("smb://"):
             entries = self._load_network_vfs()
-            if entries is not None:
-                self.loaded.emit(entries, self._path)
-            return
-        if self._path.startswith("smb://"):
-            entries = self._load_network_vfs()
+            if self._cancelled or self._has_error:
+                return
             if entries is not None:
                 self.loaded.emit(entries, self._path)
             return
@@ -314,15 +314,21 @@ class DirectoryLoader(QThread):
                         continue
                     entries.append(fe)
         except PermissionError as e:
-            self.error.emit(str(e), self._path)
+            if not self._cancelled:
+                self.error.emit(str(e), self._path)
             return
         except OSError as e:
-            self.error.emit(str(e), self._path)
+            if not self._cancelled:
+                self.error.emit(str(e), self._path)
             return
         except Exception as e:
             import traceback
             traceback.print_exc()
-            self.error.emit(str(e), self._path)
+            if not self._cancelled:
+                self.error.emit(str(e), self._path)
+            return
+
+        if self._cancelled:
             return
 
         try:
@@ -339,7 +345,8 @@ class DirectoryLoader(QThread):
                 except Exception:
                     pass
 
-        self.loaded.emit(entries, self._path)
+        if not self._cancelled:
+            self.loaded.emit(entries, self._path)
 
     # ------------------------------------------------------------------
     # Flat (branch) view: recursive os.scandir with streaming + exclusions
@@ -475,6 +482,10 @@ class DirectoryLoader(QThread):
             else:
                 details = []
 
+            driver = getattr(fs, "driver", None)
+            if not details and driver and getattr(driver, "last_error", None):
+                raise OSError(driver.last_error)
+
             # Fix encoding for protocols using byte-transparent decoding
             # (FTP uses latin-1, SFTP may fall back to latin-1 for non-UTF-8).
             # SMB is safe (native UTF-16LE), WebDAV is safe (HTTP/XML).
@@ -544,11 +555,13 @@ class DirectoryLoader(QThread):
         scheme = url_obj.scheme if url_obj else ""
 
         if scheme and get_driver(scheme) is None:
+            self._has_error = True
             self.error.emit(tr("DirectoryLoader: no driver registered for scheme '%s'") % scheme, vfs_uri)
             return []
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
         if not driver:
+            self._has_error = True
             err = getattr(VFSSessionCache, "last_error", "")
             if scheme == "smb" and (not url_obj or url_obj.path in ("/", "//", "")):
                 host_str = url_obj.host if url_obj else "host"
@@ -566,9 +579,11 @@ class DirectoryLoader(QThread):
         try:
             remote_entries = driver.listdir(remote_path)
             if not remote_entries and getattr(driver, "last_error", None):
+                self._has_error = True
                 self.error.emit(tr("Could not load directory: %s") % driver.last_error, vfs_uri)
                 return []
         except Exception as exc:
+            self._has_error = True
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
             self.error.emit(tr("Could not load directory: %s") % str(exc), vfs_uri)
             return []
@@ -617,11 +632,16 @@ class DirectoryLoader(QThread):
     # ---------------------------------------------------------------------------
 
     def _load_vfs(self) -> None:
+        if self._cancelled:
+            return
         # If the URI embeds another scheme (network VFS), delegate before
         # attempting archive-file discovery.
         if self._is_network_vfs_uri(self._path):
             entries = self._load_network_vfs()
-            self.loaded.emit(entries, self._path)
+            if self._cancelled or self._has_error:
+                return
+            if entries is not None:
+                self.loaded.emit(entries, self._path)
             return
 
         from atbcmder.core.archive_drivers import get_driver
@@ -678,10 +698,13 @@ class DirectoryLoader(QThread):
                         )
                         entries.append(entry)
 
+            if self._cancelled:
+                return
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
             self.loaded.emit(entries, self._path)
         except Exception as e:
-            self.error.emit(str(e), self._path)
+            if not self._cancelled:
+                self.error.emit(str(e), self._path)
 
 
 def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int, flat_view: bool | None = None) -> None:
@@ -1625,6 +1648,7 @@ class FileSystemModel(QAbstractTableModel):
             search_title = self._path[len("search://"):] if self._path.startswith("search://") else "Search Results"
             self.set_search_results(refreshed, search_name=search_title)
             return
+        self._is_navigation = True
         self._load_directory()
 
     def set_semantic_results(
@@ -2200,6 +2224,8 @@ class FileSystemModel(QAbstractTableModel):
         if token != self._loader_token:
             return
         if path != self._path:
+            return
+        if entries is None:
             return
         if not getattr(self, '_isdir_checkers', []):
             self._is_loading_flag = False

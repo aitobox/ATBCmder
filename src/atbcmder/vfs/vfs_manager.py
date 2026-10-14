@@ -160,8 +160,26 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         super().__init__(**kwargs)
         self.driver = driver
 
+    def invalidate_cache(self, path: Optional[str] = None) -> None:
+        super().invalidate_cache(path)
+        if hasattr(self.driver, "invalidate_cache"):
+            try:
+                self.driver.invalidate_cache(path)
+            except Exception:
+                pass
+
+    def close(self) -> None:
+        if hasattr(self.driver, "close"):
+            try:
+                self.driver.close()
+            except Exception:
+                pass
+
     def ls(self, path: str, detail: bool = True, **kwargs: Any) -> list[Any]:
         entries = self.driver.listdir(path)
+        if not entries and getattr(self.driver, "last_error", ""):
+            err = self.driver.last_error
+            raise OSError(f"Failed to list directory '{path}': {err}")
         if not detail:
             return [e.path for e in entries]
         res = []
@@ -516,6 +534,8 @@ class VFSManager:
             if driver and driver.is_connected:
                 adapter = CloudVFSAdapter(driver)
                 return adapter, clean_path
+            err = getattr(VFSSessionCache, "last_error", "") or (getattr(driver, "last_error", "") if driver else "")
+            raise ConnectionError(f"Failed to connect to {scheme} ({vfs_uri}): {err}")
 
         cache_key = parsed["cache_key"]
         with self._cache_lock:
@@ -564,6 +584,14 @@ class VFSManager:
                     fs.close()
                 except Exception:
                     pass
+
+        # Disconnect from VFSSessionCache if network/cloud session
+        from atbcmder.vfs.session_cache import VFSSessionCache
+        vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
+        try:
+            VFSSessionCache.disconnect(vfs_uri)
+        except Exception:
+            pass
 
     def close_archives_backed_by(self, path_or_url: str) -> None:
         """

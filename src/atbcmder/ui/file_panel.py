@@ -2733,9 +2733,9 @@ class FilePanel(QWidget):
         # Non-sandbox error: show non-blocking status message on panel status bar
         self.show_status_message(tr("Error loading directory: %s") % msg, timeout_ms=5000)
 
-        # Fallback panel path if the current path is a broken VFS URL to prevent infinite refresh loops
+        # Fallback panel path if the current path is a broken VFS URL and has no entries to display
         model = self.current_model()
-        if model and not model.current_path.startswith("search://") and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
+        if model and not model.entries and not model.current_path.startswith("search://") and (model.current_path.startswith("vfs://") or not os.path.exists(model.current_path)):
             from ..core.config import _default_panel_path
             prev_history = getattr(model, "_nav_history", None)
             prev_path = prev_history.current if (prev_history and hasattr(prev_history, "current") and prev_history.current != model.current_path) else None

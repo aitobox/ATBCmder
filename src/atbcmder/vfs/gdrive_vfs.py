@@ -1,57 +1,469 @@
 """
-Google Drive VFS driver using google-api-python-client (optional dependency).
+Google Drive VFS driver backed by google-api-python-client.
 """
 
 from __future__ import annotations
 
-from typing import Optional
+import io
+import os
+import posixpath
+import time
+from typing import Any, Callable, Optional
 
-from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+try:
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaIoBaseDownload, MediaFileUpload
+    from google.oauth2.credentials import Credentials
+    HAS_GOOGLE_API = True
+except ImportError:
+    HAS_GOOGLE_API = False
+
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
+from atbcmder.vfs.cloud_auth import (
+    CloudAuthManager,
+    DEFAULT_GDRIVE_CLIENT_ID,
+    DEFAULT_GDRIVE_CLIENT_SECRET,
+    VFSAuthExpiredError,
+)
+from atbcmder.core.i18n import tr
+
+
+# Export formats for Google Cloud Docs
+DOCS_EXPORT_MAP = {
+    "application/vnd.google-apps.document": {
+        "ext": ".docx",
+        "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    },
+    "application/vnd.google-apps.spreadsheet": {
+        "ext": ".xlsx",
+        "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    },
+    "application/vnd.google-apps.presentation": {
+        "ext": ".pptx",
+        "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    },
+    "application/vnd.google-apps.drawing": {
+        "ext": ".png",
+        "mime": "image/png",
+    },
+}
+
+
+def _parse_iso_time(iso_str: str) -> float:
+    """Parse ISO-8601 string into unix timestamp float.
+
+    Returns 0.0 (epoch) on any parse failure so files with unparseable
+    dates sort to the beginning rather than appearing "just modified".
+    """
+    if not iso_str:
+        return 0.0
+    try:
+        from datetime import datetime, timezone
+        clean_str = iso_str.rstrip("Z")
+        dt = datetime.fromisoformat(clean_str).replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except Exception:
+        return 0.0
 
 
 class GDriveVFS(BaseNetworkVFS):
-    """Google Drive VFS driver backed by google-api-python-client."""
+    """Google Drive VFS driver with bidirectional PathCache and Google Docs export."""
 
-    def __init__(self, url: VFSURL, password: str = "", token_path: str = "") -> None:
+    def __init__(
+        self,
+        url: VFSURL,
+        password: str = "",
+        custom_client_id: str = "",
+        custom_client_secret: str = "",
+    ) -> None:
         super().__init__(url, password)
-        self._token_path = token_path
+        self._client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
+        self._client_secret = custom_client_secret or DEFAULT_GDRIVE_CLIENT_SECRET
+        self._service: Any = None
+        self._path_cache: dict[str, str] = {"/": "root", "": "root"}
+        self._meta_cache: dict[str, dict] = {}
+        self._dir_entries_cache: dict[str, list[RemoteEntry]] = {}
 
     def connect(self) -> bool:
-        try:
-            from google.oauth2.credentials import Credentials  # type: ignore[import-untyped]  # noqa: F401
-        except ImportError as exc:
-            raise ImportError(
+        if not HAS_GOOGLE_API:
+            self.last_error = tr(
                 "google-api-python-client is required for Google Drive. "
                 "Install with: pip install google-api-python-client google-auth-oauthlib"
-            ) from exc
-        # TODO: implement OAuth2 flow + drive API client
-        self._connected = True
-        return True
+            )
+            return False
+
+        auth = CloudAuthManager()
+        token = auth.load_tokens("gdrive", self._url.user)
+        if not token:
+            self.last_error = tr(
+                "No authorization token found for %s. Please authenticate in Network Connection Manager."
+            ) % (self._url.user or "account")
+            return False
+
+        try:
+            creds = Credentials(
+                token=None,
+                refresh_token=token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=self._client_id,
+                client_secret=self._client_secret,
+            )
+            self._service = build("drive", "v3", credentials=creds)
+            # Eagerly probe to detect revoked/expired tokens at connect time
+            # rather than silently succeeding and failing on the first real call.
+            try:
+                self._service.about().get(fields="user").execute()
+            except Exception as probe_ex:
+                err_msg = str(probe_ex)
+                if "invalid_grant" in err_msg or "Token has been expired" in err_msg or "401" in err_msg:
+                    raise VFSAuthExpiredError(
+                        tr("Google Drive token has expired or been revoked for %s. "
+                           "Please re-authorize in Network Connection Manager.") % self._url.user
+                    )
+                raise
+            self._connected = True
+            return True
+        except VFSAuthExpiredError:
+            raise
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False
 
     def close(self) -> None:
         self._connected = False
+        self._service = None
+        self._path_cache = {"/": "root", "": "root"}
+        self._meta_cache.clear()
+        self._dir_entries_cache.clear()
+
+    # --- Path Resolution & Caching -------------------------------------------
+
+    def _normalize_path(self, path: str) -> str:
+        p = path.strip()
+        if not p.startswith("/"):
+            p = "/" + p
+        return posixpath.normpath(p)
+
+    def _resolve_id(self, path: str) -> Optional[str]:
+        """Resolve a virtual POSIX path to a Google Drive fileId."""
+        norm = self._normalize_path(path)
+        if norm in self._path_cache:
+            return self._path_cache[norm]
+
+        # Traverse path hierarchy
+        parts = [p for p in norm.split("/") if p]
+        curr = "/"
+        for part in parts:
+            child_path = posixpath.join(curr, part)
+            if child_path in self._path_cache:
+                curr = child_path
+                continue
+
+            # Load directory entries to populate path cache
+            entries = self.listdir(curr)
+            found = False
+            for entry in entries:
+                if entry.name == part or entry.path == child_path:
+                    curr = child_path
+                    found = True
+                    break
+            if not found:
+                return None
+
+        return self._path_cache.get(norm)
+
+    def _invalidate_dir(self, dir_path: str) -> None:
+        """Invalidate cache entries for a directory and its ancestors."""
+        norm = self._normalize_path(dir_path)
+        self._dir_entries_cache.pop(norm, None)
+        # Remove cached child paths
+        to_del = [p for p in self._path_cache if p.startswith(norm + "/")]
+        for p in to_del:
+            self._path_cache.pop(p, None)
+
+    # --- Directory Listing & Stat --------------------------------------------
 
     def listdir(self, path: str = "") -> list[RemoteEntry]:
-        return []
+        if not self._connected or not self._service:
+            return []
+
+        norm = self._normalize_path(path)
+        folder_id = self._resolve_id(norm)
+        if not folder_id:
+            return []
+
+        try:
+            entries: list[RemoteEntry] = []
+            name_counts: dict[str, int] = {}
+            page_token = None
+
+            while True:
+                response = self._retry(
+                    lambda pt=page_token: self._service.files()
+                    .list(
+                        q=f"'{folder_id}' in parents and trashed = false",
+                        fields="nextPageToken, files(id, name, mimeType, size, modifiedTime, webViewLink)",
+                        pageToken=pt,
+                        pageSize=1000,
+                    )
+                    .execute()
+                )
+
+                for item in response.get("files", []):
+                    item_id = item.get("id", "")
+                    raw_name = item.get("name", "Untitled")
+                    mime = item.get("mimeType", "")
+                    is_dir = (mime == "application/vnd.google-apps.folder")
+
+                    display_name = raw_name
+                    # Google Docs export extension handling
+                    if mime in DOCS_EXPORT_MAP:
+                        target_ext = DOCS_EXPORT_MAP[mime]["ext"]
+                        if not display_name.lower().endswith(target_ext):
+                            display_name = display_name + target_ext
+
+                    # Disambiguate duplicate filenames in the same folder
+                    if display_name in name_counts:
+                        name_counts[display_name] += 1
+                        idx = name_counts[display_name]
+                        base, ext = posixpath.splitext(display_name)
+                        display_name = f"{base} ({idx}){ext}"
+                    else:
+                        name_counts[display_name] = 0
+
+                    child_path = posixpath.join(norm, display_name)
+                    self._path_cache[child_path] = item_id
+                    self._meta_cache[item_id] = item
+
+                    size = int(item.get("size", 0)) if not is_dir else -1
+                    mtime = _parse_iso_time(item.get("modifiedTime", ""))
+
+                    entries.append(
+                        RemoteEntry(
+                            name=display_name,
+                            path=child_path,
+                            is_dir=is_dir,
+                            size=size,
+                            mtime=mtime,
+                        )
+                    )
+
+                page_token = response.get("nextPageToken")
+                if not page_token:
+                    break
+
+            self._dir_entries_cache[norm] = entries
+            return entries
+
+        except Exception as ex:
+            self.last_error = str(ex)
+            return []
 
     def stat(self, path: str) -> Optional[RemoteEntry]:
+        norm = self._normalize_path(path)
+        if norm == "/":
+            return RemoteEntry(name="/", path="/", is_dir=True)
+
+        parent = posixpath.dirname(norm)
+        entries = self.listdir(parent)
+        for e in entries:
+            if e.path == norm or e.name == posixpath.basename(norm):
+                return e
         return None
 
-    def download(self, remote_path: str, local_path: str, progress_callback: Optional[Any] = None) -> bool:
-        return False
+    # --- File Transfer --------------------------------------------------------
 
-    def upload(self, local_path: str, remote_path: str, progress_callback: Optional[Any] = None) -> bool:
-        return False
+    def _find_child_id(self, parent_id: str, name: str) -> Optional[str]:
+        """Return the fileId of the first non-trashed child with *name* in *parent_id*, or None."""
+        try:
+            # Escape single-quotes in the name per GDrive query syntax
+            safe_name = name.replace("'", "\\'")
+            q = (
+                f"'{parent_id}' in parents"
+                f" and name = '{safe_name}'"
+                f" and trashed = false"
+            )
+            resp = self._service.files().list(q=q, fields="files(id)", pageSize=1).execute()
+            files = resp.get("files", [])
+            return files[0]["id"] if files else None
+        except Exception:
+            return None
 
+    def download(
+        self,
+        remote_path: str,
+        local_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
+        if not self._connected or not self._service:
+            return False
 
-    def rmdir(self, path: str) -> bool:
-        return False
+        file_id = self._resolve_id(remote_path)
+        if not file_id:
+            self.last_error = tr("File not found on Google Drive: %s") % remote_path
+            return False
 
-    def remove(self, path: str) -> bool:
-        return False
+        meta = self._meta_cache.get(file_id, {})
+        mime = meta.get("mimeType", "")
+
+        try:
+            os.makedirs(os.path.dirname(os.path.abspath(local_path)), exist_ok=True)
+            with open(local_path, "wb") as f_out:
+                if mime in DOCS_EXPORT_MAP:
+                    export_mime = DOCS_EXPORT_MAP[mime]["mime"]
+                    request = self._service.files().export_media(fileId=file_id, mimeType=export_mime)
+                    downloader = MediaIoBaseDownload(f_out, request)
+                    done = False
+                    while not done:
+                        status, done = downloader.next_chunk()
+                        if status and progress_callback:
+                            progress_callback(int(status.resumable_progress), int(status.total_size or 0))
+                else:
+                    request = self._service.files().get_media(fileId=file_id)
+                    downloader = MediaIoBaseDownload(f_out, request)
+                    done = False
+                    while not done:
+                        status, done = downloader.next_chunk()
+                        if status and progress_callback:
+                            progress_callback(int(status.resumable_progress), int(status.total_size or 0))
+
+            return True
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False
+
+    def upload(
+        self,
+        local_path: str,
+        remote_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
+        if not self._connected or not self._service:
+            return False
+
+        norm = self._normalize_path(remote_path)
+        parent_dir = posixpath.dirname(norm)
+        target_name = posixpath.basename(norm)
+
+        parent_id = self._resolve_id(parent_dir)
+        if not parent_id:
+            self.last_error = tr("Target directory does not exist: %s") % parent_dir
+            return False
+
+        try:
+            media = MediaFileUpload(local_path, resumable=True)
+
+            # Check if a file with the same name already exists in the parent.
+            # GDrive allows multiple files with the same name; we use update()
+            # to overwrite rather than create(), which would produce a duplicate.
+            existing_id = self._find_child_id(parent_id, target_name)
+
+            if existing_id:
+                # Update content of the existing file (name / parents unchanged).
+                request = self._service.files().update(
+                    fileId=existing_id,
+                    media_body=media,
+                    fields="id",
+                )
+            else:
+                file_metadata = {
+                    "name": target_name,
+                    "parents": [parent_id],
+                }
+                request = self._service.files().create(
+                    body=file_metadata, media_body=media, fields="id"
+                )
+
+            response = None
+            while response is None:
+                status, response = request.next_chunk()
+                if status and progress_callback:
+                    progress_callback(int(status.resumable_progress), int(status.total_size or 0))
+
+            self._invalidate_dir(parent_dir)
+            return True
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False
+
+    # --- File & Folder Operations --------------------------------------------
 
     def mkdir(self, path: str) -> bool:
-        return False
+        if not self._connected or not self._service:
+            return False
+
+        norm = self._normalize_path(path)
+        parent_dir = posixpath.dirname(norm)
+        folder_name = posixpath.basename(norm)
+
+        parent_id = self._resolve_id(parent_dir)
+        if not parent_id:
+            return False
+
+        try:
+            meta = {
+                "name": folder_name,
+                "mimeType": "application/vnd.google-apps.folder",
+                "parents": [parent_id],
+            }
+            self._service.files().create(body=meta, fields="id").execute()
+            self._invalidate_dir(parent_dir)
+            return True
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False
+
+    def remove(self, path: str) -> bool:
+        """Soft-delete an item to Google Drive Trash."""
+        if not self._connected or not self._service:
+            return False
+
+        norm = self._normalize_path(path)
+        file_id = self._resolve_id(norm)
+        if not file_id:
+            return False
+
+        try:
+            self._service.files().update(fileId=file_id, body={"trashed": True}).execute()
+            self._invalidate_dir(posixpath.dirname(norm))
+            return True
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False
+
+    def rmdir(self, path: str) -> bool:
+        return self.remove(path)
 
     def rename(self, old_path: str, new_path: str) -> bool:
-        return False
+        if not self._connected or not self._service:
+            return False
+
+        old_norm = self._normalize_path(old_path)
+        new_norm = self._normalize_path(new_path)
+        file_id = self._resolve_id(old_norm)
+        if not file_id:
+            return False
+
+        old_parent = posixpath.dirname(old_norm)
+        new_parent = posixpath.dirname(new_norm)
+        new_name = posixpath.basename(new_norm)
+
+        try:
+            body: dict[str, Any] = {"name": new_name}
+            kwargs: dict[str, Any] = {"fileId": file_id, "body": body}
+
+            if old_parent != new_parent:
+                old_pid = self._resolve_id(old_parent)
+                new_pid = self._resolve_id(new_parent)
+                if old_pid and new_pid:
+                    kwargs["addParents"] = new_pid
+                    kwargs["removeParents"] = old_pid
+
+            self._service.files().update(**kwargs).execute()
+            self._invalidate_dir(old_parent)
+            if old_parent != new_parent:
+                self._invalidate_dir(new_parent)
+            return True
+        except Exception as ex:
+            self.last_error = str(ex)
+            return False

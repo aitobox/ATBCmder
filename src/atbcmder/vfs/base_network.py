@@ -45,6 +45,9 @@ class VFSURL:
     @property
     def uri(self) -> str:
         """Reconstruct the full vfs:// URI."""
+        if self.scheme in ("gdrive", "dropbox"):
+            userinfo = f"{self.user}" if self.user else ""
+            return f"vfs://{self.scheme}://{userinfo}{self.path}"
         userinfo = f"{self.user}@" if self.user else ""
         port_part = f":{self.port}" if self.port else ""
         return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{self.path}"
@@ -72,6 +75,15 @@ def parse_vfs_url(url: str) -> Optional[VFSURL]:
     path = parsed.path or "/"
     if not path.startswith("/"):
         path = "/" + path
+
+    # For cloud storage (gdrive, dropbox), authority represents account identifier (e.g. email)
+    if embedded_scheme in ("gdrive", "dropbox"):
+        if host and user:
+            user = f"{user}@{host}"
+            host = ""
+        elif host and not user:
+            user = host
+            host = ""
 
     return VFSURL(
         scheme=embedded_scheme,
@@ -129,6 +141,7 @@ class BaseNetworkVFS(ABC):
         "webdav": 80,
         "webdavs": 443,
         "gdrive": 443,
+        "dropbox": 443,
     }
 
     def __init__(self, url: VFSURL, password: str = "") -> None:
@@ -231,12 +244,24 @@ class BaseNetworkVFS(ABC):
     # --- helpers -------------------------------------------------------------
 
     def _retry(self, func, *args, **kwargs) -> Any:
-        """Execute *func* with retry logic."""
+        """Execute *func* with retry logic.
+
+        Non-retriable errors (e.g. :class:`~atbcmder.vfs.cloud_auth.VFSAuthExpiredError`)
+        are re-raised immediately without consuming retry attempts.
+        """
+        # Lazy import to avoid circular dependency: base_network ← cloud_auth
+        try:
+            from atbcmder.vfs.cloud_auth import VFSAuthExpiredError as _AuthErr
+        except ImportError:
+            _AuthErr = None  # type: ignore[assignment,misc]
+
         last_exc: Exception | None = None
         for attempt in range(self.MAX_RETRIES):
             try:
                 return func(*args, **kwargs)
             except Exception as exc:
+                if _AuthErr is not None and isinstance(exc, _AuthErr):
+                    raise  # auth errors are permanent — no point retrying
                 last_exc = exc
                 if attempt < self.MAX_RETRIES - 1:
                     time.sleep(2 ** attempt)  # exponential backoff

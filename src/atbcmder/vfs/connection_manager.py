@@ -47,9 +47,12 @@ class ConnectionConfig:
     @property
     def uri(self) -> str:
         """The vfs:// URI for this connection."""
+        path = self.remote_path if self.remote_path.startswith("/") else f"/{self.remote_path}"
+        if self.scheme in ("gdrive", "dropbox"):
+            user = self.user or "account"
+            return f"vfs://{self.scheme}://{user}{path}"
         user = self.user or "anonymous"
         port_part = f":{self.port}" if self.port else ""
-        path = self.remote_path if self.remote_path.startswith("/") else f"/{self.remote_path}"
         return f"vfs://{self.scheme}://{user}@{self.host}{port_part}{path}"
 
 

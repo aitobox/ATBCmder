@@ -1,0 +1,369 @@
+"""
+Unified OAuth 2.0 authentication manager and local loopback callback server for cloud storage VFS.
+"""
+
+from __future__ import annotations
+
+import http.server
+import logging
+import socket
+import threading
+import urllib.parse
+from typing import Any, Optional
+
+try:
+    import keyring
+    HAS_KEYRING = True
+except ImportError:
+    HAS_KEYRING = False
+
+from atbcmder.core.i18n import tr
+
+logger = logging.getLogger(__name__)
+
+KEYRING_SERVICE = "ATBCmder_VFS"
+
+# ---------------------------------------------------------------------------
+# IMPORTANT: Replace these with your real OAuth app credentials before shipping.
+# The values below are placeholders that will NOT work with Google or Dropbox.
+#
+# Google Drive:  https://console.cloud.google.com/apis/credentials
+#   - Create an "OAuth 2.0 Client ID" of type "Desktop app"
+#   - Enable the "Google Drive API" in the Google Cloud Console
+#
+# Dropbox:       https://www.dropbox.com/developers/apps
+#   - Create an app, set "Access type" to "Full Dropbox" or "App folder"
+#   - Add redirect URI: http://127.0.0.1  (Dropbox allows any loopback port)
+#
+# Users can also override credentials in the "Advanced Settings" section of
+# the Network Connection Dialog (custom_client_id / custom_client_secret).
+# ---------------------------------------------------------------------------
+DEFAULT_GDRIVE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+DEFAULT_GDRIVE_CLIENT_SECRET = "YOUR_GOOGLE_CLIENT_SECRET"
+DEFAULT_DROPBOX_APP_KEY = "YOUR_DROPBOX_APP_KEY"
+DEFAULT_DROPBOX_APP_SECRET = "YOUR_DROPBOX_APP_SECRET"
+
+GDRIVE_SCOPES = [
+    "https://www.googleapis.com/auth/drive",
+]
+
+
+class VFSAuthExpiredError(Exception):
+    """Raised when cloud storage authentication token has expired or been revoked."""
+    pass
+
+
+class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
+    """HTTP request handler for OAuth2 browser callback."""
+
+    def log_message(self, format: str, *args: Any) -> None:
+        """Suppress standard HTTP server logging to console."""
+        pass
+
+    def do_GET(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+
+        # Ignore browser side-requests (favicon.ico, robots.txt, etc.) —
+        # only the /callback path carries a meaningful OAuth response.
+        if not parsed.path.startswith("/callback"):
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
+        params = urllib.parse.parse_qs(parsed.query)
+
+        code = params.get("code", [""])[0]
+        state = params.get("state", [""])[0]
+        error = params.get("error", [""])[0]
+
+        result_box = getattr(self.server, "result_box", {})
+        expected_state = getattr(self.server, "expected_state", "")
+
+        if error:
+            result_box["error"] = error
+            status = 400
+            msg = f"<h3>{tr('Authentication Failed')}</h3><p>{error}</p>"
+        elif expected_state and state != expected_state:
+            result_box["error"] = "State mismatch (possible CSRF attack)"
+            status = 400
+            msg = f"<h3>{tr('Security Check Failed')}</h3><p>State parameter did not match.</p>"
+        else:
+            result_box["code"] = code
+            result_box["state"] = state
+            status = 200
+            msg = (
+                "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+                "<title>ATBCmder Authorization</title></head>"
+                "<body style='font-family: sans-serif; text-align: center; padding-top: 50px;'>"
+                f"<h2 style='color: #2e7d32;'>✓ {tr('Authorization Successful')}</h2>"
+                f"<p>{tr('You may close this browser window and return to ATBCmder.')}</p>"
+                "</body></html>"
+            )
+
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(msg.encode("utf-8"))
+
+
+
+class CloudAuthManager:
+    """Manages OAuth2 flows, local callback server, and keyring credential persistence."""
+
+    def __init__(self) -> None:
+        pass
+
+    # --- Keyring Token Persistence -------------------------------------------
+
+    def save_tokens(self, provider: str, account_id: str, refresh_token: str) -> None:
+        """Store the refresh token securely in the OS keychain.
+
+        Raises :class:`RuntimeError` if the keyring backend is unavailable so
+        callers can surface the failure to the user rather than silently losing
+        the token.
+        """
+        if not HAS_KEYRING:
+            raise RuntimeError(
+                tr(
+                    "The 'keyring' module is not available. "
+                    "OAuth tokens cannot be saved securely. "
+                    "Install it with: pip install keyring"
+                )
+            )
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
+        try:
+            keyring.set_password(KEYRING_SERVICE, key, refresh_token)
+        except Exception as ex:
+            raise RuntimeError(
+                tr("Failed to save cloud token to keyring: %s") % ex
+            ) from ex
+
+    def load_tokens(self, provider: str, account_id: str) -> Optional[str]:
+        """Retrieve the refresh token from the OS keychain."""
+        if not HAS_KEYRING:
+            return None
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
+        try:
+            return keyring.get_password(KEYRING_SERVICE, key)
+        except Exception as ex:
+            logger.error("Failed to load cloud token from keyring: %s", ex)
+            return None
+
+    def clear_tokens(self, provider: str, account_id: str) -> None:
+        """Delete the refresh token from the OS keychain."""
+        if not HAS_KEYRING:
+            return
+        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
+        try:
+            keyring.delete_password(KEYRING_SERVICE, key)
+        except Exception:
+            pass
+
+    # --- Ephemeral Loopback Server -------------------------------------------
+
+    def create_loopback_server(self, state: str, timeout: int = 300) -> dict[str, Any]:
+        """Create and bind an HTTP server on 127.0.0.1 on a random available port."""
+        server = http.server.HTTPServer(("127.0.0.1", 0), _OAuthCallbackHandler)
+        server.timeout = float(timeout)
+        result_box: dict[str, Any] = {}
+        server.result_box = result_box  # type: ignore[attr-defined]
+        server.expected_state = state  # type: ignore[attr-defined]
+
+        port = server.server_address[1]
+        return {
+            "server": server,
+            "port": port,
+            "state": state,
+            "timeout": timeout,
+            "result_box": result_box,
+        }
+
+    def wait_for_callback(self, server_info: dict[str, Any]) -> Optional[dict[str, Any]]:
+        """Wait for the OAuth callback request on the loopback server.
+
+        Loops ``handle_request()`` until either a ``code`` or ``error`` is
+        received in *result_box*, or the overall timeout expires.  This is
+        necessary because browsers routinely fire extra requests
+        (``/favicon.ico``, ``/robots.txt``, preflight OPTIONS) before or after
+        the actual ``/callback?code=...`` request, which would cause a single
+        ``handle_request()`` call to be consumed by the wrong request.
+        """
+        import time as _time
+
+        server: http.server.HTTPServer = server_info["server"]
+        result_box: dict[str, Any] = server_info["result_box"]
+        timeout: float = float(server_info.get("timeout", 300))
+
+        deadline = _time.monotonic() + timeout
+        # Short per-request socket timeout so we can re-check the deadline.
+        server.socket.settimeout(min(timeout, 2.0))
+
+        try:
+            while _time.monotonic() < deadline:
+                if "code" in result_box or "error" in result_box:
+                    break
+                remaining = deadline - _time.monotonic()
+                if remaining <= 0:
+                    break
+                server.socket.settimeout(min(remaining, 2.0))
+                try:
+                    server.handle_request()
+                except socket.timeout:
+                    pass  # no request yet — check deadline and loop
+                except Exception as ex:
+                    logger.warning("Error during OAuth callback handling: %s", ex)
+                    break
+        finally:
+            try:
+                server.server_close()
+            except Exception:
+                pass
+
+        if "code" in result_box:
+            return result_box
+        return None
+
+    # --- High-level OAuth Flow Helpers ---------------------------------------
+
+    def get_auth_url(
+        self,
+        provider: str,
+        redirect_uri: str,
+        state: str,
+        custom_client_id: str = "",
+        custom_client_secret: str = "",
+    ) -> str:
+        """Generate the authorization URL to open in the user's browser."""
+        provider = provider.lower()
+        if provider == "gdrive":
+            client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
+            params = {
+                "client_id": client_id,
+                "redirect_uri": redirect_uri,
+                "response_type": "code",
+                "scope": " ".join(GDRIVE_SCOPES),
+                "state": state,
+                "access_type": "offline",
+                "prompt": "consent",
+            }
+            return f"https://accounts.google.com/o/oauth2/v2/auth?{urllib.parse.urlencode(params)}"
+
+        elif provider == "dropbox":
+            app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
+            params = {
+                "client_id": app_key,
+                "redirect_uri": redirect_uri,
+                "response_type": "code",
+                "token_access_type": "offline",
+                "state": state,
+            }
+            return f"https://www.dropbox.com/oauth2/authorize?{urllib.parse.urlencode(params)}"
+
+        raise ValueError(f"Unsupported cloud provider: {provider}")
+
+    def exchange_code(
+        self,
+        provider: str,
+        code: str,
+        redirect_uri: str,
+        custom_client_id: str = "",
+        custom_client_secret: str = "",
+    ) -> dict[str, Any]:
+        """Exchange the authorization code for access and refresh tokens."""
+        provider = provider.lower()
+        if provider == "gdrive":
+            try:
+                from google_auth_oauthlib.flow import Flow
+            except ImportError as ex:
+                raise ImportError("google_auth_oauthlib is required for Google Drive authentication") from ex
+
+            client_id = custom_client_id or DEFAULT_GDRIVE_CLIENT_ID
+            client_secret = custom_client_secret or DEFAULT_GDRIVE_CLIENT_SECRET
+            client_config = {
+                "installed": {
+                    "client_id": client_id,
+                    "client_secret": client_secret,
+                    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+                    "token_uri": "https://oauth2.googleapis.com/token",
+                }
+            }
+            flow = Flow.from_client_config(
+                client_config,
+                scopes=GDRIVE_SCOPES,
+                redirect_uri=redirect_uri,
+            )
+            flow.fetch_token(code=code)
+            credentials = flow.credentials
+
+            # Fetch user email using discovery
+            email = "gdrive_user"
+            try:
+                from googleapiclient.discovery import build
+                service = build("drive", "v3", credentials=credentials)
+                about = service.about().get(fields="user").execute()
+                email = about.get("user", {}).get("emailAddress", email)
+            except Exception as e:
+                logger.warning("Could not fetch Google Drive user email: %s", e)
+
+            return {
+                "refresh_token": credentials.refresh_token or "",
+                "access_token": credentials.token or "",
+                "account_id": email,
+                "email": email,
+            }
+
+        elif provider == "dropbox":
+            try:
+                import dropbox
+            except ImportError as ex:
+                raise ImportError("dropbox is required for Dropbox authentication") from ex
+
+            app_key = custom_client_id or DEFAULT_DROPBOX_APP_KEY
+            app_secret = custom_client_secret or DEFAULT_DROPBOX_APP_SECRET
+
+            # Exchange code for tokens directly — DropboxOAuth2Flow requires
+            # a real session store for CSRF; our loopback server validates state
+            # itself, so we call the token endpoint directly instead.
+            import urllib.request
+            import json as _json
+            import base64 as _b64
+
+            credentials = _b64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
+            token_data = urllib.parse.urlencode({
+                "code": code,
+                "grant_type": "authorization_code",
+                "redirect_uri": redirect_uri,
+            }).encode()
+            req = urllib.request.Request(
+                "https://api.dropboxapi.com/oauth2/token",
+                data=token_data,
+                headers={
+                    "Authorization": f"Basic {credentials}",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
+                token_resp: dict = _json.loads(resp.read().decode())
+
+            access_token = token_resp.get("access_token", "")
+            refresh_token = token_resp.get("refresh_token", "")
+
+            email = "dropbox_user"
+            try:
+                dbx = dropbox.Dropbox(access_token)
+                account_info = dbx.users_get_current_account()
+                email = account_info.email or account_info.account_id
+            except Exception as e:
+                logger.warning("Could not fetch Dropbox user email: %s", e)
+
+            return {
+                "refresh_token": refresh_token,
+                "access_token": access_token,
+                "account_id": email,
+                "email": email,
+            }
+
+        raise ValueError(f"Unsupported cloud provider: {provider}")

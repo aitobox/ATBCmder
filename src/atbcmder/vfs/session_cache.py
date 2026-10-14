@@ -14,6 +14,8 @@ class _VFSSessionCache:
         self._lock = threading.Lock()
 
     def _get_key(self, url_obj) -> str:
+        if url_obj.scheme in ("gdrive", "dropbox"):
+            return f"{url_obj.scheme}://{url_obj.user}"
         user_part = f"{url_obj.user}@" if url_obj.user else ""
         if url_obj.scheme == "smb":
             path_parts = [p for p in url_obj.path.split('/') if p]

@@ -220,6 +220,8 @@ def test_main_window_global_hotkey_toggle_and_debounce(qtbot):
     assert win.isVisible() is True
 
     # 3. Trigger immediately within debounce window -> should be ignored (remain visible)
+    import time
+    win._last_hotkey_time = time.monotonic()
     win._on_global_hotkey()
     assert win.isVisible() is True
 

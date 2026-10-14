@@ -148,7 +148,104 @@ DEFAULT_PORTS: Dict[str, int] = {
     "webdavs": 443,
     "http": 80,
     "https": 443,
+    "gdrive": 443,
+    "dropbox": 443,
 }
+
+
+class CloudVFSAdapter(fsspec.AbstractFileSystem):
+    """fsspec adapter bridging BaseNetworkVFS drivers (GDriveVFS, DropboxVFS) to AbstractFileSystem."""
+
+    def __init__(self, driver: Any, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.driver = driver
+
+    def ls(self, path: str, detail: bool = True, **kwargs: Any) -> list[Any]:
+        entries = self.driver.listdir(path)
+        if not detail:
+            return [e.path for e in entries]
+        res = []
+        for e in entries:
+            res.append({
+                "name": e.path,
+                "size": e.size if not e.is_dir else 0,
+                "type": "directory" if e.is_dir else "file",
+                "mtime": e.mtime,
+            })
+        return res
+
+    def info(self, path: str, **kwargs: Any) -> dict[str, Any]:
+        st = self.driver.stat(path)
+        if not st:
+            raise FileNotFoundError(path)
+        return {
+            "name": st.path,
+            "size": st.size if not st.is_dir else 0,
+            "type": "directory" if st.is_dir else "file",
+            "mtime": st.mtime,
+        }
+
+    def rm_file(self, path: str) -> None:
+        if not self.driver.remove(path):
+            raise OSError(f"Failed to delete {path}")
+
+    def rm(self, path: str, recursive: bool = False, maxdepth: Any = None) -> None:
+        if not self.driver.remove(path):
+            raise OSError(f"Failed to delete {path}")
+
+    def mkdir(self, path: str, create_parents: bool = True, **kwargs: Any) -> None:
+        if not self.driver.mkdir(path):
+            raise OSError(f"Failed to create directory {path}")
+
+    def mv(self, path1: str, path2: str, **kwargs: Any) -> None:
+        if not self.driver.rename(path1, path2):
+            raise OSError(f"Failed to move {path1} to {path2}")
+
+    def _open(
+        self,
+        path: str,
+        mode: str = "rb",
+        block_size: Any = None,
+        autocommit: bool = True,
+        cache_options: Any = None,
+        **kwargs: Any,
+    ) -> "io.RawIOBase":
+        """Open a remote file by downloading it into an in-memory buffer.
+
+        Only read modes are supported.  Write support would require implementing
+        an upload-on-close BufferedFile subclass; that is deferred until needed.
+        """
+        import io as _io
+        import tempfile as _tmp
+
+        if "w" in mode or "a" in mode or "x" in mode:
+            raise NotImplementedError(
+                f"CloudVFSAdapter._open does not support write mode '{mode}'. "
+                "Use driver.upload() directly."
+            )
+
+        with _tmp.NamedTemporaryFile(delete=False) as tmp:
+            tmp_path = tmp.name
+
+        try:
+            ok = self.driver.download(path, tmp_path)
+            if not ok:
+                err = getattr(self.driver, "last_error", "") or "download failed"
+                raise OSError(f"Cannot open {path}: {err}")
+            with open(tmp_path, "rb") as fh:
+                data = fh.read()
+        finally:
+            import os as _os
+            try:
+                _os.unlink(tmp_path)
+            except OSError:
+                pass
+
+        buf = _io.BytesIO(data)
+        if "b" not in mode:
+            import io as _io2
+            return _io2.TextIOWrapper(buf, encoding=kwargs.get("encoding", "utf-8"))
+        return buf  # type: ignore[return-value]
 
 
 class VFSManager:
@@ -326,6 +423,25 @@ class VFSManager:
                     "fs_kwargs": fs_kwargs,
                 }
 
+            if scheme in ("gdrive", "dropbox"):
+                if host and user:
+                    user = f"{user}@{host}"
+                    host = ""
+                elif host and not user:
+                    user = host
+                    host = ""
+                cache_key = f"{scheme}://{user}"
+                return {
+                    "scheme": scheme,
+                    "user": user,
+                    "password": "",
+                    "host": "",
+                    "port": 443,
+                    "clean_path": clean_path,
+                    "cache_key": cache_key,
+                    "fs_kwargs": {},
+                }
+
             fs_kwargs: Dict[str, Any] = {}
             if host:
                 fs_kwargs["host"] = host
@@ -392,6 +508,14 @@ class VFSManager:
                 except Exception as ex:
                     import logging
                     logging.getLogger(__name__).warning("Failed to resolve Samba local path: %s", ex)
+
+        if scheme in ("gdrive", "dropbox"):
+            from atbcmder.vfs.session_cache import VFSSessionCache
+            vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
+            driver = VFSSessionCache.get_or_connect(vfs_uri)
+            if driver and driver.is_connected:
+                adapter = CloudVFSAdapter(driver)
+                return adapter, clean_path
 
         cache_key = parsed["cache_key"]
         with self._cache_lock:

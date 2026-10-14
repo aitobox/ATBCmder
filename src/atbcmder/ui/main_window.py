@@ -990,10 +990,13 @@ class MainWindow(QMainWindow):
             return
         self._last_hotkey_time = now
 
-        if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
-            self._hide_to_tray()
-        else:
-            self.restore_or_activate_window()
+        try:
+            if self.isVisible() and not self.isMinimized() and self.isActiveWindow():
+                self._hide_to_tray()
+            else:
+                self.restore_or_activate_window()
+        finally:
+            self._last_hotkey_time = time.monotonic()
 
     def _check_for_updates_on_startup(self) -> None:
         """Update last recorded version on startup without auto-showing dialogs."""

@@ -19,11 +19,12 @@ def qapp():
     return app
 
 
-def test_network_connection_dialog_no_gdrive(qapp):
-    """'gdrive' should not be present in the scheme dropdown until implemented."""
+def test_network_connection_dialog_gdrive(qapp):
+    """'gdrive' and 'dropbox' are now supported in the scheme dropdown."""
     dlg = NetworkConnectionDialog()
     schemes = [dlg.scheme_combo.itemText(i) for i in range(dlg.scheme_combo.count())]
-    assert "gdrive" not in schemes
+    assert "gdrive" in schemes
+    assert "dropbox" in schemes
     assert "sftp" in schemes
     assert "ftp" in schemes
     assert "webdav" in schemes

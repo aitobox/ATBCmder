@@ -768,17 +768,17 @@ class ConnectionManagerDialog(QDialog):
                 return False
         return True
 
-    def _on_save(self) -> None:
+    def _save_current_config(self, show_message: bool = False) -> bool:
         cfg = self._edit.build()
         if not self._validate_config(cfg):
-            return
+            return False
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
                 QMessageBox.warning(
                     self, tr("Validation"),
                     tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                 )
-                return
+                return False
             self._cm.add_connection(cfg)
             self._is_new = False
             self._current_label = cfg.label
@@ -793,11 +793,16 @@ class ConnectionManagerDialog(QDialog):
                         self, tr("Validation"),
                         tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                     )
-                    return
+                    return False
             self._cm.update_connection(old_label or cfg.label, cfg)
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
-        QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
+        if show_message:
+            QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
+        return True
+
+    def _on_save(self) -> None:
+        self._save_current_config(show_message=True)
 
     # ------------------------------------------------------------------
     # Slots: test / connect
@@ -831,6 +836,8 @@ class ConnectionManagerDialog(QDialog):
     def _on_connect(self) -> None:
         cfg = self._edit.build()
         if not self._validate_config(cfg):
+            return
+        if not self._save_current_config(show_message=False):
             return
         from ..vfs.session_cache import VFSSessionCache
         # Register temp password if not saving

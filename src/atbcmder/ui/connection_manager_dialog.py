@@ -22,6 +22,8 @@ from PySide6.QtWidgets import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
+from ..vfs.cloud_auth import CloudAuthManager
+from .network_connection_dialog import CloudOAuthWorker
 from ..core.i18n import safe_tr, tr
 
 
@@ -112,6 +114,8 @@ _SCHEME_DEFAULTS: dict[str, int] = {
     "smb":     445,
     "webdav":  80,
     "webdavs": 443,
+    "gdrive":  0,
+    "dropbox": 0,
 }
 
 _SCHEME_ICONS: dict[str, str] = {
@@ -121,6 +125,8 @@ _SCHEME_ICONS: dict[str, str] = {
     "smb":     "🖧",
     "webdav":  "🌐",
     "webdavs": "🔐",
+    "gdrive":  "☁️",
+    "dropbox": "📦",
 }
 
 
@@ -132,6 +138,8 @@ class _EditPanel(QWidget):
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
+        self.oauth_worker: Optional[CloudOAuthWorker] = None
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 8, 8, 8)
 
@@ -152,29 +160,36 @@ class _EditPanel(QWidget):
 
         self.label_edit = QLineEdit()
         self.label_edit.setPlaceholderText(tr("My Server  (optional — auto-generated if blank)"))
-        form.addRow(tr("Label:"), self.label_edit)
+        self.label_row_label = QLabel(tr("Label:"))
+        form.addRow(self.label_row_label, self.label_edit)
 
         self.scheme_combo = QComboBox()
         self.scheme_combo.addItems(list(_SCHEME_DEFAULTS.keys()))
         self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
-        form.addRow(tr("Protocol:"), self.scheme_combo)
+        self.scheme_row_label = QLabel(tr("Protocol:"))
+        form.addRow(self.scheme_row_label, self.scheme_combo)
 
         self.host_edit = QLineEdit()
         self.host_edit.setPlaceholderText(tr("hostname or IP"))
-        form.addRow(tr("Host:"), self.host_edit)
+        self.host_row_label = QLabel(tr("Host:"))
+        form.addRow(self.host_row_label, self.host_edit)
 
         self.port_edit = QLineEdit()
         self.port_edit.setPlaceholderText(tr("Default"))
-        form.addRow(tr("Port:"), self.port_edit)
+        self.port_row_label = QLabel(tr("Port:"))
+        form.addRow(self.port_row_label, self.port_edit)
 
         self.user_edit = QLineEdit()
         self.user_edit.setPlaceholderText(tr("username"))
-        form.addRow(tr("Username:"), self.user_edit)
+        self.user_edit.textChanged.connect(self._on_user_changed)
+        self.user_row_label = QLabel(tr("Username:"))
+        form.addRow(self.user_row_label, self.user_edit)
 
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
-        form.addRow(tr("Password:"), self.pass_edit)
+        self.pass_row_label = QLabel(tr("Password:"))
+        form.addRow(self.pass_row_label, self.pass_edit)
 
         key_box = QHBoxLayout()
         self.key_edit = QLineEdit()
@@ -186,9 +201,23 @@ class _EditPanel(QWidget):
         self.key_row_label = QLabel(tr("Private Key:"))
         form.addRow(self.key_row_label, key_box)
 
+        # OAuth UI components for Cloud Drives
+        self.oauth_box = QWidget()
+        oauth_layout = QHBoxLayout(self.oauth_box)
+        oauth_layout.setContentsMargins(0, 0, 0, 0)
+        self.oauth_status_label = QLabel(tr("Not Authorized"))
+        self.oauth_btn = QPushButton(tr("Log in with Browser..."))
+        self.oauth_btn.clicked.connect(self._start_oauth_flow)
+        oauth_layout.addWidget(self.oauth_status_label)
+        oauth_layout.addWidget(self.oauth_btn)
+        oauth_layout.addStretch()
+        self.oauth_row_label = QLabel(tr("OAuth:"))
+        form.addRow(self.oauth_row_label, self.oauth_box)
+
         self.path_edit = QLineEdit()
         self.path_edit.setText("/")
-        form.addRow(tr("Remote Path:"), self.path_edit)
+        self.path_row_label = QLabel(tr("Remote Path:"))
+        form.addRow(self.path_row_label, self.path_edit)
 
         self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
         form.addRow("", self.remember_cb)
@@ -203,6 +232,7 @@ class _EditPanel(QWidget):
         self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
         self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
 
+        self._on_scheme_changed(self.scheme_combo.currentText())
         self.setEnabled(False)  # disabled until a connection is selected or "New" is clicked
 
     def _browse_private_key(self) -> None:
@@ -216,17 +246,87 @@ class _EditPanel(QWidget):
             self.key_edit.setText(path)
 
     def _on_scheme_changed(self, scheme: str) -> None:
+        is_cloud = (scheme in ("gdrive", "dropbox"))
+        is_sftp = (scheme == "sftp")
+
         default_port = _SCHEME_DEFAULTS.get(scheme, 0)
         # Only auto-fill if port is blank or still a recognisable default
         current = self.port_edit.text().strip()
         known_defaults = {str(v) for v in _SCHEME_DEFAULTS.values() if v}
         if not current or current in known_defaults:
             self.port_edit.setText(str(default_port) if default_port else "")
-        is_sftp = (scheme == "sftp")
+
+        self.host_edit.setVisible(not is_cloud)
+        self.host_row_label.setVisible(not is_cloud)
+        self.port_edit.setVisible(not is_cloud)
+        self.port_row_label.setVisible(not is_cloud)
+        self.pass_edit.setVisible(not is_cloud)
+        self.pass_row_label.setVisible(not is_cloud)
+        self.remember_cb.setVisible(not is_cloud)
+
         self.key_edit.setEnabled(is_sftp)
         self.key_btn.setEnabled(is_sftp)
         self.key_row_label.setEnabled(is_sftp)
+        self.key_edit.setVisible(is_sftp)
+        self.key_btn.setVisible(is_sftp)
+        self.key_row_label.setVisible(is_sftp)
+
+        self.oauth_box.setVisible(is_cloud)
+        self.oauth_btn.setVisible(is_cloud)
+        self.oauth_row_label.setVisible(is_cloud)
+
+        if is_cloud:
+            self.user_row_label.setText(tr("Account:"))
+            self.user_edit.setPlaceholderText(tr("Authorized Account Email"))
+            self._update_oauth_status(scheme)
+        else:
+            self.user_row_label.setText(tr("Username:"))
+            self.user_edit.setPlaceholderText(tr("username"))
+
         self.changed.emit()
+
+    def _on_user_changed(self, text: str) -> None:
+        scheme = self.scheme_combo.currentText()
+        if scheme in ("gdrive", "dropbox"):
+            self._update_oauth_status(scheme)
+
+    def _update_oauth_status(self, scheme: str) -> None:
+        user = self.user_edit.text().strip().lower()
+        auth = CloudAuthManager()
+        token = auth.load_tokens(scheme, user) if user else None
+        if token:
+            self.oauth_status_label.setText(tr("✓ Authorized (%s)") % user)
+            self.oauth_btn.setText(tr("Re-authorize..."))
+        else:
+            self.oauth_status_label.setText(tr("Not Authorized"))
+            self.oauth_btn.setText(tr("Log in with Browser..."))
+
+    def _start_oauth_flow(self) -> None:
+        scheme = self.scheme_combo.currentText()
+
+        # If a previous OAuth flow is still running, stop it before starting a new one.
+        if self.oauth_worker is not None and self.oauth_worker.isRunning():
+            self.oauth_worker.quit()
+            self.oauth_worker.wait(2000)
+
+        self.oauth_btn.setEnabled(False)
+        self.oauth_btn.setText(tr("Waiting for browser authorization..."))
+        self.oauth_worker = CloudOAuthWorker(scheme)
+        self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
+        self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
+        self.oauth_worker.start()
+
+    def _on_oauth_finished(self, success: bool, account: str, error: str) -> None:
+        self.oauth_btn.setEnabled(True)
+        scheme = self.scheme_combo.currentText()
+        if success:
+            self.user_edit.setText(account)
+            self._update_oauth_status(scheme)
+            self.changed.emit()
+            QMessageBox.information(self, tr("Authorization Successful"), tr("Successfully authorized account: %s") % account)
+        else:
+            self._update_oauth_status(scheme)
+            QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
 
     # --- public API ----------------------------------------------------------
 
@@ -265,17 +365,25 @@ class _EditPanel(QWidget):
         if self.port_edit.text().strip().isdigit():
             port = int(self.port_edit.text().strip())
         label = self.label_edit.text().strip()
+        scheme = self.scheme_combo.currentText()
+        is_cloud = scheme in ("gdrive", "dropbox")
+
+        raw_user = self.user_edit.text().strip()
+        user = raw_user.lower() if is_cloud else raw_user
+
         if not label:
-            host = self.host_edit.text().strip()
-            user = self.user_edit.text().strip()
-            scheme = self.scheme_combo.currentText()
-            label = f"{user}@{host}" if user else f"{scheme}://{host}"
+            if is_cloud:
+                label = f"{scheme.upper()} ({user})"
+            else:
+                host = self.host_edit.text().strip()
+                label = f"{user}@{host}" if user else f"{scheme}://{host}"
+
         return ConnectionConfig(
             label=label,
-            scheme=self.scheme_combo.currentText(),
+            scheme=scheme,
             host=self.host_edit.text().strip(),
             port=port,
-            user=self.user_edit.text().strip(),
+            user=user,
             password=self.pass_edit.text(),
             remote_path=self.path_edit.text().strip() or "/",
             save_password=self.remember_cb.isChecked(),
@@ -513,10 +621,34 @@ class ConnectionManagerDialog(QDialog):
         self._is_new = False
         self._populate_list()
 
-    def _on_save(self) -> None:
-        cfg = self._edit.build()
+    def _validate_config(self, cfg: ConnectionConfig) -> bool:
+        if cfg.scheme in ("gdrive", "dropbox"):
+            if not cfg.user:
+                QMessageBox.warning(self, tr("Account Required"), tr("Please log in with browser to authorize your account before connecting."))
+                return False
+            auth = CloudAuthManager()
+            if not auth.load_tokens(cfg.scheme, cfg.user):
+                QMessageBox.warning(self, tr("Not Authorized"), tr("No authorization token found for %s. Please click 'Log in with Browser...'.") % cfg.user)
+                return False
+            return True
+
         if not cfg.host:
             QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
+            return False
+        if cfg.scheme == "smb":
+            path_parts = [p for p in cfg.remote_path.split('/') if p]
+            if not path_parts:
+                QMessageBox.warning(
+                    self,
+                    tr("Share Name Required"),
+                    tr("SMB connection requires a share name in Remote Path.\nExample: /NASPool or /share")
+                )
+                return False
+        return True
+
+    def _on_save(self) -> None:
+        cfg = self._edit.build()
+        if not self._validate_config(cfg):
             return
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
@@ -551,8 +683,7 @@ class ConnectionManagerDialog(QDialog):
 
     def _on_test(self) -> None:
         cfg = self._edit.build()
-        if not cfg.host:
-            QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
+        if not self._validate_config(cfg):
             return
         self._btn_test.setEnabled(False)
         self._btn_test.setText(tr("Testing…"))
@@ -575,8 +706,7 @@ class ConnectionManagerDialog(QDialog):
 
     def _on_connect(self) -> None:
         cfg = self._edit.build()
-        if not cfg.host:
-            QMessageBox.warning(self, tr("Validation"), tr("Host is required."))
+        if not self._validate_config(cfg):
             return
         from ..vfs.session_cache import VFSSessionCache
         # Register temp password if not saving
@@ -586,4 +716,11 @@ class ConnectionManagerDialog(QDialog):
             VFSSessionCache.register_temp_private_key(cfg.uri, cfg.private_key)
         self.connect_uri = cfg.uri
         self.accept()
+
+    def closeEvent(self, event) -> None:
+        """Stop running OAuth worker on dialog close to prevent loopback server leak."""
+        if hasattr(self, "_edit") and self._edit.oauth_worker is not None and self._edit.oauth_worker.isRunning():
+            self._edit.oauth_worker.quit()
+            self._edit.oauth_worker.wait(2000)
+        super().closeEvent(event)
 

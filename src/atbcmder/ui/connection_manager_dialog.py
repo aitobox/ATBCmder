@@ -470,8 +470,14 @@ class _EditPanel(QWidget):
         actual_password = getattr(self, "_cm").get_password(conn.label) if hasattr(self, "_cm") else conn.password
         self.pass_edit.setText(actual_password)
         self.key_edit.setText(getattr(conn, "private_key", "") or "")
-        self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
-        self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
+        # Fetch cloud credentials lazily from keyring
+        cid, sec = getattr(self, "_cm").get_client_credentials(conn.label) if hasattr(self, "_cm") else ("", "")
+        if not cid:
+            cid = getattr(conn, "custom_client_id", "") or ""
+        if not sec:
+            sec = getattr(conn, "custom_client_secret", "") or ""
+        self.client_id_edit.setText(cid)
+        self.client_secret_edit.setText(sec)
         self.path_edit.setText(conn.remote_path or "/")
         self.remember_cb.setChecked(conn.save_password)
         self._on_scheme_changed(conn.scheme)

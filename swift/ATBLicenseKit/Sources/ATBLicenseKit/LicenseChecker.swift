@@ -19,8 +19,14 @@ public final class LicenseChecker {
             for await result in Transaction.updates {
                 guard let self = self else { break }
                 if case .verified(let transaction) = result {
-                    _ = self.keychain.writeLicensed(true)
-                    await transaction.finish()
+                    if transaction.productID == self.productID {
+                        if transaction.revocationDate != nil {
+                            _ = self.keychain.writeLicensed(false)
+                        } else {
+                            _ = self.keychain.writeLicensed(true)
+                        }
+                        await transaction.finish()
+                    }
                 }
             }
         }
@@ -132,24 +138,33 @@ public final class LicenseChecker {
         Task {
             // Check entitlements first
             var hasActiveEntitlement = false
+            var hasRevokedEntitlement = false
+
             for await result in Transaction.currentEntitlements {
                 if case .verified(let transaction) = result {
                     if transaction.productID == productID {
                         if transaction.revocationDate != nil {
-                            hasActiveEntitlement = false
+                            hasRevokedEntitlement = true
                         } else {
                             hasActiveEntitlement = true
                         }
                     }
                 }
             }
-            // Only write to keychain if the licensed state actually changed.
-            // This avoids unnecessary keychain access (and potential prompts)
-            // for Pro users whose state is already correctly persisted.
+
             let alreadyLicensed = keychain.readLicensed()
-            if hasActiveEntitlement != alreadyLicensed {
-                _ = keychain.writeLicensed(hasActiveEntitlement)
+            if hasActiveEntitlement {
+                if !alreadyLicensed {
+                    _ = keychain.writeLicensed(true)
+                }
+            } else if hasRevokedEntitlement {
+                // Explicitly refunded/revoked by Apple
+                if alreadyLicensed {
+                    _ = keychain.writeLicensed(false)
+                }
             }
+            // If neither active nor revoked (e.g. offline, no App Store connection),
+            // strictly preserve the existing license in Keychain!
 
             // If install date is not recorded, initialize it
             if keychain.readInstallDate() == nil {

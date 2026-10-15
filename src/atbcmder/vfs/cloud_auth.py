@@ -5,6 +5,7 @@ Unified OAuth 2.0 authentication manager and local loopback callback server for 
 from __future__ import annotations
 
 import http.server
+import json
 import logging
 import os
 import socket
@@ -23,6 +24,9 @@ from atbcmder.core.i18n import tr
 logger = logging.getLogger(__name__)
 
 KEYRING_SERVICE = "ATBCmder_VFS"
+CLOUD_TOKENS_KEY = "VFS_Cloud_Tokens_JSON"
+_cloud_tokens_lock = threading.RLock()
+_cloud_tokens_cache: Optional[dict[str, str]] = None
 
 # ---------------------------------------------------------------------------
 # IMPORTANT: Replace these with your real OAuth app credentials before shipping.
@@ -209,6 +213,48 @@ class CloudAuthManager:
 
     # --- Keyring Token Persistence -------------------------------------------
 
+    @classmethod
+    def reset_cache(cls) -> None:
+        """Reset in-memory token cache (useful for testing)."""
+        global _cloud_tokens_cache
+        with _cloud_tokens_lock:
+            _cloud_tokens_cache = None
+
+    @classmethod
+    def _load_all_tokens(cls, force_reload: bool = False) -> dict[str, str]:
+        global _cloud_tokens_cache
+        if not HAS_KEYRING:
+            return {}
+        if not force_reload and _cloud_tokens_cache is not None:
+            return _cloud_tokens_cache
+
+        with _cloud_tokens_lock:
+            try:
+                raw_json = keyring.get_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
+                if raw_json:
+                    _cloud_tokens_cache = json.loads(raw_json)
+                    return _cloud_tokens_cache
+            except Exception as ex:
+                logger.error("Failed to load VFS cloud tokens from keyring: %s", ex)
+        _cloud_tokens_cache = {}
+        return _cloud_tokens_cache
+
+    @classmethod
+    def _save_all_tokens(cls, tokens: dict[str, str]) -> None:
+        global _cloud_tokens_cache
+        _cloud_tokens_cache = dict(tokens)
+        if not HAS_KEYRING:
+            return
+        to_persist = {k: v for k, v in tokens.items() if v}
+        with _cloud_tokens_lock:
+            if not to_persist:
+                try:
+                    keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
+                except Exception:
+                    pass
+            else:
+                keyring.set_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY, json.dumps(to_persist))
+
     def save_tokens(self, provider: str, account_id: str, refresh_token: str) -> None:
         """Store the refresh token securely in the OS keychain.
 
@@ -224,34 +270,84 @@ class CloudAuthManager:
                     "Install it with: pip install keyring"
                 )
             )
-        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
-        try:
-            keyring.set_password(KEYRING_SERVICE, key, refresh_token)
-        except Exception as ex:
-            raise RuntimeError(
-                tr("Failed to save cloud token to keyring: %s") % ex
-            ) from ex
+        token_id = f"{provider.lower()}:{account_id.strip().lower()}"
+        with _cloud_tokens_lock:
+            tokens = dict(self._load_all_tokens())
+            tokens[token_id] = refresh_token
+            try:
+                self._save_all_tokens(tokens)
+            except Exception as ex:
+                raise RuntimeError(
+                    tr("Failed to save cloud token to keyring: %s") % ex
+                ) from ex
 
     def load_tokens(self, provider: str, account_id: str) -> Optional[str]:
         """Retrieve the refresh token from the OS keychain."""
         if not HAS_KEYRING:
             return None
-        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
-        try:
-            return keyring.get_password(KEYRING_SERVICE, key)
-        except Exception as ex:
-            logger.error("Failed to load cloud token from keyring: %s", ex)
+        token_id = f"{provider.lower()}:{account_id.strip().lower()}"
+        tokens = self._load_all_tokens()
+        val = tokens.get(token_id)
+        if val:
+            return val
+        if val == "":
             return None
+
+        legacy_key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
+        if legacy_key in tokens:
+            return tokens[legacy_key]
+
+        # Probe legacy individual keyring item
+        with _cloud_tokens_lock:
+            try:
+                old_token = keyring.get_password(KEYRING_SERVICE, legacy_key)
+                if old_token:
+                    tokens = dict(self._load_all_tokens())
+                    tokens[token_id] = old_token
+                    self._save_all_tokens(tokens)
+                    try:
+                        keyring.delete_password(KEYRING_SERVICE, legacy_key)
+                    except Exception:
+                        pass
+                    return old_token
+                else:
+                    # Cache empty string in memory so we do not repeatedly probe the keychain
+                    global _cloud_tokens_cache
+                    if _cloud_tokens_cache is not None:
+                        _cloud_tokens_cache[token_id] = ""
+            except Exception as ex:
+                logger.error("Failed to load cloud token from keyring: %s", ex)
+                return None
+        return None
 
     def clear_tokens(self, provider: str, account_id: str) -> None:
         """Delete the refresh token from the OS keychain."""
         if not HAS_KEYRING:
             return
-        key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
-        try:
-            keyring.delete_password(KEYRING_SERVICE, key)
-        except Exception:
-            pass
+        token_id = f"{provider.lower()}:{account_id.strip().lower()}"
+        legacy_key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
+        with _cloud_tokens_lock:
+            tokens = dict(self._load_all_tokens())
+            changed = False
+            if token_id in tokens:
+                del tokens[token_id]
+                changed = True
+            if legacy_key in tokens:
+                del tokens[legacy_key]
+                changed = True
+            global _cloud_tokens_cache
+            if _cloud_tokens_cache is not None:
+                _cloud_tokens_cache[token_id] = ""
+            if changed:
+                try:
+                    self._save_all_tokens(tokens)
+                except Exception as ex:
+                    logger.error("Failed to update cloud tokens in keyring: %s", ex)
+            # Also clear legacy individual key if it was present
+            try:
+                keyring.delete_password(KEYRING_SERVICE, legacy_key)
+            except Exception:
+                pass
 
     # --- Ephemeral Loopback Server -------------------------------------------
 

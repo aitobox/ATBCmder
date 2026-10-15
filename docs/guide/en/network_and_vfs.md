@@ -450,76 +450,147 @@ Once connected, Google Drive behaves just like any normal folder:
 
 Like Google Drive, accessing Dropbox directly inside ATBCmder gives you the freedom to browse, upload, and organize cloud files without needing to sync hundreds of gigabytes to your local Mac SSD.
 
-ATBCmder treats **Dropbox as a virtual drive (`dropbox://`)**, allowing you to preview photos and documents with `F3`, stream chunked uploads and downloads with `F5`, and monitor your real-time cloud storage quota right inside the toolbar.
+ATBCmder treats **Dropbox as a live virtual drive (`dropbox://`)**, allowing you to preview photos and documents with `F3`, stream chunked uploads and downloads with `F5`, and monitor your real-time cloud storage quota right inside the toolbar.
 
 #### Why Do I Need an "App Key" and "App Secret"?
 
-Dropbox requires **OAuth 2.0 authorization** to ensure third-party desktop tools never see or store your account password. By generating your own private App Key and App Secret in the free Dropbox Developer Console, you maintain complete ownership over your account's API quota and security permissions.
+To protect your privacy and security, Dropbox does not permit third-party desktop tools to ask for or store your Dropbox account password. Instead, Dropbox uses **OAuth 2.0 authorization**.
 
-#### Step 1: Create an App in Dropbox App Console (2 Minutes)
+By creating your own free developer App Key and App Secret in the official Dropbox App Console:
+- **100% Private & Direct**: Your data flows directly between your Mac and Dropbox's official servers. No third-party proxy or intermediary server ever sees your files or credentials.
+- **Dedicated Speed & Quota**: You get your own private API bandwidth without sharing rate limits with any other users.
+- **Revocable Anytime**: You remain in total control. You can revoke ATBCmder's access with a single click in your Dropbox account security settings at any time.
 
-1. Open the [Dropbox App Console](https://www.dropbox.com/developers/apps) in your browser and sign in with your Dropbox account.
+Setting this up takes **less than 2 minutes**, and you only ever have to do it once!
+
+---
+
+#### Step 1: Create an App in Dropbox App Console
+
+1. Open the [Dropbox App Console](https://www.dropbox.com/developers/apps) in your web browser and sign in with your Dropbox account.
 2. Click the blue **Create app** button in the top-right corner.
-3. Configure your app settings:
-   - **Choose an API**: Select **Scoped access**.
-   - **Choose the type of access**: Select **Full Dropbox** (allows browsing all folders in your Dropbox) or **App folder** (restricts ATBCmder to an isolated sandbox under `/Apps/YourAppName`).
-   - **Name your app**: Enter a unique name (e.g., `ATBCmder-YourName`).
-4. Click **Create app**.
-5. **Set Required Permissions (Crucial)**:
-   - Click the **Permissions** tab at the top of your newly created app page.
-   - Under **Files and folders**, check the following permissions:
-     - `files.metadata.read`
-     - `files.content.read`
-     - `files.content.write`
-   - Under **Account info**, check:
-     - `account_info.read` *(allows ATBCmder to automatically display your account email upon connecting)*.
-   - Scroll to the bottom and click the blue **Submit** button to save permissions.
-6. **Set Redirect URI (Crucial)**:
-   - Click the **Settings** tab.
-   - Scroll down to the **OAuth 2** section and locate **Redirect URIs**.
-   - In the text field, enter exactly:
+3. Configure your app settings according to the screenshot below:
+
+![Create a new app on the DBX Platform](images/network_vfs_dropbox1.png)  
+*Figure 6.6: Creating a new app in Dropbox App Console with Scoped access and Full Dropbox access.*
+
+- **1. Choose an API**: Select **Scoped access**.
+- **2. Choose the type of access you need**: Select **Full Dropbox** (Access to all files and folders in your Dropbox).  
+  *(Note: If you only want ATBCmder to access a single isolated sandbox folder, you can select "App folder" instead).*
+- **3. Name your app**: Enter a unique name for your application (e.g., `ATBCmder` or `ATBCmder-YourName`).
+- Check the box **I agree to Dropbox API Terms and Conditions**.
+- Click the blue **Create app** button in the lower-right corner.
+
+---
+
+#### Step 2: Configure Redirect URI & Copy Your Keys (Settings Tab)
+
+Once your app is created, you will be taken to its dashboard. Click the **Settings** tab at the top.
+
+![Configuring OAuth2 Redirect URI and App Keys](images/network_vfs_dropbox2.png)  
+*Figure 6.7: Configuring the loopback redirect URI (http://127.0.0.1:53682/callback) and copying your App key and App secret.*
+
+1. **Set the OAuth 2 Redirect URI**:
+   - Scroll down to the **OAuth 2** section.
+   - Locate the **Redirect URIs** input field.
+   - Type or paste the following exact URL:
      ```
      http://127.0.0.1:53682/callback
      ```
-   - Click the **Add** button.  
-   *(Note: ATBCmder's local authorization loopback server listens on port 53682. Registering this URI allows Dropbox to securely return authorization back to ATBCmder with one click).*
-7. **Copy Your App Key & App Secret**:
-   - In the **Settings** tab, find **App key** and copy it.
-   - Directly below, find **App secret**, click **Show**, and copy the secret key.
+   - Click the **Add** button next to the input box.  
+   *(Why this is needed: ATBCmder runs a secure local loopback listener on port 53682 during authorization. Registering this URI allows Dropbox to securely return authorization back to ATBCmder with one click).*
+2. **Allow Public Clients (PKCE)**:
+   - Ensure the dropdown for **Allow public clients (Implicit Grant & PKCE)** is set to **Allow** (or default).
+3. **Copy Your App Key & App Secret**:
+   - Near the top of the Settings tab, find **App key** and click to copy it.
+   - Directly below, find **App secret**, click the **Show** link, and copy the secret key.  
+   *(Keep this browser window open or save the keys temporarily; you will paste them into ATBCmder in Step 4).*
 
 ---
 
-#### Step 2: Add Dropbox in ATBCmder
+#### Step 3: Configure Required Permissions (Permissions Tab)
 
-1. In ATBCmder, open **Network ➔ Manage Connections...** from the menu bar.
-2. Click **`+ New`** in the bottom-left corner.
-3. In the form on the right:
+Next, click the **Permissions** tab at the top of your app settings page.
+
+![Configuring Scopes and Permissions in Dropbox App Console](images/network_vfs_dropbox3.png)  
+*Figure 6.8: Selecting the required permissions under the Permissions tab, including files.metadata.read/write and files.content.read/write.*
+
+1. Under **Account Info**:
+   - `account_info.read`: View basic information about your Dropbox account (checked by default, allows ATBCmder to automatically detect and display your account email upon connecting).
+2. Under **Files and folders**, ensure the following checkboxes are enabled:
+   - `files.metadata.write`: View and edit information about your Dropbox files and folders.
+   - `files.content.write`: Edit content of your Dropbox files and folders (uploading and modifying files).
+   - `files.content.read`: View content of your Dropbox files and folders (downloading and viewing files).
+
+> [!NOTE]
+> **Why is `files.metadata.read` Greyed Out (不可勾选)?**  
+> In the screenshot above, you will notice that `files.metadata.read` (View information about your Dropbox files and folders) has a light grey checkmark inside its box and cannot be manually clicked or toggled.  
+> **This is completely normal and expected!**  
+> In Dropbox's permission hierarchy, write permissions (`files.metadata.write` and `files.content.write`) strictly require read access. Whenever you check `files.metadata.write` or `files.content.read/write`, Dropbox **automatically enables `files.metadata.read` for you** and locks it in the checked state so it cannot be accidentally unchecked. The permission is already active!
+
+> [!IMPORTANT]
+> **CRITICAL: You MUST Click "Submit" at the Bottom of the Page!**  
+> Dropbox does **not** automatically save changes when you tick checkboxes on the Permissions tab!  
+> **You MUST scroll all the way down to the very bottom of the Permissions page and click the blue "Submit" button.**  
+> If you close the tab or switch back to the Settings tab without clicking Submit, your permission changes will be discarded!
+
+---
+
+#### Step 4: Add Dropbox in ATBCmder & One-Click Authorization
+
+Now that your Dropbox App is properly configured, adding it to ATBCmder takes just a few clicks:
+
+1. In ATBCmder, open **Network ➔ Manage Connections...** from the top menu bar (or press `cm_ManageConnections`).
+2. Click the **`+ New`** button in the lower-left corner to create a new profile.
+3. In the **Connection Details** form on the right:
    - **Label**: Enter a friendly name (e.g., `My Dropbox` or `Team Dropbox`).
    - **Protocol**: Select **`dropbox`** from the dropdown menu.
-   - **App Key**: Paste the App Key you copied from Dropbox.
-   - **App Secret**: Paste the App Secret you copied from Dropbox.
-4. Click the **Log in with Browser...** (or **Re-authorize...**) button.
-   - ATBCmder opens your default browser to the official Dropbox consent page.
-   - Review the requested permissions and click **Allow / Continue**.
-   - Once confirmed, return to ATBCmder. The dialog updates to show:  
+   - **App Key**: Paste the App Key you copied from the Dropbox Settings tab.
+   - **App Secret**: Paste the App Secret you copied from the Dropbox Settings tab.
+   - *(Optional tip: You can also click the helper link `Create app in Dropbox App Console` directly below the secret field to jump to the developer console at any time).*
+4. Click the **Log in with Browser...** (or **Authorize**) button.
+   - ATBCmder will automatically open your default web browser to the official Dropbox consent page.
+   - Review the requested permissions and click **Allow** (允许).
+   - Once approved, your browser will confirm the success. Return to ATBCmder, and the status indicator will update to:  
      `✓ Authorized (your_account@email.com)`!
-5. Click **💾 Save**, then click **🔗 Connect** (or double-click the connection in the left list).
-6. A new panel tab opens immediately pointing to:
+5. Click **💾 Save** to bookmark the connection, then click **🔗 Connect** (or double-click the connection in the left-hand list).
+6. A new tab immediately opens in your active panel pointing to:
    ```
    vfs://dropbox://your_account@email.com//
    ```
-   All your Dropbox files and folders are now available for dual-panel file management!
+   All your Dropbox files and folders are now right in front of you!
 
 ---
 
-#### Step 3: Working with Dropbox Like a Local Drive
+#### Common Issue & Troubleshooting
 
-- **Streaming Transfers (`F5`)**: Upload and download large files with non-blocking chunked streaming sessions and real-time percentage progress.
-- **Instant Preview (`F3`)**: Select pictures, text files, or PDFs and press `F3` to inspect them in the Universal Lister without saving them to disk.
-- **Recursive Directory Creation**: Creating folders (`F7`) or uploading deep directory trees automatically builds intermediate parent folders without errors.
-- **Live Cloud Storage Meter**: Your remaining Dropbox space is displayed in real time in the top-right toolbar (e.g., `1.8 GB free of 2.0 GB`).
-- **Instant Refresh (`F9` / `Ctrl+R`)**: Fetch the latest remote changes and sync storage quota with a single keystroke.
-- **Hardware-Backed Security**: Tokens and secrets are encrypted in the macOS Keychain (`ATBCmder_VFS`) via Apple's hardware Secure Enclave.
+> [!WARNING]
+> **Troubleshooting: "Your app is not permitted to access this endpoint because it does not have the required scope 'files.metadata.read'"**  
+> If you connect successfully but encounter this error when loading a folder or copying files, here is why it happens and how to fix it in 30 seconds:  
+> 
+> 1. **Why does it happen?**  
+>    - **Did you click Submit?** If you checked the permissions on Dropbox's Permissions tab but forgot to scroll to the bottom and click the blue **Submit** button, Dropbox never saved the changes.  
+>    - **Token Snapshot Behavior**: In Dropbox OAuth 2.0, an authorization token captures only the permissions that existed *at the moment authorization was granted*. If you authorized ATBCmder before enabling the permissions or before clicking Submit, your existing token in the macOS Keychain does not have the new scopes.  
+> 2. **How to fix:**  
+>    - Go to [Dropbox App Console](https://www.dropbox.com/developers/apps) ➔ **Permissions** tab, ensure the checkboxes are checked, scroll to the bottom, and click **Submit**.  
+>    - Return to ATBCmder ➔ **Network ➔ Manage Connections...**, select your Dropbox connection, and click the **Re-authorize...** button.  
+>    - Click **Allow** in your browser to issue a fresh token with all updated permissions.  
+>    - Click **Connect** again, and you're all set!
+
+---
+
+#### Step 5: Working with Dropbox Like a Local Drive
+
+Once connected, Dropbox behaves just like a local high-speed drive:
+
+- **Dual-Panel Copy (`F5`)**: Select files or directories in your local panel (e.g., your Mac's `Documents` or `Downloads`) and press **`F5`** to upload them straight to Dropbox. Or select remote files and press **`F5`** to download them.
+- **Chunked Streaming Transfers**: Transfers use non-blocking chunked streaming sessions with real-time progress indicators, gracefully handling multi-gigabyte video or archive files without exhausting system memory.
+- **Instant Preview (`F3`)**: Select any image, PDF, Markdown, or text file on Dropbox and press **`F3`** to inspect it in the Universal Lister without saving it to disk first.
+- **Folder Creation (`F7`)**: Press `F7` to create new remote directories. Recursive directory creation automatically creates any missing parent folders.
+- **Drag & Drop**: Drag files and folders between the local panel and the Dropbox panel with your mouse.
+- **Live Cloud Storage Meter**: Your remaining Dropbox space is displayed in real time in the top-right toolbar (e.g., `1.8 GB free of 2.0 GB`), keeping you informed of your remaining capacity at a glance.
+- **Instant Refresh (`F9` / `Ctrl+R`)**: Fetch remote changes made on other devices or sync storage quota with a single keystroke.
+- **Hardware-Backed Security**: OAuth refresh tokens and credentials are encrypted directly in the **macOS System Keychain** (`ATBCmder_VFS`) backed by Apple's Secure Enclave.
 
 ---
 

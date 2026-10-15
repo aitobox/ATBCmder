@@ -388,7 +388,7 @@ class NetworkConnectionDialog(QDialog):
                 tip = tr(
                     "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
                     "Create an app with Scoped access and Full Dropbox access;\n"
-                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
                     "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
                     "Copy the generated App Key and App Secret."
                 )
@@ -460,7 +460,7 @@ class NetworkConnectionDialog(QDialog):
                     "To authorize access:\n"
                     "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
                     "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
-                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read, then click Submit at the bottom of the page\n"
                     "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
                     "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
                 )
@@ -491,6 +491,11 @@ class NetworkConnectionDialog(QDialog):
         if success:
             self.user_edit.setText(account)
             self._update_oauth_status(scheme)
+            try:
+                from atbcmder.vfs.session_cache import vfs_session_cache
+                vfs_session_cache.close(f"{scheme}://{account}")
+            except Exception:
+                pass
             QMessageBox.information(self, tr("Authorization Successful"), tr("Successfully authorized account: %s") % account)
         else:
             self._update_oauth_status(scheme)
@@ -513,10 +518,19 @@ class NetworkConnectionDialog(QDialog):
         if conn.port:
             self.port_edit.setText(str(conn.port))
         self.user_edit.setText(conn.user)
-        self.pass_edit.setText(conn.password)
+        try:
+            from atbcmder.vfs.connection_manager import ConnectionManager
+            cm = ConnectionManager()
+            actual_password = cm.get_password(conn.label) or conn.password
+            cid, sec = cm.get_client_credentials(conn.label)
+        except Exception:
+            actual_password = conn.password
+            cid, sec = "", ""
+
+        self.pass_edit.setText(actual_password)
         self.key_edit.setText(getattr(conn, "private_key", "") or "")
-        self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
-        self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
+        self.client_id_edit.setText(cid or getattr(conn, "custom_client_id", "") or "")
+        self.client_secret_edit.setText(sec or getattr(conn, "custom_client_secret", "") or "")
         self.path_edit.setText(conn.remote_path)
         self.remember_cb.setChecked(conn.save_password)
         self._on_scheme_changed(conn.scheme)

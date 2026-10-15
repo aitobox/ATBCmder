@@ -185,8 +185,17 @@ class _VFSSessionCache:
                 if key in self._temp_client_credentials:
                     custom_cid, custom_sec = self._temp_client_credentials[key]
             if not custom_cid and matched_conn:
-                custom_cid = getattr(matched_conn, "custom_client_id", "")
-                custom_sec = getattr(matched_conn, "custom_client_secret", "")
+                try:
+                    from atbcmder.vfs.connection_manager import ConnectionManager
+                    cm = ConnectionManager()
+                    custom_cid, custom_sec = cm.get_client_credentials(matched_conn.label)
+                except Exception:
+                    custom_cid = ""
+                    custom_sec = ""
+                if not custom_cid:
+                    custom_cid = getattr(matched_conn, "custom_client_id", "")
+                if not custom_sec:
+                    custom_sec = getattr(matched_conn, "custom_client_secret", "")
             if custom_cid:
                 kwargs["custom_client_id"] = custom_cid
             if custom_sec:

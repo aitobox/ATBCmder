@@ -93,9 +93,14 @@ class GDriveVFS(BaseNetworkVFS):
                 cm = ConnectionManager()
                 for conn in cm.list_connections():
                     if conn.scheme == "gdrive" and (conn.user == url.user or not conn.user or not url.user):
-                        if conn.custom_client_id and not is_placeholder_credential(conn.custom_client_id):
-                            cid = conn.custom_client_id.strip()
-                            sec = conn.custom_client_secret.strip()
+                        saved_cid, saved_sec = cm.get_client_credentials(conn.label)
+                        if not saved_cid:
+                            saved_cid = getattr(conn, "custom_client_id", "")
+                        if not saved_sec:
+                            saved_sec = getattr(conn, "custom_client_secret", "")
+                        if saved_cid and not is_placeholder_credential(saved_cid):
+                            cid = saved_cid.strip()
+                            sec = saved_sec.strip()
                             break
             except Exception:
                 pass

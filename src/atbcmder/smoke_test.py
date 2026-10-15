@@ -80,6 +80,11 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
     ModuleCheck("atbcmder.core.transfer_queue", "get_queue_manager", "Transfer Queue Manager"),
     ModuleCheck("atbcmder.platform.macos_memory", "compact_memory", "macOS Memory Compaction"),
     ModuleCheck("atbcmder.core.license_service", "LicenseService", "License Service"),
+    ModuleCheck("atbcmder.platform.finder_bridge", "FinderBridge", "macOS Finder Bridge Protocol/Base"),
+    ModuleCheck("atbcmder.platform.macos_finder", "MacOSFinder", "macOS Finder Integration"),
+    ModuleCheck("atbcmder.platform.stub_finder", "StubFinder", "Stub Finder Integration"),
+    ModuleCheck("atbcmder.core.clipboard_service", "ClipboardService", "Clipboard Service"),
+    ModuleCheck("atbcmder.main", "main", "Main Application Entry Function"),
 ]
 
 

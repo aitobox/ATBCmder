@@ -75,6 +75,9 @@ class ZipDriver(ArchiveDriver):
             if file_size >= 1024 * 1024:
                 cls = getattr(self.arc, 'zipinfo_cls', zipfile.ZipInfo)
                 zinfo = cls.from_file(src, arcname)
+                zinfo.compress_type = getattr(self.arc, 'compression', zipfile.ZIP_DEFLATED)
+                if hasattr(self.arc, 'compresslevel') and self.arc.compresslevel is not None:
+                    zinfo._compresslevel = self.arc.compresslevel
                 with open(src, "rb") as f_in, self.arc.open(zinfo, "w") as f_out:
                     while chunk := f_in.read(1024 * 1024):
                         f_out.write(chunk)

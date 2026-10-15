@@ -196,8 +196,17 @@ def main() -> None:
     )
     if not enable_webengine:
         try:
-            from .core.config import Config
-            enable_webengine = (Config().get("viewer", "force_epub_reader", default=None) == "webengine")
+            from .core.config import config_file_path
+            cfg_file = config_file_path()
+            if cfg_file.exists():
+                import xml.etree.ElementTree as ET
+                tree = ET.parse(cfg_file)
+                root = tree.getroot()
+                viewer = root.find("viewer")
+                if viewer is not None:
+                    fer = viewer.find("force_epub_reader")
+                    if fer is not None and fer.attrib.get("Value") == "webengine":
+                        enable_webengine = True
         except Exception:
             pass
 
@@ -256,29 +265,6 @@ def main() -> None:
     app.aboutToQuit.connect(DragPayloadHelper.cleanup_cache)
 
 
-    # Register macOS Finder services provider if available.
-    # The callback is defined after MainWindow is created so we use a late-binding
-    # closure; the lambda captures ``window`` by reference (assigned below).
-    # We store a mutable container so we can fill it after the window exists.
-    _window_ref: list = []
-
-    def _on_services_open_files(paths: list) -> None:
-        """Navigate the active panel to the directory containing the first path."""
-        if not paths or not _window_ref:
-            return
-        win = _window_ref[0]
-        import os as _os
-        first = paths[0]
-        target = first if _os.path.isdir(first) else _os.path.dirname(first)
-        try:
-            win.active_panel.current_model().navigate_to(target)
-        except Exception as _e:
-            print(f"Services open-files navigation failed: {_e}")
-
-    try:
-        cfg.clipboard_service.finder.register_services(app, on_open_files=_on_services_open_files)
-    except Exception as e:
-        print(f"Failed to register Finder services: {e}")
 
     from .core.theme_manager import ThemeManager
     theme = cfg.get("ui", "theme", default="stylish")
@@ -320,7 +306,24 @@ def main() -> None:
 
     # Launch main window
     window = MainWindow()
-    _window_ref.append(window)  # allow Services callback to reach the window
+
+    # Register macOS Finder services provider if available
+    def _on_services_open_files(paths: list) -> None:
+        """Navigate the active panel to the directory containing the first path."""
+        if not paths:
+            return
+        import os as _os
+        first = paths[0]
+        target = first if _os.path.isdir(first) else _os.path.dirname(first)
+        try:
+            window.active_panel.current_model().navigate_to(target)
+        except Exception as _e:
+            print(f"Services open-files navigation failed: {_e}")
+
+    try:
+        cfg.clipboard_service.finder.register_services(app, on_open_files=_on_services_open_files)
+    except Exception as e:
+        print(f"Failed to register Finder services: {e}")
 
     # Check if window should be maximized
     if cfg.get("window", "maximized", default=False):

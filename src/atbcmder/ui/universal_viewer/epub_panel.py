@@ -39,8 +39,11 @@ def _detect_webengine_available() -> bool:
     env_flag = os.environ.get("ATBCMDER_ENABLE_WEBENGINE", "").lower()
     if env_flag in ("0", "false", "no"):
         return False
-    from atbcmder.core.config import Config
-    force_reader = Config().get("viewer", "force_epub_reader", default=None)
+    try:
+        from atbcmder.core.config import Config
+        force_reader = Config().get("viewer", "force_epub_reader", default=None)
+    except Exception:
+        force_reader = None
     if force_reader == "simple":
         return False
     # If not explicitly enabled, default to False to avoid Chromium 100MB footprint.

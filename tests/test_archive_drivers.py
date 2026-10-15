@@ -96,3 +96,44 @@ def test_zip_driver_symlinks(tmp_path):
     assert ext_valid.read_text() == "hello target"
     assert ext_broken.is_symlink()
 
+
+def test_zip_driver_large_file_streaming_compression(tmp_path):
+    """Verify that files >= 1MB packed with progress_callback are compressed, not stored raw."""
+    large_file = tmp_path / "large.bin"
+    # Write 2MB of compressible data
+    large_file.write_bytes(b"X" * (2 * 1024 * 1024))
+
+    zip_path = str(tmp_path / "large_compressed.zip")
+    driver = ZipDriver(zip_path, "w")
+
+    progress_chunks = []
+    def on_progress(bytes_written: int):
+        progress_chunks.append(bytes_written)
+
+    driver.add_file(str(large_file), "large.bin", progress_callback=on_progress)
+    driver.close()
+
+    assert sum(progress_chunks) == 2 * 1024 * 1024
+
+    # Verify that the file inside zip is compressed
+    driver_read = ZipDriver(zip_path, "r")
+    members = driver_read.get_members()
+    assert len(members) == 1
+    m = members[0]
+    assert m.name == "large.bin"
+    assert m.size == 2 * 1024 * 1024
+    # The compressed size should be significantly smaller than 2MB
+    compressed_size = m.original_obj.compress_size
+    assert compressed_size < 100 * 1024, f"File was not compressed! compress_size={compressed_size}"
+
+    # Verify extraction integrity
+    out_dir = tmp_path / "out_large"
+    driver_read.extract_member(m, str(out_dir))
+    driver_read.close()
+
+    extracted_file = out_dir / "large.bin"
+    assert extracted_file.exists()
+    assert extracted_file.stat().st_size == 2 * 1024 * 1024
+    assert extracted_file.read_bytes()[:100] == b"X" * 100
+
+

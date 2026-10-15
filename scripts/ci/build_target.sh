@@ -265,6 +265,26 @@ ln -sf atbsys "$APP_BUNDLE/Contents/MacOS/mole-bridge"
 echo "   -> Injected atbsys (and mole-bridge symlink) into Contents/Resources/bin and Contents/MacOS successfully."
 
 # ==========================================
+# 3.8. Post-build: 自动化包完整性自检 (Smoke Test)
+# ==========================================
+CAN_RUN_SMOKE=0
+if [ "$TARGET_ARCH" = "$(uname -m)" ]; then
+    CAN_RUN_SMOKE=1
+elif [ "$(uname -m)" = "arm64" ] && [ "$TARGET_ARCH" = "x86_64" ] && arch -x86_64 /usr/bin/true 2>/dev/null; then
+    CAN_RUN_SMOKE=1
+fi
+
+if [ "$CAN_RUN_SMOKE" = "1" ]; then
+    echo "🧪 Running bundle integrity smoke test..."
+    "$APP_BUNDLE/Contents/MacOS/run_atbcmder" --smoke-test || {
+        echo "❌ Error: App bundle smoke test failed! Critical modules are missing." >&2
+        exit 1
+    }
+else
+    echo "⚠️ Skipping smoke test: cross-compiling $TARGET_ARCH on $(uname -m) without execution capability."
+fi
+
+# ==========================================
 # 4. Packaging & Distribution
 # ==========================================
 if [ "$TYPE" = "store" ]; then
@@ -325,23 +345,6 @@ EOF
 echo "🔍 Running binary itms-services patch..."
 "$PYTHON_BIN" "$PROJECT_ROOT/scripts/patch_itms_services.py" "$APP_BUNDLE"
 
-# Post-build: 自动化包完整性自检 (Smoke Test)
-CAN_RUN_SMOKE=0
-if [ "$TARGET_ARCH" = "$(uname -m)" ]; then
-    CAN_RUN_SMOKE=1
-elif [ "$(uname -m)" = "arm64" ] && [ "$TARGET_ARCH" = "x86_64" ] && arch -x86_64 /usr/bin/true 2>/dev/null; then
-    CAN_RUN_SMOKE=1
-fi
-
-if [ "$CAN_RUN_SMOKE" = "1" ]; then
-    echo "🧪 Running bundle integrity smoke test..."
-    "$APP_BUNDLE/Contents/MacOS/run_atbcmder" --smoke-test || {
-        echo "❌ Error: App bundle smoke test failed! Critical modules are missing." >&2
-        exit 1
-    }
-else
-    echo "⚠️ Skipping smoke test: cross-compiling $TARGET_ARCH on $(uname -m) without execution capability."
-fi
 
 # Resolve Developer ID certificate
 DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "")

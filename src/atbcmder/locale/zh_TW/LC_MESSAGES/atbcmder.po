@@ -2047,14 +2047,14 @@ msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "點擊升級或管理 ATBCmder Pro 授權"
 
 msgid "Client ID:"
-msgstr "客戶編號："
+msgstr "用戶端ID："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:124
 msgid "Client Parameters"
 msgstr "客户端参数"
 
 msgid "Client Secret:"
-msgstr "客戶秘密："
+msgstr "用戶端密鑰："
 
 #: src/atbcmder/core/commands/dummy_i18n.py:29
 msgid "ClientParameters"
@@ -7741,7 +7741,7 @@ msgstr "沒有為 %s 配置 OAuth 客戶端 ID。請在設定或環境中提供�
 
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid Client ID."
-msgstr "沒有為 %s 配置 OAuth 客戶端 ID。請提供有效的客戶 ID。"
+msgstr "沒有為 %s 配置 OAuth 用戶端 ID。請提供有效的用戶端 ID。"
 
 msgid "OAuth Credentials Required"
 msgstr "需要 OAuth 憑證"

@@ -122,6 +122,9 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
 
         # Test zh_CN
         set_language("zh_CN")
+        assert dlg.tr("Client ID:") == "客户端ID："
+        assert dlg.tr("Client Secret:") == "客户端密钥："
+
         dlg_zh = NetworkConnectionDialog()
         dlg_zh.scheme_combo.setCurrentText("gdrive")
 
@@ -134,7 +137,13 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         assert dlg_zh.oauth_help_label.toolTip() == zh_tip
         assert dlg_zh.client_secret_edit.toolTip() == zh_tip
 
+        # Test zh_TW
+        set_language("zh_TW")
+        assert dlg.tr("Client ID:") == "用戶端ID："
+        assert dlg.tr("Client Secret:") == "用戶端密鑰："
+
         # Test ConnectionManagerDialog._EditPanel
+        set_language("zh_CN")
         cmd_dlg = ConnectionManagerDialog()
         cmd_dlg._edit.scheme_combo.setCurrentText("gdrive")
         panel_tip = cmd_dlg._edit.client_id_edit.toolTip()

@@ -1374,6 +1374,9 @@ msgstr "バックグラウンドでのファイルコピーや処理がここに
 msgid "Backup"
 msgstr "バックアップ"
 
+msgid "Backup Destination"
+msgstr "バックアップ先"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:106
 msgid "Backup Files"
 msgstr "ファイルをバックアップ"
@@ -2358,9 +2361,21 @@ msgstr "設定"
 msgid "Configuration / options"
 msgstr "構成/オプション"
 
+msgid "Configuration and credentials successfully exported to %s"
+msgstr "設定と認証情報が正常に %s にエクスポートされました"
+
+msgid "Configuration exported to %s"
+msgstr "設定が %s にエクスポートされました"
+
 #: src/atbcmder/ui/main_window.py:4868
 msgid "Configuration exported to {0}"
 msgstr "構成を {0} にエクスポートしました"
+
+msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
+msgstr "設定がインポートされました (%d 個のパスワード、%d 個のクラウドトークンを復元)"
+
+msgid "Configuration imported from %s"
+msgstr "設定が %s からインポートされました"
 
 #: src/atbcmder/ui/main_window.py:4898
 msgid "Configuration imported from {0}"
@@ -2601,6 +2616,9 @@ msgstr "既存ファイルを上書きする前に確認"
 
 msgid "Confirm overwrite of existing files (%d will be overwritten)"
 msgstr "既存ファイルの上書きを確認 (%d 個のファイルが上書きされます)"
+
+msgid "Confirm:"
+msgstr "確認:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -3218,6 +3236,9 @@ msgstr "作成済み："
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
 msgstr "作成者:"
+
+msgid "Credential Encryption (Optional)"
+msgstr "認証情報の暗号化 (オプション)"
 
 msgid "Critical"
 msgstr "クリティカル"
@@ -4243,6 +4264,9 @@ msgstr "エンコードエラー"
 msgid "Encrypt archive header"
 msgstr "アーカイブヘッダーを暗号化する"
 
+msgid "Encrypted Credentials"
+msgstr "暗号化された認証情報"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "終了 (入力されたドットの前の最後の文字。一致する必要があります)"
@@ -4535,6 +4559,9 @@ msgstr ""
 " クイック接続...) をご覧ください。ガイドについては、<a href=\"https://cmder.aitobox.com"
 "\">cmder.aitobox.com</a> にアクセスしてください。"
 
+msgid "Export"
+msgstr "エクスポート"
+
 msgid "Export / Copy"
 msgstr "エクスポート / コピー"
 
@@ -4741,9 +4768,15 @@ msgstr "リモート ファイルのダウンロードに失敗しました: %s"
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr "'%s' の読み取り専用フラグを削除できませんでした: %s"
 
+msgid "Failed to export configuration: %s"
+msgstr "設定のエクスポートに失敗しました: %s"
+
 #: src/atbcmder/ui/main_window.py:4866
 msgid "Failed to export configuration: {0}"
 msgstr "構成をエクスポートできませんでした: {0}"
+
+msgid "Failed to import configuration: %s"
+msgstr "設定のインポートに失敗しました: %s"
 
 #: src/atbcmder/ui/main_window.py:4889
 msgid "Failed to import configuration: {0}"
@@ -4776,6 +4809,9 @@ msgstr "「%s」の処理に失敗しました: %s"
 
 msgid "Failed to process symlink '%s': %s"
 msgstr "シンボリックリンク '%s' の処理に失敗しました: %s"
+
+msgid "Failed to read archive: %s"
+msgstr "アーカイブの読み込みに失敗しました: %s"
 
 #: src/atbcmder/core/file_ops.py:353 src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
@@ -5390,6 +5426,11 @@ msgstr "フォント"
 #: src/atbcmder/core/commands/dummy_i18n.py:231
 msgid "Fonts configuration"
 msgstr "フォント構成"
+
+msgid ""
+"For adequate security, the encryption password must be at least "
+"6 characters."
+msgstr "セキュリティを確保するため、暗号化パスワードは6文字以上にする必要があります。"
 
 msgid "For full documentation, visit:"
 msgstr "完全なドキュメントはこちら："
@@ -6019,11 +6060,19 @@ msgstr "設定のインポート"
 msgid "Import configuration from file"
 msgstr "ファイルから構成をインポートする"
 
+msgid ""
+"Importing will replace all current XML settings and merge saved "
+"connection passwords and cloud tokens into your Keychain. Contin"
+"ue?"
+msgstr ""
+"インポートを実行すると、現在のすべてのXML設定が上書きされ、保存された接続パスワードとクラウドトークンがキーチェーンに統合され"
+"ます。続行しますか？"
+
 #: src/atbcmder/ui/main_window.py:4879
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
-msgstr "インポートすると、現在の設定がすべて選択したファイルの内容に置き換えられます。続く？"
+msgstr "インポートを実行すると、現在のすべての設定が選択したファイルの内容で上書きされます。続行しますか？"
 
 msgid ""
 "In the Mac App Store edition, macOS App Sandbox prevents scannin"
@@ -6036,6 +6085,11 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "ログファイル名に日付を含める"
+
+msgid ""
+"Include network connection passwords and cloud credentials (Keyc"
+"hain)"
+msgstr "ネットワーク接続パスワードとクラウド認証情報を含む (キーチェーン)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:435
@@ -6161,6 +6215,9 @@ msgstr "内部コマンド"
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
 msgstr "内部ビューアー"
+
+msgid "Invalid Destination"
+msgstr "無効な保存先"
 
 msgid "Invalid Directory"
 msgstr "無効なディレクトリ"
@@ -6325,6 +6382,11 @@ msgstr "レイアウト構成"
 
 msgid "Learn more ↗"
 msgstr "詳細を見る ↗"
+
+msgid ""
+"Leave blank to export credentials unencrypted (a security warnin"
+"g will be shown)."
+msgstr "空欄のままにすると非暗号化でエクスポートされます（セキュリティ警告が表示されます）。"
 
 msgid "Left"
 msgstr "左"
@@ -8064,6 +8126,9 @@ msgstr "オペレーションパネル"
 msgid "Optional (ZIP only)"
 msgstr "オプション (ZIP のみ)"
 
+msgid "Optional encryption password"
+msgstr "任意の暗号化パスワード"
+
 #: src/atbcmder/ui/main_window.py:656 src/atbcmder/ui/main_window.py:988
 #: src/atbcmder/ui/copy_dialog.py:99 src/atbcmder/ui/copy_dialog.py:134
 #: src/atbcmder/ui/copy_dialog.py:371 src/atbcmder/ui/copy_dialog.py:375
@@ -8249,6 +8314,9 @@ msgstr "パラメータ:"
 msgid "Parent Directory"
 msgstr "親ディレクトリ"
 
+msgid "Password Mismatch"
+msgstr "パスワードが一致しません"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Password Protected"
 msgstr "パスワード保護"
@@ -8256,6 +8324,9 @@ msgstr "パスワード保護"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:19
 msgid "Password Required"
 msgstr "パスワードが必要です"
+
+msgid "Password Too Short"
+msgstr "パスワードが短すぎます"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
 #: src/atbcmder/ui/archive_dlg.py:252 src/atbcmder/ui/archive_dlg.py:286
@@ -8445,6 +8516,9 @@ msgid ""
 "Please select two files to compare (one in each panel, or two in"
 " the active panel)."
 msgstr "比較する2つのファイルを選択してください (左右のパネルで各1つ、またはアクティブパネルで2つ)。"
+
+msgid "Please specify a destination file path."
+msgstr "保存先のファイルパスを指定してください。"
 
 msgid "Please specify a directory path to analyze."
 msgstr "分析するディレクトリ パスを指定してください。"
@@ -8822,6 +8896,9 @@ msgstr "再認証..."
 
 msgid "Re-check"
 msgstr "再確認"
+
+msgid "Re-enter password to confirm"
+msgstr "確認のためパスワードを再入力"
 
 #: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
 #: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
@@ -11880,6 +11957,15 @@ msgstr ""
 "ホスト「{host}」の信頼性を確立できません。\n\nキーのタイプ: {key_type}\n指紋: {fp}\n\nこのホス"
 "トに接続して信頼しますか?\nキーは ~/.ssh/known_hosts に保存されます。"
 
+msgid ""
+"The backup file will contain UNENCRYPTED connection passwords an"
+"d cloud tokens.\n\nAnyone with access to this file will be able "
+"to read these credentials.\n\nAre you sure you want to proceed w"
+"ithout password protection?"
+msgstr ""
+"バックアップファイルには暗号化されていない接続パスワードやクラウドトークンが含まれます。\n\nこのファイルにアクセスできる人は"
+"誰でもこれらの認証情報を読み取ることができます。\n\nパスワード保護なしで続行してもよろしいですか？"
+
 msgid "The comparison list is currently empty."
 msgstr "比較リストは現在空です。"
 
@@ -11898,6 +11984,11 @@ msgid ""
 msgstr ""
 "ドキュメントには、%(encoding)s でエンコードできない文字が含まれています:\n%(エラー)s\n\n保存する前に、別"
 "のエンコード (UTF-8 など) を選択してください。"
+
+msgid ""
+"The encryption passwords you entered do not match. Please re-ent"
+"er them."
+msgstr "入力された暗号化パスワードが一致しません。再入力してください。"
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -11935,6 +12026,14 @@ msgstr "%d 個のファイル操作がまだ進行中です。\n\n中断して�
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
 msgid "This PDF document is password-protected. Please enter the password:"
 msgstr "この PDF ドキュメントはパスワードで保護されています。パスワードを入力してください:"
+
+msgid ""
+"This backup contains password-encrypted Keychain credentials.\nE"
+"nter password to decrypt and restore credentials\n(or click Canc"
+"el to skip credentials and restore only XML settings):"
+msgstr ""
+"このバックアップには暗号化されたキーチェーン認証情報が含まれています。\n復号して復元するためのパスワードを入力してください\n"
+"(または「キャンセル」をクリックして認証情報をスキップしXML設定のみ復元):"
 
 msgid "Thumbnail View"
 msgstr "サムネイルビュー"
@@ -12370,6 +12469,9 @@ msgstr "最後の選択を元に戻す"
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
 msgstr "選択を元に戻す"
+
+msgid "Unencrypted Credentials Warning"
+msgstr "非暗号化認証情報の警告"
 
 #: src/atbcmder/ui/editor/window.py:238 src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"

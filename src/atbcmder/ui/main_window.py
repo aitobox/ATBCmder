@@ -129,6 +129,7 @@ QueueViewerDialog = _make_lazy_dialog("atbcmder.ui.queue_viewer", "QueueViewerDi
 AboutDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "AboutDialog")
 ReleaseNotesDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "ReleaseNotesDialog")
 WhatsNewDialog = _make_lazy_dialog("atbcmder.ui.dialogs", "WhatsNewDialog")
+ExportConfigDialog = _make_lazy_dialog("atbcmder.ui.export_config_dialog", "ExportConfigDialog")
 
 from ..core.transfer_queue import TransferTask, get_queue_manager
 from ..vfs.session_cache import VFSSessionCache
@@ -6660,41 +6661,106 @@ class MainWindow(QMainWindow):
         self._show_panel_message(tr("Settings saved"), 3000)
 
     def cmd_ExportConfiguration(self) -> None:
-        """Export the full configuration to a ZIP backup file."""
-        filename, _ = QFileDialog.getSaveFileName(
-            self, tr("Export Configuration"), "atbcmder-config.zip",
-            tr("ZIP Archives (*.zip);;All Files (*)"))
-        if not filename:
+        """Export the full configuration to a ZIP backup file with optional Keychain credentials."""
+        dlg = ExportConfigDialog(self)
+        if dlg.exec() != QDialog.DialogCode.Accepted:
             return
+
+        filename = dlg.target_path
+        include_creds = dlg.include_credentials
+        pwd = dlg.credential_password
+
         try:
-            self._cfg.export_all_to_zip(filename)
+            self._cfg.export_all_to_zip(
+                filename,
+                include_credentials=include_creds,
+                credential_password=pwd,
+            )
         except Exception as exc:
-            QMessageBox.critical(self, tr("Export Configuration"),
-                                 tr("Failed to export configuration: {0}").format(str(exc)))
+            QMessageBox.critical(
+                self,
+                tr("Export Configuration"),
+                safe_tr("Failed to export configuration: %s", str(exc)),
+            )
             return
-        self._show_panel_message(tr("Configuration exported to {0}").format(filename), 5000)
+
+        if include_creds:
+            msg = safe_tr("Configuration and credentials successfully exported to %s", filename)
+        else:
+            msg = safe_tr("Configuration exported to %s", filename)
+        self._show_panel_message(msg, 5000)
 
     def cmd_ImportConfiguration(self) -> None:
-        """Import configuration from a ZIP file, replacing current settings."""
+        """Import configuration from a ZIP file, replacing settings and optionally restoring credentials."""
         filename, _ = QFileDialog.getOpenFileName(
             self, tr("Import Configuration"), "",
             tr("ZIP Archives (*.zip);;All Files (*)"))
         if not filename:
             return
+
+        try:
+            info = self._cfg.inspect_zip_archive(filename)
+        except Exception as exc:
+            QMessageBox.critical(
+                self,
+                tr("Import Configuration"),
+                safe_tr("Failed to read archive: %s", str(exc)),
+            )
+            return
+
+        has_creds = info.get("has_credentials", False)
+        is_encrypted = info.get("credentials_encrypted", False)
+        import_creds = False
+        credential_password = None
+
+        if has_creds:
+            if is_encrypted:
+                pwd, ok = QInputDialog.getText(
+                    self,
+                    tr("Encrypted Credentials"),
+                    tr("This backup contains password-encrypted Keychain credentials.\n"
+                       "Enter password to decrypt and restore credentials\n"
+                       "(or click Cancel to skip credentials and restore only XML settings):"),
+                    QLineEdit.EchoMode.Password,
+                )
+                if ok and pwd:
+                    credential_password = pwd
+                    import_creds = True
+                else:
+                    import_creds = False
+            else:
+                import_creds = True
+
+        if import_creds:
+            confirm_msg = tr(
+                "Importing will replace all current XML settings and merge "
+                "saved connection passwords and cloud tokens into your Keychain. Continue?"
+            )
+        else:
+            confirm_msg = tr(
+                "Importing will replace all current settings with the "
+                "contents of the selected file. Continue?"
+            )
+
         confirm = QMessageBox.warning(
             self, tr("Import Configuration"),
-            tr("Importing will replace all current settings with the "
-               "contents of the selected file. Continue?"),
+            confirm_msg,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No)
         if confirm != QMessageBox.StandardButton.Yes:
             return
+
         try:
-            self._cfg.import_all_from_zip(filename)
+            summary = self._cfg.import_all_from_zip(
+                filename,
+                import_credentials=import_creds,
+                credential_password=credential_password,
+            )
         except Exception as exc:
             QMessageBox.critical(self, tr("Import Configuration"),
-                                 tr("Failed to import configuration: {0}").format(str(exc)))
+                                 safe_tr("Failed to import configuration: %s", str(exc)))
             return
+
         # Refresh panels to reflect the newly loaded settings.
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
@@ -6702,7 +6768,14 @@ class MainWindow(QMainWindow):
             view = panel.current_view()
             if view is not None and hasattr(view, "_apply_column_widths"):
                 view._apply_column_widths()
-        self._show_panel_message(tr("Configuration imported from {0}").format(filename), 5000)
+
+        num_pwds = summary.get("passwords_count", 0)
+        num_tokens = summary.get("tokens_count", 0)
+        if import_creds and (num_pwds > 0 or num_tokens > 0):
+            msg = safe_tr("Configuration imported (%d passwords, %d cloud tokens restored)", num_pwds, num_tokens)
+        else:
+            msg = safe_tr("Configuration imported from %s", filename)
+        self._show_panel_message(msg, 5000)
 
     def cmd_OpenConfigDirectory(self) -> None:
         """Open the configuration directory in the active panel."""

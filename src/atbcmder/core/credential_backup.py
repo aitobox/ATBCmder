@@ -1,0 +1,154 @@
+"""
+Secure export and import helpers for ATBCmder Keychain credentials.
+
+Handles reading/writing VFS passwords and cloud OAuth tokens from/to backup
+archives with optional AES-GCM-256 encryption.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from typing import Any, Optional
+
+try:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    HAS_CRYPTO = True
+except ImportError:
+    HAS_CRYPTO = False
+
+logger = logging.getLogger(__name__)
+
+KDF_ITERATIONS = 100_000
+
+
+def _derive_key(password: str, salt: bytes) -> bytes:
+    """Derive a 256-bit AES key from a passphrase using PBKDF2-HMAC-SHA256."""
+    if not HAS_CRYPTO:
+        raise RuntimeError("The 'cryptography' library is required for encrypting credentials.")
+    kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=salt,
+        iterations=KDF_ITERATIONS,
+    )
+    return kdf.derive(password.encode("utf-8"))
+
+
+def export_credentials(password: Optional[str] = None) -> dict[str, Any]:
+    """Export VFS passwords and cloud tokens from system Keychain.
+
+    If *password* is provided, the payload is encrypted using AES-GCM-256 with
+    a key derived via PBKDF2-HMAC-SHA256. Otherwise, credentials are saved as
+    a plain JSON object.
+    """
+    from atbcmder.vfs.connection_manager import ConnectionManager
+    from atbcmder.vfs.cloud_auth import CloudAuthManager
+
+    cm = ConnectionManager()
+    passwords = cm._load_all_passwords()
+    tokens = CloudAuthManager._load_all_tokens()
+
+    raw_data = {
+        "passwords": passwords,
+        "cloud_tokens": tokens,
+    }
+
+    if not password:
+        return {
+            "version": 1,
+            "encrypted": False,
+            "passwords": passwords,
+            "cloud_tokens": tokens,
+        }
+
+    if not HAS_CRYPTO:
+        raise RuntimeError("The 'cryptography' library is required to encrypt backup credentials.")
+
+    salt = os.urandom(16)
+    nonce = os.urandom(12)
+    key = _derive_key(password, salt)
+    aesgcm = AESGCM(key)
+
+    plaintext = json.dumps(raw_data).encode("utf-8")
+    ciphertext = aesgcm.encrypt(nonce, plaintext, None)
+
+    return {
+        "version": 1,
+        "encrypted": True,
+        "kdf": "PBKDF2HMAC-SHA256",
+        "salt": salt.hex(),
+        "iterations": KDF_ITERATIONS,
+        "nonce": nonce.hex(),
+        "ciphertext": ciphertext.hex(),
+    }
+
+
+def import_credentials(
+    payload: dict[str, Any],
+    password: Optional[str] = None,
+) -> tuple[int, int]:
+    """Import and incrementally merge credentials into the system Keychain.
+
+    Returns a tuple of (passwords_count, tokens_count).
+    Raises ValueError on incorrect password or invalid payload.
+    """
+    from atbcmder.vfs.connection_manager import ConnectionManager
+    from atbcmder.vfs.cloud_auth import CloudAuthManager
+
+    is_encrypted = payload.get("encrypted", False)
+
+    if is_encrypted:
+        if not password:
+            raise ValueError("Credentials are encrypted. A password is required.")
+        if not HAS_CRYPTO:
+            raise RuntimeError("The 'cryptography' library is required to decrypt backup credentials.")
+
+        try:
+            salt = bytes.fromhex(payload["salt"])
+            nonce = bytes.fromhex(payload["nonce"])
+            ciphertext = bytes.fromhex(payload["ciphertext"])
+            iterations = int(payload.get("iterations", KDF_ITERATIONS))
+        except (KeyError, ValueError) as ex:
+            raise ValueError(f"Malformed encrypted credentials payload: {ex}") from ex
+
+        kdf = PBKDF2HMAC(
+            algorithm=hashes.SHA256(),
+            length=32,
+            salt=salt,
+            iterations=iterations,
+        )
+        key = kdf.derive(password.encode("utf-8"))
+        aesgcm = AESGCM(key)
+
+        try:
+            decrypted_bytes = aesgcm.decrypt(nonce, ciphertext, None)
+            raw_data = json.loads(decrypted_bytes.decode("utf-8"))
+        except Exception as ex:
+            raise ValueError("Incorrect password for decrypting credentials.") from ex
+    else:
+        raw_data = payload
+
+    imported_passwords = raw_data.get("passwords", {})
+    imported_tokens = raw_data.get("cloud_tokens", {})
+
+    if not isinstance(imported_passwords, dict):
+        imported_passwords = {}
+    if not isinstance(imported_tokens, dict):
+        imported_tokens = {}
+
+    # Incremental merge into ConnectionManager (VFS_Passwords_JSON)
+    cm = ConnectionManager()
+    current_pwds = dict(cm._load_all_passwords())
+    current_pwds.update(imported_passwords)
+    cm._save_all_passwords(current_pwds)
+
+    # Incremental merge into CloudAuthManager (VFS_Cloud_Tokens_JSON)
+    current_tokens = dict(CloudAuthManager._load_all_tokens())
+    current_tokens.update(imported_tokens)
+    CloudAuthManager._save_all_tokens(current_tokens)
+
+    return len(imported_passwords), len(imported_tokens)

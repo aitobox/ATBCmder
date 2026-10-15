@@ -130,6 +130,41 @@ In [`cloud_auth.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder
 2. `load_tokens()` incorporates backward compatibility: if a token is not yet in the unified JSON, it checks the legacy individual key, migrates the token to the JSON record upon discovery, and deletes the legacy individual item.
 3. In-memory caching (`_cloud_tokens_cache`) and negative state recording ensure multiple cloud drives share a single Keychain authorization grant across the application lifecycle.
 
+### 3.5 Secure Credential Export & Import Subsystem (`credential_backup.py`)
+
+In [`credential_backup.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder/core/credential_backup.py), [`export_config_dialog.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder/ui/export_config_dialog.py), and [`config.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder/core/config.py):
+
+1. **Portable Bundle Schema (`credentials.json`)**:
+   - **Plain JSON Mode**:
+     ```json
+     {
+       "version": 1,
+       "encrypted": false,
+       "passwords": { ... },
+       "cloud_tokens": { ... }
+     }
+     ```
+   - **AES-GCM-256 Encrypted Mode**:
+     When the user specifies an encryption password, the JSON payload is encrypted using AES-GCM with a 32-byte key derived via PBKDF2-HMAC-SHA256 (100,000 iterations):
+     ```json
+     {
+       "version": 1,
+       "encrypted": true,
+       "kdf": "PBKDF2HMAC-SHA256",
+       "salt": "<hex>",
+       "iterations": 100000,
+       "nonce": "<hex>",
+       "ciphertext": "<hex>"
+     }
+     ```
+2. **Interactive Export Flow (`ExportConfigDialog`)**:
+   - Allows users to choose whether to include Keychain credentials in the backup ZIP.
+   - If included, users can enter an optional encryption passphrase (min 6 chars) or export unencrypted after accepting a security warning.
+3. **Incremental Merge on Import (`import_all_from_zip`)**:
+   - Inspects the ZIP archive via `inspect_zip_archive()` without extracting files.
+   - Prompts for the decryption password if encrypted (allowing the user to skip credentials and restore only XML settings if desired).
+   - Merges imported passwords and cloud tokens incrementally (`existing.update(imported)`) into the target system's Keychain, avoiding destructive overwrites of pre-existing unique local connections.
+
 ---
 
 ## 4. Migration & Backward Compatibility Specification Matrix
@@ -141,6 +176,7 @@ In [`cloud_auth.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/src/atbcmder
 | **Legacy Network Connection Passwords** | Individual Keychain items or flat string JSON | Load/save methods transparently unpack both flat string and dict formats, auto-upgrading on save | **Zero Loss** |
 | **Legacy Plaintext Cloud App Keys** | Hardcoded in `atbvfs.xml` | Extracted and moved to `VFS_Passwords_JSON` on launch; XML sanitized | **Zero Loss; Security Enhanced** |
 | **Fragmented Cloud OAuth Tokens** | Separate Keychain items per provider and user | Automatically merged into `VFS_Cloud_Tokens_JSON` | **Zero Loss** |
+| **Cross-Machine Credential Migration** | XML export dropped all passwords and cloud tokens | Optional encrypted `credentials.json` export/import merges passwords and tokens seamlessly | **Zero Loss** |
 
 ---
 
@@ -157,3 +193,6 @@ All Keychain and licensing workflows are verified by automated test suites:
    - [`test_license_service.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_license_service.py): Covers ctypes CDLL bindings, purchase/restore state machines, and callback safety.
    - [`test_connection_manager.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_connection_manager.py): Validates zero-Keychain cold launches, XML credential sanitization, and backward-compatible password loading.
    - [`test_cloud_auth.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_cloud_auth.py): Verifies cloud token bundling, legacy token migration, and thread-safe memory caching.
+   - [`test_config_zip.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_config_zip.py): Covers credential export, ZIP inspection, AES-GCM encryption/decryption, password validation, and incremental merge.
+   - [`test_export_config_dialog.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_export_config_dialog.py): Tests export dialog state management, credential toggle, password validation, and security warnings.
+   - [`test_main_window_config_export_import.py`](file:///Users/brainzhang/work/aitobox/ATBCmder/tests/test_main_window_config_export_import.py): Tests end-to-end user commands `cmd_ExportConfiguration` and `cmd_ImportConfiguration`.

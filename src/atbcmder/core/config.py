@@ -2,6 +2,7 @@
 Application configuration management.
 Stores and retrieves settings from an XML config file compatible with atbcmder.xml.
 """
+import json
 import logging
 import os
 import re
@@ -626,17 +627,64 @@ class Config:
             _deep_merge(self._data, coerced)
             self.save()
 
-    def export_all_to_zip(self, zip_path: str | Path) -> None:
-        """Export all XML configuration files to a ZIP archive."""
+    def export_all_to_zip(
+        self,
+        zip_path: str | Path,
+        include_credentials: bool = False,
+        credential_password: str | None = None,
+    ) -> None:
+        """Export all XML configuration files (and optionally Keychain credentials) to a ZIP archive."""
         with self._lock:
             self.save()
             with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
                 for xml_file in _CONFIG_DIR.glob("*.xml"):
                     zf.write(xml_file, xml_file.name)
+                if include_credentials:
+                    from atbcmder.core.credential_backup import export_credentials
+                    cred_payload = export_credentials(credential_password)
+                    zf.writestr("credentials.json", json.dumps(cred_payload, indent=2))
 
-    def import_all_from_zip(self, zip_path: str | Path) -> None:
-        """Import all configuration files from a ZIP archive and reload."""
+    def inspect_zip_archive(self, zip_path: str | Path) -> dict[str, Any]:
+        """Inspect a configuration ZIP archive without extracting or altering settings.
+
+        Returns:
+            dict with keys:
+                - xml_files: list of xml filenames
+                - has_credentials: bool
+                - credentials_encrypted: bool
+        """
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = zf.namelist()
+            xmls = [n for n in names if n.endswith(".xml") and "/" not in n and "\\" not in n and ".." not in n]
+            has_creds = "credentials.json" in names
+            is_enc = False
+            if has_creds:
+                try:
+                    payload = json.loads(zf.read("credentials.json").decode("utf-8"))
+                    is_enc = bool(payload.get("encrypted", False))
+                except Exception:
+                    pass
+            return {
+                "xml_files": xmls,
+                "has_credentials": has_creds,
+                "credentials_encrypted": is_enc,
+            }
+
+    def import_all_from_zip(
+        self,
+        zip_path: str | Path,
+        import_credentials: bool = True,
+        credential_password: str | None = None,
+    ) -> dict[str, Any]:
+        """Import all configuration files from a ZIP archive and reload, optionally restoring credentials.
+
+        Returns:
+            dict with keys:
+                - passwords_count: number of imported/merged connection passwords
+                - tokens_count: number of imported/merged cloud tokens
+        """
         with self._lock:
+            credentials_summary = {"passwords_count": 0, "tokens_count": 0}
             with tempfile.TemporaryDirectory() as tmpdir:
                 tmp_dir_path = Path(tmpdir)
                 with zipfile.ZipFile(zip_path, "r") as zf:
@@ -644,6 +692,15 @@ class Config:
                         # Validate safe XML filename without directory traversal
                         if name.endswith(".xml") and "/" not in name and "\\" not in name and ".." not in name:
                             zf.extract(name, path=tmp_dir_path)
+
+                    if import_credentials and "credentials.json" in zf.namelist():
+                        from atbcmder.core.credential_backup import import_credentials as restore_creds
+                        raw_bytes = zf.read("credentials.json")
+                        payload = json.loads(raw_bytes.decode("utf-8"))
+                        num_pwds, num_tokens = restore_creds(payload, credential_password)
+                        credentials_summary["passwords_count"] = num_pwds
+                        credentials_summary["tokens_count"] = num_tokens
+
                 # Ensure valid files exist before overwriting config dir
                 extracted_xmls = list(tmp_dir_path.glob("*.xml"))
                 if not extracted_xmls:
@@ -651,6 +708,7 @@ class Config:
                 for xml_file in extracted_xmls:
                     shutil.copy2(xml_file, _CONFIG_DIR / xml_file.name)
             self.load()
+            return credentials_summary
 
     @staticmethod
     def write_xml(

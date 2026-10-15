@@ -1437,6 +1437,9 @@ msgstr "Hintergrund-Kopiervorgänge und Operationen werden hier angezeigt."
 msgid "Backup"
 msgstr "Sicherung"
 
+msgid "Backup Destination"
+msgstr "Sicherungsziel"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:106
 msgid "Backup Files"
 msgstr "Dateien sichern"
@@ -2457,9 +2460,23 @@ msgstr "Einstellungen"
 msgid "Configuration / options"
 msgstr "Konfiguration / Optionen"
 
+msgid "Configuration and credentials successfully exported to %s"
+msgstr "Konfiguration und Anmeldedaten erfolgreich nach %s exportiert"
+
+msgid "Configuration exported to %s"
+msgstr "Konfiguration nach %s exportiert"
+
 #: src/atbcmder/ui/main_window.py:4868
 msgid "Configuration exported to {0}"
 msgstr "Konfiguration nach {0} exportiert"
+
+msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
+msgstr ""
+"Konfiguration importiert (%d Passwörter, %d Cloud-Token wiederhe"
+"rgestellt)"
+
+msgid "Configuration imported from %s"
+msgstr "Konfiguration aus %s importiert"
 
 #: src/atbcmder/ui/main_window.py:4898
 msgid "Configuration imported from {0}"
@@ -2706,6 +2723,9 @@ msgid "Confirm overwrite of existing files (%d will be overwritten)"
 msgstr ""
 "Überschreiben vorhandener Dateien bestätigen (%d Dateien werden "
 "überschrieben)"
+
+msgid "Confirm:"
+msgstr "Bestätigen:"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -3346,6 +3366,9 @@ msgstr "Erstellt:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
 msgstr "Ersteller:"
+
+msgid "Credential Encryption (Optional)"
+msgstr "Anmeldedaten-Verschlüsselung (optional)"
 
 msgid "Critical"
 msgstr "Kritisch"
@@ -4393,6 +4416,9 @@ msgstr "Codierungsfehler"
 msgid "Encrypt archive header"
 msgstr "Archiv-Header verschlüsseln"
 
+msgid "Encrypted Credentials"
+msgstr "Verschlüsselte Anmeldedaten"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr ""
@@ -4699,6 +4725,9 @@ msgstr ""
 "ung ...). Besuchen Sie <a href=\"https://cmder.aitobox.com\">cmd"
 "er.aitobox.com</a> für Anleitungen."
 
+msgid "Export"
+msgstr "Exportieren"
+
 msgid "Export / Copy"
 msgstr "Exportieren / Kopieren"
 
@@ -4907,9 +4936,15 @@ msgstr ""
 "Das schreibgeschützte Flag für „%s“ konnte nicht gelöscht werden"
 ": %s"
 
+msgid "Failed to export configuration: %s"
+msgstr "Fehler beim Exportieren der Konfiguration: %s"
+
 #: src/atbcmder/ui/main_window.py:4866
 msgid "Failed to export configuration: {0}"
 msgstr "Konfiguration konnte nicht exportiert werden: {0}"
+
+msgid "Failed to import configuration: %s"
+msgstr "Fehler beim Importieren der Konfiguration: %s"
 
 #: src/atbcmder/ui/main_window.py:4889
 msgid "Failed to import configuration: {0}"
@@ -4944,6 +4979,9 @@ msgstr "Fehler beim Verarbeiten von „%s“: %s"
 
 msgid "Failed to process symlink '%s': %s"
 msgstr "Symlink „%s“ konnte nicht verarbeitet werden: %s"
+
+msgid "Failed to read archive: %s"
+msgstr "Fehler beim Lesen des Archivs: %s"
 
 #: src/atbcmder/core/file_ops.py:353 src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
@@ -5571,6 +5609,13 @@ msgstr "Schriftarten"
 #: src/atbcmder/core/commands/dummy_i18n.py:231
 msgid "Fonts configuration"
 msgstr "Schriftartenkonfiguration"
+
+msgid ""
+"For adequate security, the encryption password must be at least "
+"6 characters."
+msgstr ""
+"Für angemessene Sicherheit muss das Verschlüsselungspasswort min"
+"destens 6 Zeichen lang sein."
 
 msgid "For full documentation, visit:"
 msgstr "Vollständige Dokumentation unter:"
@@ -6213,13 +6258,22 @@ msgstr "Konfiguration importieren"
 msgid "Import configuration from file"
 msgstr "Konfiguration aus Datei importieren"
 
+msgid ""
+"Importing will replace all current XML settings and merge saved "
+"connection passwords and cloud tokens into your Keychain. Contin"
+"ue?"
+msgstr ""
+"Beim Importieren werden alle aktuellen XML-Einstellungen übersch"
+"rieben und gespeicherte Verbindungspasswörter sowie Cloud-Token "
+"im Schlüsselbund zusammengeführt. Fortfahren?"
+
 #: src/atbcmder/ui/main_window.py:4879
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
 msgstr ""
-"Durch den Import werden alle aktuellen Einstellungen durch den I"
-"nhalt der ausgewählten Datei ersetzt. Weitermachen?"
+"Beim Importieren werden alle aktuellen Einstellungen durch den I"
+"nhalt der ausgewählten Datei ersetzt. Fortfahren?"
 
 msgid ""
 "In the Mac App Store edition, macOS App Sandbox prevents scannin"
@@ -6233,6 +6287,13 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "Datum im Protokolldateinamen einfügen"
+
+msgid ""
+"Include network connection passwords and cloud credentials (Keyc"
+"hain)"
+msgstr ""
+"Netzwerk-Passwörter und Cloud-Anmeldedaten einbinden (Schlüsselb"
+"und)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:435
@@ -6360,6 +6421,9 @@ msgstr "Interner Befehl"
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
 msgstr "InternalViewer"
+
+msgid "Invalid Destination"
+msgstr "Ungültiges Ziel"
 
 msgid "Invalid Directory"
 msgstr "Ungültiges Verzeichnis"
@@ -6530,6 +6594,13 @@ msgstr "Layoutkonfiguration"
 
 msgid "Learn more ↗"
 msgstr "Weitere Informationen ↗"
+
+msgid ""
+"Leave blank to export credentials unencrypted (a security warnin"
+"g will be shown)."
+msgstr ""
+"Leer lassen, um Anmeldedaten unverschlüsselt zu exportieren (ein"
+"e Sicherheitswarnung wird angezeigt)."
 
 msgid "Left"
 msgstr "Links"
@@ -8340,6 +8411,9 @@ msgstr "OperationsPanel"
 msgid "Optional (ZIP only)"
 msgstr "Optional (nur ZIP)"
 
+msgid "Optional encryption password"
+msgstr "Optionales Verschlüsselungspasswort"
+
 #: src/atbcmder/ui/main_window.py:656 src/atbcmder/ui/main_window.py:988
 #: src/atbcmder/ui/copy_dialog.py:99 src/atbcmder/ui/copy_dialog.py:134
 #: src/atbcmder/ui/copy_dialog.py:371 src/atbcmder/ui/copy_dialog.py:375
@@ -8527,6 +8601,9 @@ msgstr "Parameter:"
 msgid "Parent Directory"
 msgstr "Übergeordnetes Verzeichnis"
 
+msgid "Password Mismatch"
+msgstr "Passwörter stimmen nicht überein"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Password Protected"
 msgstr "Passwortgeschützt"
@@ -8534,6 +8611,9 @@ msgstr "Passwortgeschützt"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:19
 msgid "Password Required"
 msgstr "Passwort erforderlich"
+
+msgid "Password Too Short"
+msgstr "Passwort zu kurz"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
 #: src/atbcmder/ui/archive_dlg.py:252 src/atbcmder/ui/archive_dlg.py:286
@@ -8737,6 +8817,9 @@ msgid ""
 msgstr ""
 "Bitte wählen Sie zwei Dateien zum Vergleichen aus (eine in jedem"
 " Panel oder zwei im aktiven Panel)."
+
+msgid "Please specify a destination file path."
+msgstr "Bitte geben Sie einen Zieldateipfad an."
 
 msgid "Please specify a directory path to analyze."
 msgstr "Bitte geben Sie einen Verzeichnispfad zur Analyse an."
@@ -9120,6 +9203,9 @@ msgstr "Erneut autorisieren..."
 
 msgid "Re-check"
 msgstr "Erneut prüfen"
+
+msgid "Re-enter password to confirm"
+msgstr "Passwort zur Bestätigung erneut eingeben"
 
 #: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
 #: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
@@ -12294,6 +12380,17 @@ msgstr ""
 " Sie eine Verbindung zu diesem Host herstellen und ihm vertrauen"
 "?\nDer Schlüssel wird unter ~/.ssh/known_hosts gespeichert."
 
+msgid ""
+"The backup file will contain UNENCRYPTED connection passwords an"
+"d cloud tokens.\n\nAnyone with access to this file will be able "
+"to read these credentials.\n\nAre you sure you want to proceed w"
+"ithout password protection?"
+msgstr ""
+"Die Sicherungsdatei wird UNVERSCHLÜSSELTE Verbindungspasswörter "
+"und Cloud-Token enthalten.\n\nJeder mit Zugriff auf diese Datei "
+"kann diese Anmeldedaten lesen.\n\nMöchten Sie wirklich ohne Pass"
+"wortschutz fortfahren?"
+
 msgid "The comparison list is currently empty."
 msgstr "Die Vergleichsliste ist derzeit leer."
 
@@ -12315,6 +12412,13 @@ msgstr ""
 "Das Dokument enthält Zeichen, die nicht in %(encoding)s kodiert "
 "werden können:\n%(Fehler)s\n\nBitte wählen Sie vor dem Speichern"
 " eine andere Kodierung (z. B. UTF-8)."
+
+msgid ""
+"The encryption passwords you entered do not match. Please re-ent"
+"er them."
+msgstr ""
+"Die eingegebenen Verschlüsselungspasswörter stimmen nicht überei"
+"n. Bitte erneut eingeben."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12361,6 +12465,16 @@ msgid "This PDF document is password-protected. Please enter the password:"
 msgstr ""
 "Dieses PDF-Dokument ist passwortgeschützt. Bitte geben Sie das P"
 "asswort ein:"
+
+msgid ""
+"This backup contains password-encrypted Keychain credentials.\nE"
+"nter password to decrypt and restore credentials\n(or click Canc"
+"el to skip credentials and restore only XML settings):"
+msgstr ""
+"Diese Sicherung enthält verschlüsselte Schlüsselbund-Anmeldedate"
+"n.\nPasswort zur Entschlüsselung und Wiederherstellung eingeben\"
+"n(oder Abbrechen wählen, um nur XML-Einstellungen wiederherzuste"
+"llen):"
 
 msgid "Thumbnail View"
 msgstr "Miniaturansicht"
@@ -12809,6 +12923,9 @@ msgstr "Letzte Auswahl rückgängig machen"
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
 msgstr "Auswahl rückgängig machen"
+
+msgid "Unencrypted Credentials Warning"
+msgstr "Warnung vor unverschlüsselten Anmeldedaten"
 
 #: src/atbcmder/ui/editor/window.py:238 src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"

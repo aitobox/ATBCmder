@@ -1362,6 +1362,9 @@ msgstr "后台文件复制与操作进度将显示在此处。"
 msgid "Backup"
 msgstr "备份"
 
+msgid "Backup Destination"
+msgstr "备份目标"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:106
 msgid "Backup Files"
 msgstr "备份文件"
@@ -2348,9 +2351,21 @@ msgstr "配置"
 msgid "Configuration / options"
 msgstr "配置 / 选项"
 
+msgid "Configuration and credentials successfully exported to %s"
+msgstr "配置与凭据已成功导出至 %s"
+
+msgid "Configuration exported to %s"
+msgstr "配置已导出至 %s"
+
 #: src/atbcmder/ui/main_window.py:4868
 msgid "Configuration exported to {0}"
 msgstr "配置已导出至 {0}"
+
+msgid "Configuration imported (%d passwords, %d cloud tokens restored)"
+msgstr "配置导入完成（已恢复 %d 个密码，%d 个网盘凭据）"
+
+msgid "Configuration imported from %s"
+msgstr "已从 %s 导入配置"
 
 #: src/atbcmder/ui/main_window.py:4898
 msgid "Configuration imported from {0}"
@@ -2592,6 +2607,9 @@ msgstr "覆盖现有文件前确认"
 
 msgid "Confirm overwrite of existing files (%d will be overwritten)"
 msgstr "确认覆盖已有文件 (共 %d 个文件将被覆盖)"
+
+msgid "Confirm:"
+msgstr "确认："
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:120 src/atbcmder/ui/sync_dirs_dlg.py:375
 msgid "Conflict"
@@ -3209,6 +3227,9 @@ msgstr "创建时间:"
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:100
 msgid "Creator:"
 msgstr "创建程序:"
+
+msgid "Credential Encryption (Optional)"
+msgstr "凭据加密 (可选)"
 
 msgid "Critical"
 msgstr "危险"
@@ -4267,6 +4288,9 @@ msgstr "编码错误"
 msgid "Encrypt archive header"
 msgstr "加密压缩包头部"
 
+msgid "Encrypted Credentials"
+msgstr "加密凭据"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "结尾 (输入的点 . 前的最后一个字符必须匹配)"
@@ -4555,6 +4579,9 @@ msgstr ""
 "步目录...）以及远程网络连接（网络 → 快速连接...）。访问 <a href=\"https://cmder.aitobox"
 ".com\">cmder.aitobox.com</a> 查阅完整指南。"
 
+msgid "Export"
+msgstr "导出"
+
 msgid "Export / Copy"
 msgstr "导出 / 复制"
 
@@ -4761,9 +4788,15 @@ msgstr "下载远程文件失败：%s"
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr "无法删除“%s”的只读标志：%s"
 
+msgid "Failed to export configuration: %s"
+msgstr "导出配置失败: %s"
+
 #: src/atbcmder/ui/main_window.py:4866
 msgid "Failed to export configuration: {0}"
 msgstr "导出配置失败: {0}"
+
+msgid "Failed to import configuration: %s"
+msgstr "导入配置失败: %s"
 
 #: src/atbcmder/ui/main_window.py:4889
 msgid "Failed to import configuration: {0}"
@@ -4796,6 +4829,9 @@ msgstr "处理 '%s' 失败：%s"
 
 msgid "Failed to process symlink '%s': %s"
 msgstr "无法处理符号链接“%s”：%s"
+
+msgid "Failed to read archive: %s"
+msgstr "读取备份文件失败: %s"
 
 #: src/atbcmder/core/file_ops.py:353 src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
@@ -5410,6 +5446,11 @@ msgstr "字体"
 #: src/atbcmder/core/commands/dummy_i18n.py:231
 msgid "Fonts configuration"
 msgstr "字体配置"
+
+msgid ""
+"For adequate security, the encryption password must be at least "
+"6 characters."
+msgstr "为确保足够的安全性，加密密码长度必须至少为 6 个字符。"
 
 msgid "For full documentation, visit:"
 msgstr "查阅完整文档，请访问："
@@ -6032,11 +6073,17 @@ msgstr "导入配置"
 msgid "Import configuration from file"
 msgstr "导入配置从文件"
 
+msgid ""
+"Importing will replace all current XML settings and merge saved "
+"connection passwords and cloud tokens into your Keychain. Contin"
+"ue?"
+msgstr "导入将覆盖当前所有 XML 设置，并将备份中的网络连接密码和网盘凭据合并导入到您的系统钥匙串中。是否继续？"
+
 #: src/atbcmder/ui/main_window.py:4879
 msgid ""
 "Importing will replace all current settings with the contents of"
 " the selected file. Continue?"
-msgstr "导入操作将使用所选文件的内容替换当前所有设置。是否继续？"
+msgstr "导入将用所选文件的内容替换当前所有设置。是否继续？"
 
 msgid ""
 "In the Mac App Store edition, macOS App Sandbox prevents scannin"
@@ -6049,6 +6096,11 @@ msgstr ""
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "在日志文件名中包含日期"
+
+msgid ""
+"Include network connection passwords and cloud credentials (Keyc"
+"hain)"
+msgstr "包含网络连接密码和网盘凭据 (钥匙串)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:435
@@ -6177,6 +6229,9 @@ msgstr "内部命令"
 #: src/atbcmder/core/commands/dummy_i18n.py:154
 msgid "InternalViewer"
 msgstr "内部查看器"
+
+msgid "Invalid Destination"
+msgstr "无效的目标路径"
 
 msgid "Invalid Directory"
 msgstr "无效目录"
@@ -6341,6 +6396,11 @@ msgstr "布局配置"
 
 msgid "Learn more ↗"
 msgstr "了解更多 ↗"
+
+msgid ""
+"Leave blank to export credentials unencrypted (a security warnin"
+"g will be shown)."
+msgstr "留空表示明文导出凭据（将显示安全警告）。"
 
 msgid "Left"
 msgstr "左"
@@ -8084,6 +8144,9 @@ msgstr "操作面板"
 msgid "Optional (ZIP only)"
 msgstr "可选 (仅 ZIP)"
 
+msgid "Optional encryption password"
+msgstr "可选加密密码"
+
 #: src/atbcmder/ui/main_window.py:656 src/atbcmder/ui/main_window.py:988
 #: src/atbcmder/ui/copy_dialog.py:99 src/atbcmder/ui/copy_dialog.py:134
 #: src/atbcmder/ui/copy_dialog.py:371 src/atbcmder/ui/copy_dialog.py:375
@@ -8272,6 +8335,9 @@ msgstr "参数:"
 msgid "Parent Directory"
 msgstr "上级目录"
 
+msgid "Password Mismatch"
+msgstr "密码不匹配"
+
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:135
 msgid "Password Protected"
 msgstr "受密码保护"
@@ -8279,6 +8345,9 @@ msgstr "受密码保护"
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:19
 msgid "Password Required"
 msgstr "需要密码"
+
+msgid "Password Too Short"
+msgstr "密码过短"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:139
 #: src/atbcmder/ui/archive_dlg.py:252 src/atbcmder/ui/archive_dlg.py:286
@@ -8468,6 +8537,9 @@ msgid ""
 "Please select two files to compare (one in each panel, or two in"
 " the active panel)."
 msgstr "请选择两个需要对比的文件（可在左右面板各选一个，或在当前面板中选中两个）。"
+
+msgid "Please specify a destination file path."
+msgstr "请指定目标文件路径。"
 
 msgid "Please specify a directory path to analyze."
 msgstr "请指定要分析的目录路径。"
@@ -8846,6 +8918,9 @@ msgstr "重新授权..."
 
 msgid "Re-check"
 msgstr "重新检查"
+
+msgid "Re-enter password to confirm"
+msgstr "再次输入密码确认"
 
 #: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
 #: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
@@ -11900,6 +11975,15 @@ msgstr ""
 "无法确认主机 '{host}' 的真实性。\n\n密钥类型: {key_type}\n指纹: {fp}\n\n您想连接并信任该主"
 "机吗？\n密钥将保存到 ~/.ssh/known_hosts。"
 
+msgid ""
+"The backup file will contain UNENCRYPTED connection passwords an"
+"d cloud tokens.\n\nAnyone with access to this file will be able "
+"to read these credentials.\n\nAre you sure you want to proceed w"
+"ithout password protection?"
+msgstr ""
+"备份文件将包含未加密的网络连接密码和网盘访问凭据。\n\n任何拥有此文件的人都可以直接读取这些密码与凭据。\n\n确定要在不设置"
+"密码保护的情况下继续导出吗？"
+
 msgid "The comparison list is currently empty."
 msgstr "比较列表当前为空。"
 
@@ -11916,6 +12000,11 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr "文档包含无法使用 %(encoding)s 编码的字符:\n%(error)s\n\n请在保存前选择其他编码 (如 UTF-8)。"
+
+msgid ""
+"The encryption passwords you entered do not match. Please re-ent"
+"er them."
+msgstr "您输入的加密密码不匹配，请重新输入。"
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -11949,6 +12038,12 @@ msgstr "仍有 %d 个文件操作在进行中。\n\n您确定要中断并退出�
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
 msgid "This PDF document is password-protected. Please enter the password:"
 msgstr "此 PDF 文档受密码保护。请输入密码："
+
+msgid ""
+"This backup contains password-encrypted Keychain credentials.\nE"
+"nter password to decrypt and restore credentials\n(or click Canc"
+"el to skip credentials and restore only XML settings):"
+msgstr "此备份包含受密码保护的钥匙串凭据。\n请输入密码以解密并恢复凭据\n（或点击“取消”跳过凭据仅恢复 XML 设置）:"
 
 msgid "Thumbnail View"
 msgstr "缩略图视图"
@@ -12384,6 +12479,9 @@ msgstr "撤销上次选择"
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
 msgstr "撤销选择"
+
+msgid "Unencrypted Credentials Warning"
+msgstr "明文凭据安全警告"
 
 #: src/atbcmder/ui/editor/window.py:238 src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"

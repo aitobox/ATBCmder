@@ -1,7 +1,26 @@
+import pytest
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QEvent
 from atbcmder.ui.main_window import MainWindow
 from atbcmder.core.config import Config
+
+
+@pytest.fixture(autouse=True)
+def clean_tray_and_hotkeys():
+    Config().set("ui", "minimize_to_tray", False)
+    yield
+    Config().set("ui", "minimize_to_tray", False)
+    app = QApplication.instance()
+    if app:
+        for widget in list(app.topLevelWidgets()):
+            if isinstance(widget, MainWindow):
+                if getattr(widget, "hotkey_worker", None):
+                    try:
+                        widget.hotkey_worker.stop()
+                    except Exception:
+                        pass
+                    widget.hotkey_worker = None
+                widget.close()
 
 def test_main_window_tray_initialization(qtbot):
     app = QApplication.instance() or QApplication([])
@@ -233,6 +252,9 @@ def test_main_window_global_hotkey_toggle_and_debounce(qtbot):
     win._on_global_hotkey()
     assert win.isVisible() is False
 
+    if getattr(win, "hotkey_worker", None):
+        win.hotkey_worker.stop()
+        win.hotkey_worker = None
     win.close()
 
 
@@ -258,4 +280,7 @@ def test_options_change_updates_minimize_to_tray_runtime(qtbot):
     assert win.hotkey_worker.isRunning() is True
 
     # Cleanup worker thread and window
+    if getattr(win, "hotkey_worker", None):
+        win.hotkey_worker.stop()
+        win.hotkey_worker = None
     win.close()

@@ -342,17 +342,16 @@ class GlobalHotkeyWorker(QObject):
         self.hotkey_triggered.emit()
 
     def stop(self) -> None:
-        if self._listener:
+        listener = self._listener
+        self._listener = None
+        if listener:
             try:
-                self._listener.stop()
+                listener.stop()
+                listener.join(timeout=1.0)
             except Exception as e:
                 logger.debug("Error stopping global hotkey listener: %s", e)
-            self._listener = None
 
     def wait(self, msecs: int = 1000) -> bool:
-        if self._listener is not None:
-            self._listener.join(timeout=msecs / 1000.0)
-            return not self._listener.is_alive()
         return True
 
 
@@ -8553,7 +8552,7 @@ class MainWindow(QMainWindow):
 
         if hasattr(self, 'hotkey_worker') and self.hotkey_worker:
             self.hotkey_worker.stop()
-            self.hotkey_worker.wait(500)
+            self.hotkey_worker = None
 
         for worker in tuple(self._semantic_workers):
             if worker.isRunning():

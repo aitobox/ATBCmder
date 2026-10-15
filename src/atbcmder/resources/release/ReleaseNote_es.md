@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.4
+CurrentVersion: 2.3.5
 
 Release Note:
 ===========
+
+## 2.3.5 (2026-10-15)
+
+- Integración nativa de almacenamiento en la nube Google Drive y Dropbox con OAuth 2.0: Soporte completo para los sistemas de archivos virtuales Google Drive (`gdrive://`) y Dropbox (`dropbox://`); incorporación de perfiles de nube en el Administrador de conexiones con credenciales personalizadas Client ID / Client Secret y autenticación ágil OAuth 2.0 en el navegador; optimización de rutas rápidas para transferencias en streaming, caché de cuota de disco y carga diferida con guardado automático de conexiones
+- Gestión de seguridad centralizada en el llavero y exportación/importación cifrada de credenciales: Reorganización del espacio de nombres del llavero de macOS para suprimir solicitudes redundantes al inicio y consolidar la persistencia de licencias y claves; nueva función de importación y exportación de credenciales cifradas con contraseña para migraciones seguras entre equipos, localizada en 31 idiomas
+- Refuerzo de estabilidad en Nuitka y mejoras en la compresión Zip en streaming: Corrección de fallos esporádicos al iniciar binarios generados con Nuitka y ampliación de las pruebas de humo automatizadas en CI; optimización del motor de streaming Zip del archivador y prevención del vaciado de paneles durante la invalidación de caché de nube
+- Solución de condiciones de carrera en el ordenamiento y guía detallada de configuración en la nube: Corrección de problemas de concurrencia en las pruebas de ordenamiento natural y de carpetas (Fixes #58); ampliación del capítulo 6 del manual de usuario con tutoriales paso a paso para configurar las API de Google Drive y Dropbox y recomendaciones de seguridad
 
 ## 2.3.4 (2026-10-13)
 

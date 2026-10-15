@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.4
+CurrentVersion: 2.3.5
 
 Release Note:
 ===========
+
+## 2.3.5 (2026-10-15)
+
+- Intégration native des VFS cloud Google Drive & Dropbox avec OAuth 2.0 : Prise en charge native des systèmes de fichiers virtuels Google Drive (`gdrive://`) et Dropbox (`dropbox://`) ; ajout d'onglets dédiés dans le gestionnaire de connexions avec support des identifiants personnalisés Client ID / Client Secret et authentification rapide OAuth 2.0 via le navigateur ; optimisation des flux directs de téléversement et téléchargement, de la mise en cache des quotas et du chargement différé des répertoires avec sauvegarde automatique
+- Gestion centralisée du trousseau d'accès et import/export chiffré des identifiants : Uniformisation des espaces de noms du trousseau pour éliminer les invites d'autorisation superflues au démarrage et fiabiliser la persistance des licences et identifiants ; nouvelle fonctionnalité d'exportation et d'importation chiffrée par mot de passe pour transférer sereinement les connexions entre appareils, disponible dans les 31 langues
+- Fiabilisation de l'exécution Nuitka et optimisation de la compression Zip en continu : Résolution des plantages rares au démarrage des exécutables Nuitka et extension des tests de fumée automatisés sur les paquets CI ; perfectionnement du moteur de compression Zip en continu et prévention des réinitialisations inopinées du panneau lors de l'invalidation du cache cloud
+- Correction des accès concurrents au tri et guide cloud détaillé : Élimination d'un problème de concurrence lors des tests de tri par dossier et de tri naturel (Fixes #58) ; enrichissement du chapitre 6 du guide d'utilisation avec des instructions détaillées pour la création des identifiants API Google Drive / Dropbox et les recommandations de sécurité OAuth
 
 ## 2.3.4 (2026-10-13)
 

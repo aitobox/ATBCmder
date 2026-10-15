@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.4
+CurrentVersion: 2.3.5
 
 Release Note:
 ===========
+
+## 2.3.5 (2026-10-15)
+
+- Native Integration von Google Drive & Dropbox Cloud-VFS mit OAuth 2.0: Vollständige Unterstützung für Google Drive (`gdrive://`) und Dropbox (`dropbox://`) als native virtuelle Dateisysteme; neuer Konfigurationsbereich im Verbindungsmanager mit Unterstützung für benutzerdefinierte Client-ID / Client-Secret-Schlüssel und browserbasierte 1-Klick-OAuth-2.0-Autorisierung; optimierte Streaming-Uploads/-Downloads, Quota-Caching und verzögertes Laden von Verzeichnissen mit automatischer Profilspeicherung
+- Zentrale Schlüsselbund-Sicherheitsverwaltung & verschlüsselter Import/Export von Anmeldedaten: Bereinigung der macOS-Schlüsselbund-Namespaces zur Beseitigung störender Startabfragen und Absicherung von Anmeldedaten und Lizenzen; neue kennwortgeschützte Export- und Importfunktion für gespeicherte Zugangsdaten zur sicheren geräteübergreifenden Migration inklusive Lokalisierung in allen 31 Sprachen
+- Nuitka-Laufzeitstabilität & Verbesserungen bei Zip-Streaming-Kompression: Behebung sporadischer Abstürze in Nuitka-Standalone-Builds und Ausbau automatisierter Smoke-Tests in CI-Pipelines; Verfeinerung der Zip-Streaming-Verarbeitung im Archivsystem und Behebung unerwünschter Listenleerungen bei Cloud-Cache-Aktualisierungen
+- Behebung von Sortier-Race-Conditions & umfassende Cloud-Anleitungen: Beseitigung von Timing-Problemen bei Verzeichnis- und natürlicher Sortierung (Fixes #58); Erweiterung von Kapitel 6 des Benutzerhandbuchs um detaillierte Schritt-für-Schritt-Anleitungen für die API-Einrichtung von Google Drive und Dropbox sowie Sicherheitshinweise
 
 ## 2.3.4 (2026-10-13)
 

@@ -30,7 +30,7 @@ jobs:
   build-matrix:
     name: Build ${{ matrix.target }}
     runs-on: ${{ (matrix.arch == 'arm64' && inputs.arm_runner == 'self-hosted') && fromJSON('["self-hosted", "macOS", "ARM64"]') || ((matrix.arch == 'arm64' && inputs.arm_runner == 'cloud') && 'macos-14' || matrix.os) }}
-    timeout-minutes: 36000
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -80,15 +80,15 @@ jobs:
           path: |
             ~/Library/Caches/Nuitka
             ~/.ccache
-          key: ${{ runner.os }}-${{ matrix.arch }}-nuitka-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+          key: ${{ runner.os }}-${{ matrix.arch }}-nuitka-4.2.2-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
           restore-keys: |
-            ${{ runner.os }}-${{ matrix.arch }}-nuitka-
+            ${{ runner.os }}-${{ matrix.arch }}-nuitka-4.2.2-
 
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e .
-          pip install nuitka ebooklib
+          pip install 'nuitka==4.2.2' ebooklib
 
       - name: Configure Ephemeral Keychain & Certificates
         run: ./scripts/ci/setup_keychain.sh
@@ -198,7 +198,7 @@ jobs:
     name: Assemble & Sign Universal PKG
     needs: build-matrix
     runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-14' }}
-    timeout-minutes: 60
+    timeout-minutes: 45
 
     steps:
       - name: Check out repository
@@ -372,7 +372,7 @@ jobs:
     name: Publish GitHub Release
     needs: [build-matrix, build-universal-pkg]
     runs-on: macos-14
-    timeout-minutes: 60
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository

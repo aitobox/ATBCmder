@@ -59,15 +59,15 @@ jobs:
           path: |
             ~/Library/Caches/Nuitka
             ~/.ccache
-          key: ${{ runner.os }}-x86_64-nuitka-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
+          key: ${{ runner.os }}-x86_64-nuitka-4.2.2-${{ hashFiles('src/**/*.py', 'pyproject.toml') }}
           restore-keys: |
-            ${{ runner.os }}-x86_64-nuitka-
+            ${{ runner.os }}-x86_64-nuitka-4.2.2-
 
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e .
-          pip install nuitka ebooklib
+          pip install 'nuitka==4.2.2' ebooklib
 
       - name: Configure Ephemeral Keychain & Certificates
         if: ${{ !inputs.skip_signing }}

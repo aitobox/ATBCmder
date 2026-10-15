@@ -48,6 +48,7 @@ def test_release_workflow_syntax():
     assert 'LDFLAGS: "-Wl,-needed_framework,AppKit"' in workflow_text
     assert "PySide6>=6.8.0" not in workflow_text
     assert "ebooklib" in workflow_text
+    assert "nuitka==4.2.2" in workflow_text
     assert "rm -rf build/" in workflow_text
 
 def test_testx86_workflow_syntax():

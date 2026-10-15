@@ -88,6 +88,45 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
 ]
 
 
+def check_qt_signals_and_freelist_integrity() -> None:
+    """Verify Qt signal connections and compiler freelist integrity.
+
+    Guards against compiler freelist corruption regressions (such as Nuitka 4.3's
+    `doesCompiledMethodLeak` bug where temporary compiled slots connected to
+    `QObject.destroyed` trigger extra Py_DECREFs upon C++ object deallocation,
+    corrupting `free_list_functions` to 0xffffffffffffffff and causing SIGSEGV).
+    """
+    from PySide6.QtCore import QObject, Signal, QTimer
+
+    class _ProbeEmitter(QObject):
+        sig = Signal()
+
+    class _ProbeReceiver(QObject):
+        def __init__(self):
+            super().__init__()
+            self.called = False
+
+        def on_sig(self):
+            self.called = True
+
+    emitter = _ProbeEmitter()
+    receiver = _ProbeReceiver()
+    emitter.sig.connect(receiver.on_sig)
+    emitter.sig.emit()
+    assert receiver.called, "Probe signal slot was not called!"
+    emitter.sig.disconnect(receiver.on_sig)
+
+    QTimer.singleShot(0, receiver.on_sig)
+
+    del emitter, receiver
+
+    # Verify that allocating new compiled functions after signal operations does not crash
+    for i in range(10):
+        def _dummy(val: int = i) -> int:
+            return val * 2
+        assert _dummy(5) == 10
+
+
 def run_smoke_test() -> int:
     """Run all smoke test checks and report results."""
     print("==================================================")
@@ -109,6 +148,15 @@ def run_smoke_test() -> int:
         except Exception as e:
             failed.append((check, str(e)))
             print(f"  ❌ [FAIL] {desc}: {e}")
+
+    # Runtime Qt signal connection and compiler freelist integrity check
+    try:
+        check_qt_signals_and_freelist_integrity()
+        passed += 1
+        print("  ✅ [PASS] Qt Signal/Slot & Compiler Freelist Integrity")
+    except Exception as e:
+        failed.append((ModuleCheck("PySide6.QtCore", "Signal", "Qt Signal/Slot & Compiler Freelist"), str(e)))
+        print(f"  ❌ [FAIL] Qt Signal/Slot & Compiler Freelist Integrity: {e}")
 
     print("--------------------------------------------------")
     if failed:

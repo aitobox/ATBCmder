@@ -151,9 +151,9 @@ Do not output the code immediately. Pause and internally review your logic: "Are
 ## Remember
 
 This is a port, not a redesign. When implementing a Pascal feature:
-1. Read the Pascal source in `src/` or `units/` for reference.
+1. Read the Pascal source in `.doublecmd/` for reference.
 2. Match the behavior, not the implementation language.
 3. Use idiomatic Python + Qt patterns, not transliterated Pascal.
 4. Add tests alongside implementation.
-5. **i18n is Mandatory**: No matter what function you complete, always wrap user-facing strings for translation.
+5. **i18n is Mandatory**: For all new features, wrap 100% of UI control text (buttons, menus, tooltips, dialogs) in `tr()`/`safe_tr()` and provide vivid, accurate, and idiomatic translations (所有控件文字均须实现形象准确的地道翻译，严禁生硬机翻或中英混杂). Always implement `retranslate_ui`.
 6. **Be Comprehensive, Not Lazy**: Anticipate problems before the user finds them. Handle name conflicts, missing permissions, and empty states proactively. Don't wait for explicit instructions to write robust code.

@@ -78,7 +78,7 @@ Depending on the operational domain, `vfs://` URIs take one of two standard form
    vfs://webdavs://user@cloud.mycompany.com:443/remote.php/dav/files/user/
    ```
 
-   - **Scheme Specifier**: Identifies the transport driver (`sftp`, `ftp`, `ftps`, `smb`, `webdav`, `webdavs`, `gdrive`).
+   - **Scheme Specifier**: Identifies the transport driver (`sftp`, `ftp`, `ftps`, `smb`, `webdav`, `webdavs`, `gdrive`, `dropbox`).
    - **Authentication**: Encodes user credentials and target port.
    - **Remote Target**: Resolves absolute directory and file paths on the remote host.
 
@@ -327,6 +327,7 @@ ATBCmder solves this by treating **Google Drive as a live virtual drive (`gdrive
 To protect your privacy and security, Google does not permit third-party desktop apps to ask for your Google account password directly. Instead, Google uses **OAuth 2.0 authorization**.
 
 By creating your own free OAuth credentials in the Google Cloud Console:
+
 - **100% Private & Direct**: Your data flows directly between your Mac and Google's official servers. No third party or intermediary server ever sees your files or credentials.
 - **Dedicated Speed & Quota**: You get your own private API bandwidth without sharing rate limits with thousands of other users.
 - **Revocable Anytime**: You remain in total control. You can revoke ATBCmder's access with a single click in your Google Account security dashboard at any time.
@@ -374,6 +375,7 @@ When you view connected third-party applications in your Google Account security
 
 ##### Why Does Google Show a Specific Organization Name?
 The **"Access granted to" (访问权限授予对象)** line is automatically determined by Google based on the **Google Cloud Organization** (or Google Workspace account) that owns the GCP project where your OAuth Client ID was created:
+
 - If your Client ID was created in a Google Cloud project under a third-party organization (such as `oplist.org`), Google will show that organization's domain to notify the user who owns the API client.
 - If the project was created under a personal Google account, Google displays your developer contact identity.
 
@@ -457,6 +459,7 @@ ATBCmder treats **Dropbox as a live virtual drive (`dropbox://`)**, allowing you
 To protect your privacy and security, Dropbox does not permit third-party desktop tools to ask for or store your Dropbox account password. Instead, Dropbox uses **OAuth 2.0 authorization**.
 
 By creating your own free developer App Key and App Secret in the official Dropbox App Console:
+
 - **100% Private & Direct**: Your data flows directly between your Mac and Dropbox's official servers. No third-party proxy or intermediary server ever sees your files or credentials.
 - **Dedicated Speed & Quota**: You get your own private API bandwidth without sharing rate limits with any other users.
 - **Revocable Anytime**: You remain in total control. You can revoke ATBCmder's access with a single click in your Dropbox account security settings at any time.
@@ -497,6 +500,7 @@ Once your app is created, you will be taken to its dashboard. Click the **Settin
      ```
      http://127.0.0.1:53682/callback
      ```
+
    - Click the **Add** button next to the input box.  
    *(Why this is needed: ATBCmder runs a secure local loopback listener on port 53682 during authorization. Registering this URI allows Dropbox to securely return authorization back to ATBCmder with one click).*
 2. **Allow Public Clients (PKCE)**:

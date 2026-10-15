@@ -379,7 +379,10 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
 
     def mv(self, path1: str, path2: str, **kwargs: Any) -> None:
         if not self.driver.rename(path1, path2):
-            raise OSError(f"Failed to move {path1} to {path2}")
+            err = getattr(self.driver, "last_error", "") or f"Failed to move {path1} to {path2}"
+            raise OSError(err)
+        self.invalidate_cache(posixpath.dirname(path1))
+        self.invalidate_cache(posixpath.dirname(path2))
 
     def _open(
         self,

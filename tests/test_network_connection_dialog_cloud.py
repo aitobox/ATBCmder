@@ -164,5 +164,28 @@ def test_network_connection_dialog_oauth_row_ordered_below_credentials(qapp):
     assert oauth_row < user_row
 
 
+def test_dialog_dropbox_tooltip(qapp):
+    """Verify Dropbox setup step instructions in tooltip and fixed port for OAuth loopback."""
+    from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
+    dlg = NetworkConnectionDialog()
+    dlg.scheme_combo.setCurrentText("dropbox")
+
+    tip = dlg.client_id_edit.toolTip()
+    assert "Dropbox App Console" in tip
+    assert "files.metadata.read" in tip
+    assert "53682" in tip
+    assert dlg.oauth_help_label.toolTip() == tip
+    assert dlg.client_secret_edit.toolTip() == tip
+    assert dlg.oauth_btn.toolTip() == tip
+
+    cmd_dlg = ConnectionManagerDialog()
+    cmd_dlg._edit.scheme_combo.setCurrentText("dropbox")
+    panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
+    assert "Dropbox App Console" in panel_tip
+    assert "53682" in panel_tip
+    assert cmd_dlg._edit.oauth_help_label.toolTip() == panel_tip
+
+
+
 
 

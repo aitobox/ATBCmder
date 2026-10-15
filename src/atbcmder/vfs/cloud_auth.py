@@ -149,8 +149,8 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
 
         # Ignore browser side-requests (favicon.ico, robots.txt, etc.) —
-        # only the /callback path carries a meaningful OAuth response.
-        if not parsed.path.startswith("/callback"):
+        # only the /callback path or root path carrying OAuth query parameters is accepted.
+        if not (parsed.path.startswith("/callback") or parsed.path == "/"):
             self.send_response(404)
             self.send_header("Content-Length", "0")
             self.end_headers()
@@ -161,6 +161,13 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
         code = params.get("code", [""])[0]
         state = params.get("state", [""])[0]
         error = params.get("error", [""])[0]
+
+        # Ignore root requests without code/error (e.g. browser favicon or empty hits)
+        if not code and not error:
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
 
         result_box = getattr(self.server, "result_box", {})
         expected_state = getattr(self.server, "expected_state", "")
@@ -248,18 +255,32 @@ class CloudAuthManager:
 
     # --- Ephemeral Loopback Server -------------------------------------------
 
-    def create_loopback_server(self, state: str, timeout: int = 300) -> dict[str, Any]:
-        """Create and bind an HTTP server on 127.0.0.1 on a random available port."""
-        server = http.server.HTTPServer(("127.0.0.1", 0), _OAuthCallbackHandler)
+    def create_loopback_server(self, state: str, timeout: int = 300, port: int = 0) -> dict[str, Any]:
+        """Create and bind an HTTP server on 127.0.0.1.
+
+        If *port* > 0, attempts to bind to that fixed port first (e.g. 53682 for Dropbox).
+        If the fixed port is unavailable, falls back to an ephemeral system-assigned port.
+        """
+        server: Optional[http.server.HTTPServer] = None
+        if port > 0:
+            for p in (port, port + 1, port + 2):
+                try:
+                    server = http.server.HTTPServer(("127.0.0.1", p), _OAuthCallbackHandler)
+                    break
+                except OSError:
+                    continue
+        if server is None:
+            server = http.server.HTTPServer(("127.0.0.1", 0), _OAuthCallbackHandler)
+
         server.timeout = float(timeout)
         result_box: dict[str, Any] = {}
         server.result_box = result_box  # type: ignore[attr-defined]
         server.expected_state = state  # type: ignore[attr-defined]
 
-        port = server.server_address[1]
+        actual_port = server.server_address[1]
         return {
             "server": server,
-            "port": port,
+            "port": actual_port,
             "state": state,
             "timeout": timeout,
             "result_box": result_box,
@@ -452,11 +473,11 @@ class CloudAuthManager:
             access_token = token_resp.get("access_token", "")
             refresh_token = token_resp.get("refresh_token", "")
 
-            email = "dropbox_user"
+            email = token_resp.get("account_id", "") or "dropbox_user"
             try:
                 dbx = dropbox.Dropbox(access_token)
                 account_info = dbx.users_get_current_account()
-                email = account_info.email or account_info.account_id
+                email = account_info.email or account_info.account_id or email
             except Exception as e:
                 logger.warning("Could not fetch Dropbox user email: %s", e)
 

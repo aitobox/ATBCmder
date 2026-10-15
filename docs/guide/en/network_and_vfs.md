@@ -274,6 +274,7 @@ ATBCmder includes a multi-protocol network client engine capable of mounting, br
 | **`webdav://`** | `80` | HTTP WebDAV | Basic, Digest Authentication | Web servers, local network storage |
 | **`webdavs://`** | `443` | HTTPS WebDAV | SSL-Encrypted Basic / Digest Auth | Nextcloud, ownCloud, commercial cloud storage |
 | **`gdrive://`** | `443` | Google Drive API | OAuth2 Token Authorization | Google Drive cloud drives and shared folders |
+| **`dropbox://`** | `443` | Dropbox API v2 | OAuth2 Token Authorization | Dropbox personal and team cloud folders |
 
 ---
 
@@ -445,6 +446,83 @@ Once connected, Google Drive behaves just like any normal folder:
 
 ---
 
+### 6.4 Dropbox Cloud Storage: Plain-English Setup Guide
+
+Like Google Drive, accessing Dropbox directly inside ATBCmder gives you the freedom to browse, upload, and organize cloud files without needing to sync hundreds of gigabytes to your local Mac SSD.
+
+ATBCmder treats **Dropbox as a virtual drive (`dropbox://`)**, allowing you to preview photos and documents with `F3`, stream chunked uploads and downloads with `F5`, and monitor your real-time cloud storage quota right inside the toolbar.
+
+#### Why Do I Need an "App Key" and "App Secret"?
+
+Dropbox requires **OAuth 2.0 authorization** to ensure third-party desktop tools never see or store your account password. By generating your own private App Key and App Secret in the free Dropbox Developer Console, you maintain complete ownership over your account's API quota and security permissions.
+
+#### Step 1: Create an App in Dropbox App Console (2 Minutes)
+
+1. Open the [Dropbox App Console](https://www.dropbox.com/developers/apps) in your browser and sign in with your Dropbox account.
+2. Click the blue **Create app** button in the top-right corner.
+3. Configure your app settings:
+   - **Choose an API**: Select **Scoped access**.
+   - **Choose the type of access**: Select **Full Dropbox** (allows browsing all folders in your Dropbox) or **App folder** (restricts ATBCmder to an isolated sandbox under `/Apps/YourAppName`).
+   - **Name your app**: Enter a unique name (e.g., `ATBCmder-YourName`).
+4. Click **Create app**.
+5. **Set Required Permissions (Crucial)**:
+   - Click the **Permissions** tab at the top of your newly created app page.
+   - Under **Files and folders**, check the following permissions:
+     - `files.metadata.read`
+     - `files.content.read`
+     - `files.content.write`
+   - Under **Account info**, check:
+     - `account_info.read` *(allows ATBCmder to automatically display your account email upon connecting)*.
+   - Scroll to the bottom and click the blue **Submit** button to save permissions.
+6. **Set Redirect URI (Crucial)**:
+   - Click the **Settings** tab.
+   - Scroll down to the **OAuth 2** section and locate **Redirect URIs**.
+   - In the text field, enter exactly:
+     ```
+     http://127.0.0.1:53682/callback
+     ```
+   - Click the **Add** button.  
+   *(Note: ATBCmder's local authorization loopback server listens on port 53682. Registering this URI allows Dropbox to securely return authorization back to ATBCmder with one click).*
+7. **Copy Your App Key & App Secret**:
+   - In the **Settings** tab, find **App key** and copy it.
+   - Directly below, find **App secret**, click **Show**, and copy the secret key.
+
+---
+
+#### Step 2: Add Dropbox in ATBCmder
+
+1. In ATBCmder, open **Network ➔ Manage Connections...** from the menu bar.
+2. Click **`+ New`** in the bottom-left corner.
+3. In the form on the right:
+   - **Label**: Enter a friendly name (e.g., `My Dropbox` or `Team Dropbox`).
+   - **Protocol**: Select **`dropbox`** from the dropdown menu.
+   - **App Key**: Paste the App Key you copied from Dropbox.
+   - **App Secret**: Paste the App Secret you copied from Dropbox.
+4. Click the **Log in with Browser...** (or **Re-authorize...**) button.
+   - ATBCmder opens your default browser to the official Dropbox consent page.
+   - Review the requested permissions and click **Allow / Continue**.
+   - Once confirmed, return to ATBCmder. The dialog updates to show:  
+     `✓ Authorized (your_account@email.com)`!
+5. Click **💾 Save**, then click **🔗 Connect** (or double-click the connection in the left list).
+6. A new panel tab opens immediately pointing to:
+   ```
+   vfs://dropbox://your_account@email.com//
+   ```
+   All your Dropbox files and folders are now available for dual-panel file management!
+
+---
+
+#### Step 3: Working with Dropbox Like a Local Drive
+
+- **Streaming Transfers (`F5`)**: Upload and download large files with non-blocking chunked streaming sessions and real-time percentage progress.
+- **Instant Preview (`F3`)**: Select pictures, text files, or PDFs and press `F3` to inspect them in the Universal Lister without saving them to disk.
+- **Recursive Directory Creation**: Creating folders (`F7`) or uploading deep directory trees automatically builds intermediate parent folders without errors.
+- **Live Cloud Storage Meter**: Your remaining Dropbox space is displayed in real time in the top-right toolbar (e.g., `1.8 GB free of 2.0 GB`).
+- **Instant Refresh (`F9` / `Ctrl+R`)**: Fetch the latest remote changes and sync storage quota with a single keystroke.
+- **Hardware-Backed Security**: Tokens and secrets are encrypted in the macOS Keychain (`ATBCmder_VFS`) via Apple's hardware Secure Enclave.
+
+---
+
 ## 7. Quick Connect vs. Connection Manager
 
 ATBCmder provides two flexible mechanisms for connecting to remote hosts: **Quick Connect** for fast, temporary sessions, and **Connection Manager** for persistent, categorized server bookmarks.
@@ -455,7 +533,7 @@ When you need to quickly access a server without cluttering your permanent confi
 
 1. Choose **Network ➔ Quick Connect...** (or execute command `cm_NetworkConnect`).
 2. The lightweight connection prompt appears:
-   - **Protocol**: Select `sftp`, `ftp`, `ftps`, `smb`, `webdav`, `webdavs`, or `gdrive`.
+   - **Protocol**: Select `sftp`, `ftp`, `ftps`, `smb`, `webdav`, `webdavs`, `gdrive`, or `dropbox`.
    - **Host & Port**: Enter the server address (port auto-populates default values).
    - **Username & Password**: Input connection credentials.
    - **Remote Path**: Starting remote directory (default: `/`).

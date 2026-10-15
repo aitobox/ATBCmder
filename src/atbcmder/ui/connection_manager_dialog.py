@@ -345,8 +345,9 @@ class _EditPanel(QWidget):
                 )
                 tip = tr(
                     "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-                    "Create an app with Full Dropbox access;\n"
-                    "Add redirect URI: http://127.0.0.1;\n"
+                    "Create an app with Scoped access and Full Dropbox access;\n"
+                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+                    "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
                     "Copy the generated App Key and App Secret."
                 )
                 self.oauth_help_label.setToolTip(tip)
@@ -416,7 +417,12 @@ class _EditPanel(QWidget):
             else:
                 msg = tr(
                     "Dropbox requires a registered App Key.\n\n"
-                    "Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+                    "To authorize access:\n"
+                    "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+                    "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+                    "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+                    "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
                 )
             QMessageBox.warning(self, tr("OAuth Credentials Required"), msg)
             self.client_id_edit.setFocus()
@@ -431,6 +437,8 @@ class _EditPanel(QWidget):
         self.oauth_btn.setText(tr("Waiting for browser authorization..."))
         if scheme == "gdrive":
             self.oauth_status_label.setText(tr("Browser opened. If a security warning appears, expand options and click 'Continue anyway'."))
+        elif scheme == "dropbox":
+            self.oauth_status_label.setText(tr("Browser opened. Please grant access in your browser to authorize ATBCmder."))
         self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
         self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
         self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)

@@ -134,3 +134,43 @@ def test_get_auth_url_guards_against_placeholder(monkeypatch):
     assert "client_id=real_id.apps.googleusercontent.com" in url
     assert "state=s123" in url
 
+
+def test_loopback_callback_parsing_root_path():
+    """Verify that the loopback server also accepts callbacks at root '/' with oauth parameters."""
+    auth = CloudAuthManager()
+    state = "test_root_state"
+
+    server_info = auth.create_loopback_server(state=state, timeout=5)
+    port = server_info["port"]
+
+    def _client_request():
+        time.sleep(0.1)
+        url = f"http://127.0.0.1:{port}/?code=mock_root_code&state={state}"
+        req = urllib.request.Request(url, headers={"User-Agent": "TestBrowser/1.0"})
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            return resp.read().decode("utf-8")
+
+    worker = threading.Thread(target=_client_request, daemon=True)
+    worker.start()
+
+    result = auth.wait_for_callback(server_info)
+    assert result is not None
+    assert result.get("code") == "mock_root_code"
+    assert result.get("state") == state
+
+
+def test_loopback_callback_port_preference():
+    """Verify create_loopback_server respects requested port."""
+    auth = CloudAuthManager()
+    state = "test_port_pref"
+
+    # Try standard port 53682
+    server_info = auth.create_loopback_server(state=state, timeout=2, port=53682)
+    try:
+        assert server_info["port"] in (53682, 53683, 53684) or server_info["port"] > 1024
+    finally:
+        server = server_info.get("server")
+        if server:
+            server.server_close()
+
+

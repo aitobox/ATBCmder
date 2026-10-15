@@ -216,3 +216,106 @@ def test_dropbox_upload_invalidates_quota_time(mock_dropbox, tmp_path):
     vfs.remove("/data.bin")
     assert vfs._storage_quota_time == 0.0
 
+
+def test_dropbox_invalidate_cache(mock_dropbox):
+    """Verify that invalidate_cache resets storage quota and timestamp."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    vfs._storage_quota = (1000, 500, 500)
+    vfs._storage_quota_time = 99999.0
+
+    vfs.invalidate_cache()
+    assert vfs._storage_quota == (0, 0, 0)
+    assert vfs._storage_quota_time == 0.0
+
+
+def test_dropbox_stat_not_found_does_not_pollute_last_error(mock_dropbox):
+    """Verify stat returns None on not_found without polluting last_error."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    mock_dropbox.files_get_metadata.side_effect = Exception("path/not_found/...")
+    st = vfs.stat("/missing_file.txt")
+    assert st is None
+    assert vfs.last_error == ""
+
+
+def test_dropbox_makedirs_recursive(mock_dropbox):
+    """Verify makedirs creates parent directories in sequence."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    # Neither exists initially
+    mock_dropbox.files_get_metadata.side_effect = Exception("path/not_found/...")
+
+    created_paths = []
+    def fake_create(p):
+        created_paths.append(p)
+        return MagicMock()
+    mock_dropbox.files_create_folder_v2.side_effect = fake_create
+
+    ok = vfs.makedirs("/A/B/C")
+    assert ok is True
+    assert created_paths == ["/A", "/A/B", "/A/B/C"]
+
+
+def test_dropbox_download_chunked_streaming(mock_dropbox, tmp_path):
+    """Verify download streams chunks with progress callback."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    mock_meta = MagicMock()
+    mock_meta.size = 20
+    mock_resp = MagicMock()
+    mock_resp.iter_content.return_value = [b"1234567890", b"0987654321"]
+    mock_dropbox.files_download.return_value = (mock_meta, mock_resp)
+
+    dest_file = tmp_path / "downloaded.dat"
+    progress_calls = []
+
+    def on_progress(done, total):
+        progress_calls.append((done, total))
+
+    ok = vfs.download("/test.dat", str(dest_file), progress_callback=on_progress)
+    assert ok is True
+    assert dest_file.read_bytes() == b"12345678900987654321"
+    assert progress_calls == [(10, 20), (20, 20)]
+    assert mock_resp.close.called
+
+
+def test_dropbox_listdir_opportunistic_quota_refresh(mock_dropbox):
+    """Verify listdir refreshes quota if cached quota is older than 120s."""
+    import time
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    page = MagicMock()
+    page.has_more = False
+    page.entries = []
+    mock_dropbox.files_list_folder.return_value = page
+
+    space_mock = MagicMock()
+    space_mock.used = 100
+    alloc_mock = MagicMock()
+    alloc_mock.is_individual.return_value = True
+    alloc_mock.is_team.return_value = False
+    alloc_mock.get_individual.return_value.allocated = 1000
+    space_mock.allocation = alloc_mock
+    mock_dropbox.users_get_space_usage.return_value = space_mock
+
+    # Set quota time to ancient
+    vfs._storage_quota_time = time.time() - 200
+    mock_dropbox.users_get_space_usage.reset_mock()
+
+    entries = vfs.listdir("/")
+    assert entries == []
+    assert mock_dropbox.users_get_space_usage.called
+    assert vfs._storage_quota == (1000, 100, 900)
+
+

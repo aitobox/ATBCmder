@@ -4,6 +4,7 @@ Dropbox VFS driver backed by official dropbox SDK.
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import os
 import posixpath
@@ -146,7 +147,8 @@ class DropboxVFS(BaseNetworkVFS):
     def invalidate_cache(self, path: Optional[str] = None) -> None:
         """Invalidate any cached state for path or entire Dropbox VFS."""
         with self._lock:
-            pass
+            self._storage_quota = (0, 0, 0)
+            self._storage_quota_time = 0.0
 
     # --- Storage Quota --------------------------------------------------------
 
@@ -225,6 +227,12 @@ class DropboxVFS(BaseNetworkVFS):
             entries: list[RemoteEntry] = []
 
             try:
+                if time.time() - self._storage_quota_time > 120 and self._client:
+                    try:
+                        self._update_storage_quota()
+                    except Exception:
+                        pass
+
                 res = self._retry(lambda: self._client.files_list_folder(dbx_path))
                 while True:
                     for item in res.entries:
@@ -292,6 +300,9 @@ class DropboxVFS(BaseNetworkVFS):
                     mtime=mtime,
                 )
             except Exception as ex:
+                err_str = str(ex).lower()
+                if "not_found" in err_str or "path_lookup/not_found" in err_str:
+                    return None
                 self.last_error = str(ex)
                 return None
 
@@ -310,10 +321,19 @@ class DropboxVFS(BaseNetworkVFS):
             dbx_path = self._normalize_path(remote_path)
             try:
                 os.makedirs(os.path.dirname(os.path.abspath(local_path)), exist_ok=True)
-                self._client.files_download_to_file(local_path, dbx_path)
-                if progress_callback:
-                    size = os.path.getsize(local_path)
-                    progress_callback(size, size)
+                md, resp = self._client.files_download(dbx_path)
+                total_size = getattr(md, "size", 0) or 0
+                downloaded = 0
+                with contextlib.closing(resp):
+                    with open(local_path, "wb") as f:
+                        for chunk in resp.iter_content(chunk_size=CHUNK_SIZE):
+                            if chunk:
+                                f.write(chunk)
+                                downloaded += len(chunk)
+                                if progress_callback:
+                                    progress_callback(downloaded, total_size or downloaded)
+                if progress_callback and (total_size == 0 or downloaded == 0):
+                    progress_callback(total_size, total_size)
                 return True
             except Exception as ex:
                 self.last_error = str(ex)
@@ -397,6 +417,33 @@ class DropboxVFS(BaseNetworkVFS):
                     return True
                 self.last_error = str(ex)
                 return False
+
+    def makedirs(self, path: str, exist_ok: bool = True) -> bool:
+        """Recursively create folders in Dropbox."""
+        with self._lock:
+            if not self._connected or not self._client:
+                return False
+
+            dbx_path = self._normalize_path(path)
+            if dbx_path == "":
+                return True
+
+            parts = [p for p in dbx_path.split("/") if p]
+            curr = ""
+            for part in parts:
+                curr = f"{curr}/{part}"
+                st = self.stat(curr)
+                if st:
+                    if not st.is_dir:
+                        self.last_error = tr("Path exists and is not a directory: %s") % curr
+                        return False
+                else:
+                    if not self.mkdir(curr):
+                        st_after = self.stat(curr)
+                        if st_after and st_after.is_dir:
+                            continue
+                        return False
+            return True
 
     def remove(self, path: str) -> bool:
         with self._lock:

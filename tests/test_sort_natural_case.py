@@ -20,15 +20,25 @@ def _make_model_with_names(tmp_path, names: list[str]) -> FileSystemModel:
     return model
 
 
-def _wait(model, qtbot):
-    qtbot.waitUntil(
-        lambda: model.current_path != "" and (model._loader is None or not model._loader.isRunning()),
-        timeout=5000,
-    )
-
-
 def _names(model) -> list[str]:
     return [e.name for e in model._entries if e.name != ".."]
+
+
+def _wait(model, qtbot, expected_count: int | None = None):
+    from atbcmder.utils.qt_utils import is_thread_running
+
+    if expected_count is not None:
+        qtbot.waitUntil(
+            lambda: len(_names(model)) == expected_count and not model.is_loading,
+            timeout=5000,
+        )
+    else:
+        qtbot.waitUntil(
+            lambda: len(_names(model)) > 0 and not model.is_loading,
+            timeout=5000,
+        )
+    if is_thread_running(model._loader):
+        model._loader.wait(2000)
 
 
 def _sort_with_cfg(model, col, order, cfg_overrides: dict):
@@ -47,7 +57,7 @@ class TestSortNatural:
         """Natural sort: file2 < file10, not file10 < file2 (lexicographic)."""
         names = ["file10.txt", "file2.txt", "file1.txt", "file20.txt"]
         model = _make_model_with_names(tmp_path, names)
-        _wait(model, qtbot)
+        _wait(model, qtbot, len(names))
         _sort_with_cfg(model, COL_NAME, Qt.SortOrder.AscendingOrder,
                        {"sort_natural": True, "sort_case_sensitive": False,
                         "sort_folder_mode": "folders_first"})
@@ -58,7 +68,7 @@ class TestSortNatural:
         """Default (sort_natural=False): lexicographic → file10 before file2."""
         names = ["file10.txt", "file2.txt", "file1.txt"]
         model = _make_model_with_names(tmp_path, names)
-        _wait(model, qtbot)
+        _wait(model, qtbot, len(names))
         _sort_with_cfg(model, COL_NAME, Qt.SortOrder.AscendingOrder,
                        {"sort_natural": False, "sort_case_sensitive": False,
                         "sort_folder_mode": "folders_first"})
@@ -71,7 +81,7 @@ class TestSortCaseSensitive:
         """Default (case_sensitive=False): lower() applied so 'a' < 'b' regardless of case."""
         names = ["banana.txt", "cherry.txt", "apricot.txt"]
         model = _make_model_with_names(tmp_path, names)
-        _wait(model, qtbot)
+        _wait(model, qtbot, len(names))
         _sort_with_cfg(model, COL_NAME, Qt.SortOrder.AscendingOrder,
                        {"sort_natural": False, "sort_case_sensitive": False,
                         "sort_folder_mode": "folders_first"})
@@ -93,7 +103,7 @@ class TestSortCaseSensitive:
         """sort_natural=True + sort_case_sensitive=False: numeric order wins."""
         names = ["report10.pdf", "report2.pdf", "report1.pdf"]
         model = _make_model_with_names(tmp_path, names)
-        _wait(model, qtbot)
+        _wait(model, qtbot, len(names))
         _sort_with_cfg(model, COL_NAME, Qt.SortOrder.AscendingOrder,
                        {"sort_natural": True, "sort_case_sensitive": False,
                         "sort_folder_mode": "folders_first"})

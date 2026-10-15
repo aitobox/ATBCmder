@@ -41,17 +41,21 @@ def _make_model(tmp_path):
     return model
 
 
-def _wait_loaded(model, qtbot):
-    """Block until the model has finished its initial directory load."""
-    qtbot.waitUntil(
-        lambda: model.current_path != "" and (model._loader is None or not model._loader.isRunning()),
-        timeout=5000,
-    )
-
-
 def _entry_names(model) -> list[str]:
     """Return names of all entries except '..'"""
     return [e.name for e in model._entries if e.name != ".."]
+
+
+def _wait_loaded(model, qtbot, expected_count: int = 4):
+    """Block until the model has finished its initial directory load."""
+    from atbcmder.utils.qt_utils import is_thread_running
+
+    qtbot.waitUntil(
+        lambda: len(_entry_names(model)) == expected_count and not model.is_loading,
+        timeout=5000,
+    )
+    if is_thread_running(model._loader):
+        model._loader.wait(2000)
 
 
 # ---------------------------------------------------------------------------

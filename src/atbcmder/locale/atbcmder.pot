@@ -610,14 +610,14 @@ msgid "<DIR>"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
-#: src/atbcmder/ui/network_connection_dialog.py:363
+#: src/atbcmder/ui/network_connection_dialog.py:364
 msgid ""
 "<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
 "eate OAuth 2.0 credentials in Google Cloud Console</a>"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:344
-#: src/atbcmder/ui/network_connection_dialog.py:385
+#: src/atbcmder/ui/network_connection_dialog.py:386
 msgid ""
 "<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
 "n Dropbox App Console</a>"
@@ -681,8 +681,8 @@ msgstr ""
 msgid "=== BINARY FILE (READ-ONLY) ==="
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:783
-#: src/atbcmder/ui/connection_manager_dialog.py:798
+#: src/atbcmder/ui/connection_manager_dialog.py:797
+#: src/atbcmder/ui/connection_manager_dialog.py:812
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr ""
 
@@ -848,13 +848,13 @@ msgstr ""
 msgid "Access Denied"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:753
-#: src/atbcmder/ui/network_connection_dialog.py:552
+#: src/atbcmder/ui/connection_manager_dialog.py:767
+#: src/atbcmder/ui/network_connection_dialog.py:575
 msgid "Account Required"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:313
-#: src/atbcmder/ui/network_connection_dialog.py:354
+#: src/atbcmder/ui/network_connection_dialog.py:355
 msgid "Account:"
 msgstr ""
 
@@ -968,7 +968,7 @@ msgstr ""
 msgid "Add Watermark"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:580
+#: src/atbcmder/ui/connection_manager_dialog.py:594
 msgid "Add a new connection"
 msgstr ""
 
@@ -1129,7 +1129,7 @@ msgid "Annotations (%d)"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:339
-#: src/atbcmder/ui/network_connection_dialog.py:380
+#: src/atbcmder/ui/network_connection_dialog.py:381
 msgid "App Key:"
 msgstr ""
 
@@ -1147,7 +1147,7 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:340
-#: src/atbcmder/ui/network_connection_dialog.py:381
+#: src/atbcmder/ui/network_connection_dialog.py:382
 msgid "App Secret:"
 msgstr ""
 
@@ -1401,7 +1401,7 @@ msgstr ""
 msgid "Audit Banner"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:171
+#: src/atbcmder/vfs/cloud_auth.py:182
 msgid "Authentication Failed"
 msgstr ""
 
@@ -1409,35 +1409,35 @@ msgstr ""
 msgid "Author:"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:449
-#: src/atbcmder/ui/network_connection_dialog.py:488
+#: src/atbcmder/ui/connection_manager_dialog.py:457
+#: src/atbcmder/ui/network_connection_dialog.py:502
 msgid "Authorization Failed"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:446
-#: src/atbcmder/ui/network_connection_dialog.py:485
-#: src/atbcmder/vfs/cloud_auth.py:184
+#: src/atbcmder/ui/connection_manager_dialog.py:454
+#: src/atbcmder/ui/network_connection_dialog.py:499
+#: src/atbcmder/vfs/cloud_auth.py:195
 msgid "Authorization Successful"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:199
+#: src/atbcmder/ui/network_connection_dialog.py:200
 msgid ""
 "Authorization failed: no refresh token received. Ensure the OAut"
 "h app is configured for offline access (access_type=offline for "
 "Google, token_access_type=offline for Dropbox)."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:181
+#: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Authorization timed out or was cancelled."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:449
-#: src/atbcmder/ui/network_connection_dialog.py:488
+#: src/atbcmder/ui/connection_manager_dialog.py:457
+#: src/atbcmder/ui/network_connection_dialog.py:502
 msgid "Authorization was cancelled or timed out."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:314
-#: src/atbcmder/ui/network_connection_dialog.py:355
+#: src/atbcmder/ui/network_connection_dialog.py:356
 msgid "Authorized Account Email"
 msgstr ""
 
@@ -1469,7 +1469,7 @@ msgstr ""
 msgid "Auto-rename"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:177
+#: src/atbcmder/core/stream_copy_worker.py:244
 msgid "Auto-rename existing file failed: "
 msgstr ""
 
@@ -1680,8 +1680,8 @@ msgstr ""
 msgid "Browse network shares"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:238
-#: src/atbcmder/ui/network_connection_dialog.py:244
+#: src/atbcmder/ui/connection_manager_dialog.py:212
+#: src/atbcmder/ui/network_connection_dialog.py:245
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:313
 msgid "Browse..."
 msgstr ""
@@ -1690,11 +1690,18 @@ msgstr ""
 msgid "Browser Caches"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:433
-#: src/atbcmder/ui/network_connection_dialog.py:472
+#: src/atbcmder/ui/connection_manager_dialog.py:439
+#: src/atbcmder/ui/network_connection_dialog.py:479
 msgid ""
 "Browser opened. If a security warning appears, expand options an"
 "d click 'Continue anyway'."
+msgstr ""
+
+#: src/atbcmder/ui/connection_manager_dialog.py:441
+#: src/atbcmder/ui/network_connection_dialog.py:481
+msgid ""
+"Browser opened. Please grant access in your browser to authorize"
+" ATBCmder."
 msgstr ""
 
 #: src/atbcmder/ui/external_app_dialog.py:204
@@ -1838,7 +1845,7 @@ msgstr ""
 msgid "Calculate statistics"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:227
+#: src/atbcmder/core/stream_copy_worker.py:294
 msgid "Calculating files..."
 msgstr ""
 
@@ -1870,7 +1877,7 @@ msgstr ""
 #: src/atbcmder/ui/dialogs.py:459
 #: src/atbcmder/ui/multi_rename.py:148
 #: src/atbcmder/ui/sync_dirs_dlg.py:862
-#: src/atbcmder/ui/network_connection_dialog.py:311
+#: src/atbcmder/ui/network_connection_dialog.py:312
 #: src/atbcmder/ui/options/page_file_associations.py:134
 #: src/atbcmder/ui/system_tools/clean_panel.py:419
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:73
@@ -1973,12 +1980,24 @@ msgstr ""
 msgid "Cannot remove directory '%s': %s"
 msgstr ""
 
+#: src/atbcmder/vfs/dropbox_vfs.py:460
+msgid "Cannot remove root directory"
+msgstr ""
+
+#: src/atbcmder/vfs/dropbox_vfs.py:481
+msgid "Cannot rename root directory"
+msgstr ""
+
 #: src/atbcmder/ui/diff_viewer.py:966
 msgid "Cannot save binary file."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:5603
 msgid "Cannot test archive:\n%s\n\n%s"
+msgstr ""
+
+#: src/atbcmder/vfs/dropbox_vfs.py:364
+msgid "Cannot upload to root as a file"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
@@ -2280,10 +2299,10 @@ msgstr ""
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:199
+#: src/atbcmder/ui/connection_manager_dialog.py:229
 #: src/atbcmder/ui/connection_manager_dialog.py:317
-#: src/atbcmder/ui/network_connection_dialog.py:263
-#: src/atbcmder/ui/network_connection_dialog.py:358
+#: src/atbcmder/ui/network_connection_dialog.py:264
+#: src/atbcmder/ui/network_connection_dialog.py:359
 msgid "Client ID:"
 msgstr ""
 
@@ -2291,10 +2310,10 @@ msgstr ""
 msgid "Client Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:202
+#: src/atbcmder/ui/connection_manager_dialog.py:232
 #: src/atbcmder/ui/connection_manager_dialog.py:318
-#: src/atbcmder/ui/network_connection_dialog.py:266
-#: src/atbcmder/ui/network_connection_dialog.py:359
+#: src/atbcmder/ui/network_connection_dialog.py:267
+#: src/atbcmder/ui/network_connection_dialog.py:360
 msgid "Client Secret:"
 msgstr ""
 
@@ -2303,7 +2322,7 @@ msgstr ""
 msgid "ClientParameters"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:630
+#: src/atbcmder/ui/connection_manager_dialog.py:644
 #: src/atbcmder/ui/image_viewer.py:154
 #: src/atbcmder/ui/image_viewer.py:489
 #: src/atbcmder/ui/queue_viewer.py:109
@@ -2976,7 +2995,7 @@ msgstr ""
 msgid "Congratulations!"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:307
+#: src/atbcmder/ui/network_connection_dialog.py:308
 msgid "Connect"
 msgstr ""
 
@@ -2999,7 +3018,7 @@ msgstr ""
 msgid "Connect to Network Drive"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:215
+#: src/atbcmder/ui/network_connection_dialog.py:216
 msgid "Connect to Network Server"
 msgstr ""
 
@@ -3033,8 +3052,8 @@ msgid ""
 "ish a temporary connection."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:805
-#: src/atbcmder/ui/network_connection_dialog.py:611
+#: src/atbcmder/ui/connection_manager_dialog.py:819
+#: src/atbcmder/ui/network_connection_dialog.py:634
 msgid "Connection '%s' saved."
 msgstr ""
 
@@ -3053,7 +3072,7 @@ msgstr ""
 msgid "Connection failed"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:599
+#: src/atbcmder/ui/network_connection_dialog.py:622
 msgid "Connection failed: %s"
 msgstr ""
 
@@ -3838,7 +3857,7 @@ msgid "Deep Scan"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:193
-#: src/atbcmder/ui/network_connection_dialog.py:234
+#: src/atbcmder/ui/network_connection_dialog.py:235
 msgid "Default"
 msgstr ""
 
@@ -3879,7 +3898,7 @@ msgstr ""
 msgid "Delete App & Remnants"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:739
+#: src/atbcmder/ui/connection_manager_dialog.py:753
 msgid "Delete Connection"
 msgstr ""
 
@@ -3923,7 +3942,7 @@ msgstr ""
 msgid "Delete Selected Files List"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:740
+#: src/atbcmder/ui/connection_manager_dialog.py:754
 msgid "Delete connection '%s'?"
 msgstr ""
 
@@ -3971,7 +3990,7 @@ msgstr ""
 msgid "Delete on Right (X-)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:591
+#: src/atbcmder/ui/connection_manager_dialog.py:605
 msgid "Delete selected connection"
 msgstr ""
 
@@ -4198,7 +4217,7 @@ msgid "Directory not empty"
 msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:269
-#: src/atbcmder/vfs/gdrive_vfs.py:292
+#: src/atbcmder/vfs/gdrive_vfs.py:297
 #: src/atbcmder/core/search_backends.py:95
 #: src/atbcmder/core/search_backends.py:231
 msgid "Directory not found: %s"
@@ -4545,25 +4564,37 @@ msgid "Drop readonly flag"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:341
-#: src/atbcmder/ui/network_connection_dialog.py:382
+#: src/atbcmder/ui/network_connection_dialog.py:383
 msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:342
-#: src/atbcmder/ui/network_connection_dialog.py:383
+#: src/atbcmder/ui/network_connection_dialog.py:384
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr ""
 
-#: src/atbcmder/vfs/dropbox_vfs.py:141
+#: src/atbcmder/vfs/dropbox_vfs.py:228
 msgid "Dropbox is not connected"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:417
-#: src/atbcmder/ui/network_connection_dialog.py:456
+#: src/atbcmder/ui/connection_manager_dialog.py:418
+#: src/atbcmder/ui/network_connection_dialog.py:458
 msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
+"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+" access\n3. In the Permissions tab, enable: files.metadata.read,"
+" files.content.read, files.content.write, account_info.read, the"
+"n click Submit at the bottom of the page\n4. In the Settings tab"
+", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
+"ur App Key and App Secret in the fields below (or export DROPBOX"
+"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+
+#: src/atbcmder/vfs/dropbox_vfs.py:127
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:175
@@ -4587,7 +4618,7 @@ msgstr ""
 msgid "Duplicate Current Tab"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:585
+#: src/atbcmder/ui/connection_manager_dialog.py:599
 msgid "Duplicate selected connection"
 msgstr ""
 
@@ -4936,7 +4967,7 @@ msgstr ""
 #: src/atbcmder/ui/viewer.py:117
 #: src/atbcmder/ui/properties_dlg.py:66
 #: src/atbcmder/ui/image_editor.py:1329
-#: src/atbcmder/ui/network_connection_dialog.py:561
+#: src/atbcmder/ui/network_connection_dialog.py:584
 #: src/atbcmder/core/fs_model.py:1401
 #: src/atbcmder/ui/options/page_favorite_tabs.py:130
 #: src/atbcmder/ui/system_tools/system_status_panel.py:587
@@ -4972,7 +5003,7 @@ msgstr ""
 msgid "Error checking for updates:"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:377
+#: src/atbcmder/core/stream_copy_worker.py:444
 msgid "Error copying file: "
 msgstr ""
 
@@ -5406,6 +5437,10 @@ msgstr ""
 msgid "Failed to delete %s"
 msgstr ""
 
+#: src/atbcmder/core/stream_copy_worker.py:105
+msgid "Failed to download file:"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3403
 msgid "Failed to download remote file."
 msgstr ""
@@ -5471,7 +5506,7 @@ msgstr ""
 msgid "Failed to save attachment: %s"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:225
+#: src/atbcmder/vfs/cloud_auth.py:281
 msgid "Failed to save cloud token to keyring: %s"
 msgstr ""
 
@@ -5495,11 +5530,15 @@ msgstr ""
 msgid "Failed to upload file to remote server: %s"
 msgstr ""
 
+#: src/atbcmder/core/stream_copy_worker.py:78
+msgid "Failed to upload file:"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:3449
 msgid "Failed to upload remote file."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:838
+#: src/atbcmder/ui/connection_manager_dialog.py:852
 msgid "Failed: %s"
 msgstr ""
 
@@ -5665,7 +5704,7 @@ msgstr ""
 msgid "File names pattern:"
 msgstr ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:414
+#: src/atbcmder/vfs/gdrive_vfs.py:419
 msgid "File not found on Google Drive: %s"
 msgstr ""
 
@@ -6499,12 +6538,12 @@ msgstr ""
 msgid "Go to root directory"
 msgstr ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:286
+#: src/atbcmder/vfs/gdrive_vfs.py:291
 msgid "Google Drive is not connected"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:408
-#: src/atbcmder/ui/network_connection_dialog.py:447
+#: src/atbcmder/ui/connection_manager_dialog.py:409
+#: src/atbcmder/ui/network_connection_dialog.py:449
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
 "thorize access:\n1. Visit Google Cloud Console (https://console."
@@ -6515,19 +6554,19 @@ msgid ""
 "E_CLIENT_SECRET in your environment)."
 msgstr ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:188
+#: src/atbcmder/vfs/gdrive_vfs.py:193
 msgid ""
 "Google Drive token has expired or been revoked for %s. Please re"
 "-authorize in Network Connection Manager."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:319
-#: src/atbcmder/ui/network_connection_dialog.py:360
+#: src/atbcmder/ui/network_connection_dialog.py:361
 msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:320
-#: src/atbcmder/ui/network_connection_dialog.py:361
+#: src/atbcmder/ui/network_connection_dialog.py:362
 msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
 msgstr ""
 
@@ -6740,13 +6779,13 @@ msgstr ""
 msgid "Horizontal file panels"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:762
-#: src/atbcmder/ui/network_connection_dialog.py:561
+#: src/atbcmder/ui/connection_manager_dialog.py:776
+#: src/atbcmder/ui/network_connection_dialog.py:584
 msgid "Host is required."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:189
-#: src/atbcmder/ui/network_connection_dialog.py:277
+#: src/atbcmder/ui/network_connection_dialog.py:278
 msgid "Host:"
 msgstr ""
 
@@ -7148,7 +7187,7 @@ msgid "LF (Unix / macOS)"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:178
-#: src/atbcmder/ui/network_connection_dialog.py:275
+#: src/atbcmder/ui/network_connection_dialog.py:276
 #: src/atbcmder/ui/options/page_toolbar.py:326
 #: src/atbcmder/ui/options/page_toolbar.py:650
 msgid "Label:"
@@ -7497,10 +7536,10 @@ msgstr ""
 msgid "Log files (*.log);;All files (*)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:215
-#: src/atbcmder/ui/connection_manager_dialog.py:398
-#: src/atbcmder/ui/network_connection_dialog.py:255
-#: src/atbcmder/ui/network_connection_dialog.py:437
+#: src/atbcmder/ui/connection_manager_dialog.py:245
+#: src/atbcmder/ui/connection_manager_dialog.py:399
+#: src/atbcmder/ui/network_connection_dialog.py:256
+#: src/atbcmder/ui/network_connection_dialog.py:439
 msgid "Log in with Browser..."
 msgstr ""
 
@@ -7595,7 +7634,7 @@ msgstr ""
 msgid "Manage Connections..."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:538
+#: src/atbcmder/ui/connection_manager_dialog.py:552
 msgid "Manage Network Connections"
 msgstr ""
 
@@ -8111,7 +8150,7 @@ msgstr ""
 msgid "My Server  (optional — auto-generated if blank)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:226
+#: src/atbcmder/ui/network_connection_dialog.py:227
 msgid "My Server (optional)"
 msgstr ""
 
@@ -8492,15 +8531,15 @@ msgstr ""
 msgid "No application selected"
 msgstr ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:160
-#: src/atbcmder/vfs/dropbox_vfs.py:97
+#: src/atbcmder/vfs/gdrive_vfs.py:165
+#: src/atbcmder/vfs/dropbox_vfs.py:104
 msgid ""
 "No authorization token found for %s. Please authenticate in Netw"
 "ork Connection Manager."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:757
-#: src/atbcmder/ui/network_connection_dialog.py:556
+#: src/atbcmder/ui/connection_manager_dialog.py:771
+#: src/atbcmder/ui/network_connection_dialog.py:579
 msgid ""
 "No authorization token found for %s. Please click 'Log in with B"
 "rowser...'."
@@ -8651,12 +8690,12 @@ msgstr ""
 msgid "Normal (Deflated)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:214
-#: src/atbcmder/ui/connection_manager_dialog.py:397
-#: src/atbcmder/ui/connection_manager_dialog.py:757
-#: src/atbcmder/ui/network_connection_dialog.py:254
-#: src/atbcmder/ui/network_connection_dialog.py:436
-#: src/atbcmder/ui/network_connection_dialog.py:556
+#: src/atbcmder/ui/connection_manager_dialog.py:244
+#: src/atbcmder/ui/connection_manager_dialog.py:398
+#: src/atbcmder/ui/connection_manager_dialog.py:771
+#: src/atbcmder/ui/network_connection_dialog.py:255
+#: src/atbcmder/ui/network_connection_dialog.py:438
+#: src/atbcmder/ui/network_connection_dialog.py:579
 msgid "Not Authorized"
 msgstr ""
 
@@ -8701,25 +8740,25 @@ msgstr ""
 msgid "Numlock"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:331
+#: src/atbcmder/vfs/cloud_auth.py:448
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
 " Client ID in settings or environment."
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:375
+#: src/atbcmder/vfs/cloud_auth.py:492
 msgid ""
 "OAuth Client ID is not configured for %s. Please provide a valid"
 " Client ID."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:421
-#: src/atbcmder/ui/network_connection_dialog.py:460
+#: src/atbcmder/ui/connection_manager_dialog.py:427
+#: src/atbcmder/ui/network_connection_dialog.py:467
 msgid "OAuth Credentials Required"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:220
-#: src/atbcmder/ui/network_connection_dialog.py:260
+#: src/atbcmder/ui/connection_manager_dialog.py:250
+#: src/atbcmder/ui/network_connection_dialog.py:261
 msgid "OAuth:"
 msgstr ""
 
@@ -8905,15 +8944,19 @@ msgid "Open With"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
-#: src/atbcmder/ui/network_connection_dialog.py:387
+#: src/atbcmder/ui/network_connection_dialog.py:388
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
+"nIn the Permissions tab, check: files.metadata.read, files.conte"
+"nt.read, files.content.write, account_info.read (then click Subm"
+"it at the bottom);\nIn the Settings tab, add redirect URI: http:"
+"//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
+"Secret."
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:324
-#: src/atbcmder/ui/network_connection_dialog.py:365
+#: src/atbcmder/ui/network_connection_dialog.py:366
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
 "ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
@@ -9111,12 +9154,12 @@ msgstr ""
 msgid "Operation Failed"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:288
-#: src/atbcmder/core/stream_copy_worker.py:289
-#: src/atbcmder/core/stream_copy_worker.py:290
-#: src/atbcmder/core/stream_copy_worker.py:386
-#: src/atbcmder/core/stream_copy_worker.py:387
-#: src/atbcmder/core/stream_copy_worker.py:388
+#: src/atbcmder/core/stream_copy_worker.py:355
+#: src/atbcmder/core/stream_copy_worker.py:356
+#: src/atbcmder/core/stream_copy_worker.py:357
+#: src/atbcmder/core/stream_copy_worker.py:453
+#: src/atbcmder/core/stream_copy_worker.py:454
+#: src/atbcmder/core/stream_copy_worker.py:455
 msgid "Operation cancelled"
 msgstr ""
 
@@ -9419,11 +9462,11 @@ msgstr ""
 msgid "Password Required"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:232
+#: src/atbcmder/ui/connection_manager_dialog.py:206
 #: src/atbcmder/ui/archive_dlg.py:614
 #: src/atbcmder/ui/archive_dlg.py:682
 #: src/atbcmder/ui/archive_dlg.py:1024
-#: src/atbcmder/ui/network_connection_dialog.py:280
+#: src/atbcmder/ui/network_connection_dialog.py:281
 msgid "Password:"
 msgstr ""
 
@@ -9464,13 +9507,17 @@ msgstr ""
 msgid "Path Not Found"
 msgstr ""
 
+#: src/atbcmder/vfs/dropbox_vfs.py:443
+msgid "Path exists and is not a directory: %s"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_hotlist.py:140
 #: src/atbcmder/ui/options/page_plugins.py:104
 msgid "Path relative to:"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:237
-#: src/atbcmder/ui/network_connection_dialog.py:243
+#: src/atbcmder/ui/connection_manager_dialog.py:211
+#: src/atbcmder/ui/network_connection_dialog.py:244
 msgid "Path to private key (~/.ssh/id_rsa, optional)"
 msgstr ""
 
@@ -9618,8 +9665,8 @@ msgstr ""
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:753
-#: src/atbcmder/ui/network_connection_dialog.py:552
+#: src/atbcmder/ui/connection_manager_dialog.py:767
+#: src/atbcmder/ui/network_connection_dialog.py:575
 msgid ""
 "Please log in with browser to authorize your account before conn"
 "ecting."
@@ -9661,7 +9708,7 @@ msgid "Polling interval (seconds):"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:194
-#: src/atbcmder/ui/network_connection_dialog.py:278
+#: src/atbcmder/ui/network_connection_dialog.py:279
 msgid "Port:"
 msgstr ""
 
@@ -9856,8 +9903,8 @@ msgstr ""
 msgid "Priority"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:242
-#: src/atbcmder/ui/network_connection_dialog.py:248
+#: src/atbcmder/ui/connection_manager_dialog.py:216
+#: src/atbcmder/ui/network_connection_dialog.py:249
 msgid "Private Key:"
 msgstr ""
 
@@ -9924,7 +9971,7 @@ msgid "Proportional"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:184
-#: src/atbcmder/ui/network_connection_dialog.py:276
+#: src/atbcmder/ui/network_connection_dialog.py:277
 msgid "Protocol:"
 msgstr ""
 
@@ -10088,8 +10135,8 @@ msgstr ""
 msgid "Re&verse Order"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:395
-#: src/atbcmder/ui/network_connection_dialog.py:434
+#: src/atbcmder/ui/connection_manager_dialog.py:396
+#: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Re-authorize..."
 msgstr ""
 
@@ -10300,11 +10347,11 @@ msgstr ""
 msgid "Reload the last Favorite Tabs loaded"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:273
+#: src/atbcmder/ui/network_connection_dialog.py:274
 msgid "Remember password"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:250
+#: src/atbcmder/ui/connection_manager_dialog.py:224
 msgid "Remember password (stored in system keychain)"
 msgstr ""
 
@@ -10324,8 +10371,8 @@ msgstr ""
 msgid "Remnant Path"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:247
-#: src/atbcmder/ui/network_connection_dialog.py:281
+#: src/atbcmder/ui/connection_manager_dialog.py:221
+#: src/atbcmder/ui/network_connection_dialog.py:282
 msgid "Remote Path:"
 msgstr ""
 
@@ -10769,8 +10816,8 @@ msgstr ""
 msgid "SMB VFS"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:770
-#: src/atbcmder/ui/network_connection_dialog.py:569
+#: src/atbcmder/ui/connection_manager_dialog.py:784
+#: src/atbcmder/ui/network_connection_dialog.py:592
 msgid ""
 "SMB connection requires a share name in Remote Path.\nExample: /"
 "NASPool or /share"
@@ -10866,7 +10913,7 @@ msgstr ""
 msgid "Save Command Line History"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:304
+#: src/atbcmder/ui/network_connection_dialog.py:305
 msgid "Save Connection"
 msgstr ""
 
@@ -10935,7 +10982,7 @@ msgid ""
 "nly quit the application (macOS: Fn+F10)."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:624
+#: src/atbcmder/ui/connection_manager_dialog.py:638
 msgid "Save and connect to this server"
 msgstr ""
 
@@ -10951,7 +10998,7 @@ msgstr ""
 msgid "Save changes to right file (Ctrl+S when right focused)"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:618
+#: src/atbcmder/ui/connection_manager_dialog.py:632
 msgid "Save changes to this connection"
 msgstr ""
 
@@ -11012,8 +11059,8 @@ msgstr ""
 msgid "SaveTabs"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:805
-#: src/atbcmder/ui/network_connection_dialog.py:611
+#: src/atbcmder/ui/connection_manager_dialog.py:819
+#: src/atbcmder/ui/network_connection_dialog.py:634
 #: src/atbcmder/ui/universal_viewer/email_panel.py:344
 msgid "Saved"
 msgstr ""
@@ -11026,7 +11073,7 @@ msgstr ""
 msgid "Saved %s"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:565
+#: src/atbcmder/ui/connection_manager_dialog.py:579
 msgid "Saved Connections"
 msgstr ""
 
@@ -11288,7 +11335,7 @@ msgstr ""
 msgid "Securely delete (wipe)"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:175
+#: src/atbcmder/vfs/cloud_auth.py:186
 msgid "Security Check Failed"
 msgstr ""
 
@@ -11500,7 +11547,7 @@ msgid "Select Right Directory"
 msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:273
-#: src/atbcmder/ui/network_connection_dialog.py:496
+#: src/atbcmder/ui/network_connection_dialog.py:510
 msgid "Select SSH Private Key"
 msgstr ""
 
@@ -11922,8 +11969,8 @@ msgstr ""
 msgid "Share"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:769
-#: src/atbcmder/ui/network_connection_dialog.py:568
+#: src/atbcmder/ui/connection_manager_dialog.py:783
+#: src/atbcmder/ui/network_connection_dialog.py:591
 msgid "Share Name Required"
 msgstr ""
 
@@ -12825,7 +12872,7 @@ msgstr ""
 msgid "Source code"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:383
+#: src/atbcmder/core/stream_copy_worker.py:450
 msgid "Source preserved due to %d copy errors."
 msgstr ""
 
@@ -13079,8 +13126,8 @@ msgstr ""
 msgid "Success"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:446
-#: src/atbcmder/ui/network_connection_dialog.py:485
+#: src/atbcmder/ui/connection_manager_dialog.py:454
+#: src/atbcmder/ui/network_connection_dialog.py:499
 msgid "Successfully authorized account: %s"
 msgstr ""
 
@@ -13478,7 +13525,7 @@ msgstr ""
 msgid "Target Equal Source"
 msgstr ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:462
+#: src/atbcmder/vfs/gdrive_vfs.py:467
 msgid "Target directory does not exist: %s"
 msgstr ""
 
@@ -13508,8 +13555,8 @@ msgstr ""
 msgid "Terminate Process (SIGTERM)"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:597
-#: src/atbcmder/ui/network_connection_dialog.py:599
+#: src/atbcmder/ui/network_connection_dialog.py:620
+#: src/atbcmder/ui/network_connection_dialog.py:622
 #: src/atbcmder/core/commands/dummy_i18n.py:380
 #: cmd:cm_Test:0
 msgid "Test"
@@ -13522,8 +13569,8 @@ msgstr ""
 msgid "Test Archive"
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:301
-#: src/atbcmder/ui/network_connection_dialog.py:595
+#: src/atbcmder/ui/network_connection_dialog.py:302
+#: src/atbcmder/ui/network_connection_dialog.py:618
 msgid "Test Connection"
 msgstr ""
 
@@ -13535,8 +13582,8 @@ msgstr ""
 msgid "Test Model API"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:836
-#: src/atbcmder/ui/connection_manager_dialog.py:838
+#: src/atbcmder/ui/connection_manager_dialog.py:850
+#: src/atbcmder/ui/connection_manager_dialog.py:852
 msgid "Test Result"
 msgstr ""
 
@@ -13544,11 +13591,11 @@ msgstr ""
 msgid "Testing Model API..."
 msgstr ""
 
-#: src/atbcmder/ui/network_connection_dialog.py:580
+#: src/atbcmder/ui/network_connection_dialog.py:603
 msgid "Testing..."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:820
+#: src/atbcmder/ui/connection_manager_dialog.py:834
 msgid "Testing…"
 msgstr ""
 
@@ -13585,7 +13632,7 @@ msgstr ""
 msgid "Text Watermark"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:214
+#: src/atbcmder/vfs/cloud_auth.py:267
 msgid ""
 "The 'keyring' module is not available. OAuth tokens cannot be sa"
 "ved securely. Install it with: pip install keyring"
@@ -14004,8 +14051,8 @@ msgstr ""
 msgid "Transfer Right"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:390
-#: src/atbcmder/core/stream_copy_worker.py:391
+#: src/atbcmder/core/stream_copy_worker.py:457
+#: src/atbcmder/core/stream_copy_worker.py:458
 msgid "Transfer completed successfully"
 msgstr ""
 
@@ -14423,10 +14470,10 @@ msgstr ""
 msgid "User Caches"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:226
-#: src/atbcmder/ui/connection_manager_dialog.py:373
-#: src/atbcmder/ui/network_connection_dialog.py:279
-#: src/atbcmder/ui/network_connection_dialog.py:414
+#: src/atbcmder/ui/connection_manager_dialog.py:200
+#: src/atbcmder/ui/connection_manager_dialog.py:374
+#: src/atbcmder/ui/network_connection_dialog.py:280
+#: src/atbcmder/ui/network_connection_dialog.py:416
 msgid "Username:"
 msgstr ""
 
@@ -14450,9 +14497,9 @@ msgstr ""
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:762
-#: src/atbcmder/ui/connection_manager_dialog.py:782
-#: src/atbcmder/ui/connection_manager_dialog.py:797
+#: src/atbcmder/ui/connection_manager_dialog.py:776
+#: src/atbcmder/ui/connection_manager_dialog.py:796
+#: src/atbcmder/ui/connection_manager_dialog.py:811
 msgid "Validation"
 msgstr ""
 
@@ -14718,8 +14765,8 @@ msgstr ""
 msgid "Wait time before open:"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:431
-#: src/atbcmder/ui/network_connection_dialog.py:470
+#: src/atbcmder/ui/connection_manager_dialog.py:437
+#: src/atbcmder/ui/network_connection_dialog.py:477
 msgid "Waiting for browser authorization..."
 msgstr ""
 
@@ -14954,7 +15001,7 @@ msgid ""
 "pporting ATBCmder development!"
 msgstr ""
 
-#: src/atbcmder/vfs/cloud_auth.py:185
+#: src/atbcmder/vfs/cloud_auth.py:196
 msgid "You may close this browser window and return to ATBCmder."
 msgstr ""
 
@@ -15080,7 +15127,11 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: src/atbcmder/vfs/dropbox_vfs.py:88
+#: src/atbcmder/core/stream_copy_worker.py:104
+msgid "download failed"
+msgstr ""
+
+#: src/atbcmder/vfs/dropbox_vfs.py:95
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -15120,7 +15171,7 @@ msgid_plural "files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/vfs/gdrive_vfs.py:151
+#: src/atbcmder/vfs/gdrive_vfs.py:156
 msgid ""
 "google-api-python-client is required for Google Drive. Install w"
 "ith: pip install google-api-python-client google-auth-oauthlib"
@@ -15176,7 +15227,7 @@ msgid ""
 "BCmder paramiko"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:231
+#: src/atbcmder/ui/connection_manager_dialog.py:205
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
@@ -15192,8 +15243,12 @@ msgstr ""
 msgid "unreadable source"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:224
-#: src/atbcmder/ui/connection_manager_dialog.py:374
+#: src/atbcmder/core/stream_copy_worker.py:77
+msgid "upload failed"
+msgstr ""
+
+#: src/atbcmder/ui/connection_manager_dialog.py:198
+#: src/atbcmder/ui/connection_manager_dialog.py:375
 msgid "username"
 msgstr ""
 
@@ -15305,8 +15360,8 @@ msgstr ""
 msgid "⚡️ Spotlight searching..."
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:394
-#: src/atbcmder/ui/network_connection_dialog.py:433
+#: src/atbcmder/ui/connection_manager_dialog.py:395
+#: src/atbcmder/ui/network_connection_dialog.py:435
 msgid "✓ Authorized (%s)"
 msgstr ""
 
@@ -15319,11 +15374,11 @@ msgstr ""
 msgid "✨ ATBCmder Pro Activated"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:579
+#: src/atbcmder/ui/connection_manager_dialog.py:593
 msgid "➕ New"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:584
+#: src/atbcmder/ui/connection_manager_dialog.py:598
 msgid "⧉ Duplicate"
 msgstr ""
 
@@ -15336,7 +15391,7 @@ msgstr ""
 msgid "🎵 Audio Playing"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:617
+#: src/atbcmder/ui/connection_manager_dialog.py:631
 msgid "💾 Save"
 msgstr ""
 
@@ -15357,16 +15412,16 @@ msgstr ""
 msgid "🔄 Re-compare"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:610
-#: src/atbcmder/ui/connection_manager_dialog.py:834
+#: src/atbcmder/ui/connection_manager_dialog.py:624
+#: src/atbcmder/ui/connection_manager_dialog.py:848
 msgid "🔍 Test Connection"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:623
+#: src/atbcmder/ui/connection_manager_dialog.py:637
 msgid "🔗 Connect"
 msgstr ""
 
-#: src/atbcmder/ui/connection_manager_dialog.py:590
+#: src/atbcmder/ui/connection_manager_dialog.py:604
 msgid "🗑 Delete"
 msgstr ""
 

@@ -194,32 +194,6 @@ class _EditPanel(QWidget):
         self.port_row_label = QLabel(tr("Port:"))
         form.addRow(self.port_row_label, self.port_edit)
 
-        # Cloud Drive credentials (placed above OAuth login button)
-        self.client_id_edit = QLineEdit()
-        self.client_id_row_label = QLabel(tr("Client ID:"))
-        self.client_secret_edit = QLineEdit()
-        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.client_secret_row_label = QLabel(tr("Client Secret:"))
-        self.oauth_help_label = QLabel()
-        self.oauth_help_label.setOpenExternalLinks(True)
-
-        form.addRow(self.client_id_row_label, self.client_id_edit)
-        form.addRow(self.client_secret_row_label, self.client_secret_edit)
-        form.addRow("", self.oauth_help_label)
-
-        # OAuth UI components for Cloud Drives (placed below credentials)
-        self.oauth_box = QWidget()
-        oauth_layout = QHBoxLayout(self.oauth_box)
-        oauth_layout.setContentsMargins(0, 0, 0, 0)
-        self.oauth_status_label = QLabel(tr("Not Authorized"))
-        self.oauth_btn = QPushButton(tr("Log in with Browser..."))
-        self.oauth_btn.clicked.connect(self._start_oauth_flow)
-        oauth_layout.addWidget(self.oauth_status_label)
-        oauth_layout.addWidget(self.oauth_btn)
-        oauth_layout.addStretch()
-        self.oauth_row_label = QLabel(tr("OAuth:"))
-        form.addRow(self.oauth_row_label, self.oauth_box)
-
         self.user_edit = QLineEdit()
         self.user_edit.setPlaceholderText(tr("username"))
         self.user_edit.textChanged.connect(self._on_user_changed)
@@ -249,6 +223,32 @@ class _EditPanel(QWidget):
 
         self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
         form.addRow("", self.remember_cb)
+
+        # Cloud Drive credentials (placed above OAuth authorization row)
+        self.client_id_edit = QLineEdit()
+        self.client_id_row_label = QLabel(tr("Client ID:"))
+        self.client_secret_edit = QLineEdit()
+        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.client_secret_row_label = QLabel(tr("Client Secret:"))
+        self.oauth_help_label = QLabel()
+        self.oauth_help_label.setOpenExternalLinks(True)
+
+        form.addRow(self.client_id_row_label, self.client_id_edit)
+        form.addRow(self.client_secret_row_label, self.client_secret_edit)
+        form.addRow("", self.oauth_help_label)
+
+        # OAuth UI components for Cloud Drives (placed as the final row of controls)
+        self.oauth_box = QWidget()
+        oauth_layout = QHBoxLayout(self.oauth_box)
+        oauth_layout.setContentsMargins(0, 0, 0, 0)
+        self.oauth_status_label = QLabel(tr("Not Authorized"))
+        self.oauth_btn = QPushButton(tr("Log in with Browser..."))
+        self.oauth_btn.clicked.connect(self._start_oauth_flow)
+        oauth_layout.addWidget(self.oauth_status_label)
+        oauth_layout.addWidget(self.oauth_btn)
+        oauth_layout.addStretch()
+        self.oauth_row_label = QLabel(tr("OAuth:"))
+        form.addRow(self.oauth_row_label, self.oauth_box)
 
         layout.addLayout(form)
         layout.addStretch()
@@ -346,7 +346,7 @@ class _EditPanel(QWidget):
                 tip = tr(
                     "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
                     "Create an app with Scoped access and Full Dropbox access;\n"
-                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
                     "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
                     "Copy the generated App Key and App Secret."
                 )
@@ -420,7 +420,7 @@ class _EditPanel(QWidget):
                     "To authorize access:\n"
                     "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
                     "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
-                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read, then click Submit at the bottom of the page\n"
                     "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
                     "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
                 )

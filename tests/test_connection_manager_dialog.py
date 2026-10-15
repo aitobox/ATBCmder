@@ -107,21 +107,24 @@ def test_on_connect_aborts_on_duplicate_label(qapp, mock_vfs_config, monkeypatch
     assert "already exists" in warn_boxes[0][1]
 
 
-def test_oauth_button_row_ordered_below_credentials(qapp, mock_vfs_config):
+def test_oauth_button_row_ordered_as_last_control(qapp, mock_vfs_config):
     dlg = ConnectionManagerDialog()
     dlg._on_new()
     dlg._edit.scheme_combo.setCurrentText("gdrive")
     form = dlg._edit.findChild(QFormLayout)
     assert form is not None
 
+    user_row = form.getWidgetPosition(dlg._edit.user_edit)[0]
+    path_row = form.getWidgetPosition(dlg._edit.path_edit)[0]
     cid_row = form.getWidgetPosition(dlg._edit.client_id_edit)[0]
     csec_row = form.getWidgetPosition(dlg._edit.client_secret_edit)[0]
     help_row = form.getWidgetPosition(dlg._edit.oauth_help_label)[0]
     oauth_row = form.getWidgetPosition(dlg._edit.oauth_box)[0]
-    user_row = form.getWidgetPosition(dlg._edit.user_edit)[0]
 
+    assert user_row < path_row
+    assert path_row < cid_row
     assert cid_row < csec_row
     assert csec_row < help_row
     assert help_row < oauth_row
-    assert oauth_row < user_row
+    assert oauth_row == form.rowCount() - 1
 

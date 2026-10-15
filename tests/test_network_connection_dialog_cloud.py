@@ -141,6 +141,9 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         set_language("zh_TW")
         assert dlg.tr("Client ID:") == "用戶端ID："
         assert dlg.tr("Client Secret:") == "用戶端密鑰："
+        dlg_tw = NetworkConnectionDialog()
+        dlg_tw.scheme_combo.setCurrentText("gdrive")
+        assert "開啟 [Google Cloud Console 憑證管理]" in dlg_tw.client_id_edit.toolTip()
 
         # Test ConnectionManagerDialog._EditPanel
         set_language("zh_CN")
@@ -154,27 +157,31 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         set_language("en")
 
 
-def test_network_connection_dialog_oauth_row_ordered_below_credentials(qapp):
+def test_network_connection_dialog_oauth_row_ordered_as_last_control(qapp):
     from PySide6.QtWidgets import QFormLayout
     dlg = NetworkConnectionDialog()
     dlg.scheme_combo.setCurrentText("gdrive")
     form = dlg.findChild(QFormLayout)
     assert form is not None
 
+    user_row = form.getWidgetPosition(dlg.user_edit)[0]
+    path_row = form.getWidgetPosition(dlg.path_edit)[0]
     cid_row = form.getWidgetPosition(dlg.client_id_edit)[0]
     csec_row = form.getWidgetPosition(dlg.client_secret_edit)[0]
     help_row = form.getWidgetPosition(dlg.oauth_help_label)[0]
     oauth_row = form.getWidgetPosition(dlg.oauth_box)[0]
-    user_row = form.getWidgetPosition(dlg.user_edit)[0]
 
+    assert user_row < path_row
+    assert path_row < cid_row
     assert cid_row < csec_row
     assert csec_row < help_row
     assert help_row < oauth_row
-    assert oauth_row < user_row
+    assert oauth_row == form.rowCount() - 1
 
 
 def test_dialog_dropbox_tooltip(qapp):
     """Verify Dropbox setup step instructions in tooltip and fixed port for OAuth loopback."""
+    from atbcmder.core.i18n import set_language
     from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
     dlg = NetworkConnectionDialog()
     dlg.scheme_combo.setCurrentText("dropbox")
@@ -192,7 +199,31 @@ def test_dialog_dropbox_tooltip(qapp):
     panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
     assert "Dropbox App Console" in panel_tip
     assert "53682" in panel_tip
-    assert cmd_dlg._edit.oauth_help_label.toolTip() == panel_tip
+    # Test zh_CN
+    set_language("zh_CN")
+    dlg_zh = NetworkConnectionDialog()
+    dlg_zh.scheme_combo.setCurrentText("dropbox")
+    zh_tip = dlg_zh.client_id_edit.toolTip()
+    assert "打开 [Dropbox App 控制台]" in zh_tip
+    assert "53682" in zh_tip
+    assert "Submit" in zh_tip
+    assert dlg_zh.oauth_help_label.toolTip() == zh_tip
+    assert dlg_zh.client_secret_edit.toolTip() == zh_tip
+    assert dlg_zh.oauth_btn.toolTip() == zh_tip
+    assert dlg_zh.client_id_row_label.text() == "App Key："
+    assert dlg_zh.client_secret_row_label.text() == "App Secret："
+
+    # Test zh_TW
+    set_language("zh_TW")
+    dlg_tw = NetworkConnectionDialog()
+    dlg_tw.scheme_combo.setCurrentText("dropbox")
+    tw_tip = dlg_tw.client_id_edit.toolTip()
+    assert "開啟 [Dropbox App 主控台]" in tw_tip
+    assert "53682" in tw_tip
+    assert "Submit" in tw_tip
+    assert dlg_tw.oauth_help_label.toolTip() == tw_tip
+
+    set_language("en")
 
 
 

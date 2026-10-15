@@ -80,7 +80,8 @@ class DropboxVFS(BaseNetworkVFS):
         self._app_secret = sec or DEFAULT_DROPBOX_APP_SECRET
         self._client: Any = None
         self._lock = threading.RLock()
-
+        self._storage_quota: tuple[int, int, int] = (0, 0, 0)
+        self._storage_quota_time: float = 0.0
 
     def connect(self) -> bool:
         with self._lock:
@@ -105,8 +106,32 @@ class DropboxVFS(BaseNetworkVFS):
                     app_key=self._app_key,
                     app_secret=self._app_secret,
                 )
+                # Eagerly probe to detect revoked/expired tokens at connect time
+                probe_success = False
+                last_probe_err: Optional[Exception] = None
+                for attempt in range(self.MAX_RETRIES):
+                    try:
+                        self._update_storage_quota()
+                        probe_success = True
+                        break
+                    except Exception as probe_ex:
+                        err_msg = str(probe_ex)
+                        if "invalid_grant" in err_msg or "expired_access_token" in err_msg or "invalid_access_token" in err_msg or "AuthError" in type(probe_ex).__name__:
+                            raise VFSAuthExpiredError(
+                                tr("Dropbox token has expired or been revoked for %s. "
+                                   "Please re-authorize in Network Connection Manager.") % self._url.user
+                            )
+                        last_probe_err = probe_ex
+                        if attempt < self.MAX_RETRIES - 1:
+                            time.sleep(0.5)
+
+                if not probe_success and last_probe_err:
+                    raise last_probe_err
+
                 self._connected = True
                 return True
+            except VFSAuthExpiredError:
+                raise
             except Exception as ex:
                 self.last_error = str(ex)
                 return False
@@ -115,17 +140,72 @@ class DropboxVFS(BaseNetworkVFS):
         with self._lock:
             self._connected = False
             self._client = None
+            self._storage_quota = (0, 0, 0)
+            self._storage_quota_time = 0.0
 
     def invalidate_cache(self, path: Optional[str] = None) -> None:
         """Invalidate any cached state for path or entire Dropbox VFS."""
         with self._lock:
             pass
 
+    # --- Storage Quota --------------------------------------------------------
+
+    def _update_storage_quota(self) -> tuple[int, int, int]:
+        """Fetch space usage from Dropbox API and cache quota."""
+        if not self._client:
+            return self._storage_quota
+        try:
+            space = self._client.users_get_space_usage()
+            used_raw = getattr(space, "used", 0)
+            try:
+                used = int(used_raw) if used_raw is not None else 0
+            except (ValueError, TypeError):
+                used = 0
+
+            allocation = getattr(space, "allocation", None)
+            total = 0
+            if allocation:
+                if hasattr(allocation, "is_individual") and allocation.is_individual():
+                    alloc_obj = allocation.get_individual()
+                    total_raw = getattr(alloc_obj, "allocated", 0)
+                    try:
+                        total = int(total_raw) if total_raw is not None else 0
+                    except (ValueError, TypeError):
+                        total = 0
+                elif hasattr(allocation, "is_team") and allocation.is_team():
+                    alloc_obj = allocation.get_team()
+                    total_raw = getattr(alloc_obj, "allocated", 0)
+                    try:
+                        total = int(total_raw) if total_raw is not None else 0
+                    except (ValueError, TypeError):
+                        total = 0
+                elif hasattr(allocation, "allocated"):
+                    try:
+                        total = int(allocation.allocated)
+                    except (ValueError, TypeError):
+                        total = 0
+            free = max(0, total - used) if total > 0 else 0
+            self._storage_quota = (total, used, free)
+            self._storage_quota_time = time.time()
+        except Exception as ex:
+            logger.debug("DropboxVFS.get_disk_usage failed: %s", ex)
+        return self._storage_quota
+
+    def get_disk_usage(self, path: str = "") -> tuple[int, int, int]:
+        """Return (total, used, free) in bytes from Dropbox storage quota."""
+        with self._lock:
+            if (self._storage_quota[0] > 0 or self._storage_quota[1] > 0) and (time.time() - self._storage_quota_time < 30.0):
+                return self._storage_quota
+            if self._connected and self._client:
+                return self._update_storage_quota()
+            return self._storage_quota
+
     # --- Path Normalization ---------------------------------------------------
 
     def _normalize_path(self, path: str) -> str:
         """Dropbox API v2 expects root as empty string '', subfolders as '/path'."""
-        p = path.strip()
+        import re
+        p = re.sub(r"/+", "/", path.strip())
         if not p or p == "/":
             return ""
         if not p.startswith("/"):
@@ -237,6 +317,11 @@ class DropboxVFS(BaseNetworkVFS):
                 return True
             except Exception as ex:
                 self.last_error = str(ex)
+                if os.path.exists(local_path):
+                    try:
+                        os.unlink(local_path)
+                    except OSError:
+                        pass
                 return False
 
     def upload(
@@ -250,6 +335,9 @@ class DropboxVFS(BaseNetworkVFS):
                 return False
 
             dbx_path = self._normalize_path(remote_path)
+            if not dbx_path:
+                self.last_error = tr("Cannot upload to root as a file")
+                return False
             total_size = os.path.getsize(local_path)
 
             try:
@@ -264,6 +352,7 @@ class DropboxVFS(BaseNetworkVFS):
                             self._client.files_upload(data, dbx_path)
                         if progress_callback:
                             progress_callback(total_size, total_size)
+                        self._storage_quota_time = 0.0  # Force quota refresh
                         return True
                     else:
                         # Multi-chunk session upload for large files
@@ -283,6 +372,7 @@ class DropboxVFS(BaseNetworkVFS):
 
                         if progress_callback:
                             progress_callback(total_size, total_size)
+                        self._storage_quota_time = 0.0  # Force quota refresh
                         return True
 
             except Exception as ex:
@@ -297,10 +387,14 @@ class DropboxVFS(BaseNetworkVFS):
                 return False
 
             dbx_path = self._normalize_path(path)
+            if dbx_path == "":
+                return True
             try:
                 self._client.files_create_folder_v2(dbx_path)
                 return True
             except Exception as ex:
+                if "conflict" in str(ex).lower():
+                    return True
                 self.last_error = str(ex)
                 return False
 
@@ -310,8 +404,12 @@ class DropboxVFS(BaseNetworkVFS):
                 return False
 
             dbx_path = self._normalize_path(path)
+            if not dbx_path:
+                self.last_error = tr("Cannot remove root directory")
+                return False
             try:
                 self._client.files_delete_v2(dbx_path)
+                self._storage_quota_time = 0.0  # Force quota refresh
                 return True
             except Exception as ex:
                 self.last_error = str(ex)
@@ -327,6 +425,9 @@ class DropboxVFS(BaseNetworkVFS):
 
             old_norm = self._normalize_path(old_path)
             new_norm = self._normalize_path(new_path)
+            if not old_norm or not new_norm:
+                self.last_error = tr("Cannot rename root directory")
+                return False
             try:
                 self._client.files_move_v2(old_norm, new_norm)
                 return True

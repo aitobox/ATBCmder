@@ -99,3 +99,120 @@ def test_dropbox_mkdir_and_delete(mock_dropbox):
 
     assert vfs.remove("/file.txt") is True
     mock_dropbox.files_delete_v2.assert_called_with("/file.txt")
+
+
+def test_dropbox_path_normalization():
+    """Verify that _normalize_path strips redundant slashes and maps root to empty string."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+
+    assert vfs._normalize_path("/") == ""
+    assert vfs._normalize_path("//") == ""
+    assert vfs._normalize_path("///") == ""
+    assert vfs._normalize_path("") == ""
+    assert vfs._normalize_path("/folder") == "/folder"
+    assert vfs._normalize_path("//folder//sub//") == "/folder/sub"
+    assert vfs._normalize_path("folder/sub") == "/folder/sub"
+
+
+def test_dropbox_mkdir_root_safety(mock_dropbox):
+    """Verify that mkdir('/') and mkdir('') return True without calling API."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    mock_dropbox.files_create_folder_v2.reset_mock()
+    assert vfs.mkdir("/") is True
+    assert vfs.mkdir("") is True
+    assert not mock_dropbox.files_create_folder_v2.called
+
+
+def test_dropbox_mkdir_conflict_handled(mock_dropbox):
+    """Verify that folder conflict/already exists error is handled gracefully as success."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    mock_dropbox.files_create_folder_v2.side_effect = Exception("path/conflict/folder")
+    assert vfs.mkdir("/ExistingFolder") is True
+
+
+def test_dropbox_remove_root_safety(mock_dropbox):
+    """Verify that remove('/') and remove('') are rejected for safety."""
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    mock_dropbox.files_delete_v2.reset_mock()
+    assert vfs.remove("/") is False
+    assert vfs.remove("") is False
+    assert not mock_dropbox.files_delete_v2.called
+
+
+def test_dropbox_get_disk_usage_individual(mock_dropbox):
+    """Verify get_disk_usage parses individual allocation and caches quota."""
+    space_mock = MagicMock()
+    space_mock.used = 2_000_000_000
+    alloc_mock = MagicMock()
+    alloc_mock.is_individual.return_value = True
+    alloc_mock.is_team.return_value = False
+    alloc_mock.get_individual.return_value.allocated = 10_000_000_000
+    space_mock.allocation = alloc_mock
+
+    mock_dropbox.users_get_space_usage.return_value = space_mock
+
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    assert vfs.connect() is True
+
+    total, used, free = vfs.get_disk_usage()
+    assert total == 10_000_000_000
+    assert used == 2_000_000_000
+    assert free == 8_000_000_000
+
+    # Within 30 seconds TTL, should NOT call users_get_space_usage again
+    mock_dropbox.users_get_space_usage.reset_mock()
+    t2, u2, f2 = vfs.get_disk_usage()
+    assert (t2, u2, f2) == (total, used, free)
+    assert not mock_dropbox.users_get_space_usage.called
+
+
+def test_dropbox_get_disk_usage_team(mock_dropbox):
+    """Verify get_disk_usage parses team allocation."""
+    space_mock = MagicMock()
+    space_mock.used = 50_000_000_000
+    alloc_mock = MagicMock()
+    alloc_mock.is_individual.return_value = False
+    alloc_mock.is_team.return_value = True
+    alloc_mock.get_team.return_value.allocated = 200_000_000_000
+    space_mock.allocation = alloc_mock
+
+    mock_dropbox.users_get_space_usage.return_value = space_mock
+
+    url = VFSURL(scheme="dropbox", user="corp@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+
+    total, used, free = vfs.get_disk_usage()
+    assert total == 200_000_000_000
+    assert used == 50_000_000_000
+    assert free == 150_000_000_000
+
+
+def test_dropbox_upload_invalidates_quota_time(mock_dropbox, tmp_path):
+    """Verify that uploading or removing files invalidates quota cache timestamp."""
+    test_file = tmp_path / "data.bin"
+    test_file.write_bytes(b"content")
+
+    url = VFSURL(scheme="dropbox", user="me@corp.com", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    vfs.connect()
+    vfs._storage_quota_time = 1234567.0
+
+    vfs.upload(str(test_file), "/data.bin")
+    assert vfs._storage_quota_time == 0.0
+
+    vfs._storage_quota_time = 1234567.0
+    vfs.remove("/data.bin")
+    assert vfs._storage_quota_time == 0.0
+

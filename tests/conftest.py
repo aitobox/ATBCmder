@@ -473,6 +473,10 @@ def _cleanup_main_windows():
             app.setStyleSheet("")
             while app.overrideCursor() is not None:
                 app.restoreOverrideCursor()
+            try:
+                app.clipboard().clear()
+            except Exception:
+                pass
     except Exception:
         pass
 

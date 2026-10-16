@@ -180,12 +180,28 @@ def send_to_trash(filepath: str) -> None:
     path.rename(dest)
 
 
+def _is_headless_or_testing() -> bool:
+    """Return True if running in tests or headless offscreen environment."""
+    if "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST")):
+        return True
+    if os.environ.get("QT_QPA_PLATFORM") == "offscreen":
+        return True
+    try:
+        from PySide6.QtGui import QGuiApplication
+        app = QGuiApplication.instance()
+        if app and app.platformName() == "offscreen":
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def set_dock_icon_visible(visible: bool) -> None:
     """
     Shows or hides the application's dock icon dynamically.
     Uses ctypes to interface with NSApplication Activation Policy.
     """
-    if sys.platform != "darwin":
+    if sys.platform != "darwin" or _is_headless_or_testing():
         return
     try:
         import ctypes
@@ -224,7 +240,7 @@ def set_dock_icon_visible(visible: bool) -> None:
 
 def activate_app() -> None:
     """Activates the macOS application, bringing it to the front and making it the key app."""
-    if sys.platform != "darwin":
+    if sys.platform != "darwin" or _is_headless_or_testing():
         return
     try:
         import ctypes

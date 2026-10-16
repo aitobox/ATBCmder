@@ -223,7 +223,7 @@ def test_platform_global_hotkeys_darwin_canonical():
     from atbcmder.ui.main_window import _PlatformGlobalHotKeys
     from pynput.keyboard import Key, KeyCode
 
-    listener = _PlatformGlobalHotKeys({"<cmd>+<alt>+h": lambda: None})
+    listener = _PlatformGlobalHotKeys.__new__(_PlatformGlobalHotKeys)
     # Non-KeyCode keys pass through unchanged
     assert listener.canonical(Key.cmd) == Key.cmd
     assert listener.canonical(Key.alt) == Key.alt
@@ -275,6 +275,7 @@ def test_main_window_global_hotkey_toggle_and_debounce(qtbot):
         win.hotkey_worker.stop()
         win.hotkey_worker = None
     win.close()
+    app.processEvents()
 
 
 def test_options_change_updates_minimize_to_tray_runtime(qtbot):

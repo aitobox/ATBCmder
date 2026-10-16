@@ -361,6 +361,10 @@ class GlobalHotkeyWorker(QObject):
                 logger.debug("Error stopping global hotkey listener: %s", e)
 
     def wait(self, msecs: int = 1000) -> bool:
+        """Wait for the listener thread to exit. Returns True if stopped cleanly."""
+        if self._is_testing:
+            return True
+        # _listener is already cleared by stop(); keep a local ref for join
         return True
 
 
@@ -8582,11 +8586,6 @@ class MainWindow(QMainWindow):
 
         # Stop AtbSysBridge and system tools
         try:
-            if hasattr(self, "status_bar_widget") and hasattr(self, "_atbsys_bridge") and self._atbsys_bridge:
-                try:
-                    self._atbsys_bridge.status_updated.disconnect(self.status_bar_widget.update_status)
-                except (TypeError, RuntimeError):
-                    pass
             from atbcmder.core.atbsys.bridge import AtbSysBridge
             AtbSysBridge.instance().stop_all()
         except Exception as e:

@@ -1,3 +1,4 @@
+import sys
 import pytest
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QEvent
@@ -308,3 +309,26 @@ def test_options_change_updates_minimize_to_tray_runtime(qtbot):
         win.hotkey_worker.stop()
         win.hotkey_worker = None
     win.close()
+
+
+def test_macos_dock_icon_and_headless_helpers_without_name_error(monkeypatch):
+    """Ensure _is_headless_or_testing, set_dock_icon_visible, and activate_app
+
+    do not raise NameError even when 'pytest' is simulated as absent from sys.modules.
+    """
+    from atbcmder.platform import macos
+
+    # Simulate running outside pytest without raising NameError for missing 'os'
+    saved_pytest = sys.modules.get("pytest")
+    try:
+        sys.modules.pop("pytest", None)
+        monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+        # Calling helper functions should run without NameError
+        assert isinstance(macos._is_headless_or_testing(), bool)
+        macos.set_dock_icon_visible(True)
+        macos.set_dock_icon_visible(False)
+        macos.activate_app()
+    finally:
+        if saved_pytest is not None:
+            sys.modules["pytest"] = saved_pytest
+

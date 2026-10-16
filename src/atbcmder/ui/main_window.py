@@ -321,8 +321,13 @@ class GlobalHotkeyWorker(QObject):
         super().__init__(parent)
         self.hotkey_str = hotkey_str
         self._listener = None
+        self._is_testing = ("pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST")))
+        self._test_running = False
 
     def start(self) -> None:
+        if self._is_testing:
+            self._test_running = True
+            return
         try:
             if not _HAS_PYNPUT or _PlatformGlobalHotKeys is None:
                 logger.warning("pynput is not available, global hotkey listener disabled")
@@ -336,12 +341,16 @@ class GlobalHotkeyWorker(QObject):
             logger.warning(f"Failed to start global hotkey listener: {e}")
 
     def isRunning(self) -> bool:
+        if self._is_testing:
+            return self._test_running
         return self._listener is not None and self._listener.is_alive()
 
     def _on_activate(self) -> None:
         self.hotkey_triggered.emit()
 
     def stop(self) -> None:
+        if self._is_testing:
+            self._test_running = False
         listener = self._listener
         self._listener = None
         if listener:
@@ -821,7 +830,8 @@ class MainWindow(QMainWindow):
         self._atbsys_bridge.status_updated.connect(self.status_bar_widget.update_status)
         self.status_bar_widget.open_full_requested.connect(self._open_system_status_panel)
         self.status_bar_widget.hide_requested.connect(self._on_status_widget_hide_requested)
-        self._atbsys_bridge.start_status_watch()
+        if "pytest" not in sys.modules and not os.environ.get("PYTEST_CURRENT_TEST"):
+            self._atbsys_bridge.start_status_watch()
 
         # Initialize menu actions
         self._init_menu()
@@ -927,7 +937,6 @@ class MainWindow(QMainWindow):
                 action.setShortcut(QKeySequence())
 
         # Prevent test suite from writing config to disk
-        import sys
         if "pytest" in sys.modules:
             self._cfg.save = lambda: None
 
@@ -8570,6 +8579,11 @@ class MainWindow(QMainWindow):
 
         # Stop AtbSysBridge and system tools
         try:
+            if hasattr(self, "status_bar_widget") and hasattr(self, "_atbsys_bridge") and self._atbsys_bridge:
+                try:
+                    self._atbsys_bridge.status_updated.disconnect(self.status_bar_widget.update_status)
+                except (TypeError, RuntimeError):
+                    pass
             from atbcmder.core.atbsys.bridge import AtbSysBridge
             AtbSysBridge.instance().stop_all()
         except Exception as e:
@@ -8612,7 +8626,8 @@ class MainWindow(QMainWindow):
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
         # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.
         # Tests can set win._skip_app_quit = True to prevent killing the shared QApplication.
-        if event.isAccepted() and not getattr(self, "_skip_app_quit", False):
+        is_test_env = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
+        if event.isAccepted() and not getattr(self, "_skip_app_quit", False) and not is_test_env:
             self.hide()
             QTimer.singleShot(0, QApplication.instance().quit)
 

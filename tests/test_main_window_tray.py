@@ -265,9 +265,12 @@ def test_main_window_global_hotkey_toggle_and_debounce(qtbot):
     # 4. Trigger after debounce interval with active window -> should hide to tray
     import time
     win._last_hotkey_time = time.monotonic() - 1.0
-    # Simulate window active
-    win.activateWindow()
+    # On offscreen/headless platform, activateWindow() has no effect and
+    # isActiveWindow() always returns False. Monkeypatch it so the hide branch
+    # is exercised correctly regardless of platform.
+    win.isActiveWindow = lambda: True  # type: ignore[method-assign]
     win._on_global_hotkey()
+    win.isActiveWindow = MainWindow.isActiveWindow.__get__(win)  # type: ignore[method-assign]
     assert win.isVisible() is False
 
     win._skip_app_quit = True

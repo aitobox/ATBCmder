@@ -1107,7 +1107,8 @@ class MainWindow(QMainWindow):
 
     def restore_or_activate_window(self) -> None:
         self._tray_menu_active = False
-        if sys.platform == "darwin":
+        _is_test = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
+        if sys.platform == "darwin" and not _is_test:
             from ..platform.macos import activate_app
             activate_app()
 
@@ -1140,9 +1141,11 @@ class MainWindow(QMainWindow):
         # content is painted immediately.  On macOS the activation-policy switch
         # (Accessory → Regular) can delay the normal paint cycle, causing a white
         # screen; processEvents() flushes any pending Cocoa paint events.
+        # Skip in headless/test mode: Qt offscreen + macOS 15 can issue invalid
+        # FocusWindowEvents toward a just-hidden window, causing SIGSEGV.
         if self.centralWidget():
             self.centralWidget().repaint()
-        if sys.platform == "darwin":
+        if sys.platform == "darwin" and not _is_test:
             QApplication.processEvents()
 
     def _update_tray_visibility(self, is_visible: bool | None = None) -> None:

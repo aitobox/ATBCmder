@@ -2,10 +2,10 @@ name: Test on Self-Hosted x86 macOS
 
 'on':
   push:
-  pull_request:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  pull_request:
   workflow_dispatch:
 
 permissions:

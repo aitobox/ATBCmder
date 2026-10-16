@@ -99,9 +99,10 @@ class PermissionOnboardingDialog(QDialog):
         self._drag_panel: DragToGrantPanel | None = None
 
         # --- Drag-to-grant button (preferred UX when available) ---
-        if not self._fda_granted and DragToGrantPanel.is_supported():
+        if DragToGrantPanel.is_supported():
             self.btn_drag: QPushButton | None = QPushButton(
-                tr("Drag Icon to Grant Full Disk Access…")
+                tr("Full Disk Access Granted ✓") if self._fda_granted
+                else tr("Drag Icon to Grant Full Disk Access…")
             )
             self.btn_drag.setToolTip(
                 tr(
@@ -110,6 +111,7 @@ class PermissionOnboardingDialog(QDialog):
                     "to grant permission without clicking [+]."
                 )
             )
+            self.btn_drag.setEnabled(not self._fda_granted)
             self.btn_drag.clicked.connect(self._show_drag_panel)
             layout.addWidget(self.btn_drag)
         else:
@@ -129,6 +131,8 @@ class PermissionOnboardingDialog(QDialog):
         self.btn_fda.setEnabled(not self._fda_granted)
         self.btn_fda.clicked.connect(self._request_full_disk_access)
         layout.addWidget(self.btn_fda)
+        if self.btn_drag is not None:
+            self.btn_fda.setVisible(False)
 
         if self._sandboxed:
             self.btn_volumes: QPushButton | None = QPushButton(
@@ -253,6 +257,7 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_fda.setText(tr("Full Disk Access Granted ✓"))
             self.btn_fda.setEnabled(False)
         if hasattr(self, "btn_drag") and self.btn_drag:
+            self.btn_drag.setText(tr("Full Disk Access Granted ✓"))
             self.btn_drag.setEnabled(False)
         self._lbl_hint.setText(tr(
             "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
@@ -302,7 +307,8 @@ class PermissionOnboardingDialog(QDialog):
         # Re-show existing panel if already active
         if self._drag_panel is not None:
             self._drag_panel.show()
-            self.hide()
+            if getattr(self._drag_panel, "_showing", False):
+                self.hide()
             return
 
         self._drag_panel = DragToGrantPanel(
@@ -313,10 +319,15 @@ class PermissionOnboardingDialog(QDialog):
         self._drag_panel.granted.connect(self._on_drag_granted)
         self._drag_panel.dismissed.connect(self._on_drag_dismissed)
 
-        # Hide this dialog BEFORE showing the panel so there is no window
-        # that jumps to front when ATBCmder is activated by the panel click.
-        self.hide()
         self._drag_panel.show()
+        if getattr(self._drag_panel, "_showing", False):
+            # Hide this dialog only after panel successfully shows so there is no window
+            # that jumps to front when ATBCmder is activated by the panel click.
+            self.hide()
+        else:
+            # Fallback if floating panel failed to show: keep dialog visible
+            # and unhide manual button so user is never stranded
+            self.btn_fda.setVisible(True)
 
     def _on_drag_completed(self) -> None:
         """Drag session started — FDA not yet confirmed."""

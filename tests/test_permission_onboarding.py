@@ -288,3 +288,66 @@ def test_permission_dialog_i18n_multilingual():
             assert translated != key, f"Missing translation for [{lang}]: {key}"
 
 
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.DragToGrantPanel.is_supported", return_value=True)
+def test_redundant_fda_button_hidden_when_drag_supported(_mock_supported, _no_fda, qtbot):
+    """When drag panel is supported, btn_drag is shown and redundant btn_fda is hidden."""
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    assert dialog.btn_drag is not None
+    assert not dialog.btn_drag.isHidden()
+    assert dialog.btn_drag.text() == tr("Drag Icon to Grant Full Disk Access…")
+    assert dialog.btn_fda.isHidden() is True
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.DragToGrantPanel.is_supported", return_value=False)
+def test_fda_button_visible_fallback_when_drag_not_supported(_mock_supported, _no_fda, qtbot):
+    """When drag panel is NOT supported, btn_drag is None and btn_fda remains visible as fallback."""
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    assert dialog.btn_drag is None
+    assert dialog.btn_fda.isHidden() is False
+    assert dialog.btn_fda.text() == tr("Open Full Disk Access Settings…")
+
+
+@_HAS_FDA
+@patch("atbcmder.ui.permission_onboarding.DragToGrantPanel.is_supported", return_value=True)
+def test_btn_drag_shows_granted_when_fda_already_active(_mock_supported, _has_fda, qtbot):
+    """When FDA is already active, btn_drag displays Granted and is disabled, while btn_fda is hidden."""
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+
+    assert dialog.btn_drag is not None
+    assert dialog.btn_drag.text() == tr("Full Disk Access Granted ✓")
+    assert not dialog.btn_drag.isEnabled()
+    assert dialog.btn_fda.isHidden() is True
+
+
+@_NO_FDA
+@patch("atbcmder.ui.permission_onboarding.DragToGrantPanel.is_supported", return_value=True)
+@patch("atbcmder.ui.permission_onboarding.open_full_disk_access_settings", return_value=True)
+@patch("atbcmder.ui.permission_onboarding.DragToGrantPanel.show")
+def test_show_drag_panel_fallback_when_panel_fails_to_show(
+    mock_show, _mock_open, _mock_supported, _no_fda, qtbot
+):
+    """If DragToGrantPanel fails to show, dialog stays visible and btn_fda unhides as fallback."""
+    dialog = PermissionOnboardingDialog()
+    qtbot.addWidget(dialog)
+    dialog.show()
+
+    # Initially btn_fda is hidden
+    assert dialog.btn_fda.isHidden() is True
+
+    # Call _show_drag_panel; DragToGrantPanel.show() does not set _showing to True
+    dialog._show_drag_panel()
+
+    # Fallback should activate: btn_fda is unhidden and dialog is not hidden
+    assert dialog.btn_fda.isHidden() is False
+    assert dialog.isHidden() is False
+
+
+
+

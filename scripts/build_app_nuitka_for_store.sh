@@ -14,7 +14,7 @@ TEAM_ID="WC7C59Q92T"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="2.3.5" # App Store 要求标准的三段式版本号
+APP_VERSION="2.3.6" # App Store 要求标准的三段式版本号
 BUILD_NUMBER="${BUILD_NUMBER:-2}" # 每次向 App Store 提交新 build 时必须严格递增 (CFBundleVersion)
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"

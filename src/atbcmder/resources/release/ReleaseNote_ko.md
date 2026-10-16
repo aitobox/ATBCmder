@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.5
+CurrentVersion: 2.3.6
 
 Release Note:
 ===========
+
+## 2.3.6 (2026-10-16)
+
+- Nuitka 컴파일러 버전 고정 및 Apple Silicon (ARM64) 크래시 원천 차단: 모든 CI 빌드 환경에서 Nuitka를 안정 버전 4.2.2로 고정하여 Nuitka 4.3 탐색 로직으로 인한 PySide6/Shiboken 컴파일 객체 메모리 오염(`SIGSEGV / EXC_BAD_ACCESS`)을 완벽히 차단했습니다. `smoke_test.py`에 Qt 시그널/슬롯 및 컴파일러 프리리스트 메모리 무결성 검증을 추가하고 패키징 스크립트를 CI 사양과 완전히 일치시켰습니다.
+- macOS 15 Sequoia 창 및 시스템 트레이 수명 주기 강화: 트레이 창 복원, 활성화(`activate_app`) 및 Dock 아이콘 토글 로직을 재설계하여 헤드리스/테스트 환경에서 WindowServer가 잘못된 `FocusWindowEvent`를 전달하여 발생하는 세그멘테이션 오류를 방지했습니다. pynput 글로벌 단축키 리스너 스레드를 안전하게 종료하여 OS 레벨 `CGEventTap` 후크 누수를 방지하고, 종료 시 클립보드를 정리하여 정적 `QMimeData` 소멸자 충돌을 해결했습니다.
+- 자동화 테스트 안정성 및 CI 파이프라인 최적화: pytest 종료 시 발생하던 트레이 및 메인 윈도우의 간헐적 크래시를 제거하고 Offscreen 환경에서의 테스트 안정성을 대폭 개선했습니다. 단순 문서 업데이트 시 불필요한 빌드를 건너뛰도록 CI 워크플로를 최적화했습니다.
 
 ## 2.3.5 (2026-10-15)
 

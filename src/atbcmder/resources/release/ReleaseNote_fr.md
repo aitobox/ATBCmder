@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.5
+CurrentVersion: 2.3.6
 
 Release Note:
 ===========
+
+## 2.3.6 (2026-10-16)
+
+- Verrouillage du compilateur Nuitka et élimination des plantages sur Apple Silicon (ARM64) : Verrouillage strict de Nuitka sur la version stable 4.2.2 dans l'ensemble des workflows CI, éliminant une corruption de mémoire critique (`SIGSEGV / EXC_BAD_ACCESS`) introduite par Nuitka 4.3 avec PySide6/Shiboken ; ajout d'assertions d'intégrité sur les signaux/slots Qt et la free-list du compilateur dans `smoke_test.py` ; uniformisation des scripts de compilation avec les pipelines CI
+- Consolidation du cycle de vie des fenêtres et de la barre des menus sous macOS 15 Sequoia : Révision complète de la restauration de fenêtre, de l'activation (`activate_app`) et du basculement de l'icône du Dock pour éviter l'envoi d'événements `FocusWindowEvent` invalides causant des plantages en mode headless/test ; arrêt propre et isolation des threads d'écoute de raccourcis globaux pynput pour éliminer les fuites de hooks `CGEventTap` ; réinitialisation sécurisée du presse-papiers à la fermeture évitant les crashs du destructeur `QMimeData`
+- Fiabilisation de la suite de tests et optimisation des flux CI : Élimination des erreurs de segmentation sporadiques lors de l'arrêt des tests pytest sur le tray et la fenêtre principale ; optimisation des pipelines CI pour ignorer les compilations lourdes lors de simples modifications de documentation
 
 ## 2.3.5 (2026-10-15)
 

@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.5
+CurrentVersion: 2.3.6
 
 Release Note:
 ===========
+
+## 2.3.6 (2026-10-16)
+
+- Nuitka Compiler Pinning & Apple Silicon (ARM64) Crash Elimination: Pinned Nuitka compiler to stable 4.2.2 across all CI workflows, preventing a critical PySide6/Shiboken compiler freelist corruption (`SIGSEGV / EXC_BAD_ACCESS`) introduced by Nuitka 4.3; integrated Qt signal/slot and compiler freelist integrity assertions into `smoke_test.py`; cleaned up build scripts to align local packaging options strictly with CI release pipelines
+- macOS 15 Sequoia Window & System Tray Lifecycle Hardening: Overhauled window restoration, activation (`activate_app`), and Dock icon toggling to prevent invalid WindowServer `FocusWindowEvent` dispatches and crashes in headless/test environments; safely shut down and isolated pynput global hotkey listener threads to prevent background thread leaks and dangling `CGEventTap` hooks; added clipboard sanitization on teardown to eliminate static `QMimeData` destructor crashes
+- Test Suite Stability & CI Pipeline Optimization: Resolved sporadic segmentation faults during pytest tray and window teardown, improving headless and offscreen test reliability; streamlined CI workflows to skip redundant package builds on documentation-only updates
 
 ## 2.3.5 (2026-10-15)
 

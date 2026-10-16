@@ -1,7 +1,13 @@
-CurrentVersion: 2.3.5
+CurrentVersion: 2.3.6
 
 Release Note:
 ===========
+
+## 2.3.6 (2026-10-16)
+
+- Nuitka 编译器锁定与 Apple Silicon (ARM64) 崩溃根除：在构建与 CI 流水线中锁定稳定版 Nuitka 4.2.2，彻底规避 Nuitka 4.3 探测机制在 PySide6/Shiboken 下引发的编译对象悬垂释放（`SIGSEGV / EXC_BAD_ACCESS`）；在冒烟测试（`smoke_test.py`）中新增 Qt 信号槽与编译器 freelist 内存完整性断言；规范全平台打包脚本参数，确保本地与 CI 环境二进制产物高度一致
+- macOS 15 Sequoia 窗口与托盘生命周期深度加固：重构系统托盘窗口还原、激活（`activate_app`）与 Dock 栏图标切换逻辑，杜绝 WindowServer 在无头或测试环境下分派非法 `FocusWindowEvent` 导致的段错误；妥善隔离并回收 pynput 全局热键监听线程，防止后台线程泄漏与 OS 级 `CGEventTap` 钩子悬挂；完善退出清理机制，安全重置剪贴板以防止静态 `QMimeData` 析构异常
+- 自动化测试与 CI 流水线效率提升：彻底消除托盘及主窗口测试在 pytest 退出时的偶发崩溃，完善 Offscreen 平台下的测试适配；优化 CI 工作流，文档更新自动跳过全量打包，显著加快开发与发布验证效率
 
 ## 2.3.5 (2026-10-15)
 

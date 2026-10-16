@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.6
+CurrentVersion: 2.3.7
 
 Release Note:
 ===========
+
+## 2.3.7 (2026-10-16)
+
+- Integridad de ejecución en macOS y refuerzo del cierre de la aplicación: Se añadieron las importaciones faltantes de `os`, `sys` y `traceback` en los módulos de plataforma y registro, erradicando fallos por `NameError` en modo autónomo; optimización de `MainWindow.closeEvent` eliminando desconexiones redundantes de señales para asegurar una terminación limpia sin errores de segmentación `SIGSEGV`
+- Simplificación del asistente de acceso total al disco (FDA) y alternativa defensiva: Se oculta automáticamente el botón de preferencias cuando la función nativa de arrastrar para conceder permisos está disponible, actualizando el estado a «Acceso total al disco concedido ✓» al activarse; incorporación de un mecanismo de respaldo que reactiva el botón si la ventana nativa de Cocoa no se muestra, garantizando la concesión fluida de permisos en cualquier situación
 
 ## 2.3.6 (2026-10-16)
 

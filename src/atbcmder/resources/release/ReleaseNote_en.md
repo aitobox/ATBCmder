@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.6
+CurrentVersion: 2.3.7
 
 Release Note:
 ===========
+
+## 2.3.7 (2026-10-16)
+
+- macOS Runtime Integrity & Application Exit Hardening: Fixed missing `os`, `sys`, and `traceback` imports across platform and logging modules, completely eliminating `NameError` risks during headless/standalone startup; streamlined `MainWindow.closeEvent` by removing redundant signal disconnections to ensure smooth application teardown without `SIGSEGV` segmentation faults
+- Full Disk Access (FDA) Permission Onboarding Streamlining & Safe Fallback: Refined the onboarding dialog to automatically hide the redundant "Open Full Disk Access Settings" button when native drag-to-grant is supported, establishing a single clear entry point that updates to "Full Disk Access Granted ✓" once active; added a defensive fallback that dynamically reveals the settings button if the native Cocoa panel fails to present, ensuring uninterrupted permission granting in all environments
 
 ## 2.3.6 (2026-10-16)
 

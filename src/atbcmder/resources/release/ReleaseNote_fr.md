@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.6
+CurrentVersion: 2.3.7
 
 Release Note:
 ===========
+
+## 2.3.7 (2026-10-16)
+
+- Intégrité de l'exécution macOS et sécurisation de la fermeture de l'application : Correction des imports manquants `os`, `sys` et `traceback` dans les modules plateforme et journalisation pour écarter tout risque de `NameError` en exécution autonome ; optimisation de `MainWindow.closeEvent` supprimant les déconnexions de signaux superflues pour garantir une fermeture propre sans erreur de segmentation `SIGSEGV`
+- Simplification de l'intégration de l'accès complet au disque (FDA) et repli défensif : Masquage intelligent du bouton d'ouverture des Réglages Système lorsque le panneau natif de glisser-déposer est disponible, avec mise à jour immédiate vers « Accès complet au disque accordé ✓ » dès activation ; intégration d'un mécanisme de repli défensif réaffichant le bouton si la présentation Cocoa échoue, assurant une autorisation sans friction en toute circonstance
 
 ## 2.3.6 (2026-10-16)
 

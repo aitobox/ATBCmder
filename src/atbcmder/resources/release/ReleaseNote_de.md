@@ -1,7 +1,12 @@
-CurrentVersion: 2.3.6
+CurrentVersion: 2.3.7
 
 Release Note:
 ===========
+
+## 2.3.7 (2026-10-16)
+
+- macOS-Laufzeitintegrität & Absicherung des Anwendungsbeendens: Behebung fehlender `os`-, `sys`- und `traceback`-Importe in Plattform- und Protokollmodulen zur Beseitigung von `NameError`-Risiken bei eigenständiger Ausführung; Bereinigung redundanter Signaltrennungen in `MainWindow.closeEvent` verhindert zuverlässig sporadische `SIGSEGV`-Abstürze beim Beenden
+- Optimierte FDA-Berechtigungsführung & defensive Ausweichlogik: Intelligentes Ausblenden der redundanten Systemeinstellungs-Schaltfläche bei nativer Drag-to-Grant-Unterstützung mit automatischer Statusaktualisierung auf „Vollständiger Festplattenzugriff erteilt ✓“; defensiver Fallback blendet die Schaltfläche wieder ein, falls das native Cocoa-Bedienfeld nicht angezeigt werden kann, und garantiert reibungslose Berechtigungserteilung
 
 ## 2.3.6 (2026-10-16)
 

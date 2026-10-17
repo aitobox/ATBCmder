@@ -149,6 +149,9 @@ msgstr "%s / %s 無料"
 msgid "%s Progress"
 msgstr "%s の進行状況"
 
+msgid "%s Used"
+msgstr "%s が使用されました"
+
 msgid "%s bytes (%s)"
 msgstr "%s バイト (%s)"
 
@@ -1533,6 +1536,11 @@ msgid "Browser Caches"
 msgstr "ブラウザのキャッシュ"
 
 msgid ""
+"Browser opened. If a security warning appears, expand options an"
+"d click 'Continue anyway'."
+msgstr "ブラウザが開きました。セキュリティ警告が表示された場合は、オプションを展開して「続行」をクリックします。"
+
+msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr "ブラウザが開きました。ATBCmder を認証するためにブラウザでアクセスを許可してください。"
@@ -1748,12 +1756,21 @@ msgstr "ディレクトリ '%s' を読み取れません: %s"
 msgid "Cannot remove directory '%s': %s"
 msgstr "ディレクトリ '%s' を削除できません: %s"
 
+msgid "Cannot remove root directory"
+msgstr "ルートディレクトリを削除できません"
+
+msgid "Cannot rename root directory"
+msgstr "ルートディレクトリの名前を変更できません"
+
 msgid "Cannot save binary file."
 msgstr "バイナリファイルを保存できません。"
 
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "アーカイブをテストできません：\n%s\n\n%s"
+
+msgid "Cannot upload to root as a file"
+msgstr "ファイルとしてルートにアップロードできません"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
@@ -3989,6 +4006,9 @@ msgstr "Dropbox アプリ キー (または DROPBOX_APP_KEY 経由)"
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr "Dropbox アプリ シークレット (または DROPBOX_APP_SECRET 経由)"
 
+msgid "Dropbox is not connected"
+msgstr "Dropbox が接続されていません"
+
 msgid ""
 "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
 "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
@@ -4016,6 +4036,30 @@ msgstr ""
 "ent.write, account_info.read\n4. Settings タブでリダイレクト URI を追加: htt"
 "p://127.0.0.1:53682/callback\n5. 下のフィールドに App Key と App Secret を"
 "入力します (または環境変数 DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定)。"
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+" access\n3. In the Permissions tab, enable: files.metadata.read,"
+" files.content.read, files.content.write, account_info.read, the"
+"n click Submit at the bottom of the page\n4. In the Settings tab"
+", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
+"ur App Key and App Secret in the fields below (or export DROPBOX"
+"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox には登録済みのアプリ キーが必要です。\n\nアクセスを許可するには:\n1. Dropbox アプリ コンソー"
+"ル (https://www.dropbox.com/developers/apps) にアクセスします。\n2.「限定アクセス"
+"」と「フル Dropbox」アクセスを持つアプリを作成する\n3. [権限] タブで、files.metadata.read、f"
+"iles.content.read、files.content.write、account_info.read を有効にし、ペー"
+"ジの下部にある [送信] をクリックします。\n4. [設定] タブで、リダイレクト URI を追加します: http://12"
+"7.0.0.1:53682/callback\n5. 以下のフィールドにアプリ キーとアプリ シークレットを入力します (または"
+"、環境内の DROPBOX_APP_KEY と DROPBOX_APP_SECRET をエクスポートします)。"
+
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
+msgstr "Dropbox トークンは有効期限が切れたか、%s に対して取り消されました。ネットワーク接続マネージャーで再認証してください。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
@@ -4757,6 +4801,9 @@ msgstr "「%s」の所有権をコピーできませんでした: %s"
 msgid "Failed to delete %s"
 msgstr "%s の削除に失敗しました"
 
+msgid "Failed to download file:"
+msgstr "ファイルのダウンロードに失敗しました:"
+
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
 msgstr "リモートファイルのダウンロードに失敗しました。"
@@ -4838,6 +4885,9 @@ msgstr "アンインストールの開始に失敗しました。"
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
 msgstr "ファイルをリモート サーバーにアップロードできませんでした: %s"
+
+msgid "Failed to upload file:"
+msgstr "ファイルのアップロードに失敗しました:"
 
 #: src/atbcmder/ui/main_window.py:2377
 msgid "Failed to upload remote file."
@@ -5728,6 +5778,9 @@ msgstr "前のファイルに移動"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "ルートディレクトリに移動します"
+
+msgid "Google Drive is not connected"
+msgstr "Googleドライブが接続されていません"
 
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
@@ -13269,6 +13322,9 @@ msgstr "cd: ディレクトリが見つかりません: %s"
 msgid "days"
 msgstr "日"
 
+msgid "download failed"
+msgstr "ダウンロードに失敗しました"
+
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -13375,6 +13431,9 @@ msgstr "読み取れない宛先"
 msgid "unreadable source"
 msgstr "読めないソース"
 
+msgid "upload failed"
+msgstr "アップロードに失敗しました"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
 msgstr "ユーザー名"
@@ -13479,6 +13538,13 @@ msgstr "◀ 前へ (P)"
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
 msgstr "● 修正済み"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Configuration → Grant Filesystem Access… to fix this."
+msgstr ""
+"⚠ フルディスクアクセスが許可されていないため、一部のフォルダーにアクセスできません。[構成設定] → [フルディスクアクセス権"
+"限を許可…] から設定してください。"
 
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"

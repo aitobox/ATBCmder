@@ -149,6 +149,9 @@ msgstr "%s / %s 可用"
 msgid "%s Progress"
 msgstr "%s 进度"
 
+msgid "%s Used"
+msgstr "已使用 %s"
+
 msgid "%s bytes (%s)"
 msgstr "%s 字节 (%s)"
 
@@ -1741,12 +1744,21 @@ msgstr "无法读取目录 '%s'：%s"
 msgid "Cannot remove directory '%s': %s"
 msgstr "无法删除目录“%s”：%s"
 
+msgid "Cannot remove root directory"
+msgstr "无法删除根目录"
+
+msgid "Cannot rename root directory"
+msgstr "无法重命名根目录"
+
 msgid "Cannot save binary file."
 msgstr "无法保存二进制文件。"
 
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "无法测试压缩包：\n%s\n\n%s"
+
+msgid "Cannot upload to root as a file"
+msgstr "无法作为文件上传到根目录"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
@@ -3995,6 +4007,9 @@ msgstr "Dropbox App Key（或通过 DROPBOX_APP_KEY）"
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr "Dropbox App Secret（或通过 DROPBOX_APP_SECRET）"
 
+msgid "Dropbox is not connected"
+msgstr "Dropbox 未连接"
+
 msgid ""
 "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
 "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
@@ -4040,6 +4055,11 @@ msgstr ""
 "面底部的 Submit 提交按钮\n4. 在 Settings（设置）标签页中添加重定向 URI：http://127.0.0."
 "1:53682/callback\n5. 在下方输入您的 App Key 和 App Secret（或在环境中导出 DROPBO"
 "X_APP_KEY 和 DROPBOX_APP_SECRET）。"
+
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
+msgstr "%s 的 Dropbox 令牌已过期或被撤销。请在网络连接管理器中重新授权。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
@@ -4777,6 +4797,9 @@ msgstr "无法复制“%s”的所有权：%s"
 msgid "Failed to delete %s"
 msgstr "删除 %s 失败"
 
+msgid "Failed to download file:"
+msgstr "下载文件失败："
+
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
 msgstr "下载远程文件失败。"
@@ -4858,6 +4881,9 @@ msgstr "无法启动卸载流程。"
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
 msgstr "无法将文件上传到远程服务器：%s"
+
+msgid "Failed to upload file:"
+msgstr "上传文件失败："
 
 #: src/atbcmder/ui/main_window.py:2377
 msgid "Failed to upload remote file."
@@ -5744,6 +5770,9 @@ msgstr "转到上一个文件"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "转到根目录"
+
+msgid "Google Drive is not connected"
+msgstr "Google 云端硬盘未连接"
 
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
@@ -13280,6 +13309,9 @@ msgstr "cd: 未找到目录: %s"
 msgid "days"
 msgstr "天"
 
+msgid "download failed"
+msgstr "下载失败"
+
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -13383,6 +13415,9 @@ msgstr "不可读的目的地"
 
 msgid "unreadable source"
 msgstr "无法读取来源"
+
+msgid "upload failed"
+msgstr "上传失败"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
@@ -13488,6 +13523,11 @@ msgstr "◀ 上一个 (P)"
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
 msgstr "● 已修改"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Configuration → Grant Filesystem Access… to fix this."
+msgstr "⚠ 未授予完全磁盘访问权限，部分系统与用户文件夹可能无法读取。请前往 配置 → 授予完全磁盘访问权限… 进行授权。"
 
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"

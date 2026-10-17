@@ -6821,7 +6821,7 @@ class MainWindow(QMainWindow):
         msg = tr(
             "⚠ Full Disk Access not granted. "
             "Some folders may be inaccessible. "
-            "Go to Tools → Grant Filesystem Access… to fix this."
+            "Go to Configuration → Grant Filesystem Access… to fix this."
         )
         panel = self.active_panel
         if panel and hasattr(panel, "show_status_message"):

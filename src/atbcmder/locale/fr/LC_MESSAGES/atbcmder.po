@@ -151,6 +151,9 @@ msgstr "%s / %s Gratuit"
 msgid "%s Progress"
 msgstr "%s Progression"
 
+msgid "%s Used"
+msgstr "%s utilisé"
+
 msgid "%s bytes (%s)"
 msgstr "%s octets (%s)"
 
@@ -1618,6 +1621,13 @@ msgid "Browser Caches"
 msgstr "Caches du navigateur"
 
 msgid ""
+"Browser opened. If a security warning appears, expand options an"
+"d click 'Continue anyway'."
+msgstr ""
+"Navigateur ouvert. Si un avertissement de sécurité apparaît, dév"
+"eloppez les options et cliquez sur « Continuer quand même »."
+
+msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr ""
@@ -1841,12 +1851,21 @@ msgstr "Impossible de lire le répertoire '%s' : %s"
 msgid "Cannot remove directory '%s': %s"
 msgstr "Impossible de supprimer le répertoire '%s' : %s"
 
+msgid "Cannot remove root directory"
+msgstr "Impossible de supprimer le répertoire racine"
+
+msgid "Cannot rename root directory"
+msgstr "Impossible de renommer le répertoire racine"
+
 msgid "Cannot save binary file."
 msgstr "Impossible d'enregistrer le fichier binaire."
 
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "Impossible de tester l'archive :\n%s\n\n%s"
+
+msgid "Cannot upload to root as a file"
+msgstr "Impossible de télécharger à la racine en tant que fichier"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
@@ -4155,6 +4174,9 @@ msgstr "Clé d'application Dropbox (ou via DROPBOX_APP_KEY)"
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr "Secret de l'application Dropbox (ou via DROPBOX_APP_SECRET)"
 
+msgid "Dropbox is not connected"
+msgstr "Dropbox n'est pas connecté"
+
 msgid ""
 "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
 "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
@@ -4185,6 +4207,36 @@ msgstr ""
 "t Paramètres, ajoutez l'URI de redirection : http://127.0.0.1:53"
 "682/callback\n5. Entrez votre clé et secret d'application ci-des"
 "sous (ou exportez DROPBOX_APP_KEY et DROPBOX_APP_SECRET)."
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+" access\n3. In the Permissions tab, enable: files.metadata.read,"
+" files.content.read, files.content.write, account_info.read, the"
+"n click Submit at the bottom of the page\n4. In the Settings tab"
+", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
+"ur App Key and App Secret in the fields below (or export DROPBOX"
+"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox nécessite une clé d'application enregistrée.\n\nPour aut"
+"oriser l'accès :\n1. Visitez la console de l'application Dropbox"
+" (https://www.dropbox.com/developers/apps)\n2. Créez une applica"
+"tion avec un accès « Accès limité » et « Full Dropbox »\n3. Dans"
+" l'onglet Autorisations, activez : files.metadata.read, files.co"
+"ntent.read, files.content.write, account_info.read, puis cliquez"
+" sur Soumettre en bas de la page.\n4. Dans l'onglet Paramètres, "
+"ajoutez l'URI de redirection : http://127.0.0.1:53682/callback\n"
+"5. Saisissez votre clé d'application et votre secret d'applicati"
+"on dans les champs ci-dessous (ou exportez DROPBOX_APP_KEY et DR"
+"OPBOX_APP_SECRET dans votre environnement)."
+
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
+msgstr ""
+"Le jeton Dropbox a expiré ou a été révoqué pour %s. Veuillez réa"
+"utoriser dans Network Connection Manager."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
@@ -4939,6 +4991,9 @@ msgstr "Échec de la copie de la propriété pour '%s' : %s"
 msgid "Failed to delete %s"
 msgstr "Échec de la suppression de %s"
 
+msgid "Failed to download file:"
+msgstr "Échec du téléchargement du fichier :"
+
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
 msgstr "Échec du téléchargement du fichier distant."
@@ -5024,6 +5079,9 @@ msgstr "Échec du démarrage de la désinstallation."
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
 msgstr "Échec du téléchargement du fichier sur le serveur distant : %s"
+
+msgid "Failed to upload file:"
+msgstr "Échec du téléchargement du fichier :"
 
 #: src/atbcmder/ui/main_window.py:2377
 msgid "Failed to upload remote file."
@@ -5933,6 +5991,9 @@ msgstr "Aller au fichier précédent"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "Allez dans le répertoire racine"
+
+msgid "Google Drive is not connected"
+msgstr "Google Drive n'est pas connecté"
 
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
@@ -8130,6 +8191,24 @@ msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
 "ps);\nCreate an app with Scoped access and Full Dropbox access;\"
 "nIn the Permissions tab, check: files.metadata.read, files.conte"
+"nt.read, files.content.write, account_info.read (then click Subm"
+"it at the bottom);\nIn the Settings tab, add redirect URI: http:"
+"//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
+"Secret."
+msgstr ""
+"Ouvrez [Dropbox App Console](https://www.dropbox.com/developers/"
+"apps) ;\nCréez une application avec un accès limité et un accès "
+"complet à Dropbox ;\nDans l'onglet Autorisations, vérifiez : fil"
+"es.metadata.read, files.content.read, files.content.write, accou"
+"nt_info.read (puis cliquez sur Soumettre en bas) ;\nDans l'ongle"
+"t Paramètres, ajoutez l'URI de redirection : http://127.0.0.1:53"
+"682/callback ;\nCopiez la clé d'application et le secret d'appli"
+"cation générés."
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
+"nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read;\nIn the Setting"
 "s tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy "
 "the generated App Key and App Secret."
@@ -8155,6 +8234,25 @@ msgstr ""
 "tifiants -> ID client OAuth ;\nSélectionnez Application de burea"
 "u comme type d'application ;\nCopiez l'ID client et le code secr"
 "et client générés."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret.\n\nNote: In the browser authorization s"
+"tep, Google will show a security warning. This is normal. Expand"
+" options and click 'Continue anyway' to proceed."
+msgstr ""
+"Ouvrez [Google Cloud Console Credentials](https://console.cloud."
+"google.com/apis/credentials) ;\nAssurez-vous que l'API Google Dr"
+"ive est activée dans votre projet ;\nCliquez sur Créer des infor"
+"mations d'identification -> ID client OAuth ;\nSélectionnez Appl"
+"ication de bureau comme type d'application ;\nCopiez l'ID client"
+" et le secret client générés.\n\nRemarque : lors de l'étape d'au"
+"torisation du navigateur, Google affichera un avertissement de s"
+"écurité. C'est normal. Développez les options et cliquez sur « C"
+"ontinuer quand même » pour continuer."
 
 msgid "Open a New Tab"
 msgstr "Ouvrir un nouvel onglet"
@@ -13717,6 +13815,9 @@ msgstr "cd : répertoire introuvable : %s"
 msgid "days"
 msgstr "jours"
 
+msgid "download failed"
+msgstr "échec du téléchargement"
+
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -13831,6 +13932,9 @@ msgstr "destination illisible"
 msgid "unreadable source"
 msgstr "source illisible"
 
+msgid "upload failed"
+msgstr "échec du téléchargement"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
 msgstr "nom d'utilisateur"
@@ -13937,6 +14041,14 @@ msgstr "◀ Précédent (P)"
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
 msgstr "● Modifié"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Configuration → Grant Filesystem Access… to fix this."
+msgstr ""
+"⚠ Accès complet au disque non accordé. Certains dossiers peuvent"
+" être inaccessibles. Allez dans Configuration → Accorder l'accès"
+" complet au disque… pour régler cela."
 
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"

@@ -149,6 +149,9 @@ msgstr "%s / %s 여유 있음"
 msgid "%s Progress"
 msgstr "%s 진행"
 
+msgid "%s Used"
+msgstr "%s 사용됨"
+
 msgid "%s bytes (%s)"
 msgstr "%s바이트(%s)"
 
@@ -1537,6 +1540,11 @@ msgid "Browser Caches"
 msgstr "브라우저 캐시"
 
 msgid ""
+"Browser opened. If a security warning appears, expand options an"
+"d click 'Continue anyway'."
+msgstr "브라우저가 열렸습니다. 보안 경고가 나타나면 옵션을 확장하고 '계속'을 클릭하세요."
+
+msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr "브라우저가 열렸습니다. ATBCmder를 인증하려면 브라우저에서 액세스 권한을 부여하세요."
@@ -1752,12 +1760,21 @@ msgstr "'%s' 디렉터리를 읽을 수 없습니다: %s"
 msgid "Cannot remove directory '%s': %s"
 msgstr "'%s' 디렉터리를 제거할 수 없습니다: %s"
 
+msgid "Cannot remove root directory"
+msgstr "루트 디렉터리를 제거할 수 없습니다."
+
+msgid "Cannot rename root directory"
+msgstr "루트 디렉터리의 이름을 바꿀 수 없습니다"
+
 msgid "Cannot save binary file."
 msgstr "바이너리 파일을 저장할 수 없습니다."
 
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "아카이브를 테스트할 수 없습니다:\n%s\n\n%s"
+
+msgid "Cannot upload to root as a file"
+msgstr "루트에 파일로 업로드할 수 없습니다"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
@@ -3991,6 +4008,9 @@ msgstr "Dropbox 앱 키(또는 DROPBOX_APP_KEY를 통해)"
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr "Dropbox 앱 비밀(또는 DROPBOX_APP_SECRET을 통해)"
 
+msgid "Dropbox is not connected"
+msgstr "Dropbox가 연결되지 않았습니다"
+
 msgid ""
 "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
 "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
@@ -4017,6 +4037,30 @@ msgstr ""
 "info.read\n4. Settings 탭에서 리디렉션 URI 추가: http://127.0.0.1:53682/c"
 "allback\n5. 아래 필드에 App Key와 App Secret 입력(또는 DROPBOX_APP_KEY 및 D"
 "ROPBOX_APP_SECRET 환경변수 설정)."
+
+msgid ""
+"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
+"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
+" access\n3. In the Permissions tab, enable: files.metadata.read,"
+" files.content.read, files.content.write, account_info.read, the"
+"n click Submit at the bottom of the page\n4. In the Settings tab"
+", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
+"ur App Key and App Secret in the fields below (or export DROPBOX"
+"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+msgstr ""
+"Dropbox에는 등록된 앱 키가 필요합니다.\n\n액세스를 승인하려면:\n1. Dropbox 앱 콘솔(https:"
+"//www.dropbox.com/developers/apps)을 방문하세요.\n2. '범위 지정 액세스' 및 '전체"
+" Dropbox' 액세스 권한이 있는 앱 만들기\n3. 권한 탭에서 files.metadata.read, files"
+".content.read, files.content.write, account_info.read를 활성화한 후 페이"
+"지 하단에 있는 제출을 클릭하세요.\n4. 설정 탭에서 리디렉션 URI: http://127.0.0.1:53682/"
+"callback을 추가합니다.\n5. 아래 필드에 앱 키와 앱 비밀을 입력합니다(또는 사용자 환경에서 DROPBOX"
+"_APP_KEY 및 DROPBOX_APP_SECRET을 내보냅니다)."
+
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
+msgstr "%s의 Dropbox 토큰이 만료되었거나 취소되었습니다. 네트워크 연결 관리자에서 다시 인증하세요."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
@@ -4758,6 +4802,9 @@ msgstr "'%s'에 대한 소유권을 복사하지 못했습니다: %s"
 msgid "Failed to delete %s"
 msgstr "%s을(를) 삭제하지 못했습니다."
 
+msgid "Failed to download file:"
+msgstr "파일을 다운로드하지 못했습니다:"
+
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
 msgstr "원격 파일을 다운로드하지 못했습니다."
@@ -4839,6 +4886,9 @@ msgstr "제거를 시작하지 못했습니다."
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
 msgstr "원격 서버에 파일을 업로드하지 못했습니다: %s"
+
+msgid "Failed to upload file:"
+msgstr "파일 업로드 실패:"
 
 #: src/atbcmder/ui/main_window.py:2377
 msgid "Failed to upload remote file."
@@ -5727,6 +5777,9 @@ msgstr "이전 파일로 이동"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "루트 디렉토리로 이동"
+
+msgid "Google Drive is not connected"
+msgstr "Google 드라이브가 연결되지 않았습니다."
 
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
@@ -7853,6 +7906,21 @@ msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
 "ps);\nCreate an app with Scoped access and Full Dropbox access;\"
 "nIn the Permissions tab, check: files.metadata.read, files.conte"
+"nt.read, files.content.write, account_info.read (then click Subm"
+"it at the bottom);\nIn the Settings tab, add redirect URI: http:"
+"//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
+"Secret."
+msgstr ""
+"[Dropbox 앱 콘솔](https://www.dropbox.com/developers/apps)을 엽니다.\n범"
+"위 지정 액세스 및 전체 Dropbox 액세스 권한이 있는 앱을 만듭니다.\n권한 탭에서 다음을 확인하세요: fil"
+"es.metadata.read, files.content.read, files.content.write, accou"
+"nt_info.read (그런 다음 하단에서 제출을 클릭하세요)\n설정 탭에서 리디렉션 URI: http://127"
+".0.0.1:53682/callback을 추가합니다.\n생성된 앱 키와 앱 비밀번호를 복사하세요."
+
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
+"nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read;\nIn the Setting"
 "s tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy "
 "the generated App Key and App Secret."
@@ -7874,6 +7942,21 @@ msgstr ""
 "m/apis/credentials)를 엽니다;\n프로젝트에서 Google Drive API가 활성화되어 있는지 확인"
 "합니다;\n사용자 인증 정보 만들기 -> OAuth 클라이언트 ID를 클릭합니다;\n애플리케이션 유형으로 데스크톱 "
 "앱(Desktop app)을 선택합니다;\n생성된 클라이언트 ID와 클라이언트 보안 비밀번호를 복사합니다."
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret.\n\nNote: In the browser authorization s"
+"tep, Google will show a security warning. This is normal. Expand"
+" options and click 'Continue anyway' to proceed."
+msgstr ""
+"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.co"
+"m/apis/credentials)를 엽니다.\n프로젝트에서 Google Drive API가 활성화되어 있는지 확인"
+"하세요.\n자격 증명 만들기 -> OAuth 클라이언트 ID를 클릭합니다.\n애플리케이션 유형으로 데스크톱 앱을 선"
+"택합니다.\n생성된 클라이언트 ID와 클라이언트 비밀번호를 복사하세요.\n\n참고: 브라우저 인증 단계에서 Goog"
+"le은 보안 경고를 표시합니다. 이것은 정상입니다. 계속하려면 옵션을 확장하고 '계속'을 클릭하세요."
 
 msgid "Open a New Tab"
 msgstr "새 탭 열기"
@@ -13228,6 +13311,9 @@ msgstr "CD: 디렉터리를 찾을 수 없습니다: %s"
 msgid "days"
 msgstr "일"
 
+msgid "download failed"
+msgstr "다운로드 실패"
+
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -13331,6 +13417,9 @@ msgstr "읽을 수 없는 대상"
 
 msgid "unreadable source"
 msgstr "읽을 수 없는 소스"
+
+msgid "upload failed"
+msgstr "업로드 실패"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
@@ -13436,6 +13525,13 @@ msgstr "◀ 이전 (P)"
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
 msgstr "● 수정됨"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Configuration → Grant Filesystem Access… to fix this."
+msgstr ""
+"⚠ 전체 디스크 접근 권한이 없습니다. 일부 폴더를 읽지 못할 수 있습니다. [구성] → [전체 디스크 접근 권한 "
+"부여…]에서 설정하세요."
 
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"

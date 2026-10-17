@@ -322,3 +322,32 @@ def test_cmd_help_index_shortcuts(qapp, monkeypatch):
         qapp.processEvents()
 
 
+def test_show_sandbox_fda_notice_i18n():
+    """Verify that show_sandbox_fda_notice references Configuration and translates to 配置 in zh_CN."""
+    from unittest.mock import MagicMock
+    from atbcmder.ui.main_window import MainWindow
+
+    try:
+        i18n.setup(language="zh_CN")
+        window = MagicMock(spec=MainWindow)
+        panel = MagicMock()
+        window.active_panel = panel
+
+        MainWindow.show_sandbox_fda_notice(window)
+        panel.show_status_message.assert_called_once()
+        msg_zh = panel.show_status_message.call_args[0][0]
+        assert "配置 → 授予完全磁盘访问权限…" in msg_zh
+        assert "工具" not in msg_zh
+
+        i18n.setup(language="en")
+        panel.reset_mock()
+        MainWindow.show_sandbox_fda_notice(window)
+        panel.show_status_message.assert_called_once()
+        msg_en = panel.show_status_message.call_args[0][0]
+        assert "Configuration → Grant Filesystem Access…" in msg_en
+        assert "Tools" not in msg_en
+    finally:
+        i18n.setup(language="en")
+
+
+

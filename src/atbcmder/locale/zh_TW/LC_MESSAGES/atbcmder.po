@@ -149,6 +149,9 @@ msgstr "%s / %s 可用"
 msgid "%s Progress"
 msgstr "%s 進度"
 
+msgid "%s Used"
+msgstr "已使用 %s"
+
 msgid "%s bytes (%s)"
 msgstr "%s 位元組 (%s)"
 
@@ -1508,6 +1511,11 @@ msgid "Browser Caches"
 msgstr "瀏覽器快取"
 
 msgid ""
+"Browser opened. If a security warning appears, expand options an"
+"d click 'Continue anyway'."
+msgstr "瀏覽器打開。如果出現安全性警告，請展開選項並按一下「仍然繼續」。"
+
+msgid ""
 "Browser opened. Please grant access in your browser to authorize"
 " ATBCmder."
 msgstr "瀏覽器已開啟。請在瀏覽器中授予存取權限以授權 ATBCmder。"
@@ -1723,12 +1731,21 @@ msgstr "无法读取目錄 '%s'：%s"
 msgid "Cannot remove directory '%s': %s"
 msgstr "無法刪除目錄“%s”：%s"
 
+msgid "Cannot remove root directory"
+msgstr "無法刪除根目錄"
+
+msgid "Cannot rename root directory"
+msgstr "無法重新命名根目錄"
+
 msgid "Cannot save binary file."
 msgstr "無法儲存二進位檔案。"
 
 #: src/atbcmder/ui/main_window.py:4122
 msgid "Cannot test archive:\n%s\n\n%s"
 msgstr "無法測試壓縮檔：\n%s\n\n%s"
+
+msgid "Cannot upload to root as a file"
+msgstr "無法作為檔案上傳到根目錄"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
@@ -3962,6 +3979,9 @@ msgstr "Dropbox App Key（或透過 DROPBOX_APP_KEY）"
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
 msgstr "Dropbox App Secret（或透過 DROPBOX_APP_SECRET）"
 
+msgid "Dropbox is not connected"
+msgstr "Dropbox 未連接"
+
 msgid ""
 "Dropbox requires a registered App Key.\n\nPlease enter your Drop"
 "box App Key and Secret in the fields below (or set DROPBOX_APP_K"
@@ -4007,6 +4027,11 @@ msgstr ""
 "頁面底部的 Submit 提交按鈕\n4. 在 Settings（設定）分頁中新增重新導向 URI：http://127.0.0"
 ".1:53682/callback\n5. 在下方輸入您的 App Key 和 App Secret（或在環境中匯出 DROPB"
 "OX_APP_KEY 和 DROPBOX_APP_SECRET）。"
+
+msgid ""
+"Dropbox token has expired or been revoked for %s. Please re-auth"
+"orize in Network Connection Manager."
+msgstr "%s 的 Dropbox 令牌已過期或撤銷。請在網路連線管理員中重新授權。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
@@ -4744,6 +4769,9 @@ msgstr "無法複製“%s”的所有權：%s"
 msgid "Failed to delete %s"
 msgstr "刪除 %s 失敗"
 
+msgid "Failed to download file:"
+msgstr "下載檔案失敗："
+
 #: src/atbcmder/ui/main_window.py:2331
 msgid "Failed to download remote file."
 msgstr "下載遠端檔案失敗。"
@@ -4825,6 +4853,9 @@ msgstr "無法啟動解除安裝流程。"
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
 msgstr "無法將檔案上傳到遠端伺服器：%s"
+
+msgid "Failed to upload file:"
+msgstr "上傳文件失敗："
 
 #: src/atbcmder/ui/main_window.py:2377
 msgid "Failed to upload remote file."
@@ -5711,6 +5742,9 @@ msgstr "转到上一个檔案"
 #: src/atbcmder/core/commands/dummy_i18n.py:135
 msgid "Go to root directory"
 msgstr "转到根目錄"
+
+msgid "Google Drive is not connected"
+msgstr "Google 雲端硬碟未連接"
 
 msgid ""
 "Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
@@ -13176,6 +13210,9 @@ msgstr "cd: 未找到目錄: %s"
 msgid "days"
 msgstr "天"
 
+msgid "download failed"
+msgstr "下載失敗"
+
 msgid ""
 "dropbox package is required for Dropbox VFS. Install with: pip i"
 "nstall dropbox"
@@ -13279,6 +13316,9 @@ msgstr "不可讀的目的地"
 
 msgid "unreadable source"
 msgstr "無法讀取來源"
+
+msgid "upload failed"
+msgstr "上傳失敗"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:133
 msgid "username"
@@ -13384,6 +13424,11 @@ msgstr "◀ 上一个 (P)"
 #: src/atbcmder/ui/editor/status_bar.py:313
 msgid "● Modified"
 msgstr "● 已修改"
+
+msgid ""
+"⚠ Full Disk Access not granted. Some folders may be inaccessible"
+". Go to Configuration → Grant Filesystem Access… to fix this."
+msgstr "⚠ 尚未授與完整磁碟取用權限，部分系統與個人資料夾可能無法存取。請前往 配置 → 授與完整磁碟取用權限… 進行授權。"
 
 msgid ""
 "⚠ Full Disk Access not granted. Some folders may be inaccessible"

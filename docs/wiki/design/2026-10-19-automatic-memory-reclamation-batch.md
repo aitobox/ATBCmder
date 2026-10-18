@@ -40,6 +40,8 @@
 
 一次修复前的项目级运行主动中断，用于处理上述审查发现，不能当作通过记录。最终完整执行命令为 `pytest tests/ -q --deselect=tests/test_universal_viewer_document.py::test_huahuadie_docx_pagination_if_exists -ra --durations=15`，通过本批独立配置/写保护 runner 运行：**2669 passed, 3 skipped, 1 deselected in 450.63s (0:07:30)，退出码 0**。3 项均为 `tests/test_scripting.py` 缺少 `lupa`；唯一排除项依赖本机私人文档，与原 PR 口径一致，不是无排除全套通过。最终被测产品源码为 `96c2a0f2`，之后仅更新文档/PR 记录；未用此前 `c7df1945` 的 2632 项结果替代新代码验证。
 
+当前分支已追加推送到 PR #59 并更新正文；推送后本批重跑 **37 passed in 5.37s**，核对远程 head 与本地一致。最后状态文档不改变产品源码。没有 force push、合并或更改已安装应用；GitHub CI 的独立状态不替代上述本地结果。
+
 ### 独立审查保留边界
 
 | 审查未替代验收的内容 | 本批决策与代价 |

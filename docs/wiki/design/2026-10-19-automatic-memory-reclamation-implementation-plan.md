@@ -71,8 +71,8 @@
 - [x] 一名全新上下文 reviewer 审查本批源代码、测试、研究与本计划；不运行并发 GUI 测试。必须处理重要问题并补 RED→GREEN，其他判断/暂缓项在实施记录中明确。
 - [x] 项目级运行 `pytest tests/ -q --deselect=tests/test_universal_viewer_document.py::test_huahuadie_docx_pagination_if_exists -ra --durations=15`，沿用本 PR 的唯一私人 fixture 排除口径；逐项报告任何失败/跳过，不宣称无排除全套通过。
 - [x] `compileall`、`git diff --check`；更新主计划/研究状态与实施记录，不能把历史结果写成本批结果，不能声称新 Nuitka 内存收益已测。
-- [ ] 明确文件列表提交并推送当前 PR 分支，更新 PR #59 正文与验证结果；不 force push、不合并、不修改已安装 APP。
-- [ ] 推送后重跑本批 37 项 smoke，并核对远程 PR head 与本地 HEAD；此前项目级结果仍对应相同产品源码。
+- [x] 明确文件列表提交并推送当前 PR 分支，更新 PR #59 正文与验证结果；不 force push、不合并、不修改已安装 APP。
+- [x] 推送后重跑本批 37 项 smoke，并核对远程 PR head 与本地 HEAD；此前项目级结果仍对应相同产品源码。
 
 ## 自审与确认
 
@@ -83,3 +83,5 @@ Task 2 消费 Task 1 的冻结报告和可失败 RSS sampler；它们不依赖�
 独立审查后的必要补充：`suspend() -> Iterator[None]` 保证关闭处理中的嵌套事件循环不执行重回收；实际退出确认后、业务取消前停止调度，非退出式关闭保持可恢复。RSS 采样后重查 GC，忙碌时恢复已认领 pending。对应 5 项新测试修改前 4 failed / 1 控制 passed，修改后联合 109 passed；不扩大至缓存/worker 生命周期。
 
 最终产品源码 `96c2a0f2` 的项目级结果：2669 passed, 3 skipped, 1 deselected in 450.63s，退出码 0。跳过均因缺少 lupa，排除为指定私人文档；之后不再修改产品代码。
+
+已推送当前 PR 分支并更新正文；推送后本批 smoke 为 37 passed in 5.37s，远程 head 与本地核对一致。最后的文档状态记录不改变被测产品源码；CI 为独立后续检查，未自动合并。

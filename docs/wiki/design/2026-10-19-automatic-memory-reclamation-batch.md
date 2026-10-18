@@ -2,7 +2,7 @@
 
 日期：2026-10-19。分支：`codex/preview-memory-optimizations`，PR：[#59](https://github.com/aitobox/ATBCmder/pull/59)。本批基于 `c7df1945`，对应用户批准的 [AUTO-MEM-01A/01B 实施计划](2026-10-19-automatic-memory-reclamation-implementation-plan.md)与[研究建议](2026-10-19-automatic-memory-reclamation-research.md)。
 
-状态：平台结果与协调器已编码；独立审查发现的两项重要边界已用失败优先测试修复，最终项目级验证待完成。本记录不作为原生内存收益的验收证明。
+状态：平台结果与协调器已实现；独立审查发现的两项重要边界已用失败优先测试修复，最终项目级 **2669 passed / 3 skipped / 1 deselected，零失败**。本记录不作为原生内存收益的验收证明。
 
 ## 实际改动
 
@@ -38,7 +38,7 @@
 - 独立审查未发现 Critical/minor，提出两项 Important：RSS 采样后的 GC 状态检查、主窗口实际退出前的停止/挂起。补 5 项测试，修改前 4 failed / 1 拒绝退出控制 passed；修复后联合 **109 passed in 36.36s**。按本批流程不再派发第二轮审查，由最终项目级验证覆盖修正后的源码。
 - Python 编译检查及 `git diff --check` 通过；未运行/替换安装中的 APP。测试使用本批独立 TMPDIR/config、offscreen，并以系统沙盒禁止写入真实应用配置/cache/container。
 
-一次修复前的项目级运行主动中断，用于处理上述审查发现，不能当作通过记录；最终项目级命令/跳过原因和 PR 更新结果在完成后补充，不用之前 `c7df1945` 的 2632 项结果替代本批验证。
+一次修复前的项目级运行主动中断，用于处理上述审查发现，不能当作通过记录。最终完整执行命令为 `pytest tests/ -q --deselect=tests/test_universal_viewer_document.py::test_huahuadie_docx_pagination_if_exists -ra --durations=15`，通过本批独立配置/写保护 runner 运行：**2669 passed, 3 skipped, 1 deselected in 450.63s (0:07:30)，退出码 0**。3 项均为 `tests/test_scripting.py` 缺少 `lupa`；唯一排除项依赖本机私人文档，与原 PR 口径一致，不是无排除全套通过。最终被测产品源码为 `96c2a0f2`，之后仅更新文档/PR 记录；未用此前 `c7df1945` 的 2632 项结果替代新代码验证。
 
 ### 独立审查保留边界
 

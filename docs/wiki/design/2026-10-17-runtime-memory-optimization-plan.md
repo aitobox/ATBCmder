@@ -8,7 +8,7 @@
 
 **最新现场与后续实施：** 2026-10-18 晚间在用户关闭全部预览后实际测得 footprint 约 1.68 GiB，其中明确标记的 Qt Raster Backingstore 约 880 MiB。窗口最终销毁由候选升级为本批重点：仅在 `_show_viewer()` 管理的新建查看器入口启用接受关闭后销毁，并保护拒绝关闭；完整文本 worker 提前回收实验因原生析构崩溃撤回，仅保留过期追加结果的状态写入顺序修复。新增 9 项正式回归及独立审查通过；最终项目级 2632 项通过、3 项因缺少 lupa 跳过、1 项私人文档用例明确排除。详见[现场证据与保守实施记录](2026-10-18-viewer-window-retirement.md)；编译版收益仍待 A/B。
 
-**2026-10-19 自动回收：** [研究建议](2026-10-19-automatic-memory-reclamation-research.md)随后经用户批准，[首批 AUTO-MEM-01A/01B](2026-10-19-automatic-memory-reclamation-batch.md)已编码，平台/协调器及既有入口联合回归 104 项通过，独立审查与项目级验证进行中。现在由 QApplication 共享协调器合并关闭请求、等待交互空闲并冷却/退避，60 秒 timer 不再无条件完整 GC；GC、allocator 和 RSS 各自记录，不视为 footprint 节省。缓存、平台桥、PDF/缩略图和完整文本 worker 退役继续独立设门槛，均未在本批实施；尤其没有系统压力输入，不声称具备 warning/critical 响应。Apple libdispatch 警示压力告警时遍历丢弃旧缓存可能加剧 VM 压力，不能采用通用全量清理配方。
+**2026-10-19 自动回收：** [研究建议](2026-10-19-automatic-memory-reclamation-research.md)随后经用户批准，[首批 AUTO-MEM-01A/01B](2026-10-19-automatic-memory-reclamation-batch.md)已实现，新增 37 项回归；独立审查两项重要发现均已失败优先修复，联合回归 109 项通过，最终项目级 **2669 passed / 3 skipped / 1 deselected，零失败**。现在由 QApplication 共享协调器合并关闭请求、等待交互空闲并冷却/退避，60 秒 timer 不再无条件完整 GC；GC、allocator 和 RSS 各自记录，不视为 footprint 节省。缓存、平台桥、PDF/缩略图和完整文本 worker 退役继续独立设门槛，均未在本批实施；尤其没有系统压力输入，不声称具备 warning/critical 响应。Apple libdispatch 警示压力告警时遍历丢弃旧缓存可能加剧 VM 压力，不能采用通用全量清理配方。
 
 ## 结论摘要
 

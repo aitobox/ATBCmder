@@ -67,14 +67,17 @@
 
 ### Task 3: 独立审查、项目验证与当前 PR 更新
 
-- [ ] 审查 Pascal `fviewer.pas` 的 caFree/线程等待语义，确认本批未改变对应产品生命周期；记录 scope 排除项。
-- [ ] 一名全新上下文 reviewer 审查本批源代码、测试、研究与本计划；不运行并发 GUI 测试。必须处理重要问题并补 RED→GREEN，其他判断/暂缓项在实施记录中明确。
+- [x] 审查 Pascal `fviewer.pas` 的 caFree/线程等待语义，确认本批未改变对应产品生命周期；记录 scope 排除项。
+- [x] 一名全新上下文 reviewer 审查本批源代码、测试、研究与本计划；不运行并发 GUI 测试。必须处理重要问题并补 RED→GREEN，其他判断/暂缓项在实施记录中明确。
 - [ ] 项目级运行 `pytest tests/ -q --deselect=tests/test_universal_viewer_document.py::test_huahuadie_docx_pagination_if_exists -ra --durations=15`，沿用本 PR 的唯一私人 fixture 排除口径；逐项报告任何失败/跳过，不宣称无排除全套通过。
 - [ ] `compileall`、`git diff --check`；更新主计划/研究状态与实施记录，不能把历史结果写成本批结果，不能声称新 Nuitka 内存收益已测。
 - [ ] 明确文件列表提交并推送当前 PR 分支，更新 PR #59 正文与验证结果；不 force push、不合并、不修改已安装 APP。
+- [ ] 推送后重跑本批 37 项 smoke，并核对远程 PR head 与本地 HEAD；此前项目级结果仍对应相同产品源码。
 
 ## 自审与确认
 
 Task 2 消费 Task 1 的冻结报告和可失败 RSS sampler；它们不依赖缓存/压力桥/worker 改造。Task 3 使用同一分支与当前源码，先完成最后代码修正再做最终项目验证。上述五项 Review Focus 均有对应测试步骤；本轮明确不实现 AUTO-MEM-02–06，不以调度完成冒充完整内存治理完成。
 
 用户已确认；按 Task 1 → Task 2 → Task 3 连续推进，不逐任务再次询问。Task 1 新增 9 项用例，RED 为 6 failed / 3 兼容控制 passed，平台联合 GREEN 为 12 passed；最终项目级验证待 Task 3。
+
+独立审查后的必要补充：`suspend() -> Iterator[None]` 保证关闭处理中的嵌套事件循环不执行重回收；实际退出确认后、业务取消前停止调度，非退出式关闭保持可恢复。RSS 采样后重查 GC，忙碌时恢复已认领 pending。对应 5 项新测试修改前 4 failed / 1 控制 passed，修改后联合 109 passed；不扩大至缓存/worker 生命周期。

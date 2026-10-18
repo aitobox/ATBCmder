@@ -17,7 +17,7 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
-from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
+from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QKeyEvent
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
@@ -8493,12 +8493,23 @@ class MainWindow(QMainWindow):
 
         self._position_license_badge()
 
-    def closeEvent(self, event) -> None:
+    def _should_quit_after_close(self) -> bool:
+        """Preserve non-exiting/test window closes on the shared QApplication."""
+        is_test_env = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
+        return not getattr(self, "_skip_app_quit", False) and not is_test_env
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
+        with reclaimer.suspend():
+            self._close_event(event)
+
+    def _close_event(self, event: QCloseEvent) -> None:
         if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:
             self._tutorial_engine.stop()
 
         # Check for active file operations before closing
-        if self._has_active_operations():
+        has_active_operations = self._has_active_operations()
+        if has_active_operations:
             count = len(self._background_ops) + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Exit"))
@@ -8514,7 +8525,12 @@ class MainWindow(QMainWindow):
             if msg.exec() != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
-            # User confirmed — cancel all operations and do cleanup
+
+        # Exit is committed after confirmation, before cancellation pumps events.
+        # aboutToQuit remains the fallback; non-exiting closes only suspend.
+        if self._should_quit_after_close():
+            get_memory_reclaim_coordinator(QApplication.instance()).stop()
+        if has_active_operations:
             self._cancel_all_operations()
 
         try:
@@ -8624,8 +8640,7 @@ class MainWindow(QMainWindow):
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
         # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.
         # Tests can set win._skip_app_quit = True to prevent killing the shared QApplication.
-        is_test_env = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
-        if event.isAccepted() and not getattr(self, "_skip_app_quit", False) and not is_test_env:
+        if event.isAccepted() and self._should_quit_after_close():
             self.hide()
             QTimer.singleShot(0, QApplication.instance().quit)
 

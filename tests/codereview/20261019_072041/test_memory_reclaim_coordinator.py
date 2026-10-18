@@ -192,6 +192,51 @@ def test_sampler_failure_is_unavailable_and_does_not_block_reclamation(
     assert controller.history[-1].report.gc_collected == 1
 
 
+def test_gc_start_during_sampling_defers_and_merges_claimed_hints(
+    rig: Any, module: Any,
+) -> None:
+    controller, clock, executions, _ = rig
+    first = True
+
+    def sample() -> int:
+        nonlocal first
+        if first:
+            first = False
+            # Simulate the observer flag changing while the OS sampler yields.
+            # The separate real-GC test covers delivery of the observer itself.
+            controller._gc_active[0] = True
+            controller.request_reclaim(module.ReclaimReason.EDITOR_CLOSED)
+        return 123456
+
+    controller._sampler = sample
+    controller.request_reclaim(module.ReclaimReason.VIEWER_CLOSED)
+    clock.now = 10.0
+    controller._check_pending()
+    assert not executions and not controller.history
+    assert controller.pending_count == 2
+    controller._gc_active[0] = False
+    clock.now = 11.0
+    controller._check_pending()
+    assert executions == [11.0]
+    assert controller.history[-1].request_count == 2
+    assert set(controller.history[-1].reasons) == set(module.ReclaimReason)
+
+
+def test_nested_suspension_resumes_pending_work_after_exception(rig: Any, module: Any) -> None:
+    controller, clock, executions, _ = rig
+    controller.request_reclaim(module.ReclaimReason.VIEWER_CLOSED)
+    clock.now = 10.0
+    with controller.suspend():
+        with pytest.raises(ValueError), controller.suspend():
+            controller._timer.timeout.emit()
+            raise ValueError("synthetic close failure")
+        controller._maintenance_timer.timeout.emit()
+        assert not executions and controller.pending_count == 1
+    assert not executions  # Resuming must schedule, not collect inline.
+    controller._check_pending()
+    assert executions == [10.0]
+
+
 def test_input_delays_reclamation_without_consuming_the_event(
     rig: Any, module: Any, qtbot: QtBot,
 ) -> None:

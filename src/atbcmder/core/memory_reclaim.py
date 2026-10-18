@@ -5,7 +5,8 @@ import gc
 import logging
 import math
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
 from time import monotonic
@@ -81,6 +82,7 @@ class MemoryReclaimCoordinator(QObject):
         self._pending_count = 0
         self._running = False
         self._stopped = False
+        self._suspend_depth = 0
         self._next_allowed_at = 0.0
         self._cooldown_seconds = 30.0
         self._history: deque[ReclaimRecord] = deque(maxlen=64)
@@ -135,8 +137,24 @@ class MemoryReclaimCoordinator(QObject):
             self._pending_since = self._clock()
         self._pending.add(reason)
         self._pending_count = min(65535, self._pending_count + 1)
-        if not self._running and not self._timer.isActive():
+        if not self._running and not self._suspend_depth and not self._timer.isActive():
             self._arm()
+
+    @contextmanager
+    def suspend(self) -> Iterator[None]:
+        """Prevent new collection during GUI teardown, including nested event loops."""
+        if self._stopped:
+            yield
+            return
+        if QThread.currentThread() != self.thread():
+            raise RuntimeError("Reclamation suspension must run on the GUI thread")
+        self._suspend_depth += 1
+        try:
+            yield
+        finally:
+            self._suspend_depth -= 1
+            if not self._suspend_depth and self._pending and not self._running and not self._stopped:
+                self._arm()
 
     def _arm(self, retry_seconds: float = 0.0) -> None:
         now = self._clock()
@@ -162,7 +180,7 @@ class MemoryReclaimCoordinator(QObject):
 
     @Slot()
     def _check_pending(self) -> None:
-        if self._stopped or self._running or not self._pending:
+        if self._stopped or self._running or self._suspend_depth or not self._pending:
             return
         now = self._clock()
         if now < max(
@@ -183,11 +201,22 @@ class MemoryReclaimCoordinator(QObject):
         self._running = True
         reasons = tuple(sorted(self._pending, key=lambda reason: reason.value))
         count = self._pending_count
+        claimed_since = self._pending_since
         self._pending.clear()
         self._pending_count = 0
         try:
             before = self._sample_rss()
             if self._stopped:
+                return
+            # Sampling may release the GIL. Preserve this batch if another
+            # collection started meanwhile; hints arriving in the sampler belong
+            # to the pending batch too, not to an execution that never happened.
+            if self._gc_active[0] or self._suspend_depth:
+                self._pending_since = (
+                    min(claimed_since, self._pending_since) if self._pending else claimed_since
+                )
+                self._pending.update(reasons)
+                self._pending_count = min(65535, self._pending_count + count)
                 return
             result = None
             try:
@@ -222,8 +251,8 @@ class MemoryReclaimCoordinator(QObject):
             logger.debug("Memory reclamation: %s, merged hints=%d", status, count)
         finally:
             self._running = False
-            if self._pending and not self._stopped:
-                self._arm()
+            if self._pending and not self._stopped and not self._suspend_depth:
+                self._arm(retry_seconds=1.0 if self._gc_active[0] else 0.0)
 
     @Slot()
     def stop(self) -> None:

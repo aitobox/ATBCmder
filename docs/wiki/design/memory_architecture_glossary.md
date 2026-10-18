@@ -22,6 +22,9 @@ The default user-space C memory allocator in macOS (Darwin). It divides heap mem
 ### Memory Compactor (`malloc_zone_pressure_relief`)
 A native Darwin allocator API that attempts to relieve pressure using already-free allocator memory and returns a byte count. It cannot release live Python/Qt objects and does not guarantee an immediate or equal RSS/footprint reduction. The current wrapper calls `gc.collect()` first; it does not clear icon caches. Treat it as a reclamation aid, not a leak fix.
 
+### Reclamation Coordinator / 回收协调器
+The 2026-10-19 first source batch uses one QApplication-owned scheduler to coalesce accepted-close hints and perform optional collection at interaction-idle points, with cooldown/backoff and bounded scalar reports. It does not own or destroy business resources, evict caches, or receive native system-pressure events. GC object counts, allocator-returned bytes and RSS samples remain distinct; none is a direct measurement of footprint saved. See the [implementation record](2026-10-19-automatic-memory-reclamation-batch.md).
+
 ### Cocoa Autorelease Pool (`objc.autorelease_pool`)
 Autoreleased temporary objects are released when their enclosing pool drains. AppKit normally maintains a pool per main event-loop iteration; long loops or worker threads may need a local `with objc.autorelease_pool():` to bound temporary allocations. Missing a local pool does **not** imply every object survives until process exit. Releasing a pool also does not release objects retained by other owners. See [Apple's pool lifecycle guidance](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmAutoreleasePools.html).
 

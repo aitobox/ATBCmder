@@ -44,10 +44,10 @@ The original ADR reported **1.0–1.5 GB RSS**, but did not retain a build ident
                                                 v
                                 [4. Memory Compaction & OS Relief]
                                 - platform/macos_memory.py
-                                - compact_memory():
+                                - compact_memory_detailed():
                                     1. gc.collect()
                                     2. malloc_zone_pressure_relief(None, 0)
-                                - Close hooks & unconditional 60s timer
+                                - Shared idle/coalesced close hints (2026-10-19)
                                 - Already-free memory only; not a leak fix
 ```
 
@@ -81,9 +81,8 @@ The original ADR reported **1.0–1.5 GB RSS**, but did not retain a build ident
 ### Decision 4: Heap Compaction via Darwin `malloc_zone_pressure_relief`
 - **Mechanism**:
   - Current `src/atbcmder/platform/macos_memory.py` exposes `compact_memory() -> int`: it runs `gc.collect()`, calls an available cached `malloc_zone_pressure_relief(None, 0)` function with `restype=ctypes.c_size_t`, and returns its byte count (or zero when unavailable/failing). It does **not** call `clear_symbol_icon_cache()`.
-  - Connected `compact_memory()` to:
-    1. Dialog close signals (`UniversalViewerDialog.closed`, etc.).
-    2. A 60-second timer in `MainWindow` that currently runs unconditionally, not only while idle or after 20 MB is reclaimed. Measure its GUI-thread cost rather than assuming it is negligible.
+  - Through 2026-10-18 the wrapper was connected to per-close 200ms callbacks and an unconditional 60-second MainWindow timer. The 2026-10-19 source batch replaces these with an QApplication-owned coordinator: close hints are coalesced, delayed until interaction-idle, and subject to cooldown/backoff. Its 60-second maintenance check does nothing without pending hints; it is not an unconditional full GC. Separate stage reports distinguish GC object counts, allocator bytes and optional RSS. See [implementation and evidence](../2026-10-19-automatic-memory-reclamation-batch.md).
+  - This first scheduler batch does not evict caches or subscribe to native memory pressure. Full GC is still synchronous; interaction-idle is not proof that every background worker stopped, and no hard pause or footprint saving is guaranteed.
 - **Rationale**: Request relief for already-free allocator memory. This does not release live resources, prove absence of leaks, or guarantee an immediate/equal reduction in process RSS or footprint.
 
 ### Decision 5: Widget Lifecycle, Signal Hygiene & Buffer Cleanup

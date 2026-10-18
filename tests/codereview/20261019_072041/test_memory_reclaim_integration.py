@@ -153,3 +153,78 @@ def test_main_windows_share_coordinator_without_startup_or_periodic_full_gc(
         clock.now = now
         controller._maintenance_timer.timeout.emit()
     assert not executions and not controller.history
+
+
+def test_confirmed_exit_stops_before_cancellation_processes_pending_events(
+    scheduler: Any, qtbot: QtBot, qapp: QApplication, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    controller, clock, executions = scheduler
+    window = MainWindow()
+    qtbot.addWidget(window)
+    observations = []
+    quit_calls = []
+    monkeypatch.setattr(window, "_should_quit_after_close", lambda: True, raising=False)
+    monkeypatch.setattr(window, "_has_active_operations", lambda: True)
+    monkeypatch.setattr(QMessageBox, "exec", lambda dialog: QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(qapp, "quit", lambda: quit_calls.append(True))
+
+    def cancel_with_event_pumping() -> None:
+        clock.now = 10.0
+        controller._timer.start(0)
+        QCoreApplication.processEvents()
+        observations.append((
+            controller.pending_count, len(executions), controller._maintenance_timer.isActive(),
+        ))
+
+    monkeypatch.setattr(window, "_cancel_all_operations", cancel_with_event_pumping)
+    controller.request_reclaim(ReclaimReason.VIEWER_CLOSED)
+    assert window.close()
+    QCoreApplication.processEvents()
+    assert observations == [(0, 0, False)]
+    assert not executions and not controller.history
+    assert quit_calls
+
+
+def test_rejected_exit_keeps_pending_reclamation_operational(
+    scheduler: Any, qtbot: QtBot, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    controller, clock, executions = scheduler
+    window = MainWindow()
+    qtbot.addWidget(window)
+    cancelled = []
+    monkeypatch.setattr(window, "_should_quit_after_close", lambda: True, raising=False)
+    monkeypatch.setattr(window, "_has_active_operations", lambda: True)
+    monkeypatch.setattr(window, "_cancel_all_operations", lambda: cancelled.append(True))
+    monkeypatch.setattr(QMessageBox, "exec", lambda dialog: QMessageBox.StandardButton.No)
+    controller.request_reclaim(ReclaimReason.VIEWER_CLOSED)
+    assert not window.close()
+    assert controller.pending_count == 1 and not cancelled
+    clock.now = 10.0
+    controller._check_pending()
+    assert executions == [10.0]
+
+
+def test_non_exiting_close_suspends_during_teardown_then_resumes(
+    scheduler: Any, qtbot: QtBot, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    controller, clock, executions = scheduler
+    window = MainWindow()
+    qtbot.addWidget(window)
+    window._skip_app_quit = True
+    observations = []
+    monkeypatch.setattr(window, "_has_active_operations", lambda: True)
+    monkeypatch.setattr(QMessageBox, "exec", lambda dialog: QMessageBox.StandardButton.Yes)
+
+    def cancel_with_event_pumping() -> None:
+        clock.now = 10.0
+        controller._timer.start(0)
+        QCoreApplication.processEvents()
+        observations.append(len(executions))
+
+    monkeypatch.setattr(window, "_cancel_all_operations", cancel_with_event_pumping)
+    controller.request_reclaim(ReclaimReason.VIEWER_CLOSED)
+    assert window.close()
+    assert observations == [0] and not executions
+    assert controller.pending_count == 1 and controller._maintenance_timer.isActive()
+    controller._check_pending()
+    assert executions == [10.0]

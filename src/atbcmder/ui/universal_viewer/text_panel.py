@@ -953,9 +953,9 @@ class TextPanel(BaseViewerPanel):
         self, content: str, bytes_read: int, is_eof: bool, gen: Optional[int] = None
     ) -> None:
         """Append newly loaded chunk to the end of the text viewer seamlessly."""
-        self._is_streaming = False
         if gen is not None and gen != self._load_generation:
             return
+        self._is_streaming = False
         if bytes_read <= 0:
             self._stream_eof = True
             return

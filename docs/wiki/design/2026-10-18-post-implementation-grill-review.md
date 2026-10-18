@@ -31,7 +31,9 @@
 
 ## Task MEM-FIX-IMAGE-01：独立图片窗口关闭时释放所有显示持有方
 
-**优先级：P1（用户图片工作流）｜风险：A 低，B 中｜状态：A 已实现并回归；B 窗口壳销毁策略待独立评估。**
+**优先级：P1（用户图片工作流）｜风险：A 低，B 中｜状态：A 已实现并回归；B 经晚间现场采样后已按管理入口实现，非管理默认策略保留，原生收益仍待验收。**
+
+晚间现场 footprint 约 1.68 GiB，约 880 MiB 映射明确标为 Qt Raster Backingstore；仅主窗口可见时仍有 26 个 QMainWindowWrapper。独立探针证实关闭后 parent 所有权使窗口存活。后续修复、暂缓项和验证见[窗口最终销毁实施记录](2026-10-18-viewer-window-retirement.md)，以下 A/B 描述保留设计时边界。
 
 - 证据：`src/atbcmder/ui/image_viewer.py:492-502` 只清 `_pixmap` / 停 movie；显示 pixmap 在 `:319-326` 交给 QLabel。普通本地入口以 MainWindow 为 parent（`main_window.py:3583,4071`），没有像部分远程入口那样设置 `WA_DeleteOnClose`。`_show_viewer()`（`:3013-3040`）从列表移除窗口并安排 compaction，不等于移除 Qt parent 所有权。
 - A：仅在接受关闭后释放 label 的显示内容/电影绑定、停止并释放独占 movie 及源/缩放缓冲；处理重复关闭、静态↔动画切换、失败文件和多窗口。确认 close 被拒绝时仍能继续显示。先保留现有窗口隐藏/重用语义，不全局添加 `WA_DeleteOnClose`。

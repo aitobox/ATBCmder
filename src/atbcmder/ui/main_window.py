@@ -3011,11 +3011,10 @@ class MainWindow(QMainWindow):
                 )
 
     def _show_viewer(self, viewer) -> None:
-        """Show a non-modal viewer window and track it so GC doesn't destroy it.
-
-        Closed windows are pruned from the list each time a new viewer opens,
-        keeping memory usage bounded.
-        """
+        """Own a newly created, disposable viewer until its accepted close."""
+        # Removing Python tracking alone leaves a parent-owned Qt window alive,
+        # including its native backing store. Reusable viewers bypass this helper.
+        viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         # Prune already-closed or deleted windows
         valid_viewers = []
         for v in self._open_viewers:

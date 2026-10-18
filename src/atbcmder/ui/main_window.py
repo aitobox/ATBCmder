@@ -42,6 +42,7 @@ from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
 from ..core.toolbar_manager import ToolbarManager, ToolbarItem
 from ..core.macros import expand_macros
+from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
 from ..core.operation_log import (
     actual_log_path,
     LogCategory,
@@ -671,12 +672,8 @@ class MainWindow(QMainWindow):
         self.left_panel.active_item_changed.connect(self._on_active_item_changed)
         self.right_panel.active_item_changed.connect(self._on_active_item_changed)
 
-        # Periodic background memory compaction timer (every 60 seconds)
-        from ..platform.macos_memory import compact_memory
-        self._memory_compaction_timer = QTimer(self)
-        self._memory_compaction_timer.setInterval(60000)
-        self._memory_compaction_timer.timeout.connect(compact_memory)
-        self._memory_compaction_timer.start()
+        # One app-owned scheduler; no unconditional GC during startup or idle.
+        self._memory_reclaim = get_memory_reclaim_coordinator(QApplication.instance())
 
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
@@ -3012,6 +3009,7 @@ class MainWindow(QMainWindow):
 
     def _show_viewer(self, viewer) -> None:
         """Own a newly created, disposable viewer until its accepted close."""
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         # Removing Python tracking alone leaves a parent-owned Qt window alive,
         # including its native backing store. Reusable viewers bypass this helper.
         viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
@@ -3028,8 +3026,7 @@ class MainWindow(QMainWindow):
         def _on_viewer_closed(v=viewer) -> None:
             if v in self._open_viewers:
                 self._open_viewers.remove(v)
-            from ..platform.macos_memory import compact_memory
-            QTimer.singleShot(200, compact_memory)
+            reclaimer.request_reclaim(ReclaimReason.VIEWER_CLOSED)
 
         if hasattr(viewer, "closed"):
             viewer.closed.connect(_on_viewer_closed)
@@ -3051,6 +3048,7 @@ class MainWindow(QMainWindow):
         Closed windows are pruned from the list immediately upon closing or each time
         a new editor opens, keeping memory usage bounded.
         """
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         valid_editors = []
         for e in self._open_editors:
             try:
@@ -3064,8 +3062,7 @@ class MainWindow(QMainWindow):
         def _on_editor_closed(e=editor) -> None:
             if e in self._open_editors:
                 self._open_editors.remove(e)
-            from ..platform.macos_memory import compact_memory
-            QTimer.singleShot(200, compact_memory)
+            reclaimer.request_reclaim(ReclaimReason.EDITOR_CLOSED)
 
         if hasattr(editor, "closed"):
             editor.closed.connect(_on_editor_closed)

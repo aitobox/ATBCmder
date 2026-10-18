@@ -54,16 +54,16 @@
 
 **调度决定:** 合并等待 500ms，最近有意义输入后至少 2 秒，完整回收最短间隔 30 秒；无可观察回收/失败后将间隔逐次增至 60/120/240/300 秒上限，有观察到回收则回到 30 秒。60 秒维护 timer 只检查已有 pending，无 pending 不采样、不 GC。单一 single-shot timer 不因重复请求无限重启；每轮最多执行一次，运行中新请求保留为下一批。待处理原因是有界集合，计数饱和；结果历史 deque 最大 64 条，仅存标量与冻结报告。此参数组是保守初值，不是性能承诺。
 
-**交互与 GC 防护:** QApplication event filter 只记录输入时间，不保存事件/文本；有模态窗口或鼠标按钮按下时延后。用弱引用的 `gc.callbacks` 观察收集开始/结束，callback 不调用 Qt；当前正在 GC 时只排队。stop/原生 QObject 销毁注销 callback，停止 timer、移除 event filter 并清待办。无可信系统压力输入时保持 unknown，不声称具备告警抑制策略。
+**交互与 GC 防护:** QApplication event filter 只记录输入时间，不保存事件/文本；有模态窗口或鼠标按钮按下时延后。`gc.callbacks` 仅引用独立布尔状态，不持有任何 QObject、不调用 Qt；当前正在 GC 时只排队。stop/原生 QObject 销毁注销 callback，停止 timer、移除 event filter 并清待办。无可信系统压力输入时保持 unknown，不声称具备告警抑制策略。
 
-- [ ] 写调度 RED：100 次连续请求合并一批，空闲不足不执行，到期执行一次；没有请求时重复维护不采样/不 GC；原因/计数正确。
-- [ ] 写冷却/退避 RED：30 秒边界、无效果/失败上限与恢复；持续通知不饿死最早检查，运行内请求不递归且后续仍执行。
-- [ ] 写安全 RED：模态/拖拽/新输入延后；automatic-GC callback 中请求不嵌套 collect；collector/RSS sampler 抛错不破坏后续；stop 后及已排队 timeout 不执行。
-- [ ] 写引用 RED：app 共用实例、独立 owner/窗口可销毁；callback 不保活协调器，原生 QObject 销毁后 gc.callbacks 数量回到原值，历史最多 64 条。
-- [ ] 实现协调器；测试用 fake clock 驱动真实调度逻辑，不等待 30/60 秒；另外用真实 Qt timer 的短事件循环路径验证投递。
-- [ ] 写 MainWindow 集成 RED：关闭 20 个真实管理查看器、拒绝关闭、另一个窗口仍显示、编辑器关闭提交另一原因；不再安排独立 compaction singleShot；记录不持有窗口。
-- [ ] MainWindow 初始化获取共享协调器；viewer/editor 关闭回调提交原因，保留原有移除跟踪/显示/WA_DeleteOnClose 逻辑。用共享协调器契约替换旧 timer 测试，不新增旧字段别名维持无意义断言。
-- [ ] 运行平台/本批/窗口销毁/文本流式/编辑器/VFS 入口联合测试；所有 GREEN 后提交。
+- [x] 写调度 RED：100 次连续请求合并一批，空闲不足不执行，到期执行一次；没有请求时重复维护不采样/不 GC；原因/计数正确。
+- [x] 写冷却/退避 RED：30 秒边界、无效果/失败上限与恢复；持续通知不饿死最早检查，运行内请求不递归且后续仍执行。
+- [x] 写安全 RED：模态/拖拽/新输入延后；automatic-GC callback 中请求不嵌套 collect；collector/RSS sampler 抛错不破坏后续；stop 后及已排队 timeout 不执行。
+- [x] 写引用 RED：app 共用实例、独立 owner/窗口可销毁；callback 不保活协调器，原生 QObject 销毁后 gc.callbacks 数量回到原值，历史最多 64 条。
+- [x] 实现协调器；测试用 fake clock 驱动真实调度逻辑，不等待 30/60 秒；另外用真实 Qt timer 的短事件循环路径验证投递。
+- [x] 写 MainWindow 集成 RED：关闭 20 个真实管理查看器、拒绝关闭、另一个窗口仍显示、编辑器关闭提交另一原因；不再安排独立 compaction singleShot；记录不持有窗口。
+- [x] MainWindow 初始化获取共享协调器；viewer/editor 关闭回调提交原因，保留原有移除跟踪/显示/WA_DeleteOnClose 逻辑。用共享协调器契约替换旧 timer 测试，不新增旧字段别名维持无意义断言。
+- [x] 运行平台/本批/窗口销毁/文本流式/编辑器/VFS 入口联合测试；所有 GREEN 后提交。
 
 ### Task 3: 独立审查、项目验证与当前 PR 更新
 

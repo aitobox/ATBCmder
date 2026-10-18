@@ -2,10 +2,8 @@
 tests/codereview/20261007_115000/test_category4_fixes.py
 Unit tests verifying Category 4 memory optimizations:
 - macOS memory compaction utility (compact_memory, get_current_rss_mb)
-- MainWindow background compaction timer initialization
+- MainWindow uses the application-owned reclamation coordinator
 """
-import sys
-from PySide6.QtCore import QTimer
 from atbcmder.platform.macos_memory import compact_memory, get_current_rss_mb
 
 
@@ -23,15 +21,13 @@ def test_get_current_rss_mb():
     assert rss > 0.0
 
 
-def test_mainwindow_memory_compaction_timer(qapp):
-    """Verify MainWindow initializes and starts _memory_compaction_timer."""
+def test_mainwindow_uses_application_memory_reclaimer(qapp):
+    """Windows share a reclaimer instead of adding independent full-GC timers."""
+    from atbcmder.core.memory_reclaim import get_memory_reclaim_coordinator
     from atbcmder.ui.main_window import MainWindow
     window = MainWindow()
     try:
-        assert hasattr(window, "_memory_compaction_timer")
-        assert isinstance(window._memory_compaction_timer, QTimer)
-        assert window._memory_compaction_timer.isActive()
-        assert window._memory_compaction_timer.interval() == 60000
+        assert window._memory_reclaim is get_memory_reclaim_coordinator(qapp)
     finally:
         window.close()
         window.deleteLater()

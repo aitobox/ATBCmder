@@ -51,7 +51,7 @@ DataPanel 保存进入前的 updatesEnabled 状态，以 finally 恢复；保留
 - 独立整批审查没有 Critical / Important / Minor 修复项；审查方独立运行本批测试，**31 passed in 3.78s**。
 - 项目级测试：`pytest tests/ -q --deselect=tests/test_universal_viewer_document.py::test_huahuadie_docx_pagination_if_exists -ra --durations=15`，**2623 passed, 3 skipped, 1 deselected in 443.75s，0 failed，退出码 0**。3 项跳过均为 `tests/test_scripting.py` 的 `lupa not installed`；唯一排除项是上述本机私人文档用例。不能将此结果写成无排除的全套通过。
 - Python 编译检查和 `git diff --check` 均通过。测试在独立 TMPDIR/config 和 offscreen 下执行，并以系统沙盒阻止真实应用配置/cache/container 写入；未操作运行中的 ATBCmder。
-- 保留原分支和已有未提交改动；没有 commit、merge 或 push。原始日志与开始时源码差异保存在 ignored `.superpowers/sdd/2026-10-18-preview-resource-fixes/`。
+- 上述实现与验证阶段保留原分支和已有未提交改动，没有 commit、merge 或 push。原始日志与开始时源码差异保存在 ignored `.superpowers/sdd/2026-10-18-preview-resource-fixes/`。
 
 ### 保留的边界
 
@@ -60,3 +60,9 @@ DataPanel 保存进入前的 updatesEnabled 状态，以 finally 恢复；保留
 源码回归与资源绑定计数证明这些已复现问题被修复，不代表编译版已消除 1 GiB 场景。图片/动画工作集的打开、放大、反复开关与 1/5 分钟 footprint A/B 测量仍按 MEM-INV-IMAGE-01 / PERF-VERIFY-01 执行，保持原图质量和现有功能。
 
 当前安装的 Nuitka 沙盒包不会因源码改动自动更新，必须重新构建后才能包含本批修复；本轮没有重建或替换该应用。
+
+## PR 集成验证（2026-10-18）
+
+用户随后授权提交 PR，并要求只提交本次优化、保留原分支。两批实现、49 项新增回归及相关设计文档已保存于 `codex/low-risk-memory-startup` 的 `5cfd9173`，再完整移植到基于远程 `main` 的 `codex/preview-memory-optimizations`。移植前后补丁及文件树一致；实际远程基线为 `b4509c8f95e128723995a83cb3b9dd49f374380c`，此前本地的 5 个既有发布/权限提交此时已位于远程 `main`，不作为本 PR 的新增提交或差异。
+
+在新 PR 分支重新执行同一项目级命令，结果为 **2623 passed, 3 skipped, 1 deselected in 455.54s，0 failed，退出码 0**。跳过与排除原因同上；Python 编译检查及差异空白检查通过。本次集成不合并 PR、不触发额外发布、不替换安装中的沙盒应用。

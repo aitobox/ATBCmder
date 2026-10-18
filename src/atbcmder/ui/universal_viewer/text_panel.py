@@ -241,6 +241,8 @@ class TextPanel(BaseViewerPanel):
         # 1. Main Code & Text Viewer Widget
         self.code_viewer = CodeViewerWidget(self)
         self.code_viewer.setReadOnly(True)
+        # Programmatic stream/tail appends still record undo in a read-only widget.
+        self.code_viewer.setUndoRedoEnabled(False)
         self.code_viewer.apply_viewer_settings()
         self.setFocusProxy(self.code_viewer)
         # Backward-compatible alias

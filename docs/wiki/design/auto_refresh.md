@@ -2,6 +2,8 @@
 
 # Auto Refresh Implementation Plan
 
+> **2026-10-18 复核说明：** 本页保留历史实现步骤，不作为当前性能修复的施工基线。当前默认属性轮询间隔为 30 秒，不是下文早期示例中的 5 秒；当前目录/符号链接快照规则与后台标签策略以 [MEM-QW-01 / MEM-EXP-01](2026-10-17-runtime-memory-optimization-plan.md) 为准。新增回归必须覆盖目录计算大小、链接、失败扫描及双面板可见性；`FileSystemModel` 是 QObject/model，不应沿用下文 `qtbot.addWidget(model)` 的早期测试示例。此说明不表示对应修复已实现。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implement the Auto Refresh feature allowing configurable refresh triggers and conditions based on the Double Commander original design.

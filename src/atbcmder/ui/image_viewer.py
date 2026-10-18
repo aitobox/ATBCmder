@@ -239,6 +239,7 @@ class ImageViewerDialog(QMainWindow):
 
         if hasattr(self, '_movie') and self._movie:
             self._movie.stop()
+            self.image_label.clear()
             self._movie.deleteLater()
             self._movie = None
 
@@ -490,13 +491,17 @@ class ImageViewerDialog(QMainWindow):
         self._update_info()
 
     def closeEvent(self, event) -> None:
-        self._pixmap = QPixmap()
-        if hasattr(self, "_movie") and self._movie is not None:
-            try:
-                self._movie.stop()
-                self._movie = None
-            except Exception:
-                pass
         super().closeEvent(event)
-        if event.isAccepted():
-            self.closed.emit()
+        if not event.isAccepted():
+            return
+
+        movie = getattr(self, "_movie", None)
+        if movie is not None:
+            movie.stop()
+        # QLabel independently retains its displayed pixmap or movie binding.
+        self.image_label.clear()
+        self._pixmap = QPixmap()
+        if movie is not None:
+            self._movie = None
+            movie.deleteLater()
+        self.closed.emit()

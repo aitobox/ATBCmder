@@ -7,10 +7,11 @@ Provides interface to Python garbage collection and macOS libsystem_malloc's
 from __future__ import annotations
 
 import ctypes
-import ctypes.util
 import gc
 import logging
 import sys
+from dataclasses import dataclass
+from time import perf_counter
 
 logger = logging.getLogger(__name__)
 
@@ -29,27 +30,72 @@ if sys.platform == "darwin":
         logger.debug("malloc_zone_pressure_relief unavailable: %s", e)
 
 
-def compact_memory() -> int:
-    """Run Python GC and release free heap pages back to the macOS kernel.
+@dataclass(frozen=True, slots=True)
+class MemoryCompactionReport:
+    """Independent stage results, not a measurement of process memory saved."""
 
-    Returns:
-        int: Bytes freed by the system allocator on macOS, or 0 if unsupported/on other platforms.
+    gc_collected: int | None
+    gc_elapsed_ms: float
+    allocator_available: bool
+    allocator_freed_bytes: int | None
+    allocator_elapsed_ms: float
+    gc_failed: bool = False
+    allocator_failed: bool = False
+
+
+def compact_memory_detailed() -> MemoryCompactionReport:
+    """Collect unreachable objects, then request relief of already-free pages.
+
+    Run at a GUI-safe point when Qt wrappers may be finalized. Failures are
+    represented by flags, never retained exceptions or tracebacks. An unavailable
+    or unattempted allocator has no byte result; a successful zero is distinct.
     """
-    gc.collect()
-    if _pressure_relief_fn is not None:
-        try:
-            freed = _pressure_relief_fn(None, 0)
-            return int(freed)
-        except Exception as e:
-            logger.debug("Failed executing malloc_zone_pressure_relief: %s", e)
-    return 0
+    relief = _pressure_relief_fn
+    started = perf_counter()
+    try:
+        collected = gc.collect()
+    except Exception:
+        logger.debug("Explicit memory collection failed")
+        return MemoryCompactionReport(
+            None, (perf_counter() - started) * 1000,
+            relief is not None, None, 0.0, gc_failed=True,
+        )
+    gc_elapsed_ms = (perf_counter() - started) * 1000
+    if relief is None:
+        return MemoryCompactionReport(collected, gc_elapsed_ms, False, None, 0.0)
+
+    started = perf_counter()
+    freed = None
+    failed = False
+    try:
+        freed = max(0, int(relief(None, 0)))
+    except Exception:
+        failed = True
+        logger.debug("Allocator memory relief failed")
+    return MemoryCompactionReport(
+        collected, gc_elapsed_ms, True, freed,
+        (perf_counter() - started) * 1000, allocator_failed=failed,
+    )
+
+
+def compact_memory() -> int:
+    """Compatibility entry point: allocator bytes, or zero if unavailable/failed."""
+    return compact_memory_detailed().allocator_freed_bytes or 0
+
+
+def get_current_rss_bytes() -> int | None:
+    """Return current RSS bytes, or None when sampling is unavailable."""
+    try:
+        import os
+
+        import psutil
+
+        return int(psutil.Process(os.getpid()).memory_info().rss)
+    except Exception:
+        return None
 
 
 def get_current_rss_mb() -> float:
-    """Return the current resident set size (RSS) in megabytes."""
-    try:
-        import os
-        import psutil
-        return float(psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024)
-    except Exception:
-        return 0.0
+    """Compatibility entry point: RSS in MiB, or zero if sampling fails."""
+    rss = get_current_rss_bytes()
+    return rss / 1024 / 1024 if rss is not None else 0.0

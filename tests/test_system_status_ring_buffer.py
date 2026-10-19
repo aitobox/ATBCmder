@@ -273,3 +273,110 @@ def test_status_bar_widget_style_caching(qapp):
     widget.close()
 
 
+def test_long_running_churn_zero_object_accumulation(qapp):
+    """Simulate 200 consecutive monitoring ticks and verify bounded allocations and zero churn."""
+    import gc
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    from atbcmder.ui.system_tools.status_popup import StatusPopup
+    from atbcmder.ui.system_tools.status_bar_widget import StatusBarWidget
+
+    bridge = AtbSysBridge.instance()
+    bridge.clear_history()
+
+    panel = SystemStatusPanel()
+    popup = StatusPopup()
+    status_bar = StatusBarWidget()
+
+    # Warm up with 5 ticks to establish baseline widget allocations
+    for i in range(5):
+        snap = StatusSnapshot(
+            cpu=CpuInfo(usage=float(10 + (i % 20)), cores=8, model="Apple M2"),
+            memory=MemInfo(used_gb=8.0 + (i % 3), total_gb=16.0),
+            disk=[
+                DiskInfo(mount="/", total_gb=500.0, used_gb=200.0 + i),
+                DiskInfo(mount="/System/Volumes/Data", total_gb=1000.0, used_gb=400.0 + i),
+            ],
+            top_processes=[
+                ProcessInfo(pid=100 + p, name=f"proc_{p}", cpu_pct=float(p), mem_mb=float(p * 10))
+                for p in range(5)
+            ],
+        )
+        panel.update_status(snap)
+        popup.update_status(snap)
+        status_bar.update_status(snap)
+
+    gc.collect()
+    QCoreApplication.processEvents()
+
+    # Snapshot baseline counts of active Qt widgets / items
+    baseline_panel_table_items = [
+        panel.proc_table.item(r, c)
+        for r in range(panel.proc_table.rowCount())
+        for c in range(panel.proc_table.columnCount())
+    ]
+    baseline_popup_table_items = [
+        popup.proc_table.item(r, c)
+        for r in range(popup.proc_table.rowCount())
+        for c in range(popup.proc_table.columnCount())
+    ]
+    baseline_panel_disk_widgets = [
+        panel.disk_table.cellWidget(r, 4)
+        for r in range(panel.disk_table.rowCount())
+    ]
+    baseline_popup_disk_rows_count = len(popup._disk_rows)
+
+    # Run 200 consecutive ticks simulating 200 seconds of runtime
+    for i in range(200):
+        snap = StatusSnapshot(
+            cpu=CpuInfo(usage=float(5 + (i % 90)), cores=8, model="Apple M2"),
+            memory=MemInfo(used_gb=8.0 + (i % 4), total_gb=16.0),
+            disk=[
+                DiskInfo(mount="/", total_gb=500.0, used_gb=200.0 + (i % 10)),
+                DiskInfo(mount="/System/Volumes/Data", total_gb=1000.0, used_gb=400.0 + (i % 20)),
+            ],
+            top_processes=[
+                ProcessInfo(pid=100 + p, name=f"proc_{p}", cpu_pct=float((p * 7 + i) % 100), mem_mb=float(p * 10 + i))
+                for p in range(5)
+            ],
+        )
+        panel.update_status(snap)
+        popup.update_status(snap)
+        status_bar.update_status(snap)
+
+    gc.collect()
+    QCoreApplication.processEvents()
+
+    # Verify that panel history and charts are capped strictly at 120
+    assert len(panel._history) == 120
+    assert len(panel.cpu_chart._history) == 120
+    assert len(panel.mem_chart._history) == 120
+
+    # Verify that table item identities were 100% preserved in-place (ZERO new items allocated)
+    current_panel_table_items = [
+        panel.proc_table.item(r, c)
+        for r in range(panel.proc_table.rowCount())
+        for c in range(panel.proc_table.columnCount())
+    ]
+    assert [id(it) for it in current_panel_table_items] == [id(it) for it in baseline_panel_table_items]
+
+    current_popup_table_items = [
+        popup.proc_table.item(r, c)
+        for r in range(popup.proc_table.rowCount())
+        for c in range(popup.proc_table.columnCount())
+    ]
+    assert [id(it) for it in current_popup_table_items] == [id(it) for it in baseline_popup_table_items]
+
+    current_panel_disk_widgets = [
+        panel.disk_table.cellWidget(r, 4)
+        for r in range(panel.disk_table.rowCount())
+    ]
+    assert [id(w) for w in current_panel_disk_widgets] == [id(w) for w in baseline_panel_disk_widgets]
+
+    assert len(popup._disk_rows) == baseline_popup_disk_rows_count
+
+    panel.close()
+    popup.close()
+    status_bar.close()
+
+
+

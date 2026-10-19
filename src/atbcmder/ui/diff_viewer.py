@@ -390,6 +390,7 @@ class DiffViewerDialog(QDialog):
         self._is_comparing = False
 
         self.resize(1060, 680)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         self._build_ui()
         self._setup_shortcuts()

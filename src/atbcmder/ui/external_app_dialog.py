@@ -97,6 +97,7 @@ class ExternalAppDialog(QDialog):
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._filepath = filepath
         self._app_name = app_name
         self._app_path = app_path
@@ -288,6 +289,7 @@ class NoExternalAppDialog(QDialog):
         parent: Optional[QWidget] = None,
     ) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._filepath = filepath
         self._mode = mode
         self._choice: ExternalAppChoice = ExternalAppChoice.CANCEL

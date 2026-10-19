@@ -151,6 +151,7 @@ class CleanPanel(QDialog):
         whitelist_file: Path | str | None = None,
     ) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("System Cleaner"))
         self.resize(760, 520)
         self.setMinimumSize(600, 400)
@@ -349,6 +350,7 @@ class CleanPanel(QDialog):
                 pass
             self._bridge_connected = False
         super().closeEvent(event)
+        self.deleteLater()
 
     # -------------------------------------------------------------------------
     # Whitelist

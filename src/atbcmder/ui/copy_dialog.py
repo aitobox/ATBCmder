@@ -54,6 +54,7 @@ class CopyDialog(QDialog):
         self._move = move
         self._dest_dir = dest_dir
         self._result = CopyDialogResult(accepted=False)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         self.setWindowTitle(tr("Copy file(s)") if not move else tr("Move file(s)"))
         self.setMinimumWidth(620)

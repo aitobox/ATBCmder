@@ -170,6 +170,7 @@ class SystemStatusPanel(QDialog):
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("System Status"))
         if is_sandboxed():
             self.resize(980, 500)
@@ -832,3 +833,4 @@ class SystemStatusPanel(QDialog):
         except (RuntimeError, TypeError):
             pass
         super().closeEvent(event)
+        self.deleteLater()

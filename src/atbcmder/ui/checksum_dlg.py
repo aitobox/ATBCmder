@@ -72,6 +72,7 @@ class ChecksumDialog(QDialog):
         self.verify_mode = verify_mode
         self.setWindowTitle(tr("Checksum Calculator") if not verify_mode else tr("Verify Checksums"))
         self.resize(600, 450)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.worker: ChecksumWorker | None = None
 
         layout = QVBoxLayout(self)

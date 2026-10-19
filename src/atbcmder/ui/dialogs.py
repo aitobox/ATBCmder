@@ -27,6 +27,7 @@ class AboutDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("About ATBCmder"))
         self.setMinimumSize(380, 240)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 20, 20, 20)
@@ -302,6 +303,7 @@ class DirConflictDialog(QDialog):
         self.resolution = "cancel"
         self.setWindowTitle(tr("Directory Already Exists"))
         self.setMinimumWidth(480)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -373,6 +375,7 @@ class OverwriteDialog(QDialog):
         self._dest = dest
         self.setWindowTitle(tr("Confirm File Overwrite"))
         self.setMinimumWidth(520)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.resolution = "cancel"
 
         layout = QVBoxLayout(self)
@@ -503,6 +506,7 @@ class ReleaseNotesDialog(QDialog):
 
         self.resize(580, 500)
         self.setMinimumSize(460, 360)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)

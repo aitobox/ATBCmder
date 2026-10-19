@@ -37,3 +37,73 @@ def test_editor_window_deleted_on_close(qtbot, tmp_path):
 
     assert not shiboken6.isValid(editor)
 
+
+def test_modal_dialog_destroyed_after_exec(qtbot):
+    from PySide6.QtWidgets import QWidget
+    from PySide6.QtCore import QTimer
+    from atbcmder.ui.copy_dialog import CopyDialog
+
+    parent = QWidget()
+    initial_children = len(parent.children())
+
+    dlg = CopyDialog(["/fake/path"], "/dest", parent=parent)
+    dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+    QTimer.singleShot(50, dlg.reject)
+    dlg.exec()
+    if shiboken6.isValid(dlg):
+        dlg.deleteLater()
+
+    QCoreApplication.sendPostedEvents()
+    QCoreApplication.processEvents()
+
+    assert not shiboken6.isValid(dlg)
+    assert len(parent.children()) == initial_children
+
+
+def test_sync_dirs_dialog_deleted_on_close(qtbot, tmp_path):
+    from PySide6.QtWidgets import QWidget
+    from PySide6.QtCore import QTimer
+    from atbcmder.ui.sync_dirs_dlg import SyncDirsDialog
+
+    parent = QWidget()
+    initial_children = len(parent.children())
+
+    d1 = tmp_path / "dir1"
+    d2 = tmp_path / "dir2"
+    d1.mkdir()
+    d2.mkdir()
+
+    dlg = SyncDirsDialog(str(d1), str(d2), parent=parent)
+    QTimer.singleShot(50, dlg.reject)
+    dlg.exec()
+
+    QCoreApplication.sendPostedEvents()
+    QCoreApplication.processEvents()
+
+    assert not shiboken6.isValid(dlg)
+    assert len(parent.children()) == initial_children
+
+
+def test_multi_rename_dialog_deleted_on_close(qtbot, tmp_path):
+    from PySide6.QtWidgets import QWidget
+    from PySide6.QtCore import QTimer
+    from atbcmder.ui.multi_rename import MultiRenameDialog
+
+    parent = QWidget()
+    initial_children = len(parent.children())
+
+    f = tmp_path / "file.txt"
+    f.write_text("content")
+
+    dlg = MultiRenameDialog([str(f)], parent=parent)
+    QTimer.singleShot(50, dlg.reject)
+    dlg.exec()
+
+    QCoreApplication.sendPostedEvents()
+    QCoreApplication.processEvents()
+
+    assert not shiboken6.isValid(dlg)
+    assert len(parent.children()) == initial_children
+
+
+

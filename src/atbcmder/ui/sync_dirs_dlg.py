@@ -1061,6 +1061,7 @@ class SyncDirsDialog(QDialog):
         self.has_synced = False  # Track whether sync succeeded for parent refresh
         self.setWindowTitle(tr("Synchronize Directories"))
         self.resize(1020, 600)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.diffs: list[SyncDiffItem] = []
 
         self.comp_worker: SyncCompareWorker | None = None

@@ -273,6 +273,7 @@ class DiskAnalyzePanel(QDialog):
         auto_start: bool = False,
     ) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.target_path = os.path.abspath(expand_user(target_path)) if target_path else os.getcwd()
         self._current_tree: AnalyzeTree | None = None
         self._bridge_connected = False
@@ -439,6 +440,7 @@ class DiskAnalyzePanel(QDialog):
                 pass
             self._bridge_connected = False
         super().closeEvent(event)
+        self.deleteLater()
 
     # ------------------------------------------------------------------
     # Analysis Workflow

@@ -88,6 +88,7 @@ class UninstallPanel(QDialog):
 
     def __init__(self, parent: Optional[QWidget] = None, auto_load: bool = False) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("Application Uninstaller"))
         self.resize(1120, 640)
         self.setMinimumSize(780, 480)
@@ -353,6 +354,7 @@ class UninstallPanel(QDialog):
                 pass
             self._bridge_connected = False
         super().closeEvent(event)
+        self.deleteLater()
 
     # -------------------------------------------------------------------------
     # App List Loading & Filtering

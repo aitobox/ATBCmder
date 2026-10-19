@@ -28,6 +28,7 @@ class PropertiesDialog(QDialog):
         self.filepath = filepath
         self.setWindowTitle(tr("Properties - %s") % os.path.basename(filepath))
         self.resize(450, 440)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         layout = QVBoxLayout(self)
 

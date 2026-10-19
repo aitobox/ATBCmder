@@ -29,6 +29,7 @@ class MultiRenameDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Multi-Rename Tool"))
         self.resize(860, 560)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.filepaths = filepaths
         
         layout = QVBoxLayout(self)

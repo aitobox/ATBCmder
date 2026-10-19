@@ -13,7 +13,7 @@ from pathlib import Path
 from functools import lru_cache
 
 from PySide6.QtCore import Qt, QByteArray, QRectF
-from PySide6.QtGui import QGuiApplication, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QGuiApplication, QIcon, QPainter, QPixmap, QColor, QBrush, QPen, QFont
 from PySide6.QtSvg import QSvgRenderer
 
 
@@ -240,7 +240,83 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
         if p.exists():
             return QIcon(str(p))
 
+    # --- 6. Fallback squircle badge for internal registered command ---
+    if command_id:
+        try:
+            from atbcmder.core.commands import get_registry
+            reg = get_registry()
+            if reg.is_registered(command_id):
+                fallback = generate_fallback_icon(command_id, size)
+                if not fallback.isNull():
+                    return fallback
+        except Exception:
+            pass
+
     return QIcon()
+
+
+def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
+    """Generate an Apple HIG styled squircle badge icon for commands without icons.
+
+    Extracts initials from command name or label (e.g. 'cm_Calculate' -> 'CA',
+    'cm_About' -> 'AB') rendered inside a crisp rounded rect squircle.
+    """
+    app = QGuiApplication.instance()
+    if app is None:
+        return QIcon()
+
+    clean_text = text.strip()
+    if clean_text.lower().startswith("cm_"):
+        clean_text = clean_text[3:]
+
+    words = re.findall(r'[A-Z][a-z0-9]*|[a-z0-9]+', clean_text)
+    if len(words) >= 2:
+        initials = (words[0][0] + words[1][0]).upper()
+    elif len(clean_text) >= 2:
+        initials = clean_text[:2].upper()
+    elif clean_text:
+        initials = clean_text[:1].upper()
+    else:
+        initials = "CMD"
+
+    dark = _is_dark_mode()
+    bg_color = QColor("#3A3A3C") if dark else QColor("#E5E5EA")
+    border_color = QColor("#545458") if dark else QColor("#C7C7CC")
+    text_color = QColor("#FFFFFF") if dark else QColor("#1C1C1E")
+
+    icon = QIcon()
+    render_sizes = {size, 16} if size != 16 else {16}
+    for s in render_sizes:
+        for scale in (1, 2, 3):
+            px = s * scale
+            pixmap = QPixmap(px, px)
+            pixmap.setDevicePixelRatio(scale)
+            pixmap.fill(Qt.GlobalColor.transparent)
+
+            painter = QPainter(pixmap)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
+
+            rect = QRectF(1.0, 1.0, float(s - 2.0), float(s - 2.0))
+            radius = float(s) * 0.22
+
+            painter.setBrush(QBrush(bg_color))
+            painter.setPen(QPen(border_color, 1.0))
+            painter.drawRoundedRect(rect, radius, radius)
+
+            font = QFont("SF Pro Text", -1)
+            font.setStyleHint(QFont.StyleHint.SansSerif)
+            font.setBold(True)
+            font_size = max(7, int(s * 0.36))
+            font.setPixelSize(font_size)
+            painter.setFont(font)
+            painter.setPen(text_color)
+            painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initials)
+
+            painter.end()
+            icon.addPixmap(pixmap)
+
+    return icon
 
 
 def get_app_icon_by_name(name: str, size: int = 24) -> QIcon:

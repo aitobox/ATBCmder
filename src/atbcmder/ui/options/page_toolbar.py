@@ -174,7 +174,7 @@ class ToolbarEditorBase(QWidget):
     toolbar_name: str = "main"
     config_section: str = "toolbar"
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, parent: QWidget | None = None, toolbar_mgr: ToolbarManager | None = None) -> None:
         """Initialize the Toolbar options page."""
         super().__init__(parent)
         self.cfg = Config()
@@ -334,7 +334,7 @@ class ToolbarEditorBase(QWidget):
         
         layout.addWidget(self.form_group)
 
-        self.toolbar_mgr = ToolbarManager()
+        self.toolbar_mgr = toolbar_mgr or ToolbarManager.instance()
         self._load_tree()
         
         # Connections
@@ -620,7 +620,7 @@ class ToolbarEditorBase(QWidget):
             for i in range(self.tree.topLevelItemCount()):
                 item_node = self.tree.topLevelItem(i)
                 tb.items.append(self._extract_tree_node(item_node))
-            self.toolbar_mgr.save()
+            self.toolbar_mgr.save(self.toolbar_name)
         
         # Apply appearance updates to MainWindow
         from PySide6.QtWidgets import QApplication

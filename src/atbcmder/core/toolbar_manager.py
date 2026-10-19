@@ -13,6 +13,8 @@ from typing import Any, Literal, Optional
 from atbcmder.core.config import Config
 
 
+import threading
+
 CONF_SECTION = "toolbars"
 
 
@@ -30,7 +32,9 @@ class ToolbarItem:
     children: list['ToolbarItem'] = field(default_factory=list)
 
     def __post_init__(self) -> None:
-        if self.children:
+        if not isinstance(self.children, list):
+            self.children = []
+        else:
             self.children = [
                 c if isinstance(c, ToolbarItem) else ToolbarItem(**{
                     k: v for k, v in c.items() if k in ToolbarItem.__dataclass_fields__
@@ -48,6 +52,24 @@ class ToolbarDef:
 
 class ToolbarManager:
     """Manages toolbar definitions — load, save, CRUD."""
+
+    _instance: Optional[ToolbarManager] = None
+    _lock = threading.RLock()
+
+    @classmethod
+    def instance(cls) -> ToolbarManager:
+        """Return singleton instance of ToolbarManager."""
+        if cls._instance is None:
+            with cls._lock:
+                if cls._instance is None:
+                    cls._instance = cls()
+        return cls._instance
+
+    @classmethod
+    def reset_instance(cls) -> None:
+        """Reset singleton instance (used in tests)."""
+        with cls._lock:
+            cls._instance = None
 
     def __init__(self) -> None:
         self._toolbars: dict[str, ToolbarDef] = {}
@@ -74,30 +96,66 @@ class ToolbarManager:
                     name = tb_data.get("name", "unknown")
                     items = []
                     for item_data in tb_data.get("items", []):
-                        items.append(ToolbarItem(**{
+                        valid_kwargs = {
                             k: v for k, v in item_data.items()
                             if k in ToolbarItem.__dataclass_fields__
-                        }))
+                        }
+                        if "children" in valid_kwargs and not isinstance(valid_kwargs["children"], list):
+                            valid_kwargs["children"] = []
+                        items.append(ToolbarItem(**valid_kwargs))
                     self._toolbars[name] = ToolbarDef(
                         name=name,
                         visible=tb_data.get("visible", True),
                         items=items,
                     )
 
-    def save(self) -> None:
-        """Save toolbar definitions to config."""
+    def save(self, toolbar_name: Optional[str] = None) -> None:
+        """Save toolbar definitions to config.
+
+        If toolbar_name is specified, only that toolbar definition is updated
+        or inserted into the configuration, avoiding overwriting other toolbars.
+        If toolbar_name is None, all in-memory toolbars are saved.
+        """
         cfg = Config()
-        data = []
-        for tb in self._toolbars.values():
-            data.append({
+        if toolbar_name is not None:
+            tb = self._toolbars.get(toolbar_name)
+            if tb is None:
+                return
+
+            raw = cfg.get("ui", "toolbars", default=[])
+            current_list: list[dict[str, Any]] = [dict(x) for x in raw] if isinstance(raw, list) else []
+
+            tb_dict = {
                 "name": tb.name,
                 "visible": tb.visible,
                 "items": [
                     {k: v for k, v in item.__dict__.items() if v is not None}
                     for item in tb.items
                 ],
-            })
-        cfg.set("ui", "toolbars", data)
+            }
+
+            replaced = False
+            for idx, existing in enumerate(current_list):
+                if isinstance(existing, dict) and existing.get("name") == toolbar_name:
+                    current_list[idx] = tb_dict
+                    replaced = True
+                    break
+            if not replaced:
+                current_list.append(tb_dict)
+
+            cfg.set("ui", "toolbars", current_list)
+        else:
+            data = []
+            for tb in self._toolbars.values():
+                data.append({
+                    "name": tb.name,
+                    "visible": tb.visible,
+                    "items": [
+                        {k: v for k, v in item.__dict__.items() if v is not None}
+                        for item in tb.items
+                    ],
+                })
+            cfg.set("ui", "toolbars", data)
 
     def _load_defaults(self) -> None:
         """Load default toolbar layout."""

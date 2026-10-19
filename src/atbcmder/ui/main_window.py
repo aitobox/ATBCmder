@@ -3057,6 +3057,7 @@ class MainWindow(QMainWindow):
 
         Closed windows are pruned from the list immediately upon closing or each time
         a new editor opens, keeping memory usage bounded.
+        """
         editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         valid_editors = []

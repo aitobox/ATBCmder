@@ -106,4 +106,28 @@ def test_multi_rename_dialog_deleted_on_close(qtbot, tmp_path):
     assert len(parent.children()) == initial_children
 
 
+def test_repeated_viewer_and_dialog_churn_no_leak(qtbot, tmp_path):
+    from PySide6.QtWidgets import QWidget
+    from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+    from atbcmder.platform.macos_memory import compact_memory
+
+    parent = QWidget()
+    initial_child_count = len(parent.children())
+
+    f = tmp_path / "test.txt"
+    f.write_text("Test content\n" * 100)
+
+    for _ in range(10):
+        v = UniversalViewerDialog(str(f), parent=parent)
+        v.show()
+        v.close()
+        QCoreApplication.sendPostedEvents()
+        QCoreApplication.processEvents()
+
+    compact_memory()
+    QCoreApplication.processEvents()
+    assert len(parent.children()) == initial_child_count
+
+
+
 

@@ -71,6 +71,35 @@ def _install_lifecycle_trackers() -> None:
 _install_lifecycle_trackers()
 
 
+def _patch_pytestqt_safe_close() -> None:
+    """Ensure pytest-qt's _close_widgets ignores already deleted Shiboken objects."""
+    try:
+        import pytestqt.qtbot
+        import pytestqt.plugin
+        import shiboken6
+
+        orig_close_widgets = pytestqt.qtbot._close_widgets
+
+        def safe_close_widgets(item):
+            widgets = getattr(item, "qt_widgets", None)
+            if widgets:
+                safe_widgets = []
+                for w_ref, before_close_func in widgets:
+                    w = w_ref()
+                    if w is not None and shiboken6.isValid(w):
+                        safe_widgets.append((w_ref, before_close_func))
+                item.qt_widgets = safe_widgets
+            return orig_close_widgets(item)
+
+        pytestqt.qtbot._close_widgets = safe_close_widgets
+        pytestqt.plugin._close_widgets = safe_close_widgets
+    except Exception:
+        pass
+
+
+_patch_pytestqt_safe_close()
+
+
 # ---------------------------------------------------------------------------
 # Global user config backup and restoration
 # ---------------------------------------------------------------------------

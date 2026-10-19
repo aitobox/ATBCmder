@@ -59,6 +59,7 @@ from atbcmder.core.atbsys.schemas import (
     format_bytes,
 )
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
+from atbcmder.utils.qt_utils import clear_layout
 
 logger = logging.getLogger(__name__)
 
@@ -77,10 +78,10 @@ class NumericTableWidgetItem(QTableWidgetItem):
         return (self.text() or "") < (other.text() or "")
 
 
-class CpuHistoryGraphWidget(QWidget):
-    """Activity Monitor-styled real-time CPU rolling sparkline graph."""
+class MetricHistoryGraphWidget(QWidget):
+    """Activity Monitor-styled real-time rolling sparkline graph for system metrics."""
 
-    def __init__(self, max_points: int = 40, parent: Optional[QWidget] = None) -> None:
+    def __init__(self, max_points: int = 120, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._max_points = max_points
         self._history: deque[float] = deque(maxlen=max_points)
@@ -165,6 +166,10 @@ class CpuHistoryGraphWidget(QWidget):
         painter.drawPath(line_path)
 
 
+# Backward-compatibility alias
+CpuHistoryGraphWidget = MetricHistoryGraphWidget
+
+
 class SystemStatusPanel(QDialog):
     """Full system status and monitor window."""
 
@@ -188,6 +193,16 @@ class SystemStatusPanel(QDialog):
 
         # Connect to live AtbSysBridge status feed
         self._bridge = AtbSysBridge.instance()
+        self._history: deque[StatusSnapshot] = deque(maxlen=120)
+
+        # Pre-seed history and charts from existing bridge history
+        for prior_snap in self._bridge.get_history():
+            self._history.append(prior_snap)
+            if hasattr(self, "cpu_chart") and hasattr(prior_snap, "cpu") and prior_snap.cpu:
+                self.cpu_chart.add_sample(prior_snap.cpu.usage)
+            if hasattr(self, "mem_chart") and hasattr(prior_snap, "memory") and prior_snap.memory:
+                self.mem_chart.add_sample(prior_snap.memory.percent)
+
         self._bridge.status_updated.connect(self.update_status)
 
     def _build_ui(self) -> None:
@@ -302,7 +317,7 @@ class SystemStatusPanel(QDialog):
         layout.addLayout(gauge_line)
 
         # History sparkline chart
-        self.cpu_chart = CpuHistoryGraphWidget(max_points=45, parent=box)
+        self.cpu_chart = MetricHistoryGraphWidget(max_points=120, parent=box)
         layout.addWidget(self.cpu_chart)
 
         return box
@@ -366,6 +381,11 @@ class SystemStatusPanel(QDialog):
         metrics_grid.addWidget(self.mem_swap_label, 1, 3)
 
         layout.addLayout(metrics_grid)
+
+        # History sparkline chart
+        self.mem_chart = MetricHistoryGraphWidget(max_points=120, parent=box)
+        layout.addWidget(self.mem_chart)
+
         layout.addStretch()
 
         return box
@@ -598,6 +618,8 @@ class SystemStatusPanel(QDialog):
         if not isinstance(snap, StatusSnapshot):
             return
 
+        self._history.append(snap)
+
         # 1. CPU
         cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
         cpu_int = int(round(cpu_usage))
@@ -639,6 +661,7 @@ class SystemStatusPanel(QDialog):
             f"background-color: {bg_color}; color: white;"
         )
         self.mem_swap_label.setText(snap.memory.pressure.title())
+        self.mem_chart.add_sample(mem_pct)
 
         # 3. Disks
         self._update_disks(snap.disk)
@@ -671,53 +694,104 @@ class SystemStatusPanel(QDialog):
         self._update_processes(snap.top_processes)
 
     def _update_disks(self, disks: list[DiskInfo]) -> None:
-        """Populate storage volumes table with progress gauges."""
-        self.disk_table.setRowCount(len(disks))
+        """Populate storage volumes table with progress gauges, reusing items in-place."""
+        old_count = self.disk_table.rowCount()
+        new_count = len(disks)
+        if old_count > new_count:
+            for r in range(new_count, old_count):
+                w = self.disk_table.cellWidget(r, 4)
+                if w:
+                    clear_layout(w.layout())
+                    w.setParent(None)
+                    w.deleteLater()
+            self.disk_table.setRowCount(new_count)
+        elif old_count < new_count:
+            self.disk_table.setRowCount(new_count)
+
         for row, d in enumerate(disks):
             # Mount
-            item_mount = QTableWidgetItem(d.mount)
-            self.disk_table.setItem(row, 0, item_mount)
+            item_mount = self.disk_table.item(row, 0)
+            if item_mount is None:
+                item_mount = QTableWidgetItem(d.mount)
+                self.disk_table.setItem(row, 0, item_mount)
+            elif item_mount.text() != d.mount:
+                item_mount.setText(d.mount)
 
             # Total
-            item_tot = NumericTableWidgetItem(f"{d.total_gb:.1f} GB")
+            item_tot = self.disk_table.item(row, 1)
+            tot_txt = f"{d.total_gb:.1f} GB"
+            if item_tot is None:
+                item_tot = NumericTableWidgetItem(tot_txt)
+                item_tot.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.disk_table.setItem(row, 1, item_tot)
+            else:
+                item_tot.setText(tot_txt)
             item_tot.setData(Qt.ItemDataRole.UserRole, d.total_gb)
-            item_tot.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.disk_table.setItem(row, 1, item_tot)
 
             # Used
-            item_used = NumericTableWidgetItem(f"{d.used_gb:.1f} GB")
+            item_used = self.disk_table.item(row, 2)
+            used_txt = f"{d.used_gb:.1f} GB"
+            if item_used is None:
+                item_used = NumericTableWidgetItem(used_txt)
+                item_used.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.disk_table.setItem(row, 2, item_used)
+            else:
+                item_used.setText(used_txt)
             item_used.setData(Qt.ItemDataRole.UserRole, d.used_gb)
-            item_used.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.disk_table.setItem(row, 2, item_used)
 
             # Free
             free_gb = max(0.0, d.total_gb - d.used_gb)
-            item_free = NumericTableWidgetItem(f"{free_gb:.1f} GB")
+            item_free = self.disk_table.item(row, 3)
+            free_txt = f"{free_gb:.1f} GB"
+            if item_free is None:
+                item_free = NumericTableWidgetItem(free_txt)
+                item_free.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.disk_table.setItem(row, 3, item_free)
+            else:
+                item_free.setText(free_txt)
             item_free.setData(Qt.ItemDataRole.UserRole, free_gb)
-            item_free.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.disk_table.setItem(row, 3, item_free)
 
             # Usage Progress Bar Container
-            bar_container = QWidget()
-            bar_layout = QHBoxLayout(bar_container)
-            bar_layout.setContentsMargins(4, 2, 4, 2)
-            bar_layout.setSpacing(4)
+            bar_container = self.disk_table.cellWidget(row, 4)
+            if bar_container is None:
+                bar_container = QWidget()
+                bar_layout = QHBoxLayout(bar_container)
+                bar_layout.setContentsMargins(4, 2, 4, 2)
+                bar_layout.setSpacing(4)
 
-            pbar = QProgressBar()
-            pbar.setRange(0, 100)
-            pbar.setValue(int(round(d.percent)))
-            pbar.setFixedHeight(8)
-            pbar.setTextVisible(False)
-            self._style_progress_bar(pbar, d.percent)
-            bar_layout.addWidget(pbar, 1)
+                pbar = QProgressBar()
+                pbar.setRange(0, 100)
+                pbar.setValue(int(round(d.percent)))
+                pbar.setFixedHeight(8)
+                pbar.setTextVisible(False)
+                self._style_progress_bar(pbar, d.percent)
+                bar_layout.addWidget(pbar, 1)
 
-            pct_lbl = QLabel(f"{int(round(d.percent))}%")
-            pct_lbl.setFixedWidth(34)
-            pct_lbl.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            pct_lbl.setStyleSheet("font-size: 10px; color: gray;")
-            bar_layout.addWidget(pct_lbl)
+                pct_lbl = QLabel(f"{int(round(d.percent))}%")
+                pct_lbl.setFixedWidth(34)
+                pct_lbl.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                pct_lbl.setStyleSheet("font-size: 10px; color: gray;")
+                bar_layout.addWidget(pct_lbl)
 
-            self.disk_table.setCellWidget(row, 4, bar_container)
+                bar_container._pbar = pbar
+                bar_container._pct_lbl = pct_lbl
+                self.disk_table.setCellWidget(row, 4, bar_container)
+            else:
+                pbar = getattr(bar_container, "_pbar", None)
+                pct_lbl = getattr(bar_container, "_pct_lbl", None)
+                if pbar is None:
+                    pbar = bar_container.findChild(QProgressBar)
+                    bar_container._pbar = pbar
+                if pct_lbl is None:
+                    pct_lbl = bar_container.findChild(QLabel)
+                    bar_container._pct_lbl = pct_lbl
+
+                pct_val = int(round(d.percent))
+                if pbar is not None:
+                    pbar.setValue(pct_val)
+                    self._style_progress_bar(pbar, d.percent)
+                if pct_lbl is not None:
+                    pct_lbl.setText(f"{pct_val}%")
 
     def _update_processes(self, procs: list[ProcessInfo]) -> None:
         """Populate top processes table with sorting and filtering preservation."""
@@ -725,32 +799,53 @@ class SystemStatusPanel(QDialog):
             return
 
         self.proc_table.setSortingEnabled(False)
-        self.proc_table.setRowCount(len(procs))
+        old_count = self.proc_table.rowCount()
+        new_count = len(procs)
+        if old_count != new_count:
+            self.proc_table.setRowCount(new_count)
 
         search_filter = self.proc_search_input.text().strip().lower()
 
         for row, p in enumerate(procs):
             # PID
-            item_pid = NumericTableWidgetItem(str(p.pid))
+            item_pid = self.proc_table.item(row, 0)
+            if item_pid is None:
+                item_pid = NumericTableWidgetItem(str(p.pid))
+                item_pid.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 0, item_pid)
+            else:
+                item_pid.setText(str(p.pid))
             item_pid.setData(Qt.ItemDataRole.UserRole, p.pid)
-            item_pid.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.proc_table.setItem(row, 0, item_pid)
 
             # Name
-            item_name = QTableWidgetItem(p.name)
-            self.proc_table.setItem(row, 1, item_name)
+            item_name = self.proc_table.item(row, 1)
+            if item_name is None:
+                item_name = QTableWidgetItem(p.name)
+                self.proc_table.setItem(row, 1, item_name)
+            elif item_name.text() != p.name:
+                item_name.setText(p.name)
 
             # CPU %
-            item_cpu = NumericTableWidgetItem(f"{p.cpu_pct:.1f}%")
+            item_cpu = self.proc_table.item(row, 2)
+            cpu_txt = f"{p.cpu_pct:.1f}%"
+            if item_cpu is None:
+                item_cpu = NumericTableWidgetItem(cpu_txt)
+                item_cpu.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 2, item_cpu)
+            else:
+                item_cpu.setText(cpu_txt)
             item_cpu.setData(Qt.ItemDataRole.UserRole, p.cpu_pct)
-            item_cpu.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.proc_table.setItem(row, 2, item_cpu)
 
             # RAM (MB)
-            item_mem = NumericTableWidgetItem(f"{p.mem_mb:.1f}")
+            item_mem = self.proc_table.item(row, 3)
+            mem_txt = f"{p.mem_mb:.1f}"
+            if item_mem is None:
+                item_mem = NumericTableWidgetItem(mem_txt)
+                item_mem.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 3, item_mem)
+            else:
+                item_mem.setText(mem_txt)
             item_mem.setData(Qt.ItemDataRole.UserRole, p.mem_mb)
-            item_mem.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self.proc_table.setItem(row, 3, item_mem)
 
             # Check search filter match
             if search_filter:
@@ -776,8 +871,11 @@ class SystemStatusPanel(QDialog):
             self.proc_table.setRowHidden(row, not matches)
 
     def _style_progress_bar(self, bar: QProgressBar, percent: float) -> None:
-        """Apply adaptive threshold coloring to progress bar."""
+        """Apply adaptive threshold coloring to progress bar with tier caching."""
         color = get_threshold_color(percent)
+        if bar.property("_last_tier_color") == color:
+            return
+        bar.setProperty("_last_tier_color", color)
         bar.setStyleSheet(
             f"""
             QProgressBar {{

@@ -64,3 +64,113 @@ def test_clear_layout_recursively_deletes_widgets_and_spacers(qapp):
 
     assert not shiboken6.isValid(lbl1)
     assert not shiboken6.isValid(lbl2)
+
+
+def test_system_status_panel_history_ring_buffer(qapp):
+    """Verify SystemStatusPanel maintains a 120-item ring buffer and pre-seeds from bridge."""
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel, MetricHistoryGraphWidget
+
+    bridge = AtbSysBridge.instance()
+    bridge.clear_history()
+
+    # Pre-populate bridge with 10 snapshots
+    for i in range(10):
+        bridge._handle_status_line(f'{{"cpu": {{"usage": {float(i)}}}, "memory": {{"percent": 40.0}}}}')
+
+    panel = SystemStatusPanel()
+    assert hasattr(panel, "_history")
+    assert isinstance(panel._history, deque)
+    assert panel._history.maxlen == 120
+    # Should pre-seed 10 snapshots from bridge
+    assert len(panel._history) == 10
+
+    assert hasattr(panel, "cpu_chart")
+    assert hasattr(panel, "mem_chart")
+    assert isinstance(panel.cpu_chart, MetricHistoryGraphWidget)
+    assert isinstance(panel.mem_chart, MetricHistoryGraphWidget)
+    assert panel.cpu_chart._history.maxlen == 120
+    assert panel.mem_chart._history.maxlen == 120
+
+    # Inject 140 more snapshots
+    for i in range(140):
+        snap = StatusSnapshot(cpu=CpuInfo(usage=float(i % 100)), memory=MemInfo(used_gb=8.0, total_gb=16.0))
+        panel.update_status(snap)
+
+    assert len(panel._history) == 120
+    assert len(panel.cpu_chart._history) == 120
+    assert len(panel.mem_chart._history) == 120
+    panel.close()
+
+
+def test_system_status_panel_inplace_process_and_disk_item_reuse(qapp):
+    """Verify QTableWidgetItems and disk cell widgets are reused in-place across status ticks."""
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+
+    panel = SystemStatusPanel()
+    snap1 = StatusSnapshot(
+        disk=[
+            DiskInfo(mount="/", total_gb=500.0, used_gb=200.0),
+            DiskInfo(mount="/data", total_gb=1000.0, used_gb=300.0),
+        ],
+        top_processes=[
+            ProcessInfo(pid=101, name="finder", cpu_pct=5.0, mem_mb=250.0),
+            ProcessInfo(pid=102, name="terminal", cpu_pct=2.0, mem_mb=120.0),
+        ],
+    )
+    panel.update_status(snap1)
+
+    # Record object IDs of row 0 items
+    proc_item_pid_id = id(panel.proc_table.item(0, 0))
+    proc_item_name_id = id(panel.proc_table.item(0, 1))
+    disk_item_mount_id = id(panel.disk_table.item(0, 0))
+    disk_cell_widget_id = id(panel.disk_table.cellWidget(0, 4))
+
+    # Tick 2 with updated metrics for same processes and disks
+    snap2 = StatusSnapshot(
+        disk=[
+            DiskInfo(mount="/", total_gb=500.0, used_gb=210.0),
+            DiskInfo(mount="/data", total_gb=1000.0, used_gb=310.0),
+        ],
+        top_processes=[
+            ProcessInfo(pid=101, name="finder", cpu_pct=8.0, mem_mb=260.0),
+            ProcessInfo(pid=102, name="terminal", cpu_pct=3.0, mem_mb=125.0),
+        ],
+    )
+    panel.update_status(snap2)
+
+    # Identical Python and C++ objects must be preserved in-place
+    assert id(panel.proc_table.item(0, 0)) == proc_item_pid_id
+    assert id(panel.proc_table.item(0, 1)) == proc_item_name_id
+    assert id(panel.disk_table.item(0, 0)) == disk_item_mount_id
+    assert id(panel.disk_table.cellWidget(0, 4)) == disk_cell_widget_id
+
+    # Content must reflect updated values
+    assert panel.proc_table.item(0, 2).text() == "8.0%"
+    assert panel.disk_table.item(0, 2).text() == "210.0 GB"
+    panel.close()
+
+
+def test_system_status_panel_style_bar_tier_caching(qapp):
+    """Verify _style_progress_bar caches stylesheet and does not re-apply when tier is unchanged."""
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+
+    panel = SystemStatusPanel()
+    bar = QProgressBar()
+
+    # Initial style application (value 10 -> Green tier)
+    panel._style_progress_bar(bar, 10.0)
+    assert bar.property("_last_tier_color") == "#34c759"
+
+    # Mutate stylesheet attribute to sentinel string
+    bar.setStyleSheet("SENTINEL_STYLE")
+
+    # Update with 20.0 (still Green tier): should NOT re-apply stylesheet
+    panel._style_progress_bar(bar, 20.0)
+    assert bar.styleSheet() == "SENTINEL_STYLE"
+
+    # Update with 80.0 (Orange tier): tier changed, should update stylesheet
+    panel._style_progress_bar(bar, 80.0)
+    assert bar.property("_last_tier_color") == "#ff9500"
+    assert "SENTINEL_STYLE" not in bar.styleSheet()
+    panel.close()
+

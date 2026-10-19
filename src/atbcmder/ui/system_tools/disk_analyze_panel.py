@@ -446,8 +446,8 @@ class DiskAnalyzePanel(QDialog):
         bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
-    def closeEvent(self, event) -> None:
-        """Safely disconnect bridge signals and release tree hierarchy on dialog close."""
+    def _cleanup_on_close(self) -> None:
+        """Safely disconnect bridge signals and release tree hierarchy."""
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
@@ -460,6 +460,15 @@ class DiskAnalyzePanel(QDialog):
         self.tree_model.clear()
         self.treemap_widget.set_tree(None)
         self._current_tree = None
+
+    def done(self, result: int) -> None:
+        self._cleanup_on_close()
+        super().done(result)
+        self.deleteLater()
+
+    def closeEvent(self, event) -> None:
+        """Safely disconnect bridge signals and release tree hierarchy on dialog close."""
+        self._cleanup_on_close()
         super().closeEvent(event)
         self.deleteLater()
 

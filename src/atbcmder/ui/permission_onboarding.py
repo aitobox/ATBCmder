@@ -225,18 +225,31 @@ class PermissionOnboardingDialog(QDialog):
         from PySide6.QtWidgets import QApplication
 
         self.setModal(False)
+        res = [0]
+
+        def _on_finished(code: int) -> None:
+            res[0] = code
+            loop.quit()
+
         loop = QEventLoop(self)
-        self.finished.connect(loop.quit)
+        self.finished.connect(_on_finished)
         app = QApplication.instance()
         if app is not None:
             app.aboutToQuit.connect(loop.quit)
         self.show()
         loop.exec()
-        return self.result()
+        return res[0]
 
-    def closeEvent(self, event) -> None:
+    def _stop_poll_timer(self) -> None:
         if hasattr(self, "_fda_poll_timer") and self._fda_poll_timer.isActive():
             self._fda_poll_timer.stop()
+
+    def done(self, result: int) -> None:
+        self._stop_poll_timer()
+        super().done(result)
+
+    def closeEvent(self, event) -> None:
+        self._stop_poll_timer()
         super().closeEvent(event)
 
     # ------------------------------------------------------------------

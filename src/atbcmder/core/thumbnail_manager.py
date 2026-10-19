@@ -95,7 +95,7 @@ class ThumbnailManager(QObject):
         self._cache_dir = Path(cache_dir) if cache_dir else CACHE_DIR
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._memory_cache: OrderedDict[str, QPixmap] = OrderedDict()
-        self._icon_cache: OrderedDict[str, QIcon] = OrderedDict()
+        self._icon_cache: OrderedDict[int, QIcon] = OrderedDict()
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
         # Dedicated bounded thread pool for thumbnail decoding
         self._thread_pool = QThreadPool(self)
@@ -160,7 +160,7 @@ class ThumbnailManager(QObject):
         pixmap = self.get_thumbnail(filepath, size)
         if pixmap is None or pixmap.isNull():
             return None
-        icon_key = f"{filepath}:{size}:{pixmap.cacheKey()}"
+        icon_key = int(pixmap.cacheKey())
         if icon_key in self._icon_cache:
             self._icon_cache.move_to_end(icon_key)
             return self._icon_cache[icon_key]
@@ -245,7 +245,8 @@ class ThumbnailManager(QObject):
     def trim_memory_cache(self, target_size: int = 50) -> None:
         """Trim memory cache down to target_size to reclaim memory."""
         while len(self._memory_cache) > target_size:
-            self._memory_cache.popitem(last=False)
+            _, evicted_pix = self._memory_cache.popitem(last=False)
+            self._icon_cache.pop(int(evicted_pix.cacheKey()), None)
         while len(self._icon_cache) > target_size:
             self._icon_cache.popitem(last=False)
 
@@ -288,6 +289,9 @@ class ThumbnailManager(QObject):
 
     def _store(self, cache_key: str, pixmap: QPixmap) -> None:
         """Store a pixmap in memory cache, evicting LRU if needed."""
+        old_pix = self._memory_cache.get(cache_key)
+        if old_pix is not None and old_pix.cacheKey() != pixmap.cacheKey():
+            self._icon_cache.pop(int(old_pix.cacheKey()), None)
         self._memory_cache[cache_key] = pixmap
         self._memory_cache.move_to_end(cache_key)
         self._evict()
@@ -295,7 +299,8 @@ class ThumbnailManager(QObject):
     def _evict(self) -> None:
         """Evict oldest entries if over max memory cache."""
         while len(self._memory_cache) > self._max_memory:
-            self._memory_cache.popitem(last=False)
+            _, evicted_pix = self._memory_cache.popitem(last=False)
+            self._icon_cache.pop(int(evicted_pix.cacheKey()), None)
         while len(self._icon_cache) > self._max_memory:
             self._icon_cache.popitem(last=False)
 

@@ -562,7 +562,10 @@ class SystemStatusPanel(QDialog):
         name = name_item.text()
 
         menu = self._create_process_context_menu(pid, name)
-        menu.exec(self.proc_table.viewport().mapToGlobal(pos))
+        try:
+            menu.exec(self.proc_table.viewport().mapToGlobal(pos))
+        finally:
+            menu.deleteLater()
 
     def _kill_process(self, pid: int, name: str, force: bool = False) -> None:
         """Send SIGTERM or SIGKILL to a process (non-sandbox only)."""
@@ -942,11 +945,21 @@ class SystemStatusPanel(QDialog):
             tr("Memory (MB)"),
         ])
 
-    def closeEvent(self, event) -> None:
-        """Safely disconnect bridge signals on panel close."""
+    def _cleanup_on_close(self) -> None:
+        """Safely disconnect bridge signals and release retained snapshots."""
         try:
             self._bridge.status_updated.disconnect(self.update_status)
         except (RuntimeError, TypeError):
             pass
+        self._history.clear()
+
+    def done(self, result: int) -> None:
+        self._cleanup_on_close()
+        super().done(result)
+        self.deleteLater()
+
+    def closeEvent(self, event) -> None:
+        """Safely disconnect bridge signals on panel close."""
+        self._cleanup_on_close()
         super().closeEvent(event)
         self.deleteLater()

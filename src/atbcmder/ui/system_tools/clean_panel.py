@@ -332,7 +332,7 @@ class CleanPanel(QDialog):
         bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
-    def closeEvent(self, event) -> None:
+    def _cleanup_on_close(self) -> None:
         if self._is_cleaning:
             try:
                 AtbSysBridge.instance().cancel_clean()
@@ -349,6 +349,15 @@ class CleanPanel(QDialog):
             except Exception:
                 pass
             self._bridge_connected = False
+        self._categories = []
+
+    def done(self, result: int) -> None:
+        self._cleanup_on_close()
+        super().done(result)
+        self.deleteLater()
+
+    def closeEvent(self, event) -> None:
+        self._cleanup_on_close()
         super().closeEvent(event)
         self.deleteLater()
 
@@ -366,8 +375,11 @@ class CleanPanel(QDialog):
 
     def _on_manage_whitelist(self) -> None:
         dlg = WhitelistDialog(self._whitelist, parent=self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self.set_whitelist(dlg.get_whitelist())
+        try:
+            if dlg.exec() == QDialog.DialogCode.Accepted:
+                self.set_whitelist(dlg.get_whitelist())
+        finally:
+            dlg.deleteLater()
 
     def _is_path_whitelisted(self, path: str) -> bool:
         abs_p = os.path.abspath(path)

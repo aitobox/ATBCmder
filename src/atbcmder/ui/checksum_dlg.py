@@ -247,6 +247,10 @@ class ChecksumDialog(QDialog):
             tr("Verification complete: %d passed, %d failed.") % (success_count, failure_count)
         )
 
+    def done(self, result: int) -> None:
+        self._on_stop()
+        super().done(result)
+
     def closeEvent(self, event) -> None:
         self._on_stop()
         super().closeEvent(event)

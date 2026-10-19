@@ -336,7 +336,7 @@ class UninstallPanel(QDialog):
         bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
-    def closeEvent(self, event) -> None:
+    def _cleanup_on_close(self) -> None:
         try:
             AtbSysBridge.instance().cancel_uninstall()
         except Exception:
@@ -353,6 +353,15 @@ class UninstallPanel(QDialog):
             except Exception:
                 pass
             self._bridge_connected = False
+        self._apps = []
+
+    def done(self, result: int) -> None:
+        self._cleanup_on_close()
+        super().done(result)
+        self.deleteLater()
+
+    def closeEvent(self, event) -> None:
+        self._cleanup_on_close()
         super().closeEvent(event)
         self.deleteLater()
 

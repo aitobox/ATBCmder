@@ -318,17 +318,23 @@ def on_language_changed(callback: Callable[[str], None]) -> Callable[[], None]:
     entry: Any = callback
     if isinstance(callback, types.MethodType):
         try:
-            def _on_dead(ref: weakref.ReferenceType[Any]) -> None:
-                try:
-                    _subscribers.remove(ref)
-                except ValueError:
-                    pass
+            probe = weakref.WeakMethod(callback)
+            if probe not in _subscribers:
+                def _on_dead(ref: weakref.ReferenceType[Any]) -> None:
+                    try:
+                        _subscribers.remove(ref)
+                    except ValueError:
+                        pass
 
-            entry = weakref.WeakMethod(callback, _on_dead)
+                entry = weakref.WeakMethod(callback, _on_dead)
+                _subscribers.append(entry)
+            else:
+                entry = probe
         except TypeError:
             entry = callback
-
-    if entry not in _subscribers:
+            if entry not in _subscribers:
+                _subscribers.append(entry)
+    elif entry not in _subscribers:
         _subscribers.append(entry)
 
     def _unsubscribe() -> None:

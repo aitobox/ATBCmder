@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
 from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QKeyEvent
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
@@ -417,6 +418,7 @@ except ImportError:
 class TrashUnavailableDialog(QDialog):
     def __init__(self, path: str, error_message: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("Trash Unavailable"))
         self.resolution = "skip"
         self.apply_to_all = False
@@ -1552,8 +1554,9 @@ class MainWindow(QMainWindow):
         if hasattr(self, "status_bar_widget") and self.status_bar_widget:
             self.status_bar_widget.retranslate_ui()
         self._position_toolbar_right_widgets()
-        if hasattr(self, "_system_status_panel") and self._system_status_panel:
-            self._system_status_panel.retranslate_ui()
+        status_panel = getattr(self, "_system_status_panel", None)
+        if status_panel is not None and shiboken_is_valid(status_panel):
+            status_panel.retranslate_ui()
 
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
@@ -3025,22 +3028,22 @@ class MainWindow(QMainWindow):
         self._open_viewers = valid_viewers
         self._open_viewers.append(viewer)
         viewer_ref = weakref.ref(viewer)
+        self_ref = weakref.ref(self)
 
         def _on_viewer_closed() -> None:
+            owner = self_ref()
             v = viewer_ref()
             if v is not None:
-                if v in self._open_viewers:
-                    self._open_viewers.remove(v)
+                if owner is not None and v in owner._open_viewers:
+                    owner._open_viewers.remove(v)
                 try:
                     v.deleteLater()
                 except RuntimeError:
                     pass
             reclaimer.request_reclaim(ReclaimReason.VIEWER_CLOSED)
-            from ..platform.macos_memory import compact_memory
-            compact_memory()
 
         if hasattr(viewer, "closed"):
-            viewer.closed.connect(_on_viewer_closed)
+            viewer.closed.connect(_on_viewer_closed, Qt.ConnectionType.SingleShotConnection)
         viewer.show()
         viewer.raise_()
         viewer.activateWindow()
@@ -3071,22 +3074,22 @@ class MainWindow(QMainWindow):
         self._open_editors = valid_editors
         self._open_editors.append(editor)
         editor_ref = weakref.ref(editor)
+        self_ref = weakref.ref(self)
 
         def _on_editor_closed() -> None:
+            owner = self_ref()
             e = editor_ref()
             if e is not None:
-                if e in self._open_editors:
-                    self._open_editors.remove(e)
+                if owner is not None and e in owner._open_editors:
+                    owner._open_editors.remove(e)
                 try:
                     e.deleteLater()
                 except RuntimeError:
                     pass
             reclaimer.request_reclaim(ReclaimReason.EDITOR_CLOSED)
-            from ..platform.macos_memory import compact_memory
-            compact_memory()
 
         if hasattr(editor, "closed"):
-            editor.closed.connect(_on_editor_closed)
+            editor.closed.connect(_on_editor_closed, Qt.ConnectionType.SingleShotConnection)
         editor.show()
         editor.raise_()
         editor.activateWindow()
@@ -4852,9 +4855,12 @@ class MainWindow(QMainWindow):
 
     def _on_trash_unavailable(self, path: str, error_message: str) -> None:
         dlg = TrashUnavailableDialog(path, error_message, self)
-        dlg.exec()
-        choice = dlg.resolution
-        apply_to_all = dlg.apply_to_all
+        try:
+            dlg.exec()
+            choice = dlg.resolution
+            apply_to_all = dlg.apply_to_all
+        finally:
+            dlg.deleteLater()
         worker = self.sender()
         if worker:
             worker.resolve_no_trash(choice, apply_to_all)
@@ -6174,7 +6180,10 @@ class MainWindow(QMainWindow):
         try:
             from atbcmder.ui.upgrade_dialog import CheckUpdateDialog
             dlg = CheckUpdateDialog(self)
-            dlg.exec()
+            try:
+                dlg.exec()
+            finally:
+                dlg.deleteLater()
         except ImportError:
             pass  # App Store build: upgrade module excluded by Nuitka
 
@@ -6279,7 +6288,11 @@ class MainWindow(QMainWindow):
     def cmd_OperationsViewer(self) -> None:
         """Show background file operations queue viewer dialog."""
         dlg = QueueViewerDialog(self)
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            dlg.deleteLater()
+
     def cmd_DebugShowCommandParameters(self) -> None:
         """Debug: show current command parameters and methods."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
@@ -6299,7 +6312,10 @@ class MainWindow(QMainWindow):
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
         btn_box.rejected.connect(dlg.reject)
         layout.addWidget(btn_box)
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            dlg.deleteLater()
 
     def _log_file_path(self) -> Path:
         """Get path for the application log file."""
@@ -6310,7 +6326,7 @@ class MainWindow(QMainWindow):
         log_path = self._log_file_path()
         if log_path.exists():
             dlg = UniversalViewerDialog(str(log_path), self)
-            dlg.show()
+            self._show_viewer(dlg)
         else:
             QMessageBox.information(self, tr("Log File"), tr("Log file does not exist yet."))
 
@@ -6388,23 +6404,26 @@ class MainWindow(QMainWindow):
             return
         from PySide6.QtWidgets import QMenu
         menu = QMenu(self)
-        for line in Path(filename).read_text(encoding="utf-8", errors="ignore").splitlines():
-            line = line.strip()
-            if not line or line.startswith(";"):
-                continue
-            parts = line.split(",")
-            if len(parts) >= 2:
-                cmd_str = parts[1].strip()
-                act = menu.addAction(parts[0].strip())
-                work_dir = self.active_panel.current_model().current_path
-                act.triggered.connect(
-                    lambda checked=False, c=cmd_str, cwd=work_dir: self._launch_external(
-                        # C1-1 fix: split into argv list — no shell=True
-                        __import__('shlex').split(c) if c else [c],
-                        cwd,
+        try:
+            for line in Path(filename).read_text(encoding="utf-8", errors="ignore").splitlines():
+                line = line.strip()
+                if not line or line.startswith(";"):
+                    continue
+                parts = line.split(",")
+                if len(parts) >= 2:
+                    cmd_str = parts[1].strip()
+                    act = menu.addAction(parts[0].strip())
+                    work_dir = self.active_panel.current_model().current_path
+                    act.triggered.connect(
+                        lambda checked=False, c=cmd_str, cwd=work_dir: self._launch_external(
+                            # C1-1 fix: split into argv list — no shell=True
+                            __import__('shlex').split(c) if c else [c],
+                            cwd,
+                        )
                     )
-                )
-        menu.exec(self.mapToGlobal(QPoint(100, 100)))
+            menu.exec(self.mapToGlobal(QPoint(100, 100)))
+        finally:
+            menu.deleteLater()
 
     def cmd_OpenVirtualFileSystemList(self) -> None:
         """Show available virtual filesystem list (archives, network)."""
@@ -6433,7 +6452,10 @@ class MainWindow(QMainWindow):
         btn_box = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, dlg)
         btn_box.rejected.connect(dlg.reject)
         layout.addWidget(btn_box)
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            dlg.deleteLater()
 
     def cmd_OpenDriveByIndex(self, index: int) -> None:
         """Navigate active panel to drive at given index."""
@@ -6468,29 +6490,35 @@ class MainWindow(QMainWindow):
         """Quick-connect: open a lightweight dialog to connect without saving."""
         from .network_connection_dialog import NetworkConnectionDialog
         dlg = NetworkConnectionDialog(self)
-        if dlg.exec():
-            self.left_panel._refresh_drive_list()
-            self.right_panel._refresh_drive_list()
-            self._rebuild_saved_connections_menu()
-            if dlg.result_url:
-                self._navigate_vfs(dlg.result_url)
+        try:
+            if dlg.exec():
+                self.left_panel._refresh_drive_list()
+                self.right_panel._refresh_drive_list()
+                self._rebuild_saved_connections_menu()
+                if dlg.result_url:
+                    self._navigate_vfs(dlg.result_url)
+        finally:
+            dlg.deleteLater()
 
     def cmd_ManageConnections(self) -> None:
         """Open the full CRUD Connection Manager dialog."""
         from .connection_manager_dialog import ConnectionManagerDialog
         dlg = ConnectionManagerDialog(self)
-        if dlg.exec():
-            # User clicked Connect
-            self.left_panel._refresh_drive_list()
-            self.right_panel._refresh_drive_list()
-            self._rebuild_saved_connections_menu()
-            if dlg.connect_uri:
-                self._navigate_vfs(dlg.connect_uri)
-        else:
-            # User closed — still refresh in case they saved/deleted connections
-            self.left_panel._refresh_drive_list()
-            self.right_panel._refresh_drive_list()
-            self._rebuild_saved_connections_menu()
+        try:
+            if dlg.exec():
+                # User clicked Connect
+                self.left_panel._refresh_drive_list()
+                self.right_panel._refresh_drive_list()
+                self._rebuild_saved_connections_menu()
+                if dlg.connect_uri:
+                    self._navigate_vfs(dlg.connect_uri)
+            else:
+                # User closed — still refresh in case they saved/deleted connections
+                self.left_panel._refresh_drive_list()
+                self.right_panel._refresh_drive_list()
+                self._rebuild_saved_connections_menu()
+        finally:
+            dlg.deleteLater()
 
     def _navigate_vfs(self, uri: str) -> None:
         self.active_panel.add_tab(uri)
@@ -7135,13 +7163,17 @@ class MainWindow(QMainWindow):
         dlg.start_btn.clicked.connect(_wire_controls)
 
         # Show as a standard blocking exec — worker runs in QThread inside.
-        result = dlg.exec()
-
-        # If dialog accepted in foreground (not merely hidden into background), refresh panels.
-        if result == QDialog.DialogCode.Accepted and getattr(dlg, "_is_backgrounded", False) is not True:
-            for panel in panels_to_refresh:
-                if panel and panel.current_model():
-                    panel.current_model().refresh()
+        try:
+            result = dlg.exec()
+            is_bg = getattr(dlg, "_is_backgrounded", False) is True
+            # If dialog accepted in foreground (not merely hidden into background), refresh panels.
+            if result == QDialog.DialogCode.Accepted and not is_bg:
+                for panel in panels_to_refresh:
+                    if panel and panel.current_model():
+                        panel.current_model().refresh()
+        finally:
+            if getattr(dlg, "_is_backgrounded", False) is not True:
+                dlg.deleteLater()
 
     def _add_archive_bg_indicator(
         self,
@@ -7190,6 +7222,11 @@ class MainWindow(QMainWindow):
                     try:
                         from PySide6.QtWidgets import QMessageBox
                         QMessageBox.critical(self, tr("Operation Failed"), message)
+                    except RuntimeError:
+                        pass
+                if getattr(dialog, "_is_backgrounded", False) is True:
+                    try:
+                        dialog.deleteLater()
                     except RuntimeError:
                         pass
 
@@ -8302,17 +8339,34 @@ class MainWindow(QMainWindow):
 
         menu.exec(self.main_toolbar.mapToGlobal(pos))
 
+    def _cached_tool_panel(self, attr: str) -> Any:
+        """Return the live, visible tool panel cached in ``self.<attr>``, else None.
+
+        System-tool panels use ``WA_DeleteOnClose``: after the user closes one,
+        its C++ object is gone but this attribute still holds a truthy Python
+        wrapper, and touching it raises ``RuntimeError``. Dead wrappers and
+        hidden-but-alive panels are dropped here so the caller can recreate them.
+        """
+        panel = getattr(self, attr, None)
+        if panel is None:
+            return None
+        if not shiboken_is_valid(panel):
+            setattr(self, attr, None)
+            return None
+        if not panel.isVisible():
+            panel.deleteLater()
+            setattr(self, attr, None)
+            return None
+        return panel
+
     def _open_system_status_panel(self) -> None:
         """Open or activate SystemStatusPanel dialog."""
         from .system_tools.system_status_panel import SystemStatusPanel
-        if self._system_status_panel is not None:
-            if not self._system_status_panel.isVisible():
-                self._system_status_panel.deleteLater()
-                self._system_status_panel = None
-            else:
-                self._system_status_panel.raise_()
-                self._system_status_panel.activateWindow()
-                return
+        panel = self._cached_tool_panel("_system_status_panel")
+        if panel is not None:
+            panel.raise_()
+            panel.activateWindow()
+            return
 
         self._system_status_panel = SystemStatusPanel(parent=self)
         self._system_status_panel.show()
@@ -8333,16 +8387,13 @@ class MainWindow(QMainWindow):
             else:
                 target_path = real_home()
 
-        if getattr(self, "_disk_analyze_panel", None) is not None:
-            if not self._disk_analyze_panel.isVisible():
-                self._disk_analyze_panel.deleteLater()
-                self._disk_analyze_panel = None
-            else:
-                self._disk_analyze_panel.raise_()
-                self._disk_analyze_panel.activateWindow()
-                if target_path and target_path != self._disk_analyze_panel.target_path:
-                    self._disk_analyze_panel.start_analyze(target_path)
-                return self._disk_analyze_panel
+        panel = self._cached_tool_panel("_disk_analyze_panel")
+        if panel is not None:
+            panel.raise_()
+            panel.activateWindow()
+            if target_path and target_path != panel.target_path:
+                panel.start_analyze(target_path)
+            return panel
 
         self._disk_analyze_panel = DiskAnalyzePanel(target_path=target_path, parent=self, auto_start=True)
         self._disk_analyze_panel.open_in_panel_requested.connect(self._navigate_to_file)
@@ -8357,14 +8408,11 @@ class MainWindow(QMainWindow):
         """Open or activate CleanPanel dialog."""
         from .system_tools.clean_panel import CleanPanel
 
-        if getattr(self, "_clean_panel", None) is not None:
-            if not self._clean_panel.isVisible():
-                self._clean_panel.deleteLater()
-                self._clean_panel = None
-            else:
-                self._clean_panel.raise_()
-                self._clean_panel.activateWindow()
-                return self._clean_panel
+        panel = self._cached_tool_panel("_clean_panel")
+        if panel is not None:
+            panel.raise_()
+            panel.activateWindow()
+            return panel
 
         self._clean_panel = CleanPanel(parent=self)
         self._clean_panel.show()
@@ -8378,14 +8426,11 @@ class MainWindow(QMainWindow):
         """Open or activate UninstallPanel dialog."""
         from .system_tools.uninstall_panel import UninstallPanel
 
-        if getattr(self, "_uninstall_panel", None) is not None:
-            if not self._uninstall_panel.isVisible():
-                self._uninstall_panel.deleteLater()
-                self._uninstall_panel = None
-            else:
-                self._uninstall_panel.raise_()
-                self._uninstall_panel.activateWindow()
-                return self._uninstall_panel
+        panel = self._cached_tool_panel("_uninstall_panel")
+        if panel is not None:
+            panel.raise_()
+            panel.activateWindow()
+            return panel
 
         self._uninstall_panel = UninstallPanel(parent=self, auto_load=True)
         self._uninstall_panel.show()

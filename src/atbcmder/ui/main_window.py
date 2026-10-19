@@ -70,7 +70,7 @@ from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 from typing import TYPE_CHECKING
 
-from .utils import get_action_icon, get_app_icon, get_tray_icon
+from .utils import get_action_icon, get_app_icon, get_tray_icon, generate_fallback_icon
 from .dialogs import DirConflictDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
 from .image_viewer import is_image_file
 from .rich_tooltip import attach_rich_tooltip, update_rich_tooltip
@@ -1730,6 +1730,9 @@ class MainWindow(QMainWindow):
             return None
 
         icon = get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
+        if icon.isNull() and (item.label_override or item.tooltip or item.command_id):
+            fallback_text = item.label_override or item.tooltip or item.command_id or ""
+            icon = generate_fallback_icon(fallback_text, size=icon_sz)
 
         # Use description for tooltip/statustip if possible
         description = item.tooltip
@@ -6633,13 +6636,8 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def cmd_ConfigToolbars(self) -> None:
-        """Open options dialog on Toolbars page."""
-        dlg = OptionsDialog(self)
-        try:
-            pass  # no toolbars page yet
-        except Exception:
-            pass
-        dlg.exec()
+        """Open options dialog on Toolbar page."""
+        self.cmd_Options("Toolbar")
 
     def cmd_ConfigDirHotList(self) -> None:
         self.cmd_DirHotList()

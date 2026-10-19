@@ -830,6 +830,7 @@ class FileSystemModel(QAbstractTableModel):
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
         self._is_navigation = True        # True for navigate_to, False for watcher refresh
+        self._is_path_navigation = True   # True when navigating to a new path (clears selection)
         self._is_editing = False
         self._semantic_snapshot: tuple[
             list[FileEntry], list[FileEntry], set[int], int, str,
@@ -1507,14 +1508,14 @@ class FileSystemModel(QAbstractTableModel):
         if push_history:
             self._nav_history.push(
                 path,
-                self._selected_entry_names(),
-                self.active_entry_name(),
+                cursor=self.active_entry_name(),
             )
         else:
             self._nav_history.set_current(path)
         self._path = path
         self._selected.clear()
         self._is_navigation = True
+        self._is_path_navigation = True
         self.path_changed.emit(self._path)
         self._load_directory()
         self.apply_auto_refresh_config()
@@ -1614,29 +1615,23 @@ class FileSystemModel(QAbstractTableModel):
 
     def history_back(self) -> bool:
         if self._path:
-            self._nav_history.save_selection(self._path, self._selected_entry_names())
             active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
         prev = self._nav_history.back()
         if prev is None:
             return False
-        saved = self._nav_history.get_selection(prev)
-        self._saved_selection = saved
         self.navigate_to(prev, push_history=False)
         return True
 
     def history_forward(self) -> bool:
         if self._path:
-            self._nav_history.save_selection(self._path, self._selected_entry_names())
             active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
         nxt = self._nav_history.forward()
         if nxt is None:
             return False
-        saved = self._nav_history.get_selection(nxt)
-        self._saved_selection = saved
         self.navigate_to(nxt, push_history=False)
         return True
 
@@ -2253,10 +2248,11 @@ class FileSystemModel(QAbstractTableModel):
             elif 0 <= self._active_row < len(self._entries):
                 active_name = self._entries[self._active_row].name
 
-        selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
-
-        hist_sel = self._nav_history.get_selection(path)
-        selected_names |= hist_sel
+        if getattr(self, "_is_path_navigation", False):
+            selected_names = set()
+            self._is_path_navigation = False
+        else:
+            selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
         
         self.beginResetModel()
         self._all_entries = entries

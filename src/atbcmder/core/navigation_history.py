@@ -48,7 +48,6 @@ class NavigationHistory(QObject):
             self._touch_recent(path)
             return
 
-        # Save selection for current path
         if self._current and selection is not None:
             self.save_selection(self._current, selection)
         if self._current and cursor:

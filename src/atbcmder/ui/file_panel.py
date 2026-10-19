@@ -148,11 +148,6 @@ class FileTableView(QTableView):
         self.verticalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
         self.horizontalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
 
-        self._right_click_timer = QTimer(self)
-        self._right_click_timer.setSingleShot(True)
-        self._right_click_timer.setInterval(500)
-        self._right_click_timer.timeout.connect(self._on_right_click_timeout)
-        self._right_click_pos = None
         self._is_background_click = False
         self._anchor_row = -1
         self._rubber_band: QRubberBand | None = None
@@ -190,19 +185,6 @@ class FileTableView(QTableView):
                     QTimer.singleShot(0, self._check_and_show_selection_tooltip)
         return super().eventFilter(watched, event)
 
-    def _on_right_click_timeout(self) -> None:
-        if self._right_click_pos:
-            window = self.window()
-            panel = self.parent()
-            while panel and type(panel).__name__ != "FilePanel":
-                panel = panel.parent()
-
-            if hasattr(window, "show_context_menu"):
-                window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
-            elif panel and hasattr(panel, "_show_context_menu"):
-                panel._show_context_menu(self._right_click_pos, background=self._is_background_click)
-
-        
     def _on_double_clicked(self, index: QModelIndex) -> None:
         safe_hide_tooltip()
         if not index.isValid():
@@ -551,13 +533,6 @@ class FileTableView(QTableView):
     def mouseMoveEvent(self, event) -> None:
         pos = event.position().toPoint()
 
-        if self._right_click_timer.isActive():
-            # If moved significantly, cancel timer
-            if self._right_click_pos is not None:
-                dist = (event.globalPosition().toPoint() - self._right_click_pos).manhattanLength()
-                if dist > QApplication.startDragDistance():
-                    self._right_click_timer.stop()
-
         if self._rubberband_active and self._rubber_band:
             rect = QRect(self._rubberband_origin, pos).normalized()
             self._rubber_band.setGeometry(rect)
@@ -625,8 +600,6 @@ class FileTableView(QTableView):
             self._rubberband_active = False
             self.viewport().update()
 
-        if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
-            self._right_click_timer.stop()
         super().mouseReleaseEvent(event)
         if event.button() == Qt.MouseButton.LeftButton and not self._is_background_click:
             QTimer.singleShot(0, self._check_and_show_selection_tooltip)
@@ -693,16 +666,23 @@ class FileTableView(QTableView):
                 event.accept()
                 return
 
-        # Right click shows context menu (foreground or background)
+        # Right click shows context menu (foreground or background) immediately
         if event.button() == Qt.MouseButton.RightButton:
             if not self._is_background_click:
                 self.setCurrentIndex(index)
                 self._anchor_row = row
-                self.space_pressed.emit(row)
 
-            # Start timer for context menu
-            self._right_click_pos = event.globalPosition().toPoint()
-            self._right_click_timer.start()
+            pos = event.globalPosition().toPoint()
+            window = self.window()
+            panel = self.parent()
+            while panel and type(panel).__name__ != "FilePanel":
+                panel = panel.parent()
+
+            if hasattr(window, "show_context_menu"):
+                window.show_context_menu(pos, panel, background=self._is_background_click)
+            elif panel and hasattr(panel, "_show_context_menu"):
+                panel._show_context_menu(pos, background=self._is_background_click)
+
             event.accept()
             return
 

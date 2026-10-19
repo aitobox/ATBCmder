@@ -201,3 +201,60 @@ def test_looks_like_cd_only(cmd, expected_is_cd, expected_path):
     assert is_cd == expected_is_cd
     if expected_is_cd:
         assert path == expected_path
+
+
+def test_open_terminal_macos_custom_app_routes_to_tempscript():
+    """Custom terminal emulators (e.g. Ghostty, kitty) route directly to tempscript."""
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal._open_terminal_macos_tempscript", return_value=True) as mock_temp:
+        result = open_terminal_and_run("ls -la", "/tmp", "Ghostty")
+        assert result is True
+        assert mock_temp.called
+        assert mock_temp.call_args[0][2] == "Ghostty"
+
+
+def test_open_terminal_macos_applescript_nonzero_exit_fallback():
+    """When osascript exits with non-zero (e.g. Automation permission denied), fall back to tempscript."""
+    mock_proc = MagicMock()
+    mock_proc.returncode = 1
+    mock_proc.communicate.return_value = (b"", b"execution error: Not authorized (-1743)")
+
+    with patch("sys.platform", "darwin"), \
+         patch("subprocess.Popen", return_value=mock_proc), \
+         patch("atbcmder.platform.terminal._open_terminal_macos_tempscript", return_value=True) as mock_temp:
+        result = open_terminal_and_run("git status", "/tmp", "Terminal")
+        assert result is True
+        assert mock_temp.called
+
+
+def test_open_terminal_macos_applescript_timeout_fallback():
+    """When osascript hangs or times out, kill proc and fall back to tempscript."""
+    import subprocess
+    mock_proc = MagicMock()
+    mock_proc.communicate.side_effect = subprocess.TimeoutExpired(cmd="osascript", timeout=1.5)
+
+    with patch("sys.platform", "darwin"), \
+         patch("subprocess.Popen", return_value=mock_proc), \
+         patch("atbcmder.platform.terminal._open_terminal_macos_tempscript", return_value=True) as mock_temp:
+        result = open_terminal_and_run("git status", "/tmp", "Terminal")
+        assert result is True
+        assert mock_proc.kill.called
+        assert mock_temp.called
+
+
+def test_open_terminal_and_run_spaces_in_work_dir():
+    """Work dir containing spaces and quotes must be properly escaped."""
+    import shlex
+    work_dir = "/Users/test/Folder With Spaces & Symbols"
+    with patch("sys.platform", "darwin"), patch("subprocess.Popen") as mock_popen:
+        mock_proc = MagicMock()
+        mock_proc.returncode = 0
+        mock_proc.communicate.return_value = (b"", b"")
+        mock_popen.return_value = mock_proc
+
+        open_terminal_and_run("ls", work_dir, "Terminal")
+        assert mock_popen.called
+        args = mock_popen.call_args[0][0]
+        script_arg = args[-1]
+        assert f"cd {shlex.quote(work_dir)}" in script_arg
+

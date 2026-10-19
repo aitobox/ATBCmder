@@ -235,3 +235,41 @@ def test_return_focus_to_panel_method(window):
     with patch.object(window.active_panel, "setFocus") as mock_focus:
         window._return_focus_to_panel()
         mock_focus.assert_called_once()
+
+
+def test_cd_real_directory_navigates_and_clears_edit(window, temp_dir):
+    """cd into a real existing directory successfully triggers navigate_to and clears cmd_edit."""
+    sub = os.path.join(temp_dir, "real_target_dir")
+    os.makedirs(sub, exist_ok=True)
+
+    with patch("atbcmder.platform.terminal.open_terminal_and_run") as mock_term:
+        window._semantic_input_active = False
+        window.cmd_edit.setText(f"cd {sub}")
+        window._execute_cmd()
+
+    assert not mock_term.called
+    assert window.cmd_edit.text() == ""
+
+
+def test_shell_cmd_resets_completion_state(window):
+    """Running a shell command resets semantic completion popup and candidate."""
+    with patch("atbcmder.platform.terminal.open_terminal_and_run"):
+        window._semantic_candidate = MagicMock()
+        window.cmd_edit.setText("git status")
+        window._execute_cmd()
+
+    assert window._semantic_candidate is None
+    assert not window._semantic_completion.isVisible()
+
+
+def test_terminal_launch_failure_shows_message(window):
+    """When terminal launch returns False, a panel message is displayed."""
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=False), \
+         patch.object(window, "_show_panel_message") as mock_msg:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window._execute_cmd()
+
+    assert mock_msg.called
+    assert "terminal" in mock_msg.call_args[0][0].lower() or "终端" in mock_msg.call_args[0][0]
+

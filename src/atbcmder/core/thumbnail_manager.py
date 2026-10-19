@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Optional, Any
 
 from PySide6.QtCore import Qt, QObject, QThreadPool, QRunnable, Signal, QSize
-from PySide6.QtGui import QPixmap, QImage
+from PySide6.QtGui import QIcon, QPixmap, QImage
 
 from atbcmder.core.config import Config
 
@@ -95,6 +95,7 @@ class ThumbnailManager(QObject):
         self._cache_dir = Path(cache_dir) if cache_dir else CACHE_DIR
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._memory_cache: OrderedDict[str, QPixmap] = OrderedDict()
+        self._icon_cache: OrderedDict[str, QIcon] = OrderedDict()
         self._max_memory: int = DEFAULT_MEMORY_CACHE_SIZE
         # Dedicated bounded thread pool for thumbnail decoding
         self._thread_pool = QThreadPool(self)
@@ -153,6 +154,21 @@ class ThumbnailManager(QObject):
             return pixmap
 
         return None
+
+    def get_thumbnail_icon(self, filepath: str, size: int = DEFAULT_SIZE) -> Optional[QIcon]:
+        """Get a cached QIcon for a thumbnail without re-allocating QIcon on every paint."""
+        pixmap = self.get_thumbnail(filepath, size)
+        if pixmap is None or pixmap.isNull():
+            return None
+        icon_key = f"{filepath}:{size}:{pixmap.cacheKey()}"
+        if icon_key in self._icon_cache:
+            self._icon_cache.move_to_end(icon_key)
+            return self._icon_cache[icon_key]
+        icon = QIcon(pixmap)
+        self._icon_cache[icon_key] = icon
+        self._icon_cache.move_to_end(icon_key)
+        self._evict()
+        return icon
 
     def request_async(self, filepath: str, size: int = DEFAULT_SIZE) -> None:
         """Generate thumbnail in background. Emits ``thumbnail_ready`` when done.
@@ -217,17 +233,21 @@ class ThumbnailManager(QObject):
     def clear_cache(self) -> None:
         """Clear all cached thumbnails (memory + disk)."""
         self._memory_cache.clear()
+        self._icon_cache.clear()
         for entry in self._cache_dir.glob("*.png"):
             entry.unlink(missing_ok=True)
 
     def clear_memory_cache(self) -> None:
         """Clear only in-memory cache, keeping disk cache."""
         self._memory_cache.clear()
+        self._icon_cache.clear()
 
     def trim_memory_cache(self, target_size: int = 50) -> None:
         """Trim memory cache down to target_size to reclaim memory."""
         while len(self._memory_cache) > target_size:
             self._memory_cache.popitem(last=False)
+        while len(self._icon_cache) > target_size:
+            self._icon_cache.popitem(last=False)
 
     # --- generation ---
 
@@ -276,6 +296,8 @@ class ThumbnailManager(QObject):
         """Evict oldest entries if over max memory cache."""
         while len(self._memory_cache) > self._max_memory:
             self._memory_cache.popitem(last=False)
+        while len(self._icon_cache) > self._max_memory:
+            self._icon_cache.popitem(last=False)
 
     # --- utility ---
 

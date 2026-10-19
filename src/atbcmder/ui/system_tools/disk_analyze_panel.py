@@ -60,6 +60,7 @@ class DiskTreeNode:
         "children",
         "row_idx",
         "total_bytes",
+        "__weakref__",
     )
 
     def __init__(
@@ -74,6 +75,15 @@ class DiskTreeNode:
         self.children: list[DiskTreeNode] = []
         self.row_idx = row_idx
         self.total_bytes = total_bytes
+
+    def clear(self) -> None:
+        """Recursively break parent-child reference cycles."""
+        for child in self.children:
+            child.clear()
+            child.parent = None
+        self.children.clear()
+        self.parent = None
+        self.node = None
 
     def child_count(self) -> int:
         return len(self.children)
@@ -119,9 +129,17 @@ class DiskTreeModel(QAbstractItemModel):
         self._sort_order: Qt.SortOrder = Qt.SortOrder.DescendingOrder
         self._icon_provider = QFileIconProvider()
 
+    def clear(self) -> None:
+        """Break all node cycles and reset the model."""
+        self.beginResetModel()
+        self.root_node.clear()
+        self._total_bytes = 0
+        self.endResetModel()
+
     def set_tree(self, tree: AnalyzeTree | None) -> None:
         """Build model hierarchy from an AnalyzeTree."""
         self.beginResetModel()
+        self.root_node.clear()
         self._total_bytes = tree.total_bytes if tree else 0
         self.root_node = DiskTreeNode(total_bytes=self._total_bytes)
 
@@ -429,7 +447,7 @@ class DiskAnalyzePanel(QDialog):
         self._bridge_connected = True
 
     def closeEvent(self, event) -> None:
-        """Safely disconnect bridge signals on dialog close."""
+        """Safely disconnect bridge signals and release tree hierarchy on dialog close."""
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
@@ -439,6 +457,9 @@ class DiskAnalyzePanel(QDialog):
             except Exception:
                 pass
             self._bridge_connected = False
+        self.tree_model.clear()
+        self.treemap_widget.set_tree(None)
+        self._current_tree = None
         super().closeEvent(event)
         self.deleteLater()
 

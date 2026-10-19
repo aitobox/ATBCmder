@@ -655,11 +655,14 @@ class SystemStatusPanel(QDialog):
             bg_color = "#34c759"
             text_disp = tr("Normal")
 
-        self.mem_pressure_label.setText(text_disp)
-        self.mem_pressure_label.setStyleSheet(
-            f"padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
-            f"background-color: {bg_color}; color: white;"
-        )
+        if self.mem_pressure_label.text() != text_disp:
+            self.mem_pressure_label.setText(text_disp)
+        if self.mem_pressure_label.property("_last_pressure_color") != bg_color:
+            self.mem_pressure_label.setProperty("_last_pressure_color", bg_color)
+            self.mem_pressure_label.setStyleSheet(
+                f"padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
+                f"background-color: {bg_color}; color: white;"
+            )
         self.mem_swap_label.setText(snap.memory.pressure.title())
         self.mem_chart.add_sample(mem_pct)
 
@@ -794,9 +797,16 @@ class SystemStatusPanel(QDialog):
                     pct_lbl.setText(f"{pct_val}%")
 
     def _update_processes(self, procs: list[ProcessInfo]) -> None:
-        """Populate top processes table with sorting and filtering preservation."""
+        """Populate top processes table with sorting, selection, and filtering preservation."""
         if is_sandboxed():
             return
+
+        selected_pid: Optional[str] = None
+        cur_row = self.proc_table.currentRow()
+        if cur_row >= 0:
+            cur_pid_item = self.proc_table.item(cur_row, 0)
+            if cur_pid_item is not None:
+                selected_pid = cur_pid_item.text()
 
         self.proc_table.setSortingEnabled(False)
         old_count = self.proc_table.rowCount()
@@ -855,6 +865,14 @@ class SystemStatusPanel(QDialog):
                 self.proc_table.setRowHidden(row, False)
 
         self.proc_table.setSortingEnabled(True)
+
+        if selected_pid is not None:
+            for r in range(self.proc_table.rowCount()):
+                it = self.proc_table.item(r, 0)
+                if it is not None and it.text() == selected_pid:
+                    if self.proc_table.currentRow() != r:
+                        self.proc_table.selectRow(r)
+                    break
 
     def _on_search_text_changed(self, text: str) -> None:
         """Filter process table rows by substring match on name or PID."""

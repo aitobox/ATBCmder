@@ -12,6 +12,7 @@ import platform
 import subprocess
 import sys
 import tempfile
+import weakref
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -6694,12 +6695,15 @@ class MainWindow(QMainWindow):
     def cmd_ExportConfiguration(self) -> None:
         """Export the full configuration to a ZIP backup file with optional Keychain credentials."""
         dlg = ExportConfigDialog(self)
-        if dlg.exec() != QDialog.DialogCode.Accepted:
-            return
+        try:
+            if dlg.exec() != QDialog.DialogCode.Accepted:
+                return
 
-        filename = dlg.target_path
-        include_creds = dlg.include_credentials
-        pwd = dlg.credential_password
+            filename = dlg.target_path
+            include_creds = dlg.include_credentials
+            pwd = dlg.credential_password
+        finally:
+            dlg.deleteLater()
 
         try:
             self._cfg.export_all_to_zip(
@@ -7048,14 +7052,20 @@ class MainWindow(QMainWindow):
         sources = self._get_selected_or_current_paths()
         initial_file = sources[0] if sources else ""
         dlg = SplitLinkDialog(initial_file, self)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self.active_panel.current_model().refresh()
+        try:
+            if dlg.exec() == QDialog.DialogCode.Accepted:
+                self.active_panel.current_model().refresh()
+        finally:
+            dlg.deleteLater()
 
     def cmd_Combine(self) -> None:
         dlg = SplitLinkDialog("", self)
         dlg.radio_combine.setChecked(True)
-        if dlg.exec() == QDialog.DialogCode.Accepted:
-            self.active_panel.current_model().refresh()
+        try:
+            if dlg.exec() == QDialog.DialogCode.Accepted:
+                self.active_panel.current_model().refresh()
+        finally:
+            dlg.deleteLater()
 
     def cmd_SyncDirs(self) -> None:
         left_dir = self.left_panel.current_model().current_path
@@ -7789,16 +7799,19 @@ class MainWindow(QMainWindow):
                 filter_enabled=True,
                 sortable=True,
             )
-            if dialog.exec() == QDialog.DialogCode.Accepted:
-                command = dialog.selected_command()
-                if command:
-                    self._semantic_input_active = True
-                    self.cmd_edit.blockSignals(True)
-                    self.cmd_edit.setText(command)
-                    self.cmd_edit.setCursorPosition(len(command))
-                    self.cmd_edit.blockSignals(False)
-                    self.cmd_edit.setFocus()
-                    QTimer.singleShot(0, self.cmd_edit.setFocus)
+            try:
+                if dialog.exec() == QDialog.DialogCode.Accepted:
+                    command = dialog.selected_command()
+                    if command:
+                        self._semantic_input_active = True
+                        self.cmd_edit.blockSignals(True)
+                        self.cmd_edit.setText(command)
+                        self.cmd_edit.setCursorPosition(len(command))
+                        self.cmd_edit.blockSignals(False)
+                        self.cmd_edit.setFocus()
+                        QTimer.singleShot(0, self.cmd_edit.setFocus)
+            finally:
+                dialog.deleteLater()
             return True
         elif action_id == "history.show":
             entries = self._semantic_history.entries(self._semantic_history_limit())
@@ -7813,21 +7826,24 @@ class MainWindow(QMainWindow):
                 filter_enabled=True,
                 sortable=True,
             )
-            if dialog.exec() == QDialog.DialogCode.Accepted:
-                command = dialog.selected_command()
-                if command:
-                    self._semantic_input_active = True
-                    self._semantic_candidate = None
-                    self._semantic_completion.set_candidates([])
-                    # Block textChanged-triggered completions while setting text so
-                    # the subsequent _execute_cmd runs the command directly instead of
-                    # going through the completion-accept loop.
-                    self.cmd_edit.blockSignals(True)
-                    self.cmd_edit.setText(command)
-                    self.cmd_edit.setCursorPosition(len(command))
-                    self.cmd_edit.blockSignals(False)
-                    self.cmd_edit.setFocus()
-                    QTimer.singleShot(0, self._execute_cmd)
+            try:
+                if dialog.exec() == QDialog.DialogCode.Accepted:
+                    command = dialog.selected_command()
+                    if command:
+                        self._semantic_input_active = True
+                        self._semantic_candidate = None
+                        self._semantic_completion.set_candidates([])
+                        # Block textChanged-triggered completions while setting text so
+                        # the subsequent _execute_cmd runs the command directly instead of
+                        # going through the completion-accept loop.
+                        self.cmd_edit.blockSignals(True)
+                        self.cmd_edit.setText(command)
+                        self.cmd_edit.setCursorPosition(len(command))
+                        self.cmd_edit.blockSignals(False)
+                        self.cmd_edit.setFocus()
+                        QTimer.singleShot(0, self._execute_cmd)
+            finally:
+                dialog.deleteLater()
             return True
         elif action_id == "selection.all_visible":
             model.select_all()

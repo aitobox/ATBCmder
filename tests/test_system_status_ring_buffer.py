@@ -379,4 +379,57 @@ def test_long_running_churn_zero_object_accumulation(qapp):
     status_bar.close()
 
 
+def test_system_status_panel_preserves_pid_selection_and_caches_pressure_css(qapp):
+    """Verify selected process PID stays selected across re-sorted ticks and mem_pressure_label caches CSS."""
+    from PySide6.QtCore import Qt
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
 
+    panel = SystemStatusPanel()
+    snap1 = StatusSnapshot(
+        memory=MemInfo(used_gb=4.0, total_gb=16.0, pressure="nominal"),
+        top_processes=[
+            ProcessInfo(pid=101, name="alpha", cpu_pct=50.0, mem_mb=100.0),
+            ProcessInfo(pid=102, name="beta", cpu_pct=10.0, mem_mb=200.0),
+        ],
+    )
+    panel.update_status(snap1)
+
+    # Check mem_pressure_label tier caching
+    assert panel.mem_pressure_label.property("_last_pressure_color") == "#34c759"
+    panel.mem_pressure_label.setStyleSheet("SENTINEL_PRESSURE")
+
+    # Sort by CPU % (col 2) descending so PID 101 is row 0, PID 102 is row 1
+    panel.proc_table.sortItems(2, Qt.SortOrder.DescendingOrder)
+    assert panel.proc_table.item(0, 0).text() == "101"
+
+    # User selects row 0 (PID 101)
+    panel.proc_table.selectRow(0)
+    assert panel.proc_table.currentRow() == 0
+
+    # Tick 2: PID 102 spikes to 80% CPU while PID 101 drops to 20% CPU (order flips!)
+    snap2 = StatusSnapshot(
+        memory=MemInfo(used_gb=5.0, total_gb=16.0, pressure="nominal"),
+        top_processes=[
+            ProcessInfo(pid=102, name="beta", cpu_pct=80.0, mem_mb=200.0),
+            ProcessInfo(pid=101, name="alpha", cpu_pct=20.0, mem_mb=100.0),
+        ],
+    )
+    panel.update_status(snap2)
+
+    # Pressure remained nominal, so stylesheet must not have been re-applied
+    assert panel.mem_pressure_label.styleSheet() == "SENTINEL_PRESSURE"
+
+    # Selection must have followed PID 101 to its new sorted row (row 1)
+    selected_row = panel.proc_table.currentRow()
+    assert selected_row == 1
+    assert panel.proc_table.item(selected_row, 0).text() == "101"
+
+    # Tick 3: Memory pressure changes to critical -> stylesheet updates
+    snap3 = StatusSnapshot(
+        memory=MemInfo(used_gb=15.0, total_gb=16.0, pressure="critical"),
+        top_processes=[],
+    )
+    panel.update_status(snap3)
+    assert panel.mem_pressure_label.property("_last_pressure_color") == "#ff3b30"
+    assert "SENTINEL_PRESSURE" not in panel.mem_pressure_label.styleSheet()
+    panel.close()

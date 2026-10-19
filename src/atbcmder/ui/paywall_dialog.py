@@ -22,6 +22,7 @@ class PaywallDialog(QDialog):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.service = get_license_service()
         self.setFixedWidth(560)
         self.setMinimumHeight(340)

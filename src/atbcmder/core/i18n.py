@@ -15,8 +15,10 @@ import gettext as _gettext
 import locale as _locale
 import os
 import sys
+import types
+import weakref
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 from PySide6.QtCore import QCoreApplication, QTranslator, QLibraryInfo
 
 # ---------------------------------------------------------------------------
@@ -304,19 +306,39 @@ def setup(locale_dir: Optional[str] = None, language: Optional[str] = None) -> s
 def on_language_changed(callback: Callable[[str], None]) -> Callable[[], None]:
     """Register *callback* to be invoked on live language changes.
 
+    Bound instance methods are stored via ``weakref.WeakMethod`` so that
+    destroying a widget automatically removes its listener without leaking
+    the widget instance. Plain functions/lambdas are stored directly.
+
     If *callback* is already registered, the second registration is a no-op
     (no duplicate entries). Returns an unsubscribe closure. Calling it
     removes one occurrence of *callback* from the subscriber list. The
     closure is idempotent: a second (or later) call is a no-op.
     """
-    if callback not in _subscribers:
-        _subscribers.append(callback)
+    entry: Any = callback
+    if isinstance(callback, types.MethodType):
+        try:
+            def _on_dead(ref: weakref.ReferenceType[Any]) -> None:
+                try:
+                    _subscribers.remove(ref)
+                except ValueError:
+                    pass
+
+            entry = weakref.WeakMethod(callback, _on_dead)
+        except TypeError:
+            entry = callback
+
+    if entry not in _subscribers:
+        _subscribers.append(entry)
 
     def _unsubscribe() -> None:
         try:
-            _subscribers.remove(callback)
+            _subscribers.remove(entry)
         except ValueError:
-            pass
+            try:
+                _subscribers.remove(callback)
+            except ValueError:
+                pass
 
     return _unsubscribe
 
@@ -346,7 +368,18 @@ def change_language(language: Optional[str]) -> str:
 
     resolved = _apply_language(language)
 
-    for cb in list(_subscribers):
+    for sub in list(_subscribers):
+        if isinstance(sub, weakref.ReferenceType):
+            cb = sub()
+            if cb is None:
+                try:
+                    _subscribers.remove(sub)
+                except ValueError:
+                    pass
+                continue
+        else:
+            cb = sub
+
         try:
             try:
                 cb(resolved)
@@ -359,7 +392,7 @@ def change_language(language: Optional[str]) -> str:
                 name = "<deleted>"
             if "already deleted" in str(exc):
                 try:
-                    _subscribers.remove(cb)
+                    _subscribers.remove(sub)
                 except ValueError:
                     pass
             print(f"i18n: subscriber {name} raised: {exc!r}", file=sys.stderr)

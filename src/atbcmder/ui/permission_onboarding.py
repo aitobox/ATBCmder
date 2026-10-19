@@ -43,6 +43,7 @@ class PermissionOnboardingDialog(QDialog):
         target_path: str | None = None,
     ) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("Grant Filesystem Access"))
         self.setModal(False)
         self.resize(580, 500)

@@ -1,4 +1,4 @@
-from PySide6.QtCore import QSize
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
     QDialogButtonBox, QScrollArea, QFrame, QListWidgetItem
@@ -54,6 +54,7 @@ class OptionsDialog(QDialog):
     """
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setMinimumSize(950, 560)
 
         self._pages: list = []

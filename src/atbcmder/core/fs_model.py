@@ -2839,7 +2839,7 @@ _THUMBNAIL_ICON_SIZE = 96
 
 
 def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
-    """Return a thumbnail QIcon for image files, or None for non-images."""
+    """Return a cached thumbnail QIcon for image files, or None for non-images."""
     global _thumb_mgr_singleton
     if entry.is_dir:
         return None
@@ -2848,7 +2848,4 @@ def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
         return None
     if _thumb_mgr_singleton is None:
         _thumb_mgr_singleton = ThumbnailManager()
-    pixmap = _thumb_mgr_singleton.get_thumbnail(entry.path, _THUMBNAIL_ICON_SIZE)
-    if pixmap is None or pixmap.isNull():
-        return None
-    return QIcon(pixmap)
+    return _thumb_mgr_singleton.get_thumbnail_icon(entry.path, _THUMBNAIL_ICON_SIZE)

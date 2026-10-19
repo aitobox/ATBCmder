@@ -91,6 +91,7 @@ class EditorWindow(QMainWindow):
         self._modal_loop: Optional[QEventLoop] = None
 
         self.resize(800, 600)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         self._setup_ui()
         self._build_menus()
@@ -1049,13 +1050,18 @@ class EditorWindow(QMainWindow):
 
         if event.isAccepted():
             if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
-                self._unsubscribe_i18n()
+                try:
+                    self._unsubscribe_i18n()
+                except Exception:
+                    pass
+                self._unsubscribe_i18n = None
             if self._modal_loop and self._modal_loop.isRunning():
                 self._modal_loop.quit()
             if hasattr(self, "code_editor") and self.code_editor is not None:
                 self.code_editor.blockSignals(True)
                 self.code_editor.clear()
             self.closed.emit()
+            self.deleteLater()
 
     def keyPressEvent(self, event: Any) -> None:
         """Dispatch window key events (Esc to close search bar or window)."""

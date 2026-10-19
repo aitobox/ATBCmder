@@ -3057,7 +3057,7 @@ class MainWindow(QMainWindow):
 
         Closed windows are pruned from the list immediately upon closing or each time
         a new editor opens, keeping memory usage bounded.
-        """
+        editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         valid_editors = []
         for e in self._open_editors:
@@ -3068,11 +3068,20 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed editor widget (C++ object deleted): %s", exc)
         self._open_editors = valid_editors
         self._open_editors.append(editor)
+        editor_ref = weakref.ref(editor)
 
-        def _on_editor_closed(e=editor) -> None:
-            if e in self._open_editors:
-                self._open_editors.remove(e)
+        def _on_editor_closed() -> None:
+            e = editor_ref()
+            if e is not None:
+                if e in self._open_editors:
+                    self._open_editors.remove(e)
+                try:
+                    e.deleteLater()
+                except RuntimeError:
+                    pass
             reclaimer.request_reclaim(ReclaimReason.EDITOR_CLOSED)
+            from ..platform.macos_memory import compact_memory
+            compact_memory()
 
         if hasattr(editor, "closed"):
             editor.closed.connect(_on_editor_closed)

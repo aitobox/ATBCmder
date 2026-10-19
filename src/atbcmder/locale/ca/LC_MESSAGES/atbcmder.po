@@ -7554,6 +7554,9 @@ msgstr "Directori nou"
 msgid "New File"
 msgstr "Nou Fitxer"
 
+msgid "New Folder"
+msgstr "Carpeta nova"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nom nou"

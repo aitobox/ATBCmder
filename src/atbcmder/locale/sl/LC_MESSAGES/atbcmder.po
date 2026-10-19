@@ -7503,6 +7503,9 @@ msgstr "Nov imenik"
 msgid "New File"
 msgstr "Nova datoteka"
 
+msgid "New Folder"
+msgstr "Nova mapa"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Novo ime"

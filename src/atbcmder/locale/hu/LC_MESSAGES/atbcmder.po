@@ -7529,6 +7529,9 @@ msgstr "Új könyvtár"
 msgid "New File"
 msgstr "Új fájl"
 
+msgid "New Folder"
+msgstr "Új mappa"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Új név"

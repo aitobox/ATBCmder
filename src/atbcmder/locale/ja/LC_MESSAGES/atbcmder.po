@@ -7344,6 +7344,9 @@ msgstr "新規ディレクトリ"
 msgid "New File"
 msgstr "新規ファイル"
 
+msgid "New Folder"
+msgstr "新規フォルダー"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "新しい名前"

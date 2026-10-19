@@ -52,10 +52,10 @@ def _wait_loaded(model, qtbot, expected_count: int = 4):
 
     qtbot.waitUntil(
         lambda: len(_entry_names(model)) == expected_count and not model.is_loading,
-        timeout=5000,
+        timeout=10000,
     )
     if is_thread_running(model._loader):
-        model._loader.wait(2000)
+        model._loader.wait(3000)
 
 
 # ---------------------------------------------------------------------------

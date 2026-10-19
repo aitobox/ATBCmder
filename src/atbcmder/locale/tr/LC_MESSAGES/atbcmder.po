@@ -7507,6 +7507,9 @@ msgstr "Yeni Dizin"
 msgid "New File"
 msgstr "Yeni dosya"
 
+msgid "New Folder"
+msgstr "Yeni Klasör"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Yeni Ad"

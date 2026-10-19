@@ -7302,6 +7302,9 @@ msgstr "新目錄"
 msgid "New File"
 msgstr "新建檔案"
 
+msgid "New Folder"
+msgstr "新建資料夾"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "新名稱"

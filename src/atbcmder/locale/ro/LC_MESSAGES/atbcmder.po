@@ -7537,6 +7537,9 @@ msgstr "Director nou"
 msgid "New File"
 msgstr "Fișier nou"
 
+msgid "New Folder"
+msgstr "Dosar nou"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nume nou"

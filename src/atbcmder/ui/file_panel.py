@@ -2203,6 +2203,31 @@ class FilePanel(QWidget):
 
         menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
 
+    def cmd_MakeDir(self) -> None:
+        """Create a new directory in the current model's path."""
+        window = self.window()
+        if hasattr(window, "cmd_MakeDir") and window != self:
+            window.cmd_MakeDir()
+            return
+        model = self.current_model()
+        if not model:
+            return
+        from PySide6.QtWidgets import QInputDialog, QMessageBox
+        from atbcmder.core.file_ops import make_directory
+        name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
+        if ok and name:
+            if model.current_path.startswith("vfs://"):
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                path = join_vfs_uri(model.current_path, name)
+            else:
+                path = os.path.join(model.current_path, name)
+            res = make_directory(path)
+            if not res.success:
+                QMessageBox.critical(self, tr("Error"), res.message)
+            else:
+                model.request_focus(name)
+            model.refresh()
+
     def _create_context_menu(
         self,
         background: bool = False,
@@ -2226,6 +2251,11 @@ class FilePanel(QWidget):
             if hasattr(window, "cmd_Execute"):
                 act_open.triggered.connect(window.cmd_Execute)
 
+            menu.addSeparator()
+            act_mkdir = menu.addAction(tr("New Folder"))
+            act_mkdir.setShortcut(QKeySequence("F7"))
+            act_mkdir.triggered.connect(self.cmd_MakeDir)
+
             if dir_to_analyze:
                 menu.addSeparator()
                 act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
@@ -2239,6 +2269,12 @@ class FilePanel(QWidget):
             act_refresh = menu.addAction(tr("Refresh"))
             if hasattr(window, "cmd_Refresh"):
                 act_refresh.triggered.connect(window.cmd_Refresh)
+
+            menu.addSeparator()
+            act_mkdir = menu.addAction(tr("New Folder"))
+            act_mkdir.setShortcut(QKeySequence("F7"))
+            act_mkdir.triggered.connect(self.cmd_MakeDir)
+
             curr = self.current_model().current_path if self.current_model() else ""
             if curr:
                 menu.addSeparator()

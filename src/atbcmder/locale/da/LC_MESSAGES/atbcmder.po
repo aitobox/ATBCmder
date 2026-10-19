@@ -7480,6 +7480,9 @@ msgstr "Ny bibliotek"
 msgid "New File"
 msgstr "Ny fil"
 
+msgid "New Folder"
+msgstr "Ny mappe"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nyt navn"

@@ -7517,6 +7517,9 @@ msgstr "Nowy katalog"
 msgid "New File"
 msgstr "Nowy plik"
 
+msgid "New Folder"
+msgstr "Nowy folder"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nowa nazwa"

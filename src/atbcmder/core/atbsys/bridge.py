@@ -7,6 +7,7 @@ All operations are non-blocking and fully integrated with the Qt event loop.
 
 from __future__ import annotations
 
+from collections import deque
 import json
 import logging
 import os
@@ -80,6 +81,7 @@ class AtbSysBridge(QObject):
         self._status_crash_retries: int = 0
         self._status_interval_sec: float = 1.0
         self._max_crash_retries: int = 3
+        self._history: deque[StatusSnapshot] = deque(maxlen=120)
 
         # Disk analyze process state
         self._analyze_process: QProcess | None = None
@@ -310,7 +312,16 @@ class AtbSysBridge(QObject):
             # Reset retry count upon successfully receiving and parsing valid status line
             self._status_crash_retries = 0
             snapshot = StatusSnapshot.from_json(payload)
+            self._history.append(snapshot)
             self.status_updated.emit(snapshot)
+
+    def get_history(self) -> list[StatusSnapshot]:
+        """Return a snapshot list of recent history (up to 120 samples)."""
+        return list(self._history)
+
+    def clear_history(self) -> None:
+        """Clear all historical snapshots from the ring buffer."""
+        self._history.clear()
 
     # -------------------------------------------------------------------------
     # Disk Analyzer (One-shot, cancel prior)

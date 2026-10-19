@@ -463,6 +463,15 @@ CMD_ALIASES: dict[str, str] = {
 }
 
 
+def _safe_delete_later(obj: Any) -> None:
+    """Safely call deleteLater() on a Qt object if supported and not already deleted."""
+    if obj is not None and hasattr(obj, "deleteLater") and callable(obj.deleteLater):
+        try:
+            obj.deleteLater()
+        except RuntimeError:
+            pass
+
+
 class MainWindow(QMainWindow):
     """
     ATBCmder main window containing menus, dual panels,
@@ -1568,8 +1577,8 @@ class MainWindow(QMainWindow):
             if widget:
                 if hasattr(self, "status_bar_widget") and widget is self.status_bar_widget:
                     continue
-                widget.deleteLater()
-            action.deleteLater()
+                _safe_delete_later(widget)
+            _safe_delete_later(action)
         self.main_toolbar.clear()
         if hasattr(self, '_cmd_actions'):
             # Only remove actions that were created for the toolbar to preserve menu shortcuts
@@ -3036,10 +3045,7 @@ class MainWindow(QMainWindow):
             if v is not None:
                 if owner is not None and v in owner._open_viewers:
                     owner._open_viewers.remove(v)
-                try:
-                    v.deleteLater()
-                except RuntimeError:
-                    pass
+                _safe_delete_later(v)
             reclaimer.request_reclaim(ReclaimReason.VIEWER_CLOSED)
 
         if hasattr(viewer, "closed"):
@@ -3082,10 +3088,7 @@ class MainWindow(QMainWindow):
             if e is not None:
                 if owner is not None and e in owner._open_editors:
                     owner._open_editors.remove(e)
-                try:
-                    e.deleteLater()
-                except RuntimeError:
-                    pass
+                _safe_delete_later(e)
             reclaimer.request_reclaim(ReclaimReason.EDITOR_CLOSED)
 
         if hasattr(editor, "closed"):
@@ -3428,7 +3431,7 @@ class MainWindow(QMainWindow):
                 worker.wait()
             finally:
                 self.setCursor(Qt.CursorShape.ArrowCursor)
-                worker.deleteLater()
+                _safe_delete_later(worker)
 
             if not worker.success:
                 if os.path.exists(tmp_path):
@@ -3479,7 +3482,7 @@ class MainWindow(QMainWindow):
                 worker.wait()
             finally:
                 self.setCursor(Qt.CursorShape.ArrowCursor)
-                worker.deleteLater()
+                _safe_delete_later(worker)
 
             if not worker.success:
                 QMessageBox.critical(self, tr("Upload Error"), worker.error_msg or tr("Failed to upload remote file."))
@@ -4219,9 +4222,9 @@ class MainWindow(QMainWindow):
         self._active_audio_player = None
         if hasattr(self, '_audio_bg_widget'):
             self._audio_marquee_timer.stop()
-            self._audio_marquee_timer.deleteLater()
+            _safe_delete_later(self._audio_marquee_timer)
             delattr(self, '_audio_marquee_timer')
-            self._audio_bg_widget.deleteLater()
+            _safe_delete_later(self._audio_bg_widget)
             delattr(self, '_audio_bg_widget')
 
     def cmd_SpotlightSearch(self) -> None:
@@ -4588,7 +4591,7 @@ class MainWindow(QMainWindow):
         if container:
             bg_parent = self.right_panel.bg_ops_container
             bg_parent.layout().removeWidget(container)
-            container.deleteLater()
+            _safe_delete_later(container)
 
         if entry in self._background_ops:
             self._background_ops.remove(entry)
@@ -4753,8 +4756,7 @@ class MainWindow(QMainWindow):
         worker = self.sender()
         if worker in getattr(self, '_active_workers', set()):
             self._active_workers.discard(worker)
-            if hasattr(worker, "deleteLater"):
-                worker.deleteLater()
+            _safe_delete_later(worker)
 
         # Clean up any background indicator for this worker
         for entry in list(self._background_ops):
@@ -4765,11 +4767,13 @@ class MainWindow(QMainWindow):
         # Close and clean up the dialog associated with this specific worker
         dlg = getattr(self, '_worker_dialogs', {}).pop(worker, None)
         if dlg:
-            dlg.accept()
-            dlg.deleteLater()
+            if hasattr(dlg, "accept") and callable(dlg.accept):
+                dlg.accept()
+            _safe_delete_later(dlg)
         elif self._op_dialog and worker == self._op_worker:
-            self._op_dialog.accept()
-            self._op_dialog.deleteLater()
+            if hasattr(self._op_dialog, "accept") and callable(self._op_dialog.accept):
+                self._op_dialog.accept()
+            _safe_delete_later(self._op_dialog)
 
         if worker == self._op_worker:
             self._op_worker = None
@@ -4860,7 +4864,7 @@ class MainWindow(QMainWindow):
             choice = dlg.resolution
             apply_to_all = dlg.apply_to_all
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
         worker = self.sender()
         if worker:
             worker.resolve_no_trash(choice, apply_to_all)
@@ -5457,7 +5461,7 @@ class MainWindow(QMainWindow):
         prev = getattr(self, "_active_dir_calc", None)
         if prev is not None and hasattr(prev, "cancel"):
             prev.cancel()
-            prev.deleteLater()
+            _safe_delete_later(prev)
         self._active_dir_calc = None
 
         from ..core.file_ops import _format_size
@@ -5571,7 +5575,7 @@ class MainWindow(QMainWindow):
                 model.path_changed.disconnect(_on_path_changed)
             except (RuntimeError, TypeError):
                 pass
-            calc.deleteLater()
+            _safe_delete_later(calc)
             self._active_dir_calc = None
 
         calc.dir_completed.connect(_on_dir_done)
@@ -6183,7 +6187,7 @@ class MainWindow(QMainWindow):
             try:
                 dlg.exec()
             finally:
-                dlg.deleteLater()
+                _safe_delete_later(dlg)
         except ImportError:
             pass  # App Store build: upgrade module excluded by Nuitka
 
@@ -6291,7 +6295,7 @@ class MainWindow(QMainWindow):
         try:
             dlg.exec()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def cmd_DebugShowCommandParameters(self) -> None:
         """Debug: show current command parameters and methods."""
@@ -6315,7 +6319,7 @@ class MainWindow(QMainWindow):
         try:
             dlg.exec()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def _log_file_path(self) -> Path:
         """Get path for the application log file."""
@@ -6423,7 +6427,7 @@ class MainWindow(QMainWindow):
                     )
             menu.exec(self.mapToGlobal(QPoint(100, 100)))
         finally:
-            menu.deleteLater()
+            _safe_delete_later(menu)
 
     def cmd_OpenVirtualFileSystemList(self) -> None:
         """Show available virtual filesystem list (archives, network)."""
@@ -6455,7 +6459,7 @@ class MainWindow(QMainWindow):
         try:
             dlg.exec()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def cmd_OpenDriveByIndex(self, index: int) -> None:
         """Navigate active panel to drive at given index."""
@@ -6498,7 +6502,7 @@ class MainWindow(QMainWindow):
                 if dlg.result_url:
                     self._navigate_vfs(dlg.result_url)
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def cmd_ManageConnections(self) -> None:
         """Open the full CRUD Connection Manager dialog."""
@@ -6518,7 +6522,7 @@ class MainWindow(QMainWindow):
                 self.right_panel._refresh_drive_list()
                 self._rebuild_saved_connections_menu()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def _navigate_vfs(self, uri: str) -> None:
         self.active_panel.add_tab(uri)
@@ -6731,7 +6735,7 @@ class MainWindow(QMainWindow):
             include_creds = dlg.include_credentials
             pwd = dlg.credential_password
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
         try:
             self._cfg.export_all_to_zip(
@@ -7084,7 +7088,7 @@ class MainWindow(QMainWindow):
             if dlg.exec() == QDialog.DialogCode.Accepted:
                 self.active_panel.current_model().refresh()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def cmd_Combine(self) -> None:
         dlg = SplitLinkDialog("", self)
@@ -7093,7 +7097,7 @@ class MainWindow(QMainWindow):
             if dlg.exec() == QDialog.DialogCode.Accepted:
                 self.active_panel.current_model().refresh()
         finally:
-            dlg.deleteLater()
+            _safe_delete_later(dlg)
 
     def cmd_SyncDirs(self) -> None:
         left_dir = self.left_panel.current_model().current_path
@@ -7173,7 +7177,7 @@ class MainWindow(QMainWindow):
                         panel.current_model().refresh()
         finally:
             if getattr(dlg, "_is_backgrounded", False) is not True:
-                dlg.deleteLater()
+                _safe_delete_later(dlg)
 
     def _add_archive_bg_indicator(
         self,
@@ -7225,10 +7229,7 @@ class MainWindow(QMainWindow):
                     except RuntimeError:
                         pass
                 if getattr(dialog, "_is_backgrounded", False) is True:
-                    try:
-                        dialog.deleteLater()
-                    except RuntimeError:
-                        pass
+                    _safe_delete_later(dialog)
 
             if hasattr(worker, "finished_pack"):
                 worker.finished_pack.connect(_on_finished)
@@ -7848,7 +7849,7 @@ class MainWindow(QMainWindow):
                         self.cmd_edit.setFocus()
                         QTimer.singleShot(0, self.cmd_edit.setFocus)
             finally:
-                dialog.deleteLater()
+                _safe_delete_later(dialog)
             return True
         elif action_id == "history.show":
             entries = self._semantic_history.entries(self._semantic_history_limit())
@@ -7880,7 +7881,7 @@ class MainWindow(QMainWindow):
                         self.cmd_edit.setFocus()
                         QTimer.singleShot(0, self._execute_cmd)
             finally:
-                dialog.deleteLater()
+                _safe_delete_later(dialog)
             return True
         elif action_id == "selection.all_visible":
             model.select_all()
@@ -8078,7 +8079,7 @@ class MainWindow(QMainWindow):
             self._semantic_worker = None
             self._semantic_worker_panel = None
             self._semantic_worker_model = None
-        worker.deleteLater()
+        _safe_delete_later(worker)
 
     def _record_semantic_command(self, command: str) -> None:
         if command.casefold() in {"/help", "/history"}:
@@ -8354,7 +8355,7 @@ class MainWindow(QMainWindow):
             setattr(self, attr, None)
             return None
         if not panel.isVisible():
-            panel.deleteLater()
+            _safe_delete_later(panel)
             setattr(self, attr, None)
             return None
         return panel

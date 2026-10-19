@@ -26,10 +26,14 @@ def test_main_window_cmd_export_configuration(qtbot, tmp_path, monkeypatch):
 
     # Mock ExportConfigDialog to return accepted with credentials enabled
     class FakeExportDialog:
+        deleted = False
+
         def __init__(self, parent=None):
             pass
         def exec(self):
             return QDialog.DialogCode.Accepted
+        def deleteLater(self):
+            FakeExportDialog.deleted = True
         @property
         def target_path(self):
             return str(zip_target)
@@ -57,8 +61,49 @@ def test_main_window_cmd_export_configuration(qtbot, tmp_path, monkeypatch):
     win.cmd_ExportConfiguration()
 
     assert zip_target.exists()
+    assert FakeExportDialog.deleted is True
     assert len(messages) == 1
     assert "successfully exported" in messages[0]
+
+
+def test_main_window_cmd_export_configuration_without_deletelater(qtbot, tmp_path, monkeypatch):
+    """Test that cmd_ExportConfiguration safely tolerates duck-typed mock dialogs lacking deleteLater()."""
+    test_config_dir = tmp_path / "config"
+    test_config_dir.mkdir()
+    monkeypatch.setattr("atbcmder.core.config._CONFIG_DIR", test_config_dir)
+    monkeypatch.setattr("atbcmder.core.config._CONFIG_FILE", test_config_dir / "atbcmder.xml")
+    (test_config_dir / "atbcmder.xml").write_text("<CONFIG></CONFIG>", encoding="utf-8")
+
+    zip_target = tmp_path / "out_backup_no_del.zip"
+
+    class PlainMockDialog:
+        def __init__(self, parent=None):
+            pass
+        def exec(self):
+            return QDialog.DialogCode.Accepted
+        @property
+        def target_path(self):
+            return str(zip_target)
+        @property
+        def include_credentials(self):
+            return False
+        @property
+        def credential_password(self):
+            return None
+
+    monkeypatch.setattr("atbcmder.ui.main_window.ExportConfigDialog", PlainMockDialog)
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    messages = []
+    monkeypatch.setattr(win, "_show_panel_message", lambda msg, timeout: messages.append(msg))
+
+    win.cmd_ExportConfiguration()
+
+    assert zip_target.exists()
+    assert len(messages) == 1
+    assert "Configuration exported to" in messages[0]
 
 
 def test_main_window_cmd_import_configuration(qtbot, tmp_path, monkeypatch):

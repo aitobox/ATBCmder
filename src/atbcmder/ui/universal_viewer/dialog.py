@@ -167,6 +167,7 @@ class UniversalViewerDialog(QMainWindow):
         self.navigator: ViewerFileNavigator = ViewerFileNavigator(self.filepath, file_list)
 
         self.resize(800, 600)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
         # Central widget + layout
         central = QWidget(self)
@@ -544,6 +545,7 @@ class UniversalViewerDialog(QMainWindow):
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
+                self._unsubscribe_i18n = None
             except Exception:
                 _log.exception("Error unsubscribing i18n in UniversalViewerDialog")
 
@@ -559,6 +561,7 @@ class UniversalViewerDialog(QMainWindow):
             except Exception:
                 pass
         self.closed.emit()
+        self.deleteLater()
 
     def open_with_system(self) -> bool:
         """Open the currently viewed file with the operating system default application."""

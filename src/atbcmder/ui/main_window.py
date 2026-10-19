@@ -3023,10 +3023,20 @@ class MainWindow(QMainWindow):
                 logger.debug("Pruned closed viewer widget (C++ object deleted): %s", exc)
         self._open_viewers = valid_viewers
         self._open_viewers.append(viewer)
-        def _on_viewer_closed(v=viewer) -> None:
-            if v in self._open_viewers:
-                self._open_viewers.remove(v)
+        viewer_ref = weakref.ref(viewer)
+
+        def _on_viewer_closed() -> None:
+            v = viewer_ref()
+            if v is not None:
+                if v in self._open_viewers:
+                    self._open_viewers.remove(v)
+                try:
+                    v.deleteLater()
+                except RuntimeError:
+                    pass
             reclaimer.request_reclaim(ReclaimReason.VIEWER_CLOSED)
+            from ..platform.macos_memory import compact_memory
+            compact_memory()
 
         if hasattr(viewer, "closed"):
             viewer.closed.connect(_on_viewer_closed)

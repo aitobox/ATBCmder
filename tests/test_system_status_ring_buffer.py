@@ -174,3 +174,102 @@ def test_system_status_panel_style_bar_tier_caching(qapp):
     assert "SENTINEL_STYLE" not in bar.styleSheet()
     panel.close()
 
+
+def test_status_popup_inplace_reuse_and_css_caching(qapp):
+    """Verify StatusPopup reuses table items, disk widgets, and caches CSS stylesheets."""
+    from atbcmder.ui.system_tools.status_popup import StatusPopup
+
+    popup = StatusPopup()
+    snap1 = StatusSnapshot(
+        cpu=CpuInfo(usage=15.0),
+        memory=MemInfo(used_gb=4.0, total_gb=16.0),
+        disk=[
+            DiskInfo(mount="/", total_gb=500.0, used_gb=200.0),
+            DiskInfo(mount="/home", total_gb=1000.0, used_gb=400.0),
+        ],
+        top_processes=[
+            ProcessInfo(pid=1, name="init", cpu_pct=1.0, mem_mb=10.0),
+            ProcessInfo(pid=2, name="kthreadd", cpu_pct=0.5, mem_mb=20.0),
+        ],
+    )
+    popup.update_status(snap1)
+
+    # Initial check on CPU bar tier caching
+    assert popup.cpu_bar.property("_last_tier_color") == "#34c759"
+    popup.cpu_bar.setStyleSheet("SENTINEL_POPUP")
+
+    proc_pid_id = id(popup.proc_table.item(0, 0))
+    proc_name_id = id(popup.proc_table.item(0, 1))
+    assert hasattr(popup, "_disk_rows") and len(popup._disk_rows) >= 2
+    disk_lbl_id = id(popup._disk_rows[0]["lbl"])
+    disk_bar_id = id(popup._disk_rows[0]["bar"])
+
+    # Tick 2 with same tier for CPU and updated metrics
+    snap2 = StatusSnapshot(
+        cpu=CpuInfo(usage=25.0),
+        memory=MemInfo(used_gb=6.0, total_gb=16.0),
+        disk=[
+            DiskInfo(mount="/", total_gb=500.0, used_gb=215.0),
+            DiskInfo(mount="/home", total_gb=1000.0, used_gb=410.0),
+        ],
+        top_processes=[
+            ProcessInfo(pid=1, name="init", cpu_pct=1.2, mem_mb=11.0),
+            ProcessInfo(pid=2, name="kthreadd", cpu_pct=0.6, mem_mb=21.0),
+        ],
+    )
+    popup.update_status(snap2)
+
+    # In-place reuse assertions
+    assert id(popup.proc_table.item(0, 0)) == proc_pid_id
+    assert id(popup.proc_table.item(0, 1)) == proc_name_id
+    assert id(popup._disk_rows[0]["lbl"]) == disk_lbl_id
+    assert id(popup._disk_rows[0]["bar"]) == disk_bar_id
+    assert "215.0 GB" in popup._disk_rows[0]["lbl"].text()
+    assert popup.proc_table.item(0, 2).text() == "1.2%"
+
+    # CPU bar remained in Green tier, stylesheet shouldn't have been re-applied
+    assert popup.cpu_bar.styleSheet() == "SENTINEL_POPUP"
+
+    # Tick 3 with Critical CPU tier (>90)
+    snap3 = StatusSnapshot(
+        cpu=CpuInfo(usage=95.0),
+        memory=MemInfo(used_gb=6.0, total_gb=16.0),
+    )
+    popup.update_status(snap3)
+    assert popup.cpu_bar.property("_last_tier_color") == "#ff3b30"
+    assert "SENTINEL_POPUP" not in popup.cpu_bar.styleSheet()
+    popup.close()
+
+
+def test_status_bar_widget_style_caching(qapp):
+    """Verify StatusBarWidget caches stylesheet and avoids redundant CSS updates."""
+    from atbcmder.ui.system_tools.status_bar_widget import StatusBarWidget
+
+    widget = StatusBarWidget()
+    snap1 = StatusSnapshot(
+        cpu=CpuInfo(usage=10.0),
+        memory=MemInfo(used_gb=2.0, total_gb=16.0),
+    )
+    widget.update_status(snap1)
+    assert widget.cpu_bar.property("_last_tier_color") == "#34c759"
+    widget.cpu_bar.setStyleSheet("SENTINEL_STATUS_BAR")
+
+    # Update with 20% (still green)
+    snap2 = StatusSnapshot(
+        cpu=CpuInfo(usage=20.0),
+        memory=MemInfo(used_gb=3.0, total_gb=16.0),
+    )
+    widget.update_status(snap2)
+    assert widget.cpu_bar.styleSheet() == "SENTINEL_STATUS_BAR"
+
+    # Update with 80% (orange tier)
+    snap3 = StatusSnapshot(
+        cpu=CpuInfo(usage=80.0),
+        memory=MemInfo(used_gb=3.0, total_gb=16.0),
+    )
+    widget.update_status(snap3)
+    assert widget.cpu_bar.property("_last_tier_color") == "#ff9500"
+    assert "SENTINEL_STATUS_BAR" not in widget.cpu_bar.styleSheet()
+    widget.close()
+
+

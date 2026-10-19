@@ -7,7 +7,7 @@ GPU, battery, disk usage, network throughput, and top processes.
 from __future__ import annotations
 
 import logging
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
 from PySide6.QtGui import QCloseEvent, QColor, QFont, QHideEvent, QKeyEvent, QMouseEvent, QShowEvent
@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
+from atbcmder.utils.qt_utils import clear_layout
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +77,7 @@ class StatusPopup(QWidget):
         self.setMaximumWidth(500)
         self._last_snapshot: Optional[StatusSnapshot] = None
         self._event_filter_installed: bool = False
+        self._disk_rows: list[dict[str, Any]] = []
         self.destroyed.connect(lambda: self._remove_filter())
 
         self._build_ui()
@@ -253,8 +255,11 @@ class StatusPopup(QWidget):
         root_layout.addWidget(self.card)
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
-        """Apply adaptive threshold coloring to progress bar."""
+        """Apply adaptive threshold coloring to progress bar with tier caching."""
         color = get_threshold_color(percent)
+        if bar.property("_last_tier_color") == color:
+            return
+        bar.setProperty("_last_tier_color", color)
         bar.setStyleSheet(
             f"""
             QProgressBar {{
@@ -324,59 +329,90 @@ class StatusPopup(QWidget):
         self._update_processes(snap.top_processes)
 
     def _update_disks(self, disks: list[DiskInfo]) -> None:
-        """Update mounted disk partition bars."""
-        # Recursively clear existing disk widgets and sub-layouts
-        while self.disk_layout.count() > 0:
-            item = self.disk_layout.takeAt(0)
-            sub_layout = item.layout()
-            if sub_layout:
-                while sub_layout.count() > 0:
-                    sub_item = sub_layout.takeAt(0)
-                    if sub_item.widget():
-                        sub_item.widget().deleteLater()
-            elif item.widget():
-                item.widget().deleteLater()
+        """Update mounted disk partition bars with in-place reuse."""
+        primary_disks = disks[:3]
+        needed_count = len(primary_disks)
 
-        if not disks:
-            return
-
-        for d in disks[:3]:  # Display up to 3 primary mounts
+        # Lazily instantiate rows up to needed_count
+        while len(self._disk_rows) < needed_count:
             row = QHBoxLayout()
             row.setContentsMargins(0, 0, 0, 0)
-            mount_lbl = QLabel(f"{d.mount}: {d.used_gb:.1f} GB / {d.total_gb:.1f} GB ({int(round(d.percent))}%)")
+            mount_lbl = QLabel()
             mount_lbl.setStyleSheet("font-size: 11px;")
             row.addWidget(mount_lbl)
             row.addStretch()
 
             d_bar = QProgressBar()
             d_bar.setRange(0, 100)
-            d_bar.setValue(int(round(d.percent)))
             d_bar.setTextVisible(False)
             d_bar.setFixedWidth(60)
             d_bar.setFixedHeight(5)
-            self._style_bar(d_bar, d.percent)
             row.addWidget(d_bar)
 
             self.disk_layout.addLayout(row)
+            self._disk_rows.append({"layout": row, "lbl": mount_lbl, "bar": d_bar})
+
+        # Update active rows in-place
+        for i, d in enumerate(primary_disks):
+            entry = self._disk_rows[i]
+            lbl = entry["lbl"]
+            bar = entry["bar"]
+            lbl.setVisible(True)
+            bar.setVisible(True)
+
+            txt = f"{d.mount}: {d.used_gb:.1f} GB / {d.total_gb:.1f} GB ({int(round(d.percent))}%)"
+            if lbl.text() != txt:
+                lbl.setText(txt)
+
+            pct_int = int(round(d.percent))
+            bar.setValue(pct_int)
+            self._style_bar(bar, d.percent)
+
+        # Hide any unused surplus rows
+        for j in range(needed_count, len(self._disk_rows)):
+            self._disk_rows[j]["lbl"].setVisible(False)
+            self._disk_rows[j]["bar"].setVisible(False)
 
     def _update_processes(self, procs: list[ProcessInfo]) -> None:
-        """Populate top resource consumer table."""
+        """Populate top resource consumer table with in-place item reuse."""
         display_procs = procs[:5]
-        self.proc_table.setRowCount(len(display_procs))
+        if self.proc_table.rowCount() != len(display_procs):
+            self.proc_table.setRowCount(len(display_procs))
+
         for row, proc in enumerate(display_procs):
-            pid_item = QTableWidgetItem(str(proc.pid))
-            name_item = QTableWidgetItem(proc.name)
-            cpu_item = QTableWidgetItem(f"{proc.cpu_pct:.1f}%")
-            mem_item = QTableWidgetItem(f"{proc.mem_mb:.0f} MB")
+            pid_str = str(proc.pid)
+            it0 = self.proc_table.item(row, 0)
+            if it0 is None:
+                it0 = QTableWidgetItem(pid_str)
+                it0.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 0, it0)
+            elif it0.text() != pid_str:
+                it0.setText(pid_str)
 
-            pid_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            cpu_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            mem_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            it1 = self.proc_table.item(row, 1)
+            if it1 is None:
+                it1 = QTableWidgetItem(proc.name)
+                self.proc_table.setItem(row, 1, it1)
+            elif it1.text() != proc.name:
+                it1.setText(proc.name)
 
-            self.proc_table.setItem(row, 0, pid_item)
-            self.proc_table.setItem(row, 1, name_item)
-            self.proc_table.setItem(row, 2, cpu_item)
-            self.proc_table.setItem(row, 3, mem_item)
+            cpu_str = f"{proc.cpu_pct:.1f}%"
+            it2 = self.proc_table.item(row, 2)
+            if it2 is None:
+                it2 = QTableWidgetItem(cpu_str)
+                it2.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 2, it2)
+            elif it2.text() != cpu_str:
+                it2.setText(cpu_str)
+
+            mem_str = f"{proc.mem_mb:.0f} MB"
+            it3 = self.proc_table.item(row, 3)
+            if it3 is None:
+                it3 = QTableWidgetItem(mem_str)
+                it3.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.proc_table.setItem(row, 3, it3)
+            elif it3.text() != mem_str:
+                it3.setText(mem_str)
 
     def retranslate_ui(self) -> None:
         """Update translated text when application locale changes."""

@@ -207,8 +207,11 @@ class StatusBarWidget(QWidget):
         return super().eventFilter(watched, event)
 
     def _style_bar(self, bar: QProgressBar, percent: float) -> None:
-        """Apply adaptive threshold coloring to mini progress bar."""
+        """Apply adaptive threshold coloring to mini progress bar with tier caching."""
         color = get_threshold_color(percent)
+        if bar.property("_last_tier_color") == color:
+            return
+        bar.setProperty("_last_tier_color", color)
         bar.setStyleSheet(
             f"""
             QProgressBar {{

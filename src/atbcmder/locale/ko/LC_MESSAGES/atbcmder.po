@@ -7341,6 +7341,9 @@ msgstr "새 디렉터리"
 msgid "New File"
 msgstr "새 파일"
 
+msgid "New Folder"
+msgstr "새 폴더"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "새 이름"

@@ -7579,6 +7579,9 @@ msgstr "Νέος Κατάλογος"
 msgid "New File"
 msgstr "Νέο Αρχείο"
 
+msgid "New Folder"
+msgstr "Νέος φάκελος"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Νέα Ονομασία"

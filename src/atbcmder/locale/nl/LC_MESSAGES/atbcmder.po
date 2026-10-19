@@ -7533,6 +7533,9 @@ msgstr "Nieuwe map"
 msgid "New File"
 msgstr "Nieuw bestand"
 
+msgid "New Folder"
+msgstr "Nieuwe map"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nieuwe naam"

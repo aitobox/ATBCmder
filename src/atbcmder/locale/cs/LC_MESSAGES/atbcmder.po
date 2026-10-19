@@ -7481,6 +7481,9 @@ msgstr "Nový adresář"
 msgid "New File"
 msgstr "Nový soubor"
 
+msgid "New Folder"
+msgstr "Nová složka"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Nový název"

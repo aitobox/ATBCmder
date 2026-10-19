@@ -684,3 +684,71 @@ def test_file_panel_search_and_semantic_key_events(qtbot, tmp_path):
         HotkeyManager._reset_instance()
 
 
+def test_file_panel_create_context_menu_has_new_folder(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.core.i18n import tr
+
+    (tmp_path / "file.txt").touch()
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+
+    called = []
+    panel.cmd_MakeDir = lambda: called.append("panel_mkdir")
+
+    # 1. Foreground menu (file selected)
+    menu_fg = panel._create_context_menu(background=False)
+    actions_fg = [a.text() for a in menu_fg.actions()]
+    assert any("New Folder" in text or tr("New Folder") in text for text in actions_fg)
+
+    # Trigger action
+    new_folder_act = next(a for a in menu_fg.actions() if "New Folder" in a.text() or tr("New Folder") in a.text())
+    new_folder_act.trigger()
+    assert "panel_mkdir" in called
+
+    # 2. Background menu (empty space)
+    called.clear()
+    menu_bg = panel._create_context_menu(background=True)
+    actions_bg = [a.text() for a in menu_bg.actions()]
+    assert any("New Folder" in text or tr("New Folder") in text for text in actions_bg)
+
+    new_folder_act_bg = next(a for a in menu_bg.actions() if "New Folder" in a.text() or tr("New Folder") in a.text())
+    new_folder_act_bg.trigger()
+    assert "panel_mkdir" in called
+
+
+def test_main_window_show_context_menu_has_new_folder(qtbot, tmp_path):
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.i18n import tr
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    called = []
+    win.cmd_MakeDir = lambda: called.append("win_mkdir")
+
+    # 1. Foreground context menu
+    menu_fg = win.show_context_menu(pos=None, panel=win.left_panel, background=False, exec_menu=False)
+    assert menu_fg is not None
+    actions_fg = [a.text() for a in menu_fg.actions()]
+    assert any("New Folder" in text or tr("New Folder") in text for text in actions_fg)
+
+    act_fg = next(a for a in menu_fg.actions() if "New Folder" in a.text() or tr("New Folder") in a.text())
+    assert act_fg.shortcut().toString() == "F7"
+    act_fg.trigger()
+    assert "win_mkdir" in called
+
+    # 2. Background context menu
+    called.clear()
+    menu_bg = win.show_context_menu(pos=None, panel=win.left_panel, background=True, exec_menu=False)
+    assert menu_bg is not None
+    actions_bg = [a.text() for a in menu_bg.actions()]
+    # Must have top-level New Folder in background menu
+    assert any("New Folder" in text or tr("New Folder") in text for text in actions_bg)
+
+    act_bg = next(a for a in menu_bg.actions() if "New Folder" in a.text() or tr("New Folder") in a.text())
+    assert act_bg.shortcut().toString() == "F7"
+    act_bg.trigger()
+    assert "win_mkdir" in called
+
+
+

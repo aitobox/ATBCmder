@@ -7487,6 +7487,9 @@ msgstr "Нови именик"
 msgid "New File"
 msgstr "Nova datoteka"
 
+msgid "New Folder"
+msgstr "Nova fascikla"
+
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
 msgid "New Name"
 msgstr "Ново име"

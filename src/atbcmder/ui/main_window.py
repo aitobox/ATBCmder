@@ -2706,6 +2706,8 @@ class MainWindow(QMainWindow):
             panel = self.active_panel
         if not panel:
             return None
+        if panel != self.active_panel and hasattr(self, "_set_active_panel"):
+            self._set_active_panel(panel)
 
         menu = QMenu(self)
 
@@ -2792,6 +2794,13 @@ class MainWindow(QMainWindow):
 
             menu.addSeparator()
 
+            act_mkdir = QAction(tr("New Folder"), self)
+            act_mkdir.setShortcut(QKeySequence("F7"))
+            act_mkdir.triggered.connect(self.cmd_MakeDir)
+            menu.addAction(act_mkdir)
+
+            menu.addSeparator()
+
             act_cut_clip = QAction(tr("Cut"), self)
             act_cut_clip.setShortcut(QKeySequence("Ctrl+X"))
             act_cut_clip.triggered.connect(self.cmd_CutToClipboard)
@@ -2872,6 +2881,11 @@ class MainWindow(QMainWindow):
             sort_menu.addAction(act_sort_attr)
 
             menu.addSeparator()
+
+            act_mkdir_bg = QAction(tr("New Folder"), self)
+            act_mkdir_bg.setShortcut(QKeySequence("F7"))
+            act_mkdir_bg.triggered.connect(self.cmd_MakeDir)
+            menu.addAction(act_mkdir_bg)
 
             act_paste = QAction(tr("Paste"), self)
             act_paste.setShortcut(QKeySequence("Ctrl+V"))

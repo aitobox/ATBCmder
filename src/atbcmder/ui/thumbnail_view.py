@@ -61,12 +61,6 @@ class ThumbnailView(QListView):
         self._rubberband_origin: QPoint = QPoint()
         self._rubberband_initial_selected: set[int] = set()
 
-        # Right-click context timer (Double Commander style)
-        self._right_click_timer = QTimer(self)
-        self._right_click_timer.setSingleShot(True)
-        self._right_click_timer.setInterval(500)
-        self._right_click_timer.timeout.connect(self._on_right_click_timeout)
-        self._right_click_pos: QPoint | None = None
         self._is_background_click: bool = False
 
         # Icon-mode grid layout
@@ -205,15 +199,6 @@ class ThumbnailView(QListView):
                     return True
         safe_hide_tooltip()
         return False
-
-    def _on_right_click_timeout(self) -> None:
-        if self._right_click_pos:
-            window = self.window()
-            if hasattr(window, "show_context_menu"):
-                panel = self.parent()
-                while panel and type(panel).__name__ != "FilePanel":
-                    panel = panel.parent()
-                window.show_context_menu(self._right_click_pos, panel, background=self._is_background_click)
 
     def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
         safe_hide_tooltip()
@@ -454,9 +439,15 @@ class ThumbnailView(QListView):
             elif event.button() == Qt.MouseButton.RightButton:
                 self.setCurrentIndex(index)
                 self._anchor_row = row
-                self.space_pressed.emit(row)
-                self._right_click_pos = event.globalPosition().toPoint()
-                self._right_click_timer.start()
+                pos = event.globalPosition().toPoint()
+                window = self.window()
+                panel = self.parent()
+                while panel and type(panel).__name__ != "FilePanel":
+                    panel = panel.parent()
+                if hasattr(window, "show_context_menu"):
+                    window.show_context_menu(pos, panel, background=False)
+                elif panel and hasattr(panel, "_show_context_menu"):
+                    panel._show_context_menu(pos, background=False)
                 event.accept()
                 return
         else:
@@ -482,19 +473,21 @@ class ThumbnailView(QListView):
                 return
 
             elif event.button() == Qt.MouseButton.RightButton:
-                self._right_click_pos = event.globalPosition().toPoint()
-                self._right_click_timer.start()
+                pos = event.globalPosition().toPoint()
+                window = self.window()
+                panel = self.parent()
+                while panel and type(panel).__name__ != "FilePanel":
+                    panel = panel.parent()
+                if hasattr(window, "show_context_menu"):
+                    window.show_context_menu(pos, panel, background=True)
+                elif panel and hasattr(panel, "_show_context_menu"):
+                    panel._show_context_menu(pos, background=True)
                 event.accept()
                 return
 
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
-        if self._right_click_timer.isActive() and self._right_click_pos is not None:
-            dist = (event.globalPosition().toPoint() - self._right_click_pos).manhattanLength()
-            if dist > QApplication.startDragDistance():
-                self._right_click_timer.stop()
-
         if getattr(self, "_rubberband_active", False) and self._rubber_band:
             pos = event.position().toPoint()
             rect = QRect(self._rubberband_origin, pos).normalized()
@@ -539,9 +532,6 @@ class ThumbnailView(QListView):
             self.viewport().update()
             event.accept()
             return
-
-        if event.button() == Qt.MouseButton.RightButton and self._right_click_timer.isActive():
-            self._right_click_timer.stop()
 
         super().mouseReleaseEvent(event)
         if event.button() == Qt.MouseButton.LeftButton and not getattr(self, "_is_background_click", False):

@@ -609,3 +609,73 @@ def test_thumbnail_item_delegate_paint_selected(qtbot, tmp_path):
 
     assert not pix.isNull()
     _cleanup_model(model)
+
+
+def test_thumbnail_view_right_click_immediate(qtbot, tmp_path):
+    """Right click on thumbnail item immediately shows context menu without altering selection."""
+    from PySide6.QtCore import Qt
+
+    (tmp_path / "test1.png").touch()
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
+
+    thumb = ThumbnailView(model)
+    qtbot.addWidget(thumb)
+
+    window = thumb.window()
+    context_menu_called = False
+    context_menu_background = None
+
+    def mock_show(pos, panel=None, background=False, *args, **kwargs):
+        nonlocal context_menu_called, context_menu_background
+        context_menu_called = True
+        context_menu_background = background
+
+    window.show_context_menu = mock_show
+
+    space_pressed_calls = []
+    thumb.space_pressed.connect(lambda row: space_pressed_calls.append(row))
+
+    idx = model.index(1, 0)
+    rect = thumb.visualRect(idx)
+    center = rect.center()
+
+    qtbot.mousePress(thumb.viewport(), Qt.MouseButton.RightButton, pos=center)
+
+    assert context_menu_called is True
+    assert context_menu_background is False
+    assert len(space_pressed_calls) == 0
+    assert thumb.currentIndex().row() == 1
+    _cleanup_model(model)
+
+
+def test_thumbnail_view_right_click_background(qtbot, tmp_path):
+    """Right click on thumbnail viewport background immediately shows background context menu."""
+    from PySide6.QtCore import Qt, QPoint
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() >= 1, timeout=DEFAULT_WAIT_TIMEOUT)
+
+    thumb = ThumbnailView(model)
+    thumb.resize(400, 300)
+    qtbot.addWidget(thumb)
+
+    window = thumb.window()
+    context_menu_called = False
+    context_menu_background = None
+
+    def mock_show(pos, panel=None, background=False, *args, **kwargs):
+        nonlocal context_menu_called, context_menu_background
+        context_menu_called = True
+        context_menu_background = background
+
+    window.show_context_menu = mock_show
+
+    empty_pos = QPoint(350, 250)
+    qtbot.mousePress(thumb.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
+
+    assert context_menu_called is True
+    assert context_menu_background is True
+    _cleanup_model(model)

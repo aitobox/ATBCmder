@@ -58,17 +58,19 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         self._col_count: int = len(self._headers) if self._headers else 0
         self._has_more: bool = True
         self._peek: Optional[list[str]] = None
+        self._fetching: bool = False
 
-        # Fetch the very first batch on creation
-        self._fetch_next_batch()
+        # The initial batch is built before any view observes the model.
+        self._loaded_rows = self._read_next_batch()
+        self._col_count = max(self._col_count, max(map(len, self._loaded_rows), default=0))
 
-    def _fetch_next_batch(self) -> int:
-        """Pull up to batch_size rows from the generator into _loaded_rows."""
+    def _read_next_batch(self) -> list[list[str]]:
+        """Prepare a bounded batch without changing the model's public dimensions."""
         if not self._has_more:
-            return 0
+            return []
 
-        count = 0
-        while count < self._batch_size:
+        rows: list[list[str]] = []
+        while self._has_more and len(rows) < self._batch_size:
             if self._peek is not None:
                 row = self._peek
                 self._peek = None
@@ -76,24 +78,21 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
                 try:
                     raw = next(self._iterator)
                     row = [str(c) if c is not None else "" for c in raw]
-                except (StopIteration, Exception):
+                except Exception:
                     self._has_more = False
                     break
 
-            self._loaded_rows.append(row)
-            if len(row) > self._col_count:
-                self._col_count = len(row)
-            count += 1
+            rows.append(row)
 
         # Check if there's any remaining row to set _has_more accurately
         if self._has_more and self._peek is None:
             try:
                 raw = next(self._iterator)
                 self._peek = [str(c) if c is not None else "" for c in raw]
-            except (StopIteration, Exception):
+            except Exception:
                 self._has_more = False
 
-        return count
+        return rows
 
     def close(self) -> None:
         """Close underlying generator and release any file handles."""
@@ -160,18 +159,31 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
     def canFetchMore(self, parent: QModelIndex = QModelIndex()) -> bool:
         if parent.isValid():
             return False
-        return self._has_more
+        return self._has_more and not self._fetching
 
     def fetchMore(self, parent: QModelIndex = QModelIndex()) -> None:
-        if parent.isValid() or not self._has_more:
+        if parent.isValid() or not self._has_more or self._fetching:
             return
 
-        old_count = len(self._loaded_rows)
-        # Peek and fetch next batch
-        fetched = self._fetch_next_batch()
-        if fetched > 0:
-            self.beginInsertRows(QModelIndex(), old_count, old_count + fetched - 1)
+        # Views can request more data synchronously from insertion callbacks.
+        self._fetching = True
+        try:
+            rows = self._read_next_batch()
+            if not rows:
+                return
+
+            new_columns = max(self._col_count, max(map(len, rows), default=0))
+            if new_columns > self._col_count:
+                self.beginInsertColumns(QModelIndex(), self._col_count, new_columns - 1)
+                self._col_count = new_columns
+                self.endInsertColumns()
+
+            old_count = len(self._loaded_rows)
+            self.beginInsertRows(QModelIndex(), old_count, old_count + len(rows) - 1)
+            self._loaded_rows.extend(rows)
             self.endInsertRows()
+        finally:
+            self._fetching = False
 
 
 class SpreadsheetPanel(BaseViewerPanel):
@@ -290,13 +302,22 @@ class SpreadsheetPanel(BaseViewerPanel):
         elif w > 600:
             self.table_view.setColumnWidth(logical_index, 600)
 
-    def _set_model(self, model: VirtualSpreadsheetModel) -> None:
-        """Set new model, connect selection tracking, and auto-fit columns."""
+    def _set_model(self, model: Optional[VirtualSpreadsheetModel]) -> None:
+        """Replace the view's model and release this panel's retired resources."""
         old_model = self.table_view.model()
-        if hasattr(old_model, "close"):
-            old_model.close()
+        if old_model is model:
+            return
+        old_selection = self.table_view.selectionModel()
 
+        # Detach first: Qt does not delete replaced models/selection models.
         self.table_view.setModel(model)
+        if old_selection is not None and old_selection.parent() is self.table_view:
+            old_selection.deleteLater()
+        if isinstance(old_model, VirtualSpreadsheetModel) and old_model.parent() is self:
+            # Models created by this panel are not shared with other views.
+            old_model.close()
+            old_model.deleteLater()
+
         sel_model = self.table_view.selectionModel()
         if sel_model:
             sel_model.selectionChanged.connect(self._on_selection_changed)
@@ -308,7 +329,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._update_status()
 
     def _load_empty_model(self) -> None:
-        model = VirtualSpreadsheetModel(iter([]))
+        model = VirtualSpreadsheetModel(iter([]), parent=self)
         self._set_model(model)
 
     def _load_csv(self, filepath: str, is_tsv: bool = False) -> None:
@@ -582,9 +603,8 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.scrollTo(idx)
 
     def cleanup(self) -> None:
-        model = self.table_view.model()
-        if hasattr(model, "close"):
-            model.close()
+        # Close the row iterator before closing the workbook it reads from.
+        self._set_model(None)
         if self._current_wb:
             try:
                 self._current_wb.close()

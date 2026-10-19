@@ -125,8 +125,14 @@ class InteractiveImageView(QGraphicsView):
         else:
             self.zoom_1_to_1()
 
-    def set_pixmap(self, pixmap: QPixmap) -> None:
+    def clear_image(self) -> None:
+        """Release scene-owned pixels and invalidate the corresponding item reference."""
+        self._pixmap_item = None
         self.scene_obj.clear()
+        self.scene_obj.setSceneRect(QRectF())
+
+    def set_pixmap(self, pixmap: QPixmap) -> None:
+        self.clear_image()
         self._pixmap_item = self.scene_obj.addPixmap(pixmap)
         self.scene_obj.setSceneRect(QRectF(pixmap.rect()))
         self.apply_stretch_mode()
@@ -320,6 +326,10 @@ class ImagePanel(BaseViewerPanel):
             self._movie.deleteLater()
             self._movie = None
 
+        self.view.clear_image()
+        self._is_loaded = False
+        self.info_lbl.clear()
+
         from ...core.config import Config
         cfg = Config()
         exif_rotate = bool(cfg.get("viewer", "image_exif_rotate", default=True))
@@ -329,9 +339,14 @@ class ImagePanel(BaseViewerPanel):
         
         if reader.supportsAnimation():
             self._movie = QMovie(filepath)
+            if not self._movie.isValid():
+                self._movie.deleteLater()
+                self._movie = None
+                self.info_lbl.setText(tr("Could not load image file."))
+                return
             self._movie.frameChanged.connect(self._on_movie_frame)
-            self._movie.start()
             self._is_loaded = True
+            self._movie.start()
             self._extract_metadata()
         else:
             img = reader.read()
@@ -352,6 +367,8 @@ class ImagePanel(BaseViewerPanel):
         if not hasattr(self, '_movie') or not self._movie:
             return
         pixmap = self._movie.currentPixmap()
+        if pixmap.isNull():
+            return
         
         if not self.view.has_image():
             self.view.set_pixmap(pixmap)
@@ -453,5 +470,5 @@ class ImagePanel(BaseViewerPanel):
             self._movie.stop()
             self._movie.deleteLater()
             self._movie = None
-        self.view.scene_obj.clear()
+        self.view.clear_image()
         self._is_loaded = False

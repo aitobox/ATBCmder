@@ -2,6 +2,8 @@
 
 # Thumbnails Bug Fix Implementation Plan
 
+> **2026-10-18 status: historical color-conversion design, superseded for worker ownership and scheduling.** Use [MEM-QW-03 in the runtime plan](2026-10-17-runtime-memory-optimization-plan.md) for current work. `_generate_image()` must return `QImage`/`None`, including fallback; only the GUI receiver converts to `QPixmap`. The historical snippet below is corrected for that contract, but is not a complete bounded-async implementation plan.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fix the thumbnail generator to use PIL's `ImageQt` module so that RGB and RGBA formats map safely to `QImage` structures without byte-alignment corruption.
@@ -13,7 +15,7 @@
 ## Global Constraints
 
 - Must work identically for RGB and RGBA formats.
-- Fallback natively to PySide6 `QPixmap` scaled if `ImageQt` fails.
+- Fallback to a scaled `QImage` if `ImageQt` fails; do not create a `QPixmap` in a worker.
 
 ---
 
@@ -24,32 +26,31 @@
 
 **Interfaces:**
 - Consumes: `filepath` (str), `size` (int)
-- Produces: `QPixmap` or `None`
+- Produces: `QImage` or `None`; `QPixmap` conversion belongs to the GUI receiver.
 
 - [ ] **Step 1: Write the minimal implementation**
 
 ```python
     @staticmethod
-    def _generate_image(filepath: str, size: int) -> Optional[QPixmap]:
+    def _generate_image(filepath: str, size: int) -> Optional[QImage]:
         """Generate an image thumbnail using PIL or QImage."""
         # Try PIL first
         try:
             from PIL import Image  # type: ignore[import-untyped]
             from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
-            img = Image.open(filepath)
-            img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-            # Convert to QPixmap natively using ImageQt
-            qimage = ImageQt(img)
-            return QPixmap.fromImage(qimage)
+            with Image.open(filepath) as img:
+                img.thumbnail((size, size), Image.Resampling.LANCZOS)
+                # Own the image storage before releasing Pillow/ImageQt helpers.
+                return ImageQt(img).copy()
         except ImportError:
             pass
         except Exception:
             pass
 
-        # Fall back to QPixmap directly
-        pixmap = QPixmap(filepath)
-        if not pixmap.isNull():
-            return pixmap.scaled(
+        # Fallback remains safe for a worker-owned image.
+        qimage = QImage(filepath)
+        if not qimage.isNull():
+            return qimage.scaled(
                 size, size,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation,
@@ -89,10 +90,10 @@ We will utilize Pillow's native `ImageQt` module to handle the image-to-Qt conve
 - Remove the manual and error-prone byte conversion logic (`img.tobytes()`, manual `QImage` instantiation).
 - Import `ImageQt` from `PIL.ImageQt` (which safely handles PySide6 format alignments internally).
 - Use `ImageQt.ImageQt(img)` to create an internally-managed QImage.
-- Convert that image safely to a `QPixmap`.
+- Return an independently owned `QImage`; the GUI receiver converts it to `QPixmap` after validating the request and lifetime.
 
 ## Error Handling & Testing
-- If `ImageQt` cannot be imported or throws an unexpected exception, the code will continue to fall back gracefully to Qt's native `QPixmap` file scaling (as the existing code structure allows).
+- If `ImageQt` cannot be imported or throws an exception, fall back to `QImage` decoding/scaling; the fallback must obey the same worker ownership contract.
 - Manual testing will involve opening a directory containing standard RGB JPEGs to verify that thumbnails display correctly without noise artifacts.
 
 

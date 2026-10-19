@@ -537,6 +537,10 @@ class UniversalViewerDialog(QMainWindow):
 
     def closeEvent(self, event) -> None:
         """Clean up background workers and unsubscribe event listeners."""
+        super().closeEvent(event)
+        if not event.isAccepted():
+            return
+
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
@@ -554,9 +558,7 @@ class UniversalViewerDialog(QMainWindow):
                 widget.deleteLater()
             except Exception:
                 pass
-        super().closeEvent(event)
-        if event.isAccepted():
-            self.closed.emit()
+        self.closed.emit()
 
     def open_with_system(self) -> bool:
         """Open the currently viewed file with the operating system default application."""

@@ -337,6 +337,7 @@ class SqlitePanel(BaseViewerPanel):
             self.right_splitter.setSizes([450, 150])
 
     def load(self, filepath: str) -> None:
+        self._release_data_source()
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
@@ -381,6 +382,7 @@ class SqlitePanel(BaseViewerPanel):
 
             if not self._all_objects:
                 self._show_error(tr("Database contains no tables or views."))
+                self._release_data_source()
                 self._load_empty_table()
                 return
 
@@ -391,6 +393,7 @@ class SqlitePanel(BaseViewerPanel):
         except (sqlite3.DatabaseError, sqlite3.OperationalError, Exception) as e:
             _log.warning("Failed to read SQLite database %s: %s", filepath, e)
             self._show_error(tr("Could not open SQLite database: %s") % str(e))
+            self._release_data_source()
             self._load_empty_table()
 
     def _populate_table_list(self) -> None:
@@ -448,12 +451,8 @@ class SqlitePanel(BaseViewerPanel):
 
         self.ddl_edit.setPlainText(ddl)
 
-        if self._active_cursor:
-            try:
-                self._active_cursor.close()
-            except Exception:
-                pass
-            self._active_cursor = None
+        self._set_model(None)
+        self._close_active_cursor()
 
         try:
             cur = self._conn.cursor()
@@ -483,12 +482,7 @@ class SqlitePanel(BaseViewerPanel):
                 headers=headers,
                 parent=self,
             )
-            old_model = self.table_view.model()
-            self.table_view.setModel(model)
-            if hasattr(old_model, "close"):
-                old_model.close()
-            if old_model is not None:
-                old_model.deleteLater()
+            self._set_model(model)
 
             cols = min(model.columnCount(), 50)
             for c in range(cols):
@@ -508,35 +502,48 @@ class SqlitePanel(BaseViewerPanel):
             return iter([])
 
         model = VirtualSpreadsheetModel(empty_gen(), batch_size=50, headers=[], parent=self)
-        old_model = self.table_view.model()
-        self.table_view.setModel(model)
-        if hasattr(old_model, "close"):
-            old_model.close()
-        if old_model is not None:
-            old_model.deleteLater()
+        self._set_model(model)
+        self._close_active_cursor()
         self.table_title_label.setText(tr("No Data"))
         self.row_count_label.setText("")
 
-    def cleanup(self) -> None:
-        """Close cursors and SQLite database connection."""
-        if self._active_cursor:
-            try:
-                self._active_cursor.close()
-            except Exception:
-                pass
-            self._active_cursor = None
-
-        if self._conn:
-            try:
-                self._conn.close()
-            except Exception:
-                pass
-            self._conn = None
-
+    def _set_model(self, model: Optional[VirtualSpreadsheetModel]) -> None:
+        """Detach and retire models owned exclusively by this panel."""
         old_model = self.table_view.model()
-        if hasattr(old_model, "close"):
+        if old_model is model:
+            return
+        old_selection = self.table_view.selectionModel()
+        self.table_view.setModel(model)
+        if old_selection is not None and old_selection.parent() is self.table_view:
+            old_selection.deleteLater()
+        if isinstance(old_model, VirtualSpreadsheetModel) and old_model.parent() is self:
             old_model.close()
+            old_model.deleteLater()
 
+    def _close_active_cursor(self) -> None:
+        cursor = self._active_cursor
+        self._active_cursor = None
+        if cursor is not None:
+            try:
+                cursor.close()
+            except sqlite3.Error:
+                pass
+
+    def _release_data_source(self) -> None:
+        """Release readers before their connection without resetting user filters."""
+        self._set_model(None)
+        self._close_active_cursor()
+        connection = self._conn
+        self._conn = None
+        if connection is not None:
+            try:
+                connection.close()
+            except sqlite3.Error:
+                pass
+
+    def cleanup(self) -> None:
+        """Close readers and release all rows before resetting the panel UI."""
+        self._release_data_source()
         self._all_objects.clear()
         self._current_table = None
         self.table_list.clear()

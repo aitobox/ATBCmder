@@ -1892,7 +1892,6 @@ class FilePanel(QWidget):
         try:
             from ..vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
-            cm.load()
             for conn in cm.list_connections():
                 label = conn.label or conn.host
                 scheme_upper = conn.scheme.upper()

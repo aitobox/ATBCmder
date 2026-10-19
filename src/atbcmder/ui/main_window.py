@@ -17,7 +17,7 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
-from PySide6.QtGui import QAction, QKeySequence, QKeyEvent
+from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QKeyEvent
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
@@ -42,6 +42,7 @@ from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
 from ..core.toolbar_manager import ToolbarManager, ToolbarItem
 from ..core.macros import expand_macros
+from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
 from ..core.operation_log import (
     actual_log_path,
     LogCategory,
@@ -671,12 +672,8 @@ class MainWindow(QMainWindow):
         self.left_panel.active_item_changed.connect(self._on_active_item_changed)
         self.right_panel.active_item_changed.connect(self._on_active_item_changed)
 
-        # Periodic background memory compaction timer (every 60 seconds)
-        from ..platform.macos_memory import compact_memory
-        self._memory_compaction_timer = QTimer(self)
-        self._memory_compaction_timer.setInterval(60000)
-        self._memory_compaction_timer.timeout.connect(compact_memory)
-        self._memory_compaction_timer.start()
+        # One app-owned scheduler; no unconditional GC during startup or idle.
+        self._memory_reclaim = get_memory_reclaim_coordinator(QApplication.instance())
 
         # Update Semantic prompt when path changes
         self.left_panel.path_changed.connect(lambda _: self._update_cmd_prompt())
@@ -3011,11 +3008,11 @@ class MainWindow(QMainWindow):
                 )
 
     def _show_viewer(self, viewer) -> None:
-        """Show a non-modal viewer window and track it so GC doesn't destroy it.
-
-        Closed windows are pruned from the list each time a new viewer opens,
-        keeping memory usage bounded.
-        """
+        """Own a newly created, disposable viewer until its accepted close."""
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
+        # Removing Python tracking alone leaves a parent-owned Qt window alive,
+        # including its native backing store. Reusable viewers bypass this helper.
+        viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         # Prune already-closed or deleted windows
         valid_viewers = []
         for v in self._open_viewers:
@@ -3029,8 +3026,7 @@ class MainWindow(QMainWindow):
         def _on_viewer_closed(v=viewer) -> None:
             if v in self._open_viewers:
                 self._open_viewers.remove(v)
-            from ..platform.macos_memory import compact_memory
-            QTimer.singleShot(200, compact_memory)
+            reclaimer.request_reclaim(ReclaimReason.VIEWER_CLOSED)
 
         if hasattr(viewer, "closed"):
             viewer.closed.connect(_on_viewer_closed)
@@ -3052,6 +3048,7 @@ class MainWindow(QMainWindow):
         Closed windows are pruned from the list immediately upon closing or each time
         a new editor opens, keeping memory usage bounded.
         """
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         valid_editors = []
         for e in self._open_editors:
             try:
@@ -3065,8 +3062,7 @@ class MainWindow(QMainWindow):
         def _on_editor_closed(e=editor) -> None:
             if e in self._open_editors:
                 self._open_editors.remove(e)
-            from ..platform.macos_memory import compact_memory
-            QTimer.singleShot(200, compact_memory)
+            reclaimer.request_reclaim(ReclaimReason.EDITOR_CLOSED)
 
         if hasattr(editor, "closed"):
             editor.closed.connect(_on_editor_closed)
@@ -8497,12 +8493,23 @@ class MainWindow(QMainWindow):
 
         self._position_license_badge()
 
-    def closeEvent(self, event) -> None:
+    def _should_quit_after_close(self) -> bool:
+        """Preserve non-exiting/test window closes on the shared QApplication."""
+        is_test_env = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
+        return not getattr(self, "_skip_app_quit", False) and not is_test_env
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
+        with reclaimer.suspend():
+            self._close_event(event)
+
+    def _close_event(self, event: QCloseEvent) -> None:
         if hasattr(self, "_tutorial_engine") and self._tutorial_engine and self._tutorial_engine.is_running:
             self._tutorial_engine.stop()
 
         # Check for active file operations before closing
-        if self._has_active_operations():
+        has_active_operations = self._has_active_operations()
+        if has_active_operations:
             count = len(self._background_ops) + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Exit"))
@@ -8518,7 +8525,12 @@ class MainWindow(QMainWindow):
             if msg.exec() != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
-            # User confirmed — cancel all operations and do cleanup
+
+        # Exit is committed after confirmation, before cancellation pumps events.
+        # aboutToQuit remains the fallback; non-exiting closes only suspend.
+        if self._should_quit_after_close():
+            get_memory_reclaim_coordinator(QApplication.instance()).stop()
+        if has_active_operations:
             self._cancel_all_operations()
 
         try:
@@ -8628,8 +8640,7 @@ class MainWindow(QMainWindow):
         # since we set quitOnLastWindowClosed(False) for the tray icon to work.
         # We use QTimer.singleShot to ensure the event loop finishes processing the close event safely.
         # Tests can set win._skip_app_quit = True to prevent killing the shared QApplication.
-        is_test_env = "pytest" in sys.modules or bool(os.environ.get("PYTEST_CURRENT_TEST"))
-        if event.isAccepted() and not getattr(self, "_skip_app_quit", False) and not is_test_env:
+        if event.isAccepted() and self._should_quit_after_close():
             self.hide()
             QTimer.singleShot(0, QApplication.instance().quit)
 

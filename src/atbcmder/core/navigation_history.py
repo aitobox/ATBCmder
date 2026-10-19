@@ -42,17 +42,17 @@ class NavigationHistory(QObject):
         """Add *path* to history, clearing forward stack."""
         if self._current is not None and path == self._current:
             if selection is not None:
-                self._selection_cache[self._current] = selection
+                self.save_selection(self._current, selection)
             if cursor:
-                self._cursor_cache[self._current] = cursor
+                self.save_cursor(self._current, cursor)
             self._touch_recent(path)
             return
 
         # Save selection for current path
         if self._current and selection is not None:
-            self._selection_cache[self._current] = selection
+            self.save_selection(self._current, selection)
         if self._current and cursor:
-            self._cursor_cache[self._current] = cursor
+            self.save_cursor(self._current, cursor)
 
         if self._current:
             self._back_stack.append(self._current)

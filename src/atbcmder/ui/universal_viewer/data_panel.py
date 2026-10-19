@@ -60,7 +60,6 @@ class DataPanel(BaseViewerPanel):
         super().__init__(parent)
         self.setObjectName("DataPanel")
 
-        self._raw_data: Any = None
         self._all_items: list[QTreeWidgetItem] = []
 
         self._setup_ui()
@@ -231,12 +230,14 @@ class DataPanel(BaseViewerPanel):
                 with open(filepath, "r", encoding="utf-8", errors="replace") as f:
                     data = json.load(f)
 
-            self._raw_data = data
+            updates_enabled = self.tree.updatesEnabled()
             self.tree.setUpdatesEnabled(False)
-            root_item = self.tree.invisibleRootItem()
-            self._build_tree(data, root_item, depth=0, path="")
-            self.tree.expandToDepth(1)
-            self.tree.setUpdatesEnabled(True)
+            try:
+                root_item = self.tree.invisibleRootItem()
+                self._build_tree(data, root_item, depth=0, path="")
+                self.tree.expandToDepth(1)
+            finally:
+                self.tree.setUpdatesEnabled(updates_enabled)
 
             total_nodes = len(self._all_items)
             self.summary_label.setText(tr("%d items") % total_nodes)
@@ -353,7 +354,6 @@ class DataPanel(BaseViewerPanel):
         self.filter_edit.clear()
         self.tree.clear()
         self._all_items.clear()
-        self._raw_data = None
         self.summary_label.setText("")
 
     def retranslate_ui(self) -> None:

@@ -241,6 +241,8 @@ class TextPanel(BaseViewerPanel):
         # 1. Main Code & Text Viewer Widget
         self.code_viewer = CodeViewerWidget(self)
         self.code_viewer.setReadOnly(True)
+        # Programmatic stream/tail appends still record undo in a read-only widget.
+        self.code_viewer.setUndoRedoEnabled(False)
         self.code_viewer.apply_viewer_settings()
         self.setFocusProxy(self.code_viewer)
         # Backward-compatible alias
@@ -951,9 +953,9 @@ class TextPanel(BaseViewerPanel):
         self, content: str, bytes_read: int, is_eof: bool, gen: Optional[int] = None
     ) -> None:
         """Append newly loaded chunk to the end of the text viewer seamlessly."""
-        self._is_streaming = False
         if gen is not None and gen != self._load_generation:
             return
+        self._is_streaming = False
         if bytes_read <= 0:
             self._stream_eof = True
             return

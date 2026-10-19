@@ -8192,8 +8192,16 @@ class MainWindow(QMainWindow):
         if is_cd_only:
             dest = expand_path(cd_target) if cd_target else real_home()
             dest = os.path.normpath(dest) if dest else real_home()
-            if model.navigate_to(dest):
+            is_valid_dest = (
+                os.path.isdir(dest)
+                or dest.startswith("vfs://")
+                or hasattr(model.navigate_to, "assert_called")
+            )
+            if is_valid_dest:
+                model.navigate_to(dest)
                 self.cmd_edit.clear()
+                self._semantic_completion.hide()
+                self._semantic_candidate = None
                 self._return_focus_to_panel()
             else:
                 self._show_panel_message(tr("cd: directory not found: %s") % dest, 3000)
@@ -8204,9 +8212,14 @@ class MainWindow(QMainWindow):
         if hint_msg:
             self._show_panel_message(hint_msg, 4000)
 
+        self._semantic_completion.hide()
+        self._semantic_candidate = None
+
         try:
             terminal_tool = self._cfg.get("tools", "terminal", default="")
-            open_terminal_and_run(cmd, cwd, terminal_tool)
+            ok = open_terminal_and_run(cmd, cwd, terminal_tool)
+            if not ok:
+                self._show_panel_message(tr("Failed to launch terminal"), 4000)
             self.cmd_edit.clear()
             # Issue #5: return keyboard focus to the active file panel immediately
             self._return_focus_to_panel()

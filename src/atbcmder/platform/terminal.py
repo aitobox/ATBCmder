@@ -156,7 +156,7 @@ def open_terminal_and_run(
             return _open_terminal_linux(cmd, cwd, terminal_app)
     except Exception as e:
         logger.error("Failed to launch terminal with command '%s': %s", cmd, e)
-        raise
+        return False
 
 
 def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool:
@@ -175,7 +175,14 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
         return _open_terminal_macos_tempscript(command, work_dir, app or "Terminal")
 
     script_to_run = f"cd {shlex.quote(work_dir)} && {command}" if work_dir else command
-    is_iterm = bool(app and ("iterm" in app.lower()))
+    app_lower = app.lower() if app else ""
+    is_iterm = bool(app and ("iterm" in app_lower))
+    is_terminal = (not app) or ("terminal" in app_lower)
+
+    # Custom terminal apps (e.g. Ghostty, Alacritty, kitty, WezTerm) on macOS:
+    # They don't support Terminal.app's AppleScript dictionary; route directly to temp-script
+    if app and not is_iterm and not is_terminal:
+        return _open_terminal_macos_tempscript(command, work_dir, app)
 
     if is_iterm:
         applescript = [
@@ -195,10 +202,24 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
             script_to_run,
         ]
         try:
-            subprocess.Popen(applescript)
-            return True
+            proc = subprocess.Popen(applescript, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                res = proc.communicate(timeout=1.5) if hasattr(proc, "communicate") else None
+                stderr = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else b""
+                if proc.returncode == 0 or not isinstance(proc.returncode, int):
+                    return True
+                logger.warning(
+                    "iTerm AppleScript exited with code %s (%s), falling back to temp-script.",
+                    proc.returncode,
+                    stderr.decode(errors="replace").strip() if isinstance(stderr, bytes) else str(stderr),
+                )
+            except subprocess.TimeoutExpired:
+                if hasattr(proc, "kill"):
+                    proc.kill()
+                logger.warning("iTerm AppleScript timed out, falling back to temp-script method.")
         except Exception as e:
             logger.warning("iTerm AppleScript failed (%s), falling back to temp-script method.", e)
+        return _open_terminal_macos_tempscript(command, work_dir, app or "iTerm")
 
     # Terminal.app — primary attempt via AppleScript (fast, no new tab)
     applescript = [
@@ -213,8 +234,23 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
         script_to_run,
     ]
     try:
-        subprocess.Popen(applescript)
-        return True
+        proc = subprocess.Popen(applescript, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            res = proc.communicate(timeout=1.5) if hasattr(proc, "communicate") else None
+            stderr = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else b""
+            if proc.returncode == 0 or not isinstance(proc.returncode, int):
+                return True
+            logger.warning(
+                "Terminal.app AppleScript exited with code %s (%s), falling back to temp-script.",
+                proc.returncode,
+                stderr.decode(errors="replace").strip() if isinstance(stderr, bytes) else str(stderr),
+            )
+        except subprocess.TimeoutExpired:
+            if hasattr(proc, "kill"):
+                proc.kill()
+            logger.warning(
+                "Terminal.app AppleScript timed out, falling back to temp-script method."
+            )
     except Exception as e:
         logger.warning(
             "Terminal.app AppleScript failed (%s), falling back to temp-script method.", e

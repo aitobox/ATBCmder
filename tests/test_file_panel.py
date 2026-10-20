@@ -751,4 +751,132 @@ def test_main_window_show_context_menu_has_new_folder(qtbot, tmp_path):
     assert "win_mkdir" in called
 
 
+def test_file_panel_create_context_menu_has_new_file(qtbot, tmp_path):
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.core.i18n import tr
+
+    (tmp_path / "file.txt").touch()
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+
+    called = []
+    panel.cmd_EditNew = lambda: called.append("panel_newfile")
+
+    # 1. Foreground menu (file selected)
+    menu_fg = panel._create_context_menu(background=False)
+    actions_fg = list(menu_fg.actions())
+    action_texts_fg = [a.text() for a in actions_fg]
+    assert any("New File" in text or tr("New File") in text for text in action_texts_fg)
+
+    mkdir_idx = next(i for i, a in enumerate(actions_fg) if "New Folder" in a.text() or tr("New Folder") in a.text())
+    newfile_idx = next(i for i, a in enumerate(actions_fg) if "New File" in a.text() or tr("New File") in a.text())
+    assert newfile_idx == mkdir_idx + 1
+
+    newfile_act = actions_fg[newfile_idx]
+    assert newfile_act.shortcut().toString() == "Shift+F4"
+    newfile_act.trigger()
+    assert "panel_newfile" in called
+
+    # 2. Background menu (empty space)
+    called.clear()
+    menu_bg = panel._create_context_menu(background=True)
+    actions_bg = list(menu_bg.actions())
+    action_texts_bg = [a.text() for a in actions_bg]
+    assert any("New File" in text or tr("New File") in text for text in action_texts_bg)
+
+    mkdir_bg_idx = next(i for i, a in enumerate(actions_bg) if "New Folder" in a.text() or tr("New Folder") in a.text())
+    newfile_bg_idx = next(i for i, a in enumerate(actions_bg) if "New File" in a.text() or tr("New File") in a.text())
+    assert newfile_bg_idx == mkdir_bg_idx + 1
+
+    newfile_act_bg = actions_bg[newfile_bg_idx]
+    assert newfile_act_bg.shortcut().toString() == "Shift+F4"
+    newfile_act_bg.trigger()
+    assert "panel_newfile" in called
+
+
+def test_main_window_show_context_menu_has_new_file(qtbot, tmp_path):
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.i18n import tr
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    called = []
+    win.cmd_EditNew = lambda: called.append("win_newfile")
+
+    # 1. Foreground context menu
+    menu_fg = win.show_context_menu(pos=None, panel=win.left_panel, background=False, exec_menu=False)
+    assert menu_fg is not None
+    actions_fg = list(menu_fg.actions())
+    action_texts_fg = [a.text() for a in actions_fg]
+    assert any("New File" in text or tr("New File") in text for text in action_texts_fg)
+
+    mkdir_idx = next(i for i, a in enumerate(actions_fg) if "New Folder" in a.text() or tr("New Folder") in a.text())
+    newfile_idx = next(i for i, a in enumerate(actions_fg) if "New File" in a.text() or tr("New File") in a.text())
+    assert newfile_idx == mkdir_idx + 1
+
+    act_fg = actions_fg[newfile_idx]
+    assert act_fg.shortcut().toString() == "Shift+F4"
+    act_fg.trigger()
+    assert "win_newfile" in called
+
+    # 2. Background context menu
+    called.clear()
+    menu_bg = win.show_context_menu(pos=None, panel=win.left_panel, background=True, exec_menu=False)
+    assert menu_bg is not None
+    actions_bg = list(menu_bg.actions())
+    action_texts_bg = [a.text() for a in actions_bg]
+    assert any("New File" in text or tr("New File") in text for text in action_texts_bg)
+
+    mkdir_bg_idx = next(i for i, a in enumerate(actions_bg) if "New Folder" in a.text() or tr("New Folder") in a.text())
+    newfile_bg_idx = next(i for i, a in enumerate(actions_bg) if "New File" in a.text() or tr("New File") in a.text())
+    assert newfile_bg_idx == mkdir_bg_idx + 1
+
+    act_bg = actions_bg[newfile_bg_idx]
+    assert act_bg.shortcut().toString() == "Shift+F4"
+    act_bg.trigger()
+    assert "win_newfile" in called
+
+    # Ensure no duplicate "New" submenu in background menu
+    assert not any(a.menu() is not None and ("New" in a.text() or tr("New") in a.text()) for a in actions_bg)
+
+
+def test_cmd_edit_new_behavior(qtbot, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QInputDialog, QMessageBox
+    from atbcmder.ui.main_window import MainWindow
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    win.left_panel.current_model()._path = str(tmp_path)
+    opened_editors = []
+    monkeypatch.setattr(win, "_open_editor", lambda path: opened_editors.append(path))
+
+    # Case 1: Cancel input dialog
+    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *args, **kwargs: ("", False)))
+    win.cmd_EditNew()
+    assert len(opened_editors) == 0
+
+    # Case 2: Create new file successfully
+    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *args, **kwargs: ("test_created.txt", True)))
+    win.cmd_EditNew()
+    target = tmp_path / "test_created.txt"
+    assert target.exists()
+    assert len(opened_editors) == 1
+    assert opened_editors[0] == str(target)
+
+    # Case 3: Conflicting directory name exists
+    sub_dir = tmp_path / "existing_dir"
+    sub_dir.mkdir()
+    critical_shown = []
+    monkeypatch.setattr(QMessageBox, "critical", staticmethod(lambda *args, **kwargs: critical_shown.append(args)))
+    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *args, **kwargs: ("existing_dir", True)))
+    opened_editors.clear()
+
+    win.cmd_EditNew()
+    assert len(critical_shown) == 1
+    assert len(opened_editors) == 0
+
+
+
 

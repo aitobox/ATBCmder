@@ -79,6 +79,10 @@ class ThumbnailView(QListView):
         # Selection policy — matches FileTableView
         self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
 
+        # Mouse tracking for card hover highlights
+        self.setMouseTracking(True)
+        self.viewport().setMouseTracking(True)
+
         # Custom delegate for thumbnails (card highlight, checkmark, rename)
         self.setItemDelegate(ThumbnailItemDelegate(self))
 
@@ -536,6 +540,10 @@ class ThumbnailView(QListView):
         super().mouseReleaseEvent(event)
         if event.button() == Qt.MouseButton.LeftButton and not getattr(self, "_is_background_click", False):
             QTimer.singleShot(0, self._check_and_show_selection_tooltip)
+
+    def leaveEvent(self, event) -> None:
+        self.viewport().update()
+        super().leaveEvent(event)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         from atbcmder.ui.drag_helper import DragPayloadHelper

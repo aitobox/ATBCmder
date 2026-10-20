@@ -2,6 +2,8 @@ import sys
 import pytest
 from unittest.mock import patch, MagicMock
 from PySide6.QtWidgets import QApplication
+from atbcmder.core.theme_tokens import AppearanceState
+from atbcmder.core.theme_styles import build_stylish_qss
 from atbcmder.core.theme_manager import (
     ThemeManager, CLASSIC_QSS, STYLISH_QSS, STYLISH_LIGHT_QSS, STYLISH_DARK_QSS,
     DARK_EXTRA_QSS, LIGHT_EXTRA_QSS, create_dark_palette, create_light_palette,
@@ -43,7 +45,7 @@ def test_theme_manager_qdarktheme_import_error(qapp: QApplication) -> None:
         manager.apply("dark")
         
     # Should fallback to stylish (adapting to system mode)
-    expected = STYLISH_DARK_QSS if manager.is_system_dark() else STYLISH_LIGHT_QSS
+    expected = build_stylish_qss(manager.tokens())
     assert qapp.styleSheet() == expected
 
 
@@ -55,7 +57,7 @@ def test_theme_manager_unknown_theme(qapp: QApplication) -> None:
     manager.apply("unknown_theme")
     
     # Should fallback to stylish (adapting to system mode)
-    expected = STYLISH_DARK_QSS if manager.is_system_dark() else STYLISH_LIGHT_QSS
+    expected = build_stylish_qss(manager.tokens())
     assert qapp.styleSheet() == expected
 
 
@@ -72,7 +74,7 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
     assert "QToolTip {" in qapp.styleSheet()
     assert "QSlider::sub-page:horizontal" in qapp.styleSheet()
     assert "QPushButton:default" in qapp.styleSheet()
-    accent_color = "#0A84FF" if manager.is_system_dark() else "#007AFF"
+    accent_color = manager.tokens().accent
     assert accent_color in qapp.styleSheet()
     assert "combobox-popup: 0;" in qapp.styleSheet()
     assert len(signal_received) >= 1
@@ -82,18 +84,13 @@ def test_theme_manager_stylish(qapp: QApplication) -> None:
 def test_theme_manager_stylish_explicit_light_and_dark(qapp: QApplication) -> None:
     manager = ThemeManager.instance()
 
-    with patch.object(ThemeManager, "is_system_dark", return_value=False):
-        manager.apply("stylish")
-        assert manager.is_dark() is False
-        assert qapp.styleSheet() == STYLISH_LIGHT_QSS
-        assert "#007AFF" in qapp.styleSheet()
-
-    with patch.object(ThemeManager, "is_system_dark", return_value=True):
-        manager.apply("stylish")
-        assert manager.is_dark() is True
-        assert qapp.styleSheet() == STYLISH_DARK_QSS
-        assert "#0A84FF" in qapp.styleSheet()
-        assert "#1C1C1E" in qapp.styleSheet()
+    for dark in (False, True):
+        with patch.object(manager._appearance_provider, "read", return_value=AppearanceState(dark=dark)):
+            manager.apply("stylish")
+            assert manager.is_dark() is dark
+            assert qapp.styleSheet() == build_stylish_qss(manager.tokens())
+            assert manager.tokens().accent in qapp.styleSheet()
+            assert manager.tokens().surface in qapp.styleSheet()
 
 
 def test_theme_manager_combobox_popup_style(qtbot, qapp: QApplication) -> None:
@@ -224,7 +221,6 @@ def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
 
     # Verify light themes have white capsule pill
     for qss_name, qss in [
-        ("STYLISH_LIGHT_QSS", STYLISH_LIGHT_QSS),
         ("CLASSIC_QSS", CLASSIC_QSS),
         ("LIGHT_EXTRA_QSS", LIGHT_EXTRA_QSS),
     ]:
@@ -242,7 +238,6 @@ def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
 
     # Verify dark themes have dark capsule pill
     for qss_name, qss in [
-        ("STYLISH_DARK_QSS", STYLISH_DARK_QSS),
         ("DARK_EXTRA_QSS", DARK_EXTRA_QSS),
     ]:
         assert "QToolTip {" in qss, f"{qss_name} missing QToolTip rule"

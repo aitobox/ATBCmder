@@ -59,6 +59,7 @@ atbcmder = [
     "resources/*.xml",
     "resources/icons/*.png",
     "resources/icons/lucide/*.svg",
+    "resources/icons/monochrome/*.svg",
     "locale/**/*.mo",
     "locale/**/*.po",
 ]

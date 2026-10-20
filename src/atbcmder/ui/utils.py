@@ -41,14 +41,14 @@ _LUCIDE_DIR = Path(__file__).parent.parent / "resources" / "icons" / "lucide"
 # maxsize=128 comfortably covers all 81 project SVGs × 2 dark-mode states
 # with headroom; 512 was wildly over-provisioned (~25 MB of dead QIcon slots).
 @lru_cache(maxsize=128)
-def _render_svg_icon(svg_path: str, dark: bool, size: int) -> QIcon:
+def _render_svg_icon(svg_path: str, dark: bool, size: int, color: str | None = None) -> QIcon:
     """Render a Lucide SVG at *size*×*size*, tinting currentColor appropriately.
 
     Stroke colour follows Apple HIG toolbar icon appearance:
       • Light mode: #1C1C1E  (near-black, matches system label colour)
       • Dark mode:  #EBEBF0  (near-white, matches dark label colour)
     """
-    hex_color = "#EBEBF0" if dark else "#1C1C1E"
+    hex_color = color or ("#EBEBF0" if dark else "#1C1C1E")
 
     svg_bytes = Path(svg_path).read_bytes()
     # Replace currentColor with the resolved hex colour
@@ -149,6 +149,8 @@ _CMD_LUCIDE_MAP: dict[str, str] = {
     "cm_view":           "document-preview",
     "cm_edit":           "document-edit",
     "cm_fileproperties": "document-properties",
+    "cm_properties":     "document-properties",
+    "cm_about":          "document-properties",
     "cm_search":         "edit-find",
     "cm_targetequalsource": "folder-target-equal",
 }
@@ -196,6 +198,22 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
       5. Legacy PNG file by command_id
       6. Empty QIcon()
     """
+    if icon_name and Path(icon_name).is_file():
+        return QIcon(icon_name)
+    from ..core.theme_manager import ThemeManager
+    manager = ThemeManager.instance()
+    if manager.get_theme() == "stylish":
+        names = [_LUCIDE_MAP.get(icon_name, icon_name)] if icon_name else []
+        if command_id:
+            names.append(_CMD_LUCIDE_MAP.get(command_id.lower()))
+        for name in names:
+            if name:
+                path = _LUCIDE_DIR.parent / "monochrome" / f"{name}.svg"
+                if path.is_file():
+                    return _render_svg_icon(str(path), manager.is_dark(), size, manager.tokens().text)
+        if command_id:
+            return generate_fallback_icon(command_id, size)
+
     # --- 1. Lucide via icon_name (direct or mapped) ---
     if icon_name:
         lucide_name = _LUCIDE_MAP.get(icon_name, icon_name)
@@ -280,6 +298,8 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
         initials = "CMD"
 
     dark = _is_dark_mode()
+    from ..core.theme_manager import ThemeManager
+    monochrome = ThemeManager.instance().get_theme() == "stylish"
     bg_color = QColor("#3A3A3C") if dark else QColor("#E5E5EA")
     border_color = QColor("#545458") if dark else QColor("#C7C7CC")
     text_color = QColor("#FFFFFF") if dark else QColor("#1C1C1E")
@@ -302,7 +322,8 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
 
             painter.setBrush(QBrush(bg_color))
             painter.setPen(QPen(border_color, 1.0))
-            painter.drawRoundedRect(rect, radius, radius)
+            if not monochrome:
+                painter.drawRoundedRect(rect, radius, radius)
 
             font = QFont("SF Pro Text", -1)
             font.setStyleHint(QFont.StyleHint.SansSerif)
@@ -310,7 +331,7 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
             font_size = max(7, int(s * 0.36))
             font.setPixelSize(font_size)
             painter.setFont(font)
-            painter.setPen(text_color)
+            painter.setPen(QColor(ThemeManager.instance().tokens().text) if monochrome else text_color)
             painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initials)
 
             painter.end()
@@ -330,6 +351,8 @@ def get_app_icon_by_name(name: str, size: int = 24) -> QIcon:
 def invalidate_icon_cache() -> None:
     """Clear the SVG render cache (e.g. after theme/palette change)."""
     _render_svg_icon.cache_clear()
+    from .icons import clear_symbol_icon_cache
+    clear_symbol_icon_cache()
 
 
 

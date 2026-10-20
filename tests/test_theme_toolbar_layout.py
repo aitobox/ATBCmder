@@ -1,0 +1,69 @@
+"""Toolbar defaults and native overflow preserve action identity."""
+from unittest.mock import patch
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QToolButton
+from atbcmder.core.config import Config
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.toolbar_manager import ToolbarManager, ToolbarItem, ToolbarDef
+from atbcmder.ui.main_window import MainWindow
+
+
+def test_stylish_default_groups_and_saved_layout():
+    cfg = Config()
+    cfg.set("ui", "theme", "stylish")
+    manager = ToolbarManager()
+    items = manager.get_toolbar("main").items
+    assert [item.command_id for item in items[:3]] == ["cm_Refresh", "cm_RunTerm", "cm_Exchange"]
+    assert [item.command_id for item in items[4:7]] == ["cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView"]
+    assert [item.command_id for item in items[8:12]] == ["cm_Copy", "cm_Move", "cm_MkDir", "cm_FileSearch"]
+    assert items[-1].item_type == "menu" and items[-1].tooltip == "More"
+    assert any(item.command_id == "cm_SyncDirs" for item in items[-1].children)
+    manager.save("main")
+    cfg.save()
+    cfg.load()
+    manager.load()
+    assert manager.get_toolbar("main").items[-1].children[-1].command_id == items[-1].children[-1].command_id
+    cfg.set("ui", "theme", "classic")
+    manager.load()
+    assert manager.get_toolbar("main").items[2].command_id == "cm_Exchange"
+
+
+def test_native_overflow_preserves_nested_actions_and_external_args(qtbot):
+    ThemeManager.instance().apply("stylish")
+    win = MainWindow()
+    qtbot.addWidget(win)
+    nested = ToolbarItem(item_type="menu", tooltip="Tools", children=[
+        ToolbarItem(item_type="menu", tooltip="Nested", children=[
+            ToolbarItem(item_type="external", command_id="echo", command_args='--keep "a b"'),
+            ToolbarItem(command_id="cm_FlatView"),
+        ])])
+    items = [ToolbarItem(command_id="cm_Refresh") for _ in range(30)] + [nested]
+    win.toolbar_mgr._toolbars["main"] = ToolbarDef(items=items)
+    win.populate_toolbar()
+    win.resize(1000, 700)
+    win.show()
+    qtbot.wait(50)
+    assert not hasattr(win, "_overflow_btn")
+    extension = win.main_toolbar.findChild(QToolButton, "qt_toolbar_ext_button")
+    assert extension and extension.isVisible()
+    original = next(a for a in win.main_toolbar.actions() if a.menu())
+    extension.click()
+    qtbot.wait(50)
+    # Qt can expand the toolbar in-place on macOS instead of opening a menu.
+    popup = extension.menu()
+    if popup:
+        assert original in popup.actions()
+    else:
+        assert win.main_toolbar.widgetForAction(original).isVisible()
+    assert win.main_toolbar.widgetForAction(original).defaultAction().menu() is original.menu()
+    children = original.menu().actions()[0].menu().actions()
+    children[1].setChecked(True)
+    children[1].setEnabled(False)
+    assert children[1].isChecked() and not children[1].isEnabled()
+    with patch('atbcmder.ui.main_window.QProcess.startDetached') as launch:
+        children[0].trigger()
+        launch.assert_called_once_with("echo", ["--keep", "a b"])
+    assert win.status_bar_widget._compact
+    win.resize(1400, 800)
+    qtbot.wait(50)
+    assert not win.status_bar_widget._compact

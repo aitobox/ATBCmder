@@ -9,6 +9,7 @@ import inspect
 import logging
 import os
 import platform
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -18,7 +19,7 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
-from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QKeyEvent
+from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
@@ -29,6 +30,8 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.config import Config
+from ..core.theme_manager import ThemeManager
+from ..core.toolbar_appearance import ToolbarMetrics
 from ..core import i18n
 from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
@@ -796,40 +799,37 @@ class MainWindow(QMainWindow):
         self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.main_toolbar)
 
         # Setup license status badge anchored to the far right of main_toolbar
-        self._license_badge = QLabel(self.main_toolbar)
+        self._license_badge = QToolButton(self.main_toolbar)
         self._license_badge.setCursor(Qt.PointingHandCursor)
-        self._license_badge.mousePressEvent = lambda e: self._open_paywall_dialog()
-
-        # Connect toolbar resize to keep the badge pinned to the far right
-        self._orig_toolbar_resize = self.main_toolbar.resizeEvent
-        self.main_toolbar.resizeEvent = self._on_main_toolbar_resize
+        self._license_badge.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self._license_badge.clicked.connect(self._open_paywall_dialog)
 
         from ..core.license_service import get_license_service, LicenseState
         self._license_svc = get_license_service()
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
 
-        # Setup overflow "»" button — shown when toolbar items are clipped due to narrow width
-        self._overflow_btn = QToolButton(self.main_toolbar)
-        self._overflow_btn.setObjectName("toolbar_overflow_btn")  # stable id for tests
-        self._overflow_btn.setText("»")
-        self._overflow_btn.setToolTip(tr("More toolbar actions"))
-        self._overflow_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self._overflow_btn.setAutoRaise(True)
-        self._overflow_btn.setStyleSheet(
-            "QToolButton { font-size: 14px; font-weight: bold; border: 1px solid transparent;"
-            " border-radius: 4px; padding: 1px 4px; background: transparent; }"
-            " QToolButton:hover { background: rgba(0,122,255,0.10); border-color: rgba(0,122,255,0.25); }"
-            " QToolButton::menu-indicator { width: 0px; }"  # hide the default arrow
-        )
-        self._overflow_btn.hide()
-        self._overflow_menu = QMenu(self._overflow_btn)
-        self._overflow_btn.setMenu(self._overflow_menu)
-
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
         self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._toolbar_aux_actions = []
+        spacer = QWidget(self.main_toolbar)
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        for widget, label, callback in (
+            (spacer, "", None),
+            (self.status_bar_widget, tr("System Status (Click for details)"), self.status_bar_widget.toggle_popup),
+            (self._license_badge, tr("License"), self._open_paywall_dialog),
+        ):
+            action = QWidgetAction(self.main_toolbar)
+            action.setProperty("toolbar_aux", True)
+            action.setDefaultWidget(widget)
+            action.setText(label)
+            if callback:
+                action.triggered.connect(callback)
+            self._toolbar_aux_actions.append(action)
+        from .toolbar_layout import ToolbarLayoutController
+        self._toolbar_layout_controller = ToolbarLayoutController(self.main_toolbar, self.status_bar_widget, self._license_badge, self)
         self._position_toolbar_right_widgets()
         self._system_status_panel = None
         self._disk_analyze_panel = None
@@ -973,6 +973,14 @@ class MainWindow(QMainWindow):
         self._check_for_updates_on_startup()
         self._update_view_actions_state()
         self._init_complete = True
+        ThemeManager.instance().theme_changed.connect(self._on_appearance_changed)
+
+    def _on_appearance_changed(self, theme: str) -> None:
+        if not getattr(self, "_init_complete", False):
+            return
+        self.apply_toolbar_appearance()
+        self.apply_middle_toolbar_appearance()
+        self._update_license_badge(self._license_svc.check())
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration.
@@ -1582,6 +1590,10 @@ class MainWindow(QMainWindow):
         # Also clear _cmd_actions to avoid holding stale references to deleted
         # C++ QAction objects which would cause RuntimeError on next access.
         for action in self.main_toolbar.actions():
+            if action.property("toolbar_aux"):
+                continue
+            if action.menu():
+                _safe_delete_later(action.menu())
             widget = self.main_toolbar.widgetForAction(action)
             if widget:
                 if hasattr(self, "status_bar_widget") and widget is self.status_bar_widget:
@@ -1607,32 +1619,6 @@ class MainWindow(QMainWindow):
                     spacer = QWidget()
                     spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
                     self.main_toolbar.addWidget(spacer)
-                elif item.item_type == "menu":
-                    btn = QToolButton(self)
-                    btn.setText(item.tooltip or "")
-                    if item.icon_name:
-                        icon_sz = self._toolbar_metrics().icon_size
-                        btn.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
-                    btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-                    menu = QMenu(btn)
-                    for child in item.children:
-                        action = self._create_toolbar_action(child, menu)
-                        if action:
-                            menu.addAction(action)
-                    btn.setMenu(menu)
-                    btn.setToolTip("")
-                    cid = item.command_id
-                    data = get_tooltip_data(cid) if cid else None
-                    if not data and item.tooltip:
-                        data = TooltipData(
-                            title=tr(item.tooltip),  # i18n: dynamic
-                            description="",
-                            shortcut="",
-                            doc_url="https://cmder.aitobox.com/docs",
-                        )
-                    if data:
-                        attach_rich_tooltip(btn, data)
-                    self.main_toolbar.addWidget(btn)
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:
@@ -1652,8 +1638,16 @@ class MainWindow(QMainWindow):
                                 )
                             if data:
                                 attach_rich_tooltip(tb_widget, data)
+                            else:
+                                tb_widget.setAccessibleName(action.text())
+                                tb_widget.setAccessibleDescription(action.statusTip())
+                            if action.menu() and isinstance(tb_widget, QToolButton):
+                                tb_widget.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
 
-        # Position right-side HUD widgets (System Status capsule & License badge)
+        for auxiliary in getattr(self, "_toolbar_aux_actions", []):
+            self.main_toolbar.addAction(auxiliary)
+
+        # Qt now owns placement and overflow for all actions.
         self._position_toolbar_right_widgets()
 
         if hasattr(self, '_update_view_actions_state'):
@@ -1707,7 +1701,7 @@ class MainWindow(QMainWindow):
 
         icon_sz = self._toolbar_metrics().icon_size
         if item.item_type == "menu":
-            menu = QMenu(item.tooltip or "", parent)
+            menu = QMenu(tr(item.label_override or item.tooltip or ""), parent)  # i18n: dynamic
             if item.icon_name:
                 menu.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
             for child in item.children:
@@ -1719,7 +1713,7 @@ class MainWindow(QMainWindow):
         if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
             return None
 
-        icon = get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
+        icon = QIcon(item.icon_path) if item.icon_path else get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
         if icon.isNull() and (item.label_override or item.tooltip or item.command_id):
             fallback_text = item.label_override or item.tooltip or item.command_id or ""
             icon = generate_fallback_icon(fallback_text, size=icon_sz)
@@ -1727,7 +1721,7 @@ class MainWindow(QMainWindow):
         # Use description for tooltip/statustip if possible
         description = item.tooltip
         if not description and item.command_id:
-            global_info = get_registry().get_info(item.command_id)
+            global_info = get_registry().get_info(CMD_ALIASES.get(item.command_id, item.command_id))
             if global_info and global_info.description:
                 description = global_info.description
         if not description:
@@ -1778,7 +1772,12 @@ class MainWindow(QMainWindow):
             status=LogStatus.INFORMATION,
             respect_status_filter=False,
         )
-        detached_result = QProcess.startDetached(command, args.split())
+        try:
+            arguments = shlex.split(args)
+        except ValueError as exc:
+            QMessageBox.warning(self, tr("Error"), str(exc))
+            return
+        detached_result = QProcess.startDetached(command, arguments)
         if isinstance(detached_result, tuple):
             success = bool(detached_result[0])
         else:
@@ -8468,96 +8467,15 @@ class MainWindow(QMainWindow):
         dlg = PaywallDialog(self)
         dlg.exec()
 
-    def _on_main_toolbar_resize(self, event) -> None:
-        if hasattr(self, "_orig_toolbar_resize") and self._orig_toolbar_resize:
-            self._orig_toolbar_resize(event)
-        self._position_toolbar_right_widgets()
-
     def _position_toolbar_right_widgets(self) -> None:
-        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar.
-
-        Also detects clipped toolbar actions and shows/hides the overflow ">>" button accordingly.
-        """
-        if not hasattr(self, "main_toolbar") or self.main_toolbar is None:
-            return
-
-        tb_w = self.main_toolbar.width()
-        tb_h = self.main_toolbar.height()
-        right_offset = 8
-
-        # 1. License badge (pinned to the far right)
-        if hasattr(self, "_license_badge") and self._license_badge is not None and not self._license_badge.isHidden():
-            self._license_badge.adjustSize()
-            b_w = self._license_badge.width()
-            b_h = self._license_badge.height()
-            self._license_badge.move(max(0, tb_w - right_offset - b_w), max(0, (tb_h - b_h) // 2))
-            self._license_badge.raise_()
-            right_offset += b_w + 8
-
-        # 2. System status capsule (pinned immediately to the left of the license badge)
-        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
-            if getattr(self, "_status_widget_visible", True):
-                self.status_bar_widget.adjustSize()
-                sb_w = self.status_bar_widget.width()
-                sb_h = self.status_bar_widget.height()
-                self.status_bar_widget.move(max(0, tb_w - right_offset - sb_w), max(0, (tb_h - sb_h) // 2))
-                self.status_bar_widget.show()
-                self.status_bar_widget.raise_()
-                right_offset += sb_w + 8
-            else:
-                self.status_bar_widget.hide()
-
-        # 3. Overflow ">>" button — detect clipped actions, position left of HUD widgets
-        if hasattr(self, "_overflow_btn") and self._overflow_btn is not None:
-            # The right boundary that toolbar buttons must not exceed
-            available_right = tb_w - right_offset - 4
-
-            # Collect actions that are visually clipped (their widget lies beyond the available area)
-            overflow_actions: list = []
-            if tb_w > 0:
-                for action in self.main_toolbar.actions():
-                    if action.isSeparator():
-                        continue
-                    widget = self.main_toolbar.widgetForAction(action)
-                    if widget is None:
-                        # Spacer or similar — check by geometry via action geometry
-                        geo = self.main_toolbar.actionGeometry(action)
-                        if geo.right() > available_right:
-                            # spacers beyond boundary: nothing to add to menu, just skip
-                            pass
-                        continue
-                    # Widget is clipped if its right edge exceeds the available boundary
-                    if widget.geometry().right() > available_right:
-                        overflow_actions.append(action)
-
-            if overflow_actions:
-                # Rebuild overflow menu fresh each time to stay in sync
-                self._overflow_menu.clear()
-                for action in overflow_actions:
-                    # Clone action into menu: reuse icon, text, tooltip, and connection
-                    menu_action = self._overflow_menu.addAction(action.icon(), action.text() or action.toolTip())
-                    menu_action.setToolTip(action.toolTip())
-                    menu_action.setEnabled(action.isEnabled())
-                    # Connect to the same triggered signal handler
-                    menu_action.triggered.connect(action.trigger)
-
-                # Size and position the overflow button
-                self._overflow_btn.adjustSize()
-                ov_w = max(self._overflow_btn.width(), 28)
-                ov_h = min(self._overflow_btn.height(), tb_h - 4)
-                self._overflow_btn.setFixedSize(ov_w, ov_h)
-                self._overflow_btn.move(max(0, tb_w - right_offset - ov_w - 4), max(0, (tb_h - ov_h) // 2))
-                self._overflow_btn.show()
-                self._overflow_btn.raise_()
-                right_offset += ov_w + 8
-            else:
-                self._overflow_btn.hide()
-
-        # Update toolbar layout contents margin so standard action buttons do not overlap
-        if self.main_toolbar.layout():
-            m = self.main_toolbar.layout().contentsMargins()
-            if m.right() != right_offset:
-                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), right_offset, m.bottom())
+        """Refresh compactness; QToolBar handles placement and overflow."""
+        controller = getattr(self, "_toolbar_layout_controller", None)
+        if controller:
+            controller.update()
+        auxiliary = getattr(self, "_toolbar_aux_actions", [])
+        if auxiliary:
+            auxiliary[1].setVisible(getattr(self, "_status_widget_visible", True))
+            auxiliary[2].setVisible(bool(self._license_badge.property("license_available")))
 
     def _position_license_badge(self) -> None:
         """Compatibility wrapper for _position_toolbar_right_widgets."""
@@ -8568,6 +8486,7 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "_license_badge") or self._license_badge is None:
             return
 
+        self._license_badge.setProperty("license_available", state in (LicenseState.LICENSED, LicenseState.TRIAL_ACTIVE, LicenseState.TRIAL_EXPIRED))
         if state == LicenseState.LICENSED:
             self._license_badge.setText(f" 🟢 {tr('Pro')} ")
             self._license_badge.setToolTip(tr("ATBCmder Pro (Lifetime License) — Click to view"))
@@ -8596,6 +8515,11 @@ class MainWindow(QMainWindow):
         else:
             self._license_badge.setVisible(False)
 
+        if ThemeManager.instance().get_theme() == "stylish":
+            t = ThemeManager.instance().tokens()
+            self._license_badge.setText(self._license_badge.text().replace("🟢", "").replace("🟡", "").replace("🔴", "").strip())
+            self._license_badge.setStyleSheet(f"QToolButton {{ color: {t.secondary}; background: transparent; border: 1px solid transparent; padding: 3px 8px; }} QToolButton:focus {{ border-color: {t.focus}; }} QToolButton:hover {{ background: {t.hover}; }}")
+        self._license_badge.setAccessibleName(self._license_badge.toolTip() or tr("License"))
         self._position_license_badge()
 
     def _should_quit_after_close(self) -> bool:

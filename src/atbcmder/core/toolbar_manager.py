@@ -7,7 +7,7 @@ Multiple toolbars are supported (main, middle, top, bottom).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 from typing import Any, Literal, Optional
 
 from atbcmder.core.config import Config
@@ -95,7 +95,9 @@ class ToolbarManager:
                 if isinstance(tb_data, dict):
                     name = tb_data.get("name", "unknown")
                     items = []
-                    for item_data in tb_data.get("items", []):
+                    for item_data in tb_data.get("items", []) or []:
+                        if not isinstance(item_data, dict):
+                            continue
                         valid_kwargs = {
                             k: v for k, v in item_data.items()
                             if k in ToolbarItem.__dataclass_fields__
@@ -129,7 +131,7 @@ class ToolbarManager:
                 "name": tb.name,
                 "visible": tb.visible,
                 "items": [
-                    {k: v for k, v in item.__dict__.items() if v is not None}
+                    {k: v for k, v in asdict(item).items() if v is not None}
                     for item in tb.items
                 ],
             }
@@ -151,7 +153,7 @@ class ToolbarManager:
                     "name": tb.name,
                     "visible": tb.visible,
                     "items": [
-                        {k: v for k, v in item.__dict__.items() if v is not None}
+                        {k: v for k, v in asdict(item).items() if v is not None}
                         for item in tb.items
                     ],
                 })
@@ -194,6 +196,19 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_FileProperties", icon_name="document-properties"),
             ],
         )
+        if Config().get("ui", "theme", default="stylish") == "stylish":
+            original = {item.command_id: item for item in self._toolbars["main"].items if item.command_id}
+            self._toolbars["main"].items = [
+                *(original[c] for c in ("cm_Refresh", "cm_RunTerm", "cm_Exchange")),
+                ToolbarItem(item_type="separator"),
+                *(original[c] for c in ("cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView")),
+                ToolbarItem(item_type="separator"),
+                *(original[c] for c in ("cm_Copy", "cm_Move", "cm_MkDir", "cm_FileSearch")),
+                ToolbarItem(item_type="menu", tooltip="More", icon_name="more", children=[
+                    original[c] for c in ("cm_PackFiles", "cm_ExtractFiles", "cm_Rename", "cm_MultiRename",
+                                          "cm_SyncDirs", "cm_View", "cm_Edit", "cm_Delete", "cm_FileProperties",
+                                          "cm_FlatView", "cm_ChangeDirToRoot", "cm_ChangeDirToParent")]),
+            ]
         self._toolbars["middle"] = ToolbarDef(
             name="middle",
             visible=True,

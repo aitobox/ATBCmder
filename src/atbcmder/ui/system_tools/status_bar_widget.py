@@ -40,17 +40,37 @@ class StatusBarWidget(QWidget):
 
         self.setMinimumWidth(280)
         self.setMaximumWidth(360)
-        self.setFixedHeight(28)
+        self.setMinimumHeight(28)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self._compact = False
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         self._build_ui()
 
         # Companion floating popup (lazy-initialized on demand)
         self._popup: Optional[StatusPopup] = None
+        self.retranslate_ui()
 
     def sizeHint(self) -> QSize:
         """Return preferred compact size."""
-        return QSize(320, 28)
+        return QSize(32 if self._compact else 320, max(28, self.fontMetrics().height() + 8))
+
+    def set_compact(self, compact: bool) -> None:
+        if self._compact == compact:
+            return
+        self._compact = compact
+        self.container.setVisible(not compact)
+        self.compact_button.setVisible(compact)
+        self.setMinimumWidth(32 if compact else 280)
+        self.setMaximumWidth(32 if compact else 360)
+        self.updateGeometry()
+
+    def keyPressEvent(self, event) -> None:
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+            self.toggle_popup()
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     @property
     def popup(self) -> StatusPopup:
@@ -93,6 +113,13 @@ class StatusBarWidget(QWidget):
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.setSpacing(0)
         root_layout.addWidget(self.container)
+        self.compact_button = QToolButton(self)
+        from ..utils import get_action_icon
+        self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
+        self.compact_button.setMinimumSize(32, 28)
+        self.compact_button.clicked.connect(self.toggle_popup)
+        root_layout.addWidget(self.compact_button)
+        self.compact_button.hide()
 
         layout = QHBoxLayout(self.container)
         layout.setContentsMargins(6, 2, 6, 2)
@@ -155,7 +182,7 @@ class StatusBarWidget(QWidget):
         self.close_btn = QToolButton(self.container)
         self.close_btn.setObjectName("statusCloseBtn")
         self.close_btn.setText("×")
-        self.close_btn.setFixedSize(14, 14)
+        self.close_btn.setFixedSize(20, 20)
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.setToolTip(tr("Hide System Monitor"))
         self.close_btn.setStyleSheet(
@@ -234,6 +261,10 @@ class StatusBarWidget(QWidget):
         self.setToolTip(tr("System Status (Click for details)"))
         if hasattr(self, "close_btn"):
             self.close_btn.setToolTip(tr("Hide System Monitor"))
+        self.setAccessibleName(tr("System Status (Click for details)"))
+        self.compact_button.setAccessibleName(self.accessibleName())
+        self.compact_button.setToolTip(self.accessibleName())
+        self.close_btn.setAccessibleName(tr("Hide System Monitor"))
         if self._popup:
             self._popup.retranslate_ui()
 

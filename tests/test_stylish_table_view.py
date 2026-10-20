@@ -32,14 +32,14 @@ def test_mac_file_item_delegate_typography(qtbot):
     idx_size = model.index(0, 2)
     opt_size = QStyleOptionViewItem()
     delegate.initStyleOption(opt_size, idx_size)
-    assert opt_size.font.styleHint() == QFont.StyleHint.Monospace
+    assert opt_size.font.styleHint() != QFont.StyleHint.Monospace
     assert bool(opt_size.displayAlignment & Qt.AlignmentFlag.AlignRight)
 
     # Column 3 (Modified Date)
     idx_date = model.index(0, 3)
     opt_date = QStyleOptionViewItem()
     delegate.initStyleOption(opt_date, idx_date)
-    assert opt_date.font.styleHint() == QFont.StyleHint.Monospace
+    assert opt_date.font.styleHint() != QFont.StyleHint.Monospace
 
     # Column 0 (Name)
     idx_name = model.index(0, 0)

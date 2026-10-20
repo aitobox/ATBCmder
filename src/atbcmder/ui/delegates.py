@@ -1,3 +1,4 @@
+"""File item delegates, inline rename handling and content tooltips."""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect
@@ -11,7 +12,7 @@ from PySide6.QtWidgets import (
     QApplication,
 )
 
-from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase
+from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase, QIcon, QPixmap, QPen
 from atbcmder.core.config import Config
 
 
@@ -25,42 +26,72 @@ def safe_hide_tooltip() -> None:
                 w.hide()
 
 
+def source_index(index: QModelIndex) -> QModelIndex:
+    """Unwrap any proxy chain without guessing source row numbers."""
+    while index.isValid() and hasattr(index.model(), "mapToSource"):
+        index = index.model().mapToSource(index)
+    return index
+
+
+def _row_state(option: QStyleOptionViewItem, index: QModelIndex):
+    from PySide6.QtWidgets import QStyle
+    from .file_row_style import RowState
+    source = source_index(index)
+    model = source.model()
+    widget = option.widget
+    focused = widget.hasFocus() if widget else bool(option.state & QStyle.StateFlag.State_HasFocus)
+    if widget and not focused:
+        parent = widget.parentWidget()
+        while parent and not hasattr(parent, "quick_search_overlay"):
+            parent = parent.parentWidget()
+        if parent:
+            overlay = parent.quick_search_overlay
+            focus = QApplication.focusWidget()
+            focused = bool(focus and overlay.isVisible() and (focus is overlay.edit or overlay.isAncestorOf(focus)))
+    # State_Active reflects native window activation; headless delegate callers have no widget.
+    active = bool(widget.window().isActiveWindow()) if widget and widget.window().isVisible() else True
+    return RowState(
+        current=source.row() == getattr(model, "_active_row", -1) or bool(option.state & QStyle.StateFlag.State_Selected),
+        marked=source.row() in getattr(model, "_selected", set()),
+        hovered=index.row() == getattr(widget, "_hovered_row", -1) or bool(option.state & QStyle.StateFlag.State_MouseOver),
+        focused=focused, active_window=active,
+        drop_target=index.row() == getattr(widget, "_drop_target_row", -1),
+    )
+
+
+def _dim_cut_icon(option: QStyleOptionViewItem, index: QModelIndex) -> None:
+    source = source_index(index)
+    model = source.model()
+    entry = model.entry_at(source.row()) if hasattr(model, "entry_at") else None
+    clipboard = getattr(Config(), "clipboard_service", None)
+    if not entry or not clipboard or option.icon.isNull() or not clipboard.is_path_cut(entry.path):
+        return
+    size = option.decorationSize
+    if not size.isValid():
+        return
+    original = option.icon.pixmap(size)
+    faded = QPixmap(original.size())
+    faded.setDevicePixelRatio(original.devicePixelRatio())
+    faded.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(faded)
+    painter.setOpacity(.5)
+    painter.drawPixmap(0, 0, original)
+    painter.end()
+    option.icon = QIcon(faded)
+
+
 class RenameDelegate(QStyledItemDelegate):
     """Custom delegate to handle visual cut feedback (opacity) and prevent QAbstractItemView from intercepting Home/End keys while renaming."""
     
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
     ) -> None:
-        path = None
-        model = index.model()
-        if hasattr(model, "mapToSource"):
-            source_index = model.mapToSource(index)
-            source_model = model.sourceModel()
-            if hasattr(source_model, "entry_at"):
-                entry = source_model.entry_at(source_index.row())
-                if entry:
-                    path = entry.path
-        elif hasattr(model, "entry_at"):
-            entry = model.entry_at(index.row())
-            if entry:
-                path = entry.path
-
-        is_cut = False
-        if path:
-            try:
-                cfg = Config()
-                if hasattr(cfg, "clipboard_service") and cfg.clipboard_service:
-                    is_cut = cfg.clipboard_service.is_path_cut(path)
-            except Exception:
-                is_cut = False
-
-        if is_cut:
-            painter.save()
-            painter.setOpacity(0.5)
-            super().paint(painter, option, index)
-            painter.restore()
-        else:
-            super().paint(painter, option, index)
+        from PySide6.QtWidgets import QStyle
+        opt = QStyleOptionViewItem(option)
+        self.initStyleOption(opt, index)
+        _dim_cut_icon(opt, index)
+        style = opt.widget.style() if opt.widget else QApplication.style()
+        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
 
     def createEditor(
         self, parent: QWidget, option: QStyleOptionViewItem, index: QModelIndex
@@ -200,244 +231,65 @@ def _get_monospace_families() -> list[str]:
 
 
 class MacFileItemDelegate(RenameDelegate):
-    """
-    Delegate providing macOS native UI style rounded inset row selection
-    and typography polish for file table views.
-    """
+    """Draw each semantic state once, then let Qt render icon and text."""
     CORNER_RADIUS = 5
     INSET_MARGIN_X = 4
 
-    def initStyleOption(
-        self, option: QStyleOptionViewItem, index: QModelIndex
-    ) -> None:
+    def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         super().initStyleOption(option, index)
-        col = index.column()
-        # Size (column 2) and Modified date (column 3)
-        if col in (2, 3):
-            font = option.font
-            font.setStyleHint(QFont.StyleHint.Monospace)
-            font.setFamilies(_get_monospace_families())
-            option.font = font
-            if col == 2:  # Size column alignment
-                option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        from ..core.fs_model import COL_IDX
+        if index.column() == COL_IDX.get("size", 2):
+            option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        # OpenType tabular numerals are available only in newer Qt releases.
+        if index.column() in (COL_IDX.get("size", 2), COL_IDX.get("modified", 3)) and hasattr(option.font, "setFeature"):
+            option.font.setFeature(QFont.Tag.fromString("tnum"), 1)
 
-    def paint(
-        self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
-    ) -> None:
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         from PySide6.QtWidgets import QStyle
-        from PySide6.QtCore import QRect
-
+        from ..core.theme_manager import ThemeManager
+        from ..core.fs_model import COL_IDX
+        from .file_row_style import resolve_row_style
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
-
-        model = index.model()
-        row = index.row()
-        is_active_row = False
-        is_marked = False
-
-        if hasattr(model, "mapToSource"):
-            src_idx = model.mapToSource(index)
-            src_model = model.sourceModel()
-            if hasattr(src_model, "_active_row"):
-                is_active_row = (src_idx.row() == src_model._active_row)
-            if hasattr(src_model, "_selected"):
-                is_marked = (src_idx.row() in src_model._selected)
-        else:
-            if hasattr(model, "_active_row"):
-                is_active_row = (row == model._active_row)
-            if hasattr(model, "_selected"):
-                is_marked = (row in model._selected)
-
-        is_selected_state = bool(option.state & QStyle.StateFlag.State_Selected)
-        is_highlighted = is_active_row or is_selected_state
-
-        hovered_row = getattr(option.widget, "_hovered_row", -1) if option.widget else -1
-        is_hovered = (row == hovered_row) if hovered_row >= 0 else False
-
-        is_focused = False
-        if option.widget:
-            is_focused = option.widget.hasFocus()
-            if not is_focused:
-                from PySide6.QtWidgets import QApplication
-                parent_w = option.widget.parent()
-                while parent_w and not hasattr(parent_w, "quick_search_overlay"):
-                    parent_w = parent_w.parent()
-                if parent_w and hasattr(parent_w, "quick_search_overlay"):
-                    overlay = parent_w.quick_search_overlay
-                    focus_w = QApplication.focusWidget()
-                    if overlay.isVisible() and (focus_w is overlay.edit or overlay.isAncestorOf(focus_w)):
-                        is_focused = True
-        else:
-            is_focused = bool(option.state & QStyle.StateFlag.State_HasFocus)
-
-        def _is_dark() -> bool:
-            try:
-                from ..core.theme_manager import ThemeManager
-                if ThemeManager.instance().is_dark():
-                    return True
-            except Exception:
-                pass
-            if option.widget:
-                return option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
-            return option.palette.color(QPalette.ColorRole.Base).lightness() < 128
-
-        dark_mode = _is_dark()
-
-        if is_highlighted and is_focused:
-            painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-
-            if is_marked:
-                if dark_mode:
-                    bg_color = QColor("#0A60CC" if is_hovered else "#0050B3")
-                else:
-                    bg_color = QColor("#0A6DE0" if is_hovered else "#005FCE")
-                border_color = QColor("#003C8A" if dark_mode else "#004DB8")
+        state = _row_state(option, index)
+        tokens = ThemeManager.instance().tokens()
+        row = resolve_row_style(tokens, state)
+        painter.save()
+        painter.fillRect(opt.rect, QColor(row.background))
+        if row.outline:
+            painter.setPen(QPen(QColor(row.outline), 2 if state.drop_target else 1))
+            rect = opt.rect.adjusted(0, 1, 0, -1)
+            painter.drawLine(rect.topLeft(), rect.topRight())
+            painter.drawLine(rect.bottomLeft(), rect.bottomRight())
+            widget = opt.widget
+            if widget and hasattr(widget, "horizontalHeader"):
+                header = widget.horizontalHeader()
+                columns = [header.logicalIndex(i) for i in range(header.count()) if not header.isSectionHidden(header.logicalIndex(i))]
             else:
-                if dark_mode:
-                    bg_color = QColor("#2491FF" if is_hovered else "#0A84FF")
-                else:
-                    bg_color = QColor("#1A87FF" if is_hovered else "#007AFF")
-                border_color = QColor("#0071E3" if dark_mode else "#0062D2")
-            text_color = QColor("#FFFFFF")
-
-            rect = option.rect
-            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
-
-            # Continuous fill across all cells without gaps
-            painter.fillRect(cell_rect, bg_color)
-
-            # Top and bottom continuous border
-            painter.setPen(border_color)
-            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
-            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
-
-            # Left border on first column
-            if index.column() == 0:
-                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
-
-            # Right border on last visible column
-            total_cols = model.columnCount() if model else 1
-            if index.column() == total_cols - 1:
-                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
-
-            painter.restore()
-
-            opt.state |= QStyle.StateFlag.State_Selected
-            opt.state &= ~QStyle.StateFlag.State_HasFocus
-            opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, text_color)
-            # Clear background brush so base paint does not overwrite custom background
-            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-
-            super().paint(painter, opt, index)
-        elif is_highlighted and not is_focused:
-            # macOS Finder-style inactive panel selection
-            painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-
-            if is_marked:
-                if dark_mode:
-                    bg_color = QColor("#253D5C" if is_hovered else "#1E334D")
-                else:
-                    bg_color = QColor("#C4D8EE" if is_hovered else "#D0E0F2")
-                border_color = QColor("#2D4B70" if dark_mode else "#B0C8E4")
-                text_color = QColor("#99CCFF" if dark_mode else "#003875")
-            else:
-                if dark_mode:
-                    bg_color = QColor("#353E4C" if is_hovered else "#2C3440")
-                else:
-                    bg_color = QColor("#D9DFE8" if is_hovered else "#E4E9F0")
-                border_color = QColor("#3D4958" if dark_mode else "#D0D8E2")
-                text_color = QColor("#F5F7FA" if dark_mode else "#1D1D1F")
-
-            rect = option.rect
-            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
-            painter.fillRect(cell_rect, bg_color)
-            painter.setPen(border_color)
-            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
-            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
-
-            if index.column() == 0:
-                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
-            total_cols = model.columnCount() if model else 1
-            if index.column() == total_cols - 1:
-                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
-
-            painter.restore()
-
-            opt.state &= ~QStyle.StateFlag.State_Selected
-            opt.state &= ~QStyle.StateFlag.State_HasFocus
-            opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
-            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-            super().paint(painter, opt, index)
-        elif is_marked:
-            painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-            if dark_mode:
-                bg_color = QColor("#223B5A" if is_hovered else "#1A2F47")
-            else:
-                bg_color = QColor("#D0E2F4" if is_hovered else "#DCEAF8")
-            border_color = QColor("#2A4B73" if dark_mode else "#99C2EC")
-            text_color = QColor("#99CCFF" if dark_mode else "#003875")
-
-            rect = option.rect
-            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
-            painter.fillRect(cell_rect, bg_color)
-            painter.setPen(border_color)
-            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
-            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
-
-            if index.column() == 0:
-                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
-            total_cols = model.columnCount() if model else 1
-            if index.column() == total_cols - 1:
-                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
-
-            painter.restore()
-
-            opt.state &= ~QStyle.StateFlag.State_Selected
-            opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
-            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-            super().paint(painter, opt, index)
-        elif is_hovered:
-            painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-            bg_color = QColor(255, 255, 255, 12) if dark_mode else QColor(0, 0, 0, 9)
-            border_color = QColor(255, 255, 255, 25) if dark_mode else QColor(0, 0, 0, 20)
-
-            rect = option.rect
-            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
-            painter.fillRect(cell_rect, bg_color)
-            painter.setPen(border_color)
-            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
-            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
-
-            if index.column() == 0:
-                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
-            total_cols = model.columnCount() if model else 1
-            if index.column() == total_cols - 1:
-                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
-
-            painter.restore()
-
-            opt.state &= ~QStyle.StateFlag.State_Selected
-            opt.state &= ~QStyle.StateFlag.State_HasFocus
-            opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-            super().paint(painter, opt, index)
-        else:
-            opt.state &= ~QStyle.StateFlag.State_Selected
-            opt.state &= ~QStyle.StateFlag.State_HasFocus
-            opt.state &= ~QStyle.StateFlag.State_MouseOver
-            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-            super().paint(painter, opt, index)
+                columns = list(range(index.model().columnCount()))
+            if columns and index.column() == columns[0]:
+                painter.drawLine(rect.topLeft(), rect.bottomLeft())
+            if columns and index.column() == columns[-1]:
+                painter.drawLine(rect.topRight(), rect.bottomRight())
+        opt.state &= ~(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_MouseOver)
+        for role in (QPalette.ColorRole.Text, QPalette.ColorRole.WindowText, QPalette.ColorRole.HighlightedText):
+            opt.palette.setColor(QPalette.ColorGroup.All, role, QColor(row.foreground))
+        opt.backgroundBrush = QBrush(QColor(row.background))
+        if index.column() == COL_IDX.get("name", 0):
+            # Reserve the same space on every name so batch marks never shift text.
+            badge = QRect(opt.rect.left() + 5, opt.rect.center().y() - 6, 12, 12)
+            opt.rect.adjust(22, 0, 0, 0)
+            if row.show_mark:
+                painter.setBrush(QColor(row.foreground))
+                painter.setPen(Qt.PenStyle.NoPen)
+                painter.drawRoundedRect(badge, 2, 2)
+                painter.setPen(QPen(QColor(row.background), 1.6))
+                painter.drawLine(badge.left() + 2, badge.top() + 6, badge.left() + 5, badge.top() + 9)
+                painter.drawLine(badge.left() + 5, badge.top() + 9, badge.left() + 10, badge.top() + 3)
+        _dim_cut_icon(opt, index)
+        style = opt.widget.style() if opt.widget else QApplication.style()
+        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+        painter.restore()
 
 
 class MacComboBoxDelegate(QStyledItemDelegate):
@@ -497,145 +349,39 @@ class MacComboBoxDelegate(QStyledItemDelegate):
 
 
 class ThumbnailItemDelegate(RenameDelegate):
-    """
-    Delegate providing card-style selection and focus rendering for ThumbnailView.
-    Renders rounded card background, selection accent, checkmark badge, and focus ring.
-    """
+    """Thumbnails consume the same current, marked and hover state as tables."""
     CORNER_RADIUS = 6
 
-    def paint(
-        self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
-    ) -> None:
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         from PySide6.QtWidgets import QStyle
-        from PySide6.QtCore import QRect
-        from PySide6.QtGui import QPen
-
+        from ..core.theme_manager import ThemeManager
+        from .file_row_style import resolve_row_style
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
-
-        model = index.model()
-        row = index.row()
-        is_active_row = False
-        is_marked = False
-
-        if hasattr(model, "mapToSource"):
-            src_idx = model.mapToSource(index)
-            src_model = model.sourceModel()
-            if hasattr(src_model, "_active_row"):
-                is_active_row = (src_idx.row() == src_model._active_row)
-            if hasattr(src_model, "_selected"):
-                is_marked = (src_idx.row() in src_model._selected)
-        else:
-            if hasattr(model, "_active_row"):
-                is_active_row = (row == model._active_row)
-            if hasattr(model, "_selected"):
-                is_marked = (row in model._selected)
-
-        is_selected_state = bool(opt.state & QStyle.StateFlag.State_Selected)
-        is_selected = is_marked or is_selected_state
-
-        is_focused = False
-        if option.widget:
-            is_focused = option.widget.hasFocus()
-        else:
-            is_focused = bool(opt.state & QStyle.StateFlag.State_HasFocus)
-
-        is_dark = False
-        try:
-            from ..core.theme_manager import ThemeManager
-            if ThemeManager.instance().is_dark():
-                is_dark = True
-        except Exception:
-            pass
-        if not is_dark and option.widget:
-            is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
-
-        card_rect = opt.rect.adjusted(2, 2, -2, -2)
-        is_hovered = bool(opt.state & QStyle.StateFlag.State_MouseOver)
-
+        state = _row_state(option, index)
+        row = resolve_row_style(ThemeManager.instance().tokens(), state)
         painter.save()
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
-
-        if is_selected:
-            # Card background and border for selected thumbnail
-            if is_dark:
-                bg_color = QColor(10, 132, 255, 85 if is_hovered else 60)
-                border_color = QColor(10, 132, 255, 230 if is_hovered else 200)
-                badge_bg = QColor("#0A84FF")
-                badge_fg = QColor("#FFFFFF")
-                text_color = QColor("#99CCFF")
-            else:
-                bg_color = QColor(0, 122, 255, 55 if is_hovered else 38)
-                border_color = QColor(0, 122, 255, 210 if is_hovered else 180)
-                badge_bg = QColor("#007AFF")
-                badge_fg = QColor("#FFFFFF")
-                text_color = QColor("#004085")
-
-            if is_active_row and is_focused:
-                border_pen = QPen(border_color, 2.0)
-            else:
-                border_pen = QPen(border_color, 1.5)
-
-            painter.setPen(border_pen)
-            painter.setBrush(bg_color)
-            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
-
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
-            opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
-
-        elif is_active_row and is_focused:
-            # Focus outline for active cursor
-            focus_border = QColor("#0A84FF" if is_dark else "#007AFF")
-            if is_hovered:
-                hover_bg = QColor(255, 255, 255, 12) if is_dark else QColor(0, 0, 0, 9)
-                painter.setBrush(hover_bg)
-            else:
-                painter.setBrush(Qt.BrushStyle.NoBrush)
-            painter.setPen(QPen(focus_border, 1.5, Qt.PenStyle.DashLine))
-            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
-
-        elif is_hovered:
-            # Subtle neutral hover card with 1px soft border
-            if is_dark:
-                hover_bg = QColor(255, 255, 255, 12)
-                hover_border = QColor(255, 255, 255, 36)
-            else:
-                hover_bg = QColor(0, 0, 0, 9)
-                hover_border = QColor(0, 0, 0, 31)
-            painter.setPen(QPen(hover_border, 1.0))
-            painter.setBrush(hover_bg)
-            painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
-
-        painter.restore()
-
-        opt.state &= ~QStyle.StateFlag.State_Selected
-        opt.state &= ~QStyle.StateFlag.State_HasFocus
-        opt.state &= ~QStyle.StateFlag.State_MouseOver
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        card = opt.rect.adjusted(2, 2, -2, -2)
+        painter.setBrush(QColor(row.background))
+        painter.setPen(QPen(QColor(row.outline), 2) if row.outline else Qt.PenStyle.NoPen)
+        painter.drawRoundedRect(card, 6, 6)
+        opt.state &= ~(QStyle.StateFlag.State_Selected | QStyle.StateFlag.State_HasFocus | QStyle.StateFlag.State_MouseOver)
+        opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, QColor(row.foreground))
         opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
-
-        # Paint icon and text
-        super().paint(painter, opt, index)
-
-        # Draw checkmark badge AFTER icon/text so it appears on top
-        if is_selected:
-            painter.save()
-            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
-
-            badge_size = 18
-            badge_rect = QRect(card_rect.right() - badge_size - 3, card_rect.top() + 3, badge_size, badge_size)
+        _dim_cut_icon(opt, index)
+        style = opt.widget.style() if opt.widget else QApplication.style()
+        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, opt.widget)
+        if row.show_mark:
+            badge = QRect(card.right() - 21, card.top() + 3, 18, 18)
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(badge_bg)
-            painter.drawEllipse(badge_rect)
-
-            check_pen = QPen(badge_fg, 1.8)
-            check_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-            check_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
-            painter.setPen(check_pen)
-            cx, cy = badge_rect.center().x(), badge_rect.center().y()
+            painter.setBrush(QColor(row.foreground))
+            painter.drawEllipse(badge)
+            painter.setPen(QPen(QColor(row.background), 2))
+            cx, cy = badge.center().x(), badge.center().y()
             painter.drawLine(cx - 4, cy, cx - 1, cy + 3)
-            painter.drawLine(cx - 1, cy + 3, cx + 4, cy - 3)
-
-            painter.restore()
+            painter.drawLine(cx - 1, cy + 3, cx + 5, cy - 3)
+        painter.restore()
 
 
 class ColorTagDelegate(QStyledItemDelegate):

@@ -84,12 +84,14 @@ class FileTableView(QTableView):
         self.setCornerButtonEnabled(False)
         self.setAlternatingRowColors(False)
         self.verticalHeader().setVisible(False)
-        self.verticalHeader().setDefaultSectionSize(24)
+        from .typography import row_height
+        self.verticalHeader().setDefaultSectionSize(row_height(self.font()))
 
         # Enable whole-row mouse hover tracking
         self.setMouseTracking(True)
         self.viewport().setMouseTracking(True)
         self._hovered_row: int = -1
+        self._drop_target_row: int = -1
 
         # Adjust headers
         header = self.horizontalHeader()
@@ -1002,6 +1004,8 @@ class FileTableView(QTableView):
         if hasattr(self, "_spring_timer") and self._spring_timer.isActive():
             self._spring_timer.stop()
         self._spring_target_dir = None
+        self._drop_target_row = -1
+        self.viewport().update()
 
     def _on_spring_timer_timeout(self) -> None:
         if self._spring_target_dir:
@@ -1036,6 +1040,8 @@ class FileTableView(QTableView):
                 if index.isValid():
                     entry = self.model().entry_at(index.row())
                     if entry and entry.is_dir and entry.name != "..":
+                        self._drop_target_row = index.row()
+                        self.viewport().update()
                         if self._spring_target_dir != entry.path:
                             self._spring_target_dir = entry.path
                             self._spring_timer.start(750)
@@ -2784,6 +2790,10 @@ class FilePanel(QWidget):
             self.btn_history.setIcon(get_symbol_icon("history", size=32))
             self.btn_equal.setIcon(get_symbol_icon("equal", size=32))
 
+        from .typography import row_height
+        for tab in self.tabs:
+            tab.table_view.verticalHeader().setDefaultSectionSize(row_height(tab.table_view.font()))
+            tab.table_view.viewport().update()
         if current_theme == "stylish":
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(MacFileItemDelegate(tab.table_view))

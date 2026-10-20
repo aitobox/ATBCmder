@@ -57,7 +57,7 @@ PYTHONPATH=src conda run -n ATBCmder python scripts/capture_theme_review.py \
 | wheel 构建 | `atbcmder-2.3.8-py3-none-any.whl` 成功 |
 | wheel 内容核验 | 72 个单色 SVG、31 个 MO 全部存在、可解析且与源文件逐字节一致 |
 
-测试命令完整列于[实施计划](../superpowers/plans/2026-10-20-default-theme-refinement.md)。完整项目测试与独立审查结果在收尾后补充于下方。
+测试命令完整列于[实施计划](../superpowers/plans/2026-10-20-default-theme-refinement.md)。完整项目测试与独立审查结果列于下方；逐任务记录见[执行日志](2026-10-20-default-theme-refinement-execution.md)。
 
 ## 验收矩阵与限制
 
@@ -84,4 +84,31 @@ PYTHONPATH=src conda run -n ATBCmder python scripts/capture_theme_review.py \
 
 ## 最终审查与完整回归
 
-待收尾验证。
+独立审查使用全新上下文，审查范围 `353998f3..6bd25883`；审查者只读源码、测试、截图并执行无 GUI 探针，没有修改工作区。结论为 0 项 Critical、7 项 Important、3 项 Minor。7 项 Important 均按对用户的实际影响保留原等级，并进入同一次修复。
+
+| 修复 | 复现与覆盖 |
+| --- | --- |
+| 系统通知覆盖显式 dark/light/classic token | `test_explicit_theme_tokens_survive_native_notification`，三个主题 |
+| HUD 局部颜色及两个持久入口图标不刷新 | `test_persistent_controls_refresh_with_appearance`，文字、监视器图标、导航图标 |
+| XML 数字布尔值覆盖显式 38/42 尺寸 | `test_numeric_explicit_toolbar_size_survives_xml`，真实 load/import |
+| 移动磁盘选择器后遗留 TopLeftCorner 引用 | `test_moving_drive_selector_releases_left_corner`，classic/quick view |
+| 参数解析损坏文件名引号和 Windows 反斜杠 | `test_external_macro_expansion_preserves_filename_quotes`、`test_external_windows_arguments_keep_backslashes`；先拆分模板，再逐参数展开宏 |
+| 提供器销毁后未清理原生观察者 | `test_native_observers_removed_when_provider_destroyed`；真实销毁 QObject 并调用已排队 block |
+| 28 pt 中文底部 F7 文字裁切 | `test_large_chinese_footer_labels_fit_actual_button_width`；按单个按钮分配宽度折叠 |
+| 完整回归额外发现的图片编辑器状态栏裁切 | `test_status_bar_buttons_no_overflow`，14/28 pt、深浅 QSS；状态栏与按钮改为可增长最小高度 |
+
+上述复现组合在修正前为 16 failed、1 passed（已加引号的宏模板兼容案例原本可用），修正后 17 passed；相关模块回归 81 passed。原有 hover 用例改为校验统一语义 token，工具栏用例改为检查 More 内重命名动作，路径布局用例改为等待异步模型和控件可见状态。
+
+完整测试首次运行：`2799 passed, 6 skipped, 6 failed`（484.56 s）。失败分别为两个旧 hover 颜色断言、一个旧工具栏布局断言、两个固定 30 ms 等待的路径布局断言，以及图片编辑器实际裁切。修正后的完整测试：**2821 passed, 6 skipped，455.91 s**，无失败。命令为 `PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/ -q`。`git diff --check` 无错误。
+
+### 延后的小项
+
+1. 文件名尺寸提示和截断提示的测量尚未包含新加的 22 px 标记槽，临界宽度可能省略文件名却不显示完整名称提示。
+2. 其他主题的授权徽章仍使用旧 QLabel 选择器，切换为 QToolButton 后旧徽章装饰样式不生效。
+3. 原地切换语言时，折叠路径按钮的提示与可访问名称仍可能保留旧语言。
+
+### 审查裁定
+
+既有选择统计的英中混排维持原状：该字符串和行为不是本分支新增，报告已明确列为基线限制；代价是中文用户仍会看到英文选择摘要。
+
+最终 wheel SHA-256：`8b16efb186c7392b5685b4391cd35f375747c6fd43cecff3cb9186b92779f156`。263 个 Python 源文件和全部 103 个 SVG/MO 资源已与 wheel 逐字节核对。

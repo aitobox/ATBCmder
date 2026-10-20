@@ -3,14 +3,26 @@ from __future__ import annotations
 
 import logging
 import sys
+import weakref
 from typing import Any
 
 from PySide6.QtCore import QObject, Qt, Signal, Slot
 from PySide6.QtWidgets import QApplication
+from shiboken6 import isValid
 
 from atbcmder.core.theme_tokens import AppearanceState
 
 logger = logging.getLogger(__name__)
+
+
+def _remove_native_observers(observers: list[tuple[Any, Any]]) -> None:
+    """Clean native tokens independently of the QObject's Python wrapper."""
+    while observers:
+        center, token = observers.pop()
+        try:
+            center.removeObserver_(token)
+        except (AttributeError, RuntimeError, TypeError):
+            logger.debug("Native appearance observer already unavailable", exc_info=True)
 
 
 class AppearanceProvider(QObject):
@@ -22,6 +34,8 @@ class AppearanceProvider(QObject):
         super().__init__(parent)
         self._running = False
         self._observers: list[tuple[Any, Any]] = []
+        observers = self._observers
+        self.destroyed.connect(lambda *_: _remove_native_observers(observers))
         self._hints: Any = None
         self._last: AppearanceState | None = None
         self._refresh_requested.connect(self._notify, Qt.ConnectionType.QueuedConnection)
@@ -87,13 +101,22 @@ class AppearanceProvider(QObject):
                     (AppKit.NSNotificationCenter.defaultCenter(), AppKit.NSSystemColorsDidChangeNotification),
                     (AppKit.NSWorkspace.sharedWorkspace().notificationCenter(), AppKit.NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification),
                 )
+                provider_ref = weakref.ref(self)
+
+                def native_changed(notification: Any) -> None:
+                    provider = provider_ref()
+                    if provider is not None and isValid(provider):
+                        provider.request_refresh()
+
                 for center, name in entries:
-                    token = center.addObserverForName_object_queue_usingBlock_(name, None, None, lambda notification: self.request_refresh())
+                    token = center.addObserverForName_object_queue_usingBlock_(name, None, None, native_changed)
                     self._observers.append((center, token))
             except (ImportError, AttributeError, RuntimeError, TypeError):
                 logger.debug("Native appearance notifications unavailable", exc_info=True)
 
     def stop(self) -> None:
+        if not self._running:
+            return
         self._running = False
         if self._hints is not None:
             try:
@@ -101,9 +124,13 @@ class AppearanceProvider(QObject):
             except (RuntimeError, TypeError):
                 pass
             self._hints = None
-        for center, token in self._observers:
-            center.removeObserver_(token)
-        self._observers.clear()
+        app = QApplication.instance()
+        if app is not None:
+            try:
+                app.aboutToQuit.disconnect(self.stop)
+            except (RuntimeError, TypeError):
+                pass
+        _remove_native_observers(self._observers)
 
     def request_refresh(self, *args: Any) -> None:
         self._refresh_requested.emit()

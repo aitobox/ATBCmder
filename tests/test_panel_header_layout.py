@@ -24,7 +24,9 @@ def test_compact_panel_header_long_path_rtl_and_large_font(qapp, qtbot, tmp_path
     panel.setLayoutDirection(Qt.LayoutDirection.RightToLeft if rtl else Qt.LayoutDirection.LeftToRight)
     panel.resize(width, 600)
     panel.show()
-    qtbot.wait(30)
+    qtbot.waitUntil(lambda: not panel.current_model().is_loading and any(
+        button.is_last and button.isVisible() for button in panel.breadcrumb_bar.findChildren(SegmentButton)
+    ))
     try:
         assert panel.breadcrumb_bar.current_path == str(path)
         assert panel.btn_up.width() >= 28

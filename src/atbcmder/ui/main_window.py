@@ -1798,7 +1798,9 @@ class MainWindow(QMainWindow):
             respect_status_filter=False,
         )
         try:
-            arguments = shlex.split(args)
+            template = item.command_args or ""
+            parts = QProcess.splitCommand(template) if sys.platform == "win32" else shlex.split(template)
+            arguments = [expand_macros(part, active_path, inactive_path, sel_name) for part in parts]
         except ValueError as exc:
             QMessageBox.warning(self, tr("Error"), str(exc))
             return
@@ -2975,8 +2977,9 @@ class MainWindow(QMainWindow):
         for _, button in self._fkey_buttons:
             button.setFont(font_for("caption", base))
             button.setMinimumHeight(max(28, button.fontMetrics().height() + 10))
-        required = sum(button.fontMetrics().horizontalAdvance(tr(msgid)) + 20 for msgid, button in self._fkey_buttons)  # i18n: dynamic
-        compact = required > max(200, self.width() - 32)
+        count = len(self._fkey_buttons)
+        available = max(1, (self.width() - 32 - self.fkeys_layout.spacing() * (count - 1)) // max(1, count))
+        compact = any(button.fontMetrics().horizontalAdvance(tr(msgid)) + 20 > available for msgid, button in self._fkey_buttons)  # i18n: dynamic
         for msgid, button in self._fkey_buttons:
             button.setText(msgid.split()[0] if compact else tr(msgid))  # i18n: dynamic
         self._update_cmd_prompt()

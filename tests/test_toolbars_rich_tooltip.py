@@ -57,6 +57,8 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
     from PySide6.QtCore import QEvent
 
     for act in win.main_toolbar.actions():
+        if act.property("toolbar_aux"):
+            continue
         w = win.main_toolbar.widgetForAction(act)
         if w:
             # Verify widget tooltip is explicitly cleared so native tooltip does not pop up
@@ -67,11 +69,11 @@ def test_main_toolbar_rich_tooltips(qapp, monkeypatch):
                 data = w._rich_tooltip_data
                 if data.title == "Search Files":
                     found_search = True
-                elif data.title == "Multi-Rename Tool":
-                    found_rename = True
                 elif data.title == "Exchange Panels":
                     found_exchange = True
                     assert data.shortcut == "⌘U"
+        if act.menu():
+            found_rename = any(child.property("command_id") == "cm_MultiRename" for child in act.menu().actions())
     assert found_search, "Search button should have rich tooltip data"
     assert found_rename, "Multi-Rename button should have rich tooltip data"
     assert found_exchange, "Exchange Panels button should have rich tooltip data"

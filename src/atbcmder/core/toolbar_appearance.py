@@ -14,7 +14,7 @@ def _integer(value: Any, fallback: int) -> int:
 
 
 def _boolean(value: Any) -> bool:
-    return value is True or (isinstance(value, str) and value.strip().lower() in ("true", "1", "yes"))
+    return (isinstance(value, (bool, int, float)) and value == 1) or (isinstance(value, str) and value.strip().lower() in ("true", "1", "yes"))
 
 
 def normalize_visual_config(raw: Mapping[str, Any]) -> tuple[dict[str, Any], bool]:

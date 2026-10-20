@@ -382,7 +382,7 @@ git diff --check
 
 构建产物留在工作区外。wheel 内容验证使用 zipfile 检查 `atbcmder/resources/icons/monochrome/` 全部被引用 SVG 和所有现有 `.mo` 的条目；缺一即失败。相关测试通过后，只因新增修改、失败或明确担忧扩大回归范围。
 
-- [ ] **Step 5: 整理交付并提交。** 记录人工矩阵、截图位置和命令结果，提交 `test(ui): verify refined theme flows and packaged resources`。根据用户选择的执行方式完成独立审查；审查覆盖规格一致性、现有行为与配置兼容。修复有证据的发现后仅重跑受影响检查，最后报告分支、提交、证据和限制；不自动合并或发布。
+- [x] **Step 5: 整理交付并提交。** 记录人工矩阵、截图位置和命令结果，提交 `test(ui): verify refined theme flows and packaged resources`。根据用户选择的执行方式完成独立审查；审查覆盖规格一致性、现有行为与配置兼容。修复有证据的发现后仅重跑受影响检查，最后报告分支、提交、证据和限制；不自动合并或发布。
 
 ## 计划自审与执行交接
 

@@ -51,6 +51,11 @@ class StatusBarWidget(QWidget):
         self._popup: Optional[StatusPopup] = None
         self.retranslate_ui()
         self._apply_visual_metrics()
+        from ...core.theme_manager import ThemeManager
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+
+    def _on_theme_changed(self, theme: str) -> None:
+        self._apply_visual_metrics()
 
     def sizeHint(self) -> QSize:
         """Return preferred compact size."""
@@ -63,6 +68,8 @@ class StatusBarWidget(QWidget):
         from ..typography import font_for
         font = font_for("caption", Config().get("ui", "font_size", default=14))
         t = ThemeManager.instance().tokens()
+        from ..utils import get_action_icon
+        self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
         for label in self.container.findChildren(QLabel):
             label.setFont(font)
             label.setStyleSheet(f"color: {t.secondary};")

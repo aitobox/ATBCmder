@@ -1783,6 +1783,7 @@ class FilePanel(QWidget):
 
     def _apply_header_layout(self, theme: str) -> None:
         """Move existing controls between hosts without touching file models."""
+        from .utils import get_action_icon
         if not hasattr(self, "_navigation_row"):
             self._navigation_row = QWidget(self)
             self._navigation_row.setObjectName("PanelNavigationRow")
@@ -1791,13 +1792,13 @@ class FilePanel(QWidget):
             nav.setContentsMargins(0, 2, 0, 2)
             nav.setSpacing(2)
             self.btn_navigation = QToolButton(self._navigation_row)
-            from .utils import get_action_icon
             self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
             self.btn_navigation.setFixedSize(28, 28)
             self.btn_navigation.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
             self._navigation_menu = QMenu(self.btn_navigation)
             self.btn_navigation.setMenu(self._navigation_menu)
             self._header_theme = None
+        self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
         buttons = (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
         if theme == "stylish":
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
@@ -1815,7 +1816,7 @@ class FilePanel(QWidget):
             self._navigation_row.show()
         else:
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideNone)
-            self.tab_widget.setCornerWidget(None)
+            self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
             self._navigation_row.setParent(self)
             self._navigation_row.hide()
             self.layout().insertWidget(2, self.breadcrumb_bar)
@@ -1840,7 +1841,7 @@ class FilePanel(QWidget):
         if self._quick_view_active or self.tab_bar.isHidden():
             self._navigation_row.setParent(self)
             self.layout().insertWidget(0, self._navigation_row)
-            self.tab_widget.setCornerWidget(None)
+            self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
             self._navigation_row.layout().insertWidget(0, self.drive_combo)
         else:
             self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)

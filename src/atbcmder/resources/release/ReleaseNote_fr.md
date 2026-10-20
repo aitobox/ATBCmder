@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.7
+CurrentVersion: 2.3.8
 
 Release Note:
 ===========
+
+## 2.3.8 (2026-10-20)
+
+- Refonte de l'ergonomie du panneau de fichiers et hiérarchie visuelle : Révision des délégués d'affichage pour intégrer un survol translucide aux bordures arrondies, distinguant nettement le simple survol de la souris (Hover) de la sélection effective de fichiers (Fixes #72) ; suppression de la latence du clic droit tout en conservant les sélections actives (Fixes #60) ; intégration des actions « Nouveau fichier » (Maj+F4) et « Nouveau dossier » (F7) au menu contextuel avec prise en charge complète des 31 langues (Fixes #61, #70) ; réinitialisation automatique de la sélection lors du changement de répertoire pour éviter toute manipulation involontaire (Fixes #67)
+- Exécution de commandes dans le terminal et navigation fluide : La touche Entrée sur une commande dans la barre inférieure ouvre automatiquement le terminal par défaut (Terminal.app / iTerm2) et l'exécute dans le dossier courant (Fixes #63) ; la saisie directe d'un chemin ou de la commande `cd` permet de naviguer instantanément avec échappement sécurisé des espaces et caractères spéciaux
+- Gestion approfondie du cycle de vie mémoire et tampons circulaires de télémétrie : Application systématique de `WA_DeleteOnClose` et destruction explicite sur le visualiseur universel (F3), l'éditeur (F4) et tous les dialogues modaux pour supprimer toute fuite mémoire après ouvertures répétées ; utilisation de `WeakMethod` pour les notifications i18n, rupture des cycles dans DiskTreeNode et mise en place d'un cache LRU pour QIcon ; adoption de tampons circulaires de 120 échantillons et réutilisation des composants dans le panneau d'état système pour supprimer les surconsommations CPU/RAM lors des rafraîchissements fréquents
+- Correction de la configuration de la barre d'outils et cohérence sandbox : Correction d'une anomalie écrasant les nouveaux boutons de la barre d'outils intermédiaire lors de l'enregistrement des préférences (Fixes #62) ; alignement des notifications de la barre d'état relatives à l'accès complet au disque (FDA) en bac à sable avec le menu Configuration
 
 ## 2.3.7 (2026-10-16)
 

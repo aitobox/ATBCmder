@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.7
+CurrentVersion: 2.3.8
 
 Release Note:
 ===========
+
+## 2.3.8 (2026-10-20)
+
+- Renovación de la interacción del panel de archivos y jerarquía visual: Rediseño del delegado de renderizado con resaltado translúcido y bordes redondeados para diferenciar con total claridad el desplazamiento del ratón (Hover) de la selección activa de archivos (Fixes #72); supresión del retardo al hacer clic derecho preservando la selección actual (Fixes #60); incorporación de las acciones «Nuevo archivo» (Shift+F4) y «Nueva carpeta» (F7) directamente en el menú contextual con localización completa en 31 idiomas (Fixes #61, #70); restablecimiento automático de selecciones al cambiar de ruta para evitar operaciones involuntarias entre carpetas (Fixes #67)
+- Ejecución en el terminal desde la línea de comandos y navegación ágil: Al pulsar Intro sobre un comando en la línea inferior se inicia automáticamente el terminal del sistema (Terminal.app / iTerm2) ejecutándolo en el directorio actual (Fixes #63); la introducción de rutas o del comando `cd` navega fluidamente con escape seguro de espacios y caracteres especiales
+- Gestión integral del ciclo de vida de memoria y búferes circulares de telemetría: Aplicación estricta de `WA_DeleteOnClose` y destrucción explícita en el visor universal (F3), editor (F4) y todos los diálogos modales para erradicar fugas de memoria tras usos continuados; uso de `WeakMethod` en notificaciones de i18n, ruptura de referencias cíclicas en DiskTreeNode e introducción de caché LRU para QIcon; implementación de búferes circulares de 120 muestras y reutilización de widgets en el panel de estado del sistema para eliminar fluctuaciones de memoria
+- Corrección de guardado en la barra de herramientas y sincronización en sandbox: Solución a un error que provocaba la sobreescritura y pérdida de nuevos botones al configurar la barra de herramientas intermedia (Fixes #62); sincronización de los avisos de acceso total al disco (FDA) en la barra de estado con el menú de configuración
 
 ## 2.3.7 (2026-10-16)
 

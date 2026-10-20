@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.7
+CurrentVersion: 2.3.8
 
 Release Note:
 ===========
+
+## 2.3.8 (2026-10-20)
+
+- Überarbeitung der Dateipanel-Interaktion & visuelle Trennung: Vollständige Überarbeitung der Zeilen-Delegates mit dezenter, transluzenter Hervorhebung und abgerundeten Rändern, um Maus-Hover und tatsächliche Dateiauswahl klar voneinander abzugrenzen (Fixes #72); Beseitigung von Rechtsklick-Verzögerungen bei gleichzeitigem Erhalt bestehender Auswahlen (Fixes #60); neue Kontextmenüeinträge „Neue Datei“ (Shift+F4) und „Neuer Ordner“ (F7) mit vollständiger Übersetzung in 31 Sprachen (Fixes #61, #70); automatisches Zurücksetzen der Dateiauswahl beim Verzeichniswechsel zur Vermeidung von Fehlbedienungen (Fixes #67)
+- Terminal-Ausführung aus der Befehlszeile & nahtlose Pfadnavigation: Das Drücken der Eingabetaste bei einem externen Befehl in der Befehlszeile startet automatisch das Systemterminal (Terminal.app / iTerm2) und führt den Befehl im aktuellen Verzeichnis aus (Fixes #63); direkte Verzeichniseingaben oder `cd`-Befehle navigieren zuverlässig mit sicherer Maskierung von Leerzeichen und Sonderzeichen
+- Umfassendes Speicher-Lifecycle-Management & Ringpuffer für Systemstatistiken: Konsequente Durchsetzung von `WA_DeleteOnClose` und deterministischer Freigabe für Universal Viewer (F3), Editor (F4) und alle Modal-Dialoge verhindert Speicheranhäufung bei wiederholtem Öffnen; i18n-Benachrichtigungen nutzen nun `WeakMethod` zur Vermeidung zyklischer Referenzen, Beseitigung von Referenzzyklen in DiskTreeNode und Einführung eines QIcon-LRU-Caches; Systemstatus-Panel und AtbSysBridge nutzen 120-Elemente-Ringpuffer und Widget-Wiederverwendung für jitterfreie Telemetrieabfragen
+- Symbolleisten-Konfigurationsfix & Sandbox-Hinweisabgleich: Behebung eines Fehlers, durch den neu hinzugefügte Tasten in der mittleren Symbolleiste beim Speichern überschrieben wurden (Fixes #62); Statusleisten-Hinweise für den vollständigen Festplattenzugriff (FDA) in der Sandbox mit dem Hauptmenü synchronisiert
 
 ## 2.3.7 (2026-10-16)
 

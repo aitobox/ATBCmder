@@ -2802,6 +2802,11 @@ class MainWindow(QMainWindow):
             act_mkdir.triggered.connect(self.cmd_MakeDir)
             menu.addAction(act_mkdir)
 
+            act_newfile = QAction(tr("New File"), self)
+            act_newfile.setShortcut(QKeySequence("Shift+F4"))
+            act_newfile.triggered.connect(self.cmd_EditNew)
+            menu.addAction(act_newfile)
+
             menu.addSeparator()
 
             act_cut_clip = QAction(tr("Cut"), self)
@@ -2890,24 +2895,15 @@ class MainWindow(QMainWindow):
             act_mkdir_bg.triggered.connect(self.cmd_MakeDir)
             menu.addAction(act_mkdir_bg)
 
+            act_newfile_bg = QAction(tr("New File"), self)
+            act_newfile_bg.setShortcut(QKeySequence("Shift+F4"))
+            act_newfile_bg.triggered.connect(self.cmd_EditNew)
+            menu.addAction(act_newfile_bg)
+
             act_paste = QAction(tr("Paste"), self)
             act_paste.setShortcut(QKeySequence("Ctrl+V"))
             act_paste.triggered.connect(self.cmd_PasteFromClipboard)
             menu.addAction(act_paste)
-
-            menu.addSeparator()
-
-            new_menu = menu.addMenu(tr("New"))
-
-            act_mkdir = QAction(tr("Folder"), self)
-            act_mkdir.setShortcut(QKeySequence("F7"))
-            act_mkdir.triggered.connect(self.cmd_MakeDir)
-            new_menu.addAction(act_mkdir)
-
-            act_newfile = QAction(tr("File"), self)
-            act_newfile.setShortcut(QKeySequence("Shift+F4"))
-            act_newfile.triggered.connect(self.cmd_EditNew)
-            new_menu.addAction(act_newfile)
 
             menu.addSeparator()
 
@@ -5401,9 +5397,20 @@ class MainWindow(QMainWindow):
             return
         filename, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
         if ok and filename:
-            filepath = os.path.join(model.current_path, filename)
-            if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                self._open_new_vfs_editor(filepath, filename)
+            filename = filename.strip()
+            if not filename:
+                return
+            if model.current_path.startswith("vfs://"):
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                filepath = join_vfs_uri(model.current_path, filename)
+                if "://" in filepath[6:]:
+                    self._open_new_vfs_editor(filepath, filename)
+                    return
+            else:
+                filepath = os.path.join(model.current_path, filename)
+
+            if os.path.isdir(filepath):
+                QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
                 return
 
             if not os.path.exists(filepath):
@@ -5414,6 +5421,7 @@ class MainWindow(QMainWindow):
                     QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
                     return
                 model.refresh()
+                model.request_focus(filename)
             self._open_editor(filepath)
 
     def cmd_EditComment(self) -> None:

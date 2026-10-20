@@ -2228,6 +2228,44 @@ class FilePanel(QWidget):
                 model.request_focus(name)
             model.refresh()
 
+    def cmd_EditNew(self) -> None:
+        """Create a new file in the current model's path and open editor."""
+        window = self.window()
+        if hasattr(window, "cmd_EditNew") and window != self:
+            if hasattr(window, "_set_active_panel"):
+                window._set_active_panel(self)
+            window.cmd_EditNew()
+            return
+        model = self.current_model()
+        if not model:
+            return
+        from PySide6.QtWidgets import QInputDialog, QMessageBox
+        name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
+        if ok and name:
+            filename = name.strip()
+            if not filename:
+                return
+            if model.current_path.startswith("vfs://"):
+                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                filepath = join_vfs_uri(model.current_path, filename)
+            else:
+                filepath = os.path.join(model.current_path, filename)
+
+            if os.path.isdir(filepath):
+                QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
+                return
+
+            if not os.path.exists(filepath):
+                try:
+                    with open(filepath, "w", encoding="utf-8") as f:
+                        f.write("")
+                except OSError as e:
+                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    return
+                model.refresh()
+                model.request_focus(filename)
+
+
     def _create_context_menu(
         self,
         background: bool = False,
@@ -2256,6 +2294,10 @@ class FilePanel(QWidget):
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
 
+            act_newfile = menu.addAction(tr("New File"))
+            act_newfile.setShortcut(QKeySequence("Shift+F4"))
+            act_newfile.triggered.connect(self.cmd_EditNew)
+
             if dir_to_analyze:
                 menu.addSeparator()
                 act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
@@ -2274,6 +2316,10 @@ class FilePanel(QWidget):
             act_mkdir = menu.addAction(tr("New Folder"))
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
+
+            act_newfile = menu.addAction(tr("New File"))
+            act_newfile.setShortcut(QKeySequence("Shift+F4"))
+            act_newfile.triggered.connect(self.cmd_EditNew)
 
             curr = self.current_model().current_path if self.current_model() else ""
             if curr:

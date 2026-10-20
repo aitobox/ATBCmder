@@ -9,6 +9,14 @@ import weakref
 from pathlib import Path
 
 import pytest
+
+
+@pytest.fixture
+def fallback_appearance():
+    """A deterministic appearance, independent of the desktop settings."""
+    from atbcmder.core.theme_tokens import AppearanceState
+    return AppearanceState()
+
 from atbcmder.core.config import Config
 import atbcmder.core.config as cfg_mod
 import atbcmder.vfs.vfs_config as vfs_cfg_mod

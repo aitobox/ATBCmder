@@ -148,3 +148,54 @@ def test_archive_numeric_sorting(tmp_path, qapp: QApplication):
     panel.cleanup()
     panel.deleteLater()
 
+
+def test_archive_panel_chinese_zip_and_tar(tmp_path, qapp: QApplication):
+    import struct
+
+    def make_raw_zip(raw_filename_bytes: bytes, content: bytes = b"hello") -> bytes:
+        buf = io.BytesIO()
+        placeholder = b"X" * len(raw_filename_bytes)
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr(placeholder.decode("ascii"), content)
+        data = bytearray(buf.getvalue())
+        flags = struct.unpack_from("<H", data, 6)[0]
+        flags &= ~0x800
+        struct.pack_into("<H", data, 6, flags)
+        data[30:30 + len(placeholder)] = raw_filename_bytes
+        cd_offset = data.find(b"PK\x01\x02")
+        cd_flags = struct.unpack_from("<H", data, cd_offset + 8)[0]
+        cd_flags &= ~0x800
+        struct.pack_into("<H", data, cd_offset + 8, cd_flags)
+        data[cd_offset + 46:cd_offset + 46 + len(placeholder)] = raw_filename_bytes
+        return bytes(data)
+
+    # Chinese ZIP without UTF-8 flag (GBK encoded)
+    zip_path = tmp_path / "gbk_test.zip"
+    gbk_name = "中文测试目录/中文文件.txt".encode("gb18030")
+    zip_path.write_bytes(make_raw_zip(gbk_name, b"Chinese test in zip"))
+
+    panel = ArchiveInspectorPanel()
+    panel.load(str(zip_path))
+    assert panel.is_loaded is True
+    assert panel.tree.topLevelItemCount() == 1
+    item = panel.tree.topLevelItem(0)
+    assert "中文测试目录/中文文件.txt" in item.text(0)
+    panel.cleanup()
+    panel.deleteLater()
+
+    # Chinese TAR
+    tar_path = str(tmp_path / "tar_test.tar")
+    with tarfile.open(tar_path, "w", encoding="utf-8") as tf:
+        data = b"Chinese test in tar"
+        ti = tarfile.TarInfo("归档目录/文档.txt")
+        ti.size = len(data)
+        tf.addfile(ti, io.BytesIO(data))
+
+    panel2 = ArchiveInspectorPanel()
+    panel2.load(tar_path)
+    assert panel2.is_loaded is True
+    assert panel2.tree.topLevelItemCount() == 1
+    assert "归档目录/文档.txt" in panel2.tree.topLevelItem(0).text(0)
+    panel2.cleanup()
+    panel2.deleteLater()
+

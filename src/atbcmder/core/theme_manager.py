@@ -370,7 +370,7 @@ class ThemeManager(QObject):
         if event.type() == QEvent.Type.Show:
             from PySide6.QtWidgets import QLabel
             if isinstance(obj, QLabel) and (obj.windowFlags() & Qt.WindowType.ToolTip):
-                obj.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+                obj.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, not self._appearance.reduce_transparency)
         elif event.type() == QEvent.Type.ToolTip:
             from PySide6.QtWidgets import QWidget, QAbstractItemView, QHeaderView, QToolTip
             from PySide6.QtGui import QFontMetrics

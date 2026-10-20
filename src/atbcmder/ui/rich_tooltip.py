@@ -69,54 +69,22 @@ class InteractiveToolTip(QFrame):
         self.style().drawPrimitive(QStyle.PrimitiveElement.PE_Widget, opt, painter, self)
 
     def apply_theme(self) -> None:
-        """Apply dynamic light or dark styling matching application palette with 80% opacity."""
-        is_dark = True
-        app = QApplication.instance()
-        if app is not None:
-            bg_color = app.palette().color(QPalette.ColorRole.Window)
-            lum = 0.299 * bg_color.red() + 0.587 * bg_color.green() + 0.114 * bg_color.blue()
-            is_dark = lum < 128
-
-        if is_dark:
-            self.setStyleSheet("""
-                InteractiveToolTip {
-                    background-color: rgba(30, 30, 32, 0.80);
-                    border: 1px solid rgba(255, 255, 255, 0.18);
-                    border-radius: 8px;
-                }
-                QLabel { color: #F2F2F7; }
-            """)
-            self.title_label.setStyleSheet("font-weight: 600; font-size: 13px; color: #FFFFFF;")
-            self.shortcut_badge.setStyleSheet("""
-                background-color: rgba(255, 255, 255, 0.12);
-                border: 1px solid rgba(255, 255, 255, 0.20);
-                border-radius: 4px;
-                padding: 2px 5px;
-                font-size: 11px;
-                font-family: Menlo, Monaco, monospace;
-                color: #E5E5EA;
-            """)
-            self.desc_label.setStyleSheet("font-size: 12px; line-height: 1.4; color: #D1D1D6;")
-        else:
-            self.setStyleSheet("""
-                InteractiveToolTip {
-                    background-color: rgba(250, 250, 252, 0.80);
-                    border: 1px solid rgba(0, 0, 0, 0.15);
-                    border-radius: 8px;
-                }
-                QLabel { color: #1C1C1E; }
-            """)
-            self.title_label.setStyleSheet("font-weight: 600; font-size: 13px; color: #1C1C1E;")
-            self.shortcut_badge.setStyleSheet("""
-                background-color: rgba(0, 0, 0, 0.06);
-                border: 1px solid rgba(0, 0, 0, 0.12);
-                border-radius: 4px;
-                padding: 2px 5px;
-                font-size: 11px;
-                font-family: Menlo, Monaco, monospace;
-                color: #3A3A3C;
-            """)
-            self.desc_label.setStyleSheet("font-size: 12px; line-height: 1.4; color: #3A3A3C;")
+        """Use the shared opaque surface so text remains readable over content."""
+        from ..core.theme_manager import ThemeManager
+        from .typography import font_for
+        manager = ThemeManager.instance()
+        t = manager.tokens()
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground,
+                          not manager.appearance().reduce_transparency)
+        self.setStyleSheet(f"""
+            InteractiveToolTip {{ background: {t.surface}; border: 1px solid {t.border}; border-radius: 8px; }}
+            QLabel {{ color: {t.text}; background: transparent; }}
+        """)
+        base = QApplication.font().pointSize()
+        self.title_label.setFont(font_for("heading", base))
+        self.desc_label.setFont(font_for("caption", base))
+        self.shortcut_badge.setFont(font_for("caption", base))
+        self.shortcut_badge.setStyleSheet(f"background: {t.inactive}; color: {t.inactive_text}; border-radius: 4px; padding: 2px 5px;")
 
     def set_data(self, data: TooltipData) -> None:
         self.apply_theme()
@@ -290,6 +258,16 @@ def attach_rich_tooltip(target: QWidget, key_or_data: Union[str, TooltipData]) -
 
     if not data:
         return
+
+    # Only replace names we own; explicit caller-provided names survive updates.
+    for suffix, value in (("Name", data.title), ("Description", data.description)):
+        getter = getattr(target, "accessible" + suffix)
+        setter = getattr(target, "setAccessible" + suffix)
+        key = "_rich_accessible_" + suffix
+        previous = getattr(target, key, None)
+        if not getter() or getter() == previous:
+            setter(value)
+            setattr(target, key, value)
 
     setattr(target, "_rich_tooltip_data", data)
     target.setProperty("_rich_tooltip_data", data)

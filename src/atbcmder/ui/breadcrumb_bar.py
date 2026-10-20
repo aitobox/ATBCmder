@@ -32,7 +32,7 @@ class DriveButton(QToolButton):
             self.setText(drive_name)
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         attach_rich_tooltip(self, "drive_button")
 
     def retranslate_ui(self) -> None:
@@ -132,7 +132,7 @@ class SegmentButton(QToolButton):
         self.setText(text)
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setToolTip(full_path)
         self._update_style()
         attach_rich_tooltip(self, "breadcrumb_seg")
@@ -697,8 +697,8 @@ class ChevronButton(QToolButton):
         self.setText("›")
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setFixedSize(16, 22)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setFixedSize(28, 28)
         self._update_style()
 
         self._menu = BreadcrumbFolderMenu(self.full_path, parent=self)
@@ -759,7 +759,7 @@ class EllipsisButton(QToolButton):
         self.setText("…")
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         from atbcmder.core.i18n import tr
         self.setToolTip(tr("Show hidden path segments"))
         self._update_style()

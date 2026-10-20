@@ -50,10 +50,31 @@ class StatusBarWidget(QWidget):
         # Companion floating popup (lazy-initialized on demand)
         self._popup: Optional[StatusPopup] = None
         self.retranslate_ui()
+        self._apply_visual_metrics()
 
     def sizeHint(self) -> QSize:
         """Return preferred compact size."""
-        return QSize(32 if self._compact else 320, max(28, self.fontMetrics().height() + 8))
+        width = self.container.sizeHint().width() if hasattr(self, "container") else 320
+        return QSize(32 if self._compact else width, max(28, self.fontMetrics().height() + 8))
+
+    def _apply_visual_metrics(self) -> None:
+        from ...core.config import Config
+        from ...core.theme_manager import ThemeManager
+        from ..typography import font_for
+        font = font_for("caption", Config().get("ui", "font_size", default=14))
+        t = ThemeManager.instance().tokens()
+        for label in self.container.findChildren(QLabel):
+            label.setFont(font)
+            label.setStyleSheet(f"color: {t.secondary};")
+        from PySide6.QtGui import QFontMetrics
+        metrics = QFontMetrics(font)
+        for label in (self.cpu_label, self.mem_label):
+            label.setFixedWidth(metrics.horizontalAdvance("100%") + 2)
+        self.net_label.setMinimumWidth(metrics.horizontalAdvance("↓999M ↑999M") + 4)
+        if not self._compact:
+            width = self.container.sizeHint().width()
+            self.setMinimumWidth(width)
+            self.setMaximumWidth(width)
 
     def set_compact(self, compact: bool) -> None:
         if self._compact == compact:
@@ -61,8 +82,9 @@ class StatusBarWidget(QWidget):
         self._compact = compact
         self.container.setVisible(not compact)
         self.compact_button.setVisible(compact)
-        self.setMinimumWidth(32 if compact else 280)
-        self.setMaximumWidth(32 if compact else 360)
+        width = 32 if compact else self.container.sizeHint().width()
+        self.setMinimumWidth(width)
+        self.setMaximumWidth(width)
         self.updateGeometry()
 
     def keyPressEvent(self, event) -> None:
@@ -104,7 +126,7 @@ class StatusBarWidget(QWidget):
             }
             QLabel {
                 color: palette(window-text);
-                font-size: 10px;
+
             }
             """
         )
@@ -127,7 +149,7 @@ class StatusBarWidget(QWidget):
 
         # 1. CPU
         self.cpu_tag = QLabel(tr("CPU"))
-        self.cpu_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        self.cpu_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.cpu_tag)
 
         self.cpu_bar = QProgressBar()
@@ -150,7 +172,7 @@ class StatusBarWidget(QWidget):
 
         # 2. RAM
         self.mem_tag = QLabel(tr("RAM"))
-        self.mem_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        self.mem_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.mem_tag)
 
         self.mem_bar = QProgressBar()
@@ -173,7 +195,7 @@ class StatusBarWidget(QWidget):
 
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
-        self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
+        self.net_label.setStyleSheet("")
         self.net_label.setMinimumWidth(86)
         self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
@@ -261,6 +283,7 @@ class StatusBarWidget(QWidget):
         self.setToolTip(tr("System Status (Click for details)"))
         if hasattr(self, "close_btn"):
             self.close_btn.setToolTip(tr("Hide System Monitor"))
+        self._apply_visual_metrics()
         self.setAccessibleName(tr("System Status (Click for details)"))
         self.compact_button.setAccessibleName(self.accessibleName())
         self.compact_button.setToolTip(self.accessibleName())

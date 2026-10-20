@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
-    QCheckBox, QDialogButtonBox, QSystemTrayIcon,
+    QCheckBox, QDialogButtonBox, QSystemTrayIcon, QLayout,
 )
 
 from ..core.config import Config
@@ -714,6 +714,8 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
         )
         self.cmd_line_layout = QHBoxLayout(self.cmd_line_widget)
+        self.cmd_line_layout.setSizeConstraint(QLayout.SizeConstraint.SetNoConstraint)
+        self.cmd_line_widget.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.cmd_line_layout.setContentsMargins(4, 1, 4, 1)
         self.cmd_line_layout.setSpacing(6)
         self.cmd_prompt = QLabel(self.cmd_line_widget)
@@ -1398,6 +1400,8 @@ class MainWindow(QMainWindow):
 
             if hasattr(self, '_update_view_actions_state'):
                 self._update_view_actions_state()
+        if not panel.is_active:
+            panel.set_active_appearance(True)
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:
@@ -1492,21 +1496,21 @@ class MainWindow(QMainWindow):
             metrics = self.cmd_prompt.fontMetrics()
             full_text = prefix + path + suffix
             full_width = metrics.horizontalAdvance(full_text)
-            prompt_width = min(self._COMMAND_PROMPT_MAX_WIDTH, max(1, full_width))
-            if full_width <= self._COMMAND_PROMPT_MAX_WIDTH:
+            maximum = min(self._COMMAND_PROMPT_MAX_WIDTH, max(80, self.width() - self.cmd_edit.minimumWidth() - 40))
+            if full_width <= maximum:
                 display_path = path
                 display_text = prefix + display_path + suffix
                 actual_width = metrics.horizontalAdvance(display_text)
             else:
                 path_width = max(
-                    1, self._COMMAND_PROMPT_MAX_WIDTH - metrics.horizontalAdvance(prefix + suffix)
+                    1, maximum - metrics.horizontalAdvance(prefix + suffix)
                 )
                 display_path = metrics.elidedText(
                     path, Qt.TextElideMode.ElideLeft, path_width
                 )
                 display_text = prefix + display_path + suffix
                 # For elided paths, set exactly to MAX_WIDTH (elide guarantees it fits)
-                actual_width = self._COMMAND_PROMPT_MAX_WIDTH
+                actual_width = maximum
             self.cmd_prompt.setFixedWidth(actual_width)
             self.cmd_prompt.setText(display_text)
 
@@ -1684,6 +1688,8 @@ class MainWindow(QMainWindow):
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
         self.main_toolbar.setMinimumHeight(metrics.height)
         self.main_toolbar.setMaximumHeight(16777215)
+        if ThemeManager.instance().get_theme() == "stylish" and self.main_toolbar.layout():
+            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
 
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -2086,6 +2092,7 @@ class MainWindow(QMainWindow):
         act_search.triggered.connect(self.cmd_Search)
         commands_menu.addAction(act_search)
         add_act("cm_Search", act_search)
+        self._cmd_actions.setdefault("cm_FileSearch", []).append(act_search)
 
         act_hotlist = QAction(tr("Directory &Hotlist"), self)
         act_hotlist.triggered.connect(self.cmd_DirHotList)

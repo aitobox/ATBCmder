@@ -26,7 +26,7 @@ class ToolbarLayoutController(QObject):
             return
         self._updating = True
         try:
-            self.status_widget.set_compact(self.toolbar.window().width() < 1200)
+            self.status_widget.set_compact(self.toolbar.window().width() < 1200 or self.toolbar.fontMetrics().height() > 24)
             self.status_widget.updateGeometry()
             self.license_widget.updateGeometry()
         finally:

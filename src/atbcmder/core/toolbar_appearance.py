@@ -35,6 +35,8 @@ def normalize_visual_config(raw: Mapping[str, Any]) -> tuple[dict[str, Any], boo
     if not explicit and (absent or legacy):
         toolbar.update(icon_size=22, bar_size=36, custom_size_set=False)
     else:
+        toolbar.setdefault("icon_size", 38)
+        toolbar.setdefault("bar_size", 42)
         toolbar["custom_size_set"] = True
     ui["default_visual_version"] = 2
     result["ui"], result["toolbar"] = ui, toolbar

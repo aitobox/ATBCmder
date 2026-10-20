@@ -104,7 +104,7 @@ def resolve_tokens(state: AppearanceState) -> ThemeTokens:
     border = "#787880" if dark else "#8A8A90"
     return ThemeTokens(
         window, surface, text,
-        ensure_contrast(secondary, surface, 7 if state.high_contrast else 4.5),
+        ensure_contrast(ensure_contrast(secondary, surface, 7 if state.high_contrast else 4.5), window, 7 if state.high_contrast else 4.5),
         ensure_contrast(accent, surface), selection, selection_text,
         native("separator", "#48484E" if dark else "#D9D9DF"),
         ensure_contrast(border, surface, 3), ensure_contrast(accent, surface, 3),

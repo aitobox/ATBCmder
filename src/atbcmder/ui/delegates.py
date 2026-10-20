@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase, QIcon, QPixmap, QPen
 from atbcmder.core.config import Config
+from .file_row_style import RowState
 
 
 def safe_hide_tooltip() -> None:
@@ -33,7 +34,7 @@ def source_index(index: QModelIndex) -> QModelIndex:
     return index
 
 
-def _row_state(option: QStyleOptionViewItem, index: QModelIndex):
+def _row_state(option: QStyleOptionViewItem, index: QModelIndex) -> RowState:
     from PySide6.QtWidgets import QStyle
     from .file_row_style import RowState
     source = source_index(index)
@@ -241,7 +242,7 @@ class MacFileItemDelegate(RenameDelegate):
         if index.column() == COL_IDX.get("size", 2):
             option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
         # OpenType tabular numerals are available only in newer Qt releases.
-        if index.column() in (COL_IDX.get("size", 2), COL_IDX.get("modified", 3)) and hasattr(option.font, "setFeature"):
+        if index.column() in (COL_IDX.get("size", 2), COL_IDX.get("modified", 3)) and hasattr(option.font, "setFeature") and hasattr(QFont, "Tag") and hasattr(QFont.Tag, "fromString"):
             option.font.setFeature(QFont.Tag.fromString("tnum"), 1)
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
@@ -397,11 +398,19 @@ class ColorTagDelegate(QStyledItemDelegate):
     _MAX_DOTS = 3
     _COL_WIDTH = 40
 
+    def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+        super().initStyleOption(option, index)
+        option.text = ""
+
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex
     ) -> None:
         if not index.isValid():
             return
+
+        from ..core.theme_manager import ThemeManager
+        if ThemeManager.instance().get_theme() == "stylish":
+            MacFileItemDelegate.paint(self, painter, option, index)
 
         tags = index.data(Qt.ItemDataRole.DisplayRole)
         if not tags or not isinstance(tags, list):

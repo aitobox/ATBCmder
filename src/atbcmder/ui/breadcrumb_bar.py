@@ -991,10 +991,10 @@ class MacBreadcrumbBar(QWidget):
         self.set_path(initial_path)
 
     def minimumSizeHint(self) -> QSize:
-        return QSize(80, max(28, self.fontMetrics().height() + 12))
+        return QSize(80, max(32, self.fontMetrics().height() + 16))
 
     def sizeHint(self) -> QSize:
-        return QSize(200, max(28, self.fontMetrics().height() + 12))
+        return QSize(200, max(32, self.fontMetrics().height() + 16))
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
@@ -1014,6 +1014,10 @@ class MacBreadcrumbBar(QWidget):
         self.update()
 
     def _update_style(self) -> None:
+        from ..core.config import Config
+        from .typography import font_for
+        self.setFont(font_for("control", Config().get("ui", "font_size", default=14)))
+        self.setMinimumHeight(self.fontMetrics().height() + 16)
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
@@ -1026,7 +1030,7 @@ class MacBreadcrumbBar(QWidget):
                 background: transparent;
                 border: none;
                 border-radius: 6px;
-                min-height: 26px;
+
 
             }
         """)

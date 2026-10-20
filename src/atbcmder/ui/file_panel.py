@@ -1786,6 +1786,7 @@ class FilePanel(QWidget):
         if not hasattr(self, "_navigation_row"):
             self._navigation_row = QWidget(self)
             self._navigation_row.setObjectName("PanelNavigationRow")
+            self._navigation_row.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             nav = QHBoxLayout(self._navigation_row)
             nav.setContentsMargins(0, 2, 0, 2)
             nav.setSpacing(2)
@@ -1799,6 +1800,7 @@ class FilePanel(QWidget):
             self._header_theme = None
         buttons = (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
         if theme == "stylish":
+            self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
             self.drive_container.hide()
             self.layout().removeWidget(self.breadcrumb_bar)
             self._navigation_row.layout().insertWidget(0, self.breadcrumb_bar, 1)
@@ -1812,6 +1814,7 @@ class FilePanel(QWidget):
                 self._attach_navigation_row(self.current_tab())
             self._navigation_row.show()
         else:
+            self.tab_bar.setElideMode(Qt.TextElideMode.ElideNone)
             self.tab_widget.setCornerWidget(None)
             self._navigation_row.setParent(self)
             self._navigation_row.hide()
@@ -1842,7 +1845,8 @@ class FilePanel(QWidget):
         else:
             self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)
             if self._navigation_row.parentWidget() is not tab:
-                tab.layout().insertWidget(0, self._navigation_row)
+                tab.layout().insertWidget(0, self._navigation_row, 0)
+                tab.layout().setStretch(tab.layout().indexOf(tab.splitter), 1)
         self.drive_combo.show()
         self._navigation_row.show()
         self.breadcrumb_bar.show()

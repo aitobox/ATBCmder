@@ -43,7 +43,7 @@ class AppearanceProvider(QObject):
         colors: dict[str, str] = {}
 
         def hex_color(name: str, background: str) -> str:
-            color = getattr(AppKit.NSColor, name)().usingColorSpace_(space)
+            color = getattr(AppKit.NSColor, name)().colorUsingColorSpace_(space)
             if color is None:
                 raise ValueError("Color has no sRGB representation")
             alpha = float(color.alphaComponent())

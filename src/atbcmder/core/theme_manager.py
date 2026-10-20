@@ -473,4 +473,6 @@ class ThemeManager(QObject):
                 size = int(Config().get("ui", "font_size", default=14))
                 app.setStyleSheet(build_stylish_qss(self._tokens, font_size=size))
                 invalidate_icon_cache()
+            else:
+                self._tokens = resolve_tokens(AppearanceState(dark=self._current_theme == "dark"))
         self.theme_changed.emit(self._current_theme)

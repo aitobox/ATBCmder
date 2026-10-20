@@ -72,3 +72,12 @@ def test_unedited_settings_page_does_not_mark_default_custom(qtbot):
     page.icon_slider.setValue(16)
     page.save_settings()
     assert cfg.get("toolbar", "custom_size_set") is True
+
+
+def test_partial_legacy_custom_sizes_keep_old_missing_dimension():
+    updated, _ = normalize_visual_config({"toolbar": {"icon_size": 17}})
+    metrics = resolve_toolbar_metrics(updated, "stylish")
+    assert (metrics.icon_size, metrics.bar_size) == (17, 42)
+    updated, _ = normalize_visual_config({"toolbar": {"bar_size": 31}})
+    metrics = resolve_toolbar_metrics(updated, "stylish")
+    assert (metrics.icon_size, metrics.bar_size) == (38, 31)

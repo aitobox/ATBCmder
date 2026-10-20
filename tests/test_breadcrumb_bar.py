@@ -161,7 +161,7 @@ def test_breadcrumb_minimum_size_hint(qtbot):
     bar = MacBreadcrumbBar(deep_path)
     qtbot.addWidget(bar)
     assert bar.minimumSizeHint().width() <= 80
-    assert bar.minimumSizeHint().height() <= 28
+    assert bar.minimumSizeHint().height() <= max(32, bar.fontMetrics().height() + 16)
 
 
 def test_breadcrumb_deep_path_collapse(qtbot):

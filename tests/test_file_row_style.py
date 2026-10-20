@@ -40,6 +40,7 @@ def test_proxy_row_states_and_hover_do_not_change_selection(qtbot):
     delegate = MacFileItemDelegate(view)
     view.setItemDelegate(delegate)
     view.show()
+    view.clearFocus()
     for hover in (0, 1):
         view._hovered_row = hover
         image = QImage(300, 32, QImage.Format.Format_ARGB32)
@@ -73,3 +74,19 @@ def test_painted_selected_text_matches_resolved_contrast(qtbot):
     assert image.pixelColor(270, 16).name().upper() == tokens.selection
     assert any(image.pixelColor(x, y).name().upper() == tokens.selection_text
                for x in range(5, 110) for y in range(5, 27))
+
+
+def test_color_tag_column_keeps_continuous_marked_row(qtbot):
+    from atbcmder.ui.delegates import ColorTagDelegate
+    ThemeManager.instance().apply("stylish")
+    model = QStandardItemModel(1, 8)
+    model._selected = {0}
+    delegate = ColorTagDelegate()
+    option = QStyleOptionViewItem()
+    option.rect = QRect(0, 0, 100, 32)
+    image = QImage(100, 32, QImage.Format.Format_ARGB32)
+    image.fill(Qt.GlobalColor.white)
+    painter = QPainter(image)
+    delegate.paint(painter, option, model.index(0, 7))
+    painter.end()
+    assert image.pixelColor(90, 16).name().upper() == ThemeManager.instance().tokens().marked

@@ -41,6 +41,7 @@ def test_compact_panel_header_long_path_rtl_and_large_font(qapp, qtbot, tmp_path
         assert position.x() >= 0
         assert position.x() + tails[0].width() <= panel.breadcrumb_bar.width()
         assert panel.tab_bar.tabButton(0, QTabBar.ButtonPosition.RightSide).width() >= 20
+        assert panel.tab_bar.elideMode() == Qt.TextElideMode.ElideRight
     finally:
         qapp.setFont(original)
         Config().set("ui", "font_size", 14)
@@ -80,3 +81,25 @@ def test_header_keeps_uri_and_tab_position_semantics(qtbot, tmp_path):
             panel.breadcrumb_bar.set_path(path)
             assert panel.breadcrumb_bar.current_path == path
         assert panel.drive_combo.parentWidget() is panel.tab_widget
+
+
+def test_large_breadcrumb_buttons_fit_vertical_bounds(qapp, qtbot, tmp_path):
+    original = qapp.font()
+    Config().set("ui", "font_size", 28)
+    qapp.setFont(font_for("body", 28))
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(500, 600)
+    panel.show()
+    qtbot.wait(20)
+    try:
+        bar = panel.breadcrumb_bar
+        for button in bar.findChildren(SegmentButton):
+            if button.isVisible():
+                top = button.mapTo(bar, QPoint()).y()
+                assert top >= 0
+                assert top + button.height() <= bar.height()
+    finally:
+        qapp.setFont(original)
+        Config().set("ui", "font_size", 14)

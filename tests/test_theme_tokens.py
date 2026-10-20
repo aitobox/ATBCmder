@@ -48,3 +48,10 @@ def test_system_accent_is_corrected_for_readability(accent: str) -> None:
         tokens = module.resolve_tokens(module.AppearanceState(dark=dark, accent=accent))
         assert module.contrast_ratio(tokens.accent, tokens.surface) >= 4.5
         assert module.contrast_ratio(tokens.selection_text, tokens.selection) >= 4.5
+
+
+def test_native_secondary_text_is_readable_on_chrome_and_content():
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens, contrast_ratio
+    tokens = resolve_tokens(AppearanceState(system_colors={"window": "#ECECEC", "surface": "#FFFFFF", "secondary": "#767676"}))
+    assert contrast_ratio(tokens.secondary, tokens.window) >= 4.5
+    assert contrast_ratio(tokens.secondary, tokens.surface) >= 4.5

@@ -1,0 +1,122 @@
+"""Capture reproducible native Qt theme review scenes with disposable settings."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import tempfile
+import time
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--width", type=int, default=1200)
+    parser.add_argument("--height", type=int, default=800)
+    parser.add_argument("--font-size", type=int, default=14)
+    parser.add_argument("--language", default="zh_CN")
+    parser.add_argument("--appearance", choices=("system", "light", "dark"), default="system")
+    args = parser.parse_args(argv)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="atb-theme-review-") as temporary:
+        root = Path(temporary)
+        os.environ["ATBCMDER_CONFIG_PATH"] = str(root / "config")
+        os.environ["ATMCMDER_CONFIG_PATH"] = str(root / "config")
+        os.environ["ATB_LICENSE_MOCK"] = "LICENSED"
+        from PySide6.QtCore import Qt, qVersion
+        from PySide6.QtGui import QFontDatabase
+        from PySide6.QtWidgets import QApplication
+        from atbcmder.core.config import Config
+        from atbcmder.core import i18n
+        from atbcmder.core.theme_manager import ThemeManager
+        from atbcmder.ui.main_window import MainWindow
+        from atbcmder.ui.options.options_dialog import OptionsDialog
+        app = QApplication.instance() or QApplication([])
+        if args.appearance != "system":
+            if platform.system() == "Darwin":
+                import AppKit
+                name = AppKit.NSAppearanceNameDarkAqua if args.appearance == "dark" else AppKit.NSAppearanceNameAqua
+                appearance = AppKit.NSAppearance.appearanceNamed_(name)
+                AppKit.NSApplication.sharedApplication().setAppearance_(appearance)
+                AppKit.NSAppearance.setCurrentAppearance_(appearance)
+            hints = app.styleHints()
+            if hasattr(hints, "setColorScheme"):
+                hints.setColorScheme(Qt.ColorScheme.Dark if args.appearance == "dark" else Qt.ColorScheme.Light)
+        cfg = Config()
+        cfg.set("ui", "font_size", args.font_size)
+        cfg.set("ui", "theme", "stylish")
+        cfg.set("tutorial", "completed", True)
+        cfg.set("ui", "status_widget_visible", True)
+        i18n.setup(language=args.language)
+        font = QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont)
+        font.setPointSize(args.font_size)
+        app.setFont(font)
+        manager = ThemeManager.instance()
+        manager.apply("stylish")
+        documents, archive = root / "项目资料 Documents", root / "归档 Archive"
+        documents.mkdir()
+        archive.mkdir()
+        (documents / "设计稿 Design").mkdir()
+        for name, size in (("项目说明.md", 2048), ("Quarterly Report.pdf", 125000), ("预算汇总 2026.xlsx", 28600),
+                           ("Application.py", 4300), ("界面优化方案与设计说明.txt", 17500), ("Archive.zip", 85400)):
+            (documents / name).write_bytes(b"x" * size)
+            (archive / name).write_bytes(b"x" * (size // 2))
+        from atbcmder.core.session_manager import SessionManager
+        SessionManager.load = lambda *a, **kw: None
+        MainWindow._show_release_notes = lambda *a, **kw: None
+        MainWindow._check_for_updates_on_startup = lambda *a, **kw: None
+        MainWindow._update_global_hotkey_status = lambda *a, **kw: None
+        window = MainWindow()
+        window._skip_app_quit = True
+        window.resize(args.width, args.height)
+        window.left_panel.current_model().navigate_to(str(documents))
+        window.right_panel.current_model().navigate_to(str(archive))
+        window.show()
+        window.activateWindow()
+        def settle(milliseconds: int = 400) -> None:
+            deadline = time.monotonic() + milliseconds / 1000
+            while time.monotonic() < deadline:
+                app.processEvents()
+                time.sleep(.01)
+        settle(800)
+        window._set_active_panel(window.left_panel)
+        window.left_panel.current_view().setFocus()
+        model = window.left_panel.current_model()
+        model.set_active_row(2)
+        model.toggle_selection(3)
+        settle()
+        prefix = f"{args.appearance}-{args.width}x{args.height}-{args.font_size}pt-{args.language}"
+        window.grab().save(str(args.output_dir / f"{prefix}-main.png"))
+        metrics = {
+            "platform": platform.platform(), "qt": qVersion(), "requested_appearance": args.appearance,
+            "actual_dark": manager.is_dark(), "font_size": args.font_size, "language": args.language,
+            "window": [window.width(), window.height()], "toolbar_height": window.main_toolbar.height(),
+            "left_file_view_height": window.left_panel.current_view().height(),
+            "row_height": window.left_panel.current_view().verticalHeader().defaultSectionSize(),
+            "toolbar_widgets": [{"text": action.text(), "height": window.main_toolbar.widgetForAction(action).height(), "hint": window.main_toolbar.widgetForAction(action).sizeHint().height()} for action in window.main_toolbar.actions() if window.main_toolbar.widgetForAction(action)],
+        }
+        if hasattr(manager, "tokens"):
+            from dataclasses import asdict
+            metrics["tokens"] = asdict(manager.tokens())
+        dialog = OptionsDialog(window)
+        dialog.resize(min(1100, args.width), min(760, args.height))
+        dialog.show()
+        settle()
+        dialog.grab().save(str(args.output_dir / f"{prefix}-preferences.png"))
+        (args.output_dir / f"{prefix}.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2))
+        dialog.close()
+        for panel in (window.left_panel, window.right_panel):
+            for tab in panel.tabs:
+                tab.model.shutdown()
+        if hasattr(window, "_atbsys_bridge"):
+            window._atbsys_bridge.stop_status_watch()
+        window.close()
+        manager._appearance_provider.stop() if hasattr(manager, "_appearance_provider") else None
+        app.processEvents()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

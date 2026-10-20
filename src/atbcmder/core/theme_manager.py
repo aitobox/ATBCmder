@@ -7,6 +7,9 @@ from PySide6.QtCore import QObject, Signal, Qt, QEvent
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QPalette, QColor
 
+from .theme_tokens import AppearanceState, ThemeTokens, resolve_tokens
+from ..platform.appearance import AppearanceProvider
+
 logger = logging.getLogger(__name__)
 
 _ICONS_DIR = Path(__file__).parent.parent / "resources" / "icons"
@@ -1816,11 +1819,30 @@ class ThemeManager(QObject):
     theme_changed = Signal(str)
     _instance: ThemeManager | None = None
 
-    def __init__(self) -> None:
+    def __init__(self, appearance_provider: AppearanceProvider | None = None) -> None:
         super().__init__()
         self._current_theme = "stylish"
         self._connected_hints = False
         self._tooltip_filter_installed = False
+        self._appearance_provider = appearance_provider or AppearanceProvider(self)
+        self._appearance = self._appearance_provider.read()
+        self._tokens = resolve_tokens(self._appearance)
+        self._appearance_provider.changed.connect(self._appearance_changed)
+
+    def tokens(self) -> ThemeTokens:
+        return self._tokens
+
+    def appearance(self) -> AppearanceState:
+        return self._appearance
+
+    def _appearance_changed(self, state: AppearanceState) -> None:
+        self._appearance = state
+        self._tokens = resolve_tokens(state)
+        self.refresh()
+
+    def refresh(self) -> None:
+        if self._current_theme == "stylish":
+            self.apply("stylish")
 
     def _setup_tooltip_filter(self) -> None:
         if self._tooltip_filter_installed:
@@ -1897,15 +1919,8 @@ class ThemeManager(QObject):
     def _setup_system_scheme_listener(self) -> None:
         if self._connected_hints:
             return
-        app = QApplication.instance()
-        if app is not None:
-            hints = app.styleHints()
-            if hasattr(hints, "colorSchemeChanged"):
-                try:
-                    hints.colorSchemeChanged.connect(self._on_system_color_scheme_changed)
-                    self._connected_hints = True
-                except Exception as e:
-                    logger.debug("Could not connect colorSchemeChanged: %s", e)
+        self._appearance_provider.start()
+        self._connected_hints = True
 
     def _on_system_color_scheme_changed(self, *args, **kwargs) -> None:
         if self._current_theme == "stylish":
@@ -1919,6 +1934,8 @@ class ThemeManager(QObject):
             theme = "stylish"
 
         self._current_theme = theme
+        self._appearance = self._appearance_provider.read()
+        self._tokens = resolve_tokens(self._appearance)
 
         if app is not None:
             self._setup_tooltip_filter()

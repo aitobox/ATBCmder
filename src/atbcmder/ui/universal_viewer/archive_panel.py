@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filename
 from atbcmder.core.i18n import tr
 from .base_panel import BaseViewerPanel
 
@@ -234,8 +235,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                 except Exception:
                     dt = "-"
                 crc_str = f"{info.CRC:08X}" if info.CRC else "-"
+                filename = decode_zip_filename(info)
                 self._entries.append((
-                    info.filename,
+                    filename,
                     info.file_size,
                     info.compress_size,
                     dt,
@@ -245,7 +247,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
     def _load_tar(self, filepath: str) -> None:
         try:
-            with tarfile.open(filepath, "r:*") as tf:
+            with tarfile.open(filepath, "r:*", encoding="utf-8", errors="surrogateescape") as tf:
                 for member in tf.getmembers():
                     is_dir = member.isdir()
                     try:
@@ -253,8 +255,9 @@ class ArchiveInspectorPanel(BaseViewerPanel):
                     except Exception:
                         dt = "-"
                     mode_str = oct(member.mode)[-4:]
+                    member_name = decode_tar_filename(member.name)
                     self._entries.append((
-                        member.name,
+                        member_name,
                         member.size,
                         member.size,  # TAR members are uncompressed within container
                         dt,

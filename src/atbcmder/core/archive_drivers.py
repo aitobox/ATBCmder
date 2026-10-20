@@ -5,8 +5,99 @@ import tarfile
 import stat
 import datetime
 import calendar
+import struct
+import zlib
+import shutil
 from dataclasses import dataclass
 from typing import Any, Callable
+
+def parse_unicode_path_extra(extra_bytes: bytes, standard_filename_bytes: bytes) -> str | None:
+    """Parse Info-ZIP Unicode Path Extra Field (0x7075, tag 'up') to get UTF-8 filename.
+
+    Format:
+      Header ID: 0x7075 (2 bytes, little endian)
+      Data Size: 2 bytes (little endian)
+      Version:   1 byte (currently 1)
+      NameCRC32: 4 bytes (CRC-32 of standard filename field)
+      UnicodeName: Variable length UTF-8 encoded filename
+    """
+    if not extra_bytes:
+        return None
+    pos = 0
+    total_len = len(extra_bytes)
+    while pos + 4 <= total_len:
+        header_id, data_size = struct.unpack_from("<HH", extra_bytes, pos)
+        pos += 4
+        if pos + data_size > total_len:
+            break
+        data = extra_bytes[pos:pos + data_size]
+        pos += data_size
+        if header_id == 0x7075 and len(data) >= 5:
+            version = data[0]
+            if version == 1:
+                name_crc = struct.unpack_from("<I", data, 1)[0]
+                unicode_name_bytes = data[5:]
+                expected_crc = zlib.crc32(standard_filename_bytes) & 0xffffffff
+                if name_crc == expected_crc:
+                    try:
+                        return unicode_name_bytes.decode("utf-8")
+                    except UnicodeDecodeError:
+                        pass
+                else:
+                    try:
+                        return unicode_name_bytes.decode("utf-8")
+                    except UnicodeDecodeError:
+                        pass
+    return None
+
+def decode_zip_filename(info: zipfile.ZipInfo) -> str:
+    """Accurately decode a ZipInfo filename handling UTF-8, 0x7075 extra field, and fallback heuristics.
+
+    Priority:
+    1. If flag_bits Bit 11 (0x800) is set, filename was already UTF-8 decoded.
+    2. Check Info-ZIP Unicode Path Extra Field (0x7075).
+    3. Recover raw bytes from cp437 and decode in order:
+       utf-8 -> gb18030 -> big5 -> shift_jis -> cp437.
+    """
+    if info.flag_bits & 0x800:
+        return info.filename
+
+    raw_bytes: bytes | None = None
+    try:
+        raw_bytes = info.filename.encode("cp437")
+    except (UnicodeEncodeError, AttributeError):
+        raw_bytes = None
+
+    if raw_bytes is not None:
+        extra = getattr(info, "extra", None)
+        if extra:
+            extra_name = parse_unicode_path_extra(extra, raw_bytes)
+            if extra_name:
+                return extra_name
+
+        encodings = ("utf-8", "gb18030", "big5", "shift_jis", "cp437")
+        for enc in encodings:
+            try:
+                return raw_bytes.decode(enc)
+            except UnicodeDecodeError:
+                continue
+
+    return info.filename
+
+def decode_tar_filename(name: str) -> str:
+    """Decode a tar member filename supporting UTF-8 and surrogate-escaped legacy encodings."""
+    try:
+        raw_bytes = name.encode("utf-8", "surrogateescape")
+    except (UnicodeEncodeError, AttributeError):
+        return name
+
+    encodings = ("utf-8", "gb18030", "big5", "shift_jis")
+    for enc in encodings:
+        try:
+            return raw_bytes.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return name
 
 @dataclass
 class ArchiveMember:
@@ -66,7 +157,11 @@ class ZipDriver(ArchiveDriver):
                 zinfo.external_attr = (stat.S_IFLNK | (lstat.st_mode & 0o777)) << 16
                 mtime = datetime.datetime.fromtimestamp(lstat.st_mtime)
                 zinfo.date_time = (mtime.year, mtime.month, mtime.day, mtime.hour, mtime.minute, mtime.second)
-                self.arc.writestr(zinfo, target)
+                try:
+                    arcname.encode("ascii")
+                except UnicodeEncodeError:
+                    zinfo.flag_bits |= 0x800
+                self.arc.writestr(zinfo, target.encode("utf-8"))
                 return
             except OSError:
                 pass
@@ -75,6 +170,10 @@ class ZipDriver(ArchiveDriver):
             if file_size >= 1024 * 1024:
                 cls = getattr(self.arc, 'zipinfo_cls', zipfile.ZipInfo)
                 zinfo = cls.from_file(src, arcname)
+                try:
+                    arcname.encode("ascii")
+                except UnicodeEncodeError:
+                    zinfo.flag_bits |= 0x800
                 zinfo.compress_type = getattr(self.arc, 'compression', zipfile.ZIP_DEFLATED)
                 if hasattr(self.arc, 'compresslevel') and self.arc.compresslevel is not None:
                     zinfo._compresslevel = self.arc.compresslevel
@@ -93,6 +192,8 @@ class ZipDriver(ArchiveDriver):
     def get_members(self) -> list[ArchiveMember]:
         members = []
         for info in self.arc.infolist():
+            decoded_name = decode_zip_filename(info)
+            info.filename = decoded_name
             mtime = 0.0
             if info.date_time:
                 try:
@@ -104,7 +205,7 @@ class ZipDriver(ArchiveDriver):
             mode = info.external_attr >> 16
             is_lnk = stat.S_ISLNK(mode) if mode else False
             members.append(ArchiveMember(
-                name=info.filename,
+                name=decoded_name,
                 size=info.file_size,
                 is_dir=info.is_dir() and not is_lnk,
                 original_obj=info,
@@ -114,15 +215,37 @@ class ZipDriver(ArchiveDriver):
         
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
         info = member.original_obj
+        dest_path = os.path.join(dest, member.name)
+
+        if member.is_dir:
+            os.makedirs(dest_path, exist_ok=True)
+            return
+
         if hasattr(info, 'external_attr') and stat.S_ISLNK(info.external_attr >> 16):
             target = self.arc.read(info).decode("utf-8", errors="replace")
-            dest_path = os.path.join(dest, member.name)
             os.makedirs(os.path.dirname(dest_path), exist_ok=True)
             if os.path.lexists(dest_path):
                 os.remove(dest_path)
             os.symlink(target, dest_path)
             return
-        self.arc.extract(member.original_obj, dest)
+
+        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+        with self.arc.open(info, "r") as src_f, open(dest_path, "wb") as dst_f:
+            shutil.copyfileobj(src_f, dst_f)
+
+        if member.mtime > 0:
+            try:
+                os.utime(dest_path, (member.mtime, member.mtime))
+            except OSError:
+                pass
+
+        if hasattr(info, 'create_system') and info.create_system == 3:
+            mode = (info.external_attr >> 16) & 0o777
+            if mode:
+                try:
+                    os.chmod(dest_path, mode)
+                except OSError:
+                    pass
         
     def close(self) -> None:
         self.arc.close()
@@ -139,7 +262,9 @@ class TarDriver(ArchiveDriver):
             if path.endswith(".gz") or path.endswith(".tgz"): m = "w:gz"
             elif path.endswith(".bz2"): m = "w:bz2"
             elif path.endswith(".xz"): m = "w:xz"
-        self.arc = tarfile.open(path, m)
+            self.arc = tarfile.open(path, m, encoding="utf-8")
+        else:
+            self.arc = tarfile.open(path, m, encoding="utf-8", errors="surrogateescape")
         
     def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.isfile(src) and not os.path.islink(src) and progress_callback is not None:
@@ -167,18 +292,23 @@ class TarDriver(ArchiveDriver):
         self.arc.add(src, arcname=arcname, recursive=False)
         
     def get_members(self) -> list[ArchiveMember]:
-        return [
-            ArchiveMember(
-                name=info.name,
+        members = []
+        for info in self.arc.getmembers():
+            decoded_name = decode_tar_filename(info.name)
+            info.name = decoded_name
+            members.append(ArchiveMember(
+                name=decoded_name,
                 size=info.size,
                 is_dir=info.isdir(),
                 original_obj=info,
                 mtime=float(info.mtime) if hasattr(info, 'mtime') and info.mtime is not None else 0.0
-            )
-            for info in self.arc.getmembers()
-        ]
+            ))
+        return members
         
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        info = member.original_obj
+        if hasattr(info, "name") and info.name != member.name:
+            info.name = member.name
         if sys.version_info >= (3, 12):
             self.arc.extract(member.original_obj, dest, filter='data')
         else:

@@ -251,6 +251,9 @@ class MacFileItemDelegate(RenameDelegate):
         is_selected_state = bool(option.state & QStyle.StateFlag.State_Selected)
         is_highlighted = is_active_row or is_selected_state
 
+        hovered_row = getattr(option.widget, "_hovered_row", -1) if option.widget else -1
+        is_hovered = (row == hovered_row) if hovered_row >= 0 else False
+
         is_focused = False
         if option.widget:
             is_focused = option.widget.hasFocus()
@@ -285,10 +288,16 @@ class MacFileItemDelegate(RenameDelegate):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
             if is_marked:
-                bg_color = QColor("#0050B3" if dark_mode else "#005FCE")
+                if dark_mode:
+                    bg_color = QColor("#0A60CC" if is_hovered else "#0050B3")
+                else:
+                    bg_color = QColor("#0A6DE0" if is_hovered else "#005FCE")
                 border_color = QColor("#003C8A" if dark_mode else "#004DB8")
             else:
-                bg_color = QColor("#0A84FF" if dark_mode else "#007AFF")
+                if dark_mode:
+                    bg_color = QColor("#2491FF" if is_hovered else "#0A84FF")
+                else:
+                    bg_color = QColor("#1A87FF" if is_hovered else "#007AFF")
                 border_color = QColor("#0071E3" if dark_mode else "#0062D2")
             text_color = QColor("#FFFFFF")
 
@@ -316,6 +325,7 @@ class MacFileItemDelegate(RenameDelegate):
 
             opt.state |= QStyle.StateFlag.State_Selected
             opt.state &= ~QStyle.StateFlag.State_HasFocus
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.HighlightedText, text_color)
@@ -329,11 +339,17 @@ class MacFileItemDelegate(RenameDelegate):
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
 
             if is_marked:
-                bg_color = QColor("#1E334D" if dark_mode else "#D0E0F2")
+                if dark_mode:
+                    bg_color = QColor("#253D5C" if is_hovered else "#1E334D")
+                else:
+                    bg_color = QColor("#C4D8EE" if is_hovered else "#D0E0F2")
                 border_color = QColor("#2D4B70" if dark_mode else "#B0C8E4")
                 text_color = QColor("#99CCFF" if dark_mode else "#003875")
             else:
-                bg_color = QColor("#2C3440" if dark_mode else "#E4E9F0")
+                if dark_mode:
+                    bg_color = QColor("#353E4C" if is_hovered else "#2C3440")
+                else:
+                    bg_color = QColor("#D9DFE8" if is_hovered else "#E4E9F0")
                 border_color = QColor("#3D4958" if dark_mode else "#D0D8E2")
                 text_color = QColor("#F5F7FA" if dark_mode else "#1D1D1F")
 
@@ -354,6 +370,7 @@ class MacFileItemDelegate(RenameDelegate):
 
             opt.state &= ~QStyle.StateFlag.State_Selected
             opt.state &= ~QStyle.StateFlag.State_HasFocus
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
@@ -361,7 +378,10 @@ class MacFileItemDelegate(RenameDelegate):
         elif is_marked:
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-            bg_color = QColor("#1A2F47" if dark_mode else "#DCEAF8")
+            if dark_mode:
+                bg_color = QColor("#223B5A" if is_hovered else "#1A2F47")
+            else:
+                bg_color = QColor("#D0E2F4" if is_hovered else "#DCEAF8")
             border_color = QColor("#2A4B73" if dark_mode else "#99C2EC")
             text_color = QColor("#99CCFF" if dark_mode else "#003875")
 
@@ -381,13 +401,41 @@ class MacFileItemDelegate(RenameDelegate):
             painter.restore()
 
             opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.Text, text_color)
             opt.palette.setColor(QPalette.ColorGroup.All, QPalette.ColorRole.WindowText, text_color)
+            opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
+            super().paint(painter, opt, index)
+        elif is_hovered:
+            painter.save()
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+            bg_color = QColor(255, 255, 255, 12) if dark_mode else QColor(0, 0, 0, 9)
+            border_color = QColor(255, 255, 255, 25) if dark_mode else QColor(0, 0, 0, 20)
+
+            rect = option.rect
+            cell_rect = QRect(rect.x(), rect.y() + 1, rect.width(), max(0, rect.height() - 2))
+            painter.fillRect(cell_rect, bg_color)
+            painter.setPen(border_color)
+            painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.right(), cell_rect.top())
+            painter.drawLine(cell_rect.left(), cell_rect.bottom(), cell_rect.right(), cell_rect.bottom())
+
+            if index.column() == 0:
+                painter.drawLine(cell_rect.left(), cell_rect.top(), cell_rect.left(), cell_rect.bottom())
+            total_cols = model.columnCount() if model else 1
+            if index.column() == total_cols - 1:
+                painter.drawLine(cell_rect.right(), cell_rect.top(), cell_rect.right(), cell_rect.bottom())
+
+            painter.restore()
+
+            opt.state &= ~QStyle.StateFlag.State_Selected
+            opt.state &= ~QStyle.StateFlag.State_HasFocus
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
             super().paint(painter, opt, index)
         else:
             opt.state &= ~QStyle.StateFlag.State_Selected
             opt.state &= ~QStyle.StateFlag.State_HasFocus
+            opt.state &= ~QStyle.StateFlag.State_MouseOver
             opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
             super().paint(painter, opt, index)
 
@@ -503,6 +551,7 @@ class ThumbnailItemDelegate(RenameDelegate):
             is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
 
         card_rect = opt.rect.adjusted(2, 2, -2, -2)
+        is_hovered = bool(opt.state & QStyle.StateFlag.State_MouseOver)
 
         painter.save()
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
@@ -510,14 +559,14 @@ class ThumbnailItemDelegate(RenameDelegate):
         if is_selected:
             # Card background and border for selected thumbnail
             if is_dark:
-                bg_color = QColor(10, 132, 255, 60)
-                border_color = QColor(10, 132, 255, 200)
+                bg_color = QColor(10, 132, 255, 85 if is_hovered else 60)
+                border_color = QColor(10, 132, 255, 230 if is_hovered else 200)
                 badge_bg = QColor("#0A84FF")
                 badge_fg = QColor("#FFFFFF")
                 text_color = QColor("#99CCFF")
             else:
-                bg_color = QColor(0, 122, 255, 38)
-                border_color = QColor(0, 122, 255, 180)
+                bg_color = QColor(0, 122, 255, 55 if is_hovered else 38)
+                border_color = QColor(0, 122, 255, 210 if is_hovered else 180)
                 badge_bg = QColor("#007AFF")
                 badge_fg = QColor("#FFFFFF")
                 text_color = QColor("#004085")
@@ -537,14 +586,23 @@ class ThumbnailItemDelegate(RenameDelegate):
         elif is_active_row and is_focused:
             # Focus outline for active cursor
             focus_border = QColor("#0A84FF" if is_dark else "#007AFF")
+            if is_hovered:
+                hover_bg = QColor(255, 255, 255, 12) if is_dark else QColor(0, 0, 0, 9)
+                painter.setBrush(hover_bg)
+            else:
+                painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.setPen(QPen(focus_border, 1.5, Qt.PenStyle.DashLine))
-            painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
 
-        elif bool(opt.state & QStyle.StateFlag.State_MouseOver):
-            # Subtle hover card
-            hover_bg = QColor(255, 255, 255, 20) if is_dark else QColor(0, 0, 0, 12)
-            painter.setPen(Qt.PenStyle.NoPen)
+        elif is_hovered:
+            # Subtle neutral hover card with 1px soft border
+            if is_dark:
+                hover_bg = QColor(255, 255, 255, 12)
+                hover_border = QColor(255, 255, 255, 36)
+            else:
+                hover_bg = QColor(0, 0, 0, 9)
+                hover_border = QColor(0, 0, 0, 31)
+            painter.setPen(QPen(hover_border, 1.0))
             painter.setBrush(hover_bg)
             painter.drawRoundedRect(card_rect, self.CORNER_RADIUS, self.CORNER_RADIUS)
 
@@ -552,6 +610,7 @@ class ThumbnailItemDelegate(RenameDelegate):
 
         opt.state &= ~QStyle.StateFlag.State_Selected
         opt.state &= ~QStyle.StateFlag.State_HasFocus
+        opt.state &= ~QStyle.StateFlag.State_MouseOver
         opt.backgroundBrush = QBrush(Qt.BrushStyle.NoBrush)
 
         # Paint icon and text

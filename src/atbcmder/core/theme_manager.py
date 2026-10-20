@@ -509,7 +509,7 @@ QTableView::item:selected, QTableWidget::item:selected {
     color: #1D1D1F;
 }
 QTableView::item:hover, QTableWidget::item:hover {
-    background-color: #EEF5FD;
+    background-color: rgba(0, 0, 0, 0.04);
 }
 QHeaderView::section {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -1245,7 +1245,7 @@ QTableView::item:selected, QTableWidget::item:selected {
     color: #FFFFFF;
 }
 QTableView::item:hover, QTableWidget::item:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.05);
 }
 QHeaderView::section {
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,

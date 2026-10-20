@@ -86,6 +86,11 @@ class FileTableView(QTableView):
         self.verticalHeader().setVisible(False)
         self.verticalHeader().setDefaultSectionSize(24)
 
+        # Enable whole-row mouse hover tracking
+        self.setMouseTracking(True)
+        self.viewport().setMouseTracking(True)
+        self._hovered_row: int = -1
+
         # Adjust headers
         header = self.horizontalHeader()
         header.setSectionsMovable(True)
@@ -131,6 +136,7 @@ class FileTableView(QTableView):
         self._persist_timer.timeout.connect(self._persist_widths)
         # Viewport tracking: keep model informed of visible rows for targeted polling
         self.verticalScrollBar().valueChanged.connect(self._update_viewport_rows)
+        self.verticalScrollBar().valueChanged.connect(self._on_scroll_update_hover)
 
         # Enable sorting
         self.setSortingEnabled(True)
@@ -330,8 +336,37 @@ class FileTableView(QTableView):
         if first >= 0 and last >= first:
             model.set_viewport_rows(first, last)
 
+    def _update_row_viewport(self, row: int) -> None:
+        """Repaint the specified visual row's viewport rectangle."""
+        if row < 0:
+            return
+        m = self.model()
+        if not m or row >= m.rowCount():
+            return
+        y = self.rowViewportPosition(row)
+        h = self.rowHeight(row)
+        if y + h >= 0 and y <= self.viewport().height():
+            self.viewport().update(0, y, self.viewport().width(), h)
+
+    def _on_scroll_update_hover(self, *_) -> None:
+        """Update hovered row when scrolling while cursor is inside viewport."""
+        from PySide6.QtGui import QCursor
+        cursor_pos = self.viewport().mapFromGlobal(QCursor.pos())
+        if self.viewport().rect().contains(cursor_pos):
+            new_row = self.rowAt(cursor_pos.y())
+            if new_row != self._hovered_row:
+                old_row = self._hovered_row
+                self._hovered_row = new_row
+                self._update_row_viewport(old_row)
+                self._update_row_viewport(new_row)
+        elif self._hovered_row != -1:
+            old_row = self._hovered_row
+            self._hovered_row = -1
+            self._update_row_viewport(old_row)
+
     def _on_model_reset(self) -> None:
         """Re-apply column widths and restore scroll position after a directory load/filter reset."""
+        self._hovered_row = -1
         self._apply_column_widths()
         if hasattr(self, "_saved_vscroll"):
             self.verticalScrollBar().setValue(self._saved_vscroll)
@@ -533,6 +568,20 @@ class FileTableView(QTableView):
     def mouseMoveEvent(self, event) -> None:
         pos = event.position().toPoint()
 
+        # Update hovered row when not rubberbanding
+        if not self._rubberband_active:
+            new_row = self.rowAt(pos.y())
+            if new_row != self._hovered_row:
+                old_row = self._hovered_row
+                self._hovered_row = new_row
+                self._update_row_viewport(old_row)
+                self._update_row_viewport(new_row)
+        else:
+            if self._hovered_row != -1:
+                old_row = self._hovered_row
+                self._hovered_row = -1
+                self._update_row_viewport(old_row)
+
         if self._rubberband_active and self._rubber_band:
             rect = QRect(self._rubberband_origin, pos).normalized()
             self._rubber_band.setGeometry(rect)
@@ -603,6 +652,13 @@ class FileTableView(QTableView):
         super().mouseReleaseEvent(event)
         if event.button() == Qt.MouseButton.LeftButton and not self._is_background_click:
             QTimer.singleShot(0, self._check_and_show_selection_tooltip)
+
+    def leaveEvent(self, event) -> None:
+        if self._hovered_row != -1:
+            old_row = self._hovered_row
+            self._hovered_row = -1
+            self._update_row_viewport(old_row)
+        super().leaveEvent(event)
 
 
     def resizeEvent(self, event) -> None:

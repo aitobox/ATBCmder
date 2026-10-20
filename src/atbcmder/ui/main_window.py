@@ -1567,6 +1567,15 @@ class MainWindow(QMainWindow):
         if status_panel is not None and shiboken_is_valid(status_panel):
             status_panel.retranslate_ui()
 
+    def _toolbar_metrics(self) -> "ToolbarMetrics":
+        from ..core.toolbar_appearance import resolve_toolbar_metrics
+        from ..core.theme_manager import ThemeManager
+        return resolve_toolbar_metrics(
+            {"toolbar": self._cfg.get("toolbar"), "ui": self._cfg.get("ui")},
+            ThemeManager.instance().get_theme(),
+            captions=self._cfg.get("toolbar", "show_captions", default=False),
+        )
+
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
         # Clean up old actions and associated widgets to prevent memory leaks.
@@ -1602,9 +1611,7 @@ class MainWindow(QMainWindow):
                     btn = QToolButton(self)
                     btn.setText(item.tooltip or "")
                     if item.icon_name:
-                        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=38))
-                        if not self._cfg.get("toolbar", "custom_size_set", default=False) and icon_sz <= 24:
-                            icon_sz = 38
+                        icon_sz = self._toolbar_metrics().icon_size
                         btn.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
                     btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
                     menu = QMenu(btn)
@@ -1660,26 +1667,11 @@ class MainWindow(QMainWindow):
         self.toolbar_mgr.load()
         self.populate_toolbar()
 
-        icon_size = int(self._cfg.get("toolbar", "icon_size", default=38))
-        bar_size = int(self._cfg.get("toolbar", "bar_size", default=42))
-
-        if not self._cfg.get("toolbar", "custom_size_set", default=False):
-            if icon_size <= 24:
-                icon_size = 38
-                self._cfg.set("toolbar", "icon_size", 38)
-            if bar_size <= 24:
-                bar_size = 42
-                self._cfg.set("toolbar", "bar_size", 42)
-
-        self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
+        metrics = self._toolbar_metrics()
+        self.main_toolbar.setIconSize(QSize(metrics.icon_size, metrics.icon_size))
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
-
-        # Ensure height comfortably accommodates icon_size, button padding, and any captions
-        min_h = max(44, bar_size + 8, icon_size + 14)
-        if show_captions:
-            min_h = max(min_h, icon_size + 30)
-        self.main_toolbar.setMinimumHeight(min_h)
-        self.main_toolbar.setMaximumHeight(min_h)
+        self.main_toolbar.setMinimumHeight(metrics.height)
+        self.main_toolbar.setMaximumHeight(16777215)
 
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -1713,9 +1705,7 @@ class MainWindow(QMainWindow):
             a.setSeparator(True)
             return a
 
-        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=38)) if hasattr(self, "_cfg") and self._cfg else 38
-        if hasattr(self, "_cfg") and self._cfg and not self._cfg.get("toolbar", "custom_size_set", default=False) and icon_sz <= 24:
-            icon_sz = 38
+        icon_sz = self._toolbar_metrics().icon_size
         if item.item_type == "menu":
             menu = QMenu(item.tooltip or "", parent)
             if item.icon_name:

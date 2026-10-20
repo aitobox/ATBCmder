@@ -1712,6 +1712,7 @@ class FilePanel(QWidget):
         self.drive_layout.addWidget(self.drive_info_label)
         
         self.storage_meter = MacStorageMeter(self)
+        self.storage_meter.description_changed.connect(self.drive_combo.setAccessibleDescription)
         self.drive_layout.addWidget(self.storage_meter)
         
         self.drive_layout.addStretch()

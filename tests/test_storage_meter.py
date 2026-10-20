@@ -26,7 +26,8 @@ def test_mac_storage_meter(qtbot):
 
     # Zero quota (total = 0, used = 0)
     meter.set_usage(used_bytes=0, total_bytes=0)
-    assert meter.text() == "0 GB free of 0 GB"
+    from atbcmder.core.i18n import tr
+    assert meter.text() == tr("Capacity unavailable")
     assert meter.percentage() == 0
 
     # Verify theme switching

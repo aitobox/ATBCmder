@@ -138,6 +138,8 @@ class CopyDialog(QDialog):
 
         # 3.1 Conflict Resolution (top-left)
         conflict_form = QFormLayout()
+        from .typography import configure_form
+        configure_form(conflict_form)
 
         self.file_exists_combo = QComboBox(self)
         self.file_exists_combo.addItems([
@@ -161,6 +163,8 @@ class CopyDialog(QDialog):
 
         # 3.2 Filter & Templates (bottom-left)
         filter_form = QFormLayout()
+        from .typography import configure_form
+        configure_form(filter_form)
 
         self.exclude_empty_check = QCheckBox(tr("Exclude empty directories"), self)
         filter_form.addRow(self.exclude_empty_check)

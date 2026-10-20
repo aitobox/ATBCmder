@@ -379,6 +379,7 @@ class SemanticCommandEdit(QLineEdit):
     completion_requested = Signal()        # Tab in semantic mode
     shell_tab_requested = Signal()         # Tab in shell mode (filename completion)
     completion_moved = Signal(int)
+    keyboard_exit_requested = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -386,6 +387,13 @@ class SemanticCommandEdit(QLineEdit):
         self._semantic_mode_getter = lambda: False
 
     def event(self, event: QEvent) -> bool:
+        if (event.type() == QEvent.Type.KeyPress and isinstance(event, QKeyEvent)
+                and (event.key() == Qt.Key.Key_Backtab or
+                     (event.key() == Qt.Key.Key_Tab and event.modifiers() & Qt.KeyboardModifier.ShiftModifier))):
+            self.focusNextPrevChild(False)
+            self.keyboard_exit_requested.emit()
+            event.accept()
+            return True
         if (
             event.type() == QEvent.Type.KeyPress
             and isinstance(event, QKeyEvent)
@@ -728,6 +736,7 @@ class MainWindow(QMainWindow):
         self.cmd_edit.escape_pressed.connect(self._on_semantic_escape)
         self.cmd_edit.completion_requested.connect(self._accept_semantic_completion)
         self.cmd_edit.shell_tab_requested.connect(self._do_shell_tab_completion)
+        self.cmd_edit.keyboard_exit_requested.connect(lambda: self.active_panel.current_view().setFocus())
         self.cmd_edit.completion_moved.connect(self._move_semantic_completion)
         self.cmd_edit.textChanged.connect(self._update_semantic_completions)
         # Let SemanticCommandEdit know at runtime whether semantic mode is active
@@ -973,6 +982,7 @@ class MainWindow(QMainWindow):
         self._check_for_updates_on_startup()
         self._update_view_actions_state()
         self._init_complete = True
+        self._apply_footer_metrics()
         ThemeManager.instance().theme_changed.connect(self._on_appearance_changed)
 
     def _on_appearance_changed(self, theme: str) -> None:
@@ -981,6 +991,7 @@ class MainWindow(QMainWindow):
         self.apply_toolbar_appearance()
         self.apply_middle_toolbar_appearance()
         self._update_license_badge(self._license_svc.check())
+        self._apply_footer_metrics()
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration.
@@ -1121,6 +1132,8 @@ class MainWindow(QMainWindow):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._update_tracked_geometry()
+        if getattr(self, "_init_complete", False):
+            self._apply_footer_metrics()
 
     def _hide_to_tray(self) -> None:
         self._update_tracked_geometry()
@@ -1219,7 +1232,10 @@ class MainWindow(QMainWindow):
                     _icon_cache_clear()
                 except Exception:
                     pass
-                QTimer.singleShot(0, self.populate_toolbar)
+                if ThemeManager.instance().get_theme() != "stylish":
+                    QTimer.singleShot(0, self.populate_toolbar)
+        elif event.type() == QEvent.Type.FontChange and getattr(self, "_init_complete", False):
+            self._apply_footer_metrics()
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):
@@ -1558,6 +1574,8 @@ class MainWindow(QMainWindow):
                     btn.setText(tr(msgid))  # i18n: dynamic
                     fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
                     update_rich_tooltip(btn, fkey_key)
+
+        self._apply_footer_metrics()
 
         # Retranslate status bars
         self.left_panel.current_model().update_status()
@@ -2929,12 +2947,31 @@ class MainWindow(QMainWindow):
         for initial_label, msgid, _tip_desc, slot in fkeys:
             btn = QPushButton(initial_label, getattr(self, "fkeys_widget", self))
             btn.setObjectName("FKeyButton")
-            btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            btn.setMinimumWidth(0)
+            btn.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)
             fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
             attach_rich_tooltip(btn, fkey_key)
             self._fkey_buttons.append((msgid, btn))
+
+    def _apply_footer_metrics(self) -> None:
+        if not hasattr(self, "cmd_edit") or not hasattr(self, "_fkey_buttons"):
+            return
+        from .typography import font_for
+        base = self._cfg.get("ui", "font_size", default=14)
+        self.cmd_edit.setFont(font_for("control", base))
+        self.cmd_edit.setMinimumHeight(max(28, self.cmd_edit.fontMetrics().height() + 10))
+        self.cmd_prompt.setFont(font_for("caption", base))
+        for _, button in self._fkey_buttons:
+            button.setFont(font_for("caption", base))
+            button.setMinimumHeight(max(28, button.fontMetrics().height() + 10))
+        required = sum(button.fontMetrics().horizontalAdvance(tr(msgid)) + 20 for msgid, button in self._fkey_buttons)  # i18n: dynamic
+        compact = required > max(200, self.width() - 32)
+        for msgid, button in self._fkey_buttons:
+            button.setText(msgid.split()[0] if compact else tr(msgid))  # i18n: dynamic
+        self._update_cmd_prompt()
 
     def _toggle_show_hidden(self, checked: bool | None = None) -> None:
         if checked is None:
@@ -4991,6 +5028,8 @@ class MainWindow(QMainWindow):
         # Refresh toolbar appearance (icon size, bar size, flat buttons, captions).
         self.apply_toolbar_appearance()
         self.apply_middle_toolbar_appearance()
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_Options(self, initial_page: str = None) -> None:
         dlg = OptionsDialog(self)
@@ -6099,6 +6138,8 @@ class MainWindow(QMainWindow):
             font = self.font()
             font.setPointSize(new_size)
             self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_MainFontZoomOut(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
@@ -6115,6 +6156,8 @@ class MainWindow(QMainWindow):
             font = self.font()
             font.setPointSize(new_size)
             self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_HorizontalFilePanels(self, checked: bool | None = None) -> None:
         if not isinstance(checked, bool):

@@ -24,6 +24,7 @@ def row_height(font: QFont, minimum: int = 26) -> int:
 
 
 def configure_form(layout: QFormLayout) -> None:
+    layout.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
     layout.setHorizontalSpacing(16)
     layout.setVerticalSpacing(12)
     layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)

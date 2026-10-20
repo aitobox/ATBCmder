@@ -35,6 +35,8 @@ class PropertiesDialog(QDialog):
         # Metadata section
         self.meta_group = QGroupBox(tr("Metadata"), self)
         meta_form = QFormLayout(self.meta_group)
+        from .typography import configure_form
+        configure_form(meta_form)
 
         self.path_lbl = QLabel(filepath, self.meta_group)
         self.path_lbl.setWordWrap(True)
@@ -103,6 +105,8 @@ class PropertiesDialog(QDialog):
         # Owner Checkboxes
         self.owner_box = QGroupBox(tr("Owner"), self.perm_group)
         owner_form = QFormLayout(self.owner_box)
+        from .typography import configure_form
+        configure_form(owner_form)
         self.chk_owner_read = QCheckBox(tr("Read"), self.owner_box)
         self.chk_owner_write = QCheckBox(tr("Write"), self.owner_box)
         self.chk_owner_exec = QCheckBox(tr("Execute"), self.owner_box)
@@ -114,6 +118,8 @@ class PropertiesDialog(QDialog):
         # Group Checkboxes
         self.group_box = QGroupBox(tr("Group"), self.perm_group)
         group_form = QFormLayout(self.group_box)
+        from .typography import configure_form
+        configure_form(group_form)
         self.chk_group_read = QCheckBox(tr("Read"), self.group_box)
         self.chk_group_write = QCheckBox(tr("Write"), self.group_box)
         self.chk_group_exec = QCheckBox(tr("Execute"), self.group_box)
@@ -125,6 +131,8 @@ class PropertiesDialog(QDialog):
         # Others Checkboxes
         self.other_box = QGroupBox(tr("Others"), self.perm_group)
         other_form = QFormLayout(self.other_box)
+        from .typography import configure_form
+        configure_form(other_form)
         self.chk_other_read = QCheckBox(tr("Read"), self.other_box)
         self.chk_other_write = QCheckBox(tr("Write"), self.other_box)
         self.chk_other_exec = QCheckBox(tr("Execute"), self.other_box)

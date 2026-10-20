@@ -66,7 +66,7 @@ class GeneralPage(QWidget):
         self.theme_combo.currentIndexChanged.connect(self._on_theme_changed)
 
         self.font_spin = QSpinBox(self._ui_box)
-        self.font_spin.setRange(8, 24)
+        self.font_spin.setRange(8, 32)
 
         self.minimize_to_tray_cb = QCheckBox(self._ui_box)
         self.minimize_to_tray_cb.toggled.connect(self._on_tray_toggled)

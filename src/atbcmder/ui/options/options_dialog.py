@@ -1,3 +1,4 @@
+"""Scrollable preferences with a consistent form reading width."""
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
@@ -164,6 +165,9 @@ class OptionsDialog(QDialog):
         scroll = QScrollArea(self._stacked)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
+        from .base_page import apply_page_metrics
+        apply_page_metrics(page)
+        scroll.setAlignment(Qt.AlignmentFlag.AlignLeading | Qt.AlignmentFlag.AlignTop)
         scroll.setWidget(page)
         scroll.page_title = getattr(page, "page_title", "Unknown")
         scroll.page_category = getattr(page, "page_category", "General")

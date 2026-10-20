@@ -21,6 +21,27 @@ from PySide6.QtWidgets import (
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 
 
+def _style_path_button(button: QToolButton, *, current: bool = False) -> bool:
+    from ..core.theme_manager import ThemeManager
+    from ..core.config import Config
+    from .typography import font_for
+    manager = ThemeManager.instance()
+    if manager.get_theme() != "stylish":
+        return False
+    t = manager.tokens()
+    font = font_for("control", Config().get("ui", "font_size", default=14))
+    button.setFont(font)
+    button.setMinimumHeight(max(28, QFontMetrics(font).height() + 8))
+    button.setStyleSheet(f"""
+        QToolButton {{ background: transparent; color: {t.text if current else t.secondary}; border: 1px solid transparent;
+                       border-radius: 4px; padding: 2px 5px; font-weight: {600 if current else 400}; }}
+        QToolButton:hover {{ background: {t.hover}; }}
+        QToolButton:pressed {{ background: {t.inactive}; }}
+        QToolButton:focus {{ border-color: {t.focus}; }}
+    """)
+    return True
+
+
 class DriveButton(QToolButton):
     """Button representing a mounted volume or drive shortcut."""
 
@@ -136,6 +157,8 @@ class SegmentButton(QToolButton):
         self.setToolTip(full_path)
         self._update_style()
         attach_rich_tooltip(self, "breadcrumb_seg")
+        self.setAccessibleName(full_path)
+        self.setAccessibleDescription(full_path)
 
     def retranslate_ui(self) -> None:
         update_rich_tooltip(self, "breadcrumb_seg")
@@ -239,6 +262,8 @@ class SegmentButton(QToolButton):
         event.accept()
 
     def _update_style(self) -> None:
+        if _style_path_button(self, current=getattr(self, "is_last", False)):
+            return
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
@@ -712,6 +737,14 @@ class ChevronButton(QToolButton):
         self._menu.show()
 
     def _update_style(self) -> None:
+        if _style_path_button(self):
+            self.setMinimumHeight(28)
+            self.setMaximumHeight(28)
+            font = self.font()
+            font.setPointSize(13)
+            self.setFont(font)
+            self.setAccessibleName(self.full_path)
+            return
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
@@ -766,6 +799,9 @@ class EllipsisButton(QToolButton):
         self.clicked.connect(self._show_menu)
 
     def _update_style(self) -> None:
+        if _style_path_button(self):
+            self.setAccessibleName(self.toolTip())
+            return
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
@@ -875,10 +911,10 @@ class BreadcrumbContainerWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
     def minimumSizeHint(self) -> QSize:
-        return QSize(50, 24)
+        return QSize(50, max(28, self.fontMetrics().height() + 12))
 
     def sizeHint(self) -> QSize:
-        return QSize(100, 26)
+        return QSize(100, max(28, self.fontMetrics().height() + 12))
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -949,13 +985,16 @@ class MacBreadcrumbBar(QWidget):
         self.drive_buttons: list[DriveButton] = [self.drive_btn]
 
         self._update_style()
+        from ..core.theme_manager import ThemeManager
+        if ThemeManager.instance().get_theme() == "stylish":
+            self._line_edit.setStyleSheet("")
         self.set_path(initial_path)
 
     def minimumSizeHint(self) -> QSize:
-        return QSize(80, 26)
+        return QSize(80, max(28, self.fontMetrics().height() + 12))
 
     def sizeHint(self) -> QSize:
-        return QSize(200, 28)
+        return QSize(200, max(28, self.fontMetrics().height() + 12))
 
     def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
@@ -988,7 +1027,7 @@ class MacBreadcrumbBar(QWidget):
                 border: none;
                 border-radius: 6px;
                 min-height: 26px;
-                max-height: 28px;
+
             }
         """)
 
@@ -1002,6 +1041,8 @@ class MacBreadcrumbBar(QWidget):
 
     def set_path(self, path: str) -> None:
         self._current_path = path or "/"
+        self.setAccessibleName(self._current_path)
+        self.setAccessibleDescription(self._current_path)
         self._segments = _parse_path_segments(self._current_path)
         self._last_rendered_config = None
         w = self._container.width()
@@ -1034,7 +1075,9 @@ class MacBreadcrumbBar(QWidget):
         content_w = max(40, available_width - 20)
 
         font = self.font()
-        font.setPointSizeF(12.5)
+        from ..core.config import Config
+        from .typography import font_for
+        font = font_for("control", Config().get("ui", "font_size", default=14))
         fm = QFontMetrics(font)
         bold_font = QFont(font)
         bold_font.setWeight(QFont.Weight.DemiBold)
@@ -1047,10 +1090,13 @@ class MacBreadcrumbBar(QWidget):
             metric = bold_fm if is_last else fm
             txt_w = metric.horizontalAdvance(name)
             btn_w = txt_w + 14
-            seg_w = btn_w + 16 + 2
+            seg_w = btn_w + 28 + 2
             seg_widths.append(seg_w)
 
-        ellipsis_w = 40
+        if seg_widths:
+            seg_widths[0] = min(seg_widths[0], max(56, content_w // 4 + 30)) if total_segments > 1 else min(seg_widths[0], content_w)
+
+        ellipsis_w = 64
         total_req_w = sum(seg_widths)
 
         collapsed_indices: list[int] = []
@@ -1062,7 +1108,7 @@ class MacBreadcrumbBar(QWidget):
                 kept_intermediate = list(range(1, total_segments - 1))
             elif total_segments == 2 and total_req_w > content_w:
                 root_w = seg_widths[0]
-                tail_max_w = max(24, content_w - root_w - 32)
+                tail_max_w = max(24, content_w - root_w - 40)
                 tail_name = self._segments[1][1]
                 tail_elided_text = bold_fm.elidedText(tail_name, Qt.TextElideMode.ElideRight, tail_max_w)
         else:
@@ -1082,7 +1128,7 @@ class MacBreadcrumbBar(QWidget):
                 collapsed_indices = [i for i in range(1, total_segments - 1) if i not in kept_intermediate]
             else:
                 collapsed_indices = list(range(1, total_segments - 1))
-                tail_max_w = max(24, content_w - root_w - ellipsis_w - 32)
+                tail_max_w = max(24, content_w - root_w - ellipsis_w - 40)
                 tail_name = self._segments[-1][1]
                 tail_elided_text = bold_fm.elidedText(tail_name, Qt.TextElideMode.ElideRight, tail_max_w)
 
@@ -1106,7 +1152,9 @@ class MacBreadcrumbBar(QWidget):
 
         # 1. Root segment
         root_path, root_name = self._segments[0]
-        root_btn = SegmentButton(root_name, root_path, is_last=(total_segments == 1), parent=self._container)
+        root_limit = max(28, content_w - 40) if total_segments == 1 else min(max(28, content_w // 4), fm.horizontalAdvance(root_name) + 14)
+        root_display = fm.elidedText(root_name, Qt.TextElideMode.ElideMiddle, max(14, root_limit - 14))
+        root_btn = SegmentButton(root_display, root_path, is_last=(total_segments == 1), parent=self._container)
         root_btn.clicked.connect(lambda checked=False, p=root_path: self.path_selected.emit(p))
         root_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
         self._segment_layout.addWidget(root_btn)

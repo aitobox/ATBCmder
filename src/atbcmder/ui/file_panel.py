@@ -1494,7 +1494,7 @@ class ATBTabBar(QTabBar):
                     is_dark = ThemeManager.instance().is_dark()
                 except Exception:
                     pass
-                accent_color = QColor("#0A84FF" if is_dark else "#007AFF")
+                accent_color = QColor(ThemeManager.instance().tokens().accent if ThemeManager.instance().get_theme() == "stylish" else ("#0A84FF" if is_dark else "#007AFF"))
                 bar_height = 3
                 bar_rect = QRect(rect.left() + 4, rect.bottom() - bar_height + 1, rect.width() - 8, bar_height)
                 painter.setPen(Qt.PenStyle.NoPen)
@@ -1506,9 +1506,11 @@ class ATBTabBar(QTabBar):
         for i in range(self.count()):
             btn = self.tabButton(i, QTabBar.ButtonPosition.RightSide)
             if btn:
-                r = self.tabRect(i)
-                btn_y = r.y() + max(0, (r.height() - btn.height()) // 2)
-                btn.move(r.right() - btn.width() - 6, btn_y)
+                btn.setMinimumSize(20, 20)
+                btn.setAccessibleName(tr("Close Tab"))
+                btn.setToolTip(tr("Close Tab"))
+                btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
 
 
 class DriveComboBox(QComboBox):
@@ -1572,7 +1574,7 @@ class FilePanel(QWidget):
         
         # Setup widgets
         self.path_edit = QLineEdit(self)
-        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
+        self.path_edit.setObjectName("PanelPathEdit")
         
         self.breadcrumb_bar = MacBreadcrumbBar(initial_path, self)
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
@@ -1649,54 +1651,54 @@ class FilePanel(QWidget):
         self.btn_up = QToolButton(self)
         self.btn_up.setIcon(get_symbol_icon("up", size=32))
         self.btn_up.setIconSize(QSize(18, 18))
-        self.btn_up.setFixedSize(24, 24)
+        self.btn_up.setFixedSize(28, 28)
         self.btn_up.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)\nOr double-click '..' at the top of the file list.")))
-        self.btn_up.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_up.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_up.clicked.connect(self._on_btn_up_clicked)
         self.drive_layout.addWidget(self.btn_up)
         
         self.btn_home = QToolButton(self)
         self.btn_home.setIcon(get_symbol_icon("home", size=32))
         self.btn_home.setIconSize(QSize(18, 18))
-        self.btn_home.setFixedSize(24, 24)
+        self.btn_home.setFixedSize(28, 28)
         self.btn_home.setToolTip(tr("Go to Home Directory."))
-        self.btn_home.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_home.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_home.clicked.connect(self._on_btn_home_clicked)
         self.drive_layout.addWidget(self.btn_home)
         
         self.btn_root = QToolButton(self)
         self.btn_root.setIcon(get_symbol_icon("root", size=32))
         self.btn_root.setIconSize(QSize(18, 18))
-        self.btn_root.setFixedSize(24, 24)
+        self.btn_root.setFixedSize(28, 28)
         self.btn_root.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Root Directory.\n\nShortcut: Ctrl+\\")))
-        self.btn_root.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_root.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_root.clicked.connect(self._on_btn_root_clicked)
         self.drive_layout.addWidget(self.btn_root)
         
         self.btn_hotlist = QToolButton(self)
         self.btn_hotlist.setIcon(get_symbol_icon("star", size=32))
         self.btn_hotlist.setIconSize(QSize(18, 18))
-        self.btn_hotlist.setFixedSize(24, 24)
+        self.btn_hotlist.setFixedSize(28, 28)
         self.btn_hotlist.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D")))
-        self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_hotlist.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_hotlist.clicked.connect(self._show_bookmarks_menu)
         self.drive_layout.addWidget(self.btn_hotlist)
 
         self.btn_history = QToolButton(self)
         self.btn_history.setIcon(get_symbol_icon("history", size=32))
         self.btn_history.setIconSize(QSize(18, 18))
-        self.btn_history.setFixedSize(24, 24)
+        self.btn_history.setFixedSize(28, 28)
         self.btn_history.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Directory History.\n\nShortcut: Alt+Down")))
-        self.btn_history.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_history.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_history.clicked.connect(self._show_history_popup)
         self.drive_layout.addWidget(self.btn_history)
         
         self.btn_equal = QToolButton(self)
         self.btn_equal.setIcon(get_symbol_icon("equal", size=32))
         self.btn_equal.setIconSize(QSize(18, 18))
-        self.btn_equal.setFixedSize(24, 24)
+        self.btn_equal.setFixedSize(28, 28)
         self.btn_equal.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Equal to Opposite Panel Path.\n\nShortcut: Ctrl+=")))
-        self.btn_equal.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.btn_equal.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         self.drive_layout.addWidget(self.btn_equal)
 
@@ -1778,6 +1780,110 @@ class FilePanel(QWidget):
         self.setFocusProxy(self.tab_widget)
         self.setMinimumWidth(120)
 
+    def _apply_header_layout(self, theme: str) -> None:
+        """Move existing controls between hosts without touching file models."""
+        if not hasattr(self, "_navigation_row"):
+            self._navigation_row = QWidget(self)
+            self._navigation_row.setObjectName("PanelNavigationRow")
+            nav = QHBoxLayout(self._navigation_row)
+            nav.setContentsMargins(0, 2, 0, 2)
+            nav.setSpacing(2)
+            self.btn_navigation = QToolButton(self._navigation_row)
+            from .utils import get_action_icon
+            self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
+            self.btn_navigation.setFixedSize(28, 28)
+            self.btn_navigation.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+            self._navigation_menu = QMenu(self.btn_navigation)
+            self.btn_navigation.setMenu(self._navigation_menu)
+            self._header_theme = None
+        buttons = (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
+        if theme == "stylish":
+            self.drive_container.hide()
+            self.layout().removeWidget(self.breadcrumb_bar)
+            self._navigation_row.layout().insertWidget(0, self.breadcrumb_bar, 1)
+            for button in buttons:
+                self._navigation_row.layout().addWidget(button)
+            self._navigation_row.layout().addWidget(self.btn_navigation)
+            self.status_container.layout().addWidget(self.storage_meter)
+            self.status_container.layout().addWidget(self.loading_bar)
+            self.status_container.layout().addWidget(self.bg_ops_container)
+            if self.current_tab():
+                self._attach_navigation_row(self.current_tab())
+            self._navigation_row.show()
+        else:
+            self.tab_widget.setCornerWidget(None)
+            self._navigation_row.setParent(self)
+            self._navigation_row.hide()
+            self.layout().insertWidget(2, self.breadcrumb_bar)
+            self.drive_layout.insertWidget(0, self.drive_combo)
+            self.drive_combo.setMinimumWidth(150)
+            self.drive_combo.setMaximumWidth(180)
+            for i, button in enumerate(buttons, 1):
+                self.drive_layout.insertWidget(i, button)
+                button.show()
+            for widget in (self.storage_meter, self.loading_bar, self.bg_ops_container):
+                self.drive_layout.addWidget(widget)
+            self.drive_combo.show()
+            self.drive_container.setVisible(self._cfg.get("ui", "drive_bar_visible", default=True))
+            self.breadcrumb_bar.show()
+        self._header_theme = theme
+        self._update_header_compactness()
+        self.retranslate_ui()
+
+    def _attach_navigation_row(self, tab: FilePanelTab) -> None:
+        if ThemeManager.instance().get_theme() != "stylish" or not hasattr(self, "_navigation_row"):
+            return
+        if self._quick_view_active or self.tab_bar.isHidden():
+            self._navigation_row.setParent(self)
+            self.layout().insertWidget(0, self._navigation_row)
+            self.tab_widget.setCornerWidget(None)
+            self._navigation_row.layout().insertWidget(0, self.drive_combo)
+        else:
+            self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)
+            if self._navigation_row.parentWidget() is not tab:
+                tab.layout().insertWidget(0, self._navigation_row)
+        self.drive_combo.show()
+        self._navigation_row.show()
+        self.breadcrumb_bar.show()
+
+    def _update_header_compactness(self) -> None:
+        if not hasattr(self, "btn_navigation") or ThemeManager.instance().get_theme() != "stylish":
+            return
+        compact = self.width() < 560
+        self.drive_combo.setMinimumWidth(80 if compact else 100)
+        self.drive_combo.setMaximumWidth(120 if compact else 160)
+        for button in (self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
+            button.setVisible(not compact)
+        self.btn_navigation.setVisible(compact)
+        if hasattr(self.storage_meter, "set_compact"):
+            self.storage_meter.set_compact(compact)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_header_compactness()
+
+    def retranslate_ui(self) -> None:
+        if not hasattr(self, "_navigation_menu"):
+            return
+        self.btn_navigation.setAccessibleName(tr("Navigation"))
+        self.btn_navigation.setToolTip(tr("Navigation"))
+        self._navigation_menu.clear()
+        from .tooltip_registry import get_tooltip_data
+        commands = ((self.btn_up, "cm_ChangeDirToParent"), (self.btn_home, "cm_ChangeDirToHome"),
+                    (self.btn_root, "cm_ChangeDirToRoot"), (self.btn_hotlist, "cm_DirHotList"),
+                    (self.btn_history, "cm_DirHistory"), (self.btn_equal, "cm_TargetEqualSource"))
+        fallback = (tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
+                    tr("Directory Hotlist"), tr("Directory History"), tr("Target = Source"))
+        for (button, command), label in zip(commands, fallback):
+            data = get_tooltip_data(command)
+            button.setAccessibleName(data.title if data else label)
+            if data:
+                button.setAccessibleDescription(data.description)
+            action = self._navigation_menu.addAction(button.icon(), button.accessibleName())
+            action.triggered.connect(button.click)
+        self.drive_combo.setAccessibleDescription(self.storage_meter.description() if hasattr(self.storage_meter, "description") else self.storage_meter.text())
+        self.tab_bar._adjust_close_buttons()
+
     @property
     def is_active(self) -> bool:
         return getattr(self, "_is_active_panel", False)
@@ -1835,6 +1941,7 @@ class FilePanel(QWidget):
                 self.main_stack.removeWidget(self._quick_view_container)
                 self._quick_view_container.deleteLater()
                 self._quick_view_container = None
+        self._apply_header_layout(ThemeManager.instance().get_theme())
 
     def is_quick_view_active(self) -> bool:
         return self._quick_view_active
@@ -2467,6 +2574,7 @@ class FilePanel(QWidget):
             self.tab_widget.setTabPosition(QTabWidget.TabPosition.North)
         self._update_tab_bar_visibility()
         self.update_tab_titles()
+        self._apply_header_layout(ThemeManager.instance().get_theme())
 
     def update_tab_titles(self) -> None:
         """Refresh displayed titles of all tabs respecting limit and asterisk."""
@@ -2677,7 +2785,12 @@ class FilePanel(QWidget):
                 if res != QMessageBox.StandardButton.Yes:
                     return False
         tab = self.tabs.pop(index)
+        navigation = getattr(self, "_navigation_row", None)
+        if navigation and navigation.parentWidget() is tab:
+            navigation.setParent(self)
         self.tab_widget.removeTab(index)
+        if self.current_tab():
+            self._attach_navigation_row(self.current_tab())
         if getattr(tab, "model", None):
             tab.model.shutdown()
         tab.deleteLater()
@@ -2719,6 +2832,7 @@ class FilePanel(QWidget):
     def _on_tab_changed(self, index: int) -> None:
         tab = self.current_tab()
         if tab:
+            self._attach_navigation_row(tab)
             self.path_edit.setText(tab.model.current_path)
             self.breadcrumb_bar.set_path(tab.model.current_path)
             self.path_changed.emit(tab.model.current_path)
@@ -2801,6 +2915,7 @@ class FilePanel(QWidget):
             for tab in self.tabs:
                 tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
 
+        self._apply_header_layout(current_theme)
         if hasattr(self, "tab_bar") and self.tab_bar:
             self.tab_bar.update()
 
@@ -3137,7 +3252,7 @@ class FilePanel(QWidget):
 
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)
-        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #CCC; padding: 2px; }")
+        self.path_edit.setObjectName("PanelPathEdit")
 
     def set_brief_view(self, enabled: bool) -> None:
         tab = self.current_tab()

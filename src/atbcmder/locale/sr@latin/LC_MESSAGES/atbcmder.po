@@ -13903,3 +13903,26 @@ msgstr "🔗 Повежите се"
 msgid "🗑 Delete"
 msgstr "🗑 Избриши"
 
+#. Refined default theme
+msgid "More"
+msgstr "Više"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacitet nije dostupan"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} slobodno od {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} iskorišćeno"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} dostupno"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licenca"

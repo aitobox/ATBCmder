@@ -1874,7 +1874,7 @@ class FilePanel(QWidget):
                     (self.btn_root, "cm_ChangeDirToRoot"), (self.btn_hotlist, "cm_DirHotList"),
                     (self.btn_history, "cm_DirHistory"), (self.btn_equal, "cm_TargetEqualSource"))
         fallback = (tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
-                    tr("Directory Hotlist"), tr("Directory History"), tr("Target = Source"))
+                    tr("Directory Hotlist"), tr("Directory History List"), tr("Target Equal Source"))
         for (button, command), label in zip(commands, fallback):
             data = get_tooltip_data(command)
             button.setAccessibleName(data.title if data else label)

@@ -13621,3 +13621,26 @@ msgstr "🔗 接続する"
 msgid "🗑 Delete"
 msgstr "🗑 削除"
 
+#. Refined default theme
+msgid "More"
+msgstr "その他"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "容量を取得できません"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{total} 中 {free} 空き"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} 使用済み"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} 利用可能"
+
+#. Refined default theme
+msgid "License"
+msgstr "ライセンス"

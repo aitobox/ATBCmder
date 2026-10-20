@@ -13945,3 +13945,26 @@ msgstr "🔗 Bağlan"
 msgid "🗑 Delete"
 msgstr "🗑 Sil"
 
+#. Refined default theme
+msgid "More"
+msgstr "Diğer"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapasite bilgisi alınamıyor"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{total} alanın {free} kadarı boş"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} kullanılıyor"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} kullanılabilir"
+
+#. Refined default theme
+msgid "License"
+msgstr "Lisans"

@@ -14030,3 +14030,26 @@ msgstr "🔗 Свържете се"
 msgid "🗑 Delete"
 msgstr "🗑 Изтриване"
 
+#. Refined default theme
+msgid "More"
+msgstr "Още"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Няма данни за капацитета"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} свободни от {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} използвани"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} налични"
+
+#. Refined default theme
+msgid "License"
+msgstr "Лиценз"

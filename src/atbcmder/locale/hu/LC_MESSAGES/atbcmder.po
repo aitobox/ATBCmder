@@ -14005,3 +14005,26 @@ msgstr "🔗 Csatlakozás"
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
 
+#. Refined default theme
+msgid "More"
+msgstr "Továbbiak"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "A kapacitás nem érhető el"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} szabad, összesen {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} foglalt"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} elérhető"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licenc"

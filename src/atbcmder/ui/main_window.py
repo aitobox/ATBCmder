@@ -1719,7 +1719,8 @@ class MainWindow(QMainWindow):
 
         icon_sz = self._toolbar_metrics().icon_size
         if item.item_type == "menu":
-            menu = QMenu(tr(item.label_override or item.tooltip or ""), parent)  # i18n: dynamic
+            label = tr("More") if item.tooltip == "More" and not item.label_override else tr(item.label_override or item.tooltip or "")  # i18n: dynamic
+            menu = QMenu(label, parent)
             if item.icon_name:
                 menu.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
             for child in item.children:

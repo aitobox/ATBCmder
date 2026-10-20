@@ -11161,3 +11161,26 @@ msgstr "🔗 تواصل"
 msgid "🗑 Delete"
 msgstr "🗑حذف"
 
+#. Refined default theme
+msgid "More"
+msgstr "المزيد"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "معلومات السعة غير متاحة"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} متاحة من أصل {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} مستخدمة"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} متاحة"
+
+#. Refined default theme
+msgid "License"
+msgstr "الترخيص"

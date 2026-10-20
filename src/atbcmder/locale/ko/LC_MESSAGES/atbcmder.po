@@ -13608,3 +13608,26 @@ msgstr "🔗 연결"
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
 
+#. Refined default theme
+msgid "More"
+msgstr "더 보기"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "용량을 확인할 수 없음"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "전체 {total} 중 {free} 사용 가능"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} 사용 중"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} 사용 가능"
+
+#. Refined default theme
+msgid "License"
+msgstr "라이선스"

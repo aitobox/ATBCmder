@@ -13949,3 +13949,26 @@ msgstr "🔗 Падключайцеся"
 msgid "🗑 Delete"
 msgstr "🗑 Выдаліць"
 
+#. Refined default theme
+msgid "More"
+msgstr "Яшчэ"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Звесткі пра ёмістасць недаступныя"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "Вольна {free} з {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "Занята {used}"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "Даступна {free}"
+
+#. Refined default theme
+msgid "License"
+msgstr "Ліцэнзія"

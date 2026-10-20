@@ -90,7 +90,7 @@ def test_main_window_toolbar_features(qapp):
         
         actions = [
             a for a in window.main_toolbar.actions()
-            if not a.property("is_status_spacer") and not a.property("is_status_widget")
+            if not a.property("toolbar_aux")
         ]
         # 1. button cm_Copy
         # 2. spacer widget
@@ -128,7 +128,7 @@ def test_main_window_toolbar_features(qapp):
         window.retranslate_ui()
         actions_after = [
             a for a in window.main_toolbar.actions()
-            if not a.property("is_status_spacer") and not a.property("is_status_widget")
+            if not a.property("toolbar_aux")
         ]
         assert len(actions_after) == 4
         

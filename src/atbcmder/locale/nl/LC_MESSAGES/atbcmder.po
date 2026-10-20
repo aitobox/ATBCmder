@@ -13985,3 +13985,26 @@ msgstr "🔗Verbind"
 msgid "🗑 Delete"
 msgstr "🗑 Verwijderen"
 
+#. Refined default theme
+msgid "More"
+msgstr "Meer"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capaciteit niet beschikbaar"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} vrij van {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} gebruikt"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} beschikbaar"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licentie"

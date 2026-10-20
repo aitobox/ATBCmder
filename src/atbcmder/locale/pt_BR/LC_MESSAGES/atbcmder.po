@@ -14006,3 +14006,26 @@ msgstr "🔗 Conectar"
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
 
+#. Refined default theme
+msgid "More"
+msgstr "Mais"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacidade indisponível"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} livres de {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} usados"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} disponíveis"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licença"

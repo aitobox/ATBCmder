@@ -14087,3 +14087,26 @@ msgstr "🔗 Σύνδεση"
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
 
+#. Refined default theme
+msgid "More"
+msgstr "Περισσότερα"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Η χωρητικότητα δεν είναι διαθέσιμη"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} ελεύθερα από {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} σε χρήση"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} διαθέσιμα"
+
+#. Refined default theme
+msgid "License"
+msgstr "Άδεια χρήσης"

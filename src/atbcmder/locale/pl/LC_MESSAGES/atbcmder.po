@@ -13968,3 +13968,26 @@ msgstr "🔗 Połącz"
 msgid "🗑 Delete"
 msgstr "🗑 Usuń"
 
+#. Refined default theme
+msgid "More"
+msgstr "Więcej"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Pojemność niedostępna"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "Wolne {free} z {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "Zajęte {used}"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "Dostępne {free}"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licencja"

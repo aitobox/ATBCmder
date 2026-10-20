@@ -13917,3 +13917,26 @@ msgstr "🔗 Připojte se"
 msgid "🗑 Delete"
 msgstr "🗑 Smazat"
 
+#. Refined default theme
+msgid "More"
+msgstr "Další"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacita není k dispozici"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} volných z {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} využito"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} k dispozici"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licence"

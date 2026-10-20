@@ -14008,3 +14008,26 @@ msgstr "🔗 Подключайтесь"
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
 
+#. Refined default theme
+msgid "More"
+msgstr "Ещё"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Данные о ёмкости недоступны"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "Свободно {free} из {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "Занято {used}"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "Доступно {free}"
+
+#. Refined default theme
+msgid "License"
+msgstr "Лицензия"

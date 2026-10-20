@@ -13893,3 +13893,26 @@ msgstr "🔗 Tilslut"
 msgid "🗑 Delete"
 msgstr "🗑 Slet"
 
+#. Refined default theme
+msgid "More"
+msgstr "Mere"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacitet ikke tilgængelig"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} ledig af {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} brugt"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} tilgængelig"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licens"

@@ -14046,3 +14046,26 @@ msgstr "🔗 Connecta't"
 msgid "🗑 Delete"
 msgstr "🗑 Esborrar"
 
+#. Refined default theme
+msgid "More"
+msgstr "Més"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacitat no disponible"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} lliures de {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} utilitzats"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} disponibles"
+
+#. Refined default theme
+msgid "License"
+msgstr "Llicència"

@@ -13997,3 +13997,26 @@ msgstr "🔗 Conectați-vă"
 msgid "🗑 Delete"
 msgstr "🗑 Ștergeți"
 
+#. Refined default theme
+msgid "More"
+msgstr "Mai multe"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacitate indisponibilă"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} liberi din {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} utilizați"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} disponibili"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licență"

@@ -13888,3 +13888,26 @@ msgstr "🔗 Koble til"
 msgid "🗑 Delete"
 msgstr "🗑 Slett"
 
+#. Refined default theme
+msgid "More"
+msgstr "Meir"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapasitet er ikkje tilgjengeleg"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} ledig av {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} brukt"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} tilgjengeleg"
+
+#. Refined default theme
+msgid "License"
+msgstr "Lisens"

@@ -20,6 +20,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--appearance", choices=("system", "light", "dark"), default="system")
     parser.add_argument("--license-state", choices=("LICENSED", "TRIAL_ACTIVE", "TRIAL_EXPIRED", "UNKNOWN"), default="LICENSED")
     parser.add_argument("--tooltip-previews", action="store_true")
+    parser.add_argument("--bookmark-previews", action="store_true")
+    parser.add_argument("--panel-ratio", type=float, default=0.5)
+    parser.add_argument("--empty-bookmarks", action="store_true")
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="atb-theme-review-") as temporary:
@@ -51,6 +54,11 @@ def main(argv: list[str] | None = None) -> int:
         cfg.set("ui", "theme", "stylish")
         cfg.set("tutorial", "completed", True)
         cfg.set("ui", "status_widget_visible", True)
+        cfg.set("window", "splitter_ratio", args.panel_ratio)
+        cfg.set("window", "panel_ratio", args.panel_ratio)
+        if args.empty_bookmarks:
+            from atbcmder.core.hotlist_config import HotlistConfig
+            HotlistConfig().set("hotlist", "items", [])
         i18n.setup(language=args.language)
         font = QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont)
         font.setPointSize(args.font_size)
@@ -104,6 +112,10 @@ def main(argv: list[str] | None = None) -> int:
         prefix = f"{args.appearance}-{args.width}x{args.height}-{args.font_size}pt-{args.language}"
         if args.license_state != "LICENSED":
             prefix += f"-{args.license_state.lower()}"
+        if args.panel_ratio != 0.5:
+            prefix += f"-ratio-{args.panel_ratio:g}"
+        if args.empty_bookmarks:
+            prefix += "-empty-bookmarks"
         window.grab().save(str(args.output_dir / f"{prefix}-main.png"))
         window.left_panel.drive_combo.grab().save(str(args.output_dir / f"{prefix}-drive-selector.png"))
         if window._license_badge.isVisible():
@@ -152,6 +164,30 @@ def main(argv: list[str] | None = None) -> int:
                 tooltips.get_widget().grab().save(str(args.output_dir / f"{prefix}-{name}.png"))
                 metrics["tooltip_previews"][name] = data._asdict()
                 tooltips.hide_tooltip()
+        if args.bookmark_previews:
+            from PySide6.QtCore import QRect
+            metrics["bookmark_previews"] = {}
+            for side, panel in (("left", window.left_panel), ("right", window.right_panel)):
+                window.activateWindow()
+                window._set_active_panel(panel)
+                popup = panel._show_bookmarks_menu()
+                settle(500)
+                panel_rect = QRect(panel.mapToGlobal(panel.rect().topLeft()), panel.size())
+                popup_rect = popup.frameGeometry()
+                popup.grab().save(str(args.output_dir / f"{prefix}-{side}-bookmarks.png"))
+                metrics["bookmark_previews"][side] = {
+                    "panel_rect": panel_rect.getRect(), "popup_rect": popup_rect.getRect(),
+                    "search_focused": popup.search_edit.hasFocus(),
+                    "active_popup": popup.isActiveWindow(),
+                }
+                if args.empty_bookmarks:
+                    metrics["bookmark_previews"][side]["empty_labels"] = [
+                        {"text": label.text(), "rect": label.geometry().getRect(),
+                         "height_for_width": label.heightForWidth(label.width())}
+                        for label in (popup.empty_state.title_label, popup.empty_state.desc_label)
+                    ]
+                popup.close()
+                settle(100)
         dialog = OptionsDialog(window)
         dialog.resize(min(1100, args.width), min(760, args.height))
         dialog.show()

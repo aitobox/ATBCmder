@@ -2110,7 +2110,8 @@ class FilePanel(QWidget):
             lambda: getattr(self.window(), "cmd_WorkWithDirectoryHotlist")() if hasattr(self.window(), "cmd_WorkWithDirectoryHotlist") else None
         )
         
-        self._hotlist_popup.show_below(self.btn_hotlist)
+        anchor = self.btn_hotlist if self.btn_hotlist.isVisible() else getattr(self, "btn_navigation", self.btn_hotlist)
+        self._hotlist_popup.show_below(anchor, self)
         return self._hotlist_popup
 
     def _show_history_popup(self, non_blocking: bool = False) -> QMenu | None:

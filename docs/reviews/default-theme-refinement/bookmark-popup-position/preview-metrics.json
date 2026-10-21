@@ -1,0 +1,276 @@
+[
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": true,
+    "font_size": 28,
+    "language": "zh_CN",
+    "window": [
+      1400,
+      900
+    ],
+    "bookmark_previews": {
+      "left": {
+        "panel_rect": [
+          366,
+          213,
+          678,
+          790
+        ],
+        "popup_rect": [
+          621,
+          298,
+          360,
+          310
+        ],
+        "search_focused": true,
+        "active_popup": true
+      },
+      "right": {
+        "panel_rect": [
+          1076,
+          213,
+          678,
+          790
+        ],
+        "popup_rect": [
+          1331,
+          298,
+          360,
+          310
+        ],
+        "search_focused": true,
+        "active_popup": true
+      }
+    },
+    "scene": "dark-1400x900-28pt-zh_CN"
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "en",
+    "window": [
+      1200,
+      800
+    ],
+    "bookmark_previews": {
+      "left": {
+        "panel_rect": [
+          366,
+          213,
+          173,
+          700
+        ],
+        "popup_rect": [
+          374,
+          277,
+          157,
+          345
+        ],
+        "search_focused": true,
+        "active_popup": true,
+        "empty_labels": [
+          {
+            "text": "No Bookmarks Found",
+            "rect": [
+              24,
+              72,
+              91,
+              51
+            ],
+            "height_for_width": 51
+          },
+          {
+            "text": "Click 'Add Current Directory' to bookmark.",
+            "rect": [
+              24,
+              131,
+              91,
+              60
+            ],
+            "height_for_width": 60
+          }
+        ]
+      },
+      "right": {
+        "panel_rect": [
+          571,
+          213,
+          983,
+          700
+        ],
+        "popup_rect": [
+          1165,
+          277,
+          326,
+          243
+        ],
+        "search_focused": true,
+        "active_popup": true,
+        "empty_labels": [
+          {
+            "text": "No Bookmarks Found",
+            "rect": [
+              83,
+              72,
+              141,
+              17
+            ],
+            "height_for_width": 17
+          },
+          {
+            "text": "Click 'Add Current Directory' to bookmark.",
+            "rect": [
+              83,
+              97,
+              141,
+              30
+            ],
+            "height_for_width": 30
+          }
+        ]
+      }
+    },
+    "scene": "light-1200x800-14pt-en-ratio-0.15-empty-bookmarks"
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1200,
+      800
+    ],
+    "bookmark_previews": {
+      "left": {
+        "panel_rect": [
+          366,
+          213,
+          173,
+          700
+        ],
+        "popup_rect": [
+          374,
+          277,
+          157,
+          322
+        ],
+        "search_focused": true,
+        "active_popup": true
+      },
+      "right": {
+        "panel_rect": [
+          571,
+          213,
+          983,
+          700
+        ],
+        "popup_rect": [
+          1171,
+          277,
+          320,
+          284
+        ],
+        "search_focused": true,
+        "active_popup": true
+      }
+    },
+    "scene": "light-1200x800-14pt-zh_CN-ratio-0.15"
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1200,
+      800
+    ],
+    "bookmark_previews": {
+      "left": {
+        "panel_rect": [
+          366,
+          213,
+          289,
+          700
+        ],
+        "popup_rect": [
+          374,
+          277,
+          273,
+          284
+        ],
+        "search_focused": true,
+        "active_popup": true
+      },
+      "right": {
+        "panel_rect": [
+          687,
+          213,
+          867,
+          700
+        ],
+        "popup_rect": [
+          1171,
+          277,
+          320,
+          284
+        ],
+        "search_focused": true,
+        "active_popup": true
+      }
+    },
+    "scene": "light-1200x800-14pt-zh_CN-ratio-0.25"
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1400,
+      900
+    ],
+    "bookmark_previews": {
+      "left": {
+        "panel_rect": [
+          366,
+          213,
+          678,
+          800
+        ],
+        "popup_rect": [
+          661,
+          277,
+          320,
+          284
+        ],
+        "search_focused": true,
+        "active_popup": true
+      },
+      "right": {
+        "panel_rect": [
+          1076,
+          213,
+          678,
+          800
+        ],
+        "popup_rect": [
+          1371,
+          277,
+          320,
+          284
+        ],
+        "search_focused": true,
+        "active_popup": true
+      }
+    },
+    "scene": "light-1400x900-14pt-zh_CN"
+  }
+]

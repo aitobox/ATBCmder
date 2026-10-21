@@ -112,7 +112,7 @@ def test_zip_url_parsing():
         fs, clean_path = mgr.get_fs(zip_url)
         assert fs is mock_fs
         assert clean_path == "/docs/file.txt"
-        mock_fsspec.assert_called_once_with("zip", fo="/tmp/sample.zip")
+        mock_fsspec.assert_called_once_with("zip", fo="/tmp/sample.zip", skip_instance_cache=True)
 
 
 def test_password_resolution():

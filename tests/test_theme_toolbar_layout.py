@@ -13,19 +13,22 @@ def test_stylish_default_groups_and_saved_layout():
     cfg.set("ui", "theme", "stylish")
     manager = ToolbarManager()
     items = manager.get_toolbar("main").items
-    assert [item.command_id for item in items[:3]] == ["cm_Refresh", "cm_RunTerm", "cm_Exchange"]
-    assert [item.command_id for item in items[4:7]] == ["cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView"]
-    assert [item.command_id for item in items[8:12]] == ["cm_Copy", "cm_Move", "cm_MkDir", "cm_FileSearch"]
-    assert items[-1].item_type == "menu" and items[-1].tooltip == "More"
-    assert any(item.command_id == "cm_SyncDirs" for item in items[-1].children)
+    assert [item.command_id for item in items if item.command_id] == [
+        "cm_Refresh", "cm_RunTerm", "cm_Options", "cm_BriefView", "cm_ColumnsView",
+        "cm_ThumbnailsView", "cm_FlatView", "cm_Exchange", "cm_ChangeDirToRoot",
+        "cm_ChangeDirToParent", "cm_PackFiles", "cm_ExtractFiles", "cm_FileSearch",
+        "cm_MultiRename", "cm_SyncDirs", "cm_Copy", "cm_Move", "cm_Delete",
+        "cm_Rename", "cm_MkDir", "cm_View", "cm_Edit", "cm_FileProperties",
+    ]
+    assert all(item.item_type != "menu" for item in items)
     manager.save("main")
     cfg.save()
     cfg.load()
     manager.load()
-    assert manager.get_toolbar("main").items[-1].children[-1].command_id == items[-1].children[-1].command_id
+    assert manager.get_toolbar("main").items == items
     cfg.set("ui", "theme", "classic")
     manager.load()
-    assert manager.get_toolbar("main").items[2].command_id == "cm_Exchange"
+    assert manager.get_toolbar("main").items[2].command_id == "cm_Options"
 
 
 def test_native_overflow_preserves_nested_actions_and_external_args(qtbot):
@@ -66,6 +69,6 @@ def test_native_overflow_preserves_nested_actions_and_external_args(qtbot):
         children[0].trigger()
         launch.assert_called_once_with("echo", ["--keep", "a b"])
     assert win.status_bar_widget._compact
-    win.resize(1400, 800)
+    win.resize(2400, 800)
     qtbot.wait(50)
     assert not win.status_bar_widget._compact

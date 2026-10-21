@@ -105,6 +105,16 @@ def main(argv: list[str] | None = None) -> int:
             "platform": platform.platform(), "qt": qVersion(), "requested_appearance": args.appearance,
             "actual_dark": manager.is_dark(), "font_size": args.font_size, "language": args.language,
             "window": [window.width(), window.height()], "toolbar_height": window.main_toolbar.height(),
+            "toolbar_icon_size": window.main_toolbar.iconSize().width(),
+            "status_compact": window.status_bar_widget._compact,
+            "toolbar_commands": [
+                {"command": action.property("command_id"),
+                 "visible": window.main_toolbar.widgetForAction(action).isVisible(),
+                 "size": [window.main_toolbar.widgetForAction(action).width(),
+                          window.main_toolbar.widgetForAction(action).height()]}
+                for action in window.main_toolbar.actions()
+                if action.property("command_id") and window.main_toolbar.widgetForAction(action)
+            ],
             "left_file_view_height": window.left_panel.current_view().height(),
             "row_height": window.left_panel.current_view().verticalHeader().defaultSectionSize(),
             "active_window": window.isActiveWindow(),

@@ -7,13 +7,13 @@ Multiple toolbars are supported (main, middle, top, bottom).
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field, asdict
+import threading
 from typing import Any, Literal, Optional
 
 from atbcmder.core.config import Config
 
-
-import threading
 
 CONF_SECTION = "toolbars"
 
@@ -105,6 +105,13 @@ class ToolbarManager:
                         if "children" in valid_kwargs and not isinstance(valid_kwargs["children"], list):
                             valid_kwargs["children"] = []
                         items.append(ToolbarItem(**valid_kwargs))
+                    # Expand only the exact previous built-in layout. Any user
+                    # changes to labels, icons, arguments or menus stay intact.
+                    if name == "main" and (
+                        items == self._legacy_compact_main_items
+                        or items == self._legacy_compact_main_xml_items
+                    ):
+                        items = self._toolbars["main"].items
                     self._toolbars[name] = ToolbarDef(
                         name=name,
                         visible=tb_data.get("visible", True),
@@ -196,19 +203,24 @@ class ToolbarManager:
                 ToolbarItem(item_type="button", command_id="cm_FileProperties", icon_name="document-properties"),
             ],
         )
-        if Config().get("ui", "theme", default="stylish") == "stylish":
-            original = {item.command_id: item for item in self._toolbars["main"].items if item.command_id}
-            self._toolbars["main"].items = [
-                *(original[c] for c in ("cm_Refresh", "cm_RunTerm", "cm_Exchange")),
-                ToolbarItem(item_type="separator"),
-                *(original[c] for c in ("cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView")),
-                ToolbarItem(item_type="separator"),
-                *(original[c] for c in ("cm_Copy", "cm_Move", "cm_MkDir", "cm_FileSearch")),
-                ToolbarItem(item_type="menu", tooltip="More", icon_name="more", children=[
-                    original[c] for c in ("cm_PackFiles", "cm_ExtractFiles", "cm_Rename", "cm_MultiRename",
-                                          "cm_SyncDirs", "cm_View", "cm_Edit", "cm_Delete", "cm_FileProperties",
-                                          "cm_FlatView", "cm_ChangeDirToRoot", "cm_ChangeDirToParent")]),
-            ]
+        original = {item.command_id: item for item in self._toolbars["main"].items if item.command_id}
+        self._legacy_compact_main_items = [
+            *(original[c] for c in ("cm_Refresh", "cm_RunTerm", "cm_Exchange")),
+            ToolbarItem(item_type="separator"),
+            *(original[c] for c in ("cm_BriefView", "cm_ColumnsView", "cm_ThumbnailsView")),
+            ToolbarItem(item_type="separator"),
+            *(original[c] for c in ("cm_Copy", "cm_Move", "cm_MkDir", "cm_FileSearch")),
+            ToolbarItem(item_type="menu", tooltip="More", icon_name="more", children=[
+                original[c] for c in ("cm_PackFiles", "cm_ExtractFiles", "cm_Rename", "cm_MultiRename",
+                                      "cm_SyncDirs", "cm_View", "cm_Edit", "cm_Delete", "cm_FileProperties",
+                                      "cm_FlatView", "cm_ChangeDirToRoot", "cm_ChangeDirToParent")]),
+        ]
+        # Older saves omitted None only on top-level items. Nested defaults
+        # became the literal XML value "None"; recognize that exact layout too.
+        self._legacy_compact_main_xml_items = deepcopy(self._legacy_compact_main_items)
+        for item in self._legacy_compact_main_xml_items:
+            for child in item.children:
+                child.icon_path = child.label_override = child.tooltip = "None"
         self._toolbars["middle"] = ToolbarDef(
             name="middle",
             visible=True,

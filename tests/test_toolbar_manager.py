@@ -36,8 +36,7 @@ class TestToolbarManager:
         tb = mgr.get_toolbar("main")
         ids = [i.command_id for i in tb.items if i.command_id]
         assert "cm_RunTerm" in ids
-        from atbcmder.core.config import Config
-        assert ("cm_Options" in ids) is (Config().get("ui", "theme") != "stylish")
+        assert "cm_Options" in ids
         assert "cm_BriefView" in ids
 
     def test_list_toolbars(self):

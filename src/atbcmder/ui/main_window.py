@@ -1702,6 +1702,8 @@ class MainWindow(QMainWindow):
         else:
             self.main_toolbar.setStyleSheet("")
 
+        self._position_toolbar_right_widgets()
+
     def populate_middle_toolbar(self) -> None:
         if hasattr(self, 'middle_toolbar_bar'):
             tb_def = self.toolbar_mgr.get_toolbar("middle")
@@ -8523,13 +8525,13 @@ class MainWindow(QMainWindow):
 
     def _position_toolbar_right_widgets(self) -> None:
         """Refresh compactness; QToolBar handles placement and overflow."""
-        controller = getattr(self, "_toolbar_layout_controller", None)
-        if controller:
-            controller.update()
         auxiliary = getattr(self, "_toolbar_aux_actions", [])
         if auxiliary:
             auxiliary[1].setVisible(getattr(self, "_status_widget_visible", True))
             auxiliary[2].setVisible(bool(self._license_badge.property("license_available")))
+        controller = getattr(self, "_toolbar_layout_controller", None)
+        if controller:
+            controller.update()
 
     def _position_license_badge(self) -> None:
         """Compatibility wrapper for _position_toolbar_right_widgets."""

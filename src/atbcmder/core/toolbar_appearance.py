@@ -24,21 +24,22 @@ def normalize_visual_config(raw: Mapping[str, Any]) -> tuple[dict[str, Any], boo
     if not isinstance(ui, dict):
         ui = {}
     version = _integer(ui.get("default_visual_version"), 0)
-    if version >= 2:
+    if version >= 3:
         return result, False
     toolbar = result.get("toolbar", {})
     if not isinstance(toolbar, dict):
         toolbar = {}
     explicit = _boolean(toolbar.get("custom_size_set"))
     absent = "icon_size" not in toolbar and "bar_size" not in toolbar
-    legacy = (_integer(toolbar.get("icon_size"), -1), _integer(toolbar.get("bar_size"), -1)) == (38, 42)
+    sizes = (_integer(toolbar.get("icon_size"), -1), _integer(toolbar.get("bar_size"), -1))
+    legacy = sizes == (38, 42) or (version == 2 and sizes == (22, 36))
     if not explicit and (absent or legacy):
-        toolbar.update(icon_size=22, bar_size=36, custom_size_set=False)
+        toolbar.update(icon_size=38, bar_size=42, custom_size_set=False)
     else:
         toolbar.setdefault("icon_size", 38)
         toolbar.setdefault("bar_size", 42)
         toolbar["custom_size_set"] = True
-    ui["default_visual_version"] = 2
+    ui["default_visual_version"] = 3
     result["ui"], result["toolbar"] = ui, toolbar
     return result, result != raw
 
@@ -56,12 +57,10 @@ def resolve_toolbar_metrics(config: Mapping[str, Any], theme: str, *, captions: 
     toolbar, ui = config.get("toolbar", {}), config.get("ui", {})
     toolbar = toolbar if isinstance(toolbar, Mapping) else {}
     ui = ui if isinstance(ui, Mapping) else {}
-    icon = max(8, min(128, _integer(toolbar.get("icon_size"), 22)))
-    bar = max(8, min(128, _integer(toolbar.get("bar_size"), 36)))
+    icon = max(8, min(128, _integer(toolbar.get("icon_size"), 38)))
+    bar = max(8, min(128, _integer(toolbar.get("bar_size"), 42)))
     default = (not _boolean(toolbar.get("custom_size_set")) and
-               _integer(ui.get("default_visual_version"), 0) == 2 and (icon, bar) == (22, 36))
-    if default and theme != "stylish":
-        icon, bar = 38, 42
+               _integer(ui.get("default_visual_version"), 0) == 3 and (icon, bar) == (38, 42))
     button = max(32, icon + 10, bar - 4)
     height = max(44, bar + 8, icon + 14)
     if captions:

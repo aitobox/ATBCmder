@@ -164,7 +164,7 @@ _DEFAULTS: dict[str, Any] = {
     "ui": {
         "theme": "stylish",  # stylish (macOS Native), classic, light, dark
         "font_size": 14,
-        "default_visual_version": 2,
+        "default_visual_version": 3,
         "toolbar_visible": True,
         "statusbar_visible": True,
         "status_widget_visible": True,
@@ -195,8 +195,8 @@ _DEFAULTS: dict[str, Any] = {
         "help_lang": "en",
     },
     "toolbar": {
-        "bar_size": 36,
-        "icon_size": 22,
+        "bar_size": 42,
+        "icon_size": 38,
         "custom_size_set": False,
         "flat_buttons": True,
         "show_captions": False,

@@ -97,6 +97,7 @@
   <Item Key="ui">
     <theme Value="stylish"/>
     <font_size Value="14"/>
+    <default_visual_version Value="3"/>
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
     <status_widget_visible Value="true"/>

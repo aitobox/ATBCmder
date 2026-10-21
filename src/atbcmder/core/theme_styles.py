@@ -47,7 +47,7 @@ QToolButton {{ color: {t.text}; background: transparent; border: 1px solid trans
 QToolButton:hover {{ background: {t.hover}; }}
 QToolButton:pressed, QToolButton:checked {{ background: {t.inactive}; }}
 QToolButton:focus, QPushButton:focus {{ border: 2px solid {t.focus}; }}
-QToolBar QToolButton {{ min-width: 24px; min-height: 24px; }}
+QToolBar QToolButton {{ min-width: 24px; min-height: 24px; padding: 3px 4px; }}
 QPushButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 14px; min-height: 20px; font-size: {control}pt; }}
 QPushButton:hover {{ background: {t.hover}; border-color: {t.border}; }}
 QPushButton:pressed {{ background: {t.inactive}; }}

@@ -168,7 +168,7 @@ _DEFAULTS: dict[str, Any] = {
         "toolbar_visible": True,
         "statusbar_visible": True,
         "status_widget_visible": True,
-        "cmdline_visible": True,
+        "cmdline_visible": False,
         "function_keys_visible": True,
         "drive_bar_visible": True,
         "tabs_position": "top",

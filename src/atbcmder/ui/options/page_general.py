@@ -167,7 +167,7 @@ class GeneralPage(QWidget):
             self._cfg.get("ui", "status_widget_visible", default=True)
         )
         self.show_cmd_line_cb.setChecked(
-            self._cfg.get("ui", "cmdline_visible", default=True)
+            self._cfg.get("ui", "cmdline_visible", default=False)
         )
         self.show_fkeys_cb.setChecked(
             self._cfg.get("ui", "function_keys_visible", default=True)

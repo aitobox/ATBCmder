@@ -780,7 +780,7 @@ class MainWindow(QMainWindow):
 
         # Main layout construction
         self.cmd_line_widget.setVisible(
-            self._cfg.get("ui", "cmdline_visible", default=True)
+            self._cfg.get("ui", "cmdline_visible", default=False)
         )
         self.fkeys_widget.setVisible(
             self._cfg.get("ui", "function_keys_visible", default=True)
@@ -2244,7 +2244,7 @@ class MainWindow(QMainWindow):
 
         act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
         act_show_semantic.setChecked(
-            self._cfg.get("ui", "cmdline_visible", default=True)
+            self._cfg.get("ui", "cmdline_visible", default=False)
         )
         act_show_semantic.triggered.connect(self.cmd_VisSemanticCommand)
         show_menu.addAction(act_show_semantic)

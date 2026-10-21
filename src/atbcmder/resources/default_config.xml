@@ -100,7 +100,7 @@
     <toolbar_visible Value="true"/>
     <statusbar_visible Value="true"/>
     <status_widget_visible Value="true"/>
-    <cmdline_visible Value="true"/>
+    <cmdline_visible Value="false"/>
     <function_keys_visible Value="true"/>
     <drive_bar_visible Value="true"/>
     <tabs_position Value="top"/>

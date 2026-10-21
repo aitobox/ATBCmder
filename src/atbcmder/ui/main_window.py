@@ -8545,8 +8545,8 @@ class MainWindow(QMainWindow):
             self._license_badge.setText(f" 🟢 {tr('Pro')} ")
             self._license_badge.setToolTip(tr("ATBCmder Pro (Lifetime License) — Click to view"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; margin: 0; }"
-                "QLabel:hover { background: #a7f3d0; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; margin: 0; }"
+                "QToolButton:hover { background: #a7f3d0; }"
             )
             self._license_badge.setVisible(True)
         elif state == LicenseState.TRIAL_ACTIVE:
@@ -8554,16 +8554,16 @@ class MainWindow(QMainWindow):
             self._license_badge.setText(f" 🟡 {safe_tr('Trial: %d days', days)} ")
             self._license_badge.setToolTip(tr("Trial Period — Click to buy or manage license"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin: 0; }"
-                "QLabel:hover { background: #fde68a; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin: 0; }"
+                "QToolButton:hover { background: #fde68a; }"
             )
             self._license_badge.setVisible(True)
         elif state == LicenseState.TRIAL_EXPIRED:
             self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
             self._license_badge.setToolTip(tr("Trial Expired — Click to buy license"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; margin: 0; }"
-                "QLabel:hover { background: #fecaca; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; margin: 0; }"
+                "QToolButton:hover { background: #fecaca; }"
             )
             self._license_badge.setVisible(True)
         else:

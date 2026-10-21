@@ -59,4 +59,4 @@ wheel：`atbcmder-2.3.8-py3-none-any.whl`。
 
 SHA-256：`90132ed4555eee0b7a8e89f2844ed66ce7e086f3f9d4362369db769c57ac5b54`。
 
-本轮未新增跨平台实机或 VoiceOver 人工验收；此前报告中的三项延后小项与既有选择统计英中混排记录继续适用。此前较大范围的布局、兼容修复与完整验证见[上一轮报告](2026-10-20-default-theme-refinement.md)。
+本轮未新增跨平台实机或 VoiceOver 人工验收。三项延后小项的后续处理见[修复记录](2026-10-21-deferred-ui-fixes.md)；既有选择统计英中混排仍为单独的基线问题。此前较大范围的布局、兼容修复与完整验证见[上一轮报告](2026-10-20-default-theme-refinement.md)。

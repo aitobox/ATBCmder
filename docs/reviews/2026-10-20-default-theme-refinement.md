@@ -105,6 +105,8 @@ PYTHONPATH=src conda run -n ATBCmder python scripts/capture_theme_review.py \
 
 ### 延后的小项
 
+下列三项的后续处理见[修复记录](2026-10-21-deferred-ui-fixes.md)。本节保留首次审查时的记录。
+
 1. 文件名尺寸提示和截断提示的测量尚未包含新加的 22 px 标记槽，临界宽度可能省略文件名却不显示完整名称提示。
 2. 其他主题的授权徽章仍使用旧 QLabel 选择器，切换为 QToolButton 后旧徽章装饰样式不生效。
 3. 原地切换语言时，折叠路径按钮的提示与可访问名称仍可能保留旧语言。

@@ -1,7 +1,7 @@
 """File item delegates, inline rename handling and content tooltips."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect
+from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect, QSize
 from PySide6.QtWidgets import (
     QWidget,
     QStyledItemDelegate,
@@ -235,6 +235,14 @@ class MacFileItemDelegate(RenameDelegate):
     """Draw each semantic state once, then let Qt render icon and text."""
     CORNER_RADIUS = 5
     INSET_MARGIN_X = 4
+    MARK_SLOT_WIDTH = 22
+
+    def sizeHint(self, option: QStyleOptionViewItem, index: QModelIndex) -> QSize:
+        size = super().sizeHint(option, index)
+        from ..core.fs_model import COL_IDX
+        if index.column() == COL_IDX.get("name", 0):
+            size.setWidth(size.width() + self.MARK_SLOT_WIDTH)
+        return size
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         super().initStyleOption(option, index)
@@ -279,7 +287,7 @@ class MacFileItemDelegate(RenameDelegate):
         if index.column() == COL_IDX.get("name", 0):
             # Reserve the same space on every name so batch marks never shift text.
             badge = QRect(opt.rect.left() + 5, opt.rect.center().y() - 6, 12, 12)
-            opt.rect.adjust(22, 0, 0, 0)
+            opt.rect.adjust(self.MARK_SLOT_WIDTH, 0, 0, 0)
             if row.show_mark:
                 painter.setBrush(QColor(row.foreground))
                 painter.setPen(Qt.PenStyle.NoPen)

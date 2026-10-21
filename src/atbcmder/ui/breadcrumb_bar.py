@@ -793,14 +793,18 @@ class EllipsisButton(QToolButton):
         self.setAutoRaise(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        from atbcmder.core.i18n import tr
-        self.setToolTip(tr("Show hidden path segments"))
+        self.retranslate_ui()
         self._update_style()
         self.clicked.connect(self._show_menu)
 
+    def retranslate_ui(self) -> None:
+        from atbcmder.core.i18n import tr
+        text = tr("Show hidden path segments")
+        self.setToolTip(text)
+        self.setAccessibleName(text)
+
     def _update_style(self) -> None:
         if _style_path_button(self):
-            self.setAccessibleName(self.toolTip())
             return
         is_dark = False
         try:
@@ -1231,6 +1235,8 @@ class MacBreadcrumbBar(QWidget):
     def retranslate_ui(self, _lang: str = "") -> None:
         for seg in self.findChildren(SegmentButton):
             seg.retranslate_ui()
+        for ellipsis in self.findChildren(EllipsisButton):
+            ellipsis.retranslate_ui()
         for d_btn in getattr(self, "drive_buttons", []):
             d_btn.retranslate_ui()
 

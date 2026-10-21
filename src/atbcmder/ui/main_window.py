@@ -4204,7 +4204,6 @@ class MainWindow(QMainWindow):
             bg_layout.addWidget(self._audio_restore_btn)
 
             self.right_panel.bg_ops_container.layout().addWidget(self._audio_bg_widget)
-            self.right_panel.bg_ops_container.setVisible(True)
 
             self._audio_marquee_timer = QTimer(self)
             self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
@@ -4224,7 +4223,6 @@ class MainWindow(QMainWindow):
             self._audio_marquee_timer.start(250)
 
         else:
-            self._audio_bg_widget.setVisible(True)
             self._audio_marquee_timer.start(250)
             if self._active_audio_player:
                 self._update_audio_play_btn_state(self._active_audio_player.player.playbackState())
@@ -4232,6 +4230,9 @@ class MainWindow(QMainWindow):
                 from atbcmder.ui.audio_player_dialog import extract_audio_metadata
                 title, artist, _, _ = extract_audio_metadata(current_file)
                 self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+
+        self._audio_bg_widget.show()
+        self._sync_background_indicators_visibility()
 
     def _update_audio_play_btn_state(self, state: QMediaPlayer.PlaybackState) -> None:
         if hasattr(self, '_audio_play_btn'):
@@ -4264,6 +4265,7 @@ class MainWindow(QMainWindow):
             if hasattr(self, '_audio_bg_widget'):
                 self._audio_marquee_timer.stop()
                 self._audio_bg_widget.setVisible(False)
+                self._sync_background_indicators_visibility()
                 # Disconnect the state changed signal so it doesn't leak memory on multiple hides/shows
                 try:
                     self._active_audio_player.player.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
@@ -4276,8 +4278,11 @@ class MainWindow(QMainWindow):
             self._audio_marquee_timer.stop()
             _safe_delete_later(self._audio_marquee_timer)
             delattr(self, '_audio_marquee_timer')
+            self.right_panel.bg_ops_container.layout().removeWidget(self._audio_bg_widget)
+            self._audio_bg_widget.hide()
             _safe_delete_later(self._audio_bg_widget)
             delattr(self, '_audio_bg_widget')
+        self._sync_background_indicators_visibility()
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.
@@ -4555,7 +4560,6 @@ class MainWindow(QMainWindow):
         # Add to the right panel's bg_ops_container (rightmost in drive bar)
         bg_parent = self.right_panel.bg_ops_container
         bg_parent.layout().addWidget(container)
-        bg_parent.setVisible(True)
 
         # Track the backgrounded operation
         bg_entry = {
@@ -4567,6 +4571,7 @@ class MainWindow(QMainWindow):
             "progress_bar": mini_bar,
         }
         self._background_ops.append(bg_entry)
+        self._sync_background_indicators_visibility()
 
         # Connect worker progress to update the mini bar and tooltip
         if hasattr(worker, "progress_detailed"):
@@ -4631,6 +4636,13 @@ class MainWindow(QMainWindow):
             dialog.raise_()
             dialog.activateWindow()
 
+    def _sync_background_indicators_visibility(self) -> None:
+        """Keep the shared container visible for transfers or background audio."""
+        audio = getattr(self, "_audio_bg_widget", None)
+        # isVisible() would also be false when the shared parent was hidden.
+        audio_backgrounded = audio is not None and shiboken_is_valid(audio) and not audio.isHidden()
+        self.right_panel.bg_ops_container.setVisible(bool(self._background_ops) or audio_backgrounded)
+
     def _remove_bg_indicator(self, entry: dict) -> None:
         """Remove a background indicator from the right panel's drive bar."""
         # Mark as dead so the progress lambda stops touching deleted widgets.
@@ -4643,14 +4655,13 @@ class MainWindow(QMainWindow):
         if container:
             bg_parent = self.right_panel.bg_ops_container
             bg_parent.layout().removeWidget(container)
+            container.hide()
             _safe_delete_later(container)
 
         if entry in self._background_ops:
             self._background_ops.remove(entry)
 
-        # Hide the container if no more background ops
-        if not self._background_ops:
-            self.right_panel.bg_ops_container.setVisible(False)
+        self._sync_background_indicators_visibility()
 
     def _execute_copy_move(
         self,
@@ -7339,7 +7350,6 @@ class MainWindow(QMainWindow):
 
         bg_parent = self.right_panel.bg_ops_container
         bg_parent.layout().addWidget(container)
-        bg_parent.setVisible(True)
 
         bg_entry = {
             "worker": worker,
@@ -7350,6 +7360,7 @@ class MainWindow(QMainWindow):
             "progress_bar": mini_bar,
         }
         self._background_ops.append(bg_entry)
+        self._sync_background_indicators_visibility()
 
         # Connect dialog's progress_updated to update the mini bar.
         # Signal: progress_updated(bytes_done: float, bytes_total: float, current_file: str)

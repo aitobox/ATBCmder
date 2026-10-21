@@ -150,5 +150,89 @@ def test_archive_dialog_conflict_dialog_auto_rename(qtbot, tmp_path, monkeypatch
     dlg.worker.resolve_conflict.assert_called_with(5)
 
 
+def test_extract_worker_chinese_archive(qtbot, tmp_path):
+    import io
+    import struct
+    import zipfile
+    from atbcmder.ui.archive_dlg import ExtractWorker, PreviewWorker
+
+    def make_raw_zip(raw_filename_bytes: bytes, content: bytes = b"hello") -> bytes:
+        buf = io.BytesIO()
+        placeholder = b"X" * len(raw_filename_bytes)
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr(placeholder.decode("ascii"), content)
+        data = bytearray(buf.getvalue())
+        flags = struct.unpack_from("<H", data, 6)[0]
+        flags &= ~0x800
+        struct.pack_into("<H", data, 6, flags)
+        data[30:30 + len(placeholder)] = raw_filename_bytes
+        cd_offset = data.find(b"PK\x01\x02")
+        cd_flags = struct.unpack_from("<H", data, cd_offset + 8)[0]
+        cd_flags &= ~0x800
+        struct.pack_into("<H", data, cd_offset + 8, cd_flags)
+        data[cd_offset + 46:cd_offset + 46 + len(placeholder)] = raw_filename_bytes
+        return bytes(data)
+
+    gbk_name = "中文测试/测试文档.txt".encode("gb18030")
+    zip_path = tmp_path / "chinese.zip"
+    zip_path.write_bytes(make_raw_zip(gbk_name, b"Extract worker test content"))
+
+    # Test PreviewWorker
+    pw = PreviewWorker(str(zip_path))
+    with qtbot.waitSignal(pw.preview_loaded, timeout=2000) as blocker:
+        pw.start()
+    pw.wait(2000)
+    preview_items = blocker.args[0]
+    assert len(preview_items) == 1
+    assert preview_items[0] == "中文测试/测试文档.txt"
+
+    # Test ExtractWorker
+    dest_dir = tmp_path / "extracted"
+    dest_dir.mkdir()
+    worker = ExtractWorker(str(zip_path), str(dest_dir))
+    with qtbot.waitSignal(worker.finished_extract, timeout=5000) as extract_blocker:
+        worker.start()
+    worker.wait(5000)
+
+    ok, msg = extract_blocker.args
+    assert ok is True
+    extracted_file = dest_dir / "中文测试" / "测试文档.txt"
+    assert extracted_file.exists()
+    assert extracted_file.read_bytes() == b"Extract worker test content"
 
 
+def test_extract_worker_chinese_auto_rename(qtbot, tmp_path):
+    from PySide6.QtCore import Qt
+    from atbcmder.ui.archive_dlg import ExtractWorker
+    from atbcmder.core.archive_drivers import ZipDriver
+
+    # Create zip with Chinese file
+    zip_path = str(tmp_path / "chinese_dup.zip")
+    src_file = tmp_path / "orig.txt"
+    src_file.write_text("from archive", encoding="utf-8")
+    driver = ZipDriver(zip_path, "w")
+    driver.add_file(str(src_file), "中文文件.txt")
+    driver.close()
+
+    dest_dir = tmp_path / "dest"
+    dest_dir.mkdir()
+    existing = dest_dir / "中文文件.txt"
+    existing.write_text("existing on disk", encoding="utf-8")
+
+    worker = ExtractWorker(zip_path, str(dest_dir))
+    conflict_detected = []
+    def on_conflict(name):
+        conflict_detected.append(name)
+        # auto-rename resolution is 5
+        worker.resolve_conflict(5)
+
+    worker.conflict_detected.connect(on_conflict, Qt.ConnectionType.DirectConnection)
+    with qtbot.waitSignal(worker.finished_extract, timeout=5000):
+        worker.start()
+    worker.wait(5000)
+
+    assert "中文文件.txt" in conflict_detected
+    assert existing.read_text(encoding="utf-8") == "existing on disk"
+    renamed = dest_dir / "中文文件_1.txt"
+    assert renamed.exists()
+    assert renamed.read_text(encoding="utf-8") == "from archive"

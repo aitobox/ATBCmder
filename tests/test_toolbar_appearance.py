@@ -13,8 +13,8 @@ def test_visual_migration_defaults(toolbar):
     assert changed
     assert raw == original
     assert updated["ui"]["font_size"] == 18
-    assert resolve_toolbar_metrics(updated, "stylish").icon_size == 38
-    assert resolve_toolbar_metrics(updated, "classic").icon_size == 38
+    assert resolve_toolbar_metrics(updated, "stylish").icon_size == 34
+    assert resolve_toolbar_metrics(updated, "classic").icon_size == 34
     assert normalize_visual_config(updated)[1] is False
 
 
@@ -50,14 +50,14 @@ def test_migration_save_failure_keeps_original_xml(tmp_path, monkeypatch):
     before = module._CONFIG_FILE.read_bytes()
     monkeypatch.setattr(Config, "write_xml", staticmethod(lambda *a, **kw: (_ for _ in ()).throw(OSError("read-only"))))
     cfg.load()
-    assert cfg.get("toolbar", "icon_size") == 38
+    assert cfg.get("toolbar", "icon_size") == 34
     assert module._CONFIG_FILE.read_bytes() == before
 
 
 def test_first_launch_template_allows_stylish_defaults():
     from atbcmder.main import _initialize_configuration
     cfg = _initialize_configuration()
-    assert cfg.get("ui", "default_visual_version") == 3
+    assert cfg.get("ui", "default_visual_version") == 4
     assert not any(tb["name"] == "main" for tb in cfg.get("ui", "toolbars", default=[]))
 
 
@@ -66,7 +66,7 @@ def test_unedited_settings_page_does_not_mark_default_custom(qtbot):
     cfg = Config()
     page = ToolbarOptionsPage()
     qtbot.addWidget(page)
-    assert page.icon_slider.value() == 38
+    assert page.icon_slider.value() == 34
     page.save_settings()
     assert cfg.get("toolbar", "custom_size_set") is False
     page.icon_slider.setValue(16)

@@ -1702,6 +1702,15 @@ class MainWindow(QMainWindow):
         else:
             self.main_toolbar.setStyleSheet("")
 
+        if not metrics.custom and ThemeManager.instance().get_theme() == "stylish":
+            # Preserve hit areas without widening buttons with text captions.
+            button_padding = "5px 4px" if show_captions else "5px 6px"
+            self.main_toolbar.setStyleSheet(
+                self.main_toolbar.styleSheet()
+                + f"QToolBar {{ padding: 0px; }} QToolButton {{ padding: {button_padding}; }}"
+            )
+            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
+
         self._position_toolbar_right_widgets()
 
     def populate_middle_toolbar(self) -> None:

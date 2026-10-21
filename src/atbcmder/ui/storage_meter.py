@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QWidget
 
 from ..core.i18n import current_language, tr
 from ..core.theme_manager import ThemeManager
+from ..core.theme_tokens import ensure_contrast
 from .typography import font_for
 
 
@@ -47,7 +48,8 @@ class MacStorageMeter(QWidget):
     def _update_colors(self) -> None:
         manager = ThemeManager.instance()
         tokens = manager.tokens()
-        color = tokens.danger if self._pct >= 90 else tokens.secondary
+        normal = "#30D158" if manager.is_dark() else "#34C759"
+        color = ensure_contrast(tokens.danger if self._pct >= 90 else normal, tokens.inactive, 3)
         self.bar.setStyleSheet(f"QProgressBar {{ background: {tokens.inactive}; border: none; border-radius: 3px; }} QProgressBar::chunk {{ background: {color}; border-radius: 3px; }}")
         self.label.setStyleSheet(f"color: {tokens.secondary};")
         from ..core.config import Config

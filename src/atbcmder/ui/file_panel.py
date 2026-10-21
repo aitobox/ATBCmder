@@ -1857,7 +1857,7 @@ class FilePanel(QWidget):
             return
         compact = self.width() < 560
         self.drive_combo.setMinimumWidth(80 if compact else 100)
-        self.drive_combo.setMaximumWidth(120 if compact else 160)
+        self.drive_combo.setMaximumWidth(120 if compact else 180)
         for button in (self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
             button.setVisible(not compact)
         self.btn_navigation.setVisible(compact)

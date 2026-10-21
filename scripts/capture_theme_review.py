@@ -105,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.license_state != "LICENSED":
             prefix += f"-{args.license_state.lower()}"
         window.grab().save(str(args.output_dir / f"{prefix}-main.png"))
+        window.left_panel.drive_combo.grab().save(str(args.output_dir / f"{prefix}-drive-selector.png"))
         if window._license_badge.isVisible():
             window._license_badge.grab().save(str(args.output_dir / f"{prefix}-license.png"))
         metrics = {
@@ -113,6 +114,8 @@ def main(argv: list[str] | None = None) -> int:
             "window": [window.width(), window.height()], "toolbar_height": window.main_toolbar.height(),
             "toolbar_icon_size": window.main_toolbar.iconSize().width(),
             "status_compact": window.status_bar_widget._compact,
+            "drive_selector": {"text": window.left_panel.drive_combo.currentText(),
+                               "width": window.left_panel.drive_combo.width()},
             "license_state": args.license_state,
             "license_badge_text": window._license_badge.text(),
             "license_badge_visible": window._license_badge.isVisible(),

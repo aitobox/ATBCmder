@@ -8573,7 +8573,7 @@ class MainWindow(QMainWindow):
 
         if ThemeManager.instance().get_theme() == "stylish":
             t = ThemeManager.instance().tokens()
-            self._license_badge.setText(self._license_badge.text().replace("🟢", "").replace("🟡", "").replace("🔴", "").strip())
+            self._license_badge.setText(self._license_badge.text().strip())
             self._license_badge.setStyleSheet(f"QToolButton {{ color: {t.secondary}; background: transparent; border: 1px solid transparent; padding: 3px 8px; }} QToolButton:focus {{ border-color: {t.focus}; }} QToolButton:hover {{ background: {t.hover}; }}")
         self._license_badge.setAccessibleName(self._license_badge.toolTip() or tr("License"))
         self._position_license_badge()

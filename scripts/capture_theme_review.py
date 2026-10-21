@@ -18,13 +18,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--font-size", type=int, default=14)
     parser.add_argument("--language", default="zh_CN")
     parser.add_argument("--appearance", choices=("system", "light", "dark"), default="system")
+    parser.add_argument("--license-state", choices=("LICENSED", "TRIAL_ACTIVE", "TRIAL_EXPIRED", "UNKNOWN"), default="LICENSED")
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="atb-theme-review-") as temporary:
         root = Path(temporary)
         os.environ["ATBCMDER_CONFIG_PATH"] = str(root / "config")
         os.environ["ATMCMDER_CONFIG_PATH"] = str(root / "config")
-        os.environ["ATB_LICENSE_MOCK"] = "LICENSED"
+        os.environ["ATB_LICENSE_MOCK"] = args.license_state
         from PySide6.QtCore import Qt, qVersion
         from PySide6.QtGui import QFontDatabase
         from PySide6.QtWidgets import QApplication
@@ -100,13 +101,20 @@ def main(argv: list[str] | None = None) -> int:
         else:
             raise RuntimeError("The review scene could not acquire window and file-view focus")
         prefix = f"{args.appearance}-{args.width}x{args.height}-{args.font_size}pt-{args.language}"
+        if args.license_state != "LICENSED":
+            prefix += f"-{args.license_state.lower()}"
         window.grab().save(str(args.output_dir / f"{prefix}-main.png"))
+        if window._license_badge.isVisible():
+            window._license_badge.grab().save(str(args.output_dir / f"{prefix}-license.png"))
         metrics = {
             "platform": platform.platform(), "qt": qVersion(), "requested_appearance": args.appearance,
             "actual_dark": manager.is_dark(), "font_size": args.font_size, "language": args.language,
             "window": [window.width(), window.height()], "toolbar_height": window.main_toolbar.height(),
             "toolbar_icon_size": window.main_toolbar.iconSize().width(),
             "status_compact": window.status_bar_widget._compact,
+            "license_state": args.license_state,
+            "license_badge_text": window._license_badge.text(),
+            "license_badge_visible": window._license_badge.isVisible(),
             "toolbar_commands": [
                 {"command": action.property("command_id"),
                  "visible": window.main_toolbar.widgetForAction(action).isVisible(),

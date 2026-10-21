@@ -473,5 +473,5 @@ class ThemeManager(QObject):
                 app.setStyleSheet(build_stylish_qss(self._tokens, font_size=size))
                 invalidate_icon_cache()
         if self._current_theme != "stylish":
-            self._tokens = resolve_tokens(AppearanceState(dark=self._current_theme == "dark"))
+            self._tokens = resolve_tokens(AppearanceState(dark=self._current_theme == "dark"), stylish=False)
         self.theme_changed.emit(self._current_theme)

@@ -73,10 +73,13 @@ class ThemeTokens:
     inactive_text: str
     danger: str
     disabled_text: str
+    header: str
+    file_current: str
+    file_current_text: str
 
 
-def resolve_tokens(state: AppearanceState) -> ThemeTokens:
-    """Resolve native semantics with deterministic, accessible fallbacks."""
+def resolve_tokens(state: AppearanceState, *, stylish: bool = True) -> ThemeTokens:
+    """Resolve blue default-theme surfaces and readable native action colors."""
     dark = state.dark
 
     def native(role: str, fallback: str) -> str:
@@ -89,8 +92,17 @@ def resolve_tokens(state: AppearanceState) -> ThemeTokens:
 
     surface = native("surface", "#1E1E20" if dark else "#FFFFFF")
     window = native("window", "#28282B" if dark else "#F5F5F7")
-    text = ensure_contrast(native("text", "#F2F2F7" if dark else "#1D1D1F"), surface)
-    secondary = ensure_contrast(native("secondary", "#A7A7AD" if dark else "#5F6368"), surface)
+    header = window
+    if stylish:
+        surface = "#1C222B" if dark else "#FFFFFF"
+        window = "#202733" if dark else "#F2F5F9"
+        header = "#27364A" if dark else "#EAF2FC"
+    minimum = 7 if state.high_contrast else 4.5
+    text = native("text", "#F2F2F7" if dark else "#1D1D1F")
+    secondary = native("secondary", "#A7A7AD" if dark else "#5F6368")
+    for background in (surface, window, header):
+        text = ensure_contrast(text, background, minimum)
+        secondary = ensure_contrast(secondary, background, minimum)
     accent = state.accent or ("#62A8FF" if dark else "#0062CC")
     try:
         _rgb(accent)
@@ -102,15 +114,29 @@ def resolve_tokens(state: AppearanceState) -> ThemeTokens:
     if contrast_ratio(selection, selection_text) < 4.5:
         selection, selection_text = "#0062CC", "#FFFFFF"
     border = "#787880" if dark else "#8A8A90"
+    separator = native("separator", "#48484E" if dark else "#D9D9DF")
+    hover = "#2A2A2E" if dark else "#F2F2F5"
+    marked = "#20354C" if dark else "#E5EEF8"
+    inactive = "#38383E" if dark else "#E8E8ED"
+    file_current, file_current_text = selection, selection_text
+    if stylish:
+        border = "#7489A4" if dark else "#7C8EA6"
+        separator = "#3D4B60" if dark else "#D0DCEB"
+        hover = "#25354A" if dark else "#F1F6FC"
+        marked = "#213C5C" if dark else "#EAF2FC"
+        inactive = "#293445" if dark else "#E7EDF5"
+        file_current = "#284467" if dark else "#DCEBFC"
+        file_current_text = ensure_contrast(text, file_current, minimum)
+    for background in (surface, window):
+        border = ensure_contrast(border, background, 4.5 if state.high_contrast else 3)
     return ThemeTokens(
-        window, surface, text,
-        ensure_contrast(ensure_contrast(secondary, surface, 7 if state.high_contrast else 4.5), window, 7 if state.high_contrast else 4.5),
-        ensure_contrast(accent, surface), selection, selection_text,
-        native("separator", "#48484E" if dark else "#D9D9DF"),
-        ensure_contrast(border, surface, 3), ensure_contrast(accent, surface, 3),
-        "#2A2A2E" if dark else "#F2F2F5",
-        "#20354C" if dark else "#E5EEF8", text,
-        "#38383E" if dark else "#E8E8ED", text,
-        "#FF8A80" if dark else "#B42318",
-        "#85858B" if dark else "#797980",
+        window=window, surface=surface, text=text, secondary=secondary,
+        accent=ensure_contrast(accent, surface), selection=selection, selection_text=selection_text,
+        separator=separator, border=border,
+        focus=ensure_contrast(ensure_contrast(accent, surface, 3), window, 3),
+        hover=hover, marked=marked, marked_text=ensure_contrast(text, marked, minimum),
+        inactive=inactive, inactive_text=ensure_contrast(text, inactive, minimum),
+        danger="#FF8A80" if dark else "#B42318",
+        disabled_text="#85858B" if dark else "#797980",
+        header=header, file_current=file_current, file_current_text=file_current_text,
     )

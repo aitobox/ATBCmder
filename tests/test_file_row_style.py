@@ -71,8 +71,8 @@ def test_painted_selected_text_matches_resolved_contrast(qtbot):
     delegate.paint(painter, option, model.index(0, 0))
     painter.end()
     tokens = ThemeManager.instance().tokens()
-    assert image.pixelColor(270, 16).name().upper() == tokens.selection
-    assert any(image.pixelColor(x, y).name().upper() == tokens.selection_text
+    assert image.pixelColor(270, 16).name().upper() == tokens.file_current
+    assert any(image.pixelColor(x, y).name().upper() == tokens.file_current_text
                for x in range(5, 110) for y in range(5, 27))
 
 

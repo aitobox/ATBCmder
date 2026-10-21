@@ -27,7 +27,7 @@ class RowStyle:
 def resolve_row_style(tokens: ThemeTokens, state: RowState) -> RowStyle:
     if state.current:
         if state.focused and state.active_window:
-            background, foreground = tokens.selection, tokens.selection_text
+            background, foreground = tokens.file_current, tokens.file_current_text
         else:
             background, foreground = tokens.inactive, tokens.inactive_text
     elif state.marked:
@@ -36,6 +36,8 @@ def resolve_row_style(tokens: ThemeTokens, state: RowState) -> RowStyle:
         background, foreground = (tokens.hover if state.hovered else tokens.surface), tokens.text
     outline = None
     if state.drop_target:
+        outline = ensure_contrast(tokens.focus, background, 3)
+    elif state.current and state.focused and state.active_window:
         outline = ensure_contrast(tokens.focus, background, 3)
     elif state.hovered and (state.current or state.marked):
         outline = ensure_contrast(tokens.border, background, 3)

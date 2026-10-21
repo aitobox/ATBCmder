@@ -1,5 +1,7 @@
 # 默认主题精修实施与验收记录
 
+后续视觉反馈已落实：彩色图标、底部功能键轮廓与淡蓝面板见[2026-10-21 调整记录](2026-10-21-default-theme-color-restoration.md)。本篇保留上一轮实施历史。
+
 实施分支：`codex/default-theme-refinement`。方案与计划于 2026-10-20 获准，收尾验证于 2026-10-21 继续完成。代码基线 `dbdc3b20`，对照截图使用规格提交 `e8224d1e`（尚未实施的产品代码）。
 
 ## 实施结果
@@ -111,4 +113,4 @@ PYTHONPATH=src conda run -n ATBCmder python scripts/capture_theme_review.py \
 
 既有选择统计的英中混排维持原状：该字符串和行为不是本分支新增，报告已明确列为基线限制；代价是中文用户仍会看到英文选择摘要。
 
-最终 wheel SHA-256：`8b16efb186c7392b5685b4391cd35f375747c6fd43cecff3cb9186b92779f156`。263 个 Python 源文件和全部 103 个 SVG/MO 资源已与 wheel 逐字节核对。
+最终 wheel SHA-256：`8b16efb186c7392b5685b4391cd35f375747c6fd43cecff3cb9186b92779f156`。263 个 Python 源文件、72 个单色 SVG 和 31 个 MO 资源已与 wheel 逐字节核对。

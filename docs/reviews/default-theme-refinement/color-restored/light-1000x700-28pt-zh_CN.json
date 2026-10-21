@@ -1,0 +1,121 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "qt": "6.11.1",
+  "requested_appearance": "light",
+  "actual_dark": false,
+  "font_size": 28,
+  "language": "zh_CN",
+  "window": [
+    1000,
+    700
+  ],
+  "toolbar_height": 44,
+  "left_file_view_height": 405,
+  "row_height": 39,
+  "active_window": true,
+  "focused_file_view": true,
+  "toolbar_widgets": [
+    {
+      "text": "刷新面板",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "运行终端",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "交换左侧/右侧面板",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "",
+      "height": 44,
+      "hint": 6
+    },
+    {
+      "text": "精简列表视图",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "详细列视图",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "缩略图视图",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "",
+      "height": 44,
+      "hint": 6
+    },
+    {
+      "text": "复制所选文件",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "移动所选文件",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "创建目录",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "搜索文件",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "更多",
+      "height": 35,
+      "hint": 35
+    },
+    {
+      "text": "",
+      "height": 44,
+      "hint": -1
+    },
+    {
+      "text": "系统状态 (点击查看详情)",
+      "height": 44,
+      "hint": 41
+    },
+    {
+      "text": "许可证",
+      "height": 35,
+      "hint": 35
+    }
+  ],
+  "tokens": {
+    "window": "#F2F5F9",
+    "surface": "#FFFFFF",
+    "text": "#272727",
+    "secondary": "#6E6E6E",
+    "accent": "#0072EE",
+    "selection": "#0064E1",
+    "selection_text": "#FFFFFF",
+    "separator": "#D0DCEB",
+    "border": "#7C8EA6",
+    "focus": "#007AFF",
+    "hover": "#F1F6FC",
+    "marked": "#EAF2FC",
+    "marked_text": "#272727",
+    "inactive": "#E7EDF5",
+    "inactive_text": "#272727",
+    "danger": "#B42318",
+    "disabled_text": "#797980",
+    "header": "#EAF2FC",
+    "file_current": "#DCEBFC",
+    "file_current_text": "#272727"
+  }
+}

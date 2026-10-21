@@ -202,17 +202,6 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
         return QIcon(icon_name)
     from ..core.theme_manager import ThemeManager
     manager = ThemeManager.instance()
-    if manager.get_theme() == "stylish":
-        names = [_LUCIDE_MAP.get(icon_name, icon_name)] if icon_name else []
-        if command_id:
-            names.append(_CMD_LUCIDE_MAP.get(command_id.lower()))
-        for name in names:
-            if name:
-                path = _LUCIDE_DIR.parent / "monochrome" / f"{name}.svg"
-                if path.is_file():
-                    return _render_svg_icon(str(path), manager.is_dark(), size, manager.tokens().text)
-        if command_id:
-            return generate_fallback_icon(command_id, size)
 
     # --- 1. Lucide via icon_name (direct or mapped) ---
     if icon_name:
@@ -258,7 +247,11 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
         if p.exists():
             return QIcon(str(p))
 
-    # --- 6. Fallback squircle badge for internal registered command ---
+    # --- 6. Recognizable badge when a default-theme action has no asset ---
+    if command_id and manager.get_theme() == "stylish":
+        return generate_fallback_icon(command_id, size)
+
+    # --- 7. Fallback squircle badge for internal registered command ---
     if command_id:
         try:
             from atbcmder.core.commands import get_registry
@@ -298,8 +291,6 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
         initials = "CMD"
 
     dark = _is_dark_mode()
-    from ..core.theme_manager import ThemeManager
-    monochrome = ThemeManager.instance().get_theme() == "stylish"
     bg_color = QColor("#3A3A3C") if dark else QColor("#E5E5EA")
     border_color = QColor("#545458") if dark else QColor("#C7C7CC")
     text_color = QColor("#FFFFFF") if dark else QColor("#1C1C1E")
@@ -322,8 +313,7 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
 
             painter.setBrush(QBrush(bg_color))
             painter.setPen(QPen(border_color, 1.0))
-            if not monochrome:
-                painter.drawRoundedRect(rect, radius, radius)
+            painter.drawRoundedRect(rect, radius, radius)
 
             font = QFont("SF Pro Text", -1)
             font.setStyleHint(QFont.StyleHint.SansSerif)
@@ -331,7 +321,7 @@ def generate_fallback_icon(text: str, size: int = 24) -> QIcon:
             font_size = max(7, int(s * 0.36))
             font.setPixelSize(font_size)
             painter.setFont(font)
-            painter.setPen(QColor(ThemeManager.instance().tokens().text) if monochrome else text_color)
+            painter.setPen(text_color)
             painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initials)
 
             painter.end()

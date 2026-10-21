@@ -58,6 +58,7 @@ where = ["src"]
 atbcmder = [
     "resources/*.xml",
     "resources/icons/*.png",
+    "resources/icons/*.svg",
     "resources/icons/lucide/*.svg",
     "resources/icons/monochrome/*.svg",
     "locale/**/*.mo",

@@ -154,15 +154,22 @@ def test_trash_unavailable_dialog(qtbot):
     assert dlg.apply_to_all is True
 
 
-def test_main_window_fkeys_dynamic_retranslation(qapp):
+def test_main_window_fkeys_dynamic_retranslation(qapp, qtbot, monkeypatch, tmp_path):
     """Test that bottom function key labels (F3-F10) dynamically switch when changing language."""
     from atbcmder.ui.main_window import MainWindow
     from atbcmder.ui.options.options_dialog import OptionsDialog
-    from atbcmder.core.config import Config
+    from atbcmder.core.session_manager import SessionManager
+
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
 
     # Start with Chinese locale
     i18n.setup(language="zh_CN")
     window = MainWindow()
+    # Translation assertions require enough room for the full Russian labels.
+    # Compact labels in narrow windows have separate layout coverage.
+    window.resize(2000, 800)
+    window.show()
+    qtbot.waitUntil(window.isVisible)
     try:
         # 1. Initial zh_CN labels
         texts_zh = [btn.text() for _, btn in window._fkey_buttons]

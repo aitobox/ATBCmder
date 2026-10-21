@@ -48,7 +48,9 @@ def test_native_overflow_preserves_nested_actions_and_external_args(qtbot):
     assert extension and extension.isVisible()
     original = next(a for a in win.main_toolbar.actions() if a.menu())
     extension.click()
-    qtbot.wait(50)
+    # Native in-place expansion is animated; 50 ms can precede its layout.
+    qtbot.waitUntil(lambda: (extension.menu() is not None and original in extension.menu().actions())
+                   or win.main_toolbar.widgetForAction(original).isVisible())
     # Qt can expand the toolbar in-place on macOS instead of opening a menu.
     popup = extension.menu()
     if popup:

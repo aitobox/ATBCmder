@@ -74,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         window.left_panel.current_model().navigate_to(str(documents))
         window.right_panel.current_model().navigate_to(str(archive))
         window.show()
+        from atbcmder.platform.macos import activate_app
+        activate_app()
         window.activateWindow()
         def settle(milliseconds: int = 400) -> None:
             deadline = time.monotonic() + milliseconds / 1000
@@ -87,6 +89,16 @@ def main(argv: list[str] | None = None) -> int:
         model.set_active_row(2)
         model.toggle_selection(3)
         settle()
+        for _ in range(3):
+            activate_app()
+            window.raise_()
+            window.activateWindow()
+            window.left_panel.current_view().setFocus()
+            settle(200)
+            if window.isActiveWindow() and window.left_panel.current_view().hasFocus():
+                break
+        else:
+            raise RuntimeError("The review scene could not acquire window and file-view focus")
         prefix = f"{args.appearance}-{args.width}x{args.height}-{args.font_size}pt-{args.language}"
         window.grab().save(str(args.output_dir / f"{prefix}-main.png"))
         metrics = {
@@ -95,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
             "window": [window.width(), window.height()], "toolbar_height": window.main_toolbar.height(),
             "left_file_view_height": window.left_panel.current_view().height(),
             "row_height": window.left_panel.current_view().verticalHeader().defaultSectionSize(),
+            "active_window": window.isActiveWindow(),
+            "focused_file_view": window.left_panel.current_view().hasFocus(),
             "toolbar_widgets": [{"text": action.text(), "height": window.main_toolbar.widgetForAction(action).height(), "hint": window.main_toolbar.widgetForAction(action).sizeHint().height()} for action in window.main_toolbar.actions() if window.main_toolbar.widgetForAction(action)],
         }
         if hasattr(manager, "tokens"):

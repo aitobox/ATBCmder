@@ -86,7 +86,7 @@ QTabBar::close-button {{ image: url("{close}"); width: 20px; height: 20px; borde
 QTabBar::close-button:hover {{ background: {t.inactive}; }}
 QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color: {t.text}; alternate-background-color: {t.hover}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; gridline-color: {t.separator}; font-size: {font_size}pt; outline: 0; }}
 QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
-QHeaderView::section {{ background: {t.window}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}
+QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}
 QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}
 QListWidget#optionsCategoryList {{ background: transparent; border: none; padding: 4px; font-size: {control}pt; }}
 QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}
@@ -109,9 +109,14 @@ QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
 QScrollBar::handle {{ background: {t.disabled_text}; border-radius: 3px; min-height: 24px; min-width: 24px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
-#StatusContainer {{ border-top: 1px solid {t.separator}; }}
+#PanelNavigationRow, #FKeysWidget {{ background: {t.window}; }}
+#StatusContainer {{ background: {t.window}; border-top: 1px solid {t.separator}; }}
 #StatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
 #CmdLineWidget {{ background: {t.window}; border-top: 1px solid {t.separator}; }}
-#FKeyButton {{ background: transparent; border: 1px solid {t.separator}; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
+#FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
+#FKeyButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}
+#FKeyButton:pressed {{ background: {t.file_current}; color: {t.file_current_text}; border-color: {t.focus}; }}
+#FKeyButton:focus {{ border: 2px solid {t.focus}; padding: 2px 5px; }}
+#FKeyButton:disabled {{ color: {t.disabled_text}; background: {t.window}; border-color: {t.separator}; }}
 #QuickSearchOverlay {{ background: {t.window}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px; }}
 """

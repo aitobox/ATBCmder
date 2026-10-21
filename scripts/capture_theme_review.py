@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--language", default="zh_CN")
     parser.add_argument("--appearance", choices=("system", "light", "dark"), default="system")
     parser.add_argument("--license-state", choices=("LICENSED", "TRIAL_ACTIVE", "TRIAL_EXPIRED", "UNKNOWN"), default="LICENSED")
+    parser.add_argument("--tooltip-previews", action="store_true")
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="atb-theme-review-") as temporary:
@@ -132,6 +133,22 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(manager, "tokens"):
             from dataclasses import asdict
             metrics["tokens"] = asdict(manager.tokens())
+        if args.tooltip_previews:
+            from atbcmder.ui.rich_tooltip import RichToolTipManager
+            tooltips = RichToolTipManager.instance()
+            view_action = next(action for action in window.main_toolbar.actions()
+                               if action.property("command_id") == "cm_View")
+            targets = [("toolbar-view", window.main_toolbar.widgetForAction(view_action)),
+                       ("footer-f3", window._fkey_buttons[0][1]),
+                       ("footer-f10", window._fkey_buttons[-1][1])]
+            metrics["tooltip_previews"] = {}
+            for name, target in targets:
+                data = target._rich_tooltip_data
+                tooltips.show_for_widget(target, data)
+                settle(600)
+                tooltips.get_widget().grab().save(str(args.output_dir / f"{prefix}-{name}.png"))
+                metrics["tooltip_previews"][name] = data._asdict()
+                tooltips.hide_tooltip()
         dialog = OptionsDialog(window)
         dialog.resize(min(1100, args.width), min(760, args.height))
         dialog.show()

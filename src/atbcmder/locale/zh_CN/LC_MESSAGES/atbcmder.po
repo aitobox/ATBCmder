@@ -13625,3 +13625,18 @@ msgstr "可用 {free}"
 #. Refined default theme
 msgid "License"
 msgstr "许可证"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr "将选中的文件和文件夹复制到对面面板或自定义目标，支持后台队列。"
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "在当前路径下创建单个或多层嵌套目录。"
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删除。"
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "重新加载目录内容、文件属性和磁盘空间统计。"

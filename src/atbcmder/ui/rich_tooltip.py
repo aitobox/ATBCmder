@@ -51,7 +51,7 @@ class InteractiveToolTip(QFrame):
         header_layout.addStretch()
 
         self.shortcut_badge = QLabel(self)
-        header_layout.addWidget(self.shortcut_badge)
+        header_layout.addWidget(self.shortcut_badge, alignment=Qt.AlignmentFlag.AlignVCenter)
         layout.addLayout(header_layout)
 
         # Description

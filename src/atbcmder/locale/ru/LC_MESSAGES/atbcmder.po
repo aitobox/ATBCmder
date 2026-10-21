@@ -14031,3 +14031,23 @@ msgstr "Доступно {free}"
 #. Refined default theme
 msgid "License"
 msgstr "Лицензия"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Копировать выбранные файлы и папки в противоположную панель с фоновой "
+"очередью."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Создать один или несколько вложенных каталогов по текущему пути."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Переместить выбранные файлы в корзину. Удерживайте Shift для немедленного "
+"удаления."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Перезагрузить содержимое каталога, атрибуты файлов и статистику диска."

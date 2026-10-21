@@ -1,6 +1,7 @@
 """Central tooltip and documentation link metadata registry."""
 from __future__ import annotations
 
+import sys
 from typing import NamedTuple, Optional
 
 from atbcmder.core.i18n import tr
@@ -13,56 +14,61 @@ class TooltipData(NamedTuple):
     doc_url: str
 
 
+def _function_key_shortcut(key: str) -> str:
+    """Keep the Mac keyboard alternative in the shared shortcut badge."""
+    return f"{key} / Fn+{key}" if sys.platform == "darwin" else key
+
+
 def _build_definitions() -> dict[str, TooltipData]:
     base_url = "https://cmder.aitobox.com"
     return {
         # Fx bar
         "fkey_F3": TooltipData(
             title=tr("View File"),
-            description=tr("Open selected file in read-only viewer. Supports syntax highlighting, hex, images, markdown, and audio preview (macOS: Fn+F3)."),
-            shortcut="F3",
+            description=tr("Open selected file in read-only viewer. Supports syntax highlighting, hex, images, markdown, and audio preview."),
+            shortcut=_function_key_shortcut("F3"),
             doc_url=f"{base_url}/docs/features#viewer",
         ),
         "fkey_F4": TooltipData(
             title=tr("Edit File"),
-            description=tr("Open selected file in built-in code and text editor with search/replace, line numbers, and multi-tab editing (macOS: Fn+F4)."),
-            shortcut="F4",
+            description=tr("Open selected file in built-in code and text editor with search/replace, line numbers, and multi-tab editing."),
+            shortcut=_function_key_shortcut("F4"),
             doc_url=f"{base_url}/docs/features#editor",
         ),
         "fkey_F5": TooltipData(
             title=tr("Copy Files"),
-            description=tr("Copy selected files and folders to the opposite panel or a custom target with background queue (macOS: Fn+F5)."),
-            shortcut="F5",
+            description=tr("Copy selected files and folders to the opposite panel or a custom target with background queue."),
+            shortcut=_function_key_shortcut("F5"),
             doc_url=f"{base_url}/docs/features#file-ops",
         ),
         "fkey_F6": TooltipData(
             title=tr("Move / Rename"),
-            description=tr("Move selected items to the opposite panel, or rename in-place without copying data across disks (macOS: Fn+F6)."),
-            shortcut="F6",
+            description=tr("Move selected items to the opposite panel, or rename in-place without copying data across disks."),
+            shortcut=_function_key_shortcut("F6"),
             doc_url=f"{base_url}/docs/features#file-ops",
         ),
         "fkey_F7": TooltipData(
             title=tr("Create Directory"),
-            description=tr("Create one or multiple nested directories at the current path (macOS: Fn+F7)."),
-            shortcut="F7",
+            description=tr("Create one or multiple nested directories at the current path."),
+            shortcut=_function_key_shortcut("F7"),
             doc_url=f"{base_url}/docs/features#file-ops",
         ),
         "fkey_F8": TooltipData(
             title=tr("Delete Files"),
-            description=tr("Move selected files to the system Trash. Hold Shift to permanently delete (macOS: Fn+F8)."),
-            shortcut="F8",
+            description=tr("Move selected files to the system Trash. Hold Shift to permanently delete."),
+            shortcut=_function_key_shortcut("F8"),
             doc_url=f"{base_url}/docs/features#file-ops",
         ),
         "fkey_F9": TooltipData(
             title=tr("Refresh List"),
-            description=tr("Reload directory contents, file attributes, and disk storage stats (macOS: Fn+F9)."),
-            shortcut="F9",
+            description=tr("Reload directory contents, file attributes, and disk storage stats."),
+            shortcut=_function_key_shortcut("F9"),
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "fkey_F10": TooltipData(
             title=tr("Exit ATBCmder"),
-            description=tr("Save active tabs, open directories, and window layout, then cleanly quit the application (macOS: Fn+F10)."),
-            shortcut="F10",
+            description=tr("Save active tabs, open directories, and window layout, then cleanly quit the application."),
+            shortcut=_function_key_shortcut("F10"),
             doc_url=f"{base_url}/docs",
         ),
         # Main Toolbar

@@ -13640,3 +13640,7 @@ msgstr "将选定文件移至系统废纸篓。按住 Shift 可直接永久删�
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr "重新加载目录内容、文件属性和磁盘空间统计。"
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "在当前路径下打开系统终端"

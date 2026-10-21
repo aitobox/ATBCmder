@@ -11231,3 +11231,7 @@ msgid ""
 msgstr ""
 "احفظ علامات التبويب النشطة، وافتح الدلائل، وتخطيط النوافذ، ثم قم بإنهاء "
 "التطبيق بشكل واضح."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "فتح طرفية النظام في المجلد الحالي"

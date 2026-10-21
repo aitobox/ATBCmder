@@ -13963,3 +13963,7 @@ msgid ""
 msgstr ""
 "Gem aktive faner, åbne mapper og vindueslayout, og afslut derefter "
 "programmet."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Åbn systemterminal i den aktuelle mappe"

@@ -14040,3 +14040,7 @@ msgid ""
 msgstr ""
 "Zapisz aktywne karty, otwarte katalogi i układ okien, a następnie "
 "bezpiecznie zamknij aplikację."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otwórz terminal systemowy w bieżącym folderze"

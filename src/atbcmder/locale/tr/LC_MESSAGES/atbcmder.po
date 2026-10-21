@@ -14017,3 +14017,7 @@ msgid ""
 msgstr ""
 "Etkin sekmeleri, açık dizinleri ve pencere düzenini kaydedin, ardından "
 "uygulamadan temiz bir şekilde çıkın."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Geçerli klasörde sistem terminalini aç"

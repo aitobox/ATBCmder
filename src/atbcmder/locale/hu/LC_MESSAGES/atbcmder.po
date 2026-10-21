@@ -14079,3 +14079,7 @@ msgid ""
 msgstr ""
 "Mentse az aktív lapokat, nyitott könyvtárakat és ablakelrendezést, majd "
 "zárja ki az alkalmazást."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Rendszerterminál megnyitása az aktuális mappában"

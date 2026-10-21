@@ -14070,3 +14070,7 @@ msgid ""
 msgstr ""
 "Salvați filele active, directoarele deschise și aspectul ferestrelor, apoi "
 "ieșiți curat din aplicație."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Deschide terminalul sistemului în dosarul curent"

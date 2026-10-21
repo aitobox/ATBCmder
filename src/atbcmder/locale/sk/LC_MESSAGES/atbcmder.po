@@ -14020,3 +14020,7 @@ msgid ""
 msgstr ""
 "Uložte aktívne karty, otvorené adresáre a rozloženie okien a potom úplne "
 "ukončite aplikáciu."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otvoriť systémový terminál v aktuálnom priečinku"

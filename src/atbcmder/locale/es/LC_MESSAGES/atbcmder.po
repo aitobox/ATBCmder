@@ -14127,3 +14127,7 @@ msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr ""
 "Recargar el contenido del directorio, atributos de archivo y espacio en "
 "disco."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Abrir la terminal del sistema en la carpeta actual"

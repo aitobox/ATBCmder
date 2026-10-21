@@ -13959,3 +13959,7 @@ msgid ""
 msgstr ""
 "Lagre aktive faner, åpne kataloger og vindusoppsett, og avslutt deretter "
 "programmet."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Opne systemterminalen i gjeldande mappe"

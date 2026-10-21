@@ -14078,3 +14078,7 @@ msgid ""
 msgstr ""
 "Salve as guias ativas, os diretórios abertos e o layout da janela e, em "
 "seguida, feche o aplicativo de forma limpa."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Abrir o terminal do sistema na pasta atual"

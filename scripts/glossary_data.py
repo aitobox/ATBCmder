@@ -9,3 +9,41 @@ CURATED_TRANSLATIONS: dict[str, dict[str, str]] = {'de': {'%d %s occurred.': '%d
 from scripts.theme_translations import MESSAGES as _THEME_MESSAGES, TRANSLATIONS as _THEME_TRANSLATIONS
 for _language, _values in _THEME_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(zip(_THEME_MESSAGES, _values))
+
+
+# Context-menu entry for the toolbar's system terminal command.
+_TERMINAL_CONTEXT_TRANSLATIONS: dict[str, str] = {
+    "ar": "فتح طرفية النظام في المجلد الحالي",
+    "be": "Адкрыць сістэмны тэрмінал у бягучай папцы",
+    "bg": "Отваряне на системния терминал в текущата папка",
+    "ca": "Obre el terminal del sistema a la carpeta actual",
+    "cs": "Otevřít systémový terminál v aktuální složce",
+    "da": "Åbn systemterminal i den aktuelle mappe",
+    "de": "Systemterminal im aktuellen Ordner öffnen",
+    "el": "Άνοιγμα τερματικού συστήματος στον τρέχοντα φάκελο",
+    "es": "Abrir la terminal del sistema en la carpeta actual",
+    "fr": "Ouvrir le terminal système dans le dossier actuel",
+    "hr": "Otvori sistemski terminal u trenutačnoj mapi",
+    "hu": "Rendszerterminál megnyitása az aktuális mappában",
+    "it": "Apri il terminale di sistema nella cartella corrente",
+    "ja": "現在のフォルダでシステムのターミナルを開く",
+    "ko": "현재 폴더에서 시스템 터미널 열기",
+    "nb": "Åpne systemterminalen i gjeldende mappe",
+    "nl": "Systeemterminal openen in huidige map",
+    "nn": "Opne systemterminalen i gjeldande mappe",
+    "pl": "Otwórz terminal systemowy w bieżącym folderze",
+    "pt": "Abrir o terminal do sistema na pasta atual",
+    "pt_BR": "Abrir o terminal do sistema na pasta atual",
+    "ro": "Deschide terminalul sistemului în dosarul curent",
+    "ru": "Открыть системный терминал в текущей папке",
+    "sk": "Otvoriť systémový terminál v aktuálnom priečinku",
+    "sl": "Odpri sistemski terminal v trenutni mapi",
+    "sr": "Отвори системски терминал у тренутној фасцикли",
+    "sr@latin": "Otvori sistemski terminal u trenutnoj fascikli",
+    "tr": "Geçerli klasörde sistem terminalini aç",
+    "uk": "Відкрити системний термінал у поточній теці",
+    "zh_CN": "在当前路径下打开系统终端",
+    "zh_TW": "在目前路徑下開啟系統終端機",
+}
+for _language, _translation in _TERMINAL_CONTEXT_TRANSLATIONS.items():
+    CURATED_TRANSLATIONS.setdefault(_language, {})["Open System Terminal Here"] = _translation

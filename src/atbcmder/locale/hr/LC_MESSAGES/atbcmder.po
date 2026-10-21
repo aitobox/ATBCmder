@@ -14017,3 +14017,7 @@ msgid ""
 msgstr ""
 "Spremite aktivne kartice, otvorene direktorije i izgled prozora, a zatim "
 "čisto zatvorite aplikaciju."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otvori sistemski terminal u trenutačnoj mapi"

@@ -13659,3 +13659,7 @@ msgstr "選択したファイルをゴミ箱に移動します。Shift キーで
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みします。"
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "現在のフォルダでシステムのターミナルを開く"

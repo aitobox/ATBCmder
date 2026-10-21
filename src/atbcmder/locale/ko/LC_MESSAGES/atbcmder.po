@@ -13646,3 +13646,7 @@ msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
 msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침합니다."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "현재 폴더에서 시스템 터미널 열기"

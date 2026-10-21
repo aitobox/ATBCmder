@@ -14056,3 +14056,7 @@ msgid ""
 msgstr ""
 "Bewaar actieve tabbladen, geopende mappen en vensterindeling en sluit "
 "vervolgens de toepassing netjes af."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Systeemterminal openen in huidige map"

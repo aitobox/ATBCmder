@@ -14118,3 +14118,7 @@ msgid ""
 msgstr ""
 "Deseu les pestanyes actives, els directoris oberts i el disseny de la "
 "finestra i, a continuació, sortiu de l'aplicació."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Obre el terminal del sistema a la carpeta actual"

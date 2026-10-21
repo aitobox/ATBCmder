@@ -13998,3 +13998,7 @@ msgid ""
 msgstr ""
 "Shranite aktivne zavihke, odprte imenike in postavitev oken, nato čisto "
 "zaprite aplikacijo."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Odpri sistemski terminal v trenutni mapi"

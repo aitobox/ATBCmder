@@ -2939,6 +2939,12 @@ class MainWindow(QMainWindow):
                 )
                 menu.addAction(act_analyze_bg)
 
+        menu.addSeparator()
+        act_terminal = QAction(get_action_icon("cm_RunTerm"), tr("Open System Terminal Here"), menu)
+        act_terminal.setEnabled(model is not None)
+        act_terminal.triggered.connect(lambda checked=False, p=panel: self.cmd_RunTerm(panel=p))
+        menu.addAction(act_terminal)
+
         if exec_menu and pos is not None:
             menu.exec(pos)
         return menu
@@ -5294,8 +5300,12 @@ class MainWindow(QMainWindow):
     def cmd_TransferRight(self) -> None:
         pass
 
-    def cmd_RunTerm(self) -> None:
-        path = self.active_panel.current_model().current_path
+    def cmd_RunTerm(self, *, panel: FilePanel | None = None) -> None:
+        target_panel = panel if panel is not None else self.active_panel
+        model = target_panel.current_model() if target_panel else None
+        if model is None:
+            return
+        path = model.current_path
         from ..platform.terminal import resolve_terminal_cwd
         cwd, hint_msg = resolve_terminal_cwd(path)
         if hint_msg:

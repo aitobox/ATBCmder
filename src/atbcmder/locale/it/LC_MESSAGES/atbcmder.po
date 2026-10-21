@@ -14109,3 +14109,7 @@ msgid ""
 msgstr ""
 "Salva le schede attive, le directory aperte e il layout delle finestre, "
 "quindi esci dall'applicazione."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Apri il terminale di sistema nella cartella corrente"

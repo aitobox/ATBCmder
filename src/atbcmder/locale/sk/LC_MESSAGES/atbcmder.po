@@ -601,9 +601,24 @@ msgstr "=== BINÁRNY SÚBOR (LEN NA ČÍTANIE) ==="
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "Pripojenie s názvom '%s' už existuje.\nPoužite iný štítok."
 
+msgid "A directory with that name already exists."
+msgstr "Adresár s týmto názvom už existuje."
+
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "Dvojpanelový správca súborov pre macOS."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr ""
+"Cesta sa od porovnania zmenila. Pred synchronizáciou znova porov"
+"najte."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"Cesta sa od porovnania zmenila. Synchronizácia zastavená; pred o"
+"pätovným pokusom znova porovnajte."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "Sada kariet s názvom \"%s\" už existuje. Prepísať?"
@@ -1831,6 +1846,10 @@ msgstr "Nemožno otestovať archív:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "Nedá sa nahrať do rootu ako súbor"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacita nie je k dispozícii"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
@@ -2392,12 +2411,24 @@ msgstr "CompareFileEntries"
 msgid "CompareFiles"
 msgstr "Porovnať súbory"
 
+msgid "Comparing file content: %s"
+msgstr "Porovnáva sa obsah súboru: %s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Porovnanie: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Porovnanie: %s (%d položiek)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "Porovnanie: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "Porovnanie je neúplné"
+
+msgid "Comparison Needs Refresh"
+msgstr "Porovnanie potrebuje obnovenie"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -3070,6 +3101,13 @@ msgstr ""
 "Skopírujte vybrané súbory a priečinky na opačný panel alebo vlas"
 "tný cieľ s frontom na pozadí (macOS: Fn+F5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"Skopírujte vybrané súbory a priečinky na opačný panel alebo vlas"
+"tný cieľ s frontom na pozadí."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
 msgstr "Kopírovať kartu na iný panel"
@@ -3184,11 +3222,21 @@ msgstr "Nepodarilo sa otvoriť databázu SQLite: %s"
 msgid "Could not open file with default application: %s"
 msgstr "Nepodarilo sa otvoriť súbor pomocou predvolenej aplikácie: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "Nepodarilo sa otvoriť zdrojový súbor na synchronizáciu."
+
 msgid "Could not parse file (%s): %s"
 msgstr "Nepodarilo sa analyzovať súbor (%s): %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "Nepodarilo sa analyzovať súbor poznámkového bloku: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"Nepodarilo sa prečítať %d cesty. Synchronizácia je zakázaná, kým"
+" nebude úspešné úplné porovnanie."
 
 msgid "Could not read DOCX document: %s"
 msgstr "Nepodarilo sa prečítať dokument DOCX: %s"
@@ -3305,6 +3353,11 @@ msgid ""
 msgstr ""
 "Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
 "ste (macOS: Fn+F7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr ""
+"Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ce"
+"ste."
 
 msgid "Create separate archive for each folder"
 msgstr "Vytvorte samostatný archív pre každý priečinok"
@@ -3800,6 +3853,13 @@ msgstr "Adresár nie je prázdny"
 
 msgid "Directory not found: %s"
 msgstr "Adresár sa nenašiel: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr ""
+"Synchronizácia adresárov v súčasnosti podporuje iba cesty lokáln"
+"eho súborového systému:\n%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -4956,6 +5016,9 @@ msgstr ""
 
 msgid "Failed to launch application:\n%s"
 msgstr "Nepodarilo sa spustiť aplikáciu:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "Terminál sa nepodarilo spustiť"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
@@ -6645,6 +6708,10 @@ msgstr "Letter"
 msgid "Letter Landscape"
 msgstr "Letter Landscape"
 
+# . Refined default theme
+msgid "License"
+msgstr "Licencia"
+
 msgid "License and Registration"
 msgstr "Licencia a registrácia"
 
@@ -7224,6 +7291,10 @@ msgstr ""
 "a s nástrojmi. Kliknite na kapsulu alebo vyberte Nástroje → Stav"
 " systému... (alebo stlačte %s) pre podrobnú diagnostiku."
 
+# . Refined default theme
+msgid "More"
+msgstr "Ďalšie"
+
 msgid "More toolbar actions"
 msgstr "Viac akcií na paneli s nástrojmi"
 
@@ -7310,11 +7381,25 @@ msgstr ""
 "odstrániť, podržte kláves Shift (macOS: Fn+F8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"Presuňte vybrané súbory do systémového koša. Ak chcete natrvalo "
+"odstrániť, podržte kláves Shift."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "Presuňte vybraté položky na opačný panel alebo premenujte na mie"
 "ste bez kopírovania údajov na disky (macOS: Fn+F6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"Presuňte vybraté položky na opačný panel alebo premenujte na mie"
+"ste bez kopírovania údajov na disky."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
@@ -7959,6 +8044,9 @@ msgstr ""
 " adresárom.\nExistujúce cieľové položky budú nahradené. Chcete p"
 "okračovať?"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr "Synchronizovať možno iba bežné súbory a symbolické odkazy."
+
 msgid "Only selected"
 msgstr "Iba vybrané"
 
@@ -8057,6 +8145,10 @@ msgid ""
 msgstr ""
 "Otvorte Nastavenia systému → Súkromie a zabezpečenie → Úplný prí"
 "stup k disku a potom manuálne povoľte ATBCmder."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otvoriť systémový terminál v aktuálnom priečinku"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -8229,6 +8321,14 @@ msgstr ""
 "u vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých ka"
 "rtách (macOS: Fn+F4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"Otvorte vybraný súbor v vstavanom kóde a textovom editore pomoco"
+"u vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých ka"
+"rtách."
+
 msgid "Open selected file in editor."
 msgstr "Otvorte vybraný súbor v editore."
 
@@ -8239,6 +8339,13 @@ msgstr ""
 "Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zv"
 "ýrazňovanie syntaxe, hex, obrázky, markdown a ukážku zvuku (macO"
 "S: Fn+F3)."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zv"
+"ýrazňovanie syntaxe, hex, obrázky, markdown a ukážku zvuku."
 
 msgid "Open selected file in viewer."
 msgstr "Otvorte vybraný súbor v prehliadači."
@@ -8446,6 +8553,9 @@ msgstr "Obrys (⌥O)"
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "Výstupný cieľ:"
+
+msgid "Overlapping Directories"
+msgstr "Prekrývajúce sa adresáre"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -8912,6 +9022,9 @@ msgstr "Predchádzajúci rozdiel (Ctrl+Up / Alt+Up)"
 msgid "Previous in History"
 msgstr "Predchádzajúci v histórii"
 
+msgid "Previous item preserved at: %s"
+msgstr "Predchádzajúca položka zachovaná na: %s"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:59
 #: src/atbcmder/ui/universal_viewer/search_bar.py:173
 #: src/atbcmder/ui/editor/replace_bar.py:79
@@ -9336,6 +9449,11 @@ msgstr ""
 "Znova načítajte obsah adresára, atribúty súborov a štatistiky di"
 "skového priestoru (macOS: Fn+F9)."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Znova načítajte obsah adresára, atribúty súborov a štatistiky di"
+"skového priestoru."
+
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Znovunačítať posledné otvorené obľúbené karty"
@@ -9722,6 +9840,9 @@ msgstr "Spustite skript"
 msgid "Run Terminal"
 msgstr "Spustite terminál"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "Pred synchronizáciou vykonajte úplné porovnanie."
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -9780,6 +9901,15 @@ msgstr "Bezpečný"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "Bezpečné operácie so súbormi (nový priečinok, kopírovanie, presun)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"Bezpečné mazanie pri synchronizácii nie je dostupné, pretože tát"
+"o platforma nepodporuje bezpečné operácie relatívne ku katalógu."
+" Položka zostala tu: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -9898,6 +10028,13 @@ msgid ""
 msgstr ""
 "Uložte aktívne karty, otvorené adresáre a rozloženie okien a pot"
 "om úplne ukončite aplikáciu (macOS: Fn+F10)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"Uložte aktívne karty, otvorené adresáre a rozloženie okien a pot"
+"om úplne ukončite aplikáciu."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
@@ -11609,6 +11746,9 @@ msgstr "Zdroj (⌘⇧V)"
 msgid "Source code"
 msgstr "Zdrojový kód"
 
+msgid "Source file changed while it was being copied."
+msgstr "Zdrojový súbor sa počas kopírovania zmenil."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "Zdroj sa zachoval kvôli %d chybám kopírovania."
 
@@ -11756,6 +11896,9 @@ msgstr "Zastaviť hľadanie"
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "StopCopy"
+
+msgid "Stopping operation…"
+msgstr "Zastavuje sa operácia…"
 
 msgid "Storage Volumes"
 msgstr "Úložné objemy"
@@ -12022,6 +12165,9 @@ msgstr "Úspešne synchronizované %d %s."
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
 msgstr "Synchronizácia: %s"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "Synchronizácia: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "Denníky systému a aplikácií"
@@ -12322,6 +12468,20 @@ msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
 "er them."
 msgstr "Zadané šifrovacie heslá sa nezhodujú. Zadajte ich znova."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"Ľavý a pravý adresár musia byť samostatné stromy. Ani jeden adre"
+"sár nesmie obsahovať ten druhý."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr ""
+"Cesty alebo nastavenia porovnania sa zmenili. Pred synchronizáci"
+"ou znova porovnajte."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12771,6 +12931,9 @@ msgstr ""
 "e %s, aby ste okamžite preskočili na prvý vyhovujúci súbor. Stla"
 "čením klávesu Esc zatvoríte panel vyhľadávania."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr "Konflikty typov vyžadujú pred synchronizáciou výslovné potvrdenie."
+
 msgid "Type here to preview custom text..."
 msgstr "Ak chcete zobraziť ukážku vlastného textu, zadajte sem..."
 
@@ -12932,6 +13095,9 @@ msgstr "Odznačiť všetko so rovnakým &názvom"
 #: src/atbcmder/ui/main_window.py:1414
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Odznačiť všetko so rovnakým názvom a &príponou"
+
+msgid "Unsupported Path Type"
+msgstr "Nepodporovaný typ cesty"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
@@ -13599,6 +13765,9 @@ msgstr "Oddialiť"
 msgid "ZoomReset"
 msgstr "ZoomReset"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[Porovnanie je neúplné: %d ciest nebolo možné prečítať]"
+
 #: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Predĺženie, [C]=Počítadlo"
@@ -13772,6 +13941,18 @@ msgstr "xz cesta:"
 #: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
 msgstr "zip cesta:"
+
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} k dispozícii"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} voľných z {total}"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} využitých"
 
 msgid "• Copy Left -> Right: %d items"
 msgstr "• Kopírovať doľava -> doprava: %d položiek"
@@ -13947,80 +14128,3 @@ msgstr "🔗 Pripojte sa"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Odstrániť"
-
-#. Refined default theme
-msgid "More"
-msgstr "Ďalšie"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "Kapacita nie je k dispozícii"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{free} voľných z {total}"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} využitých"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} k dispozícii"
-
-#. Refined default theme
-msgid "License"
-msgstr "Licencia"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"Otvorte vybraný súbor v prehliadači iba na čítanie. Podporuje zvýrazňovanie "
-"syntaxe, hex, obrázky, markdown a ukážku zvuku."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"Otvorte vybraný súbor v vstavanom kóde a textovom editore pomocou "
-"vyhľadávania/nahradenia, čísel riadkov a úprav na viacerých kartách."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"Skopírujte vybrané súbory a priečinky na opačný panel alebo vlastný cieľ s "
-"frontom na pozadí."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"Presuňte vybraté položky na opačný panel alebo premenujte na mieste bez "
-"kopírovania údajov na disky."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr "Vytvorte jeden alebo viacero vnorených adresárov na aktuálnej ceste."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"Presuňte vybrané súbory do systémového koša. Ak chcete natrvalo odstrániť, "
-"podržte kláves Shift."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr ""
-"Znova načítajte obsah adresára, atribúty súborov a štatistiky diskového "
-"priestoru."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"Uložte aktívne karty, otvorené adresáre a rozloženie okien a potom úplne "
-"ukončite aplikáciu."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "Otvoriť systémový terminál v aktuálnom priečinku"

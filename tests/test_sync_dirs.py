@@ -75,6 +75,7 @@ def _run_execute(
     left_dir: str = "",
     right_dir: str = "",
     confirm_overwrites: bool = False,
+    allow_type_replacement: bool = False,
 ) -> tuple[bool, str, int]:
     """Execute a list of diffs synchronously and return (success, message, error_count)."""
     captured: list[tuple[bool, str, int]] = []
@@ -84,6 +85,7 @@ def _run_execute(
         left_dir=left_dir,
         right_dir=right_dir,
         confirm_overwrites=confirm_overwrites,
+        allow_type_replacement=allow_type_replacement,
     )
     worker.finished_sync.connect(lambda s, m, e: captured.append((s, m, e)))
     worker.run()
@@ -601,7 +603,9 @@ class TestSyncExecutionAdvanced:
             right_is_dir=True,
         )
 
-        success, msg, errors = _run_execute([diff], left_dir=str(left), right_dir=str(right))
+        success, msg, errors = _run_execute(
+            [diff], left_dir=str(left), right_dir=str(right), allow_type_replacement=True
+        )
         assert success is True
         assert errors == 0
         assert (right / "conflict").is_file()
@@ -638,7 +642,9 @@ class TestSyncExecutionAdvanced:
             right_is_dir=False,
         )
 
-        success, msg, errors = _run_execute([diff_dir, diff_file], left_dir=str(left), right_dir=str(right))
+        success, msg, errors = _run_execute(
+            [diff_dir, diff_file], left_dir=str(left), right_dir=str(right), allow_type_replacement=True
+        )
         assert success is True
         assert errors == 0
         assert (right / "conflict").is_dir()

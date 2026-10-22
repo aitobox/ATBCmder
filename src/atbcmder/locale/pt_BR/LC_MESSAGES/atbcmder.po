@@ -603,9 +603,24 @@ msgstr "=== ARQUIVO BINÁRIO (SOMENTE LEITURA) ==="
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "Já existe uma conexão chamada '%s'.\nUse um rótulo diferente."
 
+msgid "A directory with that name already exists."
+msgstr "Já existe um diretório com esse nome."
+
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "Um gerenciador de arquivos de painel duplo para macOS."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr ""
+"Um caminho mudado desde a comparação. Compare novamente antes de"
+" sincronizar."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"Um caminho mudado desde a comparação. A sincronização foi interr"
+"ompida; compare novamente antes de tentar novamente."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "Já existe um conjunto de guias chamado \"%s\". Substituir?"
@@ -1854,6 +1869,10 @@ msgstr "Não é possível testar o arquivo:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "Não é possível fazer upload para root como um arquivo"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacidade indisponível"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
@@ -2423,12 +2442,24 @@ msgstr "CompareFileEntries"
 msgid "CompareFiles"
 msgstr "Comparar arquivos"
 
+msgid "Comparing file content: %s"
+msgstr "Comparando o conteúdo do arquivo: %s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Comparando: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Comparando: %s (%d itens)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "Comparando: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "Comparação incompleta"
+
+msgid "Comparison Needs Refresh"
+msgstr "Comparação precisa de atualização"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -3102,6 +3133,13 @@ msgstr ""
 "para um destino personalizado com fila em segundo plano (macOS: "
 "Fn+F5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"Copie os arquivos e pastas selecionados para o painel oposto ou "
+"para um destino personalizado com fila em segundo plano."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
 msgstr "Copiar guia para outro painel"
@@ -3216,11 +3254,21 @@ msgstr "Não foi possível abrir o banco de dados SQLite: %s"
 msgid "Could not open file with default application: %s"
 msgstr "Não foi possível abrir o arquivo com o aplicativo padrão: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "Não foi possível abrir o arquivo de origem para sincronização."
+
 msgid "Could not parse file (%s): %s"
 msgstr "Não foi possível analisar o arquivo (%s): %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "Não foi possível analisar o arquivo do notebook: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"Não foi possível ler %d caminho(s). A sincronização é desativada"
+" até que uma comparação completa seja bem-sucedida."
 
 msgid "Could not read DOCX document: %s"
 msgstr "Não foi possível ler o documento DOCX: %s"
@@ -3339,6 +3387,9 @@ msgid ""
 msgstr ""
 "Crie um ou vários diretórios aninhados no caminho atual (macOS: "
 "Fn+F7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Crie um ou vários diretórios aninhados no caminho atual."
 
 msgid "Create separate archive for each folder"
 msgstr "Crie um arquivo separado para cada pasta"
@@ -3830,6 +3881,13 @@ msgstr "Diretório não vazio"
 
 msgid "Directory not found: %s"
 msgstr "Diretório não encontrado: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr ""
+"Atualmente, a sincronização de diretórios suporta apenas caminho"
+"s de sistemas de arquivos locais:\n%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -4985,6 +5043,9 @@ msgstr "Falha ao iniciar %s. O aplicativo pode ter sido movido ou excluído."
 
 msgid "Failed to launch application:\n%s"
 msgstr "Falha ao iniciar o aplicativo:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "Falha ao iniciar o terminal"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
@@ -6678,6 +6739,10 @@ msgstr "Carta"
 msgid "Letter Landscape"
 msgstr "Carta Paisagem"
 
+# . Refined default theme
+msgid "License"
+msgstr "Licença"
+
 msgid "License and Registration"
 msgstr "Licença e Registro"
 
@@ -7256,6 +7321,10 @@ msgstr ""
 "entas → Status do Sistema... (ou pressione %s) para diagnósticos"
 " detalhados."
 
+# . Refined default theme
+msgid "More"
+msgstr "Mais"
+
 msgid "More toolbar actions"
 msgstr "Mais ações da barra de ferramentas"
 
@@ -7342,11 +7411,25 @@ msgstr ""
 "Shift para excluir permanentemente (macOS: Fn+F8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"Mova os arquivos selecionados para a Lixeira do sistema. Segure "
+"Shift para excluir permanentemente."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "Mova os itens selecionados para o painel oposto ou renomeie no l"
 "ocal sem copiar dados entre discos (macOS: Fn+F6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"Mova os itens selecionados para o painel oposto ou renomeie no l"
+"ocal sem copiar dados entre discos."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
@@ -7996,6 +8079,11 @@ msgstr ""
 "um arquivo por um diretório.\nOs itens de destino existentes ser"
 "ão substituídos. Você quer continuar?"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr ""
+"Somente arquivos regulares e links simbólicos podem ser sincroni"
+"zados."
+
 msgid "Only selected"
 msgstr "Somente selecionado"
 
@@ -8094,6 +8182,10 @@ msgid ""
 msgstr ""
 "Abra Configurações do sistema → Privacidade e segurança → Acesso"
 " total ao disco e ative o ATBCmder manualmente."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Abrir o terminal do sistema na pasta atual"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -8269,6 +8361,14 @@ msgstr ""
 " com pesquisa/substituição, números de linha e edição com várias"
 " guias (macOS: Fn+F4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"Abra o arquivo selecionado no editor de código e texto integrado"
+" com pesquisa/substituição, números de linha e edição com várias"
+" guias."
+
 msgid "Open selected file in editor."
 msgstr "Abra o arquivo selecionado no editor."
 
@@ -8279,6 +8379,14 @@ msgstr ""
 "Abra o arquivo selecionado no visualizador somente leitura. Supo"
 "rta realce de sintaxe, hexadecimal, imagens, marcação e visualiz"
 "ação de áudio (macOS: Fn+F3)."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"Abra o arquivo selecionado no visualizador somente leitura. Supo"
+"rta realce de sintaxe, hexadecimal, imagens, marcação e visualiz"
+"ação de áudio."
 
 msgid "Open selected file in viewer."
 msgstr "Abra o arquivo selecionado no visualizador."
@@ -8486,6 +8594,9 @@ msgstr "Contorno (⌥O)"
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "Destino de saída:"
+
+msgid "Overlapping Directories"
+msgstr "Diretórios sobrepostos"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -8952,6 +9063,9 @@ msgstr "Diferença anterior (Ctrl+Up / Alt+Up)"
 msgid "Previous in History"
 msgstr "Anterior na história"
 
+msgid "Previous item preserved at: %s"
+msgstr "Item anterior preservado em: %s"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:59
 #: src/atbcmder/ui/universal_viewer/search_bar.py:173
 #: src/atbcmder/ui/editor/replace_bar.py:79
@@ -9376,6 +9490,11 @@ msgstr ""
 "Recarregue o conteúdo do diretório, atributos de arquivo e estat"
 "ísticas de armazenamento em disco (macOS: Fn+F9)."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Recarregue o conteúdo do diretório, atributos de arquivo e estat"
+"ísticas de armazenamento em disco."
+
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Recarregar a última guia Favoritos carregada."
@@ -9762,6 +9881,9 @@ msgstr "Executar script"
 msgid "Run Terminal"
 msgstr "Execute o Terminal"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "Execute uma comparação completa antes de sincronizar."
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -9820,6 +9942,15 @@ msgstr "Seguro"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "Operações seguras de arquivos (nova pasta, copiar, mover)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"A exclusão segura durante a sincronização não está disponível po"
+"rque esta plataforma não oferece operações seguras relativas ao "
+"diretório. O item foi mantido em: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -9939,6 +10070,13 @@ msgstr ""
 "Salve as guias ativas, os diretórios abertos e o layout da janel"
 "a e, em seguida, feche o aplicativo de forma limpa (macOS: Fn+F1"
 "0)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"Salve as guias ativas, os diretórios abertos e o layout da janel"
+"a e, em seguida, feche o aplicativo de forma limpa."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
@@ -11659,6 +11797,9 @@ msgstr "Fonte (⌘⇧V)"
 msgid "Source code"
 msgstr "Código fonte"
 
+msgid "Source file changed while it was being copied."
+msgstr "Arquivo de origem alterado enquanto estava sendo copiado."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "Fonte preservada devido a %d erros de cópia."
 
@@ -11806,6 +11947,9 @@ msgstr "Parar pesquisa"
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "PararCopiar"
+
+msgid "Stopping operation…"
+msgstr "Parando a operação…"
 
 msgid "Storage Volumes"
 msgstr "Volumes de armazenamento"
@@ -12071,6 +12215,9 @@ msgstr "Sincronizado %d %s com sucesso."
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
 msgstr "Sincronizando: %s"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "Sincronizando: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "Registros de sistema e aplicativos"
@@ -12380,6 +12527,20 @@ msgid ""
 msgstr ""
 "As senhas de criptografia inseridas não correspondem. Por favor,"
 " insira-os novamente."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"Os diretórios esquerdo e direito devem ser árvores separadas. Ne"
+"nhum diretório pode conter o outro."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr ""
+"Os caminhos ou configurações de comparação foram alterados. Comp"
+"are novamente antes de sincronizar."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12834,6 +12995,11 @@ msgstr ""
 "e %s para passar instantaneamente o foco para o primeiro arquivo"
 " correspondente. Pressione Esc para fechar a barra de pesquisa."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr ""
+"Os conflitos de tipo requerem confirmação explícita antes da sin"
+"cronização."
+
 msgid "Type here to preview custom text..."
 msgstr "Digite aqui para visualizar o texto personalizado..."
 
@@ -12995,6 +13161,9 @@ msgstr "Desmarcar todos com o mesmo &nome"
 #: src/atbcmder/ui/main_window.py:1414
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Desmarcar todos com o mesmo nome e e&xtensão"
+
+msgid "Unsupported Path Type"
+msgstr "Tipo de caminho não compatível"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
@@ -13658,6 +13827,9 @@ msgstr "Menos zoom"
 msgid "ZoomReset"
 msgstr "ZoomRedefinir"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[Comparação incompleta: %d caminhos não puderam ser lidos]"
+
 #: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Extensão, [C]=Contador"
@@ -13830,6 +14002,18 @@ msgstr "caminho xz:"
 #: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
 msgstr "caminho zip:"
+
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} disponíveis"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} livres de {total}"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} usados"
 
 msgid "• Copy Left -> Right: %d items"
 msgstr "• Copiar para esquerda -> direita: %d itens"
@@ -14005,80 +14189,3 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
-
-#. Refined default theme
-msgid "More"
-msgstr "Mais"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "Capacidade indisponível"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{free} livres de {total}"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} usados"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} disponíveis"
-
-#. Refined default theme
-msgid "License"
-msgstr "Licença"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"Abra o arquivo selecionado no visualizador somente leitura. Suporta realce "
-"de sintaxe, hexadecimal, imagens, marcação e visualização de áudio."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"Abra o arquivo selecionado no editor de código e texto integrado com "
-"pesquisa/substituição, números de linha e edição com várias guias."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"Copie os arquivos e pastas selecionados para o painel oposto ou para um "
-"destino personalizado com fila em segundo plano."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"Mova os itens selecionados para o painel oposto ou renomeie no local sem "
-"copiar dados entre discos."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr "Crie um ou vários diretórios aninhados no caminho atual."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"Mova os arquivos selecionados para a Lixeira do sistema. Segure Shift para "
-"excluir permanentemente."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr ""
-"Recarregue o conteúdo do diretório, atributos de arquivo e estatísticas de "
-"armazenamento em disco."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"Salve as guias ativas, os diretórios abertos e o layout da janela e, em "
-"seguida, feche o aplicativo de forma limpa."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "Abrir o terminal do sistema na pasta atual"

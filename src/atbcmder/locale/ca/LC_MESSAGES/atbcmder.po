@@ -604,9 +604,24 @@ msgstr ""
 "Ja existeix una connexió anomenada '%s'.\nUtilitzeu una etiqueta"
 " diferent."
 
+msgid "A directory with that name already exists."
+msgstr "Ja existeix un directori amb aquest nom."
+
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "Un gestor de fitxers de doble panell per a macOS."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr ""
+"Un camí canviat des de la comparació. Torneu a comparar abans de"
+" sincronitzar."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"Un camí canviat des de la comparació. La sincronització s'ha atu"
+"rat; compareu de nou abans de tornar-ho a provar."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "Ja existeix un conjunt de pestanyes anomenat \"%s\". Sobreescriure?"
@@ -1854,6 +1869,10 @@ msgstr "No es pot provar l'arxiu:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "No es pot carregar a root com a fitxer"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacitat no disponible"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
@@ -2417,12 +2436,24 @@ msgstr "CompareFileEntries"
 msgid "CompareFiles"
 msgstr "CompareFiles"
 
+msgid "Comparing file content: %s"
+msgstr "Comparant el contingut del fitxer: %s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Comparant: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Comparant: %s (%d elements)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "Comparant: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "Comparació incompleta"
+
+msgid "Comparison Needs Refresh"
+msgstr "La comparació necessita una actualització"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -3097,6 +3128,13 @@ msgstr ""
 "Copieu els fitxers i carpetes seleccionats al tauler oposat o a "
 "un objectiu personalitzat amb la cua de fons (macOS: Fn+F5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"Copieu els fitxers i carpetes seleccionats al tauler oposat o a "
+"un objectiu personalitzat amb la cua de fons."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
 msgstr "Copia la pestanya a un altre tauler"
@@ -3211,11 +3249,21 @@ msgstr "No s'ha pogut obrir la base de dades SQLite: %s"
 msgid "Could not open file with default application: %s"
 msgstr "No s'ha pogut obrir el fitxer amb l'aplicació predeterminada: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "No s'ha pogut obrir el fitxer de codi per a la sincronització."
+
 msgid "Could not parse file (%s): %s"
 msgstr "No s'ha pogut analitzar el fitxer (%s): %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "No s'ha pogut analitzar el fitxer del bloc de notes: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"No s'han pogut llegir %d camins. La sincronització està desactiv"
+"ada fins que una comparació completa tingui èxit."
 
 msgid "Could not read DOCX document: %s"
 msgstr "No s'ha pogut llegir el document DOCX: %s"
@@ -3332,6 +3380,9 @@ msgid ""
 msgstr ""
 "Creeu un o diversos directoris imbricats a la ruta actual (macOS"
 ": Fn+F7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Creeu un o diversos directoris imbricats a la ruta actual."
 
 msgid "Create separate archive for each folder"
 msgstr "Creeu un arxiu separat per a cada carpeta"
@@ -3829,6 +3880,13 @@ msgstr "Directori no buit"
 
 msgid "Directory not found: %s"
 msgstr "No s'ha trobat el directori: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr ""
+"Actualment, la sincronització de directoris només admet les rute"
+"s del sistema de fitxers local:\n%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -4995,6 +5053,9 @@ msgstr ""
 
 msgid "Failed to launch application:\n%s"
 msgstr "No s'ha pogut iniciar l'aplicació:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "No s'ha pogut iniciar el terminal"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
@@ -6691,6 +6752,10 @@ msgstr "Carta"
 msgid "Letter Landscape"
 msgstr "Paisatge de lletres"
 
+# . Refined default theme
+msgid "License"
+msgstr "Llicència"
+
 msgid "License and Registration"
 msgstr "Llicència i Registre"
 
@@ -7273,6 +7338,10 @@ msgstr ""
 "seleccioneu Eines → Estat del sistema... (o premeu %s) per obten"
 "ir un diagnòstic detallat."
 
+# . Refined default theme
+msgid "More"
+msgstr "Més"
+
 msgid "More toolbar actions"
 msgstr "Més accions de la barra d'eines"
 
@@ -7360,11 +7429,25 @@ msgstr ""
 "8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"Mou els fitxers seleccionats a la paperera del sistema. Manteniu"
+" premuda la tecla Maj per suprimir-lo permanentment."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "Mou els elements seleccionats al tauler oposat o canvia el nom a"
 "l seu lloc sense copiar les dades als discs (macOS: Fn+F6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"Mou els elements seleccionats al tauler oposat o canvia el nom a"
+"l seu lloc sense copiar les dades als discs."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
@@ -8011,6 +8094,9 @@ msgstr ""
 "un fitxer amb un directori.\nEls elements objectiu existents es "
 "substituiran. Vols continuar?"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr "Només es poden sincronitzar fitxers normals i enllaços simbòlics."
+
 msgid "Only selected"
 msgstr "Només seleccionat"
 
@@ -8109,6 +8195,10 @@ msgid ""
 msgstr ""
 "Obriu Configuració del sistema → Privadesa i seguretat → Accés c"
 "omplet al disc i, a continuació, activeu ATBCmder manualment."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Obre el terminal del sistema a la carpeta actual"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -8284,6 +8374,14 @@ msgstr ""
 "b cerca/substitució, números de línia i edició de diverses pesta"
 "nyes (macOS: Fn+F4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"Obriu el fitxer seleccionat en codi i editor de text integrat am"
+"b cerca/substitució, números de línia i edició de diverses pesta"
+"nyes."
+
 msgid "Open selected file in editor."
 msgstr "Obriu el fitxer seleccionat a l'editor."
 
@@ -8294,6 +8392,14 @@ msgstr ""
 "Obre el fitxer seleccionat al visualitzador de només lectura. Ad"
 "met ressaltat de sintaxi, hexadecimal, imatges, rebaixa i vista "
 "prèvia d'àudio (macOS: Fn+F3)."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"Obre el fitxer seleccionat al visualitzador de només lectura. Ad"
+"met ressaltat de sintaxi, hexadecimal, imatges, rebaixa i vista "
+"prèvia d'àudio."
 
 msgid "Open selected file in viewer."
 msgstr "Obre el fitxer seleccionat al visualitzador."
@@ -8501,6 +8607,9 @@ msgstr "Esquema (⌥O)"
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "Destinació de sortida:"
+
+msgid "Overlapping Directories"
+msgstr "Directoris superposats"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -8969,6 +9078,9 @@ msgstr "Diferència anterior (Ctrl+Amunt / Alt+Amunt)"
 msgid "Previous in History"
 msgstr "Anterior a Història"
 
+msgid "Previous item preserved at: %s"
+msgstr "Element anterior conservat a: %s"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:59
 #: src/atbcmder/ui/universal_viewer/search_bar.py:173
 #: src/atbcmder/ui/editor/replace_bar.py:79
@@ -9394,6 +9506,11 @@ msgstr ""
 "itxer i les estadístiques d'emmagatzematge en disc (macOS: Fn+F9"
 ")."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Torneu a carregar el contingut del directori, els atributs del f"
+"itxer i les estadístiques d'emmagatzematge en disc."
+
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Torneu a carregar les últimes pestanyes preferides carregades"
@@ -9780,6 +9897,9 @@ msgstr "Executar script"
 msgid "Run Terminal"
 msgstr "Executeu Terminal"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "Feu una comparació completa abans de sincronitzar."
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -9840,6 +9960,15 @@ msgstr "Segur"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "Operacions segures de fitxers (carpeta nova, còpia, moure)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"La supressió segura durant la sincronització no està disponible "
+"perquè aquesta plataforma no admet operacions segures relatives "
+"al directori. L’element s’ha deixat a: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -9960,6 +10089,13 @@ msgstr ""
 "Deseu les pestanyes actives, els directoris oberts i el disseny "
 "de la finestra i, a continuació, sortiu de l'aplicació (macOS: F"
 "n+F10)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"Deseu les pestanyes actives, els directoris oberts i el disseny "
+"de la finestra i, a continuació, sortiu de l'aplicació."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
@@ -11682,6 +11818,9 @@ msgstr "Font (⌘⇧V)"
 msgid "Source code"
 msgstr "Codi font"
 
+msgid "Source file changed while it was being copied."
+msgstr "El fitxer font ha canviat mentre es copiava."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "Font conservada a causa de %d errors de còpia."
 
@@ -11829,6 +11968,9 @@ msgstr "Atura la cerca"
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "StopCopy"
+
+msgid "Stopping operation…"
+msgstr "S'està aturant l'operació..."
 
 msgid "Storage Volumes"
 msgstr "Volums d'emmagatzematge"
@@ -12096,6 +12238,9 @@ msgstr "%d %s sincronitzat correctament."
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
 msgstr "Sincronitzant: %s"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "Sincronitzant: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "Registres del sistema i de l'aplicació"
@@ -12407,6 +12552,20 @@ msgid ""
 msgstr ""
 "Les contrasenyes de xifratge que heu introduït no coincideixen. "
 "Si us plau, torneu a introduir-los."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"Els directoris esquerre i dret han de ser arbres separats. Cap d"
+"irectori pot contenir l'altre."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr ""
+"Els camins o la configuració de comparació han canviat. Torneu a"
+" comparar abans de sincronitzar."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12865,6 +13024,11 @@ msgstr ""
 "s per enfocar instantàniament al primer fitxer coincident. Preme"
 "u Esc per tancar la barra de cerca."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr ""
+"Els conflictes de tipus requereixen una confirmació explícita ab"
+"ans de la sincronització."
+
 msgid "Type here to preview custom text..."
 msgstr "Escriu aquí per previsualitzar el text personalitzat..."
 
@@ -13026,6 +13190,9 @@ msgstr "Deselecciona-ho tot amb el mateix &nom"
 #: src/atbcmder/ui/main_window.py:1414
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Deselecciona-ho tot amb el mateix nom i e&xtensió"
+
+msgid "Unsupported Path Type"
+msgstr "Tipus de camí no compatible"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
@@ -13696,6 +13863,9 @@ msgstr "Allunya el zoom"
 msgid "ZoomReset"
 msgstr "ZoomReset"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[Comparació incompleta: no s'han pogut llegir %d camins]"
+
 #: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Extensió, [C]=Comptador"
@@ -13871,6 +14041,18 @@ msgstr "camí xz:"
 msgid "zip path:"
 msgstr "camí postal:"
 
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} disponibles"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} lliures de {total}"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} utilitzats"
+
 msgid "• Copy Left -> Right: %d items"
 msgstr "• Copia Esquerra -> Dreta: %d elements"
 
@@ -14045,80 +14227,3 @@ msgstr "🔗 Connecta't"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Esborrar"
-
-#. Refined default theme
-msgid "More"
-msgstr "Més"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "Capacitat no disponible"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{free} lliures de {total}"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} utilitzats"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} disponibles"
-
-#. Refined default theme
-msgid "License"
-msgstr "Llicència"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"Obre el fitxer seleccionat al visualitzador de només lectura. Admet "
-"ressaltat de sintaxi, hexadecimal, imatges, rebaixa i vista prèvia d'àudio."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"Obriu el fitxer seleccionat en codi i editor de text integrat amb "
-"cerca/substitució, números de línia i edició de diverses pestanyes."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"Copieu els fitxers i carpetes seleccionats al tauler oposat o a un objectiu "
-"personalitzat amb la cua de fons."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"Mou els elements seleccionats al tauler oposat o canvia el nom al seu lloc "
-"sense copiar les dades als discs."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr "Creeu un o diversos directoris imbricats a la ruta actual."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"Mou els fitxers seleccionats a la paperera del sistema. Manteniu premuda la "
-"tecla Maj per suprimir-lo permanentment."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr ""
-"Torneu a carregar el contingut del directori, els atributs del fitxer i les "
-"estadístiques d'emmagatzematge en disc."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"Deseu les pestanyes actives, els directoris oberts i el disseny de la "
-"finestra i, a continuació, sortiu de l'aplicació."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "Obre el terminal del sistema a la carpeta actual"

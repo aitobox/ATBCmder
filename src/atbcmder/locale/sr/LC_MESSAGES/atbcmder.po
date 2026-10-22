@@ -603,9 +603,22 @@ msgstr "=== БИНАРНА ДАТОТЕКА (САМО ЗА ЧИТАЊЕ) ==="
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "Веза под називом '%с' већ постоји.\nКористите другу ознаку."
 
+msgid "A directory with that name already exists."
+msgstr "Директоријум са тим именом већ постоји."
+
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "Менаџер датотека са два окна за мацОС."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr "Пут се променио од поређења. Упоредите поново пре синхронизације."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"Пут се променио од поређења. Синхронизација је заустављена; упор"
+"едите поново пре него што покушате."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "A tab set named \"%s\" already exists. Overwrite?"
@@ -1837,6 +1850,10 @@ msgstr "Не можа се тестирати архива:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "Није могуће отпремити у роот као датотеку"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "Капацитет није доступан"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
@@ -2396,12 +2413,24 @@ msgstr "ЦомпареФилеЕнтриес"
 msgid "CompareFiles"
 msgstr "ЦомпареФилес"
 
+msgid "Comparing file content: %s"
+msgstr "Comparing file content: %s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Поређење: %с"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Comparing: %s (%d items)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "Comparing: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "Поређење Непотпуно"
+
+msgid "Comparison Needs Refresh"
+msgstr "Поређење треба освежити"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -3074,6 +3103,13 @@ msgstr ""
 "Копирајте изабране датотеке и фасцикле на супротну таблу или на "
 "прилагођени циљ са позадинским редом (мацОС: Фн+Ф5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"Копирајте изабране датотеке и фасцикле на супротну таблу или на "
+"прилагођени циљ са позадинским редом."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
 msgstr "Копирај картицу на други панел"
@@ -3188,11 +3224,21 @@ msgstr "Could not open SQLite database: %s"
 msgid "Could not open file with default application: %s"
 msgstr "Could not open file with default application: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "Није могуће отворити изворну датотеку за синхронизацију."
+
 msgid "Could not parse file (%s): %s"
 msgstr "Could not parse file (%s): %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "Could not parse notebook file: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
 
 msgid "Could not read DOCX document: %s"
 msgstr "Could not read DOCX document: %s"
@@ -3309,6 +3355,11 @@ msgid ""
 msgstr ""
 "Направите један или више угнежђених директоријума на тренутној п"
 "утањи (мацОС: Фн+Ф7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr ""
+"Направите један или више угнежђених директоријума на тренутној п"
+"утањи."
 
 msgid "Create separate archive for each folder"
 msgstr "Направите посебну архиву за сваку фасциклу"
@@ -3804,6 +3855,13 @@ msgstr "Именик није празан"
 
 msgid "Directory not found: %s"
 msgstr "Directory not found: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -4954,6 +5012,9 @@ msgstr ""
 
 msgid "Failed to launch application:\n%s"
 msgstr "Failed to launch application:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "Покретање терминала није успело"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
@@ -6643,6 +6704,10 @@ msgstr "Слово"
 msgid "Letter Landscape"
 msgstr "Леттер Ландсцапе"
 
+# . Refined default theme
+msgid "License"
+msgstr "Лиценца"
+
 msgid "License and Registration"
 msgstr "Лиценца и регистрација"
 
@@ -7220,6 +7285,10 @@ msgstr ""
 "е са алаткама. Кликните на капсулу или изаберите Алатке → Статус"
 " система... (или притисните %s) за детаљну дијагностику."
 
+# . Refined default theme
+msgid "More"
+msgstr "Више"
+
 msgid "More toolbar actions"
 msgstr "Више радњи на траци са алаткама"
 
@@ -7306,11 +7375,25 @@ msgstr ""
 "бисте трајно избрисали (мацОС: Фн+Ф8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"Преместите изабране датотеке у системско смеће. Држите Схифт да "
+"бисте трајно избрисали."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "Преместите изабране ставке на супротну таблу или преименујте на "
 "месту без копирања података на дискове (мацОС: Фн+Ф6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"Преместите изабране ставке на супротну таблу или преименујте на "
+"месту без копирања података на дискове."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
@@ -7949,6 +8032,9 @@ msgstr ""
 "отеку директоријумом.\nПостојеће циљне ставке ће бити замењене. "
 "Да ли желите да наставите?"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr "Могу се синхронизовати само обичне датотеке и симболичке везе."
+
 msgid "Only selected"
 msgstr "Само изабрано"
 
@@ -8047,6 +8133,10 @@ msgid ""
 msgstr ""
 "Отворите Подешавања система → Приватност и безбедност → Потпуни "
 "приступ диску, а затим ручно омогућите АТБЦмдер."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Отвори системски терминал у тренутној фасцикли"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -8217,6 +8307,14 @@ msgstr ""
 "а претрагом/заменом, бројевима редова и уређивањем на више карти"
 "ца (мацОС: Фн+Ф4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"Отворите изабрану датотеку у уграђеном уређивачу кода и текста с"
+"а претрагом/заменом, бројевима редова и уређивањем на више карти"
+"ца."
+
 msgid "Open selected file in editor."
 msgstr "Отворите изабрану датотеку у уређивачу."
 
@@ -8227,6 +8325,14 @@ msgstr ""
 "Отворите изабрану датотеку у прегледнику само за читање. Подржав"
 "а истицање синтаксе, хексадецимални, слике, смањење вредности и "
 "аудио преглед (мацОС: Фн+Ф3)."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"Отворите изабрану датотеку у прегледнику само за читање. Подржав"
+"а истицање синтаксе, хексадецимални, слике, смањење вредности и "
+"аудио преглед."
 
 msgid "Open selected file in viewer."
 msgstr "Отворите изабрану датотеку у прегледнику."
@@ -8434,6 +8540,9 @@ msgstr "Оутлине (⌥О)"
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "Излазно одредиште:"
+
+msgid "Overlapping Directories"
+msgstr "Именици који се преклапају"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -8899,6 +9008,9 @@ msgstr "Претходна разлика (Цтрл+Горе / Алт+Горе)"
 msgid "Previous in History"
 msgstr "Претходно у историји"
 
+msgid "Previous item preserved at: %s"
+msgstr "Prethodna stavka je sačuvana ovde: %s"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:59
 #: src/atbcmder/ui/universal_viewer/search_bar.py:173
 #: src/atbcmder/ui/editor/replace_bar.py:79
@@ -9323,6 +9435,11 @@ msgstr ""
 "Поново учитајте садржај директоријума, атрибуте датотека и стати"
 "стику складиштења на диску (мацОС: Фн+Ф9)."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Поново учитајте садржај директоријума, атрибуте датотека и стати"
+"стику складиштења на диску."
+
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Поново учитај последње учитане омиљене листове"
@@ -9709,6 +9826,9 @@ msgstr "Покрени скрипту"
 msgid "Run Terminal"
 msgstr "Покрените терминал"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "Покрените комплетно поређење пре синхронизације."
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -9765,6 +9885,15 @@ msgstr "Сафе"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "Сигурне операције са датотекама (нови фолдер, копирање, премештање)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"Bezbedno brisanje tokom sinhronizacije nije dostupno jer ova pla"
+"tforma ne podržava bezbedne operacije relativne direktorijumu. S"
+"tavka je ostavljena ovde: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -9883,6 +10012,13 @@ msgid ""
 msgstr ""
 "Сачувајте активне картице, отворите директоријуме и изглед прозо"
 "ра, а затим потпуно затворите апликацију (мацОС: Фн+Ф10)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"Сачувајте активне картице, отворите директоријуме и изглед прозо"
+"ра, а затим потпуно затворите апликацију."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
@@ -11584,6 +11720,9 @@ msgstr "Извор (⌘⇧В)"
 msgid "Source code"
 msgstr "Изворни код"
 
+msgid "Source file changed while it was being copied."
+msgstr "Изворна датотека је промењена док је била копирана."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "Source preserved due to %d copy errors."
 
@@ -11731,6 +11870,9 @@ msgstr "Заустави претрагу"
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "СтопЦопи"
+
+msgid "Stopping operation…"
+msgstr "Заустављање операције…"
 
 msgid "Storage Volumes"
 msgstr "Стораге Волумес"
@@ -11992,11 +12134,14 @@ msgstr "Синхронизујте са спољним алатом"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:241
 msgid "Synchronized %d %s successfully."
-msgstr "Синхронизовано %д %с успешно."
+msgstr "Успешно синхронизовано %d %s."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
 msgstr "Синхронизација: %с"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "Synchronizing: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "Системске евиденције и евиденције апликација"
@@ -12298,6 +12443,20 @@ msgid ""
 msgstr ""
 "Лозинке за шифровање које сте унели се не подударају. Поново их "
 "унесите."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"Леви и десни директоријум морају бити одвојено стабло. Ниједан д"
+"иректоријум не сме да садржи други."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr ""
+"Подешавања путања или поређења су промењена. Упоредите поново пр"
+"е синхронизације."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12748,6 +12907,9 @@ msgstr ""
 " focus to the first matching file. Press Esc to close the search"
 " bar."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr "Сукоби типова захтевају експлицитну потврду пре синхронизације."
+
 msgid "Type here to preview custom text..."
 msgstr "Унесите овде да бисте прегледали прилагођени текст..."
 
@@ -12909,6 +13071,9 @@ msgstr "Одозначи све са истим &именом"
 #: src/atbcmder/ui/main_window.py:1414
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Одозначи све са истим именом и &екстензијом"
+
+msgid "Unsupported Path Type"
+msgstr "Неподржани тип путање"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
@@ -13568,6 +13733,9 @@ msgstr "ЗоомОут"
 msgid "ZoomReset"
 msgstr "ЗоомРесет"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[Comparison incomplete: %d paths could not be read]"
+
 #: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[Е]=Проширење, [Ц]=Број"
@@ -13738,6 +13906,18 @@ msgstr "кз путања:"
 #: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
 msgstr "зип путања:"
+
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} доступно"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} слободно од {total}"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} искоришћено"
 
 msgid "• Copy Left -> Right: %d items"
 msgstr "• Copy Left -> Right: %d items"
@@ -13911,81 +14091,3 @@ msgstr "🔗 Повежите се"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Избриши"
-
-#. Refined default theme
-msgid "More"
-msgstr "Више"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "Капацитет није доступан"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{free} слободно од {total}"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} искоришћено"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} доступно"
-
-#. Refined default theme
-msgid "License"
-msgstr "Лиценца"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"Отворите изабрану датотеку у прегледнику само за читање. Подржава истицање "
-"синтаксе, хексадецимални, слике, смањење вредности и аудио преглед."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"Отворите изабрану датотеку у уграђеном уређивачу кода и текста са "
-"претрагом/заменом, бројевима редова и уређивањем на више картица."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"Копирајте изабране датотеке и фасцикле на супротну таблу или на прилагођени "
-"циљ са позадинским редом."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"Преместите изабране ставке на супротну таблу или преименујте на месту без "
-"копирања података на дискове."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr ""
-"Направите један или више угнежђених директоријума на тренутној путањи."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"Преместите изабране датотеке у системско смеће. Држите Схифт да бисте трајно"
-" избрисали."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr ""
-"Поново учитајте садржај директоријума, атрибуте датотека и статистику "
-"складиштења на диску."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"Сачувајте активне картице, отворите директоријуме и изглед прозора, а затим "
-"потпуно затворите апликацију."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "Отвори системски терминал у тренутној фасцикли"

@@ -598,9 +598,24 @@ msgstr "=== İKİLİ DOSYA (SADECE OKUNUR) ==="
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "'%s' adlı bir bağlantı zaten mevcut.\nFarklı bir etiket kullanın."
 
+msgid "A directory with that name already exists."
+msgstr "Bu isimde bir dizin zaten mevcut."
+
 #: src/atbcmder/ui/dialogs.py:36 src/atbcmder/ui/dialogs.py:53
 msgid "A dual-pane file manager for macOS."
 msgstr "MacOS için çift bölmeli bir dosya yöneticisi."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr ""
+"Karşılaştırmadan bu yana bir yol değişti. Senkronizasyondan önce"
+" tekrar karşılaştırın."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"Karşılaştırmadan bu yana bir yol değişti. Senkronizasyon durduru"
+"ldu; tekrar denemeden önce tekrar karşılaştırın."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "\"%s\" adlı bir sekme kümesi zaten mevcut. Üzerine yazılsın mı?"
@@ -1835,6 +1850,10 @@ msgstr "Arşiv test edilemiyor:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "Dosya olarak root'a yüklenemiyor"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapasite bilgisi alınamıyor"
+
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:348
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:440
 msgid "Capture Snapshot (S)"
@@ -2398,12 +2417,24 @@ msgstr "Dosya Girişlerini Karşılaştır"
 msgid "CompareFiles"
 msgstr "Dosyaları Karşılaştır"
 
+msgid "Comparing file content: %s"
+msgstr "Dosya içeriği karşılaştırılıyor: %s"
+
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
 msgstr "Karşılaştırma: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Karşılaştırılıyor: %s (%d öğe)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "Karşılaştırma: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "Karşılaştırma Tamamlanmadı"
+
+msgid "Comparison Needs Refresh"
+msgstr "Karşılaştırmanın Yenilenmesi Gerekiyor"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
@@ -3076,6 +3107,13 @@ msgstr ""
 "Seçilen dosya ve klasörleri karşı panele veya arka plan sırasına"
 " sahip özel bir hedefe kopyalayın (macOS: Fn+F5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"Seçilen dosya ve klasörleri karşı panele veya arka plan sırasına"
+" sahip özel bir hedefe kopyalayın."
+
 #: src/atbcmder/core/commands/dummy_i18n.py:55
 msgid "Copy tab to other panel"
 msgstr "Sekmeyi diğer panele kopyala"
@@ -3190,11 +3228,21 @@ msgstr "SQLite veritabanı açılamadı: %s"
 msgid "Could not open file with default application: %s"
 msgstr "Dosya varsayılan uygulamayla açılamadı: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "Kaynak dosya senkronizasyon için açılamadı."
+
 msgid "Could not parse file (%s): %s"
 msgstr "Dosya (%s) ayrıştırılamadı: %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "Not defteri dosyası ayrıştırılamadı: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"%d yol okunamadı. Tam bir karşılaştırma başarılı olana kadar sen"
+"kronizasyon devre dışı bırakılır."
 
 msgid "Could not read DOCX document: %s"
 msgstr "DOCX belgesi okunamadı: %s"
@@ -3311,6 +3359,9 @@ msgid ""
 msgstr ""
 "Geçerli yolda bir veya daha fazla iç içe geçmiş dizin oluşturun "
 "(macOS: Fn+F7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Geçerli yolda bir veya daha fazla iç içe geçmiş dizin oluşturun."
 
 msgid "Create separate archive for each folder"
 msgstr "Her klasör için ayrı arşiv oluşturun"
@@ -3806,6 +3857,13 @@ msgstr "Dizin boş değil"
 
 msgid "Directory not found: %s"
 msgstr "Dizin bulunamadı: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr ""
+"Dizin senkronizasyonu şu anda yalnızca yerel dosya sistemi yolla"
+"rını desteklemektedir:\n%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -4962,6 +5020,9 @@ msgstr "%s başlatılamadı. Uygulama taşınmış veya silinmiş olabilir."
 
 msgid "Failed to launch application:\n%s"
 msgstr "Uygulama başlatılamadı:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "Terminal başlatılamadı"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
@@ -6654,6 +6715,10 @@ msgstr "Mektup"
 msgid "Letter Landscape"
 msgstr "Mektup Manzara"
 
+# . Refined default theme
+msgid "License"
+msgstr "Lisans"
+
 msgid "License and Registration"
 msgstr "Lisans ve Kayıt"
 
@@ -7229,6 +7294,10 @@ msgstr ""
 "leyin. Ayrıntılı teşhis için kapsüle tıklayın veya Araçlar → Sis"
 "tem Durumu... seçeneğini seçin (veya %s tuşuna basın)."
 
+# . Refined default theme
+msgid "More"
+msgstr "Diğer"
+
 msgid "More toolbar actions"
 msgstr "Daha fazla araç çubuğu eylemi"
 
@@ -7315,11 +7384,25 @@ msgstr ""
 "mek için Shift tuşunu basılı tutun (macOS: Fn+F8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"Seçilen dosyaları sistem Çöp Kutusuna taşıyın. Kalıcı olarak sil"
+"mek için Shift tuşunu basılı tutun."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "Seçili öğeleri karşı panele taşıyın veya verileri diskler arasın"
 "da kopyalamadan yerinde yeniden adlandırın (macOS: Fn+F6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"Seçili öğeleri karşı panele taşıyın veya verileri diskler arasın"
+"da kopyalamadan yerinde yeniden adlandırın."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
 msgid "Move tab to left"
@@ -7962,6 +8045,11 @@ msgstr ""
 "ayı bir dizinle değiştirir.\nMevcut hedef öğeler değiştirilecek."
 " Devam etmek istiyor musun?"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr ""
+"Yalnızca normal dosyalar ve sembolik bağlantılar senkronize edil"
+"ebilir."
+
 msgid "Only selected"
 msgstr "Yalnızca seçili"
 
@@ -8060,6 +8148,10 @@ msgid ""
 msgstr ""
 "Sistem Ayarları → Gizlilik ve Güvenlik → Tam Disk Erişimi'ni açı"
 "n, ardından ATBCmder'ı manuel olarak etkinleştirin."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Geçerli klasörde sistem terminalini aç"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:305
 msgid "Open Tab Barrier"
@@ -8233,6 +8325,13 @@ msgstr ""
 "irme, satır numaraları ve çoklu sekme düzenlemeyle açın (macOS: "
 "Fn+F4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"Seçili dosyayı yerleşik kod ve metin düzenleyicide, arama/değişt"
+"irme, satır numaraları ve çoklu sekme düzenlemeyle açın."
+
 msgid "Open selected file in editor."
 msgstr "Seçilen dosyayı düzenleyicide açın."
 
@@ -8243,6 +8342,14 @@ msgstr ""
 "Seçilen dosyayı salt okunur görüntüleyicide açın. Sözdizimi vurg"
 "ulamayı, altıgen, görüntüleri, işaretlemeyi ve ses önizlemesini "
 "destekler (macOS: Fn+F3)."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"Seçilen dosyayı salt okunur görüntüleyicide açın. Sözdizimi vurg"
+"ulamayı, altıgen, görüntüleri, işaretlemeyi ve ses önizlemesini "
+"destekler."
 
 msgid "Open selected file in viewer."
 msgstr "Seçili dosyayı görüntüleyicide açın."
@@ -8448,6 +8555,9 @@ msgstr "Anahat (⌥O)"
 #: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "Çıkış Hedefi:"
+
+msgid "Overlapping Directories"
+msgstr "Çakışan Dizinler"
 
 #: src/atbcmder/ui/archive_dlg.py:398 src/atbcmder/ui/copy_dialog.py:142
 #: src/atbcmder/ui/copy_dialog.py:150 src/atbcmder/ui/dialogs.py:247
@@ -8914,6 +9024,9 @@ msgstr "Önceki fark (Ctrl+Yukarı / Alt+Yukarı)"
 msgid "Previous in History"
 msgstr "Tarihte Önceki"
 
+msgid "Previous item preserved at: %s"
+msgstr "Önceki öğenin saklandığı yer: %s"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:59
 #: src/atbcmder/ui/universal_viewer/search_bar.py:173
 #: src/atbcmder/ui/editor/replace_bar.py:79
@@ -9338,6 +9451,11 @@ msgstr ""
 "Dizin içeriklerini, dosya niteliklerini ve disk depolama istatis"
 "tiklerini yeniden yükleyin (macOS: Fn+F9)."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Dizin içeriklerini, dosya niteliklerini ve disk depolama istatis"
+"tiklerini yeniden yükleyin."
+
 #: src/atbcmder/ui/main_window.py:1707
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "Yüklenen son Favori Sekmeleri yeniden yükle"
@@ -9724,6 +9842,9 @@ msgstr "Komut Dosyasını Çalıştır"
 msgid "Run Terminal"
 msgstr "Terminali Çalıştır"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "Senkronizasyondan önce tam bir karşılaştırma yapın."
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -9782,6 +9903,15 @@ msgstr "Güvenli"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "Güvenli dosya işlemleri (yeni klasör, kopyalama, taşıma)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"Bu platforma dizine göre güvenli dosya işlemlerini desteklemediğ"
+"inden eşitleme sırasında güvenli silme kullanılamıyor. Öğe şu ko"
+"numda bırakıldı: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -9901,6 +10031,13 @@ msgid ""
 msgstr ""
 "Etkin sekmeleri, açık dizinleri ve pencere düzenini kaydedin, ar"
 "dından uygulamadan temiz bir şekilde çıkın (macOS: Fn+F10)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"Etkin sekmeleri, açık dizinleri ve pencere düzenini kaydedin, ar"
+"dından uygulamadan temiz bir şekilde çıkın."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
 msgid "Save and connect to this server"
@@ -11609,6 +11746,9 @@ msgstr "Kaynak (⌘⇧V)"
 msgid "Source code"
 msgstr "Kaynak kodu"
 
+msgid "Source file changed while it was being copied."
+msgstr "Kaynak dosya kopyalanırken değiştirildi."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "Kaynak %d kopyalama hatası nedeniyle korundu."
 
@@ -11756,6 +11896,9 @@ msgstr "Aramayı Durdur"
 #: src/atbcmder/core/commands/dummy_i18n.py:368
 msgid "StopCopy"
 msgstr "Kopyalamayı Durdur"
+
+msgid "Stopping operation…"
+msgstr "Operasyon durduruluyor…"
 
 msgid "Storage Volumes"
 msgstr "Depolama Birimleri"
@@ -12020,6 +12163,9 @@ msgstr "%d %s başarıyla senkronize edildi."
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
 msgstr "Senkronizasyon: %s"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "Senkronizasyon: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "Sistem ve Uygulama Günlükleri"
@@ -12320,6 +12466,20 @@ msgid ""
 msgstr ""
 "Girdiğiniz şifreleme şifreleri eşleşmiyor. Lütfen bunları tekrar"
 " girin."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"Sol ve sağ dizinler ayrı ağaçlar olmalıdır. Hiçbir dizin diğerin"
+"i içeremez."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr ""
+"Yollar veya karşılaştırma ayarları değişti. Senkronizasyondan ön"
+"ce tekrar karşılaştırın."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
@@ -12770,6 +12930,9 @@ msgstr ""
 "lamak için %s tuşuna basın. Arama çubuğunu kapatmak için Esc tuş"
 "una basın."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr "Tür çakışmaları, senkronizasyondan önce açık onay gerektirir."
+
 msgid "Type here to preview custom text..."
 msgstr "Özel metni önizlemek için buraya yazın..."
 
@@ -12931,6 +13094,9 @@ msgstr "Aynı &İsme Sahip Olanların Tümünün Seçimini Kaldır"
 #: src/atbcmder/ui/main_window.py:1414
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "Aynı İsim ve &Uzantıya Sahip Olanların Tümünün Seçimini Kaldır"
+
+msgid "Unsupported Path Type"
+msgstr "Desteklenmeyen Yol Türü"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
@@ -13597,6 +13763,9 @@ msgstr "Uzaklaştır"
 msgid "ZoomReset"
 msgstr "YakınlaştırmaSıfırla"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[Karşılaştırma tamamlanmadı: %d yol okunamadı]"
+
 #: src/atbcmder/ui/multi_rename.py:52 src/atbcmder/ui/multi_rename.py:325
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=Uzantı, [C]=Sayaç"
@@ -13769,6 +13938,18 @@ msgstr "xz yolu:"
 #: src/atbcmder/ui/options/page_packer.py:106
 msgid "zip path:"
 msgstr "zip yolu:"
+
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} kullanılabilir"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{total} alanın {free} kadarı boş"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} kullanılıyor"
 
 msgid "• Copy Left -> Right: %d items"
 msgstr "• Sola -> Sağa Kopyala: %d öğe"
@@ -13944,80 +14125,3 @@ msgstr "🔗 Bağlan"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Sil"
-
-#. Refined default theme
-msgid "More"
-msgstr "Diğer"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "Kapasite bilgisi alınamıyor"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{total} alanın {free} kadarı boş"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} kullanılıyor"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} kullanılabilir"
-
-#. Refined default theme
-msgid "License"
-msgstr "Lisans"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"Seçilen dosyayı salt okunur görüntüleyicide açın. Sözdizimi vurgulamayı, "
-"altıgen, görüntüleri, işaretlemeyi ve ses önizlemesini destekler."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"Seçili dosyayı yerleşik kod ve metin düzenleyicide, arama/değiştirme, satır "
-"numaraları ve çoklu sekme düzenlemeyle açın."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"Seçilen dosya ve klasörleri karşı panele veya arka plan sırasına sahip özel "
-"bir hedefe kopyalayın."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"Seçili öğeleri karşı panele taşıyın veya verileri diskler arasında "
-"kopyalamadan yerinde yeniden adlandırın."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr "Geçerli yolda bir veya daha fazla iç içe geçmiş dizin oluşturun."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"Seçilen dosyaları sistem Çöp Kutusuna taşıyın. Kalıcı olarak silmek için "
-"Shift tuşunu basılı tutun."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr ""
-"Dizin içeriklerini, dosya niteliklerini ve disk depolama istatistiklerini "
-"yeniden yükleyin."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"Etkin sekmeleri, açık dizinleri ve pencere düzenini kaydedin, ardından "
-"uygulamadan temiz bir şekilde çıkın."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "Geçerli klasörde sistem terminalini aç"

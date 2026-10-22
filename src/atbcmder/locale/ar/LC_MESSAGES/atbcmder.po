@@ -511,8 +511,21 @@ msgstr "=== ملف ثنائي (للقراءة فقط) ==="
 msgid "A connection named '%s' already exists.\nUse a different label."
 msgstr "يوجد اتصال بالاسم '%s' بالفعل.\nاستخدم تسمية مختلفة."
 
+msgid "A directory with that name already exists."
+msgstr "يوجد دليل بهذا الاسم بالفعل."
+
 msgid "A dual-pane file manager for macOS."
 msgstr "مدير ملفات مزدوج الجزء لنظام التشغيل macOS."
+
+msgid "A path changed since comparison. Compare again before synchronizing."
+msgstr "تغير المسار منذ المقارنة. قارن مرة أخرى قبل المزامنة."
+
+msgid ""
+"A path changed since comparison. Synchronization stopped; compar"
+"e again before retrying."
+msgstr ""
+"تغير المسار منذ المقارنة. توقفت المزامنة؛ قارن مرة أخرى قبل إعاد"
+"ة المحاولة."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr "توجد مجموعة علامات تبويب باسم \"%s\" بالفعل. الكتابة الفوقية؟"
@@ -1533,6 +1546,10 @@ msgstr "لا يمكن اختبار الأرشيف:\n%s\n\n%s"
 msgid "Cannot upload to root as a file"
 msgstr "لا يمكن التحميل إلى الجذر كملف"
 
+# . Refined default theme
+msgid "Capacity unavailable"
+msgstr "معلومات السعة غير متاحة"
+
 msgid "Capture Snapshot (S)"
 msgstr "التقاط لقطة (S)"
 
@@ -1962,11 +1979,23 @@ msgstr "ComparFileEntries"
 msgid "CompareFiles"
 msgstr "قارن الملفات"
 
+msgid "Comparing file content: %s"
+msgstr "مقارنة محتوى الملف: %s"
+
 msgid "Comparing: %s"
 msgstr "المقارنة: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "المقارنة: %s (%d عنصر)"
+
+msgid "Comparing: %s (%s / %s)"
+msgstr "المقارنة: %s (%s / %s)"
+
+msgid "Comparison Incomplete"
+msgstr "المقارنة غير مكتملة"
+
+msgid "Comparison Needs Refresh"
+msgstr "المقارنة تحتاج إلى تحديث"
 
 msgid "Completed %d archives, %d failed."
 msgstr "تم إكمال %d أرشيفات، وفشل %d."
@@ -2496,6 +2525,13 @@ msgstr ""
 "انسخ الملفات والمجلدات المحددة إلى اللوحة المقابلة أو إلى هدف مخ"
 "صص بقائمة انتظار الخلفية (macOS: Fn+F5)."
 
+msgid ""
+"Copy selected files and folders to the opposite panel or a custo"
+"m target with background queue."
+msgstr ""
+"انسخ الملفات والمجلدات المحددة إلى اللوحة المقابلة أو إلى هدف مخ"
+"صص بقائمة انتظار الخلفية."
+
 msgid "Copy tab to other panel"
 msgstr "انسخ علامة التبويب إلى لوحة أخرى"
 
@@ -2593,11 +2629,21 @@ msgstr "تعذر فتح قاعدة بيانات SQLite: %s"
 msgid "Could not open file with default application: %s"
 msgstr "تعذر فتح الملف بالتطبيق الافتراضي: %s"
 
+msgid "Could not open source file for synchronization."
+msgstr "لا يمكن فتح الملف المصدر للمزامنة."
+
 msgid "Could not parse file (%s): %s"
 msgstr "تعذر تحليل الملف (%s): %s"
 
 msgid "Could not parse notebook file: %s"
 msgstr "تعذر تحليل ملف دفتر الملاحظات: %s"
+
+msgid ""
+"Could not read %d path(s). Synchronization is disabled until a c"
+"omplete comparison succeeds."
+msgstr ""
+"تعذرت قراءة %d من المسارات. يتم تعطيل المزامنة حتى تنجح المقارنة"
+" الكاملة."
 
 msgid "Could not read DOCX document: %s"
 msgstr "تعذرت قراءة مستند DOCX: %s"
@@ -2698,6 +2744,9 @@ msgid ""
 msgstr ""
 "قم بإنشاء دليل واحد أو عدة أدلة متداخلة في المسار الحالي (macOS:"
 " Fn+F7)."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "قم بإنشاء دليل واحد أو عدة أدلة متداخلة في المسار الحالي."
 
 msgid "Create separate archive for each folder"
 msgstr "إنشاء أرشيف منفصل لكل مجلد"
@@ -3104,6 +3153,11 @@ msgstr "الدليل ليس فارغا"
 
 msgid "Directory not found: %s"
 msgstr "لم يتم العثور على الدليل: %s"
+
+msgid ""
+"Directory synchronization currently supports local filesystem pa"
+"ths only:\n%s"
+msgstr "تدعم مزامنة الدليل حاليًا مسارات نظام الملفات المحلية فقط:\n%s"
 
 msgid "DirectoryHotlist"
 msgstr "قائمة الدليل الساخنة"
@@ -4046,6 +4100,9 @@ msgstr "فشل تشغيل %s. ربما تم نقل التطبيق أو حذفه.
 
 msgid "Failed to launch application:\n%s"
 msgstr "فشل في تشغيل التطبيق:\n%s"
+
+msgid "Failed to launch terminal"
+msgstr "فشل في إطلاق المحطة"
 
 msgid "Failed to load EPUB:\n%s"
 msgstr "فشل تحميل EPUB:\n%s"
@@ -5372,6 +5429,10 @@ msgstr "رسالة"
 msgid "Letter Landscape"
 msgstr "رسالة المناظر الطبيعية"
 
+# . Refined default theme
+msgid "License"
+msgstr "الترخيص"
+
 msgid "License and Registration"
 msgstr "الترخيص والتسجيل"
 
@@ -5818,6 +5879,10 @@ msgstr ""
 "psule. Click the capsule or select Tools → System Status... (or "
 "press %s) for detailed diagnostics."
 
+# . Refined default theme
+msgid "More"
+msgstr "المزيد"
+
 msgid "More toolbar actions"
 msgstr "المزيد من إجراءات شريط الأدوات"
 
@@ -5886,11 +5951,25 @@ msgstr ""
 "ى Shift للحذف نهائيًا (macOS: Fn+F8)."
 
 msgid ""
+"Move selected files to the system Trash. Hold Shift to permanent"
+"ly delete."
+msgstr ""
+"انقل الملفات المحددة إلى سلة مهملات النظام. اضغط مع الاستمرار عل"
+"ى Shift للحذف نهائيًا."
+
+msgid ""
 "Move selected items to the opposite panel, or rename in-place wi"
 "thout copying data across disks (macOS: Fn+F6)."
 msgstr ""
 "انقل العناصر المحددة إلى اللوحة المقابلة، أو أعد تسميتها في مكان"
 "ها دون نسخ البيانات عبر الأقراص (macOS: Fn+F6)."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place wi"
+"thout copying data across disks."
+msgstr ""
+"انقل العناصر المحددة إلى اللوحة المقابلة، أو أعد تسميتها في مكان"
+"ها دون نسخ البيانات عبر الأقراص."
 
 msgid "Move tab to left"
 msgstr "نقل علامة التبويب إلى اليسار"
@@ -6403,6 +6482,9 @@ msgstr ""
 "تقوم عملية واحدة أو أكثر باستبدال دليل بملف أو ملف بدليل.\nسيتم "
 "استبدال العناصر المستهدفة الموجودة. هل تريد الاستمرار؟"
 
+msgid "Only regular files and symbolic links can be synchronized."
+msgstr "يمكن مزامنة الملفات العادية والروابط الرمزية فقط."
+
 msgid "Only selected"
 msgstr "مختارة فقط"
 
@@ -6481,6 +6563,10 @@ msgid ""
 msgstr ""
 "افتح إعدادات النظام ← الخصوصية والأمان ← الوصول الكامل إلى القرص"
 "، ثم قم بتمكين ATBCmder يدويًا."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "فتح طرفية النظام في المجلد الحالي"
 
 msgid "Open Tab Barrier"
 msgstr "افتح حاجز علامات التبويب"
@@ -6641,6 +6727,14 @@ msgstr ""
 "تخدام البحث/الاستبدال وأرقام الأسطر والتحرير متعدد علامات التبوي"
 "ب (macOS: Fn+F4)."
 
+msgid ""
+"Open selected file in built-in code and text editor with search/"
+"replace, line numbers, and multi-tab editing."
+msgstr ""
+"افتح الملف المحدد في التعليمات البرمجية المضمنة ومحرر النصوص باس"
+"تخدام البحث/الاستبدال وأرقام الأسطر والتحرير متعدد علامات التبوي"
+"ب."
+
 msgid "Open selected file in editor."
 msgstr "افتح الملف المحدد في المحرر."
 
@@ -6651,6 +6745,13 @@ msgstr ""
 "فتح الملف المحدد في عارض للقراءة فقط. يدعم تمييز بناء الجملة، وا"
 "لشكل السداسي، والصور، وتخفيض السعر، ومعاينة الصوت (macOS: Fn+F3)"
 "."
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highligh"
+"ting, hex, images, markdown, and audio preview."
+msgstr ""
+"فتح الملف المحدد في عارض للقراءة فقط. يدعم تمييز بناء الجملة، وا"
+"لشكل السداسي، والصور، وتخفيض السعر، ومعاينة الصوت."
 
 msgid "Open selected file in viewer."
 msgstr "فتح الملف المحدد في العارض."
@@ -6805,6 +6906,9 @@ msgstr "المخطط التفصيلي (⌥O)"
 
 msgid "Output Destination:"
 msgstr "وجهة الإخراج:"
+
+msgid "Overlapping Directories"
+msgstr "الدلائل المتداخلة"
 
 msgid "Overwrite"
 msgstr "الكتابة فوق"
@@ -7161,6 +7265,9 @@ msgstr "الفرق السابق (Ctrl+Up / Alt+Up)"
 msgid "Previous in History"
 msgstr "السابقة في التاريخ"
 
+msgid "Previous item preserved at: %s"
+msgstr "تم حفظ العنصر السابق في: %s"
+
 msgid "Previous match (Shift+F3)"
 msgstr "المباراة السابقة (Shift+F3)"
 
@@ -7495,6 +7602,9 @@ msgstr ""
 "أعد تحميل محتويات الدليل وسمات الملفات وإحصائيات تخزين القرص (ma"
 "cOS: Fn+F9)."
 
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "أعد تحميل محتويات الدليل وسمات الملفات وإحصائيات تخزين القرص."
+
 msgid "Reload the last Favorite Tabs loaded"
 msgstr "إعادة تحميل آخر علامات التبويب المفضلة التي تم تحميلها"
 
@@ -7785,6 +7895,9 @@ msgstr "تشغيل البرنامج النصي"
 msgid "Run Terminal"
 msgstr "تشغيل المحطة"
 
+msgid "Run a complete comparison before synchronizing."
+msgstr "قم بإجراء مقارنة كاملة قبل المزامنة."
+
 msgid "Runtime properties"
 msgstr "خصائص وقت التشغيل"
 
@@ -7832,6 +7945,14 @@ msgstr "Safe"
 
 msgid "Safe file operations (new folder, copy, move)"
 msgstr "العمليات الآمنة للملفات (مجلد جديد، نسخ، نقل)"
+
+msgid ""
+"Safe synchronization deletion is unavailable because this platfo"
+"rm does not support secure directory-relative operations. The it"
+"em was left at: %s"
+msgstr ""
+"يتعذر الحذف الآمن للمزامنة لأن هذه المنصة لا تدعم عمليات الملفات"
+" الآمنة النسبية إلى المجلد. تُرك العنصر في: %s"
 
 msgid ""
 "Safely scan and clean system caches, user logs, Xcode derived da"
@@ -7929,6 +8050,13 @@ msgid ""
 msgstr ""
 "احفظ علامات التبويب النشطة، وافتح الدلائل، وتخطيط النوافذ، ثم قم"
 " بإنهاء التطبيق بشكل واضح (macOS: Fn+F10)."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then clea"
+"nly quit the application."
+msgstr ""
+"احفظ علامات التبويب النشطة، وافتح الدلائل، وتخطيط النوافذ، ثم قم"
+" بإنهاء التطبيق بشكل واضح."
 
 msgid "Save and connect to this server"
 msgstr "حفظ والاتصال بهذا الخادم"
@@ -9270,6 +9398,9 @@ msgstr "المصدر (⌘⇧V)"
 msgid "Source code"
 msgstr "كود المصدر"
 
+msgid "Source file changed while it was being copied."
+msgstr "تم تغيير الملف المصدر أثناء نسخه."
+
 msgid "Source preserved due to %d copy errors."
 msgstr "تم حفظ المصدر بسبب %d أخطاء في النسخ."
 
@@ -9383,6 +9514,9 @@ msgstr "إيقاف البحث"
 
 msgid "StopCopy"
 msgstr "نسخة إيقاف"
+
+msgid "Stopping operation…"
+msgstr "جارٍ إيقاف العملية…"
 
 msgid "Storage Volumes"
 msgstr "Storage Volumes"
@@ -9605,6 +9739,9 @@ msgstr "تمت مزامنة %d %s بنجاح."
 
 msgid "Synchronizing: %s"
 msgstr "المزامنة: %s"
+
+msgid "Synchronizing: %s (%s / %s)"
+msgstr "المزامنة: %s (%s / %s)"
 
 msgid "System & App Logs"
 msgstr "System & App Logs"
@@ -9859,6 +9996,18 @@ msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
 "er them."
 msgstr "كلمات مرور التشفير التي أدخلتها غير متطابقة. الرجاء إعادة إدخالها."
+
+msgid ""
+"The left and right directories must be separate trees. Neither d"
+"irectory may contain the other."
+msgstr ""
+"يجب أن يكون الدليلان الأيمن والأيسر شجرتين منفصلتين. ولا يجوز أن"
+" يحتوي أي من الدليلين على الآخر."
+
+msgid ""
+"The paths or comparison settings changed. Compare again before s"
+"ynchronizing."
+msgstr "تم تغيير المسارات أو إعدادات المقارنة. قارن مرة أخرى قبل المزامنة."
 
 msgid ""
 "The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
@@ -10219,6 +10368,9 @@ msgstr ""
 "rch من شريط القائمة، أو اضغط على %s للانتقال بالتركيز على الفور "
 "إلى الملف المطابق الأول. اضغط على Esc لإغلاق شريط البحث."
 
+msgid "Type conflicts require explicit confirmation before synchronization."
+msgstr "تتطلب تعارضات النوع تأكيدًا صريحًا قبل المزامنة."
+
 msgid "Type here to preview custom text..."
 msgstr "اكتب هنا لمعاينة النص المخصص..."
 
@@ -10347,6 +10499,9 @@ msgstr "&قم بإلغاء تحديد الكل بنفس الاسم"
 
 msgid "Unselect All with Same Name and E&xtension"
 msgstr "&قم بإلغاء تحديد الكل بنفس الاسم والامتداد"
+
+msgid "Unsupported Path Type"
+msgstr "نوع المسار غير مدعوم"
 
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
 msgstr "ترميز غير مدعوم '%(ترميز)s': %(خطأ)s"
@@ -10862,6 +11017,9 @@ msgstr "تصغير"
 msgid "ZoomReset"
 msgstr "إعادة تعيين التكبير"
 
+msgid "[Comparison incomplete: %d paths could not be read]"
+msgstr "[المقارنة غير مكتملة: تعذرت قراءة %d من المسارات]"
+
 msgid "[E]=Extension, [C]=Counter"
 msgstr "[E]=امتداد، [C]=عداد"
 
@@ -11012,6 +11170,18 @@ msgstr "مسار XZ:"
 msgid "zip path:"
 msgstr "مسار الرمز البريدي:"
 
+# . Refined default theme
+msgid "{free} available"
+msgstr "{free} متاحة"
+
+# . Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} متاحة من أصل {total}"
+
+# . Refined default theme
+msgid "{used} used"
+msgstr "{used} مستخدمة"
+
 msgid "• Copy Left -> Right: %d items"
 msgstr "• نسخ لليسار -> لليمين: %d عنصر"
 
@@ -11160,78 +11330,3 @@ msgstr "🔗 تواصل"
 
 msgid "🗑 Delete"
 msgstr "🗑حذف"
-
-#. Refined default theme
-msgid "More"
-msgstr "المزيد"
-
-#. Refined default theme
-msgid "Capacity unavailable"
-msgstr "معلومات السعة غير متاحة"
-
-#. Refined default theme
-msgid "{free} free of {total}"
-msgstr "{free} متاحة من أصل {total}"
-
-#. Refined default theme
-msgid "{used} used"
-msgstr "{used} مستخدمة"
-
-#. Refined default theme
-msgid "{free} available"
-msgstr "{free} متاحة"
-
-#. Refined default theme
-msgid "License"
-msgstr "الترخيص"
-
-msgid ""
-"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
-"images, markdown, and audio preview."
-msgstr ""
-"فتح الملف المحدد في عارض للقراءة فقط. يدعم تمييز بناء الجملة، والشكل "
-"السداسي، والصور، وتخفيض السعر، ومعاينة الصوت."
-
-msgid ""
-"Open selected file in built-in code and text editor with search/replace, "
-"line numbers, and multi-tab editing."
-msgstr ""
-"افتح الملف المحدد في التعليمات البرمجية المضمنة ومحرر النصوص باستخدام "
-"البحث/الاستبدال وأرقام الأسطر والتحرير متعدد علامات التبويب."
-
-msgid ""
-"Copy selected files and folders to the opposite panel or a custom target "
-"with background queue."
-msgstr ""
-"انسخ الملفات والمجلدات المحددة إلى اللوحة المقابلة أو إلى هدف مخصص بقائمة "
-"انتظار الخلفية."
-
-msgid ""
-"Move selected items to the opposite panel, or rename in-place without "
-"copying data across disks."
-msgstr ""
-"انقل العناصر المحددة إلى اللوحة المقابلة، أو أعد تسميتها في مكانها دون نسخ "
-"البيانات عبر الأقراص."
-
-msgid "Create one or multiple nested directories at the current path."
-msgstr "قم بإنشاء دليل واحد أو عدة أدلة متداخلة في المسار الحالي."
-
-msgid ""
-"Move selected files to the system Trash. Hold Shift to permanently delete."
-msgstr ""
-"انقل الملفات المحددة إلى سلة مهملات النظام. اضغط مع الاستمرار على Shift "
-"للحذف نهائيًا."
-
-msgid "Reload directory contents, file attributes, and disk storage stats."
-msgstr "أعد تحميل محتويات الدليل وسمات الملفات وإحصائيات تخزين القرص."
-
-msgid ""
-"Save active tabs, open directories, and window layout, then cleanly quit the"
-" application."
-msgstr ""
-"احفظ علامات التبويب النشطة، وافتح الدلائل، وتخطيط النوافذ، ثم قم بإنهاء "
-"التطبيق بشكل واضح."
-
-#: src/atbcmder/ui/main_window.py:2943
-msgid "Open System Terminal Here"
-msgstr "فتح طرفية النظام في المجلد الحالي"

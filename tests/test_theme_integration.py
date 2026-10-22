@@ -105,7 +105,7 @@ def test_monitor_labels_use_readable_caption_font(qtbot):
     qtbot.addWidget(window)
     window.show()
     for label in (window.status_bar_widget.cpu_tag, window.status_bar_widget.mem_tag, window.status_bar_widget.net_label):
-        assert label.font().pointSize() >= 12
+        assert label.font().pointSize() >= 11
 
 
 def test_long_command_prompt_does_not_force_window_wider(qapp, qtbot, tmp_path):

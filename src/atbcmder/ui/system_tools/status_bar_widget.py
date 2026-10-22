@@ -58,15 +58,30 @@ class StatusBarWidget(QWidget):
         self._apply_visual_metrics()
 
     def sizeHint(self) -> QSize:
-        """Return preferred compact size."""
-        width = self.container.sizeHint().width() if hasattr(self, "container") else 320
-        return QSize(32 if self._compact else width, max(28, self.fontMetrics().height() + 8))
+        """Include the space around the currently visible toolbar control."""
+        if not hasattr(self, "compact_button"):
+            return QSize(320, 36)
+        return self._size_for_mode(self._compact)
+
+    def _size_for_mode(self, compact: bool) -> QSize:
+        """Measure a control with the outer layout's breathing room."""
+        widget = self.compact_button if compact else self.container
+        hint = widget.sizeHint().expandedTo(widget.minimumSize())
+        margins = self.layout().contentsMargins()
+        return hint + QSize(
+            margins.left() + margins.right(), margins.top() + margins.bottom(),
+        )
+
+    def expanded_size_hint(self) -> QSize:
+        """Reserve the full capsule and its margins even when currently compact."""
+        return self._size_for_mode(False)
 
     def _apply_visual_metrics(self) -> None:
         from ...core.config import Config
         from ...core.theme_manager import ThemeManager
         from ..typography import font_for
         font = font_for("caption", Config().get("ui", "font_size", default=14))
+        font.setPointSize(max(10, font.pointSize() - 1))
         t = ThemeManager.instance().tokens()
         from ..utils import get_action_icon
         self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
@@ -78,10 +93,8 @@ class StatusBarWidget(QWidget):
         for label in (self.cpu_label, self.mem_label):
             label.setFixedWidth(metrics.horizontalAdvance("100%") + 2)
         self.net_label.setMinimumWidth(metrics.horizontalAdvance("↓999M ↑999M") + 4)
-        if not self._compact:
-            width = self.container.sizeHint().width()
-            self.setMinimumWidth(width)
-            self.setMaximumWidth(width)
+        self.setFixedWidth(self.sizeHint().width())
+        self.updateGeometry()
 
     def set_compact(self, compact: bool) -> None:
         if self._compact == compact:
@@ -89,9 +102,7 @@ class StatusBarWidget(QWidget):
         self._compact = compact
         self.container.setVisible(not compact)
         self.compact_button.setVisible(compact)
-        width = 32 if compact else self.container.sizeHint().width()
-        self.setMinimumWidth(width)
-        self.setMaximumWidth(width)
+        self.setFixedWidth(self.sizeHint().width())
         self.updateGeometry()
 
     def keyPressEvent(self, event) -> None:
@@ -139,19 +150,19 @@ class StatusBarWidget(QWidget):
         )
 
         root_layout = QHBoxLayout(self)
-        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setContentsMargins(4, 4, 4, 4)
         root_layout.setSpacing(0)
-        root_layout.addWidget(self.container)
+        root_layout.addWidget(self.container, 0, Qt.AlignmentFlag.AlignVCenter)
         self.compact_button = QToolButton(self)
         from ..utils import get_action_icon
         self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
         self.compact_button.setMinimumSize(32, 28)
         self.compact_button.clicked.connect(self.toggle_popup)
-        root_layout.addWidget(self.compact_button)
+        root_layout.addWidget(self.compact_button, 0, Qt.AlignmentFlag.AlignVCenter)
         self.compact_button.hide()
 
         layout = QHBoxLayout(self.container)
-        layout.setContentsMargins(6, 2, 6, 2)
+        layout.setContentsMargins(8, 3, 8, 3)
         layout.setSpacing(4)
 
         # 1. CPU
@@ -162,8 +173,8 @@ class StatusBarWidget(QWidget):
         self.cpu_bar = QProgressBar()
         self.cpu_bar.setRange(0, 100)
         self.cpu_bar.setTextVisible(False)
-        self.cpu_bar.setFixedWidth(30)
-        self.cpu_bar.setFixedHeight(6)
+        self.cpu_bar.setFixedWidth(24)
+        self.cpu_bar.setFixedHeight(5)
         self._style_bar(self.cpu_bar, 0.0)
         layout.addWidget(self.cpu_bar)
 
@@ -185,8 +196,8 @@ class StatusBarWidget(QWidget):
         self.mem_bar = QProgressBar()
         self.mem_bar.setRange(0, 100)
         self.mem_bar.setTextVisible(False)
-        self.mem_bar.setFixedWidth(30)
-        self.mem_bar.setFixedHeight(6)
+        self.mem_bar.setFixedWidth(24)
+        self.mem_bar.setFixedHeight(5)
         self._style_bar(self.mem_bar, 0.0)
         layout.addWidget(self.mem_bar)
 
@@ -211,7 +222,7 @@ class StatusBarWidget(QWidget):
         self.close_btn = QToolButton(self.container)
         self.close_btn.setObjectName("statusCloseBtn")
         self.close_btn.setText("×")
-        self.close_btn.setFixedSize(20, 20)
+        self.close_btn.setFixedSize(24, 24)
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.setToolTip(tr("Hide System Monitor"))
         self.close_btn.setStyleSheet(

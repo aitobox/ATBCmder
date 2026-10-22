@@ -46,7 +46,7 @@ class ToolbarLayoutController(QObject):
                 continue
             # Native overflow hides widgets, but their actions still need space.
             if widget is self.status_widget:
-                width = self.status_widget.container.sizeHint().width()
+                width = self.status_widget.expanded_size_hint().width()
             else:
                 width = max(widget.sizeHint().width(), widget.minimumWidth(), 0)
             widths.append(width)

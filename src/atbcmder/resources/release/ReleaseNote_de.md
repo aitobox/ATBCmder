@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.8
+CurrentVersion: 2.3.9
 
 Release Note:
 ===========
+
+## 2.3.9 (2026-10-22)
+
+- Verfeinerung des Standardthemas & moderne UI-Architektur: Einführung semantischer Design-Tokens und Kontrastregeln mit automatischer Anpassung an Hell- und Dunkelmodi; Wiederherstellung farbenfroher Symbole, klassischer blauer Akzente und einheitlicher, kontrastreicher Zustände für Markierungen und Hover-Effekte; vollflächige Standardsymbolleiste mit nativem Menüüberlauf bei verlässlicher Erhaltung benutzerdefinierter Leistenkonfigurationen; optimierter Laufwerkswähler mit grünen Kapazitätsbalken; semantische Befehlszeile standardmäßig ausgeblendet, Lesezeichen-Popups auf Panelbreite begrenzt und Tastenkürzel-Badges vereinheitlicht
+- Automatische Erkennung von Archivcodierungen & Kopieren aus ZIP-Panels: Beseitigung von Zeichensatzproblemen und fehlerhaften Dateinamen bei Nicht-UTF-8-Archiven (GBK, GB18030, CP936 usw.) beim Komprimieren und Entpacken (Fixes #74); intelligente Zeichensatzanalyse beim Durchsuchen und Extrahieren von ZIP-Dateien integriert; direktes Kopieren ausgewählter Einträge aus virtuellen ZIP-Panels wird nun vollständig unterstützt
+- Maximale Breitenbegrenzung für Verzeichnissynchronisation & Stabilität: Sinnvolle Breitenbegrenzung für den Synchronisationsdialog eingeführt, um ein unbegrenztes horizontales Strecken der Tabellen bei großen Vergleichen zu verhindern (Fixes #76); verbesserte Zuverlässigkeit und Teststabilität auf ARM64- und x86_64-Plattformen
+- Verbesserte Barrierefreiheit (a11y) & Terminal-Kontextaktion: Alle Symbolleistenaktionen mit barrierefreien Namen versehen und Tastatursteuerung ausgebaut; neuer Kontextmenüeintrag „Systemterminal öffnen“ im Dateipanel zum direkten Starten im aktuellen Verzeichnis; Aktualisierung aller 31 Sprachkataloge für neue Steuerelemente und Kapazitätsanzeigen
 
 ## 2.3.8 (2026-10-20)
 

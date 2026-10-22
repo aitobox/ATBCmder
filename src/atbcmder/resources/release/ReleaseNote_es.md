@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.8
+CurrentVersion: 2.3.9
 
 Release Note:
 ===========
+
+## 2.3.9 (2026-10-22)
+
+- Perfeccionamiento del tema predeterminado y modernización visual: Incorporación de tokens semánticos de diseño y pautas de contraste con adaptación fluida a los modos claro y oscuro; restauración de iconos coloridos, estilo clásico azul y armonización visual entre elementos activos, marcados y con resaltado translúcido al pasar el ratón; barra de herramientas completa con desbordamiento nativo y preservación de barras personalizadas; selector de unidades ligeramente ampliado con barras de capacidad verdes; barra de comandos semánticos oculta por defecto, ventanas de marcadores contenidas en los paneles y distintivos de atajos unificados
+- Detección inteligente de codificación en archivos y copia en paneles ZIP: Erradicación definitiva de nombres ilegibles en archivos comprimidos con codificaciones distintas de UTF-8 (GBK, GB18030, CP936, etc.) al empaquetar o descomprimir (Fixes #74); detección automática de juegos de caracteres al explorar y extraer archivos ZIP; compatibilidad completa para copiar elementos seleccionados desde paneles virtuales ZIP
+- Límite de anchura máxima en sincronización de directorios y estabilidad: Se definió un ancho máximo en el diálogo de sincronización para evitar que la tabla se expanda horizontalmente sin límite en comparaciones masivas (Fixes #76); consolidación del algoritmo de comparación y robustez en plataformas ARM64 y x86_64
+- Mayor accesibilidad (a11y) y acceso al terminal en el menú contextual: Asignación de nombres accesibles a todas las acciones de la barra de herramientas y soporte de navegación por teclado; nueva acción «Abrir terminal del sistema» en el menú contextual para iniciar sesiones en el directorio activo; catálogos de 31 idiomas actualizados para los nuevos controles y estados de capacidad
 
 ## 2.3.8 (2026-10-20)
 

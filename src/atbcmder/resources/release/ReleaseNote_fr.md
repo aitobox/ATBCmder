@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.8
+CurrentVersion: 2.3.9
 
 Release Note:
 ===========
+
+## 2.3.9 (2026-10-22)
+
+- Raffinement du thème par défaut et modernisation de l'UI : Intégration de jetons sémantiques et de règles de contraste s'adaptant parfaitement aux modes clair et sombre ; réactivation des icônes colorées, du style bleu classique et harmonisation des états actif, marqué et de survol translucide ; barre d'outils agrandie avec gestion native du débordement préservant les barres personnalisées ; sélecteur de disques légèrement élargi avec barres de capacité vertes ; masquage par défaut de la barre de commandes sémantique, maintien des popups de signets dans les panneaux et uniformisation des raccourcis en pied de page
+- Détection intelligente de l'encodage des archives et copie depuis les panneaux ZIP : Élimination complète des noms de fichiers corrompus dans les archives non-UTF-8 (GBK, GB18030, CP936, etc.) lors de la compression et de l'extraction (Fixes #74) ; détection dynamique du jeu de caractères lors de la navigation et de l'extraction de fichiers ZIP ; prise en charge complète de la copie d'éléments sélectionnés directement depuis les panneaux virtuels ZIP
+- Contrainte de largeur maximale pour la synchronisation de répertoires : Application d'une limite de largeur maximale dans la boîte de dialogue de synchronisation pour éviter l'étirement infini du tableau lors de comparaisons massives (Fixes #76) ; consolidation des algorithmes de synchronisation et de la stabilité sous ARM64 et x86_64
+- Améliorations de l'accessibilité (a11y) et terminal dans le menu contextuel : Ajout de noms accessibles sur chaque bouton d'outil avec navigation clavier complète ; intégration de l'action « Ouvrir le terminal système » dans le menu contextuel du panneau pour lancer un terminal dans le dossier actif ; actualisation des 31 catalogues linguistiques pour l'ensemble des nouveaux contrôles
 
 ## 2.3.8 (2026-10-20)
 

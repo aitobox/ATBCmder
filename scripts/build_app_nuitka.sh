@@ -46,7 +46,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --macos-create-app-bundle \
     --macos-app-icon="$ICON_PATH" \
     --macos-app-name="$APP_NAME" \
-    --macos-app-version="2.3.8" \
+    --macos-app-version="2.3.9" \
     --macos-disable-console \
     --enable-plugin=pyside6 \
     --include-qt-plugins=sensible,multimedia \

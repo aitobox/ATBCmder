@@ -23,9 +23,9 @@ from PySide6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QTableWidgetItem, QProgressBar, QGroupBox,
     QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu, QComboBox,
-    QPlainTextEdit
+    QPlainTextEdit, QSizePolicy
 )
-from PySide6.QtGui import QAction, QColor, QFont, QKeySequence
+from PySide6.QtGui import QAction, QColor, QFont, QGuiApplication, QKeySequence
 
 from ..core.config import Config
 from ..core.i18n import ntr, tr, safe_tr
@@ -2860,6 +2860,8 @@ class SyncDirsDialog(QDialog):
         self.progress_bar = QProgressBar(self)
         self.progress_bar.setVisible(False)
         self.status_lbl = QLabel(tr("Ready. Click 'Compare' to inspect directories."), self)
+        self.status_lbl.setWordWrap(True)
+        self.status_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
 
         layout.addWidget(self.progress_bar)
         layout.addWidget(self.status_lbl)
@@ -2903,6 +2905,12 @@ class SyncDirsDialog(QDialog):
         btn_layout.addWidget(self.btn_box)
 
         layout.addLayout(btn_layout)
+
+        # Constrain maximum width to avoid horizontal ballooning beyond screen geometry
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        screen_w = screen.availableGeometry().width() if screen else 1920
+        max_w = min(1600, max(1200, int(screen_w * 0.9)))
+        self.setMaximumWidth(max_w)
 
         self._load_settings()
         for control in (self.recursive_cb, self.content_cb, self.ignore_date_cb):
@@ -2978,6 +2986,7 @@ class SyncDirsDialog(QDialog):
         win_w = cfg.get("sync_dirs", "window_width", default=1020)
         win_h = cfg.get("sync_dirs", "window_height", default=600)
         if isinstance(win_w, int) and isinstance(win_h, int) and win_w > 400 and win_h > 300:
+            win_w = min(win_w, self.maximumWidth())
             self.resize(win_w, win_h)
 
         col_widths = cfg.get("sync_dirs", "col_widths", default=[])
@@ -3001,7 +3010,7 @@ class SyncDirsDialog(QDialog):
         cfg.set("sync_dirs", "show_duplicates", self.show_duplicates_cb.isChecked())
         cfg.set("sync_dirs", "show_singles", self.show_singles_cb.isChecked())
 
-        cfg.set("sync_dirs", "window_width", self.width())
+        cfg.set("sync_dirs", "window_width", min(self.width(), self.maximumWidth()))
         cfg.set("sync_dirs", "window_height", self.height())
         col_widths = [self.table.columnWidth(i) for i in range(7)]
         cfg.set("sync_dirs", "col_widths", col_widths)

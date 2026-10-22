@@ -143,28 +143,71 @@ def test_paywall_dialog_when_already_licensed(qapp, monkeypatch):
     assert dialog.later_button.text() != ""
 
 
-def test_main_window_toolbar_badge_visibility(qapp, monkeypatch):
+def test_main_window_toolbar_badge_visibility(qapp, qtbot, monkeypatch, tmp_path):
+    from atbcmder.core.session_manager import SessionManager
     from atbcmder.ui.main_window import MainWindow
 
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
     monkeypatch.setenv("ATB_LICENSE_MOCK", "UNKNOWN")
     win = MainWindow()
+    qtbot.addWidget(win)
+    win.resize(1440, 800)
+    win.show()
+    qtbot.waitUntil(win.isVisible)
     assert win.statusBar().isHidden()
     assert win._license_badge.isHidden()
 
     win._update_license_badge(LicenseState.TRIAL_ACTIVE)
-    assert not win._license_badge.isHidden()
+    qtbot.waitUntil(win._license_badge.isVisible)
     assert "Trial:" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.TRIAL_EXPIRED)
-    assert not win._license_badge.isHidden()
+    qtbot.waitUntil(win._license_badge.isVisible)
     assert "Trial Expired" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.LICENSED)
-    assert not win._license_badge.isHidden()
+    qtbot.waitUntil(win._license_badge.isVisible)
     assert "Pro" in win._license_badge.text()
 
     win._update_license_badge(LicenseState.UNKNOWN)
     assert win._license_badge.isHidden()
+
+
+@pytest.mark.parametrize("theme", ["classic", "light", "dark"])
+@pytest.mark.parametrize("state,normal,hover", [
+    ("LICENSED", "#d1fae5", "#a7f3d0"),
+    ("TRIAL_ACTIVE", "#fef3c7", "#fde68a"),
+    ("TRIAL_EXPIRED", "#fee2e2", "#fecaca"),
+])
+def test_license_badge_decoration_is_painted_in_other_themes(qapp, qtbot, monkeypatch, tmp_path,
+                                                            theme, state, normal, hover):
+    """The migrated QToolButton must still paint each status and hover fill."""
+    from PySide6.QtCore import QPoint
+    from atbcmder.core.session_manager import SessionManager
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
+    monkeypatch.setenv("ATB_LICENSE_MOCK", state)
+    ThemeManager.instance().apply(theme)
+    win = MainWindow()
+    qtbot.addWidget(win)
+    win.resize(1600, 800)
+    win.show()
+    badge = win._license_badge
+    qtbot.waitUntil(badge.isVisible)
+    badge.clearFocus()
+    qtbot.mouseMove(win.main_toolbar, QPoint(1, 1))
+    qapp.processEvents()
+
+    def fill() -> str:
+        image = badge.grab().toImage()
+        scale = image.devicePixelRatio()
+        return image.pixelColor(round(image.width() / 2), round(3 * scale)).name()
+
+    assert fill() == normal
+    qtbot.mouseMove(badge, badge.rect().center())
+    qtbot.waitUntil(lambda: fill() == hover)
 
 
 def test_main_window_toolbar_badge_position_and_click(qapp, monkeypatch):

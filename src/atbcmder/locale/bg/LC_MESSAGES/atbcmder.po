@@ -14030,3 +14030,80 @@ msgstr "🔗 Свържете се"
 msgid "🗑 Delete"
 msgstr "🗑 Изтриване"
 
+#. Refined default theme
+msgid "More"
+msgstr "Още"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Няма данни за капацитета"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} свободни от {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} използвани"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} налични"
+
+#. Refined default theme
+msgid "License"
+msgstr "Лиценз"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Отворете избрания файл в програмата за преглед само за четене. Поддържа "
+"осветяване на синтаксис, шестнадесетичен, изображения, маркиране и аудио "
+"преглед."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Отворете избрания файл във вграден редактор на код и текст с търсене/замяна,"
+" номера на редове и редактиране с множество раздели."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Копирайте избрани файлове и папки в противоположния панел или "
+"персонализирана цел с фонова опашка."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Преместете избраните елементи в противоположния панел или преименувайте на "
+"място, без да копирате данни между дисковете."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Създайте една или няколко вложени директории на текущия път."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Преместете избраните файлове в кошчето на системата. Задръжте Shift за "
+"постоянно изтриване."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Презаредете съдържанието на директорията, файловите атрибути и статистиката "
+"за дисково съхранение."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Запазете активни раздели, отворени директории и оформление на прозореца, "
+"след което чисто излезте от приложението."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Отваряне на системния терминал в текущата папка"

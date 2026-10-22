@@ -13,7 +13,10 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
         return QColor(color) if isinstance(color, str) else color
     try:
         from ..core.theme_manager import ThemeManager
-        if ThemeManager.instance().is_dark():
+        manager = ThemeManager.instance()
+        if manager.get_theme() == "stylish":
+            return QColor(manager.tokens().text)
+        if manager.is_dark():
             return QColor("#E5E5EA")
     except Exception:
         pass
@@ -38,7 +41,8 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
     if cache_key in _symbol_icon_cache:
         return _symbol_icon_cache[cache_key]
 
-    pixmap = QPixmap(size, size)
+    pixmap = QPixmap(size * 3, size * 3)
+    pixmap.setDevicePixelRatio(3)
     pixmap.fill(Qt.GlobalColor.transparent)
 
     painter = QPainter(pixmap)
@@ -221,6 +225,8 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
     painter.end()
     icon = QIcon(pixmap)
     if len(_symbol_icon_cache) >= 256:
+        _symbol_icon_cache.clear()
+    if len(_symbol_icon_cache) >= 128:
         _symbol_icon_cache.clear()
     _symbol_icon_cache[cache_key] = icon
     return icon

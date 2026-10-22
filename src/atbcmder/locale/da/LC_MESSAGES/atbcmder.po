@@ -13893,3 +13893,77 @@ msgstr "🔗 Tilslut"
 msgid "🗑 Delete"
 msgstr "🗑 Slet"
 
+#. Refined default theme
+msgid "More"
+msgstr "Mere"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacitet ikke tilgængelig"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} ledig af {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} brugt"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} tilgængelig"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licens"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Åbn den valgte fil i skrivebeskyttet fremviser. Understøtter "
+"syntaksfremhævning, hex, billeder, markdown og lydeksempel."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Åbn valgt fil i indbygget kode- og teksteditor med søg/erstat, linjenumre og"
+" redigering af flere faner."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Kopier valgte filer og mapper til det modsatte panel eller et "
+"brugerdefineret mål med baggrundskø."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Flyt valgte elementer til det modsatte panel, eller omdøb på stedet uden at "
+"kopiere data på tværs af diske."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Opret en eller flere indlejrede mapper på den aktuelle sti."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Flyt valgte filer til systempapirkurven. Hold Shift nede for at slette "
+"permanent."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "Genindlæs mappeindhold, filattributter og disklagerstatistikker."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Gem aktive faner, åbne mapper og vindueslayout, og afslut derefter "
+"programmet."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Åbn systemterminal i den aktuelle mappe"

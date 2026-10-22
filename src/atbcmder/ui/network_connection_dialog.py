@@ -222,6 +222,8 @@ class NetworkConnectionDialog(QDialog):
         layout = QVBoxLayout(self)
 
         form = QFormLayout()
+        from .typography import configure_form
+        configure_form(form)
 
         self.label_edit = QLineEdit()
         self.label_edit.setPlaceholderText(tr("My Server (optional)"))

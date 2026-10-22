@@ -40,17 +40,77 @@ class StatusBarWidget(QWidget):
 
         self.setMinimumWidth(280)
         self.setMaximumWidth(360)
-        self.setFixedHeight(28)
+        self.setMinimumHeight(28)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self._compact = False
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         self._build_ui()
 
         # Companion floating popup (lazy-initialized on demand)
         self._popup: Optional[StatusPopup] = None
+        self.retranslate_ui()
+        self._apply_visual_metrics()
+        from ...core.theme_manager import ThemeManager
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+
+    def _on_theme_changed(self, theme: str) -> None:
+        self._apply_visual_metrics()
 
     def sizeHint(self) -> QSize:
-        """Return preferred compact size."""
-        return QSize(320, 28)
+        """Include the space around the currently visible toolbar control."""
+        if not hasattr(self, "compact_button"):
+            return QSize(320, 36)
+        return self._size_for_mode(self._compact)
+
+    def _size_for_mode(self, compact: bool) -> QSize:
+        """Measure a control with the outer layout's breathing room."""
+        widget = self.compact_button if compact else self.container
+        hint = widget.sizeHint().expandedTo(widget.minimumSize())
+        margins = self.layout().contentsMargins()
+        return hint + QSize(
+            margins.left() + margins.right(), margins.top() + margins.bottom(),
+        )
+
+    def expanded_size_hint(self) -> QSize:
+        """Reserve the full capsule and its margins even when currently compact."""
+        return self._size_for_mode(False)
+
+    def _apply_visual_metrics(self) -> None:
+        from ...core.config import Config
+        from ...core.theme_manager import ThemeManager
+        from ..typography import font_for
+        font = font_for("caption", Config().get("ui", "font_size", default=14))
+        font.setPointSize(max(10, font.pointSize() - 1))
+        t = ThemeManager.instance().tokens()
+        from ..utils import get_action_icon
+        self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
+        for label in self.container.findChildren(QLabel):
+            label.setFont(font)
+            label.setStyleSheet(f"color: {t.secondary};")
+        from PySide6.QtGui import QFontMetrics
+        metrics = QFontMetrics(font)
+        for label in (self.cpu_label, self.mem_label):
+            label.setFixedWidth(metrics.horizontalAdvance("100%") + 2)
+        self.net_label.setMinimumWidth(metrics.horizontalAdvance("↓999M ↑999M") + 4)
+        self.setFixedWidth(self.sizeHint().width())
+        self.updateGeometry()
+
+    def set_compact(self, compact: bool) -> None:
+        if self._compact == compact:
+            return
+        self._compact = compact
+        self.container.setVisible(not compact)
+        self.compact_button.setVisible(compact)
+        self.setFixedWidth(self.sizeHint().width())
+        self.updateGeometry()
+
+    def keyPressEvent(self, event) -> None:
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_Space):
+            self.toggle_popup()
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     @property
     def popup(self) -> StatusPopup:
@@ -84,30 +144,37 @@ class StatusBarWidget(QWidget):
             }
             QLabel {
                 color: palette(window-text);
-                font-size: 10px;
+
             }
             """
         )
 
         root_layout = QHBoxLayout(self)
-        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setContentsMargins(4, 4, 4, 4)
         root_layout.setSpacing(0)
-        root_layout.addWidget(self.container)
+        root_layout.addWidget(self.container, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.compact_button = QToolButton(self)
+        from ..utils import get_action_icon
+        self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
+        self.compact_button.setMinimumSize(32, 28)
+        self.compact_button.clicked.connect(self.toggle_popup)
+        root_layout.addWidget(self.compact_button, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.compact_button.hide()
 
         layout = QHBoxLayout(self.container)
-        layout.setContentsMargins(6, 2, 6, 2)
+        layout.setContentsMargins(8, 3, 8, 3)
         layout.setSpacing(4)
 
         # 1. CPU
         self.cpu_tag = QLabel(tr("CPU"))
-        self.cpu_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        self.cpu_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.cpu_tag)
 
         self.cpu_bar = QProgressBar()
         self.cpu_bar.setRange(0, 100)
         self.cpu_bar.setTextVisible(False)
-        self.cpu_bar.setFixedWidth(30)
-        self.cpu_bar.setFixedHeight(6)
+        self.cpu_bar.setFixedWidth(24)
+        self.cpu_bar.setFixedHeight(5)
         self._style_bar(self.cpu_bar, 0.0)
         layout.addWidget(self.cpu_bar)
 
@@ -123,14 +190,14 @@ class StatusBarWidget(QWidget):
 
         # 2. RAM
         self.mem_tag = QLabel(tr("RAM"))
-        self.mem_tag.setStyleSheet("font-size: 9px; font-weight: bold; color: gray;")
+        self.mem_tag.setStyleSheet("font-weight: 600;")
         layout.addWidget(self.mem_tag)
 
         self.mem_bar = QProgressBar()
         self.mem_bar.setRange(0, 100)
         self.mem_bar.setTextVisible(False)
-        self.mem_bar.setFixedWidth(30)
-        self.mem_bar.setFixedHeight(6)
+        self.mem_bar.setFixedWidth(24)
+        self.mem_bar.setFixedHeight(5)
         self._style_bar(self.mem_bar, 0.0)
         layout.addWidget(self.mem_bar)
 
@@ -146,7 +213,7 @@ class StatusBarWidget(QWidget):
 
         # 3. Network
         self.net_label = QLabel("↓0B ↑0B")
-        self.net_label.setStyleSheet('font-size: 9px; font-family: "Menlo", "Monaco", monospace;')
+        self.net_label.setStyleSheet("")
         self.net_label.setMinimumWidth(86)
         self.net_label.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         layout.addWidget(self.net_label)
@@ -155,7 +222,7 @@ class StatusBarWidget(QWidget):
         self.close_btn = QToolButton(self.container)
         self.close_btn.setObjectName("statusCloseBtn")
         self.close_btn.setText("×")
-        self.close_btn.setFixedSize(14, 14)
+        self.close_btn.setFixedSize(24, 24)
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.setToolTip(tr("Hide System Monitor"))
         self.close_btn.setStyleSheet(
@@ -234,6 +301,11 @@ class StatusBarWidget(QWidget):
         self.setToolTip(tr("System Status (Click for details)"))
         if hasattr(self, "close_btn"):
             self.close_btn.setToolTip(tr("Hide System Monitor"))
+        self._apply_visual_metrics()
+        self.setAccessibleName(tr("System Status (Click for details)"))
+        self.compact_button.setAccessibleName(self.accessibleName())
+        self.compact_button.setToolTip(self.accessibleName())
+        self.close_btn.setAccessibleName(tr("Hide System Monitor"))
         if self._popup:
             self._popup.retranslate_ui()
 

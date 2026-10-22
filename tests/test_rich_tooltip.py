@@ -227,42 +227,20 @@ def test_manager_auto_hide_and_keypress_dismissal(qapp):
     btn.close()
 
 
-def test_interactive_tooltip_theme_adaptation(qapp):
-    from PySide6.QtGui import QColor, QPalette
+def test_interactive_tooltip_theme_adaptation(qapp, qtbot, monkeypatch):
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.core.theme_tokens import AppearanceState
+    from PySide6.QtCore import Qt
+    manager = ThemeManager.instance()
     tip = InteractiveToolTip()
-    data = TooltipData("Theme Test", "Checking adaptive theme styling.", "⌘T", "https://cmder.aitobox.com")
-    tip.set_data(data)
-    assert tip.isVisible() is False
-    assert tip.title_label.text() == "Theme Test"
-
-    # Dark mode test
-    pal = qapp.palette()
-    pal.setColor(QPalette.ColorRole.Window, QColor(30, 30, 30))
-    qapp.setPalette(pal)
-    tip.apply_theme()
-    assert "0.80" in tip.styleSheet()
-    assert "rgba(30, 30, 32, 0.80)" in tip.styleSheet()
-    tip.show()
-    p_dark = tip.grab().toImage().pixel(20, 20)
-    a_d = (p_dark >> 24) & 0xFF
-    assert abs(a_d - 204) <= 2  # 80% opacity
-
-    # Light mode test
-    pal.setColor(QPalette.ColorRole.Window, QColor(240, 240, 240))
-    qapp.setPalette(pal)
-    tip.apply_theme()
-    assert "0.80" in tip.styleSheet()
-    assert "rgba(250, 250, 252, 0.80)" in tip.styleSheet()
-    tip.show()
-    p_light = tip.grab().toImage().pixel(20, 20)
-    a_l = (p_light >> 24) & 0xFF
-    assert abs(a_l - 204) <= 2  # 80% opacity
-
-    # Corner rounded transparency check
-    p_corner = tip.grab().toImage().pixel(0, 0)
-    assert ((p_corner >> 24) & 0xFF) == 0
-
-    tip.close()
-
-
-
+    qtbot.addWidget(tip)
+    for dark in (False, True):
+        for reduced in (False, True):
+            monkeypatch.setattr(manager._appearance_provider, "read", lambda: AppearanceState(dark=dark, reduce_transparency=reduced))
+            manager.apply("stylish")
+            tip.apply_theme()
+            assert manager.tokens().surface in tip.styleSheet()
+            assert manager.tokens().text in tip.styleSheet()
+            assert tip.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) is not reduced
+            tip.show()
+            assert tip.grab().toImage().pixelColor(20, 20).alpha() == 255

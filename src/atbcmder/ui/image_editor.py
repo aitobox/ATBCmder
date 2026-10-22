@@ -1944,7 +1944,7 @@ class ImageEditorDialog(QMainWindow):
     def _create_status_bar(self) -> QWidget:
         bar = QWidget(self)
         bar.setObjectName("ImageEditorStatusBar")
-        bar.setFixedHeight(30)
+        bar.setMinimumHeight(30)
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(10, 0, 10, 0)
         layout.setSpacing(6)
@@ -1962,7 +1962,7 @@ class ImageEditorDialog(QMainWindow):
             if text:
                 btn.setText(text)
             btn.setToolTip(tooltip)
-            btn.setFixedHeight(22)
+            btn.setMinimumHeight(max(28, btn.fontMetrics().height() + 8))
             btn.setMinimumWidth(min_width)
             btn.clicked.connect(callback)
             return btn

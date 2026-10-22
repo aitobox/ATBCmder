@@ -11161,3 +11161,77 @@ msgstr "🔗 تواصل"
 msgid "🗑 Delete"
 msgstr "🗑حذف"
 
+#. Refined default theme
+msgid "More"
+msgstr "المزيد"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "معلومات السعة غير متاحة"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} متاحة من أصل {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} مستخدمة"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} متاحة"
+
+#. Refined default theme
+msgid "License"
+msgstr "الترخيص"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"فتح الملف المحدد في عارض للقراءة فقط. يدعم تمييز بناء الجملة، والشكل "
+"السداسي، والصور، وتخفيض السعر، ومعاينة الصوت."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"افتح الملف المحدد في التعليمات البرمجية المضمنة ومحرر النصوص باستخدام "
+"البحث/الاستبدال وأرقام الأسطر والتحرير متعدد علامات التبويب."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"انسخ الملفات والمجلدات المحددة إلى اللوحة المقابلة أو إلى هدف مخصص بقائمة "
+"انتظار الخلفية."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"انقل العناصر المحددة إلى اللوحة المقابلة، أو أعد تسميتها في مكانها دون نسخ "
+"البيانات عبر الأقراص."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "قم بإنشاء دليل واحد أو عدة أدلة متداخلة في المسار الحالي."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"انقل الملفات المحددة إلى سلة مهملات النظام. اضغط مع الاستمرار على Shift "
+"للحذف نهائيًا."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "أعد تحميل محتويات الدليل وسمات الملفات وإحصائيات تخزين القرص."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"احفظ علامات التبويب النشطة، وافتح الدلائل، وتخطيط النوافذ، ثم قم بإنهاء "
+"التطبيق بشكل واضح."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "فتح طرفية النظام في المجلد الحالي"

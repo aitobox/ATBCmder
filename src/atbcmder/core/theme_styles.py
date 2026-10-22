@@ -1,0 +1,122 @@
+"""Flat, semantic Qt styles for the default desktop theme."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from PySide6.QtGui import QColor, QPalette
+
+from .theme_tokens import ThemeTokens
+
+_ICONS = Path(__file__).resolve().parent.parent / "resources" / "icons"
+
+
+def build_palette(tokens: ThemeTokens) -> QPalette:
+    palette = QPalette()
+    roles = {"Window": tokens.window, "WindowText": tokens.text, "Base": tokens.surface,
+             "AlternateBase": tokens.hover, "Text": tokens.text, "Button": tokens.surface,
+             "ButtonText": tokens.text, "ToolTipBase": tokens.surface, "ToolTipText": tokens.text,
+             "Highlight": tokens.selection, "HighlightedText": tokens.selection_text, "Link": tokens.accent}
+    for name, color in roles.items():
+        palette.setColor(getattr(QPalette.ColorRole, name), QColor(color))
+    for name in ("Text", "WindowText", "ButtonText"):
+        palette.setColor(QPalette.ColorGroup.Disabled, getattr(QPalette.ColorRole, name), QColor(tokens.disabled_text))
+    palette.setColor(QPalette.ColorGroup.Inactive, QPalette.ColorRole.Highlight, QColor(tokens.inactive))
+    palette.setColor(QPalette.ColorGroup.Inactive, QPalette.ColorRole.HighlightedText, QColor(tokens.inactive_text))
+    return palette
+
+
+def build_stylish_qss(tokens: ThemeTokens, *, font_size: int = 14) -> str:
+    """Build supported QSS without web-only effects or fixed text heights."""
+    t = tokens
+    control, caption = max(10, font_size - 1), max(10, font_size - 2)
+    check = (_ICONS / "monochrome" / "check.svg").as_posix()
+    minus = (_ICONS / "monochrome" / "minus.svg").as_posix()
+    dot = (_ICONS / "monochrome" / "radio-dot.svg").as_posix()
+    close = (_ICONS / "monochrome" / "close.svg").as_posix()
+    dark = QColor(t.surface).lightness() < 128
+    down = (_ICONS / ("chevron_down_dark.svg" if dark else "chevron_down.svg")).as_posix()
+    up = (_ICONS / ("chevron_up_dark.svg" if dark else "chevron_up.svg")).as_posix()
+    return f"""
+QMainWindow, QDialog {{ background: {t.window}; color: {t.text}; }}
+QDialog QLabel, QCheckBox, QRadioButton {{ color: {t.text}; font-size: {control}pt; }}
+QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget, QWidget#centralWidget {{ background: transparent; }}
+QSplitter::handle {{ background: transparent; width: 8px; height: 8px; }}
+QSplitter::handle:hover {{ background: {t.separator}; }}
+QToolBar {{ background: {t.window}; border: none; border-bottom: 1px solid {t.separator}; padding: 4px 8px; spacing: 4px; }}
+QToolButton {{ color: {t.text}; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px; }}
+QToolButton:hover {{ background: {t.hover}; }}
+QToolButton:pressed, QToolButton:checked {{ background: {t.inactive}; }}
+QToolButton:focus, QPushButton:focus {{ border: 2px solid {t.focus}; }}
+QToolBar QToolButton {{ min-width: 24px; min-height: 24px; padding: 3px 4px; }}
+QPushButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 6px; padding: 5px 14px; min-height: 20px; font-size: {control}pt; }}
+QPushButton:hover {{ background: {t.hover}; border-color: {t.border}; }}
+QPushButton:pressed {{ background: {t.inactive}; }}
+QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {{ background: {t.selection}; color: {t.selection_text}; border-color: {t.selection}; }}
+QPushButton:disabled, QToolButton:disabled {{ color: {t.disabled_text}; }}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 4px 8px; min-height: 20px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {{ border: 2px solid {t.focus}; padding: 3px 7px; }}
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
+QComboBox {{ combobox-popup: 0; padding-right: 26px; }}
+QComboBox::drop-down {{ width: 22px; border: none; }}
+QComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
+QComboBox QAbstractItemView {{ background: {t.surface}; color: {t.text}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; border: 1px solid {t.separator}; padding: 4px; }}
+QComboBox QAbstractItemView::item {{ padding: 4px 8px; min-height: 24px; }}
+QSpinBox, QDoubleSpinBox {{ padding: 2px 2px 2px 6px; padding-right: 22px; }}
+QSpinBox::up-button, QDoubleSpinBox::up-button {{ subcontrol-origin: border; subcontrol-position: top right; width: 20px; border: none; }}
+QSpinBox::down-button, QDoubleSpinBox::down-button {{ subcontrol-origin: border; subcontrol-position: bottom right; width: 20px; border: none; }}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {{ image: url("{up}"); width: 10px; height: 7px; }}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {{ image: url("{down}"); width: 10px; height: 7px; }}
+QCheckBox, QRadioButton {{ spacing: 7px; min-height: 28px; }}
+QCheckBox::indicator, QRadioButton::indicator {{ width: 16px; height: 16px; background: {t.surface}; border: 1px solid {t.border}; border-radius: 4px; }}
+QRadioButton::indicator {{ border-radius: 9px; }}
+QCheckBox::indicator:checked, QCheckBox::indicator:indeterminate, QRadioButton::indicator:checked {{ background: {t.selection}; border-color: {t.selection}; }}
+QCheckBox::indicator:checked {{ image: url("{check}"); }}
+QCheckBox::indicator:indeterminate {{ image: url("{minus}"); }}
+QRadioButton::indicator:checked {{ image: url("{dot}"); }}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{ border-color: {t.disabled_text}; }}
+QCheckBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled {{ background: {t.disabled_text}; }}
+QCheckBox:focus, QRadioButton:focus {{ outline: 2px solid {t.focus}; }}
+QTabWidget::pane {{ border: none; background: {t.surface}; }}
+QTabWidget::tab-bar {{ alignment: left; }}
+QTabBar {{ background: transparent; qproperty-drawBase: 0; }}
+QTabBar::tab {{ background: transparent; color: {t.secondary}; border: none; border-radius: 6px; padding: 5px 24px 5px 10px; margin-right: 3px; min-width: 56px; max-width: 220px; font-size: {control}pt; }}
+QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; }}
+QTabBar::tab:hover:!selected {{ background: {t.hover}; color: {t.text}; }}
+QTabBar::close-button {{ image: url("{close}"); width: 20px; height: 20px; border-radius: 4px; }}
+QTabBar::close-button:hover {{ background: {t.inactive}; }}
+QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color: {t.text}; alternate-background-color: {t.hover}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; gridline-color: {t.separator}; font-size: {font_size}pt; outline: 0; }}
+QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
+QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}
+QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}
+QListWidget#optionsCategoryList {{ background: transparent; border: none; padding: 4px; font-size: {control}pt; }}
+QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}
+QListWidget#optionsCategoryList::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
+QMenu {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 8px; padding: 5px 0; font-size: {control}pt; }}
+QMenu::item {{ padding: 5px 24px 5px 28px; margin: 1px 5px; border-radius: 5px; }}
+QMenu::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
+QMenu::item:disabled {{ color: {t.disabled_text}; }}
+QMenu::separator {{ height: 1px; background: {t.separator}; margin: 4px 10px; }}
+QGroupBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 8px; margin-top: 22px; padding: 12px; font-size: {control}pt; }}
+QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; padding: 0 4px; font-weight: 600; color: {t.text}; }}
+QToolTip {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 8px; padding: 5px 10px; qproperty-margin: 0; font-size: {caption}pt; }}
+QSlider::groove:horizontal {{ height: 4px; background: {t.separator}; border-radius: 2px; }}
+QSlider::sub-page:horizontal {{ background: {t.accent}; border-radius: 2px; }}
+QSlider::handle:horizontal {{ width: 14px; margin: -5px 0; background: {t.surface}; border: 1px solid {t.border}; border-radius: 7px; }}
+QProgressBar {{ background: {t.inactive}; color: {t.text}; border: none; border-radius: 3px; text-align: center; }}
+QProgressBar::chunk {{ background: {t.accent}; border-radius: 3px; }}
+QScrollBar:vertical {{ background: transparent; width: 10px; margin: 2px; }}
+QScrollBar:horizontal {{ background: transparent; height: 10px; margin: 2px; }}
+QScrollBar::handle {{ background: {t.disabled_text}; border-radius: 3px; min-height: 24px; min-width: 24px; }}
+QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
+QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
+#PanelNavigationRow, #FKeysWidget {{ background: {t.window}; }}
+#StatusContainer {{ background: {t.window}; border: none; }}
+#StatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
+#CmdLineWidget {{ background: {t.window}; border: none; }}
+#FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
+#FKeyButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}
+#FKeyButton:pressed {{ background: {t.file_current}; color: {t.file_current_text}; border-color: {t.focus}; }}
+#FKeyButton:focus {{ border: 2px solid {t.focus}; padding: 2px 5px; }}
+#FKeyButton:disabled {{ color: {t.disabled_text}; background: {t.window}; border-color: {t.separator}; }}
+#QuickSearchOverlay {{ background: {t.window}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px; }}
+"""

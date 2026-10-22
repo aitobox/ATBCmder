@@ -13503,3 +13503,45 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
 
+#. Refined default theme
+msgid "More"
+msgstr "更多"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "無法取得容量"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "可用 {free}，共 {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "已用 {used}"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "可用 {free}"
+
+#. Refined default theme
+msgid "License"
+msgstr "授權"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr "將選取的檔案與資料夾複製到對向面板或自訂目標，支援背景佇列。"
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "在目前路徑下建立單個或多層巢狀目錄。"
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr "將選取的檔案移至垃圾桶。按住 Shift 鍵可立即永久刪除。"
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "重新載入目錄內容、檔案屬性與磁碟空間統計。"
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "在目前路徑下開啟系統終端機"

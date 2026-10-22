@@ -282,6 +282,3 @@ def test_tar_driver_chinese_legacy_and_utf8(tmp_path):
     extracted_legacy = legacy_out / "旧版GBK目录" / "旧版文件.txt"
     assert extracted_legacy.exists()
     assert extracted_legacy.read_text(encoding="gb18030") == "旧版内容测试"
-
-
-

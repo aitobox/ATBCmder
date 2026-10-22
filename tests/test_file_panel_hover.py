@@ -157,11 +157,10 @@ def test_mac_file_item_delegate_paint_hover_unselected(qtbot, tmp_path):
     finally:
         painter.end()
 
-    # Verify that a neutral micro-translucent background was filled
+    # Hover consumes the same semantic token as the other file views.
     assert len(filled_colors) > 0
     hover_color = filled_colors[0]
-    # Neutral tone: Red, Green, Blue should be identical (grayscale)
-    assert hover_color.red() == hover_color.green() == hover_color.blue()
+    assert hover_color == QColor(ThemeManager.instance().tokens().hover)
     # It should not be blue (which would have blue >> red)
     assert abs(hover_color.blue() - hover_color.red()) <= 5
 
@@ -238,7 +237,7 @@ def test_thumbnail_item_delegate_paint_hover_unselected(qtbot, tmp_path):
     def record_draw_rounded(rect, x_rad, y_rad):
         brush = painter.brush()
         pen = painter.pen()
-        draw_rect_calls.append((brush.color(), pen.color()))
+        draw_rect_calls.append((brush.color(), pen.style()))
         orig_draw_rounded(rect, x_rad, y_rad)
 
     painter.drawRoundedRect = record_draw_rounded
@@ -249,10 +248,9 @@ def test_thumbnail_item_delegate_paint_hover_unselected(qtbot, tmp_path):
         painter.end()
 
     assert len(draw_rect_calls) > 0
-    bg_color, border_color = draw_rect_calls[0]
-    # Neutral hover: R == G == B
-    assert bg_color.red() == bg_color.green() == bg_color.blue()
-    assert border_color.red() == border_color.green() == border_color.blue()
+    bg_color, pen_style = draw_rect_calls[0]
+    assert bg_color == QColor(ThemeManager.instance().tokens().hover)
+    assert pen_style == Qt.PenStyle.NoPen
 
 
 def test_thumbnail_view_mouse_tracking_and_leave_event(qtbot, tmp_path):

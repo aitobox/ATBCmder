@@ -336,11 +336,14 @@ def test_image_resize_pixel_and_ratio_lock(qtbot, tmp_path):
     assert dialog.current_image.height() == 100
 
 
-def test_status_bar_buttons_no_overflow(qtbot, tmp_path):
+@pytest.mark.parametrize("font_size", [14, 28])
+def test_status_bar_buttons_no_overflow(qtbot, tmp_path, font_size):
     from atbcmder.ui.image_editor import ImageEditorDialog
     from atbcmder.core.theme_manager import STYLISH_LIGHT_QSS, STYLISH_DARK_QSS
     from PySide6.QtGui import QImage, QColor
     from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_styles import build_stylish_qss
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens
 
     img_path = tmp_path / "sb_test.png"
     img = QImage(100, 100, QImage.Format.Format_RGB32)
@@ -348,7 +351,8 @@ def test_status_bar_buttons_no_overflow(qtbot, tmp_path):
     img.save(str(img_path))
 
     app = QApplication.instance()
-    for qss in (STYLISH_LIGHT_QSS, STYLISH_DARK_QSS):
+    for dark in (False, True):
+        qss = build_stylish_qss(resolve_tokens(AppearanceState(dark=dark)), font_size=font_size)
         app.setStyleSheet(qss)
         dialog = ImageEditorDialog(str(img_path))
         qtbot.addWidget(dialog)
@@ -356,12 +360,12 @@ def test_status_bar_buttons_no_overflow(qtbot, tmp_path):
         qtbot.waitExposed(dialog)
 
         bar = dialog.status_bar
-        assert bar.height() == 30
+        assert bar.height() >= 30
         for btn in (dialog._btn_zoom_out, dialog._btn_zoom_in, dialog._btn_zoom_1_1, dialog._btn_zoom_fit):
             g = btn.geometry()
             assert g.top() >= 0, f"Button top {g.top()} < 0"
             assert g.bottom() < bar.height(), f"Button bottom {g.bottom()} >= bar height {bar.height()}"
-            assert btn.height() <= 26
+            assert btn.height() >= 28
         dialog.close()
     from PySide6.QtCore import QThreadPool
     QThreadPool.globalInstance().waitForDone(1000)

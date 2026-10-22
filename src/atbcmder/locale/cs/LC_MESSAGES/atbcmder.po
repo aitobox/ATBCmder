@@ -13917,3 +13917,79 @@ msgstr "🔗 Připojte se"
 msgid "🗑 Delete"
 msgstr "🗑 Smazat"
 
+#. Refined default theme
+msgid "More"
+msgstr "Další"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Kapacita není k dispozici"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} volných z {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} využito"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} k dispozici"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licence"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Otevřete vybraný soubor v prohlížeči pouze pro čtení. Podporuje zvýraznění "
+"syntaxe, hex, obrázky, markdown a náhled zvuku."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Otevřete vybraný soubor ve vestavěném kódu a textovém editoru s "
+"hledáním/nahrazováním, čísly řádků a úpravami na více kartách."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Zkopírujte vybrané soubory a složky na protější panel nebo vlastní cíl s "
+"frontou na pozadí."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Přesuňte vybrané položky na protější panel nebo přejmenujte na místě bez "
+"kopírování dat mezi disky."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Vytvořte jeden nebo více vnořených adresářů v aktuální cestě."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Přesunout vybrané soubory do koše systému. Chcete-li trvale odstranit, "
+"podržte Shift."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Znovu načtěte obsah adresáře, atributy souborů a statistiky diskového "
+"úložiště."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Uložte aktivní karty, otevřené adresáře a rozložení oken a poté aplikaci "
+"zcela ukončete."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otevřít systémový terminál v aktuální složce"

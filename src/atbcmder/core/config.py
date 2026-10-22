@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from xml.dom import minidom
 import zipfile
 from .version_manager import get_current_version
+from .toolbar_appearance import normalize_visual_config
 from .config_migrations import run_migrations, _parse_version
 
 
@@ -163,10 +164,11 @@ _DEFAULTS: dict[str, Any] = {
     "ui": {
         "theme": "stylish",  # stylish (macOS Native), classic, light, dark
         "font_size": 14,
+        "default_visual_version": 4,
         "toolbar_visible": True,
         "statusbar_visible": True,
         "status_widget_visible": True,
-        "cmdline_visible": True,
+        "cmdline_visible": False,
         "function_keys_visible": True,
         "drive_bar_visible": True,
         "tabs_position": "top",
@@ -194,7 +196,8 @@ _DEFAULTS: dict[str, Any] = {
     },
     "toolbar": {
         "bar_size": 42,
-        "icon_size": 38,
+        "icon_size": 34,
+        "custom_size_set": False,
         "flat_buttons": True,
         "show_captions": False,
     },
@@ -366,7 +369,7 @@ def _discover_list_tags(d: Any) -> set[str]:
 
 
 _LIST_TAGS = _discover_list_tags(_DEFAULTS)
-_LIST_TAGS.update(["left_tabs", "right_tabs"])
+_LIST_TAGS.update(["left_tabs", "right_tabs", "toolbars", "items", "children"])
 
 
 def is_valid_tag(name: str) -> bool:
@@ -532,6 +535,8 @@ class Config:
                     
                     saved = xml_to_dict(root)
                     if isinstance(saved, dict):
+                        saved, visual_changed = normalize_visual_config(saved)
+                        needs_save |= visual_changed
                         # Run migrations if older version
                         if _parse_version(loaded_version) < _parse_version(current_version):
                             saved = run_migrations(saved, loaded_version, current_version)
@@ -577,7 +582,10 @@ class Config:
                     needs_save = True
                 
                 if needs_save:
-                    self.save()
+                    try:
+                        self.save()
+                    except OSError as exc:
+                        logger.warning("Visual configuration kept in memory; could not save %s: %s", _CONFIG_FILE, exc)
 
     def load(self) -> None:
         """Load config from disk (alias for _load)."""
@@ -618,6 +626,7 @@ class Config:
         if not isinstance(saved, dict):
             raise ValueError("Config file does not contain a valid config structure")
             
+        saved, _ = normalize_visual_config(saved)
         if _parse_version(loaded_version) < _parse_version(current_version):
             saved = run_migrations(saved, loaded_version, current_version)
             

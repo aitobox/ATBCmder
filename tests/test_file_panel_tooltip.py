@@ -10,6 +10,56 @@ from atbcmder.ui.file_panel import FileTableView
 from atbcmder.ui.thumbnail_view import ThumbnailView
 
 
+@pytest.mark.parametrize("name", ["filename_boundary", "临界宽度文件名"])
+@pytest.mark.parametrize("font_size", [14, 28])
+@pytest.mark.parametrize("show_icons", [False, True])
+def test_name_tooltips_include_reserved_mark_width(qapp, qtbot, name, font_size, show_icons):
+    """Hover and keyboard hints must detect text clipped by the mark slot."""
+    from PySide6.QtGui import QFont
+    from PySide6.QtWidgets import QStyledItemDelegate
+    from atbcmder.core.config import Config
+
+    Config().set("view", "show_icons", show_icons)
+    model = FileSystemModel()
+    model._entries = [FileEntry.virtual(name, is_dir=False)]
+    view = FileTableView(model)
+    # Exercise the delegate that paints the mark slot regardless of prior theme tests.
+    view.setItemDelegate(MacFileItemDelegate(view))
+    qtbot.addWidget(view)
+    font = QFont(view.font())
+    font.setPointSize(font_size)
+    view.setFont(font)
+    view.resize(1200, 240)
+    view.show()
+    qapp.processEvents()
+    index = model.index(0, 0)
+    option = QStyleOptionViewItem()
+    view.initViewItemOption(option)
+    # Qt's ordinary icon/text width excludes our separately painted 22 px mark slot.
+    ordinary_width = QStyledItemDelegate(view).sizeHint(option, index).width()
+    assert bool(index.data(Qt.ItemDataRole.DecorationRole)) is show_icons
+    view.setColumnWidth(0, ordinary_width + 11)
+    delegate = view.itemDelegateForIndex(index)
+    for marked in (False, True):
+        model._selected = {0} if marked else set()
+        for column in (0, 1):
+            hovered = model.index(0, column)
+            option.rect = view.visualRect(hovered)
+            point = option.rect.center()
+            event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+            assert delegate.helpEvent(event, view, option, hovered)
+            assert QToolTip.text() == name
+        assert view._check_and_show_selection_tooltip(index)
+        assert QToolTip.text() == name
+
+    view.setColumnWidth(0, ordinary_width + 30)
+    option.rect = view.visualRect(index)
+    point = option.rect.center()
+    event = QHelpEvent(QEvent.Type.ToolTip, point, view.viewport().mapToGlobal(point))
+    assert not delegate.helpEvent(event, view, option, index)
+    assert not view._check_and_show_selection_tooltip(index)
+
+
 @pytest.fixture
 def app():
     return QApplication.instance() or QApplication(sys.argv)

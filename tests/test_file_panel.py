@@ -47,16 +47,15 @@ def test_file_panel_right_click_immediate(qtbot, tmp_path):
     rect = file_panel.visualRect(file_panel.model().index(1, 0))
     center = rect.center()
     
-    # Right click press
-    qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
-
-    # Context menu MUST be called immediately
-    assert context_menu_called is True
-    assert context_menu_background is False
-    # space_pressed must NOT be emitted
-    assert len(space_pressed_calls) == 0
-    # Current index must be updated
-    assert file_panel.currentIndex().row() == 1
+    try:
+        qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
+        # Check before releasing: the menu must open on press, not release.
+        assert context_menu_called is True
+        assert context_menu_background is False
+        assert len(space_pressed_calls) == 0
+        assert file_panel.currentIndex().row() == 1
+    finally:
+        qtbot.mouseRelease(file_panel.viewport(), Qt.MouseButton.RightButton, pos=center)
 
 def test_file_panel_right_click_background(qtbot, tmp_path):
     from PySide6.QtCore import Qt, QPoint
@@ -81,10 +80,12 @@ def test_file_panel_right_click_background(qtbot, tmp_path):
     
     # Click on empty background area below rows
     empty_pos = QPoint(file_panel.viewport().width() - 10, file_panel.viewport().height() - 10)
-    qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
-    
-    assert context_menu_called is True
-    assert context_menu_background is True
+    try:
+        qtbot.mousePress(file_panel.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
+        assert context_menu_called is True
+        assert context_menu_background is True
+    finally:
+        qtbot.mouseRelease(file_panel.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
 
 
 

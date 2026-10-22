@@ -1,0 +1,47 @@
+[
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": true,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1920,
+      900
+    ],
+    "license_state": "TRIAL_EXPIRED",
+    "license_badge_text": "🔴 试用已过期 - 购买 Pro",
+    "license_badge_visible": true,
+    "visible_toolbar_commands": 23
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1920,
+      900
+    ],
+    "license_state": "TRIAL_ACTIVE",
+    "license_badge_text": "🟡 试用期：90 天",
+    "license_badge_visible": true,
+    "visible_toolbar_commands": 23
+  },
+  {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "qt": "6.11.1",
+    "actual_dark": false,
+    "font_size": 14,
+    "language": "zh_CN",
+    "window": [
+      1920,
+      900
+    ],
+    "license_state": "LICENSED",
+    "license_badge_text": "🟢 Pro",
+    "license_badge_visible": true,
+    "visible_toolbar_commands": 23
+  }
+]

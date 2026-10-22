@@ -5,11 +5,15 @@ Supports chunked reading/writing for large files across local and network VFS im
 
 from __future__ import annotations
 
+import errno
+import os
 import posixpath
+import tempfile
 import time
 from typing import Any, Callable, Optional, TYPE_CHECKING
 
 from PySide6.QtCore import QObject, Signal
+from fsspec.implementations.zip import ZipFileSystem
 
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
@@ -34,6 +38,43 @@ def _is_local_fs(fs: Any) -> bool:
     return fs.__class__.__name__ == "LocalFileSystem"
 
 
+def _is_zip_to_local(src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem) -> bool:
+    """Whether copying uses a temporary local file to protect the destination."""
+    return isinstance(src_fs, ZipFileSystem) and _is_local_fs(dst_fs)
+
+
+def _copy_zip_to_local(
+    src_fs: AbstractFileSystem,
+    src_path: str,
+    dst_path: str,
+    chunk_size: int,
+    progress_callback: Optional[Callable[[int], None]],
+) -> None:
+    """Replace the target only after the complete ZIP member is read successfully."""
+    with tempfile.TemporaryDirectory(
+        prefix=".atbcmder-", dir=os.path.dirname(dst_path) or ".",
+    ) as staging_dir:
+        temporary_path = os.path.join(staging_dir, "payload")
+        # The private directory protects partial content; wb retains normal umask.
+        with src_fs.open(src_path, "rb") as sf, open(temporary_path, "wb") as df:
+            while True:
+                chunk = sf.read(chunk_size)
+                if not chunk:
+                    break
+                df.write(chunk)
+                if progress_callback:
+                    progress_callback(len(chunk))
+        try:
+            existing_mode = os.stat(dst_path).st_mode & 0o777
+        except FileNotFoundError:
+            pass
+        else:
+            os.chmod(temporary_path, existing_mode)
+        if progress_callback:
+            progress_callback(0)
+        os.replace(temporary_path, dst_path)
+
+
 def stream_copy_file(
     src_fs: AbstractFileSystem,
     src_path: str,
@@ -52,6 +93,10 @@ def stream_copy_file(
 
     is_src_local = _is_local_fs(src_fs)
     is_dst_local = _is_local_fs(dst_fs)
+
+    if _is_zip_to_local(src_fs, dst_fs):
+        _copy_zip_to_local(src_fs, src_path, dst_path, chunk_size, progress_callback)
+        return
 
     # Fast-path 1: Direct upload from local filesystem to Cloud VFS driver
     if is_src_local and hasattr(dst_fs, "driver") and hasattr(dst_fs.driver, "upload"):
@@ -151,6 +196,18 @@ class StreamCopyWorker(BaseTransferWorker):
     def resolve_conflict(self, resolution: str) -> None:
         """Called by UI thread to resolve a file conflict."""
         self.wake_for_conflict(resolution)
+
+    def _remove_incomplete_copy(
+        self, src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem, dst_path: str,
+    ) -> None:
+        """Remove partial transfers; ZIP-to-local staging cleans up its own files."""
+        if _is_zip_to_local(src_fs, dst_fs):
+            return
+        try:
+            if dst_fs.exists(dst_path):
+                dst_fs.rm(dst_path)
+        except Exception:
+            pass
 
     def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
         dir_name = posixpath.dirname(path)
@@ -347,21 +404,13 @@ class StreamCopyWorker(BaseTransferWorker):
                         if dst_parent in self._dir_ls_cache:
                             self._dir_ls_cache[dst_parent].add(final_dest_path.strip("/"))
                     except CancelledError:
-                        try:
-                            if dst_fs.exists(final_dest_path):
-                                dst_fs.rm(final_dest_path)
-                        except Exception:
-                            pass
+                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path)
                         self.operation_failed.emit(tr("Operation cancelled"))
                         self.operation_completed.emit(False, tr("Operation cancelled"))
                         self.finished.emit(False, tr("Operation cancelled"))
                         return
                     except Exception as e:
-                        try:
-                            if dst_fs.exists(final_dest_path):
-                                dst_fs.rm(final_dest_path)
-                        except Exception:
-                            pass
+                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path)
                         self.operation_failed.emit(str(e))
                         self.operation_completed.emit(False, str(e))
                         self.finished.emit(False, str(e))
@@ -428,18 +477,10 @@ class StreamCopyWorker(BaseTransferWorker):
                                 self._files_copied += 1
                                 self._emit_detailed_progress(display_name)
                             except CancelledError:
-                                try:
-                                    if dst_fs.exists(final_d_file):
-                                        dst_fs.rm(final_d_file)
-                                except Exception:
-                                    pass
+                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file)
                                 break
                             except Exception as e:
-                                try:
-                                    if dst_fs.exists(final_d_file):
-                                        dst_fs.rm(final_d_file)
-                                except Exception:
-                                    pass
+                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file)
                                 _copy_errors += 1
                                 self.operation_failed.emit(tr("Error copying file: ") + str(e))
 
@@ -448,6 +489,8 @@ class StreamCopyWorker(BaseTransferWorker):
                             src_fs.rm(clean_src, recursive=True)
                         else:
                             self.operation_failed.emit(tr("Source preserved due to %d copy errors.") % _copy_errors)
+                else:
+                    raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), clean_src)
 
             if self._cancelled:
                 self.operation_failed.emit(tr("Operation cancelled"))

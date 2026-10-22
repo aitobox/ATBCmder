@@ -71,6 +71,8 @@ class SearchDialog(QDialog):
         # Group 1: General Parameters
         self.gen_group = QGroupBox(tr("General"), self)
         gen_form = QFormLayout(self.gen_group)
+        from .typography import configure_form
+        configure_form(gen_form)
         
         self.path_input = QLineEdit(initial_path, self.gen_group)
         self.path_input.setToolTip(initial_path)
@@ -102,6 +104,8 @@ class SearchDialog(QDialog):
         # Group 2: Advanced Search (Content / Size / Date)
         self.adv_group = QGroupBox(tr("Advanced Filters"), self)
         adv_form = QFormLayout(self.adv_group)
+        from .typography import configure_form
+        configure_form(adv_form)
         
         self.content_input = QLineEdit(self.adv_group)
         self.content_input.returnPressed.connect(self._trigger_enter_search)

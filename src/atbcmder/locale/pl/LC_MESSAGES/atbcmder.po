@@ -13968,3 +13968,79 @@ msgstr "🔗 Połącz"
 msgid "🗑 Delete"
 msgstr "🗑 Usuń"
 
+#. Refined default theme
+msgid "More"
+msgstr "Więcej"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Pojemność niedostępna"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "Wolne {free} z {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "Zajęte {used}"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "Dostępne {free}"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licencja"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Otwórz wybrany plik w przeglądarce tylko do odczytu. Obsługuje podświetlanie"
+" składni, szesnastkowe, obrazy, przeceny i podgląd dźwięku."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Otwórz wybrany plik we wbudowanym edytorze kodu i tekstu z funkcją "
+"wyszukiwania/zamiany, numerowania wierszy i edycji na wielu kartach."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Skopiuj wybrane pliki i foldery do panelu po przeciwnej stronie lub do "
+"niestandardowego celu z kolejką w tle."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Przenieś wybrane elementy na przeciwległy panel lub zmień nazwę w miejscu, "
+"bez kopiowania danych między dyskami."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Utwórz jeden lub wiele zagnieżdżonych katalogów w bieżącej ścieżce."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Przenieś wybrane pliki do Kosza systemowego. Przytrzymaj Shift, aby trwale "
+"usunąć."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Załaduj ponownie zawartość katalogu, atrybuty plików i statystyki miejsca na"
+" dysku."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Zapisz aktywne karty, otwarte katalogi i układ okien, a następnie "
+"bezpiecznie zamknij aplikację."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Otwórz terminal systemowy w bieżącym folderze"

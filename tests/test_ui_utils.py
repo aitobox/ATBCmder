@@ -22,6 +22,7 @@ def test_get_action_icon_command_fallback(qapp):
 
 
 def test_get_action_icon_not_found(qapp):
-    # Should return null QIcon if nonexistent
+    # Unknown stylish commands keep a readable initials fallback
     icon = get_action_icon("cm_Nonexistent", "nonexistent-icon")
-    assert icon.isNull()
+    from atbcmder.core.theme_manager import ThemeManager
+    assert icon.isNull() is (ThemeManager.instance().get_theme() != "stylish")

@@ -6,6 +6,54 @@ from atbcmder.ui.file_panel import FilePanel
 from atbcmder.core.theme_manager import ThemeManager
 
 
+@pytest.mark.parametrize("theme", ["stylish", "classic"])
+def test_collapsed_path_retranslation_keeps_current_button(qtbot, theme):
+    """The owning path bar refreshes its existing collapsed-button descriptions."""
+    from atbcmder.core import i18n
+    from atbcmder.ui.breadcrumb_bar import EllipsisButton
+
+    i18n.change_language("en")
+    ThemeManager.instance().apply(theme)
+    bar = MacBreadcrumbBar("/a/b/c/d/e/f/g/h")
+    qtbot.addWidget(bar)
+    bar.resize(250, 32)
+    bar._update_layout_for_width(250)
+    button = bar.findChildren(EllipsisButton)[0]
+    paths = list(button.collapsed_segments)
+    assert button.toolTip() == "Show hidden path segments"
+    for language, expected in (("zh_CN", "显示隐藏的路径段"),
+                               ("fr", "Afficher les segments de chemin masqués"),
+                               ("en", "Show hidden path segments")):
+        i18n.change_language(language)
+        bar.retranslate_ui()
+        assert bar.findChildren(EllipsisButton) == [button]
+        assert button.toolTip() == expected
+        assert button.accessibleName() == expected
+        assert button.collapsed_segments == paths
+
+
+def test_language_switch_refreshes_collapsed_path_in_main_window(qapp, qtbot, monkeypatch, tmp_path):
+    """The real application language callback reaches an already collapsed path."""
+    from atbcmder.core import i18n
+    from atbcmder.core.session_manager import SessionManager
+    from atbcmder.ui.breadcrumb_bar import EllipsisButton
+    from atbcmder.ui.main_window import MainWindow
+
+    monkeypatch.setattr(SessionManager, "SESSION_FILE", tmp_path / "session.xml")
+    i18n.change_language("en")
+    win = MainWindow()
+    qtbot.addWidget(win)
+    bar = win.left_panel.breadcrumb_bar
+    bar.set_path("/a/b/c/d/e/f/g/h")
+    bar._update_layout_for_width(250)
+    button = bar.findChildren(EllipsisButton)[0]
+    paths = list(button.collapsed_segments)
+    i18n.change_language("zh_CN")
+    assert button.toolTip() == "显示隐藏的路径段"
+    assert button.accessibleName() == "显示隐藏的路径段"
+    assert button.collapsed_segments == paths
+
+
 def test_mac_breadcrumb_bar(qtbot):
     bar = MacBreadcrumbBar("/Users/test/Documents")
     qtbot.addWidget(bar)
@@ -161,7 +209,7 @@ def test_breadcrumb_minimum_size_hint(qtbot):
     bar = MacBreadcrumbBar(deep_path)
     qtbot.addWidget(bar)
     assert bar.minimumSizeHint().width() <= 80
-    assert bar.minimumSizeHint().height() <= 28
+    assert bar.minimumSizeHint().height() <= max(32, bar.fontMetrics().height() + 16)
 
 
 def test_breadcrumb_deep_path_collapse(qtbot):

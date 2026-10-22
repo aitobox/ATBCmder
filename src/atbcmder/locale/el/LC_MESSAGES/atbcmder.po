@@ -14087,3 +14087,82 @@ msgstr "🔗 Σύνδεση"
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
 
+#. Refined default theme
+msgid "More"
+msgstr "Περισσότερα"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Η χωρητικότητα δεν είναι διαθέσιμη"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} ελεύθερα από {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} σε χρήση"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} διαθέσιμα"
+
+#. Refined default theme
+msgid "License"
+msgstr "Άδεια χρήσης"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Ανοίξτε το επιλεγμένο αρχείο σε πρόγραμμα προβολής μόνο για ανάγνωση. "
+"Υποστηρίζει επισήμανση σύνταξης, δεκαεξαδικό, εικόνες, σημάδια και "
+"προεπισκόπηση ήχου."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Ανοίξτε το επιλεγμένο αρχείο σε ενσωματωμένο πρόγραμμα επεξεργασίας κώδικα "
+"και κειμένου με αναζήτηση/αντικατάσταση, αριθμούς γραμμών και επεξεργασία "
+"πολλών καρτελών."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Αντιγράψτε επιλεγμένα αρχεία και φακέλους στον απέναντι πίνακα ή σε έναν "
+"προσαρμοσμένο στόχο με ουρά φόντου."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Μετακινήστε επιλεγμένα στοιχεία στον απέναντι πίνακα ή μετονομάστε επιτόπου "
+"χωρίς αντιγραφή δεδομένων σε δίσκους."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr ""
+"Δημιουργήστε έναν ή πολλούς ένθετους καταλόγους στην τρέχουσα διαδρομή."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Μετακινήστε τα επιλεγμένα αρχεία στον Κάδο απορριμμάτων του συστήματος. "
+"Κρατήστε πατημένο το Shift για οριστική διαγραφή."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Επαναφόρτωση περιεχομένων καταλόγου, χαρακτηριστικών αρχείων και στατιστικών"
+" αποθήκευσης δίσκου."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Αποθηκεύστε τις ενεργές καρτέλες, ανοίξτε τους καταλόγους και τη διάταξη "
+"παραθύρου και μετά κλείστε καθαρά την εφαρμογή."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Άνοιγμα τερματικού συστήματος στον τρέχοντα φάκελο"

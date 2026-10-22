@@ -14128,3 +14128,49 @@ msgstr "🔗 Connectez-vous"
 msgid "🗑 Delete"
 msgstr "🗑 Supprimer"
 
+#. Refined default theme
+msgid "More"
+msgstr "Plus"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Capacité indisponible"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} libres sur {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} utilisés"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} disponibles"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licence"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Copier les fichiers et dossiers sélectionnés vers le panneau opposé ou une "
+"cible personnalisée."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Créer un ou plusieurs dossiers imbriqués dans le chemin actuel."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Déplacer les fichiers sélectionnés vers la corbeille. Maintenez Maj pour "
+"supprimer définitivement."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "Recharger le contenu du dossier, les attributs et l'espace disque."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Ouvrir le terminal système dans le dossier actuel"

@@ -9,6 +9,7 @@ import inspect
 import logging
 import os
 import platform
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -18,17 +19,19 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import Qt, Signal, QPoint, QRect, QUrl, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
-from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QKeyEvent
+from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLineEdit, QPushButton, QLabel, QMessageBox, QDialog,
     QInputDialog, QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QProgressBar, QStatusBar,
-    QCheckBox, QDialogButtonBox, QSystemTrayIcon,
+    QCheckBox, QDialogButtonBox, QSystemTrayIcon, QLayout,
 )
 
 from ..core.config import Config
+from ..core.theme_manager import ThemeManager
+from ..core.toolbar_appearance import ToolbarMetrics
 from ..core import i18n
 from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
@@ -376,6 +379,7 @@ class SemanticCommandEdit(QLineEdit):
     completion_requested = Signal()        # Tab in semantic mode
     shell_tab_requested = Signal()         # Tab in shell mode (filename completion)
     completion_moved = Signal(int)
+    keyboard_exit_requested = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -383,6 +387,13 @@ class SemanticCommandEdit(QLineEdit):
         self._semantic_mode_getter = lambda: False
 
     def event(self, event: QEvent) -> bool:
+        if (event.type() == QEvent.Type.KeyPress and isinstance(event, QKeyEvent)
+                and (event.key() == Qt.Key.Key_Backtab or
+                     (event.key() == Qt.Key.Key_Tab and event.modifiers() & Qt.KeyboardModifier.ShiftModifier))):
+            self.focusNextPrevChild(False)
+            self.keyboard_exit_requested.emit()
+            event.accept()
+            return True
         if (
             event.type() == QEvent.Type.KeyPress
             and isinstance(event, QKeyEvent)
@@ -703,6 +714,8 @@ class MainWindow(QMainWindow):
             QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
         )
         self.cmd_line_layout = QHBoxLayout(self.cmd_line_widget)
+        self.cmd_line_layout.setSizeConstraint(QLayout.SizeConstraint.SetNoConstraint)
+        self.cmd_line_widget.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         self.cmd_line_layout.setContentsMargins(4, 1, 4, 1)
         self.cmd_line_layout.setSpacing(6)
         self.cmd_prompt = QLabel(self.cmd_line_widget)
@@ -725,6 +738,7 @@ class MainWindow(QMainWindow):
         self.cmd_edit.escape_pressed.connect(self._on_semantic_escape)
         self.cmd_edit.completion_requested.connect(self._accept_semantic_completion)
         self.cmd_edit.shell_tab_requested.connect(self._do_shell_tab_completion)
+        self.cmd_edit.keyboard_exit_requested.connect(lambda: self.active_panel.current_view().setFocus())
         self.cmd_edit.completion_moved.connect(self._move_semantic_completion)
         self.cmd_edit.textChanged.connect(self._update_semantic_completions)
         # Let SemanticCommandEdit know at runtime whether semantic mode is active
@@ -766,7 +780,7 @@ class MainWindow(QMainWindow):
 
         # Main layout construction
         self.cmd_line_widget.setVisible(
-            self._cfg.get("ui", "cmdline_visible", default=True)
+            self._cfg.get("ui", "cmdline_visible", default=False)
         )
         self.fkeys_widget.setVisible(
             self._cfg.get("ui", "function_keys_visible", default=True)
@@ -796,40 +810,37 @@ class MainWindow(QMainWindow):
         self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.main_toolbar)
 
         # Setup license status badge anchored to the far right of main_toolbar
-        self._license_badge = QLabel(self.main_toolbar)
+        self._license_badge = QToolButton(self.main_toolbar)
         self._license_badge.setCursor(Qt.PointingHandCursor)
-        self._license_badge.mousePressEvent = lambda e: self._open_paywall_dialog()
-
-        # Connect toolbar resize to keep the badge pinned to the far right
-        self._orig_toolbar_resize = self.main_toolbar.resizeEvent
-        self.main_toolbar.resizeEvent = self._on_main_toolbar_resize
+        self._license_badge.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self._license_badge.clicked.connect(self._open_paywall_dialog)
 
         from ..core.license_service import get_license_service, LicenseState
         self._license_svc = get_license_service()
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
 
-        # Setup overflow "»" button — shown when toolbar items are clipped due to narrow width
-        self._overflow_btn = QToolButton(self.main_toolbar)
-        self._overflow_btn.setObjectName("toolbar_overflow_btn")  # stable id for tests
-        self._overflow_btn.setText("»")
-        self._overflow_btn.setToolTip(tr("More toolbar actions"))
-        self._overflow_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self._overflow_btn.setAutoRaise(True)
-        self._overflow_btn.setStyleSheet(
-            "QToolButton { font-size: 14px; font-weight: bold; border: 1px solid transparent;"
-            " border-radius: 4px; padding: 1px 4px; background: transparent; }"
-            " QToolButton:hover { background: rgba(0,122,255,0.10); border-color: rgba(0,122,255,0.25); }"
-            " QToolButton::menu-indicator { width: 0px; }"  # hide the default arrow
-        )
-        self._overflow_btn.hide()
-        self._overflow_menu = QMenu(self._overflow_btn)
-        self._overflow_btn.setMenu(self._overflow_menu)
-
         # Setup status bar widget on toolbar
         from .system_tools.status_bar_widget import StatusBarWidget
         self.status_bar_widget = StatusBarWidget(self.main_toolbar)
         self._status_widget_visible = self._cfg.get("ui", "status_widget_visible", default=True)
+        self._toolbar_aux_actions = []
+        spacer = QWidget(self.main_toolbar)
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        for widget, label, callback in (
+            (spacer, "", None),
+            (self.status_bar_widget, tr("System Status (Click for details)"), self.status_bar_widget.toggle_popup),
+            (self._license_badge, tr("License"), self._open_paywall_dialog),
+        ):
+            action = QWidgetAction(self.main_toolbar)
+            action.setProperty("toolbar_aux", True)
+            action.setDefaultWidget(widget)
+            action.setText(label)
+            if callback:
+                action.triggered.connect(callback)
+            self._toolbar_aux_actions.append(action)
+        from .toolbar_layout import ToolbarLayoutController
+        self._toolbar_layout_controller = ToolbarLayoutController(self.main_toolbar, self.status_bar_widget, self._license_badge, self)
         self._position_toolbar_right_widgets()
         self._system_status_panel = None
         self._disk_analyze_panel = None
@@ -973,6 +984,16 @@ class MainWindow(QMainWindow):
         self._check_for_updates_on_startup()
         self._update_view_actions_state()
         self._init_complete = True
+        self._apply_footer_metrics()
+        ThemeManager.instance().theme_changed.connect(self._on_appearance_changed)
+
+    def _on_appearance_changed(self, theme: str) -> None:
+        if not getattr(self, "_init_complete", False):
+            return
+        self.apply_toolbar_appearance()
+        self.apply_middle_toolbar_appearance()
+        self._update_license_badge(self._license_svc.check())
+        self._apply_footer_metrics()
 
     def _update_global_hotkey_status(self) -> None:
         """Starts or stops the global hotkey listener based on configuration.
@@ -1113,6 +1134,8 @@ class MainWindow(QMainWindow):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._update_tracked_geometry()
+        if getattr(self, "_init_complete", False):
+            self._apply_footer_metrics()
 
     def _hide_to_tray(self) -> None:
         self._update_tracked_geometry()
@@ -1211,7 +1234,10 @@ class MainWindow(QMainWindow):
                     _icon_cache_clear()
                 except Exception:
                     pass
-                QTimer.singleShot(0, self.populate_toolbar)
+                if ThemeManager.instance().get_theme() != "stylish":
+                    QTimer.singleShot(0, self.populate_toolbar)
+        elif event.type() == QEvent.Type.FontChange and getattr(self, "_init_complete", False):
+            self._apply_footer_metrics()
         super().changeEvent(event)
 
     def _setup_mac_toolbar(self):
@@ -1374,6 +1400,8 @@ class MainWindow(QMainWindow):
 
             if hasattr(self, '_update_view_actions_state'):
                 self._update_view_actions_state()
+        if not panel.is_active:
+            panel.set_active_appearance(True)
 
     def _update_view_actions_state(self) -> None:
         if not self.active_panel:
@@ -1468,21 +1496,21 @@ class MainWindow(QMainWindow):
             metrics = self.cmd_prompt.fontMetrics()
             full_text = prefix + path + suffix
             full_width = metrics.horizontalAdvance(full_text)
-            prompt_width = min(self._COMMAND_PROMPT_MAX_WIDTH, max(1, full_width))
-            if full_width <= self._COMMAND_PROMPT_MAX_WIDTH:
+            maximum = min(self._COMMAND_PROMPT_MAX_WIDTH, max(80, self.width() - self.cmd_edit.minimumWidth() - 40))
+            if full_width <= maximum:
                 display_path = path
                 display_text = prefix + display_path + suffix
                 actual_width = metrics.horizontalAdvance(display_text)
             else:
                 path_width = max(
-                    1, self._COMMAND_PROMPT_MAX_WIDTH - metrics.horizontalAdvance(prefix + suffix)
+                    1, maximum - metrics.horizontalAdvance(prefix + suffix)
                 )
                 display_path = metrics.elidedText(
                     path, Qt.TextElideMode.ElideLeft, path_width
                 )
                 display_text = prefix + display_path + suffix
                 # For elided paths, set exactly to MAX_WIDTH (elide guarantees it fits)
-                actual_width = self._COMMAND_PROMPT_MAX_WIDTH
+                actual_width = maximum
             self.cmd_prompt.setFixedWidth(actual_width)
             self.cmd_prompt.setText(display_text)
 
@@ -1551,6 +1579,8 @@ class MainWindow(QMainWindow):
                     fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
                     update_rich_tooltip(btn, fkey_key)
 
+        self._apply_footer_metrics()
+
         # Retranslate status bars
         self.left_panel.current_model().update_status()
         self.right_panel.current_model().update_status()
@@ -1567,12 +1597,25 @@ class MainWindow(QMainWindow):
         if status_panel is not None and shiboken_is_valid(status_panel):
             status_panel.retranslate_ui()
 
+    def _toolbar_metrics(self) -> "ToolbarMetrics":
+        from ..core.toolbar_appearance import resolve_toolbar_metrics
+        from ..core.theme_manager import ThemeManager
+        return resolve_toolbar_metrics(
+            {"toolbar": self._cfg.get("toolbar"), "ui": self._cfg.get("ui")},
+            ThemeManager.instance().get_theme(),
+            captions=self._cfg.get("toolbar", "show_captions", default=False),
+        )
+
     def populate_toolbar(self) -> None:
         """Populate or rebuild toolbar actions, support translation and spacers."""
         # Clean up old actions and associated widgets to prevent memory leaks.
         # Also clear _cmd_actions to avoid holding stale references to deleted
         # C++ QAction objects which would cause RuntimeError on next access.
         for action in self.main_toolbar.actions():
+            if action.property("toolbar_aux"):
+                continue
+            if action.menu():
+                _safe_delete_later(action.menu())
             widget = self.main_toolbar.widgetForAction(action)
             if widget:
                 if hasattr(self, "status_bar_widget") and widget is self.status_bar_widget:
@@ -1598,34 +1641,6 @@ class MainWindow(QMainWindow):
                     spacer = QWidget()
                     spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
                     self.main_toolbar.addWidget(spacer)
-                elif item.item_type == "menu":
-                    btn = QToolButton(self)
-                    btn.setText(item.tooltip or "")
-                    if item.icon_name:
-                        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=38))
-                        if not self._cfg.get("toolbar", "custom_size_set", default=False) and icon_sz <= 24:
-                            icon_sz = 38
-                        btn.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
-                    btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-                    menu = QMenu(btn)
-                    for child in item.children:
-                        action = self._create_toolbar_action(child, menu)
-                        if action:
-                            menu.addAction(action)
-                    btn.setMenu(menu)
-                    btn.setToolTip("")
-                    cid = item.command_id
-                    data = get_tooltip_data(cid) if cid else None
-                    if not data and item.tooltip:
-                        data = TooltipData(
-                            title=tr(item.tooltip),  # i18n: dynamic
-                            description="",
-                            shortcut="",
-                            doc_url="https://cmder.aitobox.com/docs",
-                        )
-                    if data:
-                        attach_rich_tooltip(btn, data)
-                    self.main_toolbar.addWidget(btn)
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:
@@ -1645,8 +1660,16 @@ class MainWindow(QMainWindow):
                                 )
                             if data:
                                 attach_rich_tooltip(tb_widget, data)
+                            else:
+                                tb_widget.setAccessibleName(action.text())
+                                tb_widget.setAccessibleDescription(action.statusTip())
+                            if action.menu() and isinstance(tb_widget, QToolButton):
+                                tb_widget.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
 
-        # Position right-side HUD widgets (System Status capsule & License badge)
+        for auxiliary in getattr(self, "_toolbar_aux_actions", []):
+            self.main_toolbar.addAction(auxiliary)
+
+        # Qt now owns placement and overflow for all actions.
         self._position_toolbar_right_widgets()
 
         if hasattr(self, '_update_view_actions_state'):
@@ -1660,26 +1683,13 @@ class MainWindow(QMainWindow):
         self.toolbar_mgr.load()
         self.populate_toolbar()
 
-        icon_size = int(self._cfg.get("toolbar", "icon_size", default=38))
-        bar_size = int(self._cfg.get("toolbar", "bar_size", default=42))
-
-        if not self._cfg.get("toolbar", "custom_size_set", default=False):
-            if icon_size <= 24:
-                icon_size = 38
-                self._cfg.set("toolbar", "icon_size", 38)
-            if bar_size <= 24:
-                bar_size = 42
-                self._cfg.set("toolbar", "bar_size", 42)
-
-        self.main_toolbar.setIconSize(QSize(icon_size, icon_size))
+        metrics = self._toolbar_metrics()
+        self.main_toolbar.setIconSize(QSize(metrics.icon_size, metrics.icon_size))
         show_captions = self._cfg.get("toolbar", "show_captions", default=False)
-
-        # Ensure height comfortably accommodates icon_size, button padding, and any captions
-        min_h = max(44, bar_size + 8, icon_size + 14)
-        if show_captions:
-            min_h = max(min_h, icon_size + 30)
-        self.main_toolbar.setMinimumHeight(min_h)
-        self.main_toolbar.setMaximumHeight(min_h)
+        self.main_toolbar.setMinimumHeight(metrics.height)
+        self.main_toolbar.setMaximumHeight(16777215)
+        if ThemeManager.instance().get_theme() == "stylish" and self.main_toolbar.layout():
+            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
 
         if show_captions:
             self.main_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
@@ -1691,6 +1701,17 @@ class MainWindow(QMainWindow):
             self.main_toolbar.setStyleSheet("QToolButton { border: 1px solid gray; border-radius: 2px; background: #e0e0e0; margin: 2px; }")
         else:
             self.main_toolbar.setStyleSheet("")
+
+        if not metrics.custom and ThemeManager.instance().get_theme() == "stylish":
+            # Preserve hit areas without widening buttons with text captions.
+            button_padding = "5px 4px" if show_captions else "5px 6px"
+            self.main_toolbar.setStyleSheet(
+                self.main_toolbar.styleSheet()
+                + f"QToolBar {{ padding: 0px; }} QToolButton {{ padding: {button_padding}; }}"
+            )
+            self.main_toolbar.layout().setContentsMargins(0, 0, 0, 0)
+
+        self._position_toolbar_right_widgets()
 
     def populate_middle_toolbar(self) -> None:
         if hasattr(self, 'middle_toolbar_bar'):
@@ -1713,11 +1734,10 @@ class MainWindow(QMainWindow):
             a.setSeparator(True)
             return a
 
-        icon_sz = int(self._cfg.get("toolbar", "icon_size", default=38)) if hasattr(self, "_cfg") and self._cfg else 38
-        if hasattr(self, "_cfg") and self._cfg and not self._cfg.get("toolbar", "custom_size_set", default=False) and icon_sz <= 24:
-            icon_sz = 38
+        icon_sz = self._toolbar_metrics().icon_size
         if item.item_type == "menu":
-            menu = QMenu(item.tooltip or "", parent)
+            label = tr("More") if item.tooltip == "More" and not item.label_override else tr(item.label_override or item.tooltip or "")  # i18n: dynamic
+            menu = QMenu(label, parent)
             if item.icon_name:
                 menu.setIcon(get_action_icon(item.command_id or "", item.icon_name, size=icon_sz))
             for child in item.children:
@@ -1729,7 +1749,7 @@ class MainWindow(QMainWindow):
         if item.command_id is None and item.item_type not in ("separator", "menu", "spacer"):
             return None
 
-        icon = get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
+        icon = QIcon(item.icon_path) if item.icon_path else get_action_icon(item.command_id or "", item.icon_name, size=icon_sz)
         if icon.isNull() and (item.label_override or item.tooltip or item.command_id):
             fallback_text = item.label_override or item.tooltip or item.command_id or ""
             icon = generate_fallback_icon(fallback_text, size=icon_sz)
@@ -1737,7 +1757,7 @@ class MainWindow(QMainWindow):
         # Use description for tooltip/statustip if possible
         description = item.tooltip
         if not description and item.command_id:
-            global_info = get_registry().get_info(item.command_id)
+            global_info = get_registry().get_info(CMD_ALIASES.get(item.command_id, item.command_id))
             if global_info and global_info.description:
                 description = global_info.description
         if not description:
@@ -1788,7 +1808,14 @@ class MainWindow(QMainWindow):
             status=LogStatus.INFORMATION,
             respect_status_filter=False,
         )
-        detached_result = QProcess.startDetached(command, args.split())
+        try:
+            template = item.command_args or ""
+            parts = QProcess.splitCommand(template) if sys.platform == "win32" else shlex.split(template)
+            arguments = [expand_macros(part, active_path, inactive_path, sel_name) for part in parts]
+        except ValueError as exc:
+            QMessageBox.warning(self, tr("Error"), str(exc))
+            return
+        detached_result = QProcess.startDetached(command, arguments)
         if isinstance(detached_result, tuple):
             success = bool(detached_result[0])
         else:
@@ -2078,6 +2105,7 @@ class MainWindow(QMainWindow):
         act_search.triggered.connect(self.cmd_Search)
         commands_menu.addAction(act_search)
         add_act("cm_Search", act_search)
+        self._cmd_actions.setdefault("cm_FileSearch", []).append(act_search)
 
         act_hotlist = QAction(tr("Directory &Hotlist"), self)
         act_hotlist.triggered.connect(self.cmd_DirHotList)
@@ -2227,7 +2255,7 @@ class MainWindow(QMainWindow):
 
         act_show_semantic = QAction(tr("Show/Hide Semantic Command"), self, checkable=True)
         act_show_semantic.setChecked(
-            self._cfg.get("ui", "cmdline_visible", default=True)
+            self._cfg.get("ui", "cmdline_visible", default=False)
         )
         act_show_semantic.triggered.connect(self.cmd_VisSemanticCommand)
         show_menu.addAction(act_show_semantic)
@@ -2920,6 +2948,12 @@ class MainWindow(QMainWindow):
                 )
                 menu.addAction(act_analyze_bg)
 
+        menu.addSeparator()
+        act_terminal = QAction(get_action_icon("cm_RunTerm"), tr("Open System Terminal Here"), menu)
+        act_terminal.setEnabled(model is not None)
+        act_terminal.triggered.connect(lambda checked=False, p=panel: self.cmd_RunTerm(panel=p))
+        menu.addAction(act_terminal)
+
         if exec_menu and pos is not None:
             menu.exec(pos)
         return menu
@@ -2940,12 +2974,32 @@ class MainWindow(QMainWindow):
         for initial_label, msgid, _tip_desc, slot in fkeys:
             btn = QPushButton(initial_label, getattr(self, "fkeys_widget", self))
             btn.setObjectName("FKeyButton")
-            btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+            btn.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            btn.setMinimumWidth(0)
+            btn.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             btn.clicked.connect(slot)
             self.fkeys_layout.addWidget(btn)
             fkey_key = msgid if msgid.startswith("fkey_") else f"fkey_{msgid.split()[0]}"
             attach_rich_tooltip(btn, fkey_key)
             self._fkey_buttons.append((msgid, btn))
+
+    def _apply_footer_metrics(self) -> None:
+        if not hasattr(self, "cmd_edit") or not hasattr(self, "_fkey_buttons"):
+            return
+        from .typography import font_for
+        base = self._cfg.get("ui", "font_size", default=14)
+        self.cmd_edit.setFont(font_for("control", base))
+        self.cmd_edit.setMinimumHeight(max(28, self.cmd_edit.fontMetrics().height() + 10))
+        self.cmd_prompt.setFont(font_for("caption", base))
+        for _, button in self._fkey_buttons:
+            button.setFont(font_for("caption", base))
+            button.setMinimumHeight(max(28, button.fontMetrics().height() + 10))
+        count = len(self._fkey_buttons)
+        available = max(1, (self.width() - 32 - self.fkeys_layout.spacing() * (count - 1)) // max(1, count))
+        compact = any(button.fontMetrics().horizontalAdvance(tr(msgid)) + 20 > available for msgid, button in self._fkey_buttons)  # i18n: dynamic
+        for msgid, button in self._fkey_buttons:
+            button.setText(msgid.split()[0] if compact else tr(msgid))  # i18n: dynamic
+        self._update_cmd_prompt()
 
     def _toggle_show_hidden(self, checked: bool | None = None) -> None:
         if checked is None:
@@ -4165,7 +4219,6 @@ class MainWindow(QMainWindow):
             bg_layout.addWidget(self._audio_restore_btn)
 
             self.right_panel.bg_ops_container.layout().addWidget(self._audio_bg_widget)
-            self.right_panel.bg_ops_container.setVisible(True)
 
             self._audio_marquee_timer = QTimer(self)
             self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
@@ -4185,7 +4238,6 @@ class MainWindow(QMainWindow):
             self._audio_marquee_timer.start(250)
 
         else:
-            self._audio_bg_widget.setVisible(True)
             self._audio_marquee_timer.start(250)
             if self._active_audio_player:
                 self._update_audio_play_btn_state(self._active_audio_player.player.playbackState())
@@ -4193,6 +4245,9 @@ class MainWindow(QMainWindow):
                 from atbcmder.ui.audio_player_dialog import extract_audio_metadata
                 title, artist, _, _ = extract_audio_metadata(current_file)
                 self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+
+        self._audio_bg_widget.show()
+        self._sync_background_indicators_visibility()
 
     def _update_audio_play_btn_state(self, state: QMediaPlayer.PlaybackState) -> None:
         if hasattr(self, '_audio_play_btn'):
@@ -4225,6 +4280,7 @@ class MainWindow(QMainWindow):
             if hasattr(self, '_audio_bg_widget'):
                 self._audio_marquee_timer.stop()
                 self._audio_bg_widget.setVisible(False)
+                self._sync_background_indicators_visibility()
                 # Disconnect the state changed signal so it doesn't leak memory on multiple hides/shows
                 try:
                     self._active_audio_player.player.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
@@ -4237,8 +4293,11 @@ class MainWindow(QMainWindow):
             self._audio_marquee_timer.stop()
             _safe_delete_later(self._audio_marquee_timer)
             delattr(self, '_audio_marquee_timer')
+            self.right_panel.bg_ops_container.layout().removeWidget(self._audio_bg_widget)
+            self._audio_bg_widget.hide()
             _safe_delete_later(self._audio_bg_widget)
             delattr(self, '_audio_bg_widget')
+        self._sync_background_indicators_visibility()
 
     def cmd_SpotlightSearch(self) -> None:
         """Run a macOS Spotlight search via mdfind and navigate to results.
@@ -4516,7 +4575,6 @@ class MainWindow(QMainWindow):
         # Add to the right panel's bg_ops_container (rightmost in drive bar)
         bg_parent = self.right_panel.bg_ops_container
         bg_parent.layout().addWidget(container)
-        bg_parent.setVisible(True)
 
         # Track the backgrounded operation
         bg_entry = {
@@ -4528,6 +4586,7 @@ class MainWindow(QMainWindow):
             "progress_bar": mini_bar,
         }
         self._background_ops.append(bg_entry)
+        self._sync_background_indicators_visibility()
 
         # Connect worker progress to update the mini bar and tooltip
         if hasattr(worker, "progress_detailed"):
@@ -4592,6 +4651,13 @@ class MainWindow(QMainWindow):
             dialog.raise_()
             dialog.activateWindow()
 
+    def _sync_background_indicators_visibility(self) -> None:
+        """Keep the shared container visible for transfers or background audio."""
+        audio = getattr(self, "_audio_bg_widget", None)
+        # isVisible() would also be false when the shared parent was hidden.
+        audio_backgrounded = audio is not None and shiboken_is_valid(audio) and not audio.isHidden()
+        self.right_panel.bg_ops_container.setVisible(bool(self._background_ops) or audio_backgrounded)
+
     def _remove_bg_indicator(self, entry: dict) -> None:
         """Remove a background indicator from the right panel's drive bar."""
         # Mark as dead so the progress lambda stops touching deleted widgets.
@@ -4604,14 +4670,13 @@ class MainWindow(QMainWindow):
         if container:
             bg_parent = self.right_panel.bg_ops_container
             bg_parent.layout().removeWidget(container)
+            container.hide()
             _safe_delete_later(container)
 
         if entry in self._background_ops:
             self._background_ops.remove(entry)
 
-        # Hide the container if no more background ops
-        if not self._background_ops:
-            self.right_panel.bg_ops_container.setVisible(False)
+        self._sync_background_indicators_visibility()
 
     def _execute_copy_move(
         self,
@@ -5002,6 +5067,8 @@ class MainWindow(QMainWindow):
         # Refresh toolbar appearance (icon size, bar size, flat buttons, captions).
         self.apply_toolbar_appearance()
         self.apply_middle_toolbar_appearance()
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_Options(self, initial_page: str = None) -> None:
         dlg = OptionsDialog(self)
@@ -5242,8 +5309,12 @@ class MainWindow(QMainWindow):
     def cmd_TransferRight(self) -> None:
         pass
 
-    def cmd_RunTerm(self) -> None:
-        path = self.active_panel.current_model().current_path
+    def cmd_RunTerm(self, *, panel: FilePanel | None = None) -> None:
+        target_panel = panel if panel is not None else self.active_panel
+        model = target_panel.current_model() if target_panel else None
+        if model is None:
+            return
+        path = model.current_path
         from ..platform.terminal import resolve_terminal_cwd
         cwd, hint_msg = resolve_terminal_cwd(path)
         if hint_msg:
@@ -6110,6 +6181,8 @@ class MainWindow(QMainWindow):
             font = self.font()
             font.setPointSize(new_size)
             self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_MainFontZoomOut(self) -> None:
         size = self._cfg.get("ui", "font_size", default=14)
@@ -6126,6 +6199,8 @@ class MainWindow(QMainWindow):
             font = self.font()
             font.setPointSize(new_size)
             self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
 
     def cmd_HorizontalFilePanels(self, checked: bool | None = None) -> None:
         if not isinstance(checked, bool):
@@ -7294,7 +7369,6 @@ class MainWindow(QMainWindow):
 
         bg_parent = self.right_panel.bg_ops_container
         bg_parent.layout().addWidget(container)
-        bg_parent.setVisible(True)
 
         bg_entry = {
             "worker": worker,
@@ -7305,6 +7379,7 @@ class MainWindow(QMainWindow):
             "progress_bar": mini_bar,
         }
         self._background_ops.append(bg_entry)
+        self._sync_background_indicators_visibility()
 
         # Connect dialog's progress_updated to update the mini bar.
         # Signal: progress_updated(bytes_done: float, bytes_total: float, current_file: str)
@@ -8478,96 +8553,15 @@ class MainWindow(QMainWindow):
         dlg = PaywallDialog(self)
         dlg.exec()
 
-    def _on_main_toolbar_resize(self, event) -> None:
-        if hasattr(self, "_orig_toolbar_resize") and self._orig_toolbar_resize:
-            self._orig_toolbar_resize(event)
-        self._position_toolbar_right_widgets()
-
     def _position_toolbar_right_widgets(self) -> None:
-        """Position HUD widgets (license badge & system status capsule) on the right side of main_toolbar.
-
-        Also detects clipped toolbar actions and shows/hides the overflow ">>" button accordingly.
-        """
-        if not hasattr(self, "main_toolbar") or self.main_toolbar is None:
-            return
-
-        tb_w = self.main_toolbar.width()
-        tb_h = self.main_toolbar.height()
-        right_offset = 8
-
-        # 1. License badge (pinned to the far right)
-        if hasattr(self, "_license_badge") and self._license_badge is not None and not self._license_badge.isHidden():
-            self._license_badge.adjustSize()
-            b_w = self._license_badge.width()
-            b_h = self._license_badge.height()
-            self._license_badge.move(max(0, tb_w - right_offset - b_w), max(0, (tb_h - b_h) // 2))
-            self._license_badge.raise_()
-            right_offset += b_w + 8
-
-        # 2. System status capsule (pinned immediately to the left of the license badge)
-        if hasattr(self, "status_bar_widget") and self.status_bar_widget is not None:
-            if getattr(self, "_status_widget_visible", True):
-                self.status_bar_widget.adjustSize()
-                sb_w = self.status_bar_widget.width()
-                sb_h = self.status_bar_widget.height()
-                self.status_bar_widget.move(max(0, tb_w - right_offset - sb_w), max(0, (tb_h - sb_h) // 2))
-                self.status_bar_widget.show()
-                self.status_bar_widget.raise_()
-                right_offset += sb_w + 8
-            else:
-                self.status_bar_widget.hide()
-
-        # 3. Overflow ">>" button — detect clipped actions, position left of HUD widgets
-        if hasattr(self, "_overflow_btn") and self._overflow_btn is not None:
-            # The right boundary that toolbar buttons must not exceed
-            available_right = tb_w - right_offset - 4
-
-            # Collect actions that are visually clipped (their widget lies beyond the available area)
-            overflow_actions: list = []
-            if tb_w > 0:
-                for action in self.main_toolbar.actions():
-                    if action.isSeparator():
-                        continue
-                    widget = self.main_toolbar.widgetForAction(action)
-                    if widget is None:
-                        # Spacer or similar — check by geometry via action geometry
-                        geo = self.main_toolbar.actionGeometry(action)
-                        if geo.right() > available_right:
-                            # spacers beyond boundary: nothing to add to menu, just skip
-                            pass
-                        continue
-                    # Widget is clipped if its right edge exceeds the available boundary
-                    if widget.geometry().right() > available_right:
-                        overflow_actions.append(action)
-
-            if overflow_actions:
-                # Rebuild overflow menu fresh each time to stay in sync
-                self._overflow_menu.clear()
-                for action in overflow_actions:
-                    # Clone action into menu: reuse icon, text, tooltip, and connection
-                    menu_action = self._overflow_menu.addAction(action.icon(), action.text() or action.toolTip())
-                    menu_action.setToolTip(action.toolTip())
-                    menu_action.setEnabled(action.isEnabled())
-                    # Connect to the same triggered signal handler
-                    menu_action.triggered.connect(action.trigger)
-
-                # Size and position the overflow button
-                self._overflow_btn.adjustSize()
-                ov_w = max(self._overflow_btn.width(), 28)
-                ov_h = min(self._overflow_btn.height(), tb_h - 4)
-                self._overflow_btn.setFixedSize(ov_w, ov_h)
-                self._overflow_btn.move(max(0, tb_w - right_offset - ov_w - 4), max(0, (tb_h - ov_h) // 2))
-                self._overflow_btn.show()
-                self._overflow_btn.raise_()
-                right_offset += ov_w + 8
-            else:
-                self._overflow_btn.hide()
-
-        # Update toolbar layout contents margin so standard action buttons do not overlap
-        if self.main_toolbar.layout():
-            m = self.main_toolbar.layout().contentsMargins()
-            if m.right() != right_offset:
-                self.main_toolbar.layout().setContentsMargins(m.left(), m.top(), right_offset, m.bottom())
+        """Refresh compactness; QToolBar handles placement and overflow."""
+        auxiliary = getattr(self, "_toolbar_aux_actions", [])
+        if auxiliary:
+            auxiliary[1].setVisible(getattr(self, "_status_widget_visible", True))
+            auxiliary[2].setVisible(bool(self._license_badge.property("license_available")))
+        controller = getattr(self, "_toolbar_layout_controller", None)
+        if controller:
+            controller.update()
 
     def _position_license_badge(self) -> None:
         """Compatibility wrapper for _position_toolbar_right_widgets."""
@@ -8578,12 +8572,13 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "_license_badge") or self._license_badge is None:
             return
 
+        self._license_badge.setProperty("license_available", state in (LicenseState.LICENSED, LicenseState.TRIAL_ACTIVE, LicenseState.TRIAL_EXPIRED))
         if state == LicenseState.LICENSED:
             self._license_badge.setText(f" 🟢 {tr('Pro')} ")
             self._license_badge.setToolTip(tr("ATBCmder Pro (Lifetime License) — Click to view"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; margin: 0; }"
-                "QLabel:hover { background: #a7f3d0; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; margin: 0; }"
+                "QToolButton:hover { background: #a7f3d0; }"
             )
             self._license_badge.setVisible(True)
         elif state == LicenseState.TRIAL_ACTIVE:
@@ -8591,21 +8586,26 @@ class MainWindow(QMainWindow):
             self._license_badge.setText(f" 🟡 {safe_tr('Trial: %d days', days)} ")
             self._license_badge.setToolTip(tr("Trial Period — Click to buy or manage license"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin: 0; }"
-                "QLabel:hover { background: #fde68a; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin: 0; }"
+                "QToolButton:hover { background: #fde68a; }"
             )
             self._license_badge.setVisible(True)
         elif state == LicenseState.TRIAL_EXPIRED:
             self._license_badge.setText(f" 🔴 {tr('Trial Expired - Buy Pro')} ")
             self._license_badge.setToolTip(tr("Trial Expired — Click to buy license"))
             self._license_badge.setStyleSheet(
-                "QLabel { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; margin: 0; }"
-                "QLabel:hover { background: #fecaca; }"
+                "QToolButton { padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; margin: 0; }"
+                "QToolButton:hover { background: #fecaca; }"
             )
             self._license_badge.setVisible(True)
         else:
             self._license_badge.setVisible(False)
 
+        if ThemeManager.instance().get_theme() == "stylish":
+            t = ThemeManager.instance().tokens()
+            self._license_badge.setText(self._license_badge.text().strip())
+            self._license_badge.setStyleSheet(f"QToolButton {{ color: {t.secondary}; background: transparent; border: 1px solid transparent; padding: 3px 8px; }} QToolButton:focus {{ border-color: {t.focus}; }} QToolButton:hover {{ background: {t.hover}; }}")
+        self._license_badge.setAccessibleName(self._license_badge.toolTip() or tr("License"))
         self._position_license_badge()
 
     def _should_quit_after_close(self) -> bool:

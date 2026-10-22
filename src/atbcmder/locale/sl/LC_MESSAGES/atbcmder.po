@@ -13926,3 +13926,79 @@ msgstr "🔗 Povežite se"
 msgid "🗑 Delete"
 msgstr "🗑 Izbriši"
 
+#. Refined default theme
+msgid "More"
+msgstr "Več"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "Podatek o zmogljivosti ni na voljo"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{free} prosto od {total}"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} uporabljeno"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} na voljo"
+
+#. Refined default theme
+msgid "License"
+msgstr "Licenca"
+
+msgid ""
+"Open selected file in read-only viewer. Supports syntax highlighting, hex, "
+"images, markdown, and audio preview."
+msgstr ""
+"Odpri izbrano datoteko v pregledovalniku samo za branje. Podpira označevanje"
+" sintakse, hex, slike, markdown in predogled zvoka."
+
+msgid ""
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
+msgstr ""
+"Odprite izbrano datoteko v vgrajenem urejevalniku kode in besedila z "
+"iskanjem/zamenjavo, številkami vrstic in urejanjem z več zavihki."
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr ""
+"Kopirajte izbrane datoteke in mape na nasprotno ploščo ali cilj po meri s "
+"čakalno vrsto v ozadju."
+
+msgid ""
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
+msgstr ""
+"Premaknite izbrane elemente na nasprotno ploščo ali preimenujte na mestu "
+"brez kopiranja podatkov na diske."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "Na trenutni poti ustvarite enega ali več ugnezdenih imenikov."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr ""
+"Premaknite izbrane datoteke v sistemski koš. Držite Shift za trajno "
+"brisanje."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr ""
+"Ponovno naloži vsebino imenika, atribute datotek in statistiko shranjevanja "
+"diska."
+
+msgid ""
+"Save active tabs, open directories, and window layout, then cleanly quit the"
+" application."
+msgstr ""
+"Shranite aktivne zavihke, odprte imenike in postavitev oken, nato čisto "
+"zaprite aplikacijo."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "Odpri sistemski terminal v trenutni mapi"

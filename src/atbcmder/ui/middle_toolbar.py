@@ -150,7 +150,8 @@ class MiddleToolBarWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         is_dark = ThemeManager.instance().is_dark()
-        border_color = "#38383A" if is_dark else "#D8DFE8"
+        tokens = ThemeManager.instance().tokens()
+        border_color = tokens.separator if ThemeManager.instance().get_theme() == "stylish" else ("#38383A" if is_dark else "#D8DFE8")
 
         if is_horizontal:
             self.setFixedHeight(32)
@@ -193,6 +194,9 @@ class MiddleToolBarWidget(QWidget):
                     background: {bg_grad};
                 }}
             """)
+
+        if ThemeManager.instance().get_theme() == "stylish":
+            self.setStyleSheet(f"MiddleToolBarWidget {{ background: {tokens.window}; border: none; }}")
 
         # If toolbar was previously populated, re-populate to properly adjust layout and stretches for orientation
         if getattr(self, "_last_toolbar_def", None) is not None and getattr(self, "_last_command_executor", None) is not None:
@@ -482,7 +486,10 @@ class MiddleToolBarWidget(QWidget):
                 w_btn.setToolButtonStyle(
                     Qt.ToolButtonStyle.ToolButtonTextUnderIcon if show_captions
                     else Qt.ToolButtonStyle.ToolButtonIconOnly)
-                if flat_buttons:
+                if ThemeManager.instance().get_theme() == "stylish":
+                    t = ThemeManager.instance().tokens()
+                    w_btn.setStyleSheet(f"QToolButton {{ border: 1px solid transparent; background: transparent; border-radius: 5px; }} QToolButton:hover {{ background: {t.hover}; }} QToolButton:focus {{ border-color: {t.focus}; }}")
+                elif flat_buttons:
                     w_btn.setStyleSheet(
                         "QToolButton { border: 1px solid transparent; background: transparent;"
                         " border-radius: 4px; }"

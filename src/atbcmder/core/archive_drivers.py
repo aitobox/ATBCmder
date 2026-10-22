@@ -1,13 +1,16 @@
-import os
-import sys
-import zipfile
-import tarfile
-import stat
-import datetime
+"""Archive drivers with shared filename decoding and safe member extraction."""
+
 import calendar
+import datetime
+import errno
+import os
+import stat
 import struct
+import sys
+import tarfile
+import zipfile
 import zlib
-import shutil
+from copy import copy
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -40,12 +43,7 @@ def parse_unicode_path_extra(extra_bytes: bytes, standard_filename_bytes: bytes)
                 expected_crc = zlib.crc32(standard_filename_bytes) & 0xffffffff
                 if name_crc == expected_crc:
                     try:
-                        return unicode_name_bytes.decode("utf-8")
-                    except UnicodeDecodeError:
-                        pass
-                else:
-                    try:
-                        return unicode_name_bytes.decode("utf-8")
+                        return unicode_name_bytes.decode("utf-8").split("\x00", 1)[0]
                     except UnicodeDecodeError:
                         pass
     return None
@@ -64,7 +62,7 @@ def decode_zip_filename(info: zipfile.ZipInfo) -> str:
 
     raw_bytes: bytes | None = None
     try:
-        raw_bytes = info.filename.encode("cp437")
+        raw_bytes = info.orig_filename.encode("cp437")
     except (UnicodeEncodeError, AttributeError):
         raw_bytes = None
 
@@ -78,7 +76,7 @@ def decode_zip_filename(info: zipfile.ZipInfo) -> str:
         encodings = ("utf-8", "gb18030", "big5", "shift_jis", "cp437")
         for enc in encodings:
             try:
-                return raw_bytes.decode(enc)
+                return raw_bytes.decode(enc).split("\x00", 1)[0]
             except UnicodeDecodeError:
                 continue
 
@@ -193,7 +191,10 @@ class ZipDriver(ArchiveDriver):
         members = []
         for info in self.arc.infolist():
             decoded_name = decode_zip_filename(info)
-            info.filename = decoded_name
+            # Keep the archive's lookup table and original header name intact.
+            # Conflict resolution may rename this member without changing them.
+            decoded_info = copy(info)
+            decoded_info.filename = decoded_name
             mtime = 0.0
             if info.date_time:
                 try:
@@ -207,21 +208,41 @@ class ZipDriver(ArchiveDriver):
             members.append(ArchiveMember(
                 name=decoded_name,
                 size=info.file_size,
-                is_dir=info.is_dir() and not is_lnk,
-                original_obj=info,
+                is_dir=decoded_info.is_dir() and not is_lnk,
+                original_obj=decoded_info,
                 mtime=mtime
             ))
         return members
         
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
         info = member.original_obj
-        dest_path = os.path.join(dest, member.name)
+        info.filename = member.name
+        is_link = stat.S_ISLNK(getattr(info, "external_attr", 0) >> 16)
+        # Match zipfile/pyzipper's output path before checking parent symlinks.
+        arcname = member.name.replace("/", os.path.sep)
+        if os.path.altsep:
+            arcname = arcname.replace(os.path.altsep, os.path.sep)
+        arcname = os.path.splitdrive(arcname)[1]
+        invalid_parts = ("", os.path.curdir, os.path.pardir)
+        arcname = os.path.sep.join(part for part in arcname.split(os.path.sep) if part not in invalid_parts)
+        if os.path.sep == "\\":
+            arcname = self.arc._sanitize_windows_name(arcname, os.path.sep)
+        dest_path = os.path.normpath(os.path.join(dest, arcname))
+        dest_root = os.path.realpath(dest)
+        # Replacing a link does not follow its final target; writing a file does.
+        checked_path = os.path.dirname(dest_path) if is_link else dest_path
+        try:
+            inside_destination = os.path.commonpath((dest_root, os.path.realpath(checked_path))) == dest_root
+        except ValueError:
+            inside_destination = False
+        if not inside_destination:
+            raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member.name)
 
         if member.is_dir:
-            os.makedirs(dest_path, exist_ok=True)
+            self.arc.extract(info, dest)
             return
 
-        if hasattr(info, 'external_attr') and stat.S_ISLNK(info.external_attr >> 16):
+        if is_link:
             target = self.arc.read(info).decode("utf-8", errors="replace")
             os.makedirs(os.path.dirname(dest_path), exist_ok=True)
             if os.path.lexists(dest_path):
@@ -229,9 +250,8 @@ class ZipDriver(ArchiveDriver):
             os.symlink(target, dest_path)
             return
 
-        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-        with self.arc.open(info, "r") as src_f, open(dest_path, "wb") as dst_f:
-            shutil.copyfileobj(src_f, dst_f)
+        # Retain ZIP path sanitization as well as decoding and password support.
+        dest_path = self.arc.extract(info, dest)
 
         if member.mtime > 0:
             try:
@@ -296,6 +316,7 @@ class TarDriver(ArchiveDriver):
         for info in self.arc.getmembers():
             decoded_name = decode_tar_filename(info.name)
             info.name = decoded_name
+            info.linkname = decode_tar_filename(info.linkname)
             members.append(ArchiveMember(
                 name=decoded_name,
                 size=info.size,

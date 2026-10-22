@@ -13608,3 +13608,45 @@ msgstr "🔗 연결"
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
 
+#. Refined default theme
+msgid "More"
+msgstr "더 보기"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "용량을 확인할 수 없음"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "전체 {total} 중 {free} 사용 가능"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} 사용 중"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} 사용 가능"
+
+#. Refined default theme
+msgid "License"
+msgstr "라이선스"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다."
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다."
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 영구 삭제됩니다."
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침합니다."
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "현재 폴더에서 시스템 터미널 열기"

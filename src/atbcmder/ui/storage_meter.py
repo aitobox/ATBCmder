@@ -1,113 +1,91 @@
-"""Modern macOS-style visual storage capacity meter widget."""
+"""Accessible decimal capacity summaries, including unknown and used-only quotas."""
 from __future__ import annotations
 
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QProgressBar, QLabel
-from PySide6.QtCore import Qt, QSize
+from PySide6.QtCore import QLocale, QSize, Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QWidget
+
+from ..core.i18n import current_language, tr
+from ..core.theme_manager import ThemeManager
+from ..core.theme_tokens import ensure_contrast
+from .typography import font_for
+
+
+def _format_capacity(size_bytes: int) -> str:
+    divisor, unit = (10**12, "TB") if size_bytes >= 10**12 else (10**9, "GB")
+    locale = QLocale(current_language())
+    return f"{locale.toString(max(0, size_bytes) / divisor, 'f', 1)} {unit}"
 
 
 class MacStorageMeter(QWidget):
-    """Visual storage capacity meter featuring a mini progress bar and text summary."""
-
-    def minimumSizeHint(self) -> QSize:
-        return QSize(66, 16)
+    """Compact visual meter with a complete, independently readable description."""
+    description_changed = Signal(str)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self._used_bytes = 0
-        self._total_bytes = 0
-        self._pct = 0
-        self._display_text = ""
-
-        self._layout = QHBoxLayout(self)
-        self._layout.setContentsMargins(0, 0, 0, 0)
-        self._layout.setSpacing(6)
-        self._layout.setAlignment(Qt.AlignmentFlag.AlignVCenter)
-
+        self._used_bytes = self._total_bytes = self._pct = 0
+        self._compact = False
+        self._display_text = self._description = ""
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 4, 0)
+        layout.setSpacing(6)
         self.bar = QProgressBar(self)
-        self.bar.setFixedHeight(6)
-        self.bar.setFixedWidth(60)
+        self.bar.setFixedSize(48, 6)
         self.bar.setRange(0, 100)
         self.bar.setTextVisible(False)
-
         self.label = QLabel(self)
-        self.label.setStyleSheet("font-size: 12px;")
-
-        self._layout.addWidget(self.bar)
-        self._layout.addWidget(self.label)
-
-        try:
-            from ..core.theme_manager import ThemeManager
-            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
-
+        layout.addWidget(self.bar)
+        layout.addWidget(self.label)
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self.retranslate_ui()
         self._update_colors()
 
-    def _is_dark_theme(self) -> bool:
-        try:
-            from ..core.theme_manager import ThemeManager
-            return ThemeManager.instance().is_dark()
-        except Exception:
-            return False
+    def minimumSizeHint(self) -> QSize:
+        return QSize(66, self.label.fontMetrics().height() + 4)
 
     def _on_theme_changed(self, theme: str) -> None:
         self._update_colors()
 
     def _update_colors(self) -> None:
-        is_dark = self._is_dark_theme()
-        track_bg = "#3A3A3C" if is_dark else "#E5E5EA"
-        chunk_color = "#FF453A" if self._pct >= 90 else ("#30D158" if is_dark else "#34C759")
-        text_color = "#E5E5EA" if is_dark else "#333333"
-
-        self.bar.setStyleSheet(f"""
-            QProgressBar {{
-                border: none;
-                border-radius: 3px;
-                background-color: {track_bg};
-            }}
-            QProgressBar::chunk {{
-                border-radius: 3px;
-                background-color: {chunk_color};
-            }}
-        """)
-        self.label.setStyleSheet(f"font-size: 12px; color: {text_color};")
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        normal = "#30D158" if manager.is_dark() else "#34C759"
+        color = ensure_contrast(tokens.danger if self._pct >= 90 else normal, tokens.inactive, 3)
+        self.bar.setStyleSheet(f"QProgressBar {{ background: {tokens.inactive}; border: none; border-radius: 3px; }} QProgressBar::chunk {{ background: {color}; border-radius: 3px; }}")
+        self.label.setStyleSheet(f"color: {tokens.secondary};")
+        from ..core.config import Config
+        self.label.setFont(font_for("caption", Config().get("ui", "font_size", default=14)))
 
     def set_usage(self, used_bytes: int, total_bytes: int) -> None:
-        # Use decimal SI units (1 GB = 1 000 000 000 bytes) to match macOS
-        # Storage panel conventions.  NSFileManager volume-capacity keys return
-        # byte counts intended to be divided by powers of 1 000, not 1 024.
-        _GB = 1_000_000_000
-        _TB = 1_000_000_000_000
-
-        self._used_bytes = used_bytes
-        self._total_bytes = total_bytes
-        if total_bytes > 0:
-            self._pct = int(round((used_bytes / total_bytes) * 100))
-            self._pct = max(0, min(100, self._pct))
-            free_bytes = max(0, total_bytes - used_bytes)
-            if total_bytes >= _TB:
-                free_tb = free_bytes / _TB
-                total_tb = total_bytes / _TB
-                self._display_text = f"{free_tb:.1f} TB free of {total_tb:.1f} TB"
-            else:
-                free_gb = free_bytes / _GB
-                total_gb = total_bytes / _GB
-                self._display_text = f"{free_gb:.1f} GB free of {total_gb:.1f} GB"
-        elif used_bytes > 0:
-            self._pct = 0
-            if used_bytes >= _TB:
-                used_tb = used_bytes / _TB
-                self._display_text = f"{used_tb:.1f} TB used"
-            else:
-                used_gb = used_bytes / _GB
-                self._display_text = f"{used_gb:.1f} GB used"
-        else:
-            self._pct = 0
-            self._display_text = "0 GB free of 0 GB"
-
+        self._used_bytes, self._total_bytes = max(0, used_bytes), max(0, total_bytes)
+        self._pct = min(100, round(self._used_bytes * 100 / self._total_bytes)) if self._total_bytes else 0
         self.bar.setValue(self._pct)
+        self.retranslate_ui()
         self._update_colors()
+
+    def set_compact(self, compact: bool) -> None:
+        if self._compact != compact:
+            self._compact = compact
+            self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        if self._total_bytes:
+            free = _format_capacity(max(0, self._total_bytes - self._used_bytes))
+            self._description = tr("{free} free of {total}").format(free=free, total=_format_capacity(self._total_bytes))
+            self._display_text = tr("{free} available").format(free=free) if self._compact else self._description
+        elif self._used_bytes:
+            self._description = self._display_text = tr("{used} used").format(used=_format_capacity(self._used_bytes))
+        else:
+            self._description = self._display_text = tr("Capacity unavailable")
+        self.bar.setVisible(bool(self._total_bytes) and not self._compact)
         self.label.setText(self._display_text)
+        self.setToolTip(self._description)
+        self.setAccessibleName(self._display_text)
+        self.setAccessibleDescription(self._description)
+        self.description_changed.emit(self._description)
+        self.updateGeometry()
+
+    def description(self) -> str:
+        return self._description
 
     def text(self) -> str:
         return self._display_text

@@ -236,8 +236,3 @@ def test_extract_worker_chinese_auto_rename(qtbot, tmp_path):
     renamed = dest_dir / "中文文件_1.txt"
     assert renamed.exists()
     assert renamed.read_text(encoding="utf-8") == "from archive"
-
-
-
-
-

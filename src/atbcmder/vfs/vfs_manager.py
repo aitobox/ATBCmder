@@ -14,6 +14,9 @@ from typing import Any, Dict, Optional, Tuple, TYPE_CHECKING
 
 import fsspec
 from fsspec.implementations.local import LocalFileSystem
+from fsspec.implementations.zip import ZipFileSystem
+
+from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
 
 # Import to register custom backends
 import atbcmder.vfs.sevenzip_fs
@@ -457,6 +460,20 @@ class VFSManager:
         Parse a local path, file:// URL, vfs:// network URI, or zip:// URI.
         Returns a dict containing scheme, user, password, host, port, clean_path, cache_key, and fs_kwargs.
         """
+        if path_or_url.startswith("vfs://"):
+            panel_path = path_or_url[6:]
+            if os.path.isabs(panel_path):
+                archive = parse_panel_zip_path(panel_path)
+                if archive is not None:
+                    archive_path, inner_path = archive
+                    return {
+                        "scheme": "zip", "user": "", "password": "",
+                        "host": "", "port": None, "clean_path": inner_path,
+                        "archive_path": archive_path,
+                        "cache_key": f"zip://{archive_path}",
+                        "fs_kwargs": {"fo": archive_path},
+                    }
+
         url = path_or_url.strip()
 
         # Handle vfs:// prefix
@@ -700,13 +717,24 @@ class VFSManager:
 
         fs_kwargs = dict(parsed["fs_kwargs"])
         fs_kwargs.update(kwargs)
+        if scheme == "zip":
+            # VFSManager owns the cache; do not reuse a closed global instance.
+            fs_kwargs["skip_instance_cache"] = True
 
         # Create fsspec filesystem instance
         fs = fsspec.filesystem(scheme, **fs_kwargs)
+        if isinstance(fs, ZipFileSystem):
+            try:
+                prepare_zip_filesystem(fs)
+            except Exception:
+                fs.close()
+                raise
         
         with self._cache_lock:
             if cache_key in self._fs_cache:
                 # Discard newly created fs if another thread created one
+                if isinstance(fs, ZipFileSystem) and fs is not self._fs_cache[cache_key]:
+                    fs.close()
                 return self._fs_cache[cache_key], clean_path
             self._fs_cache[cache_key] = fs
             return fs, clean_path
@@ -756,15 +784,19 @@ class VFSManager:
         """
         parsed = self.parse_url(path_or_url)
         target_cache_key = parsed["cache_key"]
-        if target_cache_key == "file://":
-            return
-            
         clean_path_no_slash = parsed["clean_path"].rstrip("/")
         
         with self._cache_lock:
             keys_to_remove = []
-            for key in self._fs_cache.keys():
-                if "://::" in key:
+            for key, cached_fs in self._fs_cache.items():
+                if target_cache_key == "file://" and isinstance(cached_fs, ZipFileSystem):
+                    opened = cached_fs.of
+                    if isinstance(getattr(opened, "fs", None), LocalFileSystem):
+                        backing = os.path.normcase(os.path.realpath(opened.path))
+                        source = os.path.normcase(os.path.realpath(parsed["clean_path"]))
+                        if backing == source or backing.startswith(source.rstrip(os.path.sep) + os.path.sep):
+                            keys_to_remove.append(key)
+                elif "://::" in key:
                     _, suffix = key.split("://::", 1)
                     if suffix.startswith(f"{target_cache_key}_"):
                         archive_clean_path = suffix[len(f"{target_cache_key}_"):]

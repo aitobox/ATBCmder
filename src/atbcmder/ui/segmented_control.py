@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QWidget, QSizePolicy
 from PySide6.QtCore import Qt, Signal, QRectF, QSize, Property, QPropertyAnimation, QEasingCurve
-from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QFont, QMouseEvent, QPalette
+from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QFont, QMouseEvent, QPalette, QKeyEvent, QFontMetrics
 
 class MacSegmentedControl(QWidget):
     """
@@ -20,7 +20,9 @@ class MacSegmentedControl(QWidget):
         self._pill_pos: float = float(max(0, self._current_index))
 
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
-        self.setMinimumHeight(24)
+        self.setMinimumHeight(28)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.retranslate_ui()
 
         # Smooth slide animation
         self._anim = QPropertyAnimation(self, b"pill_pos", self)
@@ -46,7 +48,10 @@ class MacSegmentedControl(QWidget):
         if 0 <= index < len(self._items):
             if self._current_index != index:
                 self._current_index = index
-                if animated and self.isVisible():
+                from ..core.theme_manager import ThemeManager
+                self._anim.stop()
+                self.retranslate_ui()
+                if animated and self.isVisible() and not ThemeManager.instance().appearance().reduce_motion:
                     self._anim.stop()
                     self._anim.setStartValue(self._pill_pos)
                     self._anim.setEndValue(float(index))
@@ -64,12 +69,15 @@ class MacSegmentedControl(QWidget):
         elif self._current_index >= len(self._items):
             self._current_index = 0
             self._pill_pos = 0.0
+        self.retranslate_ui()
+        self.updateGeometry()
         self.update()
 
     def sizeHint(self) -> QSize:
         num_items = max(1, len(self._items))
-        width = num_items * 64
-        return QSize(width, 26)
+        metrics = QFontMetrics(self.font())
+        width = num_items * max(64, max((metrics.horizontalAdvance(item) + 24 for item in self._items), default=64))
+        return QSize(width, max(28, metrics.height() + 10))
 
     def _is_dark_theme(self) -> bool:
         try:
@@ -87,10 +95,12 @@ class MacSegmentedControl(QWidget):
         rect = QRectF(self.rect())
         bg_radius = 6.0
         is_dark = self._is_dark_theme()
+        from ..core.theme_manager import ThemeManager
+        tokens = ThemeManager.instance().tokens()
 
         # Capsule background
         painter.setPen(Qt.PenStyle.NoPen)
-        bg_color = QColor("#2C2C2E" if is_dark else "#E5E5EA")
+        bg_color = QColor(tokens.inactive)
         painter.setBrush(QBrush(bg_color))
         painter.drawRoundedRect(rect, bg_radius, bg_radius)
 
@@ -115,20 +125,20 @@ class MacSegmentedControl(QWidget):
             if is_dark:
                 border_pen = QPen(QColor(255, 255, 255, 25), 0.75)
                 painter.setPen(border_pen)
-                painter.setBrush(QBrush(QColor("#636366")))
+                painter.setBrush(QBrush(QColor(tokens.surface)))
             else:
                 border_pen = QPen(QColor(0, 0, 0, 20), 0.75)
                 painter.setPen(border_pen)
-                painter.setBrush(QBrush(QColor("#FFFFFF")))
+                painter.setBrush(QBrush(QColor(tokens.surface)))
 
             painter.drawRoundedRect(pill_rect, pill_radius, pill_radius)
 
         # Draw centered text labels
         font = painter.font()
-        font.setPointSize(11)
+        font.setPointSize(max(10, self.font().pointSize() - 1))
 
-        active_text_color = QColor("#FFFFFF" if is_dark else "#000000")
-        inactive_text_color = QColor("#8E8E93" if is_dark else "#3A3A3C")
+        active_text_color = QColor(tokens.text)
+        inactive_text_color = QColor(tokens.secondary)
 
         for i, item in enumerate(self._items):
             item_rect = QRectF(rect.x() + i * segment_w, rect.y(), segment_w, h)
@@ -141,6 +151,27 @@ class MacSegmentedControl(QWidget):
 
             painter.setFont(font)
             painter.drawText(item_rect, Qt.AlignmentFlag.AlignCenter, item)
+
+        if self.hasFocus():
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            painter.setPen(QPen(QColor(tokens.focus), 2))
+            painter.drawRoundedRect(rect.adjusted(1, 1, -1, -1), 6, 6)
+
+    def retranslate_ui(self) -> None:
+        """Owners provide translated items through set_items."""
+        self.setAccessibleName(" / ".join(self._items))
+        self.setAccessibleDescription(self._items[self._current_index] if 0 <= self._current_index < len(self._items) else "")
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        step = -1 if self.layoutDirection() == Qt.LayoutDirection.RightToLeft else 1
+        targets = {Qt.Key.Key_Home: 0, Qt.Key.Key_End: self.count() - 1,
+                   Qt.Key.Key_Left: self._current_index - step,
+                   Qt.Key.Key_Right: self._current_index + step}
+        if event.key() in targets and self.count():
+            self.set_current_index(max(0, min(self.count() - 1, targets[event.key()])))
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton and self.count() > 0:

@@ -1,10 +1,11 @@
+"""Searchable bookmarks popup positioned within its owning file panel."""
 import os
 import posixpath
 from PySide6.QtWidgets import (
     QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
-    QPushButton, QWidget, QHBoxLayout, QApplication
+    QPushButton, QWidget, QHBoxLayout, QApplication, QBoxLayout, QSizePolicy
 )
-from PySide6.QtCore import Qt, Signal, QEvent, QObject
+from PySide6.QtCore import Qt, Signal, QEvent, QObject, QRect
 from PySide6.QtGui import QMouseEvent, QShowEvent, QHideEvent, QCloseEvent, QInputMethodEvent
 from atbcmder.core.i18n import tr
 from atbcmder.core.hotlist_config import HotlistConfig
@@ -66,6 +67,7 @@ class HotlistPopup(QFrame):
             icon_name="star",
             parent=self
         )
+        self.empty_state.title_label.setWordWrap(True)
         layout.addWidget(self.empty_state)
         self.empty_state.hide()
         
@@ -81,6 +83,9 @@ class HotlistPopup(QFrame):
         self.btn_config.setIcon(get_symbol_icon("history", size=14))
         self.btn_config.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_config.clicked.connect(self._on_configure)
+        for button in (self.btn_add, self.btn_config):
+            button.setAccessibleName(button.text())
+            button.setToolTip(button.text())
         
         focus_style = """
             QPushButton:focus {
@@ -96,6 +101,7 @@ class HotlistPopup(QFrame):
         btn_layout.addWidget(self.btn_add)
         btn_layout.addWidget(self.btn_config)
         layout.addLayout(btn_layout)
+        self._buttons_layout = btn_layout
         
         self.search_edit.installEventFilter(self)
         self.list_widget.installEventFilter(self)
@@ -150,6 +156,8 @@ class HotlistPopup(QFrame):
             self.list_widget.show()
             if first_visible:
                 self.list_widget.setCurrentItem(first_visible)
+        if self.isVisible():
+            self._fit_empty_state()
             
     def _on_item_activated(self, item: QListWidgetItem) -> None:
         path = str(item.data(Qt.ItemDataRole.UserRole))
@@ -336,17 +344,75 @@ class HotlistPopup(QFrame):
     def _on_configure(self) -> None:
         self.configure_requested.emit()
         self.close()
+
+    def _fit_empty_state(self) -> None:
+        """Allocate wrapped labels their actual height at the constrained width."""
+        if self.empty_state.isHidden():
+            return
+        self.layout().activate()
+        self.empty_state.layout().setGeometry(self.empty_state.contentsRect())
+        for label in (self.empty_state.title_label, self.empty_state.desc_label):
+            label.setMinimumHeight(max(0, label.heightForWidth(label.width())))
+        required_height = self.layout().totalHeightForWidth(self.width())
+        if required_height > self.height():
+            self.resize(self.width(), required_height)
         
-    def show_below(self, widget: QWidget) -> None:
+    def show_below(self, widget: QWidget, bounds_widget: QWidget | None = None) -> None:
+        """Anchor to the button's right edge without crossing its file panel."""
         self._anchor_widget = widget
+        for button in (self.btn_add, self.btn_config):
+            button.setText(button.accessibleName())
         pos = widget.mapToGlobal(widget.rect().bottomLeft())
-        screen = widget.screen() or QApplication.primaryScreen()
+        screen = (
+            QApplication.screenAt(widget.mapToGlobal(widget.rect().center()))
+            or widget.screen()
+            or QApplication.primaryScreen()
+        )
+        bounds = screen.availableGeometry() if screen else None
+        if bounds_widget is not None:
+            panel_bounds = QRect(
+                bounds_widget.mapToGlobal(bounds_widget.rect().topLeft()), bounds_widget.size()
+            )
+            panel_bounds.adjust(8, 0, -8, 0)
+            bounds = panel_bounds.intersected(bounds) if bounds is not None else panel_bounds
+        self.ensurePolished()
+        if bounds is not None and not bounds.isEmpty():
+            available_width = bounds.width()
+            margins = self.layout().contentsMargins()
+            button_width = sum(
+                button.minimumSizeHint().width() for button in (self.btn_add, self.btn_config)
+            )
+            stacked = (
+                button_width + self._buttons_layout.spacing() + margins.left() + margins.right()
+                > available_width
+            )
+            self._buttons_layout.setDirection(
+                QBoxLayout.Direction.TopToBottom if stacked else QBoxLayout.Direction.LeftToRight
+            )
+            for button in (self.btn_add, self.btn_config):
+                button.setSizePolicy(
+                    QSizePolicy.Policy.Ignored if stacked else QSizePolicy.Policy.Preferred,
+                    QSizePolicy.Policy.Fixed,
+                )
+                if stacked:
+                    metrics = button.fontMetrics()
+                    text = button.accessibleName()
+                    chrome = button.sizeHint().width() - metrics.horizontalAdvance(text)
+                    text_width = max(0, available_width - margins.left() - margins.right() - chrome)
+                    button.setText(metrics.elidedText(text, Qt.TextElideMode.ElideRight, text_width))
+            self.setMinimumWidth(min(320, available_width))
+            self.setMaximumWidth(available_width)
+        self.adjustSize()
+        self.setFixedWidth(self.width())
+        self._fit_empty_state()
+        pos.setX(pos.x() + widget.width() - self.width())
+        if bounds is not None and not bounds.isEmpty():
+            pos.setX(max(bounds.left(), min(pos.x(), bounds.right() - self.width() + 1)))
         if screen:
             geo = screen.availableGeometry()
-            if pos.x() + self.width() > geo.right():
-                pos.setX(max(geo.left(), geo.right() - self.width() - 5))
             if pos.y() + self.height() > geo.bottom():
                 pos.setY(max(geo.top(), widget.mapToGlobal(widget.rect().topLeft()).y() - self.height()))
+            pos.setY(max(geo.top(), pos.y()))
         self.move(pos)
         self.show()
         self.raise_()

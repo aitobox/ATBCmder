@@ -13621,3 +13621,45 @@ msgstr "🔗 接続する"
 msgid "🗑 Delete"
 msgstr "🗑 削除"
 
+#. Refined default theme
+msgid "More"
+msgstr "その他"
+
+#. Refined default theme
+msgid "Capacity unavailable"
+msgstr "容量を取得できません"
+
+#. Refined default theme
+msgid "{free} free of {total}"
+msgstr "{total} 中 {free} 空き"
+
+#. Refined default theme
+msgid "{used} used"
+msgstr "{used} 使用済み"
+
+#. Refined default theme
+msgid "{free} available"
+msgstr "{free} 利用可能"
+
+#. Refined default theme
+msgid "License"
+msgstr "ライセンス"
+
+msgid ""
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
+msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします。"
+
+msgid "Create one or multiple nested directories at the current path."
+msgstr "現在のパスに単一または階層化されたディレクトリを作成します。"
+
+msgid ""
+"Move selected files to the system Trash. Hold Shift to permanently delete."
+msgstr "選択したファイルをゴミ箱に移動します。Shift キーで完全に削除。"
+
+msgid "Reload directory contents, file attributes, and disk storage stats."
+msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みします。"
+
+#: src/atbcmder/ui/main_window.py:2943
+msgid "Open System Terminal Here"
+msgstr "現在のフォルダでシステムのターミナルを開く"

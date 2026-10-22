@@ -275,9 +275,8 @@ def main() -> None:
 
     font_size = cfg.get("ui", "font_size", default=14)
 
-    font = app.font()
-    font.setPointSize(font_size)
-    app.setFont(font)
+    from .ui.typography import font_for
+    app.setFont(font_for("body", font_size))
 
     show_sandbox_onboarding = False
     from .platform.macos_sandbox import get_bookmark_manager, is_sandboxed

@@ -18,6 +18,9 @@ class BaseOptionsPage(QWidget):
         self._dirty: bool = False
         self._cfg = Config()
 
+    def apply_visual_metrics(self) -> None:
+        apply_page_metrics(self)
+
     def load_settings(self) -> None:
         """Load values from config into the page widgets. Override in subclass."""
         pass
@@ -39,3 +42,13 @@ class BaseOptionsPage(QWidget):
     def reset_defaults(self) -> None:
         """Reset page to default values. Override in subclass."""
         pass
+
+
+def apply_page_metrics(page: QWidget) -> None:
+    """Constrain prose forms while leaving data editors free to fill the viewport."""
+    from PySide6.QtWidgets import QFormLayout, QTableView, QTreeView
+    from ..typography import configure_form
+    data_page = bool(page.findChildren(QTableView) or page.findChildren(QTreeView))
+    page.setMaximumWidth(16777215 if data_page else 720)
+    for form in page.findChildren(QFormLayout):
+        configure_form(form)

@@ -9,6 +9,40 @@ import weakref
 from pathlib import Path
 
 import pytest
+
+
+@pytest.fixture
+def fallback_appearance():
+    """A deterministic appearance, independent of the desktop settings."""
+    from atbcmder.core.theme_tokens import AppearanceState
+    return AppearanceState()
+
+
+@pytest.fixture
+def fake_appearance_provider(qapp):
+    from atbcmder.platform.appearance import AppearanceProvider
+    from atbcmder.core.theme_tokens import AppearanceState
+
+    class FakeProvider(AppearanceProvider):
+        def __init__(self):
+            super().__init__()
+            self.current = AppearanceState()
+
+        def read(self):
+            return self.current
+
+        def start(self):
+            pass
+
+        def stop(self):
+            pass
+
+        def set_state(self, state):
+            self.current = state
+            self.changed.emit(state)
+
+    return FakeProvider()
+
 from atbcmder.core.config import Config
 import atbcmder.core.config as cfg_mod
 import atbcmder.vfs.vfs_config as vfs_cfg_mod

@@ -118,7 +118,7 @@ def test_new_hotkey_defaults():
 
 def test_semantic_history_default_limit() -> None:
     assert Config().get("semantic_filter", "history_limit") == 1000
-    assert Config().get("ui", "cmdline_visible") is True
+    assert Config().get("ui", "cmdline_visible") is False
 
 
 def test_config_directory_accepts_atbcmder_environment_variable(tmp_path) -> None:

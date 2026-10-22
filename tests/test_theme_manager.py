@@ -275,7 +275,7 @@ def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
     btn_g_rect = QRect(test_btn.mapToGlobal(QPoint(0, 0)), test_btn.size())
     for w in qapp.allWidgets():
         if isinstance(w, QLabel) and (w.windowFlags() & Qt.WindowType.ToolTip):
-            assert w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) is True
+            assert w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) is (not manager.appearance().reduce_transparency)
             assert w.margin() == 0
             tip_rect = w.geometry()
             # Tooltip must be located below the button and not intersect the button's bounds
@@ -284,5 +284,22 @@ def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
             found = True
             break
     assert found is True, "ToolTip window was not found"
+
+    # Also verify explicitly both reduced transparency=False and True states
+    for reduce_transparency in (False, True):
+        with patch.object(manager._appearance_provider, "read", return_value=AppearanceState(reduce_transparency=reduce_transparency)):
+            manager.apply("stylish")
+            from PySide6.QtWidgets import QToolTip
+            QToolTip.hideText()
+            qapp.sendEvent(test_btn, help_ev)
+            qapp.processEvents()
+            for w in qapp.allWidgets():
+                if isinstance(w, QLabel) and (w.windowFlags() & Qt.WindowType.ToolTip):
+                    assert w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) is (not reduce_transparency)
+                    break
+
+    test_btn.close()
+    from PySide6.QtWidgets import QToolTip
+    QToolTip.hideText()
 
 

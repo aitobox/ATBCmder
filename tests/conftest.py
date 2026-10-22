@@ -454,6 +454,13 @@ def _cleanup_main_windows():
         except (ReferenceError, RuntimeError, Exception):
             pass
 
+    # Hide any active native tooltips between tests
+    try:
+        from PySide6.QtWidgets import QToolTip
+        QToolTip.hideText()
+    except Exception:
+        pass
+
     # Disconnect ThemeManager singleton signal to prevent leaking widget bound methods
     try:
         from atbcmder.core.theme_manager import ThemeManager

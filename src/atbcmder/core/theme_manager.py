@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 from PySide6.QtCore import QObject, Signal, Qt, QEvent
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QLabel
 from PySide6.QtGui import QPalette, QColor
 
 from .theme_tokens import AppearanceState, ThemeTokens, resolve_tokens
@@ -367,7 +367,6 @@ class ThemeManager(QObject):
 
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         if event.type() == QEvent.Type.Show:
-            from PySide6.QtWidgets import QLabel
             if isinstance(obj, QLabel) and (obj.windowFlags() & Qt.WindowType.ToolTip):
                 obj.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, not self._appearance.reduce_transparency)
         elif event.type() == QEvent.Type.ToolTip:
@@ -397,6 +396,13 @@ class ThemeManager(QObject):
                         if target_y + 35 > avail.bottom():
                             target_y = max(avail.top() + 4, g_rect.top() - 32)
                     QToolTip.showText(QPoint(target_x, target_y), tip_text, obj, obj.rect())
+                    app = QApplication.instance()
+                    if app is not None:
+                        for w in app.allWidgets():
+                            if isinstance(w, QLabel) and (w.windowFlags() & Qt.WindowType.ToolTip):
+                                obj_trans = not self._appearance.reduce_transparency
+                                if w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) != obj_trans:
+                                    w.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, obj_trans)
                     return True
         return super().eventFilter(obj, event)
 
@@ -452,6 +458,11 @@ class ThemeManager(QObject):
         self._tokens = resolve_tokens(self._appearance)
         if app is not None:
             self._setup_tooltip_filter()
+            for w in app.allWidgets():
+                if isinstance(w, QLabel) and (w.windowFlags() & Qt.WindowType.ToolTip):
+                    obj_trans = not self._appearance.reduce_transparency
+                    if w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) != obj_trans:
+                        w.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, obj_trans)
             if theme == "classic":
                 app.setStyle("Fusion")
                 app.setPalette(app.style().standardPalette())

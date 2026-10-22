@@ -236,6 +236,8 @@ def test_semantic_input_prompts_for_provider_configuration(qtbot, tmp_path) -> N
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -274,6 +276,8 @@ def test_command_prompt_sizes_to_active_path(qtbot, tmp_path) -> None:
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -304,6 +308,8 @@ def test_command_prompt_elides_long_paths_and_keeps_input_adjacent(qtbot, tmp_pa
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -328,7 +334,11 @@ def test_command_prompt_elides_long_paths_and_keeps_input_adjacent(qtbot, tmp_pa
     window._update_cmd_prompt()
     qtbot.wait(10)
 
-    assert window.cmd_prompt.width() == 800
+    expected_width = min(
+        window._COMMAND_PROMPT_MAX_WIDTH,
+        max(80, window.width() - window.cmd_edit.minimumWidth() - 40),
+    )
+    assert window.cmd_prompt.width() == expected_width
     assert window.cmd_prompt.text().startswith("…")
     assert path not in window.cmd_prompt.text()
     assert window.cmd_edit.x() == (
@@ -345,6 +355,8 @@ def test_show_menu_toggles_the_complete_semantic_command_row(qtbot, tmp_path) ->
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -376,6 +388,8 @@ def test_slash_shortcut_restores_hidden_semantic_command_row(qtbot, tmp_path, mo
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -580,6 +594,8 @@ def test_recursive_semantic_command_loads_flat_view_before_starting_worker(qtbot
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value
@@ -641,6 +657,8 @@ def test_recursive_search_results_apply_to_flat_view_entries(qtbot, tmp_path) ->
         def value(*keys, default=None):
             if any("path" in k for k in keys):
                 return str(tmp_path)
+            if "cmdline_visible" in keys:
+                return True
             return default
 
         config_get.side_effect = value

@@ -1556,6 +1556,9 @@ class MainWindow(QMainWindow):
         self.menuBar().clear()
         self._init_menu()
         self.populate_toolbar()
+        if hasattr(self, "_toolbar_aux_actions") and len(self._toolbar_aux_actions) >= 3:
+            self._toolbar_aux_actions[1].setText(tr("System Status (Click for details)"))
+            self._toolbar_aux_actions[2].setText(tr("License"))
         if hasattr(self, "middle_toolbar_bar") and self.middle_toolbar_bar:
             self.middle_toolbar_bar.retranslate_ui()
 
@@ -2121,6 +2124,11 @@ class MainWindow(QMainWindow):
         act_parent.triggered.connect(lambda: self.execute_command("cm_ChangeDirToParent"))
         commands_menu.addAction(act_parent)
         add_act("cm_ChangeDirToParent", act_parent)
+
+        act_root = QAction(tr("Go to Root Directory"), self)
+        act_root.triggered.connect(lambda: self.execute_command("cm_ChangeDirToRoot"))
+        commands_menu.addAction(act_root)
+        add_act("cm_ChangeDirToRoot", act_root)
 
         act_history = QAction(tr("Show Directory History"), self)
         act_history.triggered.connect(lambda: self.execute_command("cm_DirHistory"))

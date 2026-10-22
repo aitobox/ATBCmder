@@ -1,6 +1,7 @@
 """Tests for interactive rich tooltips on bottom function key bar (Fx Bar)."""
 from __future__ import annotations
 
+import sys
 import pytest
 from PySide6.QtWidgets import QWidget
 
@@ -21,7 +22,11 @@ def test_fkeys_have_rich_tooltips(qapp, monkeypatch):
             assert len(data.title) > 0
             assert len(data.description) > 0
             assert data.doc_url.startswith("https://cmder.aitobox.com")
-            assert data.shortcut in ["F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+            expected_shortcuts = [
+                f"{k} / Fn+{k}" if sys.platform == "darwin" else k
+                for k in ["F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+            ]
+            assert data.shortcut in expected_shortcuts
             assert btn.toolTip() == "", "Native tooltip must be empty to avoid duplicate popup"
     finally:
         if hasattr(window, "_i18n_unsub") and callable(window._i18n_unsub):

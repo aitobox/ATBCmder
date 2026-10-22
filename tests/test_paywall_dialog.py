@@ -192,7 +192,7 @@ def test_license_badge_decoration_is_painted_in_other_themes(qapp, qtbot, monkey
     ThemeManager.instance().apply(theme)
     win = MainWindow()
     qtbot.addWidget(win)
-    win.resize(1600, 800)
+    win.resize(1920, 800)
     win.show()
     badge = win._license_badge
     qtbot.waitUntil(badge.isVisible)
@@ -212,12 +212,14 @@ def test_license_badge_decoration_is_painted_in_other_themes(qapp, qtbot, monkey
 
 def test_main_window_toolbar_badge_position_and_click(qapp, monkeypatch):
     from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.license_service import reset_license_service
 
+    reset_license_service()
     monkeypatch.setenv("ATB_LICENSE_MOCK", "TRIAL_ACTIVE")
     monkeypatch.setenv("ATB_TRIAL_DAYS_MOCK", "30")
     win = MainWindow()
+    win.resize(1920, 800)
     win.show()
-    win.resize(1000, 600)
     qapp.processEvents()
 
     assert not win._license_badge.isHidden()

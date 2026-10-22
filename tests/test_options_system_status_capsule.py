@@ -74,6 +74,7 @@ def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     Config().set("ui", "status_widget_visible", True)
 
     win = MainWindow()
+    win.resize(1920, 800)
     win.show()
     qapp.processEvents()
 
@@ -109,6 +110,7 @@ def test_toolbar_custom_context_menu(qapp, monkeypatch):
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     win = MainWindow()
+    win.resize(1920, 800)
     win.show()
     qapp.processEvents()
 

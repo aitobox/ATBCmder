@@ -15,7 +15,8 @@ def test_sync_dirs_dialog_maximum_width_constraint(qapp, tmp_path):
     max_w = dlg.maximumWidth()
     screen = dlg.screen() or QGuiApplication.primaryScreen()
     screen_w = screen.availableGeometry().width() if screen else 1920
-    expected_max = min(1600, max(1200, int(screen_w * 0.9)))
+    base_min_w = max(1200, dlg.minimumSizeHint().width())
+    expected_max = min(1600, max(base_min_w, int(screen_w * 0.9)))
     assert max_w == expected_max
     assert 1200 <= max_w <= 1600
 

@@ -2909,7 +2909,8 @@ class SyncDirsDialog(QDialog):
         # Constrain maximum width to avoid horizontal ballooning beyond screen geometry
         screen = self.screen() or QGuiApplication.primaryScreen()
         screen_w = screen.availableGeometry().width() if screen else 1920
-        max_w = min(1600, max(1200, int(screen_w * 0.9)))
+        base_min_w = max(1200, self.minimumSizeHint().width())
+        max_w = min(1600, max(base_min_w, int(screen_w * 0.9)))
         self.setMaximumWidth(max_w)
 
         self._load_settings()

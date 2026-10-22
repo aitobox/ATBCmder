@@ -39,6 +39,6 @@ def test_live_retranslation_updates_accessibility_and_capacity(qtbot):
             assert window.left_panel.drive_combo.accessibleDescription() == meter.description()
             if language == "zh_CN":
                 assert meter.text() == "无法获取容量"
-                assert any(a.text() == "更多" for a in window.main_toolbar.actions())
+                assert any(a.text() == "许可证" for a in window.main_toolbar.actions())
     finally:
         set_language("en")

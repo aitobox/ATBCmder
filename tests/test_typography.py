@@ -11,4 +11,3 @@ def test_typography_grows_rows_at_28pt(qapp):
     assert body.pointSizeF() == 28
     assert row_height(body) >= QFontMetrics(body).height() + 6
     assert row_height(body) > row_height(font_for("body", 14))
-

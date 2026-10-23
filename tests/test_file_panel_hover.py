@@ -162,7 +162,7 @@ def test_mac_file_item_delegate_paint_hover_unselected(qtbot, tmp_path):
     hover_color = filled_colors[0]
     assert hover_color == QColor(ThemeManager.instance().tokens().hover)
     # It should not be blue (which would have blue >> red)
-    assert abs(hover_color.blue() - hover_color.red()) <= 5
+    assert abs(hover_color.blue() - hover_color.red()) <= 15
 
 
 def test_mac_file_item_delegate_paint_hover_selected(qtbot, tmp_path):

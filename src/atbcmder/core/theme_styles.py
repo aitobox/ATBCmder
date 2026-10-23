@@ -79,11 +79,17 @@ QCheckBox:focus, QRadioButton:focus {{ outline: 2px solid {t.focus}; }}
 QTabWidget::pane {{ border: none; background: {t.surface}; }}
 QTabWidget::tab-bar {{ alignment: left; }}
 QTabBar {{ background: transparent; qproperty-drawBase: 0; }}
-QTabBar::tab {{ background: transparent; color: {t.secondary}; border: none; border-radius: 6px; padding: 5px 24px 5px 10px; margin-right: 3px; min-width: 56px; max-width: 220px; font-size: {control}pt; }}
+QTabBar::tab {{ background: transparent; color: {t.secondary}; border: none; border-radius: 6px; height: 28px; min-height: 28px; max-height: 28px; padding: 0 24px 0 10px; margin-right: 3px; min-width: 56px; max-width: 220px; font-size: {control}pt; }}
 QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; }}
 QTabBar::tab:hover:!selected {{ background: {t.hover}; color: {t.text}; }}
 QTabBar::close-button {{ image: url("{close}"); width: 20px; height: 20px; border-radius: 4px; }}
 QTabBar::close-button:hover {{ background: {t.inactive}; }}
+QComboBox#DriveComboBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 3px 24px 3px 10px; margin-right: 8px; font-size: {control}pt; }}
+QComboBox#DriveComboBox:hover {{ background: {t.hover}; border-color: {t.focus}; }}
+QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 2px 23px 2px 9px; }}
+QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: padding; subcontrol-position: top right; width: 20px; border: none; }}
+QComboBox#DriveComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
+#DriveCornerContainer {{ background: transparent; border: none; }}
 QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color: {t.text}; alternate-background-color: {t.hover}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; gridline-color: {t.separator}; font-size: {font_size}pt; outline: 0; }}
 QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
 QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}

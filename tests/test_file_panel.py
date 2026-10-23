@@ -906,6 +906,19 @@ def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
     panel.current_model().shutdown()
 
 
+def test_stylish_theme_tab_and_drive_combo_qss():
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens
+    from atbcmder.core.theme_styles import build_stylish_qss
+
+    tokens = resolve_tokens(AppearanceState(dark=False))
+    qss = build_stylish_qss(tokens, font_size=14)
+
+    assert "QComboBox#DriveComboBox" in qss
+    assert "margin-right: 8px;" in qss
+    assert "height: 28px;" in qss
+
+
+
 
 
 

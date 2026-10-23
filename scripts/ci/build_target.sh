@@ -169,6 +169,9 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
     --nofollow-import-to=pytest \
+    --nofollow-import-to=invoke \
+    --nofollow-import-to=jinja2 \
+    --nofollow-import-to=stone \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "${NUITKA_EXTRA_ARGS[@]}" \
@@ -178,6 +181,15 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
     rm -rf "$APP_BUNDLE"
     mv "$OUTPUT_DIR/run_atbcmder.app" "$APP_BUNDLE"
 fi
+
+# Clean redundant non-runtime assets from bundle
+echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
+find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
+find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
+find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
+find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
+find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
 # Inject native ATBLicenseKit dylib into Contents/Frameworks
 echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."

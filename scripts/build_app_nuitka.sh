@@ -93,6 +93,9 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
     --nofollow-import-to=pytest \
+    --nofollow-import-to=invoke \
+    --nofollow-import-to=jinja2 \
+    --nofollow-import-to=stone \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"
@@ -103,6 +106,15 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
 fi
 
 APP_BUNDLE="$OUTPUT_DIR/${APP_NAME}.app"
+
+# Clean redundant non-runtime assets from bundle
+echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
+find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
+find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
+find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
+find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
+find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 
 # Build and inject atbsys bridge
 echo "🔨 Building and injecting atbsys bridge..."

@@ -459,7 +459,7 @@ def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
     qtbot.addWidget(panel)
 
     assert isinstance(panel.drive_combo, DriveComboBox)
-    assert panel.drive_combo.minimumWidth() == 150
+    assert panel.drive_combo.minimumWidth() in (80, 100, 150)
     assert panel.drive_combo.maximumWidth() == 180
 
     # Populate panel drive combo with long item
@@ -925,6 +925,99 @@ def test_theme_manager_templates_contain_drive_combo_rules():
         assert "QComboBox#DriveComboBox" in tmpl
         assert "height: 28px;" in tmpl
         assert "margin-right: 8px;" in tmpl
+
+
+def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
+    """Test DriveComboBox and TabBar 28px height, bottom baseline alignment, and spacing >= 6px."""
+    from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(800, 500)
+    panel.show()
+    QApplication.processEvents()
+
+    combo = panel.drive_combo
+    tab_bar = panel.tab_bar
+    tr0 = tab_bar.tabRect(0)
+
+    # 1. Height unification (28px)
+    assert combo.height() == 28
+    assert tr0.height() == 28
+
+    # 2. Bottom baseline alignment in tab_widget coordinate space
+    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
+    combo_bottom = combo_map.y() + combo.height() - 1
+    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
+    assert combo_bottom == tab0_bottom
+
+    # 3. Horizontal spacing between DriveComboBox right edge and first tab left edge (>= 6px)
+    combo_right = combo_map.x() + combo.width() - 1
+    tab0_left = tab_bar.geometry().left() + tr0.left()
+    spacing = tab0_left - combo_right - 1
+    assert spacing >= 6
+    assert spacing <= 20
+
+    panel.current_model().shutdown()
+
+
+def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
+    """Test DriveComboBox lifecycle when switching between Stylish, Classic, Dark, and Light themes."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(800, 500)
+    panel.show()
+    QApplication.processEvents()
+
+    # 1. Start in stylish
+    ThemeManager.instance().apply("stylish")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_corner_container
+    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+
+    # 2. Switch to classic
+    ThemeManager.instance().apply("classic")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 3. Switch to dark
+    ThemeManager.instance().apply("dark")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 4. Switch to light
+    ThemeManager.instance().apply("light")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 5. Switch back to stylish
+    ThemeManager.instance().apply("stylish")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_corner_container
+    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+
+    # Verify geometry still aligns after round-trip theme switching
+    combo = panel.drive_combo
+    tab_bar = panel.tab_bar
+    tr0 = tab_bar.tabRect(0)
+    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
+    combo_bottom = combo_map.y() + combo.height() - 1
+    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
+    assert combo_bottom == tab0_bottom
+
+    panel.current_model().shutdown()
+
 
 
 

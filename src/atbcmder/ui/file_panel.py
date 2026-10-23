@@ -1562,10 +1562,29 @@ class DriveCornerContainer(QWidget):
         super().__init__(parent)
         self.setObjectName("DriveCornerContainer")
         self.combo = combo
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 0, 8, 0)
-        layout.setSpacing(0)
-        layout.addWidget(combo, alignment=Qt.AlignmentFlag.AlignBottom)
+        self._layout = QHBoxLayout(self)
+        self._layout.setContentsMargins(0, 0, 8, 0)
+        self._layout.setSpacing(0)
+        self._layout.addWidget(combo)
+
+    def sizeHint(self) -> QSize:
+        cb_hint = self.combo.sizeHint()
+        return QSize(cb_hint.width() + 8, 28)
+
+    def minimumSizeHint(self) -> QSize:
+        cb_hint = self.combo.minimumSizeHint()
+        return QSize(cb_hint.width() + 8, 28)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        tw = self.parentWidget()
+        tb = getattr(tw, "tabBar", None)
+        tab_bar = tb() if callable(tb) else None
+        tb_y = tab_bar.geometry().y() if tab_bar else 0
+        container_y = self.geometry().y()
+        offset_y = max(0, tb_y - container_y)
+        self._layout.setContentsMargins(0, offset_y, 8, 0)
+
 
 
 

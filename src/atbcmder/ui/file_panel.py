@@ -1552,6 +1552,23 @@ class DriveComboBox(QComboBox):
         super().showPopup()
 
 
+class DriveCornerContainer(QWidget):
+    """
+    Container for DriveComboBox when placed in QTabWidget TopLeftCorner,
+    providing proper breathing margin to the first tab and ensuring bottom alignment.
+    """
+
+    def __init__(self, combo: DriveComboBox, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("DriveCornerContainer")
+        self.combo = combo
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 8, 0)
+        layout.setSpacing(0)
+        layout.addWidget(combo, alignment=Qt.AlignmentFlag.AlignBottom)
+
+
+
 class FilePanel(QWidget):
     """
     FilePanel container containing the drive bar, current path line,
@@ -1641,11 +1658,15 @@ class FilePanel(QWidget):
         self.drive_layout.setSpacing(2)
         
         self.drive_combo = DriveComboBox(self)
+        self.drive_combo.setObjectName("DriveComboBox")
         self.drive_combo.setMinimumWidth(150)
         self.drive_combo.setMaximumWidth(180)
         self.drive_combo.setItemDelegate(MacComboBoxDelegate(self.drive_combo))
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
+
+        self.drive_corner_container = DriveCornerContainer(self.drive_combo, self)
+
         
         # Shortcut action buttons
         self.btn_up = QToolButton(self)
@@ -1844,7 +1865,9 @@ class FilePanel(QWidget):
             self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
             self._navigation_row.layout().insertWidget(0, self.drive_combo)
         else:
-            self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)
+            self.drive_corner_container.layout().addWidget(self.drive_combo, alignment=Qt.AlignmentFlag.AlignBottom)
+            self.tab_widget.setCornerWidget(self.drive_corner_container, Qt.Corner.TopLeftCorner)
+            self.drive_corner_container.show()
             if self._navigation_row.parentWidget() is not tab:
                 tab.layout().insertWidget(0, self._navigation_row, 0)
                 tab.layout().setStretch(tab.layout().indexOf(tab.splitter), 1)

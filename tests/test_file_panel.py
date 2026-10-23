@@ -879,5 +879,33 @@ def test_cmd_edit_new_behavior(qtbot, tmp_path, monkeypatch):
     assert len(opened_editors) == 0
 
 
+def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
+    """Test DriveCornerContainer structure, margins, and FilePanel integration."""
+    from PySide6.QtCore import Qt
+    from atbcmder.ui.file_panel import FilePanel, DriveComboBox, DriveCornerContainer
+
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    # Check DriveComboBox objectName
+    assert panel.drive_combo.objectName() == "DriveComboBox"
+    assert hasattr(panel, "drive_corner_container")
+    assert isinstance(panel.drive_corner_container, DriveCornerContainer)
+    assert panel.drive_corner_container.objectName() == "DriveCornerContainer"
+
+    # Check container right margin is >= 6px (configured as 8px)
+    margins = panel.drive_corner_container.layout().contentsMargins()
+    assert margins.right() >= 6
+    assert margins.right() == 8
+
+    # Check in stylish mode (default) the corner widget of tab_widget is the container
+    corner_widget = panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner)
+    assert corner_widget is panel.drive_corner_container
+    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+
+    panel.current_model().shutdown()
+
+
+
 
 

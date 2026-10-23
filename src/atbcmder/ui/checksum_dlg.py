@@ -116,6 +116,8 @@ class ChecksumVerifyWorker(QThread):
             else:
                 log_lines.append(f"FAILED: {rel_name} (Checksum mismatch)")
                 failed += 1
+        if self._cancelled:
+            return
         self.finished_verify.emit("\n".join(log_lines), passed, failed)
 
 
@@ -162,6 +164,8 @@ class ChecksumWorker(QThread):
             except OSError as e:
                 lines.append(f"ERROR: {filename} ({e})")
                 
+        if self._cancelled:
+            return
         self.finished_calc.emit("\n".join(lines))
 
 
@@ -264,10 +268,10 @@ class ChecksumDialog(QDialog):
             self.save_btn.setEnabled(True)
 
     def _on_stop(self) -> None:
-        if self.worker:
-            self.worker.cancel()
-            if self.worker.isRunning():
-                self.worker.wait()
+        if not (self.worker and self.worker.isRunning()):
+            return
+        self.worker.cancel()
+        self.worker.wait()
         self.status_label.setText(tr("Hashing cancelled."))
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)

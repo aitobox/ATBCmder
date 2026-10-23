@@ -521,6 +521,11 @@ class CopyMoveWorker(BaseTransferWorker):
                     if is_move and self._options.verify:
                         ok, msg = self._verify_pairs([(real_src, dest)])
                         if not ok:
+                            try:
+                                if os.path.lexists(dest):
+                                    os.unlink(dest)
+                            except OSError:
+                                pass
                             if msg != "Cancelled":
                                 self._errors.append(msg)
                             return
@@ -621,6 +626,11 @@ class CopyMoveWorker(BaseTransferWorker):
                     if is_move and self._options.verify:
                         ok, msg = self._verify_pairs([(src, resolved_dest)])
                         if not ok:
+                            try:
+                                if os.path.lexists(resolved_dest):
+                                    os.unlink(resolved_dest)
+                            except OSError:
+                                pass
                             if msg != "Cancelled":
                                 self._errors.append(msg)
                             return
@@ -770,6 +780,7 @@ class CopyMoveWorker(BaseTransferWorker):
             name = os.path.basename(clean_src) or clean_src
             dest = os.path.join(self._dest_dir, name)
 
+            errs_before = len(self._errors)
             try:
                 if os.path.isdir(src):
                     src_real = os.path.realpath(src)
@@ -798,11 +809,18 @@ class CopyMoveWorker(BaseTransferWorker):
 
                 if not self._cancelled:
                     action = "Move file" if self._move else "Copy file"
-                    log_operation(
-                        f"{action} {src} -> {dest}",
-                        [LogCategory.COPY_MOVE_LINK],
-                        LogStatus.SUCCESS,
-                    )
+                    if len(self._errors) == errs_before:
+                        log_operation(
+                            f"{action} {src} -> {dest}",
+                            [LogCategory.COPY_MOVE_LINK],
+                            LogStatus.SUCCESS,
+                        )
+                    else:
+                        log_operation(
+                            f"{action} {src} -> {dest}: {self._errors[-1]}",
+                            [LogCategory.COPY_MOVE_LINK],
+                            LogStatus.ERROR,
+                        )
 
             except Exception as e:
                 errors.append(f"{name}: {e}")
@@ -825,8 +843,11 @@ class CopyMoveWorker(BaseTransferWorker):
             pairs = list(self._copied_pairs)
             if pairs:
                 ok, msg = self._verify_pairs(pairs)
-                if not ok and msg != "Cancelled":
-                    self.finished.emit(False, msg)
+                if not ok:
+                    self.finished.emit(
+                        False,
+                        "Cancelled" if (self._cancelled or msg == "Cancelled") else msg,
+                    )
                     return
 
         if errors:

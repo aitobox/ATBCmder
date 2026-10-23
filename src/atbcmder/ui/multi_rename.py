@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import datetime
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QBrush
@@ -295,9 +296,15 @@ class MultiRenameDialog(QDialog):
             self.table.item(i, 1).setText(new_filename)
 
         # Check for duplicate target filenames and external disk collisions
+        case_insensitive_fs = sys.platform in ("darwin", "win32") or os.path.normcase("A") != "A"
+
+        def _norm_key(d: str, n: str) -> tuple[str, str]:
+            return (d, n.casefold() if case_insensitive_fs else n)
+
         seen_targets: dict[tuple[str, str], list[int]] = {}
         batch_sources: set[tuple[str, str]] = set()
         row_old_names: dict[int, str] = {}
+        row_new_names: dict[int, str] = {}
         for i in range(self.table.rowCount()):
             old_item = self.table.item(i, 0)
             name_item = self.table.item(i, 1)
@@ -306,9 +313,10 @@ class MultiRenameDialog(QDialog):
             new_name = name_item.text() if name_item else ""
             dirpath = dir_item.text() if dir_item else ""
             row_old_names[i] = old_name
+            row_new_names[i] = new_name
             if dirpath and old_name:
-                batch_sources.add((dirpath, old_name))
-            seen_targets.setdefault((dirpath, new_name), []).append(i)
+                batch_sources.add(_norm_key(dirpath, old_name))
+            seen_targets.setdefault(_norm_key(dirpath, new_name), []).append(i)
 
         has_collisions = False
         is_dark = False
@@ -321,15 +329,17 @@ class MultiRenameDialog(QDialog):
         collision_bg = QColor("#4A1515" if is_dark else "#FFEBEB")
         collision_fg = QColor("#FF8080" if is_dark else "#D70000")
 
-        for (dirpath, new_name), rows in seen_targets.items():
-            dup_in_batch = (len(rows) > 1) or (not new_name.strip())
+        for (dirpath, _norm_new), rows in seen_targets.items():
+            first_new = row_new_names.get(rows[0], "") if rows else ""
+            dup_in_batch = (len(rows) > 1) or (not first_new.strip())
             for r in rows:
                 old_name = row_old_names.get(r, "")
+                new_name = row_new_names.get(r, "")
                 disk_coll = False
                 if not dup_in_batch and dirpath and new_name != old_name:
                     new_path = os.path.join(dirpath, new_name)
                     old_path = os.path.join(dirpath, old_name)
-                    if (dirpath, new_name) not in batch_sources and os.path.lexists(new_path):
+                    if _norm_key(dirpath, new_name) not in batch_sources and os.path.lexists(new_path):
                         try:
                             disk_coll = not os.path.samestat(os.lstat(old_path), os.lstat(new_path))
                         except OSError:
@@ -369,27 +379,47 @@ class MultiRenameDialog(QDialog):
             new_path = os.path.join(dirpath, new_name)
             ops.append((i, old_name, new_name, dirpath, old_path, new_path))
             batch_old_paths.add(old_path)
-            batch_old_paths_ci.add(old_path.lower())
+            batch_old_paths_ci.add(old_path.casefold())
 
         needs_two_phase = any(
-            new_path in batch_old_paths or new_path.lower() in batch_old_paths_ci
+            new_path in batch_old_paths or new_path.casefold() in batch_old_paths_ci
             for _, _, _, _, _, new_path in ops
         )
         if needs_two_phase:
             staged: list[tuple[int, str, str, str, str, str]] = []
+            phase1_failed = False
             for idx, (row_idx, old_name, new_name, dirpath, old_path, new_path) in enumerate(ops):
-                tmp_path = os.path.join(dirpath, f".atb_mrename_tmp_{os.getpid()}_{idx}_{old_name}")
+                tmp_path = os.path.join(dirpath, f".atb_mr_{os.getpid()}_{idx}.tmp")
                 res = rename_file(old_path, tmp_path)
                 if not res.success:
                     errors.append(f"{old_name} -> {new_name}: {res.message}")
-                else:
-                    staged.append((row_idx, old_name, new_name, old_path, tmp_path, new_path))
-            for row_idx, old_name, new_name, old_path, tmp_path, new_path in staged:
-                res = rename_file(tmp_path, new_path)
-                if not res.success:
+                    phase1_failed = True
+                    break
+                staged.append((row_idx, old_name, new_name, old_path, tmp_path, new_path))
+
+            if phase1_failed:
+                # Roll back already-staged items in reverse order so no .tmp files remain
+                for _row_idx, _old_name, _new_name, old_path, tmp_path, _new_path in reversed(staged):
                     rename_file(tmp_path, old_path)
-                    errors.append(f"{old_name} -> {new_name}: {res.message}")
-                else:
+            else:
+                committed: list[tuple[int, str, str, str, str, str]] = []
+                for idx, item in enumerate(staged):
+                    row_idx, old_name, new_name, old_path, tmp_path, new_path = item
+                    res = rename_file(tmp_path, new_path)
+                    if not res.success:
+                        errors.append(f"{old_name} -> {new_name}: {res.message}")
+                        # Roll back committed items to their tmp_path first so no old_path is occupied,
+                        # then restore all staged items back to their original old_path.
+                        for _r, _on, _nn, _op, c_tmp, c_new in reversed(committed):
+                            rename_file(c_new, c_tmp)
+                        for _r, _on, _nn, s_old, s_tmp, _np in reversed(staged):
+                            if os.path.lexists(s_tmp):
+                                rename_file(s_tmp, s_old)
+                        committed.clear()
+                        break
+                    committed.append(item)
+
+                for row_idx, _old_name, new_name, _old_path, _tmp_path, _new_path in committed:
                     old_item = self.table.item(row_idx, 0)
                     if old_item is not None:
                         old_item.setText(new_name)

@@ -9,14 +9,6 @@ import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from PySide6.QtGui import QImage
 
-# Optional macOS CoreImage support via Quartz
-try:
-    from Quartz import CIContext, CIFilter, CIImage
-    _HAS_CORE_IMAGE = True
-except Exception:
-    _HAS_CORE_IMAGE = False
-
-
 def qimage_to_cv(qimage: QImage) -> np.ndarray:
     """Converts a QImage into an RGB or RGBA numpy array, preserving alpha channel if present.
 
@@ -146,8 +138,14 @@ def hd_upscale_lanczos(mat: np.ndarray) -> np.ndarray:
     img = Image.fromarray(mat)
     w, h = img.size
     upscaled = img.resize((w * 2, h * 2), Image.Resampling.LANCZOS)
-    sharpened = upscaled.filter(ImageFilter.UnsharpMask(radius=1.2, percent=110, threshold=2))
-    return np.array(sharpened)
+    unsharp = ImageFilter.UnsharpMask(radius=1.2, percent=110, threshold=2)
+    if upscaled.mode == "RGBA":
+        # Sharpen colour only; sharpening alpha creates halos on transparent edges.
+        r, g, b, a = upscaled.split()
+        rgb = Image.merge("RGB", (r, g, b)).filter(unsharp)
+        r, g, b = rgb.split()
+        return np.array(Image.merge("RGBA", (r, g, b, a)))
+    return np.array(upscaled.filter(unsharp))
 
 
 def inpaint_mask(mat: np.ndarray, mask: np.ndarray, radius: int = 3) -> np.ndarray:
@@ -177,6 +175,27 @@ def inpaint_mask(mat: np.ndarray, mask: np.ndarray, radius: int = 3) -> np.ndarr
     inv_mask_3d = inv_mask[:, :, np.newaxis]
 
     current = rgb.astype(np.float32)
+    # Normalized convolution: seed masked pixels from unmasked neighbours only,
+    # so watermark pixels contribute zero weight. Widen until every pixel is reached.
+    known = current * inv_mask_3d
+    known_w = inv_mask.copy()
+    filled = inv_mask > 0
+    for blur_radius in [radius * 2, radius * 4, radius * 8, radius * 16, radius * 32]:
+        if filled.all():
+            break
+        k_img = Image.fromarray(np.clip(known, 0, 255).astype(np.uint8))
+        b_known = np.array(k_img.filter(ImageFilter.BoxBlur(blur_radius))).astype(np.float32)
+        w_img = Image.fromarray((known_w * 255).astype(np.uint8))
+        b_w = np.array(w_img.filter(ImageFilter.BoxBlur(blur_radius))).astype(np.float32)[:, :, np.newaxis] / 255.0
+        # b_known was blurred from premultiplied colour (<=255 scaled by weight)
+        fill = b_known / np.maximum(b_w, 0.01)
+        newly = (~filled)[:, :, np.newaxis] & (b_w > 0.01)
+        current = np.where(newly, fill, current)
+        known = np.where(newly, fill, known)
+        known_w = np.where(newly[:, :, 0], 1.0, known_w).astype(np.float32)
+        filled = filled | newly[:, :, 0]
+    inv_mask = 1.0 - bin_mask
+    inv_mask_3d = inv_mask[:, :, np.newaxis]
     for blur_radius in [radius * 3, radius * 2, radius, max(1, radius // 2)]:
         pil_img = Image.fromarray(np.clip(current, 0, 255).astype(np.uint8))
         blurred = np.array(pil_img.filter(ImageFilter.BoxBlur(blur_radius))).astype(np.float32)

@@ -353,7 +353,14 @@ class SevenZipDriver(ArchiveDriver):
         except ImportError:
             raise ImportError("py7zr is required for 7z support")
         self.arc = py7zr.SevenZipFile(path, mode, password=password or None)
-        
+        self._needs_reset = False
+
+    def _prepare_read(self) -> None:
+        """py7zr advances its stream during extract/testzip; rewind before reuse."""
+        if self._needs_reset:
+            self.arc.reset()
+        self._needs_reset = True
+
     def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.islink(src):
             try:
@@ -417,15 +424,33 @@ class SevenZipDriver(ArchiveDriver):
             raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member_name)
 
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
-        self._validate_member_dest(member.name, dest)
-        self.arc.extract(path=dest, targets=[member.original_obj])
-        
+        self.extract_members([member], dest)
+
     def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
+        import shutil
+        import tempfile
+        normal: list[ArchiveMember] = []
+        renamed: list[ArchiveMember] = []
         for m in members:
             self._validate_member_dest(m.name, dest)
-        targets = [m.original_obj for m in members]
-        self.arc.extract(path=dest, targets=targets)
-        
+            self._validate_member_dest(str(m.original_obj), dest)
+            (normal if m.name == str(m.original_obj) else renamed).append(m)
+        if normal:
+            self._prepare_read()
+            self.arc.extract(path=dest, targets=[m.original_obj for m in normal])
+        for m in renamed:
+            self._prepare_read()
+            os.makedirs(dest, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix=".atb_7z_", dir=dest) as tmp:
+                self.arc.extract(path=tmp, targets=[m.original_obj])
+                src = os.path.join(tmp, str(m.original_obj).replace("/", os.path.sep))
+                final = os.path.join(dest, m.name.replace("/", os.path.sep))
+                os.makedirs(os.path.dirname(final) or dest, exist_ok=True)
+                if os.path.isdir(src):
+                    os.makedirs(final, exist_ok=True)
+                elif os.path.exists(src):
+                    shutil.move(src, final)
+
     def close(self) -> None:
         self.arc.close()
 
@@ -433,6 +458,7 @@ class SevenZipDriver(ArchiveDriver):
         try:
             # py7zr.testzip() returns None when every CRC matches, otherwise the
             # name of the first corrupt member. The return value MUST be checked.
+            self._prepare_read()
             return self.arc.testzip() is None
         except Exception:
             return False

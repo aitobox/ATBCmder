@@ -90,8 +90,10 @@ class EditorWindow(QMainWindow):
 
         # Search state
         self._search_matches: list[tuple[int, int]] = []
+        self._search_match_objs: list[re.Match[str]] = []
         self._current_match_index: int = -1
         self._search_matches_stale: bool = False
+        self._edited_since_last_find: bool = False
         self._in_replace: bool = False
 
         # Modal event loop reference for backward-compatible exec()
@@ -655,9 +657,12 @@ class EditorWindow(QMainWindow):
     def _update_search_matches(self, move_cursor: bool = True) -> None:
         """Re-scan the document for all occurrences matching search options."""
         self._search_matches_stale = False
+        if move_cursor:
+            self._edited_since_last_find = False
         query = self.replace_bar.search_text
         if not query:
             self._search_matches.clear()
+            self._search_match_objs.clear()
             self._current_match_index = -1
             self.replace_bar.set_match_info(0, 0)
             self._update_extra_selections()
@@ -669,6 +674,7 @@ class EditorWindow(QMainWindow):
         is_regex = self.replace_bar.is_regex
 
         matches: list[tuple[int, int]] = []
+        raw_matches: list[re.Match[str]] = []
         try:
             flags = 0 if case_sensitive else re.IGNORECASE
             if is_regex:
@@ -692,8 +698,10 @@ class EditorWindow(QMainWindow):
                     matches = [(m.start(), m.end() - m.start()) for m in raw_matches]
         except re.error:
             matches = []
+            raw_matches = []
 
         self._search_matches = matches
+        self._search_match_objs = raw_matches
         total_count = len(matches)
 
         if total_count == 0:
@@ -723,8 +731,33 @@ class EditorWindow(QMainWindow):
         Returns:
             True if a match was selected, False otherwise.
         """
-        if not self._search_matches or self._search_matches_stale:
-            self._update_search_matches()
+        edited = self._edited_since_last_find
+        if not self._search_matches or self._search_matches_stale or edited:
+            current_pos = self.code_editor.textCursor().selectionStart()
+            self._update_search_matches(move_cursor=False)
+            self._edited_since_last_find = False
+            total = len(self._search_matches)
+            if total == 0:
+                return False
+            if edited:
+                if forward:
+                    idx = 0
+                    for i, (start, _length) in enumerate(self._search_matches):
+                        if start >= current_pos:
+                            idx = i
+                            break
+                    self._current_match_index = idx
+                else:
+                    idx = total - 1
+                    for i in range(total - 1, -1, -1):
+                        if self._search_matches[i][0] <= current_pos:
+                            idx = i
+                            break
+                    self._current_match_index = idx
+                self.replace_bar.set_match_info(self._current_match_index + 1, total)
+                self._highlight_and_scroll_to_current_match()
+                self._update_extra_selections()
+                return True
 
         total = len(self._search_matches)
         if total == 0:
@@ -740,14 +773,24 @@ class EditorWindow(QMainWindow):
         self._update_extra_selections()
         return True
 
-    def _does_text_match_query(self, candidate: str) -> bool:
+    def _does_text_match_query(self, candidate: str, match_index: int | None = None) -> bool:
         query = self.replace_bar.search_text
         if not query:
+            return False
+        if (
+            match_index is not None
+            and 0 <= match_index < len(self._search_match_objs)
+            and not self._search_matches_stale
+        ):
+            m_obj = self._search_match_objs[match_index]
+            if m_obj.string == self.code_editor.toPlainText() and m_obj.group(0) == candidate:
+                return True
             return False
         if self.replace_bar.is_regex:
             try:
                 flags = 0 if self.replace_bar.case_sensitive else re.IGNORECASE
-                return re.fullmatch(query, candidate, flags) is not None
+                pattern = r"\b(?:" + query + r")\b" if self.replace_bar.whole_word else query
+                return re.fullmatch(pattern, candidate, flags) is not None
             except re.error:
                 return False
         if self.replace_bar.case_sensitive:
@@ -776,7 +819,7 @@ class EditorWindow(QMainWindow):
         cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
         matched_str = cursor.selectedText().replace("\u2029", "\n")
 
-        if not self._does_text_match_query(matched_str):
+        if not self._does_text_match_query(matched_str, match_index=self._current_match_index):
             self._update_search_matches(move_cursor=True)
             if not (0 <= self._current_match_index < len(self._search_matches)):
                 return False
@@ -785,23 +828,28 @@ class EditorWindow(QMainWindow):
             cursor.setPosition(start)
             cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
             matched_str = cursor.selectedText().replace("\u2029", "\n")
-            if not self._does_text_match_query(matched_str):
+            if not self._does_text_match_query(matched_str, match_index=self._current_match_index):
                 return False
 
         replace_text = self.replace_bar.replace_text
 
         if self.replace_bar.is_regex:
+            m_obj = (
+                self._search_match_objs[self._current_match_index]
+                if 0 <= self._current_match_index < len(self._search_match_objs)
+                else None
+            )
             try:
-                flags = 0 if self.replace_bar.case_sensitive else re.IGNORECASE
-                pattern = self.replace_bar.search_text
-                if self.replace_bar.whole_word:
-                    pattern = r"\b(?:" + pattern + r")\b"
-                regex = re.compile(pattern, flags)
-                m = regex.match(matched_str)
-                if m:
-                    replacement = m.expand(replace_text)
+                if m_obj is not None and m_obj.group(0) == matched_str:
+                    replacement = m_obj.expand(replace_text)
                 else:
-                    replacement = replace_text
+                    flags = 0 if self.replace_bar.case_sensitive else re.IGNORECASE
+                    pattern = self.replace_bar.search_text
+                    if self.replace_bar.whole_word:
+                        pattern = r"\b(?:" + pattern + r")\b"
+                    regex = re.compile(pattern, flags)
+                    m = regex.match(matched_str)
+                    replacement = m.expand(replace_text) if m else replace_text
             except re.error:
                 replacement = replace_text
         else:
@@ -868,9 +916,8 @@ class EditorWindow(QMainWindow):
 
             # Replace from last match to first to maintain offset validity
             for u16_start, u16_end, m in reversed(utf16_matches):
-                c = QTextCursor(self.code_editor.document())
-                c.setPosition(u16_start)
-                c.setPosition(u16_end, QTextCursor.MoveMode.KeepAnchor)
+                cursor.setPosition(u16_start)
+                cursor.setPosition(u16_end, QTextCursor.MoveMode.KeepAnchor)
                 if is_regex:
                     try:
                         repl = m.expand(replace_text)
@@ -878,7 +925,7 @@ class EditorWindow(QMainWindow):
                         repl = replace_text
                 else:
                     repl = replace_text
-                c.insertText(repl)
+                cursor.insertText(repl)
                 count += 1
         finally:
             cursor.endEditBlock()
@@ -1030,7 +1077,12 @@ class EditorWindow(QMainWindow):
             self._set_dirty(True)
         if not getattr(self, "_in_replace", False):
             self._search_matches_stale = True
-            if self.replace_bar.isVisible() and self.replace_bar.search_text:
+            self._edited_since_last_find = True
+            if (
+                self.replace_bar.isVisible()
+                and self.replace_bar.search_text
+                and self.code_editor.document().characterCount() <= 20000
+            ):
                 self._update_search_matches(move_cursor=False)
 
     def _on_cursor_position_changed(self) -> None:

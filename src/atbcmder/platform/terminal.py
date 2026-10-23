@@ -110,17 +110,33 @@ def _looks_like_cd_only(cmd: str) -> tuple[bool, str]:
     """Return (True, path) if cmd is purely 'cd <path>' with no compound operators.
 
     Compound operators like &&, ||, ;, |, > make it a shell pipeline that should
-    run in a terminal, not a panel navigation.
+    run in a terminal, not a panel navigation. Matching outer quotes around the
+    path argument are stripped.
     """
     stripped = cmd.strip()
-    # Must start with exactly 'cd ' or be just 'cd'
-    if not (stripped == "cd" or stripped.startswith("cd ") or stripped.startswith("cd\t")):
+    if stripped == "cd":
+        return True, ""
+    if not (stripped.startswith("cd ") or stripped.startswith("cd\t")):
         return False, ""
-    # Reject compound commands
-    for op in ("&&", "||", ";", "|", ">", "<", "$(", "`"):
-        if op in stripped:
-            return False, ""
     path_part = stripped[2:].strip()
+    if not path_part:
+        return True, ""
+
+    quote_char = (
+        path_part[0]
+        if len(path_part) >= 2 and path_part[0] == path_part[-1] and path_part[0] in ("'", '"')
+        else ""
+    )
+    if quote_char and quote_char not in path_part[1:-1]:
+        inner = path_part[1:-1]
+        if quote_char == '"' and any(op in inner for op in ("$(", "`")):
+            return False, ""
+        return True, inner
+
+    # Reject compound commands or unbalanced/multiple quoted segments
+    for op in ("&&", "||", ";", "|", ">", "<", "$(", "`", '"', "'"):
+        if op in path_part:
+            return False, ""
     return True, path_part
 
 

@@ -60,9 +60,10 @@ class CommandParser:
         if not text:
             return CommandResult(success=True)
 
-        # cd <path>
-        if text.startswith("cd ") or text.startswith("cd\t"):
-            path = _strip_wrapping_quotes(text[3:].strip())
+        # cd [path]
+        if text == "cd" or text.startswith("cd ") or text.startswith("cd\t"):
+            raw_target = text[2:].strip()
+            path = _strip_wrapping_quotes(raw_target) if raw_target else "~"
             return self._do_navigate(path, expand=True)
 
         # cm_<command>
@@ -70,8 +71,9 @@ class CommandParser:
             return self._do_internal_command(text)
 
         # Looks like a path → navigate
-        if _looks_like_path(text):
-            return self._do_navigate(text, expand=True)
+        unquoted = _strip_wrapping_quotes(text)
+        if _looks_like_path(unquoted):
+            return self._do_navigate(unquoted, expand=True)
 
         # Otherwise → external command
         return self._do_external(text)

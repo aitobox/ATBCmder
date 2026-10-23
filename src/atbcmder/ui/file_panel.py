@@ -2649,7 +2649,10 @@ class FilePanel(QWidget):
     def _get_tab_title(self, path: str, tab: FilePanelTab | None = None) -> str:
         if not path:
             return ""
-        if path.startswith("search://"):
+        custom = getattr(tab, "custom_title", "") if tab is not None else ""
+        if custom and getattr(tab, "custom_title_path", None) == path:
+            title = custom
+        elif path.startswith("search://"):
             sub = path[len("search://"):].strip()
             title = tr("Search Results") if not sub or sub == "Search Results" else sub
         else:

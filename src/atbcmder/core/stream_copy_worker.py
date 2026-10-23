@@ -162,7 +162,7 @@ def stream_copy_file(
             )
         except OSError:
             is_same_file = False
-    elif src_fs is dst_fs and posixpath.normpath(src_path) == posixpath.normpath(dst_path):
+    elif src_fs is dst_fs and posixpath.normpath(src_path.strip("/")) == posixpath.normpath(dst_path.strip("/")):
         is_same_file = True
     if is_same_file:
         raise OSError(tr("Cannot copy file '%s' onto itself") % src_path)

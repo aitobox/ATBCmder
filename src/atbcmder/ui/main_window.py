@@ -4041,6 +4041,11 @@ class MainWindow(QMainWindow):
             new_name, ok = QInputDialog.getText(self, tr("Rename Tab"), tr("Enter new tab name:"))
             if ok and new_name:
                 panel.tab_widget.setTabText(idx, new_name)
+                if 0 <= idx < len(panel.tabs):
+                    tab = panel.tabs[idx]
+                    tab.custom_title = new_name
+                    model = panel.current_model()
+                    tab.custom_title_path = model.current_path if model else None
 
     def cmd_OpenDirInNewTab(self) -> None:
         model = self.active_panel.current_model()
@@ -8293,6 +8298,10 @@ class MainWindow(QMainWindow):
         is_cd_only, cd_target = _looks_like_cd_only(cmd)
         if is_cd_only:
             dest = expand_path(cd_target) if cd_target else real_home()
+            if dest and not dest.startswith("vfs://") and not os.path.isabs(dest):
+                base_dir = getattr(model, "current_path", "") or ""
+                if isinstance(base_dir, str) and base_dir and not base_dir.startswith(("vfs://", "search://")):
+                    dest = os.path.join(base_dir, dest)
             dest = os.path.normpath(dest) if dest else real_home()
             is_valid_dest = (
                 os.path.isdir(dest)

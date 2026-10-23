@@ -1491,14 +1491,7 @@ class ATBTabBar(QTabBar):
             theme = ThemeManager.instance().get_theme()
             tokens = ThemeManager.instance().tokens()
 
-            # 1. Hairline top and bottom divider lines across the tab bar
-            line_y = self.height() - 1
-            sep_color = QColor(tokens.separator if theme == "stylish" else ("#38383A" if is_dark else "#D1D1D6"))
-            painter.setPen(QPen(sep_color, 1))
-            painter.drawLine(0, 0, self.width(), 0)
-            painter.drawLine(0, line_y, self.width(), line_y)
-
-            # 2. Dual-panel active / inactive tab indicator
+            # Dual-panel active / inactive tab indicator
             panel = self._get_panel()
             is_panel_active = False
             if panel is not None:

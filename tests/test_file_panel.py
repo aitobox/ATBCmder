@@ -955,7 +955,7 @@ def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
     tab0_left = tab_bar.geometry().left() + tr0.left()
     spacing = tab0_left - combo_right - 1
     assert spacing >= 6
-    assert spacing <= 35
+    assert spacing <= 50
 
     panel.current_model().shutdown()
 

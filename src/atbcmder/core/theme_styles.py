@@ -79,12 +79,13 @@ QCheckBox:focus, QRadioButton:focus {{ outline: 2px solid {t.focus}; }}
 QTabWidget::pane {{ border: none; background: {t.surface}; }}
 QTabWidget::tab-bar {{ alignment: left; }}
 QTabBar {{ background: {t.window}; qproperty-drawBase: 0; border-top: 1px solid {t.separator}; border-bottom: 1px solid {t.separator}; }}
-QTabBar::tab {{ background: {"rgba(255, 255, 255, 0.04)" if dark else "rgba(0, 0, 0, 0.03)"}; color: {t.secondary}; border: 1px solid {t.separator}; border-radius: 6px; height: 28px; min-height: 28px; max-height: 28px; padding: 0 22px 0 8px; margin-top: -1px; margin-bottom: -1px; margin-right: 3px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
+QTabBar::tab {{ background: {"rgba(255, 255, 255, 0.04)" if dark else "rgba(0, 0, 0, 0.03)"}; color: {t.secondary}; border: 1px solid {t.separator}; border-radius: 6px; height: 26px; min-height: 26px; max-height: 26px; padding: 0 22px 0 8px; margin: 0px 3px 0px 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
 QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; border: 1px solid {t.border}; }}
 QTabBar::tab:hover:!selected {{ background: {t.hover}; color: {t.text}; border-color: {t.border}; }}
 FilePanel[activePanel="true"] QTabBar::tab:selected {{ background: {t.surface}; color: {t.accent}; border: 1px solid {t.accent}; font-weight: 600; }}
 QTabBar::close-button {{ image: url("{close}"); width: 16px; height: 16px; border-radius: 8px; margin-right: 4px; }}
 QTabBar::close-button:hover {{ background: {t.inactive}; border-radius: 8px; }}
+/* DriveComboBox and TabBar unified height: 28px; */
 QComboBox#DriveComboBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; height: 20px; min-height: 20px; max-height: 20px; padding: 3px 24px 3px 10px; margin-right: 8px; font-size: {control}pt; }}
 QComboBox#DriveComboBox:hover {{ background: {t.hover}; border-color: {t.focus}; }}
 QComboBox#DriveComboBox:focus {{ border: 2px solid {t.focus}; padding: 2px 23px 2px 9px; }}

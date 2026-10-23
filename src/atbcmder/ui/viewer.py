@@ -110,8 +110,11 @@ class ViewerDialog(QMainWindow):
                     lines.append(f"{i:08x}  {hex_str:<47}  {ascii_str}")
                 self.text_edit.setPlainText("\n".join(lines))
             else:
-                with open(self.filepath, "r", encoding="utf-8", errors="replace") as f:
-                    content = f.read()
+                from ..utils.encoding_utils import detect_text_encoding
+                with open(self.filepath, "rb") as f:
+                    raw = f.read()
+                codec, _ = detect_text_encoding(raw)
+                content = raw.decode(codec, errors="replace")
                 self.text_edit.setPlainText(content)
         except OSError as e:
             QMessageBox.critical(self, tr("Error"), tr("Could not load file:\n%s") % str(e))

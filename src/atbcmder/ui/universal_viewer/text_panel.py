@@ -21,6 +21,12 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import safe_tr, tr
+from ...utils.encoding_utils import (
+    detect_text_encoding,
+    format_display_encoding,
+    resolve_codec_name,
+    trim_incomplete_multibyte_tail,
+)
 from .base_panel import BaseViewerPanel
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
@@ -104,7 +110,28 @@ class FileLoaderWorker(QThread):
                         skip_leading = first_newline + 1
                         raw = raw[skip_leading:]
 
-                # 2. Line snapping at chunk boundary
+                # 2. Detect encoding and promote ASCII to UTF-8
+                if is_utf16 and (self.encoding is None or self.encoding.lower() == "auto-detect"):
+                    if raw.startswith(b"\xff\xfe"):
+                        self.encoding = "UTF-16 LE"
+                        codec_name = "utf-16-le"
+                    elif raw.startswith(b"\xfe\xff"):
+                        self.encoding = "UTF-16 BE"
+                        codec_name = "utf-16-be"
+                    else:
+                        self.encoding = "UTF-16 LE"
+                        codec_name = "utf-16"
+                    self.encoding_detected.emit(self.encoding)
+                elif self.encoding is None or self.encoding.lower() == "auto-detect":
+                    codec_name, display_name = detect_text_encoding(raw[:65536])
+                    self.encoding = format_display_encoding(display_name, preserve_bom=False)
+                    self.encoding_detected.emit(self.encoding)
+                else:
+                    if self.encoding.lower() in ("ascii", "us-ascii"):
+                        self.encoding = "UTF-8"
+                    codec_name = resolve_codec_name(self.encoding)
+
+                # 3. Line snapping at chunk boundary
                 if not is_eof and self.align_lines and len(raw) > 4096:
                     last_newline = raw.rfind(b"\n")
                     if last_newline != -1 and (len(raw) - last_newline) < 65536:
@@ -113,47 +140,14 @@ class FileLoaderWorker(QThread):
                         raw = raw[:aligned_len]
                         actual_bytes -= diff
                     else:
-                        # 3. If no newline near end, check incomplete UTF-8 boundary to avoid \ufffd
-                        enc_check = (self.encoding or "utf-8").lower().replace("-", "")
-                        if enc_check in ("utf8", "utf8sig", "utf_8", "ascii", "usascii"):
-                            for i in range(1, min(5, len(raw))):
-                                b = raw[-i]
-                                if (b & 0x80) == 0:
-                                    break
-                                if (b & 0xC0) == 0xC0:
-                                    expected = 2 if (b & 0xE0) == 0xC0 else (3 if (b & 0xF0) == 0xE0 else 4)
-                                    if i < expected:
-                                        raw = raw[:-i]
-                                        actual_bytes -= i
-                                    break
-
-                # 4. Detect encoding and promote ASCII to UTF-8
-                if is_utf16 and (self.encoding is None or self.encoding.lower() == "auto-detect"):
-                    if raw.startswith(b"\xff\xfe"):
-                        self.encoding = "utf-16-le"
-                    elif raw.startswith(b"\xfe\xff"):
-                        self.encoding = "utf-16-be"
-                    else:
-                        self.encoding = "utf-16"
-                    self.encoding_detected.emit(self.encoding)
-                elif self.encoding is None or self.encoding.lower() == "auto-detect":
-                    sample = raw[:65536]
-                    try:
-                        detected = chardet.detect(sample)
-                        enc = detected.get("encoding") or "utf-8"
-                    except Exception:
-                        enc = "utf-8"
-                    if enc.lower() in ("ascii", "us-ascii"):
-                        enc = "utf-8"
-                    self.encoding = enc
-                    self.encoding_detected.emit(self.encoding)
-                elif self.encoding.lower() in ("ascii", "us-ascii"):
-                    self.encoding = "utf-8"
+                        # 4. If no newline near end, trim incomplete multi-byte boundary to avoid \ufffd
+                        raw, trimmed = trim_incomplete_multibyte_tail(raw, codec_name)
+                        actual_bytes -= trimmed
 
                 if self._cancelled:
                     return
 
-                content = raw.decode(self.encoding, errors="replace")
+                content = raw.decode(codec_name, errors="replace")
 
                 # Break extremely long unbroken lines for UI responsiveness
                 if len(content) > 10000 and content.find("\n") == -1:
@@ -466,7 +460,7 @@ class TextPanel(BaseViewerPanel):
                 self._current_offset = max(0, self._file_size - 100 * 1024)
                 self._sync_slider()
                 self._load_current_chunk()
-            enc = self._detected_encoding or "utf-8"
+            enc = resolve_codec_name(self._detected_encoding)
             self.tail_watcher.start_tail(self._filepath, initial_offset=self._file_size, encoding=enc)
             self.status_bar.set_tail_status(True)
         else:
@@ -532,7 +526,7 @@ class TextPanel(BaseViewerPanel):
             self.status_bar.update_encoding(encoding_name)
 
         if self.tail_watcher.is_tailing and self._detected_encoding:
-            self.tail_watcher.set_encoding(self._detected_encoding)
+            self.tail_watcher.set_encoding(resolve_codec_name(self._detected_encoding))
 
         self._load_current_chunk()
 
@@ -848,11 +842,11 @@ class TextPanel(BaseViewerPanel):
     def _on_encoding_detected(self, encoding: str) -> None:
         """Handle encoding detection from worker, promoting ASCII to UTF-8."""
         if encoding.lower() in ("ascii", "us-ascii"):
-            encoding = "utf-8"
+            encoding = "UTF-8"
         self._detected_encoding = encoding
         self.status_bar.update_encoding(encoding)
         if self.tail_watcher.is_tailing:
-            self.tail_watcher.set_encoding(encoding)
+            self.tail_watcher.set_encoding(resolve_codec_name(encoding))
 
     def _on_initial_chunk_loaded(self, content: str, bytes_read: int, is_eof: bool) -> None:
         """Receive loaded initial text chunk, update status indicators, and display text."""
@@ -900,7 +894,7 @@ class TextPanel(BaseViewerPanel):
         """Backward compatibility stub for tests or direct callers."""
         self._on_initial_chunk_loaded(
             content,
-            len(content.encode(self._detected_encoding or "utf-8", errors="ignore")),
+            len(content.encode(resolve_codec_name(self._detected_encoding), errors="ignore")),
             False,
         )
 
@@ -1032,18 +1026,12 @@ def _build_hex_dump(data: bytes, start_offset: int = 0) -> str:
 
 
 def _decode_bytes(raw: bytes) -> str:
-    """Decode *raw* bytes to a string using chardet for encoding detection."""
+    """Decode *raw* bytes to a string using encoding auto-detection."""
     if not raw:
         return ""
 
-    sample = raw[:65536]
+    codec_name, _ = detect_text_encoding(raw[:65536])
     try:
-        detected = chardet.detect(sample)
-        encoding: str = detected.get("encoding") or "utf-8"
-    except Exception:
-        encoding = "utf-8"
-
-    try:
-        return raw.decode(encoding, errors="replace")
+        return raw.decode(codec_name, errors="replace")
     except LookupError:
         return raw.decode("utf-8", errors="replace")

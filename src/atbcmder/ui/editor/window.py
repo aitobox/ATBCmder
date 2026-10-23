@@ -43,6 +43,11 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import on_language_changed, tr
+from ...utils.encoding_utils import (
+    detect_text_encoding,
+    format_display_encoding,
+    resolve_codec_name,
+)
 from ...utils.path_utils import real_home
 from .code_editor import CodeEditorWidget
 from .replace_bar import EditorReplaceBar
@@ -413,35 +418,10 @@ class EditorWindow(QMainWindow):
             codec_name = "utf-8"
 
             if encoding and encoding != "Auto-detect":
-                enc_name = encoding
-                codec_name = ENCODING_CODEC_MAP.get(encoding, encoding.lower())
+                enc_name = format_display_encoding(encoding, preserve_bom=True)
+                codec_name = ENCODING_CODEC_MAP.get(encoding, resolve_codec_name(encoding))
             else:
-                # Check BOM headers
-                if raw.startswith(b"\xef\xbb\xbf"):
-                    enc_name = "UTF-8 with BOM"
-                    codec_name = "utf-8-sig"
-                elif raw.startswith(b"\xff\xfe"):
-                    enc_name = "UTF-16 LE"
-                    codec_name = "utf-16-le"
-                elif raw.startswith(b"\xfe\xff"):
-                    enc_name = "UTF-16 BE"
-                    codec_name = "utf-16-be"
-                else:
-                    sample = raw[:65536]
-                    try:
-                        detected = chardet.detect(sample)
-                        detected_enc = detected.get("encoding") or "utf-8"
-                        codec_name = detected_enc
-                        # Match to standard display name
-                        matched_display = None
-                        for disp, cod in ENCODING_CODEC_MAP.items():
-                            if cod.lower() == detected_enc.lower():
-                                matched_display = disp
-                                break
-                        enc_name = matched_display or detected_enc.upper()
-                    except Exception:
-                        enc_name = "UTF-8"
-                        codec_name = "utf-8"
+                codec_name, enc_name = detect_text_encoding(raw)
 
             # Decode text
             try:

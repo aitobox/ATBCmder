@@ -437,8 +437,11 @@ class MarkdownPanel(BaseViewerPanel):
             return
 
         try:
-            with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-                content = f.read()
+            from ...utils.encoding_utils import detect_text_encoding
+            with open(filepath, "rb") as f:
+                raw_bytes = f.read()
+            codec, _ = detect_text_encoding(raw_bytes)
+            content = raw_bytes.decode(codec, errors="replace")
             self._raw_content = content
             self.source_edit.setPlainText(content)
 

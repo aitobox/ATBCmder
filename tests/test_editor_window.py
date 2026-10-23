@@ -391,3 +391,33 @@ def test_editor_window_show_focuses_code_editor(tmp_path: Path, qtbot) -> None:
     assert win.code_editor.cursorWidth() == 1
     win.close()
 
+
+def test_editor_window_autodetect_chinese_gbk_readme_with_box_borders(tmp_path: Path, qtbot) -> None:
+    """EditorWindow should auto-detect Chinese GBK/GB18030 files with box borders and spaces."""
+    readme_text = (
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓    多多软件站 www.ddooo.com 提供单机游戏和破解软件下载  ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓    最安全绿色的软件下载网站，无病毒，无插件，无恶意代码     ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓        软件如果加密，解压密码为：www.ddooo.com                ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\r\n"
+    )
+    f = tmp_path / "readme.txt"
+    f.write_bytes(readme_text.encode("gb18030"))
+
+    win = EditorWindow(str(f))
+    qtbot.addWidget(win)
+    win.show()
+
+    loaded_text = win.code_editor.toPlainText()
+    assert "多多软件站" in loaded_text
+    assert "最安全绿色的软件下载网站" in loaded_text
+    assert "解压密码为：www.ddooo.com" in loaded_text
+    assert win.encoding in ("GB18030", "GBK")
+    assert win.eol_format == "CRLF"
+    win.close()
+
+

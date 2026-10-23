@@ -350,3 +350,35 @@ def test_text_panel_utf16_ini_file(tmp_path, qtbot):
 
     panel.cleanup()
 
+
+def test_text_panel_autodetect_chinese_gbk_readme_with_box_borders(tmp_path, qtbot):
+    """Auto-detect Chinese GBK/GB18030 text with ▓ (\xa8\x88) borders and spaces (like temp/readme.txt)."""
+    readme_text = (
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓    多多软件站 www.ddooo.com 提供单机游戏和破解软件下载  ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓    最安全绿色的软件下载网站，无病毒，无插件，无恶意代码     ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓        软件如果加密，解压密码为：www.ddooo.com                ▓\r\n"
+        "▓                                                                                            ▓\r\n"
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓\r\n"
+    )
+    f = tmp_path / "readme.txt"
+    f.write_bytes(readme_text.encode("gb18030"))
+
+    panel = TextPanel()
+    qtbot.addWidget(panel)
+    panel.show()
+    panel.load(str(f))
+
+    qtbot.waitUntil(lambda: panel.code_viewer.toPlainText() != "", timeout=DEFAULT_VIEWER_TIMEOUT)
+    loaded_text = panel.code_viewer.toPlainText()
+    assert "多多软件站" in loaded_text
+    assert "最安全绿色的软件下载网站" in loaded_text
+    assert "解压密码为：www.ddooo.com" in loaded_text
+    assert panel.status_bar.current_encoding.upper() in ("GB18030", "GBK")
+
+    panel.cleanup()
+
+

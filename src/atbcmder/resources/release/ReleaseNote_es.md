@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.9
+CurrentVersion: 2.4.0
 
 Release Note:
 ===========
+
+## 2.4.0 (2026-10-23)
+
+- Renovación de pestañas en diseño de cápsulas tipo tarjeta nativo de macOS: Rediseño completo de las barras de pestañas en cápsulas redondeadas independientes con fondo acanalado y divisores finos, corrigiendo bordes irregulares y cortes; jerarquía visual definida entre panel activo (cápsula azul) e inactivo (gris neutro); incorporación de iconos vectoriales para pestañas bloqueadas, inicio, raíz y búsquedas; altura estandarizada de 28px alineada al píxel con los selectores de unidades (Fixes #78, #79)
+- Detección inteligente de codificación en el visor y editor: Nuevo motor de reconocimiento (`encoding_utils`) que integra comprobación de BOM, análisis de chardet y heurísticas de páginas de códigos; erradicación total de caracteres corruptos al abrir documentos en GBK, GB18030, Big5, Shift-JIS y EUC-KR en el visor universal (F3) y el editor (F4)
+- Aligeramiento de arquitectura y drástica reducción de tamaño del instalador: Supresión completa de la dependencia pesada `opencv-python-headless` (ahorro superior a 70 MB), migrando el procesamiento de imágenes y la eliminación de marcas de agua a Pillow y CoreImage nativo de Apple; eliminación de bibliotecas accesorias (libtesseract, libx265), reduciendo significativamente el tamaño del DMG/PKG y el consumo de memoria
+- Auditoría de seguridad y refuerzo integral del sistema: Se eliminó el riesgo de truncado de archivos al copiar sobre el mismo destino físico; protección estricta de enlaces simbólicos, avisos de solo lectura y sincronización de reemplazo con caracteres multiocteto y Emoji en el editor; mejoras en el escape de rutas con `cd`, resolución de conflictos en renombrado múltiple, cancelación inmediata de sumas de comprobación, extracción 7z más robusta y corrección de caídas por alineación de escaneo de imágenes
 
 ## 2.3.9 (2026-10-22)
 

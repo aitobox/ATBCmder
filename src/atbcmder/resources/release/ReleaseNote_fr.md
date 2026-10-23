@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.9
+CurrentVersion: 2.4.0
 
 Release Note:
 ===========
+
+## 2.4.0 (2026-10-23)
+
+- Refonte des onglets en capsules cartes natives macOS : Restructuration complète des barres d'onglets sous forme de capsules arrondies avec arrière-plan en gorge et séparateurs fins, corrigeant les bordures inégales et les rognages ; hiérarchie visuelle claire entre panneau actif (capsule bleue vive) et inactif (gris neutre) ; icônes vectorielles enrichies (cadenas verrouillé, dossier personnel, racine, recherche) ; hauteur standardisée à 28px parfaitement alignée avec les sélecteurs de disques (Fixes #78, #79)
+- Détection intelligente de l'encodage dans le visualiseur et l'éditeur : Nouveau moteur d'analyse (`encoding_utils`) combinant l'inspection BOM, les heuristiques chardet et les statistiques de pages de code ; résolution définitive des textes illisibles lors de l'ouverture de fichiers GBK, GB18030, Big5, Shift-JIS et EUC-KR dans le visualiseur (F3) et l'éditeur (F4)
+- Allègement architectural et réduction massive du poids des paquets : Suppression totale de la dépendance lourde `opencv-python-headless` (gain de plus de 70 Mo), réimplémentant le traitement d'image et la suppression de filigranes via Pillow et l'API native CoreImage d'Apple ; élimination des bibliothèques de transcodage superflues (libtesseract, libx265), réduisant fortement le volume des DMG/PKG et l'empreinte mémoire
+- Audit de sécurité et fiabilisation globale : Élimination absolue du risque de troncature lors de la copie vers une cible physique identique ; préservation stricte des liens symboliques, alertes en lecture seule et synchronisation des remplacements avec Emoji et caractères multi-octets dans l'éditeur ; sécurisation de la commande `cd`, résolution des conflits dans le renommage par lot, annulation immédiate des calculs de sommes de contrôle, robustesse de l'extraction 7z et correction des plantages d'alignement d'image
 
 ## 2.3.9 (2026-10-22)
 

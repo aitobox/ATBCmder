@@ -1,7 +1,14 @@
-CurrentVersion: 2.3.9
+CurrentVersion: 2.4.0
 
 Release Note:
 ===========
+
+## 2.4.0 (2026-10-23)
+
+- Neugestaltung der Dateipanel-Tabs im nativen macOS-Kapseldesign: Vollständige Überarbeitung der Pfadleisten als abgerundete Karten-Kapseln mit Hintergrundschlitz und Hairline-Trennlinie; beseitigt ungleichmäßige Ränder und Schnittfehler; klare visuelle Hierarchie zwischen aktivem Panel (blauer Akzent) und inaktivem Panel (neutralgrau); neue Vektorsymbole für gesperrte Tabs, Home, Root und Suchergebnisse; pixelgenaue Ausrichtung an den Laufwerkswählern bei einheitlicher 28px-Höhe (Fixes #78, #79)
+- Intelligente automatische Zeichencodierungserkennung in Viewer und Editor: Neues Erkennungsmodul (`encoding_utils`) kombiniert BOM-Prüfung, chardet-Analyse und Zeichensatzstatistiken; verhindert Zeichensatzprobleme und unlesbaren Text beim Öffnen von GBK-, GB18030-, Big5-, Shift-JIS- und EUC-KR-Dateien im Universal Viewer (F3) und Editor (F4)
+- Schlankere Architektur & deutliche Reduzierung der Paketgröße: Vollständige Entfernung der schweren Abhängigkeit `opencv-python-headless` (Einsparung von über 70 MB); Bildverarbeitung und Wasserzeichenentfernung auf Pillow und nativer Apple CoreImage umgestellt; Bereinigung überflüssiger Bibliotheken (libtesseract, libx265) verringert DMG-/PKG-Installationsgrößen und Speicherverbrauch spürbar
+- Umfassendes Sicherheitsaudit & erhöhte Kernstabilität: Schutz vor Dateikürzungen beim Kopieren auf identische physische Zieldateien über Pfade oder VFS-Ebenen; Sicherung von Symlinks, Schreibschutzhinweisen und Emoji-/Mehrbyte-Ersetzungen im Texteditor; verfeinertes Pfad-Escaping für `cd`, robustes Multi-Rename, sofortiger Abbruch von Prüfsummenberechnungen, stabilere 7z-Extraktion und Behebung von Bildscanlinien-Abstürzen
 
 ## 2.3.9 (2026-10-22)
 

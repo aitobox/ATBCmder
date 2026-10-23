@@ -51,3 +51,20 @@ def test_mismatch_reported(tmp_path):
     log, ok, bad = _run(ChecksumVerifyWorker(str(tmp_path), algo, entries))
     assert (ok, bad) == (0, 1)
     assert "FAILED: f.txt" in log
+
+
+def test_verify_windows_backslash_relative_path(tmp_path):
+    sub = tmp_path / "sub"
+    sub.mkdir()
+    data = b"nested payload"
+    (sub / "win.txt").write_bytes(data)
+    digest = hashlib.sha256(data).hexdigest()
+    lst = tmp_path / "sums.sha256"
+    lst.write_text(f"{digest}  sub\\win.txt\n")
+
+    algo, entries = parse_checksum_file(str(lst), "sha256")
+    assert entries == [(digest, "sub/win.txt")]
+    log, ok, bad = _run(ChecksumVerifyWorker(str(tmp_path), algo, entries))
+    assert (ok, bad) == (1, 0)
+    assert "OK: sub/win.txt" in log
+

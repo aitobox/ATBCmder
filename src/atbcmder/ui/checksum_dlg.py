@@ -51,6 +51,7 @@ def parse_checksum_file(filename: str, default_algo: str) -> tuple[str, list[tup
                     continue
                 expected, name = parts
                 name = name.lstrip("*")
+            name = name.replace("\\", "/")
             entries.append((expected.strip().lower(), name))
     return algo, entries
 
@@ -95,7 +96,8 @@ class ChecksumVerifyWorker(QThread):
             if self._cancelled:
                 break
             self.progress.emit(rel_name, i, total)
-            path = os.path.join(self.dirpath, rel_name)
+            rel_native = rel_name.replace("\\", os.path.sep).replace("/", os.path.sep)
+            path = os.path.join(self.dirpath, rel_native)
             if not os.path.isfile(path):
                 log_lines.append(f"MISSING: {rel_name}")
                 failed += 1
@@ -264,7 +266,8 @@ class ChecksumDialog(QDialog):
     def _on_stop(self) -> None:
         if self.worker:
             self.worker.cancel()
-            self.worker.wait()
+            if self.worker.isRunning():
+                self.worker.wait()
         self.status_label.setText(tr("Hashing cancelled."))
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)

@@ -93,3 +93,33 @@ def test_cross_device_verified_move_preserves_source_on_mismatch(qtbot, tmp_path
     assert src.exists(), "Source file was deleted despite verification failure!"
     assert src.read_text() == "original precious content"
 
+
+def test_verified_copy_skips_unoverwritten_and_verifies_renamed(qtbot, tmp_path) -> None:
+    src = tmp_path / "src" / "a.txt"
+    dest_dir = tmp_path / "dest"
+    src.parent.mkdir()
+    dest_dir.mkdir()
+    src.write_text("NEW_CONTENT")
+    # Existing file at dest with different content
+    (dest_dir / "a.txt").write_text("OLD_CONTENT")
+
+    # 1. SKIP mode with verify=True must succeed (not compare src against untouched dest)
+    opts_skip = CopyOptions(conflict_file=ConflictMode.SKIP, verify=True, verify_algorithm="sha256")
+    w_skip = CopyMoveWorker([str(src)], str(dest_dir), move=False, options=opts_skip)
+    with qtbot.waitSignal(w_skip.finished, timeout=5000) as b1:
+        w_skip.start()
+    w_skip.wait()
+    assert b1.args[0] is True, f"Verified SKIP copy failed: {b1.args}"
+    assert (dest_dir / "a.txt").read_text() == "OLD_CONTENT"
+
+    # 2. RENAME_COPIED mode with verify=True must verify the renamed copy, not untouched a.txt
+    opts_ren = CopyOptions(conflict_file=ConflictMode.RENAME_COPIED, verify=True, verify_algorithm="sha256")
+    w_ren = CopyMoveWorker([str(src)], str(dest_dir), move=False, options=opts_ren)
+    with qtbot.waitSignal(w_ren.finished, timeout=5000) as b2:
+        w_ren.start()
+    w_ren.wait()
+    assert b2.args[0] is True, f"Verified RENAME_COPIED copy failed: {b2.args}"
+    assert (dest_dir / "a.txt").read_text() == "OLD_CONTENT"
+    assert (dest_dir / "a (1).txt").read_text() == "NEW_CONTENT"
+
+

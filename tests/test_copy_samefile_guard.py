@@ -77,3 +77,24 @@ def test_stream_copy_file_onto_itself_with_translated_message(monkeypatch):
     finally:
         if os.path.exists(path):
             os.unlink(path)
+
+
+def test_stream_copy_cross_fs_same_path_and_incomplete_cleanup_guard(tmp_path):
+    from fsspec.implementations.memory import MemoryFileSystem
+    from atbcmder.core.stream_copy_worker import StreamCopyWorker
+
+    local_f = tmp_path / "same_name.txt"
+    local_f.write_bytes(b"LOCAL_PRECIOUS")
+    local_fs = LocalFileSystem()
+    mem_fs = MemoryFileSystem()
+
+    # Cross-FS (local vs remote VFS) sharing the same path string is NOT the same file
+    assert StreamCopyWorker._is_same_target(local_fs, str(local_f), mem_fs, str(local_f)) is False
+    assert StreamCopyWorker._is_same_target(mem_fs, str(local_f), local_fs, str(local_f)) is False
+
+    # Same local file IS detected and _remove_incomplete_copy refuses to delete it
+    assert StreamCopyWorker._is_same_target(local_fs, str(local_f), local_fs, str(local_f)) is True
+    worker = StreamCopyWorker([str(local_f)], str(tmp_path))
+    worker._remove_incomplete_copy(local_fs, local_fs, str(local_f), src_path=str(local_f))
+    assert local_f.exists() and local_f.read_bytes() == b"LOCAL_PRECIOUS"
+

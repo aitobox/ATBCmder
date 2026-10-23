@@ -61,3 +61,6 @@ def test_multi_rename_two_phase_sequential_shift(qapp, tmp_path):
     assert not (tmp_path / "item_1.txt").exists()
     assert (tmp_path / "item_2.txt").read_text(encoding="utf-8") == "first"
     assert (tmp_path / "item_3.txt").read_text(encoding="utf-8") == "second"
+    assert dlg.table.item(0, 0).text() == "item_2.txt"
+    assert dlg.table.item(1, 0).text() == "item_3.txt"
+

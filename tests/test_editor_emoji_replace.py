@@ -79,3 +79,18 @@ def test_editor_single_replace_multiline_regex_expands_groups(qapp):
     assert window.perform_replace()
     assert window.code_editor.toPlainText() == "bar-foo"
     window.close()
+
+
+def test_editor_replace_after_manual_text_edit_recomputes_offsets(qapp):
+    window = EditorWindow()
+    window.code_editor.setPlainText("🚀abc")
+    window.replace_bar.search_input.setText("b")
+    window.replace_bar.replace_input.setText("X")
+    assert window.perform_find(True)
+
+    # User manually modifies document before clicking Replace
+    window.code_editor.setPlainText("PREFIX_🚀abc")
+    assert window.perform_replace() is True
+    assert window.code_editor.toPlainText() == "PREFIX_🚀aXc"
+    window.close()
+

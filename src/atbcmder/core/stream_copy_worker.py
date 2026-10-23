@@ -214,11 +214,39 @@ class StreamCopyWorker(BaseTransferWorker):
         """Called by UI thread to resolve a file conflict."""
         self.wake_for_conflict(resolution)
 
+    @staticmethod
+    def _is_same_target(
+        src_fs: AbstractFileSystem | None,
+        src_path: str,
+        dst_fs: AbstractFileSystem,
+        target_path: str,
+    ) -> bool:
+        is_dst_local = _is_local_fs(dst_fs)
+        is_src_local = _is_local_fs(src_fs) if src_fs is not None else is_dst_local
+        if is_src_local and is_dst_local:
+            try:
+                return (
+                    os.path.exists(src_path)
+                    and os.path.exists(target_path)
+                    and os.path.samefile(src_path, target_path)
+                )
+            except OSError:
+                return False
+        if (src_fs is None or src_fs is dst_fs) and not is_src_local and not is_dst_local:
+            return posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/"))
+        return False
+
     def _remove_incomplete_copy(
-        self, src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem, dst_path: str,
+        self,
+        src_fs: AbstractFileSystem,
+        dst_fs: AbstractFileSystem,
+        dst_path: str,
+        src_path: str | None = None,
     ) -> None:
         """Remove partial transfers; ZIP-to-local staging cleans up its own files."""
         if _is_zip_to_local(src_fs, dst_fs):
+            return
+        if src_path is not None and self._is_same_target(src_fs, src_path, dst_fs, dst_path):
             return
         try:
             if dst_fs.exists(dst_path):
@@ -242,6 +270,7 @@ class StreamCopyWorker(BaseTransferWorker):
         src_path: str,
         dst_fs: AbstractFileSystem,
         target_path: str,
+        src_fs: AbstractFileSystem | None = None,
     ) -> tuple[bool, str]:
         """Check if destination file exists and handle conflict resolution. Returns (should_copy, final_dst_path)."""
         def _safe_exists(fs: AbstractFileSystem, path: str) -> bool:
@@ -267,17 +296,7 @@ class StreamCopyWorker(BaseTransferWorker):
             return True, target_path
 
         # Guard against copying file onto itself
-        is_same = False
-        if _is_local_fs(dst_fs):
-            try:
-                if os.path.exists(src_path) and os.path.exists(target_path) and os.path.samefile(src_path, target_path):
-                    is_same = True
-            except OSError:
-                pass
-        elif posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/")):
-            is_same = True
-
-        if is_same:
+        if self._is_same_target(src_fs, src_path, dst_fs, target_path):
             conflict_mode = self.options.conflict_file if self.options else ConflictMode.ASK
             if conflict_mode == ConflictMode.RENAME_COPIED:
                 return True, self._auto_rename_vfs_path(dst_fs, target_path)
@@ -412,7 +431,9 @@ class StreamCopyWorker(BaseTransferWorker):
                 target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
 
                 if src_fs.isfile(clean_src):
-                    should_copy, final_dest_path = self._should_copy_file(clean_src, dst_fs, target_item_path)
+                    should_copy, final_dest_path = self._should_copy_file(
+                        clean_src, dst_fs, target_item_path, src_fs=src_fs,
+                    )
                     if not should_copy or self._cancelled:
                         continue
 
@@ -438,13 +459,13 @@ class StreamCopyWorker(BaseTransferWorker):
                         if dst_parent in self._dir_ls_cache:
                             self._dir_ls_cache[dst_parent].add(final_dest_path.strip("/"))
                     except CancelledError:
-                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path)
+                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path, src_path=clean_src)
                         self.operation_failed.emit(tr("Operation cancelled"))
                         self.operation_completed.emit(False, tr("Operation cancelled"))
                         self.finished.emit(False, tr("Operation cancelled"))
                         return
                     except Exception as e:
-                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path)
+                        self._remove_incomplete_copy(src_fs, dst_fs, final_dest_path, src_path=clean_src)
                         self.operation_failed.emit(str(e))
                         self.operation_completed.emit(False, str(e))
                         self.finished.emit(False, str(e))
@@ -483,7 +504,9 @@ class StreamCopyWorker(BaseTransferWorker):
                             d_file = posixpath.join(curr_dst_dir, f.lstrip("/"))
                             display_name = posixpath.join(item_name, posixpath.relpath(s_file, clean_src))
 
-                            should_copy, final_d_file = self._should_copy_file(s_file, dst_fs, d_file)
+                            should_copy, final_d_file = self._should_copy_file(
+                                s_file, dst_fs, d_file, src_fs=src_fs,
+                            )
                             if not should_copy or self._cancelled:
                                 continue
 
@@ -511,10 +534,10 @@ class StreamCopyWorker(BaseTransferWorker):
                                 self._files_copied += 1
                                 self._emit_detailed_progress(display_name)
                             except CancelledError:
-                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file)
+                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file, src_path=s_file)
                                 break
                             except Exception as e:
-                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file)
+                                self._remove_incomplete_copy(src_fs, dst_fs, final_d_file, src_path=s_file)
                                 _copy_errors += 1
                                 self.operation_failed.emit(tr("Error copying file: ") + str(e))
 

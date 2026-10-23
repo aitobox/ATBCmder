@@ -97,6 +97,7 @@ class CopyMoveWorker(BaseTransferWorker):
         self._dir_wait_cond = QWaitCondition()
         self._always_merge_dir = self._options.conflict_dir in (ConflictMode.MERGE, ConflictMode.OVERWRITE)
         self._always_skip_dir = self._options.conflict_dir == ConflictMode.SKIP
+        self._copied_pairs: list[tuple[str, str]] = []
 
 
     @property
@@ -517,6 +518,14 @@ class CopyMoveWorker(BaseTransferWorker):
             else:
                 self._copy_file_chunked(real_src, dest)
                 if not self._cancelled:
+                    if is_move and self._options.verify:
+                        ok, msg = self._verify_pairs([(real_src, dest)])
+                        if not ok:
+                            if msg != "Cancelled":
+                                self._errors.append(msg)
+                            return
+                    elif not is_move and self._options.verify:
+                        self._copied_pairs.append((real_src, dest))
                     self._files_copied += 1
                     self._emit_detailed_progress(real_src)
                     if is_move:
@@ -615,6 +624,8 @@ class CopyMoveWorker(BaseTransferWorker):
                             if msg != "Cancelled":
                                 self._errors.append(msg)
                             return
+                    elif not is_move and self._options.verify:
+                        self._copied_pairs.append((src, resolved_dest))
                     self._files_copied += 1
                     self._emit_detailed_progress(src)
                     if is_move:
@@ -809,9 +820,9 @@ class CopyMoveWorker(BaseTransferWorker):
             self.finished.emit(False, "Cancelled")
             return
 
-        # Post-copy verification phase.
+        # Post-copy verification phase (only verifies files actually written in this run).
         if self._options.verify and not errors:
-            pairs = self._collect_verify_pairs(self._sources, self._dest_dir)
+            pairs = list(self._copied_pairs)
             if pairs:
                 ok, msg = self._verify_pairs(pairs)
                 if not ok and msg != "Cancelled":

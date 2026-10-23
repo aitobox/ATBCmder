@@ -18,19 +18,25 @@ except Exception:
 
 
 def qimage_to_cv(qimage: QImage) -> np.ndarray:
-    """Converts a QImage into an RGB or RGBA numpy array, preserving alpha channel if present."""
+    """Converts a QImage into an RGB or RGBA numpy array, preserving alpha channel if present.
+
+    Safely accounts for Qt scanline padding (bytesPerLine) when image width
+    is not aligned to 4-byte boundaries.
+    """
     if qimage.hasAlphaChannel():
         qimg = qimage.convertToFormat(QImage.Format.Format_RGBA8888)
         width = qimg.width()
         height = qimg.height()
-        ptr = qimg.bits()
-        return np.frombuffer(ptr, np.uint8).reshape((height, width, 4)).copy()
+        bpl = qimg.bytesPerLine()
+        raw = np.frombuffer(qimg.bits(), np.uint8)
+        return raw.reshape((height, bpl))[:, :width * 4].reshape((height, width, 4)).copy()
     else:
         qimg = qimage.convertToFormat(QImage.Format.Format_RGB888)
         width = qimg.width()
         height = qimg.height()
-        ptr = qimg.bits()
-        return np.frombuffer(ptr, np.uint8).reshape((height, width, 3)).copy()
+        bpl = qimg.bytesPerLine()
+        raw = np.frombuffer(qimg.bits(), np.uint8)
+        return raw.reshape((height, bpl))[:, :width * 3].reshape((height, width, 3)).copy()
 
 
 def cv_to_qimage(mat: np.ndarray) -> QImage:

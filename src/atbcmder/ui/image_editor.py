@@ -1189,7 +1189,8 @@ class ImageEditorDialog(QMainWindow):
         painter.end()
         
         ptr = mask_img.bits()
-        mask_arr = np.frombuffer(ptr, np.uint8).reshape((h, w)).copy()
+        bpl = mask_img.bytesPerLine()
+        mask_arr = np.frombuffer(ptr, np.uint8).reshape((h, bpl))[:, :w].copy()
         
         try:
             from atbcmder.utils import cv_tools

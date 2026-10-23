@@ -371,6 +371,61 @@ def test_status_bar_buttons_no_overflow(qtbot, tmp_path, font_size):
     QThreadPool.globalInstance().waitForDone(1000)
 
 
+def test_cv_tools_unaligned_stride(qtbot, tmp_path):
+    """Verify that images with non-4-byte-aligned widths (e.g. 51px, 137px)
+
+    do not raise ValueError due to Qt scanline stride padding in qimage_to_cv,
+    cv_to_qimage, and watermark inpainting.
+    """
+    from atbcmder.utils import cv_tools
+    from atbcmder.ui.image_editor import ImageEditorDialog
+    from PySide6.QtGui import QImage, QColor, QPainterPath
+    from PySide6.QtWidgets import QGraphicsPathItem
+
+    # 1. Direct stride test on unaligned dimensions
+    for width in (51, 53, 137):
+        img_rgb = QImage(width, 40, QImage.Format.Format_RGB32)
+        img_rgb.fill(QColor("purple"))
+        arr = cv_tools.qimage_to_cv(img_rgb)
+        assert arr.shape == (40, width, 3)
+
+        back = cv_tools.cv_to_qimage(arr)
+        assert back.width() == width
+        assert back.height() == 40
+
+        # With alpha
+        img_rgba = QImage(width, 40, QImage.Format.Format_ARGB32)
+        img_rgba.fill(QColor(10, 20, 30, 128))
+        arr_a = cv_tools.qimage_to_cv(img_rgba)
+        assert arr_a.shape == (40, width, 4)
+
+    # 2. Test inpainting and filters on unaligned ImageEditorDialog
+    img_path = tmp_path / "unaligned_test.png"
+    img_unaligned = QImage(51, 50, QImage.Format.Format_RGB32)
+    img_unaligned.fill(QColor("blue"))
+    img_unaligned.save(str(img_path))
+
+    dialog = ImageEditorDialog(str(img_path))
+    qtbot.addWidget(dialog)
+    dialog.current_image = img_unaligned
+    dialog.canvas.set_image(img_unaligned)
+
+    # Test all filters on 51px image
+    for f in ["text_contrast_enhance", "text_bw_document", "soft_enhance", "portrait_beautify", "hd_upscale_lanczos"]:
+        dialog._apply_cv_filter(f)
+        assert not dialog.current_image.isNull()
+        dialog._undo()
+
+    # Test brush inpaint on 51px image
+    path = QPainterPath()
+    path.addRect(10, 10, 20, 20)
+    item = QGraphicsPathItem(path)
+    dialog._apply_brush_inpaint(item)
+    assert not dialog.current_image.isNull()
+    dialog.close()
+
+
+
 
 
 

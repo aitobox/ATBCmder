@@ -93,6 +93,7 @@ QTabWidget::pane {
 QTabBar {
     background: #F0F0F3;
     qproperty-drawBase: 0;
+    border-top: 1px solid #D1D1D6;
     border-bottom: 1px solid #D1D1D6;
 }
 QTabBar::tab {
@@ -208,6 +209,7 @@ QTabWidget::pane {
 QTabBar {
     background: #1C1C1E;
     qproperty-drawBase: 0;
+    border-top: 1px solid #38383A;
     border-bottom: 1px solid #38383A;
 }
 QTabBar::tab {
@@ -323,6 +325,7 @@ QTabWidget::pane {
 QTabBar {
     background: #F0F0F3;
     qproperty-drawBase: 0;
+    border-top: 1px solid #D1D1D6;
     border-bottom: 1px solid #D1D1D6;
 }
 QTabBar::tab {

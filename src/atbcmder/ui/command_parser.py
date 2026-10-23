@@ -44,9 +44,12 @@ class CommandParser:
     """Parse typed command strings into executable actions."""
 
     def __init__(self, navigate_callback: Optional[Callable[[str], bool]] = None,
-                 run_external_callback: Optional[Callable[[list[str]], int]] = None) -> None:
+                 run_external_callback: Optional[Callable[[list[str]], int]] = None,
+                 base_dir_provider: Optional[Callable[[], str]] = None) -> None:
         self._navigate = navigate_callback
         self._run_external = run_external_callback
+        # Returns the active panel's directory; relative ``cd`` targets resolve against it.
+        self._base_dir_provider = base_dir_provider
 
     def parse_and_execute(self, text: str) -> CommandResult:
         """Parse *text* and execute the action.
@@ -59,7 +62,7 @@ class CommandParser:
 
         # cd <path>
         if text.startswith("cd ") or text.startswith("cd\t"):
-            path = text[3:].strip()
+            path = _strip_wrapping_quotes(text[3:].strip())
             return self._do_navigate(path, expand=True)
 
         # cm_<command>
@@ -77,6 +80,11 @@ class CommandParser:
         """Navigate to *path*."""
         if expand:
             path = _expand_path(path)
+
+        if self._base_dir_provider and not os.path.isabs(path):
+            base = self._base_dir_provider()
+            if base:
+                path = os.path.normpath(os.path.join(base, path))
 
         if not os.path.isdir(path):
             return CommandResult(success=False, message=f"Directory not found: {path}")
@@ -134,6 +142,13 @@ def _looks_like_path(text: str) -> bool:
             text.startswith("./") or
             text.startswith("../") or
             (len(text) >= 2 and text[1] == ":" and text[0].isalpha()))  # Windows
+
+
+def _strip_wrapping_quotes(path: str) -> str:
+    """Remove one pair of matching surrounding quotes (``"a b"`` / ``'a b'``)."""
+    if len(path) >= 2 and path[0] == path[-1] and path[0] in ("'", '"'):
+        return path[1:-1]
+    return path
 
 
 def _expand_path(path: str) -> str:

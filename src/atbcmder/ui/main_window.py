@@ -5628,9 +5628,22 @@ class MainWindow(QMainWindow):
 
         calc = DirSizeCalculator(max_workers=4, parent=self)
 
+        job_paths: dict[int, str] = {j.row: j.path for j in jobs}
+
         def _on_dir_done(row: int, files: int, dirs: int, size: int) -> None:
+            if model.current_path != current_path:
+                return
             e = model.entry_at(row)
-            if e is not None and model.current_path == current_path:
+            expected = job_paths.get(row)
+            if e is None or (expected is not None and e.path != expected):
+                # The model was reloaded/reordered while this job ran: the row
+                # index is stale, so re-locate the entry by its path instead.
+                row = next(
+                    (i for i, cand in enumerate(model.entries) if cand.path == expected),
+                    -1,
+                )
+                e = model.entry_at(row) if row >= 0 else None
+            if e is not None:
                 e.size = size
                 _emit_size(row)
                 self._dcs_files += files

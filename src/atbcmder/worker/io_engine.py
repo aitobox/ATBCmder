@@ -137,6 +137,16 @@ class ProcessIOEngine:
         if not os.path.exists(dest) and not os.path.islink(dest):
             return True, dest
 
+        # Guard against copying file onto itself
+        try:
+            if os.path.exists(src) and os.path.exists(dest) and os.path.samefile(src, dest):
+                if options.conflict_file == ConflictMode.RENAME_COPIED:
+                    from atbcmder.core.copy_options import auto_rename_target
+                    return True, auto_rename_target(dest)
+                return False, dest
+        except OSError:
+            pass
+
         if self.always_overwrite:
             return True, dest
         if self.always_skip:
@@ -359,6 +369,13 @@ class ProcessIOEngine:
             file_size = os.path.getsize(src)
         except OSError as e:
             return False, f"Failed to stat source file: {e}"
+
+        # Guard against truncating if src and dest are the exact same file
+        try:
+            if os.path.exists(dest) and os.path.samefile(src, dest):
+                return False, _("Cannot copy file '%s' onto itself") % src
+        except OSError:
+            pass
 
         bytes_this_file = 0
         last_progress_time = 0.0

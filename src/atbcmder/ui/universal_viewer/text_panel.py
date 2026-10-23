@@ -613,14 +613,24 @@ class TextPanel(BaseViewerPanel):
             if is_regex:
                 flags = 0 if case_sensitive else re.IGNORECASE
                 pattern = r"\b(?:" + query + r")\b" if whole_word else query
-                regex = re.compile(pattern, flags)
-                matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
             else:
                 escaped = re.escape(query)
                 flags = 0 if case_sensitive else re.IGNORECASE
                 pattern = r"\b" + escaped + r"\b" if whole_word else escaped
-                regex = re.compile(pattern, flags)
-                matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
+
+            regex = re.compile(pattern, flags)
+            raw_matches = list(regex.finditer(doc_text))
+            if raw_matches:
+                if any(ord(c) > 0xFFFF for c in doc_text):
+                    mapping = [0] * (len(doc_text) + 1)
+                    u16 = 0
+                    for i, ch in enumerate(doc_text):
+                        mapping[i] = u16
+                        u16 += 2 if ord(ch) > 0xFFFF else 1
+                    mapping[len(doc_text)] = u16
+                    matches = [(mapping[m.start()], mapping[m.end()] - mapping[m.start()]) for m in raw_matches]
+                else:
+                    matches = [(m.start(), m.end() - m.start()) for m in raw_matches]
         except re.error:
             matches = []
 

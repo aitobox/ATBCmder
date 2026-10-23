@@ -150,6 +150,23 @@ def stream_copy_file(
             raise OSError(f"{tr('Failed to download file:')} {src_path} -> {dst_path}: {err}")
         return
 
+    # Guard against copying file onto itself (opening dst with "wb" would truncate src).
+    # The decision is made as a boolean so it never depends on translated message text.
+    is_same_file = False
+    if is_src_local and is_dst_local:
+        try:
+            is_same_file = (
+                os.path.exists(src_path)
+                and os.path.exists(dst_path)
+                and os.path.samefile(src_path, dst_path)
+            )
+        except OSError:
+            is_same_file = False
+    elif src_fs is dst_fs and posixpath.normpath(src_path) == posixpath.normpath(dst_path):
+        is_same_file = True
+    if is_same_file:
+        raise OSError(tr("Cannot copy file '%s' onto itself") % src_path)
+
     with src_fs.open(src_path, "rb") as sf, dst_fs.open(dst_path, "wb") as df:
         while True:
             chunk = sf.read(chunk_size)
@@ -248,6 +265,23 @@ class StreamCopyWorker(BaseTransferWorker):
 
         if not _safe_exists(dst_fs, target_path):
             return True, target_path
+
+        # Guard against copying file onto itself
+        is_same = False
+        if _is_local_fs(dst_fs):
+            try:
+                if os.path.exists(src_path) and os.path.exists(target_path) and os.path.samefile(src_path, target_path):
+                    is_same = True
+            except OSError:
+                pass
+        elif posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/")):
+            is_same = True
+
+        if is_same:
+            conflict_mode = self.options.conflict_file if self.options else ConflictMode.ASK
+            if conflict_mode == ConflictMode.RENAME_COPIED:
+                return True, self._auto_rename_vfs_path(dst_fs, target_path)
+            return False, target_path
 
         if self._always_skip:
             return False, target_path

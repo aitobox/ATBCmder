@@ -61,8 +61,10 @@ class DirTreeModel(QAbstractItemModel):
         entries = []
         try:
             if node.entry.path.startswith("vfs://"):
-                _ = get_driver(node.entry.path)
-                pass # VFS logic to be added later if needed, stub for now
+                # VFS browsing in the tree is not supported yet. Do NOT call
+                # get_driver() here: it only understands archive suffixes and
+                # raises ValueError for network VFS URLs (sftp://, ftp://, ...).
+                pass
             else:
                 for it in os.scandir(node.entry.path):
                     e = FileEntry(entry=it)

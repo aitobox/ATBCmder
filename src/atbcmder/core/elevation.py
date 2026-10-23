@@ -61,9 +61,20 @@ class ElevatorBase(ABC):
 
     # --- convenience wrappers ------------------------------------------------
 
+    # Directories need copytree(); copy2() raises IsADirectoryError for them.
+    _COPY_SCRIPT = (
+        "import sys, os, shutil\n"
+        "s, d = sys.argv[1], sys.argv[2]\n"
+        "if os.path.isdir(s) and not os.path.islink(s):\n"
+        "    t = os.path.join(d, os.path.basename(s.rstrip(os.sep))) if os.path.isdir(d) else d\n"
+        "    shutil.copytree(s, t, symlinks=True, dirs_exist_ok=True)\n"
+        "else:\n"
+        "    shutil.copy2(s, d, follow_symlinks=False)\n"
+    )
+
     def copy(self, src: str, dst: str) -> ElevatedResult:
         return self.run_elevated(
-            [sys.executable, "-c", "import sys, shutil; shutil.copy2(sys.argv[1], sys.argv[2])", src, dst],
+            [sys.executable, "-c", self._COPY_SCRIPT, src, dst],
             description=f"Copy {src} → {dst}",
         )
 

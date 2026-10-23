@@ -5,6 +5,7 @@ Splits a large file into smaller chunks, or combines chunks (.001, .002, etc.) b
 from __future__ import annotations
 
 import os
+import tempfile
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -111,20 +112,64 @@ class CombineWorker(QThread):
                 return
                 
             total_parts = len(parts)
-            
-            with open(self.dest_filepath, "wb") as dest:
-                for idx, part_path in enumerate(parts):
-                    if self._cancelled:
-                        break
-                        
-                    with open(part_path, "rb") as src:
-                        # Copy in chunks of 64k
-                        for chunk in iter(lambda: src.read(65536), b""):
-                            if self._cancelled:
-                                break
-                            dest.write(chunk)
-                            
-                    self.progress.emit(int(((idx + 1) / total_parts) * 100))
+
+            # Never let the destination overlap with an input part: opening it
+            # for writing would truncate the very data we are about to read.
+            dest_abs = os.path.abspath(self.dest_filepath)
+            for part_path in parts:
+                try:
+                    same = os.path.exists(self.dest_filepath) and os.path.samefile(part_path, self.dest_filepath)
+                except OSError:
+                    same = False
+                if same or os.path.abspath(part_path) == dest_abs:
+                    self.finished_combine.emit(
+                        False,
+                        tr("The output file must not be one of the split parts: %s") % part_path,
+                    )
+                    return
+
+            # Write to a temporary sibling file and atomically replace the target
+            # only on success, so cancel/error never destroys an existing file.
+            dest_dir = os.path.dirname(dest_abs) or "."
+            tmp_fd, tmp_path = tempfile.mkstemp(prefix=".atb_combine_", dir=dest_dir)
+            completed = False
+            try:
+                with os.fdopen(tmp_fd, "wb") as dest:
+                    for idx, part_path in enumerate(parts):
+                        if self._cancelled:
+                            break
+
+                        with open(part_path, "rb") as src:
+                            # Copy in chunks of 64k
+                            for chunk in iter(lambda: src.read(65536), b""):
+                                if self._cancelled:
+                                    break
+                                dest.write(chunk)
+
+                        self.progress.emit(int(((idx + 1) / total_parts) * 100))
+
+                if not self._cancelled:
+                    if os.path.exists(dest_abs):
+                        try:
+                            os.chmod(tmp_path, os.stat(dest_abs).st_mode & 0o777)
+                        except OSError:
+                            pass
+                    else:
+                        # mkstemp creates 0600; honour the user's umask for new files
+                        umask = os.umask(0)
+                        os.umask(umask)
+                        try:
+                            os.chmod(tmp_path, 0o666 & ~umask)
+                        except OSError:
+                            pass
+                    os.replace(tmp_path, dest_abs)
+                    completed = True
+            finally:
+                if not completed and os.path.exists(tmp_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        pass
                     
             if self._cancelled:
                 self.finished_combine.emit(False, tr("Cancelled."))
@@ -299,6 +344,20 @@ class SplitLinkDialog(QDialog):
         
         input_file = self.input_input.text()
         output_dest = self.output_input.text()
+
+        if not self.radio_split.isChecked() and os.path.exists(output_dest):
+            answer = QMessageBox.question(
+                self,
+                tr("Overwrite File"),
+                tr("'%s' already exists. Overwrite it?") % output_dest,
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                self.start_btn.setEnabled(True)
+                self.stop_btn.setEnabled(False)
+                self.progress_bar.setVisible(False)
+                return
         
         if self.radio_split.isChecked():
             self.status_label.setText(tr("Splitting file..."))

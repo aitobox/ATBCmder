@@ -11,6 +11,24 @@ from __future__ import annotations
 from typing import Any
 
 
+def _as_list(value: Any) -> list[Any]:
+    """Convert a Python list/tuple/str or a lupa Lua table into a list of values.
+
+    Iterating a Lua table directly yields its *keys* (1, 2, ...), not the values,
+    which would hand integers to ``shutil``/``os`` calls.
+    """
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        return list(value)
+    if isinstance(value, str):
+        return [value]
+    values = getattr(value, "values", None)
+    if callable(values):
+        return list(values())
+    return list(value)
+
+
 class DCApi:
     """DC API functions exposed to Lua scripts."""
 
@@ -45,7 +63,7 @@ class DCApi:
         """Copy files to destination."""
         import shutil
         try:
-            for src in sources:
+            for src in _as_list(sources):
                 shutil.copy2(src, dest)
             return True
         except Exception:
@@ -55,7 +73,7 @@ class DCApi:
         """Move files to destination."""
         import shutil
         try:
-            for src in sources:
+            for src in _as_list(sources):
                 shutil.move(src, dest)
             return True
         except Exception:
@@ -65,7 +83,7 @@ class DCApi:
         """Delete files."""
         import os
         try:
-            for p in paths:
+            for p in _as_list(paths):
                 if os.path.isdir(p):
                     import shutil
                     shutil.rmtree(p)

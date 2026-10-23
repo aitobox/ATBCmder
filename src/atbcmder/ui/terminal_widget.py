@@ -35,6 +35,20 @@ _ANSI_COLOR_RE = re.compile(r"\x1b\[([0-9;]*)m")
 _ANSI_RESET = "\033[0m"
 
 
+def build_cd_command(path: str) -> str:
+    """Return a shell line that changes into *path* with the path safely quoted.
+
+    Quoting keeps paths containing spaces, quotes, ``;``, ``$()`` or newlines from
+    being interpreted as shell syntax.
+    """
+    if sys.platform == "win32":
+        # cmd.exe: /d also switches drive; double quotes are illegal in Windows
+        # paths so wrapping in them is safe.
+        return f'cd /d "{path}"\r\n'
+    import shlex
+    return f"cd -- {shlex.quote(path)}\n"
+
+
 class TerminalDisplay(QPlainTextEdit):
     """Text widget that renders ANSI escape codes for terminal output."""
 
@@ -139,7 +153,7 @@ class TerminalWidget(QWidget):
         self._cwd = path
         self._cwd_label.setText(path)
         if self._process:
-            self.send_input(f"cd {path}\n")
+            self.send_input(build_cd_command(path))
         elif hasattr(self, "writeToTerminal"):
             pass  # no process yet
 

@@ -294,13 +294,20 @@ class MultiRenameDialog(QDialog):
                 
             self.table.item(i, 1).setText(new_filename)
 
-        # Check for duplicate target filenames and highlight collisions
+        # Check for duplicate target filenames and external disk collisions
         seen_targets: dict[tuple[str, str], list[int]] = {}
+        batch_sources: set[tuple[str, str]] = set()
+        row_old_names: dict[int, str] = {}
         for i in range(self.table.rowCount()):
-            dir_item = self.table.item(i, 2)
+            old_item = self.table.item(i, 0)
             name_item = self.table.item(i, 1)
-            dirpath = dir_item.text() if dir_item else ""
+            dir_item = self.table.item(i, 2)
+            old_name = old_item.text() if old_item else ""
             new_name = name_item.text() if name_item else ""
+            dirpath = dir_item.text() if dir_item else ""
+            row_old_names[i] = old_name
+            if dirpath and old_name:
+                batch_sources.add((dirpath, old_name))
             seen_targets.setdefault((dirpath, new_name), []).append(i)
 
         has_collisions = False
@@ -315,10 +322,21 @@ class MultiRenameDialog(QDialog):
         collision_fg = QColor("#FF8080" if is_dark else "#D70000")
 
         for (dirpath, new_name), rows in seen_targets.items():
-            is_coll = (len(rows) > 1) or (not new_name.strip())
-            if is_coll:
-                has_collisions = True
+            dup_in_batch = (len(rows) > 1) or (not new_name.strip())
             for r in rows:
+                old_name = row_old_names.get(r, "")
+                disk_coll = False
+                if not dup_in_batch and dirpath and new_name != old_name:
+                    new_path = os.path.join(dirpath, new_name)
+                    old_path = os.path.join(dirpath, old_name)
+                    if (dirpath, new_name) not in batch_sources and os.path.lexists(new_path):
+                        try:
+                            disk_coll = not os.path.samestat(os.lstat(old_path), os.lstat(new_path))
+                        except OSError:
+                            disk_coll = True
+                is_coll = dup_in_batch or disk_coll
+                if is_coll:
+                    has_collisions = True
                 item_new = self.table.item(r, 1)
                 if item_new:
                     if is_coll:
@@ -337,23 +355,44 @@ class MultiRenameDialog(QDialog):
     def _start_rename(self) -> None:
         errors = []
         renamed_count = 0
-        
+
+        ops: list[tuple[str, str, str, str, str]] = []
+        batch_old_paths: set[str] = set()
         for i in range(self.table.rowCount()):
             old_name = self.table.item(i, 0).text()
             new_name = self.table.item(i, 1).text()
             dirpath = self.table.item(i, 2).text()
-            
             if old_name == new_name:
                 continue
-                
             old_path = os.path.join(dirpath, old_name)
             new_path = os.path.join(dirpath, new_name)
-            
-            res = rename_file(old_path, new_path)
-            if not res.success:
-                errors.append(f"{old_name} -> {new_name}: {res.message}")
-            else:
-                renamed_count += 1
+            ops.append((old_name, new_name, dirpath, old_path, new_path))
+            batch_old_paths.add(old_path)
+
+        needs_two_phase = any(new_path in batch_old_paths for _, _, _, _, new_path in ops)
+        if needs_two_phase:
+            staged: list[tuple[str, str, str, str, str]] = []
+            for idx, (old_name, new_name, dirpath, old_path, new_path) in enumerate(ops):
+                tmp_path = os.path.join(dirpath, f".atb_mrename_tmp_{os.getpid()}_{idx}_{old_name}")
+                res = rename_file(old_path, tmp_path)
+                if not res.success:
+                    errors.append(f"{old_name} -> {new_name}: {res.message}")
+                else:
+                    staged.append((old_name, new_name, old_path, tmp_path, new_path))
+            for old_name, new_name, old_path, tmp_path, new_path in staged:
+                res = rename_file(tmp_path, new_path)
+                if not res.success:
+                    rename_file(tmp_path, old_path)
+                    errors.append(f"{old_name} -> {new_name}: {res.message}")
+                else:
+                    renamed_count += 1
+        else:
+            for old_name, new_name, dirpath, old_path, new_path in ops:
+                res = rename_file(old_path, new_path)
+                if not res.success:
+                    errors.append(f"{old_name} -> {new_name}: {res.message}")
+                else:
+                    renamed_count += 1
                 
         if errors:
             err_msg = "\n".join(errors[:10])

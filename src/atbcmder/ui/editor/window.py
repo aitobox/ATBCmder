@@ -523,7 +523,17 @@ class EditorWindow(QMainWindow):
             return False
 
         # 3. Atomic safe write via tempfile in same directory
-        target_dir = os.path.dirname(target_path) or "."
+        # If target_path is a symlink, write to the real canonical target to preserve the symlink
+        actual_target = os.path.realpath(target_path) if os.path.islink(target_path) else target_path
+        target_dir = os.path.dirname(actual_target) or "."
+
+        orig_mode: int | None = None
+        try:
+            if os.path.exists(actual_target):
+                orig_mode = os.stat(actual_target).st_mode & 0o777
+        except OSError:
+            pass
+
         try:
             os.makedirs(target_dir, exist_ok=True)
             with tempfile.NamedTemporaryFile(
@@ -537,7 +547,21 @@ class EditorWindow(QMainWindow):
                 os.fsync(tmp.fileno())
                 tmp_path = tmp.name
 
-            os.replace(tmp_path, target_path)
+            # Preserve original permissions (e.g. +x for executables/scripts)
+            if orig_mode is not None:
+                try:
+                    os.chmod(tmp_path, orig_mode)
+                except OSError:
+                    pass
+            else:
+                try:
+                    current_umask = os.umask(0)
+                    os.umask(current_umask)
+                    os.chmod(tmp_path, 0o666 & ~current_umask)
+                except OSError:
+                    pass
+
+            os.replace(tmp_path, actual_target)
         except OSError as exc:
             # Clean up temp file if present
             if "tmp_path" in locals() and os.path.exists(tmp_path):
@@ -671,7 +695,18 @@ class EditorWindow(QMainWindow):
                 pattern = r"\b" + escaped + r"\b" if whole_word else escaped
 
             regex = re.compile(pattern, flags)
-            matches = [(m.start(), m.end() - m.start()) for m in regex.finditer(doc_text)]
+            raw_matches = list(regex.finditer(doc_text))
+            if raw_matches:
+                if any(ord(c) > 0xFFFF for c in doc_text):
+                    mapping = [0] * (len(doc_text) + 1)
+                    u16 = 0
+                    for i, ch in enumerate(doc_text):
+                        mapping[i] = u16
+                        u16 += 2 if ord(ch) > 0xFFFF else 1
+                    mapping[len(doc_text)] = u16
+                    matches = [(mapping[m.start()], mapping[m.end()] - mapping[m.start()]) for m in raw_matches]
+                else:
+                    matches = [(m.start(), m.end() - m.start()) for m in raw_matches]
         except re.error:
             matches = []
 
@@ -735,8 +770,10 @@ class EditorWindow(QMainWindow):
             return False
 
         start, length = self._search_matches[self._current_match_index]
-        doc_text = self.code_editor.toPlainText()
-        matched_str = doc_text[start : start + length]
+        cursor = self.code_editor.textCursor()
+        cursor.setPosition(start)
+        cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
+        matched_str = cursor.selectedText().replace("\u2029", "\n")
         replace_text = self.replace_bar.replace_text
 
         if self.replace_bar.is_regex:
@@ -756,11 +793,8 @@ class EditorWindow(QMainWindow):
         else:
             replacement = replace_text
 
-        cursor = self.code_editor.textCursor()
         cursor.beginEditBlock()
         try:
-            cursor.setPosition(start)
-            cursor.setPosition(start + length, QTextCursor.MoveMode.KeepAnchor)
             cursor.insertText(replacement)
         finally:
             cursor.endEditBlock()
@@ -804,11 +838,22 @@ class EditorWindow(QMainWindow):
         cursor.beginEditBlock()
         count = 0
         try:
+            if any(ord(c) > 0xFFFF for c in doc_text):
+                mapping = [0] * (len(doc_text) + 1)
+                u16 = 0
+                for i, ch in enumerate(doc_text):
+                    mapping[i] = u16
+                    u16 += 2 if ord(ch) > 0xFFFF else 1
+                mapping[len(doc_text)] = u16
+                utf16_matches = [(mapping[m.start()], mapping[m.end()], m) for m in matches]
+            else:
+                utf16_matches = [(m.start(), m.end(), m) for m in matches]
+
             # Replace from last match to first to maintain offset validity
-            for m in reversed(matches):
+            for u16_start, u16_end, m in reversed(utf16_matches):
                 c = QTextCursor(self.code_editor.document())
-                c.setPosition(m.start())
-                c.setPosition(m.end(), QTextCursor.MoveMode.KeepAnchor)
+                c.setPosition(u16_start)
+                c.setPosition(u16_end, QTextCursor.MoveMode.KeepAnchor)
                 if is_regex:
                     try:
                         repl = m.expand(replace_text)

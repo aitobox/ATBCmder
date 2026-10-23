@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import hashlib
+import zlib
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
@@ -14,6 +15,106 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import tr
+
+# Checksum-file extension -> algorithm name ("crc32" is handled via zlib, not hashlib).
+_EXT_ALGORITHMS = {
+    ".md5": "md5",
+    ".sha1": "sha1",
+    ".sha256": "sha256",
+    ".sha512": "sha512",
+    ".sfv": "crc32",
+}
+
+
+def parse_checksum_file(filename: str, default_algo: str) -> tuple[str, list[tuple[str, str]]]:
+    """Parse a checksum list file into ``(algorithm, [(expected_hex, relative_name), ...])``.
+
+    The algorithm is derived from the file extension (falling back to
+    *default_algo*). ``.sfv`` files use the ``<name> <crc32>`` layout (hash at the
+    END of the line, ``;`` comments); the other formats use ``<hash>  [*]<name>``.
+    """
+    algo = _EXT_ALGORITHMS.get(os.path.splitext(filename)[1].lower(), default_algo.lower())
+    entries: list[tuple[str, str]] = []
+    with open(filename, "r", encoding="utf-8", errors="ignore") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("#") or line.startswith(";"):
+                continue
+            if algo == "crc32":
+                parts = line.rsplit(None, 1)
+                if len(parts) != 2:
+                    continue
+                name, expected = parts
+            else:
+                parts = line.split(None, 1)
+                if len(parts) != 2:
+                    continue
+                expected, name = parts
+                name = name.lstrip("*")
+            entries.append((expected.strip().lower(), name))
+    return algo, entries
+
+
+class ChecksumVerifyWorker(QThread):
+    """Background worker that verifies files listed in a checksum file."""
+    progress = Signal(str, int, int)        # current filename, index, total
+    finished_verify = Signal(str, int, int)  # log text, passed, failed
+
+    def __init__(self, dirpath: str, algorithm: str, entries: list[tuple[str, str]]) -> None:
+        super().__init__()
+        self.dirpath = dirpath
+        self.algorithm = algorithm.lower()
+        self.entries = entries
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+
+    def _hash(self, path: str) -> str | None:
+        if self.algorithm == "crc32":
+            crc = 0
+            with open(path, "rb") as f:
+                for chunk in iter(lambda: f.read(65536), b""):
+                    if self._cancelled:
+                        return None
+                    crc = zlib.crc32(chunk, crc)
+            return f"{crc & 0xFFFFFFFF:08x}"
+        h = hashlib.new(self.algorithm)
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                if self._cancelled:
+                    return None
+                h.update(chunk)
+        return h.hexdigest()
+
+    def run(self) -> None:
+        log_lines: list[str] = []
+        passed = failed = 0
+        total = len(self.entries)
+        for i, (expected, rel_name) in enumerate(self.entries):
+            if self._cancelled:
+                break
+            self.progress.emit(rel_name, i, total)
+            path = os.path.join(self.dirpath, rel_name)
+            if not os.path.isfile(path):
+                log_lines.append(f"MISSING: {rel_name}")
+                failed += 1
+                continue
+            try:
+                computed = self._hash(path)
+            except (OSError, ValueError) as e:
+                log_lines.append(f"ERROR: {rel_name} ({e})")
+                failed += 1
+                continue
+            if computed is None:  # cancelled mid-file
+                break
+            if computed == expected:
+                log_lines.append(f"OK: {rel_name}")
+                passed += 1
+            else:
+                log_lines.append(f"FAILED: {rel_name} (Checksum mismatch)")
+                failed += 1
+        self.finished_verify.emit("\n".join(log_lines), passed, failed)
 
 
 class ChecksumWorker(QThread):
@@ -192,59 +293,37 @@ class ChecksumDialog(QDialog):
 
         self.output_log.clear()
         dirpath = os.path.dirname(filename)
-        algo = self.algo_combo.currentText().lower()
 
         try:
-            with open(filename, "r", encoding="utf-8", errors="ignore") as f:
-                lines = f.readlines()
+            algo, entries = parse_checksum_file(filename, self.algo_combo.currentText())
         except OSError as e:
             QMessageBox.critical(self, tr("Error Reading File"), str(e))
             return
-            
-        success_count = 0
-        failure_count = 0
-        log_lines = []
-        
-        for line in lines:
-            line = line.strip()
-            if not line or line.startswith("#") or line.startswith(";"):
-                continue
-                
-            # Line format is typically: <hex_hash>  <filename> or <hex_hash> *<filename>
-            parts = line.split(None, 1)
-            if len(parts) != 2:
-                continue
-                
-            expected_hash, rel_filename = parts
-            rel_filename = rel_filename.lstrip("*")
-            filepath = os.path.join(dirpath, rel_filename)
-            
-            if not os.path.exists(filepath):
-                log_lines.append(f"MISSING: {rel_filename}")
-                failure_count += 1
-                continue
-                
-            # Hash target file
-            try:
-                h = getattr(hashlib, algo)()
-                with open(filepath, "rb") as target_f:
-                    for chunk in iter(lambda: target_f.read(65536), b""):
-                        h.update(chunk)
-                computed_hash = h.hexdigest()
-                
-                if computed_hash == expected_hash.lower():
-                    log_lines.append(f"OK: {rel_filename}")
-                    success_count += 1
-                else:
-                    log_lines.append(f"FAILED: {rel_filename} (Checksum mismatch)")
-                    failure_count += 1
-            except OSError as e:
-                log_lines.append(f"ERROR: {rel_filename} ({e})")
-                failure_count += 1
-                
-        self.output_log.setPlainText("\n".join(log_lines))
+
+        if not entries:
+            self.status_label.setText(tr("Verification complete: %d passed, %d failed.") % (0, 0))
+            return
+
+        self.start_btn.setEnabled(False)
+        self.stop_btn.setEnabled(True)
+        self.save_btn.setEnabled(False)
+        self.progress_bar.setVisible(True)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+
+        # Hashing can take minutes for large files: never run it on the GUI thread.
+        self.worker = ChecksumVerifyWorker(dirpath, algo, entries)
+        self.worker.progress.connect(self._on_progress)
+        self.worker.finished_verify.connect(self._on_verify_finished)
+        self.worker.start()
+
+    def _on_verify_finished(self, log_text: str, passed: int, failed: int) -> None:
+        self.output_log.setPlainText(log_text)
+        self.start_btn.setEnabled(True)
+        self.stop_btn.setEnabled(False)
+        self.progress_bar.setVisible(False)
         self.status_label.setText(
-            tr("Verification complete: %d passed, %d failed.") % (success_count, failure_count)
+            tr("Verification complete: %d passed, %d failed.") % (passed, failed)
         )
 
     def done(self, result: int) -> None:

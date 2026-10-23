@@ -293,6 +293,12 @@ class CopyMoveWorker(BaseTransferWorker):
             self._wait_cond.wakeAll()
         finally:
             self._mutex.unlock()
+        # Also wake a worker blocked on a directory-conflict prompt.
+        self._dir_mutex.lock()
+        try:
+            self._dir_wait_cond.wakeAll()
+        finally:
+            self._dir_mutex.unlock()
         self.resume()
 
     def pause(self) -> None:
@@ -603,6 +609,12 @@ class CopyMoveWorker(BaseTransferWorker):
             try:
                 self._copy_file_chunked(src, resolved_dest)
                 if not self._cancelled:
+                    if is_move and self._options.verify:
+                        ok, msg = self._verify_pairs([(src, resolved_dest)])
+                        if not ok:
+                            if msg != "Cancelled":
+                                self._errors.append(msg)
+                            return
                     self._files_copied += 1
                     self._emit_detailed_progress(src)
                     if is_move:
@@ -620,7 +632,12 @@ class CopyMoveWorker(BaseTransferWorker):
                 self._errors.append(tr("Failed to copy '%s': %s") % (src, exc))
 
     def _collect_verify_pairs(self, sources: list[str], dest_dir: str) -> list[tuple[str, str]]:
-        """Collect (src, dest) pairs for regular files that were copied."""
+        """Collect (src, dest) pairs for regular files that were copied.
+
+        Pairs whose source no longer exists (i.e. it was moved/removed after the
+        transfer) are skipped: they cannot be re-hashed, and reporting them as
+        "unreadable source" would turn every successful verified Move into a failure.
+        """
         pairs: list[tuple[str, str]] = []
         for src in sources:
             name = os.path.basename(src)
@@ -634,7 +651,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         dest_f = os.path.join(dest_root, f)
                         if not os.path.islink(src_f) and os.path.exists(dest_f) and not os.path.islink(dest_f):
                             pairs.append((src_f, dest_f))
-            elif not os.path.islink(src) and os.path.exists(dest) and not os.path.islink(dest):
+            elif not os.path.islink(src) and os.path.exists(src) and os.path.exists(dest) and not os.path.islink(dest):
                 pairs.append((src, dest))
         return pairs
 
@@ -1214,11 +1231,11 @@ def rename_file(old: str, new: str) -> FileOpResult:
             )
             return FileOpResult(False, str(e))
 
-    # Guard against silently overwriting an existing file (POSIX rename semantics
-    # would overwrite without error, which is unexpected for a rename operation).
-    if os.path.exists(new) and not os.path.islink(new):
+    # Guard against silently overwriting an existing file or symlink (POSIX rename
+    # semantics would overwrite without error, which is unexpected for rename).
+    if os.path.lexists(new):
         try:
-            if not os.path.samefile(old, new):
+            if not os.path.samestat(os.lstat(old), os.lstat(new)):
                 log_operation(
                     f"Move file {old} -> {new}: already exists",
                     [LogCategory.COPY_MOVE_LINK],

@@ -375,7 +375,7 @@ def _cleanup_i18n():
 
 
 @pytest.fixture(autouse=True)
-def _cleanup_main_windows():
+def _cleanup_main_windows(_mock_qmessagebox):
     """Ensure all MainWindow instances, widgets, and singletons are shut down cleanly after each test."""
     yield
 
@@ -520,6 +520,8 @@ def _cleanup_main_windows():
                     if hasattr(w, "_editor_left") and hasattr(w, "_editor_right"):
                         w._editor_left.set_modified(False)
                         w._editor_right.set_modified(False)
+                    if hasattr(w, "_is_dirty"):
+                        w._is_dirty = False
                     if hasattr(w, "cleanup") and callable(w.cleanup):
                         w.cleanup()
                     for th in w.findChildren(QThread):

@@ -352,7 +352,7 @@ class SevenZipDriver(ArchiveDriver):
             import py7zr
         except ImportError:
             raise ImportError("py7zr is required for 7z support")
-        self.arc = py7zr.SevenZipFile(path, mode)
+        self.arc = py7zr.SevenZipFile(path, mode, password=password or None)
         
     def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.islink(src):
@@ -400,10 +400,29 @@ class SevenZipDriver(ArchiveDriver):
                 for name in self.arc.getnames()
             ]
         
+    @staticmethod
+    def _validate_member_dest(member_name: str, dest: str) -> None:
+        dest_root = os.path.realpath(dest)
+        arc_rel = member_name.replace("/", os.path.sep)
+        if os.path.altsep:
+            arc_rel = arc_rel.replace(os.path.altsep, os.path.sep)
+        if os.path.isabs(arc_rel) or os.path.splitdrive(arc_rel)[0]:
+            raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member_name)
+        candidate = os.path.realpath(os.path.join(dest_root, arc_rel))
+        try:
+            inside = os.path.commonpath((dest_root, candidate)) == dest_root
+        except ValueError:
+            inside = False
+        if not inside:
+            raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member_name)
+
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
+        self._validate_member_dest(member.name, dest)
         self.arc.extract(path=dest, targets=[member.original_obj])
         
     def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
+        for m in members:
+            self._validate_member_dest(m.name, dest)
         targets = [m.original_obj for m in members]
         self.arc.extract(path=dest, targets=targets)
         
@@ -412,8 +431,9 @@ class SevenZipDriver(ArchiveDriver):
 
     def test_integrity(self) -> bool:
         try:
-            self.arc.testzip() if hasattr(self.arc, 'testzip') else None
-            return True
+            # py7zr.testzip() returns None when every CRC matches, otherwise the
+            # name of the first corrupt member. The return value MUST be checked.
+            return self.arc.testzip() is None
         except Exception:
             return False
 

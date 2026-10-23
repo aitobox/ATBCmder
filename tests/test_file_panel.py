@@ -918,6 +918,16 @@ def test_stylish_theme_tab_and_drive_combo_qss():
     assert "height: 28px;" in qss
 
 
+def test_theme_manager_templates_contain_drive_combo_rules():
+    from atbcmder.core.theme_manager import _CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE
+
+    for tmpl in (_CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE):
+        assert "QComboBox#DriveComboBox" in tmpl
+        assert "height: 28px;" in tmpl
+        assert "margin-right: 8px;" in tmpl
+
+
+
 
 
 

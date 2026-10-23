@@ -95,7 +95,10 @@ QTabBar::tab {
     color: #6E6E73;
     border: none;
     border-radius: 6px;
-    padding: 2px 20px 2px 10px;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 20px 0 10px;
     margin-right: 3px;
 }
 QTabBar::tab:selected {
@@ -107,6 +110,29 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:hover:!selected {
     background: rgba(0, 0, 0, 0.05);
+}
+QComboBox#DriveComboBox {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    padding: 3px 24px 3px 10px;
+    margin-right: 8px;
+    background: #FFFFFF;
+    color: #1D1D1F;
+}
+QComboBox#DriveComboBox:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: #007AFF;
+}
+QComboBox#DriveComboBox:focus {
+    border: 2px solid #007AFF;
+    padding: 2px 23px 2px 9px;
+}
+#DriveCornerContainer {
+    background: transparent;
+    border: none;
 }
 #DriveContainer {
     border: none;
@@ -173,7 +199,10 @@ QTabBar::tab {
     color: #8E8E93;
     border: none;
     border-radius: 6px;
-    padding: 2px 20px 2px 10px;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 20px 0 10px;
     margin-right: 3px;
 }
 QTabBar::tab:selected {
@@ -185,6 +214,29 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:hover:!selected {
     background: rgba(255, 255, 255, 0.08);
+}
+QComboBox#DriveComboBox {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    padding: 3px 24px 3px 10px;
+    margin-right: 8px;
+    background: #2C2C2E;
+    color: #F5F5F7;
+}
+QComboBox#DriveComboBox:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #0A84FF;
+}
+QComboBox#DriveComboBox:focus {
+    border: 2px solid #0A84FF;
+    padding: 2px 23px 2px 9px;
+}
+#DriveCornerContainer {
+    background: transparent;
+    border: none;
 }
 #DriveContainer {
     border: none;
@@ -251,7 +303,10 @@ QTabBar::tab {
     color: #6E6E73;
     border: none;
     border-radius: 6px;
-    padding: 2px 20px 2px 10px;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 20px 0 10px;
     margin-right: 3px;
 }
 QTabBar::tab:selected {
@@ -263,6 +318,29 @@ QTabBar::tab:selected {
 }
 QTabBar::tab:hover:!selected {
     background: rgba(0, 0, 0, 0.05);
+}
+QComboBox#DriveComboBox {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    padding: 3px 24px 3px 10px;
+    margin-right: 8px;
+    background: #FFFFFF;
+    color: #1D1D1F;
+}
+QComboBox#DriveComboBox:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: #007AFF;
+}
+QComboBox#DriveComboBox:focus {
+    border: 2px solid #007AFF;
+    padding: 2px 23px 2px 9px;
+}
+#DriveCornerContainer {
+    background: transparent;
+    border: none;
 }
 #DriveContainer {
     border: none;

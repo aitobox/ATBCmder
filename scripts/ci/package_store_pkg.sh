@@ -155,6 +155,7 @@ find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
 rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 
 # Remove Contents/Resources/bin for App Store compliance (ITMS-90237 / ITMS-90296)
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then

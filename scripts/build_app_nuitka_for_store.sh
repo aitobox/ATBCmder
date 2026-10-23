@@ -118,7 +118,6 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --include-package=keyring \
     --include-package=pynput \
     --include-package=send2trash \
-    --include-package=cv2 \
     --include-package=numpy \
     --include-package=PIL \
     --include-package=chardet \
@@ -147,6 +146,7 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --nofollow-import-to=fitz \
     --nofollow-import-to=pymupdf \
     --nofollow-import-to=pytest \
+    --nofollow-import-to=cv2 \
     --nofollow-import-to=invoke \
     --nofollow-import-to=jinja2 \
     --nofollow-import-to=stone \
@@ -168,9 +168,11 @@ echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
 find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
 rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 
 # 注入原生 ATBLicenseKit dylib 到 Contents/Frameworks
 echo "🔨 注入 ATBLicenseKit.dylib 到 $APP_BUNDLE/Contents/Frameworks..."
@@ -420,6 +422,7 @@ find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
 rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
+rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 
 # 移除 Resources 目录下的二进制执行文件，避免苹果 ITMS-90237 / ITMS-90296 拒审 (可执行代码严禁置于 Resources)
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then

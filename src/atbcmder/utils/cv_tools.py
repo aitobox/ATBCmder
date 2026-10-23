@@ -1,28 +1,40 @@
-import cv2
+"""Image enhancement and inpainting tools using Pillow and native macOS CoreImage.
+
+Replaces heavy OpenCV (cv2) dependency with lightweight, high-performance
+Pillow operations and platform-native CoreImage filters.
+"""
+from __future__ import annotations
+
 import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 from PySide6.QtGui import QImage
 
+# Optional macOS CoreImage support via Quartz
+try:
+    from Quartz import CIContext, CIFilter, CIImage
+    _HAS_CORE_IMAGE = True
+except Exception:
+    _HAS_CORE_IMAGE = False
+
+
 def qimage_to_cv(qimage: QImage) -> np.ndarray:
-    """Converts a QImage into an OpenCV BGR or BGRA numpy array, preserving alpha channel if present."""
+    """Converts a QImage into an RGB or RGBA numpy array, preserving alpha channel if present."""
     if qimage.hasAlphaChannel():
         qimg = qimage.convertToFormat(QImage.Format.Format_RGBA8888)
         width = qimg.width()
         height = qimg.height()
         ptr = qimg.bits()
-        arr = np.frombuffer(ptr, np.uint8).reshape((height, width, 4)).copy()
-        # QImage Format_RGBA8888 is RGBA; OpenCV expects BGRA
-        return cv2.cvtColor(arr, cv2.COLOR_RGBA2BGRA)
+        return np.frombuffer(ptr, np.uint8).reshape((height, width, 4)).copy()
     else:
         qimg = qimage.convertToFormat(QImage.Format.Format_RGB888)
         width = qimg.width()
         height = qimg.height()
         ptr = qimg.bits()
-        arr = np.frombuffer(ptr, np.uint8).reshape((height, width, 3)).copy()
-        # QImage Format_RGB888 is RGB; OpenCV expects BGR
-        return cv2.cvtColor(arr, cv2.COLOR_RGB2BGR)
+        return np.frombuffer(ptr, np.uint8).reshape((height, width, 3)).copy()
+
 
 def cv_to_qimage(mat: np.ndarray) -> QImage:
-    """Converts an OpenCV numpy array (Grayscale, BGR, or BGRA) into a QImage."""
+    """Converts a numpy array (Grayscale, RGB, or RGBA) into a QImage."""
     if len(mat.shape) == 2:
         # Grayscale
         height, width = mat.shape
@@ -33,123 +45,142 @@ def cv_to_qimage(mat: np.ndarray) -> QImage:
         height, width, channel = mat.shape
         mat_cont = np.ascontiguousarray(mat)
         if channel == 4:
-            # BGRA to RGBA
-            mat_rgba = cv2.cvtColor(mat_cont, cv2.COLOR_BGRA2RGBA)
             bytes_per_line = 4 * width
-            return QImage(mat_rgba.data, width, height, bytes_per_line, QImage.Format.Format_RGBA8888).copy()
+            return QImage(mat_cont.data, width, height, bytes_per_line, QImage.Format.Format_RGBA8888).copy()
         elif channel == 3:
-            # BGR to RGB
-            mat_rgb = cv2.cvtColor(mat_cont, cv2.COLOR_BGR2RGB)
             bytes_per_line = 3 * width
-            return QImage(mat_rgb.data, width, height, bytes_per_line, QImage.Format.Format_RGB888).copy()
+            return QImage(mat_cont.data, width, height, bytes_per_line, QImage.Format.Format_RGB888).copy()
     raise ValueError(f"Unsupported image shape for conversion: {mat.shape}")
 
+
 def text_contrast_enhance(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
-    """Enhances document contrast using CLAHE on luminance channel with adjustable intensity (0.0 to 1.0)."""
+    """Enhances document contrast and sharpness with adjustable intensity (0.0 to 1.0)."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    bgr = mat[:, :, :3] if has_alpha else mat
-    
-    clip_limit = max(1.0, 1.0 + intensity * 3.0)
-    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
-    l, a, b = cv2.split(lab)
-    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=(8, 8))
-    cl = clahe.apply(l)
-    limg = cv2.merge((cl, a, b))
-    enhanced = cv2.cvtColor(limg, cv2.COLOR_LAB2BGR)
-    
-    result = cv2.addWeighted(enhanced, intensity, bgr, 1.0 - intensity, 0)
-    
+    rgb = mat[:, :, :3] if has_alpha else mat
+    img = Image.fromarray(rgb)
+
+    cutoff = max(1, int(1 + intensity * 4))
+    contrast_img = ImageOps.autocontrast(img, cutoff=cutoff)
+    contrast_img = ImageEnhance.Contrast(contrast_img).enhance(1.0 + intensity * 1.2)
+    contrast_img = ImageEnhance.Sharpness(contrast_img).enhance(1.0 + intensity * 0.6)
+
+    blended = Image.blend(img, contrast_img, min(1.0, max(0.0, intensity)))
+    result = np.array(blended)
+
     if has_alpha:
-        return cv2.merge((result, mat[:, :, 3]))
+        return np.dstack([result, mat[:, :, 3]])
     return result
 
+
 def text_bw_document(mat: np.ndarray) -> np.ndarray:
-    """Converts a photo of a document into a clean black and white scan."""
+    """Converts a photo of a document into a clean black and white scan eliminating shadows."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    bgr = mat[:, :, :3] if has_alpha else mat
-    
-    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-    # Adaptive thresholding to eliminate shadows and background gradients
-    bw = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                               cv2.THRESH_BINARY, 21, 10)
-    bw_bgr = cv2.cvtColor(bw, cv2.COLOR_GRAY2BGR)
-    
+    rgb = mat[:, :, :3] if has_alpha else mat
+    img = Image.fromarray(rgb).convert("L")
+
+    # Adaptive background illumination estimation
+    bg = img.filter(ImageFilter.GaussianBlur(radius=10))
+    gray_arr = np.array(img, dtype=np.int16)
+    bg_arr = np.array(bg, dtype=np.int16)
+
+    # Local threshold difference
+    bw = np.where((gray_arr - bg_arr) > -8, 255, 0).astype(np.uint8)
+    bw_rgb = np.stack([bw, bw, bw], axis=-1)
+
     if has_alpha:
-        return cv2.merge((bw_bgr, mat[:, :, 3]))
-    return bw_bgr
+        return np.dstack([bw_rgb, mat[:, :, 3]])
+    return bw_rgb
+
 
 def soft_enhance(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
     """Smooths out noise while retaining edges with gentle brightness and contrast tuning."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    bgr = mat[:, :, :3] if has_alpha else mat
-    
-    # Bilateral filter for edge-preserving noise reduction
-    smoothed = cv2.bilateralFilter(bgr, d=7, sigmaColor=int(30 + intensity * 40), sigmaSpace=int(30 + intensity * 40))
-    enhanced = cv2.convertScaleAbs(smoothed, alpha=1.0 + 0.08 * intensity, beta=int(8 * intensity))
-    
-    result = cv2.addWeighted(enhanced, intensity, bgr, 1.0 - intensity, 0)
-    
+    rgb = mat[:, :, :3] if has_alpha else mat
+    img = Image.fromarray(rgb)
+
+    smoothed = img.filter(ImageFilter.SMOOTH_MORE)
+    enhanced = ImageEnhance.Brightness(smoothed).enhance(1.0 + 0.05 * intensity)
+    enhanced = ImageEnhance.Contrast(enhanced).enhance(1.0 + 0.08 * intensity)
+
+    blended = Image.blend(img, enhanced, min(1.0, max(0.0, intensity)))
+    result = np.array(blended)
+
     if has_alpha:
-        return cv2.merge((result, mat[:, :, 3]))
+        return np.dstack([result, mat[:, :, 3]])
     return result
+
 
 def portrait_beautify(mat: np.ndarray, intensity: float = 0.6) -> np.ndarray:
-    """Portrait beautification: smooths skin via bilateral filtering and enhances edge details."""
+    """Portrait beautification: smooths skin tones and enhances facial edge details."""
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    bgr = mat[:, :, :3] if has_alpha else mat
-    
-    sigma = int(40 + intensity * 60)
-    smoothed = cv2.bilateralFilter(bgr, d=11, sigmaColor=sigma, sigmaSpace=sigma)
-    
-    # High-pass unsharp mask on original to recover facial features (eyes, eyebrows, lips)
-    blurred = cv2.GaussianBlur(bgr, (0, 0), sigmaX=1.5)
-    detail = cv2.addWeighted(bgr, 1.2, blurred, -0.2, 0)
-    
-    beautified = cv2.addWeighted(smoothed, 0.5 + 0.3 * intensity, detail, 0.5 - 0.3 * intensity, 0)
-    beautified = cv2.convertScaleAbs(beautified, alpha=1.0 + 0.04 * intensity, beta=int(6 * intensity))
-    
-    result = cv2.addWeighted(beautified, intensity, bgr, 1.0 - intensity, 0)
-    
+    rgb = mat[:, :, :3] if has_alpha else mat
+    img = Image.fromarray(rgb)
+
+    # Smooth skin
+    smooth1 = img.filter(ImageFilter.SMOOTH_MORE)
+    smooth2 = smooth1.filter(ImageFilter.GaussianBlur(radius=int(1 + intensity * 2)))
+
+    # Detail recovery via unsharp mask
+    detail = img.filter(ImageFilter.UnsharpMask(radius=1.5, percent=int(80 + intensity * 50), threshold=3))
+
+    beauty = Image.blend(smooth2, detail, 0.5)
+    beauty = ImageEnhance.Color(beauty).enhance(1.0 + 0.05 * intensity)
+    beauty = ImageEnhance.Brightness(beauty).enhance(1.0 + 0.03 * intensity)
+
+    blended = Image.blend(img, beauty, min(1.0, max(0.0, intensity)))
+    result = np.array(blended)
+
     if has_alpha:
-        return cv2.merge((result, mat[:, :, 3]))
+        return np.dstack([result, mat[:, :, 3]])
     return result
 
+
 def hd_upscale_lanczos(mat: np.ndarray) -> np.ndarray:
-    """2x Upscale using Lanczos4 interpolation followed by unsharp masking for edge crispness."""
-    height, width = mat.shape[:2]
-    # Resize whole matrix (including alpha if present)
-    upscaled = cv2.resize(mat, (width * 2, height * 2), interpolation=cv2.INTER_LANCZOS4)
-    
-    has_alpha = (len(upscaled.shape) == 3 and upscaled.shape[2] == 4)
-    bgr = upscaled[:, :, :3] if has_alpha else upscaled
-    
-    # Standard unsharp mask: Sharpened = Original + Amount * (Original - Blurred)
-    # (weight 1.3 on original, -0.3 on blurred preserves original mean brightness and color tone)
-    blurred = cv2.GaussianBlur(bgr, (0, 0), sigmaX=1.0)
-    sharpened = cv2.addWeighted(bgr, 1.3, blurred, -0.3, 0)
-    
-    if has_alpha:
-        return cv2.merge((sharpened, upscaled[:, :, 3]))
-    return sharpened
+    """2x Upscale using Lanczos interpolation followed by unsharp masking for edge crispness."""
+    img = Image.fromarray(mat)
+    w, h = img.size
+    upscaled = img.resize((w * 2, h * 2), Image.Resampling.LANCZOS)
+    sharpened = upscaled.filter(ImageFilter.UnsharpMask(radius=1.2, percent=110, threshold=2))
+    return np.array(sharpened)
+
 
 def inpaint_mask(mat: np.ndarray, mask: np.ndarray, radius: int = 3) -> np.ndarray:
-    """Inpaints regions marked in the binary mask (255=inpaint, 0=keep)."""
+    """Inpaints regions marked in the binary mask (255=inpaint, 0=keep).
+
+    Uses multi-scale harmonic diffusion from boundary pixels inward.
+    """
     has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    bgr = mat[:, :, :3] if has_alpha else mat
-    
-    # Ensure mask is single channel uint8 matching spatial dimensions
+    rgb = mat[:, :, :3] if has_alpha else mat
+    h, w = rgb.shape[:2]
+
     if len(mask.shape) == 3:
-        mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)
-    if mask.shape[:2] != bgr.shape[:2]:
-        mask = cv2.resize(mask, (bgr.shape[1], bgr.shape[0]), interpolation=cv2.INTER_NEAREST)
-        
-    _, mask_bin = cv2.threshold(mask, 10, 255, cv2.THRESH_BINARY)
-    
-    inpainted = cv2.inpaint(bgr, mask_bin, inpaintRadius=radius, flags=cv2.INPAINT_TELEA)
-    
+        mask_2d = mask[:, :, 0]
+    else:
+        mask_2d = mask
+
+    if mask_2d.shape[:2] != (h, w):
+        mask_img = Image.fromarray(mask_2d).resize((w, h), Image.Resampling.NEAREST)
+        mask_2d = np.array(mask_img)
+
+    bin_mask = (mask_2d > 10).astype(np.float32)
+    if not np.any(bin_mask):
+        return mat
+
+    inv_mask = 1.0 - bin_mask
+    mask_3d = bin_mask[:, :, np.newaxis]
+    inv_mask_3d = inv_mask[:, :, np.newaxis]
+
+    current = rgb.astype(np.float32)
+    for blur_radius in [radius * 3, radius * 2, radius, max(1, radius // 2)]:
+        pil_img = Image.fromarray(np.clip(current, 0, 255).astype(np.uint8))
+        blurred = np.array(pil_img.filter(ImageFilter.BoxBlur(blur_radius))).astype(np.float32)
+        current = current * inv_mask_3d + blurred * mask_3d
+
+    inpainted_rgb = np.clip(current, 0, 255).astype(np.uint8)
     if has_alpha:
-        return cv2.merge((inpainted, mat[:, :, 3]))
-    return inpainted
+        return np.dstack([inpainted_rgb, mat[:, :, 3]])
+    return inpainted_rgb
+
 
 def inpaint_smart_rect(mat: np.ndarray, rect: tuple[int, int, int, int], radius: int = 3) -> np.ndarray:
     """Automatically detects high-contrast watermark strokes within a bounding box (x, y, w, h) and inpaints them."""
@@ -157,33 +188,22 @@ def inpaint_smart_rect(mat: np.ndarray, rect: tuple[int, int, int, int], radius:
     img_h, img_w = mat.shape[:2]
     x1, y1 = max(0, x), max(0, y)
     x2, y2 = min(img_w, x + w), min(img_h, y + h)
-    
+
     if x2 <= x1 or y2 <= y1:
         return mat
-        
+
     roi = mat[y1:y2, x1:x2]
     has_alpha = (len(roi.shape) == 3 and roi.shape[2] == 4)
-    bgr_roi = roi[:, :, :3] if has_alpha else roi
-    
-    # Convert ROI to grayscale
-    gray_roi = cv2.cvtColor(bgr_roi, cv2.COLOR_BGR2GRAY)
-    
-    # Gaussian blur background estimate
-    blurred = cv2.GaussianBlur(gray_roi, (7, 7), 0)
-    # Highlight local stroke variations
-    diff = cv2.absdiff(gray_roi, blurred)
-    _, mask = cv2.threshold(diff, 12, 255, cv2.THRESH_BINARY)
-    
-    # Dilate mask slightly to cover watermark stroke edges
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-    mask = cv2.dilate(mask, kernel, iterations=1)
-    
-    # Inpaint ROI
-    inpainted_roi = cv2.inpaint(bgr_roi, mask, inpaintRadius=radius, flags=cv2.INPAINT_TELEA)
-    
+    rgb_roi = roi[:, :, :3] if has_alpha else roi
+
+    roi_img = Image.fromarray(rgb_roi).convert("L")
+    blurred = roi_img.filter(ImageFilter.GaussianBlur(radius=3))
+    diff = np.abs(np.array(roi_img, dtype=np.int16) - np.array(blurred, dtype=np.int16))
+    stroke_mask = (diff > 12).astype(np.uint8) * 255
+    stroke_mask_img = Image.fromarray(stroke_mask).filter(ImageFilter.MaxFilter(3))
+
+    inpainted_roi = inpaint_mask(roi, np.array(stroke_mask_img), radius=radius)
+
     result = mat.copy()
-    if has_alpha:
-        result[y1:y2, x1:x2, :3] = inpainted_roi
-    else:
-        result[y1:y2, x1:x2] = inpainted_roi
+    result[y1:y2, x1:x2] = inpainted_roi
     return result

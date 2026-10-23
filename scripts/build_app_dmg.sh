@@ -188,7 +188,6 @@ build_single_arch() {
         --include-package=keyring \
         --include-package=pynput \
         --include-package=send2trash \
-        --include-package=cv2 \
         --include-package=numpy \
         --include-package=PIL \
         --include-package=chardet \
@@ -217,6 +216,7 @@ build_single_arch() {
         --nofollow-import-to=fitz \
         --nofollow-import-to=pymupdf \
         --nofollow-import-to=pytest \
+        --nofollow-import-to=cv2 \
         --nofollow-import-to=invoke \
         --nofollow-import-to=jinja2 \
         --nofollow-import-to=stone \
@@ -237,6 +237,7 @@ build_single_arch() {
     find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
     find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
+    rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 
     # Inject native ATBLicenseKit dylib into Contents/Frameworks
     echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."

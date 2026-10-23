@@ -68,7 +68,7 @@ CRITICAL_CHECKS: list[ModuleCheck] = [
     ModuleCheck("keyring", "get_password", "keyring keychain library"),
     ModuleCheck("send2trash", "send2trash", "Send2Trash library"),
     ModuleCheck("PIL.Image", None, "Pillow image library"),
-    ModuleCheck("cv2", None, "OpenCV headless library"),
+    ModuleCheck("PIL.ImageFilter", None, "Pillow image filter library"),
     ModuleCheck("numpy", None, "NumPy library"),
     ModuleCheck("chardet", "detect", "chardet encoding detection library"),
 

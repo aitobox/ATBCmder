@@ -203,6 +203,25 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         path.closeSubpath()
         painter.drawPath(path)
 
+    elif name in ("lock", "padlock"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        # Shackle (top loop)
+        shackle = QPainterPath()
+        shackle_rect = QRectF(s * 0.30, s * 0.16, s * 0.40, s * 0.38)
+        shackle.arcMoveTo(shackle_rect, 0)
+        shackle.arcTo(shackle_rect, 0, 180)
+        shackle.lineTo(s * 0.30, s * 0.50)
+        painter.drawPath(shackle)
+        # Lock body
+        body = QRectF(s * 0.22, s * 0.46, s * 0.56, s * 0.42)
+        painter.drawRoundedRect(body, 2.0, 2.0)
+        # Keyhole / pin dot
+        painter.setBrush(QBrush(icon_color))
+        painter.drawEllipse(QPointF(c, s * 0.62), s * 0.06, s * 0.06)
+        painter.drawLine(QPointF(c, s * 0.62), QPointF(c, s * 0.74))
+
     elif name == "empty_box":
         pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)

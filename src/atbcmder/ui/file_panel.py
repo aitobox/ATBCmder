@@ -10,7 +10,7 @@ from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, 
 from PySide6.QtGui import (
     QKeyEvent, QKeySequence, QAction, QMouseEvent, QMoveEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics,
-    QPainter, QPaintEvent, QColor
+    QPainter, QPaintEvent, QColor, QPen, QBrush, QIcon
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget, QTabBar,
@@ -1478,29 +1478,50 @@ class ATBTabBar(QTabBar):
     def paintEvent(self, event: QPaintEvent) -> None:
         super().paintEvent(event)
 
-        panel = self._get_panel()
-        is_panel_active = False
-        if panel is not None:
-            is_panel_active = getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True)
+        painter = QPainter(self)
+        try:
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-        cur_idx = self.currentIndex()
-        if is_panel_active and cur_idx >= 0:
-            rect = self.tabRect(cur_idx)
-            if rect.isValid() and not rect.isEmpty():
-                painter = QPainter(self)
-                painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-                is_dark = False
-                try:
-                    is_dark = ThemeManager.instance().is_dark()
-                except Exception:
-                    pass
-                accent_color = QColor(ThemeManager.instance().tokens().accent if ThemeManager.instance().get_theme() == "stylish" else ("#0A84FF" if is_dark else "#007AFF"))
-                bar_height = 3
-                bar_rect = QRect(rect.left() + 4, rect.bottom() - bar_height + 1, rect.width() - 8, bar_height)
-                painter.setPen(Qt.PenStyle.NoPen)
-                painter.setBrush(accent_color)
-                painter.drawRoundedRect(bar_rect, 1.5, 1.5)
-                painter.end()
+            is_dark = False
+            try:
+                is_dark = ThemeManager.instance().is_dark()
+            except Exception:
+                pass
+
+            theme = ThemeManager.instance().get_theme()
+            tokens = ThemeManager.instance().tokens()
+
+            # 1. Hairline bottom divider line across the tab bar
+            line_y = self.height() - 1
+            sep_color = QColor(tokens.separator if theme == "stylish" else ("#38383A" if is_dark else "#D1D1D6"))
+            painter.setPen(QPen(sep_color, 1))
+            painter.drawLine(0, line_y, self.width(), line_y)
+
+            # 2. Dual-panel active / inactive tab indicator
+            panel = self._get_panel()
+            is_panel_active = False
+            if panel is not None:
+                is_panel_active = getattr(panel, "_is_active_panel", False) or (panel.property("activePanel") is True)
+
+            cur_idx = self.currentIndex()
+            if cur_idx >= 0:
+                rect = self.tabRect(cur_idx)
+                if rect.isValid() and not rect.isEmpty():
+                    painter.setPen(Qt.PenStyle.NoPen)
+                    if is_panel_active:
+                        accent_color = QColor(tokens.accent if theme == "stylish" else ("#0A84FF" if is_dark else "#007AFF"))
+                        bar_height = 3
+                        bar_rect = QRect(rect.left() + 4, rect.bottom() - bar_height + 1, rect.width() - 8, bar_height)
+                        painter.setBrush(accent_color)
+                        painter.drawRoundedRect(bar_rect, 1.5, 1.5)
+                    else:
+                        neutral_color = QColor("#636366" if is_dark else "#8E8E93")
+                        bar_height = 2
+                        bar_rect = QRect(rect.left() + 6, rect.bottom() - bar_height + 1, rect.width() - 12, bar_height)
+                        painter.setBrush(neutral_color)
+                        painter.drawRoundedRect(bar_rect, 1.0, 1.0)
+        finally:
+            painter.end()
 
     def _adjust_close_buttons(self) -> None:
         for i in range(self.count()):
@@ -1596,6 +1617,7 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.open_in_new_tab_requested.connect(self.add_tab)
         
         self.tab_widget = QTabWidget(self)
+        self.tab_widget.setIconSize(QSize(15, 15))
         self.tab_bar = ATBTabBar(self.tab_widget, panel=self)
         self.tab_widget.setTabBar(self.tab_bar)
         self.tab_widget.setTabsClosable(True)
@@ -2604,10 +2626,31 @@ class FilePanel(QWidget):
         self._apply_header_layout(ThemeManager.instance().get_theme())
 
     def update_tab_titles(self) -> None:
-        """Refresh displayed titles of all tabs respecting limit and asterisk."""
+        """Refresh displayed titles and icons of all tabs respecting limit and asterisk."""
         for i, tab in enumerate(self.tabs):
             path = (tab.model.current_path if (tab.model and tab.model.current_path) else "") or getattr(tab, "initial_path", "")
             self.tab_widget.setTabText(i, self._get_tab_title(path, tab=tab))
+            self.tab_widget.setTabIcon(i, self._get_tab_icon(path, tab=tab))
+
+    def _get_tab_icon(self, path: str, tab: FilePanelTab | None = None) -> QIcon:
+        """Return a crisp semantic icon for the given tab path and lock state."""
+        if not path:
+            return get_symbol_icon("folder", size=16)
+        if path.startswith("search://"):
+            return get_symbol_icon("search", size=16)
+        if tab and getattr(tab, "lock_mode", "normal") != "normal":
+            return get_symbol_icon("lock", size=16)
+        if path.startswith("vfs://"):
+            return get_symbol_icon("folder", size=16)
+        try:
+            norm = os.path.normpath(path)
+            if norm == os.path.normpath(real_home()):
+                return get_symbol_icon("home", size=16)
+            if norm in ("/", os.path.abspath(os.sep)):
+                return get_symbol_icon("root", size=16)
+        except Exception:
+            pass
+        return get_symbol_icon("folder", size=16)
 
     def _get_tab_title(self, path: str, tab: FilePanelTab | None = None) -> str:
         if not path:
@@ -2678,7 +2721,8 @@ class FilePanel(QWidget):
         
         self.tabs.append(tab)
         title = self._get_tab_title(path, tab=tab)
-        self.tab_widget.addTab(tab, title)
+        icon = self._get_tab_icon(path, tab=tab)
+        self.tab_widget.addTab(tab, icon, title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, path)
@@ -2709,7 +2753,8 @@ class FilePanel(QWidget):
 
         self.tabs.append(tab)
         tab_title = tr("Search Results") if title == "Search Results" else title
-        self.tab_widget.addTab(tab, tab_title)
+        icon = self._get_tab_icon(f"search://{title}", tab=tab)
+        self.tab_widget.addTab(tab, icon, tab_title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, safe_tr("%d files", len(filepaths)))
@@ -2891,6 +2936,7 @@ class FilePanel(QWidget):
         if sender in self.tabs:
             idx = self.tabs.index(sender)
             self.tab_widget.setTabText(idx, self._get_tab_title(path, tab=sender))
+            self.tab_widget.setTabIcon(idx, self._get_tab_icon(path, tab=sender))
             self.tab_widget.setTabToolTip(idx, path)
             if sender == self.current_tab():
                 self.path_edit.setText(path)
@@ -2943,6 +2989,8 @@ class FilePanel(QWidget):
                 tab.table_view.setItemDelegate(RenameDelegate(tab.table_view))
 
         self._apply_header_layout(current_theme)
+        if hasattr(self, "update_tab_titles"):
+            self.update_tab_titles()
         if hasattr(self, "tab_bar") and self.tab_bar:
             self.tab_bar.update()
 

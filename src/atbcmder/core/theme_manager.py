@@ -90,26 +90,37 @@ QTabWidget::pane {
     border: none;
     top: 0px;
 }
+QTabBar {
+    background: #F0F0F3;
+    qproperty-drawBase: 0;
+    border-bottom: 1px solid #D1D1D6;
+}
 QTabBar::tab {
-    background: transparent;
+    background: rgba(0, 0, 0, 0.03);
     color: #6E6E73;
-    border: none;
+    border: 1px solid #D1D1D6;
     border-radius: 6px;
     height: 28px;
     min-height: 28px;
     max-height: 28px;
-    padding: 0 20px 0 10px;
+    padding: 0 22px 0 8px;
+    margin-top: -1px;
+    margin-bottom: -1px;
     margin-right: 3px;
+    min-width: 60px;
+    max-width: 220px;
 }
 QTabBar::tab:selected {
     background: #FFFFFF;
     color: #1D1D1F;
     font-weight: 600;
-    border: none;
+    border: 1px solid #B0B0B6;
     border-radius: 6px;
 }
 QTabBar::tab:hover:!selected {
-    background: rgba(0, 0, 0, 0.05);
+    background: rgba(0, 0, 0, 0.06);
+    border-color: #A0A0A6;
+    color: #1D1D1F;
 }
 QComboBox#DriveComboBox {
     border: 1px solid rgba(0, 0, 0, 0.15);
@@ -160,7 +171,7 @@ QComboBox#DriveComboBox:focus {
     padding-top: 2px;
 }
 FilePanel[activePanel="true"] QTabBar::tab:selected {
-    border-bottom: 2px solid #007AFF;
+    border: 1px solid #007AFF;
     color: #007AFF;
 }
 QComboBox::drop-down {
@@ -194,26 +205,37 @@ QTabWidget::pane {
     border: none;
     top: 0px;
 }
+QTabBar {
+    background: #1C1C1E;
+    qproperty-drawBase: 0;
+    border-bottom: 1px solid #38383A;
+}
 QTabBar::tab {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     color: #8E8E93;
-    border: none;
+    border: 1px solid #3A3A3C;
     border-radius: 6px;
     height: 28px;
     min-height: 28px;
     max-height: 28px;
-    padding: 0 20px 0 10px;
+    padding: 0 22px 0 8px;
+    margin-top: -1px;
+    margin-bottom: -1px;
     margin-right: 3px;
+    min-width: 60px;
+    max-width: 220px;
 }
 QTabBar::tab:selected {
     background: #2C2C2E;
     color: #F5F5F7;
     font-weight: 600;
-    border: none;
+    border: 1px solid #545458;
     border-radius: 6px;
 }
 QTabBar::tab:hover:!selected {
     background: rgba(255, 255, 255, 0.08);
+    border-color: #636366;
+    color: #FFFFFF;
 }
 QComboBox#DriveComboBox {
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -264,7 +286,7 @@ QComboBox#DriveComboBox:focus {
     padding-top: 2px;
 }
 FilePanel[activePanel="true"] QTabBar::tab:selected {
-    border-bottom: 2px solid #0A84FF;
+    border: 1px solid #0A84FF;
     color: #0A84FF;
 }
 QComboBox::drop-down {
@@ -298,26 +320,37 @@ QTabWidget::pane {
     border: none;
     top: 0px;
 }
+QTabBar {
+    background: #F0F0F3;
+    qproperty-drawBase: 0;
+    border-bottom: 1px solid #D1D1D6;
+}
 QTabBar::tab {
-    background: transparent;
+    background: rgba(0, 0, 0, 0.03);
     color: #6E6E73;
-    border: none;
+    border: 1px solid #D1D1D6;
     border-radius: 6px;
     height: 28px;
     min-height: 28px;
     max-height: 28px;
-    padding: 0 20px 0 10px;
+    padding: 0 22px 0 8px;
+    margin-top: -1px;
+    margin-bottom: -1px;
     margin-right: 3px;
+    min-width: 60px;
+    max-width: 220px;
 }
 QTabBar::tab:selected {
     background: #FFFFFF;
     color: #1D1D1F;
     font-weight: 600;
-    border: none;
+    border: 1px solid #B0B0B6;
     border-radius: 6px;
 }
 QTabBar::tab:hover:!selected {
-    background: rgba(0, 0, 0, 0.05);
+    background: rgba(0, 0, 0, 0.06);
+    border-color: #A0A0A6;
+    color: #1D1D1F;
 }
 QComboBox#DriveComboBox {
     border: 1px solid rgba(0, 0, 0, 0.15);
@@ -368,7 +401,7 @@ QComboBox#DriveComboBox:focus {
     padding-top: 2px;
 }
 FilePanel[activePanel="true"] QTabBar::tab:selected {
-    border-bottom: 2px solid #007AFF;
+    border: 1px solid #007AFF;
     color: #007AFF;
 }
 QComboBox::drop-down {

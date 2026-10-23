@@ -880,7 +880,7 @@ def test_cmd_edit_new_behavior(qtbot, tmp_path, monkeypatch):
 
 
 def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
-    """Test DriveCornerContainer structure, margins, and FilePanel integration."""
+    """Test DriveComboBox objectName, corner attachment, and parent relations."""
     from PySide6.QtCore import Qt
     from atbcmder.ui.file_panel import FilePanel, DriveComboBox, DriveCornerContainer
 
@@ -890,18 +890,12 @@ def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
     # Check DriveComboBox objectName
     assert panel.drive_combo.objectName() == "DriveComboBox"
     assert hasattr(panel, "drive_corner_container")
-    assert isinstance(panel.drive_corner_container, DriveCornerContainer)
-    assert panel.drive_corner_container.objectName() == "DriveCornerContainer"
+    assert isinstance(panel.drive_corner_container, DriveComboBox)
 
-    # Check container right margin is >= 6px (configured as 8px)
-    margins = panel.drive_corner_container.layout().contentsMargins()
-    assert margins.right() >= 6
-    assert margins.right() == 8
-
-    # Check in stylish mode (default) the corner widget of tab_widget is the container
+    # Check in stylish mode (default) the corner widget of tab_widget is the drive combo
     corner_widget = panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner)
-    assert corner_widget is panel.drive_corner_container
-    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+    assert corner_widget is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
 
     panel.current_model().shutdown()
 
@@ -980,8 +974,8 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     # 1. Start in stylish
     ThemeManager.instance().apply("stylish")
     QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_corner_container
-    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
 
     # 2. Switch to classic
     ThemeManager.instance().apply("classic")
@@ -1004,8 +998,8 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     # 5. Switch back to stylish
     ThemeManager.instance().apply("stylish")
     QApplication.processEvents()
-    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_corner_container
-    assert panel.drive_combo.parentWidget() is panel.drive_corner_container
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
 
     # Verify geometry still aligns after round-trip theme switching
     combo = panel.drive_combo

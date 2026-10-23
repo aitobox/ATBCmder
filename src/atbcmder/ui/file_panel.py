@@ -8,7 +8,7 @@ from typing import Any
 from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
 from PySide6.QtGui import (
-    QKeyEvent, QKeySequence, QAction, QMouseEvent,
+    QKeyEvent, QKeySequence, QAction, QMouseEvent, QMoveEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics,
     QPainter, QPaintEvent, QColor
 )
@@ -1517,8 +1517,17 @@ class DriveComboBox(QComboBox):
     """
     QComboBox for the drive/mount point selector that automatically expands
     its popup dropdown list width to accommodate long device names, mount paths,
-    and network URIs without truncating.
+    and network URIs without truncating, and ensures bottom baseline alignment
+    with QTabBar when placed as a corner widget.
     """
+
+    def moveEvent(self, event: QMoveEvent) -> None:
+        super().moveEvent(event)
+        parent = self.parentWidget()
+        if isinstance(parent, QTabWidget):
+            tb = parent.tabBar()
+            if tb and self.y() != tb.y():
+                self.move(self.x(), tb.y())
 
     def showPopup(self) -> None:
         view = self.view()
@@ -1552,38 +1561,8 @@ class DriveComboBox(QComboBox):
         super().showPopup()
 
 
-class DriveCornerContainer(QWidget):
-    """
-    Container for DriveComboBox when placed in QTabWidget TopLeftCorner,
-    providing proper breathing margin to the first tab and ensuring bottom alignment.
-    """
+DriveCornerContainer = DriveComboBox
 
-    def __init__(self, combo: DriveComboBox, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setObjectName("DriveCornerContainer")
-        self.combo = combo
-        self._layout = QHBoxLayout(self)
-        self._layout.setContentsMargins(0, 0, 8, 0)
-        self._layout.setSpacing(0)
-        self._layout.addWidget(combo)
-
-    def sizeHint(self) -> QSize:
-        cb_hint = self.combo.sizeHint()
-        return QSize(cb_hint.width() + 8, 28)
-
-    def minimumSizeHint(self) -> QSize:
-        cb_hint = self.combo.minimumSizeHint()
-        return QSize(cb_hint.width() + 8, 28)
-
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        tw = self.parentWidget()
-        tb = getattr(tw, "tabBar", None)
-        tab_bar = tb() if callable(tb) else None
-        tb_y = tab_bar.geometry().y() if tab_bar else 0
-        container_y = self.geometry().y()
-        offset_y = max(0, tb_y - container_y)
-        self._layout.setContentsMargins(0, offset_y, 8, 0)
 
 
 
@@ -1684,7 +1663,8 @@ class FilePanel(QWidget):
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
 
-        self.drive_corner_container = DriveCornerContainer(self.drive_combo, self)
+        self.drive_corner_container = self.drive_combo
+
 
         
         # Shortcut action buttons
@@ -1884,9 +1864,7 @@ class FilePanel(QWidget):
             self.tab_widget.setCornerWidget(None, Qt.Corner.TopLeftCorner)
             self._navigation_row.layout().insertWidget(0, self.drive_combo)
         else:
-            self.drive_corner_container.layout().addWidget(self.drive_combo, alignment=Qt.AlignmentFlag.AlignBottom)
-            self.tab_widget.setCornerWidget(self.drive_corner_container, Qt.Corner.TopLeftCorner)
-            self.drive_corner_container.show()
+            self.tab_widget.setCornerWidget(self.drive_combo, Qt.Corner.TopLeftCorner)
             if self._navigation_row.parentWidget() is not tab:
                 tab.layout().insertWidget(0, self._navigation_row, 0)
                 tab.layout().setStretch(tab.layout().indexOf(tab.splitter), 1)

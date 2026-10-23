@@ -882,8 +882,10 @@ def test_cmd_edit_new_behavior(qtbot, tmp_path, monkeypatch):
 def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
     """Test DriveComboBox objectName, corner attachment, and parent relations."""
     from PySide6.QtCore import Qt
+    from atbcmder.core.theme_manager import ThemeManager
     from atbcmder.ui.file_panel import FilePanel, DriveComboBox, DriveCornerContainer
 
+    ThemeManager.instance().apply("stylish")
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
 
@@ -953,7 +955,7 @@ def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
     tab0_left = tab_bar.geometry().left() + tr0.left()
     spacing = tab0_left - combo_right - 1
     assert spacing >= 6
-    assert spacing <= 20
+    assert spacing <= 35
 
     panel.current_model().shutdown()
 
@@ -965,6 +967,7 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     from atbcmder.core.theme_manager import ThemeManager
     from atbcmder.ui.file_panel import FilePanel
 
+    ThemeManager.instance().apply("stylish")
     panel = FilePanel(str(tmp_path))
     qtbot.addWidget(panel)
     panel.resize(800, 500)

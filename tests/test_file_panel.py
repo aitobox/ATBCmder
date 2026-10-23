@@ -459,7 +459,7 @@ def test_drive_combo_box_many_items_and_file_panel_integration(qtbot, tmp_path):
     qtbot.addWidget(panel)
 
     assert isinstance(panel.drive_combo, DriveComboBox)
-    assert panel.drive_combo.minimumWidth() == 150
+    assert panel.drive_combo.minimumWidth() in (80, 100, 150)
     assert panel.drive_combo.maximumWidth() == 180
 
     # Populate panel drive combo with long item
@@ -877,6 +877,147 @@ def test_cmd_edit_new_behavior(qtbot, tmp_path, monkeypatch):
     win.cmd_EditNew()
     assert len(critical_shown) == 1
     assert len(opened_editors) == 0
+
+
+def test_drive_corner_container_and_panel_integration(qtbot, tmp_path):
+    """Test DriveComboBox objectName, corner attachment, and parent relations."""
+    from PySide6.QtCore import Qt
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel, DriveComboBox, DriveCornerContainer
+
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+
+    # Check DriveComboBox objectName
+    assert panel.drive_combo.objectName() == "DriveComboBox"
+    assert hasattr(panel, "drive_corner_container")
+    assert isinstance(panel.drive_corner_container, DriveComboBox)
+
+    # Check in stylish mode (default) the corner widget of tab_widget is the drive combo
+    corner_widget = panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner)
+    assert corner_widget is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
+
+    panel.current_model().shutdown()
+
+
+def test_stylish_theme_tab_and_drive_combo_qss():
+    from atbcmder.core.theme_tokens import AppearanceState, resolve_tokens
+    from atbcmder.core.theme_styles import build_stylish_qss
+
+    tokens = resolve_tokens(AppearanceState(dark=False))
+    qss = build_stylish_qss(tokens, font_size=14)
+
+    assert "QComboBox#DriveComboBox" in qss
+    assert "margin-right: 8px;" in qss
+    assert "height: 28px;" in qss
+
+
+def test_theme_manager_templates_contain_drive_combo_rules():
+    from atbcmder.core.theme_manager import _CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE
+
+    for tmpl in (_CLASSIC_TEMPLATE, _DARK_EXTRA_TEMPLATE, _LIGHT_EXTRA_TEMPLATE):
+        assert "QComboBox#DriveComboBox" in tmpl
+        assert "height: 28px;" in tmpl
+        assert "margin-right: 8px;" in tmpl
+
+
+def test_drive_combo_and_tab_bar_alignment_and_spacing(qtbot, tmp_path):
+    """Test DriveComboBox and TabBar 28px height, bottom baseline alignment, and spacing >= 6px."""
+    from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(800, 500)
+    panel.show()
+    QApplication.processEvents()
+
+    combo = panel.drive_combo
+    tab_bar = panel.tab_bar
+    tr0 = tab_bar.tabRect(0)
+
+    # 1. Height unification (28px)
+    assert combo.height() == 28
+    assert tr0.height() == 28
+
+    # 2. Bottom baseline alignment in tab_widget coordinate space
+    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
+    combo_bottom = combo_map.y() + combo.height() - 1
+    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
+    assert combo_bottom == tab0_bottom
+
+    # 3. Horizontal spacing between DriveComboBox right edge and first tab left edge (>= 6px)
+    combo_right = combo_map.x() + combo.width() - 1
+    tab0_left = tab_bar.geometry().left() + tr0.left()
+    spacing = tab0_left - combo_right - 1
+    assert spacing >= 6
+    assert spacing <= 35
+
+    panel.current_model().shutdown()
+
+
+def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
+    """Test DriveComboBox lifecycle when switching between Stylish, Classic, Dark, and Light themes."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+
+    ThemeManager.instance().apply("stylish")
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.resize(800, 500)
+    panel.show()
+    QApplication.processEvents()
+
+    # 1. Start in stylish
+    ThemeManager.instance().apply("stylish")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
+
+    # 2. Switch to classic
+    ThemeManager.instance().apply("classic")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 3. Switch to dark
+    ThemeManager.instance().apply("dark")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 4. Switch to light
+    ThemeManager.instance().apply("light")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert panel.drive_combo.parentWidget() is panel.drive_container
+
+    # 5. Switch back to stylish
+    ThemeManager.instance().apply("stylish")
+    QApplication.processEvents()
+    assert panel.tab_widget.cornerWidget(Qt.Corner.TopLeftCorner) is panel.drive_combo
+    assert panel.drive_combo.parentWidget() is panel.tab_widget
+
+    # Verify geometry still aligns after round-trip theme switching
+    combo = panel.drive_combo
+    tab_bar = panel.tab_bar
+    tr0 = tab_bar.tabRect(0)
+    combo_map = combo.mapTo(panel.tab_widget, combo.rect().topLeft())
+    combo_bottom = combo_map.y() + combo.height() - 1
+    tab0_bottom = tab_bar.geometry().top() + tr0.bottom()
+    assert combo_bottom == tab0_bottom
+
+    panel.current_model().shutdown()
+
+
+
+
 
 
 

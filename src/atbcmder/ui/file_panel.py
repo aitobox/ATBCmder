@@ -8,7 +8,7 @@ from typing import Any
 from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize, QRect
 from PySide6.QtGui import (
-    QKeyEvent, QKeySequence, QAction, QMouseEvent,
+    QKeyEvent, QKeySequence, QAction, QMouseEvent, QMoveEvent,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics,
     QPainter, QPaintEvent, QColor
 )
@@ -1517,8 +1517,17 @@ class DriveComboBox(QComboBox):
     """
     QComboBox for the drive/mount point selector that automatically expands
     its popup dropdown list width to accommodate long device names, mount paths,
-    and network URIs without truncating.
+    and network URIs without truncating, and ensures bottom baseline alignment
+    with QTabBar when placed as a corner widget.
     """
+
+    def moveEvent(self, event: QMoveEvent) -> None:
+        super().moveEvent(event)
+        parent = self.parentWidget()
+        if isinstance(parent, QTabWidget):
+            tb = parent.tabBar()
+            if tb and self.y() != tb.y():
+                self.move(self.x(), tb.y())
 
     def showPopup(self) -> None:
         view = self.view()
@@ -1550,6 +1559,12 @@ class DriveComboBox(QComboBox):
             view.setMinimumWidth(max_item_width)
 
         super().showPopup()
+
+
+DriveCornerContainer = DriveComboBox
+
+
+
 
 
 class FilePanel(QWidget):
@@ -1641,11 +1656,16 @@ class FilePanel(QWidget):
         self.drive_layout.setSpacing(2)
         
         self.drive_combo = DriveComboBox(self)
+        self.drive_combo.setObjectName("DriveComboBox")
         self.drive_combo.setMinimumWidth(150)
         self.drive_combo.setMaximumWidth(180)
         self.drive_combo.setItemDelegate(MacComboBoxDelegate(self.drive_combo))
         self.drive_combo.currentIndexChanged.connect(self._on_drive_combo_changed)
         self.drive_layout.addWidget(self.drive_combo)
+
+        self.drive_corner_container = self.drive_combo
+
+
         
         # Shortcut action buttons
         self.btn_up = QToolButton(self)

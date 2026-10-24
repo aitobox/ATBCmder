@@ -10,6 +10,7 @@ from atbcmder.core.i18n import change_language, tr
 from atbcmder.ui.universal_viewer.search_bar import ViewerSearchBar
 from atbcmder.ui.universal_viewer.status_bar import ViewerStatusBar
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
+from atbcmder.ui.universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from atbcmder.ui.editor.code_editor import CodeEditorWidget
 from atbcmder.ui.editor.replace_bar import EditorReplaceBar
 from atbcmder.ui.editor.status_bar import EditorStatusBar
@@ -210,3 +211,93 @@ def test_universal_viewer_dialog_dynamic_i18n(tmp_path, qtbot):
         dlg.close()
     finally:
         change_language("en")
+
+
+def test_spreadsheet_viewer_cell_i18n(tmp_path, qtbot):
+    try:
+        change_language("en")
+        csv_file = tmp_path / "test.csv"
+        csv_file.write_text("ID,Name,Score\n1,Alice,95\n2,Bob,88\n", encoding="utf-8")
+
+        panel = SpreadsheetPanel()
+        qtbot.addWidget(panel)
+        panel.load(str(csv_file))
+
+        # Select first cell (0, 0)
+        idx = panel.table_view.model().index(0, 0)
+        panel.table_view.setCurrentIndex(idx)
+        status_text = panel.status_label.text()
+        assert "Cell A1" in status_text
+        assert "rows" in status_text
+
+        # Switch to Chinese (zh_CN)
+        change_language("zh_CN")
+        panel.retranslate_ui()
+        status_cn = panel.status_label.text()
+        assert "单元格 A1" in status_cn
+        assert "细胞" not in status_cn
+
+        # Switch to Traditional Chinese (zh_TW)
+        change_language("zh_TW")
+        panel.retranslate_ui()
+        status_tw = panel.status_label.text()
+        assert "儲存格 A1" in status_tw
+        assert "細胞" not in status_tw
+        assert "细胞" not in status_tw
+
+        panel.cleanup()
+    finally:
+        change_language("en")
+
+
+def test_technical_terminology_translations():
+    try:
+        # 1. Simplified Chinese (zh_CN)
+        change_language("zh_CN")
+        assert tr("Cell %s%s") == "单元格 %s%s"
+        assert "细胞" not in tr("Cell %s%s")
+        assert tr("Copy Key") == "复制键名"
+        assert "钥匙" not in tr("Copy Key")
+        assert tr("No Table Selected") == "未选择数据表"
+        assert "桌子" not in tr("No Table Selected")
+        assert tr("Property") == "属性"
+        assert "财产" not in tr("Property")
+        assert tr("Height:") == "高度："
+        assert "身高" not in tr("Height:")
+        assert tr("Cannot modify right file: read-only protection active") == "无法修改右侧文件：只读保护已激活"
+        assert "正确的文件" not in tr("Cannot modify right file: read-only protection active")
+        assert tr("%d cells (%d code, %d markdown)") == "%d 个单元格（%d 个代码，%d 个 Markdown）"
+        assert "降价" not in tr("%d cells (%d code, %d markdown)")
+        assert tr("Font does not contain any valid family names.") == "字体不包含任何有效的字体名称。"
+        assert "姓氏" not in tr("Font does not contain any valid family names.")
+        assert tr("iCloud Drive") == "iCloud 云盘"
+
+        # 2. Traditional Chinese (zh_TW)
+        change_language("zh_TW")
+        assert tr("Cell %s%s") == "儲存格 %s%s"
+        assert "細胞" not in tr("Cell %s%s")
+        assert tr("Copy Cell Value") == "複製儲存格值"
+        assert tr("Copy Key") == "複製鍵名"
+        assert "鑰匙" not in tr("Copy Key")
+        assert tr("No Table Selected") == "未選擇資料表"
+        assert "桌子" not in tr("No Table Selected")
+        assert tr("Property") == "屬性"
+        assert "財產" not in tr("Property")
+        assert tr("Height:") == "高度："
+        assert "身高" not in tr("Height:")
+        assert tr("Cannot modify right file: read-only protection active") == "無法修改右側檔案：唯讀保護已啟用"
+        assert "正確" not in tr("Cannot modify right file: read-only protection active")
+        assert tr("%d cells (%d code, %d markdown)") == "%d 個儲存格（%d 個程式碼，%d 個 Markdown）"
+        assert "降價" not in tr("%d cells (%d code, %d markdown)")
+        assert tr("Font does not contain any valid family names.") == "字型不包含任何有效的字型名稱。"
+        assert "姓氏" not in tr("Font does not contain any valid family names.")
+        assert tr("iCloud Drive") == "iCloud 雲端硬碟"
+        assert tr("Drive and Volume Selector") == "磁碟與磁碟區選擇器"
+        assert "音量" not in tr("Drive and Volume Selector")
+        assert tr("Elevated Operation") == "提權操作"
+        assert "高架" not in tr("Elevated Operation")
+        assert tr("Mole Bridge Unavailable") == "特權服務橋接不可用"
+        assert "鼴鼠" not in tr("Mole Bridge Unavailable")
+    finally:
+        change_language("en")
+

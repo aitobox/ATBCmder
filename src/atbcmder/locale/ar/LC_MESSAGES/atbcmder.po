@@ -1520,7 +1520,7 @@ msgid "Cannot modify left file: read-only protection active"
 msgstr "لا يمكن تعديل الملف الأيسر: حماية القراءة فقط نشطة"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "لا يمكن تعديل الملف الصحيح: حماية القراءة فقط نشطة"
+msgstr "لا يمكن تعديل الملف الأيمن: حماية القراءة فقط نشطة"
 
 msgid "Cannot preview: %s"
 msgstr "لا يمكن معاينة: %s"
@@ -11330,3 +11330,4 @@ msgstr "🔗 تواصل"
 
 msgid "🗑 Delete"
 msgstr "🗑حذف"
+

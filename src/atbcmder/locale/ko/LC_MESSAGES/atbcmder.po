@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%dB"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d개 셀(%d개 코드, %d개 마크다운)"
+msgstr "%d개 셀 (%d개 코드, %d개 Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -939,6 +939,9 @@ msgstr "추가..."
 msgid "Add…"
 msgstr "추가…"
 
+msgid "Administrator Privileges Required"
+msgstr "관리자 권한 필요"
+
 msgid "Advanced Capabilities"
 msgstr "고급 기능"
 
@@ -1755,10 +1758,10 @@ msgid "Cannot load image:\n%s"
 msgstr "이미지를 불러올 수 없습니다:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
-msgstr "왼쪽 파일을 수정할 수 없습니다. 읽기 전용 보호가 활성화되어 있습니다."
+msgstr "왼쪽 파일을 수정할 수 없습니다: 읽기 전용 보호가 활성화되어 있습니다"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "오른쪽 파일을 수정할 수 없습니다. 읽기 전용 보호가 활성화되어 있습니다."
+msgstr "오른쪽 파일을 수정할 수 없습니다: 읽기 전용 보호가 활성화되어 있습니다"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -4299,6 +4302,9 @@ msgstr "미디어 꺼내기"
 msgid "EjectDisk"
 msgstr "디스크 꺼내기"
 
+msgid "Elevated Operation"
+msgstr "향상된 작업"
+
 msgid "Email file is empty or missing."
 msgstr "이메일 파일이 비어 있거나 없습니다."
 
@@ -5506,7 +5512,7 @@ msgid "Follow links (tri-state)"
 msgstr "링크 따라가기(3단계)"
 
 msgid "Font does not contain any valid family names."
-msgstr "글꼴에 유효한 성이 포함되어 있지 않습니다."
+msgstr "글꼴에 유효한 서체 패밀리 이름이 포함되어 있지 않습니다."
 
 msgid "Font file is empty or missing."
 msgstr "글꼴 파일이 비어 있거나 없습니다."
@@ -5948,7 +5954,7 @@ msgid "Heal"
 msgstr "보정"
 
 msgid "Height:"
-msgstr "신장:"
+msgstr "높이:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -7598,7 +7604,7 @@ msgid "No Subtitles Available"
 msgstr "자막이 없습니다"
 
 msgid "No Table Selected"
-msgstr "선택한 테이블이 없습니다."
+msgstr "선택된 테이블 없음"
 
 msgid "No Tasks in Queue #%d"
 msgstr "대기열 #%d에 작업이 없습니다."
@@ -8871,7 +8877,7 @@ msgstr "속성/속성"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "재산"
+msgstr "속성"
 
 msgid "Proportional"
 msgstr "비율 유지"
@@ -9593,6 +9599,9 @@ msgstr "터미널 실행"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "동기화하기 전에 비교를 완료하세요."
+
+msgid "Run as Administrator"
+msgstr "관리자로 실행"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -10432,7 +10441,7 @@ msgid "Selected %d visible items"
 msgstr "%d개의 표시 항목을 선택했습니다."
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "선택됨 %s:%s(%d × %d, %d개 셀)"
+msgstr "선택 영역 %s:%s (%d × %d, %d개 셀)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -13491,7 +13500,7 @@ msgid "hostname or IP"
 msgstr "호스트 이름 또는 IP"
 
 msgid "iCloud Drive"
-msgstr "아이클라우드 드라이브"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13738,3 +13747,4 @@ msgstr "🔗 연결"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
+

@@ -173,7 +173,7 @@ class DataPanel(BaseViewerPanel):
 
         path = item.data(0, Qt.ItemDataRole.UserRole)
         if path:
-            action_copy_path = QAction(tr("Copy Path (%s)") % path, menu)
+            action_copy_path = QAction(safe_tr("Copy Path (%s)", str(path)), menu)
             action_copy_path.triggered.connect(lambda: self._copy_to_clipboard(str(path)))
             menu.addAction(action_copy_path)
 

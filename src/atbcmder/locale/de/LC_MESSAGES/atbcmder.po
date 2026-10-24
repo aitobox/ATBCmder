@@ -973,6 +973,9 @@ msgstr "Hinzufügen …"
 msgid "Add…"
 msgstr "Hinzufügen…"
 
+msgid "Administrator Privileges Required"
+msgstr "Administratorrechte erforderlich"
+
 msgid "Advanced Capabilities"
 msgstr "Erweiterte Funktionen"
 
@@ -1524,12 +1527,12 @@ msgstr ""
 "tionsumfang freizuschalten und wiederholte Dialoge zu vermeiden,"
 " aktivieren Sie bitte beide Berechtigungen nacheinander:\n1. Fes"
 "tplattenvollzugriff (FDA) — entsperrt geschützte Benutzerdaten.\"
-"\n2. Externe Festplatten (/Volumes) — schaltet alle Laufwerke un"
-"d Ordner dauerhaft an der App Sandbox vorbei frei.\n\nAuch wenn "
-"diese doppelte Autorisierung umständlich wirkt, ist sie zwingend"
-" erforderlich, um den strengen Apple App Store-Richtlinien zu en"
-"tsprechen und dennoch vollen Dateizugriff zu bieten. Vielen Dank"
-" für Ihre Geduld!"
+"n2. Externe Festplatten (/Volumes) — schaltet alle Laufwerke und"
+" Ordner dauerhaft an der App Sandbox vorbei frei.\n\nAuch wenn d"
+"iese doppelte Autorisierung umständlich wirkt, ist sie zwingend "
+"erforderlich, um den strengen Apple App Store-Richtlinien zu ent"
+"sprechen und dennoch vollen Dateizugriff zu bieten. Vielen Dank "
+"für Ihre Geduld!"
 
 msgid ""
 "Because this version of ATBCmder is distributed via the Mac App "
@@ -1844,10 +1847,10 @@ msgid "Cannot load image:\n%s"
 msgstr "Bild kann nicht geladen werden:\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
-msgstr "Linke Datei kann nicht geändert werden: Leseschutz aktiv"
+msgstr "Linke Datei kann nicht geändert werden: Schreibschutz aktiv"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "Rechte Datei kann nicht geändert werden: Nur-Lese-Schutz aktiv"
+msgstr "Rechte Datei kann nicht geändert werden: Schreibschutz aktiv"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -4474,6 +4477,9 @@ msgstr "Medien auswerfen"
 msgid "EjectDisk"
 msgstr "EjectDisk"
 
+msgid "Elevated Operation"
+msgstr "Erhöhter Betrieb"
+
 msgid "Email file is empty or missing."
 msgstr "Die E-Mail-Datei ist leer oder fehlt."
 
@@ -5712,7 +5718,7 @@ msgid "Follow links (tri-state)"
 msgstr "Folgen Sie den Links (Tri-State)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Die Schriftart enthält keine gültigen Familiennamen."
+msgstr "Die Schriftart enthält keine gültigen Schriftfamiliennamen."
 
 msgid "Font file is empty or missing."
 msgstr "Die Schriftartdatei ist leer oder fehlt."
@@ -9213,7 +9219,7 @@ msgstr "Eigenschaften / Attribute"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Eigentum"
+msgstr "Eigenschaft"
 
 msgid "Proportional"
 msgstr "Proportional"
@@ -9959,6 +9965,9 @@ msgid "Run a complete comparison before synchronizing."
 msgstr ""
 "Führen Sie vor der Synchronisierung einen vollständigen Vergleic"
 "h aus."
+
+msgid "Run as Administrator"
+msgstr "Als Administrator ausführen"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -10853,7 +10862,7 @@ msgid "Selected %d visible items"
 msgstr "%d sichtbare Elemente ausgewählt"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "Ausgewähltes %s:%s (%d × %d, %d Zellen)"
+msgstr "Ausgewählt %s:%s (%d × %d, %d Zellen)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -14284,3 +14293,4 @@ msgstr "🔗 Verbinden"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Löschen"
+

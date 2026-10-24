@@ -7813,7 +7813,7 @@ msgid "No Subtitles Available"
 msgstr "Няма налични субтитри"
 
 msgid "No Table Selected"
-msgstr "Няма избрана маса"
+msgstr "Няма избрана таблица"
 
 msgid "No Tasks in Queue #%d"
 msgstr "Няма задачи в опашка #%d"
@@ -9150,7 +9150,7 @@ msgstr "Свойства / атрибути"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Собственост"
+msgstr "Свойство"
 
 msgid "Proportional"
 msgstr "Пропорционална"
@@ -14212,3 +14212,4 @@ msgstr "🔗 Свържете се"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Изтриване"
+

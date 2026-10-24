@@ -177,6 +177,12 @@ def sync_locale(
                 updated_count += 1
                 continue
 
+    # Also ensure any curated keys present in po_entries (even if not in current POT) are updated
+    for key, polished in curated.items():
+        if key in po_entries and po_entries[key].msgstr != polished and force_curated:
+            po_entries[key].msgstr = polished
+            updated_count += 1
+
         # If still missing or empty
         if key not in po_entries or not po_entries[key].msgstr:
             # 2. Check offline dictionary

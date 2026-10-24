@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -286,7 +286,7 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._show_error(tr("File is corrupted or not a valid archive."))
             self._load_empty_model()
         except Exception as e:
-            self._show_error(tr("Error loading spreadsheet: %s") % str(e))
+            self._show_error(safe_tr("Error loading spreadsheet: %s", str(e)))
             self._load_empty_model()
 
     def _show_error(self, message: str) -> None:
@@ -472,7 +472,7 @@ class SpreadsheetPanel(BaseViewerPanel):
 
         rows = model.rowCount()
         cols = model.columnCount()
-        base_status = tr("%d rows, %d columns") % (rows, cols)
+        base_status = safe_tr("%d rows, %d columns", rows, cols)
 
         sel_model = self.table_view.selectionModel()
         if not sel_model or not sel_model.hasSelection():
@@ -494,7 +494,7 @@ class SpreadsheetPanel(BaseViewerPanel):
                 val_repr = f' = "{raw_val}"'
             else:
                 val_repr = ""
-            cell_info = tr("Cell %s%s") % (cell_name, val_repr)
+            cell_info = safe_tr("Cell %s%s", cell_name, val_repr)
             self.status_label.setText(f"{cell_info}  |  {base_status}")
         else:
             rows_sel = {idx.row() for idx in indexes}
@@ -506,7 +506,8 @@ class SpreadsheetPanel(BaseViewerPanel):
             num_rows = max_r - min_r + 1
             num_cols = max_c - min_c + 1
             num_cells = len(indexes)
-            range_info = tr("Selected %s:%s (%d × %d, %d cells)") % (
+            range_info = safe_tr(
+                "Selected %s:%s (%d × %d, %d cells)",
                 top_left,
                 bottom_right,
                 num_rows,

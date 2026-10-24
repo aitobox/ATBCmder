@@ -247,6 +247,9 @@ msgstr "&Mergeți la linie..."
 msgid "&Help"
 msgstr "Ajutor"
 
+msgid "&Hide Details..."
+msgstr "&Ascunde detaliile..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Mod Panou Orizontal (&h)"
@@ -287,6 +290,9 @@ msgstr "Filă &Nouă"
 
 msgid "&No"
 msgstr "Nu"
+
+msgid "&No to All"
+msgstr "&Nu tuturor"
 
 msgid "&OK"
 msgstr "OK"
@@ -340,12 +346,18 @@ msgstr "Resetează"
 msgid "&Reset Zoom"
 msgstr "&Resetați zoomul"
 
+msgid "&Restore Defaults"
+msgstr "&Restaurează valorile implicite"
+
 msgid "&Retry"
 msgstr "Reîncearcă"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Salvează"
+
+msgid "&Save All"
+msgstr "&Salvați tot"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -366,6 +378,9 @@ msgstr "Caută (&s)..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "Arată (&s)"
+
+msgid "&Show Details..."
+msgstr "&Afișați detalii..."
 
 msgid "&Start Search"
 msgstr "&Începe căutarea"
@@ -407,6 +422,9 @@ msgstr "&Wort Wrap"
 
 msgid "&Yes"
 msgstr "Da"
+
+msgid "&Yes to All"
+msgstr "&Da tuturor"
 
 msgid "(Document contains no readable content)"
 msgstr "(Documentul nu conține conținut care poate fi citit)"
@@ -14180,3 +14198,4 @@ msgstr "🔗 Conectați-vă"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Ștergeți"
+

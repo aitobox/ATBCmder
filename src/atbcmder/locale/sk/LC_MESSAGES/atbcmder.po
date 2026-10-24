@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d buniek (%d kód, %d zníženie)"
+msgstr "%d buniek (%d kód, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -5650,7 +5650,7 @@ msgid "Follow links (tri-state)"
 msgstr "Sledovať odkazy (trojštátne)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Písmo neobsahuje žiadne platné priezviská."
+msgstr "Písmo neobsahuje žiadne platné názvy rodiny."
 
 msgid "Font file is empty or missing."
 msgstr "Súbor písma je prázdny alebo chýba."
@@ -9111,7 +9111,7 @@ msgstr "Vlastnosti / atribúty"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Nehnuteľnosť"
+msgstr "Vlastnosť"
 
 msgid "Proportional"
 msgstr "Proporcionálne"
@@ -14128,3 +14128,4 @@ msgstr "🔗 Pripojte sa"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Odstrániť"
+

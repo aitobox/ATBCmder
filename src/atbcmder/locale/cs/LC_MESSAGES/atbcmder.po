@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d buněk (%d kód, %d snížení)"
+msgstr "%d buněk (%d kód, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -5628,7 +5628,7 @@ msgid "Follow links (tri-state)"
 msgstr "Následovat odkazy (tri-state)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Písmo neobsahuje žádné platné příjmení."
+msgstr "Písmo neobsahuje žádné platné názvy rodiny."
 
 msgid "Font file is empty or missing."
 msgstr "Soubor písma je prázdný nebo chybí."
@@ -7755,7 +7755,7 @@ msgid "No Subtitles Available"
 msgstr "Nejsou k dispozici žádné titulky"
 
 msgid "No Table Selected"
-msgstr "Není vybrán žádný stůl"
+msgstr "Není vybrána žádná tabulka"
 
 msgid "No Tasks in Queue #%d"
 msgstr "Žádné úkoly ve frontě #%d"
@@ -9081,7 +9081,7 @@ msgstr "Vlastnosti / atributy"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Majetek"
+msgstr "Vlastnost"
 
 msgid "Proportional"
 msgstr "Proporcionální"
@@ -14092,3 +14092,4 @@ msgstr "🔗 Připojte se"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Smazat"
+

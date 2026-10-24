@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d celle (%d codice, %d ribasso)"
+msgstr "%d celle (%d codice, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -1842,8 +1842,8 @@ msgstr ""
 
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
-"Impossibile modificare il file corretto: protezione di sola lett"
-"ura attiva"
+"Impossibile modificare il file destro: protezione di sola lettur"
+"a attiva"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -5683,7 +5683,7 @@ msgid "Follow links (tri-state)"
 msgstr "Segui i link (tri-stati)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Il carattere non contiene cognomi validi."
+msgstr "Il tipo di carattere non contiene alcun nome di famiglia valido."
 
 msgid "Font file is empty or missing."
 msgstr "Il file dei caratteri è vuoto o mancante."
@@ -10801,7 +10801,7 @@ msgid "Selected %d visible items"
 msgstr "%d elementi visibili selezionati"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "%s:%s selezionati (%d × %d, %d celle)"
+msgstr "Selezionato %s:%s (%d × %d, %d celle)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -14219,3 +14219,4 @@ msgstr "🔗Connettiti"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Elimina"
+

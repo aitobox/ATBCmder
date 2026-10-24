@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d Б"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d ячеек (%d код, %d уценка)"
+msgstr "%d ячеек (%d код, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -971,6 +971,9 @@ msgstr "Добавить..."
 msgid "Add…"
 msgstr "Добавить…"
 
+msgid "Administrator Privileges Required"
+msgstr "Требуются права администратора"
+
 msgid "Advanced Capabilities"
 msgstr "Расширенные возможности"
 
@@ -1821,7 +1824,7 @@ msgid "Cannot modify left file: read-only protection active"
 msgstr "Невозможно изменить левый файл: активна защита только для чтения"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "Невозможно изменить нужный файл: активна защита только для чтения"
+msgstr "Невозможно изменить правый файл: активна защита только для чтения"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -4431,6 +4434,9 @@ msgstr "Извлечь носитель"
 msgid "EjectDisk"
 msgstr "Извлечь диск"
 
+msgid "Elevated Operation"
+msgstr "Повышенная эксплуатация"
+
 msgid "Email file is empty or missing."
 msgstr "Файл электронной почты пуст или отсутствует."
 
@@ -5663,7 +5669,7 @@ msgid "Follow links (tri-state)"
 msgstr "Перейдите по ссылкам (три штата)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Шрифт не содержит допустимых фамилий."
+msgstr "Шрифт не содержит допустимых названий гарнитур."
 
 msgid "Font file is empty or missing."
 msgstr "Файл шрифта пуст или отсутствует."
@@ -9134,7 +9140,7 @@ msgstr "Свойства / атрибуты"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Недвижимость"
+msgstr "Свойство"
 
 msgid "Proportional"
 msgstr "Пропорционально"
@@ -9870,6 +9876,9 @@ msgstr "Запустить терминал"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "Перед синхронизацией выполните полное сравнение."
+
+msgid "Run as Administrator"
+msgstr "Запуск от имени администратора"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -10755,7 +10764,7 @@ msgid "Selected %d visible items"
 msgstr "Выбрано %d видимых элементов"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "Выбрано %s:%s (%d × %d, %d ячеек)"
+msgstr "Выделено %s:%s (%d × %d, %d ячеек)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -14157,3 +14166,4 @@ msgstr "🔗 Подключайтесь"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
+

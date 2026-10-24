@@ -246,6 +246,9 @@ msgstr "&Μετάβαση στη γραμμή..."
 msgid "&Help"
 msgstr "Βοήθεια"
 
+msgid "&Hide Details..."
+msgstr "&Απόκρυψη λεπτομερειών..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Λειτουργία οριζοντίων πάνελ"
@@ -286,6 +289,9 @@ msgstr "Νέα Καρτέλα"
 
 msgid "&No"
 msgstr "Όχι"
+
+msgid "&No to All"
+msgstr "&Όχι σε όλους"
 
 msgid "&OK"
 msgstr "OK"
@@ -339,12 +345,18 @@ msgstr "Επαναφορά"
 msgid "&Reset Zoom"
 msgstr "&Επαναφορά ζουμ"
 
+msgid "&Restore Defaults"
+msgstr "&Επαναφορά προεπιλογών"
+
 msgid "&Retry"
 msgstr "Επανάληψη"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Αποθήκευση"
+
+msgid "&Save All"
+msgstr "&Αποθήκευση όλων"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -365,6 +377,9 @@ msgstr "Αναζήτηση..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "Εμφάνιση"
+
+msgid "&Show Details..."
+msgstr "&Εμφάνιση λεπτομερειών..."
 
 msgid "&Start Search"
 msgstr "&Έναρξη αναζήτησης"
@@ -406,6 +421,9 @@ msgstr "Αναδίπλωση κειμένου"
 
 msgid "&Yes"
 msgstr "Ναι"
+
+msgid "&Yes to All"
+msgstr "&Ναι σε όλα"
 
 msgid "(Document contains no readable content)"
 msgstr "(Το έγγραφο δεν περιέχει αναγνώσιμο περιεχόμενο)"
@@ -9200,7 +9218,7 @@ msgstr "Ιδιότητες / ιδιότητες"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "ιδιοκτησία"
+msgstr "Ιδιότητα"
 
 msgid "Proportional"
 msgstr "Αναλογικά"
@@ -14274,3 +14292,4 @@ msgstr "🔗 Σύνδεση"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
+

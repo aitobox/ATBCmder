@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d cellen (%d code, %d prijsverlaging)"
+msgstr "%d cellen (%d code, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -7810,7 +7810,7 @@ msgid "No Subtitles Available"
 msgstr "Geen ondertitels beschikbaar"
 
 msgid "No Table Selected"
-msgstr "Geen tafel geselecteerd"
+msgstr "Geen tabel geselecteerd"
 
 msgid "No Tasks in Queue #%d"
 msgstr "Geen taken in wachtrij #%d"
@@ -14167,3 +14167,4 @@ msgstr "🔗Verbind"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Verwijderen"
+

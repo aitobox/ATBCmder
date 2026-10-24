@@ -247,6 +247,9 @@ msgstr "&Иди на линију..."
 msgid "&Help"
 msgstr "Помоћ"
 
+msgid "&Hide Details..."
+msgstr "&Сакриј детаље..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Водораван приказ површи"
@@ -287,6 +290,9 @@ msgstr "&Нови лист"
 
 msgid "&No"
 msgstr "Не"
+
+msgid "&No to All"
+msgstr "&Не за све"
 
 msgid "&OK"
 msgstr "У реду"
@@ -340,12 +346,18 @@ msgstr "Ресетуј"
 msgid "&Reset Zoom"
 msgstr "&Ресетуј зум"
 
+msgid "&Restore Defaults"
+msgstr "&Врати подразумевана подешавања"
+
 msgid "&Retry"
 msgstr "Покушај поново"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Сачувај"
+
+msgid "&Save All"
+msgstr "&Сачувај све"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -366,6 +378,9 @@ msgstr "&Тражи..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "Прикажи&"
+
+msgid "&Show Details..."
+msgstr "&Прикажи детаље..."
 
 msgid "&Start Search"
 msgstr "&Почни претрагу"
@@ -407,6 +422,9 @@ msgstr "&Ворд Врап"
 
 msgid "&Yes"
 msgstr "Да"
+
+msgid "&Yes to All"
+msgstr "&Да за све"
 
 msgid "(Document contains no readable content)"
 msgstr "(Документ не садржи читљив садржај)"
@@ -14091,3 +14109,4 @@ msgstr "🔗 Повежите се"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Избриши"
+

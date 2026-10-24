@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -311,7 +311,7 @@ class NotebookPanel(BaseViewerPanel):
             code_count = sum(1 for c in cells if c.get("cell_type") == "code")
             md_count = sum(1 for c in cells if c.get("cell_type") == "markdown")
             self.stats_label.setText(
-                tr("%d cells (%d code, %d markdown)") % (len(cells), code_count, md_count)
+                safe_tr("%d cells (%d code, %d markdown)", len(cells), code_count, md_count)
             )
 
             self._last_stats = (len(cells), code_count, md_count)
@@ -428,5 +428,5 @@ class NotebookPanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         if getattr(self, "_last_stats", None):
             self.stats_label.setText(
-                tr("%d cells (%d code, %d markdown)") % self._last_stats
+                safe_tr("%d cells (%d code, %d markdown)", *self._last_stats)
             )

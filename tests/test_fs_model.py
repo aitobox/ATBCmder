@@ -401,3 +401,52 @@ def test_set_search_results(tmp_path):
     idx_path = model.index(0, 6)
     assert model.data(idx_path) == str(f1)
     model.shutdown()
+
+
+def test_delete_or_refresh_preserves_cursor(qtbot, tmp_path):
+    """Verify that deleting a focused file and refreshing retains cursor position rather than resetting to 0."""
+    sub = tmp_path / "test_dir"
+    sub.mkdir()
+    for i in range(10):
+        (sub / f"item_{i:02d}.txt").write_text(f"content {i}")
+
+    model = FileSystemModel()
+    model.navigate_to(str(sub))
+    qtbot.waitUntil(lambda: len(model.entries) >= 11, timeout=5000)
+
+    # Focus on item_05 (index 6, since index 0 is "..")
+    focus_idx = 6
+    assert model.entries[focus_idx].name == "item_05.txt"
+    model._active_row = focus_idx
+
+    restored_rows = []
+    model.cursor_restored.connect(lambda r: restored_rows.append(r))
+
+    # Delete item_05.txt from disk
+    (sub / "item_05.txt").unlink()
+
+    # Trigger refresh
+    model.refresh()
+    qtbot.waitUntil(lambda: len(model.entries) == 10, timeout=5000)
+
+    # Focus should NOT reset to 0! It should stay at 6 (now item_06.txt)
+    assert model._active_row == 6
+    assert model.entries[model._active_row].name == "item_06.txt"
+    assert restored_rows and restored_rows[-1] == 6
+
+    # Now test deleting the last item: item_09 (currently at index 9)
+    model._active_row = 9
+    assert model.entries[9].name == "item_09.txt"
+    (sub / "item_09.txt").unlink()
+
+    restored_rows.clear()
+    model.refresh()
+    qtbot.waitUntil(lambda: len(model.entries) == 9, timeout=5000)
+
+    # Focus should clamp to index 8 (now item_08.txt), NOT reset to 0!
+    assert model._active_row == 8
+    assert model.entries[model._active_row].name == "item_08.txt"
+    assert restored_rows and restored_rows[-1] == 8
+
+    model.shutdown()
+

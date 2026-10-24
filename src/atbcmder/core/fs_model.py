@@ -1646,7 +1646,7 @@ class FileSystemModel(QAbstractTableModel):
             search_title = self._path[len("search://"):] if self._path.startswith("search://") else "Search Results"
             self.set_search_results(refreshed, search_name=search_title)
             return
-        self._is_navigation = True
+        self._is_navigation = False
         self._load_directory()
 
     def set_semantic_results(
@@ -2248,12 +2248,14 @@ class FileSystemModel(QAbstractTableModel):
             elif 0 <= self._active_row < len(self._entries):
                 active_name = self._entries[self._active_row].name
 
-        if getattr(self, "_is_path_navigation", False):
+        is_path_nav = getattr(self, "_is_path_navigation", False)
+        if is_path_nav:
             selected_names = set()
             self._is_path_navigation = False
         else:
             selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
         
+        old_active_row = self._active_row
         self.beginResetModel()
         self._all_entries = entries
         self._apply_filter(emit_reset=False)
@@ -2273,7 +2275,11 @@ class FileSystemModel(QAbstractTableModel):
             self._active_row = new_active_row
             self.cursor_restored.emit(new_active_row)
         else:
-            if self._filter_text and len(self._entries) > 1 and self._entries[0].name == "..":
+            if not is_path_nav and 0 <= old_active_row < len(self._entries):
+                self._active_row = old_active_row
+            elif not is_path_nav and len(self._entries) > 0 and old_active_row >= len(self._entries):
+                self._active_row = len(self._entries) - 1
+            elif self._filter_text and len(self._entries) > 1 and self._entries[0].name == "..":
                 self._active_row = 1
             else:
                 self._active_row = 0 if len(self._entries) > 0 else -1
@@ -2364,7 +2370,7 @@ class FileSystemModel(QAbstractTableModel):
             if new_active_row >= 0:
                 self._active_row = new_active_row
             elif self._active_row >= len(self._entries):
-                self._active_row = max(len(self._entries) - 1, 0)
+                self._active_row = len(self._entries) - 1
         else:
             # Files added or removed: cleanly reset model with new entries
             added_names: set[str] = new_name_set - old_name_set
@@ -2383,6 +2389,7 @@ class FileSystemModel(QAbstractTableModel):
                 else:
                     self._entries = parent + rest + new_entries
 
+            old_active_row = self._active_row
             self._selected.clear()
             new_active_row = -1
             for i, entry in enumerate(self._entries):
@@ -2393,8 +2400,12 @@ class FileSystemModel(QAbstractTableModel):
 
             if new_active_row >= 0:
                 self._active_row = new_active_row
+            elif 0 <= old_active_row < len(self._entries):
+                self._active_row = old_active_row
+            elif len(self._entries) > 0 and old_active_row >= len(self._entries):
+                self._active_row = len(self._entries) - 1
             elif self._active_row >= len(self._entries):
-                self._active_row = max(len(self._entries) - 1, 0)
+                self._active_row = len(self._entries) - 1
 
             self.endResetModel()
 
@@ -2403,6 +2414,10 @@ class FileSystemModel(QAbstractTableModel):
 
         self._update_attr_snapshot()
         self._emit_selection_changed()
+        from .i18n import tr
+        self.status_changed.emit(
+            tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
+        )
         # Refresh color tag cache after directory content changes
         self._start_tag_loader()
 

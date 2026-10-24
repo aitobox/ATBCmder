@@ -14125,3 +14125,36 @@ msgstr "🔗 Bağlan"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Sil"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Temizleme tamamlanamadı: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Temizleme tamamlanamadı. Yeniden denemeden önce tekrar tarayın."
+
+msgid "Kept"
+msgstr "Korundu"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1, taranan alanın %%2 kadarını kaplıyor"
+
+msgid "Files larger than %1: %2"
+msgstr "%1 boyutundan büyük dosyalar: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 öğe tarandı, diskte %2 yer kaplıyor"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Dosya: %1 (diskte %2)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Analiz eksik kaldı. Bazı klasörler okunamadı."
+
+msgid "Scan again before continuing."
+msgstr "Devam etmeden önce tekrar tarayın."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Kaldırma tamamlanamadı: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Tamamlanmış Homebrew indirmeleri; API verileri ve kilit dosyaları korunur"

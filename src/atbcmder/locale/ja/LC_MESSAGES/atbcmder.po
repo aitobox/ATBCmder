@@ -13751,3 +13751,36 @@ msgstr "🔗 接続する"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 削除"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "クリーンアップを完了できませんでした: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "クリーンアップを完了できませんでした。再スキャンしてからもう一度お試しください。"
+
+msgid "Kept"
+msgstr "保持"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 はスキャンした容量の %2% を占めています"
+
+msgid "Files larger than %1: %2"
+msgstr "%1 より大きいファイル: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 件をスキャン済み、ディスク上の使用量は %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "ファイル: %1（ディスク上の使用量: %2）"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "一部のフォルダーを読み取れなかったため、分析結果は不完全です。"
+
+msgid "Scan again before continuing."
+msgstr "再スキャンしてから続行してください。"
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "アンインストールを完了できませんでした: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "ダウンロード済みの Homebrew ファイル。API データとロックファイルは保持します"

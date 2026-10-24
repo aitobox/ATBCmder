@@ -626,7 +626,7 @@ class SystemStatusPanel(QDialog):
         # 1. CPU
         cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
         cpu_int = int(round(cpu_usage))
-        self.cpu_usage_label.setText(f"{cpu_int}%")
+        self.cpu_usage_label.setText(f"{cpu_int}%" if snap.cpu.available else tr("Unknown"))
         self.cpu_bar.setValue(cpu_int)
         self._style_progress_bar(self.cpu_bar, cpu_usage)
         if snap.cpu.model:
@@ -642,13 +642,16 @@ class SystemStatusPanel(QDialog):
         self.mem_bar.setValue(mem_int)
         self._style_progress_bar(self.mem_bar, mem_pct)
 
-        self.mem_used_label.setText(f"{snap.memory.used_gb:.1f} GB")
-        self.mem_total_label.setText(f"{snap.memory.total_gb:.1f} GB")
+        self.mem_used_label.setText(f"{snap.memory.used_gb:.1f} GB" if snap.memory.available else tr("Unknown"))
+        self.mem_total_label.setText(f"{snap.memory.total_gb:.1f} GB" if snap.memory.available else tr("Unknown"))
         free_gb = max(0.0, snap.memory.total_gb - snap.memory.used_gb)
         self.mem_free_label.setText(f"{free_gb:.1f} GB")
 
         pressure_str = snap.memory.pressure.lower()
-        if "crit" in pressure_str:
+        if not snap.memory.available:
+            bg_color = "#888888"
+            text_disp = tr("Unknown")
+        elif "crit" in pressure_str:
             bg_color = "#ff3b30"
             text_disp = tr("Critical")
         elif "warn" in pressure_str:
@@ -676,8 +679,8 @@ class SystemStatusPanel(QDialog):
         self.net_interface_label.setText(snap.network.interface or "N/A")
         rx_speed = format_rate_compact(snap.network.rx_bps)
         tx_speed = format_rate_compact(snap.network.tx_bps)
-        self.net_rx_label.setText(f"↓ {rx_speed}/s")
-        self.net_tx_label.setText(f"↑ {tx_speed}/s")
+        self.net_rx_label.setText(f"↓ {rx_speed}/s" if snap.network.available else tr("Unknown"))
+        self.net_tx_label.setText(f"↑ {tx_speed}/s" if snap.network.available else tr("Unknown"))
 
         self._total_rx_bytes += snap.network.rx_bps
         self._total_tx_bytes += snap.network.tx_bps
@@ -686,13 +689,14 @@ class SystemStatusPanel(QDialog):
         )
 
         if snap.gpu and snap.gpu.model:
-            self.gpu_label.setText(f"{snap.gpu.model} ({int(round(snap.gpu.usage))}%)")
+            self.gpu_label.setText(f"{snap.gpu.model} ({int(round(snap.gpu.usage))}%)" if snap.gpu.usage_available else f"{snap.gpu.model} ({tr('Unknown')})")
         else:
             self.gpu_label.setText("N/A")
 
-        if snap.battery and snap.battery.pct > 0:
+        if snap.battery is not None:
             chg = " ⚡" if snap.battery.charging else ""
-            self.battery_label.setText(f"{snap.battery.pct}%{chg} ({snap.battery.health})")
+            health = tr("Normal") if snap.battery.health == "normal" else (tr("Unknown") if snap.battery.health == "unknown" else tr("Warning"))
+            self.battery_label.setText(f"{snap.battery.pct}%{chg} ({health})")
         else:
             self.battery_label.setText("N/A")
 
@@ -746,7 +750,7 @@ class SystemStatusPanel(QDialog):
             item_used.setData(Qt.ItemDataRole.UserRole, d.used_gb)
 
             # Free
-            free_gb = max(0.0, d.total_gb - d.used_gb)
+            free_gb = max(0.0, d.free_gb if d.free_gb is not None else d.total_gb - d.used_gb)
             item_free = self.disk_table.item(row, 3)
             free_txt = f"{free_gb:.1f} GB"
             if item_free is None:

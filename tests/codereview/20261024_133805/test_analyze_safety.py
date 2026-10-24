@@ -213,3 +213,61 @@ func main() {
     assert tree["scan_status"] == "unavailable"
     assert tree["errors"][0]["code"] == "cancelled"
     assert tree["total_items"] == 0
+
+
+def test_mid_scan_cancellation_preserves_partial_coverage(tmp_path: Path) -> None:
+    """Cancellation after a measured file must not retain complete coverage."""
+    repository = Path(__file__).resolve().parents[3]
+    fixture = tmp_path / "files"
+    fixture.mkdir()
+    (fixture / "a").write_bytes(b"a")
+    (fixture / "b").write_bytes(b"b")
+    probe = tmp_path / "cancel-mid.go"
+    probe.write_text(
+        '''package main
+import (
+    "context"
+    "encoding/json"
+    "fmt"
+    "os"
+    "github.com/aitobox/atbcmder/mole-bridge/cmd/analyze"
+)
+// Cancel at a deterministic boundary after the first measured item.
+type cancellingContext struct {
+    context.Context
+    cancel context.CancelFunc
+    polls int
+}
+func (c *cancellingContext) Err() error {
+    c.polls++
+    if c.polls == 5 { c.cancel() }
+    return c.Context.Err()
+}
+func main() {
+    ctx, cancel := context.WithCancel(context.Background())
+    defer cancel()
+    boundary := &cancellingContext{Context: ctx, cancel: cancel}
+    tree, err := analyze.AnalyzePathContext(boundary, os.Args[1])
+    if err == nil { panic("cancelled scan must return an error") }
+    data, marshalErr := json.Marshal(tree)
+    if marshalErr != nil { panic(marshalErr) }
+    fmt.Println(string(data))
+}
+''',
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        ["go", "run", str(probe), str(fixture)],
+        cwd=repository / "src/atbsys-bridge",
+        text=True,
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    tree = json.loads(result.stdout)
+    assert tree["cancelled"]
+    assert tree["scan_status"] == "partial"
+    assert tree["errors"][0]["code"] == "cancelled"
+    assert tree["total_items"] == 1
+    assert tree["total_bytes"] == 1

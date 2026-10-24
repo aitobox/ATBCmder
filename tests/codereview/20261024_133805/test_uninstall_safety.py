@@ -1,6 +1,7 @@
 """Protect application ownership, reviewed plans and personal data on uninstall."""
 
 import json
+import os
 from pathlib import Path
 import plistlib
 import subprocess
@@ -113,5 +114,35 @@ def test_reviewed_plan_survives_bundle_trash_without_finding_new_paths(bridge_bi
     process, result = call(bridge_binary, tmp_path, "--execute", str(app), "--remnants-only", "--plan-stdin", plan=plan)
     assert process.returncode == 0, process.stderr
     assert result["success"]
-    assert not cache.exists()
+    reviewed = next(r for r in plan["remnants"] if r["path"] == str(cache.parent))
+    if reviewed["selected"]:
+        assert not cache.exists()
+    else:
+        # The CLI also inventories the machine's application directories. An
+        # unreadable/truncated inventory must retain this possibly shared cache.
+        assert reviewed["reason"] == "shared_data"
+        assert cache.exists()
     assert unreviewed.exists()
+
+
+def test_uninstall_preview_deduplicates_hardlinks_across_remnants(bridge_binary: Path, tmp_path: Path) -> None:
+    app = make_app(tmp_path)
+    cache = put(tmp_path / "Library/Caches/org.atbaudit.app/payload")
+    logs = tmp_path / "Library/Logs/org.atbaudit.app/payload"
+    logs.parent.mkdir(parents=True)
+    os.link(cache, logs)
+    _, preview = call(bridge_binary, tmp_path, "--dry-run", str(app))
+    size = min(cache.stat().st_size, cache.stat().st_blocks * 512)
+    assert sum(r["size_bytes"] for r in preview["remnants"]) == size
+
+
+def test_redirected_application_metadata_cannot_authorize_remnant_removal(bridge_binary: Path, tmp_path: Path) -> None:
+    app = make_app(tmp_path)
+    contents = tmp_path / "redirected-contents"
+    (app / "Contents").rename(contents)
+    (app / "Contents").symlink_to(contents, target_is_directory=True)
+    cache = put(tmp_path / "Library/Caches/org.atbaudit.app/valuable")
+    process, _ = call(bridge_binary, tmp_path, "--execute", str(app))
+    assert process.returncode != 0
+    assert cache.exists()
+    assert (contents / "Info.plist").exists()

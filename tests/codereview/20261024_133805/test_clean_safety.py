@@ -168,3 +168,104 @@ def test_scan_plan_rejects_new_file_inside_same_directory(bridge_binary: Path, t
     result = _execute(bridge_binary, home, cache, plan_id=scan["plan_id"])
     assert keep.exists()
     assert result["errors"]
+
+
+def test_root_whitelist_protects_all_home_candidates(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    keep = _put(home, "Library/Caches/App/important.txt")
+    _put(home, ".config/atbsys/whitelist", b"/\n")
+    assert keep.parent not in _paths(_scan(bridge_binary, home))
+    _execute(bridge_binary, home, keep.parent)
+    assert keep.exists()
+
+
+def test_unreadable_whitelist_ancestor_fails_closed(bridge_binary: Path, tmp_path: Path) -> None:
+    home = (tmp_path / "home").resolve()
+    home.mkdir()
+    keep = _put(home, "Library/Caches/App/important.txt")
+    outside = tmp_path / "outside-config"
+    outside.mkdir()
+    (home / ".config").symlink_to(outside, target_is_directory=True)
+    proc = _run(bridge_binary, home, "--execute", str(keep.parent))
+    assert keep.exists()
+    assert proc.returncode != 0 or json.loads(proc.stdout.splitlines()[-1])["errors"]
+
+
+def test_custom_deno_root_through_system_alias_is_protected(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    keep = _put(home, "Library/Caches/Tool/origin-data/persistent")
+    alias = home / "runtime-alias"
+    alias.symlink_to(keep.parent.parent, target_is_directory=True)
+    env = {"DENO_DIR": str(alias)}
+    assert home / "Library/Caches/Tool" not in _paths(_scan(bridge_binary, home, env=env))
+    _execute(bridge_binary, home, home / "Library/Caches/Tool", env=env)
+    assert keep.exists()
+
+
+def test_custom_deno_root_broad_home_preserves_cache(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    keep = _put(home, "Library/Caches/App/cache.dat")
+    assert not _paths(_scan(bridge_binary, home, env={"DENO_DIR": "/"}))
+    _execute(bridge_binary, home, keep.parent, env={"DENO_DIR": "/"})
+    assert keep.exists()
+
+
+def test_open_cache_file_is_kept_at_execution(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    keep = _put(home, "Library/Caches/App/open-cache")
+    with keep.open("rb"):
+        assert keep.parent not in _paths(_scan(bridge_binary, home))
+        result = _execute(bridge_binary, home, keep.parent)
+        assert keep.exists()
+        assert result["errors"]
+
+
+def test_plan_rechecks_new_whitelist_and_symlink_retarget(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    keep = _put(home, "Library/Caches/App/cache.dat")
+    scan = _scan(bridge_binary, home)
+    _put(home, ".config/atbsys/whitelist", f"{keep}\n".encode())
+    result = _execute(bridge_binary, home, keep.parent, plan_id=scan["plan_id"])
+    assert result["errors"]
+    assert keep.exists()
+
+
+def test_idle_cache_tree_removes_reviewed_children_with_honest_accounting(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    cache = _put(home, "Library/Caches/App/nested/cache.dat").parents[1]
+    scan = _scan(bridge_binary, home)
+    assert cache in _paths(scan)
+    result = _execute(bridge_binary, home, cache, plan_id=scan["plan_id"])
+    assert not cache.exists()
+    assert result["status"] == "complete"
+    assert result["completed_paths"] == [str(cache)]
+    assert result["errors"] == []
+
+
+def test_sparse_cache_uses_allocated_estimate_in_preview_and_result(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    sparse = _put(home, "Library/Caches/Sparse/empty-image", b"")
+    with sparse.open("r+b") as stream:
+        stream.truncate(16 * 1024 * 1024)
+    assert sparse.stat().st_blocks == 0
+    scan = _scan(bridge_binary, home)
+    category = next(cat for cat in scan["categories"] if cat["id"] == "user_caches")
+    assert category["path_bytes"][str(sparse.parent)] == 0
+    result = _execute(bridge_binary, home, sparse.parent, plan_id=scan["plan_id"])
+    assert result["freed_bytes"] == 0
+    assert result["bytes_kind"] == "allocated_removed_estimate"
+
+
+def test_hardlinks_across_cache_candidates_are_counted_once(bridge_binary: Path, tmp_path: Path) -> None:
+    home = tmp_path.resolve()
+    first = _put(home, "Library/Caches/First/payload", b"x" * 8192)
+    second = home / "Library/Caches/Second/payload"
+    second.parent.mkdir()
+    second.hardlink_to(first)
+    scan = _scan(bridge_binary, home)
+    category = next(cat for cat in scan["categories"] if cat["id"] == "user_caches")
+    assert category["size_bytes"] == 8192
+    result = _execute(bridge_binary, home, first.parent, second.parent, plan_id=scan["plan_id"])
+    assert result["freed_bytes"] <= 8192
+    assert not first.exists()
+    assert not second.exists()

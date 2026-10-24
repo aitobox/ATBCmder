@@ -35,12 +35,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
 from atbcmder.platform.macos import open_full_disk_access_settings
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.core.atbsys.bridge import AtbSysBridge
-from atbcmder.core.atbsys.schemas import CleanCategory, format_bytes
+from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
@@ -58,7 +59,7 @@ _STATIC_CLEAN_STRINGS = (
     tr("Development Artifacts"),
     tr("Package manager download caches and build artifacts (may need re-downloading)"),
     tr("Homebrew Caches"),
-    tr("Downloaded bottle archives and git repositories in Homebrew cache"),
+    tr("Completed Homebrew downloads; API data and locks are kept"),
     tr("CocoaPods Caches"),
     tr("Downloaded iOS/macOS pod dependencies in CocoaPods cache"),
     tr("Docker Data & Caches"),
@@ -85,10 +86,10 @@ class WhitelistDialog(QDialog):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(10)
 
-        info_label = QLabel(
+        info_label = remember_translation(QLabel(
             tr("Directories and paths listed below will never be removed during system cleanup:"),
             self,
-        )
+        ), 'Directories and paths listed below will never be removed during system cleanup:')
         info_label.setWordWrap(True)
         layout.addWidget(info_label)
 
@@ -99,17 +100,17 @@ class WhitelistDialog(QDialog):
 
         # Buttons bar
         btn_layout = QHBoxLayout()
-        self.btn_add = QPushButton(tr("Add Folder..."), self)
+        self.btn_add = remember_translation(QPushButton(tr("Add Folder..."), self), 'Add Folder...')
         self.btn_add.clicked.connect(self._on_add_folder)
         btn_layout.addWidget(self.btn_add)
 
-        self.btn_remove = QPushButton(tr("Remove"), self)
+        self.btn_remove = remember_translation(QPushButton(tr("Remove"), self), 'Remove')
         self.btn_remove.clicked.connect(self._on_remove_selected)
         btn_layout.addWidget(self.btn_remove)
 
         btn_layout.addStretch(1)
 
-        self.btn_close = QPushButton(tr("Done"), self)
+        self.btn_close = remember_translation(QPushButton(tr("Done"), self), 'Done')
         self.btn_close.setDefault(True)
         self.btn_close.clicked.connect(self.accept)
         btn_layout.addWidget(self.btn_close)
@@ -137,6 +138,10 @@ class WhitelistDialog(QDialog):
             if text in self._whitelist:
                 self._whitelist.remove(text)
             self.list_widget.takeItem(row)
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Manage Clean Whitelist"))
+        retranslate_widgets(self)
 
     def get_whitelist(self) -> list[str]:
         return list(self._whitelist)
@@ -199,10 +204,10 @@ class CleanPanel(QDialog):
         layout.setSpacing(10)
 
         # Header description
-        desc_label = QLabel(
+        desc_label = remember_translation(QLabel(
             tr("Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts."),
             self,
-        )
+        ), 'Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts.')
         desc_label.setStyleSheet("color: #666;")
         desc_label.setWordWrap(True)
         layout.addWidget(desc_label)
@@ -222,21 +227,21 @@ class CleanPanel(QDialog):
         fda_icon.setStyleSheet("font-size: 14px;")
         fda_layout.addWidget(fda_icon)
 
-        self.fda_label = QLabel(
+        self.fda_label = remember_translation(QLabel(
             tr(
                 "App Sandbox Notice: In the App Store edition, Full Disk Access is required "
                 "to discover and clean user caches, logs, and trash."
             ),
             self.fda_banner,
-        )
+        ), 'App Sandbox Notice: In the App Store edition, Full Disk Access is required to discover and clean user caches, logs, and trash.')
         self.fda_label.setWordWrap(True)
         fda_layout.addWidget(self.fda_label, 1)
 
-        self.btn_open_fda = QPushButton(tr("Grant Access in Settings…"), self.fda_banner)
+        self.btn_open_fda = remember_translation(QPushButton(tr("Grant Access in Settings…"), self.fda_banner), 'Grant Access in Settings…')
         self.btn_open_fda.clicked.connect(self._on_open_fda_clicked)
         fda_layout.addWidget(self.btn_open_fda)
 
-        self.btn_check_fda = QPushButton(tr("Re-check"), self.fda_banner)
+        self.btn_check_fda = remember_translation(QPushButton(tr("Re-check"), self.fda_banner), 'Re-check')
         self.btn_check_fda.clicked.connect(self._check_fda_status)
         fda_layout.addWidget(self.btn_check_fda)
 
@@ -275,7 +280,7 @@ class CleanPanel(QDialog):
         prog_layout.setSpacing(4)
 
         status_line = QHBoxLayout()
-        self.step_label = QLabel(tr("Ready to scan"), self)
+        self.step_label = remember_translation(QLabel(tr("Ready to scan"), self), 'Ready to scan')
         self.step_label.setStyleSheet("font-weight: bold; color: #444;")
         status_line.addWidget(self.step_label, 1)
 
@@ -297,27 +302,27 @@ class CleanPanel(QDialog):
         bottom_layout = QHBoxLayout()
         bottom_layout.setSpacing(8)
 
-        self.total_size_label = QLabel(tr("Total Reclaimable: 0 B"), self)
+        self.total_size_label = remember_translation(QLabel(tr("Total Reclaimable: 0 B"), self), 'Total Reclaimable: 0 B')
         self.total_size_label.setStyleSheet("font-weight: bold; font-size: 13px;")
         bottom_layout.addWidget(self.total_size_label)
 
         bottom_layout.addStretch(1)
 
-        self.whitelist_button = QPushButton(tr("Whitelist..."), self)
+        self.whitelist_button = remember_translation(QPushButton(tr("Whitelist..."), self), 'Whitelist...')
         self.whitelist_button.clicked.connect(self._on_manage_whitelist)
         bottom_layout.addWidget(self.whitelist_button)
 
-        self.scan_button = QPushButton(tr("Scan System"), self)
+        self.scan_button = remember_translation(QPushButton(tr("Scan System"), self), 'Scan System')
         self.scan_button.clicked.connect(self.start_scan)
         bottom_layout.addWidget(self.scan_button)
 
-        self.execute_button = QPushButton(tr("Clean Selected"), self)
+        self.execute_button = remember_translation(QPushButton(tr("Clean Selected"), self), 'Clean Selected')
         self.execute_button.setEnabled(False)  # Strictly gated before scan and selection!
         self.execute_button.setStyleSheet("background-color: #d32f2f; color: white; font-weight: bold;")
         self.execute_button.clicked.connect(self._on_execute_clicked)
         bottom_layout.addWidget(self.execute_button)
 
-        self.close_button = QPushButton(tr("Close"), self)
+        self.close_button = remember_translation(QPushButton(tr("Close"), self), 'Close')
         self.close_button.clicked.connect(self.accept)
         bottom_layout.addWidget(self.close_button)
 
@@ -327,7 +332,7 @@ class CleanPanel(QDialog):
         bridge = AtbSysBridge.instance()
         bridge.clean_scan_completed.connect(self._on_scan_completed)
         bridge.clean_progress.connect(self._on_clean_progress)
-        bridge.clean_completed.connect(self._on_clean_completed)
+        bridge.clean_result_ready.connect(self._on_clean_result)
         bridge.error_occurred.connect(self._on_bridge_error)
         bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
@@ -343,7 +348,7 @@ class CleanPanel(QDialog):
                 bridge = AtbSysBridge.instance()
                 bridge.clean_scan_completed.disconnect(self._on_scan_completed)
                 bridge.clean_progress.disconnect(self._on_clean_progress)
-                bridge.clean_completed.disconnect(self._on_clean_completed)
+                bridge.clean_result_ready.disconnect(self._on_clean_result)
                 bridge.error_occurred.disconnect(self._on_bridge_error)
                 bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
             except Exception:
@@ -382,9 +387,10 @@ class CleanPanel(QDialog):
             dlg.deleteLater()
 
     def _is_path_whitelisted(self, path: str) -> bool:
-        abs_p = os.path.abspath(path)
+        abs_p = os.path.realpath(path)
         for w in self._whitelist:
-            if abs_p == w or abs_p.startswith(w + os.sep):
+            w = os.path.realpath(w)
+            if abs_p == w or abs_p.startswith(w + os.sep) or w.startswith(abs_p + os.sep):
                 return True
         return False
 
@@ -489,7 +495,7 @@ class CleanPanel(QDialog):
                 | Qt.ItemFlag.ItemIsUserCheckable
             )
             # Safe checked by default; warning unchecked by default
-            check_state = Qt.CheckState.Checked if cat.risk == "safe" else Qt.CheckState.Unchecked
+            check_state = Qt.CheckState.Checked if cat.risk == "safe" and cat.selected else Qt.CheckState.Unchecked
             name_item.setCheckState(check_state)
             name_item.setData(Qt.ItemDataRole.UserRole, cat.id)
             self.category_table.setItem(row, 0, name_item)
@@ -549,7 +555,7 @@ class CleanPanel(QDialog):
                         for p in cat.paths:
                             if not self._is_path_whitelisted(p):
                                 selected_count += 1
-                        selected_bytes += cat.size_bytes
+                        selected_bytes += sum(cat.path_bytes.get(p, 0) for p in cat.paths if not self._is_path_whitelisted(p)) if cat.path_bytes else (cat.size_bytes if all(not self._is_path_whitelisted(p) for p in cat.paths) else 0)
 
         text = tr("Total Reclaimable: %1").replace("%1", format_bytes(selected_bytes))
         self.total_size_label.setText(text)
@@ -581,14 +587,14 @@ class CleanPanel(QDialog):
             QMessageBox.information(self, tr("Notice"), tr("No files or categories selected to clean."))
             return
 
+        selected = set(selected_paths)
         total_bytes = 0
-        for row in range(self.category_table.rowCount()):
-            item = self.category_table.item(row, 0)
-            if item and item.checkState() == Qt.CheckState.Checked:
-                cat_id = item.data(Qt.ItemDataRole.UserRole)
-                for cat in self._categories:
-                    if cat.id == cat_id:
-                        total_bytes += cat.size_bytes
+        for cat in self._categories:
+            chosen = [path for path in cat.paths if path in selected]
+            if cat.path_bytes:
+                total_bytes += sum(cat.path_bytes.get(path, 0) for path in chosen)
+            elif chosen and len(chosen) == len(cat.paths):
+                total_bytes += cat.size_bytes
 
         msg = tr(
             "Are you sure you want to permanently clean %1 item(s) (%2)?\nThis action cannot be undone."
@@ -635,7 +641,43 @@ class CleanPanel(QDialog):
         self.step_label.setText(tr("Cleaning item %1 of %2...").replace("%1", str(done)).replace("%2", str(total)))
         self.freed_label.setText(tr("Freed: %1").replace("%1", format_bytes(freed_bytes)))
 
-    def _on_clean_completed(self, freed_bytes: int) -> None:
+    def retranslate_ui(self) -> None:
+        """Refresh controls and category translations after a live language change."""
+        self.setWindowTitle(tr("System Cleaner"))
+        retranslate_widgets(self)
+        self.category_table.setHorizontalHeaderLabels([tr("Category"), tr("Risk"), tr("Items"), tr("Size"), tr("Description")])
+        if not self._is_cleaning:
+            states = {}
+            for row in range(self.category_table.rowCount()):
+                item = self.category_table.item(row, 0)
+                if item is not None:
+                    states[item.data(Qt.ItemDataRole.UserRole)] = item.checkState()
+            self.load_scan_results(self._categories)
+            self.category_table.blockSignals(True)
+            for row in range(self.category_table.rowCount()):
+                item = self.category_table.item(row, 0)
+                if item is not None and item.data(Qt.ItemDataRole.UserRole) in states:
+                    item.setCheckState(states[item.data(Qt.ItemDataRole.UserRole)])
+            self.category_table.blockSignals(False)
+            self._update_total_size()
+
+    def _on_clean_result(self, result: CleanResult) -> None:
+        """Keep partial cleanup failures visible and audit their actual outcome."""
+        if not result.errors and result.status == "complete":
+            self._on_clean_completed(result.freed_bytes, result=result)
+            return
+        self._is_cleaning = False
+        self.scan_button.setEnabled(True)
+        self.whitelist_button.setEnabled(True)
+        self.category_table.setEnabled(True)
+        self.execute_button.setEnabled(False)
+        self.step_label.setText(tr("Cleanup was incomplete. Scan again before retrying."))
+        self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(result.freed_bytes)))
+        from atbcmder.core.atbsys.audit import log_clean_operation
+        log_clean_operation(self._categories, result.freed_bytes, success=False, result=result)
+        self._categories = []
+
+    def _on_clean_completed(self, freed_bytes: int, result: CleanResult | None = None) -> None:
         self._is_cleaning = False
         self.progress_bar.setValue(100)
         self.scan_button.setEnabled(True)
@@ -647,7 +689,7 @@ class CleanPanel(QDialog):
         # Record operation in audit log
         try:
             from atbcmder.core.atbsys.audit import log_clean_operation
-            log_clean_operation(self._categories, freed_bytes, success=True)
+            log_clean_operation(self._categories, freed_bytes, success=True, result=result)
         except Exception as exc:
             logger.error("Failed to log clean operation: %s", exc)
 

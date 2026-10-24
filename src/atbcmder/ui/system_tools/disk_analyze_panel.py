@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
 from atbcmder.utils.path_utils import expand_user
 from atbcmder.core.atbsys.bridge import AtbSysBridge
@@ -319,7 +320,7 @@ class DiskAnalyzePanel(QDialog):
         top_bar = QHBoxLayout()
         top_bar.setSpacing(8)
 
-        lbl_path = QLabel(tr("Path:"), self)
+        lbl_path = remember_translation(QLabel(tr("Path:"), self), 'Path:')
         lbl_path.setFont(QFont("", -1, QFont.Weight.Bold))
         top_bar.addWidget(lbl_path)
 
@@ -329,16 +330,16 @@ class DiskAnalyzePanel(QDialog):
         self.path_bar.returnPressed.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.path_bar, 1)
 
-        self.btn_browse = QPushButton(tr("Browse..."), self)
+        self.btn_browse = remember_translation(QPushButton(tr("Browse..."), self), 'Browse...')
         self.btn_browse.clicked.connect(self._on_browse_clicked)
         top_bar.addWidget(self.btn_browse)
 
-        self.btn_analyze = QPushButton(tr("Analyze"), self)
+        self.btn_analyze = remember_translation(QPushButton(tr("Analyze"), self), 'Analyze')
         self.btn_analyze.setDefault(True)
         self.btn_analyze.clicked.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.btn_analyze)
 
-        self.btn_refresh = QPushButton(tr("Refresh"), self)
+        self.btn_refresh = remember_translation(QPushButton(tr("Refresh"), self), 'Refresh')
         self.btn_refresh.clicked.connect(lambda: self.start_analyze())
         top_bar.addWidget(self.btn_refresh)
 
@@ -353,7 +354,7 @@ class DiskAnalyzePanel(QDialog):
         self.progress_bar.setValue(0)
         progress_layout.addWidget(self.progress_bar, 1)
 
-        self.status_label = QLabel(tr("Ready"), self)
+        self.status_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
         self.status_label.setStyleSheet("color: #666;")
         progress_layout.addWidget(self.status_label)
         main_layout.addLayout(progress_layout)
@@ -367,6 +368,7 @@ class DiskAnalyzePanel(QDialog):
         self.tree_view = QTreeView(self.splitter)
         self.tree_model = DiskTreeModel(self)
         self.tree_view.setModel(self.tree_model)
+        self.tree_view.doubleClicked.connect(self._on_directory_activated)
         self.tree_view.setSortingEnabled(True)
         self.tree_view.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree_view.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -397,7 +399,7 @@ class DiskAnalyzePanel(QDialog):
         bottom_layout.setContentsMargins(8, 8, 8, 8)
         bottom_layout.setSpacing(6)
 
-        insights_header = QLabel(tr("Insights & Recommendations:"), bottom_frame)
+        insights_header = remember_translation(QLabel(tr("Insights & Recommendations:"), bottom_frame), 'Insights & Recommendations:')
         insights_header.setFont(QFont("", -1, QFont.Weight.Bold))
         bottom_layout.addWidget(insights_header)
 
@@ -414,24 +416,24 @@ class DiskAnalyzePanel(QDialog):
 
         actions_layout.addStretch(1)
 
-        self.btn_reveal_finder = QPushButton(tr("Reveal in Finder"), bottom_frame)
+        self.btn_reveal_finder = remember_translation(QPushButton(tr("Reveal in Finder"), bottom_frame), 'Reveal in Finder')
         self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
         actions_layout.addWidget(self.btn_reveal_finder)
 
-        self.btn_move_trash = QPushButton(tr("Move to Trash"), bottom_frame)
+        self.btn_move_trash = remember_translation(QPushButton(tr("Move to Trash"), bottom_frame), 'Move to Trash')
         self.btn_move_trash.clicked.connect(self._on_move_to_trash)
         actions_layout.addWidget(self.btn_move_trash)
 
-        self.btn_open_in_panel = QPushButton(tr("Open in ATBCmder Panel"), bottom_frame)
+        self.btn_open_in_panel = remember_translation(QPushButton(tr("Open in ATBCmder Panel"), bottom_frame), 'Open in ATBCmder Panel')
         self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
         actions_layout.addWidget(self.btn_open_in_panel)
 
-        self.btn_export = QPushButton(tr("Export Report..."), bottom_frame)
+        self.btn_export = remember_translation(QPushButton(tr("Export Report..."), bottom_frame), 'Export Report...')
         self.btn_export.setEnabled(False)
         self.btn_export.clicked.connect(self._on_export_report_clicked)
         actions_layout.addWidget(self.btn_export)
 
-        self.btn_close = QPushButton(tr("Close"), bottom_frame)
+        self.btn_close = remember_translation(QPushButton(tr("Close"), bottom_frame), 'Close')
         self.btn_close.clicked.connect(self.accept)
         actions_layout.addWidget(self.btn_close)
 
@@ -508,6 +510,46 @@ class DiskAnalyzePanel(QDialog):
             self.btn_refresh.setEnabled(True)
             self.status_label.setText(tr("Analysis could not be started."))
 
+    def _on_directory_activated(self, index: QModelIndex) -> None:
+        """Load a summarized directory when its unmaterialized children are requested."""
+        item = index.internalPointer() if index.isValid() else None
+        if item and item.node and not item.node.is_file and item.node.unscanned_children:
+            self.start_analyze(item.node.path)
+
+    def retranslate_ui(self) -> None:
+        """Refresh controls, headings and structured insights for the current locale."""
+        self.setWindowTitle(tr("Disk Usage Analyzer"))
+        retranslate_widgets(self)
+        self.path_bar.setPlaceholderText(tr("Enter path to analyze..."))
+        self.insights_widget.setPlaceholderText(tr("Scan completed insights will appear here..."))
+        self.tree_model.HEADERS = [tr("Name"), tr("Size"), tr("% of Total")]
+        self.tree_model.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, 2)
+        if self._current_tree and self.btn_analyze.isEnabled():
+            self.set_tree_data(self._current_tree)
+
+    def _translated_insights(self, tree: AnalyzeTree) -> list[str]:
+        """Render protocol codes locally instead of displaying generated English."""
+        if not tree.structured_insights:
+            return tree.insights
+        lines: list[str] = []
+        for insight in tree.structured_insights:
+            params = insight.get("params", {})
+            code = insight.get("code")
+            if code == "largest_item":
+                text = tr("%1 accounts for %2% of scanned space").replace("%1", str(params.get("name", ""))).replace("%2", f"{float(params.get('percentage', 0)):.1f}")
+            elif code == "large_files":
+                text = tr("Files larger than %1: %2").replace("%1", format_bytes(int(params.get("minimum_bytes", 0)))).replace("%2", str(params.get("count", 0)))
+            elif code == "total_scanned":
+                text = tr("Scanned %1 items, using %2 on disk").replace("%1", str(params.get("items", 0))).replace("%2", format_bytes(int(params.get("bytes", 0))))
+            elif code == "single_file":
+                text = tr("File: %1 (%2 on disk)").replace("%1", str(params.get("name", ""))).replace("%2", format_bytes(int(params.get("bytes", 0))))
+            elif code == "scan_incomplete":
+                text = tr("Analysis is incomplete. Some folders could not be read.")
+            else:
+                continue
+            lines.append(text)
+        return lines
+
     def _normalize_node_paths(self, nodes: list[AnalyzeNode], parent_path: str) -> None:
         """Recursively ensure every node.path is an absolute path based on parent_path."""
         for n in nodes:
@@ -526,8 +568,8 @@ class DiskAnalyzePanel(QDialog):
         self.treemap_widget.set_tree(tree)
 
         # Insights
-        if tree.insights:
-            bullets = [f"• {item}" for item in tree.insights]
+        if tree.structured_insights or tree.insights:
+            bullets = [f"• {item}" for item in self._translated_insights(tree)]
             self.insights_widget.setPlainText("\n".join(bullets))
         else:
             self.insights_widget.setPlainText(tr("No special cleanup recommendations for this directory."))
@@ -540,7 +582,7 @@ class DiskAnalyzePanel(QDialog):
         # Status & Progress
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
-        self.status_label.setText(tr("Analysis complete."))
+        self.status_label.setText(tr("Analysis complete.") if tree.scan_status == "complete" else tr("Analysis is incomplete. Some folders could not be read."))
         self.btn_analyze.setEnabled(True)
         self.btn_refresh.setEnabled(True)
         self.btn_export.setEnabled(tree is not None and bool(tree.nodes))

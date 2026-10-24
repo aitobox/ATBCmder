@@ -305,3 +305,9 @@ for _language, _translation in _SYNC_DIRS_SAFE_DELETE_TRANSLATIONS.items():
 
 for _language, _translations in _SYNC_DIRS_AUDIT_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(_translations)
+
+# System-tool safety outcomes and explicit partial scan results.
+from scripts.translations_atbsys_safety import TRANSLATIONS as _ATBSYS_SAFETY_TRANSLATIONS
+
+for _language, _translations in _ATBSYS_SAFETY_TRANSLATIONS.items():
+    CURATED_TRANSLATIONS.setdefault(_language, {}).update(_translations)

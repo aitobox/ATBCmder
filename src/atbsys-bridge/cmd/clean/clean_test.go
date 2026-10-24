@@ -46,7 +46,7 @@ func TestScanCleanableWithHome(t *testing.T) {
 	}
 
 	// 4. Create mock homebrew, cocoapods, docker
-	hbDir := filepath.Join(tempHome, "Library", "Caches", "Homebrew")
+	hbDir := filepath.Join(tempHome, "Library", "Caches", "Homebrew", "downloads")
 	os.MkdirAll(hbDir, 0755)
 	os.WriteFile(filepath.Join(hbDir, "bottle.tar.gz"), []byte("homebrew bottle"), 0644)
 
@@ -159,13 +159,15 @@ func TestScanCleanableWithHome(t *testing.T) {
 
 func TestExecuteClean(t *testing.T) {
 	tempDir := t.TempDir()
-	f1 := filepath.Join(tempDir, "file1.log")
-	d2 := filepath.Join(tempDir, "folder2")
+	root := filepath.Join(tempDir, "Library", "Caches")
+	_ = os.MkdirAll(root, 0755)
+	f1 := filepath.Join(root, "file1.log")
+	d2 := filepath.Join(root, "folder2")
 	_ = os.WriteFile(f1, []byte("data"), 0644)
 	_ = os.MkdirAll(d2, 0755)
 	_ = os.WriteFile(filepath.Join(d2, "sub.txt"), []byte("subdata"), 0644)
 
-	res, err := ExecuteClean([]string{f1, d2}, false)
+	res, err := ExecuteCleanWithHome([]string{f1, d2}, tempDir, false)
 	if err != nil {
 		t.Fatalf("ExecuteClean failed: %v", err)
 	}

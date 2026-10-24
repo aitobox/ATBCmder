@@ -14091,3 +14091,36 @@ msgstr "🔗 Повежите се"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Избриши"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Чишћење није у потпуности завршено: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Чишћење није у потпуности завршено. Поново скенирајте пре новог покушаја."
+
+msgid "Kept"
+msgstr "Задржано"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 заузима %2% скенираног простора"
+
+msgid "Files larger than %1: %2"
+msgstr "Датотеке веће од %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Скенирано ставки: %1, заузимају %2 на диску"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Датотека: %1 (%2 на диску)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Анализа није потпуна. Неке фасцикле није било могуће прочитати."
+
+msgid "Scan again before continuing."
+msgstr "Поново скенирајте пре наставка."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Деинсталација није у потпуности завршена: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Завршена Homebrew преузимања; API подаци и датотеке закључавања се задржавају"

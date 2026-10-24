@@ -14180,3 +14180,36 @@ msgstr "🔗 Conectați-vă"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Ștergeți"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Curățarea nu a fost finalizată complet: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Curățarea nu a fost finalizată complet. Scanați din nou înainte de a reîncerca."
+
+msgid "Kept"
+msgstr "Păstrat"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 ocupă %2% din spațiul scanat"
+
+msgid "Files larger than %1: %2"
+msgstr "Fișiere mai mari de %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 elemente scanate, care ocupă %2 pe disc"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Fișier: %1 (%2 pe disc)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Analiza este incompletă. Unele dosare nu au putut fi citite."
+
+msgid "Scan again before continuing."
+msgstr "Scanați din nou înainte de a continua."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Dezinstalarea nu a fost finalizată complet: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Descărcări Homebrew finalizate; datele API și fișierele de blocare sunt păstrate"

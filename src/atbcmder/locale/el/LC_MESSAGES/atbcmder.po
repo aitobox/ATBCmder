@@ -14274,3 +14274,36 @@ msgstr "🔗 Σύνδεση"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Διαγραφή"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Ο καθαρισμός δεν ολοκληρώθηκε: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Ο καθαρισμός δεν ολοκληρώθηκε. Επαναλάβετε τη σάρωση πριν δοκιμάσετε ξανά."
+
+msgid "Kept"
+msgstr "Διατηρήθηκε"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "Το %1 καταλαμβάνει το %2% του σαρωμένου χώρου"
+
+msgid "Files larger than %1: %2"
+msgstr "Αρχεία μεγαλύτερα από %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Σαρώθηκαν %1 στοιχεία, που καταλαμβάνουν %2 στον δίσκο"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Αρχείο: %1 (%2 στον δίσκο)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Η ανάλυση είναι ελλιπής. Δεν ήταν δυνατή η ανάγνωση ορισμένων φακέλων."
+
+msgid "Scan again before continuing."
+msgstr "Επαναλάβετε τη σάρωση πριν συνεχίσετε."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Η απεγκατάσταση δεν ολοκληρώθηκε: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Ολοκληρωμένες λήψεις Homebrew· διατηρούνται τα δεδομένα API και τα αρχεία κλειδώματος"

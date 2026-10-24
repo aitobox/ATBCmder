@@ -14157,3 +14157,36 @@ msgstr "🔗 Подключайтесь"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Удалить"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Очистка выполнена не полностью: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Очистка выполнена не полностью. Перед повторной попыткой выполните сканирование заново."
+
+msgid "Kept"
+msgstr "Сохранено"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 занимает %2% просканированного пространства"
+
+msgid "Files larger than %1: %2"
+msgstr "Файлы размером более %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Просканировано элементов: %1, занято на диске: %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Файл: %1 (%2 на диске)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Анализ выполнен не полностью. Некоторые папки не удалось прочитать."
+
+msgid "Scan again before continuing."
+msgstr "Перед продолжением выполните сканирование заново."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Удаление приложения выполнено не полностью: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Завершённые загрузки Homebrew; данные API и файлы блокировки сохраняются"

@@ -94,6 +94,8 @@ class CpuInfo:
     cores: int = 0
     model: str = ""
 
+    available: bool = True
+
     @classmethod
     def from_json(cls, data: Any) -> CpuInfo:
         d = _safe_dict(data) or {}
@@ -101,6 +103,7 @@ class CpuInfo:
             usage=_safe_float(d.get("usage")),
             cores=_safe_int(d.get("cores")),
             model=_safe_str(d.get("model")),
+            available=_safe_bool(d.get("available"), True),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -108,6 +111,7 @@ class CpuInfo:
             "usage": self.usage,
             "cores": self.cores,
             "model": self.model,
+            "available": self.available,
         }
 
 
@@ -118,6 +122,8 @@ class MemInfo:
     used_gb: float = 0.0
     total_gb: float = 0.0
     pressure: str = "nominal"
+
+    available: bool = True
 
     @property
     def percent(self) -> float:
@@ -133,6 +139,7 @@ class MemInfo:
             used_gb=_safe_float(d.get("used_gb")),
             total_gb=_safe_float(d.get("total_gb")),
             pressure=_safe_str(d.get("pressure"), "nominal"),
+            available=_safe_bool(d.get("available"), True),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -140,6 +147,7 @@ class MemInfo:
             "used_gb": self.used_gb,
             "total_gb": self.total_gb,
             "pressure": self.pressure,
+            "available": self.available,
         }
 
 
@@ -150,6 +158,9 @@ class DiskInfo:
     mount: str = ""
     used_gb: float = 0.0
     total_gb: float = 0.0
+
+    free_gb: float | None = None
+    free_kind: str = "available"
 
     @property
     def percent(self) -> float:
@@ -165,6 +176,8 @@ class DiskInfo:
             mount=_safe_str(d.get("mount")),
             used_gb=_safe_float(d.get("used_gb")),
             total_gb=_safe_float(d.get("total_gb")),
+            free_gb=_safe_float(d["free_gb"]) if d.get("free_gb") is not None else None,
+            free_kind=_safe_str(d.get("free_kind"), "available"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -172,6 +185,8 @@ class DiskInfo:
             "mount": self.mount,
             "used_gb": self.used_gb,
             "total_gb": self.total_gb,
+            "free_gb": self.free_gb,
+            "free_kind": self.free_kind,
         }
 
 
@@ -183,6 +198,8 @@ class NetworkInfo:
     tx_bps: int = 0
     interface: str = ""
 
+    available: bool = True
+
     @classmethod
     def from_json(cls, data: Any) -> NetworkInfo:
         d = _safe_dict(data) or {}
@@ -190,6 +207,7 @@ class NetworkInfo:
             rx_bps=_safe_int(d.get("rx_bps")),
             tx_bps=_safe_int(d.get("tx_bps")),
             interface=_safe_str(d.get("interface")),
+            available=_safe_bool(d.get("available"), True),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -197,6 +215,7 @@ class NetworkInfo:
             "rx_bps": self.rx_bps,
             "tx_bps": self.tx_bps,
             "interface": self.interface,
+            "available": self.available,
         }
 
 
@@ -207,6 +226,8 @@ class GpuInfo:
     usage: float = 0.0
     model: str = ""
 
+    usage_available: bool = True
+
     @classmethod
     def from_json(cls, data: Any) -> GpuInfo | None:
         d = _safe_dict(data)
@@ -215,12 +236,14 @@ class GpuInfo:
         return cls(
             usage=_safe_float(d.get("usage")),
             model=_safe_str(d.get("model")),
+            usage_available=_safe_bool(d.get("usage_available"), True),
         )
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "usage": self.usage,
             "model": self.model,
+            "usage_available": self.usage_available,
         }
 
 
@@ -348,6 +371,11 @@ class AnalyzeNode:
     is_file: bool = False
     children: list[AnalyzeNode] = field(default_factory=list)
 
+    logical_bytes: int = 0
+    total_items: int = 0
+    scan_status: str = "complete"
+    unscanned_children: bool = False
+
     @property
     def human_size(self) -> str:
         """Formatted size string."""
@@ -365,6 +393,10 @@ class AnalyzeNode:
             bytes=_safe_int(d.get("bytes")),
             is_file=_safe_bool(d.get("is_file")),
             children=child_nodes,
+            logical_bytes=_safe_int(d.get("logical_bytes")),
+            total_items=_safe_int(d.get("total_items")),
+            scan_status=_safe_str(d.get("scan_status"), "complete"),
+            unscanned_children=_safe_bool(d.get("unscanned_children")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -373,6 +405,10 @@ class AnalyzeNode:
             "bytes": self.bytes,
             "is_file": self.is_file,
             "children": [c.to_dict() for c in self.children],
+            "logical_bytes": self.logical_bytes,
+            "total_items": self.total_items,
+            "scan_status": self.scan_status,
+            "unscanned_children": self.unscanned_children,
         }
 
 
@@ -385,6 +421,12 @@ class AnalyzeTree:
     total_bytes: int = 0
     nodes: list[AnalyzeNode] = field(default_factory=list)
     insights: list[str] = field(default_factory=list)
+
+    scan_status: str = "complete"
+    total_logical_bytes: int = 0
+    total_items: int = 0
+    errors: list[dict[str, Any]] = field(default_factory=list)
+    structured_insights: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def human_size(self) -> str:
@@ -405,6 +447,11 @@ class AnalyzeTree:
             total_bytes=_safe_int(d.get("total_bytes")),
             nodes=nodes,
             insights=insights,
+            scan_status=_safe_str(d.get("scan_status"), "complete"),
+            total_logical_bytes=_safe_int(d.get("total_logical_bytes")),
+            total_items=_safe_int(d.get("total_items")),
+            errors=[x for x in _safe_list(d.get("errors")) if isinstance(x, dict)],
+            structured_insights=[x for x in _safe_list(d.get("structured_insights")) if isinstance(x, dict)],
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -414,6 +461,11 @@ class AnalyzeTree:
             "total_bytes": self.total_bytes,
             "nodes": [n.to_dict() for n in self.nodes],
             "insights": list(self.insights),
+            "scan_status": self.scan_status,
+            "total_logical_bytes": self.total_logical_bytes,
+            "total_items": self.total_items,
+            "errors": self.errors,
+            "structured_insights": self.structured_insights,
         }
 
 
@@ -429,6 +481,8 @@ class CleanCategory:
     paths: list[str] = field(default_factory=list)
     description: str = ""
     selected: bool = True
+
+    path_bytes: dict[str, int] = field(default_factory=dict)
 
     @property
     def human_size(self) -> str:
@@ -455,6 +509,7 @@ class CleanCategory:
             paths=paths,
             description=_safe_str(d.get("description")),
             selected=selected,
+            path_bytes={str(k): _safe_int(v) for k, v in (_safe_dict(d.get("path_bytes")) or {}).items()},
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -467,6 +522,7 @@ class CleanCategory:
             "paths": list(self.paths),
             "description": self.description,
             "selected": self.selected,
+            "path_bytes": self.path_bytes,
         }
 
 
@@ -477,6 +533,8 @@ class CleanScanResult:
     type: str = "clean_scan"
     categories: list[CleanCategory] = field(default_factory=list)
     total_bytes: int = 0
+
+    plan_id: str = ""
 
     @property
     def human_size(self) -> str:
@@ -494,6 +552,7 @@ class CleanScanResult:
             type=_safe_str(d.get("type"), "clean_scan"),
             categories=cats,
             total_bytes=_safe_int(d.get("total_bytes")),
+            plan_id=_safe_str(d.get("plan_id")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -501,6 +560,7 @@ class CleanScanResult:
             "type": self.type,
             "categories": [c.to_dict() for c in self.categories],
             "total_bytes": self.total_bytes,
+            "plan_id": self.plan_id,
         }
 
 
@@ -542,6 +602,11 @@ class CleanResult:
     type: str = "clean_done"
     freed_bytes: int = 0
     errors: list[str] = field(default_factory=list)
+    completed_paths: list[str] = field(default_factory=list)
+    failed_paths: list[str] = field(default_factory=list)
+    skipped_paths: list[str] = field(default_factory=list)
+    status: str = "complete"
+    bytes_kind: str = "unknown"
 
     @property
     def human_freed(self) -> str:
@@ -561,6 +626,11 @@ class CleanResult:
             type=_safe_str(d.get("type"), "clean_done"),
             freed_bytes=_safe_int(d.get("freed_bytes")),
             errors=errors,
+            completed_paths=[_safe_str(p) for p in _safe_list(d.get("completed_paths")) if isinstance(p, str)],
+            failed_paths=[_safe_str(p) for p in _safe_list(d.get("failed_paths")) if isinstance(p, str)],
+            skipped_paths=[_safe_str(p) for p in _safe_list(d.get("skipped_paths")) if isinstance(p, str)],
+            status=_safe_str(d.get("status"), "failed" if errors else "complete"),
+            bytes_kind=_safe_str(d.get("bytes_kind"), "unknown"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -568,6 +638,11 @@ class CleanResult:
             "type": self.type,
             "freed_bytes": self.freed_bytes,
             "errors": list(self.errors),
+            "completed_paths": list(self.completed_paths),
+            "failed_paths": list(self.failed_paths),
+            "skipped_paths": list(self.skipped_paths),
+            "status": self.status,
+            "bytes_kind": self.bytes_kind,
         }
 
 
@@ -578,6 +653,11 @@ class AppRemnant:
     path: str = ""
     size_bytes: int = 0
     category: str = ""
+
+    selected: bool = False
+    data_kind: str = "personal"
+    reason: str = ""
+    identity: str = ""
 
     @property
     def human_size(self) -> str:
@@ -591,6 +671,10 @@ class AppRemnant:
             path=_safe_str(d.get("path")),
             size_bytes=_safe_int(d.get("size_bytes")),
             category=_safe_str(d.get("category")),
+            selected=_safe_bool(d.get("selected"), False),
+            data_kind=_safe_str(d.get("data_kind"), "personal"),
+            reason=_safe_str(d.get("reason")),
+            identity=_safe_str(d.get("identity")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -598,6 +682,10 @@ class AppRemnant:
             "path": self.path,
             "size_bytes": self.size_bytes,
             "category": self.category,
+            "selected": self.selected,
+            "data_kind": self.data_kind,
+            "reason": self.reason,
+            "identity": self.identity,
         }
 
 
@@ -658,6 +746,12 @@ class UninstallPreview:
     remnants: list[AppRemnant] = field(default_factory=list)
     total_bytes: int = 0
 
+    plan_id: str = ""
+    app_identity: str = ""
+    info_identity: str = ""
+    info_path: str = ""
+    expires: int = 0
+
     @property
     def human_size(self) -> str:
         """Formatted total footprint size."""
@@ -674,6 +768,11 @@ class UninstallPreview:
             app=AppInfo.from_json(d.get("app")),
             remnants=remnants,
             total_bytes=_safe_int(d.get("total_bytes")),
+            plan_id=_safe_str(d.get("plan_id")),
+            app_identity=_safe_str(d.get("app_identity")),
+            info_identity=_safe_str(d.get("info_identity")),
+            info_path=_safe_str(d.get("info_path")),
+            expires=_safe_int(d.get("expires")),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -681,6 +780,11 @@ class UninstallPreview:
             "app": self.app.to_dict(),
             "remnants": [r.to_dict() for r in self.remnants],
             "total_bytes": self.total_bytes,
+            "plan_id": self.plan_id,
+            "app_identity": self.app_identity,
+            "info_identity": self.info_identity,
+            "info_path": self.info_path,
+            "expires": self.expires,
         }
 
 

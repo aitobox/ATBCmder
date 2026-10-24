@@ -100,10 +100,10 @@ def test_uninstall_panel_display_preview(qapp):
     panel = UninstallPanel()
     app = AppInfo(name="TestApp", bundle_id="com.test.app", version="1.0", size_bytes=10000, path="/Applications/TestApp.app")
     remnants = [
-        AppRemnant(path="/Users/test/Library/Caches/com.test.app", size_bytes=2048, category="Caches"),
+        AppRemnant(path="/Users/test/Library/Caches/com.test.app", size_bytes=2048, category="Caches", selected=True),
         AppRemnant(path="/Users/test/Library/Preferences/com.test.app.plist", size_bytes=512, category="Preferences"),
     ]
-    preview = UninstallPreview(app=app, remnants=remnants, total_bytes=12560)
+    preview = UninstallPreview(plan_id="fixture", app=app, remnants=remnants, total_bytes=12560)
 
     panel.display_preview(preview)
 
@@ -120,33 +120,33 @@ def test_uninstall_panel_delete_confirmation_and_execute(qapp):
     """Verify clicking Delete App & Remnants shows confirmation and executes removal."""
     panel = UninstallPanel()
     app = AppInfo(name="TargetApp", bundle_id="com.target.app", version="1.0", size_bytes=50000, path="/Applications/TargetApp.app")
-    preview = UninstallPreview(app=app, remnants=[], total_bytes=50000)
+    preview = UninstallPreview(plan_id="fixture", app=app, remnants=[], total_bytes=50000)
     panel.display_preview(preview)
 
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True) as mock_exec, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.delete_button.click()
-        mock_exec.assert_called_once_with("com.target.app", remnants_only=False)
+        mock_exec.assert_called_once_with("com.target.app", remnants_only=False, preview=preview)
 
 
 def test_uninstall_panel_delete_remnants_only(qapp):
     """Verify clicking Delete Remnants Only shows confirmation and executes with remnants_only=True."""
     panel = UninstallPanel()
     app = AppInfo(name="TargetApp", bundle_id="com.target.app", version="1.0", size_bytes=50000, path="/Applications/TargetApp.app")
-    preview = UninstallPreview(app=app, remnants=[AppRemnant(path="/Users/test/Caches/com.target.app", size_bytes=100, category="Caches")], total_bytes=50100)
+    preview = UninstallPreview(plan_id="fixture", app=app, remnants=[AppRemnant(path="/Users/test/Caches/com.target.app", size_bytes=100, category="Caches", selected=True)], total_bytes=50100)
     panel.display_preview(preview)
 
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True) as mock_exec, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.remnants_only_button.click()
-        mock_exec.assert_called_once_with("com.target.app", remnants_only=True)
+        mock_exec.assert_called_once_with("com.target.app", remnants_only=True, preview=preview)
 
 
 def test_uninstall_panel_execution_cancelled_by_user(qapp):
     """Verify execution is not called if user cancels the confirmation dialog."""
     panel = UninstallPanel()
     app = AppInfo(name="TargetApp", bundle_id="com.target.app", version="1.0", size_bytes=50000, path="/Applications/TargetApp.app")
-    preview = UninstallPreview(app=app, remnants=[], total_bytes=50000)
+    preview = UninstallPreview(plan_id="fixture", app=app, remnants=[], total_bytes=50000)
     panel.display_preview(preview)
 
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute") as mock_exec, \
@@ -162,7 +162,7 @@ def test_uninstall_panel_progress_and_completed_signals(qapp):
     panel = UninstallPanel()
     app = AppInfo(name="AppToClean", bundle_id="com.app.clean", version="1.0", size_bytes=1000)
     panel.populate_apps([app])
-    panel.display_preview(UninstallPreview(app=app, remnants=[], total_bytes=1000))
+    panel.display_preview(UninstallPreview(plan_id="fixture", app=app, remnants=[], total_bytes=1000))
 
     bridge = AtbSysBridge.instance()
 
@@ -185,8 +185,8 @@ def test_uninstall_panel_completed_remnants_only_keeps_app(qapp):
     panel = UninstallPanel()
     app = AppInfo(name="RetainedApp", bundle_id="com.retained.app", version="2.0", size_bytes=5000)
     panel.populate_apps([app])
-    remnant = AppRemnant(path="/tmp/cache", size_bytes=200, category="Caches")
-    panel.display_preview(UninstallPreview(app=app, remnants=[remnant], total_bytes=5200))
+    remnant = AppRemnant(path="/tmp/cache", size_bytes=200, category="Caches", selected=True)
+    panel.display_preview(UninstallPreview(plan_id="fixture", app=app, remnants=[remnant], total_bytes=5200))
 
     panel._is_remnants_only = True
     bridge = AtbSysBridge.instance()
@@ -195,7 +195,7 @@ def test_uninstall_panel_completed_remnants_only_keeps_app(qapp):
     assert panel.app_table.rowCount() == 1
     assert panel.app_table.item(0, 0).text() == "RetainedApp"
     assert panel.remnants_table.rowCount() == 0
-    assert panel.delete_button.isEnabled() is True
+    assert panel.delete_button.isEnabled() is False  # Consumed plan requires a new preview.
     assert panel.remnants_only_button.isEnabled() is False
 
 
@@ -208,7 +208,7 @@ def test_uninstall_panel_preview_mismatch_ignored(qapp):
 
     panel._selected_app = app1
     # Emit preview for app2
-    preview_other = UninstallPreview(app=app2, remnants=[], total_bytes=2000)
+    preview_other = UninstallPreview(plan_id="fixture", app=app2, remnants=[], total_bytes=2000)
     panel._on_preview_ready(preview_other)
 
     # detail name should NOT be App2

@@ -13631,3 +13631,36 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "清理未全部完成：%1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "清理未全部完成。請重新掃描後再試一次。"
+
+msgid "Kept"
+msgstr "已保留"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 佔已掃描空間的 %2%"
+
+msgid "Files larger than %1: %2"
+msgstr "大於 %1 的檔案：%2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "已掃描 %1 個項目，實際佔用磁碟空間 %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "檔案：%1（實際佔用磁碟空間 %2）"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "分析結果不完整，部分檔案夾無法讀取。"
+
+msgid "Scan again before continuing."
+msgstr "請重新掃描後再繼續。"
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "解除安裝未全部完成：%1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "已下載完成的 Homebrew 檔案；保留 API 資料和鎖定檔"

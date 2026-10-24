@@ -14227,3 +14227,36 @@ msgstr "🔗 Connecta't"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Esborrar"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "La neteja no s’ha completat: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "La neteja no s’ha completat. Torneu a analitzar abans de tornar-ho a provar."
+
+msgid "Kept"
+msgstr "Conservat"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 ocupa el %2% de l’espai analitzat"
+
+msgid "Files larger than %1: %2"
+msgstr "Fitxers de més de %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 elements analitzats, que ocupen %2 al disc"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Fitxer: %1 (%2 al disc)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "L’anàlisi és incompleta. No s’han pogut llegir algunes carpetes."
+
+msgid "Scan again before continuing."
+msgstr "Torneu a analitzar abans de continuar."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "La desinstal·lació no s’ha completat: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Baixades completades de Homebrew; es conserven les dades de l’API i els fitxers de bloqueig"

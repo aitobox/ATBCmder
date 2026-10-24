@@ -14065,3 +14065,36 @@ msgstr "🔗 Koble til"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Slett"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Oppryddinga vart ikkje fullført: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Oppryddinga vart ikkje fullført. Skann på nytt før du prøver igjen."
+
+msgid "Kept"
+msgstr "Behalde"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 tek opp %2% av den skanna plassen"
+
+msgid "Files larger than %1: %2"
+msgstr "Filer større enn %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 element skanna, som tek opp %2 på disken"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Fil: %1 (%2 på disken)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Analysen er ufullstendig. Nokre mapper kunne ikkje lesast."
+
+msgid "Scan again before continuing."
+msgstr "Skann på nytt før du held fram."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Avinstalleringa vart ikkje fullført: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Fullførte Homebrew-nedlastingar; API-data og låsefiler vert tekne vare på"

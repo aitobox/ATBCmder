@@ -206,7 +206,11 @@ class OptionsDialog(QDialog):
             parent._apply_options_changes()
 
     def reject(self) -> None:
-        ThemeManager.instance().apply(self._original_theme)
+        # Only restore the theme if a live preview actually changed it; re-applying
+        # the global stylesheet is expensive and re-polishes every widget.
+        manager = ThemeManager.instance()
+        if manager.get_theme() != self._original_theme:
+            manager.apply(self._original_theme)
         super().reject()
 
     def _save_pages(self) -> None:

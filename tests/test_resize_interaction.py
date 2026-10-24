@@ -32,6 +32,58 @@ def test_header_resize_cursor_covers_expanded_boundary_zone(qapp) -> None:
     assert header.viewport().cursor().shape() == Qt.CursorShape.ArrowCursor
 
 
+def _make_movable_table():
+    table = QTableView()
+    table.setModel(QStandardItemModel(1, 3))
+    table.resize(600, 160)
+    header = table.horizontalHeader()
+    header.setSectionsMovable(True)
+    header.setStretchLastSection(True)
+    header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+    for i in range(3):
+        header.resizeSection(i, 120)
+    table.show()
+    return table, header, HeaderResizeCursorController(header)
+
+
+def test_header_drag_in_outer_hit_zone_resizes_instead_of_moving(qapp) -> None:
+    from PySide6.QtTest import QTest
+
+    table, header, controller = _make_movable_table()
+    viewport = header.viewport()
+    boundary = header.sectionViewportPosition(0) + header.sectionSize(0)
+    start = QPoint(boundary + controller.HIT_RADIUS - 1, 5)  # outside Qt's own hit zone
+
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    QTest.mouseMove(viewport, start + QPoint(30, 0))
+    QTest.mouseRelease(
+        viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start + QPoint(30, 0)
+    )
+
+    assert header.sectionSize(0) == 150
+    assert [header.logicalIndex(v) for v in range(3)] == [0, 1, 2]
+    table.close()
+
+
+def test_header_drag_clamps_to_minimum_and_ignores_stretched_last(qapp) -> None:
+    from PySide6.QtTest import QTest
+
+    table, header, controller = _make_movable_table()
+    viewport = header.viewport()
+    boundary = header.sectionViewportPosition(0) + header.sectionSize(0)
+    start = QPoint(boundary, 5)
+    QTest.mousePress(viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, start)
+    QTest.mouseMove(viewport, QPoint(-500, 5))
+    QTest.mouseRelease(
+        viewport, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QPoint(-500, 5)
+    )
+    assert header.sectionSize(0) >= header.minimumSectionSize()
+
+    last_edge = header.sectionViewportPosition(2) + header.sectionSize(2)
+    assert controller._section_at(QPoint(last_edge, 5)) == -1
+    table.close()
+
+
 def test_window_edge_controller_reports_resize_cursors(qapp) -> None:
     window = QMainWindow()
     window.setGeometry(100, 100, 400, 300)

@@ -41,7 +41,7 @@ from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .macos_tabbar import MacNativeTabBar
-from .resize_interaction import HeaderResizeCursorController
+from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
 from .icons import get_symbol_icon
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import real_home
@@ -94,6 +94,7 @@ class FileTableView(QTableView):
         self._drop_target_row: int = -1
 
         # Adjust headers
+        self.setHorizontalHeader(DividerHeaderView(Qt.Orientation.Horizontal, self))
         header = self.horizontalHeader()
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)

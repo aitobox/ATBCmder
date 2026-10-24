@@ -2,61 +2,148 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QChildEvent, QEvent, QObject, QPoint, QRect, Qt, QTimer
-from PySide6.QtGui import QCursor, QMouseEvent
+from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QHeaderView, QMainWindow, QWidget
 
 
-class HeaderResizeCursorController(QObject):
-    """Show a resize cursor in a forgiving zone around interactive headers.
+class DividerHeaderView(QHeaderView):
+    """Header view that draws subtle, inset column dividers (Finder style).
 
-    The cursor is applied to the header viewport as a widget-level cursor so
-    it cannot conflict with other widgets' cursors.  A point is considered
-    a resize handle whenever the pointer is within ``HIT_RADIUS`` of an
-    interactive section boundary.
+    The divider is a short, low-contrast hairline centred vertically on the
+    right edge of every section except the last visible one, so columns are
+    distinguishable without a heavy full-height border.
     """
 
-    HIT_RADIUS = 12
+    DIVIDER_HEIGHT_RATIO = 0.55
+    DIVIDER_ALPHA = 55
+
+    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None:
+        super().__init__(orientation, parent)
+
+    def paintSection(self, painter: QPainter, rect: QRect, logical_index: int) -> None:
+        super().paintSection(painter, rect, logical_index)
+        if self.orientation() != Qt.Orientation.Horizontal or not rect.isValid():
+            return
+        visual = self.visualIndex(logical_index)
+        for later in range(visual + 1, self.count()):
+            if not self.isSectionHidden(self.logicalIndex(later)):
+                break
+        else:
+            return  # last visible section: no trailing divider
+        color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
+        color.setAlpha(self.DIVIDER_ALPHA)
+        height = max(8, int(rect.height() * self.DIVIDER_HEIGHT_RATIO))
+        top = rect.top() + (rect.height() - height) // 2
+        x = rect.right()
+        painter.save()
+        painter.setPen(color)
+        painter.drawLine(x, top, x, top + height)
+        painter.restore()
+
+
+class HeaderResizeCursorController(QObject):
+    """Make header column resizing forgiving *and* consistent with the cursor.
+
+    Qt only starts a section resize within a couple of pixels of a boundary;
+    anywhere else a press starts a section *move* (or a sort click).  Showing
+    a resize cursor in a wider zone while leaving Qt's narrow hit test in place
+    made the cursor lie: dragging in the outer part of the zone moved the whole
+    column.  This controller therefore owns the gesture: a left press inside
+    the zone (``HIT_RADIUS`` around the nearest interactive boundary) is
+    consumed and the drag resizes that section directly, so what the cursor
+    promises is exactly what happens.
+    """
+
+    HIT_RADIUS = 8
 
     def __init__(self, header: QHeaderView) -> None:
         super().__init__(header)
         self._header = header
         self._viewport = header.viewport()
         self._active = False
+        self._drag_section = -1
+        self._drag_origin_x = 0
+        self._drag_origin_size = 0
         self._viewport.installEventFilter(self)
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         viewport = getattr(self, "_viewport", None)
         if viewport is None or watched is not viewport:
             return False
-        if event.type() == QEvent.Type.MouseMove:
-            mouse_event = event
-            if isinstance(mouse_event, QMouseEvent):
-                self._update_cursor(mouse_event.position().toPoint())
-        elif event.type() == QEvent.Type.Leave:
-            self._clear_cursor()
+        etype = event.type()
+        if etype == QEvent.Type.MouseMove and isinstance(event, QMouseEvent):
+            if self._drag_section >= 0:
+                self._drag_to(event.position().toPoint().x())
+                return True
+            self._update_cursor(event.position().toPoint())
+        elif etype == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
+            if event.button() == Qt.MouseButton.LeftButton:
+                section = self._section_at(event.position().toPoint())
+                if section >= 0:
+                    self._drag_section = section
+                    self._drag_origin_x = event.position().toPoint().x()
+                    self._drag_origin_size = self._header.sectionSize(section)
+                    self._set_cursor()
+                    return True
+        elif etype == QEvent.Type.MouseButtonRelease and isinstance(event, QMouseEvent):
+            if event.button() == Qt.MouseButton.LeftButton and self._drag_section >= 0:
+                self._drag_section = -1
+                self._update_cursor(event.position().toPoint())
+                return True
+        elif etype == QEvent.Type.MouseButtonDblClick and isinstance(event, QMouseEvent):
+            # Swallow double clicks on a boundary so they never sort/move.
+            if self._section_at(event.position().toPoint()) >= 0:
+                section = self._section_at(event.position().toPoint())
+                self._header.sectionHandleDoubleClicked.emit(section)
+                return True
+        elif etype == QEvent.Type.Leave:
+            if self._drag_section < 0:
+                self._clear_cursor()
         return False
 
-    def _update_cursor(self, position: QPoint) -> None:
-        in_resize_zone = False
-        for section in range(self._header.count()):
-            if self._header.isSectionHidden(section):
-                continue
-            if self._header.sectionResizeMode(section) != QHeaderView.ResizeMode.Interactive:
-                continue
-            boundary = (
-                self._header.sectionViewportPosition(section)
-                + self._header.sectionSize(section)
-            )
-            if abs(position.x() - boundary) <= self.HIT_RADIUS:
-                in_resize_zone = True
-                break
+    def _section_at(self, position: QPoint) -> int:
+        """Return the section whose right boundary is nearest ``position``.
 
-        if in_resize_zone:
-            if not self._active:
-                self._viewport.setCursor(Qt.CursorShape.SplitHCursor)
-                self._active = True
+        Returns -1 when no resizable boundary is within ``HIT_RADIUS``.
+        """
+        header = self._header
+        best = -1
+        best_dist = self.HIT_RADIUS + 1
+        last_visual = -1
+        if header.stretchLastSection():
+            for visual in range(header.count() - 1, -1, -1):
+                if not header.isSectionHidden(header.logicalIndex(visual)):
+                    last_visual = visual
+                    break
+        for section in range(header.count()):
+            if header.isSectionHidden(section):
+                continue
+            if header.sectionResizeMode(section) != QHeaderView.ResizeMode.Interactive:
+                continue
+            if header.visualIndex(section) == last_visual:
+                # A stretched last section cannot be resized by the user.
+                continue
+            boundary = header.sectionViewportPosition(section) + header.sectionSize(section)
+            dist = abs(position.x() - boundary)
+            if dist < best_dist:
+                best, best_dist = section, dist
+        return best
+
+    def _drag_to(self, x: int) -> None:
+        new_size = self._drag_origin_size + (x - self._drag_origin_x)
+        new_size = max(new_size, self._header.minimumSectionSize(), 1)
+        self._header.resizeSection(self._drag_section, new_size)
+
+    def _update_cursor(self, position: QPoint) -> None:
+        if self._section_at(position) >= 0:
+            self._set_cursor()
         else:
             self._clear_cursor()
+
+    def _set_cursor(self) -> None:
+        if not self._active:
+            self._viewport.setCursor(Qt.CursorShape.SplitHCursor)
+            self._active = True
 
     def _clear_cursor(self, *_: object) -> None:
         if self._active:

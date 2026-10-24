@@ -186,7 +186,6 @@ fi
 echo "🧹 Pruning unnecessary files and unused assets from app bundle..."
 find "$APP_BUNDLE" -name "*.po" -delete 2>/dev/null || true
 find "$APP_BUNDLE" -name "IconComposer*" -delete 2>/dev/null || true
-rm -f "$APP_BUNDLE/Contents/MacOS/resource/AppIcon.icns" 2>/dev/null || true
 find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true

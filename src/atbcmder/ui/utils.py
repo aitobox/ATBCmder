@@ -362,6 +362,8 @@ def get_app_icon() -> QIcon:
     candidates = [
         # Packaged path
         Path(sys.executable).parent / "resource" / "AppIcon.icns",
+        # .app bundle Resources (kept by the build; Nuitka copies the icns here)
+        Path(sys.executable).parent.parent / "Resources" / "AppIcon.icns",
         # Source path
         Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
     ]

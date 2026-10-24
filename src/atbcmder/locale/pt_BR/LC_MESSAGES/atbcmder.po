@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d células (%d código, %d redução)"
+msgstr "%d células (%d código, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -1839,7 +1839,7 @@ msgstr ""
 
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
-"Não é possível modificar o arquivo correto: proteção somente lei"
+"Não é possível modificar o arquivo direito: proteção somente lei"
 "tura ativa"
 
 #: src/atbcmder/ui/archive_dlg.py:340
@@ -14189,6 +14189,7 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "A limpeza não foi concluída: %1"

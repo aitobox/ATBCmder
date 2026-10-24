@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d Б"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "Ячэек %d (код %d, уцэнка %d)"
+msgstr "Ячэек %d (код %d, Markdown %d)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -245,6 +245,9 @@ msgstr "&Перайсці ў радок..."
 msgid "&Help"
 msgstr "Даведка"
 
+msgid "&Hide Details..."
+msgstr "&Схаваць дэталі..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Рэжым гарызантальных панэляў"
@@ -285,6 +288,9 @@ msgstr "&Новая ўкладка"
 
 msgid "&No"
 msgstr "Не"
+
+msgid "&No to All"
+msgstr "&Не ўсім"
 
 msgid "&OK"
 msgstr "Добра"
@@ -338,12 +344,18 @@ msgstr "Скінуць"
 msgid "&Reset Zoom"
 msgstr "&Скінуць маштаб"
 
+msgid "&Restore Defaults"
+msgstr "&Аднавіць налады па змаўчанні"
+
 msgid "&Retry"
 msgstr "Паўтарыць"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Захаваць"
+
+msgid "&Save All"
+msgstr "&Захаваць усе"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -364,6 +376,9 @@ msgstr "&Пошук..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "&Выгляд"
+
+msgid "&Show Details..."
+msgstr "&Паказаць падрабязнасці..."
 
 msgid "&Start Search"
 msgstr "&Пачаць пошук"
@@ -405,6 +420,9 @@ msgstr "&Перанос слоў"
 
 msgid "&Yes"
 msgstr "Так"
+
+msgid "&Yes to All"
+msgstr "&Так усім"
 
 msgid "(Document contains no readable content)"
 msgstr "(Дакумент не ўтрымлівае чытабельнага змесціва)"
@@ -5646,7 +5664,7 @@ msgid "Follow links (tri-state)"
 msgstr "Перайдзіце па спасылках (тры штаты)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Шрыфт не змяшчае сапраўдных прозвішчаў."
+msgstr "Шрыфт не змяшчае сапраўдных назваў гарнітур."
 
 msgid "Font file is empty or missing."
 msgstr "Файл шрыфта пусты або адсутнічае."
@@ -6100,7 +6118,7 @@ msgid "Heal"
 msgstr "Вылечыць"
 
 msgid "Height:"
-msgstr "Рост:"
+msgstr "Вышыня:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -9112,7 +9130,7 @@ msgstr "Уласцівасці / атрыбуты"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Уласнасць"
+msgstr "Уласцівасць"
 
 msgid "Proportional"
 msgstr "Прапарцыянальны"
@@ -14130,6 +14148,7 @@ msgstr "🔗 Падключайцеся"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Выдаліць"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Ачыстка выканана не цалкам: %1"

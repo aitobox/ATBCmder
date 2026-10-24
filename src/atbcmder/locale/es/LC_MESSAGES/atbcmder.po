@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%dB"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d celdas (%d código, %d rebajas)"
+msgstr "%d celdas (%d código, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -969,6 +969,9 @@ msgstr "Añadir..."
 msgid "Add…"
 msgstr "Añadir…"
 
+msgid "Administrator Privileges Required"
+msgstr "Privilegios de administrador requeridos"
+
 msgid "Advanced Capabilities"
 msgstr "Capacidades avanzadas"
 
@@ -1838,8 +1841,8 @@ msgstr ""
 
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
-"No se puede modificar el archivo correcto: protección de solo le"
-"ctura activa"
+"No se puede modificar el archivo derecho: protección de solo lec"
+"tura activa"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -4461,6 +4464,9 @@ msgstr "Expulsar medios"
 msgid "EjectDisk"
 msgstr "Expulsar disco"
 
+msgid "Elevated Operation"
+msgstr "Operación elevada"
+
 msgid "Email file is empty or missing."
 msgstr "El archivo de correo electrónico está vacío o falta."
 
@@ -5692,7 +5698,7 @@ msgid "Follow links (tri-state)"
 msgstr "Siga los enlaces (tri-estatales)"
 
 msgid "Font does not contain any valid family names."
-msgstr "La fuente no contiene ningún apellido válido."
+msgstr "La fuente no contiene ningún nombre de familia válido."
 
 msgid "Font file is empty or missing."
 msgstr "El archivo de fuente está vacío o falta."
@@ -9917,6 +9923,9 @@ msgstr "Ejecutar terminal"
 msgid "Run a complete comparison before synchronizing."
 msgstr "Completa una comparación antes de sincronizar."
 
+msgid "Run as Administrator"
+msgstr "Ejecutar como administrador"
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -10813,7 +10822,7 @@ msgid "Selected %d visible items"
 msgstr "%d elementos visibles seleccionados"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "%s seleccionados:%s (%d × %d, %d celdas)"
+msgstr "Seleccionado %s:%s (%d × %d, %d celdas)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -14234,6 +14243,7 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Eliminar"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "La limpieza no se completó: %1"

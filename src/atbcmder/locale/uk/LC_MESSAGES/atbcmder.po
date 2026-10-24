@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d Б"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d клітинок (%d код, %d уцінка)"
+msgstr "%d клітинок (%d код, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -1816,9 +1816,7 @@ msgid "Cannot modify left file: read-only protection active"
 msgstr "Неможливо змінити лівий файл: активовано захист лише для читання"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr ""
-"Неможливо змінити потрібний файл: активовано захист лише для чит"
-"ання"
+msgstr "Неможливо змінити правий файл: активовано захист лише для читання"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -5640,7 +5638,7 @@ msgid "Follow links (tri-state)"
 msgstr "Перейти за посиланнями (три штати)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Шрифт не містить дійсних прізвищ."
+msgstr "Шрифт не містить дійсних назв гарнітур."
 
 msgid "Font file is empty or missing."
 msgstr "Файл шрифту порожній або відсутній."
@@ -9107,7 +9105,7 @@ msgstr "Властивості / атрибути"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Власність"
+msgstr "Властивість"
 
 msgid "Proportional"
 msgstr "Пропорційний"
@@ -14119,6 +14117,7 @@ msgstr "🔗 Підключайтеся"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Видалити"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Очищення виконано не повністю: %1"

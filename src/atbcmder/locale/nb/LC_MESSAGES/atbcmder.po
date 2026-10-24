@@ -244,6 +244,9 @@ msgstr "&Gå til linje..."
 msgid "&Help"
 msgstr "Hjelp"
 
+msgid "&Hide Details..."
+msgstr "&Skjul detaljer..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "&Horisontal visning"
@@ -284,6 +287,9 @@ msgstr "&Ny fane"
 
 msgid "&No"
 msgstr "Nei"
+
+msgid "&No to All"
+msgstr "&Nei til alle"
 
 msgid "&OK"
 msgstr "OK"
@@ -337,12 +343,18 @@ msgstr "Tilbakestill"
 msgid "&Reset Zoom"
 msgstr "&Tilbakestill zoom"
 
+msgid "&Restore Defaults"
+msgstr "&Gjenopprett standardinnstillinger"
+
 msgid "&Retry"
 msgstr "Prøv igjen"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Lagre"
+
+msgid "&Save All"
+msgstr "&Lagre alle"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -363,6 +375,9 @@ msgstr "&Søk..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "&Vis"
+
+msgid "&Show Details..."
+msgstr "&Vis detaljer..."
 
 msgid "&Start Search"
 msgstr "&Start søk"
@@ -404,6 +419,9 @@ msgstr "&Wordbryting"
 
 msgid "&Yes"
 msgstr "Ja"
+
+msgid "&Yes to All"
+msgstr "&Ja til alle"
 
 msgid "(Document contains no readable content)"
 msgstr "(Dokumentet inneholder ikke lesbart innhold)"
@@ -14053,6 +14071,7 @@ msgstr "🔗 Koble til"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Slett"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Oppryddingen ble ikke fullført: %1"

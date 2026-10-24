@@ -61,7 +61,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d komórek (kod%d, przecena %d)"
+msgstr "%d komórek (%d kod, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -9128,7 +9128,7 @@ msgstr "Właściwości / atrybuty"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Własność"
+msgstr "Właściwość"
 
 msgid "Proportional"
 msgstr "Proporcjonalne"
@@ -14149,6 +14149,7 @@ msgstr "🔗 Połącz"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Usuń"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Czyszczenie nie zostało w pełni ukończone: %1"

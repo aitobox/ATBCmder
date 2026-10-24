@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d células (%d código, %d redução)"
+msgstr "%d células (%d código, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -246,6 +246,9 @@ msgstr "&Vá para a linha..."
 msgid "&Help"
 msgstr "Ajuda"
 
+msgid "&Hide Details..."
+msgstr "&Ocultar detalhes..."
+
 #: src/atbcmder/ui/main_window.py:1592
 msgid "&Horizontal Panels Mode"
 msgstr "Modo Painéis &horizontais"
@@ -286,6 +289,9 @@ msgstr "&Novo separador"
 
 msgid "&No"
 msgstr "Não"
+
+msgid "&No to All"
+msgstr "&Não para todos"
 
 msgid "&OK"
 msgstr "OK"
@@ -339,12 +345,18 @@ msgstr "Repor"
 msgid "&Reset Zoom"
 msgstr "&Redefinir zoom"
 
+msgid "&Restore Defaults"
+msgstr "&Restaurar padrões"
+
 msgid "&Retry"
 msgstr "Repetir"
 
 #: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "Guardar"
+
+msgid "&Save All"
+msgstr "&Salvar tudo"
 
 #: src/atbcmder/ui/main_window.py:1669
 msgid "&Save Tabs to File"
@@ -365,6 +377,9 @@ msgstr "&Procurar..."
 #: src/atbcmder/ui/main_window.py:1488
 msgid "&Show"
 msgstr "Mo&strar"
+
+msgid "&Show Details..."
+msgstr "&Mostrar detalhes..."
 
 msgid "&Start Search"
 msgstr "&Iniciar pesquisa"
@@ -406,6 +421,9 @@ msgstr "&Quebra de palavras"
 
 msgid "&Yes"
 msgstr "Sim"
+
+msgid "&Yes to All"
+msgstr "&Sim para todos"
 
 msgid "(Document contains no readable content)"
 msgstr "(O documento não contém conteúdo legível)"
@@ -1839,7 +1857,7 @@ msgstr ""
 
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
-"Não é possível modificar o arquivo correto: proteção somente lei"
+"Não é possível modificar o arquivo direito: proteção somente lei"
 "tura ativa"
 
 #: src/atbcmder/ui/archive_dlg.py:340
@@ -14183,6 +14201,7 @@ msgstr "🔗 Conecte-se"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "A limpeza não foi concluída: %1"

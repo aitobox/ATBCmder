@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d 字节"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d 個儲存格（%d 個代碼，%d 個降價）"
+msgstr "%d 個儲存格（%d 個程式碼，%d 個 Markdown）"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -741,9 +741,9 @@ msgid ""
 "much for your patience, dear user!"
 msgstr ""
 "ATBCmder 需要您的許可才能存取以下位置：\n%s\n\n💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\"
-"\n1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes)」：一勞"
-"永逸解除 App Store 沙盒對全盤各目錄的存取限制。\n\n雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合"
-"蘋果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
+"n1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes)」：一勞永"
+"逸解除 App Store 沙盒對全盤各目錄的存取限制。\n\n雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋"
+"果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "ATBSys 橋接程式無法使用。"
@@ -920,6 +920,9 @@ msgstr "添加..."
 
 msgid "Add…"
 msgstr "新增…"
+
+msgid "Administrator Privileges Required"
+msgstr "需要管理員權限"
 
 msgid "Advanced Capabilities"
 msgstr "先進的功能"
@@ -1726,10 +1729,10 @@ msgid "Cannot load image:\n%s"
 msgstr "无法加载圖片：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
-msgstr "无法修改左侧文件：只读保护已激活"
+msgstr "無法修改左側檔案：唯讀保護已啟用"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "無法修改正確的檔案：只讀保護已激活"
+msgstr "無法修改右側檔案：唯讀保護已啟用"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -1800,7 +1803,7 @@ msgid "Category"
 msgstr "類別"
 
 msgid "Cell %s%s"
-msgstr "細胞%s%s"
+msgstr "儲存格 %s%s"
 
 msgid "Center"
 msgstr "居中"
@@ -1948,6 +1951,9 @@ msgstr "經典風格"
 
 msgid "Clean Selected"
 msgstr "清理選取項目"
+
+msgid "Clean System Junk"
+msgstr "清理系統垃圾"
 
 msgid "Clean System..."
 msgstr "系統清理..."
@@ -2773,7 +2779,7 @@ msgid "Copy Buffer"
 msgstr "複製缓冲区"
 
 msgid "Copy Cell Value"
-msgstr "複製單元格值"
+msgstr "複製儲存格值"
 
 msgid "Copy DDL (Schema)"
 msgstr "複製 DDL（架構）"
@@ -2811,7 +2817,7 @@ msgid "Copy Full Paths to Clipboard"
 msgstr "複製完整路徑到剪贴板"
 
 msgid "Copy Key"
-msgstr "複製鑰匙"
+msgstr "複製鍵名"
 
 msgid "Copy Left -> Right (%d %s)"
 msgstr "從左複製到右 (%d %s)"
@@ -4014,7 +4020,7 @@ msgid "Drive"
 msgstr "驅動器"
 
 msgid "Drive and Volume Selector"
-msgstr "驅動器和音量選擇器"
+msgstr "磁碟與磁碟區選擇器"
 
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
@@ -4269,6 +4275,9 @@ msgstr "弹出媒体"
 #: src/atbcmder/core/commands/dummy_i18n.py:89
 msgid "EjectDisk"
 msgstr "弹出磁盘"
+
+msgid "Elevated Operation"
+msgstr "提權操作"
 
 msgid "Email file is empty or missing."
 msgstr "電子郵件檔案為空或遺失。"
@@ -5473,7 +5482,7 @@ msgid "Follow links (tri-state)"
 msgstr "跟随链接 (三态)"
 
 msgid "Font does not contain any valid family names."
-msgstr "字體不包含任何有效的姓氏。"
+msgstr "字型不包含任何有效的字型名稱。"
 
 msgid "Font file is empty or missing."
 msgstr "字體檔案為空或遺失。"
@@ -5912,7 +5921,7 @@ msgid "Heal"
 msgstr "修圖"
 
 msgid "Height:"
-msgstr "身高："
+msgstr "高度："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -7069,6 +7078,9 @@ msgstr "在最近...内修改:"
 msgid "Modified:"
 msgstr "修改时间:"
 
+msgid "Mole Bridge Unavailable"
+msgstr "特權服務橋接不可用"
+
 msgid ""
 "Monitor real-time CPU, RAM, and network status in the toolbar ca"
 "psule. Click the capsule or select Tools → System Status... (or "
@@ -7107,6 +7119,9 @@ msgstr "移動"
 
 msgid "Move / Rename"
 msgstr "移動 / 重新命名"
+
+msgid "Move 3 items to Trash?"
+msgstr "將 3 個項目移至垃圾桶？"
 
 #: src/atbcmder/ui/options/page_hotlist.py:45
 #: src/atbcmder/ui/options/page_toolbar.py:216
@@ -7559,7 +7574,7 @@ msgid "No Subtitles Available"
 msgstr "无可用的字幕"
 
 msgid "No Table Selected"
-msgstr "未選擇桌子"
+msgstr "未選擇資料表"
 
 msgid "No Tasks in Queue #%d"
 msgstr "隊列 #%d 中沒有任務"
@@ -8826,7 +8841,7 @@ msgstr "屬性 / 屬性"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "財產"
+msgstr "屬性"
 
 msgid "Proportional"
 msgstr "等比例"
@@ -9546,6 +9561,9 @@ msgstr "运行終端"
 
 msgid "Run a complete comparison before synchronizing."
 msgstr "請先完成完整比對，再開始同步。"
+
+msgid "Run as Administrator"
+msgstr "以管理員身分執行"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -10347,7 +10365,7 @@ msgid "Selected %d visible items"
 msgstr "已選擇 %d 个可见項目"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "選定的%s：%s（%d × %d，%d 個儲存格）"
+msgstr "已選區域 %s:%s（%d × %d，%d 個儲存格）"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -10648,6 +10666,9 @@ msgstr "顯示按钮"
 #: src/atbcmder/ui/options/page_hotkeys.py:81
 msgid "Show Caret"
 msgstr "顯示游標"
+
+msgid "Show Check Boxes"
+msgstr "顯示核取方塊"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Show Checkboxes"
@@ -12014,6 +12035,15 @@ msgid ""
 msgstr ""
 "無法確認主機 '{host}' 的真實性。\n\n金鑰類型: {key_type}\n指紋: {fp}\n\n您想連線並信任該主"
 "機嗎？\n金鑰將儲存到 ~/.ssh/known_hosts。"
+
+msgid ""
+"The authenticity of host '{host}' cannot be established.\n{key_t"
+"ype} key fingerprint is {fingerprint}.\n\nAre you sure you want "
+"to continue connecting and trust this host?\nThe key will be sav"
+"ed to {known_hosts}."
+msgstr ""
+"無法確認主機 '{host}' 的真實性。\n{key_type} 金鑰指紋為 {fingerprint}。\n\n您確定要繼續"
+"連線並信任該主機嗎？\n金鑰將儲存到 {known_hosts}。"
 
 msgid ""
 "The backup file will contain UNENCRYPTED connection passwords an"
@@ -13388,7 +13418,7 @@ msgid "hostname or IP"
 msgstr "主机名或 IP"
 
 msgid "iCloud Drive"
-msgstr "i雲端碟"
+msgstr "iCloud 雲端硬碟"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13631,6 +13661,7 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 刪除"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "清理未全部完成：%1"

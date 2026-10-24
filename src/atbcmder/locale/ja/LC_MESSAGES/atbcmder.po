@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%dB"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d セル (%d コード、%d マークダウン)"
+msgstr "%d セル (%d コード、%d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -935,6 +935,9 @@ msgstr "追加…"
 msgid "Add…"
 msgstr "追加…"
 
+msgid "Administrator Privileges Required"
+msgstr "必要な管理者権限"
+
 msgid "Advanced Capabilities"
 msgstr "高度な機能"
 
@@ -1751,10 +1754,10 @@ msgid "Cannot load image:\n%s"
 msgstr "画像を読み込めません：\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
-msgstr "左側のファイルを変更できません: 読み取り専用保護がアクティブです"
+msgstr "左側のファイルを変更できません: 読み取り専用保護が有効です"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "正しいファイルを変更できません: 読み取り専用保護がアクティブです"
+msgstr "右側のファイルを変更できません: 読み取り専用保護が有効です"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -2839,7 +2842,7 @@ msgid "Copy Full Paths to Clipboard"
 msgstr "フルパスをクリップボードにコピー"
 
 msgid "Copy Key"
-msgstr "キーをコピーする"
+msgstr "キーをコピー"
 
 msgid "Copy Left -> Right (%d %s)"
 msgstr "左から右へコピー (%d %s)"
@@ -4041,7 +4044,7 @@ msgid "Drive"
 msgstr "ドライブ"
 
 msgid "Drive and Volume Selector"
-msgstr "ドライブとボリュームセレクター"
+msgstr "ドライブとボリュームの選択"
 
 #: src/atbcmder/ui/copy_dialog.py:186
 #: src/atbcmder/ui/options/page_operations.py:152
@@ -4297,6 +4300,9 @@ msgstr "メディアの取り出し"
 #: src/atbcmder/core/commands/dummy_i18n.py:89
 msgid "EjectDisk"
 msgstr "ディスクの取り出し"
+
+msgid "Elevated Operation"
+msgstr "高度な操作"
 
 msgid "Email file is empty or missing."
 msgstr "電子メール ファイルが空であるか、見つかりません。"
@@ -5505,7 +5511,7 @@ msgid "Follow links (tri-state)"
 msgstr "リンクをたどる (トライステート)"
 
 msgid "Font does not contain any valid family names."
-msgstr "フォントには有効なファミリー名が含まれていません。"
+msgstr "フォントに有効なフォントファミリー名が含まれていません。"
 
 msgid "Font file is empty or missing."
 msgstr "フォント ファイルが空であるか、見つかりません。"
@@ -5951,7 +5957,7 @@ msgid "Heal"
 msgstr "レタッチ"
 
 msgid "Height:"
-msgstr "身長:"
+msgstr "高さ:"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -9603,6 +9609,9 @@ msgstr "ターミナルの実行"
 msgid "Run a complete comparison before synchronizing."
 msgstr "同期する前に、比較を最後まで完了してください。"
 
+msgid "Run as Administrator"
+msgstr "管理者として実行"
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -10443,7 +10452,7 @@ msgid "Selected %d visible items"
 msgstr "%d 個の表示アイテムを選択しました"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "選択された %s:%s (%d × %d、%d セル)"
+msgstr "選択範囲 %s:%s (%d × %d、%d セル)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -13502,7 +13511,7 @@ msgid "hostname or IP"
 msgstr "ホスト名またはIP"
 
 msgid "iCloud Drive"
-msgstr "iCloudドライブ"
+msgstr "iCloud Drive"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13751,6 +13760,7 @@ msgstr "🔗 接続する"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 削除"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "クリーンアップを完了できませんでした: %1"

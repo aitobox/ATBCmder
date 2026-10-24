@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 from .spreadsheet_panel import VirtualSpreadsheetModel
@@ -392,7 +392,7 @@ class SqlitePanel(BaseViewerPanel):
 
         except (sqlite3.DatabaseError, sqlite3.OperationalError, Exception) as e:
             _log.warning("Failed to read SQLite database %s: %s", filepath, e)
-            self._show_error(tr("Could not open SQLite database: %s") % str(e))
+            self._show_error(safe_tr("Could not open SQLite database: %s", str(e)))
             self._release_data_source()
             self._load_empty_table()
 
@@ -445,7 +445,7 @@ class SqlitePanel(BaseViewerPanel):
 
         self.table_title_label.setText(f"{table_name} ({obj_type.upper()})")
         if row_count >= 0:
-            self.row_count_label.setText(tr("%d rows") % row_count)
+            self.row_count_label.setText(safe_tr("%d rows", row_count))
         else:
             self.row_count_label.setText("")
 
@@ -494,7 +494,7 @@ class SqlitePanel(BaseViewerPanel):
 
         except Exception as e:
             _log.warning("Failed to query table %s: %s", table_name, e)
-            self._show_error(tr("Error loading table data: %s") % str(e))
+            self._show_error(safe_tr("Error loading table data: %s", str(e)))
             self._load_empty_table()
 
     def _load_empty_table(self) -> None:

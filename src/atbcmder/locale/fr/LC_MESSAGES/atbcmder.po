@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d B"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d cellules (%d code, %d démarque)"
+msgstr "%d cellules (%d code, %d Markdown)"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -974,6 +974,9 @@ msgstr "Ajouter..."
 msgid "Add…"
 msgstr "Ajouter…"
 
+msgid "Administrator Privileges Required"
+msgstr "Privilèges d'administrateur requis"
+
 msgid "Advanced Capabilities"
 msgstr "Capacités avancées"
 
@@ -1847,13 +1850,13 @@ msgstr "Impossible de charger l'image :\n%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr ""
-"Impossible de modifier le fichier de gauche : protection en lect"
-"ure seule active"
+"Impossible de modifier le fichier gauche : protection en lecture"
+" seule active"
 
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
-"Impossible de modifier le bon fichier : protection en lecture se"
-"ule active"
+"Impossible de modifier le fichier droit : protection en lecture "
+"seule active"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -4487,6 +4490,9 @@ msgstr "Éjecter le média"
 msgid "EjectDisk"
 msgstr "Éjecter le disque"
 
+msgid "Elevated Operation"
+msgstr "Opération élevée"
+
 msgid "Email file is empty or missing."
 msgstr "Le fichier e-mail est vide ou manquant."
 
@@ -5722,7 +5728,7 @@ msgid "Follow links (tri-state)"
 msgstr "Suivre les liens (tri-état)"
 
 msgid "Font does not contain any valid family names."
-msgstr "La police ne contient aucun nom de famille valide."
+msgstr "La police ne contient aucun nom de famille de police valide."
 
 msgid "Font file is empty or missing."
 msgstr "Le fichier de police est vide ou manquant."
@@ -9948,6 +9954,9 @@ msgstr "Exécuter le terminal"
 msgid "Run a complete comparison before synchronizing."
 msgstr "Effectuez une comparaison complète avant de synchroniser."
 
+msgid "Run as Administrator"
+msgstr "Exécuter en tant qu'administrateur"
+
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
 msgid "Run in terminal"
@@ -10845,7 +10854,7 @@ msgid "Selected %d visible items"
 msgstr "%d éléments visibles sélectionnés"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "%s sélectionné : %s (%d × %d, %d cellules)"
+msgstr "Sélection %s:%s (%d × %d, %d cellules)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -14280,6 +14289,7 @@ msgstr "🔗 Connectez-vous"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Supprimer"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Le nettoyage n’a pas été entièrement effectué : %1"

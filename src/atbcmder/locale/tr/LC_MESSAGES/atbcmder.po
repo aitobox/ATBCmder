@@ -1821,7 +1821,7 @@ msgid "Cannot modify left file: read-only protection active"
 msgstr "Soldaki dosya değiştirilemiyor: salt okunur koruma etkin"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "Doğru dosya değiştirilemiyor: salt okunur koruma etkin"
+msgstr "Sağdaki dosya değiştirilemiyor: salt okunur koruma etkin"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -9113,7 +9113,7 @@ msgstr "Özellikler / nitelikler"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Mülkiyet"
+msgstr "Özellik"
 
 msgid "Proportional"
 msgstr "Orantılı"
@@ -14125,6 +14125,7 @@ msgstr "🔗 Bağlan"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Sil"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Temizleme tamamlanamadı: %1"

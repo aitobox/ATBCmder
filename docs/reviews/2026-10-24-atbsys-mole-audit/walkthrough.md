@@ -69,4 +69,8 @@ Go overlay 的路径映射可参考 `test_status_regressions.py` 和 `test_unins
 
 ## Git 交付
 
-修正在 `codex/mole-sync-fixes` 分支整理为本地提交。保留已有的 `27c5ed17`（同步 Mole 的用户提交）及与本轮无关的工作区修改。`main` 另有版本 2.4.1 和 CSV/i18n 提交；本轮验证针对当前修正分支，未发布远端或合并其他分支。
+修正在 `codex/mole-sync-fixes` 分支整理为提交 `46768789`，保留已有的 `27c5ed17`（同步 Mole 的用户提交）及与本轮无关的工作区修改。应用户要求提交 PR 时，已合并 `origin/main` 的版本 2.4.1 和 CSV/i18n 更新（`a9a80ced`）；逐条验证 main 的翻译没有丢失，再加入本轮 11 条文案并重新编译 31 个 MO。合并后的回归结果记录于下方。
+
+- 系统工具审计、bridge/schema/UI/沙盒/e2e/打包、i18n、CSV/表格/Notebook/SQLite 查看器回归：`273 passed, 2 deselected in 36.01s`。排除项仍为前文已在原始基线单独复现的两个状态组件可见性测试。
+- 再次提取翻译：3322 个唯一字符串，0 条警告；所有 main 的原有 PO 译文逐条比对通过，31 个 MO 已重新编译。
+- `src/atbsys-bridge` 相对修正提交 `46768789` 没有变化；Go 1.25 下的全包 race/vet/构建结果保持适用。

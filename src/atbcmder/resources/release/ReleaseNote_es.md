@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.0
+CurrentVersion: 2.4.1
 
 Release Note:
 ===========
+
+## 2.4.1 (2026-10-24)
+
+- Renovación de la interacción de encabezados y divisores de columna al estilo Finder: Incorporación del componente `DividerHeaderView` para los encabezados de lista de archivos, trazando sutiles divisores verticales semitransparentes centrados entre columnas para una separación limpia sin bordes pesados; rediseño de `HeaderResizeCursorController` con una zona de tolerancia de 8 px y separación nítida entre la ordenación por clic y el redimensionamiento, eliminando parpadeos del cursor y conflictos de gestos
+- Optimización de rendimiento y prevención de bloqueos al cancelar en Preferencias: Optimización de la lógica de cierre del diálogo de opciones, revirtiendo el tema global únicamente si se modificó realmente durante la vista previa; evita el recálculo masivo de hojas de estilo y el repintado innecesario de todos los controles de la interfaz al descartar la configuración sin cambios de tema
+- Actualización de iconos de alta resolución y corrección del empaquetado en macOS: Actualización de los recursos gráficos del logotipo oficial a mayor nitidez; corrección de un error en los scripts de compilación de DMG / PKG y Nuitka donde `AppIcon.icns` se eliminaba por error durante la limpieza; soporte de detección adaptativa desde `.app/Contents/Resources/` para garantizar la correcta visualización del icono en el Dock y Finder
 
 ## 2.4.0 (2026-10-23)
 

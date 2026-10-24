@@ -5655,7 +5655,7 @@ msgid "Follow links (tri-state)"
 msgstr "Slijedite veze (tri države)"
 
 msgid "Font does not contain any valid family names."
-msgstr "Font ne sadrži valjana prezimena."
+msgstr "Font ne sadrži valjane nazive porodice."
 
 msgid "Font file is empty or missing."
 msgstr "Datoteka fonta je prazna ili nedostaje."
@@ -9110,7 +9110,7 @@ msgstr "Svojstva / atributi"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "Vlasništvo"
+msgstr "Svojstvo"
 
 msgid "Proportional"
 msgstr "Proporcionalno"
@@ -14125,6 +14125,7 @@ msgstr "🔗 Povežite se"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Izbriši"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "Čišćenje nije u potpunosti dovršeno: %1"

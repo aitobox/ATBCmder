@@ -60,7 +60,7 @@ msgid "%d B"
 msgstr "%d 字节"
 
 msgid "%d cells (%d code, %d markdown)"
-msgstr "%d 个单元格（%d 个代码，%d 个降价）"
+msgstr "%d 个单元格（%d 个代码，%d 个 Markdown）"
 
 #: src/atbcmder/ui/diff_viewer.py:280
 msgid "%d differences"
@@ -1742,7 +1742,7 @@ msgid "Cannot modify left file: read-only protection active"
 msgstr "无法修改左侧文件：只读保护已激活"
 
 msgid "Cannot modify right file: read-only protection active"
-msgstr "无法修改正确的文件：只读保护已激活"
+msgstr "无法修改右侧文件：只读保护已激活"
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
@@ -1813,7 +1813,7 @@ msgid "Category"
 msgstr "类别"
 
 msgid "Cell %s%s"
-msgstr "细胞%s%s"
+msgstr "单元格 %s%s"
 
 msgid "Center"
 msgstr "居中"
@@ -1964,6 +1964,9 @@ msgstr "清理项目分类"
 
 msgid "Clean Selected"
 msgstr "清理所选项"
+
+msgid "Clean System Junk"
+msgstr "清理系统垃圾"
 
 msgid "Clean System..."
 msgstr "系统清理..."
@@ -2825,7 +2828,7 @@ msgid "Copy Full Paths to Clipboard"
 msgstr "复制完整路径到剪贴板"
 
 msgid "Copy Key"
-msgstr "复制钥匙"
+msgstr "复制键名"
 
 msgid "Copy Left -> Right (%d %s)"
 msgstr "从左复制到右 (%d %s)"
@@ -4298,6 +4301,9 @@ msgstr "弹出媒体"
 msgid "EjectDisk"
 msgstr "弹出磁盘"
 
+msgid "Elevated Operation"
+msgstr "高架操作"
+
 msgid "Email file is empty or missing."
 msgstr "电子邮件文件为空或丢失。"
 
@@ -5501,7 +5507,7 @@ msgid "Follow links (tri-state)"
 msgstr "跟随链接 (三态)"
 
 msgid "Font does not contain any valid family names."
-msgstr "字体不包含任何有效的姓氏。"
+msgstr "字体不包含任何有效的字体名称。"
 
 msgid "Font file is empty or missing."
 msgstr "字体文件为空或丢失。"
@@ -5940,7 +5946,7 @@ msgid "Heal"
 msgstr "修图"
 
 msgid "Height:"
-msgstr "身高："
+msgstr "高度："
 
 #: src/atbcmder/ui/options/page_hotkeys.py:53
 msgid "Help"
@@ -7113,7 +7119,7 @@ msgid "Modified:"
 msgstr "修改时间:"
 
 msgid "Mole Bridge Unavailable"
-msgstr "Mole Bridge 服务不可用"
+msgstr "特权服务桥接不可用"
 
 msgid ""
 "Monitor real-time CPU, RAM, and network status in the toolbar ca"
@@ -7153,6 +7159,9 @@ msgstr "移动"
 
 msgid "Move / Rename"
 msgstr "移动 / 重命名"
+
+msgid "Move 3 items to Trash?"
+msgstr "将 3 个项目移至废纸篓？"
 
 #: src/atbcmder/ui/options/page_hotlist.py:45
 #: src/atbcmder/ui/options/page_toolbar.py:216
@@ -7607,7 +7616,7 @@ msgid "No Subtitles Available"
 msgstr "无可用的字幕"
 
 msgid "No Table Selected"
-msgstr "未选择桌子"
+msgstr "未选择数据表"
 
 msgid "No Tasks in Queue #%d"
 msgstr "队列 #%d 中没有任务"
@@ -8020,6 +8029,18 @@ msgstr ""
 "中勾选：files.metadata.read、files.content.read、files.content.write、a"
 "ccount_info.read；\n在 Settings（设置）标签页中添加重定向 URI：http://127.0.0.1:"
 "53682/callback；\n复制生成的 App Key 和 App Secret 即可。"
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.go"
+"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
+"in your project;\nClick Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\nCopy the generated Clie"
+"nt ID and Client Secret."
+msgstr ""
+"打开 [Google Cloud Console 凭据管理](https://console.cloud.google.com/"
+"apis/credentials)；\n确保已在项目中启用了 Google Drive API；\n点击 创建凭据 -> OAu"
+"th 客户端 ID；\n应用类型选择 桌面应用 (Desktop app)；\n创建后复制生成的 客户端 ID 和 客户端密钥 "
+"即可。"
 
 msgid ""
 "Open [Google Cloud Console Credentials](https://console.cloud.go"
@@ -8878,7 +8899,7 @@ msgstr "属性 / 属性"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:130
 msgid "Property"
-msgstr "财产"
+msgstr "属性"
 
 msgid "Proportional"
 msgstr "等比例"
@@ -10421,7 +10442,7 @@ msgid "Selected %d visible items"
 msgstr "已选择 %d 个可见项目"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
-msgstr "选定的%s：%s（%d × %d，%d 个单元格）"
+msgstr "已选区域 %s:%s（%d × %d，%d 个单元格）"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:251
 #: src/atbcmder/ui/editor/status_bar.py:370
@@ -10722,6 +10743,9 @@ msgstr "显示按钮"
 #: src/atbcmder/ui/options/page_hotkeys.py:81
 msgid "Show Caret"
 msgstr "显示光标"
+
+msgid "Show Check Boxes"
+msgstr "显示复选框"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Show Checkboxes"
@@ -12106,6 +12130,15 @@ msgstr ""
 "机吗？\n密钥将保存到 ~/.ssh/known_hosts。"
 
 msgid ""
+"The authenticity of host '{host}' cannot be established.\n{key_t"
+"ype} key fingerprint is {fingerprint}.\n\nAre you sure you want "
+"to continue connecting and trust this host?\nThe key will be sav"
+"ed to {known_hosts}."
+msgstr ""
+"无法确认主机 '{host}' 的真实性。\n{key_type} 密钥指纹为 {fingerprint}。\n\n您确定要继续"
+"连接并信任该主机吗？\n密钥将保存到 {known_hosts}。"
+
+msgid ""
 "The backup file will contain UNENCRYPTED connection passwords an"
 "d cloud tokens.\n\nAnyone with access to this file will be able "
 "to read these credentials.\n\nAre you sure you want to proceed w"
@@ -13487,7 +13520,7 @@ msgid "hostname or IP"
 msgstr "主机名或 IP"
 
 msgid "iCloud Drive"
-msgstr "i云盘"
+msgstr "iCloud 云盘"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:239
 msgid "item"
@@ -13730,6 +13763,7 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 删除"
+
 
 msgid "Cleanup was incomplete: %1"
 msgstr "清理未全部完成：%1"

@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.0
+CurrentVersion: 2.4.1
 
 Release Note:
 ===========
+
+## 2.4.1 (2026-10-24)
+
+- Header Interaction Overhaul & Finder-Style Column Dividers: Introduced a dedicated `DividerHeaderView` for file table headers, drawing subtle, inset vertical hairline dividers centered between columns for crisp visual separation without bulky borders; overhauled `HeaderResizeCursorController` with an 8px forgiving hit-test zone and clean gesture separation between column sorting and resizing, eliminating cursor flicker and drag-handle conflicts
+- Options Dialog Theme Anti-Jitter & Performance Optimization: Refined cancel/rejection behavior in the Options dialog so global theme rollback is only invoked if the active theme was actually modified during preview; eliminates redundant stylesheet recompilation and polish passes across all UI widgets when dismissing preferences without theme changes, removing modal close stutters
+- High-Resolution App Icons & macOS Packaging Pipeline Fix: Updated higher-resolution official logo assets; fixed an issue in macOS DMG/PKG and Nuitka build scripts where `AppIcon.icns` was inadvertently pruned during asset cleanup; expanded icon discovery to resolve directly from standard `.app/Contents/Resources/AppIcon.icns`, guaranteeing crisp icon rendering in the Dock and Finder
 
 ## 2.4.0 (2026-10-23)
 

@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.0
+CurrentVersion: 2.4.1
 
 Release Note:
 ===========
+
+## 2.4.1 (2026-10-24)
+
+- Refonte des interactions d'en-tête et séparateurs de colonnes style Finder : Intégration d'un composant `DividerHeaderView` dédié aux en-têtes de listes de fichiers, traçant de fins séparateurs verticaux translucides centrés entre les colonnes pour une délimitation nette sans bordures lourdes ; révision complète de `HeaderResizeCursorController` avec une zone de tolérance de 8 px et une séparation rigoureuse entre le tri par clic et le redimensionnement par glisser, éliminant les scintillements de curseur et les conflits de gestes
+- Optimisation des performances et anti-saccade à l'annulation dans les Préférences : Amélioration de la fermeture de la boîte de dialogue des options, n'exécutant la réinitialisation globale du thème que si celui-ci a réellement été modifié durant l'aperçu en direct ; supprime la recompilation inutile de la feuille de style globale et le rafraîchissement lourd de tous les composants lors de l'annulation sans changement de thème
+- Icônes haute résolution et fiabilisation de la chaîne de compilation macOS : Mise à jour des logos officiels vers des versions graphiques haute fidélité ; correction d'une anomalie dans les scripts de packaging DMG / PKG et Nuitka supprimant accidentellement `AppIcon.icns` lors du nettoyage ; prise en charge de la détection adaptative depuis `.app/Contents/Resources/`, assurant un affichage net des icônes dans le Dock et le Finder
 
 ## 2.4.0 (2026-10-23)
 

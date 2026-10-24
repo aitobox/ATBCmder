@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.0
+CurrentVersion: 2.4.1
 
 Release Note:
 ===========
+
+## 2.4.1 (2026-10-24)
+
+- Überarbeitung der Tabellenkopf-Interaktion & Spaltentrenner im Finder-Stil: Einführung einer dedizierten `DividerHeaderView` für Dateilistenköpfe mit dezenten, vertikal zentrierten Haarlinientrennern zwischen den Spalten für eine saubere visuelle Trennung ohne massive Rahmen; Neugestaltung des `HeaderResizeCursorController` mit einer fehlertoleranten 8px-Trefferzone und strikter Trennung von Spaltensortierung und Größenänderung, wodurch Cursorflackern und Ziehkonflikte beseitigt werden
+- Stil-Entprellung und Performance-Optimierung beim Abbrechen im Einstellungsdialog: Verfeinerung des Abbruchverhaltens in den Einstellungen, sodass ein globales Zurücksetzen des Themes nur noch dann ausgeführt wird, wenn das Theme während der Vorschau tatsächlich geändert wurde; verhindert aufwendige Neukompilierungen von Stylesheets und unnötiges Polieren aller UI-Widgets beim Schließen der Einstellungen ohne Theme-Änderungen
+- Aktualisierung hochauflösender App-Icons & Behebung der macOS-Packaging-Pipeline: Aktualisierung der offiziellen Logo-Grafiken auf hochauflösende Assets; Behebung eines Problems in macOS DMG-/PKG- und Nuitka-Build-Skripten, durch das `AppIcon.icns` bei Bereinigungsschritten versehentlich entfernt wurde; automatische Erkennung aus dem Standardpfad `.app/Contents/Resources/` gewährleistet gestochen scharfe Symbole im Dock und Finder
 
 ## 2.4.0 (2026-10-23)
 

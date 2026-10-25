@@ -2486,6 +2486,7 @@ class FilePanel(QWidget):
     ) -> QMenu:
         """Create directory/file context menu for FilePanel without displaying it."""
         from PySide6.QtWidgets import QMenu
+        from .utils import get_action_icon
         window = self.window()
         menu = QMenu(self)
         dir_to_analyze: str | None = target_path
@@ -2498,47 +2499,52 @@ class FilePanel(QWidget):
                     dir_to_analyze = entry.path
 
         if not background:
-            act_open = menu.addAction(tr("Open"))
+            act_open = menu.addAction(get_action_icon("cm_Execute", "document-open"), tr("Open"))
             if hasattr(window, "cmd_Execute"):
                 act_open.triggered.connect(window.cmd_Execute)
 
             menu.addSeparator()
-            act_mkdir = menu.addAction(tr("New Folder"))
+            act_mkdir = menu.addAction(get_action_icon("cm_MakeDir"), tr("New Folder"))
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
 
-            act_newfile = menu.addAction(tr("New File"))
+            act_newfile = menu.addAction(get_action_icon("cm_EditNew", "document-new"), tr("New File"))
             act_newfile.setShortcut(QKeySequence("Shift+F4"))
             act_newfile.triggered.connect(self.cmd_EditNew)
 
             if dir_to_analyze:
                 menu.addSeparator()
-                act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
+                act_analyze = menu.addAction(get_action_icon("cm_CalculateSpace"), tr("Analyze Disk Usage..."))
                 act_analyze.triggered.connect(lambda: self.analyze_disk_usage(dir_to_analyze))
 
             menu.addSeparator()
-            act_props = menu.addAction(tr("Properties"))
+            act_props = menu.addAction(get_action_icon("cm_FileProperties"), tr("Properties"))
             if hasattr(window, "cmd_FileProperties"):
                 act_props.triggered.connect(window.cmd_FileProperties)
         else:
-            act_refresh = menu.addAction(tr("Refresh"))
+            act_refresh = menu.addAction(get_action_icon("cm_Refresh"), tr("Refresh"))
             if hasattr(window, "cmd_Refresh"):
                 act_refresh.triggered.connect(window.cmd_Refresh)
 
             menu.addSeparator()
-            act_mkdir = menu.addAction(tr("New Folder"))
+            act_mkdir = menu.addAction(get_action_icon("cm_MakeDir"), tr("New Folder"))
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
 
-            act_newfile = menu.addAction(tr("New File"))
+            act_newfile = menu.addAction(get_action_icon("cm_EditNew", "document-new"), tr("New File"))
             act_newfile.setShortcut(QKeySequence("Shift+F4"))
             act_newfile.triggered.connect(self.cmd_EditNew)
 
             curr = self.current_model().current_path if self.current_model() else ""
             if curr:
                 menu.addSeparator()
-                act_analyze = menu.addAction(tr("Analyze Disk Usage..."))
+                act_analyze = menu.addAction(get_action_icon("cm_CalculateSpace"), tr("Analyze Disk Usage..."))
                 act_analyze.triggered.connect(lambda: self.analyze_disk_usage(curr))
+
+        menu.addSeparator()
+        act_term = menu.addAction(get_action_icon("cm_RunTerm"), tr("Open System Terminal Here"))
+        if hasattr(window, "cmd_RunTerm"):
+            act_term.triggered.connect(lambda: window.cmd_RunTerm(panel=self))
 
         return menu
 

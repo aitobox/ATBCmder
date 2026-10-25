@@ -38,6 +38,7 @@ type CleanItem struct {
 }
 
 type processReader func(context.Context) ([]byte, error)
+type handleReader func(string, bool) string
 type cleanupEnvironment struct {
 	index           applicationIndex
 	processes       processReader
@@ -139,6 +140,12 @@ func cleanupCandidates(home string, categories []CleanCategory) []cleanupCandida
 }
 
 func scanCleanable(homeDir string, read processReader) (*CleanScanResult, error) {
+	return scanCleanableWithProbe(homeDir, read, openHandleState)
+}
+
+// The classifier accepts a probe so fixture tests do not depend on host process
+// permissions or load. Public scan and execution always use the real probe.
+func scanCleanableWithProbe(homeDir string, read processReader, handles handleReader) (*CleanScanResult, error) {
 	policy, err := safety.NewPolicy(homeDir)
 	if err != nil {
 		return nil, err
@@ -201,7 +208,7 @@ func scanCleanable(homeDir string, read processReader) (*CleanScanResult, error)
 			if err != nil {
 				return err
 			}
-			if err := protectContentsForOwner(home, path, snapshot, len(app.Bundles) > 0); err != nil {
+			if err := protectContentsWithProbe(home, path, snapshot, len(app.Bundles) > 0, handles); err != nil {
 				return err
 			}
 			if err := snapshot.Validate(); err != nil {

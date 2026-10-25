@@ -121,7 +121,9 @@ func TestNoArgs(t *testing.T) {
 }
 
 func TestCleanCommandDryRunJSON(t *testing.T) {
-	cmd := exec.Command("go", "run", ".", "clean", "--dry-run", "--json")
+	tempHome := t.TempDir()
+	t.Setenv("ATBSYS_PLAN_HOME", tempHome)
+	cmd := exec.Command("go", "run", ".", "clean", "--dry-run", "--json", "--home", tempHome)
 	var stdout bytes.Buffer
 	cmd.Stdout = &stdout
 	if err := cmd.Run(); err != nil {
@@ -138,6 +140,13 @@ func TestCleanCommandDryRunJSON(t *testing.T) {
 	cats, ok := res["categories"].([]interface{})
 	if !ok || len(cats) == 0 {
 		t.Errorf("expected non-empty categories list")
+	}
+	planID, ok := res["plan_id"].(string)
+	if !ok || len(planID) != 48 {
+		t.Fatalf("expected a reviewed cleanup plan, got %v", res["plan_id"])
+	}
+	if _, err := os.Stat(filepath.Join(tempHome, ".config", "atbsys", "clean-plans", planID+".json")); err != nil {
+		t.Fatalf("dry-run did not bind its plan to the temporary home: %v", err)
 	}
 }
 

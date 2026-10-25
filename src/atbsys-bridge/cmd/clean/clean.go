@@ -260,6 +260,9 @@ func protectContents(home, path string, snapshot *safety.Snapshot) error {
 	return protectContentsForOwner(home, path, snapshot, false)
 }
 func protectContentsForOwner(home, path string, snapshot *safety.Snapshot, ownerKnown bool) error {
+	return protectContentsWithProbe(home, path, snapshot, ownerKnown, openHandleState)
+}
+func protectContentsWithProbe(home, path string, snapshot *safety.Snapshot, ownerKnown bool, handles handleReader) error {
 	lowerPath := strings.ToLower(path)
 	for _, root := range []string{"Library/Caches/Spotify", "Library/Caches/com.spotify.client", ".cache/spotify", ".cache/huggingface", ".cache/torch", ".cache/lm-studio"} {
 		if safety.Intersects(strings.ToLower(filepath.Join(home, root)), lowerPath) {
@@ -293,14 +296,20 @@ func protectContentsForOwner(home, path string, snapshot *safety.Snapshot, owner
 			}
 		}
 	}
-	return protectActivity(home, path, ownerKnown)
+	return protectActivityWithProbe(home, path, ownerKnown, handles)
 }
 
 // Content is reviewed before removal and its identity checked at every unlink.
 // Periodic probes must not try to reopen files this same operation removed.
 func protectActivity(home, path string, ownerKnown bool) error {
+	return protectActivityWithProbe(home, path, ownerKnown, openHandleState)
+}
+func protectActivityWithProbe(home, path string, ownerKnown bool, handles handleReader) error {
+	if handles == nil {
+		return fmt.Errorf("open-handle probe unavailable")
+	}
 	sensitive := strings.Contains(path, "/Containers/") || strings.Contains(path, "/Google/") || strings.Contains(strings.ToLower(path), "firefox") || strings.Contains(strings.ToLower(path), "safari") || strings.Contains(strings.ToLower(path), "bravesoftware") || strings.Contains(strings.ToLower(path), "edgemac")
-	if state := openHandleState(path, sensitive && !ownerKnown); state != "idle" {
+	if state := handles(path, sensitive && !ownerKnown); state != "idle" {
 		return fmt.Errorf("open-handle state is %s; keeping target", state)
 	}
 	return protectDeno(home, path)

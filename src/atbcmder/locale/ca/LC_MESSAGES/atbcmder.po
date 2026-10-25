@@ -14260,3 +14260,36 @@ msgstr "La desinstal·lació no s’ha completat: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Baixades completades de Homebrew; es conserven les dades de l’API i els fitxers de bloqueig"
+
+msgid "Group by application"
+msgstr "Agrupa per aplicació"
+
+msgid "Group by category"
+msgstr "Agrupa per categoria"
+
+msgid "System and other items"
+msgstr "Sistema i altres elements"
+
+msgid "Unidentified caches"
+msgstr "Memòries cau sense aplicació identificada"
+
+msgid "Application is running"
+msgstr "L’aplicació s’està executant"
+
+msgid "Application state is unknown"
+msgstr "Es desconeix l’estat de l’aplicació"
+
+msgid "Excluded by whitelist"
+msgstr "Protegit per la llista d’exclusions"
+
+msgid "Cannot access this item"
+msgstr "No es pot accedir a aquest element"
+
+msgid "Scan incomplete"
+msgstr "Escaneig incomplet"
+
+msgid "Protected data"
+msgstr "Dades protegides"
+
+msgid "Scan completed. Select items to clean."
+msgstr "L’escaneig ha acabat. Seleccioneu els elements que voleu netejar."

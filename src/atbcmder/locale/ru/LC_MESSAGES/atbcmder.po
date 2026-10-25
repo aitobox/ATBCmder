@@ -14200,3 +14200,36 @@ msgstr "Удаление приложения выполнено не полно
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Завершённые загрузки Homebrew; данные API и файлы блокировки сохраняются"
+
+msgid "Group by application"
+msgstr "Группировать по приложениям"
+
+msgid "Group by category"
+msgstr "Группировать по категориям"
+
+msgid "System and other items"
+msgstr "Система и прочие элементы"
+
+msgid "Unidentified caches"
+msgstr "Кэш с неизвестным владельцем"
+
+msgid "Application is running"
+msgstr "Приложение работает"
+
+msgid "Application state is unknown"
+msgstr "Не удалось определить состояние приложения"
+
+msgid "Excluded by whitelist"
+msgstr "Защищено списком исключений"
+
+msgid "Cannot access this item"
+msgstr "Нет доступа к этому элементу"
+
+msgid "Scan incomplete"
+msgstr "Сканирование не завершено"
+
+msgid "Protected data"
+msgstr "Защищённые данные"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Сканирование завершено. Выберите элементы для очистки."

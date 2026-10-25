@@ -14098,3 +14098,36 @@ msgstr "Avinstalleringa vart ikkje fullført: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Fullførte Homebrew-nedlastingar; API-data og låsefiler vert tekne vare på"
+
+msgid "Group by application"
+msgstr "Grupper etter program"
+
+msgid "Group by category"
+msgstr "Grupper etter kategori"
+
+msgid "System and other items"
+msgstr "System og andre element"
+
+msgid "Unidentified caches"
+msgstr "Mellomlager utan kjent program"
+
+msgid "Application is running"
+msgstr "Programmet køyrer"
+
+msgid "Application state is unknown"
+msgstr "Tilstanden til programmet er ukjend"
+
+msgid "Excluded by whitelist"
+msgstr "Verna av unntakslista"
+
+msgid "Cannot access this item"
+msgstr "Kan ikkje få tilgang til dette elementet"
+
+msgid "Scan incomplete"
+msgstr "Skanninga er ufullstendig"
+
+msgid "Protected data"
+msgstr "Verna data"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Skanninga er fullført. Vel elementa som skal ryddast."

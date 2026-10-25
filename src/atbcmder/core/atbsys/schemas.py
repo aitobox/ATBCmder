@@ -527,6 +527,49 @@ class CleanCategory:
 
 
 @dataclass
+class CleanItem:
+    """One reviewed path, with presentation ownership and fail-closed eligibility."""
+
+    id: str = ""
+    app_id: str = ""
+    app_name: str = ""
+    rule_id: str = ""
+    category_id: str = ""
+    kind: str = "cache"
+    path: str = ""
+    size_bytes: int = 0
+    size_known: bool = False
+    items: int = 0
+    eligibility: str = "kept"
+    reason_code: str = ""
+    risk: str = "safe"
+    selected: bool = False
+    allocations: dict[str, int] = field(default_factory=dict)
+    owners: list[str] = field(default_factory=list)
+
+    @classmethod
+    def from_json(cls, data: Any) -> CleanItem:
+        d = _safe_dict(data) or {}
+        eligible = _safe_str(d.get("eligibility"), "kept")
+        return cls(
+            id=_safe_str(d.get("id")), app_id=_safe_str(d.get("app_id")),
+            app_name=_safe_str(d.get("app_name")), rule_id=_safe_str(d.get("rule_id")),
+            category_id=_safe_str(d.get("category_id")), kind=_safe_str(d.get("kind"), "cache"),
+            path=_safe_str(d.get("path")), size_bytes=max(0, _safe_int(d.get("size_bytes"))),
+            size_known=_safe_bool(d.get("size_known")), items=max(0, _safe_int(d.get("items"))),
+            eligibility=eligible, reason_code=_safe_str(d.get("reason_code")),
+            risk=_safe_str(d.get("risk"), "safe"),
+            selected=eligible == "ready" and _safe_bool(d.get("selected")),
+            allocations={str(k): max(0, _safe_int(v)) for k, v in (_safe_dict(d.get("allocations")) or {}).items()},
+            owners=[str(v) for v in _safe_list(d.get("owners")) if isinstance(v, str)],
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize the protocol fields without dropping kept items or reasons."""
+        return dict(self.__dict__)
+
+
+@dataclass
 class CleanScanResult:
     """Result of dry-run scan across cleanable categories."""
 
@@ -535,6 +578,10 @@ class CleanScanResult:
     total_bytes: int = 0
 
     plan_id: str = ""
+    protocol_version: int = 1
+    items: list[CleanItem] = field(default_factory=list)
+    scan_status: str = "complete"
+    reports: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def human_size(self) -> str:
@@ -553,6 +600,10 @@ class CleanScanResult:
             categories=cats,
             total_bytes=_safe_int(d.get("total_bytes")),
             plan_id=_safe_str(d.get("plan_id")),
+            protocol_version=_safe_int(d.get("protocol_version"), 1),
+            items=[CleanItem.from_json(item) for item in _safe_list(d.get("items")) if isinstance(item, dict)],
+            scan_status=_safe_str(d.get("scan_status"), "complete"),
+            reports=[item for item in _safe_list(d.get("reports")) if isinstance(item, dict)],
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -561,6 +612,10 @@ class CleanScanResult:
             "categories": [c.to_dict() for c in self.categories],
             "total_bytes": self.total_bytes,
             "plan_id": self.plan_id,
+            "protocol_version": self.protocol_version,
+            "items": [item.to_dict() for item in self.items],
+            "scan_status": self.scan_status,
+            "reports": self.reports,
         }
 
 

@@ -14101,3 +14101,36 @@ msgstr "Afinstallationen blev ikke fuldført: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Fuldførte Homebrew-downloads; API-data og låsefiler bevares"
+
+msgid "Group by application"
+msgstr "Gruppér efter program"
+
+msgid "Group by category"
+msgstr "Gruppér efter kategori"
+
+msgid "System and other items"
+msgstr "System og andre elementer"
+
+msgid "Unidentified caches"
+msgstr "Cache uden kendt program"
+
+msgid "Application is running"
+msgstr "Programmet kører"
+
+msgid "Application state is unknown"
+msgstr "Programmets tilstand er ukendt"
+
+msgid "Excluded by whitelist"
+msgstr "Beskyttet af undtagelseslisten"
+
+msgid "Cannot access this item"
+msgstr "Kan ikke få adgang til dette element"
+
+msgid "Scan incomplete"
+msgstr "Scanning er ufuldstændig"
+
+msgid "Protected data"
+msgstr "Beskyttede data"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Scanningen er færdig. Vælg de elementer, der skal ryddes op."

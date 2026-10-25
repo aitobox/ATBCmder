@@ -14326,3 +14326,36 @@ msgstr "Η απεγκατάσταση δεν ολοκληρώθηκε: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Ολοκληρωμένες λήψεις Homebrew· διατηρούνται τα δεδομένα API και τα αρχεία κλειδώματος"
+
+msgid "Group by application"
+msgstr "Ομαδοποίηση ανά εφαρμογή"
+
+msgid "Group by category"
+msgstr "Ομαδοποίηση ανά κατηγορία"
+
+msgid "System and other items"
+msgstr "Σύστημα και άλλα στοιχεία"
+
+msgid "Unidentified caches"
+msgstr "Κρυφές μνήμες άγνωστης εφαρμογής"
+
+msgid "Application is running"
+msgstr "Η εφαρμογή εκτελείται"
+
+msgid "Application state is unknown"
+msgstr "Η κατάσταση της εφαρμογής είναι άγνωστη"
+
+msgid "Excluded by whitelist"
+msgstr "Προστατεύεται από τη λίστα εξαιρέσεων"
+
+msgid "Cannot access this item"
+msgstr "Δεν είναι δυνατή η πρόσβαση σε αυτό το στοιχείο"
+
+msgid "Scan incomplete"
+msgstr "Η σάρωση δεν ολοκληρώθηκε"
+
+msgid "Protected data"
+msgstr "Προστατευμένα δεδομένα"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Η σάρωση ολοκληρώθηκε. Επιλέξτε στοιχεία για καθαρισμό."

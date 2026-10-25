@@ -14246,3 +14246,36 @@ msgstr "Деинсталирането не е завършено изцяло: 
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Завършени изтегляния на Homebrew; данните на API и заключващите файлове се запазват"
+
+msgid "Group by application"
+msgstr "Групиране по приложения"
+
+msgid "Group by category"
+msgstr "Групиране по категории"
+
+msgid "System and other items"
+msgstr "Система и други елементи"
+
+msgid "Unidentified caches"
+msgstr "Кешове с неизвестно приложение"
+
+msgid "Application is running"
+msgstr "Приложението работи"
+
+msgid "Application state is unknown"
+msgstr "Състоянието на приложението е неизвестно"
+
+msgid "Excluded by whitelist"
+msgstr "Защитено от списъка с изключения"
+
+msgid "Cannot access this item"
+msgstr "Няма достъп до този елемент"
+
+msgid "Scan incomplete"
+msgstr "Сканирането е непълно"
+
+msgid "Protected data"
+msgstr "Защитени данни"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Сканирането завърши. Изберете елементи за почистване."

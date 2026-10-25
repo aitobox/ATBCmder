@@ -1,0 +1,242 @@
+"""Application/category projections of one reviewed cleanup selection."""
+from __future__ import annotations
+
+from collections import Counter
+from typing import Callable
+
+from PySide6.QtCore import QSortFilterProxyModel, Qt, Signal
+from PySide6.QtGui import QStandardItem, QStandardItemModel
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QLineEdit, QTreeView, QVBoxLayout, QWidget
+
+from atbcmder.core.atbsys.schemas import CleanItem, CleanScanResult, format_bytes
+from atbcmder.core.i18n import tr
+
+
+def category_name(category: str) -> str:
+    """Translate stable category identifiers rather than application names."""
+    return {
+        "user_caches": tr("User Caches"), "system_logs": tr("System & App Logs"),
+        "browser_caches": tr("Browser Caches"), "trash": tr("Trash"),
+        "homebrew_cache": tr("Homebrew Caches"), "cocoapods_cache": tr("CocoaPods Caches"),
+        "docker_cache": tr("Docker Data & Caches"), "dev_artifacts": tr("Development Artifacts"),
+    }.get(category, tr("System and other items"))
+
+
+def reason_text(code: str) -> str:
+    """Show why a candidate was kept without displaying untranslated Go errors."""
+    return {
+        "app_running": tr("Application is running"), "app_unknown": tr("Application state is unknown"),
+        "whitelisted": tr("Excluded by whitelist"), "unavailable": tr("Cannot access this item"),
+        "scan_incomplete": tr("Scan incomplete"), "changed": tr("Scan again before continuing."),
+    }.get(code, tr("Protected data"))
+
+
+class ApplicationCleanView(QWidget):
+    """Keep selection independent of sorting, searching and grouping."""
+
+    selection_changed = Signal()
+    _ROLE = Qt.ItemDataRole.UserRole
+
+    def __init__(self, excluded: Callable[[str], bool], parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._excluded = excluded
+        self._items: list[CleanItem] = []
+        self._selected: set[str] = set()
+        self._counts: Counter[str] = Counter()
+        self._changing = False
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        controls = QHBoxLayout()
+        self.grouping = QComboBox(self)
+        self.grouping.addItems([tr("Group by application"), tr("Group by category")])
+        self.grouping.currentIndexChanged.connect(self._rebuild)
+        controls.addWidget(self.grouping)
+        self.search = QLineEdit(self)
+        self.search.setPlaceholderText(tr("Search..."))
+        self.search.setClearButtonEnabled(True)
+        controls.addWidget(self.search, 1)
+        layout.addLayout(controls)
+        self.model = QStandardItemModel(self)
+        self.model.itemChanged.connect(self._changed)
+        self.proxy = QSortFilterProxyModel(self)
+        self.proxy.setSourceModel(self.model)
+        self.proxy.setRecursiveFilteringEnabled(True)
+        self.proxy.setAutoAcceptChildRows(True)
+        self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.proxy.setFilterKeyColumn(-1)
+        self.proxy.setSortRole(Qt.ItemDataRole.UserRole + 1)
+        self.search.textChanged.connect(self.proxy.setFilterFixedString)
+        self.tree = QTreeView(self)
+        self.tree.setModel(self.proxy)
+        self.tree.setAlternatingRowColors(True)
+        self.tree.setSortingEnabled(True)
+        self.tree.setUniformRowHeights(True)
+        layout.addWidget(self.tree)
+        self.retranslate_ui()
+
+    def _eligible(self, item: CleanItem) -> bool:
+        return bool(item.id and self._counts[item.id] == 1 and item.path
+                    and item.eligibility == "ready" and item.size_known and not self._excluded(item.path))
+
+    def set_scan(self, scan: CleanScanResult) -> None:
+        """Replace a scan; never reuse selection from another plan."""
+        self._items = list(scan.items)
+        self._counts = Counter(item.id for item in self._items)
+        self._selected = {item.id for item in self._items if item.selected and self._eligible(item)}
+        self._rebuild()
+
+    def clear(self) -> None:
+        self._items = []
+        self._selected.clear()
+        self._counts.clear()
+        self._rebuild()
+
+    def refresh_exclusions(self) -> None:
+        """Adding exclusions removes selections; removing exclusions never reselects."""
+        self._selected.intersection_update(item.id for item in self._items if self._eligible(item))
+        self._rebuild()
+
+    def selected_items(self) -> list[CleanItem]:
+        return [item for item in self._items if item.id in self._selected and self._eligible(item)]
+
+    def selected_paths(self) -> list[str]:
+        return list(dict.fromkeys(item.path for item in self.selected_items()))
+
+    @staticmethod
+    def _estimate(items: list[CleanItem]) -> int:
+        allocations: dict[str, int] = {}
+        for item in items:
+            for key, size in (item.allocations or {"path:" + item.path: item.size_bytes}).items():
+                allocations[key] = max(allocations.get(key, 0), size)
+        return sum(allocations.values())
+
+    def selected_bytes(self) -> int:
+        return self._estimate(self.selected_items())
+
+    def _group_bytes(self, items: list[CleanItem]) -> int | None:
+        if any(not item.size_known for item in items):
+            return None
+        return self._estimate([item for item in items if self._eligible(item)])
+
+    def _app_name(self, item: CleanItem) -> str:
+        if item.app_id == "system":
+            return tr("System and other items")
+        if item.app_id == "unidentified" or not item.app_name:
+            return tr("Unidentified caches")
+        return item.app_name
+
+    def _row(self, name: str, size: int | None, status: str = "", path: str = "") -> list[QStandardItem]:
+        cells = [QStandardItem(value) for value in (name, format_bytes(size) if size is not None else tr("Unknown"), status, path)]
+        for cell in cells:
+            cell.setEditable(False)
+        cells[0].setData(name.casefold(), Qt.ItemDataRole.UserRole + 1)
+        cells[1].setData(size if size is not None else -1, Qt.ItemDataRole.UserRole + 1)
+        cells[1].setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        cells[0].setToolTip(path or name)
+        cells[3].setToolTip(path)
+        return cells
+
+    def _rebuild(self, *_: object) -> None:
+        if self._changing:
+            return
+        self._changing = True
+        try:
+            self.model.clear()
+            self.model.setHorizontalHeaderLabels([tr("Applications") if self.grouping.currentIndex() == 0 else tr("Category"), tr("Size"), tr("Status"), tr("Path")])
+            groups: dict[str, list[CleanItem]] = {}
+            by_app = self.grouping.currentIndex() == 0
+            app_names = {item.app_id: self._app_name(item) for item in self._items}
+            name_counts = Counter(app_names.values())
+            def label(item: CleanItem, app: bool) -> str:
+                if not app:
+                    return category_name(item.category_id)
+                name = app_names[item.app_id]
+                return f"{name} ({item.app_id})" if name_counts[name] > 1 else name
+            for item in self._items:
+                key = item.app_id if by_app else item.category_id
+                groups.setdefault(key, []).append(item)
+            for _, items in sorted(groups.items(), key=lambda pair: (label(pair[1][0], by_app).casefold(), pair[0])):
+                root = self._row(label(items[0], by_app), self._group_bytes(items))
+                root[0].setCheckable(True)
+                root[0].setData(("group",), self._ROLE)
+                self.model.appendRow(root)
+                subgroups: dict[str, QStandardItem] = {}
+                for item in items:
+                    key = item.category_id if by_app else item.app_id
+                    if key not in subgroups:
+                        row = self._row(label(item, not by_app), self._group_bytes([i for i in items if (i.category_id if by_app else i.app_id) == key]))
+                        row[0].setCheckable(True)
+                        row[0].setData(("group",), self._ROLE)
+                        root[0].appendRow(row)
+                        subgroups[key] = row[0]
+                    selectable = self._eligible(item)
+                    reason = "whitelisted" if self._excluded(item.path) else item.reason_code
+                    status = (tr("Warning") if item.risk != "safe" else tr("Ready")) if selectable else reason_text(reason)
+                    leaf = self._row(item.path.rstrip("/").rsplit("/", 1)[-1], item.size_bytes if item.size_known else None, status, item.path)
+                    leaf[0].setData(("item", item.id), self._ROLE)
+                    leaf[0].setCheckable(selectable)
+                    leaf[0].setCheckState(Qt.CheckState.Checked if item.id in self._selected and selectable else Qt.CheckState.Unchecked)
+                    if not selectable:
+                        for cell in leaf:
+                            cell.setForeground(self.palette().placeholderText())
+                    leaf[0].setToolTip(item.path + "\n" + status)
+                    subgroups[key].appendRow(leaf)
+            for row in range(self.model.rowCount()):
+                self._update_group(self.model.item(row, 0))
+            header = self.tree.header()
+            header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+            header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+            header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+            header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+            self.tree.setColumnWidth(3, 220)
+            self.tree.expandToDepth(0)
+        finally:
+            self._changing = False
+        self.selection_changed.emit()
+
+    def _update_group(self, item: QStandardItem) -> list[Qt.CheckState]:
+        states: list[Qt.CheckState] = []
+        for row in range(item.rowCount()):
+            child = item.child(row, 0)
+            if child.hasChildren():
+                states.extend(self._update_group(child))
+            elif child.isCheckable():
+                states.append(child.checkState())
+        if states:
+            state = states[0] if all(value == states[0] for value in states) else Qt.CheckState.PartiallyChecked
+            item.setCheckable(True)
+            item.setCheckState(state)
+        else:
+            item.setCheckable(False)
+        return states
+
+    def _changed(self, item: QStandardItem) -> None:
+        if self._changing or item.column() != 0:
+            return
+        data = item.data(self._ROLE)
+        if not data or not item.isCheckable():
+            return
+        self._changing = True
+        try:
+            def apply(node: QStandardItem, checked: bool) -> None:
+                value = node.data(self._ROLE)
+                if value and value[0] == "item" and node.isCheckable():
+                    if checked:
+                        self._selected.add(value[1])
+                    else:
+                        self._selected.discard(value[1])
+                    node.setCheckState(Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
+                for row in range(node.rowCount()):
+                    apply(node.child(row, 0), checked)
+            apply(item, item.checkState() == Qt.CheckState.Checked)
+            for row in range(self.model.rowCount()):
+                self._update_group(self.model.item(row, 0))
+        finally:
+            self._changing = False
+        self.selection_changed.emit()
+
+    def retranslate_ui(self) -> None:
+        self.grouping.setItemText(0, tr("Group by application"))
+        self.grouping.setItemText(1, tr("Group by category"))
+        self.search.setPlaceholderText(tr("Search..."))
+        self._rebuild()

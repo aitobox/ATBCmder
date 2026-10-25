@@ -14253,3 +14253,36 @@ msgstr "La disinstallazione non è stata completata: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Download Homebrew completati; i dati API e i file di blocco vengono conservati"
+
+msgid "Group by application"
+msgstr "Raggruppa per applicazione"
+
+msgid "Group by category"
+msgstr "Raggruppa per categoria"
+
+msgid "System and other items"
+msgstr "Sistema e altri elementi"
+
+msgid "Unidentified caches"
+msgstr "Cache senza applicazione identificata"
+
+msgid "Application is running"
+msgstr "L’applicazione è in esecuzione"
+
+msgid "Application state is unknown"
+msgstr "Stato dell’applicazione sconosciuto"
+
+msgid "Excluded by whitelist"
+msgstr "Protetto dall’elenco delle esclusioni"
+
+msgid "Cannot access this item"
+msgstr "Impossibile accedere a questo elemento"
+
+msgid "Scan incomplete"
+msgstr "Scansione incompleta"
+
+msgid "Protected data"
+msgstr "Dati protetti"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Scansione completata. Seleziona gli elementi da pulire."

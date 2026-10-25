@@ -11364,3 +11364,36 @@ msgstr "لم تكتمل إزالة التثبيت: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "تنزيلات Homebrew المكتملة؛ تُحتفظ ببيانات API وملفات القفل"
+
+msgid "Group by application"
+msgstr "تجميع حسب التطبيق"
+
+msgid "Group by category"
+msgstr "تجميع حسب الفئة"
+
+msgid "System and other items"
+msgstr "النظام والعناصر الأخرى"
+
+msgid "Unidentified caches"
+msgstr "ذاكرة مؤقتة لتطبيق غير معروف"
+
+msgid "Application is running"
+msgstr "التطبيق قيد التشغيل"
+
+msgid "Application state is unknown"
+msgstr "حالة التطبيق غير معروفة"
+
+msgid "Excluded by whitelist"
+msgstr "محمي بقائمة الاستثناءات"
+
+msgid "Cannot access this item"
+msgstr "يتعذر الوصول إلى هذا العنصر"
+
+msgid "Scan incomplete"
+msgstr "الفحص غير مكتمل"
+
+msgid "Protected data"
+msgstr "بيانات محمية"
+
+msgid "Scan completed. Select items to clean."
+msgstr "اكتمل الفحص. حدد العناصر المراد تنظيفها."

@@ -1,9 +1,7 @@
 package uninstall
 
 import (
-	"bytes"
 	"context"
-	"encoding/xml"
 	"fmt"
 	"io/fs"
 	"os"
@@ -14,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/aitobox/atbcmder/mole-bridge/internal/appmeta"
 	"github.com/aitobox/atbcmder/mole-bridge/internal/diskusage"
 )
 
@@ -232,46 +231,14 @@ func appInstallDate(appPath string) string {
 }
 
 // bundlePlistPath includes App Store iOS wrappers without following bundle links.
-func bundlePlistPath(appPath string) string {
-	standard := filepath.Join(appPath, "Contents", "Info.plist")
-	if _, err := os.Stat(standard); err == nil {
-		return standard
-	}
-	root := filepath.Join(appPath, "Info.plist")
-	if _, err := os.Stat(root); err == nil {
-		return root
-	}
-	children, err := os.ReadDir(filepath.Join(appPath, "Wrapper"))
-	if err == nil {
-		for _, child := range children {
-			if child.IsDir() && strings.HasSuffix(child.Name(), ".app") {
-				candidate := filepath.Join(appPath, "Wrapper", child.Name(), "Info.plist")
-				if _, err := os.Stat(candidate); err == nil {
-					return candidate
-				}
-			}
-		}
-	}
-	return standard
-}
+func bundlePlistPath(appPath string) string { return appmeta.BundlePlistPath(appPath) }
 
 // parseInfoPlist reads root dictionary strings from XML or a converted binary plist.
 func parseInfoPlist(plistPath string) (name, bundleID, version, iconFile string) {
-	data, err := os.ReadFile(plistPath)
+	fields, err := appmeta.ReadPlist(context.Background(), plistPath)
 	if err != nil {
 		return "", "", "", ""
 	}
-
-	// Convert binary plists to XML; XML preserves dates and dictionary nesting.
-	if bytes.HasPrefix(data, []byte("bplist")) {
-		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-		defer cancel()
-		data, err = exec.CommandContext(ctx, "/usr/bin/plutil", "-convert", "xml1", "-o", "-", plistPath).Output()
-		if err != nil {
-			return "", "", "", ""
-		}
-	}
-	fields := plistRootStrings(data)
 	name = fields["CFBundleDisplayName"]
 	if name == "" {
 		name = fields["CFBundleName"]
@@ -283,51 +250,8 @@ func parseInfoPlist(plistPath string) (name, bundleID, version, iconFile string)
 	return name, fields["CFBundleIdentifier"], version, fields["CFBundleIconFile"]
 }
 
-// plistRootStrings extracts string-valued root keys without inspecting nested dictionaries.
-func plistRootStrings(data []byte) map[string]string {
-	fields := map[string]string{}
-	decoder := xml.NewDecoder(bytes.NewReader(data))
-	for {
-		token, err := decoder.Token()
-		if err != nil {
-			return fields
-		}
-		start, ok := token.(xml.StartElement)
-		if !ok || start.Name.Local != "dict" {
-			continue
-		}
-		key := ""
-		for {
-			token, err = decoder.Token()
-			if err != nil {
-				return map[string]string{}
-			}
-			if end, ok := token.(xml.EndElement); ok && end.Name.Local == "dict" {
-				return fields
-			}
-			child, ok := token.(xml.StartElement)
-			if !ok {
-				continue
-			}
-			if child.Name.Local == "key" {
-				if err := decoder.DecodeElement(&key, &child); err != nil {
-					return map[string]string{}
-				}
-			} else {
-				if child.Name.Local == "string" && key != "" {
-					var value string
-					if err := decoder.DecodeElement(&value, &child); err != nil {
-						return map[string]string{}
-					}
-					fields[key] = value
-				} else if err := decoder.Skip(); err != nil {
-					return map[string]string{}
-				}
-				key = ""
-			}
-		}
-	}
-}
+// plistRootStrings preserves the existing parser interface for audit callers.
+func plistRootStrings(data []byte) map[string]string { return appmeta.RootStrings(data) }
 
 // PreviewUninstall inspects an app and searches for associated remnants.
 func PreviewUninstall(target string) (*UninstallPreview, error) {

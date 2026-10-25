@@ -14201,3 +14201,36 @@ msgstr "De de-installatie is niet volledig voltooid: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Voltooide Homebrew-downloads; API-gegevens en vergrendelingsbestanden blijven behouden"
+
+msgid "Group by application"
+msgstr "Groeperen op toepassing"
+
+msgid "Group by category"
+msgstr "Groeperen op categorie"
+
+msgid "System and other items"
+msgstr "Systeem en overige items"
+
+msgid "Unidentified caches"
+msgstr "Caches zonder bekende toepassing"
+
+msgid "Application is running"
+msgstr "De toepassing is actief"
+
+msgid "Application state is unknown"
+msgstr "De status van de toepassing is onbekend"
+
+msgid "Excluded by whitelist"
+msgstr "Beschermd door de uitsluitingslijst"
+
+msgid "Cannot access this item"
+msgstr "Geen toegang tot dit item"
+
+msgid "Scan incomplete"
+msgstr "Scan onvolledig"
+
+msgid "Protected data"
+msgstr "Beschermde gegevens"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Scan voltooid. Selecteer de items die u wilt opruimen."

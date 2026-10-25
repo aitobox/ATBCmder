@@ -2773,103 +2773,103 @@ class MainWindow(QMainWindow):
         if not background:
             # --- Foreground Menu (File Selected) ---
             if model and getattr(model, "is_search_results", False) and selected_paths:
-                act_goto = QAction(tr("&Go to File"), self)
+                act_goto = QAction(get_action_icon(None, "go-jump"), tr("&Go to File"), self)
                 act_goto.triggered.connect(lambda checked=False, p=selected_paths[0]: self._navigate_to_file(p))
                 menu.addAction(act_goto)
                 menu.addSeparator()
 
-            act_open = QAction(tr("Open"), self)
+            act_open = QAction(get_action_icon("cm_Execute", "document-open"), tr("Open"), self)
             act_open.triggered.connect(self.cmd_Execute)
             menu.addAction(act_open)
 
             # Add Open With submenu
-            open_with_menu = menu.addMenu(tr("Open With"))
+            open_with_menu = menu.addMenu(get_action_icon("cm_Options", "preferences-system"), tr("Open With"))
 
             if selected_paths and sys.platform == "darwin":
                 from atbcmder.platform.mac_utils import get_apps_for_file
                 apps = get_apps_for_file(selected_paths[0])
                 for app_name, app_path in apps:
-                    act_app = open_with_menu.addAction(app_name)
+                    act_app = open_with_menu.addAction(get_action_icon(None, "preferences-system"), app_name)
                     act_app.triggered.connect(lambda checked=False, p=app_path, paths=selected_paths: self._open_with_app(p, paths))
                 if apps:
                     open_with_menu.addSeparator()
 
             # Add "Other..."
-            act_other = open_with_menu.addAction(tr("Other..."))
+            act_other = open_with_menu.addAction(get_action_icon(None, "preferences-system"), tr("Other..."))
             act_other.triggered.connect(lambda checked=False, paths=selected_paths: self._open_with_other(paths))
 
             menu.addSeparator()
 
-            act_pack = QAction(tr("Pack here..."), self)
+            act_pack = QAction(get_action_icon("cm_PackFiles"), tr("Pack here..."), self)
             act_pack.triggered.connect(lambda checked=False, p=panel, s=selected_paths: self.cmd_PackHere(p, s))
             menu.addAction(act_pack)
 
             if is_archive:
-                act_extract = QAction(tr("Extract here..."), self)
+                act_extract = QAction(get_action_icon("cm_ExtractFiles"), tr("Extract here..."), self)
                 act_extract.triggered.connect(lambda checked=False, p=panel, s=selected_paths: self.cmd_ExtractHere(p, s))
                 menu.addAction(act_extract)
 
             menu.addSeparator()
 
-            act_move = QAction(tr("Move"), self)
+            act_move = QAction(get_action_icon("cm_Move"), tr("Move"), self)
             act_move.setShortcut(QKeySequence("F6"))
             act_move.triggered.connect(self.cmd_Move)
             menu.addAction(act_move)
 
-            act_copy = QAction(tr("Copy"), self)
+            act_copy = QAction(get_action_icon("cm_Copy"), tr("Copy"), self)
             act_copy.setShortcut(QKeySequence("F5"))
             act_copy.triggered.connect(self.cmd_Copy)
             menu.addAction(act_copy)
 
-            act_rename = QAction(tr("Rename"), self)
+            act_rename = QAction(get_action_icon("cm_RenameOnly"), tr("Rename"), self)
             act_rename.setShortcut(QKeySequence("Shift+F6"))
             act_rename.triggered.connect(self.cmd_RenameOnly)
             menu.addAction(act_rename)
 
-            act_del = QAction(tr("Delete"), self)
+            act_del = QAction(get_action_icon("cm_Delete"), tr("Delete"), self)
             act_del.setShortcut(QKeySequence("F8"))
             act_del.triggered.connect(self.cmd_Delete)
             menu.addAction(act_del)
 
             menu.addSeparator()
 
-            act_mkdir = QAction(tr("New Folder"), self)
+            act_mkdir = QAction(get_action_icon("cm_MakeDir"), tr("New Folder"), self)
             act_mkdir.setShortcut(QKeySequence("F7"))
             act_mkdir.triggered.connect(self.cmd_MakeDir)
             menu.addAction(act_mkdir)
 
-            act_newfile = QAction(tr("New File"), self)
+            act_newfile = QAction(get_action_icon("cm_EditNew", "document-new"), tr("New File"), self)
             act_newfile.setShortcut(QKeySequence("Shift+F4"))
             act_newfile.triggered.connect(self.cmd_EditNew)
             menu.addAction(act_newfile)
 
             menu.addSeparator()
 
-            act_cut_clip = QAction(tr("Cut"), self)
+            act_cut_clip = QAction(get_action_icon("cm_CutToClipboard", "edit-cut"), tr("Cut"), self)
             act_cut_clip.setShortcut(QKeySequence("Ctrl+X"))
             act_cut_clip.triggered.connect(self.cmd_CutToClipboard)
             menu.addAction(act_cut_clip)
 
-            act_copy_clip = QAction(tr("Copy (to clipboard)"), self)
+            act_copy_clip = QAction(get_action_icon("cm_CopyToClipboard", "edit-copy"), tr("Copy (to clipboard)"), self)
             act_copy_clip.setShortcut(QKeySequence("Ctrl+C"))
             act_copy_clip.triggered.connect(self.cmd_CopyToClipboard)
             menu.addAction(act_copy_clip)
 
-            act_paste = QAction(tr("Paste"), self)
+            act_paste = QAction(get_action_icon("cm_PasteFromClipboard", "edit-paste"), tr("Paste"), self)
             act_paste.setShortcut(QKeySequence("Ctrl+V"))
             act_paste.triggered.connect(self.cmd_PasteFromClipboard)
             menu.addAction(act_paste)
 
             menu.addSeparator()
 
-            act_props = QAction(tr("Properties"), self)
+            act_props = QAction(get_action_icon("cm_FileProperties"), tr("Properties"), self)
             act_props.setShortcut(QKeySequence("Alt+Enter"))
             act_props.triggered.connect(self.cmd_FileProperties)
             menu.addAction(act_props)
 
             if sys.platform == "darwin":
                 menu.addSeparator()
-                act_reveal = QAction(tr("Reveal in Finder"), self)
+                act_reveal = QAction(get_action_icon(None, "view-file"), tr("Reveal in Finder"), self)
                 act_reveal.triggered.connect(
                     lambda checked=False, paths=selected_paths: self._reveal_in_finder(paths)
                 )
@@ -2889,7 +2889,7 @@ class MainWindow(QMainWindow):
 
             if dir_to_analyze:
                 menu.addSeparator()
-                act_analyze_disk = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_disk = QAction(get_action_icon("cm_CalculateSpace"), tr("Analyze Disk Usage..."), self)
                 act_analyze_disk.triggered.connect(
                     lambda checked=False, p=dir_to_analyze: self._open_disk_analyze_panel(p)
                 )
@@ -2897,60 +2897,60 @@ class MainWindow(QMainWindow):
 
         else:
             # --- Background Menu (Empty Space) ---
-            act_refresh = QAction(tr("Refresh"), self)
+            act_refresh = QAction(get_action_icon("cm_Refresh"), tr("Refresh"), self)
             act_refresh.setShortcut(QKeySequence("F9"))
             act_refresh.triggered.connect(self.cmd_Refresh)
             menu.addAction(act_refresh)
 
-            sort_menu = menu.addMenu(tr("Sort by"))
+            sort_menu = menu.addMenu(get_action_icon(None, "view-sort-ascending"), tr("Sort by"))
 
-            act_sort_name = QAction(tr("Name"), self)
+            act_sort_name = QAction(get_action_icon(None, "view-sort-ascending"), tr("Name"), self)
             act_sort_name.triggered.connect(self.cmd_SortByName)
             sort_menu.addAction(act_sort_name)
 
-            act_sort_ext = QAction(tr("Extension"), self)
+            act_sort_ext = QAction(get_action_icon(None, "view-sort-ascending"), tr("Extension"), self)
             act_sort_ext.triggered.connect(self.cmd_SortByExt)
             sort_menu.addAction(act_sort_ext)
 
-            act_sort_size = QAction(tr("Size"), self)
+            act_sort_size = QAction(get_action_icon(None, "view-sort-ascending"), tr("Size"), self)
             act_sort_size.triggered.connect(self.cmd_SortBySize)
             sort_menu.addAction(act_sort_size)
 
-            act_sort_date = QAction(tr("Date"), self)
+            act_sort_date = QAction(get_action_icon(None, "view-sort-ascending"), tr("Date"), self)
             act_sort_date.triggered.connect(self.cmd_SortByDate)
             sort_menu.addAction(act_sort_date)
 
-            act_sort_attr = QAction(tr("Attributes"), self)
+            act_sort_attr = QAction(get_action_icon(None, "view-sort-ascending"), tr("Attributes"), self)
             act_sort_attr.triggered.connect(self.cmd_SortByAttr)
             sort_menu.addAction(act_sort_attr)
 
             menu.addSeparator()
 
-            act_mkdir_bg = QAction(tr("New Folder"), self)
+            act_mkdir_bg = QAction(get_action_icon("cm_MakeDir"), tr("New Folder"), self)
             act_mkdir_bg.setShortcut(QKeySequence("F7"))
             act_mkdir_bg.triggered.connect(self.cmd_MakeDir)
             menu.addAction(act_mkdir_bg)
 
-            act_newfile_bg = QAction(tr("New File"), self)
+            act_newfile_bg = QAction(get_action_icon("cm_EditNew", "document-new"), tr("New File"), self)
             act_newfile_bg.setShortcut(QKeySequence("Shift+F4"))
             act_newfile_bg.triggered.connect(self.cmd_EditNew)
             menu.addAction(act_newfile_bg)
 
-            act_paste = QAction(tr("Paste"), self)
+            act_paste = QAction(get_action_icon("cm_PasteFromClipboard", "edit-paste"), tr("Paste"), self)
             act_paste.setShortcut(QKeySequence("Ctrl+V"))
             act_paste.triggered.connect(self.cmd_PasteFromClipboard)
             menu.addAction(act_paste)
 
             menu.addSeparator()
 
-            act_props = QAction(tr("Properties"), self)
+            act_props = QAction(get_action_icon("cm_Properties"), tr("Properties"), self)
             act_props.triggered.connect(self.cmd_Properties)
             menu.addAction(act_props)
 
             curr_dir = panel.current_model().current_path if panel and panel.current_model() else ""
             if curr_dir and os.path.isdir(curr_dir):
                 menu.addSeparator()
-                act_analyze_bg = QAction(tr("Analyze Disk Usage..."), self)
+                act_analyze_bg = QAction(get_action_icon("cm_CalculateSpace"), tr("Analyze Disk Usage..."), self)
                 act_analyze_bg.triggered.connect(
                     lambda checked=False, p=curr_dir: self._open_disk_analyze_panel(p)
                 )

@@ -120,6 +120,9 @@ _LUCIDE_MAP: dict[str, str] = {
     "edit-rename":             "edit-rename",
     "system-search":           "edit-find",
     "folder-target-equal":     "folder-target-equal",
+    "open-with":               "preferences-system",
+    "view-file":               "document-preview",
+    "view-sort":               "view-list-details",
 }
 
 # command_id (lower) -> Lucide SVG name, for commands that don't specify icon_name
@@ -144,15 +147,22 @@ _CMD_LUCIDE_MAP: dict[str, str] = {
     "cm_move":           "edit-cut",
     "cm_delete":         "edit-delete",
     "cm_rename":         "edit-rename",
+    "cm_renameonly":     "edit-rename",
     "cm_mkdir":          "folder-new",
     "cm_makedir":        "folder-new",
     "cm_view":           "document-preview",
+    "cm_execute":        "document-preview",
     "cm_edit":           "document-edit",
+    "cm_editnew":        "document-edit",
+    "cm_cuttoclipboard": "edit-cut",
+    "cm_copytoclipboard": "edit-copy",
+    "cm_pastefromclipboard": "edit-copy",
     "cm_fileproperties": "document-properties",
     "cm_properties":     "document-properties",
     "cm_about":          "document-properties",
     "cm_search":         "edit-find",
     "cm_targetequalsource": "folder-target-equal",
+    "cm_calculatespace": "document-properties",
 }
 
 # Qt theme icon names — used on Linux where native theme icons look best
@@ -175,10 +185,24 @@ _THEME_FALLBACKS: dict[str, str] = {
 
 # Legacy PNG fallback names
 _FALLBACKS: dict[str, str] = {
-    "folder-new":      "cm_makedir.png",
-    "edit-rename":     "cm_rename.png",
-    "document-preview":"cm_view.png",
-    "folder-sync":     "cm_syncdirs.png",
+    "folder-new":          "cm_makedir.png",
+    "edit-rename":         "cm_rename.png",
+    "document-preview":    "cm_view.png",
+    "folder-sync":         "cm_syncdirs.png",
+    "cm_pastefromclipboard": "edit-paste.png",
+    "cm_cuttoclipboard":   "edit-cut.png",
+    "cm_copytoclipboard":  "edit-copy.png",
+    "cm_renameonly":       "cm_rename.png",
+    "cm_editnew":          "document-new.png",
+    "cm_calculatespace":   "cm_calculatespace.png",
+    "cm_execute":          "cm_view.png",
+    "document-open":       "document-open.png",
+    "document-new":        "document-new.png",
+    "edit-paste":          "edit-paste.png",
+    "view-file":           "view-file.png",
+    "go-jump":             "go-jump.png",
+    "view-sort-ascending": "view-sort-ascending.png",
+    "view-sort-descending": "view-sort-descending.png",
 }
 
 
@@ -246,6 +270,11 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
         p = icons_dir / f"{command_id.lower()}.png"
         if p.exists():
             return QIcon(str(p))
+        mapped_name = _FALLBACKS.get(command_id.lower())
+        if mapped_name:
+            p = icons_dir / mapped_name
+            if p.exists():
+                return QIcon(str(p))
 
     # --- 6. Recognizable badge when a default-theme action has no asset ---
     if command_id and manager.get_theme() == "stylish":

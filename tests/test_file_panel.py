@@ -1016,6 +1016,69 @@ def test_drive_combo_theme_switch_lifecycle(qtbot, tmp_path):
     panel.current_model().shutdown()
 
 
+def test_context_menu_actions_have_icons(qtbot, tmp_path):
+    from unittest.mock import patch
+    from PySide6.QtCore import QPoint
+    from atbcmder.ui.main_window import MainWindow
+    from atbcmder.core.fs_model import FileEntry
+
+    win = MainWindow()
+    qtbot.addWidget(win)
+
+    # 1. Foreground menu (file selected)
+    menu_fg = win.show_context_menu(pos=None, panel=win.left_panel, background=False, exec_menu=False)
+    assert menu_fg is not None
+    for a in menu_fg.actions():
+        if not a.isSeparator():
+            assert not a.icon().isNull(), f"Foreground action '{a.text()}' must have an icon"
+            if a.menu():
+                assert not a.menu().icon().isNull(), f"Submenu '{a.menu().title()}' must have an icon"
+                for sub_a in a.menu().actions():
+                    if not sub_a.isSeparator():
+                        assert not sub_a.icon().isNull(), f"Submenu action '{sub_a.text()}' must have an icon"
+
+    # 2. Background menu (empty space)
+    menu_bg = win.show_context_menu(pos=None, panel=win.left_panel, background=True, exec_menu=False)
+    assert menu_bg is not None
+    for a in menu_bg.actions():
+        if not a.isSeparator():
+            assert not a.icon().isNull(), f"Background action '{a.text()}' must have an icon"
+            if a.menu():
+                assert not a.menu().icon().isNull(), f"Submenu '{a.menu().title()}' must have an icon"
+                for sub_a in a.menu().actions():
+                    if not sub_a.isSeparator():
+                        assert not sub_a.icon().isNull(), f"Submenu action '{sub_a.text()}' must have an icon"
+
+    # 3. Archive selected
+    archive_entry = FileEntry.virtual("bundle.zip", path="/test/bundle.zip")
+    with patch.object(win.left_panel.current_model(), "selected_entries", return_value=[archive_entry]):
+        menu_zip = win.show_context_menu(QPoint(10, 10), panel=win.left_panel, exec_menu=False)
+        for a in menu_zip.actions():
+            if not a.isSeparator():
+                assert not a.icon().isNull(), f"Archive action '{a.text()}' must have an icon"
+
+    # 4. Directory selected
+    dir_entry = FileEntry.virtual("sub_dir", path="/test/sub_dir")
+    dir_entry.is_dir = True
+    with patch.object(win.left_panel.current_model(), "selected_entries", return_value=[dir_entry]), \
+         patch("os.path.isdir", return_value=True):
+        menu_dir = win.show_context_menu(QPoint(10, 10), panel=win.left_panel, exec_menu=False)
+        for a in menu_dir.actions():
+            if not a.isSeparator():
+                assert not a.icon().isNull(), f"Dir action '{a.text()}' must have an icon"
+
+    # 5. FilePanel standalone / fallback context menu
+    panel_fg = win.left_panel._create_context_menu(background=False)
+    for a in panel_fg.actions():
+        if not a.isSeparator():
+            assert not a.icon().isNull(), f"Panel fallback FG action '{a.text()}' must have an icon"
+
+    panel_bg = win.left_panel._create_context_menu(background=True)
+    for a in panel_bg.actions():
+        if not a.isSeparator():
+            assert not a.icon().isNull(), f"Panel fallback BG action '{a.text()}' must have an icon"
+
+
 
 
 

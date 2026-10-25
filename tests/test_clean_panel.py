@@ -325,3 +325,62 @@ def test_clean_panel_sandbox_and_fda_banner(qapp):
         panel.close()
 
 
+def test_clean_panel_default_group_by_category(qapp, tmp_path):
+    """Verify that CleanPanel's application clean view defaults to Group by Category."""
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    # Default selection in combobox must be GROUP_BY_CATEGORY
+    assert view.grouping.currentData() == ApplicationCleanView.GROUP_BY_CATEGORY
+    assert view.grouping.currentIndex() == 0
+    assert view.grouping.currentText() == tr("Group by category")
+
+    # Load multi-category and multi-app scan
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="p" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=300,
+        items=[
+            CleanItem(id="item-1", app_id="app.one", app_name="AppOne", category_id="user_caches", kind="cache", path=str(tmp_path / "app1/cache"), size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="item-2", app_id="app.two", app_name="AppTwo", category_id="user_caches", kind="cache", path=str(tmp_path / "app2/cache"), size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="item-3", app_id="app.one", app_name="AppOne", category_id="system_logs", kind="log", path=str(tmp_path / "app1/log"), size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    # In default category grouping: root items are Categories (user_caches, system_logs)
+    assert view.model.rowCount() == 2
+    root_texts = {view.model.item(r, 0).text() for r in range(view.model.rowCount())}
+    assert tr("User Caches") in root_texts
+    assert tr("System & App Logs") in root_texts
+
+    # Switch to Group by application
+    view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
+    assert view.grouping.currentData() == ApplicationCleanView.GROUP_BY_APPLICATION
+    assert view.model.rowCount() == 2
+    app_root_texts = {view.model.item(r, 0).text() for r in range(view.model.rowCount())}
+    assert "AppOne" in app_root_texts
+    assert "AppTwo" in app_root_texts
+
+    # Switch back to Group by category
+    view.set_grouping(ApplicationCleanView.GROUP_BY_CATEGORY)
+    assert view.grouping.currentData() == ApplicationCleanView.GROUP_BY_CATEGORY
+    assert view.model.rowCount() == 2
+    cat_root_texts = {view.model.item(r, 0).text() for r in range(view.model.rowCount())}
+    assert tr("User Caches") in cat_root_texts
+
+    # Retranslate preserves category grouping
+    panel.retranslate_ui()
+    assert view.grouping.currentData() == ApplicationCleanView.GROUP_BY_CATEGORY
+    assert view.grouping.currentText() == tr("Group by category")
+
+    panel.close()
+
+

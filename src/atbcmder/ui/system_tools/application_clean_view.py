@@ -37,6 +37,9 @@ class ApplicationCleanView(QWidget):
     selection_changed = Signal()
     _ROLE = Qt.ItemDataRole.UserRole
 
+    GROUP_BY_CATEGORY = "category"
+    GROUP_BY_APPLICATION = "application"
+
     def __init__(self, excluded: Callable[[str], bool], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._excluded = excluded
@@ -48,7 +51,8 @@ class ApplicationCleanView(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         controls = QHBoxLayout()
         self.grouping = QComboBox(self)
-        self.grouping.addItems([tr("Group by application"), tr("Group by category")])
+        self.grouping.addItem(tr("Group by category"), self.GROUP_BY_CATEGORY)
+        self.grouping.addItem(tr("Group by application"), self.GROUP_BY_APPLICATION)
         self.grouping.currentIndexChanged.connect(self._rebuild)
         controls.addWidget(self.grouping)
         self.search = QLineEdit(self)
@@ -73,6 +77,12 @@ class ApplicationCleanView(QWidget):
         self.tree.setUniformRowHeights(True)
         layout.addWidget(self.tree)
         self.retranslate_ui()
+
+    def set_grouping(self, mode: str) -> None:
+        """Switch grouping mode: GROUP_BY_CATEGORY or GROUP_BY_APPLICATION."""
+        idx = self.grouping.findData(mode)
+        if idx >= 0:
+            self.grouping.setCurrentIndex(idx)
 
     def _eligible(self, item: CleanItem) -> bool:
         return bool(item.id and self._counts[item.id] == 1 and item.path
@@ -142,9 +152,9 @@ class ApplicationCleanView(QWidget):
         self._changing = True
         try:
             self.model.clear()
-            self.model.setHorizontalHeaderLabels([tr("Applications") if self.grouping.currentIndex() == 0 else tr("Category"), tr("Size"), tr("Status"), tr("Path")])
+            by_app = (self.grouping.currentData() == self.GROUP_BY_APPLICATION)
+            self.model.setHorizontalHeaderLabels([tr("Applications") if by_app else tr("Category"), tr("Size"), tr("Status"), tr("Path")])
             groups: dict[str, list[CleanItem]] = {}
-            by_app = self.grouping.currentIndex() == 0
             app_names = {item.app_id: self._app_name(item) for item in self._items}
             name_counts = Counter(app_names.values())
             def label(item: CleanItem, app: bool) -> str:
@@ -236,7 +246,14 @@ class ApplicationCleanView(QWidget):
         self.selection_changed.emit()
 
     def retranslate_ui(self) -> None:
-        self.grouping.setItemText(0, tr("Group by application"))
-        self.grouping.setItemText(1, tr("Group by category"))
+        current_data = self.grouping.currentData() or self.GROUP_BY_CATEGORY
+        self.grouping.blockSignals(True)
+        self.grouping.clear()
+        self.grouping.addItem(tr("Group by category"), self.GROUP_BY_CATEGORY)
+        self.grouping.addItem(tr("Group by application"), self.GROUP_BY_APPLICATION)
+        idx = self.grouping.findData(current_data)
+        if idx >= 0:
+            self.grouping.setCurrentIndex(idx)
+        self.grouping.blockSignals(False)
         self.search.setPlaceholderText(tr("Search..."))
         self._rebuild()

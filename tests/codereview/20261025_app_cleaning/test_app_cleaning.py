@@ -12,6 +12,7 @@ from PySide6.QtCore import Qt
 
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanScanResult
+from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
 from atbcmder.ui.system_tools.clean_panel import CleanPanel
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -53,13 +54,14 @@ def test_unchecking_one_app_keeps_the_other_and_preserves_selection_on_regroup(q
     assert callable(loader), "cleaner needs an application selection view"
     loader(CleanScanResult.from_json(scan_payload(tmp_path)))
     view = panel.application_view
+    view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
     alpha = view.model.item(0, 0)
     assert alpha.text() == "Alpha"
     alpha.setCheckState(Qt.CheckState.Unchecked)
     assert panel.get_selected_clean_paths() == [str(tmp_path / "beta")]
     view.search.setText("Alpha")
     assert panel.get_selected_clean_paths() == [str(tmp_path / "beta")], "searching must not change hidden selections"
-    view.grouping.setCurrentIndex(1)
+    view.set_grouping(ApplicationCleanView.GROUP_BY_CATEGORY)
     panel.retranslate_ui()
     assert panel.get_selected_clean_paths() == [str(tmp_path / "beta")]
     assert panel.execute_button.isEnabled()
@@ -71,6 +73,7 @@ def test_parent_selection_cannot_enable_running_app_and_whitelist_filters_leaf(q
     loader = getattr(panel, "load_scan_result", None)
     assert callable(loader)
     loader(CleanScanResult.from_json(scan_payload(tmp_path)))
+    panel.application_view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
     beta = panel.application_view.model.item(1, 0)
     beta.setCheckState(Qt.CheckState.Unchecked)
     beta.setCheckState(Qt.CheckState.Checked)
@@ -187,11 +190,13 @@ def test_shared_allocation_estimate_and_duplicate_ids_cannot_expand_selection(qa
         item['allocations'] = {'shared-block': 20}
     panel = CleanPanel(whitelist_file=tmp_path / 'whitelist')
     panel.load_scan_result(CleanScanResult.from_json(payload))
+    panel.application_view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
     assert panel.application_view.selected_bytes() == 20
     panel.application_view.model.item(0, 0).setCheckState(Qt.CheckState.Unchecked)
     assert panel.application_view.selected_bytes() == 20
     payload['items'][1]['id'] = payload['items'][0]['id']
     panel.load_scan_result(CleanScanResult.from_json(payload))
+    panel.application_view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
     assert panel.get_selected_clean_paths() == []
     assert not panel.execute_button.isEnabled()
     panel.close()
@@ -218,6 +223,7 @@ def test_same_display_name_apps_have_independent_checkboxes(qapp, tmp_path: Path
         item["app_name"] = "Same name"
     panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
     panel.load_scan_result(CleanScanResult.from_json(payload))
+    panel.application_view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
     assert panel.application_view.model.rowCount() == 2
     panel.application_view.model.item(0, 0).setCheckState(Qt.CheckState.Unchecked)
     assert len(panel.get_selected_clean_paths()) == 1
@@ -314,8 +320,10 @@ def test_full_bridge_scan_is_not_overwritten_by_legacy_category_signal(qapp, tmp
     bridge = AtbSysBridge.instance()
     bridge._handle_clean_scan_output(json.dumps(scan_payload(tmp_path)))
     assert panel._full_scan is not None, 'the compatibility list signal must not replace the per-app scan'
-    assert panel.application_view.model.rowCount() == 2
+    assert panel.application_view.model.rowCount() == 1  # 1 category: user_caches by default
     assert set(panel.get_selected_clean_paths()) == {str(tmp_path / 'alpha'), str(tmp_path / 'beta')}
+    panel.application_view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
+    assert panel.application_view.model.rowCount() == 2  # 2 apps: Alpha, Beta
     panel.close()
 
 

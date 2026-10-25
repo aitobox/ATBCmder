@@ -14158,3 +14158,36 @@ msgstr "Odstranitev ni bila v celoti dokončana: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Dokončani prenosi Homebrew; podatki API in zaklepne datoteke se ohranijo"
+
+msgid "Group by application"
+msgstr "Združi po aplikaciji"
+
+msgid "Group by category"
+msgstr "Združi po kategoriji"
+
+msgid "System and other items"
+msgstr "Sistem in druge postavke"
+
+msgid "Unidentified caches"
+msgstr "Predpomnilniki neznane aplikacije"
+
+msgid "Application is running"
+msgstr "Aplikacija se izvaja"
+
+msgid "Application state is unknown"
+msgstr "Stanje aplikacije ni znano"
+
+msgid "Excluded by whitelist"
+msgstr "Zaščiteno s seznamom izjem"
+
+msgid "Cannot access this item"
+msgstr "Do te postavke ni mogoče dostopati"
+
+msgid "Scan incomplete"
+msgstr "Pregled ni dokončan"
+
+msgid "Protected data"
+msgstr "Zaščiteni podatki"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Pregled je končan. Izberite postavke za čiščenje."

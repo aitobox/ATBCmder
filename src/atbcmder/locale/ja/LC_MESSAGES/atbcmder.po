@@ -13794,3 +13794,36 @@ msgstr "アンインストールを完了できませんでした: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "ダウンロード済みの Homebrew ファイル。API データとロックファイルは保持します"
+
+msgid "Group by application"
+msgstr "アプリ別に表示"
+
+msgid "Group by category"
+msgstr "種類別に表示"
+
+msgid "System and other items"
+msgstr "システムとその他の項目"
+
+msgid "Unidentified caches"
+msgstr "所有元が不明なキャッシュ"
+
+msgid "Application is running"
+msgstr "アプリが実行中です"
+
+msgid "Application state is unknown"
+msgstr "アプリの実行状態を確認できません"
+
+msgid "Excluded by whitelist"
+msgstr "除外リストに登録済み"
+
+msgid "Cannot access this item"
+msgstr "この項目にアクセスできません"
+
+msgid "Scan incomplete"
+msgstr "スキャンは未完了です"
+
+msgid "Protected data"
+msgstr "保護されたデータ"
+
+msgid "Scan completed. Select items to clean."
+msgstr "スキャンが完了しました。削除する項目を選択してください。"

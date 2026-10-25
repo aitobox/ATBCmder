@@ -14126,3 +14126,36 @@ msgstr "Odinstalace nebyla dokončena: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Dokončená stahování Homebrew; data API a soubory zámků se zachovají"
+
+msgid "Group by application"
+msgstr "Seskupit podle aplikace"
+
+msgid "Group by category"
+msgstr "Seskupit podle kategorie"
+
+msgid "System and other items"
+msgstr "Systém a ostatní položky"
+
+msgid "Unidentified caches"
+msgstr "Mezipaměti bez známé aplikace"
+
+msgid "Application is running"
+msgstr "Aplikace je spuštěná"
+
+msgid "Application state is unknown"
+msgstr "Stav aplikace nelze zjistit"
+
+msgid "Excluded by whitelist"
+msgstr "Chráněno seznamem výjimek"
+
+msgid "Cannot access this item"
+msgstr "K této položce nelze přistupovat"
+
+msgid "Scan incomplete"
+msgstr "Skenování není dokončeno"
+
+msgid "Protected data"
+msgstr "Chráněná data"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Skenování dokončeno. Vyberte položky k vyčištění."

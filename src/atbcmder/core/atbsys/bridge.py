@@ -43,6 +43,7 @@ class AtbSysBridge(QObject):
     analyze_ready = Signal(object)
 
     # Clean signals
+    clean_scan_ready = Signal(object)  # CleanScanResult including kept paths and app identities
     clean_scan_completed = Signal(list)  # list[CleanCategory]
     clean_progress = Signal(int, int, object)  # done, total, freed_bytes (object avoids 32-bit int overflow)
     clean_result_ready = Signal(object)
@@ -589,7 +590,11 @@ class AtbSysBridge(QObject):
                 categories = scan.categories
             else:
                 categories = [CleanCategory.from_json(payload)]
+        # Signal(list) may copy the list through QVariant conversion. Emit the
+        # compatibility projection first so it cannot replace the full result.
         self.clean_scan_completed.emit(categories)
+        if isinstance(payload, dict) and "categories" in payload:
+            self.clean_scan_ready.emit(scan)
 
     def _handle_clean_progress_line(self, line: str) -> None:
         """Parse streaming clean execution line."""

@@ -13695,3 +13695,36 @@ msgstr "解除安裝未全部完成：%1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "已下載完成的 Homebrew 檔案；保留 API 資料和鎖定檔"
+
+msgid "Group by application"
+msgstr "依應用程式分組"
+
+msgid "Group by category"
+msgstr "依類別分組"
+
+msgid "System and other items"
+msgstr "系統及其他項目"
+
+msgid "Unidentified caches"
+msgstr "無法辨識歸屬的快取"
+
+msgid "Application is running"
+msgstr "應用程式正在執行"
+
+msgid "Application state is unknown"
+msgstr "無法確認應用程式的執行狀態"
+
+msgid "Excluded by whitelist"
+msgstr "已列入清理排除清單"
+
+msgid "Cannot access this item"
+msgstr "無法存取此項目"
+
+msgid "Scan incomplete"
+msgstr "掃描未完成"
+
+msgid "Protected data"
+msgstr "受保護的資料"
+
+msgid "Scan completed. Select items to clean."
+msgstr "掃描完成，請選擇要清理的項目。"

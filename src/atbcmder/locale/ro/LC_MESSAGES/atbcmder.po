@@ -14232,3 +14232,36 @@ msgstr "Dezinstalarea nu a fost finalizată complet: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Descărcări Homebrew finalizate; datele API și fișierele de blocare sunt păstrate"
+
+msgid "Group by application"
+msgstr "Grupează după aplicație"
+
+msgid "Group by category"
+msgstr "Grupează după categorie"
+
+msgid "System and other items"
+msgstr "Sistem și alte elemente"
+
+msgid "Unidentified caches"
+msgstr "Memorii cache fără aplicație identificată"
+
+msgid "Application is running"
+msgstr "Aplicația rulează"
+
+msgid "Application state is unknown"
+msgstr "Starea aplicației este necunoscută"
+
+msgid "Excluded by whitelist"
+msgstr "Protejat de lista de excluderi"
+
+msgid "Cannot access this item"
+msgstr "Acest element nu poate fi accesat"
+
+msgid "Scan incomplete"
+msgstr "Scanare incompletă"
+
+msgid "Protected data"
+msgstr "Date protejate"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Scanare încheiată. Selectați elementele de curățat."

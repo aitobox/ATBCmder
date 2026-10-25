@@ -14151,3 +14151,36 @@ msgstr "Видалення програми виконано не повніст
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Завершені завантаження Homebrew; дані API та файли блокування зберігаються"
+
+msgid "Group by application"
+msgstr "Групувати за програмами"
+
+msgid "Group by category"
+msgstr "Групувати за категоріями"
+
+msgid "System and other items"
+msgstr "Система та інші елементи"
+
+msgid "Unidentified caches"
+msgstr "Кеш із невідомим власником"
+
+msgid "Application is running"
+msgstr "Програма працює"
+
+msgid "Application state is unknown"
+msgstr "Не вдалося визначити стан програми"
+
+msgid "Excluded by whitelist"
+msgstr "Захищено списком винятків"
+
+msgid "Cannot access this item"
+msgstr "Немає доступу до цього елемента"
+
+msgid "Scan incomplete"
+msgstr "Сканування не завершено"
+
+msgid "Protected data"
+msgstr "Захищені дані"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Сканування завершено. Виберіть елементи для очищення."

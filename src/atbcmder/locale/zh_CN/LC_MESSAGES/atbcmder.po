@@ -13797,3 +13797,36 @@ msgstr "卸载未全部完成：%1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "已下载完成的 Homebrew 文件；保留 API 数据和锁文件"
+
+msgid "Group by application"
+msgstr "按应用分组"
+
+msgid "Group by category"
+msgstr "按类别分组"
+
+msgid "System and other items"
+msgstr "系统及其他项目"
+
+msgid "Unidentified caches"
+msgstr "未识别归属的缓存"
+
+msgid "Application is running"
+msgstr "应用正在运行"
+
+msgid "Application state is unknown"
+msgstr "无法确认应用运行状态"
+
+msgid "Excluded by whitelist"
+msgstr "已列入清理白名单"
+
+msgid "Cannot access this item"
+msgstr "无法访问此项目"
+
+msgid "Scan incomplete"
+msgstr "扫描未完成"
+
+msgid "Protected data"
+msgstr "受保护的数据"
+
+msgid "Scan completed. Select items to clean."
+msgstr "扫描完成，请选择要清理的项目。"

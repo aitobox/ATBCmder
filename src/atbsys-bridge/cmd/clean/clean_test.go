@@ -1,6 +1,7 @@
 package clean
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"testing"
@@ -58,13 +59,24 @@ func TestScanCleanableWithHome(t *testing.T) {
 	os.MkdirAll(dkDir, 0755)
 	os.WriteFile(filepath.Join(dkDir, "docker.cache"), []byte("docker cache data"), 0644)
 
-	res, err := ScanCleanableWithHome(tempHome)
+	// Classification is independent of the host's lsof timing, permissions or
+	// background indexers. Real probe behavior is covered separately below.
+	probeCalls := 0
+	res, err := scanCleanableWithProbe(tempHome, func(context.Context) ([]byte, error) {
+		return []byte("1 /sbin/launchd\n"), nil
+	}, func(string, bool) string {
+		probeCalls++
+		return "idle"
+	})
 	if err != nil {
 		t.Fatalf("ScanCleanableWithHome failed: %v", err)
 	}
 
 	if res.Type != "clean_scan" {
 		t.Errorf("expected type clean_scan, got %s", res.Type)
+	}
+	if probeCalls == 0 {
+		t.Fatal("scan did not inspect open handles")
 	}
 
 	if len(res.Categories) != 8 {
@@ -138,7 +150,7 @@ func TestScanCleanableWithHome(t *testing.T) {
 	}
 
 	if !foundCache {
-		t.Errorf("user_caches not detected properly")
+		t.Errorf("user_caches not detected properly: categories=%+v items=%+v", res.Categories, res.Items)
 	}
 	if !foundTrash {
 		t.Errorf("trash not detected properly")
@@ -154,6 +166,73 @@ func TestScanCleanableWithHome(t *testing.T) {
 	}
 	if !foundDK {
 		t.Errorf("docker_cache not detected properly")
+	}
+}
+
+func TestScanCleanableRetainsUncertainOrActiveHandles(t *testing.T) {
+	for _, state := range []string{"unknown", "active"} {
+		t.Run(state, func(t *testing.T) {
+			home, err := filepath.EvalSymlinks(t.TempDir())
+			if err != nil {
+				t.Fatal(err)
+			}
+			cache := filepath.Join(home, "Library", "Caches", "test_app")
+			if err := os.MkdirAll(cache, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(cache, "cache.dat"), []byte("disposable"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			res, err := scanCleanableWithProbe(home, func(context.Context) ([]byte, error) {
+				return []byte("1 /sbin/launchd\n"), nil
+			}, func(string, bool) string { return state })
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(res.Items) != 1 || res.Items[0].Path != cache || res.Items[0].Eligibility != "kept" || res.Items[0].Selected {
+				t.Fatalf("%s handles were authorized: %+v", state, res.Items)
+			}
+			plan, err := loadPlan(home, home, res.PlanID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if plan.Candidates[cache] != nil {
+				t.Fatalf("%s handles entered executable plan", state)
+			}
+		})
+	}
+}
+
+func TestScanCleanableWithHomeRetainsOpenFile(t *testing.T) {
+	home, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cache := filepath.Join(home, "Library", "Caches", "test_app")
+	if err := os.MkdirAll(cache, 0700); err != nil {
+		t.Fatal(err)
+	}
+	file, err := os.Create(filepath.Join(cache, "cache.dat"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if _, err := file.WriteString("open cache must be kept"); err != nil {
+		t.Fatal(err)
+	}
+	res, err := ScanCleanableWithHome(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Items) != 1 || res.Items[0].Eligibility != "kept" || res.Items[0].Selected {
+		t.Fatalf("public scan ignored its real open-handle probe: %+v", res.Items)
+	}
+	plan, err := loadPlan(home, home, res.PlanID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Candidates[cache] != nil {
+		t.Fatal("open file entered the executable plan")
 	}
 }
 

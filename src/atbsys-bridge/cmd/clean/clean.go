@@ -36,11 +36,14 @@ type CleanReport struct {
 	SizeBytes int64  `json:"size_bytes"`
 }
 type CleanScanResult struct {
-	Type       string          `json:"type"`
-	Categories []CleanCategory `json:"categories"`
-	TotalBytes int64           `json:"total_bytes"`
-	PlanID     string          `json:"plan_id"`
-	Reports    []CleanReport   `json:"reports"`
+	ProtocolVersion int             `json:"protocol_version"`
+	Items           []CleanItem     `json:"items"`
+	ScanStatus      string          `json:"scan_status"`
+	Type            string          `json:"type"`
+	Categories      []CleanCategory `json:"categories"`
+	TotalBytes      int64           `json:"total_bytes"`
+	PlanID          string          `json:"plan_id"`
+	Reports         []CleanReport   `json:"reports"`
 }
 type CleanProgress struct {
 	Type        string `json:"type"`
@@ -63,6 +66,9 @@ type cleanPlan struct {
 	Home       string                      `json:"home"`
 	Created    time.Time                   `json:"created"`
 	Candidates map[string]*safety.Snapshot `json:"candidates"`
+	Version    int                         `json:"version,omitempty"`
+	Rules      map[string]string           `json:"rules,omitempty"`
+	Apps       map[string]string           `json:"apps,omitempty"`
 }
 
 const planLifetime = 30 * time.Minute
@@ -77,11 +83,9 @@ func ScanCleanable() (*CleanScanResult, error) {
 
 // ScanCleanableWithHome binds each candidate before measuring or probing it.
 func ScanCleanableWithHome(homeDir string) (*CleanScanResult, error) {
-	policy, err := safety.NewPolicy(homeDir)
-	if err != nil {
-		return nil, err
-	}
-	home := policy.Home
+	return scanCleanable(homeDir, nil)
+}
+func cleanupCategories() []CleanCategory {
 	categories := []CleanCategory{
 		category("user_caches", "User Caches", "safe", "Application and user temporary cache files", true),
 		category("trash", "Trash", "safe", "Files and folders moved to user Trash bin", true),
@@ -92,53 +96,9 @@ func ScanCleanableWithHome(homeDir string) (*CleanScanResult, error) {
 		category("docker_cache", "Docker Data & Caches", "warning", "Docker build caches, temporary logs, and container caches", false),
 		category("dev_artifacts", "Development Artifacts", "warning", "Package manager download caches and build artifacts (may need re-downloading)", false),
 	}
-	counter := diskusage.NewCounter()
-	plan := cleanPlan{Home: home, Created: time.Now(), Candidates: map[string]*safety.Snapshot{}}
-	for index := range categories {
-		for _, path := range candidatePaths(home, categories[index].ID) {
-			if _, ok := plan.Candidates[path]; ok {
-				continue
-			}
-			if err := validateCandidate(policy, path); err != nil {
-				continue
-			}
-			snapshot, err := safety.SnapshotPath(path)
-			if err != nil {
-				continue
-			}
-			if err := protectContents(home, path, snapshot); err != nil {
-				continue
-			}
-			size, items := measurePathWithCounter(path, counter)
-			if items == 0 || snapshot.Validate() != nil {
-				continue
-			}
-			categories[index].Paths = append(categories[index].Paths, path)
-			categories[index].PathBytes[path] = size
-			categories[index].SizeBytes += size
-			categories[index].Items += items
-			plan.Candidates[path] = snapshot
-		}
-	}
-	planHome, err := safety.PlanHome(home)
-	if err != nil {
-		return nil, err
-	}
-	id, err := savePlan(planHome, &plan)
-	if err != nil {
-		return nil, fmt.Errorf("cannot save reviewed cleanup plan: %w", err)
-	}
-	result := &CleanScanResult{Type: "clean_scan", Categories: categories, PlanID: id, Reports: []CleanReport{}}
-	for _, cat := range categories {
-		result.TotalBytes += cat.SizeBytes
-	}
-	maven := filepath.Join(home, ".m2", "repository")
-	if safety.ValidateNoLinks(maven) == nil {
-		size, _ := measurePath(maven)
-		result.Reports = append(result.Reports, CleanReport{maven, "maven_repository_report_only", size})
-	}
-	return result, nil
+	return categories
 }
+
 func category(id, name, risk, description string, selected bool) CleanCategory {
 	return CleanCategory{ID: id, Name: name, Risk: risk, Description: description, Selected: selected, Paths: []string{}, PathBytes: map[string]int64{}}
 }
@@ -263,6 +223,9 @@ func validateCandidate(policy *safety.Policy, path string) error {
 			break
 		}
 	}
+	if matchingAppRule(policy.Home, path) != nil {
+		permitted = true
+	}
 	if !permitted {
 		return fmt.Errorf("target is not a known disposable cleanup entry")
 	}
@@ -294,12 +257,29 @@ func protectDeno(home, path string) error {
 	return nil
 }
 func protectContents(home, path string, snapshot *safety.Snapshot) error {
+	return protectContentsForOwner(home, path, snapshot, false)
+}
+func protectContentsForOwner(home, path string, snapshot *safety.Snapshot, ownerKnown bool) error {
+	return protectContentsWithProbe(home, path, snapshot, ownerKnown, openHandleState)
+}
+func protectContentsWithProbe(home, path string, snapshot *safety.Snapshot, ownerKnown bool, handles handleReader) error {
+	lowerPath := strings.ToLower(path)
+	for _, root := range []string{"Library/Caches/Spotify", "Library/Caches/com.spotify.client", ".cache/spotify", ".cache/huggingface", ".cache/torch", ".cache/lm-studio"} {
+		if safety.Intersects(strings.ToLower(filepath.Join(home, root)), lowerPath) {
+			return fmt.Errorf("offline media and model storage is protected")
+		}
+	}
 	for _, entry := range snapshot.Nodes {
 		lower := strings.ToLower(entry.Path)
 		if strings.Contains(lower, "com.apple.controlcenter") || strings.Contains(lower, "com.apple.systempreferences") || strings.Contains(lower, "com.apple.settings") || strings.Contains(lower, "com.apple.e5rt.e5bundlecache") {
 			return fmt.Errorf("persistent system cache is protected")
 		}
 		name := strings.ToLower(filepath.Base(entry.Path))
+		for _, extension := range []string{".gguf", ".safetensors", ".ckpt", ".pth", ".pt", ".onnx", ".mlmodel", ".mlmodelc"} {
+			if strings.HasSuffix(name, extension) {
+				return fmt.Errorf("model data is protected")
+			}
+		}
 		if strings.HasSuffix(name, ".sqlite") || strings.HasSuffix(name, ".sqlite3") || strings.HasSuffix(name, ".db") || strings.HasSuffix(name, "-wal") || strings.HasSuffix(name, "-shm") {
 			return fmt.Errorf("database family retained; idle ownership cannot be established")
 		}
@@ -316,8 +296,20 @@ func protectContents(home, path string, snapshot *safety.Snapshot) error {
 			}
 		}
 	}
+	return protectActivityWithProbe(home, path, ownerKnown, handles)
+}
+
+// Content is reviewed before removal and its identity checked at every unlink.
+// Periodic probes must not try to reopen files this same operation removed.
+func protectActivity(home, path string, ownerKnown bool) error {
+	return protectActivityWithProbe(home, path, ownerKnown, openHandleState)
+}
+func protectActivityWithProbe(home, path string, ownerKnown bool, handles handleReader) error {
+	if handles == nil {
+		return fmt.Errorf("open-handle probe unavailable")
+	}
 	sensitive := strings.Contains(path, "/Containers/") || strings.Contains(path, "/Google/") || strings.Contains(strings.ToLower(path), "firefox") || strings.Contains(strings.ToLower(path), "safari") || strings.Contains(strings.ToLower(path), "bravesoftware") || strings.Contains(strings.ToLower(path), "edgemac")
-	if state := openHandleState(path, sensitive); state != "idle" {
+	if state := handles(path, sensitive && !ownerKnown); state != "idle" {
 		return fmt.Errorf("open-handle state is %s; keeping target", state)
 	}
 	return protectDeno(home, path)
@@ -442,6 +434,9 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 			return nil, err
 		}
 	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	environment := newCleanupEnvironment(ctx, policy.Home, nil)
 	result := &CleanResult{Type: "clean_done", Errors: []string{}, CompletedPaths: []string{}, FailedPaths: []string{}, SkippedPaths: []string{}, Status: "complete", BytesKind: "allocated_removed_estimate"}
 	seen := map[string]bool{}
 	counter := diskusage.NewCounter()
@@ -471,6 +466,20 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 			if err := validateCandidate(fresh, path); err != nil {
 				return err
 			}
+			rule := matchingAppRule(policy.Home, path)
+			if rule != nil && (plan == nil || plan.Version != 2 || plan.Rules[path] != rule.ID) {
+				return fmt.Errorf("application cleanup requires its current reviewed rule; rescan required")
+			}
+			owner := environment.owner(policy.Home, path, "", rule)
+			if plan != nil && plan.Version == 2 {
+				expected := plan.Apps[path]
+				if expected == "" || (expected != "system" && expected != "unidentified" && expected != owner.ID) {
+					return fmt.Errorf("reviewed application identity changed; rescan required")
+				}
+			}
+			if state := environment.ownerState(ctx, owner); state != "idle" {
+				return fmt.Errorf("application state is %s; keeping target", state)
+			}
 			if plan != nil {
 				snapshot = plan.Candidates[path]
 				if snapshot == nil || snapshot.Path != path {
@@ -485,11 +494,12 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 			if err := snapshot.Validate(); err != nil {
 				return err
 			}
-			if err := protectContents(policy.Home, path, snapshot); err != nil {
+			if err := protectContentsForOwner(policy.Home, path, snapshot, len(owner.Bundles) > 0); err != nil {
 				return err
 			}
 			size, _ := measurePathWithCounter(path, counter)
 			guard := func() error {
+				environment.lastAt = time.Time{}
 				final, err := safety.NewPolicy(policy.Home)
 				if err != nil {
 					return err
@@ -497,7 +507,10 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 				if err := validateCandidate(final, path); err != nil {
 					return err
 				}
-				return protectContents(policy.Home, path, snapshot)
+				if state := environment.ownerState(ctx, owner); state != "idle" {
+					return fmt.Errorf("application state is %s; keeping target", state)
+				}
+				return protectActivity(policy.Home, path, len(owner.Bundles) > 0)
 			}
 			if err := safety.RemoveReviewed(root, policy.Home, snapshot, guard); err != nil {
 				return err
@@ -569,6 +582,9 @@ func savePlan(home string, plan *cleanPlan) (string, error) {
 	}
 	id := hex.EncodeToString(token)
 	data, err := json.Marshal(plan)
+	if len(data) > 30<<20 {
+		return "", fmt.Errorf("cleanup plan too large; reduce scan scope")
+	}
 	if err != nil {
 		return "", err
 	}
@@ -617,7 +633,7 @@ func loadPlan(home, planHome, id string) (*cleanPlan, error) {
 		return nil, err
 	}
 	age := time.Since(plan.Created)
-	if plan.Home != home || age < 0 || age > planLifetime {
+	if (plan.Version != 0 && plan.Version != 2) || plan.Home != home || age < 0 || age > planLifetime {
 		return nil, fmt.Errorf("cleanup plan expired or belongs to another home; rescan required")
 	}
 	return &plan, nil

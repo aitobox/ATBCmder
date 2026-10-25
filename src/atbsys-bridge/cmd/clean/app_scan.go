@@ -1,0 +1,333 @@
+package clean
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+
+	"github.com/aitobox/atbcmder/mole-bridge/internal/diskusage"
+	"github.com/aitobox/atbcmder/mole-bridge/internal/safety"
+)
+
+// CleanItem is a single reviewed selection; labels never authorize deletion.
+type CleanItem struct {
+	ID          string           `json:"id"`
+	RuleID      string           `json:"rule_id"`
+	AppID       string           `json:"app_id"`
+	AppName     string           `json:"app_name"`
+	Owners      []string         `json:"owners"`
+	CategoryID  string           `json:"category_id"`
+	Kind        string           `json:"kind"`
+	Path        string           `json:"path"`
+	SizeBytes   int64            `json:"size_bytes"`
+	SizeKnown   bool             `json:"size_known"`
+	Items       int              `json:"items"`
+	Eligibility string           `json:"eligibility"`
+	ReasonCode  string           `json:"reason_code"`
+	Risk        string           `json:"risk"`
+	Selected    bool             `json:"selected"`
+	Allocations map[string]int64 `json:"allocations"`
+}
+
+type processReader func(context.Context) ([]byte, error)
+type handleReader func(string, bool) string
+type cleanupEnvironment struct {
+	index           applicationIndex
+	processes       processReader
+	processMetadata map[string]processMetadata
+	lastAt          time.Time
+	lastProcesses   []byte
+	lastError       error
+}
+
+func newCleanupEnvironment(ctx context.Context, home string, read processReader) *cleanupEnvironment {
+	if read == nil {
+		read = func(ctx context.Context) ([]byte, error) {
+			ctx, cancel := context.WithTimeout(ctx, time.Second)
+			defer cancel()
+			return runProcessListing(ctx)
+		}
+	}
+	env := &cleanupEnvironment{index: readApplicationIndex(ctx, home), processes: read, processMetadata: map[string]processMetadata{}}
+	env.captureProcesses(ctx)
+	return env
+}
+func (env *cleanupEnvironment) ownerState(ctx context.Context, app application) string {
+	if len(app.Bundles) == 0 {
+		return "idle"
+	}
+	data, err := env.captureProcesses(ctx)
+	if err != nil || len(strings.TrimSpace(string(data))) == 0 {
+		return "unknown"
+	}
+	for _, name := range app.Bundles {
+		if strings.Contains(string(data), "/"+name+".app/") {
+			return "running"
+		}
+		pattern := regexp.MustCompile(`(?m)(?:^|\s)` + regexp.QuoteMeta(name) + `(?:\s+--|\s*$)`)
+		if pattern.Match(data) {
+			return "running"
+		}
+	}
+	applications, complete := env.processApplications(ctx, data)
+	for id := range applications {
+		if id == app.ID || strings.HasPrefix(id, app.ID+".") {
+			return "running"
+		}
+	}
+	if !complete || strings.HasPrefix(app.ID, "shared.") {
+		return "unknown"
+	}
+	return "idle"
+}
+func (env *cleanupEnvironment) owner(home, path, category string, rule *applicationRule) application {
+	app := appForPath(home, path, category, env.index)
+	if rule != nil && rule.App.ID != "" {
+		app = rule.App
+	}
+	if meta, ok := env.index[app.ID]; ok {
+		app.Name = meta.Name
+		app.Bundles = append(append([]string{}, app.Bundles...), meta.Bundles...)
+	}
+	return app
+}
+
+type cleanupCandidate struct {
+	path, category string
+	rule           *applicationRule
+	issue          string
+}
+
+func cleanupCandidates(home string, categories []CleanCategory) []cleanupCandidate {
+	var result []cleanupCandidate
+	seen := map[string]bool{}
+	for _, candidate := range applicationCandidates(home) {
+		if seen[candidate.Path] {
+			continue
+		}
+		seen[candidate.Path] = true
+		rule := candidate.Rule
+		result = append(result, cleanupCandidate{candidate.Path, rule.Category, &rule, candidate.Issue})
+	}
+	for _, category := range categories {
+		for _, path := range candidatePaths(home, category.ID) {
+			if seen[path] {
+				continue
+			}
+			overlap := false
+			for _, existing := range result {
+				if safety.Intersects(path, existing.path) {
+					overlap = true
+					break
+				}
+			}
+			if overlap {
+				continue
+			}
+			seen[path] = true
+			result = append(result, cleanupCandidate{path, category.ID, nil, ""})
+		}
+	}
+	return result
+}
+
+func scanCleanable(homeDir string, read processReader) (*CleanScanResult, error) {
+	return scanCleanableWithProbe(homeDir, read, openHandleState)
+}
+
+// The classifier accepts a probe so fixture tests do not depend on host process
+// permissions or load. Public scan and execution always use the real probe.
+func scanCleanableWithProbe(homeDir string, read processReader, handles handleReader) (*CleanScanResult, error) {
+	policy, err := safety.NewPolicy(homeDir)
+	if err != nil {
+		return nil, err
+	}
+	home := policy.Home
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	defer cancel()
+	env := newCleanupEnvironment(ctx, home, read)
+	categories := cleanupCategories()
+	plan := cleanPlan{Home: home, Created: time.Now(), Version: 2, Candidates: map[string]*safety.Snapshot{}, Rules: map[string]string{}, Apps: map[string]string{}}
+	result := &CleanScanResult{Type: "clean_scan", ProtocolVersion: 2, ScanStatus: "complete", Items: []CleanItem{}, Reports: []CleanReport{}}
+	seenAllocations := map[string]bool{}
+	allAllocations := map[string]bool{}
+	planBytes := 0
+	for _, candidate := range cleanupCandidates(home, categories) {
+		if ctx.Err() != nil || len(result.Items) >= 4096 {
+			result.ScanStatus = "partial"
+			break
+		}
+		path := candidate.path
+		if _, err := os.Lstat(path); os.IsNotExist(err) && candidate.issue == "" {
+			continue
+		}
+		app := env.owner(home, path, candidate.category, candidate.rule)
+		ruleID, kind, risk, selected := "legacy", "cache", "safe", true
+		for _, category := range categories {
+			if category.ID == candidate.category {
+				risk, selected = category.Risk, category.Selected
+			}
+		}
+		if candidate.category == "system_logs" {
+			kind = "logs"
+		}
+		if candidate.rule != nil {
+			ruleID, kind, risk, selected = candidate.rule.ID, candidate.rule.Kind, candidate.rule.Risk, candidate.rule.Selected
+		}
+		if strings.HasPrefix(app.ID, "shared.") {
+			risk, selected = "warning", false
+		}
+		key := sha256.Sum256([]byte(ruleID + ":" + path))
+		item := CleanItem{ID: fmt.Sprintf("%x", key[:16]), RuleID: ruleID, AppID: app.ID, AppName: app.Name, Owners: app.Bundles, CategoryID: candidate.category, Kind: kind, Path: path, Risk: risk, Eligibility: "kept", Allocations: map[string]int64{}}
+		if candidate.issue != "" {
+			item.ReasonCode = candidate.issue
+			result.Items = append(result.Items, item)
+			if candidate.issue != "protected" {
+				result.ScanStatus = "partial"
+			}
+			continue
+		}
+		var snapshot *safety.Snapshot
+		check := func() error {
+			if err := validateCandidate(policy, path); err != nil {
+				return err
+			}
+			if state := env.ownerState(ctx, app); state != "idle" {
+				return fmt.Errorf("app_%s", state)
+			}
+			var err error
+			snapshot, err = safety.SnapshotPathBounded(ctx, path, 25000)
+			if err != nil {
+				return err
+			}
+			if err := protectContentsWithProbe(home, path, snapshot, len(app.Bundles) > 0, handles); err != nil {
+				return err
+			}
+			if err := snapshot.Validate(); err != nil {
+				return err
+			}
+			if state := env.ownerState(ctx, app); state != "idle" {
+				return fmt.Errorf("app_%s", state)
+			}
+			return nil
+		}
+		if err := check(); err != nil {
+			item.ReasonCode = cleanupReason(err)
+			if item.ReasonCode == "scan_incomplete" || item.ReasonCode == "unavailable" {
+				result.ScanStatus = "partial"
+			}
+			result.Items = append(result.Items, item)
+			continue
+		}
+		measureOK := true
+		for _, node := range snapshot.Nodes {
+			info, err := os.Lstat(node.Path)
+			if err != nil {
+				measureOK = false
+				break
+			}
+			if info.IsDir() {
+				continue
+			}
+			key, size := diskusage.Contribution(node.Path, info)
+			item.Allocations[key] = size
+		}
+		if !measureOK || snapshot.Validate() != nil {
+			item.ReasonCode = "changed"
+			result.Items = append(result.Items, item)
+			continue
+		}
+		for _, size := range item.Allocations {
+			item.SizeBytes += size
+		}
+		item.SizeKnown, item.Eligibility, item.Selected, item.Items = true, "ready", selected, len(snapshot.Nodes)
+		encoded, _ := json.Marshal(snapshot)
+		if len(plan.Candidates) >= 512 || len(encoded) > 24<<20-planBytes {
+			item.Eligibility, item.Selected, item.ReasonCode = "kept", false, "scan_incomplete"
+			result.ScanStatus = "partial"
+			result.Items = append(result.Items, item)
+			continue
+		}
+		planBytes += len(encoded)
+		plan.Candidates[path], plan.Rules[path], plan.Apps[path] = snapshot, ruleID, app.ID
+		result.Items = append(result.Items, item)
+		for key, size := range item.Allocations {
+			if !allAllocations[key] {
+				result.TotalBytes += size
+				allAllocations[key] = true
+			}
+		}
+		for i := range categories {
+			if categories[i].ID == candidate.category {
+				// Legacy category-only clients cannot opt into a warning
+				// leaf individually, so do not hide one in a safe summary.
+				if categories[i].Selected && item.Risk != "safe" {
+					continue
+				}
+				attributed := int64(0)
+				for key, size := range item.Allocations {
+					if !seenAllocations[key] {
+						attributed += size
+						seenAllocations[key] = true
+					}
+				}
+				categories[i].Paths = append(categories[i].Paths, path)
+				categories[i].PathBytes[path] = attributed
+				categories[i].SizeBytes += attributed
+				categories[i].Items += item.Items
+			}
+		}
+	}
+	planHome, err := safety.PlanHome(home)
+	if err != nil {
+		return nil, err
+	}
+	id, err := savePlan(planHome, &plan)
+	if err != nil {
+		return nil, fmt.Errorf("cannot save reviewed cleanup plan: %w", err)
+	}
+	result.Categories, result.PlanID = categories, id
+	maven := filepath.Join(home, ".m2/repository")
+	if safety.ValidateNoLinks(maven) == nil {
+		size, _ := measurePath(maven)
+		result.Reports = append(result.Reports, CleanReport{maven, "maven_repository_report_only", size})
+	}
+	return result, nil
+}
+func cleanupReason(err error) string {
+	text := err.Error()
+	switch {
+	case text == "app_running":
+		return "app_running"
+	case text == "app_unknown":
+		return "app_unknown"
+	case errors.Is(err, context.DeadlineExceeded) || strings.Contains(text, "traversal limit"):
+		return "scan_incomplete"
+	case strings.Contains(text, "whitelist"):
+		return "whitelisted"
+	case strings.Contains(text, "changed"):
+		return "changed"
+	case strings.Contains(text, "permission") || strings.Contains(text, "unavailable") || strings.Contains(text, "cannot inspect"):
+		return "unavailable"
+	default:
+		return "protected"
+	}
+}
+
+func runProcessListing(ctx context.Context) ([]byte, error) {
+	tool := systemTool("ps")
+	if tool == "" {
+		return nil, fmt.Errorf("process tool unavailable")
+	}
+	command := exec.CommandContext(ctx, tool, "-ww", "-axo", "pid=,args=")
+	command.Env = append(os.Environ(), "LC_ALL=C", "LANG=C")
+	return command.Output()
+}

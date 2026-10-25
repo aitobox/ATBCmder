@@ -14221,3 +14221,36 @@ msgstr "Az eltávolítás nem fejeződött be teljesen: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Befejezett Homebrew-letöltések; az API-adatok és a zárolási fájlok megmaradnak"
+
+msgid "Group by application"
+msgstr "Csoportosítás alkalmazás szerint"
+
+msgid "Group by category"
+msgstr "Csoportosítás kategória szerint"
+
+msgid "System and other items"
+msgstr "Rendszer és egyéb elemek"
+
+msgid "Unidentified caches"
+msgstr "Ismeretlen alkalmazás gyorsítótárai"
+
+msgid "Application is running"
+msgstr "Az alkalmazás fut"
+
+msgid "Application state is unknown"
+msgstr "Az alkalmazás állapota ismeretlen"
+
+msgid "Excluded by whitelist"
+msgstr "A kivétellista védi"
+
+msgid "Cannot access this item"
+msgstr "Ez az elem nem érhető el"
+
+msgid "Scan incomplete"
+msgstr "A vizsgálat nem teljes"
+
+msgid "Protected data"
+msgstr "Védett adatok"
+
+msgid "Scan completed. Select items to clean."
+msgstr "A vizsgálat befejeződött. Válassza ki a törlendő elemeket."

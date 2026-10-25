@@ -3,6 +3,7 @@ package safety
 
 import (
 	"bufio"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -254,6 +255,14 @@ func node(path string, info os.FileInfo) Node {
 
 // SnapshotPath refuses incomplete traversals and records identities before preview.
 func SnapshotPath(path string, allowNestedLinks ...bool) (*Snapshot, error) {
+	return snapshotPath(context.Background(), path, 0, allowNestedLinks...)
+}
+
+// SnapshotPathBounded stops an incomplete review instead of authorizing a prefix.
+func SnapshotPathBounded(ctx context.Context, path string, maxNodes int) (*Snapshot, error) {
+	return snapshotPath(ctx, path, maxNodes)
+}
+func snapshotPath(ctx context.Context, path string, maxNodes int, allowNestedLinks ...bool) (*Snapshot, error) {
 	if err := ValidateNoLinks(path); err != nil {
 		return nil, err
 	}
@@ -271,6 +280,12 @@ func SnapshotPath(path string, allowNestedLinks ...bool) (*Snapshot, error) {
 		}
 	}
 	err := filepath.WalkDir(path, func(name string, d fs.DirEntry, walkErr error) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if maxNodes > 0 && len(s.Nodes) >= maxNodes {
+			return fmt.Errorf("snapshot traversal limit exceeded")
+		}
 		if walkErr != nil {
 			return walkErr
 		}
@@ -427,6 +442,13 @@ func RemoveReviewed(root *os.Root, home string, snapshot *Snapshot, guard func()
 		reviewed[entry.Path] = entry
 	}
 	for i := len(s.Nodes) - 1; i >= 0; i-- {
+		// Recheck activity during large reviewed deletions, not just before
+		// the first unlink. Identity checks below still run for every entry.
+		if guard != nil && (len(s.Nodes)-1-i)%128 == 0 {
+			if err := guard(); err != nil {
+				return err
+			}
+		}
 		want := s.Nodes[i]
 		if !Contains(s.Path, want.Path) {
 			return fmt.Errorf("target escaped reviewed candidate")

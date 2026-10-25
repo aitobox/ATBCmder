@@ -502,3 +502,9 @@ from scripts.translations_atbsys_safety import TRANSLATIONS as _ATBSYS_SAFETY_TR
 
 for _language, _translations in _ATBSYS_SAFETY_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(_translations)
+
+# Application-level cleanup selection and explicit protection outcomes.
+from scripts.translations_app_cleaning import TRANSLATIONS as _APP_CLEANING_TRANSLATIONS
+
+for _language, _translations in _APP_CLEANING_TRANSLATIONS.items():
+    CURATED_TRANSLATIONS.setdefault(_language, {}).update(_translations)

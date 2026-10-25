@@ -41,8 +41,9 @@ from atbcmder.platform.macos import open_full_disk_access_settings
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.core.atbsys.bridge import AtbSysBridge
-from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, format_bytes
+from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanResult, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
+from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
 
 logger = logging.getLogger(__name__)
 
@@ -167,10 +168,12 @@ class CleanPanel(QDialog):
             else Path(real_home()) / ".config" / "atbsys" / "whitelist"
         )
         self._categories: list[CleanCategory] = []
+        self._full_scan: CleanScanResult | None = None
         self._whitelist: list[str] = []
         self._load_whitelist()
         self._bridge_connected = False
         self._is_cleaning = False
+        self._is_scanning = False
 
         self._init_ui()
         self._connect_bridge()
@@ -248,6 +251,10 @@ class CleanPanel(QDialog):
         layout.addWidget(self.fda_banner)
         self._check_fda_status()
 
+        self.application_view = ApplicationCleanView(self._is_path_whitelisted, self)
+        self.application_view.selection_changed.connect(self._update_total_size)
+        layout.addWidget(self.application_view, 1)
+
         # Category Table
         self.category_table = QTableWidget(self)
         self.category_table.setColumnCount(5)
@@ -271,6 +278,7 @@ class CleanPanel(QDialog):
         self.category_table.setSortingEnabled(True)
         self.category_table.itemChanged.connect(self._on_table_item_changed)
         layout.addWidget(self.category_table, 1)
+        self.category_table.hide()
 
         # Progress and status section
         prog_frame = QFrame(self)
@@ -331,6 +339,7 @@ class CleanPanel(QDialog):
     def _connect_bridge(self) -> None:
         bridge = AtbSysBridge.instance()
         bridge.clean_scan_completed.connect(self._on_scan_completed)
+        bridge.clean_scan_ready.connect(self._on_full_scan_completed)
         bridge.clean_progress.connect(self._on_clean_progress)
         bridge.clean_result_ready.connect(self._on_clean_result)
         bridge.error_occurred.connect(self._on_bridge_error)
@@ -338,7 +347,7 @@ class CleanPanel(QDialog):
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
-        if self._is_cleaning:
+        if self._is_cleaning or self._is_scanning:
             try:
                 AtbSysBridge.instance().cancel_clean()
             except Exception:
@@ -347,6 +356,7 @@ class CleanPanel(QDialog):
             try:
                 bridge = AtbSysBridge.instance()
                 bridge.clean_scan_completed.disconnect(self._on_scan_completed)
+                bridge.clean_scan_ready.disconnect(self._on_full_scan_completed)
                 bridge.clean_progress.disconnect(self._on_clean_progress)
                 bridge.clean_result_ready.disconnect(self._on_clean_result)
                 bridge.error_occurred.disconnect(self._on_bridge_error)
@@ -355,6 +365,9 @@ class CleanPanel(QDialog):
                 pass
             self._bridge_connected = False
         self._categories = []
+        self._full_scan = None
+        self._is_scanning = False
+        self.application_view.clear()
 
     def done(self, result: int) -> None:
         self._cleanup_on_close()
@@ -373,6 +386,7 @@ class CleanPanel(QDialog):
     def set_whitelist(self, paths: list[str]) -> None:
         self._whitelist = [os.path.abspath(p) for p in paths]
         self._save_whitelist()
+        self.application_view.refresh_exclusions()
         self._update_total_size()
 
     def get_whitelist(self) -> list[str]:
@@ -448,6 +462,9 @@ class CleanPanel(QDialog):
                 return
             # Only proceed if explicitly clicked btn_scan_anyway
 
+        self._full_scan = None
+        self._categories = []
+        self.application_view.clear()
         self.step_label.setText(tr("Scanning system for cleanable files..."))
         self.freed_label.setText("")
         self.progress_bar.setRange(0, 0)  # Indeterminate animation
@@ -456,13 +473,32 @@ class CleanPanel(QDialog):
 
         bridge = AtbSysBridge.instance()
         success = bridge.run_clean_scan()
+        self._is_scanning = success
         if not success:
             self.progress_bar.setRange(0, 100)
             self.progress_bar.setValue(0)
             self.scan_button.setEnabled(True)
             self.step_label.setText(tr("Scan could not be started."))
 
+    def _on_full_scan_completed(self, scan: CleanScanResult) -> None:
+        self._on_scan_completed(scan.categories)
+        if scan.protocol_version >= 2:
+            self.load_scan_result(scan)
+            self.step_label.setText(tr("Scan incomplete") if scan.scan_status != "complete" else tr("Scan completed. Select items to clean."))
+
+    def load_scan_result(self, scan: CleanScanResult) -> None:
+        """Use the full reviewed result; grouping never changes execution scope."""
+        self.load_scan_results(scan.categories)
+        self._full_scan = scan
+        self.application_view.set_scan(scan)
+        self.application_view.show()
+        self.category_table.hide()
+        self._update_total_size()
+
     def _on_scan_completed(self, categories: list[CleanCategory]) -> None:
+        self._is_scanning = False
+        if self._full_scan is not None and categories is self._full_scan.categories:
+            return
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.scan_button.setEnabled(True)
@@ -479,6 +515,9 @@ class CleanPanel(QDialog):
         self.load_scan_results(categories)
 
     def load_scan_results(self, categories: list[CleanCategory]) -> None:
+        self._full_scan = None
+        self.application_view.hide()
+        self.category_table.show()
         self._categories = list(categories)
         self.category_table.blockSignals(True)
         self.category_table.setSortingEnabled(False)
@@ -543,6 +582,11 @@ class CleanPanel(QDialog):
             self._update_total_size()
 
     def _update_total_size(self) -> None:
+        if self._full_scan is not None:
+            size = self.application_view.selected_bytes()
+            self.total_size_label.setText(tr("Total Reclaimable: %1").replace("%1", format_bytes(size)))
+            self.execute_button.setEnabled(bool(self._full_scan.plan_id and self.get_selected_clean_paths()) and not self._is_cleaning)
+            return
         selected_bytes = 0
         selected_count = 0
 
@@ -565,6 +609,8 @@ class CleanPanel(QDialog):
         self.execute_button.setEnabled(can_execute)
 
     def get_selected_clean_paths(self) -> list[str]:
+        if self._full_scan is not None:
+            return self.application_view.selected_paths()
         paths: list[str] = []
         for row in range(self.category_table.rowCount()):
             item = self.category_table.item(row, 0)
@@ -596,6 +642,9 @@ class CleanPanel(QDialog):
             elif chosen and len(chosen) == len(cat.paths):
                 total_bytes += cat.size_bytes
 
+        if self._full_scan is not None:
+            total_bytes = self.application_view.selected_bytes()
+
         msg = tr(
             "Are you sure you want to permanently clean %1 item(s) (%2)?\nThis action cannot be undone."
         ).replace("%1", str(len(selected_paths))).replace("%2", format_bytes(total_bytes))
@@ -618,6 +667,7 @@ class CleanPanel(QDialog):
         self.execute_button.setEnabled(False)
         self.whitelist_button.setEnabled(False)
         self.category_table.setEnabled(False)
+        self.application_view.setEnabled(False)
 
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
@@ -631,6 +681,7 @@ class CleanPanel(QDialog):
             self.scan_button.setEnabled(True)
             self.whitelist_button.setEnabled(True)
             self.category_table.setEnabled(True)
+            self.application_view.setEnabled(True)
             self.step_label.setText(tr("Cleanup could not be started."))
             self._update_total_size()
 
@@ -646,6 +697,10 @@ class CleanPanel(QDialog):
         self.setWindowTitle(tr("System Cleaner"))
         retranslate_widgets(self)
         self.category_table.setHorizontalHeaderLabels([tr("Category"), tr("Risk"), tr("Items"), tr("Size"), tr("Description")])
+        self.application_view.retranslate_ui()
+        if self._full_scan is not None:
+            self._update_total_size()
+            return
         if not self._is_cleaning:
             states = {}
             for row in range(self.category_table.rowCount()):
@@ -670,12 +725,15 @@ class CleanPanel(QDialog):
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
+        self.application_view.setEnabled(True)
         self.execute_button.setEnabled(False)
         self.step_label.setText(tr("Cleanup was incomplete. Scan again before retrying."))
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(result.freed_bytes)))
         from atbcmder.core.atbsys.audit import log_clean_operation
         log_clean_operation(self._categories, result.freed_bytes, success=False, result=result)
         self._categories = []
+        self._full_scan = None
+        self.application_view.clear()
 
     def _on_clean_completed(self, freed_bytes: int, result: CleanResult | None = None) -> None:
         self._is_cleaning = False
@@ -683,6 +741,7 @@ class CleanPanel(QDialog):
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
+        self.application_view.setEnabled(True)
         self.step_label.setText(tr("Cleanup complete!"))
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(freed_bytes)))
 
@@ -695,6 +754,8 @@ class CleanPanel(QDialog):
 
         # Clear stale categories so user cannot re-execute deletion on removed items
         self._categories = []
+        self._full_scan = None
+        self.application_view.clear()
         self.category_table.blockSignals(True)
         self.category_table.setSortingEnabled(False)
         self.category_table.setRowCount(0)
@@ -704,21 +765,28 @@ class CleanPanel(QDialog):
         self.execute_button.setEnabled(False)
 
     def _on_bridge_error(self, err_msg: str) -> None:
+        self._is_scanning = False
+        self._full_scan = None
+        self._categories = []
+        self.application_view.clear()
         self._is_cleaning = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
+        self.application_view.setEnabled(True)
         self.step_label.setText(tr("Error: %1").replace("%1", err_msg))
         self._update_total_size()
 
     def _on_bridge_unavailable(self, msg: str) -> None:
+        self._is_scanning = False
         self._is_cleaning = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
+        self.application_view.setEnabled(True)
         self.step_label.setText(tr("ATBSys bridge is unavailable."))
         QMessageBox.warning(self, tr("Bridge Unavailable"), msg)

@@ -14159,3 +14159,36 @@ msgstr "Kaldırma tamamlanamadı: %1"
 
 msgid "Completed Homebrew downloads; API data and locks are kept"
 msgstr "Tamamlanmış Homebrew indirmeleri; API verileri ve kilit dosyaları korunur"
+
+msgid "Group by application"
+msgstr "Uygulamaya göre grupla"
+
+msgid "Group by category"
+msgstr "Kategoriye göre grupla"
+
+msgid "System and other items"
+msgstr "Sistem ve diğer öğeler"
+
+msgid "Unidentified caches"
+msgstr "Uygulaması bilinmeyen önbellekler"
+
+msgid "Application is running"
+msgstr "Uygulama çalışıyor"
+
+msgid "Application state is unknown"
+msgstr "Uygulamanın durumu bilinmiyor"
+
+msgid "Excluded by whitelist"
+msgstr "Dışlama listesi tarafından korunuyor"
+
+msgid "Cannot access this item"
+msgstr "Bu öğeye erişilemiyor"
+
+msgid "Scan incomplete"
+msgstr "Tarama tamamlanmadı"
+
+msgid "Protected data"
+msgstr "Korunan veriler"
+
+msgid "Scan completed. Select items to clean."
+msgstr "Tarama tamamlandı. Temizlenecek öğeleri seçin."

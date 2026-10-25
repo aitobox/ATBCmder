@@ -17,12 +17,11 @@ APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
 TEAM_ID="${APPLE_TEAM_ID:-WC7C59Q92T}"
 
-if git describe --tags --exact-match >/dev/null 2>&1; then
-    APP_VERSION=$(git describe --tags --exact-match | sed 's/^v//')
-else
-    APP_VERSION="1.8.0"
-fi
-BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo "1")
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
+PACKAGE_METADATA=$("$PYTHON_BIN" "$PROJECT_ROOT/scripts/package_metadata.py" --bundle "$APP_BUNDLE" --shell)
+read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
+"$PYTHON_BIN" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --verify "$APP_BUNDLE/Contents/MacOS/atbsys" --arch "$PKG_SUFFIX"
 
 # Certificate resolution
 APP_CERT_NAME=$(security find-identity -v -p codesigning 2>/dev/null | grep "3rd Party Mac Developer Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "")
@@ -37,7 +36,7 @@ fi
 
 PROVISION_FILE="$PROJECT_ROOT/certs/ATBCmder_MAC_Profile.provisionprofile"
 
-if [ -n "$MAC_PROVISION_PROFILE_BASE64" ]; then
+if [ -n "${MAC_PROVISION_PROFILE_BASE64:-}" ]; then
     mkdir -p "$PROJECT_ROOT/certs"
     echo "$MAC_PROVISION_PROFILE_BASE64" | base64 --decode > "$PROVISION_FILE"
 fi
@@ -75,7 +74,7 @@ plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
 plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST"
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
 plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
-plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
+plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$INFO_PLIST"
 plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
 plutil -replace ITSAppUsesNonExemptEncryption -bool false "$INFO_PLIST"
 plutil -replace NSCameraUsageDescription -string "ATBCmder requires camera access to initialize the QtMultimedia framework used for local video file rendering and preview." "$INFO_PLIST"
@@ -167,9 +166,9 @@ find "$APP_BUNDLE/Contents/MacOS" -type f | while read -r filepath; do
     if [[ "$filepath" != *"/$APP_NAME" ]] && [[ "$filepath" != *"/run_atbcmder" ]]; then
         if file "$filepath" | grep -q "Mach-O.*executable"; then
             echo "   -> Signing helper executable with sandbox entitlements: $(basename "$filepath")"
-            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath" 2>/dev/null || true
+            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath"
         else
-            codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+            codesign --force --sign "$APP_CERT_NAME" "$filepath"
         fi
     fi
 done
@@ -177,24 +176,26 @@ done
 if [ -d "$APP_BUNDLE/Contents/Resources/bin" ]; then
     find "$APP_BUNDLE/Contents/Resources/bin" -type f | while read -r filepath; do
         if file "$filepath" | grep -q "Mach-O.*executable"; then
-            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath" 2>/dev/null || true
+            codesign --force --sign "$APP_CERT_NAME" --options runtime --entitlements "$HELPER_ENTITLEMENTS_FILE" "$filepath"
         else
-            codesign --force --sign "$APP_CERT_NAME" "$filepath" 2>/dev/null || true
+            codesign --force --sign "$APP_CERT_NAME" "$filepath"
         fi
     done
 fi
 
 if [ -d "$APP_BUNDLE/Contents/Frameworks" ]; then
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.framework" -type d | while read -r framework; do
-        codesign --force --sign "$APP_CERT_NAME" "$framework" 2>/dev/null || true
+        codesign --force --sign "$APP_CERT_NAME" "$framework"
     done
     find "$APP_BUNDLE/Contents/Frameworks" -name "*.dylib" -type f | while read -r dylib; do
-        codesign --force --sign "$APP_CERT_NAME" "$dylib" 2>/dev/null || true
+        codesign --force --sign "$APP_CERT_NAME" "$dylib"
     done
 fi
 
 # Sign outer main bundle
-codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE" 2>/dev/null || true
+codesign --force --verify --verbose --sign "$APP_CERT_NAME" --options runtime --entitlements "$ENTITLEMENTS_FILE" "$APP_BUNDLE"
+
+codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 
 # 7. Package into PKG
 DIST_DIR="build/dist"
@@ -205,7 +206,7 @@ echo "📦 Generating signed PKG: $PKG_PATH"
 productbuild --component "$APP_BUNDLE" /Applications --sign "$INSTALL_CERT_NAME" "$PKG_PATH"
 
 if [ -f "$PKG_PATH" ]; then
-    pkgutil --check-signature "$PKG_PATH" || true
+    pkgutil --check-signature "$PKG_PATH"
     echo "🎉 Successfully built ${PKG_SUFFIX} PKG: $PKG_PATH"
 else
     echo "❌ Error: Failed to create PKG at $PKG_PATH" >&2

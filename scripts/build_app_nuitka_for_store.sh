@@ -6,6 +6,7 @@ set -e
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 echo "$PROJECT_ROOT"
 cd "$PROJECT_ROOT"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
 TEAM_ID="WC7C59Q92T"
 
@@ -14,8 +15,8 @@ TEAM_ID="WC7C59Q92T"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="2.4.1" # App Store 要求标准的三段式版本号
-BUILD_NUMBER="${BUILD_NUMBER:-2}" # 每次向 App Store 提交新 build 时必须严格递增 (CFBundleVersion)
+APP_VERSION="2.4.2" # App Store 要求标准的三段式版本号
+BUILD_NUMBER="${BUILD_NUMBER:-}" # 由 package_metadata.py 校验或从完整 Git 历史生成
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 OUTPUT_DIR="$PROJECT_ROOT/build"
@@ -28,7 +29,7 @@ INSTALL_CERT_NAME="3rd Party Mac Developer Installer: Shanghai Tianzhi Cloud Inf
 # 描述文件路径 (假设你放在了项目根目录的 certs 文件夹下)
 PROVISION_FILE="$PROJECT_ROOT/certs/ATBCmder_MAC_Profile.provisionprofile"
 
-rm -rf $PROJECT_ROOT/$OUTPUT_DIR/
+rm -rf -- "$OUTPUT_DIR"
 
 # ==========================================
 # 1.5. Pre-build: 补丁 Python stdlib 中的 itms-services 字符串
@@ -94,6 +95,10 @@ mkdir -p "$OUTPUT_DIR"
     fi
 
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
+
+PACKAGE_METADATA=$("$VENV_PYTHON" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
+read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
+"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
 PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --standalone \
@@ -214,38 +219,12 @@ fi
 
 # 注入 atbsys bridge 二进制文件
 echo "🔨 编译并注入 atbsys bridge (${TARGET_ARCH})..."
-ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
-GO_ARCH="$TARGET_ARCH"
-if [ "$GO_ARCH" = "x86_64" ]; then
-    GO_ARCH="amd64"
-fi
 mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
 mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
 ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
-rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
 
-if ! command -v go >/dev/null 2>&1; then
-    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
-        if [ -x "$candidate" ]; then
-            export PATH="$(dirname "$candidate"):$PATH"
-            break
-        fi
-    done
-fi
-
-if command -v go >/dev/null 2>&1; then
-    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
-        echo "❌ Error: 编译 atbsys bridge (${TARGET_ARCH}) 失败！" >&2
-        exit 1
-    }
-elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
-    echo "   -> 使用来自 ~/.local/share/atbcmder/bin/atbsys 的预编译二进制..."
-    cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
-else
-    echo "❌ Error: 必须安装 'go' 才能为 ${TARGET_ARCH} 编译 atbsys bridge！" >&2
-    exit 1
-fi
+"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --arch "$TARGET_ARCH" --output "$ATBSYS_BIN"
 
 if [ ! -f "$ATBSYS_BIN" ]; then
     echo "❌ Error: 未能在 $ATBSYS_BIN 生成 atbsys 二进制文件！" >&2
@@ -296,7 +275,7 @@ plutil -replace LSApplicationCategoryType -string "public.app-category.productiv
 # 1. 声明这是一个应用程序 (Application)
 plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
 # 2. 声明支持的最低系统版本 (根据你之前编译日志，Nuitka 输出了 macOS 12.0)
-plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
+plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$INFO_PLIST"
 # 3. 极其重要：声明这是一个 macOS 平台的应用
 plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
 # 4. 声明出口合规证明，表明未使用需要豁免的加密算法

@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.1
+CurrentVersion: 2.4.2
 
 Release Note:
 ===========
+
+## 2.4.2 (2026-10-25)
+
+- Mole-basierte Bereinigung und App-Deinstallation verbessert: Die Ausführung prüft bestätigte Pläne, schützt persönliche und gemeinsam genutzte Daten und beachtet Ausschlüsse. In der App-Store-Sandbox werden Pläne in einem beschreibbaren Verzeichnis gespeichert.
+- Speicherplatzberechnung und Systemüberwachung korrigiert, einschließlich harter Links, APFS-Klone, CPU-Messung, Zeitüberschreitungen und lokalisierter Befehlsausgaben.
+- macOS-Paketierung abgesichert: einheitliche Versions- und Buildnummern, festgelegter Go-Compiler und passende Qt-Abhängigkeiten für macOS 12 sowie Prüfung der ARM64- und Intel-Hilfsprogramme. Kompilierungs- und Signaturfehler stoppen die Paketierung.
+- Fokus und Bildlaufposition bleiben nach Löschen oder Aktualisieren erhalten. Symbole im Kontextmenü ergänzt und Übersetzungen im CSV-Betrachter und in der Oberfläche verbessert.
 
 ## 2.4.1 (2026-10-24)
 

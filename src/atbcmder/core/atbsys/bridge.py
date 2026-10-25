@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QCoreApplication, QObject, QProcess, QTimer, Signal
+from PySide6.QtCore import QCoreApplication, QObject, QProcess, QProcessEnvironment, QTimer, Signal
 
 from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
 from atbcmder.core.i18n import tr
@@ -424,6 +424,16 @@ class AtbSysBridge(QObject):
     # System Clean (Dry-run Scan & Execution)
     # -------------------------------------------------------------------------
 
+    @staticmethod
+    def _configure_plan_storage(proc: QProcess, home_dir: str | None) -> None:
+        """Keep sandbox plan writes in the container and target checks in real HOME."""
+        from atbcmder.platform.macos_sandbox import is_sandboxed
+
+        plan_home = str(Path.home()) if is_sandboxed() else (home_dir or real_home())
+        environment = QProcessEnvironment.systemEnvironment()
+        environment.insert("ATBSYS_PLAN_HOME", plan_home)
+        proc.setProcessEnvironment(environment)
+
     def run_clean_scan(self, home_dir: Optional[str] = None) -> bool:
         """Run dry-run scan of cleanable system files."""
         bin_path = self.get_binary_path()
@@ -440,6 +450,7 @@ class AtbSysBridge(QObject):
         self._clean_plan_id = ""
         self._clean_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["clean", "--dry-run", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -474,6 +485,7 @@ class AtbSysBridge(QObject):
         self._clean_is_scan = False
         self._clean_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["clean", "--execute", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -626,6 +638,7 @@ class AtbSysBridge(QObject):
         self._uninstall_target = ""
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--list", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -657,6 +670,7 @@ class AtbSysBridge(QObject):
         self._uninstall_target = app_name_or_bundle
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--dry-run", app_name_or_bundle, "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -692,6 +706,7 @@ class AtbSysBridge(QObject):
         self._uninstall_target = app_name_or_bundle
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--execute", app_name_or_bundle, "--json"]
         if preview is not None and preview.plan_id:

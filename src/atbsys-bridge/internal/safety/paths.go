@@ -21,6 +21,33 @@ type Policy struct {
 	protected []string
 }
 
+// PlanHome selects writable plan storage without changing the deletion policy.
+// Sandboxed callers pass their container HOME; ordinary CLI callers keep HOME.
+func PlanHome(dataHome string) (string, error) {
+	home, overridden := os.LookupEnv("ATBSYS_PLAN_HOME")
+	if !overridden {
+		return dataHome, nil
+	}
+	if !filepath.IsAbs(home) || filepath.Clean(home) == string(filepath.Separator) {
+		return "", fmt.Errorf("plan home must be an absolute user directory")
+	}
+	canonical, err := filepath.EvalSymlinks(home)
+	if err != nil {
+		return "", fmt.Errorf("resolve plan home: %w", err)
+	}
+	if filepath.Clean(canonical) == string(filepath.Separator) {
+		return "", fmt.Errorf("plan home resolves to a filesystem root")
+	}
+	info, err := os.Stat(canonical)
+	if err != nil || !info.IsDir() {
+		return "", fmt.Errorf("plan home is not a directory")
+	}
+	if err := ValidateNoLinks(canonical); err != nil {
+		return "", err
+	}
+	return filepath.Clean(canonical), nil
+}
+
 // NewPolicy accepts a physical or system-aliased absolute HOME, never a shared root.
 func NewPolicy(home string) (*Policy, error) {
 	if !filepath.IsAbs(home) || filepath.Clean(home) == string(filepath.Separator) {

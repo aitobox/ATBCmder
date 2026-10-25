@@ -74,3 +74,7 @@ Go overlay 的路径映射可参考 `test_status_regressions.py` 和 `test_unins
 - 系统工具审计、bridge/schema/UI/沙盒/e2e/打包、i18n、CSV/表格/Notebook/SQLite 查看器回归：`273 passed, 2 deselected in 36.01s`。排除项仍为前文已在原始基线单独复现的两个状态组件可见性测试。
 - 再次提取翻译：3322 个唯一字符串，0 条警告；所有 main 的原有 PO 译文逐条比对通过，31 个 MO 已重新编译。
 - `src/atbsys-bridge` 相对修正提交 `46768789` 没有变化；Go 1.25 下的全包 race/vet/构建结果保持适用。
+
+## 后续打包审计（2026-10-25）
+
+[打包审计记录](../2026-10-25-packaging-audit.md)补充了版本 2.4.2、Go 1.26.10 发布编译器、macOS 12 / Qt 6.9 约束、架构及签名失败检查和沙盒计划存储修正。上文 Go 1.25 的测试记录为当时结果；发布构建策略及最新验证以新记录为准。

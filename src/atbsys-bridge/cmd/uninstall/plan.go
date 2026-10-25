@@ -275,7 +275,11 @@ func buildPreview(target, home string, dirs []string) (*UninstallPreview, error)
 	preview.Expires = plan.Expires
 	preview.PlanID = hex.EncodeToString(key)
 	plan.Preview = preview
-	dir, err := planDirectory(policy.Home)
+	planHome, err := safety.PlanHome(policy.Home)
+	if err != nil {
+		return nil, err
+	}
+	dir, err := planDirectory(planHome)
 	if err != nil {
 		return nil, err
 	}
@@ -350,7 +354,11 @@ func ExecuteUninstallPlanWithHome(id, home string, dirs []string, remnantsOnly, 
 	if !planPattern.MatchString(id) {
 		return nil, fmt.Errorf("invalid reviewed uninstall plan")
 	}
-	dir, err := planDirectory(policy.Home)
+	planHome, err := safety.PlanHome(policy.Home)
+	if err != nil {
+		return nil, err
+	}
+	dir, err := planDirectory(planHome)
 	if err != nil {
 		return nil, err
 	}

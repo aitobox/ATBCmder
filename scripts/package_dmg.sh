@@ -5,6 +5,7 @@ set -e
 
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
 APP_NAME="ATBCmder"
 APP_PATH="$PROJECT_ROOT/build/${APP_NAME}.app"
@@ -36,6 +37,12 @@ if [ ! -d "$APP_PATH" ]; then
     echo "Error: $APP_PATH does not exist. Run build_app_nuitka.sh first."
     exit 1
 fi
+
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+PACKAGE_METADATA=$("$PYTHON_BIN" "$PROJECT_ROOT/scripts/package_metadata.py" --bundle "$APP_PATH" --shell)
+read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
+"$PYTHON_BIN" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --verify "$APP_PATH/Contents/MacOS/atbsys" --arch "${TARGET_ARCH:-$(uname -m)}"
+/usr/bin/plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$APP_PATH/Contents/Info.plist"
 
 echo "Signing application bundle with Developer ID..."
 /usr/bin/xattr -cr "$APP_PATH"

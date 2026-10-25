@@ -4,11 +4,31 @@ This document outlines the steps to package and release ATBCmder for macOS, prio
 
 ## Prerequisites
 - macOS machine with Xcode Command Line Tools installed.
-- Conda environment named `ATBCmder` with all dependencies installed.
-- `nuitka` installed in the conda environment.
+- The actual packaging Python must have the current dependencies installed: `build_app_nuitka.sh` uses Conda `ATBCmder`; the local DMG/Store builders use `.atb_env/bin/python` when present (otherwise `python3`). CI uses `PYTHON_BIN` / setup-python.
+- Python 3.12 and `nuitka==4.2.2` in the packaging environment.
+- Go available on PATH; the release compiler is pinned in `src/atbsys-bridge/.go-version`.
+- Install dependencies from the current checkout (`python -m pip install -e .`), including the macOS `PySide6>=6.8,<6.10` constraint for macOS 12.
 - Apple Developer Account with certificates installed in Keychain Access:
   - For MAS: `3rd Party Mac Developer Application` and `3rd Party Mac Developer Installer`.
   - For DMG: `Developer ID Application`.
+
+## Compatibility and version checks
+
+Keep `MACOSX_DEPLOYMENT_TARGET=12.0`. Go 1.26 is the last Go series supporting macOS 12; release builds currently pin Go 1.26.10. The bridge module's language minimum remains Go 1.25. Qt 6.10 and later require macOS 13, so an existing developer environment with newer Qt must install the project's dependency constraints before packaging. The scripts check the actual Python environment used by Nuitka.
+
+```bash
+python scripts/package_metadata.py --check-runtime
+python scripts/build_atbsys_bridge.py --check --arch arm64
+python scripts/build_atbsys_bridge.py --arch universal --output /tmp/atbsys-release/atbsys
+```
+
+All app builders compile the current bridge source with CGO enabled and explicit architecture / minimum OS flags, then inspect its Mach-O slices. Build failures preserve the previous installed helper. Repackaging verifies the existing app version and helper architecture; it cannot relabel an old app as a new release. Keep the AppKit linker option `-Wl,-needed_framework,AppKit`.
+
+`pyproject.toml` is the package version source. Synchronize managed files and all nine release notes using `python scripts/manage_version.py --bump patch`, then review the generated notes. `RELEASE_TAG`, when supplied, must match that source version. The build number uses full Git history unless a positive integer `BUILD_NUMBER` is explicitly supplied; use a higher number when resubmitting the same App Store version. Shallow checkouts must fetch full history or provide a build number.
+
+Sandboxed clean/uninstall helpers receive `ATBSYS_PLAN_HOME` pointing at the app container for private plan files. `--home` and the existing whitelist continue to refer to the real user home. This storage setting does not authorize additional deletion targets.
+
+[Packaging audit and verification (2026-10-25)](reviews/2026-10-25-packaging-audit.md)
 
 ## Step 1: Asset Preparation
 Run the following script to generate the `AppIcon.icns` file from the high-res logo:
@@ -45,17 +65,17 @@ If MAS submission is rejected due to Sandbox restrictions, use the DMG fallback:
 
 ## Automated GitHub Actions Multi-Architecture Release
 
-When releasing a new version, push a git tag matching `v*` (e.g., `v1.8.0`):
+When releasing a new version, push a git tag matching `v*` (e.g., `v2.4.2`):
 
 ```bash
-git tag v1.8.0
-git push origin v1.8.0
+git tag v2.4.2
+git push origin v2.4.2
 ```
 
 The GitHub Actions workflow (`.github/workflows/release.yml`) will automatically:
 1. **Parallel Compilation (Matrix)**:
    - Compile `arm64` on `macos-14` (Apple Silicon).
-   - Compile `x86_64` on `macos-13` (Intel).
+   - Compile `x86_64` on the configured `[self-hosted, macOS, X64]` runner.
    - Produce signed and notarized DMGs for each architecture.
    - Produce intermediate App Store bundles.
 2. **Universal 2 PKG Assembly**:

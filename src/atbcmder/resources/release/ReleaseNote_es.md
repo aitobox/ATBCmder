@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.1
+CurrentVersion: 2.4.2
 
 Release Note:
 ===========
+
+## 2.4.2 (2026-10-25)
+
+- Mejoras en la limpieza y desinstalación basadas en Mole: la ejecución verifica los planes confirmados, protege los datos personales y compartidos y respeta las exclusiones. En el entorno aislado de App Store, los planes se guardan en una carpeta con permiso de escritura.
+- Corregidos el cálculo del espacio en disco y la supervisión del sistema, incluidos los enlaces físicos, los clones APFS, el muestreo de CPU, los tiempos de espera y la salida localizada de los comandos.
+- Empaquetado de macOS reforzado: versiones y números de compilación unificados, compilador Go y dependencias Qt compatibles con macOS 12, verificación de los auxiliares ARM64 e Intel y detención ante errores de compilación o firma.
+- Se conservan el foco y la posición de desplazamiento tras borrar o actualizar archivos. Se añaden iconos al menú contextual y se mejoran las traducciones del visor CSV y de la interfaz.
 
 ## 2.4.1 (2026-10-24)
 

@@ -120,7 +120,11 @@ func ScanCleanableWithHome(homeDir string) (*CleanScanResult, error) {
 			plan.Candidates[path] = snapshot
 		}
 	}
-	id, err := savePlan(home, &plan)
+	planHome, err := safety.PlanHome(home)
+	if err != nil {
+		return nil, err
+	}
+	id, err := savePlan(planHome, &plan)
 	if err != nil {
 		return nil, fmt.Errorf("cannot save reviewed cleanup plan: %w", err)
 	}
@@ -429,7 +433,11 @@ func ExecuteCleanPlanWithHome(paths []string, homeDir, planID string, stream boo
 	defer root.Close()
 	var plan *cleanPlan
 	if planID != "" {
-		plan, err = loadPlan(policy.Home, planID)
+		planHome, resolveErr := safety.PlanHome(policy.Home)
+		if resolveErr != nil {
+			return nil, resolveErr
+		}
+		plan, err = loadPlan(policy.Home, planHome, planID)
 		if err != nil {
 			return nil, err
 		}
@@ -578,12 +586,12 @@ func savePlan(home string, plan *cleanPlan) (string, error) {
 	}
 	return id, nil
 }
-func loadPlan(home, id string) (*cleanPlan, error) {
+func loadPlan(home, planHome, id string) (*cleanPlan, error) {
 	token, err := hex.DecodeString(id)
 	if err != nil || len(token) != 24 {
 		return nil, fmt.Errorf("invalid cleanup plan identifier")
 	}
-	root, err := planRoot(home)
+	root, err := planRoot(planHome)
 	if err != nil {
 		return nil, err
 	}

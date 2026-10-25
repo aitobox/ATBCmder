@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.1
+CurrentVersion: 2.4.2
 
 Release Note:
 ===========
+
+## 2.4.2 (2026-10-25)
+
+- Improved Mole-based cleanup and app removal: bind execution to reviewed plans, preserve personal and shared data, honor exclusions, and keep plan files writable inside the App Store sandbox.
+- Corrected disk space accounting and system monitoring, including hard links, APFS clones, CPU sampling, timeouts, and localized command output.
+- Hardened macOS packaging: aligned version and build metadata, pinned the Go release compiler and compatible Qt dependencies for macOS 12, verified ARM64/Intel helper slices, and stopped packaging on compilation or signing errors.
+- Preserved file panel focus and scroll position after deletion or refresh, added context menu icons, and refined CSV viewer and interface translations.
 
 ## 2.4.1 (2026-10-24)
 

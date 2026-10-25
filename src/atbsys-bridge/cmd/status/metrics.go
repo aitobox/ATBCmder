@@ -1,402 +1,416 @@
 package status
 
 import (
+	"context"
+	"encoding/json"
 	"math"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 )
 
 var (
-	rePct    = regexp.MustCompile(`(\d+)%`)
-	netTrack = struct {
-		sync.Mutex
-		lastTime  time.Time
-		lastIface string
-		lastRx    int64
-		lastTx    int64
-	}{}
+	rePct      = regexp.MustCompile(`(\d+)%`)
+	reGPUModel = regexp.MustCompile(`"model"\s*=\s*"([^"\n]+)"`)
+	reGPUUsage = regexp.MustCompile(`"Device Utilization %"\s*=\s*([0-9.]+)`)
 )
 
-// getCPUInfo collects CPU cores, model, and system-wide usage percentage.
-func getCPUInfo() (CPUInfo, []ProcessInfo) {
-	cores := runtime.NumCPU()
-	model := "Apple Silicon"
+func roundGB(bytes float64) float64 { return math.Round(bytes/(1024*1024*1024)*10) / 10 }
 
-	if out, err := exec.Command("sysctl", "-n", "machdep.cpu.brand_string").Output(); err == nil {
-		m := strings.TrimSpace(string(out))
-		if m != "" {
-			model = m
+func (c *collector) model(ctx context.Context) string {
+	return c.cpuModel.get(ctx, staticTTL, func(ctx context.Context) string {
+		out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string")
+		if err != nil {
+			return ""
 		}
-	}
-
-	procs, totalCPUSum := getProcessesAndCPUSum()
-
-	var usage float64
-	if machUsage, ok := getSystemCPUUsage(); ok {
-		usage = machUsage
-	} else if cores > 0 {
-		// Fallback to summing processes if Mach statistics are unavailable
-		usage = totalCPUSum / float64(cores)
-	}
-
-	if usage > 100.0 {
-		usage = 100.0
-	}
-	if usage < 0.0 {
-		usage = 0.0
-	}
-	usage = math.Round(usage*10) / 10
-
-	return CPUInfo{
-		Usage: usage,
-		Cores: cores,
-		Model: model,
-	}, procs
+		return strings.TrimSpace(string(out))
+	})
 }
 
-// getProcessesAndCPUSum parses ps output for top processes and cumulative CPU usage.
-func getProcessesAndCPUSum() ([]ProcessInfo, float64) {
-	procs := make([]ProcessInfo, 0)
-	totalCPU := 0.0
+func (c *collector) cpuInfo(ctx context.Context) (CPUInfo, []ProcessInfo) {
+	info := CPUInfo{Cores: runtime.NumCPU(), Model: "unknown"}
+	if model := c.model(ctx); model != "" {
+		info.Model = model
+	}
+	procs, sum, processOK := c.processes(ctx)
+	if usage, ok := getSystemCPUUsage(); ok {
+		info.Usage, info.Available = usage, true
+	} else if processOK && info.Cores > 0 {
+		info.Usage, info.Available = sum/float64(info.Cores), true
+	}
+	info.Usage = math.Round(math.Max(0, math.Min(info.Usage, 100))*10) / 10
+	return info, procs
+}
 
-	out, err := exec.Command("ps", "-arcwwwxo", "pid,%cpu,rss,comm").Output()
+func (c *collector) processes(ctx context.Context) ([]ProcessInfo, float64, bool) {
+	procs := make([]ProcessInfo, 0, 10)
+	out, err := c.probe(ctx, "/bin/ps", "-arcwwwxo", "pid,%cpu,rss,comm")
 	if err != nil {
-		return procs, totalCPU
+		return procs, 0, false
 	}
-
-	lines := strings.Split(string(out), "\n")
-	if len(lines) < 2 {
-		return procs, totalCPU
-	}
-
-	// Skip header line
-	for _, line := range lines[1:] {
+	totalCPU := 0.0
+	valid := false
+	for _, line := range strings.Split(string(out), "\n") {
 		fields := strings.Fields(line)
 		if len(fields) < 4 {
 			continue
 		}
-
 		pid, err1 := strconv.Atoi(fields[0])
 		cpu, err2 := strconv.ParseFloat(fields[1], 64)
 		rss, err3 := strconv.ParseInt(fields[2], 10, 64)
-		if err1 != nil || err2 != nil || err3 != nil {
+		if err1 != nil || err2 != nil || err3 != nil || pid <= 0 || cpu < 0 || rss < 0 || math.IsNaN(cpu) || math.IsInf(cpu, 0) {
 			continue
 		}
-
+		valid = true
 		totalCPU += cpu
-
 		if len(procs) < 10 {
-			comm := strings.Join(fields[3:], " ")
-			name := filepath.Base(comm)
-			procs = append(procs, ProcessInfo{
-				PID:    pid,
-				Name:   name,
-				CPUPct: math.Round(cpu*10) / 10,
-				MemMB:  math.Round((float64(rss)/1024.0)*10) / 10,
-			})
+			procs = append(procs, ProcessInfo{PID: pid, Name: filepath.Base(strings.Join(fields[3:], " ")),
+				CPUPct: math.Round(cpu*10) / 10, MemMB: math.Round(float64(rss)/1024*10) / 10})
 		}
 	}
-
-	return procs, totalCPU
+	return procs, totalCPU, valid
 }
 
-// getMemoryInfo collects memory stats using sysctl and vm_stat.
-func getMemoryInfo() MemoryInfo {
-	totalGB := 0.0
-	usedGB := 0.0
-	pressure := "nominal"
-
-	if out, err := exec.Command("sysctl", "-n", "hw.memsize").Output(); err == nil {
-		if bytes, err := strconv.ParseInt(strings.TrimSpace(string(out)), 10, 64); err == nil {
-			totalGB = math.Round(float64(bytes)/(1024*1024*1024)*10) / 10
+func (c *collector) memoryInfo(ctx context.Context) MemoryInfo {
+	result := MemoryInfo{Pressure: "unknown"}
+	total := c.memoryTotal.get(ctx, staticTTL, func(ctx context.Context) string {
+		out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "hw.memsize")
+		if err != nil {
+			return ""
 		}
+		value := strings.TrimSpace(string(out))
+		if bytes, err := strconv.ParseInt(value, 10, 64); err != nil || bytes <= 0 {
+			return ""
+		}
+		return value
+	})
+	totalBytes, totalErr := strconv.ParseInt(total, 10, 64)
+	if totalErr == nil {
+		result.TotalGB = roundGB(float64(totalBytes))
 	}
-
-	if out, err := exec.Command("vm_stat").Output(); err == nil {
+	out, err := c.probe(ctx, "/usr/bin/vm_stat")
+	vmOK := false
+	if err == nil {
 		pageSize := int64(16384)
 		if runtime.GOARCH == "amd64" {
 			pageSize = 4096
 		}
-
-		lines := strings.Split(string(out), "\n")
 		var active, wired, compressor int64
-
-		for _, line := range lines {
+		seen := 0
+		for _, line := range strings.Split(string(out), "\n") {
 			line = strings.TrimSpace(line)
 			if strings.HasPrefix(line, "Mach Virtual Memory Statistics:") {
-				if idx := strings.Index(line, "page size of "); idx != -1 {
-					rest := line[idx+len("page size of "):]
-					if endIdx := strings.Index(rest, " bytes"); endIdx != -1 {
-						if sz, err := strconv.ParseInt(rest[:endIdx], 10, 64); err == nil && sz > 0 {
-							pageSize = sz
-						}
+				_, rest, found := strings.Cut(line, "page size of ")
+				if found {
+					text, _, _ := strings.Cut(rest, " bytes")
+					if value, err := strconv.ParseInt(text, 10, 64); err == nil && value > 0 {
+						pageSize = value
 					}
 				}
-			} else if strings.HasPrefix(line, "Pages active:") {
-				active = parseVmStatValue(line)
-			} else if strings.HasPrefix(line, "Pages wired down:") {
-				wired = parseVmStatValue(line)
-			} else if strings.HasPrefix(line, "Pages occupied by compressor:") {
-				compressor = parseVmStatValue(line)
+			} else {
+				key, _, _ := strings.Cut(line, ":")
+				value, ok := vmStatValue(line)
+				if !ok {
+					continue
+				}
+				switch key {
+				case "Pages active":
+					active = value
+					seen |= 1
+				case "Pages wired down":
+					wired = value
+					seen |= 2
+				case "Pages occupied by compressor":
+					compressor = value
+					seen |= 4
+				}
 			}
 		}
-
-		usedBytes := (active + wired + compressor) * pageSize
-		usedGB = math.Round(float64(usedBytes)/(1024*1024*1024)*10) / 10
-	}
-
-	if out, err := exec.Command("sysctl", "-n", "kern.memorystatus_vm_pressure_level").Output(); err == nil {
-		val := strings.TrimSpace(string(out))
-		switch val {
-		case "1":
-			pressure = "nominal"
-		case "2":
-			pressure = "warn"
-		case "4":
-			pressure = "critical"
-		default:
-			pressure = "nominal"
+		vmOK = seen == 7
+		if vmOK {
+			result.UsedGB = roundGB(float64(active+wired+compressor) * float64(pageSize))
 		}
 	}
-
-	return MemoryInfo{
-		UsedGB:   usedGB,
-		TotalGB:  totalGB,
-		Pressure: pressure,
+	if out, err := c.probe(ctx, "/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"); err == nil {
+		switch strings.TrimSpace(string(out)) {
+		case "1":
+			result.Pressure = "nominal"
+		case "2":
+			result.Pressure = "warn"
+		case "4":
+			result.Pressure = "critical"
+		}
 	}
+	result.Available = totalErr == nil && totalBytes > 0 && vmOK
+	return result
 }
 
-func parseVmStatValue(line string) int64 {
-	parts := strings.Split(line, ":")
-	if len(parts) < 2 {
-		return 0
+func vmStatValue(line string) (int64, bool) {
+	_, raw, ok := strings.Cut(line, ":")
+	if !ok {
+		return 0, false
 	}
-	valStr := strings.TrimSpace(parts[1])
-	valStr = strings.TrimSuffix(valStr, ".")
-	val, _ := strconv.ParseInt(valStr, 10, 64)
-	return val
+	value, err := strconv.ParseInt(strings.TrimSuffix(strings.TrimSpace(raw), "."), 10, 64)
+	return value, err == nil && value >= 0
 }
 
-// getDiskInfo collects filesystem mounts and usage via df -k.
-func getDiskInfo() []DiskInfo {
-	disks := make([]DiskInfo, 0)
-	out, err := exec.Command("df", "-k").Output()
+func parseVmStatValue(line string) int64 { value, _ := vmStatValue(line); return value }
+
+func (c *collector) diskInfo(ctx context.Context) []DiskInfo {
+	out, err := c.probe(ctx, "/bin/df", "-k")
 	if err != nil {
-		return disks
+		return make([]DiskInfo, 0)
 	}
+	return parseDiskInfo(out)
+}
 
-	lines := strings.Split(string(out), "\n")
-	if len(lines) < 2 {
-		return disks
+// parseDiskInfo preserves the actual Available column. APFS Data Used alone
+// excludes sibling volumes and must never be subtracted from container capacity.
+func parseDiskInfo(out []byte) []DiskInfo {
+	disks := make([]DiskInfo, 0)
+	type entry struct {
+		blocks, available int64
+		mount             string
 	}
-
-	var dataBlocks, dataUsed int64
-	hasDataVolume := false
-
-	type dfEntry struct {
-		blocks int64
-		used   int64
-		mount  string
-	}
-	var entries []dfEntry
-
-	for _, line := range lines[1:] {
+	entries := make([]entry, 0)
+	var data *entry
+	for _, line := range strings.Split(string(out), "\n") {
 		fields := strings.Fields(line)
 		if len(fields) < 9 {
 			continue
 		}
-
 		blocks, err1 := strconv.ParseInt(fields[1], 10, 64)
-		used, err2 := strconv.ParseInt(fields[2], 10, 64)
-		mount := strings.Join(fields[8:], " ")
-		if err1 != nil || err2 != nil {
+		available, err2 := strconv.ParseInt(fields[3], 10, 64)
+		if err1 != nil || err2 != nil || blocks <= 0 || available < 0 || available > blocks {
 			continue
 		}
-
-		if mount == "/System/Volumes/Data" {
-			dataBlocks = blocks
-			dataUsed = used
-			hasDataVolume = true
+		current := entry{blocks: blocks, available: available, mount: strings.Join(fields[8:], " ")}
+		if current.mount == "/System/Volumes/Data" {
+			copy := current
+			data = &copy
 		}
-		entries = append(entries, dfEntry{blocks: blocks, used: used, mount: mount})
+		entries = append(entries, current)
 	}
-
-	for _, e := range entries {
-		if e.mount == "/" {
-			b := e.blocks
-			u := e.used
-			if hasDataVolume {
-				b = dataBlocks
-				u = dataUsed
+	for _, current := range entries {
+		mount := current.mount
+		if mount == "/" {
+			if data != nil {
+				current = *data
 			}
-			totalGB := math.Round(float64(b)*1024/(1024*1024*1024)*10) / 10
-			usedGB := math.Round(float64(u)*1024/(1024*1024*1024)*10) / 10
-			disks = append(disks, DiskInfo{
-				Mount:   "/",
-				UsedGB:  usedGB,
-				TotalGB: totalGB,
-			})
-		} else if strings.HasPrefix(e.mount, "/Volumes/") {
-			volName := strings.TrimPrefix(e.mount, "/Volumes/")
-			if volName == "Recovery" || volName == "VM" || volName == "Preboot" || volName == "Update" {
+		} else if strings.HasPrefix(mount, "/Volumes/") {
+			switch strings.TrimPrefix(mount, "/Volumes/") {
+			case "Recovery", "VM", "Preboot", "Update":
 				continue
 			}
-			totalGB := math.Round(float64(e.blocks)*1024/(1024*1024*1024)*10) / 10
-			usedGB := math.Round(float64(e.used)*1024/(1024*1024*1024)*10) / 10
-			disks = append(disks, DiskInfo{
-				Mount:   e.mount,
-				UsedGB:  usedGB,
-				TotalGB: totalGB,
-			})
+		} else {
+			continue
 		}
+		disks = append(disks, DiskInfo{Mount: mount,
+			UsedGB:  roundGB(float64(current.blocks-current.available) * 1024),
+			TotalGB: roundGB(float64(current.blocks) * 1024), FreeGB: roundGB(float64(current.available) * 1024), FreeKind: "available"})
 	}
-
 	return disks
 }
 
-// getNetworkInfo resolves the active interface and calculates rx/tx bps.
-func getNetworkInfo() NetworkInfo {
-	iface := "en0"
-	if out, err := exec.Command("route", "-n", "get", "default").Output(); err == nil {
-		for _, line := range strings.Split(string(out), "\n") {
-			line = strings.TrimSpace(line)
-			if strings.HasPrefix(line, "interface:") {
-				parts := strings.Fields(line)
-				if len(parts) >= 2 {
-					iface = parts[1]
-				}
+func (c *collector) networkInfo(ctx context.Context) NetworkInfo {
+	route, err := c.probe(ctx, "/sbin/route", "-n", "get", "default")
+	iface := "unknown"
+	if err == nil {
+		for _, line := range strings.Split(string(route), "\n") {
+			key, value, ok := strings.Cut(strings.TrimSpace(line), ":")
+			if ok && key == "interface" {
+				iface = strings.TrimSpace(value)
 				break
 			}
 		}
 	}
-
-	var curRx, curTx int64
-	if out, err := exec.Command("netstat", "-ib", "-n").Output(); err == nil {
-		lines := strings.Split(string(out), "\n")
-		for _, line := range lines {
-			fields := strings.Fields(line)
-			if len(fields) >= 11 && fields[0] == iface && strings.Contains(fields[2], "Link") {
-				rx, err1 := strconv.ParseInt(fields[6], 10, 64)
-				tx, err2 := strconv.ParseInt(fields[9], 10, 64)
-				if err1 == nil && err2 == nil {
-					curRx = rx
-					curTx = tx
-					break
-				}
-			}
-		}
+	out, err := c.probe(ctx, "/usr/sbin/netstat", "-ib", "-n")
+	if err != nil {
+		return c.sampleNetwork(iface, nil, time.Now())
 	}
-
-	netTrack.Lock()
-	defer netTrack.Unlock()
-
-	var rxBps, txBps int64
-	now := time.Now()
-
-	// If interface changed, reset baseline without delta spike
-	if netTrack.lastIface != iface {
-		netTrack.lastIface = iface
-		netTrack.lastTime = now
-		netTrack.lastRx = curRx
-		netTrack.lastTx = curTx
-		return NetworkInfo{
-			RxBps:     0,
-			TxBps:     0,
-			Interface: iface,
-		}
-	}
-
-	if !netTrack.lastTime.IsZero() && curRx > 0 && curTx > 0 {
-		elapsed := now.Sub(netTrack.lastTime).Seconds()
-		if elapsed > 0.05 {
-			dRx := curRx - netTrack.lastRx
-			dTx := curTx - netTrack.lastTx
-			if dRx >= 0 {
-				rxBps = int64(float64(dRx) / elapsed)
-			}
-			if dTx >= 0 {
-				txBps = int64(float64(dTx) / elapsed)
-			}
-		}
-	}
-	netTrack.lastTime = now
-	netTrack.lastRx = curRx
-	netTrack.lastTx = curTx
-
-	return NetworkInfo{
-		RxBps:     rxBps,
-		TxBps:     txBps,
-		Interface: iface,
-	}
+	return c.sampleNetwork(iface, parseNetworkCounters(out), time.Now())
 }
 
-// getGPUInfo retrieves the GPU model.
-func getGPUInfo() *GPUInfo {
-	model := ""
-	if out, err := exec.Command("ioreg", "-r", "-d", "1", "-c", "IOAccelerator").Output(); err == nil {
-		for _, line := range strings.Split(string(out), "\n") {
-			line = strings.TrimSpace(line)
-			if strings.HasPrefix(line, "\"model\" = \"") {
-				val := strings.TrimPrefix(line, "\"model\" = \"")
-				val = strings.TrimSuffix(val, "\"")
-				if val != "" {
-					model = val
-					break
+// Link rows may omit Address entirely (utun, lo0). Locate counter columns from
+// the right-hand header offsets instead of assuming a MAC and eleven fields.
+func parseNetworkCounters(out []byte) map[string]networkCounter {
+	result := make(map[string]networkCounter)
+	var header []string
+	rxIndex, txIndex := -1, -1
+	for _, line := range strings.Split(string(out), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			continue
+		}
+		if fields[0] == "Name" {
+			header = fields
+			for index, name := range header {
+				if name == "Ibytes" {
+					rxIndex = index
+				}
+				if name == "Obytes" {
+					txIndex = index
 				}
 			}
+			continue
 		}
+		if len(fields) < 3 || rxIndex < 0 || txIndex < 0 || !strings.HasPrefix(fields[2], "<Link#") {
+			continue
+		}
+		rxAt, txAt := len(fields)-(len(header)-rxIndex), len(fields)-(len(header)-txIndex)
+		if rxAt < 3 || txAt < 3 || rxAt >= len(fields) || txAt >= len(fields) {
+			continue
+		}
+		rx, err1 := strconv.ParseInt(fields[rxAt], 10, 64)
+		tx, err2 := strconv.ParseInt(fields[txAt], 10, 64)
+		if err1 != nil || err2 != nil || rx < 0 || tx < 0 {
+			continue
+		}
+		result[strings.TrimSuffix(fields[0], "*")] = networkCounter{rx: rx, tx: tx}
 	}
+	return result
+}
 
-	if model == "" {
-		if out, err := exec.Command("sysctl", "-n", "machdep.cpu.brand_string").Output(); err == nil {
-			m := strings.TrimSpace(string(out))
-			if strings.HasPrefix(m, "Apple") {
-				model = m
+func (c *collector) sampleNetwork(iface string, counters map[string]networkCounter, now time.Time) NetworkInfo {
+	c.networkMu.Lock()
+	defer c.networkMu.Unlock()
+	if iface == "" {
+		iface = "unknown"
+	}
+	info := NetworkInfo{Interface: iface}
+	current, ok := counters[iface]
+	if !ok {
+		return info
+	} // Failed reads never overwrite a successful baseline.
+	info.Available = true
+	previous, hasPrevious := c.previous[iface]
+	if hasPrevious && c.lastInterface == iface {
+		elapsed := now.Sub(previous.at).Seconds()
+		if elapsed >= 0.05 {
+			if current.rx >= previous.counter.rx {
+				info.RxBps = int64(float64(current.rx-previous.counter.rx) / elapsed)
+			}
+			if current.tx >= previous.counter.tx {
+				info.TxBps = int64(float64(current.tx-previous.counter.tx) / elapsed)
 			}
 		}
 	}
-
-	if model == "" {
-		return nil
+	// Keep successful per-interface baselines and avoid retaining disappeared
+	// interfaces forever. Only the routed interface is reported, never summed.
+	next := make(map[string]networkSample, len(counters))
+	for name, counter := range counters {
+		next[name] = networkSample{counter: counter, at: now}
 	}
-
-	return &GPUInfo{
-		Usage: 0.0,
-		Model: model,
-	}
+	c.previous, c.lastInterface = next, iface
+	return info
 }
 
-// getBatteryInfo checks battery percentage and charging state via pmset.
-func getBatteryInfo() *BatteryInfo {
-	out, err := exec.Command("pmset", "-g", "batt").Output()
-	if err != nil {
-		return nil
+func (c *collector) gpuInfo(ctx context.Context) *GPUInfo {
+	out, err := c.probe(ctx, "/usr/sbin/ioreg", "-r", "-d", "1", "-c", "IOAccelerator")
+	var info *GPUInfo
+	if err == nil {
+		info = parseGPUInfo(out)
 	}
-	s := string(out)
-	if !strings.Contains(s, "InternalBattery") && !strings.Contains(s, "Battery Power") {
-		return nil
+	model := c.gpuModel.get(ctx, staticTTL, func(ctx context.Context) string {
+		if info != nil && info.Model != "" {
+			return info.Model
+		}
+		// Apple integrated GPUs share the chip name; this is a model fallback,
+		// never evidence that utilization is available.
+		if model := c.model(ctx); strings.HasPrefix(model, "Apple") {
+			return model
+		}
+		return ""
+	})
+	if info == nil {
+		if model == "" {
+			return nil
+		}
+		return &GPUInfo{Model: model}
 	}
+	if info.Model == "" {
+		info.Model = model
+	}
+	return info
+}
 
-	matches := rePct.FindStringSubmatch(s)
-	if len(matches) < 2 {
+func parseGPUInfo(out []byte) *GPUInfo {
+	info := &GPUInfo{}
+	if match := reGPUModel.FindSubmatch(out); len(match) == 2 {
+		info.Model = string(match[1])
+	}
+	if match := reGPUUsage.FindSubmatch(out); len(match) == 2 {
+		value, err := strconv.ParseFloat(string(match[1]), 64)
+		if err == nil && value >= 0 && value <= 100 {
+			info.Usage, info.UsageAvailable = value, true
+		}
+	}
+	if info.Model == "" && !info.UsageAvailable {
 		return nil
 	}
-	pct, err := strconv.Atoi(matches[1])
-	if err != nil {
+	return info
+}
+
+func (c *collector) batteryInfo(ctx context.Context) *BatteryInfo {
+	out, err := c.probe(ctx, "/usr/bin/pmset", "-g", "batt")
+	if err != nil || parseBatteryInfo(out, "") == nil {
 		return nil
 	}
+	health := c.batteryHealth.get(ctx, retryTTL, func(ctx context.Context) string {
+		output, err := c.probe(ctx, "/usr/sbin/system_profiler", "-json", "SPPowerDataType")
+		if err != nil {
+			return "unknown"
+		}
+		return parseBatteryHealth(output)
+	})
+	return parseBatteryInfo(out, health)
+}
 
-	charging := strings.Contains(s, "charging") && !strings.Contains(s, "not charging") && !strings.Contains(s, "discharging")
-
-	return &BatteryInfo{
-		Pct:      pct,
-		Charging: charging,
-		Health:   "normal",
+func parseBatteryInfo(out []byte, health string) *BatteryInfo {
+	text := string(out)
+	if !strings.Contains(text, "InternalBattery") {
+		return nil
 	}
+	match := rePct.FindStringSubmatch(text)
+	if len(match) != 2 {
+		return nil
+	}
+	pct, err := strconv.Atoi(match[1])
+	if err != nil || pct < 0 || pct > 100 {
+		return nil
+	}
+	if health == "" {
+		health = "unknown"
+	}
+	charging := strings.Contains(text, "charging") && !strings.Contains(text, "not charging") && !strings.Contains(text, "discharging")
+	return &BatteryInfo{Pct: pct, Charging: charging, Health: health}
+}
+
+func parseBatteryHealth(out []byte) string {
+	var data struct {
+		Power []struct {
+			Health struct {
+				Condition string `json:"sppower_battery_health"`
+			} `json:"sppower_battery_health_info"`
+		} `json:"SPPowerDataType"`
+	}
+	if err := json.Unmarshal(out, &data); err != nil {
+		return "unknown"
+	}
+	for _, power := range data.Power {
+		switch strings.ToLower(strings.TrimSpace(power.Health.Condition)) {
+		case "good", "normal":
+			return "normal"
+		case "service recommended", "service battery", "check battery":
+			return "service_recommended"
+		case "replace soon":
+			return "replace_soon"
+		case "replace now":
+			return "replace_now"
+		}
+	}
+	return "unknown"
 }

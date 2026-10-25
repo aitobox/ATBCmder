@@ -15731,3 +15731,36 @@ msgstr ""
 msgid "🗑 Delete"
 msgstr ""
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr ""
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr ""
+
+msgid "Kept"
+msgstr ""
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr ""
+
+msgid "Files larger than %1: %2"
+msgstr ""
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr ""
+
+msgid "File: %1 (%2 on disk)"
+msgstr ""
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr ""
+
+msgid "Scan again before continuing."
+msgstr ""
+
+msgid "Uninstallation was incomplete: %1"
+msgstr ""
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr ""

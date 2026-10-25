@@ -288,7 +288,7 @@ class StatusPopup(QWidget):
         model_name = snap.cpu.model.strip() if snap.cpu.model else tr("CPU")
         cores_suffix = safe_tr(" (%d cores)", snap.cpu.cores) if snap.cpu.cores > 0 else ""
         self.cpu_title_label.setText(f"{model_name}{cores_suffix}")
-        self.cpu_usage_label.setText(f"{cpu_round}%")
+        self.cpu_usage_label.setText(f"{cpu_round}%" if snap.cpu.available else tr("Unknown"))
         self.cpu_bar.setValue(cpu_round)
         self._style_bar(self.cpu_bar, cpu_usage)
 
@@ -298,19 +298,19 @@ class StatusPopup(QWidget):
         total_gb = snap.memory.total_gb
         pressure = tr(snap.memory.pressure.strip().capitalize()) if snap.memory.pressure else tr("Nominal")  # i18n: dynamic
         self.mem_title_label.setText(f"{tr('Memory')} ({pressure})")
-        self.mem_usage_label.setText(f"{used_gb:.1f} GB / {total_gb:.1f} GB ({int(round(mem_pct))}%)")
+        self.mem_usage_label.setText(f"{used_gb:.1f} GB / {total_gb:.1f} GB ({int(round(mem_pct))}%)" if snap.memory.available else tr("Unknown"))
         self.mem_bar.setValue(int(round(mem_pct)))
         self._style_bar(self.mem_bar, mem_pct)
 
         # 3. GPU
         if snap.gpu and (snap.gpu.model or snap.gpu.usage > 0):
             gpu_name = snap.gpu.model or tr("GPU")
-            self.gpu_label.setText(safe_tr("GPU: %s (%.0f%%)", gpu_name, snap.gpu.usage))
+            self.gpu_label.setText(safe_tr("GPU: %s (%.0f%%)", gpu_name, snap.gpu.usage) if snap.gpu.usage_available else gpu_name + " — " + tr("Unknown"))
         else:
             self.gpu_label.setText(tr("GPU: N/A"))
 
         # 4. Battery
-        if snap.battery and snap.battery.pct > 0:
+        if snap.battery is not None:
             batt_state = tr("Charging") if snap.battery.charging else tr("Battery")
             self.battery_label.setText(safe_tr("Battery: %d%% (%s)", snap.battery.pct, batt_state))
         else:
@@ -320,7 +320,7 @@ class StatusPopup(QWidget):
         rx_str = format_rate_compact(snap.network.rx_bps)
         tx_str = format_rate_compact(snap.network.tx_bps)
         iface = snap.network.interface or "en0"
-        self.net_label.setText(safe_tr("Network (%s): ↓%s/s ↑%s/s", iface, rx_str, tx_str))
+        self.net_label.setText(safe_tr("Network (%s): ↓%s/s ↑%s/s", iface, rx_str, tx_str) if snap.network.available else tr("Unknown"))
 
         # 6. Disks
         self._update_disks(snap.disk)

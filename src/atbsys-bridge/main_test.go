@@ -143,10 +143,12 @@ func TestCleanCommandDryRunJSON(t *testing.T) {
 
 func TestCleanCommandExecuteJSON(t *testing.T) {
 	tempDir := t.TempDir()
-	f := filepath.Join(tempDir, "junk.tmp")
+	cache := filepath.Join(tempDir, "Library", "Caches", "fixture")
+	_ = os.MkdirAll(cache, 0755)
+	f := filepath.Join(cache, "junk.tmp")
 	_ = os.WriteFile(f, []byte("junk content"), 0644)
 
-	cmd := exec.Command("go", "run", ".", "clean", "--execute", "--json", f)
+	cmd := exec.Command("go", "run", ".", "clean", "--execute", "--json", "--home", tempDir, cache)
 	var stdout bytes.Buffer
 	cmd.Stdout = &stdout
 	if err := cmd.Run(); err != nil {
@@ -189,22 +191,8 @@ func TestUninstallListCLI(t *testing.T) {
 }
 
 func TestUninstallDryRunCLI(t *testing.T) {
-	cmd := exec.Command("go", "run", ".", "uninstall", "--dry-run", "NonExistentTestApp", "--json")
-	var stdout bytes.Buffer
-	cmd.Stdout = &stdout
-	if err := cmd.Run(); err != nil {
-		t.Fatalf("failed to run uninstall --dry-run: %v", err)
-	}
-
-	var res map[string]interface{}
-	if err := json.Unmarshal(stdout.Bytes(), &res); err != nil {
-		t.Fatalf("invalid uninstall dry-run json: %v\nOutput: %s", err, stdout.String())
-	}
-	if _, ok := res["app"]; !ok {
-		t.Errorf("expected 'app' field in uninstall preview")
-	}
-	if _, ok := res["remnants"]; !ok {
-		t.Errorf("expected 'remnants' field in uninstall preview")
+	command := exec.Command("go", "run", ".", "uninstall", "--dry-run", "NonExistentTestApp", "--json")
+	if err := command.Run(); err == nil {
+		t.Fatal("unknown application identity must be refused")
 	}
 }
-

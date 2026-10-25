@@ -16,7 +16,7 @@ def test_build_app_dmg_script_has_atbsys_packaging():
     assert script_path.exists()
     content = script_path.read_text(encoding="utf-8")
 
-    assert "atbsys-bridge" in content
+    assert "scripts/build_atbsys_bridge.py" in content
     assert "atbsys" in content
     assert "mole-bridge" in content
     assert "Contents/Resources/bin" in content
@@ -28,7 +28,7 @@ def test_build_app_nuitka_script_has_atbsys_packaging():
     assert script_path.exists()
     content = script_path.read_text(encoding="utf-8")
 
-    assert "atbsys-bridge" in content
+    assert "scripts/build_atbsys_bridge.py" in content
     assert "atbsys" in content
     assert "mole-bridge" in content
     assert "Contents/Resources/bin" in content
@@ -40,7 +40,7 @@ def test_build_app_nuitka_for_store_has_atbsys_packaging():
     assert script_path.exists()
     content = script_path.read_text(encoding="utf-8")
 
-    assert "atbsys-bridge" in content
+    assert "scripts/build_atbsys_bridge.py" in content
     assert "atbsys" in content
     assert "mole-bridge" in content
     assert "Contents/Resources/bin" in content
@@ -52,7 +52,7 @@ def test_ci_build_target_has_atbsys_packaging():
     assert script_path.exists()
     content = script_path.read_text(encoding="utf-8")
 
-    assert "atbsys-bridge" in content
+    assert "scripts/build_atbsys_bridge.py" in content
     assert "atbsys" in content
     assert "mole-bridge" in content
     assert "Contents/Resources/bin" in content

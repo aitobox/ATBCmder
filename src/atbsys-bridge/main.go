@@ -1,12 +1,17 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"io"
+	"math"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/aitobox/atbcmder/mole-bridge/cmd"
@@ -46,7 +51,9 @@ func main() {
 				if i+1 < len(args) {
 					sec, err := strconv.ParseFloat(args[i+1], 64)
 					if err == nil && sec > 0 {
-						interval = time.Duration(sec * float64(time.Second))
+						if !math.IsNaN(sec) && !math.IsInf(sec, 0) && sec >= 0.1 && sec <= 3600 {
+							interval = time.Duration(sec * float64(time.Second))
+						}
 					}
 					i++
 				}
@@ -54,7 +61,9 @@ func main() {
 				val := strings.TrimPrefix(args[i], "--interval=")
 				sec, err := strconv.ParseFloat(val, 64)
 				if err == nil && sec > 0 {
-					interval = time.Duration(sec * float64(time.Second))
+					if !math.IsNaN(sec) && !math.IsInf(sec, 0) && sec >= 0.1 && sec <= 3600 {
+						interval = time.Duration(sec * float64(time.Second))
+					}
 				}
 			}
 		}
@@ -81,9 +90,11 @@ func main() {
 			os.Exit(1)
 		}
 
-		tree, err := analyze.AnalyzePath(targetPath)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "error analyzing path: %v\n", err)
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer cancel()
+		tree, scanErr := analyze.AnalyzePathContext(ctx, targetPath)
+		if scanErr != nil && tree == nil {
+			fmt.Fprintf(os.Stderr, "error analyzing path: %v\n", scanErr)
 			os.Exit(1)
 		}
 
@@ -93,16 +104,26 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Println(string(data))
+		if scanErr != nil {
+			fmt.Fprintln(os.Stderr, scanErr)
+			os.Exit(1)
+		}
 
 	case "clean":
 		dryRun := false
 		execute := false
 		homeDir := ""
+		planID := ""
 		var paths []string
 		args := os.Args[2:]
 		for i := 0; i < len(args); i++ {
 			arg := args[i]
 			switch {
+			case arg == "--plan-id":
+				if i+1 < len(args) {
+					planID = args[i+1]
+					i++
+				}
 			case arg == "--dry-run":
 				dryRun = true
 			case arg == "--execute":
@@ -148,9 +169,12 @@ func main() {
 			}
 			var err error
 			if homeDir != "" {
-				_, err = clean.ExecuteCleanWithHome(paths, homeDir, true)
+				_, err = clean.ExecuteCleanPlanWithHome(paths, homeDir, planID, true)
 			} else {
-				_, err = clean.ExecuteClean(paths, true)
+				homeDir, err = os.UserHomeDir()
+				if err == nil {
+					_, err = clean.ExecuteCleanPlanWithHome(paths, homeDir, planID, true)
+				}
 			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error executing clean: %v\n", err)
@@ -166,12 +190,15 @@ func main() {
 		dryRun := false
 		execute := false
 		remnantsOnly := false
+		planStdin := false
 		target := ""
 		homeDir := ""
 
 		args := os.Args[2:]
 		for i := 0; i < len(args); i++ {
 			switch {
+			case args[i] == "--plan-stdin":
+				planStdin = true
 			case args[i] == "--list":
 				list = true
 			case args[i] == "--dry-run":
@@ -252,11 +279,18 @@ func main() {
 				os.Exit(1)
 			}
 			var err error
-			if homeDir != "" {
-				appDirs := []string{"/Applications", filepath.Join(homeDir, "Applications")}
+			if homeDir == "" {
+				homeDir, err = os.UserHomeDir()
+			}
+			appDirs := []string{"/Applications", filepath.Join(homeDir, "Applications")}
+			if err == nil && planStdin {
+				var preview uninstall.UninstallPreview
+				err = json.NewDecoder(io.LimitReader(os.Stdin, 1<<20)).Decode(&preview)
+				if err == nil {
+					_, err = uninstall.ExecuteUninstallPlanWithHome(preview.PlanID, homeDir, appDirs, remnantsOnly, true)
+				}
+			} else if err == nil {
 				_, err = uninstall.ExecuteUninstallWithHome(target, homeDir, appDirs, remnantsOnly, true)
-			} else {
-				_, err = uninstall.ExecuteUninstall(target, remnantsOnly, true)
 			}
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "error executing uninstall: %v\n", err)

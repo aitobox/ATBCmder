@@ -13764,3 +13764,36 @@ msgstr "🔗 连接"
 msgid "🗑 Delete"
 msgstr "🗑 删除"
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr "清理未全部完成：%1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "清理未全部完成。请重新扫描后再重试。"
+
+msgid "Kept"
+msgstr "已保留"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 占已扫描空间的 %2%"
+
+msgid "Files larger than %1: %2"
+msgstr "大于 %1 的文件：%2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "已扫描 %1 项，实际占用磁盘空间 %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "文件：%1（实际占用磁盘空间 %2）"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "分析结果不完整，部分文件夹无法读取。"
+
+msgid "Scan again before continuing."
+msgstr "请重新扫描后再继续。"
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "卸载未全部完成：%1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "已下载完成的 Homebrew 文件；保留 API 数据和锁文件"

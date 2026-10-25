@@ -8,6 +8,7 @@ Verifies:
 """
 
 from unittest.mock import MagicMock, patch
+import time
 import pytest
 from PySide6.QtWidgets import QMessageBox
 
@@ -86,6 +87,8 @@ def test_uninstall_panel_sandbox_banner_and_trash_fallback(qapp, tmp_path):
     """Verify UninstallPanel shows FDA banner and uses send_to_trash when sandboxed."""
     app_file = tmp_path / "FakeApp.app"
     app_file.mkdir()
+    info_file = app_file / "Info.plist"
+    info_file.write_text("fixture", encoding="utf-8")
 
     app = AppInfo(
         name="FakeApp",
@@ -102,6 +105,14 @@ def test_uninstall_panel_sandbox_banner_and_trash_fallback(qapp, tmp_path):
 
         panel.populate_apps([app])
         panel._selected_app = app
+        from atbcmder.core.atbsys.schemas import UninstallPreview
+        app_stat, info_stat = app_file.stat(), info_file.stat()
+        panel._current_preview = UninstallPreview(
+            app=app, plan_id="fixture", expires=int(time.time()) + 1800,
+            app_identity=f"{app_stat.st_dev}:{app_stat.st_ino}:{app_stat.st_mtime_ns}",
+            info_identity=f"{info_stat.st_dev}:{info_stat.st_ino}:{info_stat.st_mtime_ns}",
+            info_path=str(info_file),
+        )
 
         with patch("atbcmder.ui.system_tools.uninstall_panel.send_to_trash") as mock_trash, \
              patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute") as mock_exec:

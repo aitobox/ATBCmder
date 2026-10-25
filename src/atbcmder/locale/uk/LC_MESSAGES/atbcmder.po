@@ -14118,3 +14118,36 @@ msgstr "🔗 Підключайтеся"
 msgid "🗑 Delete"
 msgstr "🗑 Видалити"
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Очищення виконано не повністю: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Очищення виконано не повністю. Перед повторною спробою виконайте сканування знову."
+
+msgid "Kept"
+msgstr "Збережено"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 займає %2% просканованого простору"
+
+msgid "Files larger than %1: %2"
+msgstr "Файли розміром понад %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Проскановано елементів: %1, зайнято на диску: %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Файл: %1 (%2 на диску)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Аналіз виконано не повністю. Деякі папки не вдалося прочитати."
+
+msgid "Scan again before continuing."
+msgstr "Перед продовженням виконайте сканування знову."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Видалення програми виконано не повністю: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Завершені завантаження Homebrew; дані API та файли блокування зберігаються"

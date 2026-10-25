@@ -1,18 +1,20 @@
 package uninstall
 
 import (
-	"encoding/json"
+	"bytes"
+	"context"
 	"encoding/xml"
 	"fmt"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/aitobox/atbcmder/mole-bridge/internal/diskusage"
 )
 
 // AppRemnant represents an associated remnant file or directory for an application.
@@ -20,6 +22,10 @@ type AppRemnant struct {
 	Path      string `json:"path"`
 	SizeBytes int64  `json:"size_bytes"`
 	Category  string `json:"category"`
+	Selected  bool   `json:"selected"`
+	DataKind  string `json:"data_kind"`
+	Identity  string `json:"identity"`
+	Reason    string `json:"reason,omitempty"`
 }
 
 // AppInfo represents installed macOS application details and remnants.
@@ -41,9 +47,14 @@ type AppListResult struct {
 
 // UninstallPreview represents dry-run preview for uninstalling an application.
 type UninstallPreview struct {
-	App        AppInfo      `json:"app"`
-	Remnants   []AppRemnant `json:"remnants"`
-	TotalBytes int64        `json:"total_bytes"`
+	App          AppInfo      `json:"app"`
+	Remnants     []AppRemnant `json:"remnants"`
+	TotalBytes   int64        `json:"total_bytes"`
+	PlanID       string       `json:"plan_id"`
+	AppIdentity  string       `json:"app_identity"`
+	InfoIdentity string       `json:"info_identity"`
+	InfoPath     string       `json:"info_path"`
+	Expires      int64        `json:"expires"`
 }
 
 // UninstallProgress represents streaming progress during execution.
@@ -140,20 +151,24 @@ func ListAppsWithDirs(dirs []string) (*AppListResult, error) {
 
 // ReadAppBundle inspects a single .app bundle directory and returns AppInfo.
 func ReadAppBundle(appPath string) (AppInfo, error) {
+	return readAppBundleWithCounter(appPath, diskusage.NewCounter())
+}
+
+func readAppBundleWithCounter(appPath string, counter *diskusage.Counter) (AppInfo, error) {
 	fi, err := os.Stat(appPath)
 	if err != nil || !fi.IsDir() {
 		return AppInfo{}, fmt.Errorf("invalid app path: %s", appPath)
 	}
 
 	baseName := strings.TrimSuffix(filepath.Base(appPath), ".app")
-	plistPath := filepath.Join(appPath, "Contents", "Info.plist")
+	plistPath := bundlePlistPath(appPath)
 
 	name, bundleID, version, iconFile := parseInfoPlist(plistPath)
 	if name == "" {
 		name = baseName
 	}
 
-	size, _ := measurePath(appPath)
+	size, _ := measurePathWithCounter(appPath, counter)
 
 	iconPath := ""
 	if iconFile != "" {
@@ -186,8 +201,10 @@ func ReadAppBundle(appPath string) (AppInfo, error) {
 //  3. Returns "" if both fail.
 func appInstallDate(appPath string) string {
 	// 1. Try mdls kMDItemDateAdded
-	if _, err := exec.LookPath("mdls"); err == nil {
-		out, err := exec.Command("mdls", "-name", "kMDItemDateAdded", "-raw", appPath).Output()
+	if _, err := os.Stat("/usr/bin/mdls"); err == nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
+		defer cancel()
+		out, err := exec.CommandContext(ctx, "/usr/bin/mdls", "-name", "kMDItemDateAdded", "-raw", appPath).Output()
 		if err == nil {
 			raw := strings.TrimSpace(string(out))
 			// mdls -raw returns "(null)" when unavailable
@@ -214,65 +231,102 @@ func appInstallDate(appPath string) string {
 	return ""
 }
 
-// parseInfoPlist extracts metadata from Info.plist via plutil or fallback regex/XML parsing.
+// bundlePlistPath includes App Store iOS wrappers without following bundle links.
+func bundlePlistPath(appPath string) string {
+	standard := filepath.Join(appPath, "Contents", "Info.plist")
+	if _, err := os.Stat(standard); err == nil {
+		return standard
+	}
+	root := filepath.Join(appPath, "Info.plist")
+	if _, err := os.Stat(root); err == nil {
+		return root
+	}
+	children, err := os.ReadDir(filepath.Join(appPath, "Wrapper"))
+	if err == nil {
+		for _, child := range children {
+			if child.IsDir() && strings.HasSuffix(child.Name(), ".app") {
+				candidate := filepath.Join(appPath, "Wrapper", child.Name(), "Info.plist")
+				if _, err := os.Stat(candidate); err == nil {
+					return candidate
+				}
+			}
+		}
+	}
+	return standard
+}
+
+// parseInfoPlist reads root dictionary strings from XML or a converted binary plist.
 func parseInfoPlist(plistPath string) (name, bundleID, version, iconFile string) {
 	data, err := os.ReadFile(plistPath)
 	if err != nil {
 		return "", "", "", ""
 	}
 
-	// 1. Try plutil -convert json -o - (built-in on macOS, handles binary plist)
-	if _, err := exec.LookPath("plutil"); err == nil {
-		cmd := exec.Command("plutil", "-convert", "json", "-o", "-", plistPath)
-		out, err := cmd.Output()
-		if err == nil {
-			var m map[string]any
-			if json.Unmarshal(out, &m) == nil {
-				if dName, ok := m["CFBundleDisplayName"].(string); ok && dName != "" {
-					name = dName
-				} else if cName, ok := m["CFBundleName"].(string); ok && cName != "" {
-					name = cName
+	// Convert binary plists to XML; XML preserves dates and dictionary nesting.
+	if bytes.HasPrefix(data, []byte("bplist")) {
+		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+		defer cancel()
+		data, err = exec.CommandContext(ctx, "/usr/bin/plutil", "-convert", "xml1", "-o", "-", plistPath).Output()
+		if err != nil {
+			return "", "", "", ""
+		}
+	}
+	fields := plistRootStrings(data)
+	name = fields["CFBundleDisplayName"]
+	if name == "" {
+		name = fields["CFBundleName"]
+	}
+	version = fields["CFBundleShortVersionString"]
+	if version == "" {
+		version = fields["CFBundleVersion"]
+	}
+	return name, fields["CFBundleIdentifier"], version, fields["CFBundleIconFile"]
+}
+
+// plistRootStrings extracts string-valued root keys without inspecting nested dictionaries.
+func plistRootStrings(data []byte) map[string]string {
+	fields := map[string]string{}
+	decoder := xml.NewDecoder(bytes.NewReader(data))
+	for {
+		token, err := decoder.Token()
+		if err != nil {
+			return fields
+		}
+		start, ok := token.(xml.StartElement)
+		if !ok || start.Name.Local != "dict" {
+			continue
+		}
+		key := ""
+		for {
+			token, err = decoder.Token()
+			if err != nil {
+				return map[string]string{}
+			}
+			if end, ok := token.(xml.EndElement); ok && end.Name.Local == "dict" {
+				return fields
+			}
+			child, ok := token.(xml.StartElement)
+			if !ok {
+				continue
+			}
+			if child.Name.Local == "key" {
+				if err := decoder.DecodeElement(&key, &child); err != nil {
+					return map[string]string{}
 				}
-				if bID, ok := m["CFBundleIdentifier"].(string); ok {
-					bundleID = bID
+			} else {
+				if child.Name.Local == "string" && key != "" {
+					var value string
+					if err := decoder.DecodeElement(&value, &child); err != nil {
+						return map[string]string{}
+					}
+					fields[key] = value
+				} else if err := decoder.Skip(); err != nil {
+					return map[string]string{}
 				}
-				if v, ok := m["CFBundleShortVersionString"].(string); ok && v != "" {
-					version = v
-				} else if v, ok := m["CFBundleVersion"].(string); ok {
-					version = v
-				}
-				if icon, ok := m["CFBundleIconFile"].(string); ok {
-					iconFile = icon
-				}
-				return name, bundleID, version, iconFile
+				key = ""
 			}
 		}
 	}
-
-	// 2. Fallback text/XML extraction
-	strData := string(data)
-	name = extractPlistKey(strData, "CFBundleDisplayName")
-	if name == "" {
-		name = extractPlistKey(strData, "CFBundleName")
-	}
-	bundleID = extractPlistKey(strData, "CFBundleIdentifier")
-	version = extractPlistKey(strData, "CFBundleShortVersionString")
-	if version == "" {
-		version = extractPlistKey(strData, "CFBundleVersion")
-	}
-	iconFile = extractPlistKey(strData, "CFBundleIconFile")
-
-	return name, bundleID, version, iconFile
-}
-
-func extractPlistKey(xmlContent, key string) string {
-	pattern := fmt.Sprintf(`<key>%s</key>\s*<string>([^<]+)</string>`, regexp.QuoteMeta(key))
-	re := regexp.MustCompile(pattern)
-	matches := re.FindStringSubmatch(xmlContent)
-	if len(matches) > 1 {
-		return strings.TrimSpace(matches[1])
-	}
-	return ""
 }
 
 // PreviewUninstall inspects an app and searches for associated remnants.
@@ -287,60 +341,16 @@ func PreviewUninstall(target string) (*UninstallPreview, error) {
 
 // PreviewUninstallWithHome allows specifying home and app directory search paths.
 func PreviewUninstallWithHome(target, homeDir string, appDirs []string) (*UninstallPreview, error) {
-	app := AppInfo{Name: target, BundleID: target}
-
-	// Check if target is a direct path to an app
-	if strings.HasSuffix(target, ".app") {
-		app.Path = target
-		if fi, err := os.Stat(target); err == nil && fi.IsDir() {
-			if info, err := ReadAppBundle(target); err == nil {
-				app = info
-			}
-		}
-	}
-
-	// If not found yet, scan appDirs for matching bundle_id or name
-	if app.Path == "" || app.BundleID == target {
-		listRes, err := ListAppsWithDirs(appDirs)
-		if err == nil {
-			targetLower := strings.ToLower(strings.TrimSpace(target))
-			// Match bundle ID exact or case-insensitive
-			for _, a := range listRes.Apps {
-				if strings.ToLower(a.BundleID) == targetLower {
-					app = a
-					break
-				}
-			}
-			// Match app name exact or case-insensitive
-			if app.Path == "" {
-				for _, a := range listRes.Apps {
-					if strings.ToLower(a.Name) == targetLower {
-						app = a
-						break
-					}
-				}
-			}
-		}
-	}
-
-	// Search remnants
-	remnants := SearchRemnants(app, homeDir)
-
-	var totalBytes int64 = app.SizeBytes
-	for _, r := range remnants {
-		totalBytes += r.SizeBytes
-	}
-
-	return &UninstallPreview{
-		App:        app,
-		Remnants:   remnants,
-		TotalBytes: totalBytes,
-	}, nil
+	return buildPreview(target, homeDir, appDirs)
 }
 
 // SearchRemnants locates orphaned and associated files matching the app in ~/Library.
 func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
-	if homeDir == "" {
+	return searchRemnantsWithCounter(app, homeDir, diskusage.NewCounter())
+}
+
+func searchRemnantsWithCounter(app AppInfo, homeDir string, counter *diskusage.Counter) []AppRemnant {
+	if homeDir == "" || !validBundleID(app.BundleID) {
 		return nil
 	}
 
@@ -365,12 +375,14 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 			return
 		}
 		seen[cleanP] = true
-		size, _ := measurePath(cleanP)
+		size, _ := measurePathWithCounter(cleanP, counter)
 		_ = fi
 		remnants = append(remnants, AppRemnant{
 			Path:      cleanP,
 			SizeBytes: size,
 			Category:  category,
+			Selected:  category == "Caches" || category == "Logs" || category == "Saved Application State",
+			DataKind:  "personal",
 		})
 	}
 
@@ -384,9 +396,9 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 	if entries, err := os.ReadDir(prefDir); err == nil {
 		for _, e := range entries {
 			eLower := strings.ToLower(e.Name())
-			if bundleID != "" && strings.Contains(eLower, bLower) {
+			if bundleID != "" && bundleChild(eLower, bLower) {
 				addRemnant(filepath.Join(prefDir, e.Name()), "Preferences")
-			} else if len(nLower) >= 4 && strings.HasPrefix(eLower, nLower) {
+			} else if len(nLower) >= 4 && (eLower == nLower || eLower == nLower+".plist") {
 				addRemnant(filepath.Join(prefDir, e.Name()), "Preferences")
 			}
 		}
@@ -398,8 +410,6 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 		for _, e := range entries {
 			eLower := strings.ToLower(e.Name())
 			if (bundleID != "" && eLower == bLower) || (nLower != "" && eLower == nLower) {
-				addRemnant(filepath.Join(cacheDir, e.Name()), "Caches")
-			} else if bundleID != "" && strings.Contains(eLower, bLower) {
 				addRemnant(filepath.Join(cacheDir, e.Name()), "Caches")
 			}
 		}
@@ -421,7 +431,7 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 	if entries, err := os.ReadDir(savedStateDir); err == nil {
 		for _, e := range entries {
 			eLower := strings.ToLower(e.Name())
-			if bundleID != "" && (eLower == bLower+".savedstate" || strings.HasPrefix(eLower, bLower)) {
+			if bundleID != "" && eLower == bLower+".savedstate" {
 				addRemnant(filepath.Join(savedStateDir, e.Name()), "Saved Application State")
 			} else if nLower != "" && eLower == nLower+".savedstate" {
 				addRemnant(filepath.Join(savedStateDir, e.Name()), "Saved Application State")
@@ -434,9 +444,9 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 	if entries, err := os.ReadDir(launchAgentsDir); err == nil {
 		for _, e := range entries {
 			eLower := strings.ToLower(e.Name())
-			if bundleID != "" && strings.Contains(eLower, bLower) {
+			if bundleID != "" && bundleChild(eLower, bLower) {
 				addRemnant(filepath.Join(launchAgentsDir, e.Name()), "LaunchAgents")
-			} else if len(nLower) >= 4 && strings.HasPrefix(eLower, nLower) {
+			} else if len(nLower) >= 4 && (eLower == nLower || eLower == nLower+".plist") {
 				addRemnant(filepath.Join(launchAgentsDir, e.Name()), "LaunchAgents")
 			}
 		}
@@ -447,7 +457,7 @@ func SearchRemnants(app AppInfo, homeDir string) []AppRemnant {
 	if entries, err := os.ReadDir(containersDir); err == nil {
 		for _, e := range entries {
 			eLower := strings.ToLower(e.Name())
-			if bundleID != "" && (eLower == bLower || strings.Contains(eLower, bLower)) {
+			if bundleID != "" && eLower == bLower {
 				addRemnant(filepath.Join(containersDir, e.Name()), "Containers")
 			}
 		}
@@ -516,94 +526,20 @@ func ExecuteUninstallWithHome(target, homeDir string, appDirs []string, remnants
 	if err != nil {
 		return nil, err
 	}
-
-	app := preview.App
-	appName := app.Name
-	if appName == "" {
-		appName = target
-	}
-
-	// Guard against system apps
-	if !remnantsOnly && IsSystemApp(app) {
-		errRes := &UninstallResult{
-			Type:       "uninstall_done",
-			AppName:    appName,
-			FreedBytes: 0,
-			Success:    false,
-			Errors:     []string{"cannot uninstall protected system application"},
-		}
-		if stream {
-			data, _ := json.Marshal(errRes)
-			fmt.Println(string(data))
-		}
-		return errRes, fmt.Errorf("cannot uninstall system application: %s", app.Path)
-	}
-
-	var targets []string
-	if !remnantsOnly && app.Path != "" {
-		targets = append(targets, app.Path)
-	}
-	for _, r := range preview.Remnants {
-		targets = append(targets, r.Path)
-	}
-
-	total := len(targets)
-	var totalFreed int64
-	var errs []string
-
-	libDir := ""
-	if homeDir != "" {
-		libDir = filepath.Clean(filepath.Join(homeDir, "Library"))
-	}
-
-	for i, p := range targets {
-		cleanP := filepath.Clean(p)
-		if cleanP == "" || cleanP == "/" || (homeDir != "" && cleanP == homeDir) || (libDir != "" && cleanP == libDir) {
-			continue // Strict safety guard
-		}
-
-		size, _ := measurePath(cleanP)
-		if err := os.RemoveAll(cleanP); err != nil {
-			errs = append(errs, fmt.Sprintf("%s: %v", cleanP, err))
-		} else {
-			totalFreed += size
-		}
-
-		if stream {
-			prog := UninstallProgress{
-				Type:    "uninstall_progress",
-				AppName: appName,
-				Done:    i + 1,
-				Total:   total,
-			}
-			data, _ := json.Marshal(prog)
-			fmt.Println(string(data))
-		}
-	}
-
-	result := &UninstallResult{
-		Type:       "uninstall_done",
-		AppName:    appName,
-		FreedBytes: totalFreed,
-		Success:    len(errs) == 0,
-		Errors:     errs,
-	}
-
-	if stream {
-		data, _ := json.Marshal(result)
-		fmt.Println(string(data))
-	}
-
-	return result, nil
+	return ExecuteUninstallPlanWithHome(preview.PlanID, homeDir, appDirs, remnantsOnly, stream)
 }
 
 func measurePath(path string) (int64, int) {
+	return measurePathWithCounter(path, diskusage.NewCounter())
+}
+
+func measurePathWithCounter(path string, counter *diskusage.Counter) (int64, int) {
 	fi, err := os.Stat(path)
 	if err != nil {
 		return 0, 0
 	}
 	if !fi.IsDir() {
-		return fi.Size(), 1
+		return counter.Measure(path, fi), 1
 	}
 
 	var totalSize int64
@@ -617,7 +553,7 @@ func measurePath(path string) (int64, int) {
 		if !d.IsDir() {
 			info, err := d.Info()
 			if err == nil {
-				totalSize += info.Size()
+				totalSize += counter.Measure(p, info)
 			}
 		}
 		return nil
@@ -625,6 +561,3 @@ func measurePath(path string) (int64, int) {
 
 	return totalSize, totalItems
 }
-
-// Ensure xml package is referenced if needed for XML doc handling
-var _ = xml.Name{}

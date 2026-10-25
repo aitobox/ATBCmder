@@ -14150,3 +14150,36 @@ msgstr "🔗 Połącz"
 msgid "🗑 Delete"
 msgstr "🗑 Usuń"
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Czyszczenie nie zostało w pełni ukończone: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Czyszczenie nie zostało w pełni ukończone. Przed ponowną próbą wykonaj nowe skanowanie."
+
+msgid "Kept"
+msgstr "Zachowano"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 zajmuje %2% przeskanowanego miejsca"
+
+msgid "Files larger than %1: %2"
+msgstr "Pliki większe niż %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Przeskanowano %1 elementów, zajmujących %2 na dysku"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Plik: %1 (%2 na dysku)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Analiza jest niepełna. Nie udało się odczytać niektórych folderów."
+
+msgid "Scan again before continuing."
+msgstr "Przed kontynuowaniem wykonaj nowe skanowanie."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Odinstalowywanie nie zostało w pełni ukończone: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Ukończone pobrania Homebrew; dane API i pliki blokad są zachowywane"

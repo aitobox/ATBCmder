@@ -14,9 +14,10 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QCoreApplication, QObject, QProcess, QTimer, Signal
+from PySide6.QtCore import QCoreApplication, QObject, QProcess, QProcessEnvironment, QTimer, Signal
 
 from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
+from atbcmder.core.i18n import tr
 from atbcmder.utils.path_utils import real_home
 from atbcmder.core.atbsys.schemas import (
     AnalyzeTree,
@@ -44,6 +45,7 @@ class AtbSysBridge(QObject):
     # Clean signals
     clean_scan_completed = Signal(list)  # list[CleanCategory]
     clean_progress = Signal(int, int, object)  # done, total, freed_bytes (object avoids 32-bit int overflow)
+    clean_result_ready = Signal(object)
     clean_completed = Signal(object)  # freed_bytes (object avoids 32-bit int overflow)
 
     # Uninstall signals
@@ -91,6 +93,7 @@ class AtbSysBridge(QObject):
         self._clean_process: QProcess | None = None
         self._clean_buffer: str = ""
         self._clean_is_scan: bool = False
+        self._clean_plan_id: str = ""
 
         # Uninstall process state
         self._uninstall_process: QProcess | None = None
@@ -380,7 +383,7 @@ class AtbSysBridge(QObject):
         if proc is not None:
             proc.deleteLater()
 
-        if exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit:
+        if (exit_code != 0 or exit_status == QProcess.ExitStatus.CrashExit) and not self._analyze_buffer.strip():
             msg = QCoreApplication.translate(
                 "AtbSysBridge", "Disk analysis failed with exit code %1."
             ).replace("%1", str(exit_code))
@@ -421,6 +424,16 @@ class AtbSysBridge(QObject):
     # System Clean (Dry-run Scan & Execution)
     # -------------------------------------------------------------------------
 
+    @staticmethod
+    def _configure_plan_storage(proc: QProcess, home_dir: str | None) -> None:
+        """Keep sandbox plan writes in the container and target checks in real HOME."""
+        from atbcmder.platform.macos_sandbox import is_sandboxed
+
+        plan_home = str(Path.home()) if is_sandboxed() else (home_dir or real_home())
+        environment = QProcessEnvironment.systemEnvironment()
+        environment.insert("ATBSYS_PLAN_HOME", plan_home)
+        proc.setProcessEnvironment(environment)
+
     def run_clean_scan(self, home_dir: Optional[str] = None) -> bool:
         """Run dry-run scan of cleanable system files."""
         bin_path = self.get_binary_path()
@@ -434,8 +447,10 @@ class AtbSysBridge(QObject):
             return False
 
         self._clean_is_scan = True
+        self._clean_plan_id = ""
         self._clean_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["clean", "--dry-run", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -463,14 +478,21 @@ class AtbSysBridge(QObject):
             logger.warning("Clean operation already in progress")
             return False
 
+        if not self._clean_plan_id:
+            self.error_occurred.emit(tr("Scan again before continuing."))
+            return False
+
         self._clean_is_scan = False
         self._clean_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["clean", "--execute", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
         if target_home:
             args.extend(["--home", target_home])
+        if self._clean_plan_id:
+            args.extend(["--plan-id", self._clean_plan_id])
         args.extend(paths)
 
         proc.readyReadStandardOutput.connect(self._on_clean_stdout)
@@ -563,6 +585,7 @@ class AtbSysBridge(QObject):
         elif isinstance(payload, dict):
             if "categories" in payload:
                 scan = CleanScanResult.from_json(payload)
+                self._clean_plan_id = scan.plan_id
                 categories = scan.categories
             else:
                 categories = [CleanCategory.from_json(payload)]
@@ -584,7 +607,16 @@ class AtbSysBridge(QObject):
             self.clean_progress.emit(prog.done, prog.total, prog.freed_bytes)
         elif msg_type == "clean_done":
             res = CleanResult.from_json(payload)
-            self.clean_completed.emit(res.freed_bytes)
+            if res.errors or res.status != "complete":
+                msg = (
+                    tr("Cleanup was incomplete: %1").replace("%1", "\n".join(res.errors))
+                    if res.errors else tr("Cleanup was incomplete. Scan again before retrying.")
+                )
+                self.error_occurred.emit(msg)
+            else:
+                self.clean_completed.emit(res.freed_bytes)
+            self._clean_plan_id = ""
+            self.clean_result_ready.emit(res)
 
     # -------------------------------------------------------------------------
     # Application Uninstall (List, Preview & Execution)
@@ -606,6 +638,7 @@ class AtbSysBridge(QObject):
         self._uninstall_target = ""
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--list", "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -637,6 +670,7 @@ class AtbSysBridge(QObject):
         self._uninstall_target = app_name_or_bundle
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--dry-run", app_name_or_bundle, "--json"]
         target_home = home_dir if home_dir is not None else real_home()
@@ -652,7 +686,7 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def run_uninstall_execute(self, app_name_or_bundle: str, remnants_only: bool = False, home_dir: Optional[str] = None) -> bool:
+    def run_uninstall_execute(self, app_name_or_bundle: str, remnants_only: bool = False, home_dir: Optional[str] = None, preview: UninstallPreview | None = None) -> bool:
         """Execute uninstallation of app and remnants."""
         bin_path = self.get_binary_path()
         if not bin_path:
@@ -664,12 +698,19 @@ class AtbSysBridge(QObject):
             logger.warning("Uninstall operation already in progress")
             return False
 
+        if preview is None or not preview.plan_id:
+            self.error_occurred.emit(tr("Scan again before continuing."))
+            return False
+
         self._uninstall_action = "execute"
         self._uninstall_target = app_name_or_bundle
         self._uninstall_buffer = ""
         proc = QProcess(self)
+        self._configure_plan_storage(proc, home_dir)
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
         args = ["uninstall", "--execute", app_name_or_bundle, "--json"]
+        if preview is not None and preview.plan_id:
+            args.append("--plan-stdin")
         if remnants_only:
             args.append("--remnants-only")
         target_home = home_dir if home_dir is not None else real_home()
@@ -683,6 +724,10 @@ class AtbSysBridge(QObject):
 
         self._uninstall_process = proc
         proc.start(str(bin_path), args)
+        if preview is not None and preview.plan_id:
+            plan_data = (json.dumps(preview.to_dict(), ensure_ascii=False) + "\n").encode("utf-8")
+            proc.write(plan_data)
+            proc.closeWriteChannel()
         return True
 
     def cancel_uninstall(self) -> None:
@@ -808,7 +853,9 @@ class AtbSysBridge(QObject):
         elif msg_type in ("uninstall_done", "uninstall_completed"):
             app_name = str(payload.get("app_name", self._uninstall_target))
             freed_bytes = int(payload.get("freed_bytes", 0))
-            success = bool(payload.get("success", True))
+            success = bool(payload.get("success", False))
+            if payload.get("errors"):
+                self.error_occurred.emit(tr("Uninstallation was incomplete: %1").replace("%1", "\n".join(str(error) for error in payload["errors"])))
             self.uninstall_completed.emit(app_name, freed_bytes, success)
 
     # -------------------------------------------------------------------------

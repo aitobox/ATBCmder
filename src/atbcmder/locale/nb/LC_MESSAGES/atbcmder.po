@@ -14072,3 +14072,36 @@ msgstr "🔗 Koble til"
 msgid "🗑 Delete"
 msgstr "🗑 Slett"
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr "Oppryddingen ble ikke fullført: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "Oppryddingen ble ikke fullført. Skann på nytt før du prøver igjen."
+
+msgid "Kept"
+msgstr "Beholdt"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 opptar %2% av den skannede plassen"
+
+msgid "Files larger than %1: %2"
+msgstr "Filer større enn %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 elementer skannet, som opptar %2 på disken"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Fil: %1 (%2 på disken)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Analysen er ufullstendig. Noen mapper kunne ikke leses."
+
+msgid "Scan again before continuing."
+msgstr "Skann på nytt før du fortsetter."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Avinstalleringen ble ikke fullført: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Fullførte Homebrew-nedlastinger; API-data og låsefiler beholdes"

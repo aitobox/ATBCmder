@@ -96,8 +96,8 @@ class VersionManager:
             VersionTarget(
                 self.root_dir / "scripts/build_app_nuitka.sh",
                 "build_app_nuitka.sh",
-                r'--macos-app-version="([^"]+)"',
-                '--macos-app-version="{version}"',
+                r'^APP_VERSION="([^"]+)"',
+                'APP_VERSION="{version}"',
             ),
             VersionTarget(
                 self.root_dir / "src/atbcmder/resources/default_config.xml",

@@ -48,15 +48,9 @@ ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="${APPLE_TEAM_ID:-WC7C59Q92T}"
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
-# Derive version from env, git tag, or fallback to pyproject.toml
-if [ -n "${RELEASE_TAG:-}" ]; then
-    APP_VERSION="${RELEASE_TAG#v}"
-elif git describe --tags --exact-match >/dev/null 2>&1; then
-    APP_VERSION=$(git describe --tags --exact-match | sed 's/^v//')
-else
-    APP_VERSION=$(grep -m1 '^version = ' pyproject.toml 2>/dev/null | cut -d'"' -f2 || echo "1.9.3")
-fi
-BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo "1")
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+PACKAGE_METADATA=$("$PYTHON_BIN" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
+read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
 
 echo "=========================================="
 echo "🚀 Building ATBCmder"
@@ -117,6 +111,8 @@ if [ "$TYPE" = "store" ]; then
         "--nofollow-import-to=atbcmder.ui.upgrade_dialog"
     )
 fi
+
+"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
 PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --standalone \
@@ -232,38 +228,12 @@ fi
 
 # Inject atbsys bridge binary (and compat mole-bridge symlink)
 echo "🔨 Building and injecting atbsys bridge (${TARGET_ARCH})..."
-ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
-GO_ARCH="$TARGET_ARCH"
-if [ "$GO_ARCH" = "x86_64" ]; then
-    GO_ARCH="amd64"
-fi
 mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
 mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
 ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
-rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
 
-if ! command -v go >/dev/null 2>&1; then
-    for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
-        if [ -x "$candidate" ]; then
-            export PATH="$(dirname "$candidate"):$PATH"
-            break
-        fi
-    done
-fi
-
-if command -v go >/dev/null 2>&1; then
-    (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
-        echo "❌ Error: Failed to compile atbsys bridge for ${TARGET_ARCH}!" >&2
-        exit 1
-    }
-elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
-    echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
-    cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
-else
-    echo "❌ Error: 'go' is required to compile atbsys bridge for ${TARGET_ARCH}!" >&2
-    exit 1
-fi
+"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --arch "$TARGET_ARCH" --output "$ATBSYS_BIN"
 
 if [ ! -f "$ATBSYS_BIN" ]; then
     echo "❌ Error: atbsys binary not found at $ATBSYS_BIN" >&2
@@ -332,7 +302,7 @@ plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
 plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST"
 plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
 plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
-plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
+plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$INFO_PLIST"
 plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
 plutil -replace ITSAppUsesNonExemptEncryption -bool false "$INFO_PLIST"
 plutil -replace NSCameraUsageDescription -string "ATBCmder requires camera access to initialize the QtMultimedia framework used for local video file rendering and preview." "$INFO_PLIST"

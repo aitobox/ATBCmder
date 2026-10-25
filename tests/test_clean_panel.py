@@ -136,7 +136,8 @@ def test_clean_panel_execution_confirmation_and_progress(qapp):
     assert panel.progress_bar.value() == 50
     assert "1.0 KB" in panel.freed_label.text() or "1 KB" in panel.freed_label.text()
 
-    bridge.clean_completed.emit(2048)
+    from atbcmder.core.atbsys.schemas import CleanResult
+    bridge.clean_result_ready.emit(CleanResult(freed_bytes=2048))
     assert panel.progress_bar.value() == 100
     assert "2.0 KB" in panel.freed_label.text() or "2 KB" in panel.freed_label.text()
     assert panel.scan_button.isEnabled() is True

@@ -14188,3 +14188,36 @@ msgstr "🔗 Csatlakozás"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Törlés"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "A tisztítás nem fejeződött be teljesen: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "A tisztítás nem fejeződött be teljesen. Újabb próbálkozás előtt végezzen új vizsgálatot."
+
+msgid "Kept"
+msgstr "Megtartva"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 a megvizsgált terület %2%-át foglalja el"
+
+msgid "Files larger than %1: %2"
+msgstr "%1 méretnél nagyobb fájlok: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "Megvizsgált elemek: %1, lemezen elfoglalt helyük: %2"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "Fájl: %1 (%2 a lemezen)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "Az elemzés nem teljes. Egyes mappákat nem sikerült beolvasni."
+
+msgid "Scan again before continuing."
+msgstr "Folytatás előtt végezzen új vizsgálatot."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "Az eltávolítás nem fejeződött be teljesen: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "Befejezett Homebrew-letöltések; az API-adatok és a zárolási fájlok megmaradnak"

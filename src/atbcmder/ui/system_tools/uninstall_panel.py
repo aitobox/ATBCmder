@@ -10,6 +10,8 @@ from __future__ import annotations
 import logging
 import os
 import re
+import stat
+import time
 from typing import Optional
 
 from PySide6.QtCore import Qt
@@ -32,6 +34,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
 from atbcmder.platform.macos import open_full_disk_access_settings, send_to_trash
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
@@ -40,6 +43,30 @@ from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview, 
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)
+
+
+def _reviewed_app_is_current(preview: UninstallPreview) -> bool:
+    """Validate native Trash's target before the bridge can consume its plan."""
+    app_path = preview.app.path
+    info_path = preview.info_path
+    if not preview.plan_id or preview.expires <= time.time():
+        return False
+    try:
+        if not os.path.isabs(app_path) or not os.path.isabs(info_path):
+            return False
+        if os.path.commonpath((app_path, info_path)) != app_path or info_path == app_path:
+            return False
+        if os.path.realpath(app_path) != app_path or os.path.realpath(info_path) != info_path:
+            return False
+        app_info, plist_info = os.lstat(app_path), os.lstat(info_path)
+        if not stat.S_ISDIR(app_info.st_mode) or not stat.S_ISREG(plist_info.st_mode):
+            return False
+        return (
+            preview.app_identity == f"{app_info.st_dev}:{app_info.st_ino}:{app_info.st_mtime_ns}"
+            and preview.info_identity == f"{plist_info.st_dev}:{plist_info.st_ino}:{plist_info.st_mtime_ns}"
+        )
+    except (OSError, ValueError):
+        return False
 
 
 def _parse_version_key(v: str) -> tuple:
@@ -115,7 +142,7 @@ class UninstallPanel(QDialog):
         top_bar = QHBoxLayout()
         top_bar.setSpacing(8)
 
-        search_label = QLabel(tr("Filter:"), self)
+        search_label = remember_translation(QLabel(tr("Filter:"), self), 'Filter:')
         top_bar.addWidget(search_label)
 
         self.search_edit = QLineEdit(self)
@@ -124,7 +151,7 @@ class UninstallPanel(QDialog):
         self.search_edit.textChanged.connect(self._on_search_text_changed)
         top_bar.addWidget(self.search_edit, 1)
 
-        self.refresh_button = QPushButton(tr("Refresh List"), self)
+        self.refresh_button = remember_translation(QPushButton(tr("Refresh List"), self), 'Refresh List')
         self.refresh_button.clicked.connect(self.start_load_apps)
         top_bar.addWidget(self.refresh_button)
 
@@ -145,21 +172,21 @@ class UninstallPanel(QDialog):
         fda_icon.setStyleSheet("font-size: 14px;")
         fda_layout.addWidget(fda_icon)
 
-        self.fda_label = QLabel(
+        self.fda_label = remember_translation(QLabel(
             tr(
                 "App Sandbox Notice: In the App Store edition, Full Disk Access is recommended "
                 "to discover and clean application caches and remnants in Library."
             ),
             self.fda_banner,
-        )
+        ), 'App Sandbox Notice: In the App Store edition, Full Disk Access is recommended to discover and clean application caches and remnants in Library.')
         self.fda_label.setWordWrap(True)
         fda_layout.addWidget(self.fda_label, 1)
 
-        self.btn_open_fda = QPushButton(tr("Grant Access in Settings…"), self.fda_banner)
+        self.btn_open_fda = remember_translation(QPushButton(tr("Grant Access in Settings…"), self.fda_banner), 'Grant Access in Settings…')
         self.btn_open_fda.clicked.connect(open_full_disk_access_settings)
         fda_layout.addWidget(self.btn_open_fda)
 
-        self.btn_check_fda = QPushButton(tr("Re-check"), self.fda_banner)
+        self.btn_check_fda = remember_translation(QPushButton(tr("Re-check"), self.fda_banner), 'Re-check')
         self.btn_check_fda.clicked.connect(self._check_fda_status)
         fda_layout.addWidget(self.btn_check_fda)
 
@@ -175,7 +202,7 @@ class UninstallPanel(QDialog):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(6)
 
-        left_header = QLabel(tr("Installed Applications"), left_widget)
+        left_header = remember_translation(QLabel(tr("Installed Applications"), left_widget), 'Installed Applications')
         left_header.setStyleSheet("font-weight: bold; color: #444;")
         left_layout.addWidget(left_header)
 
@@ -214,7 +241,7 @@ class UninstallPanel(QDialog):
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(8)
 
-        right_header = QLabel(tr("Application Details & Leftovers"), right_widget)
+        right_header = remember_translation(QLabel(tr("Application Details & Leftovers"), right_widget), 'Application Details & Leftovers')
         right_header.setStyleSheet("font-weight: bold; color: #444;")
         right_layout.addWidget(right_header)
 
@@ -225,7 +252,7 @@ class UninstallPanel(QDialog):
         info_layout.setContentsMargins(10, 8, 10, 8)
         info_layout.setSpacing(4)
 
-        self.detail_name_label = QLabel(tr("No application selected"), info_card)
+        self.detail_name_label = remember_translation(QLabel(tr("No application selected"), info_card), 'No application selected')
         name_font = QFont()
         name_font.setPointSize(13)
         name_font.setBold(True)
@@ -248,7 +275,7 @@ class UninstallPanel(QDialog):
         right_layout.addWidget(info_card)
 
         # Remnants table
-        remnants_title = QLabel(tr("Discovered Remnant Files:"), right_widget)
+        remnants_title = remember_translation(QLabel(tr("Discovered Remnant Files:"), right_widget), 'Discovered Remnant Files:')
         remnants_title.setStyleSheet("font-weight: 500; font-size: 11px; color: #555;")
         right_layout.addWidget(remnants_title)
 
@@ -286,7 +313,7 @@ class UninstallPanel(QDialog):
         prog_layout.setContentsMargins(10, 6, 10, 6)
         prog_layout.setSpacing(4)
 
-        self.step_label = QLabel(tr("Ready"), self)
+        self.step_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
         self.step_label.setStyleSheet("font-weight: 500; color: #444;")
         prog_layout.addWidget(self.step_label)
 
@@ -309,18 +336,18 @@ class UninstallPanel(QDialog):
 
         bottom_bar.addStretch(1)
 
-        self.remnants_only_button = QPushButton(tr("Delete Remnants Only"), self)
+        self.remnants_only_button = remember_translation(QPushButton(tr("Delete Remnants Only"), self), 'Delete Remnants Only')
         self.remnants_only_button.setEnabled(False)
         self.remnants_only_button.clicked.connect(self._on_delete_remnants_only_clicked)
         bottom_bar.addWidget(self.remnants_only_button)
 
-        self.delete_button = QPushButton(tr("Delete App & Remnants"), self)
+        self.delete_button = remember_translation(QPushButton(tr("Delete App & Remnants"), self), 'Delete App & Remnants')
         self.delete_button.setEnabled(False)
         self.delete_button.setStyleSheet("background-color: #d32f2f; color: white; font-weight: bold;")
         self.delete_button.clicked.connect(self._on_delete_full_clicked)
         bottom_bar.addWidget(self.delete_button)
 
-        self.close_button = QPushButton(tr("Close"), self)
+        self.close_button = remember_translation(QPushButton(tr("Close"), self), 'Close')
         self.close_button.clicked.connect(self.accept)
         bottom_bar.addWidget(self.close_button)
 
@@ -474,6 +501,9 @@ class UninstallPanel(QDialog):
             return
 
         self._selected_app = app
+        self._current_preview = None
+        self.delete_button.setEnabled(False)
+        self.remnants_only_button.setEnabled(False)
         self.step_label.setText(tr("Searching remnant files for %1...").replace("%1", app.name))
         self.progress_bar.setRange(0, 0)
 
@@ -497,7 +527,9 @@ class UninstallPanel(QDialog):
 
         target_match = False
         if preview.app:
-            if preview.app.bundle_id and self._selected_app.bundle_id and preview.app.bundle_id == self._selected_app.bundle_id:
+            if preview.app.path and self._selected_app.path:
+                target_match = os.path.realpath(preview.app.path) == os.path.realpath(self._selected_app.path)
+            elif preview.app.bundle_id and self._selected_app.bundle_id and preview.app.bundle_id == self._selected_app.bundle_id:
                 target_match = True
             elif preview.app.name and preview.app.name == self._selected_app.name:
                 target_match = True
@@ -511,6 +543,16 @@ class UninstallPanel(QDialog):
         self.progress_bar.setValue(100)
         self.step_label.setText(tr("Preview ready for %1.").replace("%1", preview.app.name))
         self.display_preview(preview)
+
+    def retranslate_ui(self) -> None:
+        """Refresh static controls and retained-data labels without restarting work."""
+        self.setWindowTitle(tr("Application Uninstaller"))
+        retranslate_widgets(self)
+        self.search_edit.setPlaceholderText(tr("Search applications by name or bundle ID..."))
+        self.app_table.setHorizontalHeaderLabels([tr("Application"), tr("Version"), tr("Size"), tr("Installed Date")])
+        self.remnants_table.setHorizontalHeaderLabels([tr("Path"), tr("Category"), tr("Size")])
+        if self._current_preview and not self._is_uninstalling:
+            self.display_preview(self._current_preview)
 
     def display_preview(self, preview: UninstallPreview) -> None:
         self._current_preview = preview
@@ -536,7 +578,9 @@ class UninstallPanel(QDialog):
             path_item.setToolTip(remnant.path)
             self.remnants_table.setItem(row, 0, path_item)
 
-            cat_item = QTableWidgetItem(remnant.category)
+            cat_item = QTableWidgetItem(tr(remnant.category))  # i18n: dynamic
+            if not remnant.selected:
+                cat_item.setText(tr("Kept") + " — " + cat_item.text())
             cat_item.setForeground(QColor("#555"))
             self.remnants_table.setItem(row, 1, cat_item)
 
@@ -548,8 +592,8 @@ class UninstallPanel(QDialog):
         self.remnants_table.setSortingEnabled(True)
         self.remnants_table.blockSignals(False)
 
-        self.delete_button.setEnabled(True)
-        self.remnants_only_button.setEnabled(True)
+        self.delete_button.setEnabled(bool(preview.plan_id))
+        self.remnants_only_button.setEnabled(bool(preview.plan_id) and any(r.selected for r in preview.remnants))
 
     # -------------------------------------------------------------------------
     # Execution & Confirmation
@@ -568,8 +612,8 @@ class UninstallPanel(QDialog):
             "This will permanently delete the application bundle:\n%2\n\n"
             "Along with %3 remnant item(s) (%4 total space to reclaim)."
         ).replace("%1", app.name).replace("%2", app.path).replace(
-            "%3", str(len(self._current_preview.remnants)) if self._current_preview else "0"
-        ).replace("%4", self._current_preview.human_size if self._current_preview else app.human_size)
+            "%3", str(sum(r.selected for r in self._current_preview.remnants)) if self._current_preview else "0"
+        ).replace("%4", format_bytes(app.size_bytes + sum(r.size_bytes for r in self._current_preview.remnants if r.selected)) if self._current_preview else app.human_size)
 
         reply = QMessageBox.question(
             self,
@@ -582,13 +626,13 @@ class UninstallPanel(QDialog):
             self._execute_uninstall(remnants_only=False)
 
     def _on_delete_remnants_only_clicked(self) -> None:
-        if not self._current_preview and not self._selected_app:
+        if not self._current_preview or not self._current_preview.plan_id:
             return
 
         app = self._current_preview.app if (self._current_preview and self._current_preview.app.name) else self._selected_app
         if not app:
             return
-        remnants_count = len(self._current_preview.remnants)
+        remnants_count = sum(r.selected for r in self._current_preview.remnants)
         if remnants_count == 0:
             QMessageBox.information(
                 self,
@@ -629,7 +673,16 @@ class UninstallPanel(QDialog):
         if not self._selected_app and not self._current_preview:
             return
 
+        if not self._current_preview or not self._current_preview.plan_id:
+            self.step_label.setText(tr("Scan again before continuing."))
+            return
+
         app = self._current_preview.app if self._current_preview and self._current_preview.app.name else self._selected_app
+        if not remnants_only and is_sandboxed() and not _reviewed_app_is_current(self._current_preview):
+            self.step_label.setText(tr("Scan again before continuing."))
+            self.delete_button.setEnabled(False)
+            self.remnants_only_button.setEnabled(False)
+            return
         if app.path and os.path.exists(app.path) and app.path.endswith(".app"):
             target = app.path
         elif app.bundle_id:
@@ -662,16 +715,18 @@ class UninstallPanel(QDialog):
             else:
                 # App bundle successfully moved to Trash!
                 # Now clean any associated remnants via bridge
-                remnants_count = len(self._current_preview.remnants) if self._current_preview else 0
+                remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
                 if remnants_count > 0:
-                    ok = bridge.run_uninstall_execute(target, remnants_only=True)
+                    ok = bridge.run_uninstall_execute(target, remnants_only=True, preview=self._current_preview)
                     if ok:
                         return
+                    self._on_uninstall_completed(app.name, app.size_bytes, success=False)
+                    return
                 # If no remnants or bridge call not needed, finish immediately
                 self._on_uninstall_completed(app.name, app.size_bytes, success=True)
                 return
 
-        ok = bridge.run_uninstall_execute(target, remnants_only=remnants_only)
+        ok = bridge.run_uninstall_execute(target, remnants_only=remnants_only, preview=self._current_preview)
         if not ok:
             self._is_uninstalling = False
             self.refresh_button.setEnabled(True)
@@ -697,6 +752,25 @@ class UninstallPanel(QDialog):
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
 
+        # Record operation in audit log
+        try:
+            from atbcmder.core.atbsys.audit import log_uninstall_operation
+            app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
+            bundle_id = app_info.bundle_id if app_info else ""
+            app_path = app_info.path if app_info else ""
+            remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
+            log_uninstall_operation(
+                app_name=app_name,
+                bundle_id=bundle_id,
+                app_path=app_path,
+                remnants_count=remnants_count,
+                freed_bytes=freed_bytes,
+                remnants_only=self._is_remnants_only,
+                success=success,
+            )
+        except Exception as exc:
+            logger.error("Failed to log uninstall operation: %s", exc)
+
         if success:
             freed_str = format_bytes(freed_bytes)
             if self._is_remnants_only:
@@ -705,16 +779,12 @@ class UninstallPanel(QDialog):
                         "%1", app_name
                     ).replace("%2", freed_str)
                 )
-                self.remnants_table.setRowCount(0)
                 if self._current_preview:
-                    self._current_preview.remnants = []
-                    self._current_preview.total_bytes = self._current_preview.app.size_bytes
-                    self.total_footprint_label.setText(
-                        tr("Total Disk Footprint: %1 (%2 remnants)").replace(
-                            "%1", self._current_preview.app.human_size
-                        ).replace("%2", "0")
-                    )
-                self.delete_button.setEnabled(True)
+                    self._current_preview.remnants = [r for r in self._current_preview.remnants if not r.selected]
+                    self._current_preview.plan_id = ""
+                    self._current_preview.total_bytes = self._current_preview.app.size_bytes + sum(r.size_bytes for r in self._current_preview.remnants)
+                    self.display_preview(self._current_preview)
+                self.delete_button.setEnabled(False)
                 self.remnants_only_button.setEnabled(False)
             else:
                 self.step_label.setText(
@@ -725,7 +795,7 @@ class UninstallPanel(QDialog):
                 # Remove uninstalled app from our list and table
                 self._apps = [
                     a for a in self._apps
-                    if a.name != app_name and a.bundle_id != app_name and a.path != app_name
+                    if not (self._current_preview and a.path == self._current_preview.app.path)
                 ]
                 self.populate_apps(self._apps)
 
@@ -736,29 +806,12 @@ class UninstallPanel(QDialog):
                 self.total_footprint_label.setText(tr("Reclaimed: %1").replace("%1", freed_str))
                 self.remnants_table.setRowCount(0)
 
-            # Record operation in audit log
-            try:
-                from atbcmder.core.atbsys.audit import log_uninstall_operation
-                app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
-                bundle_id = app_info.bundle_id if app_info else ""
-                app_path = app_info.path if app_info else ""
-                remnants_count = len(self._current_preview.remnants) if self._current_preview else 0
-                log_uninstall_operation(
-                    app_name=app_name,
-                    bundle_id=bundle_id,
-                    app_path=app_path,
-                    remnants_count=remnants_count,
-                    freed_bytes=freed_bytes,
-                    remnants_only=self._is_remnants_only,
-                    success=True,
-                )
-            except Exception as exc:
-                logger.error("Failed to log uninstall operation: %s", exc)
-
             if not self._is_remnants_only:
                 self._current_preview = None
                 self._selected_app = None
         else:
+            if self._current_preview:
+                self._current_preview.plan_id = ""
             self.step_label.setText(tr("Uninstallation of %1 encountered an error.").replace("%1", app_name))
             QMessageBox.warning(
                 self,
@@ -772,8 +825,8 @@ class UninstallPanel(QDialog):
         self.progress_bar.setValue(0)
         self.refresh_button.setEnabled(True)
         if self._current_preview:
-            self.delete_button.setEnabled(True)
-            self.remnants_only_button.setEnabled(True)
+            self.delete_button.setEnabled(bool(self._current_preview.plan_id))
+            self.remnants_only_button.setEnabled(bool(self._current_preview.plan_id) and any(r.selected for r in self._current_preview.remnants))
         self.step_label.setText(tr("Error: %1").replace("%1", message))
 
     def _on_bridge_unavailable(self) -> None:

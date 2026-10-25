@@ -320,20 +320,20 @@ class StatusBarWidget(QWidget):
         cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
         cpu_round = int(round(cpu_usage))
         self.cpu_bar.setValue(cpu_round)
-        self.cpu_label.setText(f"{cpu_round}%")
+        self.cpu_label.setText(f"{cpu_round}%" if snap.cpu.available else "—")
         self._style_bar(self.cpu_bar, cpu_usage)
 
         # 2. RAM
         mem_pct = snap.memory.percent
         mem_round = int(round(mem_pct))
         self.mem_bar.setValue(mem_round)
-        self.mem_label.setText(f"{mem_round}%")
+        self.mem_label.setText(f"{mem_round}%" if snap.memory.available else "—")
         self._style_bar(self.mem_bar, mem_pct)
 
         # 3. Network
         rx_str = format_rate_compact(snap.network.rx_bps)
         tx_str = format_rate_compact(snap.network.tx_bps)
-        self.net_label.setText(f"↓{rx_str} ↑{tx_str}")
+        self.net_label.setText(f"↓{rx_str} ↑{tx_str}" if snap.network.available else "—")
 
         # Tooltip
         self.setToolTip(

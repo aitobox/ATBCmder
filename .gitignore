@@ -54,6 +54,8 @@ build/
 tests/.test_config
 scripts/upload_store.sh
 .atb_env
+
+3rd
 src/atbsys-bridge/bin/
 atbsys-bridge/bin/
 

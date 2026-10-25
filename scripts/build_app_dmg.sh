@@ -5,6 +5,7 @@ set -eo pipefail
 
 PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT"
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
 NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
 
@@ -13,7 +14,7 @@ NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
 # ==========================================
 APP_NAME="ATBCmder"
 BUNDLE_ID="com.aitobox.atbcmder"
-APP_VERSION="2.4.1"
+APP_VERSION="2.4.2"
 ENTRY_POINT="run_atbcmder.py"
 ICON_PATH="resource/AppIcon.icns"
 TEAM_ID="WC7C59Q92T"
@@ -85,7 +86,7 @@ parse_arch() {
     esac
 }
 
-TARGET_ARCH_MODE=$(parse_arch "$CLI_ARCH")
+TARGET_ARCH_MODE=$(parse_arch "${1:-${CLI_ARCH:-}}")
 
 # ==========================================
 # Pre-build: 补丁 Python stdlib 中的 itms-services 字符串
@@ -164,6 +165,10 @@ build_single_arch() {
         EXTRA_BUILD_ARGS+=( "--jobs=$NUITKA_JOBS" )
     fi
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
+    PACKAGE_METADATA=$("$VENV_PYTHON" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
+    read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
+    "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
+
     PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
         --standalone \
         --macos-create-app-bundle \
@@ -280,38 +285,12 @@ build_single_arch() {
 
     # Inject atbsys bridge binary (and compat mole-bridge symlink)
     echo "🔨 Building and injecting atbsys bridge (${TARGET_ARCH})..."
-    local ATBSYS_SRC_DIR="$PROJECT_ROOT/src/atbsys-bridge"
-    local GO_ARCH="$TARGET_ARCH"
-    if [ "$GO_ARCH" = "x86_64" ]; then
-        GO_ARCH="amd64"
-    fi
     mkdir -p "$APP_BUNDLE/Contents/Resources/bin"
     mkdir -p "$APP_BUNDLE/Contents/MacOS"
 
     local ATBSYS_BIN="$APP_BUNDLE/Contents/Resources/bin/atbsys"
-    rm -f "$ATBSYS_BIN" "$APP_BUNDLE/Contents/MacOS/atbsys"
 
-    if ! command -v go >/dev/null 2>&1; then
-        for candidate in /opt/homebrew/bin/go /usr/local/go/bin/go /usr/local/bin/go; do
-            if [ -x "$candidate" ]; then
-                export PATH="$(dirname "$candidate"):$PATH"
-                break
-            fi
-        done
-    fi
-
-    if command -v go >/dev/null 2>&1; then
-        (cd "$ATBSYS_SRC_DIR" && GOOS=darwin GOARCH="$GO_ARCH" go build -ldflags="-s -w" -o "$ATBSYS_BIN" .) || {
-            echo "❌ Error: Failed to compile atbsys bridge for ${TARGET_ARCH}!" >&2
-            exit 1
-        }
-    elif [ -f "${HOME}/.local/share/atbcmder/bin/atbsys" ] && lipo -info "${HOME}/.local/share/atbcmder/bin/atbsys" 2>/dev/null | grep -q "$TARGET_ARCH"; then
-        echo "   -> Using prebuilt binary from ~/.local/share/atbcmder/bin/atbsys..."
-        cp -a "${HOME}/.local/share/atbcmder/bin/atbsys" "$ATBSYS_BIN"
-    else
-        echo "❌ Error: 'go' is required to compile atbsys bridge for ${TARGET_ARCH}!" >&2
-        exit 1
-    fi
+    "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --arch "$TARGET_ARCH" --output "$ATBSYS_BIN"
 
     if [ ! -f "$ATBSYS_BIN" ]; then
         echo "❌ Error: atbsys binary not found at $ATBSYS_BIN" >&2
@@ -344,10 +323,10 @@ EOF
     INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
     plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
     plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
-    plutil -replace CFBundleVersion -string "1" "$INFO_PLIST"
+    plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST"
     plutil -replace LSApplicationCategoryType -string "public.app-category.productivity" "$INFO_PLIST"
     plutil -replace CFBundlePackageType -string "APPL" "$INFO_PLIST"
-    plutil -replace LSMinimumSystemVersion -string "12.0" "$INFO_PLIST"
+    plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$INFO_PLIST"
     plutil -replace CFBundleSupportedPlatforms -json '["MacOSX"]' "$INFO_PLIST"
     plutil -replace ITSAppUsesNonExemptEncryption -bool false "$INFO_PLIST"
 
@@ -555,6 +534,7 @@ EOF
                 echo "   To view Apple's detailed rejection log, run:"
                 echo "   xcrun notarytool log $SUBMISSION_ID --keychain-profile $NOTARY_PROFILE"
             fi
+            return 1
         fi
     else
         echo "⚠️  No Apple Notarization credentials detected (NOTARY_PROFILE or APPLE_ID/APPLE_PASSWORD)."

@@ -11331,3 +11331,36 @@ msgstr "🔗 تواصل"
 msgid "🗑 Delete"
 msgstr "🗑حذف"
 
+
+msgid "Cleanup was incomplete: %1"
+msgstr "لم تكتمل عملية التنظيف: %1"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "لم تكتمل عملية التنظيف. أعد الفحص قبل المحاولة مجددًا."
+
+msgid "Kept"
+msgstr "تم الاحتفاظ به"
+
+msgid "%1 accounts for %2% of scanned space"
+msgstr "يشغل %1 نسبة %2% من المساحة المفحوصة"
+
+msgid "Files larger than %1: %2"
+msgstr "الملفات الأكبر من %1: %2"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "تم فحص %1 من العناصر، وتشغل %2 على القرص"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "ملف: %1 (%2 على القرص)"
+
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "التحليل غير مكتمل. تعذرت قراءة بعض المجلدات."
+
+msgid "Scan again before continuing."
+msgstr "أعد الفحص قبل المتابعة."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "لم تكتمل إزالة التثبيت: %1"
+
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "تنزيلات Homebrew المكتملة؛ تُحتفظ ببيانات API وملفات القفل"

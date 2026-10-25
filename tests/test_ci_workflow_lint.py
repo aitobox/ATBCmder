@@ -91,24 +91,21 @@ def test_testarm_workflow_syntax():
 
 def test_pyproject_pyside6_architecture_split():
     import tomllib
+    from packaging.requirements import Requirement
     pyproject_path = os.path.abspath("pyproject.toml")
     assert os.path.exists(pyproject_path)
     with open(pyproject_path, "rb") as f:
         data = tomllib.load(f)
 
     deps = data.get("project", {}).get("dependencies", [])
-    pyside6_deps = [d for d in deps if "PySide6" in d]
-    assert len(pyside6_deps) == 2
-
-    # Check non-x86_64 rule
-    non_x86 = [d for d in pyside6_deps if "platform_machine != 'x86_64'" in d]
-    assert len(non_x86) == 1
-    assert ">=6.6.0" in non_x86[0]
-
-    # Check x86_64 rule
-    x86 = [d for d in pyside6_deps if "platform_machine == 'x86_64'" in d]
-    assert len(x86) == 1
-    assert ">=6.8.0,<6.10.0" in x86[0]
+    pyside6_deps = [Requirement(d) for d in deps if d.startswith("PySide6")]
+    for os_name, machine, admits_qt_610 in (
+        ("darwin", "arm64", False), ("darwin", "x86_64", False),
+        ("linux", "arm64", True), ("linux", "x86_64", False),
+    ):
+        selected = [d for d in pyside6_deps if d.marker is None or d.marker.evaluate({"sys_platform": os_name, "platform_machine": machine})]
+        assert len(selected) == 1
+        assert ("6.10.0" in selected[0].specifier) is admits_qt_610
 
 
 def test_build_scripts_link_appkit():

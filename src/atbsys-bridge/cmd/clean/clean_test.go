@@ -138,7 +138,7 @@ func TestScanCleanableWithHome(t *testing.T) {
 	}
 
 	if !foundCache {
-		t.Errorf("user_caches not detected properly")
+		t.Errorf("user_caches not detected properly: categories=%+v items=%+v", res.Categories, res.Items)
 	}
 	if !foundTrash {
 		t.Errorf("trash not detected properly")

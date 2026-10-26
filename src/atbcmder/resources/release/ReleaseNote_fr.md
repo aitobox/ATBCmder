@@ -3,12 +3,12 @@ CurrentVersion: 2.4.2
 Release Note:
 ===========
 
-## 2.4.2 (2026-10-25)
+## 2.4.2 (2026-10-26)
 
-- Nettoyage et désinstallation fondés sur Mole améliorés : vérification des plans confirmés, protection des données personnelles et partagées, respect des exclusions et stockage des plans dans un dossier accessible en écriture dans le bac à sable de l’App Store.
-- Correction du calcul de l’espace disque et de la surveillance système, notamment des liens physiques, des clones APFS, des mesures du processeur, des délais d’attente et des sorties localisées.
-- Création des paquets macOS renforcée : versions et numéros de build harmonisés, compilateur Go et dépendances Qt compatibles avec macOS 12, vérification des assistants ARM64 et Intel et arrêt en cas d’erreur de compilation ou de signature.
-- Conservation du focus et de la position de défilement après suppression ou actualisation, ajout d’icônes aux menus contextuels et amélioration des traductions du lecteur CSV et de l’interface.
+- Refonte du nettoyeur système et nettoyage ciblé par application : Nouveaux modes de regroupement (par application ou par catégorie) pour analyser et purger les caches et journaux de chaque logiciel (Fixes #85) ; calcul d'espace précis excluant les éléments inconnus, vérification préalable des permissions et retour d'état visuel (Nettoyé 0 o, infobulles explicatives) ; boutons d'accès rapide « Afficher dans le Finder » et « Ouvrir dans le panneau » avec support du double-clic ; dimensions alignées sur l'analyseur d'espace disque
+- Pont privilégié atbsys et comptabilisation du stockage renforcés : Synchronisation des contrôles de sécurité Mole pour les plans de nettoyage et de désinstallation (Fixes #80) ; garantit la stricte exécution des plans confirmés, protège les données personnelles/partagées et enregistre les fichiers de plan dans un dossier accessible en écriture dans le bac à sable de l'App Store ; fiabilisation de la gestion des liens physiques, clones APFS, mesures CPU et délais d'expiration
+- Chaîne de packaging macOS et validation multi-architecture durcies : Alignement des numéros de version et métadonnées de build ; fixation des compilateurs Go et Qt compatibles macOS 12+ ; correction de la vérification des tranches Mach-O sur hôtes x86_64 avec `-arch all` ; sécurisation du décodage plist de signature et interruption stricte du packaging en cas d'erreur
+- Interaction de panneau, icônes contextuelles et affinage linguistique : Résolution définitive du problème de saut du défilement et du focus vers le haut de la liste lors de la suppression ou de l'actualisation (Fixes #81, #82) avec repositionnement intelligent ; ajout d'icônes vectorielles sémantiques pour toutes les actions du menu contextuel (Fixes #83, #84) ; amélioration de la barre d'état du lecteur CSV et correction des termes techniques dans les 31 langues
 
 ## 2.4.1 (2026-10-24)
 

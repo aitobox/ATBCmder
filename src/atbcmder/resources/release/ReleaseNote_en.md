@@ -3,12 +3,12 @@ CurrentVersion: 2.4.2
 Release Note:
 ===========
 
-## 2.4.2 (2026-10-25)
+## 2.4.2 (2026-10-26)
 
-- Improved Mole-based cleanup and app removal: bind execution to reviewed plans, preserve personal and shared data, honor exclusions, and keep plan files writable inside the App Store sandbox.
-- Corrected disk space accounting and system monitoring, including hard links, APFS clones, CPU sampling, timeouts, and localized command output.
-- Hardened macOS packaging: aligned version and build metadata, pinned the Go release compiler and compatible Qt dependencies for macOS 12, verified ARM64/Intel helper slices, and stopped packaging on compilation or signing errors.
-- Preserved file panel focus and scroll position after deletion or refresh, added context menu icons, and refined CSV viewer and interface translations.
+- System Cleaner Overhaul & Per-Application Cleanup: Added dual grouping modes (by Application or by Category) to inspect and clean caches and logs per app (Fixes #85); accurate group size calculation excluding unknown entries, pre-scan permission checks, and live status indicators (Cleaned 0 B, failure tooltips); added "Reveal in Finder" and "Open in ATBCmder" toolbar buttons with double-click support; aligned window geometry with Disk Space Analyzer
+- atbsys Privileged Bridge & Storage Accounting Hardening: Synchronized Mole safety verification for cleanup and uninstall plans (Fixes #80), ensuring execution strictly matches confirmed plans, protects personal/shared data, and honors App Store sandbox writable locations; hardened filesystem accounting for hard links, APFS clone tracking, CPU sampling, and command timeouts
+- macOS Packaging Pipeline & Multi-Architecture Hardening: Aligned version and build metadata across modules; pinned Go and Qt toolchains compatible with macOS 12+; fixed Mach-O slice verification on x86_64 hosts by passing `-arch all` to otool; safeguarded codesign plist parsing against padding bytes and enforced build abortion on packaging or signing failures
+- Panel Interaction, Context Icons & Localization Polish: Resolved the issue where deleting files or refreshing caused the file panel to jump back to the top (Fixes #81, #82), smoothly shifting focus to adjacent rows while preserving scroll positions; configured semantic vector icons for all context menu actions (Fixes #83, #84); polished CSV viewer cell status and terminology translations across all 31 supported languages
 
 ## 2.4.1 (2026-10-24)
 

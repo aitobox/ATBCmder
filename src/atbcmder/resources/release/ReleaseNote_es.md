@@ -3,12 +3,12 @@ CurrentVersion: 2.4.2
 Release Note:
 ===========
 
-## 2.4.2 (2026-10-25)
+## 2.4.2 (2026-10-26)
 
-- Mejoras en la limpieza y desinstalación basadas en Mole: la ejecución verifica los planes confirmados, protege los datos personales y compartidos y respeta las exclusiones. En el entorno aislado de App Store, los planes se guardan en una carpeta con permiso de escritura.
-- Corregidos el cálculo del espacio en disco y la supervisión del sistema, incluidos los enlaces físicos, los clones APFS, el muestreo de CPU, los tiempos de espera y la salida localizada de los comandos.
-- Empaquetado de macOS reforzado: versiones y números de compilación unificados, compilador Go y dependencias Qt compatibles con macOS 12, verificación de los auxiliares ARM64 e Intel y detención ante errores de compilación o firma.
-- Se conservan el foco y la posición de desplazamiento tras borrar o actualizar archivos. Se añaden iconos al menú contextual y se mejoran las traducciones del visor CSV y de la interfaz.
+- Renovación del limpiador del sistema y limpieza selectiva por aplicación: Nuevos modos de agrupación (por aplicación o por categoría) para inspeccionar y eliminar cachés y registros por aplicación (Fixes #85); cálculo preciso del espacio excluyendo elementos desconocidos, comprobación previa de permisos e indicadores visuales de estado (Limpiado 0 B, mensajes de error en tooltips); botones «Mostrar en Finder» y «Abrir en el panel» con soporte para doble clic; dimensiones unificadas con el analizador de espacio en disco
+- Puente privilegiado atbsys y seguridad en métricas de almacenamiento: Sincronización de las verificaciones de seguridad de Mole para los planes de limpieza y desinstalación (Fixes #80); garantiza el cumplimiento estricto del plan confirmado, protege datos personales/compartidos y almacena planes en ubicaciones con permisos de escritura en la sandbox de la App Store; mejoras en el cálculo de enlaces físicos, clones APFS, muestreo de CPU y tiempos de espera
+- Flujo de empaquetado para macOS y validación multiarquitectura reforzados: Alineación de versiones y metadatos de compilación en todos los módulos; selección fija de cadenas de herramientas Go y Qt compatibles con macOS 12+; corrección de la verificación de cortes Mach-O en equipos x86_64 con el parámetro `-arch all`; protección contra bytes de relleno en el análisis de firmas y cancelación rigurosa del empaquetado ante fallos
+- Interacción de paneles, iconos contextuales y refinamiento de traducciones: Corrección del molesto salto del foco y del desplazamiento hacia arriba al eliminar archivos o actualizar la lista (Fixes #81, #82), desplazando suavemente el foco a la fila adyacente y conservando la posición de la barra; incorporación de iconos vectoriales claros para todas las opciones del menú contextual (Fixes #83, #84); optimización de la barra de estado del visor CSV y revisión de terminología en los 31 idiomas
 
 ## 2.4.1 (2026-10-24)
 

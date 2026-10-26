@@ -3,12 +3,12 @@ CurrentVersion: 2.4.2
 Release Note:
 ===========
 
-## 2.4.2 (2026-10-25)
+## 2.4.2 (2026-10-26)
 
-- Mole-basierte Bereinigung und App-Deinstallation verbessert: Die Ausführung prüft bestätigte Pläne, schützt persönliche und gemeinsam genutzte Daten und beachtet Ausschlüsse. In der App-Store-Sandbox werden Pläne in einem beschreibbaren Verzeichnis gespeichert.
-- Speicherplatzberechnung und Systemüberwachung korrigiert, einschließlich harter Links, APFS-Klone, CPU-Messung, Zeitüberschreitungen und lokalisierter Befehlsausgaben.
-- macOS-Paketierung abgesichert: einheitliche Versions- und Buildnummern, festgelegter Go-Compiler und passende Qt-Abhängigkeiten für macOS 12 sowie Prüfung der ARM64- und Intel-Hilfsprogramme. Kompilierungs- und Signaturfehler stoppen die Paketierung.
-- Fokus und Bildlaufposition bleiben nach Löschen oder Aktualisieren erhalten. Symbole im Kontextmenü ergänzt und Übersetzungen im CSV-Betrachter und in der Oberfläche verbessert.
+- Überarbeitung des Systembereinigers & anwendungsbezogene Bereinigung: Neue zweistufige Gruppierung (nach Anwendung oder nach Kategorie) zur gezielten Überprüfung und Bereinigung von Caches und Protokollen pro App (Fixes #85); exakte Größenberechnung ohne unbekannte Einträge, Vorabprüfung der Scan-Berechtigungen und visuelle Statusanzeigen (Bereinigt 0 B, Fehler-Tooltips); Schnellzugriffsschaltflächen „Im Finder anzeigen“ und „Im Panel öffnen“ mit Doppelklick-Unterstützung; einheitliche Fenstergeometrie mit dem Festplattenbelegungsanalysator
+- atbsys-Privilegierungsbrücke & Dateisystemmessung abgesichert: Synchronisierung der Mole-Sicherheitsprüfungen für Bereinigungs- und Deinstallationspläne (Fixes #80); garantiert exakte Übereinstimmung mit bestätigten Plänen, schützt persönliche/geteilte Daten und speichert Plandateien in der App Store-Sandbox in beschreibbaren Verzeichnissen; korrigierte Erfassung von Hardlinks, APFS-Klonen, CPU-Messungen und Befehls-Timeouts
+- macOS-Paketierungspipeline & Multi-Architektur-Härtung: Versions- und Buildnummern über alle Module vereinheitlicht; Go- und Qt-Toolchains auf macOS 12+ Kompatibilität festgelegt; Mach-O-Slice-Verifizierung auf x86_64-Hosts durch Übergabe von `-arch all` korrigiert; codesign-Plist-Parsing gegen Füllbytes geschützt und strikter Abbruch bei Kompilierungs- oder Signierungsfehlern
+- Panel-Interaktion, Kontextmenü-Icons & Lokalisierungsfeinschliff: Behebt das unerwünschte Zurückspringen des Fokus und der Bildlaufleiste an den Listenanfang beim Löschen oder Aktualisieren von Dateien (Fixes #81, #82); sanfter Fokusübergang auf Nachbarzeilen bei Beibehaltung der Bildlaufposition; klare Vektorsymbole für alle Kontextmenü-Aktionen ergänzt (Fixes #83, #84); Statuszeile des CSV-Betrachters und Terminologie über alle 31 Sprachen hinweg verfeinert
 
 ## 2.4.1 (2026-10-24)
 

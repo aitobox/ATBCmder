@@ -10,12 +10,17 @@ from atbcmder.ui.system_tools.clean_panel import CleanPanel, WhitelistDialog
 
 
 def test_clean_panel_initial_state(qapp):
-    """Verify CleanPanel initial state strictly disables execution before scan."""
+    """Verify CleanPanel initial state strictly disables execution before scan and matches disk analyzer size."""
     panel = CleanPanel()
     assert panel.execute_button.isEnabled() is False
     assert panel.scan_button.isEnabled() is True
     assert panel.progress_bar.value() == 0
     assert panel.category_table.rowCount() == 0
+    assert panel.size().width() == 1020
+    assert panel.size().height() == 680
+    assert panel.minimumWidth() == 720
+    assert panel.minimumHeight() == 480
+    panel.close()
 
 
 def test_clean_panel_scan_results(qapp):

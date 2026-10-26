@@ -163,8 +163,8 @@ class CleanPanel(QDialog):
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("System Cleaner"))
-        self.resize(760, 520)
-        self.setMinimumSize(600, 400)
+        self.resize(1020, 680)
+        self.setMinimumSize(720, 480)
 
         self._whitelist_path = (
             Path(expand_user(str(whitelist_file))).resolve()

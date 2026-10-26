@@ -384,3 +384,132 @@ def test_clean_panel_default_group_by_category(qapp, tmp_path):
     panel.close()
 
 
+def test_clean_panel_group_bytes_excludes_unknown_items(qapp, tmp_path):
+    """Verify group size sums calculated items and excludes unknown items."""
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    # Subgroup 1: Mixed known (100B + 200B) & unknown item
+    # Subgroup 2: Purely unknown item
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="g" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=300,
+        items=[
+            CleanItem(id="item-1", app_id="unidentified", app_name="", category_id="system_logs", kind="log", path=str(tmp_path / "lemon.log"), size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="item-2", app_id="unidentified", app_name="", category_id="system_logs", kind="log", path=str(tmp_path / "crash.log"), size_bytes=200, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="item-3", app_id="unidentified", app_name="", category_id="system_logs", kind="log", path=str(tmp_path / "protected.log"), size_known=False, eligibility="kept", reason_code="unavailable", selected=False, risk="safe"),
+            CleanItem(id="item-4", app_id="com.tencent.xinWeChat", app_name="WeChat", category_id="system_logs", kind="log", path=str(tmp_path / "wechat.log"), size_known=False, eligibility="kept", reason_code="app_running", selected=False, risk="safe"),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    # In category grouping:
+    # Root category: System & App Logs (should sum known items: 100 + 200 = 300 B)
+    root_item = view.model.item(0, 0)
+    root_size_cell = view.model.item(0, 1)
+    assert root_size_cell.text() == "300 B"
+
+    # Subgroups under root:
+    # Unidentified caches should sum 100 + 200 = 300 B (excluding protected.log)
+    # WeChat should display Unknown (tr("Unknown"))
+    subgroup_map = {root_item.child(r, 0).text(): root_item.child(r, 1).text() for r in range(root_item.rowCount())}
+    assert subgroup_map[tr("Unidentified caches")] == "300 B"
+    assert subgroup_map["WeChat"] == tr("Unknown")
+
+    panel.close()
+
+
+def test_clean_panel_update_execution_results(qapp, tmp_path):
+    """Verify that execution results mark completed items as cleaned and failed items with reasons."""
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem, CleanResult
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    p1 = str(tmp_path / "cache1")
+    p2 = str(tmp_path / "cache2")
+    p3 = str(tmp_path / "cache3")
+
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="e" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=600,
+        items=[
+            CleanItem(id="i1", app_id="app.a", app_name="AppA", category_id="user_caches", kind="cache", path=p1, size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="i2", app_id="app.a", app_name="AppA", category_id="user_caches", kind="cache", path=p2, size_bytes=200, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="i3", app_id="app.b", app_name="AppB", category_id="user_caches", kind="cache", path=p3, size_bytes=300, size_known=True, eligibility="ready", selected=True, risk="safe"),
+        ],
+    )
+    panel.load_scan_result(scan)
+    assert panel.execute_button.isEnabled() is True
+
+    # Simulate execution result: p1 & p2 cleaned, p3 failed due to running app
+    result = CleanResult(
+        type="clean_done",
+        freed_bytes=300,
+        completed_paths=[p1, p2],
+        failed_paths=[p3],
+        errors=[f"{p3}: application state is running; keeping target"],
+        status="partial",
+    )
+    panel._on_clean_result(result)
+
+    # Application view must NOT be cleared!
+    assert view.model.rowCount() > 0
+    assert panel.execute_button.isEnabled() is False
+    assert panel.scan_button.isEnabled() is True
+
+    # Check root category and sub-items
+    cat_node = view.model.item(0, 0)
+    assert cat_node.text() == tr("User Caches")
+
+    # In category grouping: children are AppA and AppB
+    subgroups = {cat_node.child(r, 0).text(): cat_node.child(r, 0) for r in range(cat_node.rowCount())}
+    assert "AppA" in subgroups
+    assert "AppB" in subgroups
+
+    # Under AppA: p1 and p2 are cleaned (status Cleaned, size 0 B, uncheckable)
+    appa_node = subgroups["AppA"]
+    leaf1 = appa_node.child(0, 0)
+    leaf1_size = appa_node.child(0, 1)
+    leaf1_status = appa_node.child(0, 2)
+    assert leaf1.isCheckable() is False
+    assert leaf1_status.text() == tr("Cleaned")
+    assert leaf1_size.text() == "0 B"
+
+    # Under AppB: p3 failed (status Application is running, uncheckable)
+    appb_node = subgroups["AppB"]
+    leaf3 = appb_node.child(0, 0)
+    leaf3_status = appb_node.child(0, 2)
+    assert leaf3.isCheckable() is False
+    assert leaf3_status.text() == tr("Application is running")
+    assert "application state is running" in leaf3_status.toolTip()
+
+    # Switch grouping to application mode: cleaned & failed statuses are preserved
+    view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
+    app_nodes = {view.model.item(r, 0).text(): view.model.item(r, 0) for r in range(view.model.rowCount())}
+    assert "AppA" in app_nodes
+    assert "AppB" in app_nodes
+
+    # Leaves under AppA in app grouping should still show Cleaned
+    appa_root = app_nodes["AppA"]
+    cat_child = appa_root.child(0, 0)
+    assert cat_child.child(0, 2).text() == tr("Cleaned")
+
+    panel.close()
+
+
+

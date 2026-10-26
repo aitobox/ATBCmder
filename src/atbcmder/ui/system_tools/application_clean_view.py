@@ -5,7 +5,7 @@ from collections import Counter
 from typing import Callable
 
 from PySide6.QtCore import QSortFilterProxyModel, Qt, Signal
-from PySide6.QtGui import QStandardItem, QStandardItemModel
+from PySide6.QtGui import QColor, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QLineEdit, QTreeView, QVBoxLayout, QWidget
 
 from atbcmder.core.atbsys.schemas import CleanItem, CleanScanResult, format_bytes
@@ -31,6 +31,20 @@ def reason_text(code: str) -> str:
     }.get(code, tr("Protected data"))
 
 
+def format_error_reason(err: str) -> str:
+    """Format runtime clean error into a friendly translated status."""
+    err_low = err.lower()
+    if "application state is running" in err_low or "app_running" in err_low:
+        return tr("Application is running")
+    if "permission denied" in err_low or "operation not permitted" in err_low:
+        return tr("Cannot access this item")
+    if "not in the reviewed plan" in err_low or "rescan required" in err_low or "changed" in err_low:
+        return tr("Scan again before continuing.")
+    if "protected" in err_low or "sqlite" in err_low:
+        return tr("Protected data")
+    return tr("Cleanup failed")
+
+
 class ApplicationCleanView(QWidget):
     """Keep selection independent of sorting, searching and grouping."""
 
@@ -46,6 +60,8 @@ class ApplicationCleanView(QWidget):
         self._items: list[CleanItem] = []
         self._selected: set[str] = set()
         self._counts: Counter[str] = Counter()
+        self._cleaned_paths: set[str] = set()
+        self._failed_reasons: dict[str, str] = {}
         self._changing = False
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -85,6 +101,8 @@ class ApplicationCleanView(QWidget):
             self.grouping.setCurrentIndex(idx)
 
     def _eligible(self, item: CleanItem) -> bool:
+        if item.path in self._cleaned_paths or item.path in self._failed_reasons:
+            return False
         return bool(item.id and self._counts[item.id] == 1 and item.path
                     and item.eligibility == "ready" and item.size_known and not self._excluded(item.path))
 
@@ -92,6 +110,8 @@ class ApplicationCleanView(QWidget):
         """Replace a scan; never reuse selection from another plan."""
         self._items = list(scan.items)
         self._counts = Counter(item.id for item in self._items)
+        self._cleaned_paths.clear()
+        self._failed_reasons.clear()
         self._selected = {item.id for item in self._items if item.selected and self._eligible(item)}
         self._rebuild()
 
@@ -99,6 +119,33 @@ class ApplicationCleanView(QWidget):
         self._items = []
         self._selected.clear()
         self._counts.clear()
+        self._cleaned_paths.clear()
+        self._failed_reasons.clear()
+        self._rebuild()
+
+    def update_execution_results(
+        self,
+        completed_paths: list[str],
+        failed_paths: list[str],
+        errors: list[str] | None = None,
+    ) -> None:
+        """Update items with their completed and failed statuses after clean execution."""
+        self._cleaned_paths.update(completed_paths)
+        err_map: dict[str, str] = {}
+        for err_line in (errors or []):
+            if ": " in err_line:
+                path_part, msg_part = err_line.split(": ", 1)
+                err_map[path_part.strip()] = msg_part.strip()
+            else:
+                err_map[err_line.strip()] = err_line.strip()
+        for p in failed_paths:
+            self._failed_reasons[p] = err_map.get(p, tr("Cleanup failed"))
+
+        finished_or_failed = set(completed_paths) | set(failed_paths)
+        self._selected = {
+            item.id for item in self._items
+            if item.id in self._selected and item.path not in finished_or_failed and self._eligible(item)
+        }
         self._rebuild()
 
     def refresh_exclusions(self) -> None:
@@ -124,9 +171,10 @@ class ApplicationCleanView(QWidget):
         return self._estimate(self.selected_items())
 
     def _group_bytes(self, items: list[CleanItem]) -> int | None:
-        if any(not item.size_known for item in items):
+        eligible = [item for item in items if self._eligible(item)]
+        if not eligible and any(not item.size_known for item in items):
             return None
-        return self._estimate([item for item in items if self._eligible(item)])
+        return self._estimate(eligible)
 
     def _app_name(self, item: CleanItem) -> str:
         if item.app_id == "system":
@@ -179,18 +227,43 @@ class ApplicationCleanView(QWidget):
                         row[0].setData(("group",), self._ROLE)
                         root[0].appendRow(row)
                         subgroups[key] = row[0]
-                    selectable = self._eligible(item)
-                    reason = "whitelisted" if self._excluded(item.path) else item.reason_code
-                    status = (tr("Warning") if item.risk != "safe" else tr("Ready")) if selectable else reason_text(reason)
-                    leaf = self._row(item.path.rstrip("/").rsplit("/", 1)[-1], item.size_bytes if item.size_known else None, status, item.path)
-                    leaf[0].setData(("item", item.id), self._ROLE)
-                    leaf[0].setCheckable(selectable)
-                    leaf[0].setCheckState(Qt.CheckState.Checked if item.id in self._selected and selectable else Qt.CheckState.Unchecked)
-                    if not selectable:
-                        for cell in leaf:
+                    if item.path in self._cleaned_paths:
+                        status = tr("Cleaned")
+                        leaf = self._row(item.path.rstrip("/").rsplit("/", 1)[-1], 0, status, item.path)
+                        leaf[0].setData(("item", item.id), self._ROLE)
+                        leaf[0].setCheckable(False)
+                        leaf[0].setCheckState(Qt.CheckState.Unchecked)
+                        leaf[2].setForeground(QColor("#34c759"))
+                        for cell in (leaf[0], leaf[1], leaf[3]):
                             cell.setForeground(self.palette().placeholderText())
-                    leaf[0].setToolTip(item.path + "\n" + status)
-                    subgroups[key].appendRow(leaf)
+                        leaf[0].setToolTip(item.path + "\n" + status)
+                        subgroups[key].appendRow(leaf)
+                    elif item.path in self._failed_reasons:
+                        err_msg = self._failed_reasons[item.path]
+                        status = format_error_reason(err_msg)
+                        leaf = self._row(item.path.rstrip("/").rsplit("/", 1)[-1], item.size_bytes if item.size_known else None, status, item.path)
+                        leaf[0].setData(("item", item.id), self._ROLE)
+                        leaf[0].setCheckable(False)
+                        leaf[0].setCheckState(Qt.CheckState.Unchecked)
+                        leaf[2].setForeground(QColor("#ff9500"))
+                        for cell in (leaf[0], leaf[3]):
+                            cell.setForeground(self.palette().placeholderText())
+                        leaf[0].setToolTip(item.path + "\n" + err_msg)
+                        leaf[2].setToolTip(err_msg)
+                        subgroups[key].appendRow(leaf)
+                    else:
+                        selectable = self._eligible(item)
+                        reason = "whitelisted" if self._excluded(item.path) else item.reason_code
+                        status = (tr("Warning") if item.risk != "safe" else tr("Ready")) if selectable else reason_text(reason)
+                        leaf = self._row(item.path.rstrip("/").rsplit("/", 1)[-1], item.size_bytes if item.size_known else None, status, item.path)
+                        leaf[0].setData(("item", item.id), self._ROLE)
+                        leaf[0].setCheckable(selectable)
+                        leaf[0].setCheckState(Qt.CheckState.Checked if item.id in self._selected and selectable else Qt.CheckState.Unchecked)
+                        if not selectable:
+                            for cell in leaf:
+                                cell.setForeground(self.palette().placeholderText())
+                        leaf[0].setToolTip(item.path + "\n" + status)
+                        subgroups[key].appendRow(leaf)
             for row in range(self.model.rowCount()):
                 self._update_group(self.model.item(row, 0))
             header = self.tree.header()

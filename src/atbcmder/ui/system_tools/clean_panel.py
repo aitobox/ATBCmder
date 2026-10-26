@@ -731,9 +731,20 @@ class CleanPanel(QDialog):
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(result.freed_bytes)))
         from atbcmder.core.atbsys.audit import log_clean_operation
         log_clean_operation(self._categories, result.freed_bytes, success=False, result=result)
-        self._categories = []
-        self._full_scan = None
-        self.application_view.clear()
+        if self._full_scan is not None:
+            self.application_view.update_execution_results(
+                result.completed_paths,
+                result.failed_paths,
+                result.errors,
+            )
+            self._update_total_size()
+        else:
+            self._categories = []
+            self.category_table.blockSignals(True)
+            self.category_table.setSortingEnabled(False)
+            self.category_table.setRowCount(0)
+            self.category_table.setSortingEnabled(True)
+            self.category_table.blockSignals(False)
 
     def _on_clean_completed(self, freed_bytes: int, result: CleanResult | None = None) -> None:
         self._is_cleaning = False
@@ -752,15 +763,22 @@ class CleanPanel(QDialog):
         except Exception as exc:
             logger.error("Failed to log clean operation: %s", exc)
 
-        # Clear stale categories so user cannot re-execute deletion on removed items
-        self._categories = []
-        self._full_scan = None
-        self.application_view.clear()
-        self.category_table.blockSignals(True)
-        self.category_table.setSortingEnabled(False)
-        self.category_table.setRowCount(0)
-        self.category_table.setSortingEnabled(True)
-        self.category_table.blockSignals(False)
+        if self._full_scan is not None and result is not None:
+            self.application_view.update_execution_results(
+                result.completed_paths,
+                result.failed_paths,
+                result.errors,
+            )
+            self._update_total_size()
+        else:
+            self._categories = []
+            self._full_scan = None
+            self.application_view.clear()
+            self.category_table.blockSignals(True)
+            self.category_table.setSortingEnabled(False)
+            self.category_table.setRowCount(0)
+            self.category_table.setSortingEnabled(True)
+            self.category_table.blockSignals(False)
         self.total_size_label.setText(tr("Cleaned: %1").replace("%1", format_bytes(freed_bytes)))
         self.execute_button.setEnabled(False)
 

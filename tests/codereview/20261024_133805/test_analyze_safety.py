@@ -7,6 +7,7 @@ import errno
 import json
 import os
 from pathlib import Path
+import struct
 import subprocess
 import sys
 
@@ -164,6 +165,15 @@ def test_fully_shared_clones_count_once_and_edited_clone_counts_separately(
             if error in (errno.ENOTSUP, errno.EXDEV):
                 pytest.skip("temporary filesystem does not support clonefile")
             raise OSError(error, os.strerror(error))
+    # APFS clone identity tracking requires extended attributes support (ATTR_CMNEXT_CLONEID).
+    # If the temporary volume does not support clone mapping, getattrlist will not report shared blocks.
+    attrlist = struct.pack("HHIIIII", 5, 0, 0, 0, 0, 0, 0x100 | 0x200)
+    buf = bytearray(20)
+    library.getattrlist.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_ulong]
+    library.getattrlist.restype = ctypes.c_int
+    probe_ret = library.getattrlist(os.fsencode(tmp_path / "b-clone"), attrlist, (ctypes.c_char * 20).from_buffer(buf), 20, 0x21)
+    if probe_ret != 0 or struct.unpack("<I", buf[:4])[0] < 20 or not (struct.unpack("<IQQ", buf)[2] & 0x40):
+        pytest.skip("temporary filesystem does not support APFS clone tracking (ATTR_CMNEXT_CLONEID)")
     with (tmp_path / "d-edited").open("r+b") as handle:
         handle.seek(100)
         handle.write(b"edit")

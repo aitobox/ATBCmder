@@ -80,7 +80,13 @@ def test_bridge_accepts_inherited_sandbox_signature(universal_bridge: Path, tmp_
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--options", "runtime", "--entitlements", str(ROOT / "scripts/entitlements.helper.plist"), str(helper)], check=True, capture_output=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(helper)], check=True, capture_output=True)
     result = subprocess.run(["/usr/bin/codesign", "-d", "--entitlements", ":-", str(helper)], check=True, capture_output=True)
-    entitlements = plistlib.loads(result.stdout)
+    raw = result.stdout
+    if b"</plist>" in raw:
+        start = raw.find(b"<?xml")
+        if start == -1:
+            start = raw.find(b"<plist")
+        raw = raw[start : raw.find(b"</plist>") + len(b"</plist>")]
+    entitlements = plistlib.loads(raw)
     assert entitlements["com.apple.security.app-sandbox"] is True
     assert entitlements["com.apple.security.inherit"] is True
 

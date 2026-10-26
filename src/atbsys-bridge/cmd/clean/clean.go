@@ -269,7 +269,33 @@ func protectContentsWithProbe(home, path string, snapshot *safety.Snapshot, owne
 			return fmt.Errorf("offline media and model storage is protected")
 		}
 	}
+	checkedDirs := make(map[string]bool)
 	for _, entry := range snapshot.Nodes {
+		parentDir := filepath.Dir(entry.Path)
+		if ok, seen := checkedDirs[parentDir]; seen {
+			if !ok {
+				return fmt.Errorf("unwritable parent directory: %s", parentDir)
+			}
+		} else {
+			if err := checkWritable(parentDir); err != nil {
+				checkedDirs[parentDir] = false
+				return fmt.Errorf("unwritable parent directory: %w", err)
+			}
+			checkedDirs[parentDir] = true
+		}
+		if os.FileMode(entry.Mode).IsDir() {
+			if ok, seen := checkedDirs[entry.Path]; seen {
+				if !ok {
+					return fmt.Errorf("unwritable directory: %s", entry.Path)
+				}
+			} else {
+				if err := checkWritable(entry.Path); err != nil {
+					checkedDirs[entry.Path] = false
+					return fmt.Errorf("unwritable directory: %w", err)
+				}
+				checkedDirs[entry.Path] = true
+			}
+		}
 		lower := strings.ToLower(entry.Path)
 		if strings.Contains(lower, "com.apple.controlcenter") || strings.Contains(lower, "com.apple.systempreferences") || strings.Contains(lower, "com.apple.settings") || strings.Contains(lower, "com.apple.e5rt.e5bundlecache") {
 			return fmt.Errorf("persistent system cache is protected")

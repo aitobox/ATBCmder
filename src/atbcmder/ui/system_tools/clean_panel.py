@@ -780,7 +780,17 @@ class CleanPanel(QDialog):
         self.category_table.setEnabled(True)
         self.application_view.setEnabled(True)
         self.execute_button.setEnabled(False)
-        self.step_label.setText(tr("Cleanup was incomplete. Scan again before retrying."))
+        total_finished = len(result.completed_paths) + len(result.failed_paths)
+        if total_finished > 0 and len(result.failed_paths) > 0:
+            pct = int((len(result.completed_paths) / total_finished) * 100)
+            self.progress_bar.setValue(pct)
+            self.step_label.setText(
+                tr("Cleanup incomplete (%1 failed). Scan again before retrying.")
+                .replace("%1", str(len(result.failed_paths)))
+            )
+        else:
+            self.progress_bar.setValue(0)
+            self.step_label.setText(tr("Cleanup was incomplete. Scan again before retrying."))
         self.freed_label.setText(tr("Total Freed: %1").replace("%1", format_bytes(result.freed_bytes)))
         from atbcmder.core.atbsys.audit import log_clean_operation
         log_clean_operation(self._categories, result.freed_bytes, success=False, result=result)
@@ -836,11 +846,13 @@ class CleanPanel(QDialog):
         self.execute_button.setEnabled(False)
 
     def _on_bridge_error(self, err_msg: str) -> None:
+        was_cleaning = self._is_cleaning
         self._is_scanning = False
-        self._full_scan = None
-        self._categories = []
-        self.application_view.clear()
         self._is_cleaning = False
+        if not was_cleaning:
+            self._full_scan = None
+            self._categories = []
+            self.application_view.clear()
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)

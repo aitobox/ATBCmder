@@ -525,6 +525,72 @@ def test_clean_panel_update_execution_results(qapp, tmp_path):
     panel.close()
 
 
+def test_clean_panel_execution_failure_retains_tree_and_shows_error(qapp, tmp_path):
+    """Verify that when clean execution encounters errors (e.g. permission denied),
+
+    the tree view is NOT wiped by error_occurred, failed items are highlighted in red,
+    and progress bar is properly updated.
+    """
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem, CleanResult
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    p1 = str(tmp_path / "cache1")
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="e" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=1000,
+        items=[
+            CleanItem(id="i1", app_id="app.npm", app_name="npm", category_id="dev_artifacts", kind="cache", path=p1, size_bytes=1000, size_known=True, eligibility="ready", selected=True, risk="warning"),
+        ],
+    )
+    panel.load_scan_result(scan)
+    assert view.model.rowCount() > 0
+
+    # Start execution simulation
+    panel._is_cleaning = True
+    panel.progress_bar.setValue(100)
+
+    # Bridge signals partial/failed result
+    bridge = AtbSysBridge.instance()
+    err_msg = f"Cleanup was incomplete: {p1}: removeat foo: permission denied"
+    result = CleanResult(
+        type="clean_done",
+        freed_bytes=0,
+        completed_paths=[],
+        failed_paths=[p1],
+        errors=[f"{p1}: removeat foo: permission denied"],
+        status="failed",
+    )
+
+    # Emit error_occurred then clean_result_ready (the exact sequence bridge emits)
+    bridge.error_occurred.emit(err_msg)
+    bridge.clean_result_ready.emit(result)
+
+    # 1. View must NOT be cleared!
+    assert view.model.rowCount() > 0
+    # 2. Progress bar must be 0 because 0 bytes were freed
+    assert panel.progress_bar.value() == 0
+    # 3. Step label must mention failure
+    assert "1" in panel.step_label.text()
+    # 4. Check the leaf item status in application_view
+    cat_node = view.model.item(0, 0)
+    subgroup = cat_node.child(0, 0)
+    leaf = subgroup.child(0, 0)
+    leaf_status = subgroup.child(0, 2)
+    assert leaf_status.text() == tr("Permission denied")
+    assert leaf.isCheckable() is False
+
+    panel.close()
+
+
+
 def test_clean_panel_reveal_in_finder(qapp, tmp_path):
     """Verify Reveal in Finder button enables on leaf path selection and reveals in Finder."""
     from unittest.mock import patch

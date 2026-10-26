@@ -315,7 +315,7 @@ func cleanupReason(err error) string {
 		return "whitelisted"
 	case strings.Contains(text, "changed"):
 		return "changed"
-	case strings.Contains(text, "permission") || strings.Contains(text, "unavailable") || strings.Contains(text, "cannot inspect"):
+	case strings.Contains(text, "permission") || strings.Contains(text, "unwritable") || strings.Contains(text, "unavailable") || strings.Contains(text, "cannot inspect"):
 		return "unavailable"
 	default:
 		return "protected"

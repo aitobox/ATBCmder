@@ -36,8 +36,8 @@ def format_error_reason(err: str) -> str:
     err_low = err.lower()
     if "application state is running" in err_low or "app_running" in err_low:
         return tr("Application is running")
-    if "permission denied" in err_low or "operation not permitted" in err_low:
-        return tr("Cannot access this item")
+    if "permission denied" in err_low or "operation not permitted" in err_low or "unwritable" in err_low:
+        return tr("Permission denied")
     if "not in the reviewed plan" in err_low or "rescan required" in err_low or "changed" in err_low:
         return tr("Scan again before continuing.")
     if "protected" in err_low or "sqlite" in err_low:

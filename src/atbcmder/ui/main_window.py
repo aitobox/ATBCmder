@@ -8554,6 +8554,7 @@ class MainWindow(QMainWindow):
             return panel
 
         self._clean_panel = CleanPanel(parent=self)
+        self._clean_panel.open_in_panel_requested.connect(self._navigate_to_file)
         self._clean_panel.show()
         return self._clean_panel
 

@@ -179,6 +179,14 @@ def test_main_window_clean_system_menu(qapp):
     with patch.object(win, "_open_clean_panel") as mock_open:
         win.cmd_CleanSystem()
         assert mock_open.called
+
+    panel = win._open_clean_panel()
+    assert panel is not None
+    with patch.object(win, "_navigate_to_file") as mock_nav:
+        panel.open_in_panel_requested.emit("/test/dummy/path")
+        assert mock_nav.called
+        assert mock_nav.call_args[0][0] == "/test/dummy/path"
+
     win.close()
     win.deleteLater()
     qapp.processEvents()
@@ -512,4 +520,138 @@ def test_clean_panel_update_execution_results(qapp, tmp_path):
     panel.close()
 
 
+def test_clean_panel_reveal_in_finder(qapp, tmp_path):
+    """Verify Reveal in Finder button enables on leaf path selection and reveals in Finder."""
+    from unittest.mock import patch
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    # Initially, button is disabled
+    assert hasattr(panel, "btn_reveal_finder"), "CleanPanel must have btn_reveal_finder"
+    assert panel.btn_reveal_finder.isEnabled() is False
+    assert panel.btn_reveal_finder.text() == tr("Reveal in Finder")
+
+    p1 = str(tmp_path / "cache1")
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="r" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=100,
+        items=[
+            CleanItem(id="i1", app_id="app.a", app_name="AppA", category_id="user_caches", kind="cache", path=p1, size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    # After loading, no row is focused yet -> disabled
+    assert panel.btn_reveal_finder.isEnabled() is False
+
+    # Focus category root (row 0, depth 0) -> no path -> disabled
+    root_idx = view.proxy.index(0, 0)
+    view.tree.setCurrentIndex(root_idx)
+    assert panel.btn_reveal_finder.isEnabled() is False
+
+    # Expand to subgroup (AppA) and focus it -> no path -> disabled
+    view.tree.expandAll()
+    subgroup_src = view.model.item(0, 0).child(0, 0).index()
+    subgroup_proxy = view.proxy.mapFromSource(subgroup_src)
+    view.tree.setCurrentIndex(subgroup_proxy)
+    assert panel.btn_reveal_finder.isEnabled() is False
+
+    # Focus leaf row (contains p1) -> has path -> enabled
+    leaf_src = view.model.item(0, 0).child(0, 0).child(0, 0).index()
+    leaf_proxy = view.proxy.mapFromSource(leaf_src)
+    view.tree.setCurrentIndex(leaf_proxy)
+    assert panel.btn_reveal_finder.isEnabled() is True
+    assert view.current_selected_path() == p1
+
+    # Click button -> invokes reveal
+    with patch("subprocess.run") as mock_run:
+        panel.btn_reveal_finder.click()
+        assert mock_run.called
+        args = mock_run.call_args[0][0]
+        assert p1 in args
+
+    # Move focus back to root category -> disabled again
+    view.tree.setCurrentIndex(root_idx)
+    assert panel.btn_reveal_finder.isEnabled() is False
+
+    # Double click on leaf row -> invokes reveal
+    view.tree.setCurrentIndex(leaf_proxy)
+    with patch("subprocess.run") as mock_run:
+        view.tree.doubleClicked.emit(leaf_proxy)
+        assert mock_run.called
+        args = mock_run.call_args[0][0]
+        assert p1 in args
+
+    panel.close()
+
+
+def test_clean_panel_open_in_panel(qapp, tmp_path):
+    """Verify Open in ATBCmder Panel button enables on leaf path and emits signal."""
+    from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    # Initially, button is disabled
+    assert hasattr(panel, "btn_open_in_panel"), "CleanPanel must have btn_open_in_panel"
+    assert panel.btn_open_in_panel.isEnabled() is False
+    assert panel.btn_open_in_panel.text() == tr("Open in ATBCmder Panel")
+
+    p1 = str(tmp_path / "cache1")
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="o" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=100,
+        items=[
+            CleanItem(id="i1", app_id="app.a", app_name="AppA", category_id="user_caches", kind="cache", path=p1, size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    # After loading, no row is focused -> disabled
+    assert panel.btn_open_in_panel.isEnabled() is False
+
+    # Focus category root -> disabled
+    root_idx = view.proxy.index(0, 0)
+    view.tree.setCurrentIndex(root_idx)
+    assert panel.btn_open_in_panel.isEnabled() is False
+
+    # Expand to subgroup (AppA) and focus it -> disabled
+    view.tree.expandAll()
+    subgroup_src = view.model.item(0, 0).child(0, 0).index()
+    subgroup_proxy = view.proxy.mapFromSource(subgroup_src)
+    view.tree.setCurrentIndex(subgroup_proxy)
+    assert panel.btn_open_in_panel.isEnabled() is False
+
+    # Focus leaf row -> enabled
+    leaf_src = view.model.item(0, 0).child(0, 0).child(0, 0).index()
+    leaf_proxy = view.proxy.mapFromSource(leaf_src)
+    view.tree.setCurrentIndex(leaf_proxy)
+    assert panel.btn_open_in_panel.isEnabled() is True
+
+    # Connect receiver to signal
+    received_paths = []
+    panel.open_in_panel_requested.connect(lambda p: received_paths.append(p))
+
+    # Click button -> emits signal
+    panel.btn_open_in_panel.click()
+    assert received_paths == [p1]
+
+    # Move focus back to root category -> disabled again
+    view.tree.setCurrentIndex(root_idx)
+    assert panel.btn_open_in_panel.isEnabled() is False
+
+    panel.close()
 

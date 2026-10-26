@@ -10,6 +10,8 @@ from __future__ import annotations
 import logging
 import os
 from pathlib import Path
+import subprocess
+import sys
 from typing import Optional
 
 from PySide6.QtCore import Qt, Signal
@@ -151,6 +153,8 @@ class WhitelistDialog(QDialog):
 class CleanPanel(QDialog):
     """Two-Stage Safe System Cleaner Dialog."""
 
+    open_in_panel_requested = Signal(str)
+
     def __init__(
         self,
         parent: Optional[QWidget] = None,
@@ -253,6 +257,8 @@ class CleanPanel(QDialog):
 
         self.application_view = ApplicationCleanView(self._is_path_whitelisted, self)
         self.application_view.selection_changed.connect(self._update_total_size)
+        self.application_view.current_path_changed.connect(self._on_current_path_changed)
+        self.application_view.path_activated.connect(self._reveal_in_finder)
         layout.addWidget(self.application_view, 1)
 
         # Category Table
@@ -319,6 +325,16 @@ class CleanPanel(QDialog):
         self.whitelist_button = remember_translation(QPushButton(tr("Whitelist..."), self), 'Whitelist...')
         self.whitelist_button.clicked.connect(self._on_manage_whitelist)
         bottom_layout.addWidget(self.whitelist_button)
+
+        self.btn_reveal_finder = remember_translation(QPushButton(tr("Reveal in Finder"), self), 'Reveal in Finder')
+        self.btn_reveal_finder.setEnabled(False)
+        self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
+        bottom_layout.addWidget(self.btn_reveal_finder)
+
+        self.btn_open_in_panel = remember_translation(QPushButton(tr("Open in ATBCmder Panel"), self), 'Open in ATBCmder Panel')
+        self.btn_open_in_panel.setEnabled(False)
+        self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
+        bottom_layout.addWidget(self.btn_open_in_panel)
 
         self.scan_button = remember_translation(QPushButton(tr("Scan System"), self), 'Scan System')
         self.scan_button.clicked.connect(self.start_scan)
@@ -407,6 +423,43 @@ class CleanPanel(QDialog):
             if abs_p == w or abs_p.startswith(w + os.sep) or w.startswith(abs_p + os.sep):
                 return True
         return False
+
+    def _on_current_path_changed(self, path: str) -> None:
+        """Update Reveal in Finder and Open in ATBCmder Panel button availability when tree focus changes."""
+        enabled = bool(path)
+        self.btn_reveal_finder.setEnabled(enabled)
+        self.btn_open_in_panel.setEnabled(enabled)
+
+    def _on_open_in_panel(self) -> None:
+        """Emit open_in_panel_requested signal for navigation in ATBCmder panel."""
+        path = self.application_view.current_selected_path()
+        if not path:
+            return
+        self.open_in_panel_requested.emit(path)
+        parent = self.parent()
+        if parent:
+            parent.raise_()
+            parent.activateWindow()
+
+    def _on_reveal_finder(self) -> None:
+        """Handle Reveal in Finder button click."""
+        path = self.application_view.current_selected_path()
+        if path:
+            self._reveal_in_finder(path)
+
+    def _reveal_in_finder(self, path: str) -> None:
+        """Reveal target file/directory in macOS Finder or system file manager."""
+        if not path:
+            return
+        try:
+            if sys.platform == "darwin":
+                subprocess.run(["open", "-R", path], check=False)
+            elif sys.platform == "win32":
+                subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+            else:
+                subprocess.run(["xdg-open", os.path.dirname(path) if os.path.isfile(path) else path], check=False)
+        except Exception as exc:
+            logger.error("Failed to reveal %s in file manager: %s", path, exc)
 
     # -------------------------------------------------------------------------
     # Stage 1: Scanning

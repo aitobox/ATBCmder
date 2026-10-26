@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Callable
 
-from PySide6.QtCore import QSortFilterProxyModel, Qt, Signal
+from PySide6.QtCore import QModelIndex, QSortFilterProxyModel, Qt, Signal
 from PySide6.QtGui import QColor, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QLineEdit, QTreeView, QVBoxLayout, QWidget
 
@@ -49,6 +49,8 @@ class ApplicationCleanView(QWidget):
     """Keep selection independent of sorting, searching and grouping."""
 
     selection_changed = Signal()
+    current_path_changed = Signal(str)
+    path_activated = Signal(str)
     _ROLE = Qt.ItemDataRole.UserRole
 
     GROUP_BY_CATEGORY = "category"
@@ -91,8 +93,36 @@ class ApplicationCleanView(QWidget):
         self.tree.setAlternatingRowColors(True)
         self.tree.setSortingEnabled(True)
         self.tree.setUniformRowHeights(True)
+        self.tree.selectionModel().currentChanged.connect(self._on_current_changed)
+        self.tree.doubleClicked.connect(self._on_double_clicked)
         layout.addWidget(self.tree)
         self.retranslate_ui()
+
+    def current_selected_path(self) -> str | None:
+        """Return the filesystem path of the currently selected row, if any."""
+        idx = self.tree.currentIndex()
+        if not idx.isValid():
+            return None
+        src_idx = self.proxy.mapToSource(idx)
+        if not src_idx.isValid():
+            return None
+        parent = src_idx.parent()
+        path_idx = self.model.index(src_idx.row(), 3, parent)
+        path_item = self.model.itemFromIndex(path_idx)
+        if path_item:
+            p = path_item.text().strip()
+            if p and (p.startswith("/") or (len(p) > 2 and p[1] == ":")):
+                return p
+        return None
+
+    def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        path = self.current_selected_path()
+        self.current_path_changed.emit(path or "")
+
+    def _on_double_clicked(self, index: QModelIndex) -> None:
+        path = self.current_selected_path()
+        if path:
+            self.path_activated.emit(path)
 
     def set_grouping(self, mode: str) -> None:
         """Switch grouping mode: GROUP_BY_CATEGORY or GROUP_BY_APPLICATION."""
@@ -122,6 +152,7 @@ class ApplicationCleanView(QWidget):
         self._cleaned_paths.clear()
         self._failed_reasons.clear()
         self._rebuild()
+        self.current_path_changed.emit("")
 
     def update_execution_results(
         self,
@@ -276,6 +307,7 @@ class ApplicationCleanView(QWidget):
         finally:
             self._changing = False
         self.selection_changed.emit()
+        self.current_path_changed.emit(self.current_selected_path() or "")
 
     def _update_group(self, item: QStandardItem) -> list[Qt.CheckState]:
         states: list[Qt.CheckState] = []
@@ -317,6 +349,7 @@ class ApplicationCleanView(QWidget):
         finally:
             self._changing = False
         self.selection_changed.emit()
+        self.current_path_changed.emit(self.current_selected_path() or "")
 
     def retranslate_ui(self) -> None:
         current_data = self.grouping.currentData() or self.GROUP_BY_CATEGORY

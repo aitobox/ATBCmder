@@ -152,6 +152,49 @@ def test_intel_build_plan_keeps_native_mach_probe_and_monterey() -> None:
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
+def test_universal_bridge_verification_requests_all_architectures(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    calls: list[list[str]] = []
+    import scripts.build_atbsys_bridge as builder
+
+    def fake_run(command: list[str], *args, **kwargs) -> str:
+        calls.append(list(command))
+        if "lipo" in command[0]:
+            return "arm64 x86_64"
+        if "otool" in command[0]:
+            assert "-arch" in command and "all" in command, "otool must request -arch all to inspect all slices on Intel hosts"
+            return (
+                "cmd LC_BUILD_VERSION\nminos 12.0\n"
+                "cmd LC_BUILD_VERSION\nminos 12.0\n"
+            )
+        return ""
+
+    monkeypatch.setattr(builder, "run", fake_run)
+    dummy = tmp_path / "bridge"
+    dummy.write_bytes(b"dummy")
+    builder.verify_binary(dummy, "universal", "12.0")
+    otool_calls = [c for c in calls if c and Path(c[0]).name == "otool"]
+    assert any("-arch" in c and "all" in c for c in otool_calls)
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
+def test_universal_bridge_verification_rejects_missing_slice_metadata(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import scripts.build_atbsys_bridge as builder
+
+    def fake_run(command: list[str], *args, **kwargs) -> str:
+        if "lipo" in command[0]:
+            return "arm64 x86_64"
+        if "otool" in command[0]:
+            return "cmd LC_BUILD_VERSION\nminos 12.0\n"
+        return ""
+
+    monkeypatch.setattr(builder, "run", fake_run)
+    dummy = tmp_path / "bridge"
+    dummy.write_bytes(b"dummy")
+    with pytest.raises(ValueError, match=r"Mach-O minimum OS \['12.0'\] does not satisfy declared macOS 12.0"):
+        builder.verify_binary(dummy, "universal", "12.0")
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
 def test_invalid_bridge_artifact_is_rejected(tmp_path: Path) -> None:
     binary = tmp_path / "atbsys"
     binary.write_text("not a compiled helper", encoding="utf-8")

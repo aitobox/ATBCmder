@@ -102,7 +102,7 @@ def verify_binary(binary: Path, arch: str, deployment: str) -> None:
         actual = set(run(["/usr/bin/lipo", "-archs", str(binary)], timeout=15).split())
         if actual != expected:
             raise ValueError(f"architecture mismatch: expected {sorted(expected)}, got {sorted(actual)}")
-        commands = run(["/usr/bin/otool", "-l", str(binary)], timeout=15)
+        commands = run(["/usr/bin/otool", "-arch", "all", "-l", str(binary)], timeout=15)
     except ValueError as error:
         raise ValueError(f"invalid Mach-O bridge {binary}: {error}") from error
     minimums: list[str] = []

@@ -396,9 +396,8 @@ def get_app_icon_path() -> Path | None:
     fallback_pngs = [
         Path(sys.executable).parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
         Path(__file__).parent.parent.parent.parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
-        Path(__file__).parent.parent / "resources" / "icons" / "logo2.png",
-        Path(sys.executable).parent / "resource" / "images" / "logo2.png",
-        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png",
+        Path(sys.executable).parent / "resource" / "images" / "logo.png",
+        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo.png",
     ]
 
     for p in fallback_pngs:

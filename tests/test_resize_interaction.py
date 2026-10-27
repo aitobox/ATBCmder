@@ -163,3 +163,36 @@ def test_middle_toolbar_updates_cursor_for_panel_orientation(qapp) -> None:
 
     toolbar.set_horizontal_panels_mode(False)
     assert toolbar.cursor().shape() == Qt.CursorShape.SplitHCursor
+
+
+def test_divider_header_view_renders_hairline_dividers(qapp) -> None:
+    from atbcmder.ui.resize_interaction import DividerHeaderView
+    from PySide6.QtGui import QImage, QPainter
+    from PySide6.QtCore import QPoint
+
+    table = QTableView()
+    model = QStandardItemModel(1, 3)
+    table.setModel(model)
+    header = DividerHeaderView(Qt.Orientation.Horizontal, table)
+    table.setHorizontalHeader(header)
+    header.resizeSection(0, 100)
+    header.resizeSection(1, 100)
+    header.resizeSection(2, 100)
+    table.resize(300, 100)
+    table.show()
+
+    img = QImage(300, header.height(), QImage.Format.Format_ARGB32)
+    img.fill(Qt.GlobalColor.white)
+    painter = QPainter(img)
+    header.render(painter, QPoint(0, 0))
+    painter.end()
+
+    # Section 0 ends at 99, section 1 ends at 199. Both should have divider pixels.
+    mid_y = header.height() // 2
+    divider_c0 = img.pixelColor(99, mid_y)
+    divider_c1 = img.pixelColor(199, mid_y)
+    bg_c = img.pixelColor(50, mid_y)
+
+    assert divider_c0 != bg_c, "Divider between section 0 and 1 should be visible"
+    assert divider_c1 != bg_c, "Divider between section 1 and 2 should be visible"
+    table.close()

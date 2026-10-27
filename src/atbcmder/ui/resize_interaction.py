@@ -9,13 +9,13 @@ from PySide6.QtWidgets import QApplication, QHeaderView, QMainWindow, QWidget
 class DividerHeaderView(QHeaderView):
     """Header view that draws subtle, inset column dividers (Finder style).
 
-    The divider is a short, low-contrast hairline centred vertically on the
+    The divider is a crisp, low-contrast hairline centred vertically on the
     right edge of every section except the last visible one, so columns are
     distinguishable without a heavy full-height border.
     """
 
-    DIVIDER_HEIGHT_RATIO = 0.55
-    DIVIDER_ALPHA = 55
+    DIVIDER_HEIGHT_RATIO = 0.65
+    DIVIDER_ALPHA = 160
 
     def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None:
         super().__init__(orientation, parent)
@@ -30,15 +30,18 @@ class DividerHeaderView(QHeaderView):
                 break
         else:
             return  # last visible section: no trailing divider
-        color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
+        try:
+            from ..core.theme_manager import ThemeManager
+            tokens = ThemeManager.instance().tokens()
+            base_color = QColor(tokens.border)
+        except Exception:
+            base_color = QColor(self.palette().color(QPalette.ColorRole.WindowText))
+        color = QColor(base_color)
         color.setAlpha(self.DIVIDER_ALPHA)
         height = max(8, int(rect.height() * self.DIVIDER_HEIGHT_RATIO))
         top = rect.top() + (rect.height() - height) // 2
-        x = rect.right()
-        painter.save()
-        painter.setPen(color)
-        painter.drawLine(x, top, x, top + height)
-        painter.restore()
+        # Use fillRect with 1-point width to ensure pixel-perfect rendering across all DPIs
+        painter.fillRect(QRect(rect.right(), top, 1, height), color)
 
 
 class HeaderResizeCursorController(QObject):

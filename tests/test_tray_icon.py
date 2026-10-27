@@ -45,3 +45,11 @@ def test_get_tray_icon_fallback_when_file_missing(qapp, monkeypatch, tmp_path):
     monkeypatch.setattr(Path, "exists", mock_exists)
     icon = get_tray_icon()
     assert isinstance(icon, QIcon)
+
+
+def test_get_app_icon_path(qapp):
+    """Test get_app_icon_path returns existing icon path."""
+    from atbcmder.ui.utils import get_app_icon_path
+    path = get_app_icon_path()
+    assert path is not None
+    assert path.exists()

@@ -376,30 +376,21 @@ def invalidate_icon_cache() -> None:
 
 
 
-def get_app_icon() -> QIcon:
-    """Return the main application icon using AppIcon.icns.
-
-    Returns an empty QIcon immediately if no QGuiApplication exists (e.g.,
-    during unit tests that mock QApplication) to prevent a Qt abort.
-    """
+def get_app_icon_path() -> Path | None:
+    """Return the filesystem path to the preferred application icon."""
     import sys
-    from PySide6.QtGui import QGuiApplication
-
-    if QGuiApplication.instance() is None:
-        return QIcon()
-
     candidates = [
         # Packaged path
         Path(sys.executable).parent / "resource" / "AppIcon.icns",
         # .app bundle Resources (kept by the build; Nuitka copies the icns here)
         Path(sys.executable).parent.parent / "Resources" / "AppIcon.icns",
         # Source path
-        Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns"
+        Path(__file__).parent.parent.parent.parent / "resource" / "AppIcon.icns",
     ]
 
     for c in candidates:
         if c.exists():
-            return QIcon(str(c))
+            return c
 
     # Fallbacks
     fallback_pngs = [
@@ -407,12 +398,30 @@ def get_app_icon() -> QIcon:
         Path(__file__).parent.parent.parent.parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
         Path(__file__).parent.parent / "resources" / "icons" / "logo2.png",
         Path(sys.executable).parent / "resource" / "images" / "logo2.png",
-        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png"
+        Path(__file__).parent.parent.parent.parent / "resource" / "images" / "logo2.png",
     ]
 
     for p in fallback_pngs:
         if p.exists():
-            return QIcon(str(p))
+            return p
+
+    return None
+
+
+def get_app_icon() -> QIcon:
+    """Return the main application icon using AppIcon.icns.
+
+    Returns an empty QIcon immediately if no QGuiApplication exists (e.g.,
+    during unit tests that mock QApplication) to prevent a Qt abort.
+    """
+    from PySide6.QtGui import QGuiApplication
+
+    if QGuiApplication.instance() is None:
+        return QIcon()
+
+    p = get_app_icon_path()
+    if p is not None:
+        return QIcon(str(p))
 
     return get_action_icon(None, "cm_restorefromtray")
 

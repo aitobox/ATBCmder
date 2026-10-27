@@ -297,11 +297,33 @@ def main() -> None:
     io_pool = get_io_pool()
     app.aboutToQuit.connect(io_pool.stop)
 
-    # Set application icon (logo2.png)
-    from .ui.utils import get_app_icon
+    # Set application icon (macOS bundle icon is native; standalone uses NSImage; non-macOS uses Qt)
+    from .ui.utils import get_app_icon, get_app_icon_path
     app_icon = get_app_icon()
-    if not app_icon.isNull():
-        app.setWindowIcon(app_icon)
+    if sys.platform == "darwin":
+        try:
+            from AppKit import NSApplication, NSImage
+            nsapp = NSApplication.sharedApplication()
+            bundle_contents = Path(sys.executable).parent.parent
+            if (bundle_contents / "Info.plist").exists():
+                # Running inside macOS .app bundle: ensure native 1024x1024 CFBundleIconFile is active
+                nsapp.setApplicationIconImage_(None)
+            else:
+                # Standalone development execution (e.g. ./scripts/ATBCmder_py.sh):
+                # Load multi-resolution .icns directly into NSImage to avoid Qt's 128x128 downsampling
+                icon_path = get_app_icon_path()
+                if icon_path and icon_path.suffix.lower() == ".icns":
+                    ns_img = NSImage.alloc().initWithContentsOfFile_(str(icon_path))
+                    if ns_img:
+                        nsapp.setApplicationIconImage_(ns_img)
+                elif not app_icon.isNull():
+                    app.setWindowIcon(app_icon)
+        except Exception:
+            if not app_icon.isNull():
+                app.setWindowIcon(app_icon)
+    else:
+        if not app_icon.isNull():
+            app.setWindowIcon(app_icon)
 
     # Launch main window
     window = MainWindow()

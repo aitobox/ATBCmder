@@ -13866,3 +13866,8 @@ msgstr "輸入名稱或路徑的一部分（如 .zip、Downloads）即可即時�
 
 msgid "Filter results by name or path"
 msgstr "依名稱或路徑篩選結果"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "目前安裝的版本無法使用 Dropbox。請更新或重新安裝 ATBCmder。"

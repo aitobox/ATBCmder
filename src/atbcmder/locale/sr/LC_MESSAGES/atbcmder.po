@@ -14314,3 +14314,8 @@ msgstr "Унесите део назива или путање (нпр. .zip и�
 
 msgid "Filter results by name or path"
 msgstr "Филтрирај резултате по називу или путањи"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Подршка за Dropbox није доступна у овој инсталацији. Ажурирајте или поново инсталирајте ATBCmder."

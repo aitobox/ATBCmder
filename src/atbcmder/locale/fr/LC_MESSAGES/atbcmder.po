@@ -14494,3 +14494,8 @@ msgstr "Saisissez une partie du nom ou du chemin (par ex. .zip ou Downloads) pou
 
 msgid "Filter results by name or path"
 msgstr "Filtrer les résultats par nom ou chemin"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Dropbox n’est pas disponible dans cette installation. Veuillez mettre à jour ou réinstaller ATBCmder."

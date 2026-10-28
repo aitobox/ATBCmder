@@ -13952,3 +13952,8 @@ msgstr "이름이나 경로의 일부(예: .zip, Downloads)를 입력하면 결�
 
 msgid "Filter results by name or path"
 msgstr "이름이나 경로로 결과 필터링"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "현재 설치된 앱에서는 Dropbox를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."

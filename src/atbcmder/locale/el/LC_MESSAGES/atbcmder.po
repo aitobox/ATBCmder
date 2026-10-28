@@ -14497,3 +14497,8 @@ msgstr "Πληκτρολογήστε μέρος ονόματος ή διαδρο
 
 msgid "Filter results by name or path"
 msgstr "Φιλτράρισμα αποτελεσμάτων κατά όνομα ή διαδρομή"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Η υποστήριξη του Dropbox δεν είναι διαθέσιμη σε αυτή την εγκατάσταση. Ενημερώστε ή εγκαταστήστε ξανά το ATBCmder."

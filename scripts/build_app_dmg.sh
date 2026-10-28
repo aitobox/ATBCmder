@@ -169,6 +169,8 @@ build_single_arch() {
     read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
     "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
+    "$VENV_PYTHON" "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install
+
     PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
         --standalone \
         --macos-create-app-bundle \
@@ -190,6 +192,13 @@ build_single_arch() {
         --include-package=smbprotocol \
         --include-package=paramiko \
         --include-package=webdav3 \
+        --include-package=dropbox \
+        --include-package=stone \
+        --include-package=googleapiclient \
+        --include-package=google.auth \
+        --include-package=google_auth_oauthlib \
+        --include-package=google_auth_httplib2 \
+        --include-package-data=googleapiclient \
         --include-package=keyring \
         --include-package=pynput \
         --include-package=send2trash \
@@ -224,7 +233,6 @@ build_single_arch() {
         --nofollow-import-to=cv2 \
         --nofollow-import-to=invoke \
         --nofollow-import-to=jinja2 \
-        --nofollow-import-to=stone \
         --output-dir="$ARCH_OUTPUT_DIR" \
         --assume-yes-for-downloads \
         "$ENTRY_POINT"

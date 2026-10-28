@@ -14403,3 +14403,8 @@ msgstr "Introduceți o parte din nume sau cale (de ex. .zip sau Downloads) pentr
 
 msgid "Filter results by name or path"
 msgstr "Filtrează rezultatele după nume sau cale"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Dropbox nu este disponibil în această instalare. Actualizați sau reinstalați ATBCmder."

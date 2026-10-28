@@ -45,7 +45,7 @@ Interface: preserve `DropboxVFS.connect() -> bool` and `last_error`; unavailable
 
 ## Task 3: Verification and delivery
 
-- [ ] Run full pytest and cloud import preflight; investigate failures against baseline.
-- [ ] Build/run a focused Nuitka standalone cloud smoke app and record what it proves.
-- [ ] Review the whole branch, address actionable findings and record verification limits.
+- [x] Run full pytest and cloud import preflight; investigate failures against baseline.
+- [x] Build/run a focused Nuitka standalone cloud smoke app and record what it proves.
+- [x] Review the whole branch, address actionable findings and record verification limits.
 - [ ] Push branch, create/attach labeled PR, inspect CI and merge to main when eligible.

@@ -23,5 +23,5 @@ Tests must fail first for missing includes, preflight behavior and user-facing e
 - [x] Add failing packaging/preflight/error regressions.
 - [x] Implement build preflight and all four build integrations.
 - [x] Localize Dropbox installation guidance across existing catalogs.
-- [ ] Verify tests, shell syntax and compiled cloud imports; audit limitations.
+- [x] Verify tests, shell syntax and compiled cloud imports; audit limitations.
 - [ ] Review, push, create PR, validate CI and merge to main.

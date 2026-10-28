@@ -14338,3 +14338,17 @@ msgstr "Filtrovať výsledky podľa názvu alebo cesty"
 #: src/atbcmder/vfs/dropbox_vfs.py
 msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
 msgstr "V tejto inštalácii nie je podpora Dropboxu dostupná. Aktualizujte alebo preinštalujte ATBCmder."
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "V tejto inštalácii nie je podpora Disku Google dostupná. Aktualizujte alebo preinštalujte ATBCmder."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
+msgstr "Informácie o službe Disk Google sa nepodarilo načítať. Skontrolujte sieťové pripojenie alebo aktualizujte či preinštalujte ATBCmder."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Could not connect to Google Drive. Please check your network connection and try again."
+msgstr "K Disku Google sa nepodarilo pripojiť. Skontrolujte sieťové pripojenie a skúste to znova."

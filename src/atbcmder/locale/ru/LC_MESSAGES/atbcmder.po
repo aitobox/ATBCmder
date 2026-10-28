@@ -14371,3 +14371,8 @@ msgstr "Введите часть имени или пути (например, 
 
 msgid "Filter results by name or path"
 msgstr "Фильтровать результаты по имени или пути"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "В этой установке поддержка Dropbox недоступна. Обновите или переустановите ATBCmder."

@@ -14392,3 +14392,8 @@ msgstr "Írja be a név vagy útvonal egy részét (pl. .zip vagy Downloads) az 
 
 msgid "Filter results by name or path"
 msgstr "Eredmények szűrése név vagy útvonal alapján"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Ebben a telepítésben nem érhető el a Dropbox támogatása. Frissítse vagy telepítse újra az ATBCmder alkalmazást."

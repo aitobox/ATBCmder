@@ -14269,3 +14269,8 @@ msgstr "Skriv inn ein del av eit namn eller ein sti (t.d. .zip eller Downloads) 
 
 msgid "Filter results by name or path"
 msgstr "Filtrer resultat etter namn eller sti"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Dropbox er ikkje tilgjengeleg i denne installasjonen. Oppdater eller installer ATBCmder på nytt."

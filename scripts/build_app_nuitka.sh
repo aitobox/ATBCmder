@@ -47,6 +47,8 @@ PACKAGE_METADATA=$(conda run -n ATBCmder --no-capture-output python "$PROJECT_RO
 read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
 "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
+conda run -n ATBCmder --no-capture-output python "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install
+
 PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --standalone \
     --macos-create-app-bundle \
@@ -67,6 +69,13 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=smbprotocol \
     --include-package=paramiko \
     --include-package=webdav3 \
+    --include-package=dropbox \
+    --include-package=stone \
+    --include-package=googleapiclient \
+    --include-package=google.auth \
+    --include-package=google_auth_oauthlib \
+    --include-package=google_auth_httplib2 \
+    --include-package-data=googleapiclient \
     --include-package=keyring \
     --include-package=pynput \
     --include-package=send2trash \
@@ -101,7 +110,6 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --nofollow-import-to=cv2 \
     --nofollow-import-to=invoke \
     --nofollow-import-to=jinja2 \
-    --nofollow-import-to=stone \
     --output-dir="$OUTPUT_DIR" \
     --assume-yes-for-downloads \
     "$ENTRY_POINT"

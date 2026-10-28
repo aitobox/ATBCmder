@@ -512,3 +512,40 @@ for _language, _translations in _RECENT_CHANGES_TRANSLATIONS.items():
 
 for _language, _translations in _APP_CLEANING_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(_translations)
+
+
+# Installation guidance for cloud SDK packaging (Issue #86).
+for _cloud_language, _cloud_translation in {
+    'ar': 'دعم Dropbox غير متاح في هذا التثبيت. يرجى تحديث ATBCmder أو إعادة تثبيته.',
+    'be': 'У гэтай усталёўцы падтрымка Dropbox недаступная. Абнавіце або пераўсталюйце ATBCmder.',
+    'bg': 'Поддръжката на Dropbox не е налична в тази инсталация. Моля, обновете или преинсталирайте ATBCmder.',
+    'ca': 'Aquesta instal·lació no permet utilitzar Dropbox. Actualitzeu o torneu a instal·lar ATBCmder.',
+    'cs': 'V této instalaci není podpora Dropboxu dostupná. Aktualizujte nebo přeinstalujte ATBCmder.',
+    'da': 'Dropbox er ikke tilgængelig i denne installation. Opdater eller geninstaller ATBCmder.',
+    'de': 'Dropbox ist in dieser Installation nicht verfügbar. Bitte aktualisieren Sie ATBCmder oder installieren Sie es erneut.',
+    'el': 'Η υποστήριξη του Dropbox δεν είναι διαθέσιμη σε αυτή την εγκατάσταση. Ενημερώστε ή εγκαταστήστε ξανά το ATBCmder.',
+    'es': 'Dropbox no está disponible en esta instalación. Actualice o vuelva a instalar ATBCmder.',
+    'fr': 'Dropbox n’est pas disponible dans cette installation. Veuillez mettre à jour ou réinstaller ATBCmder.',
+    'hr': 'Podrška za Dropbox nije dostupna u ovoj instalaciji. Ažurirajte ili ponovno instalirajte ATBCmder.',
+    'hu': 'Ebben a telepítésben nem érhető el a Dropbox támogatása. Frissítse vagy telepítse újra az ATBCmder alkalmazást.',
+    'it': 'Il supporto per Dropbox non è disponibile in questa installazione. Aggiorna o reinstalla ATBCmder.',
+    'ja': 'このインストールでは Dropbox を利用できません。ATBCmder を更新するか、再インストールしてください。',
+    'ko': '현재 설치된 앱에서는 Dropbox를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요.',
+    'nb': 'Dropbox er ikke tilgjengelig i denne installasjonen. Oppdater eller installer ATBCmder på nytt.',
+    'nl': 'Dropbox is niet beschikbaar in deze installatie. Werk ATBCmder bij of installeer het opnieuw.',
+    'nn': 'Dropbox er ikkje tilgjengeleg i denne installasjonen. Oppdater eller installer ATBCmder på nytt.',
+    'pl': 'Obsługa Dropboxa jest niedostępna w tej instalacji. Zaktualizuj lub zainstaluj ponownie ATBCmder.',
+    'pt': 'O suporte para o Dropbox não está disponível nesta instalação. Atualize ou reinstale o ATBCmder.',
+    'pt_BR': 'O suporte ao Dropbox não está disponível nesta instalação. Atualize ou reinstale o ATBCmder.',
+    'ro': 'Dropbox nu este disponibil în această instalare. Actualizați sau reinstalați ATBCmder.',
+    'ru': 'В этой установке поддержка Dropbox недоступна. Обновите или переустановите ATBCmder.',
+    'sk': 'V tejto inštalácii nie je podpora Dropboxu dostupná. Aktualizujte alebo preinštalujte ATBCmder.',
+    'sl': 'Podpora za Dropbox v tej namestitvi ni na voljo. Posodobite ali znova namestite ATBCmder.',
+    'sr': 'Подршка за Dropbox није доступна у овој инсталацији. Ажурирајте или поново инсталирајте ATBCmder.',
+    'sr@latin': 'Podrška za Dropbox nije dostupna u ovoj instalaciji. Ažurirajte ili ponovo instalirajte ATBCmder.',
+    'tr': 'Bu kurulumda Dropbox desteği kullanılamıyor. Lütfen ATBCmder uygulamasını güncelleyin veya yeniden yükleyin.',
+    'uk': 'У цій інсталяції підтримка Dropbox недоступна. Оновіть або перевстановіть ATBCmder.',
+    'zh_CN': '此安装版本无法使用 Dropbox。请更新或重新安装 ATBCmder。',
+    'zh_TW': '目前安裝的版本無法使用 Dropbox。請更新或重新安裝 ATBCmder。',
+}.items():
+    CURATED_TRANSLATIONS.setdefault(_cloud_language, {})['Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder.'] = _cloud_translation

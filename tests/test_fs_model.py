@@ -132,22 +132,18 @@ def test_flat_model_streams_batches(qtbot, tmp_path):
     from atbcmder.core.config import _DEFAULTS
     _make_tree(tmp_path, n_files=max(_DEFAULTS["flat_view"]["batch_size"] * 3, 1500))
     model = FileSystemModel()
-    model.navigate_to(str(tmp_path))
-    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=5000)
-    model.set_flat_view(True)
-    # Wait until loader finished AND _on_loaded has replaced entries
-    # (old non-flat entries include a node_modules dir entry that only
-    # disappears once the authoritative flat entries land).
-    qtbot.waitUntil(
-        lambda: not is_thread_running(model._loader)
-        and not any("node_modules" in os.path.relpath(e.path, str(tmp_path))
-                    for e in model.entries),
-        timeout=15000,
-    )
-    rels = [os.path.relpath(e.path, str(tmp_path)) for e in model.entries]
-    assert any("deep" in r for r in rels)
-    assert not any("node_modules" in r for r in rels)
-    model.shutdown()
+    try:
+        model.navigate_to(str(tmp_path))
+        qtbot.waitUntil(lambda: not model.is_loading, timeout=5000)
+        model.set_flat_view(True)
+        # A stopped QThread can still have queued results waiting for the GUI.
+        # Wait for the model's loading contract, including pending batches.
+        qtbot.waitUntil(lambda: not model.is_loading, timeout=15000)
+        rels = [os.path.relpath(e.path, str(tmp_path)) for e in model.entries]
+        assert any("deep" in r for r in rels)
+        assert not any("node_modules" in r for r in rels)
+    finally:
+        model.shutdown()
 
 
 def test_flat_model_soft_cap(qtbot, tmp_path, monkeypatch):

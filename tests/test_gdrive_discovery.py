@@ -182,4 +182,3 @@ def test_discovery_failure_uses_current_language(drive_http: dict, monkeypatch: 
     set_language("en")
     assert not drive.connect()
     assert "network connection" in drive.last_error
-

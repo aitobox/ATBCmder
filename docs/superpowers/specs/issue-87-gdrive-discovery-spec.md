@@ -16,5 +16,5 @@ No new UI widget is needed; messages are translated on connect, respecting the c
 - [x] Reproduce missing-static-document failure using the real Google SDK and controlled HTTP.
 - [x] Implement narrowly scoped fallback, localized failure handling and connection cleanup.
 - [x] Curate/extract/compile all 31 locale catalogs and verify i18n regressions.
-- [ ] Verify packaging flags and a standalone app with bundled data and missing-data fallback; document live-account limitations.
-- [ ] Run the full suite, review the branch, push/create PR, wait for CI and merge main.
+- [x] Verify packaging flags and a standalone app with bundled data and missing-data fallback; document live-account limitations.
+- [x] Run the full suite, review the branch and prepare PR delivery. Push/CI/merge are tracked separately in GitHub and automation state.

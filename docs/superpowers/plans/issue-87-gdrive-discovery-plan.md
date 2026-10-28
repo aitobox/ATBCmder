@@ -30,5 +30,5 @@ Source stays in src/atbcmder; all changed functions typed. Preserve four existin
 **Interfaces:** curated MESSAGES/TRANSLATIONS imported into CURATED_TRANSLATIONS; no runtime widget interface change.
 - [x] Add locale assertions, watch missing messages fail.
 - [x] Add curated translations; extract literals with zero warnings and synchronize only issue messages (preserve unrelated Issue #88 backlog), compile catalogs.
-- [ ] Run full i18n tests, cloud packaging tests, standalone Nuitka smoke and full pytest suite.
-- [ ] Review scope and failure paths; document evidence/remaining live OAuth release validation, commit and create PR, wait for checks before merging.
+- [x] Run full i18n tests, cloud packaging tests, standalone Nuitka smoke and full pytest suite.
+- [x] Review scope and failure paths; document evidence/remaining live OAuth release validation and prepare reviewed PR submission. CI-gated merge is tracked in automation state.

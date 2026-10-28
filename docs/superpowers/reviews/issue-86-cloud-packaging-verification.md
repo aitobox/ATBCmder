@@ -44,3 +44,11 @@ This verifies the focused standalone cloud SDK bundle. A signed production ATBCm
 ## Scope and delivery
 
 The pre-existing unpushed local UI commit `1f86d3ab` was excluded from this feature branch. Preserve it when synchronizing local `main`. PR delivery and merge status are recorded in the issue work log and automation state.
+
+## CI synchronization remediation
+
+The first PR run on x86 completed with **3153 passed, 9 skipped, 1 failed**. All 14 new cloud regressions passed. The sole failure, `test_flat_model_streams_batches`, also failed in the existing `main` run for `ef387d7f`.
+
+That test treated a stopped QThread and the absence of excluded entries as proof that queued results had reached the model. Empty intermediate entries satisfy that predicate. It now waits for the public `model.is_loading` contract after both initial navigation and flat-view refresh, and shuts down the model in `finally`. The original nested-entry and exclusion assertions are unchanged; production file-model code is untouched.
+
+After this test-only remediation, **74 related filesystem/cloud/build/catalog tests passed**, and the previously failing test passed in **10 fresh pytest processes**. Independent review confirmed that synchronization improved without weakening either assertion. A new remote CI run is required before merge.

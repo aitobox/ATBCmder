@@ -14195,3 +14195,93 @@ msgstr "Chránené údaje"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Skenovanie dokončené. Vyberte položky na vyčistenie."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Zobraziť nedávno zmenené súbory/priečinky..."
+
+msgid "Recent Changes"
+msgstr "Nedávne zmeny"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Vyhľadať nedávno zmenené súbory a priečinky zoradené podľa miesta na disku."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Rozhoduje čas zmeny priečinka alebo súborov priamo v ňom. Veľkosť zahŕňa celý obsah."
+
+msgid "Folders"
+msgstr "Priečinky"
+
+msgid "Size on disk"
+msgstr "Miesto na disku"
+
+msgid "Matched modification time"
+msgstr "Zodpovedajúci čas zmeny"
+
+msgid "Complete"
+msgstr "Úplné"
+
+msgid "Last hour"
+msgstr "Posledná hodina"
+
+msgid "Last day"
+msgstr "Posledných 24 hodín"
+
+msgid "Last week"
+msgstr "Posledný týždeň"
+
+msgid "Custom time range"
+msgstr "Vlastné obdobie"
+
+msgid "Start time:"
+msgstr "Začiatok:"
+
+msgid "End time:"
+msgstr "Koniec:"
+
+msgid "Search names or paths..."
+msgstr "Hľadať názvy alebo cesty..."
+
+msgid "Scanning..."
+msgstr "Prehľadávanie..."
+
+msgid "Cancelling..."
+msgstr "Rušenie..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Vyhľadávanie bolo zrušené. Zobrazujú sa doterajšie výsledky."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Niektoré položky nemožno prečítať. Veľkosti priečinkov sú dolné odhady."
+
+msgid "Scan complete"
+msgstr "Prehľadávanie dokončené"
+
+msgid "No files or folders match this time range."
+msgstr "Tomuto obdobiu nezodpovedajú žiadne súbory ani priečinky."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Skontrolujte priečinok vyhľadávania, typy súborov a obdobie."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Systémové nástroje nie sú dostupné. Nainštalujte alebo aktualizujte ATBCmder a skúste to znova."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Prehľadávanie sa nepodarilo dokončiť. Aktualizujte systémové nástroje a skúste to znova."
+
+msgid "Directory not found"
+msgstr "Adresár sa nenašiel"
+
+msgid "Permission denied"
+msgstr "Prístup zamietnutý"
+
+msgid "Open in File Manager"
+msgstr "Otvoriť v správcovi súborov"
+
+msgid "The path no longer exists: %s"
+msgstr "Táto cesta už neexistuje: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Nemožno otvoriť správcu súborov pre: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Súbory: %d, priečinky: %d; prehľadané: %d, preskočené: %d"

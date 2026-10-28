@@ -8,6 +8,7 @@ All operations are non-blocking and fully integrated with the Qt event loop.
 from __future__ import annotations
 
 from collections import deque
+from dataclasses import replace
 import json
 import logging
 import os
@@ -17,6 +18,7 @@ from typing import Optional
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, QProcessEnvironment, QTimer, Signal
 
 from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
+from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.i18n import tr
 from atbcmder.utils.path_utils import real_home
 from atbcmder.core.atbsys.schemas import (
@@ -41,6 +43,11 @@ class AtbSysBridge(QObject):
 
     # Disk analyze result signal (emits AnalyzeTree)
     analyze_ready = Signal(object)
+
+    recent_items = Signal(list)
+    recent_progress = Signal(object)
+    recent_finished = Signal(object)
+    recent_error = Signal(str)
 
     # Clean signals
     clean_scan_ready = Signal(object)  # CleanScanResult including kept paths and app identities
@@ -89,6 +96,17 @@ class AtbSysBridge(QObject):
         # Disk analyze process state
         self._analyze_process: QProcess | None = None
         self._analyze_buffer: str = ""
+
+        self._recent_process: QProcess | None = None
+        self._recent_buffer = b""
+        self._recent_summary: RecentSummary | None = None
+        self._recent_exit: tuple[int, QProcess.ExitStatus] | None = None
+        self._recent_cancel_requested = False
+        self._recent_generation = 0
+        self._recent_drain_scheduled = False
+        self._recent_scanned = 0
+        self._recent_files = 0
+        self._recent_folders = 0
 
         # Clean process state
         self._clean_process: QProcess | None = None
@@ -420,6 +438,163 @@ class AtbSysBridge(QObject):
         if isinstance(payload, dict):
             tree = AnalyzeTree.from_json(payload)
             self.analyze_ready.emit(tree)
+
+    # -------------------------------------------------------------------------
+    # Recent changes (independent, bounded NDJSON stream)
+    # -------------------------------------------------------------------------
+
+    def run_recent(self, query: RecentQuery) -> bool:
+        """Start an independent scan without disturbing any other system tool."""
+        if self._recent_process is not None:
+            return False
+        try:
+            args = query.arguments()
+        except ValueError:
+            self.recent_error.emit("invalid_query")
+            return False
+        binary = self.get_binary_path()
+        if not binary:
+            self.recent_error.emit("unavailable")
+            return False
+        self._recent_generation += 1
+        self._recent_buffer = b""
+        self._recent_summary = None
+        self._recent_exit = None
+        self._recent_cancel_requested = False
+        self._recent_drain_scheduled = False
+        self._recent_scanned = self._recent_files = self._recent_folders = 0
+        proc = QProcess(self)
+        self._recent_process = proc
+        proc.readyReadStandardOutput.connect(lambda: self._read_recent_stdout(proc))
+        proc.readyReadStandardError.connect(lambda: self._read_recent_stderr(proc))
+        proc.finished.connect(lambda code, status: self._recent_process_finished(proc, code, status))
+        proc.errorOccurred.connect(lambda error: self._recent_process_error(proc, error))
+        proc.start(str(binary), args)
+        return True
+
+    def cancel_recent(self, discard: bool = False) -> None:
+        """Request a final partial stream, or detach immediately when closing."""
+        proc = self._recent_process
+        if proc is None:
+            return
+        self._recent_cancel_requested = True
+        if discard:
+            self._recent_process = None
+            self._recent_generation += 1
+            self._recent_buffer = b""
+            self._stop_process(proc)
+            return
+        proc.terminate()
+
+        def kill_if_needed() -> None:
+            if self._recent_process is proc and proc.state() != QProcess.ProcessState.NotRunning:
+                proc.kill()
+
+        QTimer.singleShot(1000, self, kill_if_needed)
+
+    def _read_recent_stdout(self, proc: QProcess) -> None:
+        if self._recent_process is proc:
+            self._consume_recent_data(bytes(proc.readAllStandardOutput()))
+
+    def _read_recent_stderr(self, proc: QProcess) -> None:
+        if self._recent_process is proc:
+            # Do not display untranslated OS errors or let stderr fill its pipe.
+            proc.readAllStandardError()
+
+    def _consume_recent_data(self, data: bytes) -> None:
+        """Frame bytes before decoding so split UTF-8 characters remain intact."""
+        self._recent_buffer += data
+        if not self._recent_drain_scheduled:
+            self._drain_recent_data(self._recent_generation)
+
+    def _drain_recent_data(self, generation: int) -> None:
+        if generation != self._recent_generation:
+            return
+        self._recent_drain_scheduled = False
+        try:
+            for _ in range(16):
+                line, separator, rest = self._recent_buffer.partition(b"\n")
+                if not separator:
+                    break
+                self._recent_buffer = rest
+                if line.strip():
+                    self._handle_recent_record(json.loads(line))
+            if len(self._recent_buffer) > 16 * 1024 * 1024 and b"\n" not in self._recent_buffer:
+                raise ValueError("oversized recent record")
+        except (ValueError, TypeError, KeyError, UnicodeError):
+            self._fail_recent("invalid_data")
+            return
+        if b"\n" in self._recent_buffer:
+            if not self._recent_drain_scheduled:
+                self._recent_drain_scheduled = True
+                QTimer.singleShot(0, self, lambda: self._drain_recent_data(generation))
+        elif self._recent_exit is not None:
+            self._finish_recent()
+
+    def _handle_recent_record(self, payload: object) -> None:
+        if not isinstance(payload, dict):
+            raise ValueError("invalid recent record")
+        kind = payload.get("type")
+        if kind == "recent_items":
+            rows = payload.get("items")
+            if not isinstance(rows, list) or len(rows) > 128:
+                raise ValueError("invalid recent batch")
+            entries = [RecentEntry.from_json(row) for row in rows]
+            self._recent_folders += sum(entry.is_dir for entry in entries)
+            self._recent_files += sum(not entry.is_dir for entry in entries)
+            self.recent_items.emit(entries)
+        elif kind == "recent_progress":
+            scanned = payload.get("scanned", 0)
+            path = payload.get("path", "")
+            if type(scanned) is not int or scanned < 0 or not isinstance(path, str):
+                raise ValueError("invalid recent progress")
+            self._recent_scanned = scanned
+            self.recent_progress.emit({"path": path, "scanned": scanned})
+        elif kind == "recent_finished":
+            self._recent_summary = RecentSummary.from_json(payload.get("summary"))
+        else:
+            raise ValueError("unknown recent record")
+
+    def _recent_process_finished(self, proc: QProcess, code: int, status: QProcess.ExitStatus) -> None:
+        if self._recent_process is not proc:
+            return
+        self._recent_exit = (code, status)
+        self._read_recent_stdout(proc)
+
+    def _recent_process_error(self, proc: QProcess, error: QProcess.ProcessError) -> None:
+        if self._recent_process is proc and error == QProcess.ProcessError.FailedToStart:
+            self._fail_recent("unavailable")
+
+    def _fail_recent(self, message: str) -> None:
+        self.cancel_recent(discard=True)
+        self._recent_buffer = b""
+        self._recent_exit = None
+        self.recent_error.emit(message)
+
+    def _finish_recent(self) -> None:
+        summary = self._recent_summary
+        if self._recent_buffer.strip() and not self._recent_cancel_requested:
+            self._fail_recent("invalid_data")
+            return
+        if self._recent_cancel_requested:
+            summary = replace(summary, cancelled=True, scan_status="partial") if summary else RecentSummary(
+                scanned=self._recent_scanned, files=self._recent_files, folders=self._recent_folders,
+                cancelled=True, scan_status="partial",
+            )
+        if summary is None:
+            self._fail_recent("incomplete")
+            return
+        code, status = self._recent_exit or (0, QProcess.ExitStatus.NormalExit)
+        if (code != 0 or status == QProcess.ExitStatus.CrashExit) and summary.scan_status == "complete":
+            summary = replace(summary, scan_status="partial", error_code="read_error")
+        proc = self._recent_process
+        self._recent_process = None
+        self._recent_exit = None
+        self._recent_buffer = b""
+        self._recent_generation += 1
+        if proc is not None:
+            proc.deleteLater()
+        self.recent_finished.emit(summary)
 
     # -------------------------------------------------------------------------
     # System Clean (Dry-run Scan & Execution)
@@ -871,6 +1046,7 @@ class AtbSysBridge(QObject):
         """Stop all running processes (status, analyze, clean, uninstall, build)."""
         self.stop_status_watch()
         self.cancel_analyze()
+        self.cancel_recent(discard=True)
         self.cancel_clean()
         self.cancel_uninstall()
         if self._build_process is not None:

@@ -14279,3 +14279,93 @@ msgstr "Защитени данни"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Сканирането завърши. Изберете елементи за почистване."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Показване на наскоро променени файлове/папки..."
+
+msgid "Recent Changes"
+msgstr "Скорошни промени"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Търсене на наскоро променени файлове и папки, подредени по заето място."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Отчита се времето на промяна на папката или на файловете непосредствено в нея. Размерът включва цялото съдържание."
+
+msgid "Folders"
+msgstr "Папки"
+
+msgid "Size on disk"
+msgstr "Заето място"
+
+msgid "Matched modification time"
+msgstr "Съответстващо време на промяна"
+
+msgid "Complete"
+msgstr "Пълно"
+
+msgid "Last hour"
+msgstr "Последният час"
+
+msgid "Last day"
+msgstr "Последните 24 часа"
+
+msgid "Last week"
+msgstr "Последната седмица"
+
+msgid "Custom time range"
+msgstr "Период по избор"
+
+msgid "Start time:"
+msgstr "Начало:"
+
+msgid "End time:"
+msgstr "Край:"
+
+msgid "Search names or paths..."
+msgstr "Търсене по име или път..."
+
+msgid "Scanning..."
+msgstr "Сканиране..."
+
+msgid "Cancelling..."
+msgstr "Отказване..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Търсенето е отказано. Показани са намерените дотук резултати."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Някои елементи не могат да бъдат прочетени. Размерите на папките са минимални стойности."
+
+msgid "Scan complete"
+msgstr "Сканирането завърши"
+
+msgid "No files or folders match this time range."
+msgstr "Няма файлове или папки за този период."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Проверете папката за търсене, типовете файлове и периода."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Системните инструменти не са достъпни. Инсталирайте или обновете ATBCmder и опитайте отново."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Сканирането не можа да завърши. Обновете системните инструменти и опитайте отново."
+
+msgid "Directory not found"
+msgstr "Директорията не е намерена"
+
+msgid "Permission denied"
+msgstr "Достъпът е отказан"
+
+msgid "Open in File Manager"
+msgstr "Отваряне във файловия мениджър"
+
+msgid "The path no longer exists: %s"
+msgstr "Този път вече не съществува: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Файловият мениджър не може да се отвори за: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Файлове: %d, папки: %d; сканирани: %d, пропуснати: %d"

@@ -14254,3 +14254,93 @@ msgstr "Védett adatok"
 
 msgid "Scan completed. Select items to clean."
 msgstr "A vizsgálat befejeződött. Válassza ki a törlendő elemeket."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Nemrég módosított fájlok/mappák megtekintése..."
+
+msgid "Recent Changes"
+msgstr "Legutóbbi módosítások"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Nemrég módosított fájlok és mappák keresése a foglalt lemezterület szerint rendezve."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "A mappa saját vagy a közvetlenül benne lévő fájlok módosítási ideje számít. A méret a teljes tartalmat jelenti."
+
+msgid "Folders"
+msgstr "Mappák"
+
+msgid "Size on disk"
+msgstr "Foglalt lemezterület"
+
+msgid "Matched modification time"
+msgstr "Egyező módosítási idő"
+
+msgid "Complete"
+msgstr "Teljes"
+
+msgid "Last hour"
+msgstr "Elmúlt óra"
+
+msgid "Last day"
+msgstr "Elmúlt 24 óra"
+
+msgid "Last week"
+msgstr "Elmúlt hét"
+
+msgid "Custom time range"
+msgstr "Egyéni időszak"
+
+msgid "Start time:"
+msgstr "Kezdés:"
+
+msgid "End time:"
+msgstr "Befejezés:"
+
+msgid "Search names or paths..."
+msgstr "Nevek vagy útvonalak keresése..."
+
+msgid "Scanning..."
+msgstr "Vizsgálat..."
+
+msgid "Cancelling..."
+msgstr "Megszakítás..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "A keresés megszakadt. Az eddigi találatok láthatók."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Egyes elemek nem olvashatók. A mappaméretek az ismert alsó határt jelzik."
+
+msgid "Scan complete"
+msgstr "A vizsgálat befejeződött"
+
+msgid "No files or folders match this time range."
+msgstr "Nincs az időszaknak megfelelő fájl vagy mappa."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Ellenőrizze a keresési mappát, a fájltípusokat és az időszakot."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "A rendszereszközök nem érhetők el. Telepítse vagy frissítse az ATBCmder alkalmazást, majd próbálja újra."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "A vizsgálat nem fejeződött be. Frissítse a rendszereszközöket, majd próbálja újra."
+
+msgid "Directory not found"
+msgstr "A könyvtár nem található"
+
+msgid "Permission denied"
+msgstr "Hozzáférés megtagadva"
+
+msgid "Open in File Manager"
+msgstr "Megnyitás a fájlkezelőben"
+
+msgid "The path no longer exists: %s"
+msgstr "Ez az útvonal már nem létezik: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Nem nyitható meg a fájlkezelő ehhez: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Fájlok: %d, mappák: %d; vizsgált: %d, kihagyott: %d"

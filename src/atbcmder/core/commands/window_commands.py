@@ -39,6 +39,7 @@ _COMMANDS = [
     ("cm_FullScreen", "Toggle full screen", ['F11'], "Main", "view-fullscreen"),
     ("cm_SystemStatus", "System status monitor", ['Ctrl+Shift+M', 'Meta+Shift+M'], "Main", "utilities-system-monitor"),
     ("cm_DiskUsageAnalyzer", "Disk usage analyzer", [], "Main", "drive-harddisk"),
+    ("cm_RecentChanges", "View Recently Modified Files/Folders...", [], "Main", "edit-find"),
     ("cm_CleanSystem", "Clean system files", [], "Main", "edit-clear"),
     ("cm_UninstallApp", "Uninstall application", ['Ctrl+Shift+U', 'Meta+Shift+U'], "Main", "system-software-install"),
     ("cm_License", "License and Registration", [], "Main", "dialog-password"),

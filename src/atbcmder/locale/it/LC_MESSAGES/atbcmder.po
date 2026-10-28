@@ -14286,3 +14286,93 @@ msgstr "Dati protetti"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Scansione completata. Seleziona gli elementi da pulire."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Mostra file/cartelle modificati di recente..."
+
+msgid "Recent Changes"
+msgstr "Modifiche recenti"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Cerca file e cartelle modificati di recente, ordinati per spazio occupato."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Si considera la data della cartella o dei file direttamente al suo interno. La dimensione include tutto il contenuto."
+
+msgid "Folders"
+msgstr "Cartelle"
+
+msgid "Size on disk"
+msgstr "Spazio occupato"
+
+msgid "Matched modification time"
+msgstr "Data di modifica corrispondente"
+
+msgid "Complete"
+msgstr "Completo"
+
+msgid "Last hour"
+msgstr "Ultima ora"
+
+msgid "Last day"
+msgstr "Ultime 24 ore"
+
+msgid "Last week"
+msgstr "Ultima settimana"
+
+msgid "Custom time range"
+msgstr "Intervallo personalizzato"
+
+msgid "Start time:"
+msgstr "Inizio:"
+
+msgid "End time:"
+msgstr "Fine:"
+
+msgid "Search names or paths..."
+msgstr "Cerca nomi o percorsi..."
+
+msgid "Scanning..."
+msgstr "Analisi in corso..."
+
+msgid "Cancelling..."
+msgstr "Annullamento in corso..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Ricerca annullata. Sono mostrati i risultati già ottenuti."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Impossibile leggere alcuni elementi. Le dimensioni delle cartelle sono valori minimi."
+
+msgid "Scan complete"
+msgstr "Analisi completata"
+
+msgid "No files or folders match this time range."
+msgstr "Nessun file o cartella corrisponde a questo intervallo."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Controlla la cartella di ricerca, i tipi di file e l’intervallo."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Strumenti di sistema non disponibili. Installa o aggiorna ATBCmder e riprova."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Impossibile completare l’analisi. Aggiorna gli strumenti di sistema e riprova."
+
+msgid "Directory not found"
+msgstr "Directory non trovata"
+
+msgid "Permission denied"
+msgstr "Accesso negato"
+
+msgid "Open in File Manager"
+msgstr "Apri nel gestore file"
+
+msgid "The path no longer exists: %s"
+msgstr "Questo percorso non esiste più: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Impossibile aprire il gestore file per: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "File: %d, cartelle: %d; analizzati: %d, ignorati: %d"

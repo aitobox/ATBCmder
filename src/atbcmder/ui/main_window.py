@@ -845,6 +845,7 @@ class MainWindow(QMainWindow):
         self._system_status_panel = None
         self._disk_analyze_panel = None
         self._clean_panel = None
+        self._recent_changes_panel = None
         self._uninstall_panel = None
 
         # ATBSys system status monitoring
@@ -2456,6 +2457,11 @@ class MainWindow(QMainWindow):
         act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
         self.tools_menu.addAction(act_disk_analyze)
         add_act("cm_DiskUsageAnalyzer", act_disk_analyze)
+
+        act_recent_changes = QAction(tr("View Recently Modified Files/Folders..."), self)
+        act_recent_changes.triggered.connect(self.cmd_RecentChanges)
+        self.tools_menu.addAction(act_recent_changes)
+        add_act("cm_RecentChanges", act_recent_changes)
 
         act_clean_system = QAction(tr("Clean System..."), self)
         act_clean_system.setShortcut(QKeySequence("Ctrl+Shift+C"))
@@ -8539,6 +8545,23 @@ class MainWindow(QMainWindow):
         self._disk_analyze_panel.show()
         return self._disk_analyze_panel
 
+    def cmd_RecentChanges(self) -> None:
+        """Open or activate the read-only recent-change search."""
+        self._open_recent_changes_panel()
+
+    def _open_recent_changes_panel(self) -> Any:
+        from .system_tools.recent_changes_panel import RecentChangesPanel
+
+        panel = self._cached_tool_panel("_recent_changes_panel")
+        if panel is not None:
+            panel.raise_()
+            panel.activateWindow()
+            return panel
+        self._recent_changes_panel = RecentChangesPanel(parent=self)
+        self._recent_changes_panel.open_in_panel_requested.connect(self._navigate_to_file)
+        self._recent_changes_panel.show()
+        return self._recent_changes_panel
+
     def cmd_CleanSystem(self) -> None:
         """Open system cleaner dialog."""
         self._open_clean_panel()
@@ -8766,6 +8789,9 @@ class MainWindow(QMainWindow):
                 self._clean_panel.close()
             except Exception:
                 pass
+
+        if self._cached_tool_panel("_recent_changes_panel") is not None:
+            self._recent_changes_panel.close()
 
         if hasattr(self, "_uninstall_panel") and self._uninstall_panel:
             try:

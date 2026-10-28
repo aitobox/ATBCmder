@@ -14184,3 +14184,93 @@ msgstr "Захищені дані"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Сканування завершено. Виберіть елементи для очищення."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Показати нещодавно змінені файли/теки..."
+
+msgid "Recent Changes"
+msgstr "Нещодавні зміни"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Пошук нещодавно змінених файлів і тек із сортуванням за зайнятим місцем."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Враховується час зміни самої теки або файлів безпосередньо в ній. Розмір охоплює весь вміст."
+
+msgid "Folders"
+msgstr "Теки"
+
+msgid "Size on disk"
+msgstr "Зайнято на диску"
+
+msgid "Matched modification time"
+msgstr "Відповідний час зміни"
+
+msgid "Complete"
+msgstr "Повністю"
+
+msgid "Last hour"
+msgstr "Остання година"
+
+msgid "Last day"
+msgstr "Остання доба"
+
+msgid "Last week"
+msgstr "Останній тиждень"
+
+msgid "Custom time range"
+msgstr "Власний період"
+
+msgid "Start time:"
+msgstr "Початок:"
+
+msgid "End time:"
+msgstr "Кінець:"
+
+msgid "Search names or paths..."
+msgstr "Пошук за назвою або шляхом..."
+
+msgid "Scanning..."
+msgstr "Сканування..."
+
+msgid "Cancelling..."
+msgstr "Скасування..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Пошук скасовано. Показано вже отримані результати."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Деякі об’єкти не вдалося прочитати. Розміри тек — мінімальні відомі значення."
+
+msgid "Scan complete"
+msgstr "Сканування завершено"
+
+msgid "No files or folders match this time range."
+msgstr "За цей період файлів і тек не знайдено."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Перевірте теку пошуку, типи файлів і період."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Системні інструменти недоступні. Установіть або оновіть ATBCmder і повторіть спробу."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Не вдалося завершити сканування. Оновіть системні інструменти й повторіть спробу."
+
+msgid "Directory not found"
+msgstr "Каталог не знайдено"
+
+msgid "Permission denied"
+msgstr "Доступ заборонено"
+
+msgid "Open in File Manager"
+msgstr "Відкрити у файловому менеджері"
+
+msgid "The path no longer exists: %s"
+msgstr "Цей шлях більше не існує: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Не вдалося відкрити файловий менеджер для: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Файли: %d, теки: %d; перевірено: %d, пропущено: %d"

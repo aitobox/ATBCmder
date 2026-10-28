@@ -14233,3 +14233,93 @@ msgstr "Защищённые данные"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Сканирование завершено. Выберите элементы для очистки."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Показать недавно изменённые файлы/папки..."
+
+msgid "Recent Changes"
+msgstr "Недавние изменения"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Поиск недавно изменённых файлов и папок с сортировкой по занятому месту."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Учитывается время изменения самой папки или файлов непосредственно в ней. Размер включает всё содержимое."
+
+msgid "Folders"
+msgstr "Папки"
+
+msgid "Size on disk"
+msgstr "Занято на диске"
+
+msgid "Matched modification time"
+msgstr "Подходящее время изменения"
+
+msgid "Complete"
+msgstr "Полностью"
+
+msgid "Last hour"
+msgstr "Последний час"
+
+msgid "Last day"
+msgstr "Последние сутки"
+
+msgid "Last week"
+msgstr "Последняя неделя"
+
+msgid "Custom time range"
+msgstr "Заданный период"
+
+msgid "Start time:"
+msgstr "Начало:"
+
+msgid "End time:"
+msgstr "Конец:"
+
+msgid "Search names or paths..."
+msgstr "Поиск по имени или пути..."
+
+msgid "Scanning..."
+msgstr "Сканирование..."
+
+msgid "Cancelling..."
+msgstr "Отмена..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Поиск отменён. Показаны уже полученные результаты."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Некоторые объекты не удалось прочитать. Размеры папок — минимальные известные значения."
+
+msgid "Scan complete"
+msgstr "Сканирование завершено"
+
+msgid "No files or folders match this time range."
+msgstr "За этот период файлы и папки не найдены."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Проверьте папку поиска, типы файлов и период."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Системные инструменты недоступны. Установите или обновите ATBCmder и повторите попытку."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Не удалось завершить сканирование. Обновите системные инструменты и повторите попытку."
+
+msgid "Directory not found"
+msgstr "Каталог не найден"
+
+msgid "Permission denied"
+msgstr "Доступ запрещён"
+
+msgid "Open in File Manager"
+msgstr "Открыть в файловом менеджере"
+
+msgid "The path no longer exists: %s"
+msgstr "Этот путь больше не существует: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Не удалось открыть файловый менеджер для: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Файлы: %d, папки: %d; проверено: %d, пропущено: %d"

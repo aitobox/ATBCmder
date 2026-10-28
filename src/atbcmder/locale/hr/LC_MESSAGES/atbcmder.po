@@ -14192,3 +14192,93 @@ msgstr "Zaštićeni podaci"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Pregled je dovršen. Odaberite stavke za čišćenje."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Prikaži nedavno izmijenjene datoteke/mape..."
+
+msgid "Recent Changes"
+msgstr "Nedavne promjene"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Pronađi nedavno izmijenjene datoteke i mape, poredane prema zauzeću diska."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Gleda se vrijeme izmjene mape ili datoteka izravno u njoj. Veličina uključuje sav sadržaj."
+
+msgid "Folders"
+msgstr "Mape"
+
+msgid "Size on disk"
+msgstr "Zauzeće diska"
+
+msgid "Matched modification time"
+msgstr "Odgovarajuće vrijeme izmjene"
+
+msgid "Complete"
+msgstr "Potpuno"
+
+msgid "Last hour"
+msgstr "Posljednji sat"
+
+msgid "Last day"
+msgstr "Posljednja 24 sata"
+
+msgid "Last week"
+msgstr "Posljednji tjedan"
+
+msgid "Custom time range"
+msgstr "Prilagođeno razdoblje"
+
+msgid "Start time:"
+msgstr "Početak:"
+
+msgid "End time:"
+msgstr "Završetak:"
+
+msgid "Search names or paths..."
+msgstr "Pretraži nazive ili putanje..."
+
+msgid "Scanning..."
+msgstr "Skeniranje..."
+
+msgid "Cancelling..."
+msgstr "Otkazivanje..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Pretraga je otkazana. Prikazuju se dosadašnji rezultati."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Neke stavke nije moguće pročitati. Veličine mapa su donje granice."
+
+msgid "Scan complete"
+msgstr "Skeniranje dovršeno"
+
+msgid "No files or folders match this time range."
+msgstr "Nema datoteka ni mapa za ovo razdoblje."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Provjerite mapu pretrage, vrste datoteka i razdoblje."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Alati sustava nisu dostupni. Instalirajte ili ažurirajte ATBCmder pa pokušajte ponovno."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Skeniranje nije dovršeno. Ažurirajte alate sustava pa pokušajte ponovno."
+
+msgid "Directory not found"
+msgstr "Direktorij nije pronađen"
+
+msgid "Permission denied"
+msgstr "Pristup odbijen"
+
+msgid "Open in File Manager"
+msgstr "Otvori u upravitelju datoteka"
+
+msgid "The path no longer exists: %s"
+msgstr "Ova putanja više ne postoji: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Nije moguće otvoriti upravitelj datoteka za: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Datoteke: %d, mape: %d; skenirano: %d, preskočeno: %d"

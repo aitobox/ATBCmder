@@ -13814,3 +13814,93 @@ msgstr "보호된 데이터"
 
 msgid "Scan completed. Select items to clean."
 msgstr "스캔이 완료되었습니다. 정리할 항목을 선택하세요."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "최근 수정한 파일/폴더 보기..."
+
+msgid "Recent Changes"
+msgstr "최근 수정 항목"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "최근 수정한 파일과 폴더를 찾아 디스크 사용량이 큰 순서로 표시합니다."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "폴더 자체나 바로 아래 파일의 수정 시간으로 찾습니다. 크기에는 모든 하위 내용이 포함됩니다."
+
+msgid "Folders"
+msgstr "폴더"
+
+msgid "Size on disk"
+msgstr "디스크 사용량"
+
+msgid "Matched modification time"
+msgstr "조건에 맞는 수정 시간"
+
+msgid "Complete"
+msgstr "완료"
+
+msgid "Last hour"
+msgstr "최근 1시간"
+
+msgid "Last day"
+msgstr "최근 1일"
+
+msgid "Last week"
+msgstr "최근 1주"
+
+msgid "Custom time range"
+msgstr "기간 지정"
+
+msgid "Start time:"
+msgstr "시작 시간:"
+
+msgid "End time:"
+msgstr "종료 시간:"
+
+msgid "Search names or paths..."
+msgstr "이름 또는 경로 검색..."
+
+msgid "Scanning..."
+msgstr "검사 중..."
+
+msgid "Cancelling..."
+msgstr "취소 중..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "검색을 취소했습니다. 지금까지 찾은 결과를 표시합니다."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "일부 항목을 읽지 못했습니다. 폴더 크기는 확인된 최소값입니다."
+
+msgid "Scan complete"
+msgstr "검사 완료"
+
+msgid "No files or folders match this time range."
+msgstr "이 기간에 해당하는 파일이나 폴더가 없습니다."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "검색 폴더, 파일 유형 및 기간을 확인하세요."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "시스템 도구를 사용할 수 없습니다. ATBCmder를 설치하거나 업데이트한 후 다시 시도하세요."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "검사를 완료하지 못했습니다. 시스템 도구를 업데이트한 후 다시 시도하세요."
+
+msgid "Directory not found"
+msgstr "디렉터리를 찾을 수 없음"
+
+msgid "Permission denied"
+msgstr "접근 권한 없음"
+
+msgid "Open in File Manager"
+msgstr "파일 관리자에서 열기"
+
+msgid "The path no longer exists: %s"
+msgstr "이 경로는 더 이상 존재하지 않습니다: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "이 경로의 파일 관리자를 열 수 없습니다: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "파일: %d, 폴더: %d, 검사: %d, 건너뜀: %d"

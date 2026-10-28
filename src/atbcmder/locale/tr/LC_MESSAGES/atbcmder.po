@@ -14192,3 +14192,93 @@ msgstr "Korunan veriler"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Tarama tamamlandı. Temizlenecek öğeleri seçin."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Son değiştirilen dosyaları/klasörleri görüntüle..."
+
+msgid "Recent Changes"
+msgstr "Son değişiklikler"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Son değiştirilen dosya ve klasörleri bulup disk kullanımına göre sıralayın."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Klasörün kendi değişiklik zamanı veya doğrudan içerdiği dosyalar esas alınır. Boyut tüm içeriği kapsar."
+
+msgid "Folders"
+msgstr "Klasörler"
+
+msgid "Size on disk"
+msgstr "Disk kullanımı"
+
+msgid "Matched modification time"
+msgstr "Eşleşen değişiklik zamanı"
+
+msgid "Complete"
+msgstr "Tam"
+
+msgid "Last hour"
+msgstr "Son bir saat"
+
+msgid "Last day"
+msgstr "Son 24 saat"
+
+msgid "Last week"
+msgstr "Son bir hafta"
+
+msgid "Custom time range"
+msgstr "Özel zaman aralığı"
+
+msgid "Start time:"
+msgstr "Başlangıç:"
+
+msgid "End time:"
+msgstr "Bitiş:"
+
+msgid "Search names or paths..."
+msgstr "Ad veya yol ara..."
+
+msgid "Scanning..."
+msgstr "Taranıyor..."
+
+msgid "Cancelling..."
+msgstr "İptal ediliyor..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Arama iptal edildi. Bulunan sonuçlar gösteriliyor."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Bazı öğeler okunamadı. Klasör boyutları bilinen alt sınırlardır."
+
+msgid "Scan complete"
+msgstr "Tarama tamamlandı"
+
+msgid "No files or folders match this time range."
+msgstr "Bu zaman aralığıyla eşleşen dosya veya klasör yok."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Arama klasörünü, dosya türlerini ve zaman aralığını kontrol edin."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Sistem araçları kullanılamıyor. ATBCmder uygulamasını yükleyin veya güncelleyin ve yeniden deneyin."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Tarama tamamlanamadı. Sistem araçlarını güncelleyip yeniden deneyin."
+
+msgid "Directory not found"
+msgstr "Dizin bulunamadı"
+
+msgid "Permission denied"
+msgstr "Erişim reddedildi"
+
+msgid "Open in File Manager"
+msgstr "Dosya yöneticisinde aç"
+
+msgid "The path no longer exists: %s"
+msgstr "Bu yol artık mevcut değil: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Bu yol için dosya yöneticisi açılamadı: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Dosyalar: %d, klasörler: %d; taranan: %d, atlanan: %d"

@@ -14159,3 +14159,93 @@ msgstr "Chráněná data"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Skenování dokončeno. Vyberte položky k vyčištění."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Zobrazit nedávno změněné soubory/složky..."
+
+msgid "Recent Changes"
+msgstr "Nedávné změny"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Vyhledat nedávno změněné soubory a složky seřazené podle místa na disku."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Rozhoduje čas změny složky nebo souborů přímo v ní. Velikost zahrnuje celý obsah."
+
+msgid "Folders"
+msgstr "Složky"
+
+msgid "Size on disk"
+msgstr "Místo na disku"
+
+msgid "Matched modification time"
+msgstr "Odpovídající čas změny"
+
+msgid "Complete"
+msgstr "Úplné"
+
+msgid "Last hour"
+msgstr "Poslední hodina"
+
+msgid "Last day"
+msgstr "Posledních 24 hodin"
+
+msgid "Last week"
+msgstr "Poslední týden"
+
+msgid "Custom time range"
+msgstr "Vlastní období"
+
+msgid "Start time:"
+msgstr "Začátek:"
+
+msgid "End time:"
+msgstr "Konec:"
+
+msgid "Search names or paths..."
+msgstr "Hledat názvy nebo cesty..."
+
+msgid "Scanning..."
+msgstr "Prohledávání..."
+
+msgid "Cancelling..."
+msgstr "Rušení..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Hledání bylo zrušeno. Zobrazují se dosavadní výsledky."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Některé položky nelze přečíst. Velikosti složek jsou dolní odhady."
+
+msgid "Scan complete"
+msgstr "Prohledávání dokončeno"
+
+msgid "No files or folders match this time range."
+msgstr "Tomuto období neodpovídají žádné soubory ani složky."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Zkontrolujte složku hledání, typy souborů a období."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Systémové nástroje nejsou dostupné. Nainstalujte nebo aktualizujte ATBCmder a zkuste to znovu."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Prohledávání nelze dokončit. Aktualizujte systémové nástroje a zkuste to znovu."
+
+msgid "Directory not found"
+msgstr "Adresář nenalezen"
+
+msgid "Permission denied"
+msgstr "Přístup odepřen"
+
+msgid "Open in File Manager"
+msgstr "Otevřít ve správci souborů"
+
+msgid "The path no longer exists: %s"
+msgstr "Tato cesta již neexistuje: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Nelze otevřít správce souborů pro: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Soubory: %d, složky: %d; prohledáno: %d, přeskočeno: %d"

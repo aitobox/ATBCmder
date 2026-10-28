@@ -14215,3 +14215,93 @@ msgstr "Абароненыя даныя"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Сканаванне завершана. Выберыце элементы для ачысткі."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Паказаць нядаўна змененыя файлы/папкі..."
+
+msgid "Recent Changes"
+msgstr "Нядаўнія змены"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Пошук нядаўна змененых файлаў і папак з сартаваннем паводле занятай прасторы."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Улічваецца час змены самой папкі або файлаў непасрэдна ў ёй. Памер уключае ўсё змесціва."
+
+msgid "Folders"
+msgstr "Папкі"
+
+msgid "Size on disk"
+msgstr "Занята на дыску"
+
+msgid "Matched modification time"
+msgstr "Адпаведны час змены"
+
+msgid "Complete"
+msgstr "Поўнасцю"
+
+msgid "Last hour"
+msgstr "Апошняя гадзіна"
+
+msgid "Last day"
+msgstr "Апошнія суткі"
+
+msgid "Last week"
+msgstr "Апошні тыдзень"
+
+msgid "Custom time range"
+msgstr "Адвольны перыяд"
+
+msgid "Start time:"
+msgstr "Пачатак:"
+
+msgid "End time:"
+msgstr "Канец:"
+
+msgid "Search names or paths..."
+msgstr "Пошук паводле назвы або шляху..."
+
+msgid "Scanning..."
+msgstr "Сканаванне..."
+
+msgid "Cancelling..."
+msgstr "Скасаванне..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Пошук скасаваны. Паказаны ўжо атрыманыя вынікі."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Некаторыя аб’екты не ўдалося прачытаць. Памеры папак — мінімальныя вядомыя значэнні."
+
+msgid "Scan complete"
+msgstr "Сканаванне завершана"
+
+msgid "No files or folders match this time range."
+msgstr "За гэты перыяд файлы і папкі не знойдзены."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Праверце папку пошуку, тыпы файлаў і перыяд."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Сістэмныя інструменты недаступныя. Усталюйце або абнавіце ATBCmder і паўтарыце спробу."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Не ўдалося завяршыць сканаванне. Абнавіце сістэмныя інструменты і паўтарыце спробу."
+
+msgid "Directory not found"
+msgstr "Каталог не знойдзены"
+
+msgid "Permission denied"
+msgstr "Доступ забаронены"
+
+msgid "Open in File Manager"
+msgstr "Адкрыць у файлавым менеджары"
+
+msgid "The path no longer exists: %s"
+msgstr "Гэты шлях больш не існуе: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Не ўдалося адкрыць файлавы менеджар для: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Файлы: %d, папкі: %d; праверана: %d, прапушчана: %d"

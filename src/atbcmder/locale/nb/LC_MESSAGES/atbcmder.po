@@ -14138,3 +14138,93 @@ msgstr "Beskyttede data"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Skanningen er fullført. Velg elementene som skal ryddes."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Vis nylig endrede filer/mapper..."
+
+msgid "Recent Changes"
+msgstr "Nylige endringer"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Finn nylig endrede filer og mapper, sortert etter diskbruk."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Mapper treffes ut fra egen endringstid eller filer direkte i dem. Størrelsen inkluderer alt innhold."
+
+msgid "Folders"
+msgstr "Mapper"
+
+msgid "Size on disk"
+msgstr "Diskbruk"
+
+msgid "Matched modification time"
+msgstr "Samsvarende endringstid"
+
+msgid "Complete"
+msgstr "Fullstendig"
+
+msgid "Last hour"
+msgstr "Siste time"
+
+msgid "Last day"
+msgstr "Siste døgn"
+
+msgid "Last week"
+msgstr "Siste uke"
+
+msgid "Custom time range"
+msgstr "Egendefinert tidsrom"
+
+msgid "Start time:"
+msgstr "Starttid:"
+
+msgid "End time:"
+msgstr "Sluttid:"
+
+msgid "Search names or paths..."
+msgstr "Søk etter navn eller stier..."
+
+msgid "Scanning..."
+msgstr "Skanner..."
+
+msgid "Cancelling..."
+msgstr "Avbryter..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Søket er avbrutt. Resultatene som er funnet, vises."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Noen elementer kunne ikke leses. Mappestørrelsene er minimumsverdier."
+
+msgid "Scan complete"
+msgstr "Skanning fullført"
+
+msgid "No files or folders match this time range."
+msgstr "Ingen filer eller mapper samsvarer med dette tidsrommet."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Kontroller søkemappen, filtypene og tidsrommet."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Systemverktøyene er utilgjengelige. Installer eller oppdater ATBCmder og prøv igjen."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Skanningen kunne ikke fullføres. Oppdater systemverktøyene og prøv igjen."
+
+msgid "Directory not found"
+msgstr "Mappen ble ikke funnet"
+
+msgid "Permission denied"
+msgstr "Ingen tilgang"
+
+msgid "Open in File Manager"
+msgstr "Åpne i filbehandler"
+
+msgid "The path no longer exists: %s"
+msgstr "Denne stien finnes ikke lenger: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Kunne ikke åpne filbehandleren for: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Filer: %d, mapper: %d; skannet: %d, hoppet over: %d"

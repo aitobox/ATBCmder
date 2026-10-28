@@ -11397,3 +11397,93 @@ msgstr "بيانات محمية"
 
 msgid "Scan completed. Select items to clean."
 msgstr "اكتمل الفحص. حدد العناصر المراد تنظيفها."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "عرض الملفات/المجلدات المعدلة مؤخرًا..."
+
+msgid "Recent Changes"
+msgstr "التغييرات الأخيرة"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "ابحث عن الملفات والمجلدات المعدلة مؤخرًا، مرتبة حسب المساحة المستخدمة على القرص."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "تتم المطابقة حسب وقت تعديل المجلد نفسه أو الملفات الموجودة فيه مباشرة. يشمل الحجم جميع محتوياته."
+
+msgid "Folders"
+msgstr "المجلدات"
+
+msgid "Size on disk"
+msgstr "المساحة على القرص"
+
+msgid "Matched modification time"
+msgstr "وقت التعديل المطابق"
+
+msgid "Complete"
+msgstr "مكتمل"
+
+msgid "Last hour"
+msgstr "الساعة الماضية"
+
+msgid "Last day"
+msgstr "آخر 24 ساعة"
+
+msgid "Last week"
+msgstr "الأسبوع الماضي"
+
+msgid "Custom time range"
+msgstr "فترة مخصصة"
+
+msgid "Start time:"
+msgstr "وقت البدء:"
+
+msgid "End time:"
+msgstr "وقت الانتهاء:"
+
+msgid "Search names or paths..."
+msgstr "البحث بالأسماء أو المسارات..."
+
+msgid "Scanning..."
+msgstr "جارٍ الفحص..."
+
+msgid "Cancelling..."
+msgstr "جارٍ الإلغاء..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "أُلغي البحث. تُعرض النتائج التي تم العثور عليها."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "تعذرت قراءة بعض العناصر. أحجام المجلدات هي الحد الأدنى المعروف."
+
+msgid "Scan complete"
+msgstr "اكتمل الفحص"
+
+msgid "No files or folders match this time range."
+msgstr "لا توجد ملفات أو مجلدات تطابق هذه الفترة."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "تحقق من مجلد البحث وأنواع الملفات والفترة الزمنية."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "أدوات النظام غير متاحة. ثبّت ATBCmder أو حدّثه ثم أعد المحاولة."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "تعذر إكمال الفحص. حدّث أدوات النظام ثم أعد المحاولة."
+
+msgid "Directory not found"
+msgstr "المجلد غير موجود"
+
+msgid "Permission denied"
+msgstr "رُفض الوصول"
+
+msgid "Open in File Manager"
+msgstr "فتح في مدير الملفات"
+
+msgid "The path no longer exists: %s"
+msgstr "لم يعد هذا المسار موجودًا: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "تعذر فتح مدير الملفات لهذا المسار: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "الملفات: %d، المجلدات: %d؛ المفحوصة: %d، المتخطاة: %d"

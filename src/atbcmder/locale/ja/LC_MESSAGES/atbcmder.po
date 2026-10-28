@@ -13827,3 +13827,93 @@ msgstr "保護されたデータ"
 
 msgid "Scan completed. Select items to clean."
 msgstr "スキャンが完了しました。削除する項目を選択してください。"
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "最近変更されたファイル／フォルダーを表示..."
+
+msgid "Recent Changes"
+msgstr "最近の変更"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "最近変更されたファイルとフォルダーを検索し、ディスク使用量の大きい順に表示します。"
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "フォルダー自体または直下のファイルの更新日時で検索します。サイズには配下の内容すべてを含みます。"
+
+msgid "Folders"
+msgstr "フォルダー"
+
+msgid "Size on disk"
+msgstr "ディスク使用量"
+
+msgid "Matched modification time"
+msgstr "条件に一致する更新日時"
+
+msgid "Complete"
+msgstr "完了"
+
+msgid "Last hour"
+msgstr "過去1時間"
+
+msgid "Last day"
+msgstr "過去1日"
+
+msgid "Last week"
+msgstr "過去1週間"
+
+msgid "Custom time range"
+msgstr "期間を指定"
+
+msgid "Start time:"
+msgstr "開始日時："
+
+msgid "End time:"
+msgstr "終了日時："
+
+msgid "Search names or paths..."
+msgstr "名前またはパスを検索..."
+
+msgid "Scanning..."
+msgstr "スキャン中..."
+
+msgid "Cancelling..."
+msgstr "キャンセル中..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "検索をキャンセルしました。取得済みの結果を表示しています。"
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "一部の項目を読み取れませんでした。フォルダーのサイズは確認できた最小値です。"
+
+msgid "Scan complete"
+msgstr "スキャン完了"
+
+msgid "No files or folders match this time range."
+msgstr "この期間に一致するファイルやフォルダーはありません。"
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "検索先、ファイルの種類、期間を確認してください。"
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "システムツールを利用できません。ATBCmder をインストールまたは更新して再試行してください。"
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "スキャンを完了できませんでした。システムツールを更新して再試行してください。"
+
+msgid "Directory not found"
+msgstr "ディレクトリが見つかりません"
+
+msgid "Permission denied"
+msgstr "アクセス権がありません"
+
+msgid "Open in File Manager"
+msgstr "ファイルマネージャーで開く"
+
+msgid "The path no longer exists: %s"
+msgstr "このパスは存在しなくなりました：%s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "このパスのファイルマネージャーを開けません：%s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "ファイル：%d、フォルダー：%d、確認済み：%d、スキップ：%d"

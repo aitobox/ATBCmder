@@ -1,0 +1,525 @@
+"""Read-only recent-change search with immediate-parent matching and full sizes."""
+from __future__ import annotations
+
+import os
+import sys
+from collections import deque
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from PySide6.QtCore import (
+    QAbstractTableModel, QDateTime, QLocale, QModelIndex, QProcess,
+    QSortFilterProxyModel, Qt, QTimer, QUrl, Signal,
+)
+from PySide6.QtGui import QCloseEvent, QDesktopServices
+from PySide6.QtWidgets import (
+    QAbstractItemView, QCheckBox, QComboBox, QDateTimeEdit, QDialog,
+    QFileDialog, QFileIconProvider, QFrame, QGridLayout, QHBoxLayout,
+    QHeaderView, QLabel, QLineEdit, QMessageBox, QProgressBar, QPushButton,
+    QSizePolicy, QTreeView, QVBoxLayout, QWidget,
+)
+
+from atbcmder.core.atbsys.bridge import AtbSysBridge
+from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
+from atbcmder.core.atbsys.schemas import format_bytes
+from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.utils.path_utils import expand_user, real_home
+
+
+class RecentResultsModel(QAbstractTableModel):
+    """Store lightweight rows; numeric sort keys never use formatted sizes."""
+
+    SORT_ROLE = Qt.ItemDataRole.UserRole + 1
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.entries: list[RecentEntry] = []
+        self._icons = QFileIconProvider()
+        self._sort_column = 2
+        self._sort_order = Qt.SortOrder.DescendingOrder
+
+    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        return 0 if parent.isValid() else len(self.entries)
+
+    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        return 6
+
+    def headerData(self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
+        headers = [tr("Name"), tr("Type"), tr("Size on disk"), tr("Matched modification time"), tr("Path"), tr("Status")]
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole and 0 <= section < len(headers):
+            return headers[section]
+        return None
+
+    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
+        if not index.isValid() or not 0 <= index.row() < len(self.entries):
+            return None
+        entry = self.entries[index.row()]
+        col = index.column()
+        if role == Qt.ItemDataRole.UserRole:
+            return entry.path
+        if role == self.SORT_ROLE:
+            return self.sort_value(entry, col)
+        if role == Qt.ItemDataRole.ToolTipRole:
+            if col == 3 and entry.is_dir:
+                return tr("Folders match their own timestamp or directly contained files. Sizes include all contents.")
+            if entry.scan_status != "complete" and col in (2, 5):
+                return tr("Some items could not be read. Folder sizes are lower bounds.")
+            return entry.path
+        if role == Qt.ItemDataRole.DecorationRole and col == 0:
+            kind = QFileIconProvider.IconType.Folder if entry.is_dir else QFileIconProvider.IconType.File
+            return self._icons.icon(kind)
+        if role == Qt.ItemDataRole.TextAlignmentRole and col == 2:
+            return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        if role == Qt.ItemDataRole.DisplayRole:
+            if col == 0:
+                return os.path.basename(entry.path)
+            if col == 1:
+                return tr("Folder") if entry.is_dir else tr("File")
+            if col == 2:
+                prefix = "≥ " if entry.scan_status != "complete" else ""
+                return prefix + format_bytes(entry.disk_bytes)
+            if col == 3:
+                stamp = QDateTime.fromMSecsSinceEpoch(int(entry.matched_time.timestamp() * 1000))
+                return QLocale().toString(stamp, QLocale.FormatType.ShortFormat)
+            if col == 4:
+                return entry.path
+            if col == 5:
+                return tr("Complete") if entry.scan_status == "complete" else tr("Scan incomplete")
+        return None
+
+    def append_entries(self, entries: list[RecentEntry]) -> None:
+        if entries:
+            start = len(self.entries)
+            self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
+            self.entries.extend(entries)
+            self.endInsertRows()
+            self.sort(self._sort_column, self._sort_order)
+
+    @staticmethod
+    def sort_value(entry: RecentEntry, column: int) -> str | int | float:
+        """Compute only the active column's key, without Qt variant conversions."""
+        if column == 0:
+            return os.path.basename(entry.path).casefold()
+        if column == 1:
+            return int(entry.is_dir)
+        if column == 2:
+            return entry.disk_bytes
+        if column == 3:
+            return entry.matched_time.timestamp()
+        if column == 4:
+            return entry.path.casefold()
+        return entry.scan_status
+
+    def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
+        """Sort Python rows in bulk and keep selections attached to their paths."""
+        self._sort_column, self._sort_order = column, order
+        if not 0 <= column < 6 or len(self.entries) < 2:
+            return
+        self.layoutAboutToBeChanged.emit()
+        previous = self.persistentIndexList()
+        selected = [(self.entries[index.row()], index.column()) for index in previous]
+        self.entries.sort(key=lambda entry: self.sort_value(entry, column), reverse=order == Qt.SortOrder.DescendingOrder)
+        if previous:
+            rows = {id(entry): row for row, entry in enumerate(self.entries)}
+            self.changePersistentIndexList(previous, [self.index(rows[id(entry)], col) for entry, col in selected])
+        self.layoutChanged.emit()
+
+    def clear(self) -> None:
+        self.beginResetModel()
+        self.entries.clear()
+        self.endResetModel()
+
+    def retranslate_ui(self) -> None:
+        self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, 5)
+        if self.entries:
+            self.dataChanged.emit(self.index(0, 0), self.index(len(self.entries) - 1, 5))
+
+
+class RecentFilter(QSortFilterProxyModel):
+    """Use native path filtering and delegate sorting to the lightweight model."""
+
+    def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
+        # Keep the proxy in source order. Native per-comparison data callbacks
+        # repeatedly sort the entire growing stream and make large scans stall.
+        model = self.sourceModel()
+        if model is not None:
+            model.sort(column, order)
+
+
+class RecentChangesPanel(QDialog):
+    """Non-modal search dialog, with no file modification or deletion actions."""
+
+    open_in_panel_requested = Signal(str)
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        self.resize(1020, 680)
+        self.setMinimumSize(720, 480)
+        self._bridge = AtbSysBridge.instance()
+        self._scanning = False
+        self._closed = False
+        self._state = "ready"
+        self._error_code = ""
+        self._summary = RecentSummary()
+        self._progress_path = ""
+        self._received_files = 0
+        self._received_folders = 0
+        self._pending: deque[RecentEntry] = deque()
+        self._init_ui()
+        self._bridge.recent_items.connect(self._on_items)
+        self._bridge.recent_progress.connect(self._on_progress)
+        self._bridge.recent_finished.connect(self._on_finished)
+        self._bridge.recent_error.connect(self._on_error)
+        self.retranslate_ui()
+
+    def _init_ui(self) -> None:
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(14, 14, 14, 14)
+        layout.setSpacing(10)
+        self.description = QLabel(self)
+        self.description.setWordWrap(True)
+        layout.addWidget(self.description)
+        self.conditions = QWidget(self)
+        grid = QGridLayout(self.conditions)
+        grid.setContentsMargins(0, 0, 0, 0)
+        self.path_label = QLabel(self.conditions)
+        self.path_edit = QLineEdit(real_home(), self.conditions)
+        self.path_label.setBuddy(self.path_edit)
+        self.browse_button = QPushButton(self.conditions)
+        self.browse_button.clicked.connect(self._browse)
+        grid.addWidget(self.path_label, 0, 0)
+        grid.addWidget(self.path_edit, 0, 1, 1, 4)
+        grid.addWidget(self.browse_button, 0, 5)
+        self.files_check = QCheckBox(self.conditions)
+        self.folders_check = QCheckBox(self.conditions)
+        self.files_check.setChecked(True)
+        self.folders_check.setChecked(True)
+        self.preset = QComboBox(self.conditions)
+        for key in ("hour", "day", "week", "custom"):
+            self.preset.addItem("", key)
+        self.preset.setCurrentIndex(1)
+        grid.addWidget(self.files_check, 1, 1)
+        grid.addWidget(self.folders_check, 1, 2)
+        grid.addWidget(self.preset, 1, 3, 1, 3)
+        self.custom_range = QWidget(self.conditions)
+        custom = QHBoxLayout(self.custom_range)
+        custom.setContentsMargins(0, 0, 0, 0)
+        self.start_label, self.end_label = QLabel(self.custom_range), QLabel(self.custom_range)
+        now = QDateTime.currentDateTime()
+        self.start_time, self.end_time = QDateTimeEdit(now.addSecs(-86400)), QDateTimeEdit(now)
+        for edit in (self.start_time, self.end_time):
+            edit.setCalendarPopup(True)
+            edit.setDisplayFormat("yyyy-MM-dd HH:mm:ss")
+            edit.dateTimeChanged.connect(self._validate)
+        self.start_label.setBuddy(self.start_time)
+        self.end_label.setBuddy(self.end_time)
+        self.start_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        self.end_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
+        for widget in (self.start_label, self.start_time, self.end_label, self.end_time):
+            custom.addWidget(widget, 1 if isinstance(widget, QDateTimeEdit) else 0)
+        grid.addWidget(self.custom_range, 2, 1, 1, 5)
+        self.custom_range.hide()
+        grid.setColumnStretch(4, 1)
+        self.preset.currentIndexChanged.connect(self._preset_changed)
+        self.path_edit.textChanged.connect(self._validate)
+        self.files_check.toggled.connect(self._validate)
+        self.folders_check.toggled.connect(self._validate)
+        layout.addWidget(self.conditions)
+        self.rule_label = QLabel(self)
+        self.rule_label.setWordWrap(True)
+        layout.addWidget(self.rule_label)
+        self.search = QLineEdit(self)
+        self.search.setClearButtonEnabled(True)
+        layout.addWidget(self.search)
+        self.model = RecentResultsModel(self)
+        self.proxy = RecentFilter(self)
+        self.proxy.setSourceModel(self.model)
+        self.proxy.setSortRole(RecentResultsModel.SORT_ROLE)
+        self.proxy.setFilterKeyColumn(4)
+        self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.search.textChanged.connect(self.proxy.setFilterFixedString)
+        self.tree = QTreeView(self)
+        self.tree.setModel(self.proxy)
+        self.tree.setRootIsDecorated(False)
+        self.tree.setUniformRowHeights(True)
+        self.tree.setAlternatingRowColors(True)
+        self.tree.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.tree.setSortingEnabled(True)
+        self.tree.sortByColumn(2, Qt.SortOrder.DescendingOrder)
+        self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.tree.header().setStretchLastSection(False)
+        self.tree.header().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        for column, width in ((0, 170), (1, 65), (2, 105), (3, 150), (5, 100)):
+            self.tree.setColumnWidth(column, width)
+        self.tree.selectionModel().currentChanged.connect(self._selection_changed)
+        self.tree.doubleClicked.connect(self._reveal_selected)
+        layout.addWidget(self.tree, 1)
+        progress_frame = QFrame(self)
+        progress_frame.setFrameShape(QFrame.Shape.StyledPanel)
+        progress_layout = QVBoxLayout(progress_frame)
+        self.status_label = QLabel(self)
+        self.status_label.setWordWrap(True)
+        progress_layout.addWidget(self.status_label)
+        self.path_status = QLabel(self)
+        self.path_status.setTextFormat(Qt.TextFormat.PlainText)
+        self.path_status.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        progress_layout.addWidget(self.path_status)
+        self.progress_bar = QProgressBar(self)
+        self.progress_bar.setTextVisible(False)
+        self.progress_bar.setFixedHeight(12)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        progress_layout.addWidget(self.progress_bar)
+        layout.addWidget(progress_frame)
+        self.summary_label = QLabel(self)
+        self.summary_label.setWordWrap(True)
+        layout.addWidget(self.summary_label)
+        actions = QHBoxLayout()
+        self.permission_button = QPushButton(self)
+        self.permission_button.clicked.connect(self._grant_access)
+        self.permission_button.hide()
+        actions.addWidget(self.permission_button)
+        actions.addStretch()
+        self.btn_reveal_finder = QPushButton(self)
+        self.btn_reveal_finder.clicked.connect(self._reveal_selected)
+        self.btn_open_in_panel = QPushButton(self)
+        self.btn_open_in_panel.clicked.connect(self._open_in_panel)
+        actions.addWidget(self.btn_reveal_finder)
+        actions.addWidget(self.btn_open_in_panel)
+        layout.addLayout(actions)
+        buttons = QHBoxLayout()
+        buttons.addStretch()
+        self.scan_button = QPushButton(self)
+        self.scan_button.clicked.connect(self.start_scan)
+        self.cancel_button = QPushButton(self)
+        self.cancel_button.clicked.connect(self._cancel)
+        self.cancel_button.setEnabled(False)
+        self.close_button = QPushButton(self)
+        self.close_button.clicked.connect(self.close)
+        for widget in (self.scan_button, self.cancel_button, self.close_button):
+            buttons.addWidget(widget)
+        layout.addLayout(buttons)
+        self._flush_timer = QTimer(self)
+        self._flush_timer.setInterval(150)
+        self._flush_timer.timeout.connect(self._flush_rows)
+        self._selection_changed()
+
+    def build_query(self) -> RecentQuery:
+        raw = self.path_edit.text().strip()
+        if not raw or "://" in raw:
+            raise ValueError("invalid root")
+        root = os.path.abspath(expand_user(raw))
+        if self.preset.currentData() == "custom":
+            since = datetime.fromtimestamp(self.start_time.dateTime().toMSecsSinceEpoch() / 1000, timezone.utc)
+            until = datetime.fromtimestamp(self.end_time.dateTime().toMSecsSinceEpoch() / 1000, timezone.utc)
+        else:
+            until = datetime.now(timezone.utc)
+            since = until - timedelta(hours={"hour": 1, "day": 24, "week": 168}[self.preset.currentData()])
+        query = RecentQuery(root, since, until, self.files_check.isChecked(), self.folders_check.isChecked())
+        query.arguments()
+        return query
+
+    def _validate(self) -> None:
+        try:
+            self.build_query()
+            valid = True
+        except ValueError:
+            valid = False
+        self.scan_button.setEnabled(valid and not self._scanning)
+        self.scan_button.setToolTip("" if valid else tr("Please check the search directory, file types, and time range."))
+
+    def _preset_changed(self) -> None:
+        self.custom_range.setVisible(self.preset.currentData() == "custom")
+        self._validate()
+
+    def start_scan(self) -> None:
+        try:
+            query = self.build_query()
+        except ValueError:
+            self._on_error("invalid_query")
+            return
+        self.model.clear()
+        self._pending.clear()
+        self._summary = RecentSummary()
+        self._received_files = self._received_folders = 0
+        self._state, self._error_code, self._progress_path = "scanning", "", ""
+        self._scanning = True
+        self.conditions.setEnabled(False)
+        self.scan_button.setEnabled(False)
+        self.cancel_button.setEnabled(True)
+        self.permission_button.hide()
+        self.progress_bar.setRange(0, 0)
+        self._flush_timer.start()
+        self._refresh_status()
+        if not self._bridge.run_recent(query) and self._scanning:
+            self._on_error("unavailable")
+
+    def _on_items(self, entries: list[RecentEntry]) -> None:
+        if self._scanning:
+            self._pending.extend(entries)
+            self._received_files += sum(not entry.is_dir for entry in entries)
+            self._received_folders += sum(entry.is_dir for entry in entries)
+
+    def _flush_rows(self) -> None:
+        if self._pending:
+            entries = [self._pending.popleft() for _ in range(min(512, len(self._pending)))]
+            self.model.append_entries(entries)
+
+    def _on_progress(self, progress: dict[str, Any]) -> None:
+        if self._scanning:
+            self._progress_path = progress["path"]
+            self._summary = RecentSummary(scanned=progress["scanned"])
+            self._refresh_status()
+
+    def _on_finished(self, summary: RecentSummary) -> None:
+        if not self._scanning:
+            return
+        self._summary = summary
+        self._state = "cancelled" if summary.cancelled else summary.scan_status
+        self._error_code = summary.error_code
+        self._end_scan()
+
+    def _on_error(self, code: str) -> None:
+        self._state, self._error_code = "error", code
+        self._end_scan()
+
+    def _end_scan(self) -> None:
+        if self._closed:
+            return
+        self.cancel_button.setEnabled(False)
+        self._flush_timer.stop()
+        self._flush_rows()
+        if self._pending:
+            QTimer.singleShot(0, self, self._end_scan)
+            return
+        self._scanning = False
+        self.conditions.setEnabled(True)
+        self.cancel_button.setEnabled(False)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(100 if self._state == "complete" else 0)
+        self._validate()
+        self._refresh_status()
+
+    def _cancel(self) -> None:
+        if self._scanning:
+            self._state = "cancelling"
+            self.cancel_button.setEnabled(False)
+            self._bridge.cancel_recent()
+            self._refresh_status()
+
+    def _refresh_status(self) -> None:
+        messages = {
+            "ready": tr("Ready to scan"), "scanning": tr("Scanning..."),
+            "cancelling": tr("Cancelling..."),
+            "cancelled": tr("Search cancelled. Partial results are shown."),
+            "partial": tr("Some items could not be read. Folder sizes are lower bounds."),
+            "complete": tr("Scan complete") if self.model.rowCount() else tr("No files or folders match this time range."),
+        }
+        errors = {
+            "invalid_query": tr("Please check the search directory, file types, and time range."),
+            "permission_denied": tr("Permission denied"), "not_found": tr("Directory not found"),
+            "read_error": tr("Cannot access this item"),
+            "unavailable": tr("System tools are unavailable. Install or update ATBCmder and try again."),
+        }
+        error = errors.get(self._error_code, tr("The scan could not finish. Update the system tools and try again."))
+        self.status_label.setText(messages.get(self._state, error))
+        self.path_status.setText(self._progress_path)
+        self.path_status.setToolTip(self._progress_path)
+        self.permission_button.setVisible(sys.platform == "darwin" and not self._scanning and self._error_code == "permission_denied")
+        files = self._received_files
+        folders = self._received_folders
+        self.summary_label.setText(safe_tr("%d files, %d folders; %d scanned, %d skipped", files, folders, self._summary.scanned, self._summary.skipped))
+
+    def _browse(self) -> None:
+        path = QFileDialog.getExistingDirectory(self, tr("Select Directory"), self.path_edit.text())
+        if path:
+            self.path_edit.setText(path)
+
+    def _grant_access(self) -> None:
+        from atbcmder.ui.permission_onboarding import PermissionOnboardingDialog
+        dialog = PermissionOnboardingDialog(self, target_path=expand_user(self.path_edit.text().strip()))
+        dialog.show()
+
+    def _selection_changed(self, *_: object) -> None:
+        enabled = self.tree.currentIndex().isValid()
+        self.btn_reveal_finder.setEnabled(enabled)
+        self.btn_open_in_panel.setEnabled(enabled)
+
+    def _selected_path(self) -> str:
+        path = self.tree.currentIndex().data(Qt.ItemDataRole.UserRole)
+        if not path:
+            return ""
+        if not os.path.exists(path):
+            QMessageBox.warning(self, tr("Path Not Found"), safe_tr("The path no longer exists: %s", path))
+            return ""
+        return path
+
+    def _open_in_panel(self) -> None:
+        path = self._selected_path()
+        if path:
+            self.open_in_panel_requested.emit(path)
+            if self.parentWidget():
+                self.parentWidget().raise_()
+                self.parentWidget().activateWindow()
+
+    def _reveal_selected(self, *_: object) -> None:
+        path = self._selected_path()
+        if not path:
+            return
+        if sys.platform == "darwin":
+            success, _pid = QProcess.startDetached("/usr/bin/open", ["-R", path])
+        elif sys.platform == "win32":
+            success, _pid = QProcess.startDetached("explorer.exe", [f"/select,{os.path.normpath(path)}"])
+        else:
+            target = os.path.dirname(path) if os.path.isfile(path) else path
+            success = QDesktopServices.openUrl(QUrl.fromLocalFile(target))
+        if not success:
+            QMessageBox.warning(self, tr("Error"), safe_tr("Could not open the file manager for: %s", path))
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Recent Changes"))
+        self.description.setText(tr("Find recently modified files and folders, sorted by disk usage."))
+        self.rule_label.setText(tr("Folders match their own timestamp or directly contained files. Sizes include all contents."))
+        self.path_label.setText(tr("Path:"))
+        self.browse_button.setText(tr("Browse..."))
+        self.files_check.setText(tr("Files"))
+        self.folders_check.setText(tr("Folders"))
+        for index, text in enumerate((tr("Last hour"), tr("Last day"), tr("Last week"), tr("Custom time range"))):
+            self.preset.setItemText(index, text)
+        self.start_label.setText(tr("Start time:"))
+        self.end_label.setText(tr("End time:"))
+        self.search.setPlaceholderText(tr("Search names or paths..."))
+        self.scan_button.setText(tr("Search"))
+        self.cancel_button.setText(tr("Cancel"))
+        self.close_button.setText(tr("Close"))
+        self.btn_reveal_finder.setText(tr("Reveal in Finder") if sys.platform == "darwin" else tr("Open in File Manager"))
+        self.btn_open_in_panel.setText(tr("Open in ATBCmder Panel"))
+        self.permission_button.setText(tr("Grant Filesystem Access"))
+        self.model.retranslate_ui()
+        self._validate()
+        self._refresh_status()
+
+    def _cleanup(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        self._flush_timer.stop()
+        if self._scanning:
+            self._bridge.cancel_recent(discard=True)
+        for signal, slot in ((self._bridge.recent_items, self._on_items),
+                             (self._bridge.recent_progress, self._on_progress),
+                             (self._bridge.recent_finished, self._on_finished),
+                             (self._bridge.recent_error, self._on_error)):
+            signal.disconnect(slot)
+        self._pending.clear()
+        self.model.clear()
+
+    def done(self, result: int) -> None:
+        self._cleanup()
+        super().done(result)
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        self._cleanup()
+        super().closeEvent(event)

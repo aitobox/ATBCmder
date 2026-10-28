@@ -14265,3 +14265,93 @@ msgstr "Date protejate"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Scanare încheiată. Selectați elementele de curățat."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Arată fișierele/dosarele modificate recent..."
+
+msgid "Recent Changes"
+msgstr "Modificări recente"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Caută fișiere și dosare modificate recent, ordonate după spațiul ocupat."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Se verifică data dosarului sau a fișierelor aflate direct în el. Dimensiunea include întregul conținut."
+
+msgid "Folders"
+msgstr "Dosare"
+
+msgid "Size on disk"
+msgstr "Spațiu ocupat"
+
+msgid "Matched modification time"
+msgstr "Data modificării corespunzătoare"
+
+msgid "Complete"
+msgstr "Complet"
+
+msgid "Last hour"
+msgstr "Ultima oră"
+
+msgid "Last day"
+msgstr "Ultimele 24 de ore"
+
+msgid "Last week"
+msgstr "Ultima săptămână"
+
+msgid "Custom time range"
+msgstr "Interval personalizat"
+
+msgid "Start time:"
+msgstr "Început:"
+
+msgid "End time:"
+msgstr "Sfârșit:"
+
+msgid "Search names or paths..."
+msgstr "Caută nume sau căi..."
+
+msgid "Scanning..."
+msgstr "Scanare..."
+
+msgid "Cancelling..."
+msgstr "Anulare..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Căutarea a fost anulată. Sunt afișate rezultatele obținute."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Unele elemente nu au putut fi citite. Dimensiunile dosarelor sunt valori minime."
+
+msgid "Scan complete"
+msgstr "Scanare încheiată"
+
+msgid "No files or folders match this time range."
+msgstr "Niciun fișier sau dosar nu corespunde acestui interval."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Verificați dosarul de căutare, tipurile de fișiere și intervalul."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Instrumentele de sistem nu sunt disponibile. Instalați sau actualizați ATBCmder și încercați din nou."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Scanarea nu s-a putut încheia. Actualizați instrumentele de sistem și încercați din nou."
+
+msgid "Directory not found"
+msgstr "Directorul nu a fost găsit"
+
+msgid "Permission denied"
+msgstr "Acces refuzat"
+
+msgid "Open in File Manager"
+msgstr "Deschide în managerul de fișiere"
+
+msgid "The path no longer exists: %s"
+msgstr "Această cale nu mai există: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Nu s-a putut deschide managerul de fișiere pentru: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Fișiere: %d, dosare: %d; scanate: %d, omise: %d"

@@ -14234,3 +14234,93 @@ msgstr "Beschermde gegevens"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Scan voltooid. Selecteer de items die u wilt opruimen."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Onlangs gewijzigde bestanden/mappen bekijken..."
+
+msgid "Recent Changes"
+msgstr "Recente wijzigingen"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Zoek onlangs gewijzigde bestanden en mappen, gesorteerd op schijfgebruik."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Mappen worden gevonden op basis van hun eigen wijzigingstijd of bestanden direct erin. De grootte omvat alle inhoud."
+
+msgid "Folders"
+msgstr "Mappen"
+
+msgid "Size on disk"
+msgstr "Schijfgebruik"
+
+msgid "Matched modification time"
+msgstr "Overeenkomende wijzigingstijd"
+
+msgid "Complete"
+msgstr "Volledig"
+
+msgid "Last hour"
+msgstr "Afgelopen uur"
+
+msgid "Last day"
+msgstr "Afgelopen 24 uur"
+
+msgid "Last week"
+msgstr "Afgelopen week"
+
+msgid "Custom time range"
+msgstr "Aangepaste periode"
+
+msgid "Start time:"
+msgstr "Begintijd:"
+
+msgid "End time:"
+msgstr "Eindtijd:"
+
+msgid "Search names or paths..."
+msgstr "Zoeken op naam of pad..."
+
+msgid "Scanning..."
+msgstr "Scannen..."
+
+msgid "Cancelling..."
+msgstr "Annuleren..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Zoeken geannuleerd. De gevonden resultaten worden weergegeven."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Sommige items konden niet worden gelezen. Mapgroottes zijn ondergrenzen."
+
+msgid "Scan complete"
+msgstr "Scan voltooid"
+
+msgid "No files or folders match this time range."
+msgstr "Geen bestanden of mappen komen overeen met deze periode."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Controleer de zoekmap, bestandstypen en periode."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Systeemhulpmiddelen zijn niet beschikbaar. Installeer of werk ATBCmder bij en probeer opnieuw."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "De scan kon niet worden voltooid. Werk de systeemhulpmiddelen bij en probeer opnieuw."
+
+msgid "Directory not found"
+msgstr "Map niet gevonden"
+
+msgid "Permission denied"
+msgstr "Toegang geweigerd"
+
+msgid "Open in File Manager"
+msgstr "Openen in bestandsbeheer"
+
+msgid "The path no longer exists: %s"
+msgstr "Dit pad bestaat niet meer: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Kan bestandsbeheer niet openen voor: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Bestanden: %d, mappen: %d; gescand: %d, overgeslagen: %d"

@@ -14359,3 +14359,93 @@ msgstr "Προστατευμένα δεδομένα"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Η σάρωση ολοκληρώθηκε. Επιλέξτε στοιχεία για καθαρισμό."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Προβολή πρόσφατα τροποποιημένων αρχείων/φακέλων..."
+
+msgid "Recent Changes"
+msgstr "Πρόσφατες αλλαγές"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Αναζήτηση πρόσφατα τροποποιημένων αρχείων και φακέλων, ταξινομημένων κατά χώρο στον δίσκο."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Ελέγχεται η ημερομηνία του φακέλου ή των αρχείων που περιέχει άμεσα. Το μέγεθος περιλαμβάνει όλο το περιεχόμενο."
+
+msgid "Folders"
+msgstr "Φάκελοι"
+
+msgid "Size on disk"
+msgstr "Χώρος στον δίσκο"
+
+msgid "Matched modification time"
+msgstr "Αντίστοιχος χρόνος τροποποίησης"
+
+msgid "Complete"
+msgstr "Πλήρες"
+
+msgid "Last hour"
+msgstr "Τελευταία ώρα"
+
+msgid "Last day"
+msgstr "Τελευταίες 24 ώρες"
+
+msgid "Last week"
+msgstr "Τελευταία εβδομάδα"
+
+msgid "Custom time range"
+msgstr "Προσαρμοσμένο διάστημα"
+
+msgid "Start time:"
+msgstr "Έναρξη:"
+
+msgid "End time:"
+msgstr "Λήξη:"
+
+msgid "Search names or paths..."
+msgstr "Αναζήτηση ονομάτων ή διαδρομών..."
+
+msgid "Scanning..."
+msgstr "Σάρωση..."
+
+msgid "Cancelling..."
+msgstr "Ακύρωση..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Η αναζήτηση ακυρώθηκε. Εμφανίζονται τα αποτελέσματα που έχουν βρεθεί."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Δεν ήταν δυνατή η ανάγνωση ορισμένων στοιχείων. Τα μεγέθη φακέλων είναι κατώτατα όρια."
+
+msgid "Scan complete"
+msgstr "Η σάρωση ολοκληρώθηκε"
+
+msgid "No files or folders match this time range."
+msgstr "Δεν υπάρχουν αρχεία ή φάκελοι για αυτό το διάστημα."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Ελέγξτε τον φάκελο αναζήτησης, τους τύπους αρχείων και το διάστημα."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Τα εργαλεία συστήματος δεν είναι διαθέσιμα. Εγκαταστήστε ή ενημερώστε το ATBCmder και δοκιμάστε ξανά."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Η σάρωση δεν ολοκληρώθηκε. Ενημερώστε τα εργαλεία συστήματος και δοκιμάστε ξανά."
+
+msgid "Directory not found"
+msgstr "Ο κατάλογος δεν βρέθηκε"
+
+msgid "Permission denied"
+msgstr "Δεν επιτρέπεται η πρόσβαση"
+
+msgid "Open in File Manager"
+msgstr "Άνοιγμα στη διαχείριση αρχείων"
+
+msgid "The path no longer exists: %s"
+msgstr "Αυτή η διαδρομή δεν υπάρχει πλέον: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Αδυναμία ανοίγματος της διαχείρισης αρχείων για: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Αρχεία: %d, φάκελοι: %d· σαρωμένα: %d, παραλειφθέντα: %d"

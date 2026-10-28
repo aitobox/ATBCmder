@@ -31,6 +31,11 @@ func main() {
 
 	command := os.Args[1]
 	switch command {
+	case "recent":
+		if err := runRecent(os.Args[2:], os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 	case "version", "--version", "-v":
 		if err := cmd.PrintVersion(true); err != nil {
 			fmt.Fprintf(os.Stderr, "error printing version: %v\n", err)

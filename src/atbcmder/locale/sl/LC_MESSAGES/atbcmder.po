@@ -14191,3 +14191,93 @@ msgstr "Zaščiteni podatki"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Pregled je končan. Izberite postavke za čiščenje."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Prikaži nedavno spremenjene datoteke/mape..."
+
+msgid "Recent Changes"
+msgstr "Nedavne spremembe"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Poišči nedavno spremenjene datoteke in mape, razvrščene po porabi diska."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Upošteva se čas spremembe mape ali datotek neposredno v njej. Velikost vključuje vso vsebino."
+
+msgid "Folders"
+msgstr "Mape"
+
+msgid "Size on disk"
+msgstr "Poraba diska"
+
+msgid "Matched modification time"
+msgstr "Ustrezni čas spremembe"
+
+msgid "Complete"
+msgstr "Popolno"
+
+msgid "Last hour"
+msgstr "Zadnja ura"
+
+msgid "Last day"
+msgstr "Zadnjih 24 ur"
+
+msgid "Last week"
+msgstr "Zadnji teden"
+
+msgid "Custom time range"
+msgstr "Obdobje po meri"
+
+msgid "Start time:"
+msgstr "Začetek:"
+
+msgid "End time:"
+msgstr "Konec:"
+
+msgid "Search names or paths..."
+msgstr "Išči imena ali poti..."
+
+msgid "Scanning..."
+msgstr "Pregledovanje..."
+
+msgid "Cancelling..."
+msgstr "Preklicevanje..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Iskanje je preklicano. Prikazani so dosedanji rezultati."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Nekaterih elementov ni mogoče prebrati. Velikosti map so spodnje meje."
+
+msgid "Scan complete"
+msgstr "Pregledovanje končano"
+
+msgid "No files or folders match this time range."
+msgstr "V tem obdobju ni ustreznih datotek ali map."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Preverite iskalno mapo, vrste datotek in obdobje."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Sistemska orodja niso na voljo. Namestite ali posodobite ATBCmder in poskusite znova."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Pregledovanja ni bilo mogoče končati. Posodobite sistemska orodja in poskusite znova."
+
+msgid "Directory not found"
+msgstr "Imenika ni mogoče najti"
+
+msgid "Permission denied"
+msgstr "Dostop zavrnjen"
+
+msgid "Open in File Manager"
+msgstr "Odpri v upravljalniku datotek"
+
+msgid "The path no longer exists: %s"
+msgstr "Ta pot ne obstaja več: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Upravljalnika datotek ni mogoče odpreti za: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Datoteke: %d, mape: %d; pregledano: %d, preskočeno: %d"

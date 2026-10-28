@@ -13830,3 +13830,93 @@ msgstr "受保护的数据"
 
 msgid "Scan completed. Select items to clean."
 msgstr "扫描完成，请选择要清理的项目。"
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "查看最近修改的文件/文件夹..."
+
+msgid "Recent Changes"
+msgstr "最近修改的项目"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "查找最近修改的文件和文件夹，按磁盘占用从大到小排列。"
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "文件夹按自身或直接包含文件的修改时间匹配，大小包含其全部内容。"
+
+msgid "Folders"
+msgstr "文件夹"
+
+msgid "Size on disk"
+msgstr "磁盘占用"
+
+msgid "Matched modification time"
+msgstr "匹配的修改时间"
+
+msgid "Complete"
+msgstr "完整"
+
+msgid "Last hour"
+msgstr "最近一小时"
+
+msgid "Last day"
+msgstr "最近一天"
+
+msgid "Last week"
+msgstr "最近一周"
+
+msgid "Custom time range"
+msgstr "自定义时间范围"
+
+msgid "Start time:"
+msgstr "开始时间："
+
+msgid "End time:"
+msgstr "结束时间："
+
+msgid "Search names or paths..."
+msgstr "搜索名称或路径..."
+
+msgid "Scanning..."
+msgstr "正在扫描..."
+
+msgid "Cancelling..."
+msgstr "正在取消..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "查找已取消，已保留部分结果。"
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "部分项目无法读取，文件夹大小为已统计的下限。"
+
+msgid "Scan complete"
+msgstr "扫描完成"
+
+msgid "No files or folders match this time range."
+msgstr "该时间范围内没有匹配的文件或文件夹。"
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "请检查查找目录、文件类型和时间范围。"
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "系统工具不可用，请安装或更新 ATBCmder 后重试。"
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "扫描未能完成，请更新系统工具后重试。"
+
+msgid "Directory not found"
+msgstr "目录不存在"
+
+msgid "Permission denied"
+msgstr "没有访问权限"
+
+msgid "Open in File Manager"
+msgstr "在文件管理器中打开"
+
+msgid "The path no longer exists: %s"
+msgstr "该路径已不存在：%s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "无法为此路径打开文件管理器：%s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "文件：%d，文件夹：%d；已扫描：%d，已跳过：%d"

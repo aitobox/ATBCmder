@@ -14176,3 +14176,93 @@ msgstr "Заштићени подаци"
 
 msgid "Scan completed. Select items to clean."
 msgstr "Преглед је довршен. Изаберите ставке за чишћење."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Прикажи недавно измењене датотеке/фасцикле..."
+
+msgid "Recent Changes"
+msgstr "Недавне измене"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Пронађи недавно измењене датотеке и фасцикле, поређане по заузећу диска."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Гледа се време измене фасцикле или датотека непосредно у њој. Величина обухвата сав садржај."
+
+msgid "Folders"
+msgstr "Фасцикле"
+
+msgid "Size on disk"
+msgstr "Заузеће диска"
+
+msgid "Matched modification time"
+msgstr "Одговарајуће време измене"
+
+msgid "Complete"
+msgstr "Потпуно"
+
+msgid "Last hour"
+msgstr "Последњи сат"
+
+msgid "Last day"
+msgstr "Последња 24 сата"
+
+msgid "Last week"
+msgstr "Последња недеља"
+
+msgid "Custom time range"
+msgstr "Прилагођени период"
+
+msgid "Start time:"
+msgstr "Почетак:"
+
+msgid "End time:"
+msgstr "Крај:"
+
+msgid "Search names or paths..."
+msgstr "Претражи називе или путање..."
+
+msgid "Scanning..."
+msgstr "Скенирање..."
+
+msgid "Cancelling..."
+msgstr "Отказивање..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "Претрага је отказана. Приказани су досадашњи резултати."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "Неке ставке није могуће прочитати. Величине фасцикли су доње границе."
+
+msgid "Scan complete"
+msgstr "Скенирање завршено"
+
+msgid "No files or folders match this time range."
+msgstr "Нема датотека ни фасцикли за овај период."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Проверите фасциклу претраге, типове датотека и период."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Системски алати нису доступни. Инсталирајте или ажурирајте ATBCmder па покушајте поново."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "Скенирање није завршено. Ажурирајте системске алате па покушајте поново."
+
+msgid "Directory not found"
+msgstr "Директоријум није пронађен"
+
+msgid "Permission denied"
+msgstr "Приступ одбијен"
+
+msgid "Open in File Manager"
+msgstr "Отвори у управнику датотека"
+
+msgid "The path no longer exists: %s"
+msgstr "Ова путања више не постоји: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "Није могуће отворити управник датотека за: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Датотеке: %d, фасцикле: %d; скенирано: %d, прескочено: %d"

@@ -14293,3 +14293,93 @@ msgstr "Dades protegides"
 
 msgid "Scan completed. Select items to clean."
 msgstr "L’escaneig ha acabat. Seleccioneu els elements que voleu netejar."
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "Mostra els fitxers/carpetes modificats recentment..."
+
+msgid "Recent Changes"
+msgstr "Canvis recents"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "Cerca fitxers i carpetes modificats recentment, ordenats per espai ocupat."
+
+msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
+msgstr "Es té en compte la data de la carpeta o dels fitxers que conté directament. La mida inclou tot el contingut."
+
+msgid "Folders"
+msgstr "Carpetes"
+
+msgid "Size on disk"
+msgstr "Espai ocupat"
+
+msgid "Matched modification time"
+msgstr "Data de modificació coincident"
+
+msgid "Complete"
+msgstr "Complet"
+
+msgid "Last hour"
+msgstr "Última hora"
+
+msgid "Last day"
+msgstr "Últimes 24 hores"
+
+msgid "Last week"
+msgstr "Última setmana"
+
+msgid "Custom time range"
+msgstr "Interval personalitzat"
+
+msgid "Start time:"
+msgstr "Inici:"
+
+msgid "End time:"
+msgstr "Final:"
+
+msgid "Search names or paths..."
+msgstr "Cerca noms o camins..."
+
+msgid "Scanning..."
+msgstr "S’està analitzant..."
+
+msgid "Cancelling..."
+msgstr "S’està cancel·lant..."
+
+msgid "Search cancelled. Partial results are shown."
+msgstr "S’ha cancel·lat la cerca. Es mostren els resultats obtinguts."
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "No s’han pogut llegir alguns elements. Les mides de les carpetes són valors mínims."
+
+msgid "Scan complete"
+msgstr "Anàlisi completada"
+
+msgid "No files or folders match this time range."
+msgstr "No hi ha fitxers ni carpetes que coincideixin amb aquest interval."
+
+msgid "Please check the search directory, file types, and time range."
+msgstr "Comproveu la carpeta de cerca, els tipus de fitxer i l’interval."
+
+msgid "System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "Les eines del sistema no estan disponibles. Instal·leu o actualitzeu ATBCmder i torneu-ho a provar."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "No s’ha pogut completar l’anàlisi. Actualitzeu les eines del sistema i torneu-ho a provar."
+
+msgid "Directory not found"
+msgstr "No s’ha trobat el directori"
+
+msgid "Permission denied"
+msgstr "S’ha denegat l’accés"
+
+msgid "Open in File Manager"
+msgstr "Obre al gestor de fitxers"
+
+msgid "The path no longer exists: %s"
+msgstr "Aquest camí ja no existeix: %s"
+
+msgid "Could not open the file manager for: %s"
+msgstr "No s’ha pogut obrir el gestor de fitxers per a: %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "Fitxers: %d, carpetes: %d; analitzats: %d, omesos: %d"

@@ -22,6 +22,7 @@ func runRecent(args []string, output io.Writer) error {
 	untilText := flags.String("until", "", "inclusive RFC3339 end")
 	files := flags.Bool("files", true, "include files")
 	folders := flags.Bool("folders", true, "include folders")
+	minFileBytes := flags.Int64("min-file-bytes", 0, "minimum logical file size in bytes (inclusive)")
 	_ = flags.Bool("json", true, "stream NDJSON")
 	if err := flags.Parse(args); err != nil {
 		return err
@@ -41,7 +42,7 @@ func runRecent(args []string, output io.Writer) error {
 	defer cancel()
 	encoder := json.NewEncoder(output)
 	summary, scanErr := recent.Scan(ctx, recent.Query{
-		Root: *root, Since: since, Until: until, Files: *files, Folders: *folders,
+		Root: *root, Since: since, Until: until, Files: *files, Folders: *folders, MinFileBytes: *minFileBytes,
 	}, func(event recent.Event) error { return encoder.Encode(event) })
 	if err := encoder.Encode(recent.Event{Type: "recent_finished", Summary: &summary}); err != nil {
 		return err

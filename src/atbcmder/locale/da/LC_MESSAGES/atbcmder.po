@@ -14227,3 +14227,39 @@ msgstr "Filer: %d, mapper: %d; scannet: %d, sprunget over: %d"
 
 msgid "Not calculated"
 msgstr "Ikke beregnet"
+
+msgid "Ignore files smaller than:"
+msgstr "Ignorer filer, der er mindre end:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Små filer udelades fra søgningen. Mappestørrelser omfatter stadig alt indhold. 1 KB = 1024 byte."
+
+msgid "Custom size"
+msgstr "Brugerdefineret størrelse"
+
+msgid "Enter a valid minimum file size."
+msgstr "Angiv en gyldig minimumsstørrelse for filer."
+
+msgid "Minimum file size"
+msgstr "Mindste filstørrelse"
+
+msgid "Size unit"
+msgstr "Størrelsesenhed"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

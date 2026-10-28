@@ -6986,7 +6986,7 @@ msgid "Loop: Single Track (L)"
 msgstr "Петља: Сингле Трацк (Л)"
 
 msgid "MB"
-msgstr "МБ"
+msgstr "MB"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -14260,3 +14260,39 @@ msgstr "Datoteke: %d, fascikle: %d; skenirano: %d, preskočeno: %d"
 
 msgid "Not calculated"
 msgstr "Nije izračunato"
+
+msgid "Ignore files smaller than:"
+msgstr "Preskoči datoteke manje od:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Male datoteke nisu obuhvaćene pretragom. Veličine fascikli i dalje uključuju sav sadržaj. 1 KB = 1024 bajta."
+
+msgid "Custom size"
+msgstr "Prilagođena veličina"
+
+msgid "Enter a valid minimum file size."
+msgstr "Unesite ispravnu najmanju veličinu datoteke."
+
+msgid "Minimum file size"
+msgstr "Najmanja veličina datoteke"
+
+msgid "Size unit"
+msgstr "Jedinica veličine"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

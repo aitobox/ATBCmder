@@ -14449,3 +14449,39 @@ msgstr "Fichiers : %d, dossiers : %d ; analysés : %d, ignorés : %d"
 
 msgid "Not calculated"
 msgstr "Non calculé"
+
+msgid "Ignore files smaller than:"
+msgstr "Ignorer les fichiers de taille inférieure à :"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Les petits fichiers sont exclus de la recherche. La taille des dossiers inclut toujours tout leur contenu. 1 Ko = 1024 octets."
+
+msgid "Custom size"
+msgstr "Taille personnalisée"
+
+msgid "Enter a valid minimum file size."
+msgstr "Saisissez une taille minimale de fichier valide."
+
+msgid "Minimum file size"
+msgstr "Taille minimale des fichiers"
+
+msgid "Size unit"
+msgstr "Unité de taille"
+
+msgid "1 KB"
+msgstr "1 Ko"
+
+msgid "1 MB"
+msgstr "1 Mo"
+
+msgid "10 MB"
+msgstr "10 Mo"
+
+msgid "B"
+msgstr "o"
+
+msgid "KB"
+msgstr "Ko"
+
+msgid "GB"
+msgstr "Go"

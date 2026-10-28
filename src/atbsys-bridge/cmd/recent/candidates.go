@@ -96,7 +96,7 @@ func (s *scanner) seed(path string) {
 		}
 		return
 	}
-	if !info.Mode().IsRegular() {
+	if !info.Mode().IsRegular() || !s.fileMatches(info) {
 		return
 	}
 	if s.query.Files {
@@ -141,7 +141,7 @@ func (s *scanner) reconcileCandidates(complete bool) {
 		// candidate alive. Permission/read failures remain unknown, not absent.
 		_, info, err := s.candidatePath(path)
 		if errors.Is(err, os.ErrNotExist) || errors.Is(err, errExcludedCandidate) ||
-			(info != nil && (info.IsDir() != entry.IsDir || (!info.IsDir() && !s.inRange(info.ModTime())))) {
+			(info != nil && (info.IsDir() != entry.IsDir || (!info.IsDir() && !s.fileMatches(info)))) {
 			s.removeCandidate(path)
 		}
 	}
@@ -150,8 +150,16 @@ func (s *scanner) reconcileCandidates(complete bool) {
 func spotlightQuery(q Query) string {
 	// Expand by a second to accommodate index timestamp precision. Actual
 	// filesystem timestamps are always rechecked against the exact bounds.
-	return fmt.Sprintf(`kMDItemFSContentChangeDate >= $time.iso(%s) && kMDItemFSContentChangeDate <= $time.iso(%s)`,
+	query := fmt.Sprintf(`kMDItemFSContentChangeDate >= $time.iso(%s) && kMDItemFSContentChangeDate <= $time.iso(%s)`,
 		q.Since.Add(-time.Second).UTC().Format(time.RFC3339), q.Until.Add(time.Second).UTC().Format(time.RFC3339))
+	if q.MinFileBytes > 0 {
+		if q.Folders {
+			query += fmt.Sprintf(` && (kMDItemFSSize >= %d || kMDItemContentTypeTree == "public.directory")`, q.MinFileBytes)
+		} else {
+			query += fmt.Sprintf(` && kMDItemFSSize >= %d`, q.MinFileBytes)
+		}
+	}
+	return query
 }
 
 func nulPath(data []byte, atEOF bool) (int, []byte, error) {

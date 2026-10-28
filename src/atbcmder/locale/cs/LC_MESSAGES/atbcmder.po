@@ -14252,3 +14252,39 @@ msgstr "Soubory: %d, složky: %d; prohledáno: %d, přeskočeno: %d"
 
 msgid "Not calculated"
 msgstr "Nespočítáno"
+
+msgid "Ignore files smaller than:"
+msgstr "Ignorovat soubory menší než:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Malé soubory se do hledání nezahrnují. Velikost složek nadále zahrnuje celý obsah. 1 KB = 1024 bajtů."
+
+msgid "Custom size"
+msgstr "Vlastní velikost"
+
+msgid "Enter a valid minimum file size."
+msgstr "Zadejte platnou minimální velikost souboru."
+
+msgid "Minimum file size"
+msgstr "Minimální velikost souboru"
+
+msgid "Size unit"
+msgstr "Jednotka velikosti"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

@@ -5,6 +5,7 @@ import os
 import sys
 from collections import deque
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, ROUND_CEILING
 from typing import Any
 
 from PySide6.QtCore import (
@@ -13,7 +14,7 @@ from PySide6.QtCore import (
 )
 from PySide6.QtGui import QCloseEvent, QDesktopServices
 from PySide6.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QDateTimeEdit, QDialog,
+    QAbstractItemView, QCheckBox, QComboBox, QDateTimeEdit, QDialog, QDoubleSpinBox,
     QFileDialog, QFileIconProvider, QFrame, QGridLayout, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QMessageBox, QProgressBar, QPushButton,
     QSizePolicy, QTableView, QVBoxLayout, QWidget,
@@ -255,6 +256,35 @@ class RecentChangesPanel(QDialog):
         grid.addWidget(self.files_check, 1, 1)
         grid.addWidget(self.folders_check, 1, 2)
         grid.addWidget(self.preset, 1, 3, 1, 3)
+        size_row = QWidget(self.conditions)
+        size_layout = QHBoxLayout(size_row)
+        size_layout.setContentsMargins(0, 0, 0, 0)
+        self.ignore_small_check = QCheckBox(size_row)
+        self.size_preset = QComboBox(size_row)
+        for value in (1024, 1024**2, 10 * 1024**2, "custom"):
+            self.size_preset.addItem("", value)
+        self.custom_size_controls = QWidget(size_row)
+        custom_size_layout = QHBoxLayout(self.custom_size_controls)
+        custom_size_layout.setContentsMargins(0, 0, 0, 0)
+        self.custom_size = QDoubleSpinBox(self.custom_size_controls)
+        self.custom_size.setDecimals(3)
+        self.custom_size.setRange(0.001, 1_000_000_000)
+        self.custom_size.setValue(1)
+        self.size_unit = QComboBox(self.custom_size_controls)
+        for power in range(4):
+            self.size_unit.addItem("", 1024**power)
+        self.size_unit.setCurrentIndex(2)
+        custom_size_layout.addWidget(self.custom_size)
+        custom_size_layout.addWidget(self.size_unit)
+        size_layout.addWidget(self.ignore_small_check)
+        size_layout.addWidget(self.size_preset)
+        size_layout.addWidget(self.custom_size_controls)
+        size_layout.addStretch()
+        grid.addWidget(size_row, 2, 0, 1, 6)
+        self.ignore_small_check.toggled.connect(self._size_filter_changed)
+        self.size_preset.currentIndexChanged.connect(self._size_filter_changed)
+        self.custom_size.lineEdit().textChanged.connect(self._validate)
+        self.size_unit.currentIndexChanged.connect(self._validate)
         self.custom_range = QWidget(self.conditions)
         custom = QHBoxLayout(self.custom_range)
         custom.setContentsMargins(0, 0, 0, 0)
@@ -271,7 +301,7 @@ class RecentChangesPanel(QDialog):
         self.end_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
         for widget in (self.start_label, self.start_time, self.end_label, self.end_time):
             custom.addWidget(widget, 1 if isinstance(widget, QDateTimeEdit) else 0)
-        grid.addWidget(self.custom_range, 2, 1, 1, 5)
+        grid.addWidget(self.custom_range, 3, 1, 1, 5)
         self.custom_range.hide()
         grid.setColumnStretch(4, 1)
         self.preset.currentIndexChanged.connect(self._preset_changed)
@@ -373,7 +403,17 @@ class RecentChangesPanel(QDialog):
         else:
             until = datetime.now(timezone.utc)
             since = until - timedelta(hours={"hour": 1, "day": 24, "week": 168}[self.preset.currentData()])
-        query = RecentQuery(root, since, until, self.files_check.isChecked(), self.folders_check.isChecked())
+        minimum = 0
+        if self.ignore_small_check.isChecked():
+            selected_size = self.size_preset.currentData()
+            if selected_size == "custom":
+                if not self.custom_size.hasAcceptableInput():
+                    raise ValueError("invalid minimum file size")
+                size = Decimal(str(self.custom_size.value())) * self.size_unit.currentData()
+                minimum = int(size.to_integral_value(rounding=ROUND_CEILING))
+            else:
+                minimum = selected_size
+        query = RecentQuery(root, since, until, self.files_check.isChecked(), self.folders_check.isChecked(), minimum)
         query.arguments()
         return query
 
@@ -384,7 +424,18 @@ class RecentChangesPanel(QDialog):
         except ValueError:
             valid = False
         self.scan_button.setEnabled(valid and not self._scanning)
-        self.scan_button.setToolTip("" if valid else tr("Please check the search directory, file types, and time range."))
+        message = tr("Enter a valid minimum file size.") if self._invalid_custom_size() else tr("Please check the search directory, file types, and time range.")
+        self.scan_button.setToolTip("" if valid else message)
+
+    def _invalid_custom_size(self) -> bool:
+        return (self.ignore_small_check.isChecked() and self.size_preset.currentData() == "custom"
+                and not self.custom_size.hasAcceptableInput())
+
+    def _size_filter_changed(self) -> None:
+        enabled = self.ignore_small_check.isChecked()
+        self.size_preset.setEnabled(enabled)
+        self.custom_size_controls.setVisible(enabled and self.size_preset.currentData() == "custom")
+        self._validate()
 
     def _preset_changed(self) -> None:
         self.custom_range.setVisible(self.preset.currentData() == "custom")
@@ -394,7 +445,7 @@ class RecentChangesPanel(QDialog):
         try:
             query = self.build_query()
         except ValueError:
-            self._on_error("invalid_query")
+            self._on_error("invalid_size" if self._invalid_custom_size() else "invalid_query")
             return
         self.model.clear()
         self._pending.clear()
@@ -484,6 +535,7 @@ class RecentChangesPanel(QDialog):
             "complete": tr("Scan complete") if self.model.rowCount() else tr("No files or folders match this time range."),
         }
         errors = {
+            "invalid_size": tr("Enter a valid minimum file size."),
             "invalid_query": tr("Please check the search directory, file types, and time range."),
             "permission_denied": tr("Permission denied"), "not_found": tr("Directory not found"),
             "read_error": tr("Cannot access this item"),
@@ -552,6 +604,15 @@ class RecentChangesPanel(QDialog):
         self.browse_button.setText(tr("Browse..."))
         self.files_check.setText(tr("Files"))
         self.folders_check.setText(tr("Folders"))
+        self.ignore_small_check.setText(tr("Ignore files smaller than:"))
+        self.ignore_small_check.setToolTip(tr("Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."))
+        for index, text in enumerate((tr("1 KB"), tr("1 MB"), tr("10 MB"), tr("Custom size"))):
+            self.size_preset.setItemText(index, text)
+        for index, text in enumerate((tr("B"), tr("KB"), tr("MB"), tr("GB"))):
+            self.size_unit.setItemText(index, text)
+        self.custom_size.setAccessibleName(tr("Minimum file size"))
+        self.size_unit.setAccessibleName(tr("Size unit"))
+        self._size_filter_changed()
         for index, text in enumerate((tr("Last hour"), tr("Last day"), tr("Last week"), tr("Custom time range"))):
             self.preset.setItemText(index, text)
         self.start_label.setText(tr("Start time:"))

@@ -13923,3 +13923,39 @@ msgstr "文件：%d，文件夹：%d；已扫描：%d，已跳过：%d"
 
 msgid "Not calculated"
 msgstr "未统计"
+
+msgid "Ignore files smaller than:"
+msgstr "忽略小于以下大小的文件："
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "小文件不参与匹配；文件夹大小仍包含全部内容。1 KB = 1024 字节。"
+
+msgid "Custom size"
+msgstr "自定义大小"
+
+msgid "Enter a valid minimum file size."
+msgstr "请输入有效的最小文件大小。"
+
+msgid "Minimum file size"
+msgstr "最小文件大小"
+
+msgid "Size unit"
+msgstr "大小单位"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

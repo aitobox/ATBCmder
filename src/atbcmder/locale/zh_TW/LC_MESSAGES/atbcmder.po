@@ -13821,3 +13821,39 @@ msgstr "檔案：%d，資料夾：%d；已掃描：%d，已略過：%d"
 
 msgid "Not calculated"
 msgstr "尚未統計"
+
+msgid "Ignore files smaller than:"
+msgstr "忽略小於以下大小的檔案："
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "小檔案不參與比對；資料夾大小仍包含所有內容。1 KB = 1024 位元組。"
+
+msgid "Custom size"
+msgstr "自訂大小"
+
+msgid "Enter a valid minimum file size."
+msgstr "請輸入有效的最小檔案大小。"
+
+msgid "Minimum file size"
+msgstr "最小檔案大小"
+
+msgid "Size unit"
+msgstr "大小單位"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

@@ -19,6 +19,7 @@ type Query struct {
 	Root           string
 	Since, Until   time.Time
 	Files, Folders bool
+	MinFileBytes   int64 // Logical file size; folder totals always include every file.
 }
 
 // Entry describes one independently measured path, never scan-global attribution.
@@ -82,7 +83,7 @@ func Scan(ctx context.Context, q Query, emit func(Event) error) (Summary, error)
 
 func scan(ctx context.Context, q Query, emit func(Event) error, source candidateSource) (Summary, error) {
 	s := &scanner{ctx: ctx, query: q, emit: emit, summary: Summary{ScanStatus: "complete"}, candidates: make(map[string]Entry)}
-	if q.Since.IsZero() || q.Until.IsZero() || q.Since.After(q.Until) || (!q.Files && !q.Folders) || q.Root == "" {
+	if q.Since.IsZero() || q.Until.IsZero() || q.Since.After(q.Until) || (!q.Files && !q.Folders) || q.Root == "" || q.MinFileBytes < 0 {
 		s.summary.ScanStatus, s.summary.ErrorCode = "unavailable", "invalid_query"
 		return s.summary, fmt.Errorf("invalid recent query")
 	}
@@ -140,6 +141,10 @@ func scan(ctx context.Context, q Query, emit func(Event) error, source candidate
 
 func (s *scanner) inRange(t time.Time) bool {
 	return !t.Before(s.query.Since) && !t.After(s.query.Until)
+}
+
+func (s *scanner) fileMatches(info os.FileInfo) bool {
+	return info.Size() >= s.query.MinFileBytes && s.inRange(info.ModTime())
 }
 
 func (s *scanner) stopped() bool { return s.ctx.Err() != nil || s.emitErr != nil }
@@ -277,7 +282,6 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 					s.summary.Skipped++
 					continue
 				}
-				size := diskusage.AllocatedBytes(childInfo)
 				if s.query.Folders {
 					key, contribution := diskusage.Contribution(childPath, childInfo)
 					if previous, ok := result.contributions[key]; !ok || contribution > previous {
@@ -285,12 +289,18 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 						result.bytes += contribution - previous
 					}
 				}
+				if childInfo.Size() < s.query.MinFileBytes {
+					s.summary.Skipped++
+					s.removeCandidate(childPath)
+					continue
+				}
 				modified := childInfo.ModTime()
-				if s.inRange(modified) {
+				if s.fileMatches(childInfo) {
 					if modified.After(result.matched) {
 						result.matched = modified
 					}
 					if s.query.Files {
+						size := diskusage.AllocatedBytes(childInfo)
 						s.add(Entry{Path: childPath, DiskBytes: size, MatchedTime: modified, ScanStatus: "complete"})
 					}
 				} else {

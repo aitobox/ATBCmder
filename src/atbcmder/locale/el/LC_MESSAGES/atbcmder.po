@@ -14452,3 +14452,39 @@ msgstr "Αρχεία: %d, φάκελοι: %d· σαρωμένα: %d, παραλ�
 
 msgid "Not calculated"
 msgstr "Δεν υπολογίστηκε"
+
+msgid "Ignore files smaller than:"
+msgstr "Παράβλεψη αρχείων μικρότερων από:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Τα μικρά αρχεία εξαιρούνται από την αναζήτηση. Το μέγεθος των φακέλων εξακολουθεί να περιλαμβάνει όλο το περιεχόμενο. 1 KB = 1024 byte."
+
+msgid "Custom size"
+msgstr "Προσαρμοσμένο μέγεθος"
+
+msgid "Enter a valid minimum file size."
+msgstr "Εισαγάγετε έγκυρο ελάχιστο μέγεθος αρχείου."
+
+msgid "Minimum file size"
+msgstr "Ελάχιστο μέγεθος αρχείου"
+
+msgid "Size unit"
+msgstr "Μονάδα μεγέθους"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

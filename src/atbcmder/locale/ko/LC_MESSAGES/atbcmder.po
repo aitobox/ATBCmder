@@ -13907,3 +13907,39 @@ msgstr "파일: %d, 폴더: %d, 검사: %d, 건너뜀: %d"
 
 msgid "Not calculated"
 msgstr "계산되지 않음"
+
+msgid "Ignore files smaller than:"
+msgstr "다음 크기보다 작은 파일 제외:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "작은 파일은 검색에서 제외됩니다. 폴더 크기에는 전체 내용이 포함됩니다. 1 KB = 1024바이트."
+
+msgid "Custom size"
+msgstr "크기 직접 지정"
+
+msgid "Enter a valid minimum file size."
+msgstr "올바른 최소 파일 크기를 입력하세요."
+
+msgid "Minimum file size"
+msgstr "최소 파일 크기"
+
+msgid "Size unit"
+msgstr "크기 단위"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

@@ -14347,3 +14347,39 @@ msgstr "Fájlok: %d, mappák: %d; vizsgált: %d, kihagyott: %d"
 
 msgid "Not calculated"
 msgstr "Nincs kiszámítva"
+
+msgid "Ignore files smaller than:"
+msgstr "Ennél kisebb fájlok kihagyása:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "A kisebb fájlok kimaradnak a keresésből. A mappaméret továbbra is a teljes tartalmat magában foglalja. 1 KB = 1024 bájt."
+
+msgid "Custom size"
+msgstr "Egyéni méret"
+
+msgid "Enter a valid minimum file size."
+msgstr "Adjon meg érvényes legkisebb fájlméretet."
+
+msgid "Minimum file size"
+msgstr "Legkisebb fájlméret"
+
+msgid "Size unit"
+msgstr "Méret mértékegysége"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

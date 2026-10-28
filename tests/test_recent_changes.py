@@ -275,6 +275,10 @@ def test_recent_live_language_switch_keeps_rows_and_time_range(qapp):
     try:
         panel = window._open_recent_changes_panel()
         panel.preset.setCurrentIndex(3)
+        panel.ignore_small_check.setChecked(True)
+        panel.size_preset.setCurrentIndex(3)
+        panel.custom_size.setValue(3.5)
+        panel.size_unit.setCurrentIndex(3)
         before = panel.start_time.dateTime().toMSecsSinceEpoch()
         panel.model.append_entries([RecentEntry("/tmp/example", True, 123, datetime.now(timezone.utc))])
         panel.model.append_entries([RecentEntry("/tmp/pending", True, None, datetime.now(timezone.utc), "partial")])
@@ -287,6 +291,8 @@ def test_recent_live_language_switch_keeps_rows_and_time_range(qapp):
         assert panel.tree.currentIndex().data(Qt.ItemDataRole.UserRole) == "/tmp/pending"
         assert panel.status_label.text() == "正在使用 Spotlight 查找..."
         assert panel.start_label.text() == "开始时间："
+        assert panel.ignore_small_check.text() == "忽略小于以下大小的文件："
+        assert panel.build_query().min_file_bytes == 3758096384
         assert panel.preset.currentData() == "custom"
         assert panel.start_time.dateTime().toMSecsSinceEpoch() == before
         assert any(action.text() == "查看最近修改的文件/文件夹..." for action in window.tools_menu.actions())
@@ -444,3 +450,69 @@ def test_recent_cancelled_pending_rows_never_show_zero_and_removals_stay_ordered
         assert panel.btn_open_in_panel.isEnabled()
     finally:
         panel.close()
+
+
+def test_recent_minimum_size_presets_custom_and_disabled(qapp, tmp_path):
+    from atbcmder.ui.system_tools.recent_changes_panel import RecentChangesPanel
+
+    panel = RecentChangesPanel()
+    try:
+        panel.path_edit.setText(str(tmp_path))
+        assert panel.build_query().min_file_bytes == 0
+        panel.ignore_small_check.setChecked(True)
+        for index, expected in enumerate((1024, 1048576, 10485760)):
+            panel.size_preset.setCurrentIndex(index)
+            query = panel.build_query()
+            assert query.min_file_bytes == expected
+            assert f"--min-file-bytes={expected}" in query.arguments()
+        panel.size_preset.setCurrentIndex(3)
+        panel.custom_size.setValue(3.5)
+        panel.size_unit.setCurrentIndex(3)  # GB
+        assert panel.build_query().min_file_bytes == 3758096384
+        panel.custom_size.setValue(1.001)
+        panel.size_unit.setCurrentIndex(1)  # KB; fractional bytes round upward.
+        assert panel.build_query().min_file_bytes == 1026
+        panel.retranslate_ui()
+        assert panel.build_query().min_file_bytes == 1026
+        panel.custom_size.lineEdit().clear()
+        assert not panel.scan_button.isEnabled()
+        panel.ignore_small_check.setChecked(False)
+        assert panel.scan_button.isEnabled()
+        assert panel.build_query().min_file_bytes == 0
+    finally:
+        panel.close()
+
+
+@pytest.mark.parametrize("value", [-1, True, 1.5, 2**63])
+def test_recent_query_rejects_invalid_minimum_size(value):
+    from atbcmder.core.atbsys.recent import RecentQuery
+
+    stamp = datetime.now(timezone.utc)
+    with pytest.raises(ValueError):
+        RecentQuery("/tmp", stamp, stamp, min_file_bytes=value).arguments()
+
+
+def test_recent_minimum_size_real_bridge(qapp, qtbot, tmp_path, recent_binary):
+    from atbcmder.core.atbsys.recent import RecentQuery
+
+    a = tmp_path / "A"
+    a.mkdir()
+    (a / "boundary").write_bytes(b"x" * 1024)
+    (a / "small").write_bytes(b"x" * 1023)
+    os.utime(a, (1, 1))
+    bridge = AtbSysBridge(binary_path=recent_binary)
+    received, completed, errors = [], [], []
+    bridge.recent_items.connect(received.extend)
+    bridge.recent_finished.connect(completed.append)
+    bridge.recent_error.connect(errors.append)
+    query = RecentQuery(str(tmp_path), datetime(2020, 1, 1, tzinfo=timezone.utc),
+                        datetime.now(timezone.utc), min_file_bytes=1024)
+    try:
+        assert bridge.run_recent(query)
+        qtbot.waitUntil(lambda: bool(completed or errors), timeout=10000)
+        assert not errors
+        assert {entry.path for entry in received} == {str(a), str(a / "boundary")}
+        assert next(entry for entry in reversed(received) if entry.path == str(a)).disk_bytes == 2047
+        assert completed[0].files == 1 and completed[0].folders == 1
+    finally:
+        bridge.stop_all()

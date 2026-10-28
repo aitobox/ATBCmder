@@ -14269,3 +14269,39 @@ msgstr "Датотеке: %d, фасцикле: %d; скенирано: %d, пр
 
 msgid "Not calculated"
 msgstr "Није израчунато"
+
+msgid "Ignore files smaller than:"
+msgstr "Прескочи датотеке мање од:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Мале датотеке нису обухваћене претрагом. Величине фасцикли и даље укључују сав садржај. 1 КБ = 1024 бајта."
+
+msgid "Custom size"
+msgstr "Прилагођена величина"
+
+msgid "Enter a valid minimum file size."
+msgstr "Унесите исправну најмању величину датотеке."
+
+msgid "Minimum file size"
+msgstr "Најмања величина датотеке"
+
+msgid "Size unit"
+msgstr "Јединица величине"
+
+msgid "1 KB"
+msgstr "1 КБ"
+
+msgid "1 MB"
+msgstr "1 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "B"
+msgstr "Б"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "GB"
+msgstr "ГБ"

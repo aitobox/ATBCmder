@@ -14327,3 +14327,39 @@ msgstr "Bestanden: %d, mappen: %d; gescand: %d, overgeslagen: %d"
 
 msgid "Not calculated"
 msgstr "Niet berekend"
+
+msgid "Ignore files smaller than:"
+msgstr "Bestanden overslaan die kleiner zijn dan:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Kleine bestanden worden niet meegenomen in de zoekopdracht. Mapgroottes omvatten nog steeds alle inhoud. 1 KB = 1024 bytes."
+
+msgid "Custom size"
+msgstr "Aangepaste grootte"
+
+msgid "Enter a valid minimum file size."
+msgstr "Voer een geldige minimale bestandsgrootte in."
+
+msgid "Minimum file size"
+msgstr "Minimale bestandsgrootte"
+
+msgid "Size unit"
+msgstr "Grootte-eenheid"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

@@ -14326,3 +14326,39 @@ msgstr "Файлы: %d, папки: %d; проверено: %d, пропущен
 
 msgid "Not calculated"
 msgstr "Не подсчитано"
+
+msgid "Ignore files smaller than:"
+msgstr "Пропускать файлы размером менее:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Небольшие файлы не участвуют в поиске. Размер папок по-прежнему включает всё содержимое. 1 КБ = 1024 байта."
+
+msgid "Custom size"
+msgstr "Другой размер"
+
+msgid "Enter a valid minimum file size."
+msgstr "Введите допустимый минимальный размер файла."
+
+msgid "Minimum file size"
+msgstr "Минимальный размер файла"
+
+msgid "Size unit"
+msgstr "Единица размера"
+
+msgid "1 KB"
+msgstr "1 КБ"
+
+msgid "1 MB"
+msgstr "1 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "B"
+msgstr "Б"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "GB"
+msgstr "ГБ"

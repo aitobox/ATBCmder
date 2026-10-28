@@ -96,3 +96,50 @@ _SPOTLIGHT_ROWS = {
 for _language, _row in _SPOTLIGHT_ROWS.items():
     TRANSLATIONS[_language].update(zip(_SPOTLIGHT_MESSAGES, _row.split("|"), strict=True))
 MESSAGES += _SPOTLIGHT_MESSAGES
+
+_SIZE_MESSAGES = (
+    "Ignore files smaller than:",
+    "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes.",
+    "Custom size", "Enter a valid minimum file size.", "Minimum file size", "Size unit",
+)
+_SIZE_ROWS = {
+    "zh_CN": "忽略小于以下大小的文件：|小文件不参与匹配；文件夹大小仍包含全部内容。1 KB = 1024 字节。|自定义大小|请输入有效的最小文件大小。|最小文件大小|大小单位",
+    "zh_TW": "忽略小於以下大小的檔案：|小檔案不參與比對；資料夾大小仍包含所有內容。1 KB = 1024 位元組。|自訂大小|請輸入有效的最小檔案大小。|最小檔案大小|大小單位",
+    "ja": "次のサイズ未満のファイルを除外：|小さいファイルは検索対象外です。フォルダーのサイズにはすべての内容を含みます。1 KB = 1024 バイト。|サイズを指定|有効な最小ファイルサイズを入力してください。|最小ファイルサイズ|サイズの単位",
+    "ko": "다음 크기보다 작은 파일 제외:|작은 파일은 검색에서 제외됩니다. 폴더 크기에는 전체 내용이 포함됩니다. 1 KB = 1024바이트.|크기 직접 지정|올바른 최소 파일 크기를 입력하세요.|최소 파일 크기|크기 단위",
+    "de": "Dateien ignorieren, die kleiner sind als:|Kleinere Dateien werden nicht berücksichtigt. Ordnergrößen enthalten weiterhin den gesamten Inhalt. 1 KB = 1024 Bytes.|Eigene Größe|Geben Sie eine gültige Mindestdateigröße ein.|Mindestdateigröße|Größeneinheit",
+    "fr": "Ignorer les fichiers de taille inférieure à :|Les petits fichiers sont exclus de la recherche. La taille des dossiers inclut toujours tout leur contenu. 1 Ko = 1024 octets.|Taille personnalisée|Saisissez une taille minimale de fichier valide.|Taille minimale des fichiers|Unité de taille",
+    "es": "Ignorar archivos de tamaño inferior a:|Los archivos pequeños no se incluyen en la búsqueda. El tamaño de las carpetas sigue incluyendo todo su contenido. 1 KB = 1024 bytes.|Tamaño personalizado|Introduzca un tamaño mínimo de archivo válido.|Tamaño mínimo de archivo|Unidad de tamaño",
+    "ru": "Пропускать файлы размером менее:|Небольшие файлы не участвуют в поиске. Размер папок по-прежнему включает всё содержимое. 1 КБ = 1024 байта.|Другой размер|Введите допустимый минимальный размер файла.|Минимальный размер файла|Единица размера",
+    "it": "Ignora i file più piccoli di:|I file piccoli sono esclusi dalla ricerca. Le dimensioni delle cartelle includono comunque tutto il contenuto. 1 KB = 1024 byte.|Dimensione personalizzata|Inserisci una dimensione minima del file valida.|Dimensione minima dei file|Unità di misura",
+    "pt": "Ignorar ficheiros menores que:|Os ficheiros pequenos são excluídos da pesquisa. O tamanho das pastas continua a incluir todo o conteúdo. 1 KB = 1024 bytes.|Tamanho personalizado|Introduza um tamanho mínimo de ficheiro válido.|Tamanho mínimo dos ficheiros|Unidade de tamanho",
+    "pt_BR": "Ignorar arquivos menores que:|Arquivos pequenos são excluídos da busca. O tamanho das pastas continua incluindo todo o conteúdo. 1 KB = 1024 bytes.|Tamanho personalizado|Insira um tamanho mínimo de arquivo válido.|Tamanho mínimo dos arquivos|Unidade de tamanho",
+    "ar": "تجاهل الملفات الأصغر من:|تُستبعد الملفات الصغيرة من البحث. يظل حجم المجلد شاملًا لجميع محتوياته. 1 كيلوبايت = 1024 بايت.|حجم مخصص|أدخل حدًا أدنى صالحًا لحجم الملف.|الحد الأدنى لحجم الملف|وحدة الحجم",
+    "be": "Прапускаць файлы памерам менш за:|Малыя файлы не ўдзельнічаюць у пошуку. Памер папак па-ранейшаму ўключае ўсё змесціва. 1 КБ = 1024 байты.|Іншы памер|Увядзіце дапушчальны мінімальны памер файла.|Мінімальны памер файла|Адзінка памеру",
+    "bg": "Пропускане на файлове, по-малки от:|Малките файлове не участват в търсенето. Размерът на папките продължава да включва цялото съдържание. 1 КБ = 1024 байта.|Друг размер|Въведете валиден минимален размер на файл.|Минимален размер на файл|Единица за размер",
+    "ca": "Ignora els fitxers més petits de:|Els fitxers petits s'exclouen de la cerca. La mida de les carpetes continua incloent tot el contingut. 1 KB = 1024 bytes.|Mida personalitzada|Introduïu una mida mínima de fitxer vàlida.|Mida mínima del fitxer|Unitat de mida",
+    "cs": "Ignorovat soubory menší než:|Malé soubory se do hledání nezahrnují. Velikost složek nadále zahrnuje celý obsah. 1 KB = 1024 bajtů.|Vlastní velikost|Zadejte platnou minimální velikost souboru.|Minimální velikost souboru|Jednotka velikosti",
+    "da": "Ignorer filer, der er mindre end:|Små filer udelades fra søgningen. Mappestørrelser omfatter stadig alt indhold. 1 KB = 1024 byte.|Brugerdefineret størrelse|Angiv en gyldig minimumsstørrelse for filer.|Mindste filstørrelse|Størrelsesenhed",
+    "el": "Παράβλεψη αρχείων μικρότερων από:|Τα μικρά αρχεία εξαιρούνται από την αναζήτηση. Το μέγεθος των φακέλων εξακολουθεί να περιλαμβάνει όλο το περιεχόμενο. 1 KB = 1024 byte.|Προσαρμοσμένο μέγεθος|Εισαγάγετε έγκυρο ελάχιστο μέγεθος αρχείου.|Ελάχιστο μέγεθος αρχείου|Μονάδα μεγέθους",
+    "hr": "Zanemari datoteke manje od:|Male datoteke nisu obuhvaćene pretraživanjem. Veličine mapa i dalje uključuju sav sadržaj. 1 KB = 1024 bajta.|Prilagođena veličina|Unesite valjanu najmanju veličinu datoteke.|Najmanja veličina datoteke|Jedinica veličine",
+    "hu": "Ennél kisebb fájlok kihagyása:|A kisebb fájlok kimaradnak a keresésből. A mappaméret továbbra is a teljes tartalmat magában foglalja. 1 KB = 1024 bájt.|Egyéni méret|Adjon meg érvényes legkisebb fájlméretet.|Legkisebb fájlméret|Méret mértékegysége",
+    "nl": "Bestanden overslaan die kleiner zijn dan:|Kleine bestanden worden niet meegenomen in de zoekopdracht. Mapgroottes omvatten nog steeds alle inhoud. 1 KB = 1024 bytes.|Aangepaste grootte|Voer een geldige minimale bestandsgrootte in.|Minimale bestandsgrootte|Grootte-eenheid",
+    "nb": "Ignorer filer som er mindre enn:|Små filer tas ikke med i søket. Mappestørrelser inkluderer fortsatt alt innhold. 1 KB = 1024 byte.|Egendefinert størrelse|Angi en gyldig minste filstørrelse.|Minste filstørrelse|Størrelsesenhet",
+    "nn": "Ignorer filer som er mindre enn:|Små filer vert ikkje tekne med i søket. Mappestorleikar inkluderer framleis alt innhald. 1 KB = 1024 byte.|Eigendefinert storleik|Oppgje ein gyldig minste filstorleik.|Minste filstorleik|Storleikseining",
+    "pl": "Pomijaj pliki mniejsze niż:|Małe pliki są pomijane w wyszukiwaniu. Rozmiary folderów nadal obejmują całą zawartość. 1 KB = 1024 bajty.|Własny rozmiar|Wprowadź prawidłowy minimalny rozmiar pliku.|Minimalny rozmiar pliku|Jednostka rozmiaru",
+    "ro": "Ignoră fișierele mai mici de:|Fișierele mici sunt excluse din căutare. Dimensiunea dosarelor include în continuare tot conținutul. 1 KB = 1024 octeți.|Dimensiune personalizată|Introduceți o dimensiune minimă validă pentru fișiere.|Dimensiunea minimă a fișierelor|Unitate de dimensiune",
+    "sk": "Ignorovať súbory menšie ako:|Malé súbory sa do vyhľadávania nezahŕňajú. Veľkosti priečinkov naďalej zahŕňajú celý obsah. 1 KB = 1024 bajtov.|Vlastná veľkosť|Zadajte platnú minimálnu veľkosť súboru.|Minimálna veľkosť súboru|Jednotka veľkosti",
+    "sl": "Prezri datoteke, manjše od:|Majhne datoteke so izključene iz iskanja. Velikosti map še vedno vključujejo vso vsebino. 1 KB = 1024 bajtov.|Velikost po meri|Vnesite veljavno najmanjšo velikost datoteke.|Najmanjša velikost datoteke|Enota velikosti",
+    "sr": "Прескочи датотеке мање од:|Мале датотеке нису обухваћене претрагом. Величине фасцикли и даље укључују сав садржај. 1 КБ = 1024 бајта.|Прилагођена величина|Унесите исправну најмању величину датотеке.|Најмања величина датотеке|Јединица величине",
+    "sr@latin": "Preskoči datoteke manje od:|Male datoteke nisu obuhvaćene pretragom. Veličine fascikli i dalje uključuju sav sadržaj. 1 KB = 1024 bajta.|Prilagođena veličina|Unesite ispravnu najmanju veličinu datoteke.|Najmanja veličina datoteke|Jedinica veličine",
+    "tr": "Şundan küçük dosyaları yoksay:|Küçük dosyalar aramaya dahil edilmez. Klasör boyutları yine tüm içeriği kapsar. 1 KB = 1024 bayt.|Özel boyut|Geçerli bir en küçük dosya boyutu girin.|En küçük dosya boyutu|Boyut birimi",
+    "uk": "Пропускати файли, менші за:|Малі файли не беруть участі в пошуку. Розмір тек і надалі охоплює весь вміст. 1 КБ = 1024 байти.|Власний розмір|Введіть припустимий мінімальний розмір файлу.|Мінімальний розмір файлу|Одиниця розміру",
+}
+_SIZE_LABELS = ("1 KB", "1 MB", "10 MB", "B", "KB", "MB", "GB")
+for _language, _row in _SIZE_ROWS.items():
+    TRANSLATIONS[_language].update(zip(_SIZE_MESSAGES, _row.split("|"), strict=True))
+    _units = ("o", "Ko", "Mo", "Go") if _language == "fr" else (
+        ("Б", "КБ", "МБ", "ГБ") if _language in ("ru", "be", "bg", "sr", "uk") else ("B", "KB", "MB", "GB")
+    )
+    TRANSLATIONS[_language].update(zip(_SIZE_LABELS, (f"1 {_units[1]}", f"1 {_units[2]}", f"10 {_units[2]}", *_units), strict=True))
+MESSAGES += _SIZE_MESSAGES

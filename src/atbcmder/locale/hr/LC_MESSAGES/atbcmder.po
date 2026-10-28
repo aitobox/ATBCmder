@@ -14285,3 +14285,39 @@ msgstr "Datoteke: %d, mape: %d; skenirano: %d, preskočeno: %d"
 
 msgid "Not calculated"
 msgstr "Nije izračunato"
+
+msgid "Ignore files smaller than:"
+msgstr "Zanemari datoteke manje od:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Male datoteke nisu obuhvaćene pretraživanjem. Veličine mapa i dalje uključuju sav sadržaj. 1 KB = 1024 bajta."
+
+msgid "Custom size"
+msgstr "Prilagođena veličina"
+
+msgid "Enter a valid minimum file size."
+msgstr "Unesite valjanu najmanju veličinu datoteke."
+
+msgid "Minimum file size"
+msgstr "Najmanja veličina datoteke"
+
+msgid "Size unit"
+msgstr "Jedinica veličine"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

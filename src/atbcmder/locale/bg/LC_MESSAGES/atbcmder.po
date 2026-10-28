@@ -7014,7 +7014,7 @@ msgid "Loop: Single Track (L)"
 msgstr "Цикъл: единична писта (L)"
 
 msgid "MB"
-msgstr "MB"
+msgstr "МБ"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -14372,3 +14372,39 @@ msgstr "Файлове: %d, папки: %d; сканирани: %d, пропус
 
 msgid "Not calculated"
 msgstr "Не е изчислено"
+
+msgid "Ignore files smaller than:"
+msgstr "Пропускане на файлове, по-малки от:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Малките файлове не участват в търсенето. Размерът на папките продължава да включва цялото съдържание. 1 КБ = 1024 байта."
+
+msgid "Custom size"
+msgstr "Друг размер"
+
+msgid "Enter a valid minimum file size."
+msgstr "Въведете валиден минимален размер на файл."
+
+msgid "Minimum file size"
+msgstr "Минимален размер на файл"
+
+msgid "Size unit"
+msgstr "Единица за размер"
+
+msgid "1 KB"
+msgstr "1 КБ"
+
+msgid "1 MB"
+msgstr "1 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "B"
+msgstr "Б"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "GB"
+msgstr "ГБ"

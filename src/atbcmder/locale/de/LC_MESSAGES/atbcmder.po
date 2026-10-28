@@ -14453,3 +14453,39 @@ msgstr "Dateien: %d, Ordner: %d; durchsucht: %d, übersprungen: %d"
 
 msgid "Not calculated"
 msgstr "Nicht berechnet"
+
+msgid "Ignore files smaller than:"
+msgstr "Dateien ignorieren, die kleiner sind als:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Kleinere Dateien werden nicht berücksichtigt. Ordnergrößen enthalten weiterhin den gesamten Inhalt. 1 KB = 1024 Bytes."
+
+msgid "Custom size"
+msgstr "Eigene Größe"
+
+msgid "Enter a valid minimum file size."
+msgstr "Geben Sie eine gültige Mindestdateigröße ein."
+
+msgid "Minimum file size"
+msgstr "Mindestdateigröße"
+
+msgid "Size unit"
+msgstr "Größeneinheit"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

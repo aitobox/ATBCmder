@@ -14386,3 +14386,39 @@ msgstr "Fitxers: %d, carpetes: %d; analitzats: %d, omesos: %d"
 
 msgid "Not calculated"
 msgstr "Sense calcular"
+
+msgid "Ignore files smaller than:"
+msgstr "Ignora els fitxers més petits de:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Els fitxers petits s'exclouen de la cerca. La mida de les carpetes continua incloent tot el contingut. 1 KB = 1024 bytes."
+
+msgid "Custom size"
+msgstr "Mida personalitzada"
+
+msgid "Enter a valid minimum file size."
+msgstr "Introduïu una mida mínima de fitxer vàlida."
+
+msgid "Minimum file size"
+msgstr "Mida mínima del fitxer"
+
+msgid "Size unit"
+msgstr "Unitat de mida"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

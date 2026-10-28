@@ -14358,3 +14358,39 @@ msgstr "Fișiere: %d, dosare: %d; scanate: %d, omise: %d"
 
 msgid "Not calculated"
 msgstr "Necalculat"
+
+msgid "Ignore files smaller than:"
+msgstr "Ignoră fișierele mai mici de:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Fișierele mici sunt excluse din căutare. Dimensiunea dosarelor include în continuare tot conținutul. 1 KB = 1024 octeți."
+
+msgid "Custom size"
+msgstr "Dimensiune personalizată"
+
+msgid "Enter a valid minimum file size."
+msgstr "Introduceți o dimensiune minimă validă pentru fișiere."
+
+msgid "Minimum file size"
+msgstr "Dimensiunea minimă a fișierelor"
+
+msgid "Size unit"
+msgstr "Unitate de dimensiune"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

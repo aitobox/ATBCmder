@@ -6999,7 +6999,7 @@ msgid "Loop: Single Track (L)"
 msgstr "Петля: аднадарожка (L)"
 
 msgid "MB"
-msgstr "MB"
+msgstr "МБ"
 
 #: src/atbcmder/ui/quick_view_panel.py:161
 #: src/atbcmder/ui/quick_view_panel.py:241
@@ -14308,3 +14308,39 @@ msgstr "Файлы: %d, папкі: %d; праверана: %d, прапушча
 
 msgid "Not calculated"
 msgstr "Не падлічана"
+
+msgid "Ignore files smaller than:"
+msgstr "Прапускаць файлы памерам менш за:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "Малыя файлы не ўдзельнічаюць у пошуку. Памер папак па-ранейшаму ўключае ўсё змесціва. 1 КБ = 1024 байты."
+
+msgid "Custom size"
+msgstr "Іншы памер"
+
+msgid "Enter a valid minimum file size."
+msgstr "Увядзіце дапушчальны мінімальны памер файла."
+
+msgid "Minimum file size"
+msgstr "Мінімальны памер файла"
+
+msgid "Size unit"
+msgstr "Адзінка памеру"
+
+msgid "1 KB"
+msgstr "1 КБ"
+
+msgid "1 MB"
+msgstr "1 МБ"
+
+msgid "10 MB"
+msgstr "10 МБ"
+
+msgid "B"
+msgstr "Б"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "GB"
+msgstr "ГБ"

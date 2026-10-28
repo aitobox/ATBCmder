@@ -5647,7 +5647,7 @@ msgid "Loop: Single Track (L)"
 msgstr "الحلقة: مسار واحد (L)"
 
 msgid "MB"
-msgstr "ميغابايت"
+msgstr "MB"
 
 msgid "MD5:"
 msgstr "MD5:"
@@ -11490,3 +11490,39 @@ msgstr "الملفات: %d، المجلدات: %d؛ المفحوصة: %d، ال�
 
 msgid "Not calculated"
 msgstr "لم يُحسب"
+
+msgid "Ignore files smaller than:"
+msgstr "تجاهل الملفات الأصغر من:"
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "تُستبعد الملفات الصغيرة من البحث. يظل حجم المجلد شاملًا لجميع محتوياته. 1 كيلوبايت = 1024 بايت."
+
+msgid "Custom size"
+msgstr "حجم مخصص"
+
+msgid "Enter a valid minimum file size."
+msgstr "أدخل حدًا أدنى صالحًا لحجم الملف."
+
+msgid "Minimum file size"
+msgstr "الحد الأدنى لحجم الملف"
+
+msgid "Size unit"
+msgstr "وحدة الحجم"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

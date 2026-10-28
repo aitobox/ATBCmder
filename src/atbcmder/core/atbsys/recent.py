@@ -14,20 +14,25 @@ class RecentQuery:
     until: datetime
     include_files: bool = True
     include_folders: bool = True
+    min_file_bytes: int = 0
 
     def arguments(self) -> list[str]:
         """Validate before starting a process; pass paths without shell parsing."""
         if (not os.path.isabs(self.root) or self.since.tzinfo is None
                 or self.until.tzinfo is None or self.since > self.until
-                or not (self.include_files or self.include_folders)):
+                or not (self.include_files or self.include_folders)
+                or type(self.min_file_bytes) is not int or not 0 <= self.min_file_bytes < 2**63):
             raise ValueError("invalid recent query")
-        return [
+        arguments = [
             "recent", "--path", self.root,
             "--since", self.since.astimezone(timezone.utc).isoformat(),
             "--until", self.until.astimezone(timezone.utc).isoformat(),
             f"--files={str(self.include_files).lower()}",
             f"--folders={str(self.include_folders).lower()}", "--json",
         ]
+        if self.min_file_bytes:
+            arguments.append(f"--min-file-bytes={self.min_file_bytes}")
+        return arguments
 
 
 @dataclass(frozen=True, slots=True)

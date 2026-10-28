@@ -13920,3 +13920,39 @@ msgstr "ファイル：%d、フォルダー：%d、確認済み：%d、スキッ
 
 msgid "Not calculated"
 msgstr "未計算"
+
+msgid "Ignore files smaller than:"
+msgstr "次のサイズ未満のファイルを除外："
+
+msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
+msgstr "小さいファイルは検索対象外です。フォルダーのサイズにはすべての内容を含みます。1 KB = 1024 バイト。"
+
+msgid "Custom size"
+msgstr "サイズを指定"
+
+msgid "Enter a valid minimum file size."
+msgstr "有効な最小ファイルサイズを入力してください。"
+
+msgid "Minimum file size"
+msgstr "最小ファイルサイズ"
+
+msgid "Size unit"
+msgstr "サイズの単位"
+
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "10 MB"
+msgstr "10 MB"
+
+msgid "B"
+msgstr "B"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "GB"
+msgstr "GB"

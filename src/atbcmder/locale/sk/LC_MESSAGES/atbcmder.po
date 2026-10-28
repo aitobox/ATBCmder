@@ -1735,7 +1735,7 @@ msgstr "Prebieha výpočet súborov..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Prebieha výpočet..."
+msgstr "Počítanie..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10305,7 +10305,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Hľadá sa Spotlight..."
+msgstr "Vyhľadávanie cez Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Hľadajú sa zvyšné súbory pre %1..."
@@ -14285,3 +14285,6 @@ msgstr "Nemožno otvoriť správcu súborov pre: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Súbory: %d, priečinky: %d; prehľadané: %d, preskočené: %d"
+
+msgid "Not calculated"
+msgstr "Nevypočítané"

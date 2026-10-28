@@ -10424,7 +10424,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Αναζήτηση στο Spotlight..."
+msgstr "Αναζήτηση με το Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Αναζήτηση υπολειπόμενων αρχείων για %1..."
@@ -14449,3 +14449,6 @@ msgstr "Αδυναμία ανοίγματος της διαχείρισης αρ
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Αρχεία: %d, φάκελοι: %d· σαρωμένα: %d, παραλειφθέντα: %d"
+
+msgid "Not calculated"
+msgstr "Δεν υπολογίστηκε"

@@ -10272,7 +10272,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Vyhledávání Spotlight..."
+msgstr "Hledání pomocí Spotlightu..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Hledání zbývajících souborů pro %1..."
@@ -14249,3 +14249,6 @@ msgstr "Nelze otevřít správce souborů pro: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Soubory: %d, složky: %d; prohledáno: %d, přeskočeno: %d"
+
+msgid "Not calculated"
+msgstr "Nespočítáno"

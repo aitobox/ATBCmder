@@ -34,7 +34,7 @@ class RecentQuery:
 class RecentEntry:
     path: str
     is_dir: bool
-    disk_bytes: int
+    disk_bytes: int | None
     matched_time: datetime
     scan_status: str = "complete"
 
@@ -44,14 +44,16 @@ class RecentEntry:
         if not isinstance(data, dict):
             raise ValueError("invalid recent entry")
         path, size, is_dir = data.get("path"), data.get("disk_bytes"), data.get("is_dir")
+        pending = data.get("size_pending", False)
         if (not isinstance(path, str) or not os.path.isabs(path)
-                or type(size) is not int or size < 0 or type(is_dir) is not bool):
+                or type(size) is not int or size < 0 or type(is_dir) is not bool
+                or type(pending) is not bool or (pending and not is_dir)):
             raise ValueError("invalid recent entry fields")
         stamp = datetime.fromisoformat(str(data.get("matched_time", "")).replace("Z", "+00:00"))
         state = data.get("scan_status", "complete")
         if stamp.tzinfo is None or state not in ("complete", "partial", "unavailable"):
             raise ValueError("invalid recent time or coverage")
-        return cls(path, is_dir, size, stamp, state)
+        return cls(path, is_dir, None if pending else size, stamp, state)
 
 
 @dataclass(frozen=True, slots=True)

@@ -1744,7 +1744,7 @@ msgstr "Расчет файлов..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Расчет..."
+msgstr "Подсчёт..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10342,7 +10342,7 @@ msgstr "ПоискInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Поиск в центре внимания..."
+msgstr "Поиск через Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Поиск остатков файлов для %1..."
@@ -14323,3 +14323,6 @@ msgstr "Не удалось открыть файловый менеджер д�
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Файлы: %d, папки: %d; проверено: %d, пропущено: %d"
+
+msgid "Not calculated"
+msgstr "Не подсчитано"

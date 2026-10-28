@@ -1652,7 +1652,7 @@ msgstr "正在計算文件..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "正在計算..."
+msgstr "正在統計..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -13818,3 +13818,6 @@ msgstr "無法為此路徑開啟檔案管理員：%s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "檔案：%d，資料夾：%d；已掃描：%d，已略過：%d"
+
+msgid "Not calculated"
+msgstr "尚未統計"

@@ -1670,7 +1670,7 @@ msgstr "正在计算文件..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "正在计算..."
+msgstr "正在统计..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10076,7 +10076,7 @@ msgstr "搜索在上一个"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "正在使用 Spotlight 搜索..."
+msgstr "正在使用 Spotlight 查找..."
 
 msgid "Searching remnant files for %1..."
 msgstr "正在搜索 %1 的残留文件..."
@@ -13920,3 +13920,6 @@ msgstr "无法为此路径打开文件管理器：%s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "文件：%d，文件夹：%d；已扫描：%d，已跳过：%d"
+
+msgid "Not calculated"
+msgstr "未统计"

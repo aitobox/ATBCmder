@@ -10309,7 +10309,7 @@ msgstr "СеарцхИнПрев"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Тражи се Спотлигхт..."
+msgstr "Претрага помоћу Spotlight-а..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Претраживање преосталих датотека за %1..."
@@ -14266,3 +14266,6 @@ msgstr "Није могуће отворити управник датотека
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Датотеке: %d, фасцикле: %d; скенирано: %d, прескочено: %d"
+
+msgid "Not calculated"
+msgstr "Није израчунато"

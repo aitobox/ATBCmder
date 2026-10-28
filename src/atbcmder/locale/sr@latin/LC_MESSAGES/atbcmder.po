@@ -1755,7 +1755,7 @@ msgstr "Израчунавање датотека..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Израчунавање..."
+msgstr "Izračunavanje..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10300,7 +10300,7 @@ msgstr "СеарцхИнПрев"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Тражи се Спотлигхт..."
+msgstr "Pretraga pomoću Spotlight-a..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Pretraživanje preostalih datoteka za %1..."
@@ -14257,3 +14257,6 @@ msgstr "Nije moguće otvoriti upravnik datoteka za: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Datoteke: %d, fascikle: %d; skenirano: %d, preskočeno: %d"
+
+msgid "Not calculated"
+msgstr "Nije izračunato"

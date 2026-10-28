@@ -95,7 +95,7 @@ msgstr ""
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:433
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:499
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr ""
 
@@ -1739,7 +1739,7 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:111
 #: src/atbcmder/ui/network_connection_dialog.py:247
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:333
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:486
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:552
 msgid "Browse..."
 msgstr ""
 
@@ -1911,6 +1911,9 @@ msgstr ""
 #: src/atbcmder/ui/quick_view_panel.py:176
 #: src/atbcmder/ui/quick_view_panel.py:231
 #: src/atbcmder/ui/quick_view_panel.py:232
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:69
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:85
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:95
 msgid "Calculating..."
 msgstr ""
 
@@ -1939,7 +1942,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:314
 #: src/atbcmder/ui/options/page_file_associations.py:134
 #: src/atbcmder/ui/system_tools/clean_panel.py:506
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:495
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:561
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:73
 #: src/atbcmder/core/commands/dummy_i18n.py:421
 msgid "Cancel"
@@ -1998,7 +2001,7 @@ msgstr ""
 msgid "Cancelled."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:415
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:481
 msgid "Cancelling..."
 msgstr ""
 
@@ -2006,7 +2009,7 @@ msgstr ""
 msgid "Cancelling... Please wait."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:423
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:489
 #: src/atbcmder/ui/system_tools/application_clean_view.py:29
 msgid "Cannot access this item"
 msgstr ""
@@ -2334,11 +2337,11 @@ msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:793
-#: src/atbcmder/core/atbsys/bridge.py:793
+#: src/atbcmder/core/atbsys/bridge.py:819
 msgid "Cleanup was incomplete. Scan again before retrying."
 msgstr ""
 
-#: src/atbcmder/core/atbsys/bridge.py:792
+#: src/atbcmder/core/atbsys/bridge.py:818
 msgid "Cleanup was incomplete: %1"
 msgstr ""
 
@@ -2435,7 +2438,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:350
 #: src/atbcmder/ui/system_tools/system_status_panel.py:237
 #: src/atbcmder/ui/system_tools/system_status_panel.py:930
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:496
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:562
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:144
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:38
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:63
@@ -2794,7 +2797,7 @@ msgstr ""
 msgid "Comparison Needs Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:87
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:96
 msgid "Complete"
 msgstr ""
 
@@ -3654,7 +3657,7 @@ msgstr ""
 msgid "Could not open source file for synchronization."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:479
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:545
 msgid "Could not open the file manager for: %s"
 msgstr ""
 
@@ -3921,7 +3924,7 @@ msgstr ""
 msgid "Custom columns configuration"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:489
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:555
 msgid "Custom time range"
 msgstr ""
 
@@ -4388,7 +4391,7 @@ msgstr ""
 msgid "Directory not empty"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:422
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:488
 msgid "Directory not found"
 msgstr ""
 
@@ -5067,7 +5070,7 @@ msgstr ""
 msgid "Encrypted Credentials"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:492
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:558
 msgid "End time:"
 msgstr ""
 
@@ -5167,7 +5170,7 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1402
 #: src/atbcmder/ui/options/page_favorite_tabs.py:130
 #: src/atbcmder/ui/system_tools/system_status_panel.py:611
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:479
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:545
 #: src/atbcmder/ui/universal_viewer/email_panel.py:346
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:865
@@ -5784,7 +5787,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1863
 #: src/atbcmder/core/tree_model.py:172
 #: src/atbcmder/ui/system_tools/treemap_widget.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:77
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:82
 msgid "File"
 msgstr ""
 
@@ -5993,7 +5996,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:208
 #: src/atbcmder/ui/split_link_dlg.py:417
 #: src/atbcmder/ui/options/page_quicksearch.py:90
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:487
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:553
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
 msgstr ""
@@ -6203,7 +6206,7 @@ msgid ""
 "or modified dates."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:483
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:549
 msgid "Find recently modified files and folders, sorted by disk usage."
 msgstr ""
 
@@ -6369,7 +6372,7 @@ msgstr ""
 
 #: src/atbcmder/core/tree_model.py:170
 #: src/atbcmder/ui/system_tools/treemap_widget.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:77
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:82
 msgid "Folder"
 msgstr ""
 
@@ -6389,7 +6392,7 @@ msgstr ""
 msgid "Folder tabs"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:488
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:554
 msgid "Folders"
 msgstr ""
 
@@ -6399,8 +6402,8 @@ msgstr ""
 msgid "Folders first"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:64
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:484
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:67
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:550
 msgid ""
 "Folders match their own timestamp or directly contained files. S"
 "izes include all contents."
@@ -6855,7 +6858,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2531
 #: src/atbcmder/ui/permission_onboarding.py:47
 #: src/atbcmder/ui/permission_onboarding.py:57
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:499
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:565
 msgid "Grant Filesystem Access"
 msgstr ""
 
@@ -7524,7 +7527,7 @@ msgstr ""
 msgid "Last access"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:489
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:555
 msgid "Last day"
 msgstr ""
 
@@ -7532,11 +7535,11 @@ msgstr ""
 msgid "Last difference (Ctrl+End)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:489
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:555
 msgid "Last hour"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:489
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:555
 msgid "Last week"
 msgstr ""
 
@@ -8099,7 +8102,7 @@ msgstr ""
 msgid "MatchPattern"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 msgid "Matched modification time"
 msgstr ""
 
@@ -8491,7 +8494,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:525
 #: src/atbcmder/ui/system_tools/status_popup.py:215
 #: src/atbcmder/ui/system_tools/status_popup.py:423
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:133
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:409
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -8931,7 +8934,7 @@ msgstr ""
 msgid "No files or categories selected to clean."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:418
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:484
 msgid "No files or folders match this time range."
 msgstr ""
 
@@ -9038,6 +9041,11 @@ msgstr ""
 
 #: src/atbcmder/core/fs_model.py:1497
 msgid "Not a directory: %s"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:69
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:85
+msgid "Not calculated"
 msgstr ""
 
 #: src/atbcmder/vfs/samba_mounter.py:186
@@ -9347,11 +9355,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:427
 #: src/atbcmder/ui/system_tools/clean_panel.py:334
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:498
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:564
 msgid "Open in ATBCmder Panel"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:497
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:563
 msgid "Open in File Manager"
 msgstr ""
 
@@ -9864,7 +9872,7 @@ msgstr ""
 #: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:553
 #: src/atbcmder/ui/system_tools/treemap_widget.py:330
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 #: src/atbcmder/ui/system_tools/application_clean_view.py:235
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
@@ -9876,7 +9884,7 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:492
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:799
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:455
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:521
 msgid "Path Not Found"
 msgstr ""
 
@@ -9897,7 +9905,7 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:132
 #: src/atbcmder/ui/options/page_file_associations.py:123
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:323
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:485
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:551
 msgid "Path:"
 msgstr ""
 
@@ -9963,7 +9971,7 @@ msgstr ""
 msgid "Permission Denied"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:422
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:488
 #: src/atbcmder/ui/system_tools/application_clean_view.py:40
 msgid "Permission denied"
 msgstr ""
@@ -10034,8 +10042,8 @@ msgstr ""
 msgid "Playlist (%d videos)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:331
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:421
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:387
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:487
 msgid "Please check the search directory, file types, and time range."
 msgstr ""
 
@@ -10579,7 +10587,7 @@ msgid "Ready"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:297
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:414
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:479
 msgid "Ready to scan"
 msgstr ""
 
@@ -10604,7 +10612,7 @@ msgstr ""
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:482
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:548
 msgid "Recent Changes"
 msgstr ""
 
@@ -11065,7 +11073,7 @@ msgstr ""
 #: src/atbcmder/ui/breadcrumb_bar.py:253
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:419
 #: src/atbcmder/ui/system_tools/clean_panel.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:497
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:563
 msgid "Reveal in Finder"
 msgstr ""
 
@@ -11518,8 +11526,8 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:682
 #: src/atbcmder/ui/system_tools/application_clean_view.py:30
 #: src/atbcmder/ui/system_tools/application_clean_view.py:42
-#: src/atbcmder/core/atbsys/bridge.py:658
-#: src/atbcmder/core/atbsys/bridge.py:882
+#: src/atbcmder/core/atbsys/bridge.py:684
+#: src/atbcmder/core/atbsys/bridge.py:908
 msgid "Scan again before continuing."
 msgstr ""
 
@@ -11533,7 +11541,7 @@ msgid ""
 "ified files."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:418
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:484
 msgid "Scan complete"
 msgstr ""
 
@@ -11555,7 +11563,8 @@ msgid "Scan could not be started."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:540
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:87
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:95
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:96
 #: src/atbcmder/ui/system_tools/application_clean_view.py:30
 msgid "Scan incomplete"
 msgstr ""
@@ -11578,7 +11587,7 @@ msgstr ""
 msgid "Scanning system for cleanable files..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:414
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:480
 msgid "Scanning..."
 msgstr ""
 
@@ -11605,7 +11614,7 @@ msgstr ""
 
 #: src/atbcmder/ui/viewer.py:137
 #: src/atbcmder/ui/options/page_hotkeys.py:75
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:494
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:560
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:302
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:338
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1068
@@ -11662,7 +11671,7 @@ msgstr ""
 msgid "Search by name or PID..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:416
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:482
 msgid "Search cancelled. Partial results are shown."
 msgstr ""
 
@@ -11722,7 +11731,7 @@ msgstr ""
 msgid "Search in files"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:493
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:559
 msgid "Search names or paths..."
 msgstr ""
 
@@ -11764,6 +11773,7 @@ msgid "SearchInPrev"
 msgstr ""
 
 #: src/atbcmder/core/search_backends.py:260
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:480
 msgid "Searching Spotlight..."
 msgstr ""
 
@@ -11912,7 +11922,7 @@ msgid "Select Destination Directory"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:219
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:436
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:502
 msgid "Select Directory"
 msgstr ""
 
@@ -13100,7 +13110,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 msgid "Size on disk"
 msgstr ""
 
@@ -13198,8 +13208,8 @@ msgstr ""
 msgid "Soft Enhance"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:66
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:417
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:71
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:483
 msgid "Some items could not be read. Folder sizes are lower bounds."
 msgstr ""
 
@@ -13484,7 +13494,7 @@ msgstr ""
 msgid "Start Tour"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:491
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:557
 msgid "Start time:"
 msgstr ""
 
@@ -13503,7 +13513,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:6571
 #: src/atbcmder/ui/sync_dirs_dlg.py:2838
 #: src/atbcmder/ui/sync_dirs_dlg.py:4141
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 #: src/atbcmder/ui/system_tools/application_clean_view.py:235
 msgid "Status"
 msgstr ""
@@ -13932,7 +13942,7 @@ msgstr ""
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:424
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:490
 msgid ""
 "System tools are unavailable. Install or update ATBCmder and try"
 " again."
@@ -14208,7 +14218,7 @@ msgstr ""
 msgid "The output file must not be one of the split parts: %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:455
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:521
 msgid "The path no longer exists: %s"
 msgstr ""
 
@@ -14218,7 +14228,7 @@ msgid ""
 "ynchronizing."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:426
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:492
 msgid "The scan could not finish. Update the system tools and try again."
 msgstr ""
 
@@ -14723,7 +14733,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:6571
 #: src/atbcmder/core/tree_model.py:144
 #: src/atbcmder/ui/system_tools/treemap_widget.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:48
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:51
 #: src/atbcmder/ui/universal_viewer/data_panel.py:112
 #: src/atbcmder/ui/universal_viewer/data_panel.py:360
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -14830,7 +14840,7 @@ msgstr ""
 msgid "Uninstallation of '%1' could not be completed."
 msgstr ""
 
-#: src/atbcmder/core/atbsys/bridge.py:1038
+#: src/atbcmder/core/atbsys/bridge.py:1064
 msgid "Uninstallation was incomplete: %1"
 msgstr ""
 

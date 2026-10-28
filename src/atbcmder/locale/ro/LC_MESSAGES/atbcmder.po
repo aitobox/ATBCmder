@@ -10351,7 +10351,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Se caută în Spotlight..."
+msgstr "Căutare cu Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Se caută fișiere rămase pentru %1..."
@@ -14355,3 +14355,6 @@ msgstr "Nu s-a putut deschide managerul de fișiere pentru: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Fișiere: %d, dosare: %d; scanate: %d, omise: %d"
+
+msgid "Not calculated"
+msgstr "Necalculat"

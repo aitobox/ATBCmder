@@ -8271,7 +8271,7 @@ msgid "SearchInPrev"
 msgstr "البحث في السابق"
 
 msgid "Searching Spotlight..."
-msgstr "البحث في دائرة الضوء..."
+msgstr "جارٍ البحث باستخدام Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Searching remnant files for %1..."
@@ -11487,3 +11487,6 @@ msgstr "تعذر فتح مدير الملفات لهذا المسار: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "الملفات: %d، المجلدات: %d؛ المفحوصة: %d، المتخطاة: %d"
+
+msgid "Not calculated"
+msgstr "لم يُحسب"

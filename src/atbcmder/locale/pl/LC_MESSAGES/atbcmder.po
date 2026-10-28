@@ -10326,7 +10326,7 @@ msgstr "SzukajWPoprzedni"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Wyszukiwanie w centrum uwagi..."
+msgstr "Wyszukiwanie przez Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Wyszukiwanie plików pozostałości dla %1..."
@@ -14306,3 +14306,6 @@ msgstr "Nie można otworzyć menedżera plików dla: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Pliki: %d, foldery: %d; przeskanowano: %d, pominięto: %d"
+
+msgid "Not calculated"
+msgstr "Nie obliczono"

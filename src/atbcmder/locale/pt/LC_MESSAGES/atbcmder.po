@@ -1772,7 +1772,7 @@ msgstr "Calculando arquivos..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Calculando..."
+msgstr "A calcular..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10365,7 +10365,7 @@ msgstr "PesquisaInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Pesquisando em destaque..."
+msgstr "A pesquisar com o Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Pesquisando arquivos remanescentes para %1..."
@@ -14358,3 +14358,6 @@ msgstr "Não foi possível abrir o gestor de ficheiros para: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Ficheiros: %d, pastas: %d; analisados: %d, ignorados: %d"
+
+msgid "Not calculated"
+msgstr "Não calculado"

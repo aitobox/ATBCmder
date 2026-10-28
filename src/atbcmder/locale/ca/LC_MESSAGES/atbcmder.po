@@ -1754,7 +1754,7 @@ msgstr "S'estan calculant fitxers..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Calculant..."
+msgstr "S'està calculant..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10374,7 +10374,7 @@ msgstr "Cerca a l'anterior"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "S'està buscant Spotlight..."
+msgstr "S'està cercant amb l'Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "S'estan cercant fitxers restants per a %1..."
@@ -14383,3 +14383,6 @@ msgstr "No s’ha pogut obrir el gestor de fitxers per a: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Fitxers: %d, carpetes: %d; analitzats: %d, omesos: %d"
+
+msgid "Not calculated"
+msgstr "Sense calcular"

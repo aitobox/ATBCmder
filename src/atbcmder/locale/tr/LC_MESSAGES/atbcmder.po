@@ -10307,7 +10307,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Spotlight aranıyor..."
+msgstr "Spotlight ile aranıyor..."
 
 msgid "Searching remnant files for %1..."
 msgstr "%1 için kalan dosyalar aranıyor..."
@@ -14282,3 +14282,6 @@ msgstr "Bu yol için dosya yöneticisi açılamadı: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Dosyalar: %d, klasörler: %d; taranan: %d, atlanan: %d"
+
+msgid "Not calculated"
+msgstr "Hesaplanmadı"

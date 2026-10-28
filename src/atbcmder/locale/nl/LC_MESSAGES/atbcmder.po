@@ -10336,7 +10336,7 @@ msgstr "ZoekenInVorige"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Spotlight zoeken..."
+msgstr "Zoeken met Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Resterende bestanden zoeken voor %1..."
@@ -14324,3 +14324,6 @@ msgstr "Kan bestandsbeheer niet openen voor: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Bestanden: %d, mappen: %d; gescand: %d, overgeslagen: %d"
+
+msgid "Not calculated"
+msgstr "Niet berekend"

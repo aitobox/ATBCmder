@@ -10349,7 +10349,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Reflektorfény keresése..."
+msgstr "Keresés a Spotlight segítségével..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Maradék fájlok keresése a következőhöz: %1..."
@@ -14344,3 +14344,6 @@ msgstr "Nem nyitható meg a fájlkezelő ehhez: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Fájlok: %d, mappák: %d; vizsgált: %d, kihagyott: %d"
+
+msgid "Not calculated"
+msgstr "Nincs kiszámítva"

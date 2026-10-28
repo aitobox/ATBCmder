@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QDateTimeEdit, QDialog,
     QFileDialog, QFileIconProvider, QFrame, QGridLayout, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QMessageBox, QProgressBar, QPushButton,
-    QSizePolicy, QTreeView, QVBoxLayout, QWidget,
+    QSizePolicy, QTableView, QVBoxLayout, QWidget,
 )
 
 from atbcmder.core.atbsys.bridge import AtbSysBridge
@@ -34,6 +34,9 @@ class RecentResultsModel(QAbstractTableModel):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.entries: list[RecentEntry] = []
+        self._rows: dict[str, int] = {}
+        self.files = self.folders = 0
+        self._calculating = True
         self._icons = QFileIconProvider()
         self._sort_column = 2
         self._sort_order = Qt.SortOrder.DescendingOrder
@@ -62,6 +65,8 @@ class RecentResultsModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.ToolTipRole:
             if col == 3 and entry.is_dir:
                 return tr("Folders match their own timestamp or directly contained files. Sizes include all contents.")
+            if entry.disk_bytes is None and col in (2, 5):
+                return tr("Calculating...") if self._calculating else tr("Not calculated")
             if entry.scan_status != "complete" and col in (2, 5):
                 return tr("Some items could not be read. Folder sizes are lower bounds.")
             return entry.path
@@ -76,6 +81,8 @@ class RecentResultsModel(QAbstractTableModel):
             if col == 1:
                 return tr("Folder") if entry.is_dir else tr("File")
             if col == 2:
+                if entry.disk_bytes is None:
+                    return tr("Calculating...") if self._calculating else tr("Not calculated")
                 prefix = "≥ " if entry.scan_status != "complete" else ""
                 return prefix + format_bytes(entry.disk_bytes)
             if col == 3:
@@ -84,16 +91,55 @@ class RecentResultsModel(QAbstractTableModel):
             if col == 4:
                 return entry.path
             if col == 5:
+                if entry.disk_bytes is None:
+                    return tr("Calculating...") if self._calculating else tr("Scan incomplete")
                 return tr("Complete") if entry.scan_status == "complete" else tr("Scan incomplete")
         return None
 
     def append_entries(self, entries: list[RecentEntry]) -> None:
-        if entries:
+        """Upsert a batch by path, preserving row identity and current selection."""
+        added: list[RecentEntry] = []
+        changed: list[int] = []
+        for path, entry in {entry.path: entry for entry in entries}.items():
+            row = self._rows.get(path)
+            if row is None:
+                added.append(entry)
+            else:
+                previous = self.entries[row]
+                self.files -= int(not previous.is_dir)
+                self.folders -= int(previous.is_dir)
+                self.entries[row] = entry
+                changed.append(row)
+            self.files += int(not entry.is_dir)
+            self.folders += int(entry.is_dir)
+        if changed:
+            self.dataChanged.emit(self.index(min(changed), 0), self.index(max(changed), 5))
+        if added:
             start = len(self.entries)
-            self.beginInsertRows(QModelIndex(), start, start + len(entries) - 1)
-            self.entries.extend(entries)
+            self.beginInsertRows(QModelIndex(), start, start + len(added) - 1)
+            self.entries.extend(added)
+            self._rows.update((entry.path, start + offset) for offset, entry in enumerate(added))
             self.endInsertRows()
+        if changed or added:
             self.sort(self._sort_column, self._sort_order)
+
+    def remove_paths(self, paths: list[str]) -> None:
+        """Remove disproven candidates without resetting unrelated selections."""
+        rows = sorted({self._rows[path] for path in paths if path in self._rows}, reverse=True)
+        if not rows:
+            return
+        for row in rows:
+            self.beginRemoveRows(QModelIndex(), row, row)
+            entry = self.entries.pop(row)
+            self.files -= int(not entry.is_dir)
+            self.folders -= int(entry.is_dir)
+            self.endRemoveRows()
+        self._rows = {entry.path: row for row, entry in enumerate(self.entries)}
+
+    def finish_scan(self) -> None:
+        self._calculating = False
+        if self.entries:
+            self.dataChanged.emit(self.index(0, 2), self.index(len(self.entries) - 1, 5))
 
     @staticmethod
     def sort_value(entry: RecentEntry, column: int) -> str | int | float:
@@ -103,7 +149,7 @@ class RecentResultsModel(QAbstractTableModel):
         if column == 1:
             return int(entry.is_dir)
         if column == 2:
-            return entry.disk_bytes
+            return entry.disk_bytes if entry.disk_bytes is not None else -1
         if column == 3:
             return entry.matched_time.timestamp()
         if column == 4:
@@ -117,16 +163,23 @@ class RecentResultsModel(QAbstractTableModel):
             return
         self.layoutAboutToBeChanged.emit()
         previous = self.persistentIndexList()
-        selected = [(self.entries[index.row()], index.column()) for index in previous]
-        self.entries.sort(key=lambda entry: self.sort_value(entry, column), reverse=order == Qt.SortOrder.DescendingOrder)
+        selected = [(self.entries[index.row()].path, index.column()) for index in previous]
+        if column == 2:
+            direction = -1 if order == Qt.SortOrder.DescendingOrder else 1
+            self.entries.sort(key=lambda entry: (entry.disk_bytes is None, direction * (entry.disk_bytes or 0)))
+        else:
+            self.entries.sort(key=lambda entry: self.sort_value(entry, column), reverse=order == Qt.SortOrder.DescendingOrder)
+        self._rows = {entry.path: row for row, entry in enumerate(self.entries)}
         if previous:
-            rows = {id(entry): row for row, entry in enumerate(self.entries)}
-            self.changePersistentIndexList(previous, [self.index(rows[id(entry)], col) for entry, col in selected])
+            self.changePersistentIndexList(previous, [self.index(self._rows[path], col) for path, col in selected])
         self.layoutChanged.emit()
 
     def clear(self) -> None:
         self.beginResetModel()
         self.entries.clear()
+        self._rows.clear()
+        self.files = self.folders = 0
+        self._calculating = True
         self.endResetModel()
 
     def retranslate_ui(self) -> None:
@@ -163,11 +216,11 @@ class RecentChangesPanel(QDialog):
         self._error_code = ""
         self._summary = RecentSummary()
         self._progress_path = ""
-        self._received_files = 0
-        self._received_folders = 0
-        self._pending: deque[RecentEntry] = deque()
+        self._phase = "scan"
+        self._pending: deque[RecentEntry | str] = deque()
         self._init_ui()
         self._bridge.recent_items.connect(self._on_items)
+        self._bridge.recent_removed.connect(self._on_removed)
         self._bridge.recent_progress.connect(self._on_progress)
         self._bridge.recent_finished.connect(self._on_finished)
         self._bridge.recent_error.connect(self._on_error)
@@ -239,18 +292,21 @@ class RecentChangesPanel(QDialog):
         self.proxy.setFilterKeyColumn(4)
         self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.search.textChanged.connect(self.proxy.setFilterFixedString)
-        self.tree = QTreeView(self)
+        self.tree = QTableView(self)
         self.tree.setModel(self.proxy)
-        self.tree.setRootIsDecorated(False)
-        self.tree.setUniformRowHeights(True)
+        self.tree.setShowGrid(False)
+        self.tree.setWordWrap(False)
+        self.tree.verticalHeader().hide()
+        self.tree.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+        self.tree.verticalHeader().setDefaultSectionSize(max(24, self.fontMetrics().height() + 8))
         self.tree.setAlternatingRowColors(True)
         self.tree.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tree.setSortingEnabled(True)
         self.tree.sortByColumn(2, Qt.SortOrder.DescendingOrder)
-        self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
-        self.tree.header().setStretchLastSection(False)
-        self.tree.header().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        self.tree.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.tree.horizontalHeader().setStretchLastSection(False)
+        self.tree.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
         for column, width in ((0, 170), (1, 65), (2, 105), (3, 150), (5, 100)):
             self.tree.setColumnWidth(column, width)
         self.tree.selectionModel().currentChanged.connect(self._selection_changed)
@@ -343,7 +399,7 @@ class RecentChangesPanel(QDialog):
         self.model.clear()
         self._pending.clear()
         self._summary = RecentSummary()
-        self._received_files = self._received_folders = 0
+        self._phase = "scan"
         self._state, self._error_code, self._progress_path = "scanning", "", ""
         self._scanning = True
         self.conditions.setEnabled(False)
@@ -359,17 +415,25 @@ class RecentChangesPanel(QDialog):
     def _on_items(self, entries: list[RecentEntry]) -> None:
         if self._scanning:
             self._pending.extend(entries)
-            self._received_files += sum(not entry.is_dir for entry in entries)
-            self._received_folders += sum(entry.is_dir for entry in entries)
+
+    def _on_removed(self, paths: list[str]) -> None:
+        if self._scanning:
+            self._pending.extend(paths)
 
     def _flush_rows(self) -> None:
         if self._pending:
-            entries = [self._pending.popleft() for _ in range(min(512, len(self._pending)))]
-            self.model.append_entries(entries)
+            changes: dict[str, RecentEntry | str] = {}
+            for _ in range(min(512, len(self._pending))):
+                change = self._pending.popleft()
+                changes[change.path if isinstance(change, RecentEntry) else change] = change
+            self.model.remove_paths([path for path, change in changes.items() if isinstance(change, str)])
+            self.model.append_entries([change for change in changes.values() if isinstance(change, RecentEntry)])
+            self._refresh_status()
 
     def _on_progress(self, progress: dict[str, Any]) -> None:
         if self._scanning:
             self._progress_path = progress["path"]
+            self._phase = progress.get("phase", "scan")
             self._summary = RecentSummary(scanned=progress["scanned"])
             self._refresh_status()
 
@@ -395,6 +459,7 @@ class RecentChangesPanel(QDialog):
             QTimer.singleShot(0, self, self._end_scan)
             return
         self._scanning = False
+        self.model.finish_scan()
         self.conditions.setEnabled(True)
         self.cancel_button.setEnabled(False)
         self.progress_bar.setRange(0, 100)
@@ -411,7 +476,8 @@ class RecentChangesPanel(QDialog):
 
     def _refresh_status(self) -> None:
         messages = {
-            "ready": tr("Ready to scan"), "scanning": tr("Scanning..."),
+            "ready": tr("Ready to scan"),
+            "scanning": tr("Searching Spotlight...") if self._phase == "spotlight" else tr("Scanning..."),
             "cancelling": tr("Cancelling..."),
             "cancelled": tr("Search cancelled. Partial results are shown."),
             "partial": tr("Some items could not be read. Folder sizes are lower bounds."),
@@ -428,8 +494,8 @@ class RecentChangesPanel(QDialog):
         self.path_status.setText(self._progress_path)
         self.path_status.setToolTip(self._progress_path)
         self.permission_button.setVisible(sys.platform == "darwin" and not self._scanning and self._error_code == "permission_denied")
-        files = self._received_files
-        folders = self._received_folders
+        files = self.model.files
+        folders = self.model.folders
         self.summary_label.setText(safe_tr("%d files, %d folders; %d scanned, %d skipped", files, folders, self._summary.scanned, self._summary.skipped))
 
     def _browse(self) -> None:
@@ -509,6 +575,7 @@ class RecentChangesPanel(QDialog):
         if self._scanning:
             self._bridge.cancel_recent(discard=True)
         for signal, slot in ((self._bridge.recent_items, self._on_items),
+                             (self._bridge.recent_removed, self._on_removed),
                              (self._bridge.recent_progress, self._on_progress),
                              (self._bridge.recent_finished, self._on_finished),
                              (self._bridge.recent_error, self._on_error)):

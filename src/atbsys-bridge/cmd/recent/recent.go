@@ -28,6 +28,7 @@ type Entry struct {
 	DiskBytes   int64     `json:"disk_bytes"`
 	MatchedTime time.Time `json:"matched_time"`
 	ScanStatus  string    `json:"scan_status"`
+	SizePending bool      `json:"size_pending,omitempty"`
 }
 
 // Summary counts paths, not the sum of potentially overlapping result sizes.
@@ -49,6 +50,8 @@ type Event struct {
 	Path    string   `json:"path,omitempty"`
 	Scanned int64    `json:"scanned,omitempty"`
 	Summary *Summary `json:"summary,omitempty"`
+	Phase   string   `json:"phase,omitempty"`
+	Paths   []string `json:"paths,omitempty"`
 }
 
 type scanner struct {
@@ -59,6 +62,9 @@ type scanner struct {
 	lastProgress time.Time
 	summary      Summary
 	emitErr      error
+	candidates   map[string]Entry // Query-local, discarded after the full walk.
+	root         string
+	realRoot     string
 }
 
 type subtree struct {
@@ -71,7 +77,11 @@ type subtree struct {
 // Scan streams matches from all depths. Child results contribute only bytes and
 // coverage to their parent; their match timestamps are deliberately not merged.
 func Scan(ctx context.Context, q Query, emit func(Event) error) (Summary, error) {
-	s := &scanner{ctx: ctx, query: q, emit: emit, summary: Summary{ScanStatus: "complete"}}
+	return scan(ctx, q, emit, platformCandidates())
+}
+
+func scan(ctx context.Context, q Query, emit func(Event) error, source candidateSource) (Summary, error) {
+	s := &scanner{ctx: ctx, query: q, emit: emit, summary: Summary{ScanStatus: "complete"}, candidates: make(map[string]Entry)}
 	if q.Since.IsZero() || q.Until.IsZero() || q.Since.After(q.Until) || (!q.Files && !q.Folders) || q.Root == "" {
 		s.summary.ScanStatus, s.summary.ErrorCode = "unavailable", "invalid_query"
 		return s.summary, fmt.Errorf("invalid recent query")
@@ -93,7 +103,21 @@ func Scan(ctx context.Context, q Query, emit func(Event) error) (Summary, error)
 		s.summary.ScanStatus = "unavailable"
 		return s.summary, err
 	}
+	s.root = root
+	s.realRoot, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		s.recordError(err)
+		s.summary.ScanStatus = "unavailable"
+		return s.summary, err
+	}
+	if source != nil {
+		s.seedCandidates(source)
+	}
+	s.send(Event{Type: "recent_progress", Phase: "scan", Path: root})
 	result := s.directory(root, info, true)
+	// Any remaining candidates were never visited. A complete walk disproves
+	// them; an interrupted/unreadable walk cannot, so keep their known state.
+	s.reconcileCandidates(!result.partial)
 	s.flush()
 	s.summary.Cancelled = ctx.Err() != nil
 	if result.partial || s.summary.Cancelled {
@@ -136,20 +160,37 @@ func (s *scanner) flush() {
 func (s *scanner) tick(path string) {
 	if time.Since(s.lastProgress) >= 100*time.Millisecond {
 		s.flush()
-		s.send(Event{Type: "recent_progress", Path: path, Scanned: s.summary.Scanned})
+		s.send(Event{Type: "recent_progress", Phase: "scan", Path: path, Scanned: s.summary.Scanned})
 		s.lastProgress = time.Now()
 	}
 }
 
 func (s *scanner) add(entry Entry) {
 	s.pending = append(s.pending, entry)
-	if entry.IsDir {
-		s.summary.Folders++
-	} else {
-		s.summary.Files++
+	if previous, exists := s.candidates[entry.Path]; exists {
+		delete(s.candidates, entry.Path)
+		s.count(previous, -1)
 	}
+	s.count(entry, 1)
 	if len(s.pending) >= 128 {
 		s.flush()
+	}
+}
+
+func (s *scanner) count(entry Entry, delta int64) {
+	if entry.IsDir {
+		s.summary.Folders += delta
+	} else {
+		s.summary.Files += delta
+	}
+}
+
+func (s *scanner) removeCandidate(path string) {
+	if entry, exists := s.candidates[path]; exists {
+		delete(s.candidates, path)
+		s.count(entry, -1)
+		s.flush() // Keep upserts and removals in their original order.
+		s.send(Event{Type: "recent_removed", Paths: []string{path}})
 	}
 }
 
@@ -188,6 +229,8 @@ func merge(a, b subtree) subtree {
 
 func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 	result := subtree{}
+	directIncomplete := false
+	enumerated := false
 	if s.query.Folders {
 		result.contributions = make(map[string]int64)
 	}
@@ -199,10 +242,12 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 	if err != nil {
 		s.recordError(err)
 		result.partial = true
+		directIncomplete = true
 	} else {
 		defer dir.Close()
 		for !s.stopped() {
 			entries, readErr := dir.ReadDir(128)
+			enumerated = enumerated || len(entries) > 0 || errors.Is(readErr, io.EOF)
 			for _, entry := range entries {
 				if s.stopped() {
 					break
@@ -214,9 +259,11 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 				if statErr != nil {
 					s.recordError(statErr)
 					result.partial = true
+					directIncomplete = true
 					continue
 				}
 				if childInfo.Mode()&os.ModeSymlink != 0 {
+					s.removeCandidate(childPath)
 					s.summary.Skipped++
 					continue
 				}
@@ -226,6 +273,7 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 					continue // Never inherit a child directory's modification match.
 				}
 				if !childInfo.Mode().IsRegular() {
+					s.removeCandidate(childPath)
 					s.summary.Skipped++
 					continue
 				}
@@ -243,14 +291,17 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 						result.matched = modified
 					}
 					if s.query.Files {
-						s.add(Entry{childPath, false, size, modified, "complete"})
+						s.add(Entry{Path: childPath, DiskBytes: size, MatchedTime: modified, ScanStatus: "complete"})
 					}
+				} else {
+					s.removeCandidate(childPath)
 				}
 			}
 			if readErr != nil {
 				if !errors.Is(readErr, io.EOF) {
 					s.recordError(readErr)
 					result.partial = true
+					directIncomplete = true
 				}
 				break
 			}
@@ -262,7 +313,9 @@ func (s *scanner) directory(path string, info os.FileInfo, root bool) subtree {
 		if result.partial {
 			state = "partial"
 		}
-		s.add(Entry{path, true, result.bytes, result.matched, state})
+		s.add(Entry{Path: path, IsDir: true, DiskBytes: result.bytes, MatchedTime: result.matched, ScanStatus: state, SizePending: !enumerated})
+	} else if !directIncomplete && !s.stopped() {
+		s.removeCandidate(path)
 	}
 	return result
 }

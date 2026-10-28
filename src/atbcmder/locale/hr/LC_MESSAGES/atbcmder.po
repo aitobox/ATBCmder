@@ -10308,7 +10308,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Pretraživanje Spotlighta..."
+msgstr "Pretraživanje putem Spotlighta..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Traženje preostalih datoteka za %1..."
@@ -14282,3 +14282,6 @@ msgstr "Nije moguće otvoriti upravitelj datoteka za: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Datoteke: %d, mape: %d; skenirano: %d, preskočeno: %d"
+
+msgid "Not calculated"
+msgstr "Nije izračunato"

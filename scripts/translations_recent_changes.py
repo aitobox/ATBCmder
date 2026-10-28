@@ -58,3 +58,41 @@ _ROWS = {
 TRANSLATIONS: dict[str, dict[str, str]] = {}
 for _language, _row in _ROWS.items():
     TRANSLATIONS[_language] = dict(zip(MESSAGES, _row.split("|"), strict=True))
+
+_SPOTLIGHT_MESSAGES = ("Calculating...", "Not calculated", "Searching Spotlight...")
+_SPOTLIGHT_ROWS = {
+    "zh_CN": "正在统计...|未统计|正在使用 Spotlight 查找...",
+    "zh_TW": "正在統計...|尚未統計|正在使用 Spotlight 搜尋...",
+    "ja": "計算中...|未計算|Spotlight で検索中...",
+    "ko": "계산 중...|계산되지 않음|Spotlight로 검색 중...",
+    "de": "Wird berechnet...|Nicht berechnet|Spotlight-Suche läuft...",
+    "fr": "Calcul en cours...|Non calculé|Recherche Spotlight en cours...",
+    "es": "Calculando...|Sin calcular|Buscando con Spotlight...",
+    "ru": "Подсчёт...|Не подсчитано|Поиск через Spotlight...",
+    "it": "Calcolo in corso...|Non calcolato|Ricerca con Spotlight...",
+    "pt": "A calcular...|Não calculado|A pesquisar com o Spotlight...",
+    "pt_BR": "Calculando...|Não calculado|Buscando com o Spotlight...",
+    "ar": "جارٍ الحساب...|لم يُحسب|جارٍ البحث باستخدام Spotlight...",
+    "be": "Падлік...|Не падлічана|Пошук праз Spotlight...",
+    "bg": "Изчисляване...|Не е изчислено|Търсене със Spotlight...",
+    "ca": "S'està calculant...|Sense calcular|S'està cercant amb l'Spotlight...",
+    "cs": "Počítání...|Nespočítáno|Hledání pomocí Spotlightu...",
+    "da": "Beregner...|Ikke beregnet|Søger med Spotlight...",
+    "el": "Υπολογισμός...|Δεν υπολογίστηκε|Αναζήτηση με το Spotlight...",
+    "hr": "Izračunavanje...|Nije izračunato|Pretraživanje putem Spotlighta...",
+    "hu": "Számítás...|Nincs kiszámítva|Keresés a Spotlight segítségével...",
+    "nl": "Berekenen...|Niet berekend|Zoeken met Spotlight...",
+    "nb": "Beregner...|Ikke beregnet|Søker med Spotlight...",
+    "nn": "Reknar ut...|Ikkje utrekna|Søkjer med Spotlight...",
+    "pl": "Obliczanie...|Nie obliczono|Wyszukiwanie przez Spotlight...",
+    "ro": "Se calculează...|Necalculat|Căutare cu Spotlight...",
+    "sk": "Počítanie...|Nevypočítané|Vyhľadávanie cez Spotlight...",
+    "sl": "Izračunavanje...|Ni izračunano|Iskanje s Spotlightom...",
+    "sr": "Израчунавање...|Није израчунато|Претрага помоћу Spotlight-а...",
+    "sr@latin": "Izračunavanje...|Nije izračunato|Pretraga pomoću Spotlight-a...",
+    "tr": "Hesaplanıyor...|Hesaplanmadı|Spotlight ile aranıyor...",
+    "uk": "Підрахунок...|Не підраховано|Пошук через Spotlight...",
+}
+for _language, _row in _SPOTLIGHT_ROWS.items():
+    TRANSLATIONS[_language].update(zip(_SPOTLIGHT_MESSAGES, _row.split("|"), strict=True))
+MESSAGES += _SPOTLIGHT_MESSAGES

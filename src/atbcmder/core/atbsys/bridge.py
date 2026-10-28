@@ -45,6 +45,7 @@ class AtbSysBridge(QObject):
     analyze_ready = Signal(object)
 
     recent_items = Signal(list)
+    recent_removed = Signal(list)
     recent_progress = Signal(object)
     recent_finished = Signal(object)
     recent_error = Signal(str)
@@ -107,6 +108,7 @@ class AtbSysBridge(QObject):
         self._recent_scanned = 0
         self._recent_files = 0
         self._recent_folders = 0
+        self._recent_paths: dict[str, bool] = {}
 
         # Clean process state
         self._clean_process: QProcess | None = None
@@ -463,6 +465,7 @@ class AtbSysBridge(QObject):
         self._recent_cancel_requested = False
         self._recent_drain_scheduled = False
         self._recent_scanned = self._recent_files = self._recent_folders = 0
+        self._recent_paths.clear()
         proc = QProcess(self)
         self._recent_process = proc
         proc.readyReadStandardOutput.connect(lambda: self._read_recent_stdout(proc))
@@ -482,6 +485,7 @@ class AtbSysBridge(QObject):
             self._recent_process = None
             self._recent_generation += 1
             self._recent_buffer = b""
+            self._recent_paths.clear()
             self._stop_process(proc)
             return
         proc.terminate()
@@ -540,20 +544,41 @@ class AtbSysBridge(QObject):
             if not isinstance(rows, list) or len(rows) > 128:
                 raise ValueError("invalid recent batch")
             entries = [RecentEntry.from_json(row) for row in rows]
-            self._recent_folders += sum(entry.is_dir for entry in entries)
-            self._recent_files += sum(not entry.is_dir for entry in entries)
+            for entry in entries:
+                self._track_recent_path(entry.path, entry.is_dir)
             self.recent_items.emit(entries)
+        elif kind == "recent_removed":
+            paths = payload.get("paths")
+            if (not isinstance(paths, list) or len(paths) > 128
+                    or any(not isinstance(path, str) or not os.path.isabs(path) for path in paths)):
+                raise ValueError("invalid recent removals")
+            for path in paths:
+                self._track_recent_path(path, None)
+            self.recent_removed.emit(paths)
         elif kind == "recent_progress":
             scanned = payload.get("scanned", 0)
             path = payload.get("path", "")
-            if type(scanned) is not int or scanned < 0 or not isinstance(path, str):
+            phase = payload.get("phase", "scan")
+            if (type(scanned) is not int or scanned < 0 or not isinstance(path, str)
+                    or phase not in ("scan", "spotlight")):
                 raise ValueError("invalid recent progress")
             self._recent_scanned = scanned
-            self.recent_progress.emit({"path": path, "scanned": scanned})
+            self.recent_progress.emit({"path": path, "scanned": scanned, "phase": phase})
         elif kind == "recent_finished":
             self._recent_summary = RecentSummary.from_json(payload.get("summary"))
         else:
             raise ValueError("unknown recent record")
+
+    def _track_recent_path(self, path: str, is_dir: bool | None) -> None:
+        """Count unique paths across provisional upserts and removals."""
+        previous = self._recent_paths.pop(path, None)
+        if previous is not None:
+            self._recent_folders -= int(previous)
+            self._recent_files -= int(not previous)
+        if is_dir is not None:
+            self._recent_paths[path] = is_dir
+            self._recent_folders += int(is_dir)
+            self._recent_files += int(not is_dir)
 
     def _recent_process_finished(self, proc: QProcess, code: int, status: QProcess.ExitStatus) -> None:
         if self._recent_process is not proc:
@@ -592,6 +617,7 @@ class AtbSysBridge(QObject):
         self._recent_exit = None
         self._recent_buffer = b""
         self._recent_generation += 1
+        self._recent_paths.clear()
         if proc is not None:
             proc.deleteLater()
         self.recent_finished.emit(summary)

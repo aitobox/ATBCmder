@@ -10269,7 +10269,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Søker i Spotlight..."
+msgstr "Søker med Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Søker etter restfiler etter %1..."
@@ -14228,3 +14228,6 @@ msgstr "Kunne ikke åpne filbehandleren for: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Filer: %d, mapper: %d; skannet: %d, hoppet over: %d"
+
+msgid "Not calculated"
+msgstr "Ikke beregnet"

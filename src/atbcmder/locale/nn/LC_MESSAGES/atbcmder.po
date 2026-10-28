@@ -1730,7 +1730,7 @@ msgstr "Beregner filer ..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Beregner..."
+msgstr "Reknar ut..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10263,7 +10263,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Søker i Spotlight..."
+msgstr "Søkjer med Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Søker etter restfiler etter %1..."
@@ -14221,3 +14221,6 @@ msgstr "Kunne ikkje opne filhandsamaren for: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Filer: %d, mapper: %d; skanna: %d, hoppa over: %d"
+
+msgid "Not calculated"
+msgstr "Ikkje utrekna"

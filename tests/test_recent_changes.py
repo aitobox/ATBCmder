@@ -277,9 +277,15 @@ def test_recent_live_language_switch_keeps_rows_and_time_range(qapp):
         panel.preset.setCurrentIndex(3)
         before = panel.start_time.dateTime().toMSecsSinceEpoch()
         panel.model.append_entries([RecentEntry("/tmp/example", True, 123, datetime.now(timezone.utc))])
+        panel.model.append_entries([RecentEntry("/tmp/pending", True, None, datetime.now(timezone.utc), "partial")])
+        panel.tree.setCurrentIndex(panel.proxy.index(1, 0))
+        panel._phase, panel._state = "spotlight", "scanning"
         i18n.change_language("zh_CN")
         assert panel.windowTitle() == "最近修改的项目"
         assert panel.model.index(0, 1).data() == "文件夹"
+        assert panel.model.index(1, 2).data() == "正在统计..."
+        assert panel.tree.currentIndex().data(Qt.ItemDataRole.UserRole) == "/tmp/pending"
+        assert panel.status_label.text() == "正在使用 Spotlight 查找..."
         assert panel.start_label.text() == "开始时间："
         assert panel.preset.currentData() == "custom"
         assert panel.start_time.dateTime().toMSecsSinceEpoch() == before
@@ -363,5 +369,78 @@ def test_recent_incoming_rows_preserve_selected_path(qapp):
         panel.proxy.sort(0, Qt.SortOrder.AscendingOrder)
         assert panel.proxy.index(0, 0).data() == "chosen"
         assert panel.tree.currentIndex().data(Qt.ItemDataRole.UserRole) == "/tmp/chosen"
+    finally:
+        panel.close()
+
+
+def test_recent_pending_sizes_sort_last_and_updates_keep_selection(qapp):
+    from atbcmder.core.atbsys.recent import RecentEntry
+    from atbcmder.core.i18n import tr
+    from atbcmder.ui.system_tools.recent_changes_panel import RecentChangesPanel
+
+    panel = RecentChangesPanel()
+    try:
+        stamp = datetime.now(timezone.utc)
+        panel.model.append_entries([
+            RecentEntry("/tmp/pending", True, None, stamp, "partial"),
+            RecentEntry("/tmp/zero", True, 0, stamp),
+            RecentEntry("/tmp/known", False, 900, stamp),
+        ])
+        for order in (Qt.SortOrder.AscendingOrder, Qt.SortOrder.DescendingOrder):
+            panel.proxy.sort(2, order)
+            assert panel.proxy.index(2, 0).data() == "pending"
+            assert panel.proxy.index(2, 2).data() == tr("Calculating...")
+        panel.tree.setCurrentIndex(panel.proxy.index(2, 0))
+        panel.model.append_entries([RecentEntry("/tmp/pending", True, 5000, stamp)])
+        assert panel.model.rowCount() == 3
+        assert panel.proxy.index(0, 0).data() == "pending"
+        assert panel.tree.currentIndex().data(Qt.ItemDataRole.UserRole) == "/tmp/pending"
+        panel.search.setText("pending")
+        panel.model.append_entries([RecentEntry("/tmp/pending", True, 6000, stamp)])
+        assert panel.proxy.rowCount() == 1
+        assert panel.model.entries[0].disk_bytes == 6000
+    finally:
+        panel.close()
+
+
+def test_recent_stream_upserts_removals_and_unique_cancel_counts(qapp):
+    bridge = AtbSysBridge()
+    received, removed, summaries = [], [], []
+    bridge.recent_items.connect(received.extend)
+    bridge.recent_removed.connect(removed.extend)
+    bridge.recent_finished.connect(summaries.append)
+    row = {"path": "/tmp/pending", "is_dir": True, "disk_bytes": 0,
+           "size_pending": True, "matched_time": "2026-10-20T12:00:00Z", "scan_status": "partial"}
+    bridge._consume_recent_data((json.dumps({"type": "recent_items", "items": [row, row]}) + "\n").encode())
+    assert received[0].disk_bytes is None
+    row.update(size_pending=False, disk_bytes=123)
+    bridge._consume_recent_data((json.dumps({"type": "recent_items", "items": [row]}) + "\n").encode())
+    assert received[-1].disk_bytes == 123
+    bridge._consume_recent_data(b'{"type":"recent_removed","paths":["/tmp/pending"]}\n')
+    assert removed == ["/tmp/pending"]
+    bridge._recent_cancel_requested = True
+    bridge._finish_recent()
+    assert summaries[0].files == 0 and summaries[0].folders == 0
+
+
+def test_recent_cancelled_pending_rows_never_show_zero_and_removals_stay_ordered(qapp):
+    from atbcmder.core.atbsys.recent import RecentEntry, RecentSummary
+    from atbcmder.core.i18n import tr
+    from atbcmder.ui.system_tools.recent_changes_panel import RecentChangesPanel
+
+    panel = RecentChangesPanel()
+    try:
+        panel._scanning = True
+        stamp = datetime.now(timezone.utc)
+        panel._on_items([RecentEntry("/tmp/stale", True, None, stamp, "partial")])
+        panel._on_removed(["/tmp/stale"])
+        panel._on_items([RecentEntry("/tmp/keep", True, None, stamp, "partial")])
+        panel._on_finished(RecentSummary(cancelled=True, scan_status="partial", folders=1))
+        assert panel.model.rowCount() == 1
+        assert panel.proxy.index(0, 0).data() == "keep"
+        assert panel.proxy.index(0, 2).data() == tr("Not calculated")
+        assert panel.btn_open_in_panel.isEnabled() is False
+        panel.tree.setCurrentIndex(panel.proxy.index(0, 0))
+        assert panel.btn_open_in_panel.isEnabled()
     finally:
         panel.close()

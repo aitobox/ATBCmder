@@ -10055,7 +10055,7 @@ msgstr "前で検索"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "スポットライトを検索中..."
+msgstr "Spotlight で検索中..."
 
 msgid "Searching remnant files for %1..."
 msgstr "%1 の残りのファイルを検索しています..."
@@ -13917,3 +13917,6 @@ msgstr "このパスのファイルマネージャーを開けません：%s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "ファイル：%d、フォルダー：%d、確認済み：%d、スキップ：%d"
+
+msgid "Not calculated"
+msgstr "未計算"

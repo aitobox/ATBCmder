@@ -10046,7 +10046,7 @@ msgstr "이전 검색"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "스포트라이트 검색 중..."
+msgstr "Spotlight로 검색 중..."
 
 msgid "Searching remnant files for %1..."
 msgstr "%1에 대한 남은 파일 검색 중..."
@@ -13904,3 +13904,6 @@ msgstr "이 경로의 파일 관리자를 열 수 없습니다: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "파일: %d, 폴더: %d, 검사: %d, 건너뜀: %d"
+
+msgid "Not calculated"
+msgstr "계산되지 않음"

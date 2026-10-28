@@ -1768,7 +1768,7 @@ msgstr "Dateien werden berechnet..."
 #: src/atbcmder/ui/quick_view_panel.py:220
 #: src/atbcmder/ui/quick_view_panel.py:221
 msgid "Calculating..."
-msgstr "Berechnen..."
+msgstr "Wird berechnet..."
 
 #: src/atbcmder/ui/main_window.py:4034
 msgid "Calculation cancelled"
@@ -10433,7 +10433,7 @@ msgstr "SearchInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Spotlight durchsuchen..."
+msgstr "Spotlight-Suche läuft..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Restdateien werden nach %1 durchsucht..."
@@ -14450,3 +14450,6 @@ msgstr "Dateimanager konnte für diesen Pfad nicht geöffnet werden: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Dateien: %d, Ordner: %d; durchsucht: %d, übersprungen: %d"
+
+msgid "Not calculated"
+msgstr "Nicht berechnet"

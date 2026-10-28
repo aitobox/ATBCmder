@@ -10353,7 +10353,7 @@ msgstr "PesquisaInPrev"
 
 #: src/atbcmder/core/search_backends.py:134
 msgid "Searching Spotlight..."
-msgstr "Pesquisando em destaque..."
+msgstr "Buscando com o Spotlight..."
 
 msgid "Searching remnant files for %1..."
 msgstr "Pesquisando arquivos remanescentes para %1..."
@@ -14346,3 +14346,6 @@ msgstr "Não foi possível abrir o gerenciador de arquivos para: %s"
 
 msgid "%d files, %d folders; %d scanned, %d skipped"
 msgstr "Arquivos: %d, pastas: %d; verificados: %d, ignorados: %d"
+
+msgid "Not calculated"
+msgstr "Não calculado"

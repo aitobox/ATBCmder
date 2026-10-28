@@ -1958,7 +1958,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:314
 #: src/atbcmder/ui/options/page_file_associations.py:134
 #: src/atbcmder/ui/system_tools/clean_panel.py:506
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:622
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:625
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:73
 #: src/atbcmder/core/commands/dummy_i18n.py:421
 msgid "Cancel"
@@ -2454,7 +2454,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:350
 #: src/atbcmder/ui/system_tools/system_status_panel.py:237
 #: src/atbcmder/ui/system_tools/system_status_panel.py:930
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:623
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:626
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:144
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:38
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:63
@@ -5133,6 +5133,14 @@ msgstr ""
 msgid "Enter new tab name:"
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:621
+msgid ""
+"Enter part of a name or path (e.g. .zip or Downloads) to filter "
+"results instantly.\nMatching is case-insensitive. Clear the text"
+" to show all results.\nThis only filters the displayed list; it "
+"does not start a new scan or narrow the scan scope."
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:45
 msgid "Enter password..."
 msgstr ""
@@ -6137,6 +6145,14 @@ msgstr ""
 msgid "Filter keys & values (⌘F)..."
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:622
+msgid "Filter results by name or path"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:620
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:97
 #: src/atbcmder/ui/universal_viewer/sqlite_panel.py:557
 msgid "Filter tables..."
@@ -6887,7 +6903,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2531
 #: src/atbcmder/ui/permission_onboarding.py:47
 #: src/atbcmder/ui/permission_onboarding.py:57
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:626
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:629
 msgid "Grant Filesystem Access"
 msgstr ""
 
@@ -9397,11 +9413,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:427
 #: src/atbcmder/ui/system_tools/clean_panel.py:334
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:625
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:628
 msgid "Open in ATBCmder Panel"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:624
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:627
 msgid "Open in File Manager"
 msgstr ""
 
@@ -11115,7 +11131,7 @@ msgstr ""
 #: src/atbcmder/ui/breadcrumb_bar.py:253
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:419
 #: src/atbcmder/ui/system_tools/clean_panel.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:624
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:627
 msgid "Reveal in Finder"
 msgstr ""
 
@@ -11656,7 +11672,7 @@ msgstr ""
 
 #: src/atbcmder/ui/viewer.py:137
 #: src/atbcmder/ui/options/page_hotkeys.py:75
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:621
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:624
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:302
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:338
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1068
@@ -11771,10 +11787,6 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:293
 #: cmd:cm_SearchInFiles:0
 msgid "Search in files"
-msgstr ""
-
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:620
-msgid "Search names or paths..."
 msgstr ""
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0

@@ -14362,3 +14362,12 @@ msgstr "КБ"
 
 msgid "GB"
 msgstr "ГБ"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "Фильтр по имени или пути; меняется только список, область сканирования прежняя"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "Введите часть имени или пути (например, .zip или Downloads), чтобы сразу отфильтровать результаты.\nРегистр не учитывается. Очистите поле, чтобы показать все результаты.\nФильтруется только отображаемый список; новое сканирование не запускается, а его область не сужается."
+
+msgid "Filter results by name or path"
+msgstr "Фильтровать результаты по имени или пути"

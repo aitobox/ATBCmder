@@ -14485,3 +14485,12 @@ msgstr "Ko"
 
 msgid "GB"
 msgstr "Go"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "Filtrer par nom ou chemin ; affichage seul, périmètre de recherche inchangé"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "Saisissez une partie du nom ou du chemin (par ex. .zip ou Downloads) pour filtrer les résultats instantanément.\nLa casse est ignorée. Effacez le texte pour afficher tous les résultats.\nSeule la liste affichée est filtrée ; aucune nouvelle analyse n’est lancée et le périmètre reste inchangé."
+
+msgid "Filter results by name or path"
+msgstr "Filtrer les résultats par nom ou chemin"

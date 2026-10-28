@@ -14363,3 +14363,12 @@ msgstr "KB"
 
 msgid "GB"
 msgstr "GB"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "Filter op naam of pad; alleen de lijst verandert, niet het zoekbereik"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "Typ een deel van een naam of pad (bijv. .zip of Downloads) om de resultaten direct te filteren.\nHoofdletters en kleine letters zijn gelijkwaardig. Wis de tekst om alle resultaten te tonen.\nAlleen de getoonde lijst wordt gefilterd; er start geen nieuwe scan en het zoekbereik wordt niet kleiner."
+
+msgid "Filter results by name or path"
+msgstr "Resultaten filteren op naam of pad"

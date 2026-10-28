@@ -13943,3 +13943,12 @@ msgstr "KB"
 
 msgid "GB"
 msgstr "GB"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "이름이나 경로로 결과 필터링 — 표시만 변경하며 스캔 범위는 유지됩니다"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "이름이나 경로의 일부(예: .zip, Downloads)를 입력하면 결과가 즉시 필터링됩니다.\n대소문자를 구분하지 않습니다. 입력을 지우면 모든 결과가 표시됩니다.\n표시되는 목록만 필터링하며 새로 스캔하거나 스캔 범위를 줄이지 않습니다."
+
+msgid "Filter results by name or path"
+msgstr "이름이나 경로로 결과 필터링"

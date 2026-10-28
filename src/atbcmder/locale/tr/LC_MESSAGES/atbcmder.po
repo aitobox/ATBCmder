@@ -14321,3 +14321,12 @@ msgstr "KB"
 
 msgid "GB"
 msgstr "GB"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "Ada veya yola göre filtrele; yalnızca liste değişir, tarama kapsamı aynı kalır"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "Sonuçları anında filtrelemek için adın veya yolun bir bölümünü (ör. .zip veya Downloads) yazın.\nBüyük/küçük harf ayrımı yapılmaz. Tüm sonuçları göstermek için metni temizleyin.\nYalnızca görünen liste filtrelenir; yeni bir tarama başlatılmaz veya tarama kapsamı daraltılmaz."
+
+msgid "Filter results by name or path"
+msgstr "Sonuçları ada veya yola göre filtrele"

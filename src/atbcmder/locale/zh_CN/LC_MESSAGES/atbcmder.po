@@ -13959,3 +13959,12 @@ msgstr "KB"
 
 msgid "GB"
 msgstr "GB"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "筛选结果：输入名称或路径片段，仅影响列表显示，不改变扫描范围"
+
+msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr "输入名称或路径的一部分（如 .zip、Downloads）即可即时筛选结果。\n匹配不区分大小写，清空后显示全部结果。\n此操作仅影响列表显示，不会重新扫描磁盘或缩小扫描范围。"
+
+msgid "Filter results by name or path"
+msgstr "按名称或路径筛选结果"

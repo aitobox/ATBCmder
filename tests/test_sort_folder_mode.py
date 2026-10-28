@@ -7,8 +7,10 @@ Tests the three modes:
 """
 from __future__ import annotations
 
-import pytest
+from threading import Event
 from unittest.mock import patch
+
+import pytest
 from PySide6.QtCore import Qt
 
 
@@ -148,4 +150,74 @@ class TestSortFolderMode:
             model.sort(COL_MODIFIED, Qt.SortOrder.DescendingOrder)
         names = _entry_names(model)
         assert names == ["file_newest", "file_mid", "dir_new", "dir_old"], names
+
+
+def test_loaded_directory_finishes_while_path_checker_retires(qtbot, tmp_path, monkeypatch):
+    """Delivered rows must finish loading before checker thread cleanup arrives."""
+    from atbcmder.core import fs_model
+
+    release_checker = Event()
+
+    class RetiringChecker(fs_model.IsDirChecker):
+        def run(self) -> None:
+            super().run()  # Real isdir result; delay only its thread's retirement.
+            release_checker.wait(5)
+
+    monkeypatch.setattr(fs_model, "IsDirChecker", RetiringChecker)
+    model = _make_model(tmp_path)
+    try:
+        qtbot.waitUntil(lambda: len(_entry_names(model)) == 4, timeout=5000)
+        assert model._isdir_checkers, "the checker must still await retirement"
+        assert not model.is_loading, "published rows must clear the loading indicator"
+        names = TestSortFolderMode()._sort_by_date_with_mode(model, qtbot, "files_first")
+        assert names == ["file_mid", "file_newest", "dir_old", "dir_new"]
+    finally:
+        release_checker.set()
+        model.shutdown()
+
+
+def test_old_directory_result_keeps_new_navigation_loading(qtbot, tmp_path, monkeypatch):
+    """A new pending navigation must survive completion of the previous load."""
+    from atbcmder.core import fs_model
+
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    (first / "from-first").touch()
+    (second / "from-second").touch()
+    publish_first, check_second, retire_second = Event(), Event(), Event()
+
+    class DelayedLoader(fs_model.DirectoryLoader):
+        def run(self) -> None:
+            if self._path == str(first):
+                publish_first.wait(5)
+            super().run()
+
+    class DelayedChecker(fs_model.IsDirChecker):
+        def run(self) -> None:
+            if self.path == str(second):
+                check_second.wait(5)
+            super().run()
+            if self.path == str(second):
+                retire_second.wait(5)
+
+    monkeypatch.setattr(fs_model, "DirectoryLoader", DelayedLoader)
+    monkeypatch.setattr(fs_model, "IsDirChecker", DelayedChecker)
+    model = fs_model.FileSystemModel()
+    try:
+        model.navigate_to(str(first))
+        qtbot.waitUntil(lambda: model._loader is not None, timeout=5000)
+        model.navigate_to(str(second))
+        publish_first.set()
+        qtbot.waitUntil(lambda: "from-first" in _entry_names(model), timeout=5000)
+        assert model.is_loading, "the second path check has not returned yet"
+        check_second.set()
+        qtbot.waitUntil(lambda: "from-second" in _entry_names(model), timeout=5000)
+        assert not model.is_loading, "the latest navigation has delivered its rows"
+    finally:
+        publish_first.set()
+        check_second.set()
+        retire_second.set()
+        model.shutdown()
 

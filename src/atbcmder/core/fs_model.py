@@ -851,6 +851,9 @@ class FileSystemModel(QAbstractTableModel):
         # We don't store them in self._isdir_checkers anymore to avoid parenting them to the model,
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
+        # A checker may still be retiring after it has delivered its result.
+        # Only a pending result for the latest navigation keeps loading active.
+        self._pending_nav_token: int | None = None
         self.apply_auto_refresh_config()
         # Color tag feature flag — read from config (default OFF)
         self._color_tag_enabled: bool = bool(
@@ -1467,6 +1470,7 @@ class FileSystemModel(QAbstractTableModel):
 
         self._nav_token += 1
         token = self._nav_token
+        self._pending_nav_token = token
         self._is_loading_flag = True
 
         if is_vfs:
@@ -1492,6 +1496,7 @@ class FileSystemModel(QAbstractTableModel):
     def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int, explicit_flat_view: bool | None = None) -> None:
         if token != self._nav_token:
             return
+        self._pending_nav_token = None
         if not is_dir:
             self._is_loading_flag = False
             self.load_error.emit(tr("Not a directory: %s") % path)
@@ -2225,7 +2230,7 @@ class FileSystemModel(QAbstractTableModel):
             return
         if entries is None:
             return
-        if not getattr(self, '_isdir_checkers', []):
+        if self._pending_nav_token != self._nav_token:
             self._is_loading_flag = False
         # pending batches were progressive preview; loaded is authoritative
         self._pending_entries = []

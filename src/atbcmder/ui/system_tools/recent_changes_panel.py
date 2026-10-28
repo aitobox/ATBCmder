@@ -374,9 +374,6 @@ class RecentChangesPanel(QDialog):
         self.btn_open_in_panel.clicked.connect(self._open_in_panel)
         actions.addWidget(self.btn_reveal_finder)
         actions.addWidget(self.btn_open_in_panel)
-        layout.addLayout(actions)
-        buttons = QHBoxLayout()
-        buttons.addStretch()
         self.scan_button = QPushButton(self)
         self.scan_button.clicked.connect(self.start_scan)
         self.cancel_button = QPushButton(self)
@@ -385,8 +382,8 @@ class RecentChangesPanel(QDialog):
         self.close_button = QPushButton(self)
         self.close_button.clicked.connect(self.close)
         for widget in (self.scan_button, self.cancel_button, self.close_button):
-            buttons.addWidget(widget)
-        layout.addLayout(buttons)
+            actions.addWidget(widget)
+        layout.addLayout(actions)
         self._flush_timer = QTimer(self)
         self._flush_timer.setInterval(150)
         self._flush_timer.timeout.connect(self._flush_rows)
@@ -549,6 +546,7 @@ class RecentChangesPanel(QDialog):
         files = self.model.files
         folders = self.model.folders
         self.summary_label.setText(safe_tr("%d files, %d folders; %d scanned, %d skipped", files, folders, self._summary.scanned, self._summary.skipped))
+        self.setMinimumWidth(max(720, self.layout().minimumSize().width()))
 
     def _browse(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Select Directory"), self.path_edit.text())

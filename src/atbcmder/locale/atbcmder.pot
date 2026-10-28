@@ -16123,3 +16123,8 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:604
 msgid "🗑 Delete"
 msgstr ""
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr ""

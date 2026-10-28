@@ -14372,3 +14372,8 @@ msgstr "Typ een deel van een naam of pad (bijv. .zip of Downloads) om de resulta
 
 msgid "Filter results by name or path"
 msgstr "Resultaten filteren op naam of pad"
+
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Dropbox is niet beschikbaar in deze installatie. Werk ATBCmder bij of installeer het opnieuw."

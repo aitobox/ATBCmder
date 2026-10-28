@@ -93,8 +93,8 @@ class DropboxVFS(BaseNetworkVFS):
         with self._lock:
             if not HAS_DROPBOX:
                 self.last_error = tr(
-                    "dropbox package is required for Dropbox VFS. "
-                    "Install with: pip install dropbox"
+                    "Dropbox support is unavailable in this installation. "
+                    "Please update or reinstall ATBCmder."
                 )
                 return False
 

@@ -9,6 +9,23 @@ from atbcmder.vfs.base_network import VFSURL, RemoteEntry
 from atbcmder.vfs.dropbox_vfs import DropboxVFS
 
 
+def test_missing_sdk_gives_localized_installation_guidance(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An installed app cannot repair itself with pip or start authorization."""
+    import atbcmder.vfs.dropbox_vfs as module
+
+    url = VFSURL(scheme="dropbox", user="test", password="", host="", port=0, path="/")
+    vfs = DropboxVFS(url)
+    monkeypatch.setattr(module, "HAS_DROPBOX", False)
+    translated = "此安装版本无法使用 Dropbox。请更新或重新安装 ATBCmder。"
+    message = "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
+    with patch.object(module, "tr", side_effect=lambda text: translated if text == message else text), \
+         patch.object(module, "CloudAuthManager") as auth:
+        assert vfs.connect() is False
+    assert vfs.last_error == translated
+    assert "pip install" not in vfs.last_error
+    auth.assert_not_called()
+
+
 @pytest.fixture
 def mock_dropbox():
     with patch("atbcmder.vfs.dropbox_vfs.dropbox.Dropbox") as mock_dbx_cls, \

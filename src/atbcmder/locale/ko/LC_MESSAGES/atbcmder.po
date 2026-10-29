@@ -13957,3 +13957,17 @@ msgstr "이름이나 경로로 결과 필터링"
 #: src/atbcmder/vfs/dropbox_vfs.py
 msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
 msgstr "현재 설치된 앱에서는 Dropbox를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "현재 설치된 앱에서는 Google 드라이브를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
+msgstr "Google 드라이브 서비스 정보를 불러올 수 없습니다. 네트워크 연결을 확인하거나 ATBCmder를 업데이트 또는 다시 설치하세요."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Could not connect to Google Drive. Please check your network connection and try again."
+msgstr "Google 드라이브에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하세요."

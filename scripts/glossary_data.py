@@ -549,3 +549,9 @@ for _cloud_language, _cloud_translation in {
     'zh_TW': '目前安裝的版本無法使用 Dropbox。請更新或重新安裝 ATBCmder。',
 }.items():
     CURATED_TRANSLATIONS.setdefault(_cloud_language, {})['Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder.'] = _cloud_translation
+
+
+# Installed-app Google Drive recovery guidance.
+from scripts.gdrive_translations import MESSAGES as _GDRIVE_MESSAGES, TRANSLATIONS as _GDRIVE_TRANSLATIONS
+for _language, _values in _GDRIVE_TRANSLATIONS.items():
+    CURATED_TRANSLATIONS.setdefault(_language, {}).update(zip(_GDRIVE_MESSAGES, _values))

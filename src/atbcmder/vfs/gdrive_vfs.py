@@ -4,6 +4,7 @@ Google Drive VFS driver backed by google-api-python-client.
 
 from __future__ import annotations
 
+import contextlib
 import io
 import logging
 import os
@@ -16,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 try:
     from googleapiclient.discovery import build
+    from googleapiclient.errors import UnknownApiNameOrVersion
     from googleapiclient.http import MediaIoBaseDownload, MediaFileUpload
     from google.oauth2.credentials import Credentials
     HAS_GOOGLE_API = True
@@ -152,10 +154,12 @@ class GDriveVFS(BaseNetworkVFS):
 
     def connect(self) -> bool:
         with self._lock:
+            self.close()
+            self.last_error = ""
             if not HAS_GOOGLE_API:
                 self.last_error = tr(
-                    "google-api-python-client is required for Google Drive. "
-                    "Install with: pip install google-api-python-client google-auth-oauthlib"
+                    "Google Drive support is unavailable in this installation. "
+                    "Please update or reinstall ATBCmder."
                 )
                 return False
 
@@ -175,7 +179,27 @@ class GDriveVFS(BaseNetworkVFS):
                     client_id=self._client_id,
                     client_secret=self._client_secret,
                 )
-                self._service = build("drive", "v3", credentials=creds)
+                try:
+                    self._service = build(
+                        "drive", "v3", credentials=creds,
+                        cache_discovery=False, static_discovery=True,
+                    )
+                except UnknownApiNameOrVersion:
+                    # A packaged app may lack the SDK's discovery JSON data.
+                    # Retry only that case; credential/configuration errors
+                    # must not silently switch discovery modes.
+                    try:
+                        self._service = build(
+                            "drive", "v3", credentials=creds,
+                            cache_discovery=False, static_discovery=False,
+                        )
+                    except Exception as ex:
+                        logger.warning("Google Drive online discovery failed (%s)", type(ex).__name__)
+                        self.last_error = tr(
+                            "Google Drive service information could not be loaded. "
+                            "Check your network connection, or update or reinstall ATBCmder."
+                        )
+                        return False
                 # Eagerly probe to detect revoked/expired tokens at connect time
                 # rather than silently succeeding and failing on the first real call.
                 probe_success = False
@@ -203,15 +227,25 @@ class GDriveVFS(BaseNetworkVFS):
                 self._connected = True
                 return True
             except VFSAuthExpiredError:
+                self.close()
                 raise
             except Exception as ex:
-                self.last_error = str(ex)
+                self.close()
+                logger.warning("Google Drive connection failed (%s)", type(ex).__name__)
+                self.last_error = tr(
+                    "Could not connect to Google Drive. "
+                    "Please check your network connection and try again."
+                )
                 return False
 
     def close(self) -> None:
         with self._lock:
             self._connected = False
+            service = self._service
             self._service = None
+            if service is not None:
+                with contextlib.suppress(Exception):
+                    service.close()
             self._path_cache = {"/": "root", "": "root"}
             self._meta_cache.clear()
             self._dir_entries_cache.clear()

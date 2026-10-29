@@ -13973,3 +13973,17 @@ msgstr "按名称或路径筛选结果"
 #: src/atbcmder/vfs/dropbox_vfs.py
 msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
 msgstr "此安装版本无法使用 Dropbox。请更新或重新安装 ATBCmder。"
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "此安装版本无法使用 Google 云端硬盘。请更新或重新安装 ATBCmder。"
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
+msgstr "无法加载 Google 云端硬盘的服务信息。请检查网络连接，或更新、重新安装 ATBCmder。"
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Could not connect to Google Drive. Please check your network connection and try again."
+msgstr "无法连接到 Google 云端硬盘。请检查网络连接后重试。"

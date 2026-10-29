@@ -14335,3 +14335,17 @@ msgstr "Filtriraj rezultate po nazivu ili putanji"
 #: src/atbcmder/vfs/dropbox_vfs.py
 msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
 msgstr "Podrška za Dropbox nije dostupna u ovoj instalaciji. Ažurirajte ili ponovno instalirajte ATBCmder."
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
+msgstr "Podrška za Google disk nije dostupna u ovoj instalaciji. Ažurirajte ili ponovno instalirajte ATBCmder."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
+msgstr "Podaci o usluzi Google disk ne mogu se učitati. Provjerite mrežnu vezu ili ažurirajte ili ponovno instalirajte ATBCmder."
+
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid "Could not connect to Google Drive. Please check your network connection and try again."
+msgstr "Povezivanje s Google diskom nije uspjelo. Provjerite mrežnu vezu i pokušajte ponovno."

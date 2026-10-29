@@ -1,9 +1,10 @@
-"""Read-only recent-change search with immediate-parent matching and full sizes."""
+"""Recent-change search, immediate-parent matching, and selected-item actions."""
 from __future__ import annotations
 
 import os
 import sys
 from collections import deque
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
 from typing import Any
@@ -24,6 +25,7 @@ from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.atbsys.schemas import format_bytes
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.trash import TrashTarget, TrashWorker
 from atbcmder.utils.path_utils import expand_user, real_home
 
 
@@ -142,6 +144,31 @@ class RecentResultsModel(QAbstractTableModel):
         if self.entries:
             self.dataChanged.emit(self.index(0, 2), self.index(len(self.entries) - 1, 5))
 
+    def remove_trashed(self, path: str) -> None:
+        """Remove the moved subtree and invalidate sizes that may now overcount."""
+        prefix = path.rstrip(os.sep) + os.sep
+        remaining: list[RecentEntry] = []
+        for entry in self.entries:
+            if entry.path == path or entry.path.startswith(prefix):
+                continue
+            if entry.is_dir and path.startswith(entry.path.rstrip(os.sep) + os.sep):
+                entry = replace(entry, disk_bytes=None, scan_status="partial")
+            remaining.append(entry)
+        # Individual row removals repeatedly shift the proxy's mapping and can
+        # stall the GUI for seconds on large, size-sorted subtrees.
+        self.beginResetModel()
+        self.entries = remaining
+        self.files = sum(not entry.is_dir for entry in remaining)
+        self.folders = len(remaining) - self.files
+        self._rows = {entry.path: row for row, entry in enumerate(remaining)}
+        self.endResetModel()
+        self.sort(self._sort_column, self._sort_order)
+
+    def index_for_path(self, path: str) -> QModelIndex:
+        """Locate a surviving row after a bulk result replacement."""
+        row = self._rows.get(path)
+        return self.index(row, 0) if row is not None else QModelIndex()
+
     @staticmethod
     def sort_value(entry: RecentEntry, column: int) -> str | int | float:
         """Compute only the active column's key, without Qt variant conversions."""
@@ -201,7 +228,7 @@ class RecentFilter(QSortFilterProxyModel):
 
 
 class RecentChangesPanel(QDialog):
-    """Non-modal search dialog, with no file modification or deletion actions."""
+    """Non-modal search dialog with reveal, navigation, and Trash-only actions."""
 
     open_in_panel_requested = Signal(str)
 
@@ -218,6 +245,10 @@ class RecentChangesPanel(QDialog):
         self._summary = RecentSummary()
         self._progress_path = ""
         self._phase = "scan"
+        self._trash_busy = False
+        self._trash_target: TrashTarget | None = None
+        self._trash_worker: TrashWorker | None = None
+        self._before_trash_state = "ready"
         self._pending: deque[RecentEntry | str] = deque()
         self._init_ui()
         self._bridge.recent_items.connect(self._on_items)
@@ -370,9 +401,13 @@ class RecentChangesPanel(QDialog):
         actions.addStretch()
         self.btn_reveal_finder = QPushButton(self)
         self.btn_reveal_finder.clicked.connect(self._reveal_selected)
+        self.btn_move_trash = QPushButton(self)
+        self.btn_move_trash.setAutoDefault(False)
+        self.btn_move_trash.clicked.connect(self._move_to_trash)
         self.btn_open_in_panel = QPushButton(self)
         self.btn_open_in_panel.clicked.connect(self._open_in_panel)
         actions.addWidget(self.btn_reveal_finder)
+        actions.addWidget(self.btn_move_trash)
         actions.addWidget(self.btn_open_in_panel)
         self.scan_button = QPushButton(self)
         self.scan_button.clicked.connect(self.start_scan)
@@ -420,7 +455,7 @@ class RecentChangesPanel(QDialog):
             valid = True
         except ValueError:
             valid = False
-        self.scan_button.setEnabled(valid and not self._scanning)
+        self.scan_button.setEnabled(valid and not self._scanning and not self._trash_busy)
         message = tr("Enter a valid minimum file size.") if self._invalid_custom_size() else tr("Please check the search directory, file types, and time range.")
         self.scan_button.setToolTip("" if valid else message)
 
@@ -439,6 +474,8 @@ class RecentChangesPanel(QDialog):
         self._validate()
 
     def start_scan(self) -> None:
+        if self._closed or self._scanning or self._trash_busy:
+            return
         try:
             query = self.build_query()
         except ValueError:
@@ -494,6 +531,8 @@ class RecentChangesPanel(QDialog):
         self._end_scan()
 
     def _on_error(self, code: str) -> None:
+        if self._closed or (self._trash_busy and not self._scanning):
+            return
         self._state, self._error_code = "error", code
         self._end_scan()
 
@@ -508,12 +547,14 @@ class RecentChangesPanel(QDialog):
             return
         self._scanning = False
         self.model.finish_scan()
-        self.conditions.setEnabled(True)
+        self.conditions.setEnabled(not self._trash_busy)
         self.cancel_button.setEnabled(False)
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100 if self._state == "complete" else 0)
         self._validate()
         self._refresh_status()
+        if self._trash_target is not None:
+            self._start_trash()
 
     def _cancel(self) -> None:
         if self._scanning:
@@ -530,6 +571,8 @@ class RecentChangesPanel(QDialog):
             "cancelled": tr("Search cancelled. Partial results are shown."),
             "partial": tr("Some items could not be read. Folder sizes are lower bounds."),
             "complete": tr("Scan complete") if self.model.rowCount() else tr("No files or folders match this time range."),
+            "trashing": tr("Moving to Trash..."),
+            "trashed": tr("Moved to Trash. Search again to refresh folder sizes."),
         }
         errors = {
             "invalid_size": tr("Enter a valid minimum file size."),
@@ -540,6 +583,8 @@ class RecentChangesPanel(QDialog):
         }
         error = errors.get(self._error_code, tr("The scan could not finish. Update the system tools and try again."))
         self.status_label.setText(messages.get(self._state, error))
+        if self._trash_busy and self._scanning:
+            self.status_label.setText(tr("Stopping search before moving to Trash..."))
         self.path_status.setText(self._progress_path)
         self.path_status.setToolTip(self._progress_path)
         self.permission_button.setVisible(sys.platform == "darwin" and not self._scanning and self._error_code == "permission_denied")
@@ -563,6 +608,77 @@ class RecentChangesPanel(QDialog):
         enabled = self.tree.currentIndex().isValid()
         self.btn_reveal_finder.setEnabled(enabled)
         self.btn_open_in_panel.setEnabled(enabled)
+        self.btn_move_trash.setEnabled(enabled and not self._trash_busy)
+
+    def _move_to_trash(self) -> None:
+        if self._closed or self._trash_busy:
+            return
+        path = self._selected_path()
+        if not path:
+            return
+        try:
+            target = TrashTarget.capture(path)
+        except OSError as exc:
+            QMessageBox.warning(self, tr("Trash Error"), tr("Failed to move to Trash: %1").replace("%1", str(exc)))
+            return
+        self._trash_busy = True
+        self._selection_changed()
+        self._validate()
+        self.conditions.setEnabled(False)
+        answer = QMessageBox.question(
+            self, tr("Move to Trash"),
+            tr("Are you sure you want to move '%1' to Trash?").replace("%1", os.path.basename(path)),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if self._closed:
+            return
+        if answer != QMessageBox.StandardButton.Yes:
+            self._trash_busy = False
+            self.conditions.setEnabled(not self._scanning)
+            self._selection_changed()
+            self._validate()
+            return
+        self._trash_target = target
+        if self._scanning:
+            self._cancel()
+        else:
+            self._start_trash()
+
+    def _start_trash(self) -> None:
+        target, self._trash_target = self._trash_target, None
+        if self._closed or target is None:
+            return
+        self._before_trash_state, self._state = self._state, "trashing"
+        self._trash_worker = TrashWorker(target)
+        self._trash_worker.finished.connect(self._on_trashed)
+        self._progress_path = target.path
+        self.progress_bar.setRange(0, 0)
+        self._refresh_status()
+        self._trash_worker.start()
+
+    def _on_trashed(self) -> None:
+        worker, self._trash_worker = self._trash_worker, None
+        if self._closed or worker is None:
+            return
+        self._trash_busy = False
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.conditions.setEnabled(True)
+        self._state = self._before_trash_state
+        if worker.result.success:
+            selected = self.tree.currentIndex().data(Qt.ItemDataRole.UserRole)
+            self.model.remove_trashed(worker.target.path)
+            if selected:
+                self.tree.setCurrentIndex(self.proxy.mapFromSource(self.model.index_for_path(selected)))
+            self._state, self._error_code = "trashed", ""
+        self._selection_changed()
+        self._validate()
+        self._refresh_status()
+        if not worker.result.success:
+            detail = (tr("The item changed since it was selected. Search again and retry.")
+                      if worker.changed else worker.result.message)
+            QMessageBox.warning(self, tr("Trash Error"), tr("Failed to move to Trash: %1").replace("%1", detail))
 
     def _selected_path(self) -> str:
         path = self.tree.currentIndex().data(Qt.ItemDataRole.UserRole)
@@ -625,6 +741,7 @@ class RecentChangesPanel(QDialog):
         self.close_button.setText(tr("Close"))
         self.btn_reveal_finder.setText(tr("Reveal in Finder") if sys.platform == "darwin" else tr("Open in File Manager"))
         self.btn_open_in_panel.setText(tr("Open in ATBCmder Panel"))
+        self.btn_move_trash.setText(tr("Move to Trash"))
         self.permission_button.setText(tr("Grant Filesystem Access"))
         self.model.retranslate_ui()
         self._validate()
@@ -634,6 +751,11 @@ class RecentChangesPanel(QDialog):
         if self._closed:
             return
         self._closed = True
+        self._trash_target = None
+        if self._trash_worker is not None:
+            self._trash_worker.finished.disconnect(self._on_trashed)
+            self._trash_worker.requestInterruption()
+            self._trash_worker = None
         self._flush_timer.stop()
         if self._scanning:
             self._bridge.cancel_recent(discard=True)

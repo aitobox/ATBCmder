@@ -185,3 +185,55 @@ _FILTER_HELP_ROWS = {
 for _language, _row in _FILTER_HELP_ROWS.items():
     TRANSLATIONS[_language].update(zip(_FILTER_HELP_MESSAGES, _row.split("|"), strict=True))
 MESSAGES += _FILTER_HELP_MESSAGES
+
+_TRASH_MESSAGES = (
+    "Stopping search before moving to Trash...",
+    "Moving to Trash...",
+    "Moved to Trash. Search again to refresh folder sizes.",
+    "The item changed since it was selected. Search again and retry.",
+)
+_TRASH_ROWS = {
+    "zh_CN": "正在停止查找，随后移至废纸篓...|正在移至废纸篓...|已移至废纸篓。请重新查找以更新文件夹大小。|所选项目已发生变化，请重新查找后重试。",
+    "zh_TW": "正在停止搜尋，接著移至垃圾桶...|正在移至垃圾桶...|已移至垃圾桶。請重新搜尋以更新資料夾大小。|所選項目已變更，請重新搜尋後再試。",
+    "ja": "検索を停止してからゴミ箱に移動します...|ゴミ箱に移動中...|ゴミ箱に移動しました。フォルダーのサイズを更新するには、再検索してください。|選択後に項目が変更されました。再検索してからやり直してください。",
+    "ko": "휴지통으로 이동하기 전에 검색을 중지하는 중...|휴지통으로 이동 중...|휴지통으로 이동했습니다. 폴더 크기를 갱신하려면 다시 검색하세요.|선택한 후 항목이 변경되었습니다. 다시 검색한 후 시도하세요.",
+    "de": "Suche wird vor dem Verschieben in den Papierkorb beendet...|Wird in den Papierkorb verschoben...|In den Papierkorb verschoben. Suchen Sie erneut, um die Ordnergrößen zu aktualisieren.|Das Element wurde seit der Auswahl geändert. Suchen Sie erneut und versuchen Sie es noch einmal.",
+    "fr": "Arrêt de la recherche avant le déplacement vers la corbeille...|Déplacement vers la corbeille...|Élément placé dans la corbeille. Relancez la recherche pour actualiser la taille des dossiers.|L’élément a changé depuis sa sélection. Relancez la recherche, puis réessayez.",
+    "es": "Deteniendo la búsqueda antes de mover a la papelera...|Moviendo a la papelera...|Se ha movido a la papelera. Repita la búsqueda para actualizar el tamaño de las carpetas.|El elemento ha cambiado desde que se seleccionó. Repita la búsqueda y vuelva a intentarlo.",
+    "ru": "Остановка поиска перед перемещением в корзину...|Перемещение в корзину...|Перемещено в корзину. Повторите поиск, чтобы обновить размеры папок.|Объект изменился после выбора. Повторите поиск и попробуйте снова.",
+    "it": "Interruzione della ricerca prima dello spostamento nel cestino...|Spostamento nel cestino...|Spostato nel cestino. Ripeti la ricerca per aggiornare le dimensioni delle cartelle.|L’elemento è cambiato dopo la selezione. Ripeti la ricerca e riprova.",
+    "pt": "A parar a pesquisa antes de mover para o lixo...|A mover para o lixo...|Movido para o lixo. Pesquise novamente para atualizar o tamanho das pastas.|O item foi alterado após a seleção. Pesquise novamente e volte a tentar.",
+    "pt_BR": "Parando a busca antes de mover para a lixeira...|Movendo para a lixeira...|Movido para a lixeira. Busque novamente para atualizar o tamanho das pastas.|O item mudou desde que foi selecionado. Busque novamente e tente outra vez.",
+    "ar": "جارٍ إيقاف البحث قبل النقل إلى سلة المهملات...|جارٍ النقل إلى سلة المهملات...|تم النقل إلى سلة المهملات. أعد البحث لتحديث أحجام المجلدات.|تغيّر العنصر منذ تحديده. أعد البحث ثم حاول مجددًا.",
+    "be": "Спыненне пошуку перад перамяшчэннем у сметніцу...|Перамяшчэнне ў сметніцу...|Перамешчана ў сметніцу. Паўтарыце пошук, каб абнавіць памеры папак.|Аб’ект змяніўся пасля выбару. Паўтарыце пошук і паспрабуйце зноў.",
+    "bg": "Спиране на търсенето преди преместване в кошчето...|Преместване в кошчето...|Преместено в кошчето. Потърсете отново, за да обновите размерите на папките.|Елементът е променен след избора. Потърсете отново и опитайте пак.",
+    "ca": "S’està aturant la cerca abans de moure a la paperera...|S’està movent a la paperera...|S’ha mogut a la paperera. Torneu a cercar per actualitzar la mida de les carpetes.|L’element ha canviat des que s’ha seleccionat. Torneu a cercar i proveu-ho de nou.",
+    "cs": "Zastavování hledání před přesunem do koše...|Přesouvání do koše...|Přesunuto do koše. Pro aktualizaci velikostí složek spusťte hledání znovu.|Položka se od výběru změnila. Spusťte hledání znovu a opakujte akci.",
+    "da": "Stopper søgningen før flytning til papirkurven...|Flytter til papirkurven...|Flyttet til papirkurven. Søg igen for at opdatere mappernes størrelse.|Emnet er ændret, siden det blev valgt. Søg igen, og prøv på ny.",
+    "el": "Διακοπή αναζήτησης πριν από τη μετακίνηση στον κάδο...|Μετακίνηση στον κάδο...|Μετακινήθηκε στον κάδο. Επαναλάβετε την αναζήτηση για ενημέρωση των μεγεθών των φακέλων.|Το στοιχείο άλλαξε μετά την επιλογή του. Επαναλάβετε την αναζήτηση και δοκιμάστε ξανά.",
+    "hr": "Zaustavljanje pretraživanja prije premještanja u smeće...|Premještanje u smeće...|Premješteno u smeće. Ponovite pretraživanje za ažuriranje veličina mapa.|Stavka se promijenila nakon odabira. Ponovite pretraživanje i pokušajte ponovno.",
+    "hu": "Keresés leállítása a kukába helyezés előtt...|Áthelyezés a kukába...|A kukába helyezve. A mappaméretek frissítéséhez keressen újra.|Az elem a kijelölés óta megváltozott. Keressen újra, majd próbálja ismét.",
+    "nl": "Zoeken stoppen voordat het item naar de prullenmand wordt verplaatst...|Verplaatsen naar de prullenmand...|Naar de prullenmand verplaatst. Zoek opnieuw om mapgroottes bij te werken.|Het item is sinds de selectie gewijzigd. Zoek opnieuw en probeer het nogmaals.",
+    "nb": "Stopper søket før flytting til papirkurven...|Flytter til papirkurven...|Flyttet til papirkurven. Søk på nytt for å oppdatere mappestørrelsene.|Objektet er endret siden det ble valgt. Søk på nytt og prøv igjen.",
+    "nn": "Stoppar søket før flytting til papirkorga...|Flyttar til papirkorga...|Flytta til papirkorga. Søk på nytt for å oppdatere mappestorleikane.|Objektet er endra sidan det vart valt. Søk på nytt og prøv igjen.",
+    "pl": "Zatrzymywanie wyszukiwania przed przeniesieniem do kosza...|Przenoszenie do kosza...|Przeniesiono do kosza. Wyszukaj ponownie, aby odświeżyć rozmiary folderów.|Element zmienił się od chwili zaznaczenia. Wyszukaj ponownie i spróbuj jeszcze raz.",
+    "ro": "Se oprește căutarea înainte de mutarea în coșul de gunoi...|Se mută în coșul de gunoi...|Mutat în coșul de gunoi. Căutați din nou pentru a actualiza dimensiunile dosarelor.|Elementul s-a schimbat de la selectare. Căutați din nou și reîncercați.",
+    "sk": "Zastavovanie hľadania pred presunom do koša...|Presúvanie do koša...|Presunuté do koša. Na aktualizáciu veľkostí priečinkov spustite hľadanie znova.|Položka sa od výberu zmenila. Spustite hľadanie znova a skúste to opäť.",
+    "sl": "Ustavljanje iskanja pred premikom v smeti...|Premikanje v smeti...|Premaknjeno v smeti. Ponovite iskanje za osvežitev velikosti map.|Predmet se je od izbire spremenil. Ponovite iskanje in poskusite znova.",
+    "sr": "Заустављање претраге пре премештања у смеће...|Премештање у смеће...|Премештено у смеће. Поновите претрагу да освежите величине фасцикли.|Ставка је промењена након избора. Поновите претрагу и покушајте поново.",
+    "sr@latin": "Zaustavljanje pretrage pre premeštanja u smeće...|Premeštanje u smeće...|Premešteno u smeće. Ponovite pretragu da osvežite veličine fascikli.|Stavka je promenjena nakon izbora. Ponovite pretragu i pokušajte ponovo.",
+    "tr": "Çöp Sepeti’ne taşımadan önce arama durduruluyor...|Çöp Sepeti’ne taşınıyor...|Çöp Sepeti’ne taşındı. Klasör boyutlarını güncellemek için yeniden arayın.|Öğe seçildikten sonra değişti. Yeniden arayıp tekrar deneyin.",
+    "uk": "Зупинення пошуку перед переміщенням до кошика...|Переміщення до кошика...|Переміщено до кошика. Повторіть пошук, щоб оновити розміри тек.|Об’єкт змінився після вибору. Повторіть пошук і спробуйте ще раз.",
+}
+for _language, _row in _TRASH_ROWS.items():
+    TRANSLATIONS[_language].update(zip(_TRASH_MESSAGES, _row.split("|"), strict=True))
+TRANSLATIONS["ar"].update({
+    "Move to Trash": "نقل إلى سلة المهملات",
+    "Trash Error": "خطأ في سلة المهملات",
+    "Are you sure you want to move '%1' to Trash?": "هل تريد نقل «%1» إلى سلة المهملات؟",
+    "Failed to move to Trash: %1": "تعذّر النقل إلى سلة المهملات: %1",
+})
+MESSAGES += _TRASH_MESSAGES + (
+    "Move to Trash", "Trash Error", "Are you sure you want to move '%1' to Trash?",
+    "Failed to move to Trash: %1",
+)

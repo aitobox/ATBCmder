@@ -14341,3 +14341,15 @@ msgstr "Не вдалося завантажити відомості про с�
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "Не вдалося підключитися до Google Диска. Перевірте підключення до мережі та спробуйте ще раз."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "Зупинення пошуку перед переміщенням до кошика..."
+
+msgid "Moving to Trash..."
+msgstr "Переміщення до кошика..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "Переміщено до кошика. Повторіть пошук, щоб оновити розміри тек."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "Об’єкт змінився після вибору. Повторіть пошук і спробуйте ще раз."

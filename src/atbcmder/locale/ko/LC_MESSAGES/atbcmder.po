@@ -13971,3 +13971,15 @@ msgstr "Google 드라이브 서비스 정보를 불러올 수 없습니다. 네�
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "Google 드라이브에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하세요."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "휴지통으로 이동하기 전에 검색을 중지하는 중..."
+
+msgid "Moving to Trash..."
+msgstr "휴지통으로 이동 중..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "휴지통으로 이동했습니다. 폴더 크기를 갱신하려면 다시 검색하세요."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "선택한 후 항목이 변경되었습니다. 다시 검색한 후 시도하세요."

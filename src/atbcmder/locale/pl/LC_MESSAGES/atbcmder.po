@@ -14373,3 +14373,15 @@ msgstr "Nie udało się wczytać informacji o usłudze Dysk Google. Sprawdź po�
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "Nie udało się połączyć z Dyskiem Google. Sprawdź połączenie sieciowe i spróbuj ponownie."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "Zatrzymywanie wyszukiwania przed przeniesieniem do kosza..."
+
+msgid "Moving to Trash..."
+msgstr "Przenoszenie do kosza..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "Przeniesiono do kosza. Wyszukaj ponownie, aby odświeżyć rozmiary folderów."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "Element zmienił się od chwili zaznaczenia. Wyszukaj ponownie i spróbuj jeszcze raz."

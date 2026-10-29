@@ -14467,3 +14467,15 @@ msgstr "No se pudo cargar la información del servicio de Google Drive. Comprueb
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "No se pudo conectar con Google Drive. Compruebe la conexión de red e inténtelo de nuevo."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "Deteniendo la búsqueda antes de mover a la papelera..."
+
+msgid "Moving to Trash..."
+msgstr "Moviendo a la papelera..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "Se ha movido a la papelera. Repita la búsqueda para actualizar el tamaño de las carpetas."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "El elemento ha cambiado desde que se seleccionó. Repita la búsqueda y vuelva a intentarlo."

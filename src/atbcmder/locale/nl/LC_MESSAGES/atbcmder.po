@@ -14391,3 +14391,15 @@ msgstr "De servicegegevens van Google Drive konden niet worden geladen. Controle
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "Kan geen verbinding maken met Google Drive. Controleer de netwerkverbinding en probeer het opnieuw."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "Zoeken stoppen voordat het item naar de prullenmand wordt verplaatst..."
+
+msgid "Moving to Trash..."
+msgstr "Verplaatsen naar de prullenmand..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "Naar de prullenmand verplaatst. Zoek opnieuw om mapgroottes bij te werken."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "Het item is sinds de selectie gewijzigd. Zoek opnieuw en probeer het nogmaals."

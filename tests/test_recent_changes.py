@@ -292,6 +292,7 @@ def test_recent_live_language_switch_keeps_rows_and_time_range(qapp):
         assert panel.status_label.text() == "正在使用 Spotlight 查找..."
         assert panel.start_label.text() == "开始时间："
         assert panel.ignore_small_check.text() == "忽略小于以下大小的文件："
+        assert panel.btn_move_trash.text() == "移至废纸篓"
         assert panel.build_query().min_file_bytes == 3758096384
         assert panel.preset.currentData() == "custom"
         assert panel.start_time.dateTime().toMSecsSinceEpoch() == before

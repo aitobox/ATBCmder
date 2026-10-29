@@ -14316,3 +14316,15 @@ msgstr "Informace o službě Google Disk se nepodařilo načíst. Zkontrolujte p
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid "Could not connect to Google Drive. Please check your network connection and try again."
 msgstr "Ke Google Disku se nepodařilo připojit. Zkontrolujte připojení k síti a zkuste to znovu."
+
+msgid "Stopping search before moving to Trash..."
+msgstr "Zastavování hledání před přesunem do koše..."
+
+msgid "Moving to Trash..."
+msgstr "Přesouvání do koše..."
+
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "Přesunuto do koše. Pro aktualizaci velikostí složek spusťte hledání znovu."
+
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "Položka se od výběru změnila. Spusťte hledání znovu a opakujte akci."

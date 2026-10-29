@@ -59,7 +59,7 @@ def test_clipboard_commands(qtbot, monkeypatch):
                     mock_cut.assert_called_once_with([mock_file])
 
                 window.cmd_PasteFromClipboard()
-                mock_paste.assert_called_once_with(temp_dir, callback=window._execute_copy_move)
+                mock_paste.assert_called_once_with(temp_dir, callback=window._execute_clipboard_paste)
 
                 window.cmd_PasteAsMove()
                 mock_paste_move.assert_called_once_with(temp_dir, callback=window._execute_copy_move)

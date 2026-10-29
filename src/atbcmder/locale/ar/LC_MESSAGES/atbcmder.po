@@ -11566,3 +11566,28 @@ msgstr "تم النقل إلى سلة المهملات. أعد البحث لتح
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "تغيّر العنصر منذ تحديده. أعد البحث ثم حاول مجددًا."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "إعادة تسمية النسخة"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "يوجد عنصر باسم «%s» بالفعل. اختر اسمًا للنسخة."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "إعادة تسمية جميع العناصر المتطابقة في الاسم تلقائيًا"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "أدخل اسم ملف صالحًا لا يحتوي على فواصل مسار."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "هذا الاسم مستخدم بالفعل. اختر اسمًا آخر."

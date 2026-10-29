@@ -14448,3 +14448,28 @@ msgstr "Преместено в кошчето. Потърсете отново,
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Елементът е променен след избора. Потърсете отново и опитайте пак."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Преименуване на копието"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Вече съществува елемент с име „%s“. Изберете име за копието."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Автоматично преименуване на всички едноименни елементи"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Въведете валидно име на файл без разделители за път."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Това име вече се използва. Изберете друго име."

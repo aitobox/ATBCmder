@@ -14434,3 +14434,28 @@ msgstr "Mutat în coșul de gunoi. Căutați din nou pentru a actualiza dimensiu
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Elementul s-a schimbat de la selectare. Căutați din nou și reîncercați."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Redenumește copia"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Există deja un element numit „%s”. Alegeți un nume pentru copie."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Redenumește automat toate elementele cu același nume"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Introduceți un nume de fișier valid, fără separatori de cale."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Acest nume este deja folosit. Alegeți alt nume."

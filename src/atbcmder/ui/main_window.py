@@ -5287,7 +5287,34 @@ class MainWindow(QMainWindow):
         """Paste file(s) from system clipboard to active panel directory."""
         if self.active_panel and self.active_panel.current_model():
             target_dir = self.active_panel.current_model().current_path
-            self.clipboard_service.paste(target_dir, callback=self._execute_copy_move)
+            self.clipboard_service.paste(target_dir, callback=self._execute_clipboard_paste)
+
+    def _execute_clipboard_paste(self, sources: list[str], dest_dir: str, move: bool) -> None:
+        """Collect local copy names before starting any part of the transfer."""
+        if move or "://" in dest_dir or any("://" in source for source in sources):
+            self._execute_copy_move(sources, dest_dir, move)
+            return
+        from ..core.clipboard_copy import plan_clipboard_copy
+        from .paste_rename_dialog import PasteRenameDialog
+
+        def resolve(source: str, suggestion: str, reserved: set[str]) -> tuple[str, bool] | None:
+            dialog = PasteRenameDialog(source, dest_dir, suggestion, reserved,
+                                       multiple=len(sources) > 1, parent=self)
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return None
+                return dialog.name_edit.text(), dialog.auto_rename.isChecked()
+            finally:
+                dialog.deleteLater()
+
+        try:
+            destinations = plan_clipboard_copy(sources, dest_dir, resolve)
+        except (ValueError, OSError) as exc:
+            QMessageBox.warning(self, tr("Copy"), str(exc))
+            return
+        if destinations:
+            worker = CopyMoveWorker(list(destinations), dest_dir, destinations=destinations)
+            self._start_copy_move_worker(worker, tr("Copy"))
 
     def cmd_PasteAsMove(self) -> None:
         """Paste file(s) from system clipboard as move operation."""

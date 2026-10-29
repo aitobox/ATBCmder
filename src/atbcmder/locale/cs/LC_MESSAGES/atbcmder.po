@@ -14328,3 +14328,28 @@ msgstr "Přesunuto do koše. Pro aktualizaci velikostí složek spusťte hledán
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Položka se od výběru změnila. Spusťte hledání znovu a opakujte akci."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Přejmenovat kopii"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Položka s názvem „%s“ již existuje. Zvolte název kopie."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Automaticky přejmenovat všechny stejnojmenné položky"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Zadejte platný název souboru bez oddělovačů cest."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Tento název se již používá. Zvolte jiný název."

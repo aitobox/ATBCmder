@@ -13983,3 +13983,28 @@ msgstr "휴지통으로 이동했습니다. 폴더 크기를 갱신하려면 다
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "선택한 후 항목이 변경되었습니다. 다시 검색한 후 시도하세요."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "복사본 이름 바꾸기"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "\"%s\" 항목이 이미 있습니다. 복사본에 사용할 이름을 지정하세요."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "이름이 중복되는 모든 항목의 이름 자동 변경"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "경로 구분 문자가 없는 올바른 파일 이름을 입력하세요."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "이미 사용 중인 이름입니다. 다른 이름을 지정하세요."

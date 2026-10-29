@@ -13897,3 +13897,28 @@ msgstr "已移至垃圾桶。請重新搜尋以更新資料夾大小。"
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "所選項目已變更，請重新搜尋後再試。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "為拷貝命名"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "已存在名為「%s」的項目。請為拷貝指定新名稱。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "自動重新命名所有同名項目"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "請輸入有效的檔案名稱，不要包含路徑分隔符號。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "此名稱已被使用，請換一個名稱。"

@@ -14345,3 +14345,28 @@ msgstr "Премештено у смеће. Поновите претрагу д
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Ставка је промењена након избора. Поновите претрагу и покушајте поново."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Преименуј копију"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Ставка под називом „%s” већ постоји. Изаберите назив за копију."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Аутоматски преименуј све ставке са истим називом"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Унесите исправан назив датотеке без раздвајача путање."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Тај назив се већ користи. Изаберите други назив."

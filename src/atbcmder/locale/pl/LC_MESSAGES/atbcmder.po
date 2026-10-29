@@ -14385,3 +14385,28 @@ msgstr "Przeniesiono do kosza. Wyszukaj ponownie, aby odświeżyć rozmiary fold
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Element zmienił się od chwili zaznaczenia. Wyszukaj ponownie i spróbuj jeszcze raz."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Zmień nazwę kopii"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Element o nazwie „%s” już istnieje. Wybierz nazwę dla kopii."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Automatycznie zmieniaj nazwy wszystkich elementów o tej samej nazwie"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Wprowadź prawidłową nazwę pliku bez separatorów ścieżki."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Ta nazwa jest już używana. Wybierz inną nazwę."

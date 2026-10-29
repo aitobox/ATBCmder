@@ -14300,3 +14300,28 @@ msgstr "Flytta til papirkorga. Søk på nytt for å oppdatere mappestorleikane."
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Objektet er endra sidan det vart valt. Søk på nytt og prøv igjen."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Gje kopien nytt namn"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Eit element med namnet «%s» finst frå før. Vel eit namn på kopien."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Gje automatisk nytt namn til alle element med same namn"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Skriv inn eit gyldig filnamn utan skiljeteikn for filbanar."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Dette namnet er i bruk frå før. Vel eit anna namn."

@@ -9,6 +9,7 @@ import os
 import shutil
 import stat
 import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -49,12 +50,20 @@ class CopyMoveWorker(BaseTransferWorker):
         move: bool = False,
         overwrite: bool = False,
         options: CopyOptions | None = None,
+        destinations: dict[str, str] | None = None,
     ) -> None:
         super().__init__()
         self._sources = sources
         self._dest_dir = dest_dir
         self._move = move
         self._overwrite = overwrite
+        self._destinations = dict(destinations) if destinations is not None else None
+        if self._destinations is not None:
+            if move or set(sources) != set(self._destinations):
+                raise ValueError("Explicit destinations require a complete copy plan")
+            if any(os.path.dirname(os.path.abspath(p)) != os.path.abspath(dest_dir)
+                   for p in self._destinations.values()):
+                raise ValueError("Copy destinations must be children of the target directory")
 
         # Read buffer size from config (default 1MB for optimized NVMe throughput)
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
@@ -64,6 +73,10 @@ class CopyMoveWorker(BaseTransferWorker):
         # conflict_file=OVERWRITE for backward compatibility.
         # Also honor legacy `confirm_overwrite=False` config when no options given.
         self._options = options if options is not None else from_config()
+        if self._destinations is not None:
+            self._options = replace(self._options, conflict_file=ConflictMode.SKIP,
+                                    conflict_dir=ConflictMode.SKIP, follow_links=False,
+                                    exclude_empty_dirs=False)
         if overwrite and options is None:
             self._options.conflict_file = ConflictMode.OVERWRITE
         elif options is None:
@@ -413,7 +426,7 @@ class CopyMoveWorker(BaseTransferWorker):
         # Pre-allocate space if requested (reduces fragmentation on modern FS).
         reserve_space = self._options.reserve_space
         with open(src, "rb") as fsrc:
-            with open(dest, "wb") as fdst:
+            with open(dest, "xb" if self._destinations is not None else "wb") as fdst:
                 # Reserve space via ftruncate before writing (best-effort).
                 if reserve_space:
                     try:
@@ -482,6 +495,10 @@ class CopyMoveWorker(BaseTransferWorker):
         if self._check_pause_and_cancel():
             return
 
+        if self._destinations is not None and os.path.lexists(dest):
+            self._errors.append(tr("That name is already in use. Choose another name.") + " " + dest)
+            return
+
         # follow_links: True = copy the real target file/dir; False/None = preserve link.
         follow = self._options.follow_links is True
 
@@ -492,7 +509,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 if self._options.correct_links and not os.path.isabs(link_target):
                     abs_target = os.path.normpath(os.path.join(os.path.dirname(src), link_target))
                     link_target = os.path.relpath(abs_target, os.path.dirname(dest))
-                if os.path.exists(dest) or os.path.islink(dest):
+                if self._destinations is None and (os.path.exists(dest) or os.path.islink(dest)):
                     if os.path.isdir(dest) and not os.path.islink(dest):
                         shutil.rmtree(dest)
                     else:
@@ -548,7 +565,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 return
 
             # Resolve directory conflict if dest already exists
-            if os.path.exists(dest) and os.path.isdir(dest):
+            if self._destinations is None and os.path.exists(dest) and os.path.isdir(dest):
                 should_proceed, _ = self._handle_dir_conflict(src, dest)
                 if not should_proceed:
                     return
@@ -575,14 +592,14 @@ class CopyMoveWorker(BaseTransferWorker):
                     return
                 # Has entries: create dest now so children can be placed inside
                 try:
-                    os.makedirs(dest, exist_ok=True)
+                    os.makedirs(dest, exist_ok=self._destinations is None)
                 except OSError as exc:
                     self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
                     return
             else:
                 # Always create the destination directory
                 try:
-                    os.makedirs(dest, exist_ok=True)
+                    os.makedirs(dest, exist_ok=self._destinations is None)
                 except OSError as exc:
                     self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
                     return
@@ -603,9 +620,14 @@ class CopyMoveWorker(BaseTransferWorker):
                     pass
 
         else:
-            should_copy, resolved_dest = self._handle_conflict(src, dest)
-            if not should_copy:
-                return
+            if self._destinations is None:
+                should_copy, resolved_dest = self._handle_conflict(src, dest)
+                if not should_copy:
+                    return
+            else:
+                # Explicit copy plans never skip or overwrite a raced target;
+                # exclusive creation below reports the collision as an error.
+                resolved_dest = dest
             if is_move:
                 try:
                     os.makedirs(os.path.dirname(resolved_dest), exist_ok=True)
@@ -779,6 +801,8 @@ class CopyMoveWorker(BaseTransferWorker):
             clean_src = src.rstrip(os.sep)
             name = os.path.basename(clean_src) or clean_src
             dest = os.path.join(self._dest_dir, name)
+            if self._destinations is not None:
+                dest = self._destinations[src]
 
             errs_before = len(self._errors)
             try:

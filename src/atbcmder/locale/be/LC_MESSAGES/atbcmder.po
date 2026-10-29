@@ -14384,3 +14384,28 @@ msgstr "Перамешчана ў сметніцу. Паўтарыце пошу�
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Аб’ект змяніўся пасля выбару. Паўтарыце пошук і паспрабуйце зноў."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Перайменаваць копію"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Аб’ект з назвай «%s» ужо існуе. Выберыце назву для копіі."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Аўтаматычна пераймяноўваць усе аднайменныя аб’екты"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Увядзіце дапушчальную назву файла без раздзяляльнікаў шляху."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Гэтая назва ўжо выкарыстоўваецца. Выберыце іншую назву."

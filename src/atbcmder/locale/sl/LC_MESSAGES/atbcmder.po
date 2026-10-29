@@ -7632,7 +7632,7 @@ msgstr "Položaj novih datotek:"
 
 #: src/atbcmder/ui/options/page_favorite_tabs.py:104
 msgid "New name:"
-msgstr "New name:"
+msgstr "Novo ime:"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:199
 msgid "New tab"
@@ -14360,3 +14360,28 @@ msgstr "Premaknjeno v smeti. Ponovite iskanje za osvežitev velikosti map."
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Predmet se je od izbire spremenil. Ponovite iskanje in poskusite znova."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Preimenuj kopijo"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Element z imenom »%s« že obstaja. Izberite ime za kopijo."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Samodejno preimenuj vse elemente z enakim imenom"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Vnesite veljavno ime datoteke brez ločil poti."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "To ime je že v uporabi. Izberite drugo ime."

@@ -14437,3 +14437,28 @@ msgstr "Movido para o lixo. Pesquise novamente para atualizar o tamanho das past
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "O item foi alterado após a seleção. Pesquise novamente e volte a tentar."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Mudar o nome da cópia"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Já existe um item com o nome «%s». Escolha um nome para a cópia."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Mudar automaticamente o nome de todos os itens com o mesmo nome"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Introduza um nome de ficheiro válido sem separadores de caminho."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Este nome já está a ser utilizado. Escolha outro nome."

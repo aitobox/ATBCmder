@@ -14479,3 +14479,28 @@ msgstr "Se ha movido a la papelera. Repita la búsqueda para actualizar el tama�
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "El elemento ha cambiado desde que se seleccionó. Repita la búsqueda y vuelva a intentarlo."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Renombrar la copia"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Ya existe un elemento llamado «%s». Elija un nombre para la copia."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Renombrar automáticamente todos los elementos con el mismo nombre"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Introduzca un nombre de archivo válido sin separadores de ruta."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Ese nombre ya está en uso. Elija otro nombre."

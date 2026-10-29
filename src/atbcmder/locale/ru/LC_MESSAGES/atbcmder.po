@@ -14402,3 +14402,28 @@ msgstr "Перемещено в корзину. Повторите поиск, �
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Объект изменился после выбора. Повторите поиск и попробуйте снова."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Переименовать копию"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Объект с именем «%s» уже существует. Укажите имя для копии."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Автоматически переименовывать все одноимённые объекты"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Введите допустимое имя файла без разделителей пути."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Это имя уже используется. Выберите другое имя."

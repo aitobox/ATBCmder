@@ -555,3 +555,8 @@ for _cloud_language, _cloud_translation in {
 from scripts.gdrive_translations import MESSAGES as _GDRIVE_MESSAGES, TRANSLATIONS as _GDRIVE_TRANSLATIONS
 for _language, _values in _GDRIVE_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(zip(_GDRIVE_MESSAGES, _values))
+
+from scripts.translations_clipboard import MESSAGES as _CLIPBOARD_MESSAGES, TRANSLATIONS as _CLIPBOARD_TRANSLATIONS
+for _language, _values in _CLIPBOARD_TRANSLATIONS.items():
+    CURATED_TRANSLATIONS.setdefault(_language, {}).update(zip(_CLIPBOARD_MESSAGES, _values))
+CURATED_TRANSLATIONS["sl"]["New name:"] = "Novo ime:"

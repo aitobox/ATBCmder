@@ -13999,3 +13999,28 @@ msgstr "已移至废纸篓。请重新查找以更新文件夹大小。"
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "所选项目已发生变化，请重新查找后重试。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "为副本命名"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "已存在名为“%s”的项目。请为副本指定新名称。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "自动重命名所有同名项目"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "请输入有效的文件名，不要包含路径分隔符。"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "此名称已被使用，请换一个名称。"

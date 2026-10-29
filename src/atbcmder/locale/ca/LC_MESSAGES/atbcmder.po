@@ -14462,3 +14462,28 @@ msgstr "S’ha mogut a la paperera. Torneu a cercar per actualitzar la mida de l
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "L’element ha canviat des que s’ha seleccionat. Torneu a cercar i proveu-ho de nou."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Canvia el nom de la còpia"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "Ja existeix un element anomenat «%s». Trieu un nom per a la còpia."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Canvia automàticament el nom de tots els elements amb el mateix nom"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Introduïu un nom de fitxer vàlid sense separadors de camí."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Aquest nom ja s’utilitza. Trieu un altre nom."

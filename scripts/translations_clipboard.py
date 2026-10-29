@@ -1,0 +1,43 @@
+"""Curated clipboard copy collision messages for all supported locales."""
+
+MESSAGES = (
+    "Rename Copy",
+    'An item named "%s" already exists. Choose a name for the copy.',
+    "Automatically rename all duplicate items",
+    "Enter a valid file name without path separators.",
+    "That name is already in use. Choose another name.",
+)
+
+TRANSLATIONS = {
+    "zh_CN": ("为副本命名", '已存在名为“%s”的项目。请为副本指定新名称。', "自动重命名所有同名项目", "请输入有效的文件名，不要包含路径分隔符。", "此名称已被使用，请换一个名称。"),
+    "zh_TW": ("為拷貝命名", '已存在名為「%s」的項目。請為拷貝指定新名稱。', "自動重新命名所有同名項目", "請輸入有效的檔案名稱，不要包含路徑分隔符號。", "此名稱已被使用，請換一個名稱。"),
+    "ja": ("コピーの名前を変更", '「%s」という項目はすでに存在します。コピーに別の名前を付けてください。', "同名の項目をすべて自動的に名前変更する", "パス区切り文字を含まない有効なファイル名を入力してください。", "その名前はすでに使われています。別の名前を指定してください。"),
+    "ko": ("복사본 이름 바꾸기", '"%s" 항목이 이미 있습니다. 복사본에 사용할 이름을 지정하세요.', "이름이 중복되는 모든 항목의 이름 자동 변경", "경로 구분 문자가 없는 올바른 파일 이름을 입력하세요.", "이미 사용 중인 이름입니다. 다른 이름을 지정하세요."),
+    "de": ("Kopie umbenennen", 'Ein Eintrag namens „%s“ ist bereits vorhanden. Wählen Sie einen Namen für die Kopie.', "Alle gleichnamigen Einträge automatisch umbenennen", "Geben Sie einen gültigen Dateinamen ohne Pfadtrennzeichen ein.", "Dieser Name wird bereits verwendet. Wählen Sie einen anderen Namen."),
+    "fr": ("Renommer la copie", 'Un élément nommé « %s » existe déjà. Choisissez un nom pour la copie.', "Renommer automatiquement tous les éléments de même nom", "Saisissez un nom de fichier valide, sans séparateur de chemin.", "Ce nom est déjà utilisé. Choisissez un autre nom."),
+    "es": ("Renombrar la copia", 'Ya existe un elemento llamado «%s». Elija un nombre para la copia.', "Renombrar automáticamente todos los elementos con el mismo nombre", "Introduzca un nombre de archivo válido sin separadores de ruta.", "Ese nombre ya está en uso. Elija otro nombre."),
+    "it": ("Rinomina copia", 'Esiste già un elemento chiamato «%s». Scegli un nome per la copia.', "Rinomina automaticamente tutti gli elementi con lo stesso nome", "Inserisci un nome di file valido senza separatori di percorso.", "Questo nome è già in uso. Scegli un altro nome."),
+    "ru": ("Переименовать копию", 'Объект с именем «%s» уже существует. Укажите имя для копии.', "Автоматически переименовывать все одноимённые объекты", "Введите допустимое имя файла без разделителей пути.", "Это имя уже используется. Выберите другое имя."),
+    "uk": ("Перейменувати копію", 'Об’єкт з іменем «%s» уже існує. Виберіть ім’я для копії.', "Автоматично перейменовувати всі однойменні об’єкти", "Введіть припустиме ім’я файлу без роздільників шляху.", "Це ім’я вже використовується. Виберіть інше ім’я."),
+    "be": ("Перайменаваць копію", 'Аб’ект з назвай «%s» ужо існуе. Выберыце назву для копіі.', "Аўтаматычна пераймяноўваць усе аднайменныя аб’екты", "Увядзіце дапушчальную назву файла без раздзяляльнікаў шляху.", "Гэтая назва ўжо выкарыстоўваецца. Выберыце іншую назву."),
+    "bg": ("Преименуване на копието", 'Вече съществува елемент с име „%s“. Изберете име за копието.', "Автоматично преименуване на всички едноименни елементи", "Въведете валидно име на файл без разделители за път.", "Това име вече се използва. Изберете друго име."),
+    "ar": ("إعادة تسمية النسخة", 'يوجد عنصر باسم «%s» بالفعل. اختر اسمًا للنسخة.', "إعادة تسمية جميع العناصر المتطابقة في الاسم تلقائيًا", "أدخل اسم ملف صالحًا لا يحتوي على فواصل مسار.", "هذا الاسم مستخدم بالفعل. اختر اسمًا آخر."),
+    "ca": ("Canvia el nom de la còpia", 'Ja existeix un element anomenat «%s». Trieu un nom per a la còpia.', "Canvia automàticament el nom de tots els elements amb el mateix nom", "Introduïu un nom de fitxer vàlid sense separadors de camí.", "Aquest nom ja s’utilitza. Trieu un altre nom."),
+    "cs": ("Přejmenovat kopii", 'Položka s názvem „%s“ již existuje. Zvolte název kopie.', "Automaticky přejmenovat všechny stejnojmenné položky", "Zadejte platný název souboru bez oddělovačů cest.", "Tento název se již používá. Zvolte jiný název."),
+    "da": ("Omdøb kopi", 'Der findes allerede et element med navnet »%s«. Vælg et navn til kopien.', "Omdøb automatisk alle elementer med samme navn", "Indtast et gyldigt filnavn uden stiseparatorer.", "Dette navn er allerede i brug. Vælg et andet navn."),
+    "el": ("Μετονομασία αντιγράφου", 'Υπάρχει ήδη ένα στοιχείο με το όνομα «%s». Επιλέξτε όνομα για το αντίγραφο.', "Αυτόματη μετονομασία όλων των στοιχείων με το ίδιο όνομα", "Εισαγάγετε έγκυρο όνομα αρχείου χωρίς διαχωριστικά διαδρομής.", "Αυτό το όνομα χρησιμοποιείται ήδη. Επιλέξτε άλλο όνομα."),
+    "hr": ("Preimenuj kopiju", 'Stavka naziva „%s” već postoji. Odaberite naziv za kopiju.', "Automatski preimenuj sve stavke istog naziva", "Unesite valjan naziv datoteke bez razdjelnika putanje.", "Taj se naziv već koristi. Odaberite drugi naziv."),
+    "hu": ("Másolat átnevezése", 'Már létezik „%s” nevű elem. Válasszon nevet a másolatnak.', "Minden azonos nevű elem automatikus átnevezése", "Adjon meg érvényes fájlnevet útvonal-elválasztók nélkül.", "Ez a név már használatban van. Válasszon másik nevet."),
+    "nb": ("Gi kopien nytt navn", 'Et element med navnet «%s» finnes allerede. Velg et navn på kopien.', "Gi automatisk nytt navn til alle elementer med samme navn", "Skriv inn et gyldig filnavn uten skilletegn for filbaner.", "Dette navnet er allerede i bruk. Velg et annet navn."),
+    "nn": ("Gje kopien nytt namn", 'Eit element med namnet «%s» finst frå før. Vel eit namn på kopien.', "Gje automatisk nytt namn til alle element med same namn", "Skriv inn eit gyldig filnamn utan skiljeteikn for filbanar.", "Dette namnet er i bruk frå før. Vel eit anna namn."),
+    "nl": ("Kopie hernoemen", 'Er bestaat al een item met de naam ‘%s’. Kies een naam voor de kopie.', "Alle items met dezelfde naam automatisch hernoemen", "Voer een geldige bestandsnaam zonder padscheidingstekens in.", "Deze naam is al in gebruik. Kies een andere naam."),
+    "pl": ("Zmień nazwę kopii", 'Element o nazwie „%s” już istnieje. Wybierz nazwę dla kopii.', "Automatycznie zmieniaj nazwy wszystkich elementów o tej samej nazwie", "Wprowadź prawidłową nazwę pliku bez separatorów ścieżki.", "Ta nazwa jest już używana. Wybierz inną nazwę."),
+    "pt": ("Mudar o nome da cópia", 'Já existe um item com o nome «%s». Escolha um nome para a cópia.', "Mudar automaticamente o nome de todos os itens com o mesmo nome", "Introduza um nome de ficheiro válido sem separadores de caminho.", "Este nome já está a ser utilizado. Escolha outro nome."),
+    "pt_BR": ("Renomear cópia", 'Já existe um item chamado “%s”. Escolha um nome para a cópia.', "Renomear automaticamente todos os itens com o mesmo nome", "Digite um nome de arquivo válido sem separadores de caminho.", "Esse nome já está em uso. Escolha outro nome."),
+    "ro": ("Redenumește copia", 'Există deja un element numit „%s”. Alegeți un nume pentru copie.', "Redenumește automat toate elementele cu același nume", "Introduceți un nume de fișier valid, fără separatori de cale.", "Acest nume este deja folosit. Alegeți alt nume."),
+    "sk": ("Premenovať kópiu", 'Položka s názvom „%s“ už existuje. Vyberte názov kópie.', "Automaticky premenovať všetky položky s rovnakým názvom", "Zadajte platný názov súboru bez oddeľovačov cesty.", "Tento názov sa už používa. Vyberte iný názov."),
+    "sl": ("Preimenuj kopijo", 'Element z imenom »%s« že obstaja. Izberite ime za kopijo.', "Samodejno preimenuj vse elemente z enakim imenom", "Vnesite veljavno ime datoteke brez ločil poti.", "To ime je že v uporabi. Izberite drugo ime."),
+    "sr": ("Преименуј копију", 'Ставка под називом „%s” већ постоји. Изаберите назив за копију.', "Аутоматски преименуј све ставке са истим називом", "Унесите исправан назив датотеке без раздвајача путање.", "Тај назив се већ користи. Изаберите други назив."),
+    "sr@latin": ("Preimenuj kopiju", 'Stavka pod nazivom „%s” već postoji. Izaberite naziv za kopiju.', "Automatski preimenuj sve stavke sa istim nazivom", "Unesite ispravan naziv datoteke bez razdvajača putanje.", "Taj naziv se već koristi. Izaberite drugi naziv."),
+    "tr": ("Kopyayı yeniden adlandır", '“%s” adlı bir öğe zaten var. Kopya için bir ad seçin.', "Aynı adlı tüm öğeleri otomatik olarak yeniden adlandır", "Yol ayırıcıları içermeyen geçerli bir dosya adı girin.", "Bu ad zaten kullanılıyor. Başka bir ad seçin."),
+}

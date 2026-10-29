@@ -14361,3 +14361,28 @@ msgstr "Çöp Sepeti’ne taşındı. Klasör boyutlarını güncellemek için y
 
 msgid "The item changed since it was selected. Search again and retry."
 msgstr "Öğe seçildikten sonra değişti. Yeniden arayıp tekrar deneyin."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "Kopyayı yeniden adlandır"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "“%s” adlı bir öğe zaten var. Kopya için bir ad seçin."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "Aynı adlı tüm öğeleri otomatik olarak yeniden adlandır"
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "Yol ayırıcıları içermeyen geçerli bir dosya adı girin."
+
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "Bu ad zaten kullanılıyor. Başka bir ad seçin."

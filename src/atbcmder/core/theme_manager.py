@@ -93,8 +93,7 @@ QTabWidget::pane {
 QTabBar {
     background: #F0F0F3;
     qproperty-drawBase: 0;
-    border-top: 1px solid #D1D1D6;
-    border-bottom: 1px solid #D1D1D6;
+    border: none;
 }
 QTabBar::tab, QTabBar::tab:top, QTabBar::tab:top:first, QTabBar::tab:top:only-one {
     background: rgba(0, 0, 0, 0.03);
@@ -208,8 +207,7 @@ QTabWidget::pane {
 QTabBar {
     background: #1C1C1E;
     qproperty-drawBase: 0;
-    border-top: 1px solid #38383A;
-    border-bottom: 1px solid #38383A;
+    border: none;
 }
 QTabBar::tab, QTabBar::tab:top, QTabBar::tab:top:first, QTabBar::tab:top:only-one {
     background: rgba(255, 255, 255, 0.04);
@@ -323,8 +321,7 @@ QTabWidget::pane {
 QTabBar {
     background: #F0F0F3;
     qproperty-drawBase: 0;
-    border-top: 1px solid #D1D1D6;
-    border-bottom: 1px solid #D1D1D6;
+    border: none;
 }
 QTabBar::tab, QTabBar::tab:top, QTabBar::tab:top:first, QTabBar::tab:top:only-one {
     background: rgba(0, 0, 0, 0.03);

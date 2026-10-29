@@ -78,7 +78,7 @@ QCheckBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled 
 QCheckBox:focus, QRadioButton:focus {{ outline: 2px solid {t.focus}; }}
 QTabWidget::pane {{ border: none; background: {t.surface}; }}
 QTabWidget::tab-bar {{ alignment: left; }}
-QTabBar {{ background: {t.window}; qproperty-drawBase: 0; border-top: 1px solid {t.separator}; border-bottom: 1px solid {t.separator}; }}
+QTabBar {{ background: {t.window}; qproperty-drawBase: 0; border: none; }}
 QTabBar::tab {{ background: {"rgba(255, 255, 255, 0.04)" if dark else "rgba(0, 0, 0, 0.03)"}; color: {t.secondary}; border: 1px solid {t.separator}; border-radius: 6px; height: 26px; min-height: 26px; max-height: 26px; padding: 0 22px 0 8px; margin: 0px 3px 0px 0px; min-width: 60px; max-width: 220px; font-size: {control}pt; }}
 QTabBar::tab:selected {{ background: {t.surface}; color: {t.text}; font-weight: 600; border: 1px solid {t.border}; }}
 QTabBar::tab:hover:!selected {{ background: {t.hover}; color: {t.text}; border-color: {t.border}; }}

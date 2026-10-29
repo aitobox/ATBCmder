@@ -303,3 +303,30 @@ def test_theme_manager_apple_tooltip_style(qapp: QApplication) -> None:
     QToolTip.hideText()
 
 
+def test_theme_manager_tabbar_no_divider_lines() -> None:
+    """Verify QTabBar has no redundant top/bottom divider lines, only tab borders."""
+    import re
+    manager = ThemeManager.instance()
+    tokens = manager.tokens()
+    stylish_qss = build_stylish_qss(tokens)
+
+    for qss_name, qss in [
+        ("stylish", stylish_qss),
+        ("classic", CLASSIC_QSS),
+        ("dark", DARK_EXTRA_QSS),
+        ("light", LIGHT_EXTRA_QSS),
+    ]:
+        # Match QTabBar block (not QTabBar::tab)
+        match = re.search(r"(?:^|[^\w:])QTabBar\s*\{([^}]+)\}", qss)
+        assert match is not None, f"{qss_name} missing QTabBar block"
+        block = match.group(1)
+        assert "border: none;" in block, f"{qss_name} QTabBar block must have border: none;"
+        assert "border-top:" not in block, f"{qss_name} QTabBar must not have redundant border-top divider line"
+        assert "border-bottom:" not in block, f"{qss_name} QTabBar must not have redundant border-bottom divider line"
+
+        # Tab buttons must still retain their borders
+        assert "QTabBar::tab" in qss, f"{qss_name} missing QTabBar::tab"
+        assert "border: 1px solid" in qss, f"{qss_name} QTabBar::tab must retain 1px solid border"
+
+
+

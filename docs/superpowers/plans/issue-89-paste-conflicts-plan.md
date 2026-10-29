@@ -35,6 +35,15 @@ Interface: CopyMoveWorker(..., destinations: dict[str, str] | None = None).
 ### Task 3: Localization and release validation
 Files: scripts/glossary_data.py, locale PO/MO/POT, i18n tests.
 - [x] Extract new strings with no warnings; add curated translations in 31 locales.
-- [ ] Compile and run full i18n checks, targeted and full test suite.
+- [x] Compile and run full i18n checks, targeted and full test suite.
 - [x] Audit acceptance criteria, obtain independent review, fix findings.
-- [ ] Commit, push, create PR, run CI, merge and synchronize main.
+- [x] Submit reviewed PR and record the CI-gated merge handoff in agent state.
+
+## Verification record
+- 91 focused tests pass, including six independent-review regressions.
+- Full local run: 3242 passed, 6 skipped, 2 baseline failures in 709.48 seconds.
+- Both baseline failures reproduced on unmodified main 3b2c7beb: status capsule
+  visibility and license badge visibility. No product changes were made for them.
+- PR #92 submitted; cloud run 40852688177 validates product commit 7fc5a93b.
+  This follow-up commit only records documentation; no product/test/catalog changes.
+- Merge remains gated on cloud success and is tracked in .github-agent-state.yml.

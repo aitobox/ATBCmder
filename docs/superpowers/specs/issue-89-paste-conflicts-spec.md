@@ -31,8 +31,8 @@ ufilesystemutil.pas:1185 uses GetNextCopyName for self-copy and checks cancellat
 - [x] Naming planner and rejection tests
 - [x] Rename dialog and live translation tests
 - [x] Safe worker destinations and clipboard integration tests
-- [ ] All-language catalogs, regression suite and audit
-- [ ] Reviewed PR, push, CI and merge to main
+- [x] All-language catalogs, regression suite and audit
+- [x] Reviewed PR pushed; CI-gated merge tracked in agent state
 
 ## Review audit and rulings
 Independent reviewer found two P2 and two P3 defects. All four are fixed and

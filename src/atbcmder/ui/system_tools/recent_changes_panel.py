@@ -546,6 +546,7 @@ class RecentChangesPanel(QDialog):
         files = self.model.files
         folders = self.model.folders
         self.summary_label.setText(safe_tr("%d files, %d folders; %d scanned, %d skipped", files, folders, self._summary.scanned, self._summary.skipped))
+        self.layout().activate()
         self.setMinimumWidth(max(720, self.layout().minimumSize().width()))
 
     def _browse(self) -> None:

@@ -575,11 +575,11 @@ msgstr ""
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:607
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:608
 msgid "1 KB"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:607
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:608
 msgid "1 MB"
 msgstr ""
 
@@ -588,7 +588,7 @@ msgstr ""
 msgid "1.44 MB (Floppy)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:607
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:608
 msgid "10 MB"
 msgstr ""
 
@@ -1570,7 +1570,7 @@ msgstr ""
 msgid "Average size: %d bytes"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:609
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:610
 msgid "B"
 msgstr ""
 
@@ -1755,7 +1755,7 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:111
 #: src/atbcmder/ui/network_connection_dialog.py:247
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:333
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:602
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:603
 msgid "Browse..."
 msgstr ""
 
@@ -1958,7 +1958,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:314
 #: src/atbcmder/ui/options/page_file_associations.py:134
 #: src/atbcmder/ui/system_tools/clean_panel.py:506
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:623
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:624
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:73
 #: src/atbcmder/core/commands/dummy_i18n.py:421
 msgid "Cancel"
@@ -2454,7 +2454,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:350
 #: src/atbcmder/ui/system_tools/system_status_panel.py:237
 #: src/atbcmder/ui/system_tools/system_status_panel.py:930
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:624
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:625
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:144
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:38
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:63
@@ -3673,7 +3673,7 @@ msgstr ""
 msgid "Could not open source file for synchronization."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:595
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:596
 msgid "Could not open the file manager for: %s"
 msgstr ""
 
@@ -3940,11 +3940,11 @@ msgstr ""
 msgid "Custom columns configuration"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:607
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:608
 msgid "Custom size"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:614
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:615
 msgid "Custom time range"
 msgstr ""
 
@@ -4794,6 +4794,12 @@ msgid ""
 "_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
 
+#: src/atbcmder/vfs/dropbox_vfs.py:95
+msgid ""
+"Dropbox support is unavailable in this installation. Please upda"
+"te or reinstall ATBCmder."
+msgstr ""
+
 #: src/atbcmder/vfs/dropbox_vfs.py:127
 msgid ""
 "Dropbox token has expired or been revoked for %s. Please re-auth"
@@ -5090,7 +5096,7 @@ msgstr ""
 msgid "Encrypted Credentials"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:617
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:618
 msgid "End time:"
 msgstr ""
 
@@ -5133,7 +5139,7 @@ msgstr ""
 msgid "Enter new tab name:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:619
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:620
 msgid ""
 "Enter part of a name or path (e.g. .zip or Downloads) to filter "
 "results instantly.\nMatching is case-insensitive. Clear the text"
@@ -5203,7 +5209,7 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1405
 #: src/atbcmder/ui/options/page_favorite_tabs.py:130
 #: src/atbcmder/ui/system_tools/system_status_panel.py:611
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:595
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:596
 #: src/atbcmder/ui/universal_viewer/email_panel.py:346
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:865
@@ -6029,7 +6035,7 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:208
 #: src/atbcmder/ui/split_link_dlg.py:417
 #: src/atbcmder/ui/options/page_quicksearch.py:90
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:603
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:604
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
 msgstr ""
@@ -6145,11 +6151,11 @@ msgstr ""
 msgid "Filter keys & values (⌘F)..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:620
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:621
 msgid "Filter results by name or path"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:618
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:619
 msgid "Filter results by name or path; display only, scan scope unchanged"
 msgstr ""
 
@@ -6247,7 +6253,7 @@ msgid ""
 "or modified dates."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:599
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:600
 msgid "Find recently modified files and folders, sorted by disk usage."
 msgstr ""
 
@@ -6433,7 +6439,7 @@ msgstr ""
 msgid "Folder tabs"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:604
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:605
 msgid "Folders"
 msgstr ""
 
@@ -6444,7 +6450,7 @@ msgid "Folders first"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:68
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:600
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:601
 msgid ""
 "Folders match their own timestamp or directly contained files. S"
 "izes include all contents."
@@ -6613,7 +6619,7 @@ msgstr ""
 msgid "Fully expand hotlist tree on open"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:609
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:610
 msgid "GB"
 msgstr ""
 
@@ -6903,7 +6909,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2531
 #: src/atbcmder/ui/permission_onboarding.py:47
 #: src/atbcmder/ui/permission_onboarding.py:57
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:627
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:628
 msgid "Grant Filesystem Access"
 msgstr ""
 
@@ -7162,7 +7168,7 @@ msgstr ""
 msgid "Ignore date"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:605
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:606
 msgid "Ignore files smaller than:"
 msgstr ""
 
@@ -7486,7 +7492,7 @@ msgstr ""
 msgid "Just passing by? Grants temporary access to this folder only."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:609
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:610
 msgid "KB"
 msgstr ""
 
@@ -7580,7 +7586,7 @@ msgstr ""
 msgid "Last access"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:614
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:615
 msgid "Last day"
 msgstr ""
 
@@ -7588,11 +7594,11 @@ msgstr ""
 msgid "Last difference (Ctrl+End)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:614
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:615
 msgid "Last hour"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:614
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:615
 msgid "Last week"
 msgstr ""
 
@@ -7976,7 +7982,7 @@ msgstr ""
 msgid "Loop: Single Track (L)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:609
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:610
 #: src/atbcmder/ui/universal_viewer/image_panel.py:403
 msgid "MB"
 msgstr ""
@@ -8286,7 +8292,7 @@ msgstr ""
 msgid "Minimize window"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:611
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:612
 msgid "Minimum file size"
 msgstr ""
 
@@ -9413,11 +9419,11 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:427
 #: src/atbcmder/ui/system_tools/clean_panel.py:334
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:626
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:627
 msgid "Open in ATBCmder Panel"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:625
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:626
 msgid "Open in File Manager"
 msgstr ""
 
@@ -9942,7 +9948,7 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:492
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:799
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:571
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:572
 msgid "Path Not Found"
 msgstr ""
 
@@ -9963,7 +9969,7 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotlist.py:132
 #: src/atbcmder/ui/options/page_file_associations.py:123
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:323
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:601
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:602
 msgid "Path:"
 msgstr ""
 
@@ -10670,7 +10676,7 @@ msgstr ""
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:598
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:599
 msgid "Recent Changes"
 msgstr ""
 
@@ -11131,7 +11137,7 @@ msgstr ""
 #: src/atbcmder/ui/breadcrumb_bar.py:253
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:419
 #: src/atbcmder/ui/system_tools/clean_panel.py:329
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:625
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:626
 msgid "Reveal in Finder"
 msgstr ""
 
@@ -11672,7 +11678,7 @@ msgstr ""
 
 #: src/atbcmder/ui/viewer.py:137
 #: src/atbcmder/ui/options/page_hotkeys.py:75
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:622
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:623
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:302
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:338
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1068
@@ -11976,7 +11982,7 @@ msgid "Select Destination Directory"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotlist.py:219
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:552
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:553
 msgid "Select Directory"
 msgstr ""
 
@@ -13172,7 +13178,7 @@ msgstr ""
 msgid "Size range: %d to %d bytes"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:612
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:613
 msgid "Size unit"
 msgstr ""
 
@@ -13243,7 +13249,7 @@ msgstr ""
 msgid "Slide Number"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:606
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:607
 msgid ""
 "Smaller files do not match; folder sizes still include all conte"
 "nts. 1 KB = 1024 bytes."
@@ -13558,7 +13564,7 @@ msgstr ""
 msgid "Start Tour"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:616
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:617
 msgid "Start time:"
 msgstr ""
 
@@ -14282,7 +14288,7 @@ msgstr ""
 msgid "The output file must not be one of the split parts: %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/recent_changes_panel.py:571
+#: src/atbcmder/ui/system_tools/recent_changes_panel.py:572
 msgid "The path no longer exists: %s"
 msgstr ""
 
@@ -15818,12 +15824,6 @@ msgstr ""
 msgid "download failed"
 msgstr ""
 
-#: src/atbcmder/vfs/dropbox_vfs.py:95
-msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
-msgstr ""
-
 #: src/atbcmder/ui/options/page_file_associations.py:108
 msgid "e.g. *.ext"
 msgstr ""
@@ -16122,9 +16122,4 @@ msgstr ""
 
 #: src/atbcmder/ui/connection_manager_dialog.py:604
 msgid "🗑 Delete"
-msgstr ""
-
-
-#: src/atbcmder/vfs/dropbox_vfs.py
-msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
 msgstr ""

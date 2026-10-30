@@ -8313,18 +8313,6 @@ msgstr ""
 
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-"Create an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
-"Copy the generated App Key and App Secret."
-msgstr ""
-"Відкрийте [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-"Створіть програму з обмеженим доступом і повним доступом до Dropbox;\n"
-"На вкладці «Дозволи» перевірте: files.metadata.read, files.content.read, files.content.write, account_info.read (потім натисніть «Надіслати» внизу);\n"
-"На вкладці Параметри додайте URI перенаправлення: http://127.0.0.1:53682/callback;\n"
-"Скопіюйте згенерований ключ програми та секрет програми."
-
-msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
 "Create an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
 "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
 "Copy the generated App Key and App Secret."
@@ -14544,3 +14532,18 @@ msgstr "Введіть припустиме ім’я файлу без розд
 #: src/atbcmder/ui/paste_rename_dialog.py
 msgid "That name is already in use. Choose another name."
 msgstr "Це ім’я вже використовується. Виберіть інше ім’я."
+
+#: src/atbcmder/ui/connection_manager_dialog.py:346
+#: src/atbcmder/ui/network_connection_dialog.py:390
+msgid ""
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\n"
+"In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
+msgstr ""
+"Відкрийте [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Створіть програму з обмеженим доступом і повним доступом до Dropbox;\n"
+"На вкладці «Дозволи» перевірте: files.metadata.read, files.content.read, files.content.write, account_info.read (потім натисніть «Надіслати» внизу);\n"
+"На вкладці Параметри додайте URI перенаправлення: http://127.0.0.1:53682/callback;\n"
+"Скопіюйте згенерований ключ програми та секрет програми."

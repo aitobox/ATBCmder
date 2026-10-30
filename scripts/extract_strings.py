@@ -325,21 +325,50 @@ def _po_escape(value: str) -> str:
 
 def _wrap_po_string(prefix: str, value: str, indent: str = "    ") -> str:
     """Wrap a long PO string line across multiple lines per GNU gettext
-    convention: emit a first line ``prefix ""`` then continuation lines of
-    ~76 chars wrapped inside double-quotes joined by ``""\\n``.
+    convention: emit a first line ``prefix ""`` then continuation lines.
 
     For shorter strings (under ~76 chars total) emit a single line.
     """
     body = _po_escape(value)
     line = f'{prefix} "{body}"'
     # Conservative wrap width to stay readable.
-    if len(line) <= 76:
+    if len(line) <= 76 and "\n" not in value:
         return line
-    # Multi-line wrap: split the *escaped* body into chunks of 64 chars.
+
+    if "\\n" in body:
+        parts = []
+        raw_parts = body.split("\\n")
+        for i, p in enumerate(raw_parts):
+            if i < len(raw_parts) - 1:
+                parts.append(p + "\\n")
+            elif p:
+                parts.append(p)
+    else:
+        parts = [body]
+
     wrapped = []
     chunk = 64
-    for i in range(0, len(body), chunk):
-        wrapped.append(body[i : i + chunk])
+    for part in parts:
+        if len(part) <= 76:
+            wrapped.append(part)
+        else:
+            i = 0
+            while i < len(part):
+                end = min(i + chunk, len(part))
+                if end < len(part):
+                    num_bs = 0
+                    k = end - 1
+                    while k >= i and part[k] == "\\":
+                        num_bs += 1
+                        k -= 1
+                    if num_bs % 2 == 1:
+                        if end - 1 > i:
+                            end -= 1
+                        else:
+                            end = min(i + chunk + 1, len(part))
+                wrapped.append(part[i:end])
+                i = end
+
     lines = [f'{prefix} ""']
     for piece in wrapped:
         lines.append(f'"{piece}"')

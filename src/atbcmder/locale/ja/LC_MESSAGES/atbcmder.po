@@ -1,15 +1,24 @@
-# 
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <ja@li.org>\nLanguage: ja\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <ja@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
-msgid "\n[Process exited with code %d]"
-msgstr "\n[プロセスはコード %d で終了しました]"
+msgid ""
+"\n"
+"[Process exited with code %d]"
+msgstr ""
+"\n"
+"[プロセスはコード %d で終了しました]"
 
 msgid " (%d cores)"
 msgstr "(%d コア)"
@@ -49,6 +58,9 @@ msgstr "%1 秒"
 msgid "%1 Seconds"
 msgstr "%1 秒"
 
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 はスキャンした容量の %2% を占めています"
+
 msgid "%1 applications"
 msgstr "%1 個のアプリケーション"
 
@@ -75,6 +87,9 @@ msgstr "%d ファイル、%d フォルダ"
 
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr "%d ファイル、%d フォルダ |合計: %s |パック済み: %s | %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "ファイル：%d、フォルダー：%d、確認済み：%d、スキップ：%d"
 
 #: src/atbcmder/ui/main_window.py:5547
 msgid "%d items"
@@ -105,8 +120,12 @@ msgstr "%d ページ"
 msgid "%d pages, %d words"
 msgstr "%d ページ、%d 単語"
 
-msgid "%d path(s) no longer exist and were skipped:\n%s"
-msgstr "%d 個のパスはもう存在しないため、スキップされました:\n%s"
+msgid ""
+"%d path(s) no longer exist and were skipped:\n"
+"%s"
+msgstr ""
+"%d 個のパスはもう存在しないため、スキップされました:\n"
+"%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
@@ -125,8 +144,7 @@ msgid "%d slides"
 msgstr "%d 枚のスライド"
 
 msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
+"%f = full path, %d = directory, %n = name without ext, %e = extension"
 msgstr "%f = フルパス、%d = ディレクトリ、%n = 拡張子なしの名前、%e = 拡張子"
 
 #: src/atbcmder/ui/main_window.py:931
@@ -169,7 +187,8 @@ msgstr "中止"
 msgid "&About"
 msgstr "本製品について(&A)"
 
-#: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
+#: src/atbcmder/ui/editor/window.py:310
+#: src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "エディターについて(&A)"
 
@@ -179,7 +198,8 @@ msgstr "適用"
 msgid "&Cancel"
 msgstr "キャンセル"
 
-#: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
+#: src/atbcmder/ui/editor/window.py:191
+#: src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
 msgstr "閉じる"
 
@@ -191,7 +211,8 @@ msgstr "タブを閉じる(&C)"
 msgid "&Contents"
 msgstr "内容(&C)"
 
-#: src/atbcmder/ui/editor/window.py:216 src/atbcmder/ui/editor/window.py:1060
+#: src/atbcmder/ui/editor/window.py:216
+#: src/atbcmder/ui/editor/window.py:1060
 msgid "&Copy"
 msgstr "コピー"
 
@@ -208,7 +229,8 @@ msgstr "変更を破棄"
 msgid "&Don't Save"
 msgstr "保存しない"
 
-#: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
+#: src/atbcmder/ui/editor/window.py:197
+#: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
 msgstr "編集(&E)"
 
@@ -220,11 +242,13 @@ msgstr "設定をエクスポート(&E)..."
 msgid "&Extract Files..."
 msgstr "ファイルを解凍・抽出(&E)…"
 
-#: src/atbcmder/ui/editor/window.py:172 src/atbcmder/ui/editor/window.py:1050
+#: src/atbcmder/ui/editor/window.py:172
+#: src/atbcmder/ui/editor/window.py:1050
 msgid "&File"
 msgstr "ファイル(&F)"
 
-#: src/atbcmder/ui/editor/window.py:246 src/atbcmder/ui/editor/window.py:1067
+#: src/atbcmder/ui/editor/window.py:246
+#: src/atbcmder/ui/editor/window.py:1067
 msgid "&Find..."
 msgstr "検索(&F)…"
 
@@ -235,7 +259,8 @@ msgstr "フラット表示(&F)"
 msgid "&Go to File"
 msgstr "ファイルに移動(&G)"
 
-#: src/atbcmder/ui/editor/window.py:268 src/atbcmder/ui/editor/window.py:1071
+#: src/atbcmder/ui/editor/window.py:268
+#: src/atbcmder/ui/editor/window.py:1071
 msgid "&Go to Line..."
 msgstr "指定行へ移動(&G)..."
 
@@ -262,7 +287,8 @@ msgstr "ショートカットキー一覧(&K)"
 msgid "&License & Registration..."
 msgstr "ライセンスと製品登録(&L)..."
 
-#: src/atbcmder/ui/editor/window.py:283 src/atbcmder/ui/editor/window.py:1075
+#: src/atbcmder/ui/editor/window.py:283
+#: src/atbcmder/ui/editor/window.py:1075
 msgid "&Line Numbers"
 msgstr "行番号(&L)"
 
@@ -295,7 +321,8 @@ msgstr "開く"
 msgid "&Pack Files..."
 msgstr "ファイルを圧縮(&P)…"
 
-#: src/atbcmder/ui/editor/window.py:221 src/atbcmder/ui/editor/window.py:1061
+#: src/atbcmder/ui/editor/window.py:221
+#: src/atbcmder/ui/editor/window.py:1061
 msgid "&Paste"
 msgstr "貼り付け(&P)"
 
@@ -310,7 +337,8 @@ msgstr "クイック検索(&Q)"
 msgid "&Quick View Panel"
 msgstr "クイックビューパネル(&Q)"
 
-#: src/atbcmder/ui/editor/window.py:204 src/atbcmder/ui/editor/window.py:1058
+#: src/atbcmder/ui/editor/window.py:204
+#: src/atbcmder/ui/editor/window.py:1058
 msgid "&Redo"
 msgstr "やり直し(&R)"
 
@@ -318,7 +346,8 @@ msgstr "やり直し(&R)"
 msgid "&Refresh"
 msgstr "更新(&R)"
 
-#: src/atbcmder/ui/editor/window.py:184 src/atbcmder/ui/editor/window.py:1053
+#: src/atbcmder/ui/editor/window.py:184
+#: src/atbcmder/ui/editor/window.py:1053
 msgid "&Reload / Revert"
 msgstr "再読み込み・元に戻す(&R)"
 
@@ -326,21 +355,24 @@ msgstr "再読み込み・元に戻す(&R)"
 msgid "&Rename Tab"
 msgstr "タブの名前を変更(&R)"
 
-#: src/atbcmder/ui/editor/window.py:251 src/atbcmder/ui/editor/window.py:1068
+#: src/atbcmder/ui/editor/window.py:251
+#: src/atbcmder/ui/editor/window.py:1068
 msgid "&Replace..."
 msgstr "置換(&R)..."
 
 msgid "&Reset"
 msgstr "リセット"
 
-#: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
+#: src/atbcmder/ui/editor/window.py:302
+#: src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "拡大率をリセット(&R)"
 
 msgid "&Retry"
 msgstr "再試行"
 
-#: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
+#: src/atbcmder/ui/editor/window.py:174
+#: src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "保存"
 
@@ -352,7 +384,8 @@ msgstr "タブ構成をファイルに保存(&S)"
 msgid "&Saved Connections"
 msgstr "保存済みの接続(&S)"
 
-#: src/atbcmder/ui/editor/window.py:244 src/atbcmder/ui/editor/window.py:1066
+#: src/atbcmder/ui/editor/window.py:244
+#: src/atbcmder/ui/editor/window.py:1066
 msgid "&Search"
 msgstr "検索(&S)"
 
@@ -382,7 +415,8 @@ msgstr "サムネイル表示(&T)"
 msgid "&Tools"
 msgstr "ツール(&T)"
 
-#: src/atbcmder/ui/editor/window.py:199 src/atbcmder/ui/editor/window.py:1057
+#: src/atbcmder/ui/editor/window.py:199
+#: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"
 msgstr "元に戻す(&U)"
 
@@ -390,7 +424,8 @@ msgstr "元に戻す(&U)"
 msgid "&Verify Checksum..."
 msgstr "チェックサムを検証(&V)…"
 
-#: src/atbcmder/ui/editor/window.py:274 src/atbcmder/ui/editor/window.py:1073
+#: src/atbcmder/ui/editor/window.py:274
+#: src/atbcmder/ui/editor/window.py:1073
 msgid "&View"
 msgstr "表示(&V)"
 
@@ -398,7 +433,8 @@ msgstr "表示(&V)"
 msgid "&Visit ATBCmder Website"
 msgstr "ATBCmder Web サイトにアクセス(&V)"
 
-#: src/atbcmder/ui/editor/window.py:276 src/atbcmder/ui/editor/window.py:1074
+#: src/atbcmder/ui/editor/window.py:276
+#: src/atbcmder/ui/editor/window.py:1074
 msgid "&Word Wrap"
 msgstr "ワードラップ(&W)"
 
@@ -465,11 +501,22 @@ msgstr "...さらに %d 件のエラーが発生しました。"
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr "該当するファイルが見つかりませんでした。すべての階層を検索するには「詳細スキャン」をお試しください。"
 
-#: src/atbcmder/ui/split_link_dlg.py:192 src/atbcmder/ui/split_link_dlg.py:352
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+#: src/atbcmder/ui/split_link_dlg.py:192
+#: src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
 msgstr "1.44 MB (フロッピー)"
 
-#: src/atbcmder/ui/split_link_dlg.py:193 src/atbcmder/ui/split_link_dlg.py:353
+msgid "10 MB"
+msgstr "10 MB"
+
+#: src/atbcmder/ui/split_link_dlg.py:193
+#: src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP ドライブ)"
 
@@ -485,15 +532,18 @@ msgstr "1:1"
 msgid "2x HD Upscale"
 msgstr "2倍超解像拡大"
 
-#: src/atbcmder/ui/split_link_dlg.py:196 src/atbcmder/ui/split_link_dlg.py:356
+#: src/atbcmder/ui/split_link_dlg.py:196
+#: src/atbcmder/ui/split_link_dlg.py:356
 msgid "4.7 GB (DVD)"
 msgstr "4.7 GB (DVD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:194 src/atbcmder/ui/split_link_dlg.py:354
+#: src/atbcmder/ui/split_link_dlg.py:194
+#: src/atbcmder/ui/split_link_dlg.py:354
 msgid "650 MB (CD)"
 msgstr "650 MB (CD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:195 src/atbcmder/ui/split_link_dlg.py:355
+#: src/atbcmder/ui/split_link_dlg.py:195
+#: src/atbcmder/ui/split_link_dlg.py:355
 msgid "700 MB (CD)"
 msgstr "700 MB (CD)"
 
@@ -505,15 +555,15 @@ msgid "<DIR>"
 msgstr "<ディレクトリ>"
 
 msgid ""
-"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
-"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Create OAuth"
+" 2.0 credentials in Google Cloud Console</a>"
 msgstr ""
-"<a href=\"https://console.cloud.google.com/apis/credentials\">Go"
-"ogle Cloud Console で OAuth 2.0 認証情報を作成する</a>"
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Google Cloud"
+" Console で OAuth 2.0 認証情報を作成する</a>"
 
 msgid ""
-"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
-"n Dropbox App Console</a>"
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app in Dropbox "
+"App Console</a>"
 msgstr ""
 "<a href=\"https://www.dropbox.com/developers/apps\">Dropbox アプリ "
 "コンソールでアプリを作成する</a>"
@@ -545,41 +595,39 @@ msgid "<b>The destination directory already exists.</b><br><br>"
 msgstr "<b>保存先に同名のフォルダーが既に存在します。</b><br><br>"
 
 msgid ""
-"<i>Full Disk Access is a macOS permission for protected user dat"
-"a. After enabling it in System Settings, <b>quit and relaunch AT"
-"BCmder</b> for the permission to take effect.</i>"
+"<i>Full Disk Access is a macOS permission for protected user data. After "
+"enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the "
+"permission to take effect.</i>"
 msgstr ""
-"<i>フル ディスク アクセスは、保護されたユーザー データに対する macOS 権限です。システム設定で有効にした後、<b>A"
-"TBCmder を終了して再起動</b>して、権限を有効にします。</i>"
+"<i>フル ディスク アクセスは、保護されたユーザー データに対する macOS 権限です。システム設定で有効にした後、<b>ATBCmder "
+"を終了して再起動</b>して、権限を有効にします。</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:103
 msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
+"<i>Root directory access is required by the App Sandbox. Full Disk Access "
+"is a separate macOS permission for protected user data.</i>"
 msgstr ""
-"<i>アプリ サンドボックスにはルート ディレクトリへのアクセスが必要です。フル ディスク アクセスは、保護されたユーザー デー"
-"タに対する別の macOS 権限です。</i>"
+"<i>アプリ サンドボックスにはルート ディレクトリへのアクセスが必要です。フル ディスク アクセスは、保護されたユーザー データに対する別の "
+"macOS 権限です。</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
+"<i>macOS does not provide an API for granting Full Disk Access. It must be"
+" enabled manually in System Settings.</i>"
 msgstr ""
-"<i>macOS は、フル ディスク アクセスを許可するための API を提供しません。システム設定で手動で有効にする必要があり"
-"ます。</i>"
+"<i>macOS は、フル ディスク アクセスを許可するための API を提供しません。システム設定で手動で有効にする必要があります。</i>"
 
 msgid ""
-"<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
-"es to take full effect.</i>"
+"<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take"
+" full effect.</i>"
 msgstr "<i>✓ フルディスクアクセスが許可されました!変更を完全に有効にするには、ATBCmder を再起動してください。</i>"
 
 msgid ""
-"<i>✓ Full Disk Access is already granted. If ATBCmder still cann"
-"ot read some folders, try quitting and restarting the app.</i>"
+"<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read "
+"some folders, try quitting and restarting the app.</i>"
 msgstr ""
-"<i>✓ フル ディスク アクセスはすでに許可されています。 ATBCmder がまだ一部のフォルダーを読み取れない場合は、アプ"
-"リを終了して再起動してみてください。</i>"
+"<i>✓ フル ディスク アクセスはすでに許可されています。 ATBCmder "
+"がまだ一部のフォルダーを読み取れない場合は、アプリを終了して再起動してみてください。</i>"
 
 msgid "= Equal"
 msgstr "= 一致"
@@ -589,8 +637,12 @@ msgstr "=== BINARY FILE (READ-ONLY) ==="
 
 #: src/atbcmder/ui/connection_manager_dialog.py:457
 #: src/atbcmder/ui/connection_manager_dialog.py:472
-msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr "「%s」という名前の接続はすでに存在します。\n別のラベルを使用してください。"
+msgid ""
+"A connection named '%s' already exists.\n"
+"Use a different label."
+msgstr ""
+"「%s」という名前の接続はすでに存在します。\n"
+"別のラベルを使用してください。"
 
 msgid "A directory with that name already exists."
 msgstr "その名前のディレクトリはすでに存在します。"
@@ -603,8 +655,8 @@ msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr "比較後にパスが変更されました。再比較してから同期してください。"
 
 msgid ""
-"A path changed since comparison. Synchronization stopped; compar"
-"e again before retrying."
+"A path changed since comparison. Synchronization stopped; compare again "
+"before retrying."
 msgstr "比較後にパスが変更されたため、同期を停止しました。再比較してからやり直してください。"
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
@@ -686,78 +738,96 @@ msgstr "ATBCmder Pro (永久ライセンス) — クリックして確認"
 
 #: src/atbcmder/ui/editor/window.py:979
 msgid ""
-"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
-"syntax engine."
+"ATBCmder Text & Code Editor (F4)\n"
+"Built with PySide6 & Pygments syntax engine."
 msgstr ""
-"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
-"syntax engine."
+"ATBCmder Text & Code Editor (F4)\n"
+"Built with PySide6 & Pygments syntax engine."
 
 msgid ""
-"ATBCmder displays two file panels side-by-side: Source (active) "
-"and Target (inactive). Most file operations naturally transfer i"
-"tems between them."
+"ATBCmder displays two file panels side-by-side: Source (active) and Target"
+" (inactive). Most file operations naturally transfer items between them."
 msgstr ""
-"ATBCmder は 2 つのファイルパネルを並べて表示します: ソース (アクティブ) とターゲット (非アクティブ)。多くの"
-"ファイル操作は両者の間で自然に行われます。"
+"ATBCmder は 2 つのファイルパネルを並べて表示します: ソース (アクティブ) とターゲット "
+"(非アクティブ)。多くのファイル操作は両者の間で自然に行われます。"
 
 msgid ""
-"ATBCmder needs your permission to access:\n\n%s\n\nmacOS protect"
-"s some user data separately from normal filesystem permissions. "
-"You can open System Settings below and manually allow ATBCmder t"
-"o access protected data."
+"ATBCmder needs your permission to access:\n"
+"\n"
+"%s\n"
+"\n"
+"macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"ATBCmder が次の場所にアクセスするには許可が必要です：\n\n%s\n\nmacOS は一部のユーザーデータを通常のファ"
-"イル権限とは別に保護しています。下のシステム設定を開いて、ATBCmder に保護データへのアクセスを手動で許可できます。"
+"ATBCmder が次の場所にアクセスするには許可が必要です：\n"
+"\n"
+"%s\n"
+"\n"
+"macOS は一部のユーザーデータを通常のファイル権限とは別に保護しています。下のシステム設定を開いて、ATBCmder に保護データへのアクセスを手動で許可できます。"
 
 msgid ""
-"ATBCmder needs your permission to access:\n%s\n\n💡 Two switches "
-"to unlock full file superpowers:\n1. Full Disk Access (FDA) — un"
-"locks system-protected user data.\n2. External Disks (/Volumes) "
-"— frees you from the App Store sandbox for all folders.\n\nWe kn"
-"ow this 'two-step permission dance' feels a bit silly, but Apple"
-"'s strict sandbox guidelines leave us no choice. Thanks a millio"
-"n for your patience, awesome user! (つд⊂)"
+"ATBCmder needs your permission to access:\n"
+"%s\n"
+"\n"
+"💡 Two switches to unlock full file superpowers:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n"
+"\n"
+"We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)"
 msgstr ""
-"ATBCmder が次の場所にアクセスするには許可が必要です：\n%s\n\n💡 ファイル操作の超能力を解放する 2 つのステッ"
-"プ：\n1.「フルディスクアクセス (FDA)」：システム保護されたプライベートデータを解放します。\n2.「外部ディスク (/"
-"Volumes)」：App Store サンドボックスの壁を越え、全フォルダへの自由なアクセスを恒久的に解禁します。\n\nこの"
-"‘二重の許可ダンス’、ちょっとおバカに見えるかもしれませんが、Apple の厳格なサンドボックス審査をクリアしつつ真の自由をお届"
-"けするための苦肉の策なのです…！ユーザー様、少しだけお付き合いください (つд⊂)"
+"ATBCmder が次の場所にアクセスするには許可が必要です：\n"
+"%s\n"
+"\n"
+"💡 ファイル操作の超能力を解放する 2 つのステップ：\n"
+"1.「フルディスクアクセス (FDA)」：システム保護されたプライベートデータを解放します。\n"
+"2.「外部ディスク (/Volumes)」：App Store サンドボックスの壁を越え、全フォルダへの自由なアクセスを恒久的に解禁します。\n"
+"\n"
+"この‘二重の許可ダンス’、ちょっとおバカに見えるかもしれませんが、Apple の厳格なサンドボックス審査をクリアしつつ真の自由をお届けするための苦肉の策なのです…！ユーザー様、少しだけお付き合いください (つд⊂)"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
+"ATBCmder requires your permission to access the following location:\n"
+"\n"
+"%s\n"
+"\n"
+"Please choose an authorization option below to grant access."
 msgstr ""
-"ATBCmder には、次の場所にアクセスするための許可が必要です。\n\n%s\n\nアクセスを許可するには、以下の認証オプシ"
-"ョンを選択してください。"
+"ATBCmder には、次の場所にアクセスするための許可が必要です。\n"
+"\n"
+"%s\n"
+"\n"
+"アクセスを許可するには、以下の認証オプションを選択してください。"
 
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
+"ATBCmder requires your permission to access the following location:\n"
+"\n"
+"%s\n"
+"\n"
+"macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"ATBCmder が次の場所にアクセスするには許可が必要です：\n\n%s\n\nmacOS は一部のユーザーデータを通常のファ"
-"イル権限とは別に保護しています。下のシステム設定を開いて、ATBCmder に保護データへのアクセスを手動で許可できます。"
+"ATBCmder が次の場所にアクセスするには許可が必要です：\n"
+"\n"
+"%s\n"
+"\n"
+"macOS は一部のユーザーデータを通常のファイル権限とは別に保護しています。下のシステム設定を開いて、ATBCmder に保護データへのアクセスを手動で許可できます。"
 
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
+"ATBCmder requires your permission to access the following location:\n"
+"%s\n"
+"\n"
+"To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+"\n"
+"Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
 msgstr ""
-"ATBCmder が次の場所にアクセスするには許可が必要です：\n%s\n\n💡 完全な機能を利用し、再度の許可要求を防ぐには、"
-"以下の2つの権限を順番に許可してください：\n1.「フルディスクアクセス (FDA)」：システム保護されたユーザーデータを解除し"
-"ます。\n2.「外部ディスク (/Volumes)」：App Store サンドボックスを超えて全ドライブ・フォルダを恒久的に解"
-"放します。\n\n2段階の許可手順はお手数をおかけしますが、Apple の App Store サンドボックス厳格な審査基準に完"
-"全に適合しつつ、自由なファイル操作をお届けするために必要な措置です。何卒ご理解とご協力をよろしくお願いいたします！"
+"ATBCmder が次の場所にアクセスするには許可が必要です：\n"
+"%s\n"
+"\n"
+"💡 完全な機能を利用し、再度の許可要求を防ぐには、以下の2つの権限を順番に許可してください：\n"
+"1.「フルディスクアクセス (FDA)」：システム保護されたユーザーデータを解除します。\n"
+"2.「外部ディスク (/Volumes)」：App Store サンドボックスを超えて全ドライブ・フォルダを恒久的に解放します。\n"
+"\n"
+"2段階の許可手順はお手数をおかけしますが、Apple の App Store サンドボックス厳格な審査基準に完全に適合しつつ、自由なファイル操作をお届けするために必要な措置です。何卒ご理解とご協力をよろしくお願いいたします！"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "ATBSys ブリッジ実行可能ファイルは使用できません。"
@@ -844,8 +914,12 @@ msgid "Active Searches"
 msgstr "アクティブな検索"
 
 #: src/atbcmder/ui/main_window.py:4268
-msgid "Active search dialogs:\n\n"
-msgstr "アクティブな検索ダイアログ：\n\n"
+msgid ""
+"Active search dialogs:\n"
+"\n"
+msgstr ""
+"アクティブな検索ダイアログ：\n"
+"\n"
 
 msgid "Activity Monitor"
 msgstr "アクティビティモニタ"
@@ -936,7 +1010,7 @@ msgid "Add…"
 msgstr "追加…"
 
 msgid "Administrator Privileges Required"
-msgstr "必要な管理者権限"
+msgstr "管理者権限が必要です"
 
 msgid "Advanced Capabilities"
 msgstr "高度な機能"
@@ -985,6 +1059,10 @@ msgstr "常にタブバーを表示する"
 msgid "Always use %s for \"%s\" files"
 msgstr "「%s」ファイルには常に %s を使用します"
 
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "「%s」という項目はすでに存在します。コピーに別の名前を付けてください。"
+
 msgid "An unknown error occurred"
 msgstr "不明なエラーが発生しました"
 
@@ -997,6 +1075,9 @@ msgstr "分析を開始できませんでした。"
 msgid "Analysis error: %1"
 msgstr "分析エラー: %1"
 
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "一部のフォルダーを読み取れなかったため、分析結果は不完全です。"
+
 msgid "Analyze"
 msgstr "分析"
 
@@ -1004,12 +1085,12 @@ msgid "Analyze Disk Usage..."
 msgstr "ディスク使用量を分析..."
 
 msgid ""
-"Analyze storage distribution with interactive folder treemaps an"
-"d sunburst views. Find large files and space hogs quickly via To"
-"ols → Disk Usage Analyzer..."
+"Analyze storage distribution with interactive folder treemaps and sunburst"
+" views. Find large files and space hogs quickly via Tools → Disk Usage "
+"Analyzer..."
 msgstr ""
-"インタラクティブなフォルダー ツリーマップとサンバースト ビューを使用してストレージの分布を分析します。 「ツール」→「ディスク"
-"使用状況アナライザー...」を使用して、大きなファイルやスペースを大量に消費しているファイルをすばやく見つけます。"
+"インタラクティブなフォルダー ツリーマップとサンバースト ビューを使用してストレージの分布を分析します。 "
+"「ツール」→「ディスク使用状況アナライザー...」を使用して、大きなファイルやスペースを大量に消費しているファイルをすばやく見つけます。"
 
 msgid "Analyzing disk usage..."
 msgstr "ディスク使用量を分析しています..."
@@ -1030,19 +1111,19 @@ msgid "App Key:"
 msgstr "アプリキー:"
 
 msgid ""
-"App Sandbox Notice: In the App Store edition, Full Disk Access i"
-"s recommended to discover and clean application caches and remna"
-"nts in Library."
+"App Sandbox Notice: In the App Store edition, Full Disk Access is "
+"recommended to discover and clean application caches and remnants in "
+"Library."
 msgstr ""
-"App Sandbox の通知: App Store 版では、ライブラリ内のアプリキャッシュや残存ファイルを検出してクリーンアッ"
-"プするためにフルディスクアクセスの許可を推奨します。"
+"App Sandbox の通知: App Store "
+"版では、ライブラリ内のアプリキャッシュや残存ファイルを検出してクリーンアップするためにフルディスクアクセスの許可を推奨します。"
 
 msgid ""
-"App Sandbox Notice: In the App Store edition, Full Disk Access i"
-"s required to discover and clean user caches, logs, and trash."
+"App Sandbox Notice: In the App Store edition, Full Disk Access is required"
+" to discover and clean user caches, logs, and trash."
 msgstr ""
-"App Sandbox の通知: App Store 版では、ユーザーキャッシュ、ログ、ゴミ箱のスキャンとクリーンアップにフルデ"
-"ィスクアクセスが必要です。"
+"App Sandbox の通知: App Store "
+"版では、ユーザーキャッシュ、ログ、ゴミ箱のスキャンとクリーンアップにフルディスクアクセスが必要です。"
 
 msgid "App Secret:"
 msgstr "アプリの秘密:"
@@ -1069,6 +1150,12 @@ msgstr "アプリケーションアンインストーラー"
 
 msgid "Application and user temporary cache files"
 msgstr "アプリケーションおよびユーザーの一時キャッシュ ファイル"
+
+msgid "Application is running"
+msgstr "アプリが実行中です"
+
+msgid "Application state is unknown"
+msgstr "アプリの実行状態を確認できません"
 
 msgid "Application:"
 msgstr "アプリケーション:"
@@ -1120,12 +1207,20 @@ msgid "Archive file is empty or missing."
 msgstr "アーカイブ ファイルが空であるか、見つかりません。"
 
 #: src/atbcmder/ui/main_window.py:4115
-msgid "Archive test FAILED for:\n%s"
-msgstr "アーカイブテストに失敗しました：\n%s"
+msgid ""
+"Archive test FAILED for:\n"
+"%s"
+msgstr ""
+"アーカイブテストに失敗しました：\n"
+"%s"
 
 #: src/atbcmder/ui/main_window.py:4108
-msgid "Archive test passed for:\n%s"
-msgstr "アーカイブテストに合格しました：\n%s"
+msgid ""
+"Archive test passed for:\n"
+"%s"
+msgstr ""
+"アーカイブテストに合格しました：\n"
+"%s"
 
 #: src/atbcmder/ui/archive_dlg.py:233 src/atbcmder/ui/archive_dlg.py:450
 msgid "Archive to extract:"
@@ -1137,32 +1232,38 @@ msgstr "アーカイブ"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 msgstr ""
-"アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.tx"
-"z *.7z)"
+"アーカイブ (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
-"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
-"m(s)? Data cannot be recovered."
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data"
+" cannot be recovered."
 msgstr "%d 個のアイテムを完全にワイプ (安全な削除) してもよろしいですか?データは復元できません。"
 
 #: src/atbcmder/ui/main_window.py:3408
 msgid ""
-"Are you sure you want to PERMANENTLY delete the selected files f"
-"rom the network share?\n(Network files cannot be sent to the Tra"
-"sh)"
-msgstr "選択したファイルをネットワーク共有から完全に削除してもよろしいですか?\n(ネットワークファイルはゴミ箱に送れません)"
+"Are you sure you want to PERMANENTLY delete the selected files from the network share?\n"
+"(Network files cannot be sent to the Trash)"
+msgstr ""
+"選択したファイルをネットワーク共有から完全に削除してもよろしいですか?\n"
+"(ネットワークファイルはゴミ箱に送れません)"
 
 msgid ""
-"Are you sure you want to completely uninstall '%1'?\n\nThis will"
-" permanently delete the application bundle:\n%2\n\nAlong with %3"
-" remnant item(s) (%4 total space to reclaim)."
+"Are you sure you want to completely uninstall '%1'?\n"
+"\n"
+"This will permanently delete the application bundle:\n"
+"%2\n"
+"\n"
+"Along with %3 remnant item(s) (%4 total space to reclaim)."
 msgstr ""
-"「%1」を完全にアンインストールしてもよろしいですか?\n\nこれにより、アプリケーション バンドルが完全に削除されます:\n%"
-"2\n\n%3 個の残りの項目 (%4 個の再利用可能な合計スペース) とともに。"
+"「%1」を完全にアンインストールしてもよろしいですか?\n"
+"\n"
+"これにより、アプリケーション バンドルが完全に削除されます:\n"
+"%2\n"
+"\n"
+"%3 個の残りの項目 (%4 個の再利用可能な合計スペース) とともに。"
 
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
@@ -1173,10 +1274,13 @@ msgid "Are you sure you want to delete connection '%s'?"
 msgstr "接続「%s」を削除してもよろしいですか?"
 
 msgid ""
-"Are you sure you want to delete only the %1 leftover remnant fil"
-"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
-"hed."
-msgstr "'%2' の %1 の残りの残骸ファイルのみを削除してもよろしいですか?\n\nメインのアプリケーション バンドルはそのまま残ります。"
+"Are you sure you want to delete only the %1 leftover remnant file(s) for '%2'?\n"
+"\n"
+"The main application bundle will remain untouched."
+msgstr ""
+"'%2' の %1 の残りの残骸ファイルのみを削除してもよろしいですか?\n"
+"\n"
+"メインのアプリケーション バンドルはそのまま残ります。"
 
 msgid "Are you sure you want to delete the selected associations?"
 msgstr "選択したファイルの関連付けを削除してもよろしいですか？"
@@ -1191,9 +1295,11 @@ msgid "Are you sure you want to perform synchronization?"
 msgstr "同期を実行してもよろしいですか?"
 
 msgid ""
-"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
-"s action cannot be undone."
-msgstr "%1 アイテム (%2) を完全に削除してもよろしいですか?\nこの操作は元に戻すことができません。"
+"Are you sure you want to permanently clean %1 item(s) (%2)?\n"
+"This action cannot be undone."
+msgstr ""
+"%1 アイテム (%2) を完全に削除してもよろしいですか?\n"
+"この操作は元に戻すことができません。"
 
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "ファイルの関連付けを出荷時設定に戻してもよろしいですか？"
@@ -1287,13 +1393,12 @@ msgid "Authorization Successful"
 msgstr "認可成功"
 
 msgid ""
-"Authorization failed: no refresh token received. Ensure the OAut"
-"h app is configured for offline access (access_type=offline for "
-"Google, token_access_type=offline for Dropbox)."
+"Authorization failed: no refresh token received. Ensure the OAuth app is "
+"configured for offline access (access_type=offline for Google, "
+"token_access_type=offline for Dropbox)."
 msgstr ""
-"認証に失敗しました: リフレッシュ トークンを受信しませんでした。 OAuth アプリがオフライン アクセス用に構成されているこ"
-"とを確認します (Google の場合は access_type=offline、Dropbox の場合は token_acce"
-"ss_type=offline)。"
+"認証に失敗しました: リフレッシュ トークンを受信しませんでした。 OAuth アプリがオフライン アクセス用に構成されていることを確認します "
+"(Google の場合は access_type=offline、Dropbox の場合は token_access_type=offline)。"
 
 msgid "Authorization timed out or was cancelled."
 msgstr "認証がタイムアウトしたか、キャンセルされました。"
@@ -1346,6 +1451,10 @@ msgstr "EXIFによる自動回転"
 msgid "Auto-tweak plugins on startup"
 msgstr "起動時にプラグインを自動調整する"
 
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "同名の項目をすべて自動的に名前変更する"
+
 msgid "Available"
 msgstr "利用可能"
 
@@ -1364,6 +1473,9 @@ msgstr "平均モード パディング係数:"
 #: src/atbcmder/ui/main_window.py:5540
 msgid "Average size: %d bytes"
 msgstr "平均サイズ: %d バイト"
+
+msgid "B"
+msgstr "B"
 
 msgid "B&W Document"
 msgstr "白黒文書化"
@@ -1411,8 +1523,8 @@ msgid "Bar size:"
 msgstr "バーのサイズ:"
 
 msgid ""
-"Batch rename multiple files using numbered sequences, string rep"
-"lacements, and regex patterns."
+"Batch rename multiple files using numbered sequences, string replacements,"
+" and regex patterns."
 msgstr "連番、文字列置換、正規表現パターンを使用して複数のファイルを一括で名前変更します。"
 
 msgid "Battery"
@@ -1429,59 +1541,56 @@ msgstr "バッテリー: 該当なし"
 
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure Sandbox.\n"
+"\n"
+"To function properly as a file manager, it needs your permission to access critical folders. Please click the buttons below to grant access."
 msgstr ""
-"このバージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で実行されま"
-"す。\n\nファイルマネージャーとして正常に機能するには、重要なフォルダーへのアクセス許可が必要です。以下のボタンをクリックして"
-"アクセスを許可してください。"
+"このバージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で実行されます。\n"
+"\n"
+"ファイルマネージャーとして正常に機能するには、重要なフォルダーへのアクセス許可が必要です。以下のボタンをクリックしてアクセスを許可してください。"
 
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
+"\n"
+"To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+"\n"
+"Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
 msgstr ""
-"本バージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で動作していま"
-"す。\n\n💡 完全な機能を利用し、再度の許可要求を防ぐには、以下の2つの権限を順番に許可してください：\n1.「フルディスクア"
-"クセス (FDA)」：システム保護されたユーザーデータを解除します。\n2.「外部ディスク (/Volumes)」：App St"
-"ore サンドボックスを超えて全ドライブ・フォルダを恒久的に解放します。\n\n2段階の許可手順はお手数をおかけしますが、App"
-"le の App Store サンドボックス厳格な審査基準に完全に適合しつつ、自由なファイル操作をお届けするために必要な措置です"
-"。何卒ご理解とご協力をよろしくお願いいたします！"
+"本バージョンの ATBCmder は Mac App Store 経由で配布されているため、安全なサンドボックス内で動作しています。\n"
+"\n"
+"💡 完全な機能を利用し、再度の許可要求を防ぐには、以下の2つの権限を順番に許可してください：\n"
+"1.「フルディスクアクセス (FDA)」：システム保護されたユーザーデータを解除します。\n"
+"2.「外部ディスク (/Volumes)」：App Store サンドボックスを超えて全ドライブ・フォルダを恒久的に解放します。\n"
+"\n"
+"2段階の許可手順はお手数をおかけしますが、Apple の App Store サンドボックス厳格な審査基準に完全に適合しつつ、自由なファイル操作をお届けするために必要な措置です。何卒ご理解とご協力をよろしくお願いいたします！"
 
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\n💡 Two switches to unl"
-"ock full file superpowers:\n1. Full Disk Access (FDA) — unlocks "
-"system-protected user data.\n2. External Disks (/Volumes) — free"
-"s you from the App Store sandbox for all folders.\n\nWe know thi"
-"s 'two-step permission dance' feels a bit silly, but Apple's str"
-"ict sandbox guidelines leave us no choice. Thanks a million for "
-"your patience, awesome user! (つд⊂)"
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
+"\n"
+"💡 Two switches to unlock full file superpowers:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n"
+"\n"
+"We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)"
 msgstr ""
-"本バージョンの ATBCmder は Mac App Store 経由で配布されているため、厳重なセキュリティサンドボックス内で"
-"動作しています。\n\n💡 ファイル操作の超能力を解放する 2 つのステップ：\n1.「フルディスクアクセス (FDA)」：シス"
-"テム保護されたプライベートデータを解放します。\n2.「外部ディスク (/Volumes)」：App Store サンドボックス"
-"の壁を越え、全フォルダへの自由なアクセスを恒久的に解禁します。\n\nこの‘二重の許可ダンス’、ちょっとおバカに見えるかもしれま"
-"せんが、Apple の厳格なサンドボックス審査をクリアしつつ真の自由をお届けするための苦肉の策なのです…！ユーザー様、少しだけお"
-"付き合いください (つд⊂)"
+"本バージョンの ATBCmder は Mac App Store 経由で配布されているため、厳重なセキュリティサンドボックス内で動作しています。\n"
+"\n"
+"💡 ファイル操作の超能力を解放する 2 つのステップ：\n"
+"1.「フルディスクアクセス (FDA)」：システム保護されたプライベートデータを解放します。\n"
+"2.「外部ディスク (/Volumes)」：App Store サンドボックスの壁を越え、全フォルダへの自由なアクセスを恒久的に解禁します。\n"
+"\n"
+"この‘二重の許可ダンス’、ちょっとおバカに見えるかもしれませんが、Apple の厳格なサンドボックス審査をクリアしつつ真の自由をお届けするための苦肉の策なのです…！ユーザー様、少しだけお付き合いください (つд⊂)"
 
 msgid ""
-"Begin compressing files into the chosen archive format or extrac"
-"ting selected archives."
+"Begin compressing files into the chosen archive format or extracting "
+"selected archives."
 msgstr "選択した形式への圧縮、または指定アーカイブの展開を開始します。"
 
 msgid ""
-"Begin searching for files matching the specified criteria in the"
-" selected directories."
+"Begin searching for files matching the specified criteria in the selected "
+"directories."
 msgstr "選択したディレクトリで指定条件に一致するファイルの検索を開始します。"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
@@ -1550,13 +1659,12 @@ msgid "Browser Caches"
 msgstr "ブラウザのキャッシュ"
 
 msgid ""
-"Browser opened. If a security warning appears, expand options an"
-"d click 'Continue anyway'."
+"Browser opened. If a security warning appears, expand options and click "
+"'Continue anyway'."
 msgstr "ブラウザが開きました。セキュリティ警告が表示された場合は、オプションを展開して「続行」をクリックします。"
 
 msgid ""
-"Browser opened. Please grant access in your browser to authorize"
-" ATBCmder."
+"Browser opened. Please grant access in your browser to authorize ATBCmder."
 msgstr "ブラウザが開きました。ATBCmder を認証するためにブラウザでアクセスを許可してください。"
 
 msgid "Browse…"
@@ -1684,11 +1792,11 @@ msgid "Calculation cancelled"
 msgstr "計算がキャンセルされました"
 
 #: src/atbcmder/ui/main_window.py:232 src/atbcmder/ui/main_window.py:5277
-#: src/atbcmder/ui/upgrade_dialog.py:71 src/atbcmder/ui/upgrade_dialog.py:181
-#: src/atbcmder/ui/archive_dlg.py:402 src/atbcmder/ui/copy_dialog.py:122
-#: src/atbcmder/ui/copy_dialog.py:373 src/atbcmder/ui/dialogs.py:99
-#: src/atbcmder/ui/dialogs.py:126 src/atbcmder/ui/dialogs.py:253
-#: src/atbcmder/ui/dialogs.py:305
+#: src/atbcmder/ui/upgrade_dialog.py:71
+#: src/atbcmder/ui/upgrade_dialog.py:181 src/atbcmder/ui/archive_dlg.py:402
+#: src/atbcmder/ui/copy_dialog.py:122 src/atbcmder/ui/copy_dialog.py:373
+#: src/atbcmder/ui/dialogs.py:99 src/atbcmder/ui/dialogs.py:126
+#: src/atbcmder/ui/dialogs.py:253 src/atbcmder/ui/dialogs.py:305
 #: src/atbcmder/ui/network_connection_dialog.py:104
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:72
 msgid "Cancel"
@@ -1736,9 +1844,15 @@ msgstr "キャンセルファイル検索"
 msgid "Cancelled."
 msgstr "キャンセルされました。"
 
+msgid "Cancelling..."
+msgstr "キャンセル中..."
+
 #: src/atbcmder/ui/dialogs.py:214
 msgid "Cancelling... Please wait."
 msgstr "キャンセル中... しばらくお待ちください。"
+
+msgid "Cannot access this item"
+msgstr "この項目にアクセスできません"
 
 msgid "Cannot copy directory '%s' into itself or a subdirectory of itself"
 msgstr "ディレクトリ '%s' をそれ自体またはそのサブディレクトリにコピーできません"
@@ -1750,8 +1864,12 @@ msgid "Cannot create directory '%s': %s"
 msgstr "ディレクトリ '%s' を作成できません: %s"
 
 #: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "画像を読み込めません：\n%s"
+msgid ""
+"Cannot load image:\n"
+"%s"
+msgstr ""
+"画像を読み込めません：\n"
+"%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "左側のファイルを変更できません: 読み取り専用保護が有効です"
@@ -1780,8 +1898,16 @@ msgid "Cannot save binary file."
 msgstr "バイナリファイルを保存できません。"
 
 #: src/atbcmder/ui/main_window.py:4122
-msgid "Cannot test archive:\n%s\n\n%s"
-msgstr "アーカイブをテストできません：\n%s\n\n%s"
+msgid ""
+"Cannot test archive:\n"
+"%s\n"
+"\n"
+"%s"
+msgstr ""
+"アーカイブをテストできません：\n"
+"%s\n"
+"\n"
+"%s"
 
 msgid "Cannot upload to root as a file"
 msgstr "ファイルとしてルートにアップロードできません"
@@ -1966,7 +2092,8 @@ msgstr "このファイルを開くアプリケーションを選択してくだ
 msgid "Choose..."
 msgstr "選択..."
 
-#: src/atbcmder/ui/split_link_dlg.py:201 src/atbcmder/ui/split_link_dlg.py:365
+#: src/atbcmder/ui/split_link_dlg.py:201
+#: src/atbcmder/ui/split_link_dlg.py:365
 msgid "Chunk Size Preset:"
 msgstr "チャンク サイズのプリセット:"
 
@@ -1994,6 +2121,12 @@ msgstr "クリーンアップ完了！"
 
 msgid "Cleanup could not be started."
 msgstr "クリーンアップを開始できませんでした。"
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "クリーンアップを完了できませんでした。再スキャンしてからもう一度お試しください。"
+
+msgid "Cleanup was incomplete: %1"
+msgstr "クリーンアップを完了できませんでした: %1"
 
 msgid "Clear"
 msgstr "クリア"
@@ -2034,12 +2167,12 @@ msgid "Click for System Details"
 msgstr "クリックしてシステム詳細を表示"
 
 msgid ""
-"Click the drive selector button above the panel, or press %s (⌥F"
-"1 for Left, ⌥F2 for Right) to quickly switch between mounted dis"
-"ks, network shares, and root paths."
+"Click the drive selector button above the panel, or press %s (⌥F1 for "
+"Left, ⌥F2 for Right) to quickly switch between mounted disks, network "
+"shares, and root paths."
 msgstr ""
-"パネル上部のドライブ選択ボタンをクリックするか、%s (左: ⌥F1、右: ⌥F2) を押して、マウントされたディスク、ネットワ"
-"ーク共有、ルートパスをすばやく切り替えます。"
+"パネル上部のドライブ選択ボタンをクリックするか、%s (左: ⌥F1、右: ⌥F2) "
+"を押して、マウントされたディスク、ネットワーク共有、ルートパスをすばやく切り替えます。"
 
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "クリックして ATBCmder Pro ライセンスをアップグレードまたは管理します"
@@ -2200,7 +2333,8 @@ msgstr "詳細列表示"
 msgid "Com&bine Files..."
 msgstr "ファイルを結合(&B)…"
 
-#: src/atbcmder/ui/split_link_dlg.py:155 src/atbcmder/ui/split_link_dlg.py:346
+#: src/atbcmder/ui/split_link_dlg.py:155
+#: src/atbcmder/ui/split_link_dlg.py:346
 #: src/atbcmder/ui/options/page_hotkeys.py:131
 msgid "Combine Files"
 msgstr "ファイルを結合する"
@@ -2289,8 +2423,8 @@ msgid "Compare Files by Content"
 msgstr "コンテンツごとにファイルを比較"
 
 msgid ""
-"Compare and synchronize files and subdirectories between left an"
-"d right panels."
+"Compare and synchronize files and subdirectories between left and right "
+"panels."
 msgstr "左右のパネル間でファイルとサブディレクトリを比較し同期します。"
 
 #: src/atbcmder/ui/main_window.py:1253
@@ -2309,8 +2443,8 @@ msgid "Compare by contents currently only supports local files."
 msgstr "内容による比較は現在、ローカル ファイルのみをサポートしています。"
 
 msgid ""
-"Compare by file size only and ignore timestamps; ideal for FAT d"
-"rives or files copied across timezones"
+"Compare by file size only and ignore timestamps; ideal for FAT drives or "
+"files copied across timezones"
 msgstr "日時は無視しサイズだけで比較。FATドライブやタイムゾーンをまたいだコピーに便利"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
@@ -2364,16 +2498,21 @@ msgstr "再比較が必要です"
 msgid "Comparison finished. Found %d differences."
 msgstr "比較が終わりました。 %d 個の違いが見つかりました。"
 
+msgid "Complete"
+msgstr "完了"
+
 msgid "Completed %d archives, %d failed."
 msgstr "%d 個のアーカイブが完了し、%d 個が失敗しました。"
 
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "ダウンロード済みの Homebrew ファイル。API データとロックファイルは保持します"
+
 msgid ""
-"Completely remove applications along with their hidden configura"
-"tion files, preferences, and remnant caches via Tools → Uninstal"
-"l App..."
+"Completely remove applications along with their hidden configuration "
+"files, preferences, and remnant caches via Tools → Uninstall App..."
 msgstr ""
-"[ツール] → [アプリのアンインストール...] を選択して、アプリケーションとその非表示の設定ファイル、環境設定、および残り"
-"のキャッシュを完全に削除します。"
+"[ツール] → [アプリのアンインストール...] "
+"を選択して、アプリケーションとその非表示の設定ファイル、環境設定、および残りのキャッシュを完全に削除します。"
 
 msgid "Completion & Next Steps"
 msgstr "完了と次のステップ"
@@ -2590,8 +2729,8 @@ msgid "Configure an AI provider before using Semantic Filter."
 msgstr "セマンティックフィルターを使用する前に、環境設定で AI プロバイダーを設定してください。"
 
 msgid ""
-"Configure appearance, keyboard shortcuts, file associations, and"
-" plugin extensions."
+"Configure appearance, keyboard shortcuts, file associations, and plugin "
+"extensions."
 msgstr "外観、キーボードショートカット、ファイルの関連付け、プラグイン拡張を設定します。"
 
 msgid "Configure directory hotlist"
@@ -2612,7 +2751,8 @@ msgstr "アプリのアンインストール確認"
 msgid "Confirm Cleanup"
 msgstr "クリーンアップの確認"
 
-#: src/atbcmder/ui/main_window.py:3383 src/atbcmder/ui/network_sidebar.py:109
+#: src/atbcmder/ui/main_window.py:3383
+#: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "削除の確認"
 
@@ -2732,9 +2872,13 @@ msgid "Connect via SFTP"
 msgstr "SFTP経由で接続する"
 
 msgid ""
-"Connect without saving.\n\nEnter host details directly to establ"
-"ish a temporary connection."
-msgstr "保存せずにクイック接続します。\n\nホスト情報を直接入力して一時接続を確立します。"
+"Connect without saving.\n"
+"\n"
+"Enter host details directly to establish a temporary connection."
+msgstr ""
+"保存せずにクイック接続します。\n"
+"\n"
+"ホスト情報を直接入力して一時接続を確立します。"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -2746,9 +2890,13 @@ msgid "Connection Details"
 msgstr "接続の詳細"
 
 msgid ""
-"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
-"P/SFTP/Samba connections."
-msgstr "接続マネージャー。\n\n保存された FTP/SFTP/Samba 接続の追加・編集・削除・接続を行います。"
+"Connection Manager.\n"
+"\n"
+"Add, edit, delete and connect to saved FTP/SFTP/Samba connections."
+msgstr ""
+"接続マネージャー。\n"
+"\n"
+"保存された FTP/SFTP/Samba 接続の追加・編集・削除・接続を行います。"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
@@ -2946,13 +3094,13 @@ msgid "Copy attributes (xattr)"
 msgstr "属性のコピー (xattr)"
 
 msgid ""
-"Copy current difference from left to right (Alt+Right / Ctrl+Alt"
-"+Right / Alt+P)"
+"Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / "
+"Alt+P)"
 msgstr "現在の差分を左から右へコピー (Alt+Right / Ctrl+Alt+Right / Alt+P)"
 
 msgid ""
-"Copy current difference from right to left (Alt+Left / Ctrl+Alt+"
-"Left / Alt+O)"
+"Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / "
+"Alt+O)"
 msgstr "現在の差分を右から左へコピー (Alt+Left / Ctrl+Alt+Left / Alt+O)"
 
 #: src/atbcmder/ui/copy_dialog.py:190
@@ -3012,18 +3160,18 @@ msgid "Copy selected files and folders to destination panel."
 msgstr "選択したファイルとフォルダーを対象パネルにコピーします。"
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue (macOS: Fn+F5)."
 msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします（macOS: Fn+F5）。"
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue and collision resolution."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue and collision resolution."
 msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします。バックグラウンドキューと競合解決に対応しています。"
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
 msgstr "選択したファイルとフォルダを反対側のパネルまたは指定した保存先にコピーします。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:55
@@ -3102,9 +3250,15 @@ msgstr "クリップボードにコピー"
 msgid "Correct links"
 msgstr "正しいリンク"
 
+#: src/atbcmder/vfs/gdrive_vfs.py
 msgid ""
-"Could not connect to network server '%s'. Check host, credential"
-"s, or path."
+"Could not connect to Google Drive. Please check your network connection "
+"and try again."
+msgstr "Google ドライブに接続できませんでした。ネットワーク接続を確認して、もう一度お試しください。"
+
+msgid ""
+"Could not connect to network server '%s'. Check host, credentials, or "
+"path."
 msgstr "ネットワーク サーバー '%s' に接続できませんでした。ホスト、認証情報、またはパスを確認してください。"
 
 #: src/atbcmder/ui/main_window.py:2303 src/atbcmder/ui/main_window.py:2359
@@ -3116,16 +3270,24 @@ msgid "Could not create file: %s"
 msgstr "ファイルを作成できませんでした: %s"
 
 #: src/atbcmder/ui/main_window.py:3607
-msgid "Could not create link for %s:\n%s"
-msgstr "%s のリンクを作成できませんでした:\n%s"
+msgid ""
+"Could not create link for %s:\n"
+"%s"
+msgstr ""
+"%s のリンクを作成できませんでした:\n"
+"%s"
 
 #: src/atbcmder/core/fs_model.py:539 src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
 msgstr "ディレクトリをロードできませんでした: %s"
 
 #: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "ファイルをロードできませんでした:\n%s"
+msgid ""
+"Could not load file:\n"
+"%s"
+msgstr ""
+"ファイルをロードできませんでした:\n"
+"%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -3141,6 +3303,9 @@ msgstr "デフォルトのアプリケーションでファイルを開けませ
 msgid "Could not open source file for synchronization."
 msgstr "同期する元ファイルを開けません。"
 
+msgid "Could not open the file manager for: %s"
+msgstr "このパスのファイルマネージャーを開けません：%s"
+
 msgid "Could not parse file (%s): %s"
 msgstr "ファイル (%s) を解析できませんでした: %s"
 
@@ -3148,8 +3313,8 @@ msgid "Could not parse notebook file: %s"
 msgstr "ノートブック ファイルを解析できませんでした: %s"
 
 msgid ""
-"Could not read %d path(s). Synchronization is disabled until a c"
-"omplete comparison succeeds."
+"Could not read %d path(s). Synchronization is disabled until a complete "
+"comparison succeeds."
 msgstr "%d 個のパスを読み取れませんでした。比較が正常に完了するまで同期は無効です。"
 
 msgid "Could not read DOCX document: %s"
@@ -3165,16 +3330,28 @@ msgid "Could not read email file: %s"
 msgstr "電子メール ファイルを読み取れませんでした: %s"
 
 #: src/atbcmder/ui/editor/window.py:401
-msgid "Could not read file:\n%s"
-msgstr "ファイルを読み取れませんでした:\n%s"
+msgid ""
+"Could not read file:\n"
+"%s"
+msgstr ""
+"ファイルを読み取れませんでした:\n"
+"%s"
 
 #: src/atbcmder/ui/properties_dlg.py:50
-msgid "Could not read properties:\n%s"
-msgstr "プロパティを読み取れませんでした:\n%s"
+msgid ""
+"Could not read properties:\n"
+"%s"
+msgstr ""
+"プロパティを読み取れませんでした:\n"
+"%s"
 
 #: src/atbcmder/ui/editor/window.py:547
-msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "ファイル '%(path)s' を保存できませんでした:\n%(エラー)s"
+msgid ""
+"Could not save file '%(path)s':\n"
+"%(error)s"
+msgstr ""
+"ファイル '%(path)s' を保存できませんでした:\n"
+"%(エラー)s"
 
 msgid "Could not scan applications."
 msgstr "アプリケーションをスキャンできませんでした。"
@@ -3185,8 +3362,12 @@ msgstr "プロセス '%1' (PID: %2) を終了できませんでした: アクセ
 msgid "Could not terminate process '%1': %2"
 msgstr "プロセス '%1' を終了できませんでした: %2"
 
-msgid "Could not write report file:\n%1"
-msgstr "レポート ファイルを書き込めませんでした:\n%1"
+msgid ""
+"Could not write report file:\n"
+"%1"
+msgstr ""
+"レポート ファイルを書き込めませんでした:\n"
+"%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
@@ -3262,13 +3443,13 @@ msgid "Create hard link"
 msgstr "ハードリンクを作成"
 
 msgid ""
-"Create one or multiple nested directories at the current path (e"
-".g. src/utils)."
+"Create one or multiple nested directories at the current path (e.g. "
+"src/utils)."
 msgstr "現在のパスに単一または階層化されたディレクトリを作成します（例: src/utils）。"
 
 msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
+"Create one or multiple nested directories at the current path (macOS: "
+"Fn+F7)."
 msgstr "現在のパスに単一または階層化されたディレクトリを作成します（macOS: Fn+F7）。"
 
 msgid "Create one or multiple nested directories at the current path."
@@ -3324,7 +3505,8 @@ msgstr "Ctrl+N (新規タブ), Ctrl+W (タブを閉じる), Ctrl+Tab (次のタ�
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+T (新規タブ), Ctrl+W (タブを閉じる), Ctrl+Tab (次のタブ)"
 
-#: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
+#: src/atbcmder/ui/editor/window.py:211
+#: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "切り取り(&t)"
 
@@ -3338,7 +3520,8 @@ msgstr "現在のディレクトリ"
 msgid "Current license status"
 msgstr "現在のライセンスのステータス"
 
-#: src/atbcmder/ui/upgrade_dialog.py:112 src/atbcmder/ui/upgrade_dialog.py:120
+#: src/atbcmder/ui/upgrade_dialog.py:112
+#: src/atbcmder/ui/upgrade_dialog.py:120
 #: src/atbcmder/ui/upgrade_dialog.py:126
 msgid "Current version:"
 msgstr "現在のバージョン:"
@@ -3351,11 +3534,13 @@ msgstr "カーソル行と列の位置"
 msgid "Custom Size"
 msgstr "カスタムサイズ"
 
-#: src/atbcmder/ui/split_link_dlg.py:197 src/atbcmder/ui/split_link_dlg.py:357
+#: src/atbcmder/ui/split_link_dlg.py:197
+#: src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
 msgstr "カスタムサイズ..."
 
-#: src/atbcmder/ui/split_link_dlg.py:209 src/atbcmder/ui/split_link_dlg.py:366
+#: src/atbcmder/ui/split_link_dlg.py:209
+#: src/atbcmder/ui/split_link_dlg.py:366
 msgid "Custom Size:"
 msgstr "カスタムサイズ:"
 
@@ -3365,6 +3550,12 @@ msgstr "カスタムカラー"
 #: src/atbcmder/core/commands/dummy_i18n.py:222
 msgid "Custom columns configuration"
 msgstr "カスタム列の構成"
+
+msgid "Custom size"
+msgstr "サイズを指定"
+
+msgid "Custom time range"
+msgstr "期間を指定"
 
 #: src/atbcmder/ui/main_window.py:2002
 msgid "Cut"
@@ -3702,8 +3893,8 @@ msgid "Directories"
 msgstr "ディレクトリ"
 
 msgid ""
-"Directories and paths listed below will never be removed during "
-"system cleanup:"
+"Directories and paths listed below will never be removed during system "
+"cleanup:"
 msgstr "以下にリストされているディレクトリとパスは、システムのクリーンアップ中に削除されることはありません。"
 
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
@@ -3722,14 +3913,26 @@ msgstr "ディレクトリはすでに存在します"
 msgid "Directory Bookmarks (Hotlist)"
 msgstr "ディレクトリのブックマーク (ホットリスト)"
 
-msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "ディレクトリのブックマーク/ホットリスト。\n\nショートカット: Ctrl+D"
+msgid ""
+"Directory Bookmarks / Hotlist.\n"
+"\n"
+"Shortcut: Ctrl+D"
+msgstr ""
+"ディレクトリのブックマーク/ホットリスト。\n"
+"\n"
+"ショートカット: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "ディレクトリ履歴リスト"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "ディレクトリ履歴。\n\nショートカット: Alt+Down"
+msgid ""
+"Directory History.\n"
+"\n"
+"Shortcut: Alt+Down"
+msgstr ""
+"ディレクトリ履歴。\n"
+"\n"
+"ショートカット: Alt+Down"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
@@ -3758,13 +3961,18 @@ msgstr "ブックマークの設定"
 msgid "Directory not empty"
 msgstr "ディレクトリが空ではありません"
 
+msgid "Directory not found"
+msgstr "ディレクトリが見つかりません"
+
 msgid "Directory not found: %s"
 msgstr "ディレクトリが見つかりません: %s"
 
 msgid ""
-"Directory synchronization currently supports local filesystem pa"
-"ths only:\n%s"
-msgstr "ディレクトリ同期で現在サポートされているのはローカルファイルシステムのパスのみです:\n%s"
+"Directory synchronization currently supports local filesystem paths only:\n"
+"%s"
+msgstr ""
+"ディレクトリ同期で現在サポートされているのはローカルファイルシステムのパスのみです:\n"
+"%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -3880,8 +4088,12 @@ msgstr "ディスク使用量アナライザー"
 msgid "Disk Usage Analyzer..."
 msgstr "ディスク使用量アナライザー..."
 
-msgid "Disk analysis report saved to:\n%1"
-msgstr "ディスク分析レポートは次の場所に保存されました:\n%1"
+msgid ""
+"Disk analysis report saved to:\n"
+"%1"
+msgstr ""
+"ディスク分析レポートは次の場所に保存されました:\n"
+"%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -3905,18 +4117,18 @@ msgid "Dismiss dialog and continue trial"
 msgstr "ダイアログを閉じてトライアルを続行する"
 
 msgid ""
-"Display all files from the current folder and its subfolders in "
-"a single flat list."
+"Display all files from the current folder and its subfolders in a single "
+"flat list."
 msgstr "現在のフォルダーとサブフォルダー内の全ファイルを単一リストに展開して表示します。"
 
 msgid ""
-"Display compact system resource monitor (CPU, RAM, Network) on t"
-"he main toolbar"
+"Display compact system resource monitor (CPU, RAM, Network) on the main "
+"toolbar"
 msgstr "メインツールバーにコンパクトなシステムリソースモニター（CPU、RAM、ネットワーク）を表示"
 
 msgid ""
-"Display full file metadata including size, modification date, an"
-"d permissions."
+"Display full file metadata including size, modification date, and "
+"permissions."
 msgstr "サイズ、更新日時、パーミッションを含む完全なファイルメタデータを表示します。"
 
 msgid "Display items in a compact multi-column list layout."
@@ -4037,8 +4249,12 @@ msgstr "アイコンをドラッグしてフルディスク アクセスを許�
 msgid "Drag anywhere to authorize"
 msgstr "任意の場所にドラッグして承認します"
 
-msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
-msgstr "「ATBCmder」を上のリスト\nにドラッグして認証を完了します"
+msgid ""
+"Drag “ATBCmder” into the list\n"
+"above to complete authorization"
+msgstr ""
+"「ATBCmder」を上のリスト\n"
+"にドラッグして認証を完了します"
 
 msgid "Drive"
 msgstr "ドライブ"
@@ -4061,55 +4277,61 @@ msgid "Dropbox is not connected"
 msgstr "Dropbox が接続されていません"
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox には登録済みのアプリ キーが必要です。\n\n以下のフィールドに Dropbox アプリ キーとシークレットを入"
-"力してください (または、ご使用の環境で DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定してく"
-"ださい)。"
+"Dropbox には登録済みのアプリ キーが必要です。\n"
+"\n"
+"以下のフィールドに Dropbox アプリ キーとシークレットを入力してください (または、ご使用の環境で DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定してください)。"
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+"2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+"3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+"4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+"5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox には登録済みの App Key が必要です。\n\nアクセスを承認するには:\n1. Dropbox App C"
-"onsole (https://www.dropbox.com/developers/apps) にアクセスします\n2. 'S"
-"coped access' と 'Full Dropbox' アクセスを持つアプリを作成します\n3. Permissions "
-"タブで次を有効にします: files.metadata.read, files.content.read, files.cont"
-"ent.write, account_info.read\n4. Settings タブでリダイレクト URI を追加: htt"
-"p://127.0.0.1:53682/callback\n5. 下のフィールドに App Key と App Secret を"
-"入力します (または環境変数 DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定)。"
+"Dropbox には登録済みの App Key が必要です。\n"
+"\n"
+"アクセスを承認するには:\n"
+"1. Dropbox App Console (https://www.dropbox.com/developers/apps) にアクセスします\n"
+"2. 'Scoped access' と 'Full Dropbox' アクセスを持つアプリを作成します\n"
+"3. Permissions タブで次を有効にします: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+"4. Settings タブでリダイレクト URI を追加: http://127.0.0.1:53682/callback\n"
+"5. 下のフィールドに App Key と App Secret を入力します (または環境変数 DROPBOX_APP_KEY と DROPBOX_APP_SECRET を設定)。"
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read, the"
-"n click Submit at the bottom of the page\n4. In the Settings tab"
-", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
-"ur App Key and App Secret in the fields below (or export DROPBOX"
-"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+"2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+"3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read, then click Submit at the bottom of the page\n"
+"4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+"5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox には登録済みのアプリ キーが必要です。\n\nアクセスを許可するには:\n1. Dropbox アプリ コンソー"
-"ル (https://www.dropbox.com/developers/apps) にアクセスします。\n2.「限定アクセス"
-"」と「フル Dropbox」アクセスを持つアプリを作成する\n3. [権限] タブで、files.metadata.read、f"
-"iles.content.read、files.content.write、account_info.read を有効にし、ペー"
-"ジの下部にある [送信] をクリックします。\n4. [設定] タブで、リダイレクト URI を追加します: http://12"
-"7.0.0.1:53682/callback\n5. 以下のフィールドにアプリ キーとアプリ シークレットを入力します (または"
-"、環境内の DROPBOX_APP_KEY と DROPBOX_APP_SECRET をエクスポートします)。"
+"Dropbox には登録済みのアプリ キーが必要です。\n"
+"\n"
+"アクセスを許可するには:\n"
+"1. Dropbox アプリ コンソール (https://www.dropbox.com/developers/apps) にアクセスします。\n"
+"2.「限定アクセス」と「フル Dropbox」アクセスを持つアプリを作成する\n"
+"3. [権限] タブで、files.metadata.read、files.content.read、files.content.write、account_info.read を有効にし、ページの下部にある [送信] をクリックします。\n"
+"4. [設定] タブで、リダイレクト URI を追加します: http://127.0.0.1:53682/callback\n"
+"5. 以下のフィールドにアプリ キーとアプリ シークレットを入力します (または、環境内の DROPBOX_APP_KEY と DROPBOX_APP_SECRET をエクスポートします)。"
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid ""
+"Dropbox support is unavailable in this installation. Please update or "
+"reinstall ATBCmder."
+msgstr "このインストールでは Dropbox を利用できません。ATBCmder を更新するか、再インストールしてください。"
 
 msgid ""
-"Dropbox token has expired or been revoked for %s. Please re-auth"
-"orize in Network Connection Manager."
+"Dropbox token has expired or been revoked for %s. Please re-authorize in "
+"Network Connection Manager."
 msgstr "Dropbox トークンは有効期限が切れたか、%s に対して取り消されました。ネットワーク接続マネージャーで再認証してください。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
@@ -4164,8 +4386,12 @@ msgid "EXIF Metadata"
 msgstr "EXIFメタデータ"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr "電子ブックのサポートはインストールされていません。\nインストール方法: pip install ebooklib"
+msgid ""
+"Ebook support is not installed.\n"
+"Install with: pip install ebooklib"
+msgstr ""
+"電子ブックのサポートはインストールされていません。\n"
+"インストール方法: pip install ebooklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -4274,7 +4500,8 @@ msgstr "元に戻す"
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
 #: src/atbcmder/ui/options/page_editor.py:16
-#: src/atbcmder/ui/editor/window.py:316 src/atbcmder/ui/editor/window.py:1084
+#: src/atbcmder/ui/editor/window.py:316
+#: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
 msgstr "テキストエディタ"
 
@@ -4302,7 +4529,7 @@ msgid "EjectDisk"
 msgstr "ディスクの取り出し"
 
 msgid "Elevated Operation"
-msgstr "高度な操作"
+msgstr "昇格操作"
 
 msgid "Email file is empty or missing."
 msgstr "電子メール ファイルが空であるか、見つかりません。"
@@ -4365,6 +4592,9 @@ msgstr "アーカイブヘッダーを暗号化する"
 msgid "Encrypted Credentials"
 msgstr "暗号化された認証情報"
 
+msgid "End time:"
+msgstr "終了日時："
+
 #: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "終了 (入力されたドットの前の最後の文字。一致する必要があります)"
@@ -4372,6 +4602,13 @@ msgstr "終了 (入力されたドットの前の最後の文字。一致する�
 #: src/atbcmder/ui/main_window.py:2996
 msgid "Enter Spotlight query:"
 msgstr "Spotlight クエリを入力します。"
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "パス区切り文字を含まない有効なファイル名を入力してください。"
+
+msgid "Enter a valid minimum file size."
+msgstr "有効な最小ファイルサイズを入力してください。"
 
 #: src/atbcmder/ui/main_window.py:3871
 msgid "Enter filename:"
@@ -4397,6 +4634,15 @@ msgstr "新規ファイル名を入力:"
 msgid "Enter new tab name:"
 msgstr "新しいタブ名を入力:"
 
+msgid ""
+"Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\n"
+"Matching is case-insensitive. Clear the text to show all results.\n"
+"This only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr ""
+"名前やパスの一部（.zip、Downloads など）を入力すると、すぐに結果を絞り込めます。\n"
+"大文字と小文字は区別しません。入力を消すとすべての結果を表示します。\n"
+"表示する一覧だけを絞り込みます。再スキャンやスキャン範囲の変更は行いません。"
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:45
 msgid "Enter password..."
 msgstr "パスワードを入力..."
@@ -4410,9 +4656,13 @@ msgid "Enter shell command here..."
 msgstr "ここにシェルコマンドを入力..."
 
 msgid ""
-"Enter text to filter the current panel.\n\nType letters to quick"
-"ly jump to matching files."
-msgstr "現在のパネルを絞り込むテキストを入力します。\n\n文字を入力すると一致するファイルへ素早くジャンプします。"
+"Enter text to filter the current panel.\n"
+"\n"
+"Type letters to quickly jump to matching files."
+msgstr ""
+"現在のパネルを絞り込むテキストを入力します。\n"
+"\n"
+"文字を入力すると一致するファイルへ素早くジャンプします。"
 
 msgid "Enter watermark text..."
 msgstr "透かしテキストを入力..."
@@ -4425,8 +4675,14 @@ msgstr "ワイルドカードを入力 (例: *.txt):"
 msgid "Equal"
 msgstr "一致"
 
-msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
-msgstr "反対側パネルと同じパスに移動します。\n\nショートカット: Ctrl+="
+msgid ""
+"Equal to Opposite Panel Path.\n"
+"\n"
+"Shortcut: Ctrl+="
+msgstr ""
+"反対側パネルと同じパスに移動します。\n"
+"\n"
+"ショートカット: Ctrl+="
 
 #: src/atbcmder/ui/main_window.py:1887 src/atbcmder/ui/main_window.py:2298
 #: src/atbcmder/ui/main_window.py:2303 src/atbcmder/ui/main_window.py:2354
@@ -4516,8 +4772,8 @@ msgid "Exchange Panels"
 msgstr "パネルを交換"
 
 msgid ""
-"Exchange directories, tabs, and selection state between left and"
-" right panels."
+"Exchange directories, tabs, and selection state between left and right "
+"panels."
 msgstr "左右のパネル間でディレクトリ、タブ、選択状態を入れ替えます。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:93
@@ -4529,6 +4785,9 @@ msgstr "左右パネル交換"
 msgid "Exclude empty directories"
 msgstr "空のディレクトリを除外する"
 
+msgid "Excluded by whitelist"
+msgstr "除外リストに登録済み"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "実行可能ファイル"
@@ -4537,8 +4796,10 @@ msgid "Executables (*.exe);;All Files (*)"
 msgstr "実行可能ファイル (*.exe);;すべてのファイル (*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88 src/atbcmder/ui/properties_dlg.py:99
-#: src/atbcmder/ui/properties_dlg.py:110 src/atbcmder/ui/properties_dlg.py:230
-#: src/atbcmder/ui/properties_dlg.py:233 src/atbcmder/ui/properties_dlg.py:236
+#: src/atbcmder/ui/properties_dlg.py:110
+#: src/atbcmder/ui/properties_dlg.py:230
+#: src/atbcmder/ui/properties_dlg.py:233
+#: src/atbcmder/ui/properties_dlg.py:236
 #: src/atbcmder/ui/quick_view_panel.py:129
 #: src/atbcmder/ui/quick_view_panel.py:139
 #: src/atbcmder/ui/quick_view_panel.py:149
@@ -4557,8 +4818,8 @@ msgid "Execute Shell Command"
 msgstr "シェルコマンドの実行"
 
 msgid ""
-"Execute batch renaming across all files according to current pat"
-"tern and replacement rules."
+"Execute batch renaming across all files according to current pattern and "
+"replacement rules."
 msgstr "現在のパターンおよび置換ルールに従って全ファイルの一括名前変更を実行します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:95
@@ -4566,11 +4827,15 @@ msgid "Execute shell command"
 msgstr "シェルコマンドを実行する"
 
 msgid ""
-"Execute system commands directly.\n\nUse 'cd' to quickly change "
-"the panel's directory.\nUse UP/DOWN arrows for command history."
+"Execute system commands directly.\n"
+"\n"
+"Use 'cd' to quickly change the panel's directory.\n"
+"Use UP/DOWN arrows for command history."
 msgstr ""
-"システムコマンドを直接実行します。\n\n'cd' でパネルのディレクトリを素早く変更できます。\n上下矢印キーでコマンド履歴を"
-"参照できます。"
+"システムコマンドを直接実行します。\n"
+"\n"
+"'cd' でパネルのディレクトリを素早く変更できます。\n"
+"上下矢印キーでコマンド履歴を参照できます。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
@@ -4634,28 +4899,28 @@ msgid "ExpandAll"
 msgstr "すべて展開"
 
 msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
+"Explore more features: File Archiving (File → Pack Files...), Full-Text "
+"Search (Commands → Search... or Alt+F7), Folder Sync (Commands → "
+"Synchronize dirs...), and Remote Network Connections (Network → Quick "
+"Connect...). Visit <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
 msgstr ""
-"その他の機能については、ファイル アーカイブ (ファイル → パック ファイル...)、全文検索 (コマンド → 検索... ま"
-"たは Alt+F7)、フォルダー同期 (コマンド → ディレクトリの同期...)、およびリモート ネットワーク接続 (ネットワー"
-"ク → クイック接続...) をご覧ください。ガイドについては、<a href=\"https://cmder.aitobox."
-"com\">cmder.aitobox.com</a> にアクセスしてください。"
+"その他の機能については、ファイル アーカイブ (ファイル → パック ファイル...)、全文検索 (コマンド → 検索... または "
+"Alt+F7)、フォルダー同期 (コマンド → ディレクトリの同期...)、およびリモート ネットワーク接続 (ネットワーク → "
+"クイック接続...) をご覧ください。ガイドについては、<a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> にアクセスしてください。"
 
 msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
+"Explore more features: File Archiving (File → Pack Files...), Full-Text "
+"Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize "
+"dirs...), and Remote Network Connections (Network → Quick Connect...). "
+"Visit <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for "
+"guides."
 msgstr ""
-"その他の機能については、ファイル アーカイブ (ファイル → ファイルのパック...)、全文検索 (コマンド → 検索... ま"
-"たは ⌥F7)、フォルダー同期 (コマンド → ディレクトリの同期...)、およびリモート ネットワーク接続 (ネットワーク →"
-" クイック接続...) をご覧ください。ガイドについては、<a href=\"https://cmder.aitobox.com"
-"\">cmder.aitobox.com</a> にアクセスしてください。"
+"その他の機能については、ファイル アーカイブ (ファイル → ファイルのパック...)、全文検索 (コマンド → 検索... または "
+"⌥F7)、フォルダー同期 (コマンド → ディレクトリの同期...)、およびリモート ネットワーク接続 (ネットワーク → クイック接続...) "
+"をご覧ください。ガイドについては、<a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> にアクセスしてください。"
 
 msgid "Export"
 msgstr "エクスポート"
@@ -4693,8 +4958,12 @@ msgstr "設定をファイルにエクスポート"
 msgid "Export to CSV..."
 msgstr "CSV にエクスポート..."
 
-msgid "Exported %d items successfully to:\n%s"
-msgstr "%d 件の項目を正常にエクスポートしました:\n%s"
+msgid ""
+"Exported %d items successfully to:\n"
+"%s"
+msgstr ""
+"%d 件の項目を正常にエクスポートしました:\n"
+"%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
@@ -4886,16 +5155,24 @@ msgstr "構成のインポートに失敗しました: {0}"
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr "%s の起動に失敗しました。アプリケーションが移動または削除された可能性があります。"
 
-msgid "Failed to launch application:\n%s"
-msgstr "アプリケーションの起動に失敗しました:\n%s"
+msgid ""
+"Failed to launch application:\n"
+"%s"
+msgstr ""
+"アプリケーションの起動に失敗しました:\n"
+"%s"
 
 msgid "Failed to launch terminal"
 msgstr "ターミナルの起動に失敗しました"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
-msgid "Failed to load EPUB:\n%s"
-msgstr "EPUB のロードに失敗しました:\n%s"
+msgid ""
+"Failed to load EPUB:\n"
+"%s"
+msgstr ""
+"EPUB のロードに失敗しました:\n"
+"%s"
 
 msgid "Failed to load font from file."
 msgstr "ファイルからフォントをロードできませんでした。"
@@ -4927,8 +5204,12 @@ msgstr "添付ファイルを保存できませんでした: %s"
 msgid "Failed to save cloud token to keyring: %s"
 msgstr "クラウド トークンをキーリングに保存できませんでした: %s"
 
-msgid "Failed to save file '%s':\n%s"
-msgstr "ファイル '%s' を保存できませんでした:\n%s"
+msgid ""
+"Failed to save file '%s':\n"
+"%s"
+msgstr ""
+"ファイル '%s' を保存できませんでした:\n"
+"%s"
 
 msgid "Failed to set properties for '%s': %s"
 msgstr "「%s」のプロパティを設定できませんでした: %s"
@@ -4983,9 +5264,11 @@ msgstr "ファイル"
 
 #: src/atbcmder/ui/editor/window.py:1006
 msgid ""
-"File '%s' has unsaved changes.\nDo you want to save them before "
-"closing?"
-msgstr "ファイル '%s' には未保存の変更があります。\n閉じる前に保存しますか?"
+"File '%s' has unsaved changes.\n"
+"Do you want to save them before closing?"
+msgstr ""
+"ファイル '%s' には未保存の変更があります。\n"
+"閉じる前に保存しますか?"
 
 #: src/atbcmder/ui/main_window.py:4148
 msgid "File '%s' not found in opposite panel."
@@ -5131,9 +5414,11 @@ msgid "File system plugins"
 msgstr "ファイルシステムプラグイン"
 
 msgid ""
-"File was truncated when loaded. Saving is blocked to prevent dat"
-"a loss."
+"File was truncated when loaded. Saving is blocked to prevent data loss."
 msgstr "ロード時にファイルが切り詰められました。データの損失を防ぐため、保存はブロックされています。"
+
+msgid "File: %1 (%2 on disk)"
+msgstr "ファイル: %1（ディスク上の使用量: %2）"
 
 msgid "File: %s"
 msgstr "ファイル: %s"
@@ -5156,7 +5441,8 @@ msgid "FilenameList"
 msgstr "ファイル名リスト"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
-#: src/atbcmder/ui/split_link_dlg.py:163 src/atbcmder/ui/split_link_dlg.py:347
+#: src/atbcmder/ui/split_link_dlg.py:163
+#: src/atbcmder/ui/split_link_dlg.py:347
 #: src/atbcmder/ui/options/page_quicksearch.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
@@ -5178,16 +5464,19 @@ msgid "Files first"
 msgstr "最初にファイル"
 
 msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
+"Conflict/Skip: %d)"
 msgstr "見つかったファイル: %d (等しい: %d、→ 右: %d、← 左: %d、右を削除: %d、競合/スキップ: %d)"
 
 msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
+"Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
 msgstr ""
-"検出ファイル: %d  (一致: %d, → 右へコピー: %d, ← 左へコピー: %d, 右側を削除: %d, 左側を削除:"
-" %d, 両方を削除: %d, 競合/スキップ: %d)"
+"検出ファイル: %d  (一致: %d, → 右へコピー: %d, ← 左へコピー: %d, 右側を削除: %d, 左側を削除: %d, "
+"両方を削除: %d, 競合/スキップ: %d)"
+
+msgid "Files larger than %1: %2"
+msgstr "%1 より大きいファイル: %2"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -5257,6 +5546,12 @@ msgstr "キーと値をフィルターします (Ctrl+F)..."
 msgid "Filter keys & values (⌘F)..."
 msgstr "キーと値を絞り込み (⌘F)..."
 
+msgid "Filter results by name or path"
+msgstr "名前やパスで結果を絞り込む"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "名前やパスで結果を絞り込み（表示のみ・スキャン範囲は変更しません）"
+
 msgid "Filter tables..."
 msgstr "テーブルをフィルタリング..."
 
@@ -5296,11 +5591,13 @@ msgstr "探す"
 msgid "Find & Replace"
 msgstr "検索と置換"
 
-#: src/atbcmder/ui/editor/window.py:256 src/atbcmder/ui/editor/window.py:1069
+#: src/atbcmder/ui/editor/window.py:256
+#: src/atbcmder/ui/editor/window.py:1069
 msgid "Find &Next"
 msgstr "次を検索(&N)"
 
-#: src/atbcmder/ui/editor/window.py:261 src/atbcmder/ui/editor/window.py:1070
+#: src/atbcmder/ui/editor/window.py:261
+#: src/atbcmder/ui/editor/window.py:1070
 msgid "Find &Previous"
 msgstr "前を検索(&P)"
 
@@ -5330,9 +5627,12 @@ msgid "Find Previous"
 msgstr "前を検索"
 
 msgid ""
-"Find files by filename pattern, regex, text content, file size, "
-"or modified dates."
+"Find files by filename pattern, regex, text content, file size, or "
+"modified dates."
 msgstr "ファイル名のパターン、正規表現、テキスト内容、ファイルサイズ、更新日時でファイルを検索します。"
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "最近変更されたファイルとフォルダーを検索し、ディスク使用量の大きい順に表示します。"
 
 #: src/atbcmder/ui/search_dlg.py:82 src/atbcmder/ui/search_dlg.py:265
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5439,8 +5739,8 @@ msgstr "フラット ビュー (選択したディレクトリ)"
 
 #: src/atbcmder/core/fs_model.py:1744
 msgid ""
-"Flat view truncated at %d files - narrow scope or raise soft_cap"
-" in settings"
+"Flat view truncated at %d files - narrow scope or raise soft_cap in "
+"settings"
 msgstr "フラット ビューは %d ファイルで切り詰められています - 範囲を狭くするか、設定で Soft_cap を上げてください"
 
 msgid "Flip H"
@@ -5497,10 +5797,18 @@ msgstr "フォルダーソートモード:"
 msgid "Folder tabs"
 msgstr "フォルダータブ"
 
+msgid "Folders"
+msgstr "フォルダー"
+
 #: src/atbcmder/ui/options/page_fileview.py:118
 #: src/atbcmder/core/commands/dummy_i18n.py:363
 msgid "Folders first"
 msgstr "最初にフォルダー"
+
+msgid ""
+"Folders match their own timestamp or directly contained files. Sizes "
+"include all contents."
+msgstr "フォルダー自体または直下のファイルの更新日時で検索します。サイズには配下の内容すべてを含みます。"
 
 #: src/atbcmder/ui/copy_dialog.py:175
 msgid "Follow links"
@@ -5535,8 +5843,8 @@ msgid "Fonts configuration"
 msgstr "フォント構成"
 
 msgid ""
-"For adequate security, the encryption password must be at least "
-"6 characters."
+"For adequate security, the encryption password must be at least 6 "
+"characters."
 msgstr "セキュリティを確保するため、暗号化パスワードは6文字以上にする必要があります。"
 
 msgid "For full documentation, visit:"
@@ -5554,8 +5862,8 @@ msgstr "プロセスを強制終了 (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
-"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
-" %H=hour, %M=minute, %S=second"
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day, %H=hour, "
+"%M=minute, %S=second"
 msgstr "書式にはPythonのstrftimeパターンを使用します: %Y=年, %m=月, %d=日, %H=時, %M=分, %S=秒"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:290
@@ -5604,7 +5912,8 @@ msgstr "フルディスクアクセス権限が必要です"
 msgid "Full Disk Access is Required for System Cleaner"
 msgstr "システムクリーナーにはフルディスクアクセスが必要です"
 
-#: src/atbcmder/ui/properties_dlg.py:39 src/atbcmder/ui/properties_dlg.py:219
+#: src/atbcmder/ui/properties_dlg.py:39
+#: src/atbcmder/ui/properties_dlg.py:219
 #: src/atbcmder/ui/quick_view_panel.py:92
 #: src/atbcmder/ui/quick_view_panel.py:262
 msgid "Full Path:"
@@ -5630,6 +5939,9 @@ msgstr "全画面表示 (F11)"
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "開いたときにホットリストツリーを完全に展開"
+
+msgid "GB"
+msgstr "GB"
 
 msgid "GLYPH OVERVIEW"
 msgstr "グリフの概要"
@@ -5675,12 +5987,13 @@ msgid "General Plugin Settings"
 msgstr "一般的なプラグイン設定"
 
 msgid ""
-"Global hotkey to show or hide the main window.\nOn macOS: Ctrl=⌘"
-"Command, Alt=⌥Option, Meta=⌃Control.\nTakes effect immediately w"
-"ithout restart."
+"Global hotkey to show or hide the main window.\n"
+"On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
+"Takes effect immediately without restart."
 msgstr ""
-"メイン ウィンドウを表示または非表示にするグローバル ホットキー。\nmacOS の場合: Ctrl=⌘Command、Alt="
-"⌥Option、Meta=⌃Control。\n再起動しなくてもすぐに有効になります。"
+"メイン ウィンドウを表示または非表示にするグローバル ホットキー。\n"
+"macOS の場合: Ctrl=⌘Command、Alt=⌥Option、Meta=⌃Control。\n"
+"再起動しなくてもすぐに有効になります。"
 
 #: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
 msgid "Go To File"
@@ -5755,18 +6068,26 @@ msgid "Go to Parent Directory"
 msgstr "親フォルダーへ移動"
 
 msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
+"Go to Parent Directory.\n"
+"\n"
+"Shortcut: Backspace\n"
+"Or double-click '..' at the top of the file list."
 msgstr ""
-"親ディレクトリに移動します。\n\nショートカット: Backspace\nまたはファイルリスト先頭の '..' をダブルクリッ"
-"クします。"
+"親ディレクトリに移動します。\n"
+"\n"
+"ショートカット: Backspace\n"
+"またはファイルリスト先頭の '..' をダブルクリックします。"
 
 msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
-"\nOr double-click '..' at the top of the file list."
+"Go to Parent Directory.\n"
+"\n"
+"Shortcut: Backspace | ⌘↑ (Command+Up)\n"
+"Or double-click '..' at the top of the file list."
 msgstr ""
-"親ディレクトリに移動します。\n\nショートカット: バックスペース | ⌘↑ (コマンド+上)\nまたは、ファイルリストの上部"
-"にある「..」をダブルクリックします。"
+"親ディレクトリに移動します。\n"
+"\n"
+"ショートカット: バックスペース | ⌘↑ (コマンド+上)\n"
+"または、ファイルリストの上部にある「..」をダブルクリックします。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:228
 msgid "Go to Previous Drive"
@@ -5797,8 +6118,14 @@ msgstr "前のタブに移動 (Ctrl)"
 msgid "Go to Root Directory"
 msgstr "ルートディレクトリに移動"
 
-msgid "Go to Root Directory.\n\nShortcut: Ctrl+\\"
-msgstr "ルートディレクトリに移動します。\n\nショートカット: Ctrl+\\"
+msgid ""
+"Go to Root Directory.\n"
+"\n"
+"Shortcut: Ctrl+\\"
+msgstr ""
+"ルートディレクトリに移動します。\n"
+"\n"
+"ショートカット: Ctrl+\\"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:127
 msgid "Go to first file"
@@ -5840,27 +6167,40 @@ msgid "Google Drive is not connected"
 msgstr "Googleドライブが接続されていません"
 
 msgid ""
-"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
-"thorize access:\n1. Visit Google Cloud Console (https://console."
-"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
-"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
-"n your Google Cloud project\n4. Enter your Client ID and Client "
-"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
-"E_CLIENT_SECRET in your environment)."
+"Google Drive requires a registered OAuth 2.0 Client ID.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Google Cloud Console (https://console.cloud.google.com/apis/credentials)\n"
+"2. Create an OAuth 2.0 Client ID for 'Desktop application'\n"
+"3. Enable the Google Drive API in your Google Cloud project\n"
+"4. Enter your Client ID and Client Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment)."
 msgstr ""
-"Google ドライブには、登録された OAuth 2.0 クライアント ID が必要です。\n\nアクセスを許可するには:\n"
-"1. Google Cloud コンソール (https://console.cloud.google.com/apis/cre"
-"dentials) にアクセスします。\n2. 「デスクトップ アプリケーション」の OAuth 2.0 クライアント ID を"
-"作成します。\n3. Google Cloud プロジェクトで Google Drive API を有効にする\n4. 以下のフ"
-"ィールドにクライアント ID とクライアント シークレットを入力します (または、ご使用の環境で GOOGLE_CLIENT_I"
-"D と GOOGLE_CLIENT_SECRET をエクスポートします)。"
+"Google ドライブには、登録された OAuth 2.0 クライアント ID が必要です。\n"
+"\n"
+"アクセスを許可するには:\n"
+"1. Google Cloud コンソール (https://console.cloud.google.com/apis/credentials) にアクセスします。\n"
+"2. 「デスクトップ アプリケーション」の OAuth 2.0 クライアント ID を作成します。\n"
+"3. Google Cloud プロジェクトで Google Drive API を有効にする\n"
+"4. 以下のフィールドにクライアント ID とクライアント シークレットを入力します (または、ご使用の環境で GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET をエクスポートします)。"
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid ""
+"Google Drive service information could not be loaded. Check your network "
+"connection, or update or reinstall ATBCmder."
+msgstr ""
+"Google ドライブのサービス情報を読み込めませんでした。ネットワーク接続を確認するか、ATBCmder を更新または再インストールしてください。"
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid ""
+"Google Drive support is unavailable in this installation. Please update or"
+" reinstall ATBCmder."
+msgstr "このインストールでは Google ドライブを利用できません。ATBCmder を更新するか、再インストールしてください。"
 
 msgid ""
-"Google Drive token has expired or been revoked for %s. Please re"
-"-authorize in Network Connection Manager."
+"Google Drive token has expired or been revoked for %s. Please re-authorize"
+" in Network Connection Manager."
 msgstr ""
-"Google ドライブ トークンは有効期限が切れたか、%s に対して取り消されました。ネットワーク接続マネージャーで再認証してく"
-"ださい。"
+"Google ドライブ トークンは有効期限が切れたか、%s に対して取り消されました。ネットワーク接続マネージャーで再認証してください。"
 
 msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
 msgstr "Google OAuth クライアント ID (または GOOGLE_CLIENT_ID 経由)"
@@ -5911,12 +6251,19 @@ msgstr "フルディスクアクセスを許可する"
 msgid "Grants access only to this specific folder."
 msgstr "このフォルダのみにアクセスを許可します。"
 
-#: src/atbcmder/ui/properties_dlg.py:95 src/atbcmder/ui/properties_dlg.py:226
+#: src/atbcmder/ui/properties_dlg.py:95
+#: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
 #: src/atbcmder/ui/quick_view_panel.py:269
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Group"
 msgstr "グループ"
+
+msgid "Group by application"
+msgstr "アプリ別に表示"
+
+msgid "Group by category"
+msgstr "種類別に表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
@@ -6016,8 +6363,8 @@ msgid "Hide matching items"
 msgstr "一致するアイテムを非表示にする"
 
 msgid ""
-"Highlight missing, extra, and modified files between the left an"
-"d right panels."
+"Highlight missing, extra, and modified files between the left and right "
+"panels."
 msgstr "左右のパネル間で不足、余分、変更されたファイルを強調表示します。"
 
 msgid "History Back"
@@ -6126,8 +6473,15 @@ msgstr "空白を無視 (&W)"
 msgid "Ignore date"
 msgstr "更新日時を無視"
 
-msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
-msgstr "画像 '%s' に未保存の変更があります。\n閉じる前に保存しますか？"
+msgid "Ignore files smaller than:"
+msgstr "次のサイズ未満のファイルを除外："
+
+msgid ""
+"Image '%s' has unsaved changes.\n"
+"Do you want to save before closing?"
+msgstr ""
+"画像 '%s' に未保存の変更があります。\n"
+"閉じる前に保存しますか？"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:55
 msgid "Image Center"
@@ -6156,8 +6510,8 @@ msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "画像ファイル (*.png *.jpg *.jpeg *.bmp *.svg)"
 
 msgid ""
-"Immediately cancel the ongoing directory comparison or file sync"
-"hronization"
+"Immediately cancel the ongoing directory comparison or file "
+"synchronization"
 msgstr "現在実行中の比較スキャンや同期処理を直ちに中止"
 
 #: src/atbcmder/ui/main_window.py:4873 src/atbcmder/ui/main_window.py:4878
@@ -6171,34 +6525,32 @@ msgid "Import configuration from file"
 msgstr "ファイルから構成をインポートする"
 
 msgid ""
-"Importing will replace all current XML settings and merge saved "
-"connection passwords and cloud tokens into your Keychain. Contin"
-"ue?"
+"Importing will replace all current XML settings and merge saved connection"
+" passwords and cloud tokens into your Keychain. Continue?"
 msgstr ""
-"インポートを実行すると、現在のすべてのXML設定が上書きされ、保存された接続パスワードとクラウドトークンがキーチェーンに統合され"
-"ます。続行しますか？"
+"インポートを実行すると、現在のすべてのXML設定が上書きされ、保存された接続パスワードとクラウドトークンがキーチェーンに統合されます。続行しますか？"
 
 #: src/atbcmder/ui/main_window.py:4879
 msgid ""
-"Importing will replace all current settings with the contents of"
-" the selected file. Continue?"
+"Importing will replace all current settings with the contents of the "
+"selected file. Continue?"
 msgstr "インポートを実行すると、現在のすべての設定が選択したファイルの内容で上書きされます。続行しますか？"
 
 msgid ""
-"In the Mac App Store edition, macOS App Sandbox prevents scannin"
-"g user caches, logs, and trash without Full Disk Access.\n\nWoul"
-"d you like to open System Settings to grant access now?"
+"In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n"
+"\n"
+"Would you like to open System Settings to grant access now?"
 msgstr ""
-"Mac App Store 版では、フルディスクアクセスがない場合、macOS App Sandbox によりユーザーキャッシュ"
-"やゴミ箱をスキャンできません。\n\n今すぐシステム設定を開いてアクセスを許可しますか？"
+"Mac App Store 版では、フルディスクアクセスがない場合、macOS App Sandbox によりユーザーキャッシュやゴミ箱をスキャンできません。\n"
+"\n"
+"今すぐシステム設定を開いてアクセスを許可しますか？"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "ログファイル名に日付を含める"
 
 msgid ""
-"Include network connection passwords and cloud credentials (Keyc"
-"hain)"
+"Include network connection passwords and cloud credentials (Keychain)"
 msgstr "ネットワーク接続パスワードとクラウド認証情報を含む (キーチェーン)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
@@ -6213,7 +6565,8 @@ msgstr "パスワードが正しくありません。再試行してください
 msgid "Increase font size"
 msgstr "フォントサイズを大きくする"
 
-#: src/atbcmder/ui/editor/window.py:233 src/atbcmder/ui/editor/window.py:1063
+#: src/atbcmder/ui/editor/window.py:233
+#: src/atbcmder/ui/editor/window.py:1063
 msgid "Indent Selection"
 msgstr "インデントを追加"
 
@@ -6230,7 +6583,8 @@ msgstr "情報"
 msgid "Initializing..."
 msgstr "初期化中..."
 
-#: src/atbcmder/ui/split_link_dlg.py:172 src/atbcmder/ui/split_link_dlg.py:348
+#: src/atbcmder/ui/split_link_dlg.py:172
+#: src/atbcmder/ui/split_link_dlg.py:348
 msgid "Input File:"
 msgstr "入力ファイル:"
 
@@ -6386,12 +6740,15 @@ msgid "Jump directly to the system root volume (/ )."
 msgstr "システムのルートボリューム（/）に直接移動します。"
 
 msgid ""
-"Jump directly to this folder level. Right-click to copy path or "
-"open terminal."
+"Jump directly to this folder level. Right-click to copy path or open "
+"terminal."
 msgstr "このフォルダ階層に直接移動します。右クリックでパスのコピーやターミナルを開くことができます。"
 
 msgid "Just passing by? Grants temporary access to this folder only."
 msgstr "ちょっと立ち寄るだけ？このフォルダのみに一時的なアクセス権を与えます。"
+
+msgid "KB"
+msgstr "KB"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
@@ -6400,6 +6757,9 @@ msgstr "次回のセッションのために設定の変更を保存し続ける
 #: src/atbcmder/ui/options/page_viewer.py:144
 msgid "Keep terminal open"
 msgstr "ターミナルを開いたままにしておきます"
+
+msgid "Kept"
+msgstr "保持"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
@@ -6456,7 +6816,8 @@ msgstr "言語:"
 msgid "Last"
 msgstr "最後"
 
-#: src/atbcmder/ui/properties_dlg.py:59 src/atbcmder/ui/properties_dlg.py:222
+#: src/atbcmder/ui/properties_dlg.py:59
+#: src/atbcmder/ui/properties_dlg.py:222
 #: src/atbcmder/ui/quick_view_panel.py:102
 #: src/atbcmder/ui/quick_view_panel.py:265
 msgid "Last Accessed:"
@@ -6466,7 +6827,8 @@ msgstr "最終アクセス日:"
 msgid "Last Difference"
 msgstr "最後の違い"
 
-#: src/atbcmder/ui/properties_dlg.py:58 src/atbcmder/ui/properties_dlg.py:221
+#: src/atbcmder/ui/properties_dlg.py:58
+#: src/atbcmder/ui/properties_dlg.py:221
 #: src/atbcmder/ui/quick_view_panel.py:99
 #: src/atbcmder/ui/quick_view_panel.py:264
 msgid "Last Modified:"
@@ -6480,8 +6842,17 @@ msgstr "最後の検索"
 msgid "Last access"
 msgstr "最終アクセス"
 
+msgid "Last day"
+msgstr "過去1日"
+
 msgid "Last difference (Ctrl+End)"
 msgstr "最後の差分 (Ctrl+End)"
+
+msgid "Last hour"
+msgstr "過去1時間"
+
+msgid "Last week"
+msgstr "過去1週間"
 
 msgid "Launch Failed"
 msgstr "起動に失敗しました"
@@ -6494,8 +6865,8 @@ msgid "Learn more ↗"
 msgstr "詳細を見る ↗"
 
 msgid ""
-"Leave blank to export credentials unencrypted (a security warnin"
-"g will be shown)."
+"Leave blank to export credentials unencrypted (a security warning will be "
+"shown)."
 msgstr "空欄のままにすると非暗号化でエクスポートされます（セキュリティ警告が表示されます）。"
 
 msgid "Left"
@@ -6515,8 +6886,12 @@ msgstr "開いたままのドライブ"
 msgid "Left Size"
 msgstr "左のサイズ"
 
-msgid "Left directory does not exist:\n%s"
-msgstr "左側のディレクトリが存在しません:\n%s"
+msgid ""
+"Left directory does not exist:\n"
+"%s"
+msgstr ""
+"左側のディレクトリが存在しません:\n"
+"%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -6538,8 +6913,8 @@ msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "左：%d 行  |  右：%d 行  |  %d 個の差分"
 
 msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
+"Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to "
+"XLSX."
 msgstr "従来の Excel (XLS) プレビューには「xlrd」ライブラリが必要です。 XLSXに変換してください。"
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
@@ -6583,13 +6958,12 @@ msgid "Light"
 msgstr "ライト"
 
 msgid ""
-"Limit comparison only to the files and folders selected in the m"
-"ain panel"
+"Limit comparison only to the files and folders selected in the main panel"
 msgstr "メインパネルで現在選択されているファイルやフォルダーのみを対象に比較"
 
 msgid ""
-"Limit comparison only to the files and folders selected in the m"
-"ain panel (disabled because no files were selected in the panel)"
+"Limit comparison only to the files and folders selected in the main panel "
+"(disabled because no files were selected in the panel)"
 msgstr "メインパネルで現在選択されているファイルとフォルダーのみを比較します (パネルでファイルが選択されていないため無効)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
@@ -6734,7 +7108,8 @@ msgstr "エラーを記録"
 msgid "Log file cleared"
 msgstr "ログファイルがクリアされました"
 
-#: src/atbcmder/ui/main_window.py:4559 src/atbcmder/ui/options/page_log.py:234
+#: src/atbcmder/ui/main_window.py:4559
+#: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "ログファイルはまだ存在しません。"
 
@@ -6975,6 +7350,9 @@ msgstr "選択範囲の一致"
 msgid "MatchPattern"
 msgstr "マッチパターン"
 
+msgid "Matched modification time"
+msgstr "条件に一致する更新日時"
+
 #: src/atbcmder/ui/search_dlg.py:104 src/atbcmder/ui/search_dlg.py:269
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Max size (0=unlimited):"
@@ -7053,7 +7431,8 @@ msgstr "マージ"
 msgid "Merge All"
 msgstr "すべてを結合"
 
-#: src/atbcmder/ui/properties_dlg.py:34 src/atbcmder/ui/properties_dlg.py:218
+#: src/atbcmder/ui/properties_dlg.py:34
+#: src/atbcmder/ui/properties_dlg.py:218
 #: src/atbcmder/ui/quick_view_panel.py:89
 #: src/atbcmder/ui/quick_view_panel.py:261
 msgid "Metadata"
@@ -7079,6 +7458,9 @@ msgstr "システムトレイに最小化します (再起動が必要です)"
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
 msgstr "ウィンドウを最小化する"
+
+msgid "Minimum file size"
+msgstr "最小ファイルサイズ"
 
 #: src/atbcmder/ui/options/page_fileview.py:120
 msgid "Mixed"
@@ -7116,12 +7498,13 @@ msgid "Modified:"
 msgstr "修正済み："
 
 msgid ""
-"Monitor real-time CPU, RAM, and network status in the toolbar ca"
-"psule. Click the capsule or select Tools → System Status... (or "
-"press %s) for detailed diagnostics."
+"Monitor real-time CPU, RAM, and network status in the toolbar capsule. "
+"Click the capsule or select Tools → System Status... (or press %s) for "
+"detailed diagnostics."
 msgstr ""
-"ツールバー カプセルでリアルタイムの CPU、RAM、ネットワーク ステータスを監視します。詳細な診断を行うには、カプセルをクリ"
-"ックするか、[ツール] → [システム ステータス...] を選択します (または %s を押します)。"
+"ツールバー カプセルでリアルタイムの CPU、RAM、ネットワーク "
+"ステータスを監視します。詳細な診断を行うには、カプセルをクリックするか、[ツール] → [システム ステータス...] を選択します (または %s"
+" を押します)。"
 
 # . Refined default theme
 msgid "More"
@@ -7206,28 +7589,27 @@ msgid "Move selected files and folders to destination panel."
 msgstr "選択したファイルとフォルダーを対象パネルに移動します。"
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
+"Move selected files to the system Trash. Hold Shift to permanently delete "
+"(macOS: Fn+F8)."
 msgstr "選択したファイルをゴミ箱に移動します。Shift キーで完全に削除（macOS: Fn+F8）。"
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete immediately."
+"Move selected files to the system Trash. Hold Shift to permanently delete "
+"immediately."
 msgstr "選択したファイルをゴミ箱に移動します。Shift キーを押しながら実行すると完全に削除します。"
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete."
+"Move selected files to the system Trash. Hold Shift to permanently delete."
 msgstr "選択したファイルをゴミ箱に移動します。Shift キーで完全に削除。"
 
 msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks (macOS: Fn+F6)."
 msgstr "選択した項目を反対側のパネルに移動するか、その場で名前を変更します（macOS: Fn+F6）。"
 
 msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks."
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
 msgstr "選択した項目を反対側のパネルに移動するか、ディスク間コピーを行わずにその場で名前を変更します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
@@ -7256,11 +7638,17 @@ msgstr "ファイルの移動/名前変更 (macOS では F6 / Fn+F6)"
 msgid "Moved"
 msgstr "移転しました"
 
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "ゴミ箱に移動しました。フォルダーのサイズを更新するには、再検索してください。"
+
 msgid "Moved to Trash: %1"
 msgstr "ゴミ箱に移動しました: %1"
 
 msgid "Moving %1 to Trash..."
 msgstr "%1 をゴミ箱に移動しています..."
+
+msgid "Moving to Trash..."
+msgstr "ゴミ箱に移動中..."
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -7627,28 +8015,35 @@ msgid "No application selected"
 msgstr "アプリケーションが選択されていません"
 
 msgid ""
-"No authorization token found for %s. Please authenticate in Netw"
-"ork Connection Manager."
+"No authorization token found for %s. Please authenticate in Network "
+"Connection Manager."
 msgstr "%s の認証トークンが見つかりません。ネットワーク接続マネージャーで認証してください。"
 
 msgid ""
-"No authorization token found for %s. Please click 'Log in with B"
-"rowser...'."
+"No authorization token found for %s. Please click 'Log in with "
+"Browser...'."
 msgstr "%s の認証トークンが見つかりません。 「ブラウザでログイン...」をクリックしてください。"
 
 msgid "No bookmarks match your search."
 msgstr "検索に一致するブックマークはありません。"
 
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr "「%s」ファイル用の組み込みハンドラーがありません。\n\n外部アプリケーションが見つかりました:"
+msgid ""
+"No built-in handler for \"%s\" files.\n"
+"\n"
+"Found external application:"
+msgstr ""
+"「%s」ファイル用の組み込みハンドラーがありません。\n"
+"\n"
+"外部アプリケーションが見つかりました:"
 
 msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
+"No built-in handler or external application found for \"%s\" files.\n"
+"\n"
+"You can choose an application to open it, or use hex mode to inspect the raw binary content."
 msgstr ""
-"「%s」ファイル用の組み込みハンドラーまたは外部アプリケーションが見つかりません。\n\nアプリケーションを選択して開くことも、"
-"16 進モードを使用して生のバイナリ コンテンツを検査することもできます。"
+"「%s」ファイル用の組み込みハンドラーまたは外部アプリケーションが見つかりません。\n"
+"\n"
+"アプリケーションを選択して開くことも、16 進モードを使用して生のバイナリ コンテンツを検査することもできます。"
 
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
@@ -7656,11 +8051,11 @@ msgid "No change"
 msgstr "変化なし"
 
 msgid ""
-"No cleanable files found. In the App Store edition, Full Disk Ac"
-"cess is required to scan system caches."
+"No cleanable files found. In the App Store edition, Full Disk Access is "
+"required to scan system caches."
 msgstr ""
-"クリーンアップ可能なファイルが見つかりません。 App Store エディションでは、システム キャッシュをスキャンするにはフル"
-" ディスク アクセスが必要です。"
+"クリーンアップ可能なファイルが見つかりません。 App Store エディションでは、システム キャッシュをスキャンするにはフル ディスク "
+"アクセスが必要です。"
 
 #: src/atbcmder/ui/diff_viewer.py:203
 msgid "No differences"
@@ -7689,6 +8084,9 @@ msgstr "コピーまたは削除のマークが付けられているファイル
 
 msgid "No files or categories selected to clean."
 msgstr "クリーンアップするファイルまたはカテゴリが選択されていません。"
+
+msgid "No files or folders match this time range."
+msgstr "この期間に一致するファイルやフォルダーはありません。"
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -7775,6 +8173,9 @@ msgstr "利用できません"
 msgid "Not a directory: %s"
 msgstr "ディレクトリではありません: %s"
 
+msgid "Not calculated"
+msgstr "未計算"
+
 msgid "Not connected"
 msgstr "接続されていません"
 
@@ -7798,13 +8199,13 @@ msgid "Numlock"
 msgstr "ナムロック"
 
 msgid ""
-"OAuth Client ID is not configured for %s. Please provide a valid"
-" Client ID in settings or environment."
+"OAuth Client ID is not configured for %s. Please provide a valid Client ID"
+" in settings or environment."
 msgstr "OAuth クライアント ID が %s に対して構成されていません。設定または環境で有効なクライアント ID を指定してください。"
 
 msgid ""
-"OAuth Client ID is not configured for %s. Please provide a valid"
-" Client ID."
+"OAuth Client ID is not configured for %s. Please provide a valid Client "
+"ID."
 msgstr "OAuth クライアント ID が %s に対して構成されていません。有効なクライアント ID を入力してください。"
 
 msgid "OAuth Credentials Required"
@@ -7823,7 +8224,8 @@ msgstr "OK"
 msgid "Occupied Space"
 msgstr "占有スペース"
 
-#: src/atbcmder/ui/properties_dlg.py:75 src/atbcmder/ui/properties_dlg.py:224
+#: src/atbcmder/ui/properties_dlg.py:75
+#: src/atbcmder/ui/properties_dlg.py:224
 #: src/atbcmder/ui/quick_view_panel.py:114
 #: src/atbcmder/ui/quick_view_panel.py:267
 msgid "Octal Mode:"
@@ -7848,12 +8250,11 @@ msgid "Old system diagnostics and application log files"
 msgstr "古いシステム診断ファイルとアプリケーション ログ ファイル"
 
 msgid ""
-"One or more operations replace a directory with a file or a file"
-" with a directory.\nExisting target items will be replaced. Do y"
-"ou want to continue?"
+"One or more operations replace a directory with a file or a file with a directory.\n"
+"Existing target items will be replaced. Do you want to continue?"
 msgstr ""
-"1つ以上の操作でディレクトリがファイルに、またはファイルがディレクトリに置き換えられます。\n既存のターゲット項目は上書き置換さ"
-"れます。続行しますか？"
+"1つ以上の操作でディレクトリがファイルに、またはファイルがディレクトリに置き換えられます。\n"
+"既存のターゲット項目は上書き置換されます。続行しますか？"
 
 msgid "Only regular files and symbolic links can be synchronized."
 msgstr "同期できるのは通常ファイルとシンボリックリンクのみです。"
@@ -7951,8 +8352,8 @@ msgstr "システム設定を開く"
 
 #: src/atbcmder/ui/permission_onboarding.py:154
 msgid ""
-"Open System Settings → Privacy & Security → Full Disk Access, th"
-"en enable ATBCmder manually."
+"Open System Settings → Privacy & Security → Full Disk Access, then enable "
+"ATBCmder manually."
 msgstr "[システム設定] → [プライバシーとセキュリティ] → [フルディスク アクセス] を開き、ATBCmder を手動で有効にします。"
 
 #: src/atbcmder/ui/main_window.py:2943
@@ -7979,71 +8380,83 @@ msgid "Open With"
 msgstr "ファイルを開くアプリケーション"
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Full Dropbox access;\n"
+"Add redirect URI: http://127.0.0.1;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox App Console](https://www.dropbox.com/developers/apps) を"
-"開きます；\nFull Dropbox アクセス権を持つアプリを作成します；\nリダイレクト URI を追加: http://1"
-"27.0.0.1；\n生成された App Key と App Secret をコピーします。"
+"[Dropbox App Console](https://www.dropbox.com/developers/apps) を開きます；\n"
+"Full Dropbox アクセス権を持つアプリを作成します；\n"
+"リダイレクト URI を追加: http://127.0.0.1；\n"
+"生成された App Key と App Secret をコピーします。"
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
-"nt.read, files.content.write, account_info.read (then click Subm"
-"it at the bottom);\nIn the Settings tab, add redirect URI: http:"
-"//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
-"Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\\nIn the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox App Console](https://www.dropbox.com/developers/apps) を"
-"開きます；\nScoped access および Full Dropbox アクセス権を持つアプリを作成します；\nPermis"
-"sions タブで files.metadata.read, files.content.read, files.content"
-".write, account_info.read にチェックを入れます（下の Submit をクリック）；\nSettings"
-" タブでリダイレクト URI を追加: http://127.0.0.1:53682/callback；\n生成された App "
-"Key と App Secret をコピーします。"
+"[Dropbox App Console](https://www.dropbox.com/developers/apps) を開きます；\n"
+"Scoped access および Full Dropbox アクセス権を持つアプリを作成します；\n"
+"Permissions タブで files.metadata.read, files.content.read, files.content.write, account_info.read にチェックを入れます（下の Submit をクリック）；\n"
+"Settings タブでリダイレクト URI を追加: http://127.0.0.1:53682/callback；\n"
+"生成された App Key と App Secret をコピーします。"
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
-"nt.read, files.content.write, account_info.read;\nIn the Setting"
-"s tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy "
-"the generated App Key and App Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\\\n"
+"In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox App Console](https://www.dropbox.com/developers/apps) を"
-"開きます;\nScoped access と Full Dropbox アクセス権を持つアプリを作成します;\nPermissi"
-"ons タブで files.metadata.read、files.content.read、files.content.wri"
-"te、account_info.read を選択します;\nSettings タブでリダイレクト URI を追加: http:/"
-"/127.0.0.1:53682/callback;\n生成された App Key と App Secret をコピーします。"
+"[Dropbox App Console](https://www.dropbox.com/developers/apps) を開きます；\n"
+"Scoped access および Full Dropbox アクセス権を持つアプリを作成します；\n"
+"Permissions タブで files.metadata.read, files.content.read, files.content.write, account_info.read にチェックを入れます（下の Submit をクリック）；\n"
+"Settings タブでリダイレクト URI を追加: http://127.0.0.1:53682/callback；\n"
+"生成された App Key と App Secret をコピーします。"
 
 msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\\\n"
+"In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Google Cloud Console 認証情報](https://console.cloud.google.com/api"
-"s/credentials) を開きます；\nプロジェクトで Google Drive API が有効になっていることを確認しま"
-"す；\n「認証情報を作成」->「OAuth クライアント ID」をクリックします；\nアプリケーションの種類で「デスクトップ ア"
-"プリ」を選択します；\n生成されたクライアント ID とクライアント シークレットをコピーします。"
+"[Dropbox App Console](https://www.dropbox.com/developers/apps) を開きます;\n"
+"Scoped access と Full Dropbox アクセス権を持つアプリを作成します;\n"
+"Permissions タブで files.metadata.read、files.content.read、files.content.write、account_info.read を選択します;\n"
+"Settings タブでリダイレクト URI を追加: http://127.0.0.1:53682/callback;\n"
+"生成された App Key と App Secret をコピーします。"
 
 msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret.\n\nNote: In the browser authorization s"
-"tep, Google will show a security warning. This is normal. Expand"
-" options and click 'Continue anyway' to proceed."
+"Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+"Ensure Google Drive API is enabled in your project;\n"
+"Click Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\n"
+"Copy the generated Client ID and Client Secret."
 msgstr ""
-"[Google Cloud Console 認証情報](https://console.cloud.google.com/api"
-"s/credentials) を開きます；\nプロジェクトで Google Drive API が有効になっていることを確認しま"
-"す；\n「認証情報を作成」->「OAuth クライアント ID」をクリックします；\nアプリケーションの種類で「デスクトップ ア"
-"プリ」を選択します；\n生成されたクライアント ID とクライアント シークレットをコピーします。\n\n注意：ブラウザでの認証"
-"時にGoogleからセキュリティ警告が表示される場合がありますが、これは正常です。詳細を展開し、「安全ではないページに移動」をク"
-"リックして続行してください。"
+"[Google Cloud Console 認証情報](https://console.cloud.google.com/apis/credentials) を開きます；\n"
+"プロジェクトで Google Drive API が有効になっていることを確認します；\n"
+"「認証情報を作成」->「OAuth クライアント ID」をクリックします；\n"
+"アプリケーションの種類で「デスクトップ アプリ」を選択します；\n"
+"生成されたクライアント ID とクライアント シークレットをコピーします。"
+
+msgid ""
+"Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+"Ensure Google Drive API is enabled in your project;\n"
+"Click Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\n"
+"Copy the generated Client ID and Client Secret.\n"
+"\n"
+"Note: In the browser authorization step, Google will show a security warning. This is normal. Expand options and click 'Continue anyway' to proceed."
+msgstr ""
+"[Google Cloud Console 認証情報](https://console.cloud.google.com/apis/credentials) を開きます；\n"
+"プロジェクトで Google Drive API が有効になっていることを確認します；\n"
+"「認証情報を作成」->「OAuth クライアント ID」をクリックします；\n"
+"アプリケーションの種類で「デスクトップ アプリ」を選択します；\n"
+"生成されたクライアント ID とクライアント シークレットをコピーします。\n"
+"\n"
+"注意：ブラウザでの認証時にGoogleからセキュリティ警告が表示される場合がありますが、これは正常です。詳細を展開し、「安全ではないページに移動」をクリックして続行してください。"
 
 msgid "Open a New Tab"
 msgstr "新しいタブを開く"
@@ -8073,6 +8486,9 @@ msgstr "ファイル/フォルダーを開く"
 
 msgid "Open in ATBCmder Panel"
 msgstr "ATBCmder パネルで開く"
+
+msgid "Open in File Manager"
+msgstr "ファイルマネージャーで開く"
 
 msgid "Open in Hex Mode"
 msgstr "16 進モードで開く"
@@ -8108,36 +8524,35 @@ msgid "Open path from history"
 msgstr "履歴からパスを開く"
 
 msgid ""
-"Open pre-flight dialog to preview and execute the file copy and "
-"delete operations"
+"Open pre-flight dialog to preview and execute the file copy and delete "
+"operations"
 msgstr "確認ダイアログを開き、マークされたコピーや削除を安全に実行"
 
 msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing (macOS: Fn+F4)."
 msgstr "選択したファイルを内蔵エディタで開きます。検索/置換、行番号表示、マルチタブ編集に対応（macOS: Fn+F4）。"
 
 msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing."
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
 msgstr "選択したファイルを内蔵エディタで開きます。検索/置換、行番号表示、マルチタブ編集に対応しています。"
 
 msgid "Open selected file in editor."
 msgstr "選択したファイルを内蔵エディタで編集します。"
 
 msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+"Open selected file in read-only viewer. Supports syntax highlighting, hex,"
+" images, markdown, and audio preview (macOS: Fn+F3)."
 msgstr ""
-"選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応"
-"（macOS: Fn+F3）。"
+"選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応（macOS: "
+"Fn+F3）。"
 
 msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview."
+"Open selected file in read-only viewer. Supports syntax highlighting, hex,"
+" images, markdown, and audio preview."
 msgstr ""
-"選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応"
-"しています。"
+"選択したファイルを読み取り専用ビューアで開きます。シンタックスハイライト、16進数、画像、Markdown、音声プレビューに対応しています。"
 
 msgid "Open selected file in viewer."
 msgstr "選択したファイルを内蔵ビューアで表示します。"
@@ -8182,23 +8597,25 @@ msgid "Opening file picker…"
 msgstr "ファイルピッカーを開いています…"
 
 msgid ""
-"Opens a floating panel with the ATBCmder icon.\nDrag the icon in"
-"to the Full Disk Access list in System Settings\nto grant permis"
-"sion without clicking [+]."
+"Opens a floating panel with the ATBCmder icon.\n"
+"Drag the icon into the Full Disk Access list in System Settings\n"
+"to grant permission without clicking [+]."
 msgstr ""
-"ATBCmder アイコンのあるフローティング パネルを開きます。\nシステム設定\nのフル ディスク アクセス リストにアイコ"
-"ンをドラッグすると、[+] をクリックせずに権限が付与されます。"
+"ATBCmder アイコンのあるフローティング パネルを開きます。\n"
+"システム設定\n"
+"のフル ディスク アクセス リストにアイコンをドラッグすると、[+] をクリックせずに権限が付与されます。"
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
-"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
-"ess.\nmacOS requires this permission to be enabled manually."
+"Opens macOS System Settings → Privacy & Security → Full Disk Access.\n"
+"macOS requires this permission to be enabled manually."
 msgstr ""
-"macOS システム設定 → プライバシーとセキュリティ → フルディスク アクセスを開きます。\nmacOS では、この権限を"
-"手動で有効にする必要があります。"
+"macOS システム設定 → プライバシーとセキュリティ → フルディスク アクセスを開きます。\n"
+"macOS では、この権限を手動で有効にする必要があります。"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-#: src/atbcmder/ui/split_link_dlg.py:152 src/atbcmder/ui/split_link_dlg.py:344
+#: src/atbcmder/ui/split_link_dlg.py:152
+#: src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
 msgstr "操作"
 
@@ -8326,7 +8743,8 @@ msgstr "その他のオプション"
 msgid "Other..."
 msgstr "その他…"
 
-#: src/atbcmder/ui/properties_dlg.py:106 src/atbcmder/ui/properties_dlg.py:227
+#: src/atbcmder/ui/properties_dlg.py:106
+#: src/atbcmder/ui/properties_dlg.py:227
 #: src/atbcmder/ui/quick_view_panel.py:145
 #: src/atbcmder/ui/quick_view_panel.py:270
 msgid "Others"
@@ -8338,7 +8756,8 @@ msgstr "アウトライン (Alt+O)"
 msgid "Outline (⌥O)"
 msgstr "アウトライン (⌥O)"
 
-#: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
+#: src/atbcmder/ui/split_link_dlg.py:181
+#: src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "出力先:"
 
@@ -8370,7 +8789,8 @@ msgstr "古いものを上書きする"
 msgid "Overwrite on extract by default"
 msgstr "デフォルトで抽出時に上書き"
 
-#: src/atbcmder/ui/properties_dlg.py:84 src/atbcmder/ui/properties_dlg.py:225
+#: src/atbcmder/ui/properties_dlg.py:84
+#: src/atbcmder/ui/properties_dlg.py:225
 #: src/atbcmder/ui/quick_view_panel.py:125
 #: src/atbcmder/ui/quick_view_panel.py:268 src/atbcmder/core/fs_model.py:74
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -8408,8 +8828,8 @@ msgid "Pack/Unpack"
 msgstr "梱包/開梱"
 
 msgid ""
-"Package manager download caches and build artifacts (may need re"
-"-downloading)"
+"Package manager download caches and build artifacts (may need re-"
+"downloading)"
 msgstr "パッケージ マネージャーのダウンロード キャッシュとビルド アーティファクト (再ダウンロードが必要な場合があります)"
 
 msgid "Packed"
@@ -8489,7 +8909,8 @@ msgstr "クリップボードから貼り付け"
 msgid "Paste from clipboard"
 msgstr "クリップボードから貼り付け"
 
-#: src/atbcmder/core/fs_model.py:75 src/atbcmder/ui/options/page_plugins.py:90
+#: src/atbcmder/core/fs_model.py:75
+#: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
 msgstr "パス"
@@ -8553,17 +8974,20 @@ msgid "Paused."
 msgstr "一時停止しました。"
 
 msgid ""
-"Perform byte-by-byte content comparison; slower, but catches dif"
-"fering files even if dates match"
+"Perform byte-by-byte content comparison; slower, but catches differing "
+"files even if dates match"
 msgstr "バイト単位でファイル内容を比較。少し時間はかかりますが、日付が一致していても違いを検出"
 
 msgid ""
-"Perform comprehensive content inspection and indexing across sub"
-"directories."
+"Perform comprehensive content inspection and indexing across "
+"subdirectories."
 msgstr "サブディレクトリ全体の詳細なコンテンツ検査と走査を実行します。"
 
 msgid "Permission Denied"
 msgstr "アクセスが拒否されました"
+
+msgid "Permission denied"
+msgstr "アクセス権がありません"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -8575,7 +8999,8 @@ msgstr "アクセスが許可されませんでした。"
 msgid "Permissions"
 msgstr "権限"
 
-#: src/atbcmder/ui/properties_dlg.py:67 src/atbcmder/ui/properties_dlg.py:223
+#: src/atbcmder/ui/properties_dlg.py:67
+#: src/atbcmder/ui/properties_dlg.py:223
 #: src/atbcmder/ui/quick_view_panel.py:112
 #: src/atbcmder/ui/quick_view_panel.py:266
 msgid "Permissions (UNIX)"
@@ -8628,17 +9053,21 @@ msgstr "再生中"
 msgid "Playlist (%d videos)"
 msgstr "プレイリスト (%d 個のビデオ)"
 
+msgid "Please check the search directory, file types, and time range."
+msgstr "検索先、ファイルの種類、期間を確認してください。"
+
 msgid ""
-"Please click 'Grant Access' at the bottom-right to authorize thi"
-"s directory:\n%s"
-msgstr "右下の「アクセスを許可」ボタンをそのままクリックして、このディレクトリを許可してください：\n%s"
+"Please click 'Grant Access' at the bottom-right to authorize this directory:\n"
+"%s"
+msgstr ""
+"右下の「アクセスを許可」ボタンをそのままクリックして、このディレクトリを許可してください：\n"
+"%s"
 
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "このショートカットを使用する前に、チュートリアルの手順に従ってください。"
 
 msgid ""
-"Please log in with browser to authorize your account before conn"
-"ecting."
+"Please log in with browser to authorize your account before connecting."
 msgstr "接続する前にブラウザでログインしてアカウントを認証してください。"
 
 msgid "Please select an item to move to Trash."
@@ -8649,8 +9078,8 @@ msgid "Please select files to rename first."
 msgstr "まずリネーム対象のファイルを選択してください。"
 
 msgid ""
-"Please select two files to compare (one in each panel, or two in"
-" the active panel)."
+"Please select two files to compare (one in each panel, or two in the "
+"active panel)."
 msgstr "比較する2つのファイルを選択してください (左右のパネルで各1つ、またはアクティブパネルで2つ)。"
 
 msgid "Please specify a destination file path."
@@ -8708,11 +9137,11 @@ msgid "Presets:"
 msgstr "プリセット:"
 
 msgid ""
-"Press %s or click the opposite panel to toggle active focus betw"
-"een the two panels (or use Commands → Swap Panels to swap them)."
+"Press %s or click the opposite panel to toggle active focus between the "
+"two panels (or use Commands → Swap Panels to swap them)."
 msgstr ""
-"%s を押すか、反対側のパネルをクリックして 2 つのパネル間でアクティブ フォーカスを切り替えます (または、コマンド → パ"
-"ネルの交換を使用してパネルを交換します)。"
+"%s を押すか、反対側のパネルをクリックして 2 つのパネル間でアクティブ フォーカスを切り替えます (または、コマンド → "
+"パネルの交換を使用してパネルを交換します)。"
 
 msgid "Press '/' to activate command mode."
 msgstr "'/' キーを押してコマンドモードをアクティブにします。"
@@ -8876,7 +9305,8 @@ msgstr "プログラム"
 msgid "Properties"
 msgstr "属性"
 
-#: src/atbcmder/ui/properties_dlg.py:28 src/atbcmder/ui/properties_dlg.py:217
+#: src/atbcmder/ui/properties_dlg.py:28
+#: src/atbcmder/ui/properties_dlg.py:217
 msgid "Properties - %s"
 msgstr "プロパティ - %s"
 
@@ -8890,6 +9320,9 @@ msgstr "プロパティ"
 
 msgid "Proportional"
 msgstr "縦横比を固定"
+
+msgid "Protected data"
+msgstr "保護されたデータ"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -9040,8 +9473,10 @@ msgid "Re-enter password to confirm"
 msgstr "確認のためパスワードを再入力"
 
 #: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
-#: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
-#: src/atbcmder/ui/properties_dlg.py:231 src/atbcmder/ui/properties_dlg.py:234
+#: src/atbcmder/ui/properties_dlg.py:108
+#: src/atbcmder/ui/properties_dlg.py:228
+#: src/atbcmder/ui/properties_dlg.py:231
+#: src/atbcmder/ui/properties_dlg.py:234
 #: src/atbcmder/ui/quick_view_panel.py:127
 #: src/atbcmder/ui/quick_view_panel.py:137
 #: src/atbcmder/ui/quick_view_panel.py:147
@@ -9067,7 +9502,8 @@ msgstr "スキャンの準備ができました"
 #: src/atbcmder/ui/archive_dlg.py:294 src/atbcmder/ui/archive_dlg.py:475
 #: src/atbcmder/ui/search_dlg.py:135 src/atbcmder/ui/search_dlg.py:272
 #: src/atbcmder/ui/sync_dirs_dlg.py:302 src/atbcmder/ui/sync_dirs_dlg.py:423
-#: src/atbcmder/ui/sync_dirs_dlg.py:453 src/atbcmder/ui/split_link_dlg.py:217
+#: src/atbcmder/ui/sync_dirs_dlg.py:453
+#: src/atbcmder/ui/split_link_dlg.py:217
 #: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
 msgstr "準備完了。"
@@ -9082,36 +9518,37 @@ msgstr "理由"
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "差分を再計算 (F5 / Ctrl+R)"
 
+msgid "Recent Changes"
+msgstr "最近の変更"
+
 msgid "Reclaimed: %1"
 msgstr "回収されました: %1"
 
 msgid ""
-"Recommended: One-click ticket to unlock all drives and folders a"
-"cross your Mac (/Volumes).\nSay goodbye to App Store sandbox pro"
-"mpts forever!"
+"Recommended: One-click ticket to unlock all drives and folders across your Mac (/Volumes).\n"
+"Say goodbye to App Store sandbox prompts forever!"
 msgstr ""
-"おすすめ：Mac 全体の全ドライブとフォルダを一発で解禁するパスポート (/Volumes)。\nこれでもう App Store"
-" サンドボックスの催促とはサヨナラ！"
+"おすすめ：Mac 全体の全ドライブとフォルダを一発で解禁するパスポート (/Volumes)。\n"
+"これでもう App Store サンドボックスの催促とはサヨナラ！"
 
 msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
+"Recommended: Permanently unlocks all drives and folders across the system (/Volumes).\n"
+"Bypasses the App Store sandbox so you won't be prompted again."
 msgstr ""
-"推奨：システム全体のすべてのドライブとフォルダへのアクセスを恒久的に許可します (/Volumes)。\nApp Store サ"
-"ンドボックスを迂回し、以降の再許可が不要になります。"
+"推奨：システム全体のすべてのドライブとフォルダへのアクセスを恒久的に許可します (/Volumes)。\n"
+"App Store サンドボックスを迂回し、以降の再許可が不要になります。"
 
 msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads, "
+"Documents, Pictures, etc.) in one click!"
 msgstr "おすすめ：デスクトップ、ダウンロード、書類、ピクチャなどホーム内の全フォルダをワンクリックで一括解放します！"
 
 msgid "Rectangle"
 msgstr "矩形"
 
 msgid ""
-"Recursively dive into all subdirectories to compare files across"
-" every nested level"
+"Recursively dive into all subdirectories to compare files across every "
+"nested level"
 msgstr "すべてのサブディレクトリを再帰的に巡回し、深い階層のファイルまで漏れなく比較"
 
 msgid "Redo"
@@ -9205,18 +9642,17 @@ msgid "Reload File"
 msgstr "ファイルを再読み込み"
 
 msgid ""
-"Reload current directory listing, file sizes, and storage inform"
-"ation."
+"Reload current directory listing, file sizes, and storage information."
 msgstr "現在のディレクトリ一覧、ファイルサイズ、ストレージ情報を再読み込みします。"
 
 msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
+"Reload directory contents, file attributes, and disk storage stats (macOS:"
+" Fn+F9)."
 msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みします（macOS: Fn+F9）。"
 
 msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts to reflect filesystem updates."
+"Reload directory contents, file attributes, and disk storage stats to "
+"reflect filesystem updates."
 msgstr "ディレクトリの内容、ファイル属性、ディスク容量の統計を再読み込みして最新状態を反映します。"
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
@@ -9239,8 +9675,7 @@ msgid "Remember password for this session"
 msgstr "このセッション中パスワードを記憶"
 
 msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
+"Remember this choice so that next time, the file opens directly in %s."
 msgstr "次回、ファイルが %s で直接開かれるように、この選択を覚えておいてください。"
 
 msgid "Remnant Path"
@@ -9280,6 +9715,10 @@ msgstr "名前の変更"
 #: src/atbcmder/ui/main_window.py:3504
 msgid "Rename '%s' to:"
 msgstr "「%s」の名前を次のように変更します:"
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "コピーの名前を変更"
 
 #: src/atbcmder/ui/multi_rename.py:305
 msgid "Rename Errors"
@@ -9531,8 +9970,12 @@ msgstr "右オープンドライブ"
 msgid "Right Size"
 msgstr "右のサイズ"
 
-msgid "Right directory does not exist:\n%s"
-msgstr "右側のディレクトリが存在しません:\n%s"
+msgid ""
+"Right directory does not exist:\n"
+"%s"
+msgstr ""
+"右側のディレクトリが存在しません:\n"
+"%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
@@ -9641,19 +10084,19 @@ msgstr "SMB VFS"
 
 #: src/atbcmder/ui/network_connection_dialog.py:159
 msgid ""
-"SMB connection requires a share name in Remote Path.\nExample: /"
-"NASPool or /share"
-msgstr "SMB 接続には、リモート パスに共有名が必要です。\n例: /NASPool または /share"
+"SMB connection requires a share name in Remote Path.\n"
+"Example: /NASPool or /share"
+msgstr ""
+"SMB 接続には、リモート パスに共有名が必要です。\n"
+"例: /NASPool または /share"
 
 msgid ""
-"SMB connection requires a share name in path (e.g. smb://%s/Shar"
-"eName)"
+"SMB connection requires a share name in path (e.g. smb://%s/ShareName)"
 msgstr "SMB 接続にはパスに共有名が必要です (例: smb://%s/ShareName)"
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
-"SMB connection requires a share name in path (e.g. smb://host/Sh"
-"areName)"
+"SMB connection requires a share name in path (e.g. smb://host/ShareName)"
 msgstr "SMB 接続にはパスに共有名が必要です (例: smb://host/ShareName)"
 
 msgid "SSH host key rejected for %s. Connection aborted."
@@ -9666,20 +10109,18 @@ msgid "Safe file operations (new folder, copy, move)"
 msgstr "安全なファイル操作 (新規フォルダー、コピー、移動)"
 
 msgid ""
-"Safe synchronization deletion is unavailable because this platfo"
-"rm does not support secure directory-relative operations. The it"
-"em was left at: %s"
+"Safe synchronization deletion is unavailable because this platform does "
+"not support secure directory-relative operations. The item was left at: %s"
 msgstr ""
-"このプラットフォームはディレクトリ相対の安全なファイル操作に対応していないため、安全な同期削除は利用できません。項目は次の場所に"
-"残されています: %s"
+"このプラットフォームはディレクトリ相対の安全なファイル操作に対応していないため、安全な同期削除は利用できません。項目は次の場所に残されています: "
+"%s"
 
 msgid ""
-"Safely scan and clean system caches, user logs, Xcode derived da"
-"ta, and trash. Inspect items before deletion via Tools → Clean S"
-"ystem..."
+"Safely scan and clean system caches, user logs, Xcode derived data, and "
+"trash. Inspect items before deletion via Tools → Clean System..."
 msgstr ""
-"システム キャッシュ、ユーザー ログ、Xcode 派生データ、ゴミ箱を安全にスキャンしてクリーンアップします。削除する前に、[ツ"
-"ール] → [システムのクリーンアップ...] で項目を検査します。"
+"システム キャッシュ、ユーザー ログ、Xcode 派生データ、ゴミ箱を安全にスキャンしてクリーンアップします。削除する前に、[ツール] → "
+"[システムのクリーンアップ...] で項目を検査します。"
 
 msgid "Save"
 msgstr "保存"
@@ -9687,7 +10128,8 @@ msgstr "保存"
 msgid "Save &All"
 msgstr "すべて保存"
 
-#: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
+#: src/atbcmder/ui/editor/window.py:179
+#: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "名前を付けて保存(&A)…"
 
@@ -9784,13 +10226,13 @@ msgid "Save Tabs to File"
 msgstr "タブをファイルに保存"
 
 msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
+"Save active tabs, open directories, and window layout, then cleanly quit "
+"the application (macOS: Fn+F10)."
 msgstr "アクティブなタブ、開いているディレクトリ、レイアウトを保存して終了します（macOS: Fn+F10）。"
 
 msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application."
+"Save active tabs, open directories, and window layout, then cleanly quit "
+"the application."
 msgstr "アクティブなタブ、開いているディレクトリ、ウィンドウレイアウトを保存してアプリケーションを終了します。"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
@@ -9880,13 +10322,19 @@ msgstr "そのままスキャン"
 msgid "Scan System"
 msgstr "システムをスキャン"
 
+msgid "Scan again before continuing."
+msgstr "再スキャンしてから続行してください。"
+
 msgid "Scan both directories and list all differences between them"
 msgstr "両方のディレクトリをスキャンしてすべてのファイル差分を一覧表示"
 
 msgid ""
-"Scan both directories to detect new, missing, identical, and mod"
-"ified files."
+"Scan both directories to detect new, missing, identical, and modified "
+"files."
 msgstr "両方のディレクトリをスキャンし、新規・欠落・同一・変更されたファイルを検出します。"
+
+msgid "Scan complete"
+msgstr "スキャン完了"
 
 msgid "Scan completed insights will appear here..."
 msgstr "スキャンが完了した分析情報がここに表示されます..."
@@ -9894,19 +10342,31 @@ msgstr "スキャンが完了した分析情報がここに表示されます...
 msgid "Scan completed. Select categories to clean."
 msgstr "スキャンが完了しました。クリーンアップするカテゴリを選択します。"
 
+msgid "Scan completed. Select items to clean."
+msgstr "スキャンが完了しました。削除する項目を選択してください。"
+
 msgid "Scan could not be started."
 msgstr "スキャンを開始できませんでした。"
 
+msgid "Scan incomplete"
+msgstr "スキャンは未完了です"
+
 msgid ""
-"Scan your system to identify reclaimable space from temporary ca"
-"ches, logs, and development artifacts."
+"Scan your system to identify reclaimable space from temporary caches, "
+"logs, and development artifacts."
 msgstr "システムをスキャンして、一時キャッシュ、ログ、開発成果物から再利用可能なスペースを特定します。"
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1 件をスキャン済み、ディスク上の使用量は %2"
 
 msgid "Scanning installed applications..."
 msgstr "インストールされているアプリケーションをスキャンしています..."
 
 msgid "Scanning system for cleanable files..."
 msgstr "システムをスキャンしてクリーン可能なファイルを探しています..."
+
+msgid "Scanning..."
+msgstr "スキャン中..."
 
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
@@ -9970,6 +10430,9 @@ msgstr "ブックマークを検索..."
 msgid "Search by name or PID..."
 msgstr "名前または PID で検索..."
 
+msgid "Search cancelled. Partial results are shown."
+msgstr "検索をキャンセルしました。取得済みの結果を表示しています。"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
 msgstr "検索ケース"
@@ -10020,6 +10483,9 @@ msgstr "ディレクトリ内を検索:"
 #: src/atbcmder/core/commands/dummy_i18n.py:293
 msgid "Search in files"
 msgstr "ファイル内の文字列を検索"
+
+msgid "Search names or paths..."
+msgstr "名前またはパスを検索..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10108,7 +10574,8 @@ msgstr "選択: %d 文字"
 msgid "Sel: %d chars (%s)"
 msgstr "選択: %d 文字 (%s)"
 
-#: src/atbcmder/ui/editor/window.py:226 src/atbcmder/ui/editor/window.py:1062
+#: src/atbcmder/ui/editor/window.py:226
+#: src/atbcmder/ui/editor/window.py:1062
 msgid "Select &All"
 msgstr "すべて選択(&A)"
 
@@ -10156,36 +10623,35 @@ msgid "Select Combined Destination"
 msgstr "結合後の保存先を選択"
 
 msgid ""
-"Select Commands → Directory Hotlist from the menu bar, click the"
-" star icon above the panel, or press %s to quickly bookmark and "
-"jump to frequently used directories."
+"Select Commands → Directory Hotlist from the menu bar, click the star icon"
+" above the panel, or press %s to quickly bookmark and jump to frequently "
+"used directories."
 msgstr ""
-"メニュー バーから [コマンド] → [ディレクトリ ホットリスト] を選択し、パネルの上の星アイコンをクリックするか、%s を"
-"押して、ブックマークをすばやく作成し、頻繁に使用するディレクトリにジャンプします。"
+"メニュー バーから [コマンド] → [ディレクトリ ホットリスト] を選択し、パネルの上の星アイコンをクリックするか、%s "
+"を押して、ブックマークをすばやく作成し、頻繁に使用するディレクトリにジャンプします。"
 
 msgid ""
-"Select Commands → Go to Parent Directory from the menu bar, pres"
-"s %s (or Backspace), or click the parent directory button [..] t"
-"o move up one folder level."
+"Select Commands → Go to Parent Directory from the menu bar, press %s (or "
+"Backspace), or click the parent directory button [..] to move up one "
+"folder level."
 msgstr ""
-"メニュー バーから [コマンド] → [親ディレクトリに移動] を選択し、%s (または Backspace) を押すか、親ディ"
-"レクトリ ボタン [..] をクリックして 1 つ上のフォルダ レベルに移動します。"
+"メニュー バーから [コマンド] → [親ディレクトリに移動] を選択し、%s (または Backspace) を押すか、親ディレクトリ ボタン "
+"[..] をクリックして 1 つ上のフォルダ レベルに移動します。"
 
 msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
+"Select Commands → History Back from the menu bar, click the back arrow on "
+"the toolbar, or press %s to return to previously visited directories."
 msgstr ""
-"メニュー バーから [コマンド] → [履歴に戻る] を選択するか、ツールバーの戻る矢印をクリックするか、%s を押して、前にア"
-"クセスしたディレクトリに戻ります。"
+"メニュー バーから [コマンド] → [履歴に戻る] を選択するか、ツールバーの戻る矢印をクリックするか、%s "
+"を押して、前にアクセスしたディレクトリに戻ります。"
 
 msgid ""
-"Select Commands → Show Directory History from the menu bar, clic"
-"k the history icon on the breadcrumb bar, or press %s to view an"
-"d jump directly to recent folders."
+"Select Commands → Show Directory History from the menu bar, click the "
+"history icon on the breadcrumb bar, or press %s to view and jump directly "
+"to recent folders."
 msgstr ""
-"メニュー バーから [コマンド] → [ディレクトリ履歴の表示] を選択し、ブレッドクラム バーの履歴アイコンをクリックするか、"
-"%s を押して、最近使用したフォルダーを表示して直接ジャンプします。"
+"メニュー バーから [コマンド] → [ディレクトリ履歴の表示] を選択し、ブレッドクラム バーの履歴アイコンをクリックするか、%s "
+"を押して、最近使用したフォルダーを表示して直接ジャンプします。"
 
 #: src/atbcmder/ui/archive_dlg.py:343
 msgid "Select Destination Directory"
@@ -10203,59 +10669,55 @@ msgid "Select Everything"
 msgstr "すべてを選択"
 
 msgid ""
-"Select Favorites → Save current tabs to a New Favorite Tabs from"
-" the menu bar, press %s, or right-click any tab to bookmark the "
-"current tab layout as a favorite group."
+"Select Favorites → Save current tabs to a New Favorite Tabs from the menu "
+"bar, press %s, or right-click any tab to bookmark the current tab layout "
+"as a favorite group."
 msgstr ""
-"メニュー バーから [お気に入り] → [現在のタブを新しいお気に入りタブに保存] を選択し、%s を押すか、任意のタブを右クリ"
-"ックして、現在のタブ レイアウトをお気に入りグループとしてブックマークします。"
+"メニュー バーから [お気に入り] → [現在のタブを新しいお気に入りタブに保存] を選択し、%s を押すか、任意のタブを右クリックして、現在のタブ"
+" レイアウトをお気に入りグループとしてブックマークします。"
 
 msgid ""
-"Select File → Copy from the menu bar, or press %s to copy select"
-"ed files or directories from the active panel directly into the "
-"destination panel."
+"Select File → Copy from the menu bar, or press %s to copy selected files "
+"or directories from the active panel directly into the destination panel."
 msgstr ""
-"メニュー バーから [ファイル] → [コピー] を選択するか、%s を押して、選択したファイルまたはディレクトリをアクティブな"
-"パネルからコピー先のパネルに直接コピーします。"
+"メニュー バーから [ファイル] → [コピー] を選択するか、%s "
+"を押して、選択したファイルまたはディレクトリをアクティブなパネルからコピー先のパネルに直接コピーします。"
 
 msgid ""
-"Select File → Create Directory from the menu bar, or press %s to"
-" create a new folder in the active directory (or Shift+F4 for a "
-"new text file)."
+"Select File → Create Directory from the menu bar, or press %s to create a "
+"new folder in the active directory (or Shift+F4 for a new text file)."
 msgstr ""
-"メニュー バーから [ファイル] → [ディレクトリの作成] を選択するか、%s を押してアクティブ ディレクトリに新しいフォル"
-"ダを作成します (新しいテキスト ファイルの場合は Shift+F4)。"
+"メニュー バーから [ファイル] → [ディレクトリの作成] を選択するか、%s を押してアクティブ ディレクトリに新しいフォルダを作成します "
+"(新しいテキスト ファイルの場合は Shift+F4)。"
 
 msgid ""
-"Select File → Delete from the menu bar, or press %s to move sele"
-"cted files to the Trash (or Shift+F8 to permanently delete)."
+"Select File → Delete from the menu bar, or press %s to move selected files"
+" to the Trash (or Shift+F8 to permanently delete)."
 msgstr ""
-"メニュー バーから [ファイル] → [削除] を選択するか、%s を押して選択したファイルをゴミ箱に移動します (または Sh"
-"ift+F8 を押して完全に削除します)。"
+"メニュー バーから [ファイル] → [削除] を選択するか、%s を押して選択したファイルをゴミ箱に移動します (または Shift+F8 "
+"を押して完全に削除します)。"
 
 msgid ""
-"Select File → Edit from the menu bar, or press %s to open the in"
-"tegrated code and text editor with syntax highlighting, line num"
-"bers, and search."
+"Select File → Edit from the menu bar, or press %s to open the integrated "
+"code and text editor with syntax highlighting, line numbers, and search."
 msgstr ""
-"メニュー バーから [ファイル] → [編集] を選択するか、%s を押して、構文の強調表示、行番号、検索を備えた統合コードおよ"
-"びテキスト エディターを開きます。"
+"メニュー バーから [ファイル] → [編集] を選択するか、%s を押して、構文の強調表示、行番号、検索を備えた統合コードおよびテキスト "
+"エディターを開きます。"
 
 msgid ""
-"Select File → Move from the menu bar, or press %s to move select"
-"ed items to the opposite panel (or File → Rename / Shift+F6 to r"
-"ename in-place)."
+"Select File → Move from the menu bar, or press %s to move selected items "
+"to the opposite panel (or File → Rename / Shift+F6 to rename in-place)."
 msgstr ""
-"メニュー バーから [ファイル] → [移動] を選択するか、%s を押して選択した項目を反対側のパネルに移動します (または、"
-"ファイル → 名前変更 / Shift+F6 を押してその場で名前を変更します)。"
+"メニュー バーから [ファイル] → [移動] を選択するか、%s を押して選択した項目を反対側のパネルに移動します (または、ファイル → "
+"名前変更 / Shift+F6 を押してその場で名前を変更します)。"
 
 msgid ""
-"Select File → View from the menu bar, or press %s to open the bu"
-"ilt-in Universal Viewer for previewing text, images, media, PDFs"
-", markdown, sqlite, and raw hex."
+"Select File → View from the menu bar, or press %s to open the built-in "
+"Universal Viewer for previewing text, images, media, PDFs, markdown, "
+"sqlite, and raw hex."
 msgstr ""
-"メニュー バーから [ファイル] → [表示] を選択するか、%s を押して、テキスト、画像、メディア、PDF、マークダウン、s"
-"qlite、および raw hex をプレビューするための組み込みのユニバーサル ビューアを開きます。"
+"メニュー バーから [ファイル] → [表示] を選択するか、%s を押して、テキスト、画像、メディア、PDF、マークダウン、sqlite、および "
+"raw hex をプレビューするための組み込みのユニバーサル ビューアを開きます。"
 
 msgid "Select Folder to Exclude"
 msgstr "除外するフォルダーを選択してください"
@@ -10304,70 +10766,66 @@ msgid "Select Search Start Directory"
 msgstr "検索開始フォルダーを選択"
 
 msgid ""
-"Select Show → Flat view from the menu bar, click the flat view b"
-"utton on the toolbar, or press %s to display all files in all su"
-"bdirectories as a single unified list."
+"Select Show → Flat view from the menu bar, click the flat view button on "
+"the toolbar, or press %s to display all files in all subdirectories as a "
+"single unified list."
 msgstr ""
-"メニュー バーから [表示] → [フラット ビュー] を選択し、ツールバーのフラット ビュー ボタンをクリックするか、%s を"
-"押して、すべてのサブディレクトリ内のすべてのファイルを単一の統合リストとして表示します。"
+"メニュー バーから [表示] → [フラット ビュー] を選択し、ツールバーのフラット ビュー ボタンをクリックするか、%s "
+"を押して、すべてのサブディレクトリ内のすべてのファイルを単一の統合リストとして表示します。"
 
 msgid ""
-"Select Show → Full from the menu bar, click the list icon on the"
-" toolbar, or press %s for full file metadata including size, dat"
-"e, permissions, and attributes."
+"Select Show → Full from the menu bar, click the list icon on the toolbar, "
+"or press %s for full file metadata including size, date, permissions, and "
+"attributes."
 msgstr ""
-"メニュー バーから [表示] → [完全] を選択するか、ツールバーのリスト アイコンをクリックするか、%s を押して、サイズ、"
-"日付、権限、属性を含む完全なファイル メタデータを表示します。"
+"メニュー バーから [表示] → [完全] を選択するか、ツールバーのリスト アイコンをクリックするか、%s "
+"を押して、サイズ、日付、権限、属性を含む完全なファイル メタデータを表示します。"
 
 msgid ""
-"Select Show → Horizontal Panels Mode from the menu bar, or click"
-" the layout toggle icon on the toolbar to switch between side-by"
-"-side and top-and-bottom dual-panel split layouts."
+"Select Show → Horizontal Panels Mode from the menu bar, or click the "
+"layout toggle icon on the toolbar to switch between side-by-side and top-"
+"and-bottom dual-panel split layouts."
 msgstr ""
-"メニューバーから「表示」→「水平パネルモード」を選択するか、ツールバーのレイアウト切り替えアイコンをクリックして、横並びと上下の"
-"デュアルパネル分割レイアウトを切り替えます。"
+"メニューバーから「表示」→「水平パネルモード」を選択するか、ツールバーのレイアウト切り替えアイコンをクリックして、横並びと上下のデュアルパネル分割レイアウトを切り替えます。"
 
 msgid ""
-"Select Show → Thumbnails view from the menu bar, click the thumb"
-"nail icon on the toolbar, or press %s to preview pictures, video"
-"s, and documents."
+"Select Show → Thumbnails view from the menu bar, click the thumbnail icon "
+"on the toolbar, or press %s to preview pictures, videos, and documents."
 msgstr ""
 "メニュー バーから [表示] → [サムネイル ビュー] を選択するか、ツールバーのサムネイル アイコンをクリックするか、%s "
 "を押して画像、ビデオ、ドキュメントをプレビューします。"
 
 msgid ""
-"Select Show → Tree View (Replace) from the menu bar, or press %s"
-" to inspect and navigate nested directory hierarchies with ease "
-"in the active panel."
+"Select Show → Tree View (Replace) from the menu bar, or press %s to "
+"inspect and navigate nested directory hierarchies with ease in the active "
+"panel."
 msgstr ""
-"メニュー バーから [表示] → [ツリー ビュー (置換)] を選択するか、%s を押して、アクティブなパネルでネストされたデ"
-"ィレクトリ階層を簡単に検査および移動できます。"
+"メニュー バーから [表示] → [ツリー ビュー (置換)] を選択するか、%s "
+"を押して、アクティブなパネルでネストされたディレクトリ階層を簡単に検査および移動できます。"
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:480
 msgid "Select Subtitle File"
 msgstr "字幕ファイルの選択"
 
 msgid ""
-"Select Tabs → Close Tab from the menu bar, press %s, or middle-c"
-"lick a tab header to close the current tab. The last remaining t"
-"ab cannot be closed."
+"Select Tabs → Close Tab from the menu bar, press %s, or middle-click a tab"
+" header to close the current tab. The last remaining tab cannot be closed."
 msgstr ""
-"メニュー バーから [タブ] → [タブを閉じる] を選択し、%s を押すか、タブ ヘッダーを中クリックして現在のタブを閉じます"
-"。最後に残ったタブを閉じることができません。"
+"メニュー バーから [タブ] → [タブを閉じる] を選択し、%s を押すか、タブ "
+"ヘッダーを中クリックして現在のタブを閉じます。最後に残ったタブを閉じることができません。"
 
 msgid ""
-"Select Tabs → New Tab from the menu bar, press %s, or double-cli"
-"ck the tab strip to open a new folder tab."
+"Select Tabs → New Tab from the menu bar, press %s, or double-click the tab"
+" strip to open a new folder tab."
 msgstr ""
-"メニュー バーから [タブ] → [新しいタブ] を選択し、%s を押すか、タブ ストリップをダブルクリックして、新しいフォルダ"
-" タブを開きます。"
+"メニュー バーから [タブ] → [新しいタブ] を選択し、%s を押すか、タブ ストリップをダブルクリックして、新しいフォルダ タブを開きます。"
 
 msgid ""
-"Select Tabs → Switch to Next Tab from the menu bar, press %s, or"
-" click any tab header to cycle through open folder tabs."
+"Select Tabs → Switch to Next Tab from the menu bar, press %s, or click any"
+" tab header to cycle through open folder tabs."
 msgstr ""
-"メニュー バーから [タブ] → [次のタブに切り替える] を選択し、%s を押すか、任意のタブ ヘッダーをクリックして、開いて"
-"いるフォルダー タブを順番に切り替えます。"
+"メニュー バーから [タブ] → [次のタブに切り替える] を選択し、%s を押すか、任意のタブ ヘッダーをクリックして、開いているフォルダー "
+"タブを順番に切り替えます。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:296
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -10523,8 +10981,8 @@ msgid "Send Selected via Email"
 msgstr "選択したものを電子メールで送信"
 
 msgid ""
-"Send all search results into the active file panel as a virtual "
-"search result list."
+"Send all search results into the active file panel as a virtual search "
+"result list."
 msgstr "すべての検索結果をアクティブなパネルに仮想ファイル一覧として転送します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
@@ -11044,8 +11502,8 @@ msgid "Show hidden path segments"
 msgstr "非表示のパスセグメントを表示"
 
 msgid ""
-"Show items with conflicts (like file vs directory) or manually s"
-"kipped entries"
+"Show items with conflicts (like file vs directory) or manually skipped "
+"entries"
 msgstr "ファイルとフォルダーの不一致などの競合項目や、スキップ設定された項目を表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
@@ -11107,8 +11565,8 @@ msgstr "垂直ツールバーを表示 (再起動が必要)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:619
 msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
+"Show vertical toolbar between file panels. Requires restarting ATBCmder to"
+" take effect."
 msgstr "左右のファイルパネル間に垂直ツールバーを表示します。変更は ATBCmder 再起動後に反映されます。"
 
 msgid "Show/Hide &Function Key Buttons"
@@ -11257,11 +11715,18 @@ msgstr "片側のみ"
 msgid "Size"
 msgstr "サイズ"
 
+msgid "Size on disk"
+msgstr "ディスク使用量"
+
 #: src/atbcmder/ui/main_window.py:5543
 msgid "Size range: %d to %d bytes"
 msgstr "サイズ範囲: %d ～ %d バイト"
 
-#: src/atbcmder/ui/properties_dlg.py:57 src/atbcmder/ui/properties_dlg.py:220
+msgid "Size unit"
+msgstr "サイズの単位"
+
+#: src/atbcmder/ui/properties_dlg.py:57
+#: src/atbcmder/ui/properties_dlg.py:220
 #: src/atbcmder/ui/quick_view_panel.py:96
 #: src/atbcmder/ui/quick_view_panel.py:263
 msgid "Size:"
@@ -11302,6 +11767,11 @@ msgstr "スライド %d / %d"
 msgid "Slide Number"
 msgstr "スライド番号"
 
+msgid ""
+"Smaller files do not match; folder sizes still include all contents. 1 KB "
+"= 1024 bytes."
+msgstr "小さいファイルは検索対象外です。フォルダーのサイズにはすべての内容を含みます。1 KB = 1024 バイト。"
+
 msgid "Smart"
 msgstr "スマート"
 
@@ -11318,6 +11788,9 @@ msgstr "スナップショットが保存およびコピーされました"
 
 msgid "Soft Enhance"
 msgstr "ソフト補正"
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "一部の項目を読み取れませんでした。フォルダーのサイズは確認できた最小値です。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:443
 msgid "Sort By..."
@@ -11484,16 +11957,19 @@ msgstr "速度: 該当なし"
 msgid "Spl&it File..."
 msgstr "ファイルを分割(&I)…"
 
-#: src/atbcmder/ui/split_link_dlg.py:144 src/atbcmder/ui/split_link_dlg.py:343
+#: src/atbcmder/ui/split_link_dlg.py:144
+#: src/atbcmder/ui/split_link_dlg.py:343
 msgid "Split / Combine Files"
 msgstr "ファイルの分割/結合"
 
-#: src/atbcmder/ui/split_link_dlg.py:154 src/atbcmder/ui/split_link_dlg.py:345
+#: src/atbcmder/ui/split_link_dlg.py:154
+#: src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/options/page_hotkeys.py:456
 msgid "Split File"
 msgstr "分割ファイル"
 
-#: src/atbcmder/ui/split_link_dlg.py:187 src/atbcmder/ui/split_link_dlg.py:350
+#: src/atbcmder/ui/split_link_dlg.py:187
+#: src/atbcmder/ui/split_link_dlg.py:350
 msgid "Split Settings"
 msgstr "分割設定"
 
@@ -11539,7 +12015,8 @@ msgstr "スプレッドシート"
 
 #: src/atbcmder/ui/archive_dlg.py:301 src/atbcmder/ui/archive_dlg.py:476
 #: src/atbcmder/ui/copy_dialog.py:126 src/atbcmder/ui/copy_dialog.py:374
-#: src/atbcmder/ui/split_link_dlg.py:224 src/atbcmder/ui/split_link_dlg.py:368
+#: src/atbcmder/ui/split_link_dlg.py:224
+#: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
 msgstr "開始"
@@ -11564,6 +12041,9 @@ msgstr "同期を開始"
 msgid "Start Tour"
 msgstr "ツアーを開始する"
 
+msgid "Start time:"
+msgstr "開始日時："
+
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "起動/シャットダウン"
@@ -11586,11 +12066,12 @@ msgid "Step:"
 msgstr "ステップ:"
 
 #: src/atbcmder/ui/terminal_widget.py:74
-#: src/atbcmder/ui/terminal_widget.py:152 src/atbcmder/ui/checksum_dlg.py:111
-#: src/atbcmder/ui/checksum_dlg.py:263 src/atbcmder/ui/archive_dlg.py:303
-#: src/atbcmder/ui/archive_dlg.py:477 src/atbcmder/ui/search_dlg.py:144
-#: src/atbcmder/ui/search_dlg.py:274 src/atbcmder/ui/sync_dirs_dlg.py:316
-#: src/atbcmder/ui/sync_dirs_dlg.py:456 src/atbcmder/ui/split_link_dlg.py:226
+#: src/atbcmder/ui/terminal_widget.py:152
+#: src/atbcmder/ui/checksum_dlg.py:111 src/atbcmder/ui/checksum_dlg.py:263
+#: src/atbcmder/ui/archive_dlg.py:303 src/atbcmder/ui/archive_dlg.py:477
+#: src/atbcmder/ui/search_dlg.py:144 src/atbcmder/ui/search_dlg.py:274
+#: src/atbcmder/ui/sync_dirs_dlg.py:316 src/atbcmder/ui/sync_dirs_dlg.py:456
+#: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
 msgstr "停止"
@@ -11608,6 +12089,9 @@ msgstr "停止コピー"
 
 msgid "Stopping operation…"
 msgstr "処理を停止しています…"
+
+msgid "Stopping search before moving to Trash..."
+msgstr "検索を停止してからゴミ箱に移動します..."
 
 msgid "Storage Volumes"
 msgstr "ストレージボリューム"
@@ -11639,8 +12123,8 @@ msgid "Stretch only large images"
 msgstr "大きな画像のみを引き伸ばす"
 
 msgid ""
-"Strict mirror from Left to Right: right-only files will be delet"
-"ed, and newer right files will not overwrite left"
+"Strict mirror from Left to Right: right-only files will be deleted, and "
+"newer right files will not overwrite left"
 msgstr "左を基準にした一方向ミラーリング。右側のみのファイルは削除され、右側が新しくても左側には逆流しません"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
@@ -11722,8 +12206,7 @@ msgid "Swap Panels"
 msgstr "パネルを入れ替え"
 
 msgid ""
-"Swap directories, tabs, and selection state between left and rig"
-"ht panels."
+"Swap directories, tabs, and selection state between left and right panels."
 msgstr "左右のパネルのディレクトリ、タブ、選択状態を入れ替えます。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
@@ -11741,8 +12224,8 @@ msgid "Switch Between Tabs"
 msgstr "タブ間の切り替え"
 
 msgid ""
-"Switch the panel to this mounted disk or volume. Displays free s"
-"pace indicator."
+"Switch the panel to this mounted disk or volume. Displays free space "
+"indicator."
 msgstr "このマウントされたディスクまたはボリュームにパネルを切り替えます。空き容量インジケーターを表示します。"
 
 #: src/atbcmder/ui/main_window.py:1663
@@ -11844,13 +12327,12 @@ msgid "Synchronize directories"
 msgstr "ディレクトリを同期する"
 
 msgid ""
-"Synchronize the opposite panel directory to match the current ac"
-"tive panel."
+"Synchronize the opposite panel directory to match the current active "
+"panel."
 msgstr "反対側パネルのディレクトリをアクティブパネルと同じパスに同期します。"
 
 msgid ""
-"Synchronize the opposite panel's directory into the current acti"
-"ve panel."
+"Synchronize the opposite panel's directory into the current active panel."
 msgstr "反対側パネルのディレクトリパスを現在のアクティブパネルに同期します。"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:465
@@ -11889,17 +12371,27 @@ msgid "System Overview"
 msgstr "システム概要"
 
 msgid ""
-"System Settings has been opened.\n\nSteps:\n  1. In the Full Dis"
-"k Access list, find ATBCmder.\n     (If it is not listed, click "
-"the [+] button and add it manually.)\n  2. Toggle the switch nex"
-"t to ATBCmder to ON.\n  3. Close System Settings.\n  4. Quit ATB"
-"Cmder completely and relaunch it.\n\nFull Disk Access takes effe"
-"ct only after restarting the app."
+"System Settings has been opened.\n"
+"\n"
+"Steps:\n"
+"  1. In the Full Disk Access list, find ATBCmder.\n"
+"     (If it is not listed, click the [+] button and add it manually.)\n"
+"  2. Toggle the switch next to ATBCmder to ON.\n"
+"  3. Close System Settings.\n"
+"  4. Quit ATBCmder completely and relaunch it.\n"
+"\n"
+"Full Disk Access takes effect only after restarting the app."
 msgstr ""
-"システム設定が開きました。\n\n手順:\n1. [フル ディスク アクセス] リストで、ATBCmder を見つけます。\n("
-"リストにない場合は、[+] ボタンをクリックして手動で追加します。)\n2. ATBCmder の横にあるスイッチを ON に切"
-"り替えます。\n3. システム設定を閉じます。\n4. ATBCmder を完全に終了し、再起動します。\n\nフル ディスク "
-"アクセスは、アプリを再起動した後にのみ有効になります。"
+"システム設定が開きました。\n"
+"\n"
+"手順:\n"
+"1. [フル ディスク アクセス] リストで、ATBCmder を見つけます。\n"
+"(リストにない場合は、[+] ボタンをクリックして手動で追加します。)\n"
+"2. ATBCmder の横にあるスイッチを ON に切り替えます。\n"
+"3. システム設定を閉じます。\n"
+"4. ATBCmder を完全に終了し、再起動します。\n"
+"\n"
+"フル ディスク アクセスは、アプリを再起動した後にのみ有効になります。"
 
 msgid "System Status"
 msgstr "システムステータス"
@@ -11916,16 +12408,23 @@ msgstr "システムステータス..."
 msgid "System Tools & Maintenance"
 msgstr "システムツールとメンテナンス"
 
+msgid "System and other items"
+msgstr "システムとその他の項目"
+
 msgid "System status monitor"
 msgstr "システム状態モニター"
 
 msgid ""
-"System status monitor hidden. Re-enable via View menu or toolbar"
-" right-click."
+"System status monitor hidden. Re-enable via View menu or toolbar right-"
+"click."
 msgstr "システムステータスモニターが非表示になりました。[表示] メニューまたはツールバー右クリックで再有効化できます。"
 
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr "システム ツール (診断、ディスク分析、クリーナー、アンインストーラー)"
+
+msgid ""
+"System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "システムツールを利用できません。ATBCmder をインストールまたは更新して再試行してください。"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -11999,8 +12498,8 @@ msgid "Tail mode active (auto-refresh)"
 msgstr "追尾モード有効 (自動更新)"
 
 msgid ""
-"Take a quick 2-minute tour to learn the essential dual-panel ope"
-"rations and shortcuts."
+"Take a quick 2-minute tour to learn the essential dual-panel operations "
+"and shortcuts."
 msgstr "2 分間の簡単なツアーに参加して、重要なデュアルパネル操作とショートカットを学びましょう。"
 
 #: src/atbcmder/ui/main_window.py:1455
@@ -12107,29 +12606,45 @@ msgstr "テキストファイル (*.txt);;すべてのファイル (*)"
 msgid "Text Watermark"
 msgstr "テキスト透かし"
 
-msgid ""
-"The 'keyring' module is not available. OAuth tokens cannot be sa"
-"ved securely. Install it with: pip install keyring"
-msgstr ""
-"「キーリング」モジュールは使用できません。 OAuth トークンは安全に保存できません。 pip install キーリングでイ"
-"ンストールします。"
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "その名前はすでに使われています。別の名前を指定してください。"
 
 msgid ""
-"The authenticity of host '{host}' cannot be established.\n\nKey "
-"type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
-"d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
+"The 'keyring' module is not available. OAuth tokens cannot be saved "
+"securely. Install it with: pip install keyring"
 msgstr ""
-"ホスト「{host}」の信頼性を確立できません。\n\nキーのタイプ: {key_type}\n指紋: {fp}\n\nこのホス"
-"トに接続して信頼しますか?\nキーは ~/.ssh/known_hosts に保存されます。"
+"「キーリング」モジュールは使用できません。 OAuth トークンは安全に保存できません。 pip install キーリングでインストールします。"
 
 msgid ""
-"The backup file will contain UNENCRYPTED connection passwords an"
-"d cloud tokens.\n\nAnyone with access to this file will be able "
-"to read these credentials.\n\nAre you sure you want to proceed w"
-"ithout password protection?"
+"The authenticity of host '{host}' cannot be established.\n"
+"\n"
+"Key type: {key_type}\n"
+"Fingerprint: {fp}\n"
+"\n"
+"Do you want to connect and trust this host?\n"
+"The key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"バックアップファイルには暗号化されていない接続パスワードやクラウドトークンが含まれます。\n\nこのファイルにアクセスできる人は"
-"誰でもこれらの認証情報を読み取ることができます。\n\nパスワード保護なしで続行してもよろしいですか？"
+"ホスト「{host}」の信頼性を確立できません。\n"
+"\n"
+"キーのタイプ: {key_type}\n"
+"指紋: {fp}\n"
+"\n"
+"このホストに接続して信頼しますか?\n"
+"キーは ~/.ssh/known_hosts に保存されます。"
+
+msgid ""
+"The backup file will contain UNENCRYPTED connection passwords and cloud tokens.\n"
+"\n"
+"Anyone with access to this file will be able to read these credentials.\n"
+"\n"
+"Are you sure you want to proceed without password protection?"
+msgstr ""
+"バックアップファイルには暗号化されていない接続パスワードやクラウドトークンが含まれます。\n"
+"\n"
+"このファイルにアクセスできる人は誰でもこれらの認証情報を読み取ることができます。\n"
+"\n"
+"パスワード保護なしで続行してもよろしいですか？"
 
 msgid "The comparison list is currently empty."
 msgstr "比較リストは現在空です。"
@@ -12143,36 +12658,50 @@ msgstr "ドキュメント '%s' はパスワードで保護されています。
 
 #: src/atbcmder/ui/editor/window.py:505
 msgid ""
-"The document contains characters that cannot be encoded in %(enc"
-"oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
-"as UTF-8) before saving."
+"The document contains characters that cannot be encoded in %(encoding)s:\n"
+"%(error)s\n"
+"\n"
+"Please choose a different encoding (such as UTF-8) before saving."
 msgstr ""
-"ドキュメントには、%(encoding)s でエンコードできない文字が含まれています:\n%(エラー)s\n\n保存する前に、別"
-"のエンコード (UTF-8 など) を選択してください。"
+"ドキュメントには、%(encoding)s でエンコードできない文字が含まれています:\n"
+"%(エラー)s\n"
+"\n"
+"保存する前に、別のエンコード (UTF-8 など) を選択してください。"
 
 msgid ""
-"The encryption passwords you entered do not match. Please re-ent"
-"er them."
+"The encryption passwords you entered do not match. Please re-enter them."
 msgstr "入力された暗号化パスワードが一致しません。再入力してください。"
 
-msgid ""
-"The left and right directories must be separate trees. Neither d"
-"irectory may contain the other."
-msgstr "左右のディレクトリは別々のツリーにしてください。どちらも相手を内包できません。"
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "選択後に項目が変更されました。再検索してからやり直してください。"
 
 msgid ""
-"The paths or comparison settings changed. Compare again before s"
-"ynchronizing."
+"The left and right directories must be separate trees. Neither directory "
+"may contain the other."
+msgstr "左右のディレクトリは別々のツリーにしてください。どちらも相手を内包できません。"
+
+msgid "The path no longer exists: %s"
+msgstr "このパスは存在しなくなりました：%s"
+
+msgid ""
+"The paths or comparison settings changed. Compare again before "
+"synchronizing."
 msgstr "パスまたは比較設定が変更されました。再比較してから同期してください。"
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "スキャンを完了できませんでした。システムツールを更新して再試行してください。"
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
-"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
-"xternal application requires extracting them to a temporary fold"
-"er first.\n\nDo you want to extract and continue?"
+"The selected %d virtual file(s) total %.1f MB.\n"
+"Dragging to an external application requires extracting them to a temporary folder first.\n"
+"\n"
+"Do you want to extract and continue?"
 msgstr ""
-"選択した %d 個の仮想ファイルの合計は %.1f MB です。\n外部アプリケーションにドラッグするには、まずそれらを一時フォ"
-"ルダーに抽出する必要があります。\n\n抽出して続行しますか?"
+"選択した %d 個の仮想ファイルの合計は %.1f MB です。\n"
+"外部アプリケーションにドラッグするには、まずそれらを一時フォルダーに抽出する必要があります。\n"
+"\n"
+"抽出して続行しますか?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "選択した項目「%1」は存在しません。"
@@ -12181,33 +12710,45 @@ msgstr "選択した項目「%1」は存在しません。"
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
-msgstr "ショートカット '%s' は、このコンテキストで既に '%s' に割り当てられています。\n上書きしますか？"
+msgstr ""
+"ショートカット '%s' は、このコンテキストで既に '%s' に割り当てられています。\n"
+"上書きしますか？"
 
 #: src/atbcmder/ui/main_window.py:220
 msgid ""
-"The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
-"e permanently deleted and cannot be recovered.\n\nDo you want to"
-" permanently delete this item?"
+"The volume does not have a Trash (recycle bin).\n"
+"\n"
+"\"%s\" will be permanently deleted and cannot be recovered.\n"
+"\n"
+"Do you want to permanently delete this item?"
 msgstr ""
-"このボリュームにはゴミ箱がありません。\n\n\"%s\" は完全に削除され、復元できなくなります。\n\nこの項目を完全に削除"
-"してもよろしいですか？"
+"このボリュームにはゴミ箱がありません。\n"
+"\n"
+"\"%s\" は完全に削除され、復元できなくなります。\n"
+"\n"
+"この項目を完全に削除してもよろしいですか？"
 
 #: src/atbcmder/ui/main_window.py:5850
 msgid ""
-"There are %d file operation(s) still in progress.\n\nAre you sur"
-"e you want to interrupt and exit?"
-msgstr "%d 個のファイル操作がまだ進行中です。\n\n中断して終了してもよろしいですか?"
+"There are %d file operation(s) still in progress.\n"
+"\n"
+"Are you sure you want to interrupt and exit?"
+msgstr ""
+"%d 個のファイル操作がまだ進行中です。\n"
+"\n"
+"中断して終了してもよろしいですか?"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
 msgid "This PDF document is password-protected. Please enter the password:"
 msgstr "この PDF ドキュメントはパスワードで保護されています。パスワードを入力してください:"
 
 msgid ""
-"This backup contains password-encrypted Keychain credentials.\nE"
-"nter password to decrypt and restore credentials\n(or click Canc"
-"el to skip credentials and restore only XML settings):"
+"This backup contains password-encrypted Keychain credentials.\n"
+"Enter password to decrypt and restore credentials\n"
+"(or click Cancel to skip credentials and restore only XML settings):"
 msgstr ""
-"このバックアップには暗号化されたキーチェーン認証情報が含まれています。\n復号して復元するためのパスワードを入力してください\n"
+"このバックアップには暗号化されたキーチェーン認証情報が含まれています。\n"
+"復号して復元するためのパスワードを入力してください\n"
 "(または「キャンセル」をクリックして認証情報をスキップしXML設定のみ復元):"
 
 msgid "Thumbnail View"
@@ -12502,8 +13043,8 @@ msgid "Transfer completed successfully"
 msgstr "転送が正常に完了しました"
 
 msgid ""
-"Transfer, update, and delete files to mirror or synchronize dire"
-"ctories based on comparison results."
+"Transfer, update, and delete files to mirror or synchronize directories "
+"based on comparison results."
 msgstr "比較結果に基づいてファイルの転送・更新・削除を行い、ディレクトリをミラーまたは同期します。"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
@@ -12594,13 +13135,12 @@ msgid "Type"
 msgstr "種類"
 
 msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
+"Type any matching letters directly in the panel, select Commands → Quick "
+"Search from the menu bar, or press %s to instantly jump focus to the first"
+" matching file. Press Esc to close the search bar."
 msgstr ""
-"一致する文字をパネルに直接入力するか、メニュー バーから [コマンド] → [クイック検索] を選択するか、%s を押すと、最初"
-"に一致するファイルにフォーカスが即座に移動します。 Esc キーを押して検索バーを閉じます。"
+"一致する文字をパネルに直接入力するか、メニュー バーから [コマンド] → [クイック検索] を選択するか、%s "
+"を押すと、最初に一致するファイルにフォーカスが即座に移動します。 Esc キーを押して検索バーを閉じます。"
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr "種類の競合は同期前に明示的な確認が必要です。"
@@ -12651,7 +13191,11 @@ msgstr "選択を元に戻す"
 msgid "Unencrypted Credentials Warning"
 msgstr "非暗号化認証情報の警告"
 
-#: src/atbcmder/ui/editor/window.py:238 src/atbcmder/ui/editor/window.py:1064
+msgid "Unidentified caches"
+msgstr "所有元が不明なキャッシュ"
+
+#: src/atbcmder/ui/editor/window.py:238
+#: src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"
 msgstr "インデントを解除"
 
@@ -12669,6 +13213,9 @@ msgstr "%1 のアンインストールでエラーが発生しました。"
 
 msgid "Uninstallation of '%1' could not be completed."
 msgstr "「%1」のアンインストールを完了できませんでした。"
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "アンインストールを完了できませんでした: %1"
 
 msgid "Uninstalled %1"
 msgstr "%1 をアンインストールしました"
@@ -12774,7 +13321,8 @@ msgstr "未対応のパス形式"
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
 msgstr "サポートされていないエンコーディング '%(encoding)s': %(error)s"
 
-#: src/atbcmder/ui/editor/window.py:937 src/atbcmder/ui/editor/window.py:1002
+#: src/atbcmder/ui/editor/window.py:937
+#: src/atbcmder/ui/editor/window.py:1002
 msgid "Untitled"
 msgstr "無題"
 
@@ -12790,13 +13338,13 @@ msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
 msgstr ""
-"アップデートのダウンロードが完了しました。今すぐインストールしますか？\n（インストール後に ATBCmder を手動で再起動し"
-"てください）"
+"アップデートのダウンロードが完了しました。今すぐインストールしますか？\n"
+"（インストール後に ATBCmder を手動で再起動してください）"
 
 #: src/atbcmder/ui/upgrade_dialog.py:266
 msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
+"Update installed successfully. Please restart ATBCmder manually to apply "
+"the changes."
 msgstr "アップデートが正常にインストールされました。変更を適用するには ATBCmder を手動で再起動してください。"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
@@ -12880,8 +13428,7 @@ msgid "VFS archive path: opening terminal at archive location."
 msgstr "VFS アーカイブ パス: アーカイブの場所でターミナルを開きます。"
 
 msgid ""
-"VFS path '%s' is not mounted locally; opened terminal in Home di"
-"rectory."
+"VFS path '%s' is not mounted locally; opened terminal in Home directory."
 msgstr "VFS パス '%s' はローカルにマウントされていません。ホームディレクトリでターミナルを開きました。"
 
 #: src/atbcmder/ui/main_window.py:4779
@@ -13008,6 +13555,9 @@ msgstr "操作ログの表示"
 #: src/atbcmder/ui/options/page_hotkeys.py:308
 msgid "View Operations Panel"
 msgstr "操作パネルの表示"
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "最近変更されたファイル／フォルダーを表示..."
 
 msgid "View Right File"
 msgstr "右側のファイルを表示"
@@ -13206,9 +13756,8 @@ msgstr "サイズ、日付、または属性が変更された場合"
 
 #: src/atbcmder/ui/options/page_fileview.py:140
 msgid ""
-"When unchecked, column widths are fixed. Drag column borders in "
-"the file panel to set fixed widths; they are saved automatically"
-"."
+"When unchecked, column widths are fixed. Drag column borders in the file "
+"panel to set fixed widths; they are saved automatically."
 msgstr "チェックを外すと、列幅が固定されます。ファイル パネルで列の境界線をドラッグして固定幅を設定します。これらは自動的に保存されます。"
 
 #: src/atbcmder/ui/options/page_hotlist.py:99
@@ -13236,18 +13785,17 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "ワイルドカードフィルター (例: *.py;*.txt または *.txt | temp*;*.bak)"
 
 msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to "
+"exclude patterns"
 msgstr "ワイルドカードでファイル絞り込み (*.py;*.txt)。「|」の後に除外パターンを指定可能 (*.* | *.bak)"
 
 msgid ""
-"Wildcard filter: patterns before '|' are included, and patterns "
-"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
-"*.bak' compares all files while completely skipping any *.tmp an"
-"d *.bak files."
+"Wildcard filter: patterns before '|' are included, and patterns after '|' "
+"are excluded from comparison. For example, '*.*|*.tmp;*.bak' compares all "
+"files while completely skipping any *.tmp and *.bak files."
 msgstr ""
-"ワイルドカード絞り込み:「|」の前の一致ファイルを含め、「|」の後の一致ファイルを除外します。例えば「*.*|*.tmp;*.b"
-"ak」はすべてのファイルを比較対象にしつつ、*.tmp や *.bak ファイルを完全に除外して比較しません。"
+"ワイルドカード絞り込み:「|」の前の一致ファイルを含め、「|」の後の一致ファイルを除外します。例えば「*.*|*.tmp;*.bak」はすべてのファイルを比較対象にしつつ、*.tmp"
+" や *.bak ファイルを完全に除外して比較しません。"
 
 msgid "Window position and session saved"
 msgstr "ウィンドウの位置とセッションが保存されました"
@@ -13288,8 +13836,10 @@ msgid "Wrap text"
 msgstr "テキストを折り返す"
 
 #: src/atbcmder/ui/properties_dlg.py:87 src/atbcmder/ui/properties_dlg.py:98
-#: src/atbcmder/ui/properties_dlg.py:109 src/atbcmder/ui/properties_dlg.py:229
-#: src/atbcmder/ui/properties_dlg.py:232 src/atbcmder/ui/properties_dlg.py:235
+#: src/atbcmder/ui/properties_dlg.py:109
+#: src/atbcmder/ui/properties_dlg.py:229
+#: src/atbcmder/ui/properties_dlg.py:232
+#: src/atbcmder/ui/properties_dlg.py:235
 #: src/atbcmder/ui/quick_view_panel.py:128
 #: src/atbcmder/ui/quick_view_panel.py:138
 #: src/atbcmder/ui/quick_view_panel.py:148
@@ -13316,44 +13866,45 @@ msgid "Yes to All"
 msgstr "すべてはい"
 
 msgid ""
-"You are currently in your 90-day free trial period (%d days rema"
-"ining).\nUnlock lifetime access now to support ongoing updates!"
+"You are currently in your 90-day free trial period (%d days remaining).\n"
+"Unlock lifetime access now to support ongoing updates!"
 msgstr ""
-"現在、90 日間の無料試用期間中です (残り %d 日)。\n継続的なアップデートをサポートするには、今すぐ生涯アクセスのロック"
-"を解除してください!"
+"現在、90 日間の無料試用期間中です (残り %d 日)。\n"
+"継続的なアップデートをサポートするには、今すぐ生涯アクセスのロックを解除してください!"
 
-#: src/atbcmder/ui/upgrade_dialog.py:111 src/atbcmder/ui/upgrade_dialog.py:125
+#: src/atbcmder/ui/upgrade_dialog.py:111
+#: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr "最新情報を入手できます。"
 
 msgid ""
-"You can restart this tutorial at any time from Help → Interactiv"
-"e Tutorial."
+"You can restart this tutorial at any time from Help → Interactive "
+"Tutorial."
 msgstr "このチュートリアルは、[ヘルプ] → [対話型チュートリアル] からいつでも再開できます。"
 
 msgid ""
-"You have completed the ATBCmder onboarding tutorial. You can reo"
-"pen this guide anytime from the Help menu: Help → Interactive Tu"
-"torial..."
+"You have completed the ATBCmder onboarding tutorial. You can reopen this "
+"guide anytime from the Help menu: Help → Interactive Tutorial..."
 msgstr ""
-"ATBCmder オンボーディング チュートリアルは完了しました。このガイドは、[ヘルプ] メニューからいつでも開くことができま"
-"す: [ヘルプ] → [インタラクティブ チュートリアル...]..."
+"ATBCmder オンボーディング チュートリアルは完了しました。このガイドは、[ヘルプ] メニューからいつでも開くことができます: [ヘルプ] →"
+" [インタラクティブ チュートリアル...]..."
 
 msgid ""
-"You have full lifetime access to ATBCmder Pro.\nThank you for su"
-"pporting ATBCmder development!"
-msgstr "ATBCmder Pro に永久にアクセスできます。\nATBCmder の開発をサポートしていただきありがとうございます。"
+"You have full lifetime access to ATBCmder Pro.\n"
+"Thank you for supporting ATBCmder development!"
+msgstr ""
+"ATBCmder Pro に永久にアクセスできます。\n"
+"ATBCmder の開発をサポートしていただきありがとうございます。"
 
 msgid "You may close this browser window and return to ATBCmder."
 msgstr "このブラウザ ウィンドウを閉じて、ATBCmder に戻ってください。"
 
 msgid ""
-"Your 90-day free trial has expired.\nAll features remain fully f"
-"unctional, but your support allows us to continue building ATBCm"
-"der!"
+"Your 90-day free trial has expired.\n"
+"All features remain fully functional, but your support allows us to continue building ATBCmder!"
 msgstr ""
-"90 日間の無料トライアルの有効期限が切れました。\nすべての機能は引き続き完全に機能しますが、皆様のご支援により ATBCmd"
-"er の構築を続けることができます。"
+"90 日間の無料トライアルの有効期限が切れました。\n"
+"すべての機能は引き続き完全に機能しますが、皆様のご支援により ATBCmder の構築を続けることができます。"
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
@@ -13363,11 +13914,13 @@ msgstr "お使いのシステム言語 (%s) はサポートされていません
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "ZIP アーカイブ (*.zip);;すべてのファイル (*)"
 
-#: src/atbcmder/ui/editor/window.py:292 src/atbcmder/ui/editor/window.py:1076
+#: src/atbcmder/ui/editor/window.py:292
+#: src/atbcmder/ui/editor/window.py:1076
 msgid "Zoom &In"
 msgstr "ズームイン(&I)"
 
-#: src/atbcmder/ui/editor/window.py:297 src/atbcmder/ui/editor/window.py:1077
+#: src/atbcmder/ui/editor/window.py:297
+#: src/atbcmder/ui/editor/window.py:1077
 msgid "Zoom &Out"
 msgstr "ズームアウト(&A)"
 
@@ -13424,11 +13977,10 @@ msgstr "[ファイル読み取りエラー: %s]"
 
 #: src/atbcmder/ui/multi_rename.py:47 src/atbcmder/ui/multi_rename.py:324
 msgid ""
-"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
-", [h][m][s]=Time"
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, "
+"[h][m][s]=Time"
 msgstr ""
-"[N]=名前, [N1-5]=文字1-5, [E]=拡張子, [C]=カウンター, [Y][M][D]=日付, [h][m][s"
-"]=時刻"
+"[N]=名前, [N1-5]=文字1-5, [E]=拡張子, [C]=カウンター, [Y][M][D]=日付, [h][m][s]=時刻"
 
 msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
 msgstr "[選択: %d / %d 件, 左: %s, 右: %s]"
@@ -13457,8 +14009,8 @@ msgid "download failed"
 msgstr "ダウンロードに失敗しました"
 
 msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
+"dropbox package is required for Dropbox VFS. Install with: pip install "
+"dropbox"
 msgstr "Dropbox VFS には、dropbox パッケージが必要です。インストール方法: pip install Dropbox"
 
 msgid "e.g. *.ext"
@@ -13480,11 +14032,13 @@ msgstr "ebooklib がインストールされていません。次のコマンド
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:337
 msgid ""
-"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
-" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+"ebooklib or PySide6-WebEngine is not available.\n"
+"Install them to enable EPUB support:\n"
+"  pip install ebooklib PySide6-WebEngine"
 msgstr ""
-"ebooklib または PySide6-WebEngine は使用できません。\nこれらをインストールして EPUB サポート"
-"を有効にします。\n  pip インストール ebooklib PySide6-WebEngine"
+"ebooklib または PySide6-WebEngine は使用できません。\n"
+"これらをインストールして EPUB サポートを有効にします。\n"
+"  pip インストール ebooklib PySide6-WebEngine"
 
 msgid "error"
 msgstr "エラー"
@@ -13496,11 +14050,11 @@ msgstr[0] "ファイル"
 msgstr[1] ""
 
 msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
+"google-api-python-client is required for Google Drive. Install with: pip "
+"install google-api-python-client google-auth-oauthlib"
 msgstr ""
-"Google ドライブには google-api-python-client が必要です。インストール方法: pip insta"
-"ll google-api-python-client google-auth-oauthlib"
+"Google ドライブには google-api-python-client が必要です。インストール方法: pip install google-"
+"api-python-client google-auth-oauthlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -13533,20 +14087,20 @@ msgstr "macOS ネイティブ (スタイリッシュ)"
 
 #: src/atbcmder/ui/permission_onboarding.py:52
 msgid ""
-"macOS protects some user data separately from normal filesystem "
-"permissions.\n\nYou can open System Settings below and manually "
-"allow ATBCmder to access protected data."
+"macOS protects some user data separately from normal filesystem permissions.\n"
+"\n"
+"You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"macOS は、一部のユーザー データを通常のファイルシステムのアクセス許可とは別に保護します。\n\n以下のシステム設定を開い"
-"て、ATBCmder による保護されたデータへのアクセスを手動で許可できます。"
+"macOS は、一部のユーザー データを通常のファイルシステムのアクセス許可とは別に保護します。\n"
+"\n"
+"以下のシステム設定を開いて、ATBCmder による保護されたデータへのアクセスを手動で許可できます。"
 
 #: src/atbcmder/vfs/sftp_vfs.py:46
 msgid ""
-"paramiko is required for SFTP. Install with: conda install -n AT"
-"BCmder paramiko"
+"paramiko is required for SFTP. Install with: conda install -n ATBCmder "
+"paramiko"
 msgstr ""
-"SFTPにはparamikoが必要です。次のようにインストールします: conda install -n ATBCmder pa"
-"ramiko"
+"SFTPにはparamikoが必要です。次のようにインストールします: conda install -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
 msgid "password (not stored unless 'Remember' is checked)"
@@ -13683,18 +14237,18 @@ msgid "● Modified"
 msgstr "● 修正済み"
 
 msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Configuration → Grant Filesystem Access… to fix this."
+"⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
+"Configuration → Grant Filesystem Access… to fix this."
 msgstr ""
-"⚠ フルディスクアクセスが許可されていないため、一部のフォルダーにアクセスできません。[構成設定] → [フルディスクアクセス権"
-"限を許可…] から設定してください。"
+"⚠ フルディスクアクセスが許可されていないため、一部のフォルダーにアクセスできません。[構成設定] → [フルディスクアクセス権限を許可…] "
+"から設定してください。"
 
 msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
+"⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
+"Tools → Grant Filesystem Access… to fix this."
 msgstr ""
-"⚠ フルディスクアクセスが許可されていないため、一部のフォルダーにアクセスできません。[ツール] → [フルディスクアクセス権限"
-"を許可…] から設定してください。"
+"⚠ フルディスクアクセスが許可されていないため、一部のフォルダーにアクセスできません。[ツール] → [フルディスクアクセス権限を許可…] "
+"から設定してください。"
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr "⚠️ ストリーム制限 (50MB) に達しました。スライダーを使用してさらに移動します。"
@@ -13760,264 +14314,3 @@ msgstr "🔗 接続する"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 削除"
-
-
-msgid "Cleanup was incomplete: %1"
-msgstr "クリーンアップを完了できませんでした: %1"
-
-msgid "Cleanup was incomplete. Scan again before retrying."
-msgstr "クリーンアップを完了できませんでした。再スキャンしてからもう一度お試しください。"
-
-msgid "Kept"
-msgstr "保持"
-
-msgid "%1 accounts for %2% of scanned space"
-msgstr "%1 はスキャンした容量の %2% を占めています"
-
-msgid "Files larger than %1: %2"
-msgstr "%1 より大きいファイル: %2"
-
-msgid "Scanned %1 items, using %2 on disk"
-msgstr "%1 件をスキャン済み、ディスク上の使用量は %2"
-
-msgid "File: %1 (%2 on disk)"
-msgstr "ファイル: %1（ディスク上の使用量: %2）"
-
-msgid "Analysis is incomplete. Some folders could not be read."
-msgstr "一部のフォルダーを読み取れなかったため、分析結果は不完全です。"
-
-msgid "Scan again before continuing."
-msgstr "再スキャンしてから続行してください。"
-
-msgid "Uninstallation was incomplete: %1"
-msgstr "アンインストールを完了できませんでした: %1"
-
-msgid "Completed Homebrew downloads; API data and locks are kept"
-msgstr "ダウンロード済みの Homebrew ファイル。API データとロックファイルは保持します"
-
-msgid "Group by application"
-msgstr "アプリ別に表示"
-
-msgid "Group by category"
-msgstr "種類別に表示"
-
-msgid "System and other items"
-msgstr "システムとその他の項目"
-
-msgid "Unidentified caches"
-msgstr "所有元が不明なキャッシュ"
-
-msgid "Application is running"
-msgstr "アプリが実行中です"
-
-msgid "Application state is unknown"
-msgstr "アプリの実行状態を確認できません"
-
-msgid "Excluded by whitelist"
-msgstr "除外リストに登録済み"
-
-msgid "Cannot access this item"
-msgstr "この項目にアクセスできません"
-
-msgid "Scan incomplete"
-msgstr "スキャンは未完了です"
-
-msgid "Protected data"
-msgstr "保護されたデータ"
-
-msgid "Scan completed. Select items to clean."
-msgstr "スキャンが完了しました。削除する項目を選択してください。"
-
-msgid "View Recently Modified Files/Folders..."
-msgstr "最近変更されたファイル／フォルダーを表示..."
-
-msgid "Recent Changes"
-msgstr "最近の変更"
-
-msgid "Find recently modified files and folders, sorted by disk usage."
-msgstr "最近変更されたファイルとフォルダーを検索し、ディスク使用量の大きい順に表示します。"
-
-msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
-msgstr "フォルダー自体または直下のファイルの更新日時で検索します。サイズには配下の内容すべてを含みます。"
-
-msgid "Folders"
-msgstr "フォルダー"
-
-msgid "Size on disk"
-msgstr "ディスク使用量"
-
-msgid "Matched modification time"
-msgstr "条件に一致する更新日時"
-
-msgid "Complete"
-msgstr "完了"
-
-msgid "Last hour"
-msgstr "過去1時間"
-
-msgid "Last day"
-msgstr "過去1日"
-
-msgid "Last week"
-msgstr "過去1週間"
-
-msgid "Custom time range"
-msgstr "期間を指定"
-
-msgid "Start time:"
-msgstr "開始日時："
-
-msgid "End time:"
-msgstr "終了日時："
-
-msgid "Search names or paths..."
-msgstr "名前またはパスを検索..."
-
-msgid "Scanning..."
-msgstr "スキャン中..."
-
-msgid "Cancelling..."
-msgstr "キャンセル中..."
-
-msgid "Search cancelled. Partial results are shown."
-msgstr "検索をキャンセルしました。取得済みの結果を表示しています。"
-
-msgid "Some items could not be read. Folder sizes are lower bounds."
-msgstr "一部の項目を読み取れませんでした。フォルダーのサイズは確認できた最小値です。"
-
-msgid "Scan complete"
-msgstr "スキャン完了"
-
-msgid "No files or folders match this time range."
-msgstr "この期間に一致するファイルやフォルダーはありません。"
-
-msgid "Please check the search directory, file types, and time range."
-msgstr "検索先、ファイルの種類、期間を確認してください。"
-
-msgid "System tools are unavailable. Install or update ATBCmder and try again."
-msgstr "システムツールを利用できません。ATBCmder をインストールまたは更新して再試行してください。"
-
-msgid "The scan could not finish. Update the system tools and try again."
-msgstr "スキャンを完了できませんでした。システムツールを更新して再試行してください。"
-
-msgid "Directory not found"
-msgstr "ディレクトリが見つかりません"
-
-msgid "Permission denied"
-msgstr "アクセス権がありません"
-
-msgid "Open in File Manager"
-msgstr "ファイルマネージャーで開く"
-
-msgid "The path no longer exists: %s"
-msgstr "このパスは存在しなくなりました：%s"
-
-msgid "Could not open the file manager for: %s"
-msgstr "このパスのファイルマネージャーを開けません：%s"
-
-msgid "%d files, %d folders; %d scanned, %d skipped"
-msgstr "ファイル：%d、フォルダー：%d、確認済み：%d、スキップ：%d"
-
-msgid "Not calculated"
-msgstr "未計算"
-
-msgid "Ignore files smaller than:"
-msgstr "次のサイズ未満のファイルを除外："
-
-msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
-msgstr "小さいファイルは検索対象外です。フォルダーのサイズにはすべての内容を含みます。1 KB = 1024 バイト。"
-
-msgid "Custom size"
-msgstr "サイズを指定"
-
-msgid "Enter a valid minimum file size."
-msgstr "有効な最小ファイルサイズを入力してください。"
-
-msgid "Minimum file size"
-msgstr "最小ファイルサイズ"
-
-msgid "Size unit"
-msgstr "サイズの単位"
-
-msgid "1 KB"
-msgstr "1 KB"
-
-msgid "1 MB"
-msgstr "1 MB"
-
-msgid "10 MB"
-msgstr "10 MB"
-
-msgid "B"
-msgstr "B"
-
-msgid "KB"
-msgstr "KB"
-
-msgid "GB"
-msgstr "GB"
-
-msgid "Filter results by name or path; display only, scan scope unchanged"
-msgstr "名前やパスで結果を絞り込み（表示のみ・スキャン範囲は変更しません）"
-
-msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
-msgstr "名前やパスの一部（.zip、Downloads など）を入力すると、すぐに結果を絞り込めます。\n大文字と小文字は区別しません。入力を消すとすべての結果を表示します。\n表示する一覧だけを絞り込みます。再スキャンやスキャン範囲の変更は行いません。"
-
-msgid "Filter results by name or path"
-msgstr "名前やパスで結果を絞り込む"
-
-
-#: src/atbcmder/vfs/dropbox_vfs.py
-msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
-msgstr "このインストールでは Dropbox を利用できません。ATBCmder を更新するか、再インストールしてください。"
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
-msgstr "このインストールでは Google ドライブを利用できません。ATBCmder を更新するか、再インストールしてください。"
-
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
-msgstr "Google ドライブのサービス情報を読み込めませんでした。ネットワーク接続を確認するか、ATBCmder を更新または再インストールしてください。"
-
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Could not connect to Google Drive. Please check your network connection and try again."
-msgstr "Google ドライブに接続できませんでした。ネットワーク接続を確認して、もう一度お試しください。"
-
-msgid "Stopping search before moving to Trash..."
-msgstr "検索を停止してからゴミ箱に移動します..."
-
-msgid "Moving to Trash..."
-msgstr "ゴミ箱に移動中..."
-
-msgid "Moved to Trash. Search again to refresh folder sizes."
-msgstr "ゴミ箱に移動しました。フォルダーのサイズを更新するには、再検索してください。"
-
-msgid "The item changed since it was selected. Search again and retry."
-msgstr "選択後に項目が変更されました。再検索してからやり直してください。"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Rename Copy"
-msgstr "コピーの名前を変更"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "An item named \"%s\" already exists. Choose a name for the copy."
-msgstr "「%s」という項目はすでに存在します。コピーに別の名前を付けてください。"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Automatically rename all duplicate items"
-msgstr "同名の項目をすべて自動的に名前変更する"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Enter a valid file name without path separators."
-msgstr "パス区切り文字を含まない有効なファイル名を入力してください。"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "That name is already in use. Choose another name."
-msgstr "その名前はすでに使われています。別の名前を指定してください。"

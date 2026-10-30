@@ -1,15 +1,24 @@
-# 
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <ko@li.org>\nLanguage: ko\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: atbcmder 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: ATBCmder Team\n"
+"Language-Team: atbcmder <ko@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
-msgid "\n[Process exited with code %d]"
-msgstr "\n[프로세스가 %d 코드로 종료되었습니다.]"
+msgid ""
+"\n"
+"[Process exited with code %d]"
+msgstr ""
+"\n"
+"[프로세스가 %d 코드로 종료되었습니다.]"
 
 msgid " (%d cores)"
 msgstr "(%d개의 코어)"
@@ -49,6 +58,9 @@ msgstr "%1초"
 msgid "%1 Seconds"
 msgstr "%1초"
 
+msgid "%1 accounts for %2% of scanned space"
+msgstr "%1 항목이 검사한 공간의 %2%를 차지합니다"
+
 msgid "%1 applications"
 msgstr "%1개 애플리케이션"
 
@@ -75,6 +87,9 @@ msgstr "%d개 파일, %d개 폴더"
 
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr "파일 %d개, 폴더 %d개 | 총계: %s | 포장됨: %s | %s"
+
+msgid "%d files, %d folders; %d scanned, %d skipped"
+msgstr "파일: %d, 폴더: %d, 검사: %d, 건너뜀: %d"
 
 #: src/atbcmder/ui/main_window.py:5547
 msgid "%d items"
@@ -105,8 +120,12 @@ msgstr "%d페이지"
 msgid "%d pages, %d words"
 msgstr "%d페이지, %d단어"
 
-msgid "%d path(s) no longer exist and were skipped:\n%s"
-msgstr "%d개의 경로가 더 이상 존재하지 않으며 건너뛰었습니다.\n%s"
+msgid ""
+"%d path(s) no longer exist and were skipped:\n"
+"%s"
+msgstr ""
+"%d개의 경로가 더 이상 존재하지 않으며 건너뛰었습니다.\n"
+"%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
@@ -125,8 +144,7 @@ msgid "%d slides"
 msgstr "%d개 슬라이드"
 
 msgid ""
-"%f = full path, %d = directory, %n = name without ext, %e = exte"
-"nsion"
+"%f = full path, %d = directory, %n = name without ext, %e = extension"
 msgstr "%f = 전체 경로, %d = 디렉토리, %n = 확장자가 없는 이름, %e = 확장자"
 
 #: src/atbcmder/ui/main_window.py:931
@@ -169,7 +187,8 @@ msgstr "중단"
 msgid "&About"
 msgstr "제품 정보(&A)"
 
-#: src/atbcmder/ui/editor/window.py:310 src/atbcmder/ui/editor/window.py:1081
+#: src/atbcmder/ui/editor/window.py:310
+#: src/atbcmder/ui/editor/window.py:1081
 msgid "&About Editor"
 msgstr "편집기 정보(&A)"
 
@@ -179,7 +198,8 @@ msgstr "적용"
 msgid "&Cancel"
 msgstr "취소"
 
-#: src/atbcmder/ui/editor/window.py:191 src/atbcmder/ui/editor/window.py:1054
+#: src/atbcmder/ui/editor/window.py:191
+#: src/atbcmder/ui/editor/window.py:1054
 msgid "&Close"
 msgstr "닫기"
 
@@ -191,7 +211,8 @@ msgstr "탭 닫기(&C)"
 msgid "&Contents"
 msgstr "내용(&C)"
 
-#: src/atbcmder/ui/editor/window.py:216 src/atbcmder/ui/editor/window.py:1060
+#: src/atbcmder/ui/editor/window.py:216
+#: src/atbcmder/ui/editor/window.py:1060
 msgid "&Copy"
 msgstr "복사(&C)"
 
@@ -208,7 +229,8 @@ msgstr "변경 취소"
 msgid "&Don't Save"
 msgstr "저장 안 함"
 
-#: src/atbcmder/ui/editor/window.py:197 src/atbcmder/ui/editor/window.py:1056
+#: src/atbcmder/ui/editor/window.py:197
+#: src/atbcmder/ui/editor/window.py:1056
 msgid "&Edit"
 msgstr "편집(&E)"
 
@@ -220,11 +242,13 @@ msgstr "구성 내보내기(&E)..."
 msgid "&Extract Files..."
 msgstr "압축 추출(&E)..."
 
-#: src/atbcmder/ui/editor/window.py:172 src/atbcmder/ui/editor/window.py:1050
+#: src/atbcmder/ui/editor/window.py:172
+#: src/atbcmder/ui/editor/window.py:1050
 msgid "&File"
 msgstr "파일(&F)"
 
-#: src/atbcmder/ui/editor/window.py:246 src/atbcmder/ui/editor/window.py:1067
+#: src/atbcmder/ui/editor/window.py:246
+#: src/atbcmder/ui/editor/window.py:1067
 msgid "&Find..."
 msgstr "찾기(&F)..."
 
@@ -235,7 +259,8 @@ msgstr "플랫 보기(&F)"
 msgid "&Go to File"
 msgstr "파일로 가기(&G)"
 
-#: src/atbcmder/ui/editor/window.py:268 src/atbcmder/ui/editor/window.py:1071
+#: src/atbcmder/ui/editor/window.py:268
+#: src/atbcmder/ui/editor/window.py:1071
 msgid "&Go to Line..."
 msgstr "줄로 이동(&G)..."
 
@@ -262,7 +287,8 @@ msgstr "단축키 목록(&K)"
 msgid "&License & Registration..."
 msgstr "라이선스 및 등록(&L)..."
 
-#: src/atbcmder/ui/editor/window.py:283 src/atbcmder/ui/editor/window.py:1075
+#: src/atbcmder/ui/editor/window.py:283
+#: src/atbcmder/ui/editor/window.py:1075
 msgid "&Line Numbers"
 msgstr "줄 번호(&L)"
 
@@ -295,7 +321,8 @@ msgstr "열기"
 msgid "&Pack Files..."
 msgstr "파일 압축(&P)..."
 
-#: src/atbcmder/ui/editor/window.py:221 src/atbcmder/ui/editor/window.py:1061
+#: src/atbcmder/ui/editor/window.py:221
+#: src/atbcmder/ui/editor/window.py:1061
 msgid "&Paste"
 msgstr "붙여넣기(&P)"
 
@@ -310,7 +337,8 @@ msgstr "빠른 검색(&Q)"
 msgid "&Quick View Panel"
 msgstr "빠른 보기 패널(&Q)"
 
-#: src/atbcmder/ui/editor/window.py:204 src/atbcmder/ui/editor/window.py:1058
+#: src/atbcmder/ui/editor/window.py:204
+#: src/atbcmder/ui/editor/window.py:1058
 msgid "&Redo"
 msgstr "&다시 실행"
 
@@ -318,7 +346,8 @@ msgstr "&다시 실행"
 msgid "&Refresh"
 msgstr "새로 고침(&R)"
 
-#: src/atbcmder/ui/editor/window.py:184 src/atbcmder/ui/editor/window.py:1053
+#: src/atbcmder/ui/editor/window.py:184
+#: src/atbcmder/ui/editor/window.py:1053
 msgid "&Reload / Revert"
 msgstr "다시 불러오기 / 되돌리기(&R)"
 
@@ -326,21 +355,24 @@ msgstr "다시 불러오기 / 되돌리기(&R)"
 msgid "&Rename Tab"
 msgstr "탭 이름 바꾸기(&R)"
 
-#: src/atbcmder/ui/editor/window.py:251 src/atbcmder/ui/editor/window.py:1068
+#: src/atbcmder/ui/editor/window.py:251
+#: src/atbcmder/ui/editor/window.py:1068
 msgid "&Replace..."
 msgstr "바꾸기(&R)..."
 
 msgid "&Reset"
 msgstr "초기화"
 
-#: src/atbcmder/ui/editor/window.py:302 src/atbcmder/ui/editor/window.py:1078
+#: src/atbcmder/ui/editor/window.py:302
+#: src/atbcmder/ui/editor/window.py:1078
 msgid "&Reset Zoom"
 msgstr "확대/축소 초기화(&R)"
 
 msgid "&Retry"
 msgstr "다시 시도"
 
-#: src/atbcmder/ui/editor/window.py:174 src/atbcmder/ui/editor/window.py:1051
+#: src/atbcmder/ui/editor/window.py:174
+#: src/atbcmder/ui/editor/window.py:1051
 msgid "&Save"
 msgstr "저장"
 
@@ -352,7 +384,8 @@ msgstr "파일에 탭 목록 저장(&S)"
 msgid "&Saved Connections"
 msgstr "저장된 연결(&S)"
 
-#: src/atbcmder/ui/editor/window.py:244 src/atbcmder/ui/editor/window.py:1066
+#: src/atbcmder/ui/editor/window.py:244
+#: src/atbcmder/ui/editor/window.py:1066
 msgid "&Search"
 msgstr "검색(&S)"
 
@@ -382,7 +415,8 @@ msgstr "썸네일 보기(&T)"
 msgid "&Tools"
 msgstr "도구(&T)"
 
-#: src/atbcmder/ui/editor/window.py:199 src/atbcmder/ui/editor/window.py:1057
+#: src/atbcmder/ui/editor/window.py:199
+#: src/atbcmder/ui/editor/window.py:1057
 msgid "&Undo"
 msgstr "실행 취소(&U)"
 
@@ -390,7 +424,8 @@ msgstr "실행 취소(&U)"
 msgid "&Verify Checksum..."
 msgstr "체크섬 검증(&V)..."
 
-#: src/atbcmder/ui/editor/window.py:274 src/atbcmder/ui/editor/window.py:1073
+#: src/atbcmder/ui/editor/window.py:274
+#: src/atbcmder/ui/editor/window.py:1073
 msgid "&View"
 msgstr "보기(&V)"
 
@@ -398,7 +433,8 @@ msgstr "보기(&V)"
 msgid "&Visit ATBCmder Website"
 msgstr "&ATBCmder 웹사이트 방문"
 
-#: src/atbcmder/ui/editor/window.py:276 src/atbcmder/ui/editor/window.py:1074
+#: src/atbcmder/ui/editor/window.py:276
+#: src/atbcmder/ui/editor/window.py:1074
 msgid "&Word Wrap"
 msgstr "자동 줄 바꿈(&W)"
 
@@ -465,11 +501,22 @@ msgstr "... 그리고 %d개 이상의 오류가 발생했습니다."
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr "일치하는 파일을 찾을 수 없습니다. 모든 하위 디렉터리를 탐색하려면 '정밀 스캔'을 시도해 보세요."
 
-#: src/atbcmder/ui/split_link_dlg.py:192 src/atbcmder/ui/split_link_dlg.py:352
+msgid "1 KB"
+msgstr "1 KB"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+#: src/atbcmder/ui/split_link_dlg.py:192
+#: src/atbcmder/ui/split_link_dlg.py:352
 msgid "1.44 MB (Floppy)"
 msgstr "1.44 MB (플로피 디스크)"
 
-#: src/atbcmder/ui/split_link_dlg.py:193 src/atbcmder/ui/split_link_dlg.py:353
+msgid "10 MB"
+msgstr "10 MB"
+
+#: src/atbcmder/ui/split_link_dlg.py:193
+#: src/atbcmder/ui/split_link_dlg.py:353
 msgid "100 MB (ZIP Drive)"
 msgstr "100 MB (ZIP 드라이브)"
 
@@ -485,15 +532,18 @@ msgstr "1:1"
 msgid "2x HD Upscale"
 msgstr "2배 초고해상도 확대"
 
-#: src/atbcmder/ui/split_link_dlg.py:196 src/atbcmder/ui/split_link_dlg.py:356
+#: src/atbcmder/ui/split_link_dlg.py:196
+#: src/atbcmder/ui/split_link_dlg.py:356
 msgid "4.7 GB (DVD)"
 msgstr "4.7 GB (DVD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:194 src/atbcmder/ui/split_link_dlg.py:354
+#: src/atbcmder/ui/split_link_dlg.py:194
+#: src/atbcmder/ui/split_link_dlg.py:354
 msgid "650 MB (CD)"
 msgstr "650 MB (CD)"
 
-#: src/atbcmder/ui/split_link_dlg.py:195 src/atbcmder/ui/split_link_dlg.py:355
+#: src/atbcmder/ui/split_link_dlg.py:195
+#: src/atbcmder/ui/split_link_dlg.py:355
 msgid "700 MB (CD)"
 msgstr "700 MB (CD)"
 
@@ -505,18 +555,18 @@ msgid "<DIR>"
 msgstr "<디렉터리>"
 
 msgid ""
-"<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
-"eate OAuth 2.0 credentials in Google Cloud Console</a>"
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Create OAuth"
+" 2.0 credentials in Google Cloud Console</a>"
 msgstr ""
-"<a href=\"https://console.cloud.google.com/apis/credentials\">Go"
-"ogle Cloud Console에서 OAuth 2.0 사용자 인증 정보 만들기</a>"
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Google Cloud"
+" Console에서 OAuth 2.0 사용자 인증 정보 만들기</a>"
 
 msgid ""
-"<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
-"n Dropbox App Console</a>"
+"<a href=\"https://www.dropbox.com/developers/apps\">Create app in Dropbox "
+"App Console</a>"
 msgstr ""
-"<a href=\"https://www.dropbox.com/developers/apps\">Dropbox 앱 콘솔"
-"에서 앱 만들기</a>"
+"<a href=\"https://www.dropbox.com/developers/apps\">Dropbox 앱 콘솔에서 앱 "
+"만들기</a>"
 
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
@@ -545,43 +595,41 @@ msgid "<b>The destination directory already exists.</b><br><br>"
 msgstr "<b>대상 위치에 동일한 디렉터리가 이미 존재합니다.</b><br><br>"
 
 msgid ""
-"<i>Full Disk Access is a macOS permission for protected user dat"
-"a. After enabling it in System Settings, <b>quit and relaunch AT"
-"BCmder</b> for the permission to take effect.</i>"
+"<i>Full Disk Access is a macOS permission for protected user data. After "
+"enabling it in System Settings, <b>quit and relaunch ATBCmder</b> for the "
+"permission to take effect.</i>"
 msgstr ""
-"<i>전체 디스크 액세스는 보호된 사용자 데이터에 대한 macOS 권한입니다. 시스템 설정에서 활성화한 후 권한을 "
-"적용하려면 <b>ATBCmder를 종료했다가 다시 실행</b>하세요.</i>"
+"<i>전체 디스크 액세스는 보호된 사용자 데이터에 대한 macOS 권한입니다. 시스템 설정에서 활성화한 후 권한을 적용하려면 "
+"<b>ATBCmder를 종료했다가 다시 실행</b>하세요.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:103
 msgid ""
-"<i>Root directory access is required by the App Sandbox. Full Di"
-"sk Access is a separate macOS permission for protected user data"
-".</i>"
+"<i>Root directory access is required by the App Sandbox. Full Disk Access "
+"is a separate macOS permission for protected user data.</i>"
 msgstr ""
-"<i>App Sandbox에는 루트 디렉터리 액세스가 필요합니다. 전체 디스크 액세스는 보호된 사용자 데이터에 대한"
-" 별도의 macOS 권한입니다.</i>"
+"<i>App Sandbox에는 루트 디렉터리 액세스가 필요합니다. 전체 디스크 액세스는 보호된 사용자 데이터에 대한 별도의 macOS"
+" 권한입니다.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
-"<i>macOS does not provide an API for granting Full Disk Access. "
-"It must be enabled manually in System Settings.</i>"
+"<i>macOS does not provide an API for granting Full Disk Access. It must be"
+" enabled manually in System Settings.</i>"
 msgstr ""
-"<i>macOS는 전체 디스크 액세스 권한을 부여하기 위한 API를 제공하지 않습니다. 시스템 설정에서 수동으로 활"
-"성화해야 합니다.</i>"
+"<i>macOS는 전체 디스크 액세스 권한을 부여하기 위한 API를 제공하지 않습니다. 시스템 설정에서 수동으로 활성화해야 "
+"합니다.</i>"
 
 msgid ""
-"<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
-"es to take full effect.</i>"
+"<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take"
+" full effect.</i>"
 msgstr ""
-"<i>✓ 전체 디스크 액세스 권한이 부여되었습니다! 변경 사항을 완전히 적용하려면 ATBCmder를 다시 시작하십시"
-"오.</i>"
+"<i>✓ 전체 디스크 액세스 권한이 부여되었습니다! 변경 사항을 완전히 적용하려면 ATBCmder를 다시 시작하십시오.</i>"
 
 msgid ""
-"<i>✓ Full Disk Access is already granted. If ATBCmder still cann"
-"ot read some folders, try quitting and restarting the app.</i>"
+"<i>✓ Full Disk Access is already granted. If ATBCmder still cannot read "
+"some folders, try quitting and restarting the app.</i>"
 msgstr ""
-"<i>✓ 전체 디스크 액세스가 이미 부여되었습니다. ATBCmder가 여전히 일부 폴더를 읽을 수 없는 경우 앱을 "
-"종료하고 다시 시작해 보세요.</i>"
+"<i>✓ 전체 디스크 액세스가 이미 부여되었습니다. ATBCmder가 여전히 일부 폴더를 읽을 수 없는 경우 앱을 종료하고 다시 "
+"시작해 보세요.</i>"
 
 msgid "= Equal"
 msgstr "= 일치"
@@ -591,8 +639,12 @@ msgstr "=== 바이너리 파일(읽기 전용) ==="
 
 #: src/atbcmder/ui/connection_manager_dialog.py:457
 #: src/atbcmder/ui/connection_manager_dialog.py:472
-msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr "이름이 '%s'인 연결이 이미 존재합니다.\n다른 라벨을 사용하세요."
+msgid ""
+"A connection named '%s' already exists.\n"
+"Use a different label."
+msgstr ""
+"이름이 '%s'인 연결이 이미 존재합니다.\n"
+"다른 라벨을 사용하세요."
 
 msgid "A directory with that name already exists."
 msgstr "해당 이름을 가진 디렉터리가 이미 존재합니다."
@@ -605,8 +657,8 @@ msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr "비교 후 경로가 변경되었습니다. 동기화하기 전에 다시 비교하세요."
 
 msgid ""
-"A path changed since comparison. Synchronization stopped; compar"
-"e again before retrying."
+"A path changed since comparison. Synchronization stopped; compare again "
+"before retrying."
 msgstr "비교 후 경로가 변경되어 동기화를 중지했습니다. 다시 시도하기 전에 재비교하세요."
 
 msgid "A tab set named \"%s\" already exists. Overwrite?"
@@ -688,80 +740,95 @@ msgstr "ATBCmder Pro (평생 라이선스) — 클릭하여 세부정보 확인"
 
 #: src/atbcmder/ui/editor/window.py:979
 msgid ""
-"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
-"syntax engine."
-msgstr "ATBCMder 텍스트 및 코드 편집기(F4)\nPySide6 및 Pygments 구문 엔진으로 구축되었습니다."
+"ATBCmder Text & Code Editor (F4)\n"
+"Built with PySide6 & Pygments syntax engine."
+msgstr ""
+"ATBCMder 텍스트 및 코드 편집기(F4)\n"
+"PySide6 및 Pygments 구문 엔진으로 구축되었습니다."
 
 msgid ""
-"ATBCmder displays two file panels side-by-side: Source (active) "
-"and Target (inactive). Most file operations naturally transfer i"
-"tems between them."
+"ATBCmder displays two file panels side-by-side: Source (active) and Target"
+" (inactive). Most file operations naturally transfer items between them."
 msgstr ""
-"ATBCmder는 두 개의 파일 패널을 나란히 표시합니다: 원본(활성) 및 대상(비활성). 대부분의 파일 작업은 두"
-" 패널 간에 직관적으로 이루어집니다."
+"ATBCmder는 두 개의 파일 패널을 나란히 표시합니다: 원본(활성) 및 대상(비활성). 대부분의 파일 작업은 두 패널 간에 "
+"직관적으로 이루어집니다."
 
 msgid ""
-"ATBCmder needs your permission to access:\n\n%s\n\nmacOS protect"
-"s some user data separately from normal filesystem permissions. "
-"You can open System Settings below and manually allow ATBCmder t"
-"o access protected data."
+"ATBCmder needs your permission to access:\n"
+"\n"
+"%s\n"
+"\n"
+"macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"ATBCmder 가 해당 위치에 접근하려면 허가가 필요합니다:\n\n%s\n\nmacOS는 일부 사용자 데이터를 일"
-"반 파일 권한과 별도로 보호합니다. 아래의 시스템 설정을 열어 ATBCmder에 보호 데이터 접근을 수동으로 허용할"
-" 수 있습니다."
+"ATBCmder 가 해당 위치에 접근하려면 허가가 필요합니다:\n"
+"\n"
+"%s\n"
+"\n"
+"macOS는 일부 사용자 데이터를 일반 파일 권한과 별도로 보호합니다. 아래의 시스템 설정을 열어 ATBCmder에 보호 데이터 접근을 수동으로 허용할 수 있습니다."
 
 msgid ""
-"ATBCmder needs your permission to access:\n%s\n\n💡 Two switches "
-"to unlock full file superpowers:\n1. Full Disk Access (FDA) — un"
-"locks system-protected user data.\n2. External Disks (/Volumes) "
-"— frees you from the App Store sandbox for all folders.\n\nWe kn"
-"ow this 'two-step permission dance' feels a bit silly, but Apple"
-"'s strict sandbox guidelines leave us no choice. Thanks a millio"
-"n for your patience, awesome user! (つд⊂)"
+"ATBCmder needs your permission to access:\n"
+"%s\n"
+"\n"
+"💡 Two switches to unlock full file superpowers:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n"
+"\n"
+"We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)"
 msgstr ""
-"ATBCmder 가 해당 위치에 접근하려면 허가가 필요합니다:\n%s\n\n💡 파일 관리 초능력을 완전히 잠금 해제"
-"하는 2단계 안내:\n1. '전체 디스크 접근 권한 (FDA)' — 시스템으로 보호된 사용자 데이터를 해제합니다.\"
-"n2. '외장 디스크 (/Volumes)' — App Store 샌드박스의 벽을 넘어 모든 폴더에 자유롭게 접근합니"
-"다.\n\n이런 '2단계 권한 댄스'가 살짝 번거롭고 엉뚱해 보일 수 있지만, Apple의 엄격한 App Store"
-" 가이드라인을 지키면서 온전한 자유를 드리기 위한 어쩔 수 없는 선택이랍니다. 너그러운 양해 부탁드립니다, 멋진 사"
-"용자님! (つд⊂)"
+"ATBCmder 가 해당 위치에 접근하려면 허가가 필요합니다:\n"
+"%s\n"
+"\n"
+"💡 파일 관리 초능력을 완전히 잠금 해제하는 2단계 안내:\n"
+"1. '전체 디스크 접근 권한 (FDA)' — 시스템으로 보호된 사용자 데이터를 해제합니다.\\n2. '외장 디스크 (/Volumes)' — App Store 샌드박스의 벽을 넘어 모든 폴더에 자유롭게 접근합니다.\n"
+"\n"
+"이런 '2단계 권한 댄스'가 살짝 번거롭고 엉뚱해 보일 수 있지만, Apple의 엄격한 App Store 가이드라인을 지키면서 온전한 자유를 드리기 위한 어쩔 수 없는 선택이랍니다. 너그러운 양해 부탁드립니다, 멋진 사용자님! (つд⊂)"
 
 #: src/atbcmder/ui/permission_onboarding.py:39
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nPlease choose an authorization option below to gran"
-"t access."
+"ATBCmder requires your permission to access the following location:\n"
+"\n"
+"%s\n"
+"\n"
+"Please choose an authorization option below to grant access."
 msgstr ""
-"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n\n%s\n\n액세스 권한을 부여하려면 아"
-"래 승인 옵션을 선택하세요."
+"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n"
+"\n"
+"%s\n"
+"\n"
+"액세스 권한을 부여하려면 아래 승인 옵션을 선택하세요."
 
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n\n%s\n\nmacOS protects some user data separately from norma"
-"l filesystem permissions. You can open System Settings below and"
-" manually allow ATBCmder to access protected data."
+"ATBCmder requires your permission to access the following location:\n"
+"\n"
+"%s\n"
+"\n"
+"macOS protects some user data separately from normal filesystem permissions. You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n\n%s\n\nmacOS는 일반 파일 시스"
-"템 권한과 별도로 일부 사용자 데이터를 보호합니다. 아래 시스템 설정을 열고 ATBCmder가 보호된 데이터에 액세"
-"스하도록 수동으로 허용할 수 있습니다."
+"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n"
+"\n"
+"%s\n"
+"\n"
+"macOS는 일반 파일 시스템 권한과 별도로 일부 사용자 데이터를 보호합니다. 아래 시스템 설정을 열고 ATBCmder가 보호된 데이터에 액세스하도록 수동으로 허용할 수 있습니다."
 
 msgid ""
-"ATBCmder requires your permission to access the following locati"
-"on:\n%s\n\nTo unlock complete file manager capabilities, please "
-"authorize the two permissions below in order:\n1. Full Disk Acce"
-"ss (FDA) — unlocks system-protected user data.\n2. External Disk"
-"s (/Volumes) — permanently unlocks all drives and folders past t"
-"he App Store sandbox.\n\nAlthough this two-step dance feels a bi"
-"t silly, it is required to strictly comply with Apple's App Stor"
-"e sandbox guidelines while giving you full access. Thank you so "
-"much for your patience, dear user!"
+"ATBCmder requires your permission to access the following location:\n"
+"%s\n"
+"\n"
+"To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+"\n"
+"Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
 msgstr ""
-"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n%s\n\n전체 파일 관리자 기능을 잠금 "
-"해제하려면 아래 두 가지 권한을 순서대로 승인하세요.\n1. 전체 디스크 액세스(FDA) — 시스템 보호 사용자 데"
-"이터의 잠금을 해제합니다.\n2. 외부 디스크(/Volumes) — App Store 샌드박스를 통과한 모든 드라이"
-"브와 폴더를 영구적으로 잠금 해제합니다.\n\n이 2단계 댄스가 다소 어리석게 느껴지더라도 전체 액세스 권한을 부여"
-"하는 동시에 Apple의 App Store 샌드박스 지침을 엄격히 준수해야 합니다. 기다려 주셔서 정말 감사합니다,"
-" 친애하는 사용자님!"
+"ATBCmder에서는 다음 위치에 액세스할 수 있는 권한이 필요합니다.\n"
+"%s\n"
+"\n"
+"전체 파일 관리자 기능을 잠금 해제하려면 아래 두 가지 권한을 순서대로 승인하세요.\n"
+"1. 전체 디스크 액세스(FDA) — 시스템 보호 사용자 데이터의 잠금을 해제합니다.\n"
+"2. 외부 디스크(/Volumes) — App Store 샌드박스를 통과한 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\n"
+"\n"
+"이 2단계 댄스가 다소 어리석게 느껴지더라도 전체 액세스 권한을 부여하는 동시에 Apple의 App Store 샌드박스 지침을 엄격히 준수해야 합니다. 기다려 주셔서 정말 감사합니다, 친애하는 사용자님!"
 
 msgid "ATBSys bridge executable is unavailable."
 msgstr "ATBsys 브리지 실행 파일을 사용할 수 없습니다."
@@ -848,8 +915,12 @@ msgid "Active Searches"
 msgstr "활성 검색"
 
 #: src/atbcmder/ui/main_window.py:4268
-msgid "Active search dialogs:\n\n"
-msgstr "활성 검색 대화 상자:\n\n"
+msgid ""
+"Active search dialogs:\n"
+"\n"
+msgstr ""
+"활성 검색 대화 상자:\n"
+"\n"
 
 msgid "Activity Monitor"
 msgstr "활성 상태 보기"
@@ -940,7 +1011,7 @@ msgid "Add…"
 msgstr "추가…"
 
 msgid "Administrator Privileges Required"
-msgstr "관리자 권한 필요"
+msgstr "관리자 권한이 필요합니다"
 
 msgid "Advanced Capabilities"
 msgstr "고급 기능"
@@ -989,6 +1060,10 @@ msgstr "항상 탭 표시줄 표시"
 msgid "Always use %s for \"%s\" files"
 msgstr "\"%s\" 파일에는 항상 %s 사용"
 
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "An item named \"%s\" already exists. Choose a name for the copy."
+msgstr "\"%s\" 항목이 이미 있습니다. 복사본에 사용할 이름을 지정하세요."
+
 msgid "An unknown error occurred"
 msgstr "알 수 없는 오류가 발생했습니다."
 
@@ -1001,6 +1076,9 @@ msgstr "분석을 시작할 수 없습니다."
 msgid "Analysis error: %1"
 msgstr "분석 오류: %1"
 
+msgid "Analysis is incomplete. Some folders could not be read."
+msgstr "일부 폴더를 읽을 수 없어 분석 결과가 불완전합니다."
+
 msgid "Analyze"
 msgstr "분석"
 
@@ -1008,12 +1086,12 @@ msgid "Analyze Disk Usage..."
 msgstr "디스크 사용량 분석..."
 
 msgid ""
-"Analyze storage distribution with interactive folder treemaps an"
-"d sunburst views. Find large files and space hogs quickly via To"
-"ols → Disk Usage Analyzer..."
+"Analyze storage distribution with interactive folder treemaps and sunburst"
+" views. Find large files and space hogs quickly via Tools → Disk Usage "
+"Analyzer..."
 msgstr ""
-"대화형 폴더 트리맵과 선버스트 보기를 통해 스토리지 분포를 분석합니다. 도구 → 디스크 사용량 분석기를 통해 대용량"
-" 파일과 공간을 빠르게 찾아보세요..."
+"대화형 폴더 트리맵과 선버스트 보기를 통해 스토리지 분포를 분석합니다. 도구 → 디스크 사용량 분석기를 통해 대용량 파일과 공간을 "
+"빠르게 찾아보세요..."
 
 msgid "Analyzing disk usage..."
 msgstr "디스크 사용량 분석 중..."
@@ -1034,19 +1112,19 @@ msgid "App Key:"
 msgstr "앱 키:"
 
 msgid ""
-"App Sandbox Notice: In the App Store edition, Full Disk Access i"
-"s recommended to discover and clean application caches and remna"
-"nts in Library."
+"App Sandbox Notice: In the App Store edition, Full Disk Access is "
+"recommended to discover and clean application caches and remnants in "
+"Library."
 msgstr ""
-"앱 샌드박스 공지: App Store 에디션에서는 라이브러리의 애플리케이션 캐시와 잔여 항목을 검색하고 정리하기 위"
-"해 전체 디스크 액세스를 권장합니다."
+"앱 샌드박스 공지: App Store 에디션에서는 라이브러리의 애플리케이션 캐시와 잔여 항목을 검색하고 정리하기 위해 전체 디스크 "
+"액세스를 권장합니다."
 
 msgid ""
-"App Sandbox Notice: In the App Store edition, Full Disk Access i"
-"s required to discover and clean user caches, logs, and trash."
+"App Sandbox Notice: In the App Store edition, Full Disk Access is required"
+" to discover and clean user caches, logs, and trash."
 msgstr ""
-"앱 샌드박스 알림: App Store 에디션에서는 사용자 캐시, 로그 및 휴지통을 검색하고 정리하려면 전체 디스크 "
-"액세스가 필요합니다."
+"앱 샌드박스 알림: App Store 에디션에서는 사용자 캐시, 로그 및 휴지통을 검색하고 정리하려면 전체 디스크 액세스가 "
+"필요합니다."
 
 msgid "App Secret:"
 msgstr "앱 비밀:"
@@ -1073,6 +1151,12 @@ msgstr "애플리케이션 제거"
 
 msgid "Application and user temporary cache files"
 msgstr "애플리케이션 및 사용자 임시 캐시 파일"
+
+msgid "Application is running"
+msgstr "앱이 실행 중입니다"
+
+msgid "Application state is unknown"
+msgstr "앱 실행 상태를 확인할 수 없습니다"
 
 msgid "Application:"
 msgstr "신청:"
@@ -1124,12 +1208,20 @@ msgid "Archive file is empty or missing."
 msgstr "아카이브 파일이 비어 있거나 누락되었습니다."
 
 #: src/atbcmder/ui/main_window.py:4115
-msgid "Archive test FAILED for:\n%s"
-msgstr "압축 파일 테스트 실패:\n%s"
+msgid ""
+"Archive test FAILED for:\n"
+"%s"
+msgstr ""
+"압축 파일 테스트 실패:\n"
+"%s"
 
 #: src/atbcmder/ui/main_window.py:4108
-msgid "Archive test passed for:\n%s"
-msgstr "압축 파일 테스트 통과:\n%s"
+msgid ""
+"Archive test passed for:\n"
+"%s"
+msgstr ""
+"압축 파일 테스트 통과:\n"
+"%s"
 
 #: src/atbcmder/ui/archive_dlg.py:233 src/atbcmder/ui/archive_dlg.py:450
 msgid "Archive to extract:"
@@ -1141,31 +1233,37 @@ msgstr "아카이브"
 
 #: src/atbcmder/ui/archive_dlg.py:319
 msgid ""
-"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *"
-".txz *.7z)"
+"Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 msgstr ""
-"아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz "
-"*.7z)"
+"아카이브(*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 
 #: src/atbcmder/ui/main_window.py:3660
 msgid ""
-"Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
-"m(s)? Data cannot be recovered."
+"Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data"
+" cannot be recovered."
 msgstr "%d개 항목을 영구 삭제(보안 삭제)하시겠습니까? 데이터를 복구할 수 없습니다."
 
 #: src/atbcmder/ui/main_window.py:3408
 msgid ""
-"Are you sure you want to PERMANENTLY delete the selected files f"
-"rom the network share?\n(Network files cannot be sent to the Tra"
-"sh)"
-msgstr "네트워크 공유에서 선택한 파일을 영구적으로 삭제하시겠습니까?\n(네트워크 파일은 휴지통으로 보낼 수 없습니다)"
+"Are you sure you want to PERMANENTLY delete the selected files from the network share?\n"
+"(Network files cannot be sent to the Trash)"
+msgstr ""
+"네트워크 공유에서 선택한 파일을 영구적으로 삭제하시겠습니까?\n"
+"(네트워크 파일은 휴지통으로 보낼 수 없습니다)"
 
 msgid ""
-"Are you sure you want to completely uninstall '%1'?\n\nThis will"
-" permanently delete the application bundle:\n%2\n\nAlong with %3"
-" remnant item(s) (%4 total space to reclaim)."
+"Are you sure you want to completely uninstall '%1'?\n"
+"\n"
+"This will permanently delete the application bundle:\n"
+"%2\n"
+"\n"
+"Along with %3 remnant item(s) (%4 total space to reclaim)."
 msgstr ""
-"'%1'을(를) 완전히 제거하시겠습니까?\n\n이렇게 하면 애플리케이션 번들이 영구적으로 삭제됩니다.\n%2\n\n"
+"'%1'을(를) 완전히 제거하시겠습니까?\n"
+"\n"
+"이렇게 하면 애플리케이션 번들이 영구적으로 삭제됩니다.\n"
+"%2\n"
+"\n"
 "%3 남은 항목(회수할 총 공간 %4)과 함께."
 
 #: src/atbcmder/ui/main_window.py:3384
@@ -1177,10 +1275,13 @@ msgid "Are you sure you want to delete connection '%s'?"
 msgstr "연결 '%s'을(를) 삭제하시겠습니까?"
 
 msgid ""
-"Are you sure you want to delete only the %1 leftover remnant fil"
-"e(s) for '%2'?\n\nThe main application bundle will remain untouc"
-"hed."
-msgstr "'%2'에 대해 남은 파일 %1개만 삭제하시겠습니까?\n\n기본 애플리케이션 번들은 그대로 유지됩니다."
+"Are you sure you want to delete only the %1 leftover remnant file(s) for '%2'?\n"
+"\n"
+"The main application bundle will remain untouched."
+msgstr ""
+"'%2'에 대해 남은 파일 %1개만 삭제하시겠습니까?\n"
+"\n"
+"기본 애플리케이션 번들은 그대로 유지됩니다."
 
 msgid "Are you sure you want to delete the selected associations?"
 msgstr "선택한 파일 연결을 삭제하시겠습니까?"
@@ -1195,9 +1296,11 @@ msgid "Are you sure you want to perform synchronization?"
 msgstr "동기화를 수행하시겠습니까?"
 
 msgid ""
-"Are you sure you want to permanently clean %1 item(s) (%2)?\nThi"
-"s action cannot be undone."
-msgstr "%1 항목(%2)을 영구적으로 정리하시겠습니까?\n이 작업은 취소할 수 없습니다."
+"Are you sure you want to permanently clean %1 item(s) (%2)?\n"
+"This action cannot be undone."
+msgstr ""
+"%1 항목(%2)을 영구적으로 정리하시겠습니까?\n"
+"이 작업은 취소할 수 없습니다."
 
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr "파일 연결을 기본값으로 복원하시겠습니까?"
@@ -1291,13 +1394,12 @@ msgid "Authorization Successful"
 msgstr "승인 성공"
 
 msgid ""
-"Authorization failed: no refresh token received. Ensure the OAut"
-"h app is configured for offline access (access_type=offline for "
-"Google, token_access_type=offline for Dropbox)."
+"Authorization failed: no refresh token received. Ensure the OAuth app is "
+"configured for offline access (access_type=offline for Google, "
+"token_access_type=offline for Dropbox)."
 msgstr ""
-"인증 실패: 새로 고침 토큰을 받지 못했습니다. OAuth 앱이 오프라인 액세스용으로 구성되어 있는지 확인하세요(G"
-"oogle의 경우 access_type=offline, Dropbox의 경우 token_access_type=off"
-"line)."
+"인증 실패: 새로 고침 토큰을 받지 못했습니다. OAuth 앱이 오프라인 액세스용으로 구성되어 있는지 확인하세요(Google의 경우 "
+"access_type=offline, Dropbox의 경우 token_access_type=offline)."
 
 msgid "Authorization timed out or was cancelled."
 msgstr "승인 시간이 초과되었거나 취소되었습니다."
@@ -1350,6 +1452,10 @@ msgstr "EXIF로 자동 회전"
 msgid "Auto-tweak plugins on startup"
 msgstr "시작 시 자동 조정 플러그인"
 
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Automatically rename all duplicate items"
+msgstr "이름이 중복되는 모든 항목의 이름 자동 변경"
+
 msgid "Available"
 msgstr "가능"
 
@@ -1368,6 +1474,9 @@ msgstr "평균 모드 패딩 계수:"
 #: src/atbcmder/ui/main_window.py:5540
 msgid "Average size: %d bytes"
 msgstr "평균 크기: %d바이트"
+
+msgid "B"
+msgstr "B"
 
 msgid "B&W Document"
 msgstr "흑백 문서화"
@@ -1415,8 +1524,8 @@ msgid "Bar size:"
 msgstr "바 크기:"
 
 msgid ""
-"Batch rename multiple files using numbered sequences, string rep"
-"lacements, and regex patterns."
+"Batch rename multiple files using numbered sequences, string replacements,"
+" and regex patterns."
 msgstr "일련번호, 문자열 치환, 정규식을 사용하여 여러 파일의 이름을 한 번에 바꿉니다."
 
 msgid "Battery"
@@ -1433,59 +1542,55 @@ msgstr "배터리: 해당 없음"
 
 #: src/atbcmder/ui/permission_onboarding.py:45
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure Sandbox.\n\nTo function properly "
-"as a file manager, it needs your permission to access critical f"
-"olders. Please click the buttons below to grant access."
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure Sandbox.\n"
+"\n"
+"To function properly as a file manager, it needs your permission to access critical folders. Please click the buttons below to grant access."
 msgstr ""
-"이 버전의 ATBCmder는 Mac App Store를 통해 배포되므로 안전한 샌드박스 내부에서 실행됩니다.\n\n"
-"파일 관리자로 제대로 작동하려면 중요한 폴더에 액세스할 수 있는 권한이 필요합니다. 아래 버튼을 클릭하여 접근을 허"
-"용해 주세요."
+"이 버전의 ATBCmder는 Mac App Store를 통해 배포되므로 안전한 샌드박스 내부에서 실행됩니다.\n"
+"\n"
+"파일 관리자로 제대로 작동하려면 중요한 폴더에 액세스할 수 있는 권한이 필요합니다. 아래 버튼을 클릭하여 접근을 허용해 주세요."
 
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\nTo unlock complete fi"
-"le manager capabilities, please authorize the two permissions be"
-"low in order:\n1. Full Disk Access (FDA) — unlocks system-protec"
-"ted user data.\n2. External Disks (/Volumes) — permanently unloc"
-"ks all drives and folders past the App Store sandbox.\n\nAlthoug"
-"h this two-step dance feels a bit silly, it is required to stric"
-"tly comply with Apple's App Store sandbox guidelines while givin"
-"g you full access. Thank you so much for your patience, dear use"
-"r!"
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
+"\n"
+"To unlock complete file manager capabilities, please authorize the two permissions below in order:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — permanently unlocks all drives and folders past the App Store sandbox.\n"
+"\n"
+"Although this two-step dance feels a bit silly, it is required to strictly comply with Apple's App Store sandbox guidelines while giving you full access. Thank you so much for your patience, dear user!"
 msgstr ""
-"이 ATBCmder 버전은 Mac App Store를 통해 배포되므로 보안 샌드박스 내에서 실행됩니다.\n\n전체 "
-"파일 관리자 기능을 잠금 해제하려면 아래 두 가지 권한을 순서대로 승인하세요.\n1. 전체 디스크 액세스(FDA) "
-"- 시스템 보호 사용자 데이터의 잠금을 해제합니다.\n2. 외부 디스크(/Volumes) — App Store 샌드"
-"박스를 통과한 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\n\n이 2단계 댄스가 다소 어리석게 느껴지더라도"
-" 전체 액세스 권한을 부여하는 동시에 Apple의 App Store 샌드박스 지침을 엄격히 준수해야 합니다. 기다려"
-" 주셔서 정말 감사합니다, 친애하는 사용자님!"
+"이 ATBCmder 버전은 Mac App Store를 통해 배포되므로 보안 샌드박스 내에서 실행됩니다.\n"
+"\n"
+"전체 파일 관리자 기능을 잠금 해제하려면 아래 두 가지 권한을 순서대로 승인하세요.\n"
+"1. 전체 디스크 액세스(FDA) - 시스템 보호 사용자 데이터의 잠금을 해제합니다.\n"
+"2. 외부 디스크(/Volumes) — App Store 샌드박스를 통과한 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\n"
+"\n"
+"이 2단계 댄스가 다소 어리석게 느껴지더라도 전체 액세스 권한을 부여하는 동시에 Apple의 App Store 샌드박스 지침을 엄격히 준수해야 합니다. 기다려 주셔서 정말 감사합니다, 친애하는 사용자님!"
 
 msgid ""
-"Because this version of ATBCmder is distributed via the Mac App "
-"Store, it runs inside a secure sandbox.\n\n💡 Two switches to unl"
-"ock full file superpowers:\n1. Full Disk Access (FDA) — unlocks "
-"system-protected user data.\n2. External Disks (/Volumes) — free"
-"s you from the App Store sandbox for all folders.\n\nWe know thi"
-"s 'two-step permission dance' feels a bit silly, but Apple's str"
-"ict sandbox guidelines leave us no choice. Thanks a million for "
-"your patience, awesome user! (つд⊂)"
+"Because this version of ATBCmder is distributed via the Mac App Store, it runs inside a secure sandbox.\n"
+"\n"
+"💡 Two switches to unlock full file superpowers:\n"
+"1. Full Disk Access (FDA) — unlocks system-protected user data.\n"
+"2. External Disks (/Volumes) — frees you from the App Store sandbox for all folders.\n"
+"\n"
+"We know this 'two-step permission dance' feels a bit silly, but Apple's strict sandbox guidelines leave us no choice. Thanks a million for your patience, awesome user! (つд⊂)"
 msgstr ""
-"본 버전의 ATBCmder 는 Mac App Store 를 통해 배포되어 안전한 보안 샌드박스 안에서 동작합니다.\"
-"n\n💡 파일 관리 초능력을 완전히 잠금 해제하는 2단계 안내:\n1. '전체 디스크 접근 권한 (FDA)' — 시"
-"스템으로 보호된 사용자 데이터를 해제합니다.\n2. '외장 디스크 (/Volumes)' — App Store 샌드박"
-"스의 벽을 넘어 모든 폴더에 자유롭게 접근합니다.\n\n이런 '2단계 권한 댄스'가 살짝 번거롭고 엉뚱해 보일 수 "
-"있지만, Apple의 엄격한 App Store 가이드라인을 지키면서 온전한 자유를 드리기 위한 어쩔 수 없는 선택이"
-"랍니다. 너그러운 양해 부탁드립니다, 멋진 사용자님! (つд⊂)"
+"본 버전의 ATBCmder 는 Mac App Store 를 통해 배포되어 안전한 보안 샌드박스 안에서 동작합니다.\\n\n"
+"💡 파일 관리 초능력을 완전히 잠금 해제하는 2단계 안내:\n"
+"1. '전체 디스크 접근 권한 (FDA)' — 시스템으로 보호된 사용자 데이터를 해제합니다.\n"
+"2. '외장 디스크 (/Volumes)' — App Store 샌드박스의 벽을 넘어 모든 폴더에 자유롭게 접근합니다.\n"
+"\n"
+"이런 '2단계 권한 댄스'가 살짝 번거롭고 엉뚱해 보일 수 있지만, Apple의 엄격한 App Store 가이드라인을 지키면서 온전한 자유를 드리기 위한 어쩔 수 없는 선택이랍니다. 너그러운 양해 부탁드립니다, 멋진 사용자님! (つд⊂)"
 
 msgid ""
-"Begin compressing files into the chosen archive format or extrac"
-"ting selected archives."
+"Begin compressing files into the chosen archive format or extracting "
+"selected archives."
 msgstr "선택한 형식으로 파일을 압축하거나 선택한 아카이브의 압축 해제를 시작합니다."
 
 msgid ""
-"Begin searching for files matching the specified criteria in the"
-" selected directories."
+"Begin searching for files matching the specified criteria in the selected "
+"directories."
 msgstr "선택한 디렉터리에서 지정된 조건과 일치하는 파일 검색을 시작합니다."
 
 #: src/atbcmder/ui/options/page_quicksearch.py:87
@@ -1554,13 +1659,12 @@ msgid "Browser Caches"
 msgstr "브라우저 캐시"
 
 msgid ""
-"Browser opened. If a security warning appears, expand options an"
-"d click 'Continue anyway'."
+"Browser opened. If a security warning appears, expand options and click "
+"'Continue anyway'."
 msgstr "브라우저가 열렸습니다. 보안 경고가 나타나면 옵션을 확장하고 '계속'을 클릭하세요."
 
 msgid ""
-"Browser opened. Please grant access in your browser to authorize"
-" ATBCmder."
+"Browser opened. Please grant access in your browser to authorize ATBCmder."
 msgstr "브라우저가 열렸습니다. ATBCmder를 인증하려면 브라우저에서 액세스 권한을 부여하세요."
 
 msgid "Browse…"
@@ -1688,11 +1792,11 @@ msgid "Calculation cancelled"
 msgstr "계산 취소됨"
 
 #: src/atbcmder/ui/main_window.py:232 src/atbcmder/ui/main_window.py:5277
-#: src/atbcmder/ui/upgrade_dialog.py:71 src/atbcmder/ui/upgrade_dialog.py:181
-#: src/atbcmder/ui/archive_dlg.py:402 src/atbcmder/ui/copy_dialog.py:122
-#: src/atbcmder/ui/copy_dialog.py:373 src/atbcmder/ui/dialogs.py:99
-#: src/atbcmder/ui/dialogs.py:126 src/atbcmder/ui/dialogs.py:253
-#: src/atbcmder/ui/dialogs.py:305
+#: src/atbcmder/ui/upgrade_dialog.py:71
+#: src/atbcmder/ui/upgrade_dialog.py:181 src/atbcmder/ui/archive_dlg.py:402
+#: src/atbcmder/ui/copy_dialog.py:122 src/atbcmder/ui/copy_dialog.py:373
+#: src/atbcmder/ui/dialogs.py:99 src/atbcmder/ui/dialogs.py:126
+#: src/atbcmder/ui/dialogs.py:253 src/atbcmder/ui/dialogs.py:305
 #: src/atbcmder/ui/network_connection_dialog.py:104
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:72
 msgid "Cancel"
@@ -1740,9 +1844,15 @@ msgstr "취소파일검색"
 msgid "Cancelled."
 msgstr "취소되었습니다."
 
+msgid "Cancelling..."
+msgstr "취소 중..."
+
 #: src/atbcmder/ui/dialogs.py:214
 msgid "Cancelling... Please wait."
 msgstr "취소 중... 잠시 기다려 주세요."
+
+msgid "Cannot access this item"
+msgstr "이 항목에 접근할 수 없습니다"
 
 msgid "Cannot copy directory '%s' into itself or a subdirectory of itself"
 msgstr "디렉터리 '%s'을(를) 자체 디렉터리나 하위 디렉터리로 복사할 수 없습니다."
@@ -1754,8 +1864,12 @@ msgid "Cannot create directory '%s': %s"
 msgstr "'%s' 디렉터리를 생성할 수 없습니다: %s"
 
 #: src/atbcmder/ui/image_viewer.py:200
-msgid "Cannot load image:\n%s"
-msgstr "이미지를 불러올 수 없습니다:\n%s"
+msgid ""
+"Cannot load image:\n"
+"%s"
+msgstr ""
+"이미지를 불러올 수 없습니다:\n"
+"%s"
 
 msgid "Cannot modify left file: read-only protection active"
 msgstr "왼쪽 파일을 수정할 수 없습니다: 읽기 전용 보호가 활성화되어 있습니다"
@@ -1784,8 +1898,16 @@ msgid "Cannot save binary file."
 msgstr "바이너리 파일을 저장할 수 없습니다."
 
 #: src/atbcmder/ui/main_window.py:4122
-msgid "Cannot test archive:\n%s\n\n%s"
-msgstr "아카이브를 테스트할 수 없습니다:\n%s\n\n%s"
+msgid ""
+"Cannot test archive:\n"
+"%s\n"
+"\n"
+"%s"
+msgstr ""
+"아카이브를 테스트할 수 없습니다:\n"
+"%s\n"
+"\n"
+"%s"
 
 msgid "Cannot upload to root as a file"
 msgstr "루트에 파일로 업로드할 수 없습니다"
@@ -1970,7 +2092,8 @@ msgstr "이 파일을 열려면 애플리케이션을 선택하세요."
 msgid "Choose..."
 msgstr "선택..."
 
-#: src/atbcmder/ui/split_link_dlg.py:201 src/atbcmder/ui/split_link_dlg.py:365
+#: src/atbcmder/ui/split_link_dlg.py:201
+#: src/atbcmder/ui/split_link_dlg.py:365
 msgid "Chunk Size Preset:"
 msgstr "청크 크기 사전 설정:"
 
@@ -1998,6 +2121,12 @@ msgstr "청소 완료!"
 
 msgid "Cleanup could not be started."
 msgstr "정리를 시작할 수 없습니다."
+
+msgid "Cleanup was incomplete. Scan again before retrying."
+msgstr "정리를 모두 완료하지 못했습니다. 다시 검사한 후 재시도하세요."
+
+msgid "Cleanup was incomplete: %1"
+msgstr "정리를 모두 완료하지 못했습니다: %1"
 
 msgid "Clear"
 msgstr "지우기"
@@ -2038,12 +2167,12 @@ msgid "Click for System Details"
 msgstr "클릭하여 시스템 세부정보 확인"
 
 msgid ""
-"Click the drive selector button above the panel, or press %s (⌥F"
-"1 for Left, ⌥F2 for Right) to quickly switch between mounted dis"
-"ks, network shares, and root paths."
+"Click the drive selector button above the panel, or press %s (⌥F1 for "
+"Left, ⌥F2 for Right) to quickly switch between mounted disks, network "
+"shares, and root paths."
 msgstr ""
-"패널 상단의 드라이브 선택 버튼을 클릭하거나 %s(왼쪽 ⌥F1, 오른쪽 ⌥F2)을 눌러 마운트된 디스크, 네트워크 "
-"공유 및 루트 경로 간을 빠르게 전환합니다."
+"패널 상단의 드라이브 선택 버튼을 클릭하거나 %s(왼쪽 ⌥F1, 오른쪽 ⌥F2)을 눌러 마운트된 디스크, 네트워크 공유 및 루트 경로"
+" 간을 빠르게 전환합니다."
 
 msgid "Click to upgrade or manage ATBCmder Pro license"
 msgstr "ATBCMder Pro 라이센스를 업그레이드하거나 관리하려면 클릭하세요."
@@ -2204,7 +2333,8 @@ msgstr "세부 열 보기"
 msgid "Com&bine Files..."
 msgstr "파일 결합(&B)..."
 
-#: src/atbcmder/ui/split_link_dlg.py:155 src/atbcmder/ui/split_link_dlg.py:346
+#: src/atbcmder/ui/split_link_dlg.py:155
+#: src/atbcmder/ui/split_link_dlg.py:346
 #: src/atbcmder/ui/options/page_hotkeys.py:131
 msgid "Combine Files"
 msgstr "파일 결합"
@@ -2293,8 +2423,8 @@ msgid "Compare Files by Content"
 msgstr "콘텐츠별로 파일 비교"
 
 msgid ""
-"Compare and synchronize files and subdirectories between left an"
-"d right panels."
+"Compare and synchronize files and subdirectories between left and right "
+"panels."
 msgstr "좌우 패널 간 파일 및 하위 디렉터리를 비교하고 동기화합니다."
 
 #: src/atbcmder/ui/main_window.py:1253
@@ -2313,8 +2443,8 @@ msgid "Compare by contents currently only supports local files."
 msgstr "내용별 비교는 현재 로컬 파일만 지원합니다."
 
 msgid ""
-"Compare by file size only and ignore timestamps; ideal for FAT d"
-"rives or files copied across timezones"
+"Compare by file size only and ignore timestamps; ideal for FAT drives or "
+"files copied across timezones"
 msgstr "수정 시간을 무시하고 크기만 비교합니다. FAT 드라이브나 시간대가 다른 곳에서 복사된 파일에 유용합니다"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:38
@@ -2368,13 +2498,18 @@ msgstr "다시 비교해야 합니다"
 msgid "Comparison finished. Found %d differences."
 msgstr "비교가 끝났습니다. %d개의 차이점을 발견했습니다."
 
+msgid "Complete"
+msgstr "완료"
+
 msgid "Completed %d archives, %d failed."
 msgstr "%d개 압축 완료, %d개 실패."
 
+msgid "Completed Homebrew downloads; API data and locks are kept"
+msgstr "다운로드가 완료된 Homebrew 파일. API 데이터와 잠금 파일은 유지됩니다"
+
 msgid ""
-"Completely remove applications along with their hidden configura"
-"tion files, preferences, and remnant caches via Tools → Uninstal"
-"l App..."
+"Completely remove applications along with their hidden configuration "
+"files, preferences, and remnant caches via Tools → Uninstall App..."
 msgstr "도구 → 앱 제거...를 통해 숨겨진 구성 파일, 기본 설정 및 남은 캐시와 함께 애플리케이션을 완전히 제거하세요."
 
 msgid "Completion & Next Steps"
@@ -2592,8 +2727,8 @@ msgid "Configure an AI provider before using Semantic Filter."
 msgstr "시맨틱 필터를 사용하려면 먼저 환경설정에서 AI 공급자를 설정해야 합니다."
 
 msgid ""
-"Configure appearance, keyboard shortcuts, file associations, and"
-" plugin extensions."
+"Configure appearance, keyboard shortcuts, file associations, and plugin "
+"extensions."
 msgstr "모양, 단축키, 파일 연결 및 플러그인 확장을 구성합니다."
 
 msgid "Configure directory hotlist"
@@ -2614,7 +2749,8 @@ msgstr "애플리케이션 제거 확인"
 msgid "Confirm Cleanup"
 msgstr "정리 확인"
 
-#: src/atbcmder/ui/main_window.py:3383 src/atbcmder/ui/network_sidebar.py:109
+#: src/atbcmder/ui/main_window.py:3383
+#: src/atbcmder/ui/network_sidebar.py:109
 msgid "Confirm Delete"
 msgstr "삭제 확인"
 
@@ -2734,9 +2870,13 @@ msgid "Connect via SFTP"
 msgstr "SFTP를 통해 연결"
 
 msgid ""
-"Connect without saving.\n\nEnter host details directly to establ"
-"ish a temporary connection."
-msgstr "저장하지 않고 연결하세요.\n\n임시 연결을 설정하려면 호스트 세부 정보를 직접 입력하세요."
+"Connect without saving.\n"
+"\n"
+"Enter host details directly to establish a temporary connection."
+msgstr ""
+"저장하지 않고 연결하세요.\n"
+"\n"
+"임시 연결을 설정하려면 호스트 세부 정보를 직접 입력하세요."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
@@ -2748,9 +2888,13 @@ msgid "Connection Details"
 msgstr "연결 세부 정보"
 
 msgid ""
-"Connection Manager.\n\nAdd, edit, delete and connect to saved FT"
-"P/SFTP/Samba connections."
-msgstr "연결 관리자.\n\n저장된 FTP/SFTP/Samba 연결을 추가, 편집, 삭제하고 연결합니다."
+"Connection Manager.\n"
+"\n"
+"Add, edit, delete and connect to saved FTP/SFTP/Samba connections."
+msgstr ""
+"연결 관리자.\n"
+"\n"
+"저장된 FTP/SFTP/Samba 연결을 추가, 편집, 삭제하고 연결합니다."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:56
 #: src/atbcmder/ui/network_connection_dialog.py:40
@@ -2948,13 +3092,13 @@ msgid "Copy attributes (xattr)"
 msgstr "속성 복사(xattr)"
 
 msgid ""
-"Copy current difference from left to right (Alt+Right / Ctrl+Alt"
-"+Right / Alt+P)"
+"Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / "
+"Alt+P)"
 msgstr "현재 차이를 왼쪽에서 오른쪽으로 복사 (Alt+Right / Ctrl+Alt+Right / Alt+P)"
 
 msgid ""
-"Copy current difference from right to left (Alt+Left / Ctrl+Alt+"
-"Left / Alt+O)"
+"Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / "
+"Alt+O)"
 msgstr "현재 차이를 오른쪽에서 왼쪽으로 복사 (Alt+Left / Ctrl+Alt+Left / Alt+O)"
 
 #: src/atbcmder/ui/copy_dialog.py:190
@@ -3014,18 +3158,18 @@ msgid "Copy selected files and folders to destination panel."
 msgstr "선택한 파일과 폴더를 대상 패널로 복사합니다."
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue (macOS: Fn+F5)."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue (macOS: Fn+F5)."
 msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다 (macOS: Fn+F5)."
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue and collision resolution."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue and collision resolution."
 msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다. 백그라운드 대기열 및 충돌 처리를 지원합니다."
 
 msgid ""
-"Copy selected files and folders to the opposite panel or a custo"
-"m target with background queue."
+"Copy selected files and folders to the opposite panel or a custom target "
+"with background queue."
 msgstr "선택한 파일과 폴더를 반대쪽 패널이나 지정 경로로 복사합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:55
@@ -3104,9 +3248,15 @@ msgstr "클립보드에 복사"
 msgid "Correct links"
 msgstr "올바른 링크"
 
+#: src/atbcmder/vfs/gdrive_vfs.py
 msgid ""
-"Could not connect to network server '%s'. Check host, credential"
-"s, or path."
+"Could not connect to Google Drive. Please check your network connection "
+"and try again."
+msgstr "Google 드라이브에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하세요."
+
+msgid ""
+"Could not connect to network server '%s'. Check host, credentials, or "
+"path."
 msgstr "네트워크 서버 '%s'에 연결할 수 없습니다. 호스트, 자격 증명 또는 경로를 확인하세요."
 
 #: src/atbcmder/ui/main_window.py:2303 src/atbcmder/ui/main_window.py:2359
@@ -3118,16 +3268,24 @@ msgid "Could not create file: %s"
 msgstr "파일을 생성할 수 없습니다: %s"
 
 #: src/atbcmder/ui/main_window.py:3607
-msgid "Could not create link for %s:\n%s"
-msgstr "%s에 대한 링크를 생성할 수 없습니다:\n%s"
+msgid ""
+"Could not create link for %s:\n"
+"%s"
+msgstr ""
+"%s에 대한 링크를 생성할 수 없습니다:\n"
+"%s"
 
 #: src/atbcmder/core/fs_model.py:539 src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
 msgstr "디렉터리를 로드할 수 없습니다: %s"
 
 #: src/atbcmder/ui/viewer.py:100
-msgid "Could not load file:\n%s"
-msgstr "파일을 로드할 수 없습니다:\n%s"
+msgid ""
+"Could not load file:\n"
+"%s"
+msgstr ""
+"파일을 로드할 수 없습니다:\n"
+"%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -3143,6 +3301,9 @@ msgstr "기본 응용프로그램으로 파일을 열 수 없습니다: %s"
 msgid "Could not open source file for synchronization."
 msgstr "동기화할 원본 파일을 열 수 없습니다."
 
+msgid "Could not open the file manager for: %s"
+msgstr "이 경로의 파일 관리자를 열 수 없습니다: %s"
+
 msgid "Could not parse file (%s): %s"
 msgstr "파일(%s)을 구문 분석할 수 없습니다: %s"
 
@@ -3150,8 +3311,8 @@ msgid "Could not parse notebook file: %s"
 msgstr "노트북 파일을 구문 분석할 수 없습니다: %s"
 
 msgid ""
-"Could not read %d path(s). Synchronization is disabled until a c"
-"omplete comparison succeeds."
+"Could not read %d path(s). Synchronization is disabled until a complete "
+"comparison succeeds."
 msgstr "%d개 경로를 읽을 수 없습니다. 비교가 완전히 성공할 때까지 동기화가 비활성화됩니다."
 
 msgid "Could not read DOCX document: %s"
@@ -3167,16 +3328,28 @@ msgid "Could not read email file: %s"
 msgstr "이메일 파일을 읽을 수 없습니다: %s"
 
 #: src/atbcmder/ui/editor/window.py:401
-msgid "Could not read file:\n%s"
-msgstr "파일을 읽을 수 없습니다:\n%s"
+msgid ""
+"Could not read file:\n"
+"%s"
+msgstr ""
+"파일을 읽을 수 없습니다:\n"
+"%s"
 
 #: src/atbcmder/ui/properties_dlg.py:50
-msgid "Could not read properties:\n%s"
-msgstr "속성을 읽을 수 없습니다.\n%s"
+msgid ""
+"Could not read properties:\n"
+"%s"
+msgstr ""
+"속성을 읽을 수 없습니다.\n"
+"%s"
 
 #: src/atbcmder/ui/editor/window.py:547
-msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "'%(path)s' 파일을 저장할 수 없습니다:\n%(오류)s"
+msgid ""
+"Could not save file '%(path)s':\n"
+"%(error)s"
+msgstr ""
+"'%(path)s' 파일을 저장할 수 없습니다:\n"
+"%(오류)s"
 
 msgid "Could not scan applications."
 msgstr "애플리케이션을 검사할 수 없습니다."
@@ -3187,8 +3360,12 @@ msgstr "'%1' 프로세스(PID: %2)를 종료할 수 없습니다. 권한이 거�
 msgid "Could not terminate process '%1': %2"
 msgstr "'%1' 프로세스를 종료할 수 없습니다: %2"
 
-msgid "Could not write report file:\n%1"
-msgstr "보고서 파일을 쓸 수 없습니다:\n%1"
+msgid ""
+"Could not write report file:\n"
+"%1"
+msgstr ""
+"보고서 파일을 쓸 수 없습니다:\n"
+"%1"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Count"
@@ -3264,13 +3441,13 @@ msgid "Create hard link"
 msgstr "하드 링크 생성"
 
 msgid ""
-"Create one or multiple nested directories at the current path (e"
-".g. src/utils)."
+"Create one or multiple nested directories at the current path (e.g. "
+"src/utils)."
 msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다(예: src/utils)."
 
 msgid ""
-"Create one or multiple nested directories at the current path (m"
-"acOS: Fn+F7)."
+"Create one or multiple nested directories at the current path (macOS: "
+"Fn+F7)."
 msgstr "현재 경로에 단일 또는 중첩된 디렉터리를 만듭니다 (macOS: Fn+F7)."
 
 msgid "Create one or multiple nested directories at the current path."
@@ -3326,7 +3503,8 @@ msgstr "Ctrl+N (새 탭), Ctrl+W (탭 닫기), Ctrl+Tab (다음 탭)"
 msgid "Ctrl+T (new tab), Ctrl+W (close tab), Ctrl+Tab (next tab)"
 msgstr "Ctrl+T (새 탭), Ctrl+W (탭 닫기), Ctrl+Tab (다음 탭)"
 
-#: src/atbcmder/ui/editor/window.py:211 src/atbcmder/ui/editor/window.py:1059
+#: src/atbcmder/ui/editor/window.py:211
+#: src/atbcmder/ui/editor/window.py:1059
 msgid "Cu&t"
 msgstr "잘라내기(&T)"
 
@@ -3340,7 +3518,8 @@ msgstr "현재 디렉토리"
 msgid "Current license status"
 msgstr "현재 라이센스 상태"
 
-#: src/atbcmder/ui/upgrade_dialog.py:112 src/atbcmder/ui/upgrade_dialog.py:120
+#: src/atbcmder/ui/upgrade_dialog.py:112
+#: src/atbcmder/ui/upgrade_dialog.py:120
 #: src/atbcmder/ui/upgrade_dialog.py:126
 msgid "Current version:"
 msgstr "현재 버전:"
@@ -3353,11 +3532,13 @@ msgstr "커서 라인 및 열 위치"
 msgid "Custom Size"
 msgstr "사용자 지정 크기"
 
-#: src/atbcmder/ui/split_link_dlg.py:197 src/atbcmder/ui/split_link_dlg.py:357
+#: src/atbcmder/ui/split_link_dlg.py:197
+#: src/atbcmder/ui/split_link_dlg.py:357
 msgid "Custom Size..."
 msgstr "사용자 정의 크기..."
 
-#: src/atbcmder/ui/split_link_dlg.py:209 src/atbcmder/ui/split_link_dlg.py:366
+#: src/atbcmder/ui/split_link_dlg.py:209
+#: src/atbcmder/ui/split_link_dlg.py:366
 msgid "Custom Size:"
 msgstr "사용자 정의 크기:"
 
@@ -3367,6 +3548,12 @@ msgstr "사용자 지정 색상"
 #: src/atbcmder/core/commands/dummy_i18n.py:222
 msgid "Custom columns configuration"
 msgstr "맞춤 열 구성"
+
+msgid "Custom size"
+msgstr "크기 직접 지정"
+
+msgid "Custom time range"
+msgstr "기간 지정"
 
 #: src/atbcmder/ui/main_window.py:2002
 msgid "Cut"
@@ -3704,8 +3891,8 @@ msgid "Directories"
 msgstr "디렉터리"
 
 msgid ""
-"Directories and paths listed below will never be removed during "
-"system cleanup:"
+"Directories and paths listed below will never be removed during system "
+"cleanup:"
 msgstr "아래 나열된 디렉터리 및 경로는 시스템 정리 중에 제거되지 않습니다."
 
 #: src/atbcmder/ui/multi_rename.py:38 src/atbcmder/ui/multi_rename.py:321
@@ -3724,14 +3911,26 @@ msgstr "디렉터리가 이미 존재합니다."
 msgid "Directory Bookmarks (Hotlist)"
 msgstr "디렉터리 책갈피 (단축 목록)"
 
-msgid "Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D"
-msgstr "디렉토리 북마크/핫리스트.\n\n단축키: Ctrl+D"
+msgid ""
+"Directory Bookmarks / Hotlist.\n"
+"\n"
+"Shortcut: Ctrl+D"
+msgstr ""
+"디렉토리 북마크/핫리스트.\n"
+"\n"
+"단축키: Ctrl+D"
 
 msgid "Directory History List"
 msgstr "디렉토리 기록 목록"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "디렉토리 기록.\n\n단축키: Alt+아래쪽"
+msgid ""
+"Directory History.\n"
+"\n"
+"Shortcut: Alt+Down"
+msgstr ""
+"디렉토리 기록.\n"
+"\n"
+"단축키: Alt+아래쪽"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14
@@ -3760,13 +3959,18 @@ msgstr "자주 찾는 디렉터리 설정"
 msgid "Directory not empty"
 msgstr "디렉토리가 비어 있지 않음"
 
+msgid "Directory not found"
+msgstr "디렉터리를 찾을 수 없음"
+
 msgid "Directory not found: %s"
 msgstr "디렉터리를 찾을 수 없습니다: %s"
 
 msgid ""
-"Directory synchronization currently supports local filesystem pa"
-"ths only:\n%s"
-msgstr "디렉터리 동기화는 현재 로컬 파일 시스템 경로만 지원합니다:\n%s"
+"Directory synchronization currently supports local filesystem paths only:\n"
+"%s"
+msgstr ""
+"디렉터리 동기화는 현재 로컬 파일 시스템 경로만 지원합니다:\n"
+"%s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
@@ -3882,8 +4086,12 @@ msgstr "디스크 사용량 분석기"
 msgid "Disk Usage Analyzer..."
 msgstr "디스크 사용량 분석기..."
 
-msgid "Disk analysis report saved to:\n%1"
-msgstr "디스크 분석 보고서 저장 위치:\n%1"
+msgid ""
+"Disk analysis report saved to:\n"
+"%1"
+msgstr ""
+"디스크 분석 보고서 저장 위치:\n"
+"%1"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:72
 msgid "Disk benchmark"
@@ -3907,18 +4115,18 @@ msgid "Dismiss dialog and continue trial"
 msgstr "대화상자를 닫고 체험판을 계속하세요."
 
 msgid ""
-"Display all files from the current folder and its subfolders in "
-"a single flat list."
+"Display all files from the current folder and its subfolders in a single "
+"flat list."
 msgstr "현재 폴더 및 모든 하위 폴더의 파일을 하나의 플랫 목록으로 표시합니다."
 
 msgid ""
-"Display compact system resource monitor (CPU, RAM, Network) on t"
-"he main toolbar"
+"Display compact system resource monitor (CPU, RAM, Network) on the main "
+"toolbar"
 msgstr "기본 도구 모음에 소형 시스템 리소스 모니터(CPU, RAM, 네트워크) 표시"
 
 msgid ""
-"Display full file metadata including size, modification date, an"
-"d permissions."
+"Display full file metadata including size, modification date, and "
+"permissions."
 msgstr "크기, 수정한 날짜, 권한을 포함한 전체 파일 메타데이터를 표시합니다."
 
 msgid "Display items in a compact multi-column list layout."
@@ -4039,8 +4247,12 @@ msgstr "전체 디스크 액세스 권한을 부여하려면 아이콘을 드래
 msgid "Drag anywhere to authorize"
 msgstr "승인하려면 아무 곳이나 드래그하세요."
 
-msgid "Drag “ATBCmder” into the list\nabove to complete authorization"
-msgstr "승인을 완료하려면 위의\n목록으로 “ATBCmder”를 드래그하세요."
+msgid ""
+"Drag “ATBCmder” into the list\n"
+"above to complete authorization"
+msgstr ""
+"승인을 완료하려면 위의\n"
+"목록으로 “ATBCmder”를 드래그하세요."
 
 msgid "Drive"
 msgstr "드라이브"
@@ -4063,54 +4275,61 @@ msgid "Dropbox is not connected"
 msgstr "Dropbox가 연결되지 않았습니다"
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nPlease enter your Drop"
-"box App Key and Secret in the fields below (or set DROPBOX_APP_K"
-"EY and DROPBOX_APP_SECRET in your environment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"Please enter your Dropbox App Key and Secret in the fields below (or set DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox에는 등록된 앱 키가 필요합니다.\n\n아래 필드에 Dropbox 앱 키와 비밀번호를 입력하세요(또는 "
-"해당 환경에서 DROPBOX_APP_KEY 및 DROPBOX_APP_SECRET를 설정하세요)."
+"Dropbox에는 등록된 앱 키가 필요합니다.\n"
+"\n"
+"아래 필드에 Dropbox 앱 키와 비밀번호를 입력하세요(또는 해당 환경에서 DROPBOX_APP_KEY 및 DROPBOX_APP_SECRET를 설정하세요)."
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read\n4. "
-"In the Settings tab, add redirect URI: http://127.0.0.1:53682/ca"
-"llback\n5. Enter your App Key and App Secret in the fields below"
-" (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your envir"
-"onment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+"2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+"3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+"4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+"5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox에는 등록된 App Key가 필요합니다.\n\n액세스를 승인하려면:\n1. Dropbox App 콘솔("
-"https://www.dropbox.com/developers/apps) 방문\n2. 'Scoped access' "
-"및 'Full Dropbox' 액세스 권한을 가진 앱 생성\n3. Permissions 탭에서 활성화: files."
-"metadata.read, files.content.read, files.content.write, account_"
-"info.read\n4. Settings 탭에서 리디렉션 URI 추가: http://127.0.0.1:53682/c"
-"allback\n5. 아래 필드에 App Key와 App Secret 입력(또는 DROPBOX_APP_KEY 및 D"
-"ROPBOX_APP_SECRET 환경변수 설정)."
+"Dropbox에는 등록된 App Key가 필요합니다.\n"
+"\n"
+"액세스를 승인하려면:\n"
+"1. Dropbox App 콘솔(https://www.dropbox.com/developers/apps) 방문\n"
+"2. 'Scoped access' 및 'Full Dropbox' 액세스 권한을 가진 앱 생성\n"
+"3. Permissions 탭에서 활성화: files.metadata.read, files.content.read, files.content.write, account_info.read\n"
+"4. Settings 탭에서 리디렉션 URI 추가: http://127.0.0.1:53682/callback\n"
+"5. 아래 필드에 App Key와 App Secret 입력(또는 DROPBOX_APP_KEY 및 DROPBOX_APP_SECRET 환경변수 설정)."
 
 msgid ""
-"Dropbox requires a registered App Key.\n\nTo authorize access:\n"
-"1. Visit Dropbox App Console (https://www.dropbox.com/developers"
-"/apps)\n2. Create an app with 'Scoped access' and 'Full Dropbox'"
-" access\n3. In the Permissions tab, enable: files.metadata.read,"
-" files.content.read, files.content.write, account_info.read, the"
-"n click Submit at the bottom of the page\n4. In the Settings tab"
-", add redirect URI: http://127.0.0.1:53682/callback\n5. Enter yo"
-"ur App Key and App Secret in the fields below (or export DROPBOX"
-"_APP_KEY and DROPBOX_APP_SECRET in your environment)."
+"Dropbox requires a registered App Key.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
+"2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
+"3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read, then click Submit at the bottom of the page\n"
+"4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
+"5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
-"Dropbox에는 등록된 앱 키가 필요합니다.\n\n액세스를 승인하려면:\n1. Dropbox 앱 콘솔(https:"
-"//www.dropbox.com/developers/apps)을 방문하세요.\n2. '범위 지정 액세스' 및 '전체"
-" Dropbox' 액세스 권한이 있는 앱 만들기\n3. 권한 탭에서 files.metadata.read, files"
-".content.read, files.content.write, account_info.read를 활성화한 후 페이"
-"지 하단에 있는 제출을 클릭하세요.\n4. 설정 탭에서 리디렉션 URI: http://127.0.0.1:53682/"
-"callback을 추가합니다.\n5. 아래 필드에 앱 키와 앱 비밀을 입력합니다(또는 사용자 환경에서 DROPBOX"
-"_APP_KEY 및 DROPBOX_APP_SECRET을 내보냅니다)."
+"Dropbox에는 등록된 앱 키가 필요합니다.\n"
+"\n"
+"액세스를 승인하려면:\n"
+"1. Dropbox 앱 콘솔(https://www.dropbox.com/developers/apps)을 방문하세요.\n"
+"2. '범위 지정 액세스' 및 '전체 Dropbox' 액세스 권한이 있는 앱 만들기\n"
+"3. 권한 탭에서 files.metadata.read, files.content.read, files.content.write, account_info.read를 활성화한 후 페이지 하단에 있는 제출을 클릭하세요.\n"
+"4. 설정 탭에서 리디렉션 URI: http://127.0.0.1:53682/callback을 추가합니다.\n"
+"5. 아래 필드에 앱 키와 앱 비밀을 입력합니다(또는 사용자 환경에서 DROPBOX_APP_KEY 및 DROPBOX_APP_SECRET을 내보냅니다)."
+
+#: src/atbcmder/vfs/dropbox_vfs.py
+msgid ""
+"Dropbox support is unavailable in this installation. Please update or "
+"reinstall ATBCmder."
+msgstr "현재 설치된 앱에서는 Dropbox를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
 
 msgid ""
-"Dropbox token has expired or been revoked for %s. Please re-auth"
-"orize in Network Connection Manager."
+"Dropbox token has expired or been revoked for %s. Please re-authorize in "
+"Network Connection Manager."
 msgstr "%s의 Dropbox 토큰이 만료되었거나 취소되었습니다. 네트워크 연결 관리자에서 다시 인증하세요."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
@@ -4165,8 +4384,12 @@ msgid "EXIF Metadata"
 msgstr "EXIF 메타데이터"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:763
-msgid "Ebook support is not installed.\nInstall with: pip install ebooklib"
-msgstr "전자책 지원이 설치되지 않았습니다.\n설치 방법: pip install ebooklib"
+msgid ""
+"Ebook support is not installed.\n"
+"Install with: pip install ebooklib"
+msgstr ""
+"전자책 지원이 설치되지 않았습니다.\n"
+"설치 방법: pip install ebooklib"
 
 #: src/atbcmder/ui/main_window.py:1193
 msgid "Edit"
@@ -4275,7 +4498,8 @@ msgstr "실행 취소"
 #: src/atbcmder/ui/main_window.py:2224 src/atbcmder/ui/main_window.py:2249
 #: src/atbcmder/ui/options/page_hotkeys.py:602
 #: src/atbcmder/ui/options/page_editor.py:16
-#: src/atbcmder/ui/editor/window.py:316 src/atbcmder/ui/editor/window.py:1084
+#: src/atbcmder/ui/editor/window.py:316
+#: src/atbcmder/ui/editor/window.py:1084
 msgid "Editor"
 msgstr "텍스트 편집기"
 
@@ -4303,7 +4527,7 @@ msgid "EjectDisk"
 msgstr "디스크 꺼내기"
 
 msgid "Elevated Operation"
-msgstr "향상된 작업"
+msgstr "권한 상승 작업"
 
 msgid "Email file is empty or missing."
 msgstr "이메일 파일이 비어 있거나 없습니다."
@@ -4366,6 +4590,9 @@ msgstr "아카이브 헤더 암호화"
 msgid "Encrypted Credentials"
 msgstr "암호화된 자격 증명"
 
+msgid "End time:"
+msgstr "종료 시간:"
+
 #: src/atbcmder/ui/options/page_quicksearch.py:88
 msgid "Ending (last character before a typed dot . must match)"
 msgstr "끝(입력한 점 앞의 마지막 문자. 일치해야 함)"
@@ -4373,6 +4600,13 @@ msgstr "끝(입력한 점 앞의 마지막 문자. 일치해야 함)"
 #: src/atbcmder/ui/main_window.py:2996
 msgid "Enter Spotlight query:"
 msgstr "Spotlight 쿼리를 입력하세요."
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Enter a valid file name without path separators."
+msgstr "경로 구분 문자가 없는 올바른 파일 이름을 입력하세요."
+
+msgid "Enter a valid minimum file size."
+msgstr "올바른 최소 파일 크기를 입력하세요."
 
 #: src/atbcmder/ui/main_window.py:3871
 msgid "Enter filename:"
@@ -4398,6 +4632,15 @@ msgstr "새 파일 이름 입력:"
 msgid "Enter new tab name:"
 msgstr "새 탭 이름 입력:"
 
+msgid ""
+"Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\n"
+"Matching is case-insensitive. Clear the text to show all results.\n"
+"This only filters the displayed list; it does not start a new scan or narrow the scan scope."
+msgstr ""
+"이름이나 경로의 일부(예: .zip, Downloads)를 입력하면 결과가 즉시 필터링됩니다.\n"
+"대소문자를 구분하지 않습니다. 입력을 지우면 모든 결과가 표시됩니다.\n"
+"표시되는 목록만 필터링하며 새로 스캔하거나 스캔 범위를 줄이지 않습니다."
+
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:45
 msgid "Enter password..."
 msgstr "비밀번호 입력..."
@@ -4411,9 +4654,13 @@ msgid "Enter shell command here..."
 msgstr "여기에 셸 명령을 입력하세요..."
 
 msgid ""
-"Enter text to filter the current panel.\n\nType letters to quick"
-"ly jump to matching files."
-msgstr "현재 패널을 필터링하려면 텍스트를 입력하세요.\n\n일치하는 파일로 빠르게 이동하려면 문자를 입력하세요."
+"Enter text to filter the current panel.\n"
+"\n"
+"Type letters to quickly jump to matching files."
+msgstr ""
+"현재 패널을 필터링하려면 텍스트를 입력하세요.\n"
+"\n"
+"일치하는 파일로 빠르게 이동하려면 문자를 입력하세요."
 
 msgid "Enter watermark text..."
 msgstr "워터마크 텍스트 입력..."
@@ -4426,8 +4673,14 @@ msgstr "와일드카드 패턴 입력(예: *.txt):"
 msgid "Equal"
 msgstr "일치"
 
-msgid "Equal to Opposite Panel Path.\n\nShortcut: Ctrl+="
-msgstr "반대 패널 경로와 동일합니다.\n\n단축키: Ctrl+="
+msgid ""
+"Equal to Opposite Panel Path.\n"
+"\n"
+"Shortcut: Ctrl+="
+msgstr ""
+"반대 패널 경로와 동일합니다.\n"
+"\n"
+"단축키: Ctrl+="
 
 #: src/atbcmder/ui/main_window.py:1887 src/atbcmder/ui/main_window.py:2298
 #: src/atbcmder/ui/main_window.py:2303 src/atbcmder/ui/main_window.py:2354
@@ -4517,8 +4770,8 @@ msgid "Exchange Panels"
 msgstr "패널 맞바꾸기"
 
 msgid ""
-"Exchange directories, tabs, and selection state between left and"
-" right panels."
+"Exchange directories, tabs, and selection state between left and right "
+"panels."
 msgstr "좌우 패널 간에 디렉터리, 탭 및 선택 상태를 맞바꿉니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:93
@@ -4530,6 +4783,9 @@ msgstr "왼쪽/오른쪽 패널 교환"
 msgid "Exclude empty directories"
 msgstr "빈 디렉터리 제외"
 
+msgid "Excluded by whitelist"
+msgstr "정리 제외 목록에 포함됨"
+
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Executable files"
 msgstr "실행 파일"
@@ -4538,8 +4794,10 @@ msgid "Executables (*.exe);;All Files (*)"
 msgstr "실행 파일(*.exe);;모든 파일(*)"
 
 #: src/atbcmder/ui/properties_dlg.py:88 src/atbcmder/ui/properties_dlg.py:99
-#: src/atbcmder/ui/properties_dlg.py:110 src/atbcmder/ui/properties_dlg.py:230
-#: src/atbcmder/ui/properties_dlg.py:233 src/atbcmder/ui/properties_dlg.py:236
+#: src/atbcmder/ui/properties_dlg.py:110
+#: src/atbcmder/ui/properties_dlg.py:230
+#: src/atbcmder/ui/properties_dlg.py:233
+#: src/atbcmder/ui/properties_dlg.py:236
 #: src/atbcmder/ui/quick_view_panel.py:129
 #: src/atbcmder/ui/quick_view_panel.py:139
 #: src/atbcmder/ui/quick_view_panel.py:149
@@ -4558,8 +4816,8 @@ msgid "Execute Shell Command"
 msgstr "쉘 명령 실행"
 
 msgid ""
-"Execute batch renaming across all files according to current pat"
-"tern and replacement rules."
+"Execute batch renaming across all files according to current pattern and "
+"replacement rules."
 msgstr "현재 패턴 및 치환 규칙에 따라 모든 파일의 일괄 이름 변경을 실행합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:95
@@ -4567,11 +4825,15 @@ msgid "Execute shell command"
 msgstr "쉘 명령 실행"
 
 msgid ""
-"Execute system commands directly.\n\nUse 'cd' to quickly change "
-"the panel's directory.\nUse UP/DOWN arrows for command history."
+"Execute system commands directly.\n"
+"\n"
+"Use 'cd' to quickly change the panel's directory.\n"
+"Use UP/DOWN arrows for command history."
 msgstr ""
-"시스템 명령을 직접 실행합니다.\n\n패널의 디렉토리를 빠르게 변경하려면 'cd'를 사용하십시오.\n명령 기록을 보"
-"려면 위쪽/아래쪽 화살표를 사용하세요."
+"시스템 명령을 직접 실행합니다.\n"
+"\n"
+"패널의 디렉토리를 빠르게 변경하려면 'cd'를 사용하십시오.\n"
+"명령 기록을 보려면 위쪽/아래쪽 화살표를 사용하세요."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:94
 msgid "ExecuteDOSCommand"
@@ -4635,28 +4897,26 @@ msgid "ExpandAll"
 msgstr "모두 확장"
 
 msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
-"mmands → Synchronize dirs...), and Remote Network Connections (N"
-"etwork → Quick Connect...). Visit <a href=\"https://cmder.aitobo"
-"x.com\">cmder.aitobox.com</a> for guides."
+"Explore more features: File Archiving (File → Pack Files...), Full-Text "
+"Search (Commands → Search... or Alt+F7), Folder Sync (Commands → "
+"Synchronize dirs...), and Remote Network Connections (Network → Quick "
+"Connect...). Visit <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for guides."
 msgstr ""
-"더 많은 기능 탐색: 파일 보관(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 Alt+F7"
-"), 폴더 동기화(명령 → 디렉터리 동기화...) 및 원격 네트워크 연결(네트워크 → 빠른 연결...). 가이드를 "
-"보려면 <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을"
-" 방문하세요."
+"더 많은 기능 탐색: 파일 보관(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 Alt+F7), 폴더 "
+"동기화(명령 → 디렉터리 동기화...) 및 원격 네트워크 연결(네트워크 → 빠른 연결...). 가이드를 보려면 <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을 방문하세요."
 
 msgid ""
-"Explore more features: File Archiving (File → Pack Files...), Fu"
-"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
-"nds → Synchronize dirs...), and Remote Network Connections (Netw"
-"ork → Quick Connect...). Visit <a href=\"https://cmder.aitobox.c"
-"om\">cmder.aitobox.com</a> for guides."
+"Explore more features: File Archiving (File → Pack Files...), Full-Text "
+"Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize "
+"dirs...), and Remote Network Connections (Network → Quick Connect...). "
+"Visit <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> for "
+"guides."
 msgstr ""
-"더 많은 기능 탐색: 파일 보관(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 ⌥F7), "
-"폴더 동기화(명령 → 디렉터리 동기화...) 및 원격 네트워크 연결(네트워크 → 빠른 연결...). 가이드를 보려면"
-" <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을 방문"
-"하세요."
+"더 많은 기능 탐색: 파일 보관(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 ⌥F7), 폴더 동기화(명령 "
+"→ 디렉터리 동기화...) 및 원격 네트워크 연결(네트워크 → 빠른 연결...). 가이드를 보려면 <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a>을 방문하세요."
 
 msgid "Export"
 msgstr "내보내기"
@@ -4694,8 +4954,12 @@ msgstr "구성을 파일로 내보내기"
 msgid "Export to CSV..."
 msgstr "CSV로 내보내기..."
 
-msgid "Exported %d items successfully to:\n%s"
-msgstr "%d개 항목을 다음 위치로 성공적으로 내보냈습니다:\n%s"
+msgid ""
+"Exported %d items successfully to:\n"
+"%s"
+msgstr ""
+"%d개 항목을 다음 위치로 성공적으로 내보냈습니다:\n"
+"%s"
 
 #: src/atbcmder/core/fs_model.py:70 src/atbcmder/core/vfs_table_model.py:245
 msgid "Ext"
@@ -4887,16 +5151,24 @@ msgstr "구성을 가져오지 못했습니다: {0}"
 msgid "Failed to launch %s. The application may have been moved or deleted."
 msgstr "%s을(를) 시작하지 못했습니다. 애플리케이션이 이동되었거나 삭제되었을 수 있습니다."
 
-msgid "Failed to launch application:\n%s"
-msgstr "응용 프로그램을 시작하지 못했습니다:\n%s"
+msgid ""
+"Failed to launch application:\n"
+"%s"
+msgstr ""
+"응용 프로그램을 시작하지 못했습니다:\n"
+"%s"
 
 msgid "Failed to launch terminal"
 msgstr "터미널을 시작하지 못했습니다."
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
-msgid "Failed to load EPUB:\n%s"
-msgstr "EPUB를 로드하지 못했습니다:\n%s"
+msgid ""
+"Failed to load EPUB:\n"
+"%s"
+msgstr ""
+"EPUB를 로드하지 못했습니다:\n"
+"%s"
 
 msgid "Failed to load font from file."
 msgstr "파일에서 글꼴을 로드하지 못했습니다."
@@ -4928,8 +5200,12 @@ msgstr "첨부 파일을 저장하지 못했습니다: %s"
 msgid "Failed to save cloud token to keyring: %s"
 msgstr "클라우드 토큰을 키링에 저장하지 못했습니다: %s"
 
-msgid "Failed to save file '%s':\n%s"
-msgstr "'%s' 파일을 저장하지 못했습니다:\n%s"
+msgid ""
+"Failed to save file '%s':\n"
+"%s"
+msgstr ""
+"'%s' 파일을 저장하지 못했습니다:\n"
+"%s"
 
 msgid "Failed to set properties for '%s': %s"
 msgstr "'%s'에 대한 속성을 설정하지 못했습니다: %s"
@@ -4984,9 +5260,11 @@ msgstr "파일"
 
 #: src/atbcmder/ui/editor/window.py:1006
 msgid ""
-"File '%s' has unsaved changes.\nDo you want to save them before "
-"closing?"
-msgstr "파일 '%s'에 저장되지 않은 변경 사항이 있습니다.\n닫기 전에 저장하시겠습니까?"
+"File '%s' has unsaved changes.\n"
+"Do you want to save them before closing?"
+msgstr ""
+"파일 '%s'에 저장되지 않은 변경 사항이 있습니다.\n"
+"닫기 전에 저장하시겠습니까?"
 
 #: src/atbcmder/ui/main_window.py:4148
 msgid "File '%s' not found in opposite panel."
@@ -5132,9 +5410,11 @@ msgid "File system plugins"
 msgstr "파일 시스템 플러그인"
 
 msgid ""
-"File was truncated when loaded. Saving is blocked to prevent dat"
-"a loss."
+"File was truncated when loaded. Saving is blocked to prevent data loss."
 msgstr "파일을 로드할 때 잘렸습니다. 데이터 손실을 방지하기 위해 저장이 차단됩니다."
+
+msgid "File: %1 (%2 on disk)"
+msgstr "파일: %1 (디스크 사용량 %2)"
 
 msgid "File: %s"
 msgstr "파일: %s"
@@ -5157,7 +5437,8 @@ msgid "FilenameList"
 msgstr "파일 이름목록"
 
 #: src/atbcmder/ui/quick_search_overlay.py:46
-#: src/atbcmder/ui/split_link_dlg.py:163 src/atbcmder/ui/split_link_dlg.py:347
+#: src/atbcmder/ui/split_link_dlg.py:163
+#: src/atbcmder/ui/split_link_dlg.py:347
 #: src/atbcmder/ui/options/page_quicksearch.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Files"
@@ -5179,16 +5460,19 @@ msgid "Files first"
 msgstr "파일 우선"
 
 msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Conflict/Skip: %d)"
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
+"Conflict/Skip: %d)"
 msgstr "찾은 파일: %d(동일: %d, → 오른쪽: %d, ← 왼쪽: %d, 오른쪽 삭제: %d, 충돌/건너뛰기: %d)"
 
 msgid ""
-"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Rig"
-"ht: %d, Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
+"Files found: %d  (Equal: %d, → Right: %d, ← Left: %d, Delete Right: %d, "
+"Delete Left: %d, Delete Both: %d, Conflict/Skip: %d)"
 msgstr ""
-"발견된 파일: %d  (일치: %d, → 오른쪽: %d, ← 왼쪽: %d, 오른쪽 삭제: %d, 왼쪽 삭제: %d,"
-" 양쪽 삭제: %d, 충돌/건너뜀: %d)"
+"발견된 파일: %d  (일치: %d, → 오른쪽: %d, ← 왼쪽: %d, 오른쪽 삭제: %d, 왼쪽 삭제: %d, 양쪽 삭제: "
+"%d, 충돌/건너뜀: %d)"
+
+msgid "Files larger than %1: %2"
+msgstr "%1보다 큰 파일: %2"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
@@ -5258,6 +5542,12 @@ msgstr "필터 키 및 값(Ctrl+F)..."
 msgid "Filter keys & values (⌘F)..."
 msgstr "키 및 값 필터링 (⌘F)..."
 
+msgid "Filter results by name or path"
+msgstr "이름이나 경로로 결과 필터링"
+
+msgid "Filter results by name or path; display only, scan scope unchanged"
+msgstr "이름이나 경로로 결과 필터링 — 표시만 변경하며 스캔 범위는 유지됩니다"
+
 msgid "Filter tables..."
 msgstr "테이블 필터링..."
 
@@ -5297,11 +5587,13 @@ msgstr "찾기"
 msgid "Find & Replace"
 msgstr "찾기 및 바꾸기"
 
-#: src/atbcmder/ui/editor/window.py:256 src/atbcmder/ui/editor/window.py:1069
+#: src/atbcmder/ui/editor/window.py:256
+#: src/atbcmder/ui/editor/window.py:1069
 msgid "Find &Next"
 msgstr "다음 찾기(&N)"
 
-#: src/atbcmder/ui/editor/window.py:261 src/atbcmder/ui/editor/window.py:1070
+#: src/atbcmder/ui/editor/window.py:261
+#: src/atbcmder/ui/editor/window.py:1070
 msgid "Find &Previous"
 msgstr "이전 찾기(&P)"
 
@@ -5331,9 +5623,12 @@ msgid "Find Previous"
 msgstr "이전 찾기"
 
 msgid ""
-"Find files by filename pattern, regex, text content, file size, "
-"or modified dates."
+"Find files by filename pattern, regex, text content, file size, or "
+"modified dates."
 msgstr "파일 이름 패턴, 정규식, 텍스트 내용, 파일 크기 또는 수정한 날짜로 파일을 찾습니다."
+
+msgid "Find recently modified files and folders, sorted by disk usage."
+msgstr "최근 수정한 파일과 폴더를 찾아 디스크 사용량이 큰 순서로 표시합니다."
 
 #: src/atbcmder/ui/search_dlg.py:82 src/atbcmder/ui/search_dlg.py:265
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5440,8 +5735,8 @@ msgstr "평면 보기(선택한 디렉터리)"
 
 #: src/atbcmder/core/fs_model.py:1744
 msgid ""
-"Flat view truncated at %d files - narrow scope or raise soft_cap"
-" in settings"
+"Flat view truncated at %d files - narrow scope or raise soft_cap in "
+"settings"
 msgstr "평면 보기가 %d개의 파일에서 잘렸습니다. 범위를 좁히거나 설정에서 Soft_cap을 높이세요."
 
 msgid "Flip H"
@@ -5498,10 +5793,18 @@ msgstr "폴더 정렬 모드:"
 msgid "Folder tabs"
 msgstr "폴더 탭"
 
+msgid "Folders"
+msgstr "폴더"
+
 #: src/atbcmder/ui/options/page_fileview.py:118
 #: src/atbcmder/core/commands/dummy_i18n.py:363
 msgid "Folders first"
 msgstr "폴더 먼저"
+
+msgid ""
+"Folders match their own timestamp or directly contained files. Sizes "
+"include all contents."
+msgstr "폴더 자체나 바로 아래 파일의 수정 시간으로 찾습니다. 크기에는 모든 하위 내용이 포함됩니다."
 
 #: src/atbcmder/ui/copy_dialog.py:175
 msgid "Follow links"
@@ -5536,8 +5839,8 @@ msgid "Fonts configuration"
 msgstr "글꼴 구성"
 
 msgid ""
-"For adequate security, the encryption password must be at least "
-"6 characters."
+"For adequate security, the encryption password must be at least 6 "
+"characters."
 msgstr "적절한 보안을 위해 암호화 비밀번호는 최소 6자 이상이어야 합니다."
 
 msgid "For full documentation, visit:"
@@ -5555,8 +5858,8 @@ msgstr "프로세스 강제 종료 (SIGKILL)"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
-"Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
-" %H=hour, %M=minute, %S=second"
+"Format uses Python strftime patterns: %Y=year, %m=month, %d=day, %H=hour, "
+"%M=minute, %S=second"
 msgstr "형식은 Python strftime 패턴을 사용합니다: %Y=년, %m=월, %d=일, %H=시, %M=분, %S=초"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:290
@@ -5605,7 +5908,8 @@ msgstr "전체 디스크 액세스 필요"
 msgid "Full Disk Access is Required for System Cleaner"
 msgstr "시스템 클리너를 사용하려면 전체 디스크 접근 권한이 필요합니다"
 
-#: src/atbcmder/ui/properties_dlg.py:39 src/atbcmder/ui/properties_dlg.py:219
+#: src/atbcmder/ui/properties_dlg.py:39
+#: src/atbcmder/ui/properties_dlg.py:219
 #: src/atbcmder/ui/quick_view_panel.py:92
 #: src/atbcmder/ui/quick_view_panel.py:262
 msgid "Full Path:"
@@ -5631,6 +5935,9 @@ msgstr "전체 화면(F11)"
 #: src/atbcmder/ui/options/page_hotlist.py:84
 msgid "Fully expand hotlist tree on open"
 msgstr "열 때 단축 목록 트리를 완전히 펼치기"
+
+msgid "GB"
+msgstr "GB"
 
 msgid "GLYPH OVERVIEW"
 msgstr "글리프 개요"
@@ -5676,12 +5983,13 @@ msgid "General Plugin Settings"
 msgstr "일반 플러그인 설정"
 
 msgid ""
-"Global hotkey to show or hide the main window.\nOn macOS: Ctrl=⌘"
-"Command, Alt=⌥Option, Meta=⌃Control.\nTakes effect immediately w"
-"ithout restart."
+"Global hotkey to show or hide the main window.\n"
+"On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
+"Takes effect immediately without restart."
 msgstr ""
-"메인 창을 표시하거나 숨기는 글로벌 단축키입니다.\nmacOS: Ctrl=⌘Command, Alt=⌥Option, "
-"Meta=⌃Control.\n재시작 없이 즉시 적용됩니다."
+"메인 창을 표시하거나 숨기는 글로벌 단축키입니다.\n"
+"macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"
+"재시작 없이 즉시 적용됩니다."
 
 #: src/atbcmder/ui/search_dlg.py:147 src/atbcmder/ui/search_dlg.py:275
 msgid "Go To File"
@@ -5756,16 +6064,26 @@ msgid "Go to Parent Directory"
 msgstr "상위 디렉터리로 이동"
 
 msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace\nOr double-click "
-"'..' at the top of the file list."
-msgstr "학부모 디렉토리로 이동하세요.\n\n단축키: 백스페이스\n또는 파일 목록 상단의 '..'을 더블클릭하세요."
+"Go to Parent Directory.\n"
+"\n"
+"Shortcut: Backspace\n"
+"Or double-click '..' at the top of the file list."
+msgstr ""
+"학부모 디렉토리로 이동하세요.\n"
+"\n"
+"단축키: 백스페이스\n"
+"또는 파일 목록 상단의 '..'을 더블클릭하세요."
 
 msgid ""
-"Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)"
-"\nOr double-click '..' at the top of the file list."
+"Go to Parent Directory.\n"
+"\n"
+"Shortcut: Backspace | ⌘↑ (Command+Up)\n"
+"Or double-click '..' at the top of the file list."
 msgstr ""
-"학부모 디렉토리로 이동하세요.\n\n단축키: 백스페이스 | ⌘↑ (Command+위쪽)\n또는 파일 목록 상단의 '"
-"..'을 더블클릭하세요."
+"학부모 디렉토리로 이동하세요.\n"
+"\n"
+"단축키: 백스페이스 | ⌘↑ (Command+위쪽)\n"
+"또는 파일 목록 상단의 '..'을 더블클릭하세요."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:228
 msgid "Go to Previous Drive"
@@ -5796,8 +6114,14 @@ msgstr "이전 탭으로 이동(Ctrl)"
 msgid "Go to Root Directory"
 msgstr "루트 디렉토리로 이동"
 
-msgid "Go to Root Directory.\n\nShortcut: Ctrl+\\"
-msgstr "루트 디렉터리로 이동합니다.\n\n단축키: Ctrl+\\"
+msgid ""
+"Go to Root Directory.\n"
+"\n"
+"Shortcut: Ctrl+\\"
+msgstr ""
+"루트 디렉터리로 이동합니다.\n"
+"\n"
+"단축키: Ctrl+\\"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:127
 msgid "Go to first file"
@@ -5839,24 +6163,38 @@ msgid "Google Drive is not connected"
 msgstr "Google 드라이브가 연결되지 않았습니다."
 
 msgid ""
-"Google Drive requires a registered OAuth 2.0 Client ID.\n\nTo au"
-"thorize access:\n1. Visit Google Cloud Console (https://console."
-"cloud.google.com/apis/credentials)\n2. Create an OAuth 2.0 Clien"
-"t ID for 'Desktop application'\n3. Enable the Google Drive API i"
-"n your Google Cloud project\n4. Enter your Client ID and Client "
-"Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGL"
-"E_CLIENT_SECRET in your environment)."
+"Google Drive requires a registered OAuth 2.0 Client ID.\n"
+"\n"
+"To authorize access:\n"
+"1. Visit Google Cloud Console (https://console.cloud.google.com/apis/credentials)\n"
+"2. Create an OAuth 2.0 Client ID for 'Desktop application'\n"
+"3. Enable the Google Drive API in your Google Cloud project\n"
+"4. Enter your Client ID and Client Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment)."
 msgstr ""
-"Google 드라이브에는 등록된 OAuth 2.0 클라이언트 ID가 필요합니다.\n\n액세스를 승인하려면:\n1. "
-"구글 클라우드 콘솔(https://console.cloud.google.com/apis/credentials)을 방"
-"문하세요.\n2. '데스크톱 애플리케이션'용 OAuth 2.0 클라이언트 ID 생성\n3. Google Cloud "
-"프로젝트에서 Google Drive API를 활성화합니다.\n4. 아래 필드에 클라이언트 ID와 클라이언트 비밀번호"
-"를 입력하세요(또는 사용자 환경에서 GOOGLE_CLIENT_ID 및 GOOGLE_CLIENT_SECRET 내보내기"
-")."
+"Google 드라이브에는 등록된 OAuth 2.0 클라이언트 ID가 필요합니다.\n"
+"\n"
+"액세스를 승인하려면:\n"
+"1. 구글 클라우드 콘솔(https://console.cloud.google.com/apis/credentials)을 방문하세요.\n"
+"2. '데스크톱 애플리케이션'용 OAuth 2.0 클라이언트 ID 생성\n"
+"3. Google Cloud 프로젝트에서 Google Drive API를 활성화합니다.\n"
+"4. 아래 필드에 클라이언트 ID와 클라이언트 비밀번호를 입력하세요(또는 사용자 환경에서 GOOGLE_CLIENT_ID 및 GOOGLE_CLIENT_SECRET 내보내기)."
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid ""
+"Google Drive service information could not be loaded. Check your network "
+"connection, or update or reinstall ATBCmder."
+msgstr ""
+"Google 드라이브 서비스 정보를 불러올 수 없습니다. 네트워크 연결을 확인하거나 ATBCmder를 업데이트 또는 다시 설치하세요."
+
+#: src/atbcmder/vfs/gdrive_vfs.py
+msgid ""
+"Google Drive support is unavailable in this installation. Please update or"
+" reinstall ATBCmder."
+msgstr "현재 설치된 앱에서는 Google 드라이브를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
 
 msgid ""
-"Google Drive token has expired or been revoked for %s. Please re"
-"-authorize in Network Connection Manager."
+"Google Drive token has expired or been revoked for %s. Please re-authorize"
+" in Network Connection Manager."
 msgstr "%s에 대한 Google Drive 토큰이 만료되었거나 취소되었습니다. 네트워크 연결 관리자에서 다시 인증하세요."
 
 msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
@@ -5908,12 +6246,19 @@ msgstr "전체 디스크 액세스 권한 부여"
 msgid "Grants access only to this specific folder."
 msgstr "이 특정 폴더에만 액세스 권한을 부여합니다."
 
-#: src/atbcmder/ui/properties_dlg.py:95 src/atbcmder/ui/properties_dlg.py:226
+#: src/atbcmder/ui/properties_dlg.py:95
+#: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
 #: src/atbcmder/ui/quick_view_panel.py:269
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Group"
 msgstr "그룹"
+
+msgid "Group by application"
+msgstr "앱별로 묶기"
+
+msgid "Group by category"
+msgstr "유형별로 묶기"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:139
 msgid "GroupRename"
@@ -6013,8 +6358,8 @@ msgid "Hide matching items"
 msgstr "일치하는 항목 숨기기"
 
 msgid ""
-"Highlight missing, extra, and modified files between the left an"
-"d right panels."
+"Highlight missing, extra, and modified files between the left and right "
+"panels."
 msgstr "좌우 패널 간에 누락되거나 추가되거나 수정된 파일을 강조 표시합니다."
 
 msgid "History Back"
@@ -6123,8 +6468,15 @@ msgstr "공백 무시 (&W)"
 msgid "Ignore date"
 msgstr "수정 시간 무시"
 
-msgid "Image '%s' has unsaved changes.\nDo you want to save before closing?"
-msgstr "이미지 '%s'에 저장되지 않은 변경 사항이 있습니다.\n닫기 전에 저장하시겠습니까?"
+msgid "Ignore files smaller than:"
+msgstr "다음 크기보다 작은 파일 제외:"
+
+msgid ""
+"Image '%s' has unsaved changes.\n"
+"Do you want to save before closing?"
+msgstr ""
+"이미지 '%s'에 저장되지 않은 변경 사항이 있습니다.\n"
+"닫기 전에 저장하시겠습니까?"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:55
 msgid "Image Center"
@@ -6153,8 +6505,8 @@ msgid "Images (*.png *.jpg *.jpeg *.bmp *.svg)"
 msgstr "이미지 파일 (*.png *.jpg *.jpeg *.bmp *.svg)"
 
 msgid ""
-"Immediately cancel the ongoing directory comparison or file sync"
-"hronization"
+"Immediately cancel the ongoing directory comparison or file "
+"synchronization"
 msgstr "진행 중인 디렉터리 비교 또는 파일 동기화 작업을 즉시 중단"
 
 #: src/atbcmder/ui/main_window.py:4873 src/atbcmder/ui/main_window.py:4878
@@ -6168,34 +6520,32 @@ msgid "Import configuration from file"
 msgstr "파일에서 구성 가져오기"
 
 msgid ""
-"Importing will replace all current XML settings and merge saved "
-"connection passwords and cloud tokens into your Keychain. Contin"
-"ue?"
+"Importing will replace all current XML settings and merge saved connection"
+" passwords and cloud tokens into your Keychain. Continue?"
 msgstr ""
-"가져오기를 수행하면 현재 모든 XML 설정을 덮어쓰고 저장된 연결 비밀번호 및 클라우드 토큰을 키체인에 병합합니다."
-" 계속하시겠습니까?"
+"가져오기를 수행하면 현재 모든 XML 설정을 덮어쓰고 저장된 연결 비밀번호 및 클라우드 토큰을 키체인에 병합합니다. 계속하시겠습니까?"
 
 #: src/atbcmder/ui/main_window.py:4879
 msgid ""
-"Importing will replace all current settings with the contents of"
-" the selected file. Continue?"
+"Importing will replace all current settings with the contents of the "
+"selected file. Continue?"
 msgstr "가져오기를 수행하면 현재 모든 설정을 선택한 파일의 내용으로 바꿉니다. 계속하시겠습니까?"
 
 msgid ""
-"In the Mac App Store edition, macOS App Sandbox prevents scannin"
-"g user caches, logs, and trash without Full Disk Access.\n\nWoul"
-"d you like to open System Settings to grant access now?"
+"In the Mac App Store edition, macOS App Sandbox prevents scanning user caches, logs, and trash without Full Disk Access.\n"
+"\n"
+"Would you like to open System Settings to grant access now?"
 msgstr ""
-"Mac App Store 에디션에서 macOS App Sandbox는 전체 디스크 액세스 없이 사용자 캐시, 로그 "
-"및 휴지통을 검색하는 것을 방지합니다.\n\n지금 시스템 설정을 열어 액세스 권한을 부여하시겠습니까?"
+"Mac App Store 에디션에서 macOS App Sandbox는 전체 디스크 액세스 없이 사용자 캐시, 로그 및 휴지통을 검색하는 것을 방지합니다.\n"
+"\n"
+"지금 시스템 설정을 열어 액세스 권한을 부여하시겠습니까?"
 
 #: src/atbcmder/ui/options/page_log.py:148
 msgid "Include date in log filename"
 msgstr "로그 파일 이름에 날짜 포함"
 
 msgid ""
-"Include network connection passwords and cloud credentials (Keyc"
-"hain)"
+"Include network connection passwords and cloud credentials (Keychain)"
 msgstr "네트워크 연결 비밀번호 및 클라우드 자격 증명 포함(키체인)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:95
@@ -6210,7 +6560,8 @@ msgstr "비밀번호가 올바르지 않습니다. 다시 시도해 주세요."
 msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
 
-#: src/atbcmder/ui/editor/window.py:233 src/atbcmder/ui/editor/window.py:1063
+#: src/atbcmder/ui/editor/window.py:233
+#: src/atbcmder/ui/editor/window.py:1063
 msgid "Indent Selection"
 msgstr "들여쓰기"
 
@@ -6227,7 +6578,8 @@ msgstr "정보"
 msgid "Initializing..."
 msgstr "초기화 중..."
 
-#: src/atbcmder/ui/split_link_dlg.py:172 src/atbcmder/ui/split_link_dlg.py:348
+#: src/atbcmder/ui/split_link_dlg.py:172
+#: src/atbcmder/ui/split_link_dlg.py:348
 msgid "Input File:"
 msgstr "입력 파일:"
 
@@ -6383,12 +6735,15 @@ msgid "Jump directly to the system root volume (/ )."
 msgstr "시스템 루트 볼륨(/)으로 바로 이동합니다."
 
 msgid ""
-"Jump directly to this folder level. Right-click to copy path or "
-"open terminal."
+"Jump directly to this folder level. Right-click to copy path or open "
+"terminal."
 msgstr "이 폴더 단계로 바로 이동합니다. 마우스 우클릭으로 경로를 복사하거나 터미널을 열 수 있습니다."
 
 msgid "Just passing by? Grants temporary access to this folder only."
 msgstr "잠깐 들르셨나요? 이 폴더에만 임시로 접근 권한을 부여합니다."
+
+msgid "KB"
+msgstr "KB"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
@@ -6397,6 +6752,9 @@ msgstr "다음 세션을 위해 설정 수정 사항을 계속 저장합니다."
 #: src/atbcmder/ui/options/page_viewer.py:144
 msgid "Keep terminal open"
 msgstr "터미널을 열어두세요"
+
+msgid "Kept"
+msgstr "유지됨"
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:17
 #: src/atbcmder/ui/universal_viewer/data_panel.py:21
@@ -6453,7 +6811,8 @@ msgstr "언어:"
 msgid "Last"
 msgstr "마지막"
 
-#: src/atbcmder/ui/properties_dlg.py:59 src/atbcmder/ui/properties_dlg.py:222
+#: src/atbcmder/ui/properties_dlg.py:59
+#: src/atbcmder/ui/properties_dlg.py:222
 #: src/atbcmder/ui/quick_view_panel.py:102
 #: src/atbcmder/ui/quick_view_panel.py:265
 msgid "Last Accessed:"
@@ -6463,7 +6822,8 @@ msgstr "마지막 액세스:"
 msgid "Last Difference"
 msgstr "마지막 차이"
 
-#: src/atbcmder/ui/properties_dlg.py:58 src/atbcmder/ui/properties_dlg.py:221
+#: src/atbcmder/ui/properties_dlg.py:58
+#: src/atbcmder/ui/properties_dlg.py:221
 #: src/atbcmder/ui/quick_view_panel.py:99
 #: src/atbcmder/ui/quick_view_panel.py:264
 msgid "Last Modified:"
@@ -6477,8 +6837,17 @@ msgstr "마지막 검색"
 msgid "Last access"
 msgstr "마지막 액세스"
 
+msgid "Last day"
+msgstr "최근 1일"
+
 msgid "Last difference (Ctrl+End)"
 msgstr "마지막 차이점 (Ctrl+End)"
+
+msgid "Last hour"
+msgstr "최근 1시간"
+
+msgid "Last week"
+msgstr "최근 1주"
 
 msgid "Launch Failed"
 msgstr "실행 실패"
@@ -6491,8 +6860,8 @@ msgid "Learn more ↗"
 msgstr "자세히 알아보기 ↗"
 
 msgid ""
-"Leave blank to export credentials unencrypted (a security warnin"
-"g will be shown)."
+"Leave blank to export credentials unencrypted (a security warning will be "
+"shown)."
 msgstr "비워 두면 암호화되지 않은 상태로 내보냅니다(보안 경고가 표시됨)."
 
 msgid "Left"
@@ -6512,8 +6881,12 @@ msgstr "왼쪽 열린 드라이브"
 msgid "Left Size"
 msgstr "왼쪽 크기"
 
-msgid "Left directory does not exist:\n%s"
-msgstr "왼쪽 디렉터리가 존재하지 않습니다:\n%s"
+msgid ""
+"Left directory does not exist:\n"
+"%s"
+msgstr ""
+"왼쪽 디렉터리가 존재하지 않습니다:\n"
+"%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:116
 msgid "Left is newer"
@@ -6535,8 +6908,8 @@ msgid "Left: %d lines  |  Right: %d lines  |  %d differences"
 msgstr "왼쪽: %d 줄  |  오른쪽: %d 줄  |  차이점 %d 개"
 
 msgid ""
-"Legacy Excel (XLS) preview requires 'xlrd' library. Please conve"
-"rt to XLSX."
+"Legacy Excel (XLS) preview requires 'xlrd' library. Please convert to "
+"XLSX."
 msgstr "레거시 Excel(XLS) 미리 보기에는 'xlrd' 라이브러리가 필요합니다. XLSX로 변환해주세요."
 
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:51
@@ -6580,13 +6953,12 @@ msgid "Light"
 msgstr "빛"
 
 msgid ""
-"Limit comparison only to the files and folders selected in the m"
-"ain panel"
+"Limit comparison only to the files and folders selected in the main panel"
 msgstr "전체 탐색 대신 메인 패널에서 현재 선택한 파일 및 폴더만 비교"
 
 msgid ""
-"Limit comparison only to the files and folders selected in the m"
-"ain panel (disabled because no files were selected in the panel)"
+"Limit comparison only to the files and folders selected in the main panel "
+"(disabled because no files were selected in the panel)"
 msgstr "기본 패널에서 선택한 파일 및 폴더만 비교합니다 (선택한 파일이 없어 비활성화됨)"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:94
@@ -6731,7 +7103,8 @@ msgstr "오류 기록"
 msgid "Log file cleared"
 msgstr "로그 파일이 지워졌습니다"
 
-#: src/atbcmder/ui/main_window.py:4559 src/atbcmder/ui/options/page_log.py:234
+#: src/atbcmder/ui/main_window.py:4559
+#: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr "로그 파일이 아직 존재하지 않습니다."
 
@@ -6972,6 +7345,9 @@ msgstr "일치 선택"
 msgid "MatchPattern"
 msgstr "일치 패턴"
 
+msgid "Matched modification time"
+msgstr "조건에 맞는 수정 시간"
+
 #: src/atbcmder/ui/search_dlg.py:104 src/atbcmder/ui/search_dlg.py:269
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Max size (0=unlimited):"
@@ -7050,7 +7426,8 @@ msgstr "병합"
 msgid "Merge All"
 msgstr "모두 병합"
 
-#: src/atbcmder/ui/properties_dlg.py:34 src/atbcmder/ui/properties_dlg.py:218
+#: src/atbcmder/ui/properties_dlg.py:34
+#: src/atbcmder/ui/properties_dlg.py:218
 #: src/atbcmder/ui/quick_view_panel.py:89
 #: src/atbcmder/ui/quick_view_panel.py:261
 msgid "Metadata"
@@ -7076,6 +7453,9 @@ msgstr "시스템 트레이로 최소화(다시 시작해야 함)"
 #: src/atbcmder/core/commands/dummy_i18n.py:187
 msgid "Minimize window"
 msgstr "창 최소화"
+
+msgid "Minimum file size"
+msgstr "최소 파일 크기"
 
 #: src/atbcmder/ui/options/page_fileview.py:120
 msgid "Mixed"
@@ -7113,12 +7493,12 @@ msgid "Modified:"
 msgstr "수정 날짜:"
 
 msgid ""
-"Monitor real-time CPU, RAM, and network status in the toolbar ca"
-"psule. Click the capsule or select Tools → System Status... (or "
-"press %s) for detailed diagnostics."
+"Monitor real-time CPU, RAM, and network status in the toolbar capsule. "
+"Click the capsule or select Tools → System Status... (or press %s) for "
+"detailed diagnostics."
 msgstr ""
-"도구 모음 캡슐에서 실시간 CPU, RAM 및 네트워크 상태를 모니터링하세요. 자세한 진단을 보려면 캡슐을 클릭하거"
-"나 도구 → 시스템 상태...를 선택합니다(또는 %s 누르기)."
+"도구 모음 캡슐에서 실시간 CPU, RAM 및 네트워크 상태를 모니터링하세요. 자세한 진단을 보려면 캡슐을 클릭하거나 도구 → 시스템"
+" 상태...를 선택합니다(또는 %s 누르기)."
 
 # . Refined default theme
 msgid "More"
@@ -7203,28 +7583,27 @@ msgid "Move selected files and folders to destination panel."
 msgstr "선택한 파일과 폴더를 대상 패널로 이동합니다."
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete (macOS: Fn+F8)."
+"Move selected files to the system Trash. Hold Shift to permanently delete "
+"(macOS: Fn+F8)."
 msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 영구 삭제됩니다 (macOS: Fn+F8)."
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete immediately."
+"Move selected files to the system Trash. Hold Shift to permanently delete "
+"immediately."
 msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 즉시 영구 삭제됩니다."
 
 msgid ""
-"Move selected files to the system Trash. Hold Shift to permanent"
-"ly delete."
+"Move selected files to the system Trash. Hold Shift to permanently delete."
 msgstr "선택한 파일을 휴지통으로 이동합니다. Shift 키를 누르면 영구 삭제됩니다."
 
 msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks (macOS: Fn+F6)."
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks (macOS: Fn+F6)."
 msgstr "선택한 항목을 반대쪽 패널로 이동하거나 디스크 간 복사 없이 이름을 바꿉니다 (macOS: Fn+F6)."
 
 msgid ""
-"Move selected items to the opposite panel, or rename in-place wi"
-"thout copying data across disks."
+"Move selected items to the opposite panel, or rename in-place without "
+"copying data across disks."
 msgstr "선택한 항목을 반대쪽 패널로 이동하거나, 디스크 간 복사 없이 그 자리에서 이름을 바꿉니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:192
@@ -7253,11 +7632,17 @@ msgstr "파일 이동/이름 바꾸기(macOS에서는 F6 / Fn+F6)"
 msgid "Moved"
 msgstr "이동됨"
 
+msgid "Moved to Trash. Search again to refresh folder sizes."
+msgstr "휴지통으로 이동했습니다. 폴더 크기를 갱신하려면 다시 검색하세요."
+
 msgid "Moved to Trash: %1"
 msgstr "휴지통으로 이동됨: %1"
 
 msgid "Moving %1 to Trash..."
 msgstr "%1을(를) 휴지통으로 이동 중..."
+
+msgid "Moving to Trash..."
+msgstr "휴지통으로 이동 중..."
 
 #: src/atbcmder/ui/main_window.py:1258
 msgid "Multi-&Rename Tool"
@@ -7624,28 +8009,35 @@ msgid "No application selected"
 msgstr "선택된 애플리케이션 없음"
 
 msgid ""
-"No authorization token found for %s. Please authenticate in Netw"
-"ork Connection Manager."
+"No authorization token found for %s. Please authenticate in Network "
+"Connection Manager."
 msgstr "%s에 대한 인증 토큰을 찾을 수 없습니다. 네트워크 연결 관리자에서 인증하세요."
 
 msgid ""
-"No authorization token found for %s. Please click 'Log in with B"
-"rowser...'."
+"No authorization token found for %s. Please click 'Log in with "
+"Browser...'."
 msgstr "%s에 대한 인증 토큰을 찾을 수 없습니다. '브라우저로 로그인...'을 클릭하세요."
 
 msgid "No bookmarks match your search."
 msgstr "검색어와 일치하는 북마크가 없습니다."
 
-msgid "No built-in handler for \"%s\" files.\n\nFound external application:"
-msgstr "\"%s\" 파일에 대한 기본 제공 처리기가 없습니다.\n\n외부 애플리케이션을 찾았습니다."
+msgid ""
+"No built-in handler for \"%s\" files.\n"
+"\n"
+"Found external application:"
+msgstr ""
+"\"%s\" 파일에 대한 기본 제공 처리기가 없습니다.\n"
+"\n"
+"외부 애플리케이션을 찾았습니다."
 
 msgid ""
-"No built-in handler or external application found for \"%s\" fil"
-"es.\n\nYou can choose an application to open it, or use hex mode"
-" to inspect the raw binary content."
+"No built-in handler or external application found for \"%s\" files.\n"
+"\n"
+"You can choose an application to open it, or use hex mode to inspect the raw binary content."
 msgstr ""
-"\"%s\" 파일에 대한 내장 핸들러나 외부 애플리케이션이 없습니다.\n\n응용 프로그램을 선택하여 열거나 16진수"
-" 모드를 사용하여 원시 바이너리 콘텐츠를 검사할 수 있습니다."
+"\"%s\" 파일에 대한 내장 핸들러나 외부 애플리케이션이 없습니다.\n"
+"\n"
+"응용 프로그램을 선택하여 열거나 16진수 모드를 사용하여 원시 바이너리 콘텐츠를 검사할 수 있습니다."
 
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
@@ -7653,8 +8045,8 @@ msgid "No change"
 msgstr "변화 없음"
 
 msgid ""
-"No cleanable files found. In the App Store edition, Full Disk Ac"
-"cess is required to scan system caches."
+"No cleanable files found. In the App Store edition, Full Disk Access is "
+"required to scan system caches."
 msgstr "치료 가능한 파일이 없습니다. App Store 버전에서는 시스템 캐시를 검색하려면 전체 디스크 액세스가 필요합니다."
 
 #: src/atbcmder/ui/diff_viewer.py:203
@@ -7684,6 +8076,9 @@ msgstr "복사 또는 삭제 대상으로 표시된 파일이 없습니다."
 
 msgid "No files or categories selected to clean."
 msgstr "정리할 파일이나 범주를 선택하지 않았습니다."
+
+msgid "No files or folders match this time range."
+msgstr "이 기간에 해당하는 파일이나 폴더가 없습니다."
 
 #: src/atbcmder/core/vfs_table_model.py:163
 msgid "No filesystem available."
@@ -7770,6 +8165,9 @@ msgstr "사용할 수 없음"
 msgid "Not a directory: %s"
 msgstr "디렉토리가 아닙니다: %s"
 
+msgid "Not calculated"
+msgstr "계산되지 않음"
+
 msgid "Not connected"
 msgstr "연결되지 않음"
 
@@ -7793,13 +8191,13 @@ msgid "Numlock"
 msgstr "숫자 잠금"
 
 msgid ""
-"OAuth Client ID is not configured for %s. Please provide a valid"
-" Client ID in settings or environment."
+"OAuth Client ID is not configured for %s. Please provide a valid Client ID"
+" in settings or environment."
 msgstr "OAuth 클라이언트 ID가 %s에 대해 구성되지 않았습니다. 설정이나 환경에 유효한 클라이언트 ID를 입력하세요."
 
 msgid ""
-"OAuth Client ID is not configured for %s. Please provide a valid"
-" Client ID."
+"OAuth Client ID is not configured for %s. Please provide a valid Client "
+"ID."
 msgstr "OAuth 클라이언트 ID가 %s에 대해 구성되지 않았습니다. 유효한 클라이언트 ID를 입력하세요."
 
 msgid "OAuth Credentials Required"
@@ -7818,7 +8216,8 @@ msgstr "확인"
 msgid "Occupied Space"
 msgstr "점유 공간"
 
-#: src/atbcmder/ui/properties_dlg.py:75 src/atbcmder/ui/properties_dlg.py:224
+#: src/atbcmder/ui/properties_dlg.py:75
+#: src/atbcmder/ui/properties_dlg.py:224
 #: src/atbcmder/ui/quick_view_panel.py:114
 #: src/atbcmder/ui/quick_view_panel.py:267
 msgid "Octal Mode:"
@@ -7843,12 +8242,11 @@ msgid "Old system diagnostics and application log files"
 msgstr "이전 시스템 진단 및 애플리케이션 로그 파일"
 
 msgid ""
-"One or more operations replace a directory with a file or a file"
-" with a directory.\nExisting target items will be replaced. Do y"
-"ou want to continue?"
+"One or more operations replace a directory with a file or a file with a directory.\n"
+"Existing target items will be replaced. Do you want to continue?"
 msgstr ""
-"하나 이상의 작업에서 디렉터리를 파일로 대체하거나 파일을 디렉터리로 대체합니다.\n기존 대상 항목이 대체됩니다. 계"
-"속하시겠습니까?"
+"하나 이상의 작업에서 디렉터리를 파일로 대체하거나 파일을 디렉터리로 대체합니다.\n"
+"기존 대상 항목이 대체됩니다. 계속하시겠습니까?"
 
 msgid "Only regular files and symbolic links can be synchronized."
 msgstr "일반 파일과 심볼릭 링크만 동기화할 수 있습니다."
@@ -7946,8 +8344,8 @@ msgstr "시스템 설정 열기"
 
 #: src/atbcmder/ui/permission_onboarding.py:154
 msgid ""
-"Open System Settings → Privacy & Security → Full Disk Access, th"
-"en enable ATBCmder manually."
+"Open System Settings → Privacy & Security → Full Disk Access, then enable "
+"ATBCmder manually."
 msgstr "시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스크 액세스를 연 다음 ATBCmder를 수동으로 활성화합니다."
 
 #: src/atbcmder/ui/main_window.py:2943
@@ -7974,69 +8372,71 @@ msgid "Open With"
 msgstr "다음으로 열기"
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
-" http://127.0.0.1;\nCopy the generated App Key and App Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Full Dropbox access;\n"
+"Add redirect URI: http://127.0.0.1;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox App Console](https://www.dropbox.com/developers/apps)을 "
-"엽니다;\nFull Dropbox 액세스 권한이 있는 앱을 생성합니다;\n리디렉션 URI 추가: http://127"
-".0.0.1;\n생성된 App Key와 App Secret을 복사합니다."
+"[Dropbox App Console](https://www.dropbox.com/developers/apps)을 엽니다;\n"
+"Full Dropbox 액세스 권한이 있는 앱을 생성합니다;\n"
+"리디렉션 URI 추가: http://127.0.0.1;\n"
+"생성된 App Key와 App Secret을 복사합니다."
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
-"nt.read, files.content.write, account_info.read (then click Subm"
-"it at the bottom);\nIn the Settings tab, add redirect URI: http:"
-"//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
-"Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\\\n"
+"In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox 앱 콘솔](https://www.dropbox.com/developers/apps)을 엽니다.\n범"
-"위 지정 액세스 및 전체 Dropbox 액세스 권한이 있는 앱을 만듭니다.\n권한 탭에서 다음을 확인하세요: fil"
-"es.metadata.read, files.content.read, files.content.write, accou"
-"nt_info.read (그런 다음 하단에서 제출을 클릭하세요)\n설정 탭에서 리디렉션 URI: http://127"
-".0.0.1:53682/callback을 추가합니다.\n생성된 앱 키와 앱 비밀번호를 복사하세요."
+"[Dropbox 앱 콘솔](https://www.dropbox.com/developers/apps)을 엽니다.\n"
+"범위 지정 액세스 및 전체 Dropbox 액세스 권한이 있는 앱을 만듭니다.\n"
+"권한 탭에서 다음을 확인하세요: files.metadata.read, files.content.read, files.content.write, account_info.read (그런 다음 하단에서 제출을 클릭하세요)\n"
+"설정 탭에서 리디렉션 URI: http://127.0.0.1:53682/callback을 추가합니다.\n"
+"생성된 앱 키와 앱 비밀번호를 복사하세요."
 
 msgid ""
-"Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
-"nt.read, files.content.write, account_info.read;\nIn the Setting"
-"s tab, add redirect URI: http://127.0.0.1:53682/callback;\nCopy "
-"the generated App Key and App Secret."
+"Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
+"Create an app with Scoped access and Full Dropbox access;\\\n"
+"In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read;\n"
+"In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
+"Copy the generated App Key and App Secret."
 msgstr ""
-"[Dropbox App 콘솔](https://www.dropbox.com/developers/apps)을 엽니다;\"
-"nScoped access 및 Full Dropbox 접근 권한이 있는 앱을 생성합니다;\nPermissions 탭"
-"에서 files.metadata.read, files.content.read, files.content.write,"
-" account_info.read 항목을 선택합니다;\nSettings 탭에서 리디렉션 URI 추가: http://"
-"127.0.0.1:53682/callback;\n생성된 App Key와 App Secret을 복사합니다."
+"[Dropbox App 콘솔](https://www.dropbox.com/developers/apps)을 엽니다;\\\n"
+"Scoped access 및 Full Dropbox 접근 권한이 있는 앱을 생성합니다;\n"
+"Permissions 탭에서 files.metadata.read, files.content.read, files.content.write, account_info.read 항목을 선택합니다;\n"
+"Settings 탭에서 리디렉션 URI 추가: http://127.0.0.1:53682/callback;\n"
+"생성된 App Key와 App Secret을 복사합니다."
 
 msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret."
+"Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+"Ensure Google Drive API is enabled in your project;\n"
+"Click Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\n"
+"Copy the generated Client ID and Client Secret."
 msgstr ""
-"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.co"
-"m/apis/credentials)를 엽니다;\n프로젝트에서 Google Drive API가 활성화되어 있는지 확인"
-"합니다;\n사용자 인증 정보 만들기 -> OAuth 클라이언트 ID를 클릭합니다;\n애플리케이션 유형으로 데스크톱 "
-"앱(Desktop app)을 선택합니다;\n생성된 클라이언트 ID와 클라이언트 보안 비밀번호를 복사합니다."
+"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.com/apis/credentials)를 엽니다;\n"
+"프로젝트에서 Google Drive API가 활성화되어 있는지 확인합니다;\n"
+"사용자 인증 정보 만들기 -> OAuth 클라이언트 ID를 클릭합니다;\n"
+"애플리케이션 유형으로 데스크톱 앱(Desktop app)을 선택합니다;\n"
+"생성된 클라이언트 ID와 클라이언트 보안 비밀번호를 복사합니다."
 
 msgid ""
-"Open [Google Cloud Console Credentials](https://console.cloud.go"
-"ogle.com/apis/credentials);\nEnsure Google Drive API is enabled "
-"in your project;\nClick Create Credentials -> OAuth client ID;\n"
-"Select Desktop app as Application type;\nCopy the generated Clie"
-"nt ID and Client Secret.\n\nNote: In the browser authorization s"
-"tep, Google will show a security warning. This is normal. Expand"
-" options and click 'Continue anyway' to proceed."
+"Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
+"Ensure Google Drive API is enabled in your project;\n"
+"Click Create Credentials -> OAuth client ID;\n"
+"Select Desktop app as Application type;\n"
+"Copy the generated Client ID and Client Secret.\n"
+"\n"
+"Note: In the browser authorization step, Google will show a security warning. This is normal. Expand options and click 'Continue anyway' to proceed."
 msgstr ""
-"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.co"
-"m/apis/credentials)를 엽니다.\n프로젝트에서 Google Drive API가 활성화되어 있는지 확인"
-"하세요.\n자격 증명 만들기 -> OAuth 클라이언트 ID를 클릭합니다.\n애플리케이션 유형으로 데스크톱 앱을 선"
-"택합니다.\n생성된 클라이언트 ID와 클라이언트 비밀번호를 복사하세요.\n\n참고: 브라우저 인증 단계에서 Goog"
-"le은 보안 경고를 표시합니다. 이것은 정상입니다. 계속하려면 옵션을 확장하고 '계속'을 클릭하세요."
+"[Google Cloud Console 사용자 인증 정보](https://console.cloud.google.com/apis/credentials)를 엽니다.\n"
+"프로젝트에서 Google Drive API가 활성화되어 있는지 확인하세요.\n"
+"자격 증명 만들기 -> OAuth 클라이언트 ID를 클릭합니다.\n"
+"애플리케이션 유형으로 데스크톱 앱을 선택합니다.\n"
+"생성된 클라이언트 ID와 클라이언트 비밀번호를 복사하세요.\n"
+"\n"
+"참고: 브라우저 인증 단계에서 Google은 보안 경고를 표시합니다. 이것은 정상입니다. 계속하려면 옵션을 확장하고 '계속'을 클릭하세요."
 
 msgid "Open a New Tab"
 msgstr "새 탭 열기"
@@ -8066,6 +8466,9 @@ msgstr "파일/폴더 열기"
 
 msgid "Open in ATBCmder Panel"
 msgstr "ATBcmder 패널에서 열기"
+
+msgid "Open in File Manager"
+msgstr "파일 관리자에서 열기"
 
 msgid "Open in Hex Mode"
 msgstr "16진수 모드로 열기"
@@ -8101,33 +8504,33 @@ msgid "Open path from history"
 msgstr "방문 기록에서 경로 열기"
 
 msgid ""
-"Open pre-flight dialog to preview and execute the file copy and "
-"delete operations"
+"Open pre-flight dialog to preview and execute the file copy and delete "
+"operations"
 msgstr "동기화 실행 대화상자를 열어 복사 및 삭제 작업을 최종 확인 후 실행"
 
 msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing (macOS: Fn+F4)."
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing (macOS: Fn+F4)."
 msgstr "선택한 파일을 내장 텍스트 편집기에서 엽니다. 찾기/바꾸기, 줄 번호, 다중 탭 편집 지원 (macOS: Fn+F4)."
 
 msgid ""
-"Open selected file in built-in code and text editor with search/"
-"replace, line numbers, and multi-tab editing."
+"Open selected file in built-in code and text editor with search/replace, "
+"line numbers, and multi-tab editing."
 msgstr "선택한 파일을 내장 텍스트 편집기에서 엽니다. 찾기/바꾸기, 줄 번호, 다중 탭 편집을 지원합니다."
 
 msgid "Open selected file in editor."
 msgstr "선택한 파일을 내장 편집기에서 엽니다."
 
 msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview (macOS: Fn+F3)."
+"Open selected file in read-only viewer. Supports syntax highlighting, hex,"
+" images, markdown, and audio preview (macOS: Fn+F3)."
 msgstr ""
-"선택한 파일을 읽기 전용 뷰어에서 엽니다. 구문 강조, 16진수, 이미지, 마크다운 및 오디오 미리보기 지원 (ma"
-"cOS: Fn+F3)."
+"선택한 파일을 읽기 전용 뷰어에서 엽니다. 구문 강조, 16진수, 이미지, 마크다운 및 오디오 미리보기 지원 (macOS: "
+"Fn+F3)."
 
 msgid ""
-"Open selected file in read-only viewer. Supports syntax highligh"
-"ting, hex, images, markdown, and audio preview."
+"Open selected file in read-only viewer. Supports syntax highlighting, hex,"
+" images, markdown, and audio preview."
 msgstr "선택한 파일을 읽기 전용 뷰어에서 엽니다. 구문 강조, 16진수, 이미지, 마크다운 및 오디오 미리보기를 지원합니다."
 
 msgid "Open selected file in viewer."
@@ -8173,23 +8576,25 @@ msgid "Opening file picker…"
 msgstr "파일 선택기 여는 중…"
 
 msgid ""
-"Opens a floating panel with the ATBCmder icon.\nDrag the icon in"
-"to the Full Disk Access list in System Settings\nto grant permis"
-"sion without clicking [+]."
+"Opens a floating panel with the ATBCmder icon.\n"
+"Drag the icon into the Full Disk Access list in System Settings\n"
+"to grant permission without clicking [+]."
 msgstr ""
-"ATBCmder 아이콘이 있는 부동 패널을 엽니다.\n아이콘을 시스템 설정\n의 전체 디스크 액세스 목록으로 끌어서"
-" [+]를 클릭하지 않고 권한을 부여합니다."
+"ATBCmder 아이콘이 있는 부동 패널을 엽니다.\n"
+"아이콘을 시스템 설정\n"
+"의 전체 디스크 액세스 목록으로 끌어서 [+]를 클릭하지 않고 권한을 부여합니다."
 
 #: src/atbcmder/ui/permission_onboarding.py:73
 msgid ""
-"Opens macOS System Settings → Privacy & Security → Full Disk Acc"
-"ess.\nmacOS requires this permission to be enabled manually."
+"Opens macOS System Settings → Privacy & Security → Full Disk Access.\n"
+"macOS requires this permission to be enabled manually."
 msgstr ""
-"macOS 시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스크 액세스를 엽니다.\nmacOS에서는 이 권한을 "
-"수동으로 활성화해야 합니다."
+"macOS 시스템 설정 → 개인 정보 보호 및 보안 → 전체 디스크 액세스를 엽니다.\n"
+"macOS에서는 이 권한을 수동으로 활성화해야 합니다."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:294 src/atbcmder/ui/sync_dirs_dlg.py:451
-#: src/atbcmder/ui/split_link_dlg.py:152 src/atbcmder/ui/split_link_dlg.py:344
+#: src/atbcmder/ui/split_link_dlg.py:152
+#: src/atbcmder/ui/split_link_dlg.py:344
 msgid "Operation"
 msgstr "작동"
 
@@ -8317,7 +8722,8 @@ msgstr "기타 옵션"
 msgid "Other..."
 msgstr "기타..."
 
-#: src/atbcmder/ui/properties_dlg.py:106 src/atbcmder/ui/properties_dlg.py:227
+#: src/atbcmder/ui/properties_dlg.py:106
+#: src/atbcmder/ui/properties_dlg.py:227
 #: src/atbcmder/ui/quick_view_panel.py:145
 #: src/atbcmder/ui/quick_view_panel.py:270
 msgid "Others"
@@ -8329,7 +8735,8 @@ msgstr "윤곽선(Alt+O)"
 msgid "Outline (⌥O)"
 msgstr "개요 (⌥O)"
 
-#: src/atbcmder/ui/split_link_dlg.py:181 src/atbcmder/ui/split_link_dlg.py:349
+#: src/atbcmder/ui/split_link_dlg.py:181
+#: src/atbcmder/ui/split_link_dlg.py:349
 msgid "Output Destination:"
 msgstr "출력 대상:"
 
@@ -8361,7 +8768,8 @@ msgstr "이전 덮어쓰기"
 msgid "Overwrite on extract by default"
 msgstr "기본적으로 추출 시 덮어쓰기"
 
-#: src/atbcmder/ui/properties_dlg.py:84 src/atbcmder/ui/properties_dlg.py:225
+#: src/atbcmder/ui/properties_dlg.py:84
+#: src/atbcmder/ui/properties_dlg.py:225
 #: src/atbcmder/ui/quick_view_panel.py:125
 #: src/atbcmder/ui/quick_view_panel.py:268 src/atbcmder/core/fs_model.py:74
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -8399,8 +8807,8 @@ msgid "Pack/Unpack"
 msgstr "포장/포장 풀기"
 
 msgid ""
-"Package manager download caches and build artifacts (may need re"
-"-downloading)"
+"Package manager download caches and build artifacts (may need re-"
+"downloading)"
 msgstr "패키지 관리자 다운로드 캐시 및 빌드 아티팩트(다시 다운로드해야 할 수도 있음)"
 
 msgid "Packed"
@@ -8480,7 +8888,8 @@ msgstr "클립보드에서 붙여넣기"
 msgid "Paste from clipboard"
 msgstr "클립보드에서 붙여넣기"
 
-#: src/atbcmder/core/fs_model.py:75 src/atbcmder/ui/options/page_plugins.py:90
+#: src/atbcmder/core/fs_model.py:75
+#: src/atbcmder/ui/options/page_plugins.py:90
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
 msgstr "경로"
@@ -8544,17 +8953,20 @@ msgid "Paused."
 msgstr "일시중지되었습니다."
 
 msgid ""
-"Perform byte-by-byte content comparison; slower, but catches dif"
-"fering files even if dates match"
+"Perform byte-by-byte content comparison; slower, but catches differing "
+"files even if dates match"
 msgstr "바이트 단위로 파일 내용을 비교합니다. 속도는 다소 느리지만 수정 시간이 같아도 내용 차이를 감지합니다"
 
 msgid ""
-"Perform comprehensive content inspection and indexing across sub"
-"directories."
+"Perform comprehensive content inspection and indexing across "
+"subdirectories."
 msgstr "하위 디렉터리 전체를 대상으로 포괄적인 내용 검사 및 인덱싱을 수행합니다."
 
 msgid "Permission Denied"
 msgstr "접근 권한이 없습니다"
+
+msgid "Permission denied"
+msgstr "접근 권한 없음"
 
 #: src/atbcmder/ui/permission_onboarding.py:174
 #: src/atbcmder/ui/permission_onboarding.py:181
@@ -8566,7 +8978,8 @@ msgstr "권한이 부여되지 않았습니다."
 msgid "Permissions"
 msgstr "권한"
 
-#: src/atbcmder/ui/properties_dlg.py:67 src/atbcmder/ui/properties_dlg.py:223
+#: src/atbcmder/ui/properties_dlg.py:67
+#: src/atbcmder/ui/properties_dlg.py:223
 #: src/atbcmder/ui/quick_view_panel.py:112
 #: src/atbcmder/ui/quick_view_panel.py:266
 msgid "Permissions (UNIX)"
@@ -8619,17 +9032,21 @@ msgstr "재생 중"
 msgid "Playlist (%d videos)"
 msgstr "재생목록(%d개의 동영상)"
 
+msgid "Please check the search directory, file types, and time range."
+msgstr "검색 폴더, 파일 유형 및 기간을 확인하세요."
+
 msgid ""
-"Please click 'Grant Access' at the bottom-right to authorize thi"
-"s directory:\n%s"
-msgstr "오른쪽 하단의 '접근 권한 부여' 버튼을 바로 클릭하여 이 디렉터리를 승인해 주세요:\n%s"
+"Please click 'Grant Access' at the bottom-right to authorize this directory:\n"
+"%s"
+msgstr ""
+"오른쪽 하단의 '접근 권한 부여' 버튼을 바로 클릭하여 이 디렉터리를 승인해 주세요:\n"
+"%s"
 
 msgid "Please follow the tutorial step before using this shortcut."
 msgstr "이 단축키를 사용하기 전에 튜토리얼 단계를 따르십시오."
 
 msgid ""
-"Please log in with browser to authorize your account before conn"
-"ecting."
+"Please log in with browser to authorize your account before connecting."
 msgstr "연결하기 전에 브라우저로 로그인하여 계정을 인증하세요."
 
 msgid "Please select an item to move to Trash."
@@ -8640,8 +9057,8 @@ msgid "Please select files to rename first."
 msgstr "이름을 변경할 파일을 먼저 선택하세요."
 
 msgid ""
-"Please select two files to compare (one in each panel, or two in"
-" the active panel)."
+"Please select two files to compare (one in each panel, or two in the "
+"active panel)."
 msgstr "비교할 파일 2개를 선택하세요 (각 패널에서 하나씩, 또는 활성 패널에서 2개)."
 
 msgid "Please specify a destination file path."
@@ -8699,11 +9116,10 @@ msgid "Presets:"
 msgstr "프리셋:"
 
 msgid ""
-"Press %s or click the opposite panel to toggle active focus betw"
-"een the two panels (or use Commands → Swap Panels to swap them)."
+"Press %s or click the opposite panel to toggle active focus between the "
+"two panels (or use Commands → Swap Panels to swap them)."
 msgstr ""
-"%s 키를 누르거나 반대쪽 패널을 클릭하여 두 패널 간에 활성 포커스를 전환합니다(또는 명령 → 패널 교체를 사용하"
-"여 교체)."
+"%s 키를 누르거나 반대쪽 패널을 클릭하여 두 패널 간에 활성 포커스를 전환합니다(또는 명령 → 패널 교체를 사용하여 교체)."
 
 msgid "Press '/' to activate command mode."
 msgstr "명령 모드를 활성화하려면 '/'를 누르세요."
@@ -8867,7 +9283,8 @@ msgstr "프로그램"
 msgid "Properties"
 msgstr "속성"
 
-#: src/atbcmder/ui/properties_dlg.py:28 src/atbcmder/ui/properties_dlg.py:217
+#: src/atbcmder/ui/properties_dlg.py:28
+#: src/atbcmder/ui/properties_dlg.py:217
 msgid "Properties - %s"
 msgstr "속성 - %s"
 
@@ -8881,6 +9298,9 @@ msgstr "속성"
 
 msgid "Proportional"
 msgstr "비율 유지"
+
+msgid "Protected data"
+msgstr "보호된 데이터"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:122
 #: src/atbcmder/ui/network_connection_dialog.py:83
@@ -9031,8 +9451,10 @@ msgid "Re-enter password to confirm"
 msgstr "확인을 위해 비밀번호 다시 입력"
 
 #: src/atbcmder/ui/properties_dlg.py:86 src/atbcmder/ui/properties_dlg.py:97
-#: src/atbcmder/ui/properties_dlg.py:108 src/atbcmder/ui/properties_dlg.py:228
-#: src/atbcmder/ui/properties_dlg.py:231 src/atbcmder/ui/properties_dlg.py:234
+#: src/atbcmder/ui/properties_dlg.py:108
+#: src/atbcmder/ui/properties_dlg.py:228
+#: src/atbcmder/ui/properties_dlg.py:231
+#: src/atbcmder/ui/properties_dlg.py:234
 #: src/atbcmder/ui/quick_view_panel.py:127
 #: src/atbcmder/ui/quick_view_panel.py:137
 #: src/atbcmder/ui/quick_view_panel.py:147
@@ -9058,7 +9480,8 @@ msgstr "스캔 준비 완료"
 #: src/atbcmder/ui/archive_dlg.py:294 src/atbcmder/ui/archive_dlg.py:475
 #: src/atbcmder/ui/search_dlg.py:135 src/atbcmder/ui/search_dlg.py:272
 #: src/atbcmder/ui/sync_dirs_dlg.py:302 src/atbcmder/ui/sync_dirs_dlg.py:423
-#: src/atbcmder/ui/sync_dirs_dlg.py:453 src/atbcmder/ui/split_link_dlg.py:217
+#: src/atbcmder/ui/sync_dirs_dlg.py:453
+#: src/atbcmder/ui/split_link_dlg.py:217
 #: src/atbcmder/ui/split_link_dlg.py:367
 msgid "Ready."
 msgstr "준비되었습니다."
@@ -9073,36 +9496,37 @@ msgstr "이유"
 msgid "Recalculate differences (F5 / Ctrl+R)"
 msgstr "차이점 다시 계산 (F5 / Ctrl+R)"
 
+msgid "Recent Changes"
+msgstr "최근 수정 항목"
+
 msgid "Reclaimed: %1"
 msgstr "회수됨: %1"
 
 msgid ""
-"Recommended: One-click ticket to unlock all drives and folders a"
-"cross your Mac (/Volumes).\nSay goodbye to App Store sandbox pro"
-"mpts forever!"
+"Recommended: One-click ticket to unlock all drives and folders across your Mac (/Volumes).\n"
+"Say goodbye to App Store sandbox prompts forever!"
 msgstr ""
-"강력 추천: Mac 의 모든 드라이브와 폴더를 한 번에 열어주는 만능 티켓 (/Volumes).\n이제 App St"
-"ore 샌드박스의 번거로운 팝업과 영원히 작별하세요!"
+"강력 추천: Mac 의 모든 드라이브와 폴더를 한 번에 열어주는 만능 티켓 (/Volumes).\n"
+"이제 App Store 샌드박스의 번거로운 팝업과 영원히 작별하세요!"
 
 msgid ""
-"Recommended: Permanently unlocks all drives and folders across t"
-"he system (/Volumes).\nBypasses the App Store sandbox so you won"
-"'t be prompted again."
+"Recommended: Permanently unlocks all drives and folders across the system (/Volumes).\n"
+"Bypasses the App Store sandbox so you won't be prompted again."
 msgstr ""
-"권장: 시스템(/Volumes) 전체의 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\nApp Store 샌드"
-"박스를 우회하므로 다시 메시지가 표시되지 않습니다."
+"권장: 시스템(/Volumes) 전체의 모든 드라이브와 폴더를 영구적으로 잠금 해제합니다.\n"
+"App Store 샌드박스를 우회하므로 다시 메시지가 표시되지 않습니다."
 
 msgid ""
-"Recommended: Unlocks your entire Home folder (Desktop, Downloads"
-", Documents, Pictures, etc.) in one click!"
+"Recommended: Unlocks your entire Home folder (Desktop, Downloads, "
+"Documents, Pictures, etc.) in one click!"
 msgstr "추천: 데스크탑, 다운로드, 문서, 사진 등 홈 폴더 전체를 원클릭으로 한 번에 잠금 해제합니다!"
 
 msgid "Rectangle"
 msgstr "직사각형"
 
 msgid ""
-"Recursively dive into all subdirectories to compare files across"
-" every nested level"
+"Recursively dive into all subdirectories to compare files across every "
+"nested level"
 msgstr "모든 하위 디렉터리를 재귀적으로 탐색하여 깊은 계층의 파일까지 꼼꼼하게 비교"
 
 msgid "Redo"
@@ -9196,18 +9620,17 @@ msgid "Reload File"
 msgstr "파일 다시 불러오기"
 
 msgid ""
-"Reload current directory listing, file sizes, and storage inform"
-"ation."
+"Reload current directory listing, file sizes, and storage information."
 msgstr "현재 디렉터리 목록, 파일 크기 및 디스크 정보를 다시 로드합니다."
 
 msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts (macOS: Fn+F9)."
+"Reload directory contents, file attributes, and disk storage stats (macOS:"
+" Fn+F9)."
 msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침합니다 (macOS: Fn+F9)."
 
 msgid ""
-"Reload directory contents, file attributes, and disk storage sta"
-"ts to reflect filesystem updates."
+"Reload directory contents, file attributes, and disk storage stats to "
+"reflect filesystem updates."
 msgstr "디렉터리 내용, 파일 속성 및 디스크 공간 정보를 새로고침하여 최신 상태를 반영합니다."
 
 msgid "Reload directory contents, file attributes, and disk storage stats."
@@ -9230,8 +9653,7 @@ msgid "Remember password for this session"
 msgstr "이 세션 동안 비밀번호 기억"
 
 msgid ""
-"Remember this choice so that next time, the file opens directly "
-"in %s."
+"Remember this choice so that next time, the file opens directly in %s."
 msgstr "다음에 파일이 %s에서 직접 열리도록 이 선택 사항을 기억하세요."
 
 msgid "Remnant Path"
@@ -9271,6 +9693,10 @@ msgstr "이름 바꾸기"
 #: src/atbcmder/ui/main_window.py:3504
 msgid "Rename '%s' to:"
 msgstr "'%s' 이름을 다음으로 바꾸세요:"
+
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "Rename Copy"
+msgstr "복사본 이름 바꾸기"
 
 #: src/atbcmder/ui/multi_rename.py:305
 msgid "Rename Errors"
@@ -9522,8 +9948,12 @@ msgstr "오른쪽 열린 드라이브"
 msgid "Right Size"
 msgstr "오른쪽 크기"
 
-msgid "Right directory does not exist:\n%s"
-msgstr "오른쪽 디렉터리가 존재하지 않습니다:\n%s"
+msgid ""
+"Right directory does not exist:\n"
+"%s"
+msgstr ""
+"오른쪽 디렉터리가 존재하지 않습니다:\n"
+"%s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:118
 msgid "Right is newer"
@@ -9601,7 +10031,7 @@ msgid "Run a complete comparison before synchronizing."
 msgstr "동기화하기 전에 비교를 완료하세요."
 
 msgid "Run as Administrator"
-msgstr "관리자로 실행"
+msgstr "관리자 권한으로 실행"
 
 #: src/atbcmder/ui/options/page_viewer.py:143
 #: src/atbcmder/ui/options/page_editor.py:110
@@ -9632,19 +10062,19 @@ msgstr "SMB VFS"
 
 #: src/atbcmder/ui/network_connection_dialog.py:159
 msgid ""
-"SMB connection requires a share name in Remote Path.\nExample: /"
-"NASPool or /share"
-msgstr "SMB 연결에는 원격 경로에 공유 이름이 필요합니다.\n예: /NASPool 또는 /share"
+"SMB connection requires a share name in Remote Path.\n"
+"Example: /NASPool or /share"
+msgstr ""
+"SMB 연결에는 원격 경로에 공유 이름이 필요합니다.\n"
+"예: /NASPool 또는 /share"
 
 msgid ""
-"SMB connection requires a share name in path (e.g. smb://%s/Shar"
-"eName)"
+"SMB connection requires a share name in path (e.g. smb://%s/ShareName)"
 msgstr "SMB 연결에는 경로에 공유 이름이 필요합니다(예: smb://%s/ShareName)."
 
 #: src/atbcmder/vfs/samba_mounter.py:63
 msgid ""
-"SMB connection requires a share name in path (e.g. smb://host/Sh"
-"areName)"
+"SMB connection requires a share name in path (e.g. smb://host/ShareName)"
 msgstr "SMB 연결에는 경로에 공유 이름이 필요합니다(예: smb://host/ShareName)."
 
 msgid "SSH host key rejected for %s. Connection aborted."
@@ -9657,20 +10087,18 @@ msgid "Safe file operations (new folder, copy, move)"
 msgstr "안전한 파일 작업(새 폴더, 복사, 이동)"
 
 msgid ""
-"Safe synchronization deletion is unavailable because this platfo"
-"rm does not support secure directory-relative operations. The it"
-"em was left at: %s"
+"Safe synchronization deletion is unavailable because this platform does "
+"not support secure directory-relative operations. The item was left at: %s"
 msgstr ""
-"이 플랫폼은 디렉터리 기준의 안전한 파일 작업을 지원하지 않아 안전한 동기화 삭제를 사용할 수 없습니다. 항목은 다"
-"음 위치에 그대로 두었습니다: %s"
+"이 플랫폼은 디렉터리 기준의 안전한 파일 작업을 지원하지 않아 안전한 동기화 삭제를 사용할 수 없습니다. 항목은 다음 위치에 그대로 "
+"두었습니다: %s"
 
 msgid ""
-"Safely scan and clean system caches, user logs, Xcode derived da"
-"ta, and trash. Inspect items before deletion via Tools → Clean S"
-"ystem..."
+"Safely scan and clean system caches, user logs, Xcode derived data, and "
+"trash. Inspect items before deletion via Tools → Clean System..."
 msgstr ""
-"시스템 캐시, 사용자 로그, Xcode 파생 데이터 및 휴지통을 안전하게 검사하고 정리합니다. 도구 → 시스템 정리"
-"...를 통해 삭제하기 전에 항목을 검사하세요."
+"시스템 캐시, 사용자 로그, Xcode 파생 데이터 및 휴지통을 안전하게 검사하고 정리합니다. 도구 → 시스템 정리...를 통해 "
+"삭제하기 전에 항목을 검사하세요."
 
 msgid "Save"
 msgstr "저장"
@@ -9678,7 +10106,8 @@ msgstr "저장"
 msgid "Save &All"
 msgstr "모두 저장"
 
-#: src/atbcmder/ui/editor/window.py:179 src/atbcmder/ui/editor/window.py:1052
+#: src/atbcmder/ui/editor/window.py:179
+#: src/atbcmder/ui/editor/window.py:1052
 msgid "Save &As..."
 msgstr "다른 이름으로 저장(&A)..."
 
@@ -9775,13 +10204,13 @@ msgid "Save Tabs to File"
 msgstr "탭을 파일에 저장"
 
 msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application (macOS: Fn+F10)."
+"Save active tabs, open directories, and window layout, then cleanly quit "
+"the application (macOS: Fn+F10)."
 msgstr "활성 탭, 열려 있는 디렉터리 및 창 레이아웃을 저장하고 종료합니다 (macOS: Fn+F10)."
 
 msgid ""
-"Save active tabs, open directories, and window layout, then clea"
-"nly quit the application."
+"Save active tabs, open directories, and window layout, then cleanly quit "
+"the application."
 msgstr "활성 탭, 열려 있는 디렉터리 및 창 레이아웃을 저장하고 프로그램을 안전하게 종료합니다."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:322
@@ -9871,13 +10300,19 @@ msgstr "어쨌든 스캔"
 msgid "Scan System"
 msgstr "시스템 검사"
 
+msgid "Scan again before continuing."
+msgstr "다시 검사한 후 계속하세요."
+
 msgid "Scan both directories and list all differences between them"
 msgstr "양쪽 디렉터리를 스캔하여 모든 파일 차이점을 목록으로 표시"
 
 msgid ""
-"Scan both directories to detect new, missing, identical, and mod"
-"ified files."
+"Scan both directories to detect new, missing, identical, and modified "
+"files."
 msgstr "양쪽 디렉터리를 스캔하여 신규, 누락, 동일 및 수정된 파일을 감지합니다."
+
+msgid "Scan complete"
+msgstr "검사 완료"
 
 msgid "Scan completed insights will appear here..."
 msgstr "스캔이 완료된 통계가 여기에 표시됩니다..."
@@ -9885,19 +10320,31 @@ msgstr "스캔이 완료된 통계가 여기에 표시됩니다..."
 msgid "Scan completed. Select categories to clean."
 msgstr "스캔이 완료되었습니다. 정리할 카테고리를 선택하세요."
 
+msgid "Scan completed. Select items to clean."
+msgstr "스캔이 완료되었습니다. 정리할 항목을 선택하세요."
+
 msgid "Scan could not be started."
 msgstr "스캔을 시작할 수 없습니다."
 
+msgid "Scan incomplete"
+msgstr "스캔이 완료되지 않음"
+
 msgid ""
-"Scan your system to identify reclaimable space from temporary ca"
-"ches, logs, and development artifacts."
+"Scan your system to identify reclaimable space from temporary caches, "
+"logs, and development artifacts."
 msgstr "시스템을 검사하여 임시 캐시, 로그 및 개발 아티팩트에서 회수 가능한 공간을 식별합니다."
+
+msgid "Scanned %1 items, using %2 on disk"
+msgstr "%1개 항목 검사 완료, 디스크 사용량 %2"
 
 msgid "Scanning installed applications..."
 msgstr "설치된 애플리케이션을 검사하는 중..."
 
 msgid "Scanning system for cleanable files..."
 msgstr "치료 가능한 파일을 검색하는 중..."
+
+msgid "Scanning..."
+msgstr "검사 중..."
 
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
@@ -9961,6 +10408,9 @@ msgstr "북마크 검색..."
 msgid "Search by name or PID..."
 msgstr "이름이나 PID로 검색하세요..."
 
+msgid "Search cancelled. Partial results are shown."
+msgstr "검색을 취소했습니다. 지금까지 찾은 결과를 표시합니다."
+
 #: src/atbcmder/ui/options/page_quicksearch.py:93
 msgid "Search case"
 msgstr "검색 조건"
@@ -10011,6 +10461,9 @@ msgstr "디렉토리에서 검색:"
 #: src/atbcmder/core/commands/dummy_i18n.py:293
 msgid "Search in files"
 msgstr "파일 내 텍스트 검색"
+
+msgid "Search names or paths..."
+msgstr "이름 또는 경로 검색..."
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Search results"
@@ -10099,7 +10552,8 @@ msgstr "선택: %d자"
 msgid "Sel: %d chars (%s)"
 msgstr "선택: %d자(%s)"
 
-#: src/atbcmder/ui/editor/window.py:226 src/atbcmder/ui/editor/window.py:1062
+#: src/atbcmder/ui/editor/window.py:226
+#: src/atbcmder/ui/editor/window.py:1062
 msgid "Select &All"
 msgstr "모두 선택(&A)"
 
@@ -10147,36 +10601,35 @@ msgid "Select Combined Destination"
 msgstr "결합 대상 위치 선택"
 
 msgid ""
-"Select Commands → Directory Hotlist from the menu bar, click the"
-" star icon above the panel, or press %s to quickly bookmark and "
-"jump to frequently used directories."
+"Select Commands → Directory Hotlist from the menu bar, click the star icon"
+" above the panel, or press %s to quickly bookmark and jump to frequently "
+"used directories."
 msgstr ""
-"메뉴 표시줄에서 명령 → 디렉토리 핫리스트를 선택하거나, 패널 위의 별표 아이콘을 클릭하거나, %s 키를 눌러 자주"
-" 사용하는 디렉토리에 빠르게 북마크를 지정하고 이동할 수 있습니다."
+"메뉴 표시줄에서 명령 → 디렉토리 핫리스트를 선택하거나, 패널 위의 별표 아이콘을 클릭하거나, %s 키를 눌러 자주 사용하는 "
+"디렉토리에 빠르게 북마크를 지정하고 이동할 수 있습니다."
 
 msgid ""
-"Select Commands → Go to Parent Directory from the menu bar, pres"
-"s %s (or Backspace), or click the parent directory button [..] t"
-"o move up one folder level."
+"Select Commands → Go to Parent Directory from the menu bar, press %s (or "
+"Backspace), or click the parent directory button [..] to move up one "
+"folder level."
 msgstr ""
-"메뉴 표시줄에서 명령 → 상위 디렉토리로 이동을 선택하고 %s(또는 백스페이스)를 누르거나 상위 디렉토리 버튼 [."
-".]을 클릭하여 한 폴더 수준 위로 이동합니다."
+"메뉴 표시줄에서 명령 → 상위 디렉토리로 이동을 선택하고 %s(또는 백스페이스)를 누르거나 상위 디렉토리 버튼 [..]을 클릭하여 한"
+" 폴더 수준 위로 이동합니다."
 
 msgid ""
-"Select Commands → History Back from the menu bar, click the back"
-" arrow on the toolbar, or press %s to return to previously visit"
-"ed directories."
+"Select Commands → History Back from the menu bar, click the back arrow on "
+"the toolbar, or press %s to return to previously visited directories."
 msgstr ""
-"메뉴 표시줄에서 명령 → 기록 뒤로를 선택하거나 도구 모음에서 뒤로 화살표를 클릭하거나 %s 키를 눌러 이전에 방문"
-"한 디렉토리로 돌아갑니다."
+"메뉴 표시줄에서 명령 → 기록 뒤로를 선택하거나 도구 모음에서 뒤로 화살표를 클릭하거나 %s 키를 눌러 이전에 방문한 디렉토리로 "
+"돌아갑니다."
 
 msgid ""
-"Select Commands → Show Directory History from the menu bar, clic"
-"k the history icon on the breadcrumb bar, or press %s to view an"
-"d jump directly to recent folders."
+"Select Commands → Show Directory History from the menu bar, click the "
+"history icon on the breadcrumb bar, or press %s to view and jump directly "
+"to recent folders."
 msgstr ""
-"메뉴 표시줄에서 명령 → 디렉토리 기록 표시를 선택하거나 탐색경로 막대에서 기록 아이콘을 클릭하거나 %s를 눌러 최"
-"근 폴더를 보고 바로 이동합니다."
+"메뉴 표시줄에서 명령 → 디렉토리 기록 표시를 선택하거나 탐색경로 막대에서 기록 아이콘을 클릭하거나 %s를 눌러 최근 폴더를 보고 "
+"바로 이동합니다."
 
 #: src/atbcmder/ui/archive_dlg.py:343
 msgid "Select Destination Directory"
@@ -10194,59 +10647,54 @@ msgid "Select Everything"
 msgstr "모두 선택"
 
 msgid ""
-"Select Favorites → Save current tabs to a New Favorite Tabs from"
-" the menu bar, press %s, or right-click any tab to bookmark the "
-"current tab layout as a favorite group."
+"Select Favorites → Save current tabs to a New Favorite Tabs from the menu "
+"bar, press %s, or right-click any tab to bookmark the current tab layout "
+"as a favorite group."
 msgstr ""
-"메뉴 표시줄에서 즐겨찾기 → 현재 탭을 새 즐겨찾기 탭에 저장을 선택하거나 %s 키를 누르거나 탭을 마우스 오른쪽 "
-"버튼으로 클릭하여 현재 탭 레이아웃을 즐겨찾기 그룹으로 북마크에 추가합니다."
+"메뉴 표시줄에서 즐겨찾기 → 현재 탭을 새 즐겨찾기 탭에 저장을 선택하거나 %s 키를 누르거나 탭을 마우스 오른쪽 버튼으로 클릭하여 "
+"현재 탭 레이아웃을 즐겨찾기 그룹으로 북마크에 추가합니다."
 
 msgid ""
-"Select File → Copy from the menu bar, or press %s to copy select"
-"ed files or directories from the active panel directly into the "
-"destination panel."
+"Select File → Copy from the menu bar, or press %s to copy selected files "
+"or directories from the active panel directly into the destination panel."
 msgstr ""
-"메뉴 표시줄에서 파일 → 복사를 선택하거나 %s를 눌러 활성 패널에서 선택한 파일이나 디렉터리를 대상 패널로 직접 "
-"복사합니다."
+"메뉴 표시줄에서 파일 → 복사를 선택하거나 %s를 눌러 활성 패널에서 선택한 파일이나 디렉터리를 대상 패널로 직접 복사합니다."
 
 msgid ""
-"Select File → Create Directory from the menu bar, or press %s to"
-" create a new folder in the active directory (or Shift+F4 for a "
-"new text file)."
+"Select File → Create Directory from the menu bar, or press %s to create a "
+"new folder in the active directory (or Shift+F4 for a new text file)."
 msgstr ""
-"메뉴 표시줄에서 파일 → 디렉토리 생성을 선택하거나 %s를 눌러 활성 디렉토리에 새 폴더를 만듭니다(또는 새 텍스트"
-" 파일의 경우 Shift+F4)."
+"메뉴 표시줄에서 파일 → 디렉토리 생성을 선택하거나 %s를 눌러 활성 디렉토리에 새 폴더를 만듭니다(또는 새 텍스트 파일의 경우 "
+"Shift+F4)."
 
 msgid ""
-"Select File → Delete from the menu bar, or press %s to move sele"
-"cted files to the Trash (or Shift+F8 to permanently delete)."
+"Select File → Delete from the menu bar, or press %s to move selected files"
+" to the Trash (or Shift+F8 to permanently delete)."
 msgstr ""
-"메뉴 표시줄에서 파일 → 삭제를 선택하거나 %s를 눌러 선택한 파일을 휴지통으로 이동합니다(또는 영구적으로 삭제하려"
-"면 Shift+F8)."
+"메뉴 표시줄에서 파일 → 삭제를 선택하거나 %s를 눌러 선택한 파일을 휴지통으로 이동합니다(또는 영구적으로 삭제하려면 "
+"Shift+F8)."
 
 msgid ""
-"Select File → Edit from the menu bar, or press %s to open the in"
-"tegrated code and text editor with syntax highlighting, line num"
-"bers, and search."
+"Select File → Edit from the menu bar, or press %s to open the integrated "
+"code and text editor with syntax highlighting, line numbers, and search."
 msgstr ""
-"메뉴 표시줄에서 파일 → 편집을 선택하거나 %s를 눌러 구문 강조, 줄 번호 및 검색 기능이 있는 통합 코드 및 텍"
-"스트 편집기를 엽니다."
+"메뉴 표시줄에서 파일 → 편집을 선택하거나 %s를 눌러 구문 강조, 줄 번호 및 검색 기능이 있는 통합 코드 및 텍스트 편집기를 "
+"엽니다."
 
 msgid ""
-"Select File → Move from the menu bar, or press %s to move select"
-"ed items to the opposite panel (or File → Rename / Shift+F6 to r"
-"ename in-place)."
+"Select File → Move from the menu bar, or press %s to move selected items "
+"to the opposite panel (or File → Rename / Shift+F6 to rename in-place)."
 msgstr ""
-"메뉴 표시줄에서 파일 → 이동을 선택하거나 %s를 눌러 선택한 항목을 반대 패널로 이동합니다(또는 파일 → 이름 바"
-"꾸기 / Shift+F6을 눌러 내부 이름 바꾸기)."
+"메뉴 표시줄에서 파일 → 이동을 선택하거나 %s를 눌러 선택한 항목을 반대 패널로 이동합니다(또는 파일 → 이름 바꾸기 / "
+"Shift+F6을 눌러 내부 이름 바꾸기)."
 
 msgid ""
-"Select File → View from the menu bar, or press %s to open the bu"
-"ilt-in Universal Viewer for previewing text, images, media, PDFs"
-", markdown, sqlite, and raw hex."
+"Select File → View from the menu bar, or press %s to open the built-in "
+"Universal Viewer for previewing text, images, media, PDFs, markdown, "
+"sqlite, and raw hex."
 msgstr ""
-"메뉴 표시줄에서 파일 → 보기를 선택하거나 %s를 눌러 내장된 유니버설 뷰어를 열어 텍스트, 이미지, 미디어, PD"
-"F, 마크다운, sqlite 및 원시 16진수를 미리 볼 수 있습니다."
+"메뉴 표시줄에서 파일 → 보기를 선택하거나 %s를 눌러 내장된 유니버설 뷰어를 열어 텍스트, 이미지, 미디어, PDF, 마크다운, "
+"sqlite 및 원시 16진수를 미리 볼 수 있습니다."
 
 msgid "Select Folder to Exclude"
 msgstr "제외할 폴더 선택"
@@ -10295,68 +10743,65 @@ msgid "Select Search Start Directory"
 msgstr "검색 시작 디렉터리 선택"
 
 msgid ""
-"Select Show → Flat view from the menu bar, click the flat view b"
-"utton on the toolbar, or press %s to display all files in all su"
-"bdirectories as a single unified list."
+"Select Show → Flat view from the menu bar, click the flat view button on "
+"the toolbar, or press %s to display all files in all subdirectories as a "
+"single unified list."
 msgstr ""
-"메뉴 표시줄에서 표시 → 평면 보기를 선택하거나, 도구 모음에서 평면 보기 버튼을 클릭하거나, %s 키를 눌러 모든"
-" 하위 디렉터리의 모든 파일을 단일 통합 목록으로 표시합니다."
+"메뉴 표시줄에서 표시 → 평면 보기를 선택하거나, 도구 모음에서 평면 보기 버튼을 클릭하거나, %s 키를 눌러 모든 하위 디렉터리의 "
+"모든 파일을 단일 통합 목록으로 표시합니다."
 
 msgid ""
-"Select Show → Full from the menu bar, click the list icon on the"
-" toolbar, or press %s for full file metadata including size, dat"
-"e, permissions, and attributes."
+"Select Show → Full from the menu bar, click the list icon on the toolbar, "
+"or press %s for full file metadata including size, date, permissions, and "
+"attributes."
 msgstr ""
-"메뉴 표시줄에서 표시 → 전체를 선택하거나 도구 모음에서 목록 아이콘을 클릭하거나 %s를 눌러 크기, 날짜, 권한 "
-"및 속성을 포함한 전체 파일 메타데이터를 확인하세요."
+"메뉴 표시줄에서 표시 → 전체를 선택하거나 도구 모음에서 목록 아이콘을 클릭하거나 %s를 눌러 크기, 날짜, 권한 및 속성을 포함한 "
+"전체 파일 메타데이터를 확인하세요."
 
 msgid ""
-"Select Show → Horizontal Panels Mode from the menu bar, or click"
-" the layout toggle icon on the toolbar to switch between side-by"
-"-side and top-and-bottom dual-panel split layouts."
+"Select Show → Horizontal Panels Mode from the menu bar, or click the "
+"layout toggle icon on the toolbar to switch between side-by-side and top-"
+"and-bottom dual-panel split layouts."
 msgstr ""
-"메뉴 표시줄에서 표시 → 수평 패널 모드를 선택하거나 도구 모음에서 레이아웃 전환 아이콘을 클릭하여 병렬 및 상하 "
-"이중 패널 분할 레이아웃 간에 전환합니다."
+"메뉴 표시줄에서 표시 → 수평 패널 모드를 선택하거나 도구 모음에서 레이아웃 전환 아이콘을 클릭하여 병렬 및 상하 이중 패널 분할 "
+"레이아웃 간에 전환합니다."
 
 msgid ""
-"Select Show → Thumbnails view from the menu bar, click the thumb"
-"nail icon on the toolbar, or press %s to preview pictures, video"
-"s, and documents."
+"Select Show → Thumbnails view from the menu bar, click the thumbnail icon "
+"on the toolbar, or press %s to preview pictures, videos, and documents."
 msgstr ""
-"메뉴 표시줄에서 표시 → 축소판 보기를 선택하거나 도구 모음에서 축소판 아이콘을 클릭하거나 %s를 눌러 사진, 비디"
-"오 및 문서를 미리 봅니다."
+"메뉴 표시줄에서 표시 → 축소판 보기를 선택하거나 도구 모음에서 축소판 아이콘을 클릭하거나 %s를 눌러 사진, 비디오 및 문서를 미리"
+" 봅니다."
 
 msgid ""
-"Select Show → Tree View (Replace) from the menu bar, or press %s"
-" to inspect and navigate nested directory hierarchies with ease "
-"in the active panel."
+"Select Show → Tree View (Replace) from the menu bar, or press %s to "
+"inspect and navigate nested directory hierarchies with ease in the active "
+"panel."
 msgstr ""
-"메뉴 모음에서 표시 → 트리 보기(교체)를 선택하거나 %s 키를 눌러 활성 패널에서 중첩된 디렉터리 계층을 쉽게 검"
-"사하고 탐색할 수 있습니다."
+"메뉴 모음에서 표시 → 트리 보기(교체)를 선택하거나 %s 키를 눌러 활성 패널에서 중첩된 디렉터리 계층을 쉽게 검사하고 탐색할 수 "
+"있습니다."
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:480
 msgid "Select Subtitle File"
 msgstr "자막 파일 선택"
 
 msgid ""
-"Select Tabs → Close Tab from the menu bar, press %s, or middle-c"
-"lick a tab header to close the current tab. The last remaining t"
-"ab cannot be closed."
+"Select Tabs → Close Tab from the menu bar, press %s, or middle-click a tab"
+" header to close the current tab. The last remaining tab cannot be closed."
 msgstr ""
-"메뉴 표시줄에서 탭 → 탭 닫기를 선택하거나, %s 키를 누르거나, 탭 헤더를 마우스 가운데 버튼으로 클릭하여 현재"
-" 탭을 닫습니다. 마지막 남은 탭을 닫을 수 없습니다."
+"메뉴 표시줄에서 탭 → 탭 닫기를 선택하거나, %s 키를 누르거나, 탭 헤더를 마우스 가운데 버튼으로 클릭하여 현재 탭을 닫습니다. "
+"마지막 남은 탭을 닫을 수 없습니다."
 
 msgid ""
-"Select Tabs → New Tab from the menu bar, press %s, or double-cli"
-"ck the tab strip to open a new folder tab."
+"Select Tabs → New Tab from the menu bar, press %s, or double-click the tab"
+" strip to open a new folder tab."
 msgstr "메뉴 표시줄에서 탭 → 새 탭을 선택하거나 %s 키를 누르거나 탭 표시줄을 두 번 클릭하여 새 폴더 탭을 엽니다."
 
 msgid ""
-"Select Tabs → Switch to Next Tab from the menu bar, press %s, or"
-" click any tab header to cycle through open folder tabs."
+"Select Tabs → Switch to Next Tab from the menu bar, press %s, or click any"
+" tab header to cycle through open folder tabs."
 msgstr ""
-"메뉴 표시줄에서 탭 → 다음 탭으로 전환을 선택하고 %s 키를 누르거나 탭 헤더를 클릭하여 열려 있는 폴더 탭을 순"
-"환합니다."
+"메뉴 표시줄에서 탭 → 다음 탭으로 전환을 선택하고 %s 키를 누르거나 탭 헤더를 클릭하여 열려 있는 폴더 탭을 순환합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:296
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -10512,8 +10957,8 @@ msgid "Send Selected via Email"
 msgstr "선택한 항목을 이메일로 보내기"
 
 msgid ""
-"Send all search results into the active file panel as a virtual "
-"search result list."
+"Send all search results into the active file panel as a virtual search "
+"result list."
 msgstr "모든 검색 결과를 활성 파일 패널에 가상 파일 목록으로 전송합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:300
@@ -11033,8 +11478,8 @@ msgid "Show hidden path segments"
 msgstr "숨겨진 경로 세그먼트 표시"
 
 msgid ""
-"Show items with conflicts (like file vs directory) or manually s"
-"kipped entries"
+"Show items with conflicts (like file vs directory) or manually skipped "
+"entries"
 msgstr "파일 대 폴더 충돌이나 수동으로 건너뛴 항목 표시"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:332
@@ -11096,8 +11541,8 @@ msgstr "세로 도구 모음 표시(다시 시작해야 함)"
 
 #: src/atbcmder/ui/options/page_toolbar.py:619
 msgid ""
-"Show vertical toolbar between file panels. Requires restarting A"
-"TBCmder to take effect."
+"Show vertical toolbar between file panels. Requires restarting ATBCmder to"
+" take effect."
 msgstr "파일 패널 사이에 세로 도구 모음을 표시합니다. 적용하려면 ATBCmder를 다시 시작해야 합니다."
 
 msgid "Show/Hide &Function Key Buttons"
@@ -11246,11 +11691,18 @@ msgstr "한쪽에만 존재"
 msgid "Size"
 msgstr "크기"
 
+msgid "Size on disk"
+msgstr "디스크 사용량"
+
 #: src/atbcmder/ui/main_window.py:5543
 msgid "Size range: %d to %d bytes"
 msgstr "크기 범위: %d~%d바이트"
 
-#: src/atbcmder/ui/properties_dlg.py:57 src/atbcmder/ui/properties_dlg.py:220
+msgid "Size unit"
+msgstr "크기 단위"
+
+#: src/atbcmder/ui/properties_dlg.py:57
+#: src/atbcmder/ui/properties_dlg.py:220
 #: src/atbcmder/ui/quick_view_panel.py:96
 #: src/atbcmder/ui/quick_view_panel.py:263
 msgid "Size:"
@@ -11291,6 +11743,11 @@ msgstr "슬라이드 %d/%d"
 msgid "Slide Number"
 msgstr "슬라이드 번호"
 
+msgid ""
+"Smaller files do not match; folder sizes still include all contents. 1 KB "
+"= 1024 bytes."
+msgstr "작은 파일은 검색에서 제외됩니다. 폴더 크기에는 전체 내용이 포함됩니다. 1 KB = 1024바이트."
+
 msgid "Smart"
 msgstr "스마트"
 
@@ -11307,6 +11764,9 @@ msgstr "스냅샷이 저장 및 복사되었습니다."
 
 msgid "Soft Enhance"
 msgstr "부드러운 보정"
+
+msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr "일부 항목을 읽지 못했습니다. 폴더 크기는 확인된 최소값입니다."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:443
 msgid "Sort By..."
@@ -11473,16 +11933,19 @@ msgstr "속도: 해당 없음"
 msgid "Spl&it File..."
 msgstr "파일 분할(&I)..."
 
-#: src/atbcmder/ui/split_link_dlg.py:144 src/atbcmder/ui/split_link_dlg.py:343
+#: src/atbcmder/ui/split_link_dlg.py:144
+#: src/atbcmder/ui/split_link_dlg.py:343
 msgid "Split / Combine Files"
 msgstr "파일 분할/결합"
 
-#: src/atbcmder/ui/split_link_dlg.py:154 src/atbcmder/ui/split_link_dlg.py:345
+#: src/atbcmder/ui/split_link_dlg.py:154
+#: src/atbcmder/ui/split_link_dlg.py:345
 #: src/atbcmder/ui/options/page_hotkeys.py:456
 msgid "Split File"
 msgstr "파일 분할"
 
-#: src/atbcmder/ui/split_link_dlg.py:187 src/atbcmder/ui/split_link_dlg.py:350
+#: src/atbcmder/ui/split_link_dlg.py:187
+#: src/atbcmder/ui/split_link_dlg.py:350
 msgid "Split Settings"
 msgstr "분할 설정"
 
@@ -11528,7 +11991,8 @@ msgstr "스프레드시트"
 
 #: src/atbcmder/ui/archive_dlg.py:301 src/atbcmder/ui/archive_dlg.py:476
 #: src/atbcmder/ui/copy_dialog.py:126 src/atbcmder/ui/copy_dialog.py:374
-#: src/atbcmder/ui/split_link_dlg.py:224 src/atbcmder/ui/split_link_dlg.py:368
+#: src/atbcmder/ui/split_link_dlg.py:224
+#: src/atbcmder/ui/split_link_dlg.py:368
 #: src/atbcmder/ui/options/page_hotkeys.py:88
 msgid "Start"
 msgstr "시작"
@@ -11553,6 +12017,9 @@ msgstr "동기화 시작"
 msgid "Start Tour"
 msgstr "투어 시작"
 
+msgid "Start time:"
+msgstr "시작 시간:"
+
 #: src/atbcmder/ui/options/page_log.py:167
 msgid "Start/shutdown"
 msgstr "시작/종료"
@@ -11575,11 +12042,12 @@ msgid "Step:"
 msgstr "단계:"
 
 #: src/atbcmder/ui/terminal_widget.py:74
-#: src/atbcmder/ui/terminal_widget.py:152 src/atbcmder/ui/checksum_dlg.py:111
-#: src/atbcmder/ui/checksum_dlg.py:263 src/atbcmder/ui/archive_dlg.py:303
-#: src/atbcmder/ui/archive_dlg.py:477 src/atbcmder/ui/search_dlg.py:144
-#: src/atbcmder/ui/search_dlg.py:274 src/atbcmder/ui/sync_dirs_dlg.py:316
-#: src/atbcmder/ui/sync_dirs_dlg.py:456 src/atbcmder/ui/split_link_dlg.py:226
+#: src/atbcmder/ui/terminal_widget.py:152
+#: src/atbcmder/ui/checksum_dlg.py:111 src/atbcmder/ui/checksum_dlg.py:263
+#: src/atbcmder/ui/archive_dlg.py:303 src/atbcmder/ui/archive_dlg.py:477
+#: src/atbcmder/ui/search_dlg.py:144 src/atbcmder/ui/search_dlg.py:274
+#: src/atbcmder/ui/sync_dirs_dlg.py:316 src/atbcmder/ui/sync_dirs_dlg.py:456
+#: src/atbcmder/ui/split_link_dlg.py:226
 #: src/atbcmder/ui/split_link_dlg.py:369
 msgid "Stop"
 msgstr "중지"
@@ -11597,6 +12065,9 @@ msgstr "복사 중지"
 
 msgid "Stopping operation…"
 msgstr "작업 중지 중…"
+
+msgid "Stopping search before moving to Trash..."
+msgstr "휴지통으로 이동하기 전에 검색을 중지하는 중..."
 
 msgid "Storage Volumes"
 msgstr "스토리지 볼륨"
@@ -11628,8 +12099,8 @@ msgid "Stretch only large images"
 msgstr "큰 이미지만 늘이기"
 
 msgid ""
-"Strict mirror from Left to Right: right-only files will be delet"
-"ed, and newer right files will not overwrite left"
+"Strict mirror from Left to Right: right-only files will be deleted, and "
+"newer right files will not overwrite left"
 msgstr "왼쪽 기준 단방향 미러링: 오른쪽에만 있는 파일은 삭제되며 오른쪽이 더 최신이어도 왼쪽을 덮어쓰지 않습니다"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:369
@@ -11711,8 +12182,7 @@ msgid "Swap Panels"
 msgstr "패널 맞바꾸기"
 
 msgid ""
-"Swap directories, tabs, and selection state between left and rig"
-"ht panels."
+"Swap directories, tabs, and selection state between left and right panels."
 msgstr "좌우 패널의 폴더, 탭 및 선택 상태를 맞바꿉니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:122
@@ -11730,8 +12200,8 @@ msgid "Switch Between Tabs"
 msgstr "탭 간 전환"
 
 msgid ""
-"Switch the panel to this mounted disk or volume. Displays free s"
-"pace indicator."
+"Switch the panel to this mounted disk or volume. Displays free space "
+"indicator."
 msgstr "패널을 이 마운트된 디스크 또는 볼륨으로 전환합니다. 여유 공간 표시줄을 제공합니다."
 
 #: src/atbcmder/ui/main_window.py:1663
@@ -11833,13 +12303,12 @@ msgid "Synchronize directories"
 msgstr "디렉터리 동기화"
 
 msgid ""
-"Synchronize the opposite panel directory to match the current ac"
-"tive panel."
+"Synchronize the opposite panel directory to match the current active "
+"panel."
 msgstr "반대쪽 패널의 경로를 현재 활성 패널과 일치하도록 동기화합니다."
 
 msgid ""
-"Synchronize the opposite panel's directory into the current acti"
-"ve panel."
+"Synchronize the opposite panel's directory into the current active panel."
 msgstr "반대쪽 패널의 디렉터리 경로를 현재 활성 패널과 일치시킵니다."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:465
@@ -11878,17 +12347,27 @@ msgid "System Overview"
 msgstr "시스템 개요"
 
 msgid ""
-"System Settings has been opened.\n\nSteps:\n  1. In the Full Dis"
-"k Access list, find ATBCmder.\n     (If it is not listed, click "
-"the [+] button and add it manually.)\n  2. Toggle the switch nex"
-"t to ATBCmder to ON.\n  3. Close System Settings.\n  4. Quit ATB"
-"Cmder completely and relaunch it.\n\nFull Disk Access takes effe"
-"ct only after restarting the app."
+"System Settings has been opened.\n"
+"\n"
+"Steps:\n"
+"  1. In the Full Disk Access list, find ATBCmder.\n"
+"     (If it is not listed, click the [+] button and add it manually.)\n"
+"  2. Toggle the switch next to ATBCmder to ON.\n"
+"  3. Close System Settings.\n"
+"  4. Quit ATBCmder completely and relaunch it.\n"
+"\n"
+"Full Disk Access takes effect only after restarting the app."
 msgstr ""
-"시스템 설정이 열렸습니다.\n\n단계:\n1. 전체 디스크 액세스 목록에서 ATBCmder를 찾습니다.\n(목록에 "
-"없으면 [+] 버튼을 클릭하여 수동으로 추가하세요.)\n2. ATBCmder 옆의 스위치를 ON으로 전환하세요.\n"
-"3. 시스템 설정을 닫습니다.\n4. ATBCmder를 완전히 종료하고 다시 시작합니다.\n\n전체 디스크 액세스는"
-" 앱을 다시 시작한 후에만 적용됩니다."
+"시스템 설정이 열렸습니다.\n"
+"\n"
+"단계:\n"
+"1. 전체 디스크 액세스 목록에서 ATBCmder를 찾습니다.\n"
+"(목록에 없으면 [+] 버튼을 클릭하여 수동으로 추가하세요.)\n"
+"2. ATBCmder 옆의 스위치를 ON으로 전환하세요.\n"
+"3. 시스템 설정을 닫습니다.\n"
+"4. ATBCmder를 완전히 종료하고 다시 시작합니다.\n"
+"\n"
+"전체 디스크 액세스는 앱을 다시 시작한 후에만 적용됩니다."
 
 msgid "System Status"
 msgstr "시스템 상태"
@@ -11905,16 +12384,23 @@ msgstr "시스템 상태..."
 msgid "System Tools & Maintenance"
 msgstr "시스템 도구 및 유지 관리"
 
+msgid "System and other items"
+msgstr "시스템 및 기타 항목"
+
 msgid "System status monitor"
 msgstr "시스템 상태 모니터"
 
 msgid ""
-"System status monitor hidden. Re-enable via View menu or toolbar"
-" right-click."
+"System status monitor hidden. Re-enable via View menu or toolbar right-"
+"click."
 msgstr "시스템 상태 모니터가 숨겨져 있습니다. 보기 메뉴 또는 도구 모음을 마우스 오른쪽 버튼으로 클릭하여 다시 활성화합니다."
 
 msgid "System tools (diagnostics, disk analysis, cleaner, uninstaller)"
 msgstr "시스템 도구(진단, 디스크 분석, 클리너, 제거 프로그램)"
+
+msgid ""
+"System tools are unavailable. Install or update ATBCmder and try again."
+msgstr "시스템 도구를 사용할 수 없습니다. ATBCmder를 설치하거나 업데이트한 후 다시 시도하세요."
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:242
 msgid "TAIL"
@@ -11988,8 +12474,8 @@ msgid "Tail mode active (auto-refresh)"
 msgstr "실시간 추적 모드 활성화 (자동 새로고침)"
 
 msgid ""
-"Take a quick 2-minute tour to learn the essential dual-panel ope"
-"rations and shortcuts."
+"Take a quick 2-minute tour to learn the essential dual-panel operations "
+"and shortcuts."
 msgstr "2분간의 빠른 둘러보기를 통해 필수 듀얼 패널 작동 및 단축키를 알아보세요."
 
 #: src/atbcmder/ui/main_window.py:1455
@@ -12096,29 +12582,46 @@ msgstr "텍스트 파일 (*.txt);;모든 파일 (*)"
 msgid "Text Watermark"
 msgstr "텍스트 워터마크"
 
-msgid ""
-"The 'keyring' module is not available. OAuth tokens cannot be sa"
-"ved securely. Install it with: pip install keyring"
-msgstr ""
-"'키링' 모듈을 사용할 수 없습니다. OAuth 토큰은 안전하게 저장할 수 없습니다. 다음으로 설치하세요: pip "
-"install keyring"
+#: src/atbcmder/ui/paste_rename_dialog.py
+msgid "That name is already in use. Choose another name."
+msgstr "이미 사용 중인 이름입니다. 다른 이름을 지정하세요."
 
 msgid ""
-"The authenticity of host '{host}' cannot be established.\n\nKey "
-"type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
-"d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
+"The 'keyring' module is not available. OAuth tokens cannot be saved "
+"securely. Install it with: pip install keyring"
 msgstr ""
-"호스트 '{host}'의 신뢰성을 설정할 수 없습니다.\n\n키 유형: {key_type}\n지문: {fp}\n\n"
-"이 호스트를 연결하고 신뢰하시겠습니까?\n키는 ~/.ssh/known_hosts에 저장됩니다."
+"'키링' 모듈을 사용할 수 없습니다. OAuth 토큰은 안전하게 저장할 수 없습니다. 다음으로 설치하세요: pip install "
+"keyring"
 
 msgid ""
-"The backup file will contain UNENCRYPTED connection passwords an"
-"d cloud tokens.\n\nAnyone with access to this file will be able "
-"to read these credentials.\n\nAre you sure you want to proceed w"
-"ithout password protection?"
+"The authenticity of host '{host}' cannot be established.\n"
+"\n"
+"Key type: {key_type}\n"
+"Fingerprint: {fp}\n"
+"\n"
+"Do you want to connect and trust this host?\n"
+"The key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"백업 파일에 암호화되지 않은 연결 비밀번호 및 클라우드 토큰이 포함됩니다.\n\n이 파일에 접근할 수 있는 모든 사"
-"용자가 해당 자격 증명을 읽을 수 있습니다.\n\n비밀번호 보호 없이 계속 진행하시겠습니까?"
+"호스트 '{host}'의 신뢰성을 설정할 수 없습니다.\n"
+"\n"
+"키 유형: {key_type}\n"
+"지문: {fp}\n"
+"\n"
+"이 호스트를 연결하고 신뢰하시겠습니까?\n"
+"키는 ~/.ssh/known_hosts에 저장됩니다."
+
+msgid ""
+"The backup file will contain UNENCRYPTED connection passwords and cloud tokens.\n"
+"\n"
+"Anyone with access to this file will be able to read these credentials.\n"
+"\n"
+"Are you sure you want to proceed without password protection?"
+msgstr ""
+"백업 파일에 암호화되지 않은 연결 비밀번호 및 클라우드 토큰이 포함됩니다.\n"
+"\n"
+"이 파일에 접근할 수 있는 모든 사용자가 해당 자격 증명을 읽을 수 있습니다.\n"
+"\n"
+"비밀번호 보호 없이 계속 진행하시겠습니까?"
 
 msgid "The comparison list is currently empty."
 msgstr "현재 비교 목록이 비어 있습니다."
@@ -12132,36 +12635,50 @@ msgstr "문서 '%s'은(는) 비밀번호로 보호되어 있습니다. 비밀번
 
 #: src/atbcmder/ui/editor/window.py:505
 msgid ""
-"The document contains characters that cannot be encoded in %(enc"
-"oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
-"as UTF-8) before saving."
+"The document contains characters that cannot be encoded in %(encoding)s:\n"
+"%(error)s\n"
+"\n"
+"Please choose a different encoding (such as UTF-8) before saving."
 msgstr ""
-"문서에 %(encoding)s로 인코딩할 수 없는 문자가 포함되어 있습니다.\n%(오류)s\n\n저장하기 전에 다른"
-" 인코딩(예: UTF-8)을 선택하세요."
+"문서에 %(encoding)s로 인코딩할 수 없는 문자가 포함되어 있습니다.\n"
+"%(오류)s\n"
+"\n"
+"저장하기 전에 다른 인코딩(예: UTF-8)을 선택하세요."
 
 msgid ""
-"The encryption passwords you entered do not match. Please re-ent"
-"er them."
+"The encryption passwords you entered do not match. Please re-enter them."
 msgstr "입력한 암호화 비밀번호가 일치하지 않습니다. 다시 입력하십시오."
 
-msgid ""
-"The left and right directories must be separate trees. Neither d"
-"irectory may contain the other."
-msgstr "왼쪽과 오른쪽 디렉터리는 서로 분리된 트리여야 합니다. 어느 쪽도 다른 쪽을 포함할 수 없습니다."
+msgid "The item changed since it was selected. Search again and retry."
+msgstr "선택한 후 항목이 변경되었습니다. 다시 검색한 후 시도하세요."
 
 msgid ""
-"The paths or comparison settings changed. Compare again before s"
-"ynchronizing."
+"The left and right directories must be separate trees. Neither directory "
+"may contain the other."
+msgstr "왼쪽과 오른쪽 디렉터리는 서로 분리된 트리여야 합니다. 어느 쪽도 다른 쪽을 포함할 수 없습니다."
+
+msgid "The path no longer exists: %s"
+msgstr "이 경로는 더 이상 존재하지 않습니다: %s"
+
+msgid ""
+"The paths or comparison settings changed. Compare again before "
+"synchronizing."
 msgstr "경로 또는 비교 설정이 변경되었습니다. 동기화하기 전에 다시 비교하세요."
+
+msgid "The scan could not finish. Update the system tools and try again."
+msgstr "검사를 완료하지 못했습니다. 시스템 도구를 업데이트한 후 다시 시도하세요."
 
 #: src/atbcmder/ui/drag_helper.py:194
 msgid ""
-"The selected %d virtual file(s) total %.1f MB.\nDragging to an e"
-"xternal application requires extracting them to a temporary fold"
-"er first.\n\nDo you want to extract and continue?"
+"The selected %d virtual file(s) total %.1f MB.\n"
+"Dragging to an external application requires extracting them to a temporary folder first.\n"
+"\n"
+"Do you want to extract and continue?"
 msgstr ""
-"선택한 %d개의 가상 파일은 총 %.1fMB입니다.\n외부 응용 프로그램으로 드래그하려면 먼저 임시 폴더에 추출해야"
-" 합니다.\n\n추출하고 계속하시겠습니까?"
+"선택한 %d개의 가상 파일은 총 %.1fMB입니다.\n"
+"외부 응용 프로그램으로 드래그하려면 먼저 임시 폴더에 추출해야 합니다.\n"
+"\n"
+"추출하고 계속하시겠습니까?"
 
 msgid "The selected item '%1' does not exist."
 msgstr "선택한 항목 '%1'이(가) 존재하지 않습니다."
@@ -12170,34 +12687,46 @@ msgstr "선택한 항목 '%1'이(가) 존재하지 않습니다."
 msgid ""
 "The shortcut '%s' is already assigned to '%s' in this context.\n"
 "Do you want to overwrite it?"
-msgstr "이 컨텍스트에서 단축키 '%s'은(는) 이미 '%s'에 할당되어 있습니다.\n덮어쓰시겠습니까?"
+msgstr ""
+"이 컨텍스트에서 단축키 '%s'은(는) 이미 '%s'에 할당되어 있습니다.\n"
+"덮어쓰시겠습니까?"
 
 #: src/atbcmder/ui/main_window.py:220
 msgid ""
-"The volume does not have a Trash (recycle bin).\n\n\"%s\" will b"
-"e permanently deleted and cannot be recovered.\n\nDo you want to"
-" permanently delete this item?"
+"The volume does not have a Trash (recycle bin).\n"
+"\n"
+"\"%s\" will be permanently deleted and cannot be recovered.\n"
+"\n"
+"Do you want to permanently delete this item?"
 msgstr ""
-"이 볼륨에는 휴지통이 없습니다.\n\n\"%s\" 항목이 영구적으로 삭제되며 복구할 수 없습니다.\n\n이 항목을 "
-"영구 삭제하시겠습니까?"
+"이 볼륨에는 휴지통이 없습니다.\n"
+"\n"
+"\"%s\" 항목이 영구적으로 삭제되며 복구할 수 없습니다.\n"
+"\n"
+"이 항목을 영구 삭제하시겠습니까?"
 
 #: src/atbcmder/ui/main_window.py:5850
 msgid ""
-"There are %d file operation(s) still in progress.\n\nAre you sur"
-"e you want to interrupt and exit?"
-msgstr "%d개의 파일 작업이 아직 진행 중입니다.\n\n중단하고 종료하시겠습니까?"
+"There are %d file operation(s) still in progress.\n"
+"\n"
+"Are you sure you want to interrupt and exit?"
+msgstr ""
+"%d개의 파일 작업이 아직 진행 중입니다.\n"
+"\n"
+"중단하고 종료하시겠습니까?"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
 msgid "This PDF document is password-protected. Please enter the password:"
 msgstr "이 PDF 문서는 비밀번호로 보호되어 있습니다. 비밀번호를 입력하세요:"
 
 msgid ""
-"This backup contains password-encrypted Keychain credentials.\nE"
-"nter password to decrypt and restore credentials\n(or click Canc"
-"el to skip credentials and restore only XML settings):"
+"This backup contains password-encrypted Keychain credentials.\n"
+"Enter password to decrypt and restore credentials\n"
+"(or click Cancel to skip credentials and restore only XML settings):"
 msgstr ""
-"이 백업에는 비밀번호로 암호화된 키체인 자격 증명이 포함되어 있습니다.\n자격 증명을 복호화하여 복원할 비밀번호를 "
-"입력하십시오\n(취소를 클릭하면 자격 증명을 건너뛰고 XML 설정만 복원됨):"
+"이 백업에는 비밀번호로 암호화된 키체인 자격 증명이 포함되어 있습니다.\n"
+"자격 증명을 복호화하여 복원할 비밀번호를 입력하십시오\n"
+"(취소를 클릭하면 자격 증명을 건너뛰고 XML 설정만 복원됨):"
 
 msgid "Thumbnail View"
 msgstr "썸네일 보기"
@@ -12491,8 +13020,8 @@ msgid "Transfer completed successfully"
 msgstr "전송이 성공적으로 완료되었습니다"
 
 msgid ""
-"Transfer, update, and delete files to mirror or synchronize dire"
-"ctories based on comparison results."
+"Transfer, update, and delete files to mirror or synchronize directories "
+"based on comparison results."
 msgstr "비교 결과에 따라 파일을 전송, 업데이트, 삭제하여 디렉터리를 미러링하거나 동기화합니다."
 
 #: src/atbcmder/core/commands/dummy_i18n.py:387
@@ -12583,13 +13112,12 @@ msgid "Type"
 msgstr "유형"
 
 msgid ""
-"Type any matching letters directly in the panel, select Commands"
-" → Quick Search from the menu bar, or press %s to instantly jump"
-" focus to the first matching file. Press Esc to close the search"
-" bar."
+"Type any matching letters directly in the panel, select Commands → Quick "
+"Search from the menu bar, or press %s to instantly jump focus to the first"
+" matching file. Press Esc to close the search bar."
 msgstr ""
-"패널에 일치하는 문자를 직접 입력하거나, 메뉴 표시줄에서 명령 → 빠른 검색을 선택하거나, %s를 눌러 일치하는 첫"
-" 번째 파일로 즉시 초점을 이동합니다. 검색창을 닫으려면 Esc 키를 누르세요."
+"패널에 일치하는 문자를 직접 입력하거나, 메뉴 표시줄에서 명령 → 빠른 검색을 선택하거나, %s를 눌러 일치하는 첫 번째 파일로 즉시"
+" 초점을 이동합니다. 검색창을 닫으려면 Esc 키를 누르세요."
 
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr "동기화 전에 파일 형식 충돌을 명시적으로 확인해야 합니다."
@@ -12640,7 +13168,11 @@ msgstr "선택 취소"
 msgid "Unencrypted Credentials Warning"
 msgstr "비암호화 자격 증명 경고"
 
-#: src/atbcmder/ui/editor/window.py:238 src/atbcmder/ui/editor/window.py:1064
+msgid "Unidentified caches"
+msgstr "소유 앱을 알 수 없는 캐시"
+
+#: src/atbcmder/ui/editor/window.py:238
+#: src/atbcmder/ui/editor/window.py:1064
 msgid "Unindent Selection"
 msgstr "내어쓰기"
 
@@ -12658,6 +13190,9 @@ msgstr "%1을(를) 제거하는 중에 오류가 발생했습니다."
 
 msgid "Uninstallation of '%1' could not be completed."
 msgstr "'%1' 제거를 완료할 수 없습니다."
+
+msgid "Uninstallation was incomplete: %1"
+msgstr "제거를 모두 완료하지 못했습니다: %1"
 
 msgid "Uninstalled %1"
 msgstr "%1 제거됨"
@@ -12763,7 +13298,8 @@ msgstr "지원하지 않는 경로 유형"
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
 msgstr "지원되지 않는 인코딩 '%(encoding)s': %(error)s"
 
-#: src/atbcmder/ui/editor/window.py:937 src/atbcmder/ui/editor/window.py:1002
+#: src/atbcmder/ui/editor/window.py:937
+#: src/atbcmder/ui/editor/window.py:1002
 msgid "Untitled"
 msgstr "제목 없음"
 
@@ -12778,12 +13314,14 @@ msgstr "업데이트 URL이 구성되지 않았습니다."
 msgid ""
 "Update downloaded successfully. Do you want to install it now?\n"
 "(Please restart ATBCmder manually after installation)"
-msgstr "업데이트 다운로드가 완료되었습니다. 지금 설치하시겠습니까?\n(설치 후 ATBCmder를 수동으로 다시 시작해야 합니다)"
+msgstr ""
+"업데이트 다운로드가 완료되었습니다. 지금 설치하시겠습니까?\n"
+"(설치 후 ATBCmder를 수동으로 다시 시작해야 합니다)"
 
 #: src/atbcmder/ui/upgrade_dialog.py:266
 msgid ""
-"Update installed successfully. Please restart ATBCmder manually "
-"to apply the changes."
+"Update installed successfully. Please restart ATBCmder manually to apply "
+"the changes."
 msgstr "업데이트가 성공적으로 설치되었습니다. 변경 사항을 적용하려면 ATBCmder를 수동으로 다시 시작하세요。"
 
 #: src/atbcmder/ui/options/page_fileview.py:117
@@ -12867,8 +13405,7 @@ msgid "VFS archive path: opening terminal at archive location."
 msgstr "VFS 아카이브 경로: 아카이브 위치에서 터미널을 엽니다."
 
 msgid ""
-"VFS path '%s' is not mounted locally; opened terminal in Home di"
-"rectory."
+"VFS path '%s' is not mounted locally; opened terminal in Home directory."
 msgstr "VFS 경로 '%s'이(가) 로컬로 마운트되지 않았습니다. 홈 디렉토리에서 터미널을 열었습니다."
 
 #: src/atbcmder/ui/main_window.py:4779
@@ -12995,6 +13532,9 @@ msgstr "작업 로그 보기"
 #: src/atbcmder/ui/options/page_hotkeys.py:308
 msgid "View Operations Panel"
 msgstr "작업 패널 보기"
+
+msgid "View Recently Modified Files/Folders..."
+msgstr "최근 수정한 파일/폴더 보기..."
 
 msgid "View Right File"
 msgstr "오른쪽 파일 보기"
@@ -13193,12 +13733,10 @@ msgstr "크기, 날짜 또는 속성이 변경되는 경우"
 
 #: src/atbcmder/ui/options/page_fileview.py:140
 msgid ""
-"When unchecked, column widths are fixed. Drag column borders in "
-"the file panel to set fixed widths; they are saved automatically"
-"."
+"When unchecked, column widths are fixed. Drag column borders in the file "
+"panel to set fixed widths; they are saved automatically."
 msgstr ""
-"선택을 취소하면 열 너비가 고정됩니다. 고정 너비를 설정하려면 파일 패널에서 열 테두리를 드래그하세요. 자동으로 저"
-"장됩니다."
+"선택을 취소하면 열 너비가 고정됩니다. 고정 너비를 설정하려면 파일 패널에서 열 테두리를 드래그하세요. 자동으로 저장됩니다."
 
 #: src/atbcmder/ui/options/page_hotlist.py:99
 msgid "Where to add new entries:"
@@ -13225,20 +13763,18 @@ msgid "Wildcard filter, e.g. *.py;*.txt or *.txt | temp*;*.bak"
 msgstr "와일드카드 필터 (예: *.py;*.txt 또는 *.txt | temp*;*.bak)"
 
 msgid ""
-"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*."
-"bak to exclude patterns"
+"Wildcard filter, e.g. *.py;*.txt to include, or *.txt | temp*;*.bak to "
+"exclude patterns"
 msgstr ""
-"와일드카드 파일 필터 (*.py;*.txt). '|' 기호 뒤에 제외할 패턴 지정 가능 (*.* | *.bak;*."
-"tmp)"
+"와일드카드 파일 필터 (*.py;*.txt). '|' 기호 뒤에 제외할 패턴 지정 가능 (*.* | *.bak;*.tmp)"
 
 msgid ""
-"Wildcard filter: patterns before '|' are included, and patterns "
-"after '|' are excluded from comparison. For example, '*.*|*.tmp;"
-"*.bak' compares all files while completely skipping any *.tmp an"
-"d *.bak files."
+"Wildcard filter: patterns before '|' are included, and patterns after '|' "
+"are excluded from comparison. For example, '*.*|*.tmp;*.bak' compares all "
+"files while completely skipping any *.tmp and *.bak files."
 msgstr ""
-"와일드카드 필터: '|' 앞의 패턴은 포함하고, '|' 뒤의 패턴은 비교에서 제외합니다. 예를 들어 '*.*|*.t"
-"mp;*.bak'는 모든 파일을 비교하지만 *.tmp 및 *.bak 파일은 완전히 제외하여 비교하지 않습니다."
+"와일드카드 필터: '|' 앞의 패턴은 포함하고, '|' 뒤의 패턴은 비교에서 제외합니다. 예를 들어 '*.*|*.tmp;*.bak'는"
+" 모든 파일을 비교하지만 *.tmp 및 *.bak 파일은 완전히 제외하여 비교하지 않습니다."
 
 msgid "Window position and session saved"
 msgstr "창 위치 및 세션이 저장되었습니다."
@@ -13279,8 +13815,10 @@ msgid "Wrap text"
 msgstr "텍스트 줄 바꿈"
 
 #: src/atbcmder/ui/properties_dlg.py:87 src/atbcmder/ui/properties_dlg.py:98
-#: src/atbcmder/ui/properties_dlg.py:109 src/atbcmder/ui/properties_dlg.py:229
-#: src/atbcmder/ui/properties_dlg.py:232 src/atbcmder/ui/properties_dlg.py:235
+#: src/atbcmder/ui/properties_dlg.py:109
+#: src/atbcmder/ui/properties_dlg.py:229
+#: src/atbcmder/ui/properties_dlg.py:232
+#: src/atbcmder/ui/properties_dlg.py:235
 #: src/atbcmder/ui/quick_view_panel.py:128
 #: src/atbcmder/ui/quick_view_panel.py:138
 #: src/atbcmder/ui/quick_view_panel.py:148
@@ -13307,44 +13845,45 @@ msgid "Yes to All"
 msgstr "모두 예"
 
 msgid ""
-"You are currently in your 90-day free trial period (%d days rema"
-"ining).\nUnlock lifetime access now to support ongoing updates!"
+"You are currently in your 90-day free trial period (%d days remaining).\n"
+"Unlock lifetime access now to support ongoing updates!"
 msgstr ""
-"현재 90일 무료 평가판 기간 중입니다(%d일 남음).\n지속적인 업데이트를 지원하려면 지금 평생 액세스를 잠금 해"
-"제하세요!"
+"현재 90일 무료 평가판 기간 중입니다(%d일 남음).\n"
+"지속적인 업데이트를 지원하려면 지금 평생 액세스를 잠금 해제하세요!"
 
-#: src/atbcmder/ui/upgrade_dialog.py:111 src/atbcmder/ui/upgrade_dialog.py:125
+#: src/atbcmder/ui/upgrade_dialog.py:111
+#: src/atbcmder/ui/upgrade_dialog.py:125
 msgid "You are up to date."
 msgstr "최신 상태입니다."
 
 msgid ""
-"You can restart this tutorial at any time from Help → Interactiv"
-"e Tutorial."
+"You can restart this tutorial at any time from Help → Interactive "
+"Tutorial."
 msgstr "도움말 → 대화형 튜토리얼에서 언제든지 이 튜토리얼을 다시 시작할 수 있습니다."
 
 msgid ""
-"You have completed the ATBCmder onboarding tutorial. You can reo"
-"pen this guide anytime from the Help menu: Help → Interactive Tu"
-"torial..."
+"You have completed the ATBCmder onboarding tutorial. You can reopen this "
+"guide anytime from the Help menu: Help → Interactive Tutorial..."
 msgstr ""
-"ATBCmder 온보딩 튜토리얼을 완료했습니다. 도움말 메뉴(도움말 → 대화형 튜토리얼...)에서 언제든지 이 가이"
-"드를 다시 열 수 있습니다...."
+"ATBCmder 온보딩 튜토리얼을 완료했습니다. 도움말 메뉴(도움말 → 대화형 튜토리얼...)에서 언제든지 이 가이드를 다시 열 수 "
+"있습니다...."
 
 msgid ""
-"You have full lifetime access to ATBCmder Pro.\nThank you for su"
-"pporting ATBCmder development!"
-msgstr "ATBCMder Pro에 평생 액세스할 수 있습니다.\nATBcmder 개발을 지원해 주셔서 감사합니다!"
+"You have full lifetime access to ATBCmder Pro.\n"
+"Thank you for supporting ATBCmder development!"
+msgstr ""
+"ATBCMder Pro에 평생 액세스할 수 있습니다.\n"
+"ATBcmder 개발을 지원해 주셔서 감사합니다!"
 
 msgid "You may close this browser window and return to ATBCmder."
 msgstr "이 브라우저 창을 닫고 ATBCMder로 돌아갈 수 있습니다."
 
 msgid ""
-"Your 90-day free trial has expired.\nAll features remain fully f"
-"unctional, but your support allows us to continue building ATBCm"
-"der!"
+"Your 90-day free trial has expired.\n"
+"All features remain fully functional, but your support allows us to continue building ATBCmder!"
 msgstr ""
-"90일 무료 평가판이 만료되었습니다.\n모든 기능은 완벽하게 작동하지만 귀하의 지원을 통해 ATBCMder를 계속 "
-"구축할 수 있습니다!"
+"90일 무료 평가판이 만료되었습니다.\n"
+"모든 기능은 완벽하게 작동하지만 귀하의 지원을 통해 ATBCMder를 계속 구축할 수 있습니다!"
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
@@ -13354,11 +13893,13 @@ msgstr "귀하의 시스템 언어(%s)는 지원되지 않습니다 — 영어�
 msgid "ZIP Archives (*.zip);;All Files (*)"
 msgstr "ZIP 아카이브(*.zip);;모든 파일(*)"
 
-#: src/atbcmder/ui/editor/window.py:292 src/atbcmder/ui/editor/window.py:1076
+#: src/atbcmder/ui/editor/window.py:292
+#: src/atbcmder/ui/editor/window.py:1076
 msgid "Zoom &In"
 msgstr "확대/축소(&I)"
 
-#: src/atbcmder/ui/editor/window.py:297 src/atbcmder/ui/editor/window.py:1077
+#: src/atbcmder/ui/editor/window.py:297
+#: src/atbcmder/ui/editor/window.py:1077
 msgid "Zoom &Out"
 msgstr "확대/축소(&O)"
 
@@ -13415,8 +13956,8 @@ msgstr "[파일 읽기 오류: %s]"
 
 #: src/atbcmder/ui/multi_rename.py:47 src/atbcmder/ui/multi_rename.py:324
 msgid ""
-"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date"
-", [h][m][s]=Time"
+"[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, "
+"[h][m][s]=Time"
 msgstr "[N]=이름, [N1-5]=글자 1-5, [E]=확장자, [C]=카운터, [Y][M][D]=날짜, [h][m][s]=시간"
 
 msgid "[Selected: %d / %d items, Left: %s, Right: %s]"
@@ -13446,8 +13987,8 @@ msgid "download failed"
 msgstr "다운로드 실패"
 
 msgid ""
-"dropbox package is required for Dropbox VFS. Install with: pip i"
-"nstall dropbox"
+"dropbox package is required for Dropbox VFS. Install with: pip install "
+"dropbox"
 msgstr "Dropbox VFS에는 dropbox 패키지가 필요합니다. 설치 방법: pip install dropbox"
 
 msgid "e.g. *.ext"
@@ -13469,11 +14010,13 @@ msgstr "ebooklib가 설치되지 않았습니다. 다음으로 설치하세요: 
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:337
 msgid ""
-"ebooklib or PySide6-WebEngine is not available.\nInstall them to"
-" enable EPUB support:\n  pip install ebooklib PySide6-WebEngine"
+"ebooklib or PySide6-WebEngine is not available.\n"
+"Install them to enable EPUB support:\n"
+"  pip install ebooklib PySide6-WebEngine"
 msgstr ""
-"ebooklib 또는 PySide6-WebEngine을 사용할 수 없습니다.\nEPUB 지원을 활성화하려면 다음을 "
-"설치하세요.\n  pip 설치 ebooklib PySide6-WebEngine"
+"ebooklib 또는 PySide6-WebEngine을 사용할 수 없습니다.\n"
+"EPUB 지원을 활성화하려면 다음을 설치하세요.\n"
+"  pip 설치 ebooklib PySide6-WebEngine"
 
 msgid "error"
 msgstr "오류"
@@ -13485,11 +14028,11 @@ msgstr[0] "파일"
 msgstr[1] ""
 
 msgid ""
-"google-api-python-client is required for Google Drive. Install w"
-"ith: pip install google-api-python-client google-auth-oauthlib"
+"google-api-python-client is required for Google Drive. Install with: pip "
+"install google-api-python-client google-auth-oauthlib"
 msgstr ""
-"Google 드라이브에는 google-api-python-client가 필요합니다. 설치 방법: pip instal"
-"l google-api-python-client google-auth-oauthlib"
+"Google 드라이브에는 google-api-python-client가 필요합니다. 설치 방법: pip install google-"
+"api-python-client google-auth-oauthlib"
 
 #: src/atbcmder/ui/options/page_packer.py:103
 msgid "gzip path:"
@@ -13522,17 +14065,18 @@ msgstr "macOS 네이티브(스타일리쉬)"
 
 #: src/atbcmder/ui/permission_onboarding.py:52
 msgid ""
-"macOS protects some user data separately from normal filesystem "
-"permissions.\n\nYou can open System Settings below and manually "
-"allow ATBCmder to access protected data."
+"macOS protects some user data separately from normal filesystem permissions.\n"
+"\n"
+"You can open System Settings below and manually allow ATBCmder to access protected data."
 msgstr ""
-"macOS는 일반 파일 시스템 권한과 별도로 일부 사용자 데이터를 보호합니다.\n\n아래 시스템 설정을 열고 ATB"
-"Cmder가 보호된 데이터에 액세스하도록 수동으로 허용할 수 있습니다."
+"macOS는 일반 파일 시스템 권한과 별도로 일부 사용자 데이터를 보호합니다.\n"
+"\n"
+"아래 시스템 설정을 열고 ATBCmder가 보호된 데이터에 액세스하도록 수동으로 허용할 수 있습니다."
 
 #: src/atbcmder/vfs/sftp_vfs.py:46
 msgid ""
-"paramiko is required for SFTP. Install with: conda install -n AT"
-"BCmder paramiko"
+"paramiko is required for SFTP. Install with: conda install -n ATBCmder "
+"paramiko"
 msgstr "SFTP에는 paramiko가 필요합니다. 다음으로 설치: conda install -n ATBCmder paramiko"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:138
@@ -13670,18 +14214,18 @@ msgid "● Modified"
 msgstr "● 수정됨"
 
 msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Configuration → Grant Filesystem Access… to fix this."
+"⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
+"Configuration → Grant Filesystem Access… to fix this."
 msgstr ""
-"⚠ 전체 디스크 접근 권한이 없습니다. 일부 폴더를 읽지 못할 수 있습니다. [구성] → [전체 디스크 접근 권한 "
-"부여…]에서 설정하세요."
+"⚠ 전체 디스크 접근 권한이 없습니다. 일부 폴더를 읽지 못할 수 있습니다. [구성] → [전체 디스크 접근 권한 부여…]에서 "
+"설정하세요."
 
 msgid ""
-"⚠ Full Disk Access not granted. Some folders may be inaccessible"
-". Go to Tools → Grant Filesystem Access… to fix this."
+"⚠ Full Disk Access not granted. Some folders may be inaccessible. Go to "
+"Tools → Grant Filesystem Access… to fix this."
 msgstr ""
-"⚠ 전체 디스크 접근 권한이 없습니다. 일부 폴더를 읽지 못할 수 있습니다. [도구] → [전체 디스크 접근 권한 "
-"부여…]에서 설정하세요."
+"⚠ 전체 디스크 접근 권한이 없습니다. 일부 폴더를 읽지 못할 수 있습니다. [도구] → [전체 디스크 접근 권한 부여…]에서 "
+"설정하세요."
 
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr "⚠️ 스트림 한도(50MB)에 도달했습니다. 더 자세히 탐색하려면 슬라이더를 사용하세요."
@@ -13747,264 +14291,3 @@ msgstr "🔗 연결"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
-
-
-msgid "Cleanup was incomplete: %1"
-msgstr "정리를 모두 완료하지 못했습니다: %1"
-
-msgid "Cleanup was incomplete. Scan again before retrying."
-msgstr "정리를 모두 완료하지 못했습니다. 다시 검사한 후 재시도하세요."
-
-msgid "Kept"
-msgstr "유지됨"
-
-msgid "%1 accounts for %2% of scanned space"
-msgstr "%1 항목이 검사한 공간의 %2%를 차지합니다"
-
-msgid "Files larger than %1: %2"
-msgstr "%1보다 큰 파일: %2"
-
-msgid "Scanned %1 items, using %2 on disk"
-msgstr "%1개 항목 검사 완료, 디스크 사용량 %2"
-
-msgid "File: %1 (%2 on disk)"
-msgstr "파일: %1 (디스크 사용량 %2)"
-
-msgid "Analysis is incomplete. Some folders could not be read."
-msgstr "일부 폴더를 읽을 수 없어 분석 결과가 불완전합니다."
-
-msgid "Scan again before continuing."
-msgstr "다시 검사한 후 계속하세요."
-
-msgid "Uninstallation was incomplete: %1"
-msgstr "제거를 모두 완료하지 못했습니다: %1"
-
-msgid "Completed Homebrew downloads; API data and locks are kept"
-msgstr "다운로드가 완료된 Homebrew 파일. API 데이터와 잠금 파일은 유지됩니다"
-
-msgid "Group by application"
-msgstr "앱별로 묶기"
-
-msgid "Group by category"
-msgstr "유형별로 묶기"
-
-msgid "System and other items"
-msgstr "시스템 및 기타 항목"
-
-msgid "Unidentified caches"
-msgstr "소유 앱을 알 수 없는 캐시"
-
-msgid "Application is running"
-msgstr "앱이 실행 중입니다"
-
-msgid "Application state is unknown"
-msgstr "앱 실행 상태를 확인할 수 없습니다"
-
-msgid "Excluded by whitelist"
-msgstr "정리 제외 목록에 포함됨"
-
-msgid "Cannot access this item"
-msgstr "이 항목에 접근할 수 없습니다"
-
-msgid "Scan incomplete"
-msgstr "스캔이 완료되지 않음"
-
-msgid "Protected data"
-msgstr "보호된 데이터"
-
-msgid "Scan completed. Select items to clean."
-msgstr "스캔이 완료되었습니다. 정리할 항목을 선택하세요."
-
-msgid "View Recently Modified Files/Folders..."
-msgstr "최근 수정한 파일/폴더 보기..."
-
-msgid "Recent Changes"
-msgstr "최근 수정 항목"
-
-msgid "Find recently modified files and folders, sorted by disk usage."
-msgstr "최근 수정한 파일과 폴더를 찾아 디스크 사용량이 큰 순서로 표시합니다."
-
-msgid "Folders match their own timestamp or directly contained files. Sizes include all contents."
-msgstr "폴더 자체나 바로 아래 파일의 수정 시간으로 찾습니다. 크기에는 모든 하위 내용이 포함됩니다."
-
-msgid "Folders"
-msgstr "폴더"
-
-msgid "Size on disk"
-msgstr "디스크 사용량"
-
-msgid "Matched modification time"
-msgstr "조건에 맞는 수정 시간"
-
-msgid "Complete"
-msgstr "완료"
-
-msgid "Last hour"
-msgstr "최근 1시간"
-
-msgid "Last day"
-msgstr "최근 1일"
-
-msgid "Last week"
-msgstr "최근 1주"
-
-msgid "Custom time range"
-msgstr "기간 지정"
-
-msgid "Start time:"
-msgstr "시작 시간:"
-
-msgid "End time:"
-msgstr "종료 시간:"
-
-msgid "Search names or paths..."
-msgstr "이름 또는 경로 검색..."
-
-msgid "Scanning..."
-msgstr "검사 중..."
-
-msgid "Cancelling..."
-msgstr "취소 중..."
-
-msgid "Search cancelled. Partial results are shown."
-msgstr "검색을 취소했습니다. 지금까지 찾은 결과를 표시합니다."
-
-msgid "Some items could not be read. Folder sizes are lower bounds."
-msgstr "일부 항목을 읽지 못했습니다. 폴더 크기는 확인된 최소값입니다."
-
-msgid "Scan complete"
-msgstr "검사 완료"
-
-msgid "No files or folders match this time range."
-msgstr "이 기간에 해당하는 파일이나 폴더가 없습니다."
-
-msgid "Please check the search directory, file types, and time range."
-msgstr "검색 폴더, 파일 유형 및 기간을 확인하세요."
-
-msgid "System tools are unavailable. Install or update ATBCmder and try again."
-msgstr "시스템 도구를 사용할 수 없습니다. ATBCmder를 설치하거나 업데이트한 후 다시 시도하세요."
-
-msgid "The scan could not finish. Update the system tools and try again."
-msgstr "검사를 완료하지 못했습니다. 시스템 도구를 업데이트한 후 다시 시도하세요."
-
-msgid "Directory not found"
-msgstr "디렉터리를 찾을 수 없음"
-
-msgid "Permission denied"
-msgstr "접근 권한 없음"
-
-msgid "Open in File Manager"
-msgstr "파일 관리자에서 열기"
-
-msgid "The path no longer exists: %s"
-msgstr "이 경로는 더 이상 존재하지 않습니다: %s"
-
-msgid "Could not open the file manager for: %s"
-msgstr "이 경로의 파일 관리자를 열 수 없습니다: %s"
-
-msgid "%d files, %d folders; %d scanned, %d skipped"
-msgstr "파일: %d, 폴더: %d, 검사: %d, 건너뜀: %d"
-
-msgid "Not calculated"
-msgstr "계산되지 않음"
-
-msgid "Ignore files smaller than:"
-msgstr "다음 크기보다 작은 파일 제외:"
-
-msgid "Smaller files do not match; folder sizes still include all contents. 1 KB = 1024 bytes."
-msgstr "작은 파일은 검색에서 제외됩니다. 폴더 크기에는 전체 내용이 포함됩니다. 1 KB = 1024바이트."
-
-msgid "Custom size"
-msgstr "크기 직접 지정"
-
-msgid "Enter a valid minimum file size."
-msgstr "올바른 최소 파일 크기를 입력하세요."
-
-msgid "Minimum file size"
-msgstr "최소 파일 크기"
-
-msgid "Size unit"
-msgstr "크기 단위"
-
-msgid "1 KB"
-msgstr "1 KB"
-
-msgid "1 MB"
-msgstr "1 MB"
-
-msgid "10 MB"
-msgstr "10 MB"
-
-msgid "B"
-msgstr "B"
-
-msgid "KB"
-msgstr "KB"
-
-msgid "GB"
-msgstr "GB"
-
-msgid "Filter results by name or path; display only, scan scope unchanged"
-msgstr "이름이나 경로로 결과 필터링 — 표시만 변경하며 스캔 범위는 유지됩니다"
-
-msgid "Enter part of a name or path (e.g. .zip or Downloads) to filter results instantly.\nMatching is case-insensitive. Clear the text to show all results.\nThis only filters the displayed list; it does not start a new scan or narrow the scan scope."
-msgstr "이름이나 경로의 일부(예: .zip, Downloads)를 입력하면 결과가 즉시 필터링됩니다.\n대소문자를 구분하지 않습니다. 입력을 지우면 모든 결과가 표시됩니다.\n표시되는 목록만 필터링하며 새로 스캔하거나 스캔 범위를 줄이지 않습니다."
-
-msgid "Filter results by name or path"
-msgstr "이름이나 경로로 결과 필터링"
-
-
-#: src/atbcmder/vfs/dropbox_vfs.py
-msgid "Dropbox support is unavailable in this installation. Please update or reinstall ATBCmder."
-msgstr "현재 설치된 앱에서는 Dropbox를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Google Drive support is unavailable in this installation. Please update or reinstall ATBCmder."
-msgstr "현재 설치된 앱에서는 Google 드라이브를 사용할 수 없습니다. ATBCmder를 업데이트하거나 다시 설치하세요."
-
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Google Drive service information could not be loaded. Check your network connection, or update or reinstall ATBCmder."
-msgstr "Google 드라이브 서비스 정보를 불러올 수 없습니다. 네트워크 연결을 확인하거나 ATBCmder를 업데이트 또는 다시 설치하세요."
-
-
-#: src/atbcmder/vfs/gdrive_vfs.py
-msgid "Could not connect to Google Drive. Please check your network connection and try again."
-msgstr "Google 드라이브에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하세요."
-
-msgid "Stopping search before moving to Trash..."
-msgstr "휴지통으로 이동하기 전에 검색을 중지하는 중..."
-
-msgid "Moving to Trash..."
-msgstr "휴지통으로 이동 중..."
-
-msgid "Moved to Trash. Search again to refresh folder sizes."
-msgstr "휴지통으로 이동했습니다. 폴더 크기를 갱신하려면 다시 검색하세요."
-
-msgid "The item changed since it was selected. Search again and retry."
-msgstr "선택한 후 항목이 변경되었습니다. 다시 검색한 후 시도하세요."
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Rename Copy"
-msgstr "복사본 이름 바꾸기"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "An item named \"%s\" already exists. Choose a name for the copy."
-msgstr "\"%s\" 항목이 이미 있습니다. 복사본에 사용할 이름을 지정하세요."
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Automatically rename all duplicate items"
-msgstr "이름이 중복되는 모든 항목의 이름 자동 변경"
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "Enter a valid file name without path separators."
-msgstr "경로 구분 문자가 없는 올바른 파일 이름을 입력하세요."
-
-
-#: src/atbcmder/ui/paste_rename_dialog.py
-msgid "That name is already in use. Choose another name."
-msgstr "이미 사용 중인 이름입니다. 다른 이름을 지정하세요."

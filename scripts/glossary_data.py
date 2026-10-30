@@ -560,3 +560,83 @@ from scripts.translations_clipboard import MESSAGES as _CLIPBOARD_MESSAGES, TRAN
 for _language, _values in _CLIPBOARD_TRANSLATIONS.items():
     CURATED_TRANSLATIONS.setdefault(_language, {}).update(zip(_CLIPBOARD_MESSAGES, _values))
 CURATED_TRANSLATIONS["sl"]["New name:"] = "Novo ime:"
+
+
+# ---------------------------------------------------------------------------
+# Issue #88: Curated file-manager terminology — idiomatic zh_CN & zh_TW
+# Fixes machine-translation errors in command names and adds missing terms.
+# ---------------------------------------------------------------------------
+_I88_ZH_CN_TERMS: dict[str, str] = {
+    # Command name fixes (action verbs, not noun literals)
+    "ExtractFilesFromArchive": "从压缩包解压文件",
+    "Extract files from archive": "从压缩包解压文件",
+    "SortBy": "排序方式",
+    "Sort by": "排序方式",
+    "SortByByDefault": "按默认方式排序",
+    "SyncWithExternal": "与外部程序同步",
+    "MarkMarkGroup": "标记文件组",
+    "ViewAllImages": "查看全部图片",
+    "View all images": "查看全部图片",
+    "ViewFileDetails": "查看文件详细信息",
+    "View file details": "查看文件详细信息",
+    "RenameOnly": "就地重命名选中文件",
+    "Rename only (inline)": "就地重命名选中文件",
+    "SetFileProperties": "文件属性",
+    # Trash: macOS → 废纸篓 (consistent with Apple HIG)
+    "Trash": "废纸篓",
+    "Move to Trash": "移至废纸篓",
+    "Empty Trash": "清空废纸篓",
+    "Recycle Bin": "废纸篓",
+    "Move to Recycle Bin": "移至废纸篓",
+    # Storage terminology
+    "Volume": "宗卷",
+    "Drive": "驱动器",
+    "Disk": "磁盘",
+    # Link types
+    "Symbolic Link": "符号链接",
+    "Hard Link": "硬链接",
+    "Alias": "替身",
+    # Checksum / Hash
+    "Checksum": "校验和",
+    "Hash": "哈希值",
+    "CRC32": "CRC32 校验和",
+    "MD5": "MD5 哈希",
+    "SHA256": "SHA-256 哈希",
+    # Missing count words
+    "Successfully renamed %d file.": "成功重命名了 %d 个文件。",
+    "file": "文件",
+    "item": "项目",
+}
+for _k, _v in _I88_ZH_CN_TERMS.items():
+    CURATED_TRANSLATIONS.setdefault("zh_CN", {})[_k] = _v
+
+_I88_ZH_TW_TERMS: dict[str, str] = {
+    "ExtractFilesFromArchive": "從壓縮包解壓縮檔案",
+    "Extract files from archive": "從壓縮包解壓縮檔案",
+    "SortBy": "排序方式",
+    "Sort by": "排序方式",
+    "SortByByDefault": "依預設方式排序",
+    "SyncWithExternal": "與外部程式同步",
+    "MarkMarkGroup": "標記檔案群組",
+    "ViewAllImages": "查看全部圖片",
+    "View all images": "查看全部圖片",
+    "ViewFileDetails": "查看檔案詳細資訊",
+    "View file details": "查看檔案詳細資訊",
+    "RenameOnly": "就地重新命名選取的檔案",
+    "Rename only (inline)": "就地重新命名選取的檔案",
+    "Trash": "垃圾桶",
+    "Move to Trash": "移至垃圾桶",
+    "Empty Trash": "清空垃圾桶",
+    "Symbolic Link": "符號連結",
+    "Hard Link": "實體連結",
+    "Alias": "替身",
+    "Checksum": "校驗碼",
+    "Hash": "雜湊值",
+    "Volume": "宗卷",
+    "Drive": "磁碟機",
+    "Successfully renamed %d file.": "成功重新命名了 %d 個檔案。",
+    "file": "檔案",
+    "item": "項目",
+}
+for _k, _v in _I88_ZH_TW_TERMS.items():
+    CURATED_TRANSLATIONS.setdefault("zh_TW", {})[_k] = _v

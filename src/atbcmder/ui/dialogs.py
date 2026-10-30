@@ -405,23 +405,23 @@ class OverwriteDialog(QDialog):
         self.btn_auto_rename.clicked.connect(lambda: self._resolve("auto_rename"))
         self.btn_cancel.clicked.connect(lambda: self._resolve("cancel"))
 
-        # Row 1: Batch / secondary options
+        # Row 1: Batch / secondary options (affirmative Overwrite All before Skip All)
         batch_layout = QHBoxLayout()
         batch_layout.setSpacing(6)
-        batch_layout.addWidget(self.btn_skip_all)
         batch_layout.addWidget(self.btn_overwrite_all)
+        batch_layout.addWidget(self.btn_skip_all)
         batch_layout.addWidget(self.btn_rename)
         batch_layout.addWidget(self.btn_auto_rename)
         batch_layout.addStretch()
         layout.addLayout(batch_layout)
 
-        # Row 2: Current action decisions (macOS HIG: Cancel on left, safe Skip in middle, primary Overwrite on right)
+        # Row 2: Current action decisions (affirmative Overwrite before Skip, Cancel on right)
         action_layout = QHBoxLayout()
         action_layout.setSpacing(8)
-        action_layout.addWidget(self.btn_cancel)
-        action_layout.addStretch()
-        action_layout.addWidget(self.btn_skip)
         action_layout.addWidget(self.btn_overwrite)
+        action_layout.addWidget(self.btn_skip)
+        action_layout.addStretch()
+        action_layout.addWidget(self.btn_cancel)
         layout.addLayout(action_layout)
 
     def _build_msg_text(self) -> str:

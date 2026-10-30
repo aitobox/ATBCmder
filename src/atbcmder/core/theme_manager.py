@@ -571,14 +571,16 @@ class ThemeManager(QObject):
                     obj_trans = not self._appearance.reduce_transparency
                     if w.testAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) != obj_trans:
                         w.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, obj_trans)
+            from ..utils.qmessagebox_patch import UnifiedDialogButtonStyle, apply_unified_button_style
             if theme == "classic":
-                app.setStyle("Fusion")
+                app.setStyle(UnifiedDialogButtonStyle("Fusion"))
                 app.setPalette(app.style().standardPalette())
                 app.setStyleSheet(CLASSIC_QSS)
             elif theme in ("dark", "light"):
                 try:
                     import qdarktheme
                     qdarktheme.setup_theme(theme, additional_qss=DARK_EXTRA_QSS if theme == "dark" else LIGHT_EXTRA_QSS)
+                    apply_unified_button_style(app)
                 except ImportError:
                     logger.warning("qdarktheme unavailable; falling back to stylish")
                     self._current_theme = "stylish"
@@ -586,11 +588,12 @@ class ThemeManager(QObject):
                 from .config import Config
                 from ..ui.utils import invalidate_icon_cache
                 self._setup_system_scheme_listener()
-                app.setStyle("Fusion")
+                app.setStyle(UnifiedDialogButtonStyle("Fusion"))
                 app.setPalette(build_palette(self._tokens))
                 size = int(Config().get("ui", "font_size", default=14))
                 app.setStyleSheet(build_stylish_qss(self._tokens, font_size=size))
                 invalidate_icon_cache()
+            apply_unified_button_style(app)
         if self._current_theme != "stylish":
             self._tokens = resolve_tokens(AppearanceState(dark=self._current_theme == "dark"), stylish=False)
         self.theme_changed.emit(self._current_theme)

@@ -6967,7 +6967,7 @@ class MainWindow(QMainWindow):
             self, tr("Import Configuration"),
             confirm_msg,
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No)
+            QMessageBox.StandardButton.Yes)
         if confirm != QMessageBox.StandardButton.Yes:
             return
 

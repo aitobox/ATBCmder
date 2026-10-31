@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.4
+CurrentVersion: 2.4.5
 
 Release Note:
 ===========
+
+## 2.4.5 (2026-10-31)
+
+- Smart Network Authentication Prompts & In-Memory Session Credential Caching: Introduced a dedicated `NetworkPasswordDialog` with password reveal/mask toggling and Keychain persistence options; implemented a pre-flight credential resolver (`resolve_or_prompt_network_credentials`) that seamlessly intercepts navigation to unremembered SFTP, FTP, SMB, and WebDAV connections to prompt for credentials with graceful cancellation rollback; fixed temporary password loss when editing unremembered connections in Connection Manager, securely retaining working credentials in `VFSSessionCache` across the current app session
+- Network VFS Table Column Sorting & Two-Way Header Indicator Synchronization: Implemented the full `sort()` method on `VfsTableModel` matching local file panel columns (Name, Extension, Size, Modified Date, Attributes) while keeping directories pinned to the top; enabled header section clicking on `DividerHeaderView` (`sectionsClickable`) and synchronized sort indicators bidirectionally with main menu and hotkey sort commands
+- Comprehensive Network VFS Audit, Robust Error Handling & Advanced Settings: Eliminated mutual recursion between `VFSSessionCache.disconnect` and `VFSManager.remove_from_cache` during re-entrant teardowns; hardened WebDAV streaming uploads with explicit `Content-Length`, safe response closure, and proactive cleanup of partial files on cancellation; fortified status checks and error contexts across VFS Download, Upload, Delete, and Samba mount workers; standardized advanced connection options (SSL/TLS verification, passive mode PASV) with updated 31-language localization catalogs
 
 ## 2.4.4 (2026-10-31)
 

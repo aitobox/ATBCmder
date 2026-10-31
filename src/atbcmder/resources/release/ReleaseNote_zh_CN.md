@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.4
+CurrentVersion: 2.4.5
 
 Release Note:
 ===========
+
+## 2.4.5 (2026-10-31)
+
+- 未保存密码网络连接智能弹窗与会话凭据保持：全新内置网络认证对话框（`NetworkPasswordDialog`），支持密码明密文显隐切换与保存至系统钥匙串选项；增加凭据预检调度机制（`resolve_or_prompt_network_credentials`），在切换或导航至未保存密码的 SFTP / FTP / SMB / WebDAV 连接时智能拦截并弹窗引导输入，取消则安全回退；修复连接管理器保存配置时意外清空临时密码的问题，并在当前应用会话生命周期（`VFSSessionCache`）内安全保持凭据，免除重复输入
+- 网络 VFS 虚拟面板全列点击排序与指示器双向同步：为 `VfsTableModel` 完整实现 `sort()` 排序方法，与本地文件列表对齐相同的列结构（名称、扩展名、大小、修改时间、属性），确保网络目录在排序时始终置顶；开启表头列点击排序手势（`sectionsClickable`），并使表头排序箭头与主菜单及快捷键排序命令保持双向实时同步
+- 网络连接架构全面安全审计、错误处理与高级设置：彻底消除 `VFSSessionCache.disconnect` 与 `VFSManager.remove_from_cache` 在断开连接重入时的相互递归隐患；WebDAV 流式上传显式补全 `Content-Length` 请求头，保障 HTTP 响应安全关闭并在取消时主动清理临时未完成文件；加固下载、上传、删除与 Samba 挂载工作线程的状态校验与异常上下文保留；标准化网络连接配置中的高级选项（SSL/TLS 证书校验、被动模式 PASV 等），全量同步更新 31 种语言本地化字典
 
 ## 2.4.4 (2026-10-31)
 

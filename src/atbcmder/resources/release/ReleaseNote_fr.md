@@ -1,7 +1,13 @@
-CurrentVersion: 2.4.4
+CurrentVersion: 2.4.5
 
 Release Note:
 ===========
+
+## 2.4.5 (2026-10-31)
+
+- Invite d'authentification réseau intelligente et conservation des identifiants en session : Intégration d'une boîte de dialogue dédiée (`NetworkPasswordDialog`) avec bascule d'affichage du mot de passe et mémorisation dans le trousseau d'accès ; ajout d'un résolveur préalable (`resolve_or_prompt_network_credentials`) interceptant la navigation vers des connexions SFTP, FTP, SMB ou WebDAV non mémorisées avec annulation sécurisée ; conservation des mots de passe temporaires lors de l'enregistrement dans le gestionnaire de connexions et maintien sécurisé dans `VFSSessionCache` pour la session en cours
+- Tri des colonnes par clic dans le panneau réseau VFS et synchronisation bidirectionnelle : Implémentation complète de la méthode `sort()` dans `VfsTableModel`, calquée sur les colonnes du panneau local (Nom, Extension, Taille, Date de modification, Attributs) avec maintien systématique des dossiers en tête de liste ; activation du tri par clic d'en-tête via `DividerHeaderView` (`sectionsClickable`) et synchronisation en direct des indicateurs avec le menu principal et les raccourcis
+- Audit complet des connexions réseau, gestion des erreurs et paramètres avancés : Élimination absolue des risques de récursion mutuelle entre `VFSSessionCache.disconnect` et `VFSManager.remove_from_cache` lors des déconnexions ; fiabilisation des téléversements WebDAV avec en-tête `Content-Length` explicite, fermeture sécurisée des flux et purge automatique des fichiers partiels en cas d'annulation ; durcissement des vérifications d'état des workers de téléchargement, suppression et montage Samba ; harmonisation des options avancées (validation SSL/TLS, mode passif PASV) dans les 31 langues
 
 ## 2.4.4 (2026-10-31)
 

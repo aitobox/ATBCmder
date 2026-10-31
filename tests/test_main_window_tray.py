@@ -332,3 +332,40 @@ def test_macos_dock_icon_and_headless_helpers_without_name_error(monkeypatch):
         if saved_pytest is not None:
             sys.modules["pytest"] = saved_pytest
 
+
+def test_qt_key_to_pynput_normalizes_macos_option_diacritics():
+    from atbcmder.ui.main_window import _qt_key_to_pynput
+    import sys
+
+    if sys.platform == "darwin":
+        assert _qt_key_to_pynput("Alt+˙") == "<alt>+h"
+        assert _qt_key_to_pynput("Ctrl+Alt+˙") == "<cmd>+<alt>+h"
+        assert _qt_key_to_pynput("Meta+Alt+å") == "<ctrl>+<alt>+a"
+
+
+def test_parse_pynput_to_carbon():
+    from atbcmder.ui.main_window import _parse_pynput_to_carbon
+
+    # cmdKey=256, shiftKey=512, optionKey=2048, controlKey=4096
+    assert _parse_pynput_to_carbon("<cmd>+<alt>+h") == (4, 256 | 2048)
+    assert _parse_pynput_to_carbon("<ctrl>+<shift>+a") == (0, 4096 | 512)
+    assert _parse_pynput_to_carbon("<alt>+<space>") == (49, 2048)
+    assert _parse_pynput_to_carbon("<cmd>+<f12>") == (111, 256)
+    assert _parse_pynput_to_carbon("") is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="macOS Carbon hotkey test")
+def test_carbon_global_hotkey_listener_lifecycle():
+    from atbcmder.ui.main_window import _CarbonGlobalHotkeyListener
+
+    triggered = []
+    listener = _CarbonGlobalHotkeyListener("<cmd>+<alt>+h", lambda: triggered.append(True))
+    assert listener.start() is True
+    assert listener.is_alive() is True
+    # Simulate Carbon hotkey callback directly
+    listener._on_carbon_event(None, None, None)
+    assert triggered == [True]
+    listener.stop()
+    assert listener.is_alive() is False
+
+

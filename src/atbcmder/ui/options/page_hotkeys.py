@@ -841,7 +841,8 @@ class HotkeyEditDialog(QDialog):
         layout = QVBoxLayout(self)
         form = QFormLayout()
 
-        self.primary_edit = QKeySequenceEdit(self)
+        from atbcmder.ui.options.page_general import _MacAwareKeySequenceEdit
+        self.primary_edit = _MacAwareKeySequenceEdit(self)
         # Limit to a single key chord (modifiers + one base key pressed simultaneously).
         # The default maximumSequenceLength=4 allows sequential multi-chord sequences
         # (e.g., pressing Ctrl+H then Alt+J records "Ctrl+H, Alt+J"), which breaks
@@ -850,7 +851,7 @@ class HotkeyEditDialog(QDialog):
         if primary_key:
             self.primary_edit.setKeySequence(QKeySequence(primary_key))
 
-        self.secondary_edit = QKeySequenceEdit(self)
+        self.secondary_edit = _MacAwareKeySequenceEdit(self)
         self.secondary_edit.setMaximumSequenceLength(1)
         if secondary_key:
             self.secondary_edit.setKeySequence(QKeySequence(secondary_key))

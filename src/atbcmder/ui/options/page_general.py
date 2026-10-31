@@ -1,15 +1,50 @@
+import sys
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QGroupBox, QFormLayout, QCheckBox,
     QComboBox, QSpinBox, QLabel, QHBoxLayout, QPushButton, QKeySequenceEdit,
     QApplication
 )
-from PySide6.QtGui import QKeySequence
+from PySide6.QtGui import QKeyEvent, QKeySequence
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 
 # Default global hotkey in Qt portable-text format.
 # On macOS: Ctrl=⌘Command, Alt=⌥Option → "Ctrl+Alt+H" = ⌘⌥H
 _DEFAULT_GLOBAL_HOTKEY = "Ctrl+Alt+H"
+
+_DARWIN_VK_TO_CHAR: dict[int, str] = {
+    0: "a", 1: "s", 2: "d", 3: "f", 4: "h", 5: "g", 6: "z", 7: "x", 8: "c", 9: "v",
+    11: "b", 12: "q", 13: "w", 14: "e", 15: "r", 16: "y", 17: "t", 18: "1", 19: "2",
+    20: "3", 21: "4", 22: "6", 23: "5", 24: "=", 25: "9", 26: "7", 27: "-", 28: "8",
+    29: "0", 30: "]", 31: "o", 32: "u", 33: "[", 34: "i", 35: "p", 37: "l", 38: "j",
+    39: "'", 40: "k", 41: ";", 42: "\\", 43: ",", 44: "/", 45: "n", 46: "m", 47: ".",
+    50: "`", 82: "0", 83: "1", 84: "2", 85: "3", 86: "4", 87: "5", 88: "6", 89: "7",
+    91: "8", 92: "9",
+}
+
+
+class _MacAwareKeySequenceEdit(QKeySequenceEdit):
+    """QKeySequenceEdit that normalizes macOS Option-modified diacritic keys to base ASCII keys."""
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if sys.platform == "darwin":
+            vk = event.nativeVirtualKey()
+            key_code = event.key()
+            if vk in _DARWIN_VK_TO_CHAR and (key_code > 127 or key_code in (0, Qt.Key.Key_unknown)):
+                base_char = _DARWIN_VK_TO_CHAR[vk].upper()
+                event = QKeyEvent(
+                    QEvent.Type.KeyPress,
+                    ord(base_char),
+                    event.modifiers(),
+                    event.nativeScanCode(),
+                    vk,
+                    event.nativeModifiers(),
+                    base_char,
+                    event.isAutoRepeat(),
+                    event.count(),
+                )
+        super().keyPressEvent(event)
 
 
 class GeneralPage(QWidget):
@@ -76,7 +111,7 @@ class GeneralPage(QWidget):
         self.show_fkeys_cb = QCheckBox(self._ui_box)
 
         # Global hotkey for show/hide window (only meaningful when minimize-to-tray is on)
-        self.global_hotkey_edit = QKeySequenceEdit(self._ui_box)
+        self.global_hotkey_edit = _MacAwareKeySequenceEdit(self._ui_box)
         self.global_hotkey_edit.setMaximumSequenceLength(1)
         self._global_hotkey_reset_btn = QPushButton(self._ui_box)
         # Default sizing — button expands to fit its translated text automatically.

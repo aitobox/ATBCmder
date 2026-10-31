@@ -128,3 +128,65 @@ def test_oauth_button_row_ordered_as_last_control(qapp, mock_vfs_config):
     assert help_row < oauth_row
     assert oauth_row == form.rowCount() - 1
 
+
+def test_unremembered_password_preserved_on_save(qapp, mock_vfs_config):
+    dlg = ConnectionManagerDialog()
+    dlg._on_new()
+    dlg._edit.label_edit.setText("SessionHost")
+    dlg._edit.scheme_combo.setCurrentText("sftp")
+    dlg._edit.host_edit.setText("session.example.com")
+    dlg._edit.user_edit.setText("user1")
+    dlg._edit.pass_edit.setText("temporary_pass_123")
+    dlg._edit.remember_cb.setChecked(False)
+
+    # Click save
+    dlg._save_current_config(show_message=False)
+
+    # Form must STILL have the temporary password, not be wiped out!
+    assert dlg._edit.pass_edit.text() == "temporary_pass_123"
+
+
+def test_on_connect_with_unremembered_password_registers_in_session_cache(qapp, mock_vfs_config):
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    VFSSessionCache._temp_passwords.clear()
+
+    dlg = ConnectionManagerDialog()
+    dlg._on_new()
+    dlg._edit.label_edit.setText("SessionHost2")
+    dlg._edit.scheme_combo.setCurrentText("sftp")
+    dlg._edit.host_edit.setText("session2.example.com")
+    dlg._edit.user_edit.setText("user2")
+    dlg._edit.pass_edit.setText("temp_pass_456")
+    dlg._edit.remember_cb.setChecked(False)
+
+    dlg._save_current_config(show_message=False)
+    with patch.object(dlg, "accept"):
+        dlg._on_connect()
+
+    assert VFSSessionCache.get_temp_password("sftp://user2@session2.example.com:22") == "temp_pass_456"
+
+
+def test_on_connect_after_save_preserves_password_in_session_cache(qapp, mock_vfs_config):
+    from atbcmder.vfs.session_cache import VFSSessionCache
+    VFSSessionCache._temp_passwords.clear()
+
+    dlg = ConnectionManagerDialog()
+    dlg._on_new()
+    dlg._edit.label_edit.setText("SaveAndConnectHost")
+    dlg._edit.scheme_combo.setCurrentText("sftp")
+    dlg._edit.host_edit.setText("saveconnect.example.com")
+    dlg._edit.user_edit.setText("user3")
+    dlg._edit.pass_edit.setText("my_temp_password_999")
+    dlg._edit.remember_cb.setChecked(False)
+
+    # 1. User clicks Save
+    dlg._on_save()
+    assert dlg._edit.pass_edit.text() == "my_temp_password_999"
+
+    # 2. Then user clicks Connect
+    with patch.object(dlg, "accept"):
+        dlg._on_connect()
+
+    assert VFSSessionCache.get_temp_password("sftp://user3@saveconnect.example.com:22") == "my_temp_password_999"
+
+

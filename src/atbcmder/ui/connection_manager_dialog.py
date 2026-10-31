@@ -154,6 +154,7 @@ class _EditPanel(QWidget):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.oauth_worker: Optional[CloudOAuthWorker] = None
+        self._working_passwords: dict[str, str] = {}
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 8, 8, 8)
@@ -468,6 +469,8 @@ class _EditPanel(QWidget):
         self.user_edit.setText(conn.user)
         # Fetch password lazily from keyring (avoids prompt until actually edited/viewed)
         actual_password = getattr(self, "_cm").get_password(conn.label) if hasattr(self, "_cm") else conn.password
+        if not actual_password and conn.label in self._working_passwords:
+            actual_password = self._working_passwords[conn.label]
         self.pass_edit.setText(actual_password)
         self.key_edit.setText(getattr(conn, "private_key", "") or "")
         # Fetch cloud credentials lazily from keyring
@@ -756,6 +759,8 @@ class ConnectionManagerDialog(QDialog):
         )
         if reply != QMessageBox.StandardButton.Yes:
             return
+        if self._current_label in self._edit._working_passwords:
+            del self._edit._working_passwords[self._current_label]
         self._cm.delete_connection(self._current_label)
         self._current_label = None
         self._is_new = False
@@ -790,6 +795,8 @@ class ConnectionManagerDialog(QDialog):
         cfg = self._edit.build()
         if not self._validate_config(cfg):
             return False
+        if cfg.password:
+            self._edit._working_passwords[cfg.label] = cfg.password
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
                 QMessageBox.warning(
@@ -812,6 +819,8 @@ class ConnectionManagerDialog(QDialog):
                         tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                     )
                     return False
+                if old_label in self._edit._working_passwords:
+                    self._edit._working_passwords[cfg.label] = self._edit._working_passwords.pop(old_label)
             self._cm.update_connection(old_label or cfg.label, cfg)
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)

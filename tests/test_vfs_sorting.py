@@ -10,6 +10,7 @@ def test_load_network_vfs_directory_size_and_metadata():
     mock_driver.listdir.return_value = [
         RemoteEntry(name="sub_dir", path="/sub_dir", is_dir=True, size=-1, mtime=100.0, mode=0o755),
         RemoteEntry(name="zero.txt", path="/zero.txt", is_dir=False, size=0, mtime=200.0, mode=0o644),
+        RemoteEntry(name="none_size.txt", path="/none_size.txt", is_dir=False, size=None, mtime=250.0, mode=0o644),
         RemoteEntry(name="big.dat", path="/big.dat", is_dir=False, size=4096, mtime=300.0, mode=0o644),
     ]
 
@@ -24,6 +25,9 @@ def test_load_network_vfs_directory_size_and_metadata():
             assert dir_entry.size == -1
             assert dir_entry.size_str == "<DIR>"
             assert dir_entry.mode == 0o755
+
+            none_entry = next(e for e in entries if e.name == "none_size.txt")
+            assert none_entry.size == 0
 
 
 def test_network_vfs_sort_by_size_folders_first():
@@ -55,8 +59,12 @@ def test_vfs_table_model_sort():
     model.sort(0, Qt.SortOrder.AscendingOrder)
     assert [e.name for e in model.entries] == ["..", "folder", "alpha.txt", "zeta.txt"]
 
-    # Sort by Size (col 1 in VfsTableModel: Name=0, Size=1, Ext=2, Date=3)
+    # Sort by Ext (col 1 in VfsTableModel: Name=0, Ext=1, Size=2, Date=3)
     model.sort(1, Qt.SortOrder.AscendingOrder)
+    assert [e.name for e in model.entries] == ["..", "folder", "alpha.txt", "zeta.txt"]
+
+    # Sort by Size (col 2 in VfsTableModel)
+    model.sort(2, Qt.SortOrder.AscendingOrder)
     assert [e.name for e in model.entries] == ["..", "folder", "zeta.txt", "alpha.txt"]
 
     # Sort by Date (col 3 in VfsTableModel)

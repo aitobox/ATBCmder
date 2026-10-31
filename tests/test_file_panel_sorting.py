@@ -41,7 +41,41 @@ def test_file_table_view_header_click_triggers_sorting(qtbot):
     QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, pos)
 
     assert model._sort_col == 2
+    assert model._sort_order == Qt.SortOrder.AscendingOrder
     assert [e.name for e in model.entries] == ["..", "b.txt", "a.txt"]
+
+    # Repeated click toggles sort order to descending
+    QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, pos)
+    assert model._sort_col == 2
+    assert model._sort_order == Qt.SortOrder.DescendingOrder
+    assert [e.name for e in model.entries] == ["..", "a.txt", "b.txt"]
+
+
+def test_file_table_view_header_boundary_click_does_not_sort(qtbot):
+    model = FileSystemModel()
+    model._entries = [
+        FileEntry.virtual("..", is_dir=True, size=-1, mtime=0.0),
+        FileEntry.virtual("b.txt", is_dir=False, size=200, mtime=100.0),
+        FileEntry.virtual("a.txt", is_dir=False, size=500, mtime=200.0),
+    ]
+    view = FileTableView(model)
+    qtbot.addWidget(view)
+    view.resize(600, 400)
+    view.show()
+    header = view.horizontalHeader()
+    header.resizeSection(0, 100)
+    header.resizeSection(1, 100)
+    header.resizeSection(2, 100)
+
+    # Click within 8px HIT_RADIUS boundary of section 0 (e.g. x=98)
+    initial_col = model._sort_col
+    initial_order = model._sort_order
+    boundary_pos = QPoint(header.sectionViewportPosition(0) + header.sectionSize(0) - 2, 10)
+    QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, boundary_pos)
+
+    # HeaderResizeCursorController consumes boundary clicks; sort order must not change
+    assert model._sort_col == initial_col
+    assert model._sort_order == initial_order
 
 
 from atbcmder.ui.main_window import MainWindow

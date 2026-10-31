@@ -232,11 +232,11 @@ class VfsTableModel(QAbstractTableModel):
             prefix = _dir_prefix(e)
             if col == 0:  # Name
                 return (prefix, e.name.lower())
-            elif col == 1:  # Size
+            elif col == 1:  # Ext
+                return (prefix, e.ext, e.name.lower())
+            elif col == 2:  # Size
                 sz = e.size if e.size >= 0 else -1
                 return (prefix, sz, e.name.lower())
-            elif col == 2:  # Ext
-                return (prefix, e.ext, e.name.lower())
             elif col == 3:  # Date
                 return (prefix, e.mtime, e.name.lower())
             return (prefix, e.name.lower())
@@ -287,7 +287,7 @@ class VfsTableModel(QAbstractTableModel):
         role: int = Qt.ItemDataRole.DisplayRole,
     ) -> object:
         if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            headers = [tr("Name"), tr("Size"), tr("Ext"), tr("Date")]
+            headers = [tr("Name"), tr("Ext"), tr("Size"), tr("Date")]
             if 0 <= section < len(headers):
                 return headers[section]
         return None
@@ -312,12 +312,12 @@ class VfsTableModel(QAbstractTableModel):
                 return entry.name
             elif col == 1:
                 if entry.is_dir:
-                    return "<DIR>"
-                return self._format_size(entry.size)
-            elif col == 2:
-                if entry.is_dir:
                     return ""
                 return entry.ext
+            elif col == 2:
+                if entry.is_dir:
+                    return "<DIR>"
+                return self._format_size(entry.size)
             elif col == 3:
                 return self._format_mtime(entry.mtime)
 

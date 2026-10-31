@@ -595,7 +595,7 @@ class DirectoryLoader(QThread):
             else:
                 full_path = rentry.path
 
-            size = -1 if rentry.is_dir else (rentry.size if rentry.size >= 0 else 0)
+            size = -1 if rentry.is_dir else (rentry.size if rentry.size is not None and rentry.size >= 0 else 0)
             fe = FileEntry.virtual(
                 name=entry_name,
                 path=full_path,

@@ -2104,6 +2104,14 @@ class FilePanel(QWidget):
     def _on_drive_combo_changed(self, index: int) -> None:
         path = self.drive_combo.itemData(index)
         if path and self.current_model():
+            if str(path).startswith("vfs://"):
+                from .network_credentials_helper import resolve_or_prompt_network_credentials
+                proceed, target_uri = resolve_or_prompt_network_credentials(self, str(path))
+                if not proceed:
+                    current_path = getattr(self.current_model(), "current_path", "")
+                    self._sync_drive_combo_to_path(current_path)
+                    return
+                path = target_uri or path
             self.current_model().navigate_to(path)
             # Restore focus to view so keyboard navigation works in panel
             view = self.current_view()

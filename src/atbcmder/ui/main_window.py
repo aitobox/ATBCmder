@@ -6932,7 +6932,11 @@ class MainWindow(QMainWindow):
             _safe_delete_later(dlg)
 
     def _navigate_vfs(self, uri: str) -> None:
-        self.active_panel.add_tab(uri)
+        from .network_credentials_helper import resolve_or_prompt_network_credentials
+        proceed, target_uri = resolve_or_prompt_network_credentials(self, uri)
+        if not proceed:
+            return
+        self.active_panel.add_tab(target_uri or uri)
 
     def _rebuild_saved_connections_menu(self) -> None:
         """Repopulate the Saved Connections submenu from ConnectionManager."""

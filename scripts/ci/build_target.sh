@@ -162,6 +162,7 @@ PYTHONPATH=src "$PYTHON_BIN" -m nuitka \
     --include-package=xlrd \
     --include-package=defusedxml \
     --include-package=ebooklib \
+    --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
@@ -194,6 +195,9 @@ find "$APP_BUNDLE" -name "Headers" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name "PrivateHeaders" -type d -exec rm -rf {} + 2>/dev/null || true
 find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
+mkdir -p "$APP_BUNDLE/Contents/Resources"
+cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+plutil -replace CFBundleIconFile -string "AppIcon.icns" "$APP_BUNDLE/Contents/Info.plist"
 
 # Inject native ATBLicenseKit dylib into Contents/Frameworks
 echo "🔨 Injecting ATBLicenseKit.dylib into $APP_BUNDLE/Contents/Frameworks..."

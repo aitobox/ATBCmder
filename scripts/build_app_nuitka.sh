@@ -94,6 +94,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m nuitka \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \
+    --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
@@ -120,6 +121,9 @@ if [ -d "$OUTPUT_DIR/run_atbcmder.app" ]; then
 fi
 
 APP_BUNDLE="$OUTPUT_DIR/${APP_NAME}.app"
+mkdir -p "$APP_BUNDLE/Contents/Resources"
+cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+/usr/bin/plutil -replace CFBundleIconFile -string "AppIcon.icns" "$APP_BUNDLE/Contents/Info.plist"
 /usr/bin/plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$APP_BUNDLE/Contents/Info.plist"
 /usr/bin/plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$APP_BUNDLE/Contents/Info.plist"
 

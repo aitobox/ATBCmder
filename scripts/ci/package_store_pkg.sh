@@ -69,6 +69,10 @@ EOF
 
 # 3. Configure Info.plist for App Store requirements
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
+if [ -f "$PROJECT_ROOT/resource/AppIcon.icns" ]; then
+    cp -f "$PROJECT_ROOT/resource/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+fi
+plutil -replace CFBundleIconFile -string "AppIcon.icns" "$INFO_PLIST"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
 plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST"

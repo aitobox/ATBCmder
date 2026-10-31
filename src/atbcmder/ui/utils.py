@@ -412,7 +412,11 @@ def get_app_icon() -> QIcon:
 
     Returns an empty QIcon immediately if no QGuiApplication exists (e.g.,
     during unit tests that mock QApplication) to prevent a Qt abort.
+    On macOS, ensures the highest-resolution representation (1024x1024) is the
+    primary pixmap so Qt 6.8/6.9's ``QCocoaIntegration::setApplicationIcon``
+    never selects the 16x16 representation when ``availableSizes()[0]`` is queried.
     """
+    import sys
     from PySide6.QtGui import QGuiApplication
 
     if QGuiApplication.instance() is None:
@@ -420,7 +424,12 @@ def get_app_icon() -> QIcon:
 
     p = get_app_icon_path()
     if p is not None:
-        return QIcon(str(p))
+        raw_icon = QIcon(str(p))
+        if sys.platform == "darwin" and p.suffix.lower() == ".icns" and not raw_icon.isNull():
+            hi_pm = raw_icon.pixmap(1024, 1024)
+            if not hi_pm.isNull():
+                return QIcon(hi_pm)
+        return raw_icon
 
     return get_action_icon(None, "cm_restorefromtray")
 

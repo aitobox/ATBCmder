@@ -7,6 +7,7 @@ from __future__ import annotations
 import atexit
 import multiprocessing
 import os
+from pathlib import Path
 import sys
 
 # Patch six._SixMetaPathImporter for Python 3.12 + PySide6 shibokensupport compatibility
@@ -170,6 +171,49 @@ def _initialize_llm_config() -> None:
             LlmConfig()
 
 
+def _configure_application_icon(app: QApplication) -> None:
+    """Configure the application Dock/window icon across platforms.
+
+    On macOS:
+    - Loads ``AppIcon.icns`` directly into ``NSImage`` and passes it to
+      ``NSApplication.setApplicationIconImage_`` so the full 1024x1024
+      representation is active in both standalone CLI launches and packaged
+      ``.app`` bundles (avoiding Qt 6.8/6.9's ``QCocoaIntegration::setApplicationIcon``
+      behavior that selects ``availableSizes()[0]`` = 16x16 from ``.icns`` files).
+    - If ``AppIcon.icns`` cannot be loaded by path inside a ``.app`` bundle,
+      resets ``setApplicationIconImage_(None)`` so macOS falls back to the
+      native ``CFBundleIconFile`` declared in ``Info.plist``.
+    """
+    from .ui.utils import get_app_icon, get_app_icon_path
+
+    app_icon = get_app_icon()
+    if sys.platform == "darwin":
+        bundle_contents = Path(sys.executable).parent.parent
+        in_app_bundle = (bundle_contents / "Info.plist").exists()
+        try:
+            from AppKit import NSApplication, NSImage
+
+            nsapp = NSApplication.sharedApplication()
+            icon_path = get_app_icon_path()
+            ns_img = (
+                NSImage.alloc().initWithContentsOfFile_(str(icon_path))
+                if icon_path is not None
+                else None
+            )
+            if ns_img is not None:
+                nsapp.setApplicationIconImage_(ns_img)
+            elif in_app_bundle:
+                nsapp.setApplicationIconImage_(None)
+            elif not app_icon.isNull():
+                app.setWindowIcon(app_icon)
+        except Exception:
+            if not in_app_bundle and not app_icon.isNull():
+                app.setWindowIcon(app_icon)
+    else:
+        if not app_icon.isNull():
+            app.setWindowIcon(app_icon)
+
+
 def _check_first_run_tutorial(cfg: Config, window: MainWindow) -> None:
     """Prompt first-time users to take the interactive tutorial tour."""
     if not cfg.get("tutorial", "welcome_shown", default=False):
@@ -299,33 +343,8 @@ def main() -> None:
     io_pool = get_io_pool()
     app.aboutToQuit.connect(io_pool.stop)
 
-    # Set application icon (macOS bundle icon is native; standalone uses NSImage; non-macOS uses Qt)
-    from .ui.utils import get_app_icon, get_app_icon_path
-    app_icon = get_app_icon()
-    if sys.platform == "darwin":
-        try:
-            from AppKit import NSApplication, NSImage
-            nsapp = NSApplication.sharedApplication()
-            bundle_contents = Path(sys.executable).parent.parent
-            if (bundle_contents / "Info.plist").exists():
-                # Running inside macOS .app bundle: ensure native 1024x1024 CFBundleIconFile is active
-                nsapp.setApplicationIconImage_(None)
-            else:
-                # Standalone development execution (e.g. ./scripts/ATBCmder_py.sh):
-                # Load multi-resolution .icns directly into NSImage to avoid Qt's 128x128 downsampling
-                icon_path = get_app_icon_path()
-                if icon_path and icon_path.suffix.lower() == ".icns":
-                    ns_img = NSImage.alloc().initWithContentsOfFile_(str(icon_path))
-                    if ns_img:
-                        nsapp.setApplicationIconImage_(ns_img)
-                elif not app_icon.isNull():
-                    app.setWindowIcon(app_icon)
-        except Exception:
-            if not app_icon.isNull():
-                app.setWindowIcon(app_icon)
-    else:
-        if not app_icon.isNull():
-            app.setWindowIcon(app_icon)
+    # Set application icon (macOS uses native 1024x1024 NSImage; non-macOS uses Qt QIcon)
+    _configure_application_icon(app)
 
     # Launch main window
     window = MainWindow()

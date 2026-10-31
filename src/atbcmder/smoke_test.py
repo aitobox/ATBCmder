@@ -127,6 +127,23 @@ def check_qt_signals_and_freelist_integrity() -> None:
         assert _dummy(5) == 10
 
 
+def check_app_icon_integrity() -> None:
+    """Verify high-resolution application icon asset and macOS AppKit icon loading."""
+    from atbcmder.ui.utils import get_app_icon_path
+
+    icon_path = get_app_icon_path()
+    assert icon_path is not None and icon_path.exists(), f"Application icon asset missing: {icon_path}"
+    assert icon_path.stat().st_size > 100_000, f"Application icon file unexpectedly small ({icon_path.stat().st_size} bytes)"
+
+    if sys.platform == "darwin" and icon_path.suffix.lower() == ".icns":
+        from AppKit import NSImage
+
+        ns_img = NSImage.alloc().initWithContentsOfFile_(str(icon_path))
+        assert ns_img is not None, f"NSImage failed to load {icon_path}"
+        max_w = max((int(r.pixelsWide()) for r in ns_img.representations()), default=0)
+        assert max_w >= 512, f"Expected >=512px representation in {icon_path}, got max {max_w}px"
+
+
 def run_smoke_test() -> int:
     """Run all smoke test checks and report results."""
     print("==================================================")
@@ -157,6 +174,15 @@ def run_smoke_test() -> int:
     except Exception as e:
         failed.append((ModuleCheck("PySide6.QtCore", "Signal", "Qt Signal/Slot & Compiler Freelist"), str(e)))
         print(f"  ❌ [FAIL] Qt Signal/Slot & Compiler Freelist Integrity: {e}")
+
+    # High-resolution AppIcon.icns asset and AppKit NSImage integrity check
+    try:
+        check_app_icon_integrity()
+        passed += 1
+        print("  ✅ [PASS] High-Resolution AppIcon Asset & AppKit NSImage Integrity")
+    except Exception as e:
+        failed.append((ModuleCheck("atbcmder.ui.utils", "get_app_icon_path", "High-Resolution AppIcon Integrity"), str(e)))
+        print(f"  ❌ [FAIL] High-Resolution AppIcon Asset & AppKit NSImage Integrity: {e}")
 
     print("--------------------------------------------------")
     if failed:

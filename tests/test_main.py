@@ -169,3 +169,39 @@ def test_main_launch_unknown_state_refreshes(
     mock_svc.refresh.assert_called_once()
 
 
+def test_configure_application_icon_darwin_bundle_and_standalone(tmp_path, monkeypatch):
+    """Verify _configure_application_icon on macOS sets NSImage without NameError."""
+    from atbcmder.main import _configure_application_icon
+
+    bundle_exec = tmp_path / "ATBCmder.app" / "Contents" / "MacOS" / "run_atbcmder"
+    bundle_exec.parent.mkdir(parents=True)
+    bundle_exec.write_text("", encoding="utf-8")
+    (tmp_path / "ATBCmder.app" / "Contents" / "Info.plist").write_text("<plist/>", encoding="utf-8")
+    icns_file = tmp_path / "ATBCmder.app" / "Contents" / "Resources" / "AppIcon.icns"
+    icns_file.parent.mkdir(parents=True)
+    icns_file.write_bytes(b"icns")
+
+    monkeypatch.setattr("atbcmder.main.sys.platform", "darwin")
+    monkeypatch.setattr("atbcmder.main.sys.executable", str(bundle_exec))
+
+    mock_app = MagicMock()
+    mock_nsapp = MagicMock()
+    mock_nsimg_instance = MagicMock()
+    mock_nsimage_cls = MagicMock()
+    mock_nsimage_cls.alloc.return_value.initWithContentsOfFile_.return_value = mock_nsimg_instance
+    mock_nsapp_cls = MagicMock()
+    mock_nsapp_cls.sharedApplication.return_value = mock_nsapp
+
+    fake_appkit = MagicMock(NSApplication=mock_nsapp_cls, NSImage=mock_nsimage_cls)
+    with (
+        patch.dict(sys.modules, {"AppKit": fake_appkit}),
+        patch("atbcmder.ui.utils.get_app_icon_path", return_value=icns_file),
+        patch("atbcmder.ui.utils.get_app_icon", return_value=MagicMock(isNull=lambda: False)),
+    ):
+        _configure_application_icon(mock_app)
+
+    mock_nsimage_cls.alloc.return_value.initWithContentsOfFile_.assert_called_once_with(str(icns_file))
+    mock_nsapp.setApplicationIconImage_.assert_called_once_with(mock_nsimg_instance)
+    mock_app.setWindowIcon.assert_not_called()
+
+

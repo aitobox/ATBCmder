@@ -147,6 +147,7 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --include-package=openpyxl \
     --include-package=xlrd \
     --include-package=defusedxml \
+    --include-package=AppKit \
     --include-data-dir=src/atbcmder/resources=atbcmder/resources \
     --include-data-dir=src/atbcmder/locale=atbcmder/locale \
     --include-data-dir=resource=resource \
@@ -272,6 +273,8 @@ fi
 
 # 修复 Info.plist 满足 MAS 要求
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
+cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+plutil -replace CFBundleIconFile -string "AppIcon.icns" "$INFO_PLIST"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"
 plutil -replace CFBundleShortVersionString -string "$APP_VERSION" "$INFO_PLIST"
 plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$INFO_PLIST" # Build Number

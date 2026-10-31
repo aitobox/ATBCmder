@@ -53,3 +53,18 @@ def test_get_app_icon_path(qapp):
     path = get_app_icon_path()
     assert path is not None
     assert path.exists()
+
+
+def test_get_app_icon_high_res_first_on_darwin(qapp):
+    """Ensure get_app_icon() exposes high-res size first so Qt 6.9 never picks 16x16."""
+    from atbcmder.ui.utils import get_app_icon
+    from atbcmder.smoke_test import check_app_icon_integrity
+
+    icon = get_app_icon()
+    assert not icon.isNull()
+    sizes = icon.availableSizes()
+    assert sizes, "Expected non-empty availableSizes() from get_app_icon()"
+    if sys.platform == "darwin":
+        assert sizes[0].width() >= 512
+        assert sizes[0].height() >= 512
+    check_app_icon_integrity()

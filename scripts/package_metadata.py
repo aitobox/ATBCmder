@@ -50,8 +50,8 @@ def check_runtime() -> None:
     qt = tuple(int(part) for part in PySide6.__version__.split(".")[:2])
     if target < (12, 0):
         raise ValueError("the packaged application requires macOS 12.0 or later")
-    if qt != (6, 11):
-        raise ValueError(f"packaging requires PySide6 6.11.x (found {PySide6.__version__})")
+    if target < (13, 0) and qt >= (6, 10):
+        raise ValueError("Qt 6.10 or later requires macOS 13; install the project's PySide6 constraints for macOS 12")
 
 
 def main() -> int:

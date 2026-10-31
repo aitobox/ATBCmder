@@ -99,14 +99,13 @@ def test_pyproject_pyside6_architecture_split():
 
     deps = data.get("project", {}).get("dependencies", [])
     pyside6_deps = [Requirement(d) for d in deps if d.startswith("PySide6")]
-    for os_name, machine in (
-        ("darwin", "arm64"), ("darwin", "x86_64"),
-        ("linux", "arm64"), ("linux", "x86_64"),
+    for os_name, machine, admits_qt_610 in (
+        ("darwin", "arm64", False), ("darwin", "x86_64", False),
+        ("linux", "arm64", True), ("linux", "x86_64", False),
     ):
         selected = [d for d in pyside6_deps if d.marker is None or d.marker.evaluate({"sys_platform": os_name, "platform_machine": machine})]
         assert len(selected) == 1
-        assert "6.11.1" in selected[0].specifier
-        assert "6.9.0" not in selected[0].specifier
+        assert ("6.10.0" in selected[0].specifier) is admits_qt_610
 
 
 def test_build_scripts_link_appkit():

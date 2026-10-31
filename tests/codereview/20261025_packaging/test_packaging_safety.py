@@ -85,7 +85,7 @@ def test_monterey_dependency_resolution_excludes_qt_610(machine: str) -> None:
     requirements = [Requirement(value) for value in config["project"]["dependencies"]]
     qt = [r for r in requirements if r.name == "PySide6" and (r.marker is None or r.marker.evaluate({"platform_machine": machine, "sys_platform": "darwin"}))]
     assert qt
-    assert all("6.11.1" in requirement.specifier and "6.9.0" not in requirement.specifier for requirement in qt)
+    assert all("6.10.0" not in requirement.specifier for requirement in qt)
 
 
 def test_store_metadata_uses_project_version_without_a_release_tag(tmp_path: Path) -> None:
@@ -120,12 +120,12 @@ def test_existing_developer_environment_cannot_silently_package_qt_610(tmp_path:
     (tmp_path / "pyproject.toml").write_text('[project]\nversion = "9.8.7"\n', encoding="utf-8")
     qt = tmp_path / "PySide6"
     qt.mkdir()
-    (qt / "__init__.py").write_text('__version__ = "6.9.0"\n', encoding="utf-8")
+    (qt / "__init__.py").write_text('__version__ = "6.10.0"\n', encoding="utf-8")
     result = subprocess.run([sys.executable, str(METADATA), "--root", str(tmp_path), "--check-runtime"],
                             env={**os.environ, "PYTHONPATH": str(tmp_path), "RELEASE_TAG": "", "MACOSX_DEPLOYMENT_TARGET": "12.0"},
                             capture_output=True, text=True, timeout=10)
     assert result.returncode != 0
-    assert "PySide6 6.11" in result.stderr
+    assert "Qt 6.10" in result.stderr
 
 
 @pytest.mark.parametrize("build", ["0", "-1", "not-a-number"])

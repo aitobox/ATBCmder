@@ -29,7 +29,7 @@ from .i18n import tr
 from .theme_manager import ThemeManager
 from .io_worker_pool import get_io_pool, do_isdir
 from atbcmder.utils.path_utils import expand_path
-from atbcmder.utils.qt_utils import is_thread_running
+from atbcmder.utils.qt_utils import is_thread_running, safe_qthread_cleanup
 
 logger = logging.getLogger(__name__)
 
@@ -237,12 +237,7 @@ class IsDirChecker(QThread):
             self.result_ready.emit(self.path, False)
 
     def __del__(self) -> None:
-        try:
-            if is_thread_running(self):
-                self.quit()
-                self.wait(100)
-        except (RuntimeError, TypeError, Exception):
-            pass
+        safe_qthread_cleanup(self, wait_ms=100)
 
 
 class DirectoryLoader(QThread):
@@ -280,13 +275,8 @@ class DirectoryLoader(QThread):
         self._cancelled = True
 
     def __del__(self) -> None:
-        try:
-            if self.isRunning():
-                self._cancelled = True
-                self.quit()
-                self.wait(100)
-        except (RuntimeError, ReferenceError, TypeError):
-            pass
+        self._cancelled = True
+        safe_qthread_cleanup(self, wait_ms=100)
 
     def run(self) -> None:
         if self._cancelled:
@@ -1170,14 +1160,13 @@ class FileSystemModel(QAbstractTableModel):
             pass
 
         if getattr(self, "_tag_loader", None) is not None:
-            try:
-                self._tag_loader.blockSignals(True)
-                if is_thread_running(self._tag_loader):
-                    self._tag_loader.requestInterruption()
-                    self._tag_loader.wait(200)
-            except (TypeError, RuntimeError, Exception):
-                pass
+            tag_loader = self._tag_loader
             self._tag_loader = None
+            try:
+                tag_loader.blockSignals(True)
+            except Exception:
+                pass
+            safe_qthread_cleanup(tag_loader, wait_ms=200)
 
         try:
             self._watcher.blockSignals(True)
@@ -1187,33 +1176,31 @@ class FileSystemModel(QAbstractTableModel):
         except (TypeError, RuntimeError, AttributeError, Exception):
             pass
 
-        if is_thread_running(self._loader):
+        if self._loader is not None:
+            loader = self._loader
+            self._loader = None
             try:
-                self._loader.blockSignals(True)
-                self._loader.cancel()
-                self._loader.wait(200)
-            except (TypeError, RuntimeError, Exception):
+                loader.blockSignals(True)
+                loader.cancel()
+            except Exception:
                 pass
-        self._loader = None
+            safe_qthread_cleanup(loader, wait_ms=200)
 
         for loader in list(self._orphaned_loaders):
-            if is_thread_running(loader):
-                try:
-                    loader.blockSignals(True)
-                    loader.cancel()
-                    loader.wait(200)
-                except (TypeError, RuntimeError, Exception):
-                    pass
+            try:
+                loader.blockSignals(True)
+                loader.cancel()
+            except Exception:
+                pass
+            safe_qthread_cleanup(loader, wait_ms=200)
         self._orphaned_loaders.clear()
 
         for checker in list(self._isdir_checkers):
             try:
                 checker.blockSignals(True)
-                if is_thread_running(checker):
-                    checker.quit()
-                    checker.wait(100)
-            except (TypeError, RuntimeError, Exception):
+            except Exception:
                 pass
+            safe_qthread_cleanup(checker, wait_ms=100)
         self._isdir_checkers.clear()
 
         # Clear large data structures and entry lists to free memory immediately

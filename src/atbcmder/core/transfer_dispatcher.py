@@ -9,6 +9,7 @@ from PySide6.QtCore import QThread, Signal
 from atbcmder.core.file_ops import CopyMoveWorker
 from atbcmder.core.copy_options import CopyOptions, from_config
 from atbcmder.platform.macos_xattr import is_network_filesystem
+from atbcmder.utils.qt_utils import safe_qthread_cleanup
 from atbcmder.worker.ipc_protocol import serialize_ipc_message, deserialize_ipc_message, IPCMessageType
 
 LARGE_FILE_THRESHOLD_BYTES = 100 * 1024 * 1024  # 100 MB
@@ -53,13 +54,15 @@ class ProcessTransferWorker(QThread):
         self._last_emit_time = 0.0
 
     def __del__(self) -> None:
-        """C2-1: Ensure the child subprocess is cleaned up on GC.
+        """C2-1: Ensure the child subprocess is cleaned up on GC and QThread is safe.
 
         If the QThread is garbage-collected before run() finishes (e.g. when
         the caller drops the reference), the Popen child would otherwise become
-        an orphan zombie.  We attempt a graceful SIGTERM then SIGKILL.
+        an orphan zombie. We attempt a graceful SIGTERM then SIGKILL, followed
+        by safe QThread lifecycle cleanup to prevent QThread destroyed while running crashes.
         """
         self._cleanup_process()
+        safe_qthread_cleanup(self, wait_ms=300)
 
     def _cleanup_process(self) -> None:
         """Terminate the child process and reap it, idempotently."""

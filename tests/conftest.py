@@ -47,6 +47,13 @@ from atbcmder.core.config import Config
 import atbcmder.core.config as cfg_mod
 import atbcmder.vfs.vfs_config as vfs_cfg_mod
 from atbcmder.vfs.vfs_config import VFSConfig
+from atbcmder.utils.qt_utils import (
+    install_qthread_lifecycle_safety,
+    safe_qthread_cleanup,
+    reap_orphaned_qthreads,
+)
+
+install_qthread_lifecycle_safety()
 
 logger = logging.getLogger(__name__)
 
@@ -354,6 +361,7 @@ def _cleanup_qthreadpool():
     yield
     from PySide6.QtCore import QThreadPool
     QThreadPool.globalInstance().waitForDone(1000)
+    reap_orphaned_qthreads()
 
 
 @pytest.fixture(autouse=True)
@@ -525,18 +533,12 @@ def _cleanup_main_windows(_mock_qmessagebox):
                     if hasattr(w, "cleanup") and callable(w.cleanup):
                         w.cleanup()
                     for th in w.findChildren(QThread):
-                        if th.isRunning():
-                            if hasattr(th, "cancel") and callable(th.cancel):
-                                th.cancel()
-                            th.requestInterruption()
-                            th.wait(200)
-                            if th.isRunning():
-                                th.terminate()
-                                th.wait(200)
+                        safe_qthread_cleanup(th, wait_ms=200)
                     w.close()
                     w.deleteLater()
                 except Exception:
                     pass
+            reap_orphaned_qthreads()
             app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
             app.processEvents()
             gc.collect()

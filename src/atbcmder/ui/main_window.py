@@ -4089,13 +4089,25 @@ class MainWindow(QMainWindow):
             self.active_panel.path_edit.setFocus()
             self.active_panel.path_edit.selectAll()
 
-    def _sort_active_panel(self, col_index: int) -> None:
-        model = self.active_panel.current_model() if self.active_panel else None
-        if model:
+    def _apply_panel_sort(self, panel, col_index: int, order: Qt.SortOrder | None = None) -> None:
+        if not panel:
+            return
+        model = panel.current_model()
+        if not model:
+            return
+        if order is None:
             order = Qt.SortOrder.AscendingOrder
             if model._sort_col == col_index:
                 order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
-            model.sort(col_index, order)
+        tab = panel.current_tab()
+        if tab and hasattr(tab, "table_view") and tab.table_view:
+            header = tab.table_view.horizontalHeader()
+            if header:
+                header.setSortIndicator(col_index, order)
+        model.sort(col_index, order)
+
+    def _sort_active_panel(self, col_index: int) -> None:
+        self._apply_panel_sort(self.active_panel, col_index)
 
     def cmd_SortByName(self) -> None: self._sort_active_panel(0)
     def cmd_SortByExt(self) -> None: self._sort_active_panel(1)
@@ -4103,54 +4115,49 @@ class MainWindow(QMainWindow):
     def cmd_SortByDate(self) -> None: self._sort_active_panel(3)
     def cmd_SortByAttr(self) -> None: self._sort_active_panel(4)
     def cmd_ReverseOrder(self) -> None:
-        model = self.active_panel.current_model() if self.active_panel else None
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
         if model:
             order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
-            model.sort(model._sort_col, order)
+            self._apply_panel_sort(panel, model._sort_col, order)
 
     def cmd_SetSortMode(self) -> None: pass
     def cmd_UniversalSingleDirectSort(self) -> None: pass
 
     # Panel-specific sorting commands
     def cmd_LeftSortByName(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m: m.sort(0, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.left_panel, 0, Qt.SortOrder.AscendingOrder)
     def cmd_LeftSortByExt(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m: m.sort(1, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.left_panel, 1, Qt.SortOrder.AscendingOrder)
     def cmd_LeftSortBySize(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m: m.sort(2, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.left_panel, 2, Qt.SortOrder.AscendingOrder)
     def cmd_LeftSortByDate(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m: m.sort(3, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.left_panel, 3, Qt.SortOrder.AscendingOrder)
     def cmd_LeftSortByAttr(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m: m.sort(4, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.left_panel, 4, Qt.SortOrder.AscendingOrder)
     def cmd_LeftReverseOrder(self) -> None:
-        m = self.left_panel.current_model() if self.left_panel else None
-        if m:
-            m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+        panel = self.left_panel
+        model = panel.current_model() if panel else None
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            self._apply_panel_sort(panel, model._sort_col, order)
 
     def cmd_RightSortByName(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m: m.sort(0, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.right_panel, 0, Qt.SortOrder.AscendingOrder)
     def cmd_RightSortByExt(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m: m.sort(1, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.right_panel, 1, Qt.SortOrder.AscendingOrder)
     def cmd_RightSortBySize(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m: m.sort(2, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.right_panel, 2, Qt.SortOrder.AscendingOrder)
     def cmd_RightSortByDate(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m: m.sort(3, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.right_panel, 3, Qt.SortOrder.AscendingOrder)
     def cmd_RightSortByAttr(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m: m.sort(4, Qt.SortOrder.AscendingOrder)
+        self._apply_panel_sort(self.right_panel, 4, Qt.SortOrder.AscendingOrder)
     def cmd_RightReverseOrder(self) -> None:
-        m = self.right_panel.current_model() if self.right_panel else None
-        if m:
-            m.sort(m._sort_col, Qt.SortOrder.DescendingOrder if m._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder)
+        panel = self.right_panel
+        model = panel.current_model() if panel else None
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            self._apply_panel_sort(panel, model._sort_col, order)
 
     def cmd_MarkInvert(self) -> None:
         m = self.active_panel.current_model() if self.active_panel else None

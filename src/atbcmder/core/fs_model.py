@@ -595,13 +595,16 @@ class DirectoryLoader(QThread):
             else:
                 full_path = rentry.path
 
+            size = -1 if rentry.is_dir else (rentry.size if rentry.size >= 0 else 0)
             fe = FileEntry.virtual(
                 name=entry_name,
                 path=full_path,
                 is_dir=rentry.is_dir,
-                size=rentry.size if rentry.size >= 0 else 0,
+                size=size,
                 mtime=rentry.mtime or 0.0,
             )
+            fe.mode = getattr(rentry, "mode", 0) or 0
+            fe.is_link = getattr(rentry, "is_link", False)
             entries.append(fe)
 
         entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))

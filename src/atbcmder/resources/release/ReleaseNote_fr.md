@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.3
+CurrentVersion: 2.4.4
 
 Release Note:
 ===========
+
+## 2.4.4 (2026-10-31)
+
+- Sécurisation du cycle de vie des threads QThread et protection contre les crashs GC : Mise en place d'une protection globale du cycle de vie `QThread` fondée sur la résurrection d'objets (PEP 442), éliminant définitivement les crashs fatals `SIGABRT` (« QThread: Destroyed while thread is still running ») causés par la libération prématurée de threads actifs par le ramasse-miettes (GC) ; renforcement des procédures d'arrêt dans `FileSystemModel` avec `safe_qthread_cleanup`
+- Raccourcis globaux sans permission via Carbon et normalisation de la touche Option : Migration complète du moteur de raccourcis globaux macOS vers l'API native Carbon `RegisterEventHotKey`, permettant une utilisation immédiate sans accorder de permissions d'accessibilité dans les Préférences Système ; suppression des conflits de la touche Option (⌥) avec les touches mortes et accents, avec capture en direct et détection de conflits dans les préférences
+- Affichage haute résolution de l'icône du Dock macOS : Correction d'une anomalie rendant l'icône du Dock floue dans les paquets `.app` packagés ; injection directe des ressources haute fidélité via l'API native AppKit `NSApplication.setApplicationIconImage_`, évitant tout sous-échantillonnage indésirable par Qt
+- Rétablissement de la compatibilité macOS 12 (Monterey) et ajustement des dépendances : Ajustement fin des contraintes de versions de PySide6 afin de restaurer et garantir la rétrocompatibilité complète avec macOS 12 (Monterey), assurant une stabilité optimale sur toutes les générations de systèmes
 
 ## 2.4.3 (2026-10-30)
 

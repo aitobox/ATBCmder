@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.3
+CurrentVersion: 2.4.4
 
 Release Note:
 ===========
+
+## 2.4.4 (2026-10-31)
+
+- QThread バックグラウンドスレッドのライフサイクル強化と GC クラッシュ防止：PEP 442 オブジェクト復元機構に基づくグローバルな `QThread` 安全ガードを導入。バックグラウンドスレッド（ディレクトリスキャン、パス確認、ファイル転送）がガベージコレクション（GC）時に早期破棄されて発生する `SIGABRT`（`QThread: Destroyed while thread is still running`）致命的クラッシュを根絶。`FileSystemModel` 等のクリーンアップ処理（`safe_qthread_cleanup`）を強化し、安全な終了を保証
+- macOS Carbon 権限不要グローバルホットキーと Option キーの正規化：macOS のグローバルショートカット実装を刷新し、Carbon `RegisterEventHotKey` ネイティブ API へ移行。「アクセシビリティ」権限をシステム設定で手動付与することなく、インストール直後からグローバルホットキーによる呼び出しが可能に。Option キー（⌥）とデッドキーやアクセント文字の競合を解消し、設定画面でリアルタイム入力検知と競合判定を提供
+- macOS パッケージ版における Dock アイコンの高解像度表示修正：`.app` バンドル実行時に macOS Dock 内のアイコンが Qt のダウンサンプリングによってぼやける不具合を修正。AppKit のネイティブ API 経由で高精細アイコンを直接設定し、くっきりと鮮明な表示を確保
+- macOS 12 (Monterey) 互換性の復元と依存関係の最適化：PySide6 の依存バージョン制約を再調整し、macOS 12 (Monterey) に対する後方互換性を厳密に復元。新旧 macOS 環境での安定した動作とクリーンなビルドを両立
 
 ## 2.4.3 (2026-10-30)
 

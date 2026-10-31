@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.3
+CurrentVersion: 2.4.4
 
 Release Note:
 ===========
+
+## 2.4.4 (2026-10-31)
+
+- QThread 백그라운드 스레드 수명 주기 안전성 강화 및 GC 충돌 방지: PEP 442 객체 부활 메커니즘 기반의 글로벌 `QThread` 안전 가드를 구축하여 백그라운드 작업(디렉터리 로드, 경로 확인, 파일 전송)이 가비지 컬렉션(GC) 도중 조기 소멸되어 발생하던 `SIGABRT`(`QThread: Destroyed while thread is still running`) 치명적 충돌을 원천 차단했습니다. `FileSystemModel` 및 로더의 종료 정리 루틴(`safe_qthread_cleanup`)을 대폭 강화하여 스레드의 안전한 종료를 보장합니다.
+- macOS Carbon 무권한 글로벌 단축키 엔진 및 Option 키 정규화: macOS 글로벌 단축키 구현을 Carbon `RegisterEventHotKey` 네이티브 API로 전면 전환하여, 시스템 설정에서 '손쉬운 사용(Accessibility)' 권한을 별도로 부여하지 않고도 설치 즉시 글로벌 단축키를 사용할 수 있도록 개선했습니다. Option 키(⌥)와 시스템 데드 키, 악센트 문자 입력 간의 제스처 충돌을 해소하고 설정 패널에서 실시간 키 캡처 및 충돌 감지 기능을 제공합니다.
+- macOS 배포 패키지 Dock 고해상도 아이콘 렌더링 수정: `.app` 번들 실행 시 Qt 다운샘플링으로 인해 macOS Dock의 앱 아이콘 가장자리가 흐릿하게 표시되던 문제를 해결했습니다. AppKit 네이티브 인터페이스를 통해 최고 해상도 아이콘을 직접 주입하여 선명한 화질을 보장합니다.
+- macOS 12 (Monterey) 호환성 복원 및 종속성 제약 최적화: PySide6 종속성 버전 범위를 정밀 조정하여 macOS 12 (Monterey)에 대한 하위 호환성을 완벽히 복원하고, 다양한 macOS 버전 환경에서 안정적인 실행과 패키징을 지원합니다.
 
 ## 2.4.3 (2026-10-30)
 

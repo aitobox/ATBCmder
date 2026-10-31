@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.3
+CurrentVersion: 2.4.4
 
 Release Note:
 ===========
+
+## 2.4.4 (2026-10-31)
+
+- QThread 后台线程生命周期安全加固与 GC 崩溃防护：安装全局 `QThread` 生命周期安全防护（基于 PEP 442 对象复活机制），彻底消除后台线程（目录加载、路径探测、文件传输）在垃圾回收（GC）时因 C++ 对象提前销毁引发的 `SIGABRT`（`QThread: Destroyed while thread is still running`）致命崩溃；强化 `FileSystemModel` 等模块的退出清理流程（`safe_qthread_cleanup`），确保所有子线程安全退出
+- macOS Carbon 免权限全局热键引擎与 Option 键规范化：重构 macOS 全局快捷键实现，全面切换为 Carbon `RegisterEventHotKey` 原生系统级 API，无需在系统设置中授予“辅助功能”（Accessibility）隐私权限即可开箱即用全局热键唤醒；彻底解决 Option 键（⌥）与系统死键、重音字符及特殊符号输入的手势冲突，规范修饰键映射并在设置中提供实时捕获与冲突检测
+- macOS 打包程序坞（Dock）高清图标展示修复：修复打包为 `.app` 应用时在程序坞中图标边缘模糊发虚的问题；通过 AppKit 原生接口直接注入高保真图标资产，杜绝 Qt 内部优先降采样至低分辨率导致的画质损失
+- macOS 12 (Monterey) 兼容性恢复与依赖约束优化：精细化调整 PySide6 依赖约束范围，严格恢复并锁定对 macOS 12 (Monterey) 的向下兼容支持，保障跨版本系统的平稳运行与纯净部署
 
 ## 2.4.3 (2026-10-30)
 

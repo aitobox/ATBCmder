@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.3
+CurrentVersion: 2.4.4
 
 Release Note:
 ===========
+
+## 2.4.4 (2026-10-31)
+
+- QThread 背景執行緒生命週期安全加固與 GC 崩潰防護：安裝全域 `QThread` 生命週期安全防護（以 PEP 442 物件復活機制為基礎），徹底消除背景執行緒（目錄載入、路徑探測、檔案傳輸）於記憶體回收（GC）時因 C++ 物件提前解構引發的 `SIGABRT`（`QThread: Destroyed while thread is still running`）致命崩潰；強化 `FileSystemModel` 等模組的結束清理流程（`safe_qthread_cleanup`），確保所有子執行緒安全退出
+- macOS Carbon 免權限全域快速鍵引擎與 Option 鍵規格化：重構 macOS 全域快速鍵架構，全面切換為 Carbon `RegisterEventHotKey` 原生系統級 API，無需於系統設定中授予「輔助使用」（Accessibility）隱私權限即可開箱即用全域快速鍵喚醒；徹底解決 Option 鍵（⌥）與系統死鍵、重音字元及特殊符號輸入的軌跡衝突，規格化輔助按鍵對應並於偏好設定中提供即時擷取與衝突偵測
+- macOS 封裝 Dock 高畫質圖示呈現修復：修復封裝為 `.app` 應用程式時在 Dock 中圖示邊緣模糊失真的問題；透過 AppKit 原生介面直接注入高傳真圖示資產，杜絕 Qt 內部優先降取樣至低解析度導致的畫質減損
+- macOS 12 (Monterey) 相容性恢復與依賴條件最佳化：精細化調整 PySide6 依賴版本限制，嚴格恢復並維持對 macOS 12 (Monterey) 的向下相容支援，保障跨版本系統的平穩運作與純淨部署
 
 ## 2.4.3 (2026-10-30)
 

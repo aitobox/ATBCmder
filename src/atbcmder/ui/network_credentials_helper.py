@@ -1,0 +1,125 @@
+"""
+Helper for pre-flight resolution and prompting of network VFS credentials.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Optional
+
+from PySide6.QtWidgets import QWidget
+
+from ..vfs.base_network import parse_vfs_url
+from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
+from ..vfs.session_cache import VFSSessionCache
+from ..vfs.vfs_manager import _resolve_password, DEFAULT_PORTS
+from .network_password_dialog import NetworkPasswordDialog
+
+logger = logging.getLogger(__name__)
+
+_SUPPORTED_NETWORK_SCHEMES = ("sftp", "ftp", "ftps", "smb", "webdav", "webdavs")
+
+
+def resolve_or_prompt_network_credentials(
+    parent: Optional[QWidget],
+    uri: str,
+    conn_manager: Optional[ConnectionManager] = None,
+) -> tuple[bool, str]:
+    """
+    Check if `uri` belongs to a network VFS requiring credentials.
+
+    If credentials are missing from both Keychain and VFSSessionCache:
+    - Prompts the user with `NetworkPasswordDialog`.
+    - If user enters password, registers it in `VFSSessionCache` (and Keychain if requested).
+    - If user cancels, returns (False, "").
+
+    Returns:
+        (proceed: bool, target_uri: str)
+    """
+    if not uri.startswith("vfs://"):
+        return True, uri
+
+    url_obj = parse_vfs_url(uri)
+    if not url_obj:
+        return True, uri
+
+    scheme = url_obj.scheme.lower()
+    if scheme not in _SUPPORTED_NETWORK_SCHEMES:
+        return True, uri
+
+    # Anonymous FTP or key-only SFTP without password prompt
+    if scheme == "ftp" and url_obj.user in ("anonymous", ""):
+        return True, uri
+
+    host = url_obj.host or ""
+    user = url_obj.user or ""
+    port = url_obj.port or DEFAULT_PORTS.get(scheme, 0)
+
+    # 1. Check if temporary session password or active driver password exists
+    resolved_pwd = _resolve_password(scheme, host, user, port)
+    if resolved_pwd:
+        return True, uri
+
+    # 2. Match against ConnectionManager
+    cm = conn_manager if conn_manager is not None else ConnectionManager()
+    matched_conn: Optional[ConnectionConfig] = None
+    for conn in cm.list_connections():
+        if conn.scheme.lower() != scheme:
+            continue
+        c_host = (conn.host or "").lower()
+        if host and c_host != host.lower():
+            continue
+        if user and conn.user and conn.user != user:
+            continue
+        c_port = conn.port or DEFAULT_PORTS.get(conn.scheme.lower(), 0)
+        req_port = port or DEFAULT_PORTS.get(scheme, 0)
+        if c_port and req_port and c_port != req_port:
+            continue
+        matched_conn = conn
+        break
+
+    if matched_conn:
+        if matched_conn.save_password:
+            saved_pwd = cm.get_password(matched_conn.label)
+            if saved_pwd:
+                return True, uri
+        # If SFTP connection configured with an existing private key and no password needed
+        if scheme == "sftp" and matched_conn.private_key:
+            import os
+            if os.path.isfile(matched_conn.private_key):
+                return True, uri
+
+    # 3. Prompt the user for password
+    dlg_label = matched_conn.label if matched_conn else ""
+    dlg_user = user or (matched_conn.user if matched_conn else "")
+    dlg = NetworkPasswordDialog(
+        parent=parent,
+        label=dlg_label,
+        scheme=scheme,
+        host=host,
+        user=dlg_user,
+        port=port,
+    )
+    if not dlg.exec():
+        # User cancelled
+        return False, ""
+
+    entered_password = dlg.password()
+    entered_user = dlg.username()
+    save_to_keychain = dlg.save_password()
+
+    # Register temporary password in VFSSessionCache for this session
+    VFSSessionCache.register_temp_password(uri, entered_password)
+
+    # If user checked "Remember password in system keychain", persist to ConnectionManager
+    if save_to_keychain and matched_conn:
+        import dataclasses
+        updated_conn = dataclasses.replace(
+            matched_conn,
+            user=entered_user or matched_conn.user,
+            password=entered_password,
+            save_password=True,
+        )
+        cm.update_connection(matched_conn.label, updated_conn)
+
+    return True, uri

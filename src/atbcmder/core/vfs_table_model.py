@@ -127,6 +127,8 @@ class VfsTableModel(QAbstractTableModel):
         self._is_loading: bool = False
         self._fetch_id: int = 0
         self._worker: DirectoryFetchWorker | None = None
+        self._sort_col: int = 0
+        self._sort_order: Qt.SortOrder = Qt.SortOrder.AscendingOrder
 
     @property
     def current_path(self) -> str:
@@ -196,6 +198,7 @@ class VfsTableModel(QAbstractTableModel):
         self.beginResetModel()
         self._entries = entries
         self._current_path = path
+        self._sort_entries()
         self.endResetModel()
 
         self._is_loading = False
@@ -209,6 +212,48 @@ class VfsTableModel(QAbstractTableModel):
         self._is_loading = False
         self.loading_changed.emit(False)
         self.model_error.emit(error_msg)
+
+    def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
+        self._sort_col = column
+        self._sort_order = order
+        self.layoutAboutToBeChanged.emit()
+        self._sort_entries()
+        self.layoutChanged.emit()
+
+    def _sort_entries(self) -> None:
+        reverse = self._sort_order == Qt.SortOrder.DescendingOrder
+        col = self._sort_col
+
+        def _dir_prefix(e: FileEntry) -> int:
+            p = 0 if e.is_dir else 1
+            return (1 - p) if reverse else p
+
+        def key(e: FileEntry):
+            prefix = _dir_prefix(e)
+            if col == 0:  # Name
+                return (prefix, e.name.lower())
+            elif col == 1:  # Size
+                sz = e.size if e.size >= 0 else -1
+                return (prefix, sz, e.name.lower())
+            elif col == 2:  # Ext
+                return (prefix, e.ext, e.name.lower())
+            elif col == 3:  # Date
+                return (prefix, e.mtime, e.name.lower())
+            return (prefix, e.name.lower())
+
+        parent_entry = None
+        rest = []
+        for e in self._entries:
+            if e.name == "..":
+                parent_entry = e
+            else:
+                rest.append(e)
+
+        rest.sort(key=key, reverse=reverse)
+        if parent_entry:
+            self._entries = [parent_entry] + rest
+        else:
+            self._entries = rest
 
     # ------------------------------------------------------------------
     # QAbstractTableModel implementation

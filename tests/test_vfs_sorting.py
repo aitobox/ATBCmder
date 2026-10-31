@@ -38,3 +38,27 @@ def test_network_vfs_sort_by_size_folders_first():
     names = [e.name for e in model.entries]
     # In folders_first mode, sub_dir should be grouped with dirs (after ..) before files zero.txt and big.dat
     assert names == ["..", "sub_dir", "zero.txt", "big.dat"]
+
+
+from atbcmder.core.vfs_table_model import VfsTableModel
+
+def test_vfs_table_model_sort():
+    model = VfsTableModel()
+    model._entries = [
+        FileEntry.virtual("..", is_dir=True, size=-1, mtime=0.0),
+        FileEntry.virtual("zeta.txt", is_dir=False, size=100, mtime=1000.0),
+        FileEntry.virtual("alpha.txt", is_dir=False, size=5000, mtime=500.0),
+        FileEntry.virtual("folder", is_dir=True, size=-1, mtime=2000.0),
+    ]
+
+    # Sort by Name (col 0 in VfsTableModel)
+    model.sort(0, Qt.SortOrder.AscendingOrder)
+    assert [e.name for e in model.entries] == ["..", "folder", "alpha.txt", "zeta.txt"]
+
+    # Sort by Size (col 1 in VfsTableModel: Name=0, Size=1, Ext=2, Date=3)
+    model.sort(1, Qt.SortOrder.AscendingOrder)
+    assert [e.name for e in model.entries] == ["..", "folder", "zeta.txt", "alpha.txt"]
+
+    # Sort by Date (col 3 in VfsTableModel)
+    model.sort(3, Qt.SortOrder.DescendingOrder)
+    assert [e.name for e in model.entries] == ["..", "folder", "zeta.txt", "alpha.txt"]

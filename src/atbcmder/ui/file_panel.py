@@ -96,6 +96,7 @@ class FileTableView(QTableView):
         # Adjust headers
         self.setHorizontalHeader(DividerHeaderView(Qt.Orientation.Horizontal, self))
         header = self.horizontalHeader()
+        header.setSectionsClickable(True)
         header.setSectionsMovable(True)
         header.setStretchLastSection(True)
         header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)

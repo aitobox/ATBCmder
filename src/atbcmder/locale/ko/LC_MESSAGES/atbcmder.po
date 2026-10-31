@@ -22,6 +22,9 @@ msgstr "바이트"
 msgid " ms"
 msgstr " ms"
 
+msgid " s"
+msgstr "초"
+
 msgid "!= Conflict / Skip"
 msgstr "!= 충돌 / 건너뛰기"
 
@@ -990,6 +993,9 @@ msgstr "고급 기능 및 도움말"
 msgid "Advanced Filters"
 msgstr "고급 필터"
 
+msgid "Advanced Settings"
+msgstr "고급 설정"
+
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "고급 기능(아카이브, 검색, 동기화, 네트워크)"
 
@@ -1955,6 +1961,9 @@ msgstr "변경…"
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "문자 인코딩 (클릭하여 다시 열기 또는 저장)"
+
+msgid "Character encoding used for filenames on the remote server"
+msgstr "원격 서버의 파일 이름에 사용할 문자 인코딩"
 
 msgid "Charging"
 msgstr "충전 중"
@@ -3510,6 +3519,9 @@ msgstr "위험"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "어둠"
+
+msgid "Data Mode:"
+msgstr "데이터 모드:"
 
 msgid "Database contains no tables or views."
 msgstr "데이터베이스에는 테이블이나 뷰가 없습니다."
@@ -7619,6 +7631,9 @@ msgstr "네트워크 연결 끊기는 아직 구현되지 않았습니다."
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "이 플랫폼에서는 네트워크 드라이브 연결이 아직 구현되지 않았습니다."
 
+msgid "Network socket timeout in seconds"
+msgstr "네트워크 소켓 제한 시간(초)"
+
 msgid "Network: -"
 msgstr "네트워크: -"
 
@@ -8685,6 +8700,9 @@ msgstr "매개변수:"
 
 msgid "Parent Directory"
 msgstr "상위 디렉터리"
+
+msgid "Passive mode (PASV)"
+msgstr "패시브 모드 (PASV)"
 
 msgid "Password Mismatch"
 msgstr "비밀번호 불일치"
@@ -9916,6 +9934,9 @@ msgstr "SMB 연결에는 경로에 공유 이름이 필요합니다(예: smb://h
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "%s에 대한 SSH 호스트 키가 거부되었습니다. 연결이 중단되었습니다."
+
+msgid "SSL/TLS:"
+msgstr "SSL/TLS:"
 
 msgid "Safe"
 msgstr "안전"
@@ -12567,6 +12588,9 @@ msgstr "바둑판식"
 msgid "Tiled Anti-Copy"
 msgstr "복제 방지(전체 바둑판식)"
 
+msgid "Timeout:"
+msgstr "제한 시간:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "시간 초과"
@@ -13192,6 +13216,9 @@ msgstr "외부 뷰어 사용"
 msgid "Use internal command"
 msgstr "내부 명령 사용"
 
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr "패시브 전송 모드(PASV) 사용, NAT 및 방화벽 환경에 권장"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -13229,6 +13256,9 @@ msgstr "VFS 플러그인 설치는 아직 구현되지 않았습니다."
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "동일한 Apple ID를 사용하는 모든 Mac 장치에 유효합니다."
 
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr "신뢰할 수 있는 인증 기관에 대해 서버 SSL/TLS 인증서 확인"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
 #: src/atbcmder/ui/connection_manager_dialog.py:471
@@ -13258,6 +13288,9 @@ msgstr "체크섬 검증"
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "파일 확인"
+
+msgid "Verify SSL certificate"
+msgstr "SSL 인증서 확인"
 
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/options/page_operations.py:158

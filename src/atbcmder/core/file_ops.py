@@ -1521,6 +1521,7 @@ class VFSDeleteWorker(QThread):
                 self.progress.emit(name, i, total)
 
                 deleted = False
+                last_detail = ""
                 # Attempt deletion via VFSManager fsspec
                 try:
                     vm = VFSManager.get_instance()
@@ -1573,7 +1574,10 @@ class VFSDeleteWorker(QThread):
                                 is_dir = stat_info.is_dir if stat_info else False
                                 ok = False
                                 if is_dir:
-                                    ok = driver.rmdir(url_obj.path)
+                                    if hasattr(driver, "rmtree"):
+                                        ok = driver.rmtree(url_obj.path)
+                                    else:
+                                        ok = driver.rmdir(url_obj.path)
                                 else:
                                     ok = driver.remove(url_obj.path)
                                 if ok:
@@ -1590,11 +1594,19 @@ class VFSDeleteWorker(QThread):
                                             [LogCategory.DELETE],
                                             LogStatus.SUCCESS,
                                         )
+                                else:
+                                    drv_err = getattr(driver, "last_error", "")
+                                    if isinstance(drv_err, str) and drv_err:
+                                        last_detail = drv_err
                     except Exception as fb_ex:
                         logger.debug("VFSSessionCache delete fallback failed: %s", fb_ex)
+                        last_detail = str(fb_ex)
 
                 if not deleted:
-                    errors.append(tr("Failed to delete %s") % path)
+                    msg = tr("Failed to delete %s") % path
+                    if last_detail:
+                        msg = f"{msg}: {last_detail}"
+                    errors.append(msg)
 
             if self._cancelled:
                 self.finished.emit(False, "Cancelled")

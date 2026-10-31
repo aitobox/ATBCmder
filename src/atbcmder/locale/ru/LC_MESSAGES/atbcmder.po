@@ -23,6 +23,9 @@ msgstr "байты"
 msgid " ms"
 msgstr " мс"
 
+msgid " s"
+msgstr " с"
+
 msgid "!= Conflict / Skip"
 msgstr "!= Конфликт/Пропустить"
 
@@ -1022,6 +1025,9 @@ msgstr "Расширенные функции и помощь"
 msgid "Advanced Filters"
 msgstr "Расширенные фильтры"
 
+msgid "Advanced Settings"
+msgstr "Расширенные настройки"
+
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Расширенные функции (архивы, поиск, синхронизация, сеть)"
 
@@ -2020,6 +2026,9 @@ msgstr "Изменить…"
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "Кодировка символов (нажмите, чтобы открыть снова или сохранить)"
+
+msgid "Character encoding used for filenames on the remote server"
+msgstr "Кодировка символов для имен файлов на удаленном сервере"
 
 msgid "Charging"
 msgstr "Зарядка"
@@ -3624,6 +3633,9 @@ msgstr "Опасно"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "Темный"
+
+msgid "Data Mode:"
+msgstr "Режим данных:"
 
 msgid "Database contains no tables or views."
 msgstr "База данных не содержит таблиц и представлений."
@@ -7845,6 +7857,9 @@ msgstr "Отключение сети еще не реализовано."
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "Подключение сетевых дисков не поддерживается на этой платформе."
 
+msgid "Network socket timeout in seconds"
+msgstr "Таймаут сетевого сокета в секундах"
+
 msgid "Network: -"
 msgstr "Сеть: -"
 
@@ -8955,6 +8970,9 @@ msgstr "Параметры:"
 
 msgid "Parent Directory"
 msgstr "Родительский каталог"
+
+msgid "Passive mode (PASV)"
+msgstr "Пассивный режим (PASV)"
 
 msgid "Password Mismatch"
 msgstr "Пароли не совпадают"
@@ -10219,6 +10237,9 @@ msgstr ""
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "Ключ хоста SSH отклонен для %s. Соединение прервано."
+
+msgid "SSL/TLS:"
+msgstr "SSL/TLS:"
 
 msgid "Safe"
 msgstr "Безопасно"
@@ -12968,6 +12989,9 @@ msgstr "Плитка"
 msgid "Tiled Anti-Copy"
 msgstr "Защита от копирования (плиткой)"
 
+msgid "Timeout:"
+msgstr "Таймаут:"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "Таймауты"
@@ -13605,6 +13629,11 @@ msgstr "Использовать внешнее средство просмот�
 msgid "Use internal command"
 msgstr "Использовать внутреннюю команду"
 
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr ""
+"Использовать пассивный режим передачи (PASV), рекомендуется для "
+"NAT и брандмауэров"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -13644,6 +13673,11 @@ msgstr "Установка плагинов VFS еще не реализован
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Действительно для всех ваших устройств Mac с одним Apple ID."
 
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr ""
+"Проверять SSL/TLS-сертификаты сервера через доверенные центры се"
+"ртификации"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
 #: src/atbcmder/ui/connection_manager_dialog.py:471
@@ -13673,6 +13707,9 @@ msgstr "Проверить контрольные суммы"
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "Проверить файл"
+
+msgid "Verify SSL certificate"
+msgstr "Проверять сертификат SSL"
 
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/options/page_operations.py:158

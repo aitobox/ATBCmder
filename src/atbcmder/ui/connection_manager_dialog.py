@@ -22,8 +22,13 @@ from PySide6.QtWidgets import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
-from ..vfs.cloud_auth import CloudAuthManager, get_client_credentials, is_placeholder_credential
-from .network_connection_dialog import CloudOAuthWorker
+from ..vfs.cloud_auth import CloudAuthManager
+from .network_connection_dialog import (
+    CloudOAuthWorker,
+    NetworkConnectionForm,
+    _SCHEME_DEFAULTS,
+    _SCHEME_ICONS,
+)
 from ..core.i18n import safe_tr, tr
 
 
@@ -42,6 +47,10 @@ class _TestWorker(QThread):
         private_key: str = "",
         custom_client_id: str = "",
         custom_client_secret: str = "",
+        verify_ssl: bool = True,
+        passive_mode: bool = True,
+        encoding: str = "utf-8",
+        timeout: int = 15,
         parent_widget=None,
     ) -> None:
         super().__init__()
@@ -50,6 +59,10 @@ class _TestWorker(QThread):
         self._private_key = private_key
         self._custom_client_id = custom_client_id
         self._custom_client_secret = custom_client_secret
+        self._verify_ssl = verify_ssl
+        self._passive_mode = passive_mode
+        self._encoding = encoding
+        self._timeout = timeout
         self._parent_widget = parent_widget
         self._host_key_decision: bool = False
 
@@ -91,6 +104,14 @@ class _TestWorker(QThread):
         if self._password:
             url_obj.password = self._password
         kwargs = {}
+        if url_obj.scheme in ("ftps", "webdavs"):
+            kwargs["verify_ssl"] = self._verify_ssl
+        if url_obj.scheme in ("ftp", "ftps"):
+            kwargs["passive"] = self._passive_mode
+            kwargs["encoding"] = self._encoding
+        if url_obj.scheme not in ("gdrive", "dropbox"):
+            kwargs["timeout"] = self._timeout
+
         if url_obj.scheme == "sftp":
             kwargs["host_key_callback"] = self._host_key_callback
             if self._private_key:
@@ -122,417 +143,37 @@ class _TestWorker(QThread):
 # Edit panel (right side)
 # ---------------------------------------------------------------------------
 
-_SCHEME_DEFAULTS: dict[str, int] = {
-    "ftp":     21,
-    "ftps":    990,
-    "sftp":    22,
-    "smb":     445,
-    "webdav":  80,
-    "webdavs": 443,
-    "gdrive":  0,
-    "dropbox": 0,
-}
-
-_SCHEME_ICONS: dict[str, str] = {
-    "sftp":    "🔐",
-    "ftp":     "📂",
-    "ftps":    "🔒",
-    "smb":     "🖧",
-    "webdav":  "🌐",
-    "webdavs": "🔐",
-    "gdrive":  "☁️",
-    "dropbox": "📦",
-}
-
-
-
-class _EditPanel(QWidget):
+class _EditPanel(NetworkConnectionForm):
     """Form for editing a single connection config."""
 
-    changed = Signal()  # emitted whenever a field changes
-
     def __init__(self, parent: Optional[QWidget] = None) -> None:
-        super().__init__(parent)
-        self.oauth_worker: Optional[CloudOAuthWorker] = None
+        super().__init__(parent=parent, show_title=True)
         self._working_passwords: dict[str, str] = {}
-
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
-
-        title = QLabel(tr("Connection Details"))
-        font = QFont()
-        font.setBold(True)
-        font.setPointSize(11)
-        title.setFont(font)
-        layout.addWidget(title)
-
-        sep = QFrame()
-        sep.setFrameShape(QFrame.Shape.HLine)
-        sep.setFrameShadow(QFrame.Shadow.Sunken)
-        layout.addWidget(sep)
-
-        form = QFormLayout()
-        form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
-
-        self.label_edit = QLineEdit()
-        self.label_edit.setPlaceholderText(tr("My Server  (optional — auto-generated if blank)"))
-        self.label_row_label = QLabel(tr("Label:"))
-        form.addRow(self.label_row_label, self.label_edit)
-
-        self.scheme_combo = QComboBox()
-        self.scheme_combo.addItems(list(_SCHEME_DEFAULTS.keys()))
-        self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
-        self.scheme_row_label = QLabel(tr("Protocol:"))
-        form.addRow(self.scheme_row_label, self.scheme_combo)
-
-        self.host_edit = QLineEdit()
-        self.host_edit.setPlaceholderText(tr("hostname or IP"))
-        self.host_row_label = QLabel(tr("Host:"))
-        form.addRow(self.host_row_label, self.host_edit)
-
-        self.port_edit = QLineEdit()
-        self.port_edit.setPlaceholderText(tr("Default"))
-        self.port_row_label = QLabel(tr("Port:"))
-        form.addRow(self.port_row_label, self.port_edit)
-
-        self.user_edit = QLineEdit()
-        self.user_edit.setPlaceholderText(tr("username"))
-        self.user_edit.textChanged.connect(self._on_user_changed)
-        self.user_row_label = QLabel(tr("Username:"))
-        form.addRow(self.user_row_label, self.user_edit)
-
-        self.pass_edit = QLineEdit()
-        self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
-        self.pass_row_label = QLabel(tr("Password:"))
-        form.addRow(self.pass_row_label, self.pass_edit)
-
-        key_box = QHBoxLayout()
-        self.key_edit = QLineEdit()
-        self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
-        self.key_btn = QPushButton(tr("Browse..."))
-        self.key_btn.clicked.connect(self._browse_private_key)
-        key_box.addWidget(self.key_edit)
-        key_box.addWidget(self.key_btn)
-        self.key_row_label = QLabel(tr("Private Key:"))
-        form.addRow(self.key_row_label, key_box)
-
-        self.path_edit = QLineEdit()
-        self.path_edit.setText("/")
-        self.path_row_label = QLabel(tr("Remote Path:"))
-        form.addRow(self.path_row_label, self.path_edit)
-
-        self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
-        form.addRow("", self.remember_cb)
-
-        # Cloud Drive credentials (placed above OAuth authorization row)
-        self.client_id_edit = QLineEdit()
-        self.client_id_row_label = QLabel(tr("Client ID:"))
-        self.client_secret_edit = QLineEdit()
-        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.client_secret_row_label = QLabel(tr("Client Secret:"))
-        self.oauth_help_label = QLabel()
-        self.oauth_help_label.setOpenExternalLinks(True)
-
-        form.addRow(self.client_id_row_label, self.client_id_edit)
-        form.addRow(self.client_secret_row_label, self.client_secret_edit)
-        form.addRow("", self.oauth_help_label)
-
-        # OAuth UI components for Cloud Drives (placed as the final row of controls)
-        self.oauth_box = QWidget()
-        oauth_layout = QHBoxLayout(self.oauth_box)
-        oauth_layout.setContentsMargins(0, 0, 0, 0)
-        self.oauth_status_label = QLabel(tr("Not Authorized"))
-        self.oauth_btn = QPushButton(tr("Log in with Browser..."))
-        self.oauth_btn.clicked.connect(self._start_oauth_flow)
-        oauth_layout.addWidget(self.oauth_status_label)
-        oauth_layout.addWidget(self.oauth_btn)
-        oauth_layout.addStretch()
-        self.oauth_row_label = QLabel(tr("OAuth:"))
-        form.addRow(self.oauth_row_label, self.oauth_box)
-
-        layout.addLayout(form)
-        layout.addStretch()
-
-        # Connect signals for live URI preview
-        for w in (self.label_edit, self.host_edit, self.port_edit,
-                  self.user_edit, self.pass_edit, self.key_edit, self.path_edit,
-                  self.client_id_edit, self.client_secret_edit):
-            w.textChanged.connect(lambda _: self.changed.emit())
-        self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
-        self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
-
-        self._on_scheme_changed(self.scheme_combo.currentText())
+        self._cm: Optional[ConnectionManager] = None
         self.setEnabled(False)  # disabled until a connection is selected or "New" is clicked
 
-    def _browse_private_key(self) -> None:
-        import os
-        from PySide6.QtWidgets import QFileDialog
-        from atbcmder.utils.path_utils import real_home
-        ssh_dir = os.path.join(real_home(), ".ssh")
-        start_dir = ssh_dir if os.path.exists(ssh_dir) else real_home()
-        path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
-        if path:
-            self.key_edit.setText(path)
-
-    def _on_scheme_changed(self, scheme: str) -> None:
-        is_cloud = (scheme in ("gdrive", "dropbox"))
-        is_sftp = (scheme == "sftp")
-
-        default_port = _SCHEME_DEFAULTS.get(scheme, 0)
-        # Only auto-fill if port is blank or still a recognisable default
-        current = self.port_edit.text().strip()
-        known_defaults = {str(v) for v in _SCHEME_DEFAULTS.values() if v}
-        if not current or current in known_defaults:
-            self.port_edit.setText(str(default_port) if default_port else "")
-
-        self.host_edit.setVisible(not is_cloud)
-        self.host_row_label.setVisible(not is_cloud)
-        self.port_edit.setVisible(not is_cloud)
-        self.port_row_label.setVisible(not is_cloud)
-        self.pass_edit.setVisible(not is_cloud)
-        self.pass_row_label.setVisible(not is_cloud)
-        self.remember_cb.setVisible(not is_cloud)
-
-        self.key_edit.setEnabled(is_sftp)
-        self.key_btn.setEnabled(is_sftp)
-        self.key_row_label.setEnabled(is_sftp)
-        self.key_edit.setVisible(is_sftp)
-        self.key_btn.setVisible(is_sftp)
-        self.key_row_label.setVisible(is_sftp)
-
-        self.oauth_box.setVisible(is_cloud)
-        self.oauth_btn.setVisible(is_cloud)
-        self.oauth_row_label.setVisible(is_cloud)
-        self.client_id_edit.setVisible(is_cloud)
-        self.client_id_row_label.setVisible(is_cloud)
-        self.client_secret_edit.setVisible(is_cloud)
-        self.client_secret_row_label.setVisible(is_cloud)
-        self.oauth_help_label.setVisible(is_cloud)
-
-        if is_cloud:
-            self.user_row_label.setText(tr("Account:"))
-            self.user_edit.setPlaceholderText(tr("Authorized Account Email"))
-            self._update_oauth_status(scheme)
-            if scheme == "gdrive":
-                self.client_id_row_label.setText(tr("Client ID:"))
-                self.client_secret_row_label.setText(tr("Client Secret:"))
-                self.client_id_edit.setPlaceholderText(tr("Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"))
-                self.client_secret_edit.setPlaceholderText(tr("Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"))
-                self.oauth_help_label.setText(
-                    tr('<a href="https://console.cloud.google.com/apis/credentials">Create OAuth 2.0 credentials in Google Cloud Console</a>')
-                )
-                tip = tr(
-                    "Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
-                    "Ensure Google Drive API is enabled in your project;\n"
-                    "Click Create Credentials -> OAuth client ID;\n"
-                    "Select Desktop app as Application type;\n"
-                    "Copy the generated Client ID and Client Secret.\n\n"
-                    "Note: In the browser authorization step, Google will show a security warning. This is normal. Expand options and click 'Continue anyway' to proceed."
-                )
-                self.oauth_help_label.setToolTip(tip)
-                self.client_id_edit.setToolTip(tip)
-                self.client_id_row_label.setToolTip(tip)
-                self.client_secret_edit.setToolTip(tip)
-                self.client_secret_row_label.setToolTip(tip)
-                self.oauth_btn.setToolTip(tip)
-            elif scheme == "dropbox":
-                self.client_id_row_label.setText(tr("App Key:"))
-                self.client_secret_row_label.setText(tr("App Secret:"))
-                self.client_id_edit.setPlaceholderText(tr("Dropbox App Key (or via DROPBOX_APP_KEY)"))
-                self.client_secret_edit.setPlaceholderText(tr("Dropbox App Secret (or via DROPBOX_APP_SECRET)"))
-                self.oauth_help_label.setText(
-                    tr('<a href="https://www.dropbox.com/developers/apps">Create app in Dropbox App Console</a>')
-                )
-                tip = tr(
-                    "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
-                    "Create an app with Scoped access and Full Dropbox access;\n"
-                    "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
-                    "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
-                    "Copy the generated App Key and App Secret."
-                )
-                self.oauth_help_label.setToolTip(tip)
-                self.client_id_edit.setToolTip(tip)
-                self.client_id_row_label.setToolTip(tip)
-                self.client_secret_edit.setToolTip(tip)
-                self.client_secret_row_label.setToolTip(tip)
-                self.oauth_btn.setToolTip(tip)
-            else:
-                self.oauth_help_label.setToolTip("")
-                self.client_id_edit.setToolTip("")
-                self.client_id_row_label.setToolTip("")
-                self.client_secret_edit.setToolTip("")
-                self.client_secret_row_label.setToolTip("")
-                self.oauth_btn.setToolTip("")
-
-            if not self.client_id_edit.text():
-                cid, sec = get_client_credentials(scheme)
-                if not is_placeholder_credential(cid):
-                    self.client_id_edit.setText(cid)
-                    if sec and not is_placeholder_credential(sec):
-                        self.client_secret_edit.setText(sec)
-        else:
-            self.user_row_label.setText(tr("Username:"))
-            self.user_edit.setPlaceholderText(tr("username"))
-            self.oauth_help_label.setToolTip("")
-            self.client_id_edit.setToolTip("")
-            self.client_id_row_label.setToolTip("")
-            self.client_secret_edit.setToolTip("")
-            self.client_secret_row_label.setToolTip("")
-            self.oauth_btn.setToolTip("")
-
-        self.changed.emit()
-
-    def _on_user_changed(self, text: str) -> None:
-        scheme = self.scheme_combo.currentText()
-        if scheme in ("gdrive", "dropbox"):
-            self._update_oauth_status(scheme)
-
-    def _update_oauth_status(self, scheme: str) -> None:
-        user = self.user_edit.text().strip().lower()
-        auth = CloudAuthManager()
-        token = auth.load_tokens(scheme, user) if user else None
-        if token:
-            self.oauth_status_label.setText(tr("✓ Authorized (%s)") % user)
-            self.oauth_btn.setText(tr("Re-authorize..."))
-        else:
-            self.oauth_status_label.setText(tr("Not Authorized"))
-            self.oauth_btn.setText(tr("Log in with Browser..."))
-
-    def _start_oauth_flow(self) -> None:
-        scheme = self.scheme_combo.currentText()
-        custom_cid = self.client_id_edit.text().strip()
-        custom_sec = self.client_secret_edit.text().strip()
-
-        cid, sec = get_client_credentials(scheme, custom_cid, custom_sec)
-        if is_placeholder_credential(cid):
-            if scheme == "gdrive":
-                msg = tr(
-                    "Google Drive requires a registered OAuth 2.0 Client ID.\n\n"
-                    "To authorize access:\n"
-                    "1. Visit Google Cloud Console (https://console.cloud.google.com/apis/credentials)\n"
-                    "2. Create an OAuth 2.0 Client ID for 'Desktop application'\n"
-                    "3. Enable the Google Drive API in your Google Cloud project\n"
-                    "4. Enter your Client ID and Client Secret in the fields below (or export GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your environment)."
-                )
-            else:
-                msg = tr(
-                    "Dropbox requires a registered App Key.\n\n"
-                    "To authorize access:\n"
-                    "1. Visit Dropbox App Console (https://www.dropbox.com/developers/apps)\n"
-                    "2. Create an app with 'Scoped access' and 'Full Dropbox' access\n"
-                    "3. In the Permissions tab, enable: files.metadata.read, files.content.read, files.content.write, account_info.read, then click Submit at the bottom of the page\n"
-                    "4. In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback\n"
-                    "5. Enter your App Key and App Secret in the fields below (or export DROPBOX_APP_KEY and DROPBOX_APP_SECRET in your environment)."
-                )
-            QMessageBox.warning(self, tr("OAuth Credentials Required"), msg)
-            self.client_id_edit.setFocus()
-            return
-
-        # If a previous OAuth flow is still running, stop it before starting a new one.
-        if self.oauth_worker is not None and self.oauth_worker.isRunning():
-            self.oauth_worker.quit()
-            self.oauth_worker.wait(2000)
-
-        self.oauth_btn.setEnabled(False)
-        self.oauth_btn.setText(tr("Waiting for browser authorization..."))
-        if scheme == "gdrive":
-            self.oauth_status_label.setText(tr("Browser opened. If a security warning appears, expand options and click 'Continue anyway'."))
-        elif scheme == "dropbox":
-            self.oauth_status_label.setText(tr("Browser opened. Please grant access in your browser to authorize ATBCmder."))
-        self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
-        self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
-        self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
-        self.oauth_worker.start()
-
-    def _on_oauth_finished(self, success: bool, account: str, error: str) -> None:
-        self.oauth_btn.setEnabled(True)
-        scheme = self.scheme_combo.currentText()
-        if success:
-            self.user_edit.setText(account)
-            self._update_oauth_status(scheme)
-            self.changed.emit()
-            QMessageBox.information(self, tr("Authorization Successful"), tr("Successfully authorized account: %s") % account)
-        else:
-            self._update_oauth_status(scheme)
-            QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
-
-    # --- public API ----------------------------------------------------------
-
     def load(self, conn: ConnectionConfig) -> None:
-        self.label_edit.setText(conn.label)
-        idx = self.scheme_combo.findText(conn.scheme)
-        if idx >= 0:
-            self.scheme_combo.setCurrentIndex(idx)
-        self.host_edit.setText(conn.host)
-        self.port_edit.setText(str(conn.port) if conn.port else "")
-        self.user_edit.setText(conn.user)
+        super().load(conn)
         # Fetch password lazily from keyring (avoids prompt until actually edited/viewed)
-        actual_password = getattr(self, "_cm").get_password(conn.label) if hasattr(self, "_cm") else conn.password
+        cm = getattr(self, "_cm", None)
+        actual_password = cm.get_password(conn.label) if cm is not None else conn.password
         if not actual_password and conn.label in self._working_passwords:
             actual_password = self._working_passwords[conn.label]
         self.pass_edit.setText(actual_password)
-        self.key_edit.setText(getattr(conn, "private_key", "") or "")
         # Fetch cloud credentials lazily from keyring
-        cid, sec = getattr(self, "_cm").get_client_credentials(conn.label) if hasattr(self, "_cm") else ("", "")
+        cid, sec = cm.get_client_credentials(conn.label) if cm is not None else ("", "")
         if not cid:
             cid = getattr(conn, "custom_client_id", "") or ""
         if not sec:
             sec = getattr(conn, "custom_client_secret", "") or ""
         self.client_id_edit.setText(cid)
         self.client_secret_edit.setText(sec)
-        self.path_edit.setText(conn.remote_path or "/")
-        self.remember_cb.setChecked(conn.save_password)
         self._on_scheme_changed(conn.scheme)
         self.setEnabled(True)
 
     def clear(self) -> None:
-        self.label_edit.clear()
-        self.scheme_combo.setCurrentIndex(0)
-        self.host_edit.clear()
-        self.port_edit.setText("22")
-        self.user_edit.clear()
-        self.pass_edit.clear()
-        self.key_edit.clear()
-        self.client_id_edit.clear()
-        self.client_secret_edit.clear()
-        self.path_edit.setText("/")
-        self.remember_cb.setChecked(False)
-        self._on_scheme_changed(self.scheme_combo.currentText())
+        super().clear()
         self.setEnabled(True)
-
-    def build(self) -> ConnectionConfig:
-        port = 0
-        if self.port_edit.text().strip().isdigit():
-            port = int(self.port_edit.text().strip())
-        label = self.label_edit.text().strip()
-        scheme = self.scheme_combo.currentText()
-        is_cloud = scheme in ("gdrive", "dropbox")
-
-        raw_user = self.user_edit.text().strip()
-        user = raw_user.lower() if is_cloud else raw_user
-
-        if not label:
-            if is_cloud:
-                label = f"{scheme.upper()} ({user})"
-            else:
-                host = self.host_edit.text().strip()
-                label = f"{user}@{host}" if user else f"{scheme}://{host}"
-
-        return ConnectionConfig(
-            label=label,
-            scheme=scheme,
-            host=self.host_edit.text().strip(),
-            port=port,
-            user=user,
-            password=self.pass_edit.text(),
-            remote_path=self.path_edit.text().strip() or "/",
-            save_password=self.remember_cb.isChecked(),
-            private_key=self.key_edit.text().strip(),
-            custom_client_id=self.client_id_edit.text().strip(),
-            custom_client_secret=self.client_secret_edit.text().strip(),
-        )
-
 
 
 # ---------------------------------------------------------------------------
@@ -579,11 +220,11 @@ class ConnectionManagerDialog(QDialog):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(4)
 
-        lbl = QLabel(tr("Saved Connections"))
+        self._lbl_saved = QLabel(tr("Saved Connections"))
         font = QFont()
         font.setBold(True)
-        lbl.setFont(font)
-        left_layout.addWidget(lbl)
+        self._lbl_saved.setFont(font)
+        left_layout.addWidget(self._lbl_saved)
 
         self._list = QListWidget()
         self._list.setAlternatingRowColors(True)
@@ -689,6 +330,30 @@ class ConnectionManagerDialog(QDialog):
         self._btn_test.setEnabled(has_selection or self._is_new)
         self._btn_save.setEnabled(has_selection or self._is_new)
         self._btn_connect.setEnabled(has_selection or self._is_new)
+
+    # ------------------------------------------------------------------
+    # Retranslate UI
+    # ------------------------------------------------------------------
+
+    def retranslate_ui(self) -> None:
+        """Update dialog titles and button text when the application language changes."""
+        self.setWindowTitle(tr("Manage Network Connections"))
+        if hasattr(self, "_lbl_saved"):
+            self._lbl_saved.setText(tr("Saved Connections"))
+        self._btn_new.setText(tr("➕ New"))
+        self._btn_new.setToolTip(tr("Add a new connection"))
+        self._btn_dup.setText(tr("⧉ Duplicate"))
+        self._btn_dup.setToolTip(tr("Duplicate selected connection"))
+        self._btn_delete.setText(tr("🗑 Delete"))
+        self._btn_delete.setToolTip(tr("Delete selected connection"))
+        self._btn_test.setText(tr("🔍 Test Connection"))
+        self._btn_save.setText(tr("💾 Save"))
+        self._btn_save.setToolTip(tr("Save changes to this connection"))
+        self._btn_connect.setText(tr("🔗 Connect"))
+        self._btn_connect.setToolTip(tr("Save and connect to this server"))
+        self._btn_cancel.setText(tr("Close"))
+        if hasattr(self, "_edit"):
+            self._edit.retranslate_ui()
 
     # ------------------------------------------------------------------
     # Slots: list
@@ -847,6 +512,10 @@ class ConnectionManagerDialog(QDialog):
             private_key=cfg.private_key,
             custom_client_id=cfg.custom_client_id,
             custom_client_secret=cfg.custom_client_secret,
+            verify_ssl=cfg.verify_ssl,
+            passive_mode=cfg.passive_mode,
+            encoding=cfg.encoding,
+            timeout=cfg.timeout,
             parent_widget=self,
         )
         self._test_worker.done.connect(self._on_test_done)
@@ -878,9 +547,11 @@ class ConnectionManagerDialog(QDialog):
         self.accept()
 
     def closeEvent(self, event) -> None:
-        """Stop running OAuth worker on dialog close to prevent loopback server leak."""
+        """Stop running OAuth and Test workers on dialog close to prevent leaks and dangling callbacks."""
         if hasattr(self, "_edit") and self._edit.oauth_worker is not None and self._edit.oauth_worker.isRunning():
             self._edit.oauth_worker.quit()
             self._edit.oauth_worker.wait(2000)
+        if getattr(self, "_test_worker", None) is not None and self._test_worker.isRunning():
+            self._test_worker.quit()
+            self._test_worker.wait(2000)
         super().closeEvent(event)
-

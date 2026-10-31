@@ -35,3 +35,9 @@ class VFSPermissionError(VFSError):
 class VFSOperationError(VFSError):
     """Raised when a remote file operation (read/write/delete/rename) fails."""
     pass
+
+
+class VFSTransferCancelledError(VFSError):
+    """Raised inside a progress_callback when the user cancels a transfer mid-stream."""
+    pass
+

@@ -108,8 +108,15 @@ def resolve_or_prompt_network_credentials(
     entered_user = dlg.username()
     save_to_keychain = dlg.save_password()
 
+    target_uri = uri
+    if entered_user and entered_user != url_obj.user:
+        import dataclasses
+        target_uri = dataclasses.replace(url_obj, user=entered_user).uri
+
     # Register temporary password in VFSSessionCache for this session
-    VFSSessionCache.register_temp_password(uri, entered_password)
+    VFSSessionCache.register_temp_password(target_uri, entered_password)
+    if target_uri != uri:
+        VFSSessionCache.register_temp_password(uri, entered_password)
 
     # If user checked "Remember password in system keychain", persist to ConnectionManager
     if save_to_keychain and matched_conn:
@@ -122,4 +129,4 @@ def resolve_or_prompt_network_credentials(
         )
         cm.update_connection(matched_conn.label, updated_conn)
 
-    return True, uri
+    return True, target_uri

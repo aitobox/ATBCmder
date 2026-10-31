@@ -13,6 +13,7 @@ import time
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from atbcmder.vfs.exceptions import VFSTransferCancelledError
 
 logger = logging.getLogger(__name__)
 
@@ -45,12 +46,24 @@ def _handle_ftp_errors(func: F) -> F:
 class FTPVFS(BaseNetworkVFS):
     """FTP/FTPS VFS driver backed by ftplib."""
 
-    def __init__(self, url: VFSURL, password: str = "", tls: bool = False, passive: bool = True) -> None:
+    def __init__(
+        self,
+        url: VFSURL,
+        password: str = "",
+        tls: bool = False,
+        passive: bool = True,
+        encoding: str = "utf-8",
+        timeout: int = 0,
+        verify_ssl: bool = True,
+    ) -> None:
         super().__init__(url, password)
+        if timeout > 0:
+            self.CONNECT_TIMEOUT = timeout
         self._tls = tls or (url.scheme == "ftps")
         self._passive = passive
+        self._verify_ssl = verify_ssl
         self._ftp: ftplib.FTP | ftplib.FTP_TLS | None = None
-        self._encoding: str = "utf-8"
+        self._encoding: str = encoding or "utf-8"
 
     def _set_encoding(self, encoding: str) -> None:
         self._encoding = encoding
@@ -80,7 +93,11 @@ class FTPVFS(BaseNetworkVFS):
     def connect(self) -> bool:
         try:
             if self._tls:
-                self._ftp = ftplib.FTP_TLS()
+                import ssl
+                ctx = None
+                if not self._verify_ssl:
+                    ctx = ssl._create_unverified_context()
+                self._ftp = ftplib.FTP_TLS(context=ctx) if ctx else ftplib.FTP_TLS()
             else:
                 self._ftp = ftplib.FTP()
             self._ftp.connect(self._url.host, self._port, timeout=self.CONNECT_TIMEOUT)
@@ -328,6 +345,15 @@ class FTPVFS(BaseNetworkVFS):
                 with open(local_path, "wb") as f:
                     self._ftp.retrbinary(f"RETR {remote_path}", _write_chunk)
                 return True
+            except VFSTransferCancelledError:
+                self.last_error = "Cancelled"
+                self.close()
+                if os.path.exists(local_path):
+                    try:
+                        os.unlink(local_path)
+                    except OSError:
+                        pass
+                return False
             except (ftplib.error_perm, UnicodeError) as exc:
                 last_exc = exc
                 logger.debug("FTP download retry with encoding %s for %s: %s", enc, remote_path, exc)
@@ -337,6 +363,11 @@ class FTPVFS(BaseNetworkVFS):
             except Exception as exc:
                 last_exc = exc
                 break
+        if os.path.exists(local_path):
+            try:
+                os.unlink(local_path)
+            except OSError:
+                pass
         if last_exc:
             self.last_error = str(last_exc)
         return False
@@ -379,6 +410,10 @@ class FTPVFS(BaseNetworkVFS):
                     reader = _ProgressReader(f, total_size, progress_callback)
                     self._ftp.storbinary(f"STOR {remote_path}", reader)
                 return True
+            except VFSTransferCancelledError:
+                self.last_error = "Cancelled"
+                self.close()
+                return False
             except (ftplib.error_perm, UnicodeError) as exc:
                 last_exc = exc
                 logger.debug("FTP upload retry with encoding %s for %s: %s", enc, remote_path, exc)

@@ -147,25 +147,99 @@ AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 class VFSDownloadWorker(QThread):
     """Background thread worker for downloading a remote VFS file to a local temp path."""
     finished_signal = Signal(bool, str)
+    progress_signal = Signal(str, int, int)
 
-    def __init__(self, driver: BaseNetworkVFS, remote_path: str, local_path: str, parent=None) -> None:
+    def __init__(self, driver: BaseNetworkVFS | None, remote_path: str, local_path: str, parent=None, vfs_uri: str = "") -> None:
         super().__init__(parent)
         self.driver = driver
         self.remote_path = remote_path
         self.local_path = local_path
+        self.vfs_uri = vfs_uri
         self.success = False
+        self.cancelled = False
         self.error_msg = ""
 
+    def cancel(self) -> None:
+        self.cancelled = True
+
     def run(self) -> None:
+        from atbcmder.vfs.exceptions import VFSTransferCancelledError
+        from atbcmder.core.stream_copy_worker import CancelledError
+        filename = os.path.basename(self.remote_path.rstrip("/")) or self.remote_path
         try:
-            ok = self.driver.download(self.remote_path, self.local_path)
-            if ok:
+            if self.driver is None and self.vfs_uri:
+                self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
+
+            if self.driver is not None:
+                def _drv_cb(transferred: int, total: int) -> None:
+                    if self.cancelled:
+                        raise VFSTransferCancelledError("Cancelled")
+                    if total > 0:
+                        pct = min(100, int((transferred * 100) / total))
+                        self.progress_signal.emit(filename, pct, 100)
+                    else:
+                        self.progress_signal.emit(filename, 0, 0)
+
+                try:
+                    ok = self.driver.download(self.remote_path, self.local_path, progress_callback=_drv_cb)
+                except TypeError:
+                    ok = self.driver.download(self.remote_path, self.local_path)
+                except VFSTransferCancelledError:
+                    ok = False
+
+                if self.cancelled:
+                    if os.path.exists(self.local_path):
+                        try:
+                            os.unlink(self.local_path)
+                        except OSError:
+                            pass
+                    self.success = False
+                    self.error_msg = "Cancelled"
+                    self.finished_signal.emit(False, "Cancelled")
+                    return
+
+                if ok:
+                    self.success = True
+                    self.finished_signal.emit(True, "")
+                else:
+                    self.success = False
+                    self.error_msg = getattr(self.driver, "last_error", "") or (tr("Failed to download remote file: %s") % self.remote_path)
+                    self.finished_signal.emit(False, self.error_msg)
+                return
+
+            # Fallback to VFSManager streaming if driver not available
+            if self.vfs_uri:
+                from atbcmder.vfs.vfs_manager import VFSManager
+                from atbcmder.core.stream_copy_worker import stream_copy_file
+                vm = VFSManager.get_instance()
+                fs, clean_path = vm.get_fs(self.vfs_uri)
+                try:
+                    total_bytes = int(fs.size(clean_path) or 0)
+                except Exception:
+                    total_bytes = 0
+                copied_bytes = 0
+
+                def _on_chunk(delta: int) -> None:
+                    nonlocal copied_bytes
+                    if self.cancelled:
+                        raise CancelledError("Cancelled")
+                    copied_bytes += delta
+                    if total_bytes > 0:
+                        pct = min(100, int((copied_bytes * 100) / total_bytes))
+                        self.progress_signal.emit(filename, pct, 100)
+                    else:
+                        self.progress_signal.emit(filename, 0, 0)
+
+                stream_copy_file(fs, clean_path, vm._local_fs, self.local_path, progress_callback=_on_chunk)
+                if self.cancelled:
+                    raise CancelledError("Cancelled")
                 self.success = True
                 self.finished_signal.emit(True, "")
-            else:
-                self.success = False
-                self.error_msg = tr("Failed to download remote file: %s") % self.remote_path
-                self.finished_signal.emit(False, self.error_msg)
+                return
+
+            self.success = False
+            self.error_msg = tr("Could not connect to network share.")
+            self.finished_signal.emit(False, self.error_msg)
         except Exception as e:
             self.success = False
             self.error_msg = str(e)
@@ -175,25 +249,92 @@ class VFSDownloadWorker(QThread):
 class VFSUploadWorker(QThread):
     """Background thread worker for uploading a local temp file back to a remote VFS path."""
     finished_signal = Signal(bool, str)
+    progress_signal = Signal(str, int, int)
 
-    def __init__(self, driver: BaseNetworkVFS, local_path: str, remote_path: str, parent=None) -> None:
+    def __init__(self, driver: BaseNetworkVFS | None, local_path: str, remote_path: str, parent=None, vfs_uri: str = "") -> None:
         super().__init__(parent)
         self.driver = driver
         self.local_path = local_path
         self.remote_path = remote_path
+        self.vfs_uri = vfs_uri
         self.success = False
+        self.cancelled = False
         self.error_msg = ""
 
+    def cancel(self) -> None:
+        self.cancelled = True
+
     def run(self) -> None:
+        from atbcmder.vfs.exceptions import VFSTransferCancelledError
+        from atbcmder.core.stream_copy_worker import CancelledError
+        filename = os.path.basename(self.remote_path.rstrip("/")) or self.remote_path
         try:
-            ok = self.driver.upload(self.local_path, self.remote_path)
-            if ok:
+            total_bytes = os.path.getsize(self.local_path) if os.path.exists(self.local_path) else 0
+            if self.driver is None and self.vfs_uri:
+                self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
+
+            if self.driver is not None:
+                def _drv_cb(transferred: int, total: int) -> None:
+                    if self.cancelled:
+                        raise VFSTransferCancelledError("Cancelled")
+                    tot = total if total > 0 else total_bytes
+                    if tot > 0:
+                        pct = min(100, int((transferred * 100) / tot))
+                        self.progress_signal.emit(filename, pct, 100)
+                    else:
+                        self.progress_signal.emit(filename, 0, 0)
+
+                try:
+                    ok = self.driver.upload(self.local_path, self.remote_path, progress_callback=_drv_cb)
+                except TypeError:
+                    ok = self.driver.upload(self.local_path, self.remote_path)
+                except VFSTransferCancelledError:
+                    ok = False
+
+                if self.cancelled:
+                    self.success = False
+                    self.error_msg = "Cancelled"
+                    self.finished_signal.emit(False, "Cancelled")
+                    return
+
+                if ok:
+                    self.success = True
+                    self.finished_signal.emit(True, "")
+                else:
+                    self.success = False
+                    self.error_msg = getattr(self.driver, "last_error", "") or (tr("Failed to upload file to remote server: %s") % self.remote_path)
+                    self.finished_signal.emit(False, self.error_msg)
+                return
+
+            # Fallback to VFSManager streaming if driver not available
+            if self.vfs_uri:
+                from atbcmder.vfs.vfs_manager import VFSManager
+                from atbcmder.core.stream_copy_worker import stream_copy_file
+                vm = VFSManager.get_instance()
+                fs, clean_path = vm.get_fs(self.vfs_uri)
+                copied_bytes = 0
+
+                def _on_chunk(delta: int) -> None:
+                    nonlocal copied_bytes
+                    if self.cancelled:
+                        raise CancelledError("Cancelled")
+                    copied_bytes += delta
+                    if total_bytes > 0:
+                        pct = min(100, int((copied_bytes * 100) / total_bytes))
+                        self.progress_signal.emit(filename, pct, 100)
+                    else:
+                        self.progress_signal.emit(filename, 0, 0)
+
+                stream_copy_file(vm._local_fs, self.local_path, fs, clean_path, progress_callback=_on_chunk)
+                if self.cancelled:
+                    raise CancelledError("Cancelled")
                 self.success = True
                 self.finished_signal.emit(True, "")
-            else:
-                self.success = False
-                self.error_msg = tr("Failed to upload file to remote server: %s") % self.remote_path
-                self.finished_signal.emit(False, self.error_msg)
+                return
+
+            self.success = False
+            self.error_msg = tr("Could not connect to network share.")
+            self.finished_signal.emit(False, self.error_msg)
         except Exception as e:
             self.success = False
             self.error_msg = str(e)
@@ -3710,49 +3851,52 @@ class MainWindow(QMainWindow):
             self._show_editor(editor)
 
     def _download_vfs_temp(self, vfs_path: str) -> str | None:
-        """Download a remote VFS file to a local temporary file asynchronously via VFSManager or QThread worker."""
-        try:
-            from atbcmder.vfs.vfs_manager import VFSManager
-            from atbcmder.core.stream_copy_worker import stream_copy_file
-            vm = VFSManager.get_instance()
-            fs, clean_path = vm.get_fs(vfs_path)
-            ext = Path(clean_path).suffix
-            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
-            tmp_path = tmp.name
-            tmp.close()
-            stream_copy_file(fs, clean_path, vm._local_fs, tmp_path)
-            return tmp_path
-        except Exception as ex:
-            logger.debug("VFSManager download_vfs_temp failed, falling back to driver: %s", ex)
-
+        """Download a remote VFS file to a local temporary file asynchronously with a progress & cancel dialog."""
         url_obj = parse_vfs_url(vfs_path)
+        parent_widget = self if isinstance(self, QWidget) else None
         if not url_obj:
-            QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            QMessageBox.critical(parent_widget, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
             return None
 
-        driver = VFSSessionCache.get_or_connect(vfs_path)
-        if not driver:
-            QMessageBox.critical(self, tr("Error"), tr("Could not connect to network share."))
-            return None
+        driver = None
+        try:
+            driver = VFSSessionCache.get_or_connect(vfs_path)
+        except Exception:
+            driver = None
 
-        ext = Path(url_obj.path).suffix
+        remote_subpath = url_obj.path or "/"
+        ext = Path(remote_subpath).suffix
         try:
             tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
             tmp_path = tmp.name
             tmp.close()
 
-            worker = VFSDownloadWorker(driver, url_obj.path, tmp_path, self)
-            loop = QEventLoop(self)
+            dlg = FileOpProgressDialog(tr("Downloading Remote File"), parent_widget)
+            worker = VFSDownloadWorker(driver, remote_subpath, tmp_path, parent_widget, vfs_uri=vfs_path)
+            loop = QEventLoop(parent_widget)
+
+            worker.progress_signal.connect(dlg.update_progress)
+            dlg.cancel_requested.connect(worker.cancel)
             worker.finished_signal.connect(lambda ok, err: loop.quit())
 
-            self.setCursor(Qt.CursorShape.WaitCursor)
+            dlg.show()
             try:
                 worker.start()
-                loop.exec()
+                if worker.isRunning():
+                    loop.exec()
                 worker.wait()
             finally:
-                self.setCursor(Qt.CursorShape.ArrowCursor)
+                dlg.close()
+                _safe_delete_later(dlg)
                 _safe_delete_later(worker)
+
+            if worker.cancelled:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        pass
+                return None
 
             if not worker.success:
                 if os.path.exists(tmp_path):
@@ -3760,59 +3904,60 @@ class MainWindow(QMainWindow):
                         os.unlink(tmp_path)
                     except OSError:
                         pass
-                QMessageBox.critical(self, tr("Download Error"), worker.error_msg or tr("Failed to download remote file."))
+                QMessageBox.critical(parent_widget, tr("Download Error"), worker.error_msg or tr("Failed to download remote file."))
                 return None
 
             return tmp_path
         except Exception as e:
-            self.setCursor(Qt.CursorShape.ArrowCursor)
-            QMessageBox.critical(self, tr("Download Error"), str(e))
+            QMessageBox.critical(parent_widget, tr("Download Error"), str(e))
             return None
 
     def _upload_vfs_temp(self, vfs_path: str, local_path: str) -> bool:
-        """Upload a local temporary file back to a remote VFS path asynchronously via VFSManager or QThread worker."""
-        try:
-            from atbcmder.vfs.vfs_manager import VFSManager
-            from atbcmder.core.stream_copy_worker import stream_copy_file
-            vm = VFSManager.get_instance()
-            fs, clean_path = vm.get_fs(vfs_path)
-            stream_copy_file(vm._local_fs, local_path, fs, clean_path)
-            return True
-        except Exception as ex:
-            logger.debug("VFSManager upload_vfs_temp failed, falling back to driver: %s", ex)
-
+        """Upload a local temporary file back to a remote VFS path asynchronously with a progress & cancel dialog."""
         url_obj = parse_vfs_url(vfs_path)
+        parent_widget = self if isinstance(self, QWidget) else None
         if not url_obj:
-            QMessageBox.critical(self, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            QMessageBox.critical(parent_widget, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
             return False
 
-        driver = VFSSessionCache.get_or_connect(vfs_path)
-        if not driver:
-            QMessageBox.critical(self, tr("Error"), tr("Could not connect to network share."))
-            return False
-
+        driver = None
         try:
-            worker = VFSUploadWorker(driver, local_path, url_obj.path, self)
-            loop = QEventLoop(self)
+            driver = VFSSessionCache.get_or_connect(vfs_path)
+        except Exception:
+            driver = None
+
+        remote_subpath = url_obj.path or "/"
+        try:
+            dlg = FileOpProgressDialog(tr("Uploading Remote File"), parent_widget)
+            worker = VFSUploadWorker(driver, local_path, remote_subpath, parent_widget, vfs_uri=vfs_path)
+            loop = QEventLoop(parent_widget)
+
+            worker.progress_signal.connect(dlg.update_progress)
+            dlg.cancel_requested.connect(worker.cancel)
             worker.finished_signal.connect(lambda ok, err: loop.quit())
 
-            self.setCursor(Qt.CursorShape.WaitCursor)
+            dlg.show()
             try:
                 worker.start()
-                loop.exec()
+                if worker.isRunning():
+                    loop.exec()
                 worker.wait()
             finally:
-                self.setCursor(Qt.CursorShape.ArrowCursor)
+                dlg.close()
+                _safe_delete_later(dlg)
                 _safe_delete_later(worker)
 
+            if worker.cancelled:
+                return False
+
             if not worker.success:
-                QMessageBox.critical(self, tr("Upload Error"), worker.error_msg or tr("Failed to upload remote file."))
+                QMessageBox.critical(parent_widget, tr("Upload Error"), worker.error_msg or tr("Failed to upload remote file."))
                 return False
 
             return True
         except Exception as e:
-            self.setCursor(Qt.CursorShape.ArrowCursor)
-            QMessageBox.critical(self, tr("Upload Error"), str(e))
+            parent_widget = self if isinstance(self, QWidget) else None
+            QMessageBox.critical(parent_widget, tr("Upload Error"), str(e))
             return False
 
     def _open_vfs_file(self, vfs_path: str) -> None:
@@ -6957,15 +7102,24 @@ class MainWindow(QMainWindow):
             conns = []
 
         if not conns:
-            empty = QAction(tr("(No saved connections)"), self)
+            empty = QAction(tr("(No saved connections)"), menu)
             empty.setEnabled(False)
             menu.addAction(empty)
         else:
             for conn in conns:
                 label = conn.label or f"{conn.scheme}://{conn.host}"
-                icon_map = {"sftp": "🔐", "ftp": "📂", "smb": "🖧", "webdav": "🌐", "gdrive": "☁️"}
+                icon_map = {
+                    "sftp": "🔐",
+                    "ftp": "📂",
+                    "ftps": "🔒",
+                    "smb": "🖧",
+                    "webdav": "🌐",
+                    "webdavs": "🔐",
+                    "gdrive": "☁️",
+                    "dropbox": "📦",
+                }
                 icon = icon_map.get(conn.scheme, "🔌")
-                act = QAction(f"{icon} {label}", self)
+                act = QAction(f"{icon} {label}", menu)
                 act.setToolTip(conn.uri)
                 act.triggered.connect(
                     lambda checked=False, uri=conn.uri: self._navigate_vfs(uri)

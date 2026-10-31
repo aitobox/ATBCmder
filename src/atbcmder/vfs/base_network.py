@@ -219,6 +219,28 @@ class BaseNetworkVFS(ABC):
         """Remove a remote file."""
         ...
 
+    def rmtree(self, path: str) -> bool:
+        """Recursively remove a remote directory or file."""
+        if self._url.scheme in ("gdrive", "dropbox"):
+            return self.remove(path)
+        st = self.stat(path)
+        if not st:
+            return False
+        if not st.is_dir:
+            return self.remove(path)
+        entries = self.listdir(path)
+        for entry in entries:
+            if entry.name in (".", ".."):
+                continue
+            child_path = entry.path or f"{path.rstrip('/')}/{entry.name}"
+            if entry.is_dir:
+                if not self.rmtree(child_path):
+                    return False
+            else:
+                if not self.remove(child_path):
+                    return False
+        return self.rmdir(path)
+
     @abstractmethod
     def mkdir(self, path: str) -> bool:
         """Create a remote directory."""

@@ -18,6 +18,7 @@ from typing import Optional, Callable
 logger = logging.getLogger(__name__)
 
 from .base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from .exceptions import VFSTransferCancelledError
 
 
 class SambaMounter(BaseNetworkVFS):
@@ -262,7 +263,16 @@ class SambaMounter(BaseNetworkVFS):
                     progress_callback(transferred, total)
             shutil.copystat(source_path, local_path)
             return True
-        except OSError:
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            if os.path.exists(local_path):
+                try:
+                    os.unlink(local_path)
+                except OSError:
+                    pass
+            return False
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
     def upload(
@@ -288,7 +298,16 @@ class SambaMounter(BaseNetworkVFS):
                     progress_callback(transferred, total)
             shutil.copystat(local_path, dest_path)
             return True
-        except OSError:
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            if os.path.exists(dest_path):
+                try:
+                    os.unlink(dest_path)
+                except OSError:
+                    pass
+            return False
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
 
@@ -297,7 +316,8 @@ class SambaMounter(BaseNetworkVFS):
         try:
             os.rmdir(local_path)
             return True
-        except OSError:
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
     def remove(self, path: str) -> bool:
@@ -305,7 +325,8 @@ class SambaMounter(BaseNetworkVFS):
         try:
             os.unlink(local_path)
             return True
-        except OSError:
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
     def mkdir(self, path: str) -> bool:
@@ -313,7 +334,8 @@ class SambaMounter(BaseNetworkVFS):
         try:
             os.mkdir(local_path)
             return True
-        except OSError:
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
     def rename(self, old_path: str, new_path: str) -> bool:
@@ -322,7 +344,8 @@ class SambaMounter(BaseNetworkVFS):
         try:
             os.rename(old_local, new_local)
             return True
-        except OSError:
+        except OSError as exc:
+            self.last_error = str(exc)
             return False
 
     def local_path(self, remote_path: str) -> Optional[str]:

@@ -480,6 +480,11 @@ class GDriveVFS(BaseNetworkVFS):
                 return True
             except Exception as ex:
                 self.last_error = str(ex)
+                if os.path.exists(local_path):
+                    try:
+                        os.unlink(local_path)
+                    except OSError:
+                        pass
                 return False
 
     def upload(

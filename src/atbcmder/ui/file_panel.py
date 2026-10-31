@@ -2468,8 +2468,23 @@ class FilePanel(QWidget):
             if not filename:
                 return
             if model.current_path.startswith("vfs://"):
-                from atbcmder.vfs.vfs_manager import join_vfs_uri
+                from atbcmder.vfs.vfs_manager import VFSManager, join_vfs_uri
                 filepath = join_vfs_uri(model.current_path, filename)
+                try:
+                    vm = VFSManager.get_instance()
+                    fs, clean_path = vm.get_fs(filepath)
+                    if fs.isdir(clean_path):
+                        QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
+                        return
+                    if not fs.exists(clean_path):
+                        with fs.open(clean_path, "wb") as f:
+                            f.write(b"")
+                except Exception as e:
+                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    return
+                model.refresh()
+                model.request_focus(filename)
+                return
             else:
                 filepath = os.path.join(model.current_path, filename)
 

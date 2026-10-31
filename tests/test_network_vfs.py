@@ -320,7 +320,7 @@ class TestVFSCacheSync:
             cache.disconnect("vfs://sftp://alice@host.com:22/home")
 
         assert mock_driver.close.called
-        mock_vm.remove_from_cache.assert_called_once_with("vfs://sftp://alice@host.com:22/home")
+        mock_vm.remove_from_cache.assert_called_once_with("vfs://sftp://alice@host.com:22/home", _from_session=True)
         mock_vm.close_archives_backed_by.assert_called_once_with("vfs://sftp://alice@host.com:22/home")
 
     def test_close_all_clears_vfs_manager(self):

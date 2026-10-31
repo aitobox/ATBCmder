@@ -19,6 +19,7 @@ import posixpath
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from atbcmder.vfs.exceptions import VFSTransferCancelledError
 from atbcmder.core.i18n import tr
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,76 @@ def _default_host_key_callback(hostname: str, fingerprint: str, key_type: str) -
         hostname, key_type, fingerprint,
     )
     return False
+
+
+_ui_host_key_bridge = None
+
+
+def get_ui_host_key_callback() -> HostKeyCallback:
+    """Return a thread-safe Qt confirmation callback when QApplication is active with a UI,
+    falling back to _default_host_key_callback in headless/test environments.
+    """
+    global _ui_host_key_bridge
+    try:
+        import os
+        import threading
+        from PySide6.QtCore import QObject, Qt, QThread, Signal
+        from PySide6.QtWidgets import QApplication, QMessageBox
+
+        app = QApplication.instance()
+        if app is None or os.environ.get("PYTEST_CURRENT_TEST"):
+            return _default_host_key_callback
+
+        if _ui_host_key_bridge is None:
+            class _HostKeyBridge(QObject):
+                confirm_signal = Signal(str, str, str)
+
+                def __init__(self) -> None:
+                    super().__init__()
+                    self.decision = False
+                    self._event = threading.Event()
+                    self.moveToThread(app.thread())
+                    self.confirm_signal.connect(
+                        self._on_confirm_main,
+                        Qt.ConnectionType.BlockingQueuedConnection,
+                    )
+
+                def _PromptDialog(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+                    msg = tr(
+                        "The authenticity of host '{host}' cannot be established.\n\n"
+                        "Key type: {key_type}\n"
+                        "Fingerprint: {fp}\n\n"
+                        "Do you want to connect and trust this host?\n"
+                        "The key will be saved to ~/.ssh/known_hosts."
+                    ).format(host=hostname, key_type=key_type, fp=fingerprint)
+                    parent = QApplication.activeWindow()
+                    ret = QMessageBox.question(
+                        parent,
+                        tr("Unknown SSH Host Key"),
+                        msg,
+                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                        QMessageBox.StandardButton.No,
+                    )
+                    return ret == QMessageBox.StandardButton.Yes
+
+                def _on_confirm_main(self, hostname: str, fingerprint: str, key_type: str) -> None:
+                    self.decision = self._PromptDialog(hostname, fingerprint, key_type)
+                    self._event.set()
+
+                def ask(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+                    if QThread.currentThread() == app.thread():
+                        return self._PromptDialog(hostname, fingerprint, key_type)
+                    self._event.clear()
+                    self.confirm_signal.emit(hostname, fingerprint, key_type)
+                    self._event.wait(timeout=300)
+                    return self.decision
+
+            _ui_host_key_bridge = _HostKeyBridge()
+
+        return _ui_host_key_bridge.ask
+    except Exception:
+        return _default_host_key_callback
+
 
 
 def _known_hosts_path() -> str:
@@ -136,12 +207,15 @@ class SFTPVFS(BaseNetworkVFS):
         password: str = "",
         host_key_callback: Optional[HostKeyCallback] = None,
         private_key: str = "",
+        timeout: int = 0,
     ) -> None:
         super().__init__(url, password)
+        if timeout > 0:
+            self.CONNECT_TIMEOUT = timeout
         self._ssh = None   # type: Any
         self._sftp = None  # type: Any
         self._host_key_callback: HostKeyCallback = (
-            host_key_callback or _default_host_key_callback
+            host_key_callback or get_ui_host_key_callback()
         )
         # Path to an SSH private key file (overrides password auth when set).
         self._private_key: str = private_key or getattr(url, "private_key", "")
@@ -302,8 +376,17 @@ class SFTPVFS(BaseNetworkVFS):
         periodically by paramiko during the transfer, allowing the caller
         (e.g. NetworkTransferWorker) to update live progress.
         """
-        self._sftp.get(remote_path, local_path, callback=progress_callback)
-        return True
+        try:
+            self._sftp.get(remote_path, local_path, callback=progress_callback)
+            return True
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            if os.path.exists(local_path):
+                try:
+                    os.unlink(local_path)
+                except OSError:
+                    pass
+            return False
 
     @_handle_sftp_errors
     def upload(
@@ -317,8 +400,16 @@ class SFTPVFS(BaseNetworkVFS):
         Issue 3: *progress_callback(bytes_transferred, total_bytes)* is called
         periodically by paramiko during the transfer.
         """
-        self._sftp.put(local_path, remote_path, callback=progress_callback)
-        return True
+        try:
+            self._sftp.put(local_path, remote_path, callback=progress_callback)
+            return True
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            try:
+                self._sftp.remove(remote_path)
+            except Exception:
+                pass
+            return False
 
     @_handle_sftp_errors
     def rmdir(self, path: str) -> bool:

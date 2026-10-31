@@ -92,7 +92,13 @@ try:
     def _patched_ftp_connect(self):
         _orig_ftp_connect(self)
         if hasattr(self, 'ftp') and self.ftp is not None:
-            self.ftp.encoding = 'latin-1'
+            enc = getattr(self, "_custom_encoding", None) or 'latin-1'
+            self.ftp.encoding = enc
+            if hasattr(self, "_custom_passive"):
+                try:
+                    self.ftp.set_pasv(bool(self._custom_passive))
+                except Exception:
+                    pass
 
     FTPFileSystem._connect = _patched_ftp_connect
 
@@ -349,7 +355,11 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         self.invalidate_cache(posixpath.dirname(path))
 
     def rm(self, path: str, recursive: bool = False, maxdepth: Any = None) -> None:
-        if not self.driver.remove(path):
+        if recursive and hasattr(self.driver, "rmtree"):
+            ok = self.driver.rmtree(path)
+        else:
+            ok = self.driver.remove(path)
+        if not ok:
             err = getattr(self.driver, "last_error", "") or "delete failed"
             raise OSError(f"Failed to delete {path}: {err}")
         self.invalidate_cache(posixpath.dirname(path))
@@ -559,6 +569,8 @@ class VFSManager:
             if not password:
                 password = _resolve_password(scheme, host, user, port)
 
+            conn_opts = _resolve_connection_options(scheme, host, user, port)
+
             # Construct cache key: {scheme}://{user}@{host}:{port} or {scheme}://{host}:{port}
             if user:
                 cache_key = f"{scheme}://{user}@{host}:{port}"
@@ -578,6 +590,10 @@ class VFSManager:
                 }
                 if auth:
                     fs_kwargs["auth"] = auth
+                if "verify_ssl" in conn_opts:
+                    fs_kwargs["verify"] = conn_opts["verify_ssl"]
+                if conn_opts.get("timeout"):
+                    fs_kwargs["timeout"] = conn_opts["timeout"]
 
                 return {
                     "scheme": "webdav",
@@ -602,6 +618,14 @@ class VFSManager:
                     fs_kwargs["username"] = user
                 if password:
                     fs_kwargs["password"] = password
+                if conn_opts.get("timeout"):
+                    fs_kwargs["timeout"] = conn_opts["timeout"]
+                if conn_opts.get("encoding"):
+                    fs_kwargs["encoding"] = conn_opts["encoding"]
+                if "passive_mode" in conn_opts:
+                    fs_kwargs["passive_mode"] = conn_opts["passive_mode"]
+                if "verify_ssl" in conn_opts:
+                    fs_kwargs["verify_ssl"] = conn_opts["verify_ssl"]
 
                 return {
                     "scheme": "ftp",
@@ -642,6 +666,14 @@ class VFSManager:
                 fs_kwargs["username"] = user
             if password:
                 fs_kwargs["password"] = password
+            if conn_opts.get("timeout"):
+                fs_kwargs["timeout"] = conn_opts["timeout"]
+
+            if scheme == "ftp":
+                if conn_opts.get("encoding"):
+                    fs_kwargs["encoding"] = conn_opts["encoding"]
+                if "passive_mode" in conn_opts:
+                    fs_kwargs["passive_mode"] = conn_opts["passive_mode"]
 
             if scheme == "sftp":
                 private_key = _resolve_private_key(scheme, host, user, port)
@@ -721,8 +753,38 @@ class VFSManager:
             # VFSManager owns the cache; do not reuse a closed global instance.
             fs_kwargs["skip_instance_cache"] = True
 
+        custom_encoding = fs_kwargs.pop("encoding", None) if scheme == "ftp" else None
+        custom_passive = fs_kwargs.pop("passive_mode", None) if scheme == "ftp" else None
+        fs_kwargs.pop("verify_ssl", None)
+
         # Create fsspec filesystem instance
         fs = fsspec.filesystem(scheme, **fs_kwargs)
+        if scheme == "ftp":
+            if custom_encoding:
+                fs._custom_encoding = custom_encoding
+                if hasattr(fs, "ftp") and fs.ftp is not None:
+                    fs.ftp.encoding = custom_encoding
+            if custom_passive is not None:
+                fs._custom_passive = custom_passive
+                if hasattr(fs, "ftp") and fs.ftp is not None:
+                    try:
+                        fs.ftp.set_pasv(bool(custom_passive))
+                    except Exception:
+                        pass
+        elif scheme == "sftp":
+            try:
+                from atbcmder.vfs.sftp_vfs import _ATBHostKeyPolicy, get_ui_host_key_callback, _known_hosts_path
+                ssh_client = getattr(fs, "ssh", None)
+                if ssh_client is not None:
+                    kh = _known_hosts_path()
+                    if os.path.isfile(kh):
+                        try:
+                            ssh_client.load_host_keys(kh)
+                        except Exception:
+                            pass
+                    ssh_client.set_missing_host_key_policy(_ATBHostKeyPolicy(get_ui_host_key_callback()))
+            except Exception:
+                pass
         if isinstance(fs, ZipFileSystem):
             try:
                 prepare_zip_filesystem(fs)
@@ -752,9 +814,12 @@ class VFSManager:
                         pass
             self._fs_cache.clear()
 
-    def remove_from_cache(self, path_or_url: str) -> None:
+    def remove_from_cache(self, path_or_url: str, _from_session: bool = False) -> None:
         """
         Remove a specific connection from the cache (e.g., if it has become stale/broken).
+
+        ``_from_session`` is set by ``VFSSessionCache.disconnect`` to avoid
+        mutual recursion between the two caches.
         """
         parsed = self.parse_url(path_or_url)
         cache_key = parsed["cache_key"]
@@ -769,11 +834,14 @@ class VFSManager:
                 except Exception:
                     pass
 
+        if _from_session:
+            return
+
         # Disconnect from VFSSessionCache if network/cloud session
         from atbcmder.vfs.session_cache import VFSSessionCache
         vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
         try:
-            VFSSessionCache.disconnect(vfs_uri)
+            VFSSessionCache.disconnect(vfs_uri, _from_manager=True)
         except Exception:
             pass
 
@@ -972,5 +1040,32 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
     except Exception:
         pass
     return ""
+
+
+def _resolve_connection_options(scheme: str, host: str, user: str, port: int | None) -> dict[str, Any]:
+    """Look up saved connection advanced options (verify_ssl, passive_mode, timeout, encoding)."""
+    opts: dict[str, Any] = {}
+    try:
+        from atbcmder.vfs.connection_manager import ConnectionManager
+        cm = ConnectionManager()
+        req_port = port or DEFAULT_PORTS.get(scheme.lower())
+        for conn in cm.list_connections():
+            conn_host = (conn.host or "").lower()
+            conn_port = conn.port or DEFAULT_PORTS.get(conn.scheme.lower())
+            if (
+                conn.scheme.lower() == scheme.lower()
+                and (not host or conn_host == host.lower())
+                and (not user or conn.user == user)
+                and (req_port is None or conn_port is None or conn_port == req_port)
+            ):
+                opts["verify_ssl"] = getattr(conn, "verify_ssl", True)
+                opts["passive_mode"] = getattr(conn, "passive_mode", True)
+                opts["timeout"] = getattr(conn, "timeout", 30)
+                opts["encoding"] = getattr(conn, "encoding", "utf-8")
+                break
+    except Exception:
+        pass
+    return opts
+
 
 

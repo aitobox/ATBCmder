@@ -22,6 +22,9 @@ msgstr " 字节"
 msgid " ms"
 msgstr " 毫秒"
 
+msgid " s"
+msgstr " 秒"
+
 msgid "!= Conflict / Skip"
 msgstr "!= 冲突/跳过"
 
@@ -971,6 +974,9 @@ msgstr "高级功能与帮助"
 #: src/atbcmder/ui/search_dlg.py:77 src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
 msgstr "高级过滤器"
+
+msgid "Advanced Settings"
+msgstr "高级设置"
 
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "进阶功能（压缩包、搜索、同步、网络连接）"
@@ -1942,6 +1948,9 @@ msgstr "更改…"
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "字符编码 (点击重新打开或以此编码保存)"
+
+msgid "Character encoding used for filenames on the remote server"
+msgstr "远程服务器文件名的字符编码"
 
 msgid "Charging"
 msgstr "正在充电"
@@ -3503,6 +3512,9 @@ msgstr "高风险"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "深色模式"
+
+msgid "Data Mode:"
+msgstr "数据模式："
 
 msgid "Database contains no tables or views."
 msgstr "数据库不包含表或视图。"
@@ -7651,6 +7663,9 @@ msgstr "断开网络连接功能尚未实现。"
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "此平台尚未实现映射网络驱动器功能。"
 
+msgid "Network socket timeout in seconds"
+msgstr "网络套接字超时时间（秒）"
+
 msgid "Network: -"
 msgstr "网络: -"
 
@@ -8727,6 +8742,9 @@ msgstr "参数:"
 
 msgid "Parent Directory"
 msgstr "上级目录"
+
+msgid "Passive mode (PASV)"
+msgstr "被动模式 (PASV)"
 
 msgid "Password Mismatch"
 msgstr "密码不匹配"
@@ -9970,6 +9988,9 @@ msgstr "SMB 连接需要路径中的共享名（例如 smb://host/ShareName）"
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "%s 的 SSH 主机密钥被拒绝。连接已中止。"
+
+msgid "SSL/TLS:"
+msgstr "SSL/TLS："
 
 msgid "SYSTEM STATUS"
 msgstr "系统状态"
@@ -12622,6 +12643,9 @@ msgstr "平铺"
 msgid "Tiled Anti-Copy"
 msgstr "平铺防盗"
 
+msgid "Timeout:"
+msgstr "超时："
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "超时"
@@ -13247,6 +13271,9 @@ msgstr "使用外部查看器"
 msgid "Use internal command"
 msgstr "使用内置命令"
 
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr "使用被动传输模式 (PASV)，推荐用于 NAT 和防火墙网络"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -13290,6 +13317,9 @@ msgstr "尚未实现 VFS 插件安装功能。"
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "适用于同一 Apple ID 下的所有 Mac 设备"
 
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr "向受信任的证书颁发机构验证服务器 SSL/TLS 证书"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
 #: src/atbcmder/ui/connection_manager_dialog.py:471
@@ -13319,6 +13349,9 @@ msgstr "验证校验和"
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "验证文件"
+
+msgid "Verify SSL certificate"
+msgstr "验证 SSL 证书"
 
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/options/page_operations.py:158

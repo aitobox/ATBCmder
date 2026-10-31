@@ -147,11 +147,13 @@ class _VFSSessionCache:
                         (conn.user == url_obj.user or not conn.user or not url_obj.user)
                     )
                 else:
+                    c_port = conn.port or BaseNetworkVFS.DEFAULT_PORTS.get(conn.scheme.lower(), 0)
+                    u_port = url_obj.port or BaseNetworkVFS.DEFAULT_PORTS.get(url_obj.scheme.lower(), 0)
                     is_match = (
-                        conn.scheme == url_obj.scheme and
-                        conn.host == url_obj.host and
+                        conn.scheme.lower() == url_obj.scheme.lower() and
+                        (conn.host or "").lower() == (url_obj.host or "").lower() and
                         (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
-                        conn.port == url_obj.port
+                        c_port == u_port
                     )
                 if is_match:
                     matched_conn = conn
@@ -175,8 +177,30 @@ class _VFSSessionCache:
 
         # Connect outside the lock to avoid blocking other threads
         kwargs = {}
-        if url_obj.scheme == "sftp" and url_obj.private_key:
-            kwargs["private_key"] = url_obj.private_key
+        if url_obj.scheme == "sftp":
+            try:
+                from atbcmder.vfs.sftp_vfs import get_ui_host_key_callback
+                kwargs["host_key_callback"] = get_ui_host_key_callback()
+            except Exception:
+                pass
+            if url_obj.private_key:
+                kwargs["private_key"] = url_obj.private_key
+            if matched_conn and getattr(matched_conn, "timeout", 0):
+                kwargs["timeout"] = matched_conn.timeout
+        elif url_obj.scheme in ("ftp", "ftps"):
+            if matched_conn:
+                kwargs["passive"] = getattr(matched_conn, "passive_mode", True)
+                if getattr(matched_conn, "encoding", ""):
+                    kwargs["encoding"] = matched_conn.encoding
+                if getattr(matched_conn, "timeout", 0):
+                    kwargs["timeout"] = matched_conn.timeout
+                if url_obj.scheme == "ftps":
+                    kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
+        elif url_obj.scheme in ("webdav", "webdavs"):
+            if matched_conn:
+                kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
+                if getattr(matched_conn, "timeout", 0):
+                    kwargs["timeout"] = matched_conn.timeout
 
         if url_obj.scheme in ("gdrive", "dropbox"):
             custom_cid = ""
@@ -235,7 +259,12 @@ class _VFSSessionCache:
                 pass
         return None
 
-    def disconnect(self, uri: str) -> None:
+    def disconnect(self, uri: str, _from_manager: bool = False) -> None:
+        """Close the cached session for *uri*.
+
+        ``_from_manager`` is set by ``VFSManager.remove_from_cache`` to avoid
+        mutual recursion between the two caches.
+        """
         url_obj = parse_vfs_url(uri)
         if not url_obj:
             return
@@ -243,13 +272,19 @@ class _VFSSessionCache:
         with self._lock:
             driver = self._sessions.pop(key, None)
         if driver:
-            driver.close()
+            try:
+                driver.close()
+            except Exception:
+                pass
+
+        if _from_manager:
+            return
 
         # Step 2: Also evict and release fsspec handles in VFSManager to keep caches in sync
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
             vm = VFSManager.get_instance()
-            vm.remove_from_cache(uri)
+            vm.remove_from_cache(uri, _from_session=True)
             vm.close_archives_backed_by(uri)
         except Exception:
             pass

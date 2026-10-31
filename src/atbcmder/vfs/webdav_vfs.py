@@ -21,6 +21,7 @@ except Exception:
     pass
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
+from atbcmder.vfs.exceptions import VFSTransferCancelledError
 from atbcmder.core.i18n import tr
 
 logger = logging.getLogger(__name__)
@@ -62,8 +63,16 @@ def _parse_time(time_str: str | None) -> float:
 class WebDAVVFS(BaseNetworkVFS):
     """WebDAV VFS driver backed by webdavclient3."""
 
-    def __init__(self, url: VFSURL, password: str = "", verify_ssl: bool = True) -> None:
+    def __init__(
+        self,
+        url: VFSURL,
+        password: str = "",
+        verify_ssl: bool = True,
+        timeout: int = 0,
+    ) -> None:
         super().__init__(url, password)
+        if timeout > 0:
+            self.CONNECT_TIMEOUT = timeout
         self._verify_ssl = verify_ssl
         self._client: Any = None
         self._remote_root = self._url.path.rstrip('/')
@@ -95,7 +104,8 @@ class WebDAVVFS(BaseNetworkVFS):
         options = {
             'webdav_hostname': webdav_hostname,
             'webdav_login': self._url.user if self._url.user else "",
-            'webdav_password': self._password
+            'webdav_password': self._password,
+            'webdav_timeout': self.CONNECT_TIMEOUT,
         }
         if self._remote_root:
             options['webdav_root'] = self._remote_root
@@ -210,11 +220,56 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return False
         target = self._normalize_target_path(remote_path)
-        self._client.download_sync(target, local_path)
-        if progress_callback and os.path.exists(local_path):
-            size = os.path.getsize(local_path)
-            progress_callback(size, size)
-        return True
+        try:
+            if (
+                progress_callback
+                and hasattr(self._client, "session")
+                and getattr(self._client, "session", None) is not None
+                and hasattr(self._client, "get_url")
+            ):
+                url = self._client.get_url(target.lstrip("/"))
+                resp = self._client.session.request(
+                    "GET", url, stream=True, timeout=self.CONNECT_TIMEOUT
+                )
+                try:
+                    if hasattr(resp, "status_code") and isinstance(resp.status_code, int) and resp.status_code >= 400:
+                        self.last_error = f"HTTP {resp.status_code}"
+                        return False
+                    headers = getattr(resp, "headers", {}) or {}
+                    try:
+                        total_size = int(headers.get("Content-Length", -1))
+                    except (ValueError, TypeError):
+                        total_size = -1
+                    transferred = 0
+                    os.makedirs(os.path.dirname(os.path.abspath(local_path)), exist_ok=True)
+                    with open(local_path, "wb") as f:
+                        for chunk in resp.iter_content(chunk_size=65536):
+                            if not chunk:
+                                continue
+                            f.write(chunk)
+                            transferred += len(chunk)
+                            progress_callback(transferred, total_size)
+                    return True
+                finally:
+                    if hasattr(resp, "close"):
+                        try:
+                            resp.close()
+                        except Exception:
+                            pass
+
+            self._client.download_sync(target, local_path)
+            if progress_callback and os.path.exists(local_path):
+                size = os.path.getsize(local_path)
+                progress_callback(size, size)
+            return True
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            if os.path.exists(local_path):
+                try:
+                    os.unlink(local_path)
+                except OSError:
+                    pass
+            return False
 
     @_handle_webdav_errors
     def upload(
@@ -226,11 +281,77 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return False
         target = self._normalize_target_path(remote_path)
-        self._client.upload_sync(target, local_path)
-        if progress_callback and os.path.exists(local_path):
-            size = os.path.getsize(local_path)
-            progress_callback(size, size)
-        return True
+        try:
+            if (
+                progress_callback
+                and hasattr(self._client, "session")
+                and getattr(self._client, "session", None) is not None
+                and hasattr(self._client, "get_url")
+                and os.path.exists(local_path)
+            ):
+                total_size = os.path.getsize(local_path)
+                url = self._client.get_url(target.lstrip("/"))
+
+                class _ProgressBody:
+                    """Sized file-like body: requests then sends Content-Length
+                    instead of chunked encoding (rejected by many WebDAV servers)."""
+
+                    def __init__(self) -> None:
+                        self._f = open(local_path, "rb")
+                        self._sent = 0
+
+                    def __len__(self) -> int:
+                        return total_size
+
+                    def read(self, size: int = 65536) -> bytes:
+                        chunk = self._f.read(size if size and size > 0 else 65536)
+                        if chunk:
+                            self._sent += len(chunk)
+                            progress_callback(self._sent, total_size)
+                        return chunk
+
+                    def __iter__(self):
+                        while True:
+                            chunk = self.read(65536)
+                            if not chunk:
+                                break
+                            yield chunk
+
+                    def close(self) -> None:
+                        self._f.close()
+
+                body = _ProgressBody()
+                try:
+                    resp = self._client.session.request(
+                        "PUT", url, data=body, timeout=self.CONNECT_TIMEOUT
+                    )
+                finally:
+                    body.close()
+                try:
+                    if hasattr(resp, "status_code") and isinstance(resp.status_code, int) and resp.status_code >= 400:
+                        self.last_error = f"HTTP {resp.status_code}"
+                        return False
+                    return True
+                finally:
+                    if hasattr(resp, "close"):
+                        try:
+                            resp.close()
+                        except Exception:
+                            pass
+
+            self._client.upload_sync(target, local_path)
+            if progress_callback and os.path.exists(local_path):
+                size = os.path.getsize(local_path)
+                progress_callback(size, size)
+            return True
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            # Remove the partially uploaded remote file.
+            try:
+                self.remove(remote_path)
+            except Exception:
+                pass
+            return False
 
 
     @_handle_webdav_errors

@@ -11,6 +11,7 @@ from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.i18n import tr
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
+from atbcmder.vfs.exceptions import VFSTransferCancelledError
 
 
 class NetworkTransferWorker(BaseTransferWorker):
@@ -513,13 +514,20 @@ class NetworkTransferWorker(BaseTransferWorker):
 
             def _dl_cb(transferred: int, total: int) -> None:
                 if self._check_pause_and_cancel():
-                    return
+                    raise VFSTransferCancelledError("Transfer cancelled")
                 self._bytes_copied = initial_bytes + transferred
                 self._emit_detailed_progress(src_path)
 
             self._emit_detailed_progress(src_path)
             try:
                 success = vfs.download(src_path, dest, progress_callback=_dl_cb)
+            except VFSTransferCancelledError:
+                if os.path.exists(dest):
+                    try:
+                        os.unlink(dest)
+                    except OSError:
+                        pass
+                success = False
             except TypeError:
                 success = vfs.download(src_path, dest)
             if success and not self._cancelled:
@@ -530,7 +538,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if is_move:
                     if not vfs.remove(src_path):
                         self._errors.append(f"Failed to remove source: {src_path}")
-            elif not success:
+            elif not success and not self._cancelled:
                 self._errors.append(f"Failed to download: {src_path}")
 
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
@@ -612,13 +620,15 @@ class NetworkTransferWorker(BaseTransferWorker):
 
             def _ul_cb(transferred: int, total: int) -> None:
                 if self._check_pause_and_cancel():
-                    return
+                    raise VFSTransferCancelledError("Transfer cancelled")
                 self._bytes_copied = initial_bytes + transferred
                 self._emit_detailed_progress(src)
 
             self._emit_detailed_progress(src)
             try:
                 success = vfs.upload(src, dest_path, progress_callback=_ul_cb)
+            except VFSTransferCancelledError:
+                success = False
             except TypeError:
                 success = vfs.upload(src, dest_path)
             if success and not self._cancelled:
@@ -632,7 +642,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                         os.unlink(src)
                     except OSError as e:
                         self._errors.append(f"Failed to unlink {src}: {e}")
-            elif not success:
+            elif not success and not self._cancelled:
                 self._errors.append(f"Failed to upload {src} to {dest_path}")
 
     def _transfer_vfs_to_vfs(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_dir: str):
@@ -729,19 +739,21 @@ class NetworkTransferWorker(BaseTransferWorker):
 
             def _dl_cb(transferred: int, total: int) -> None:
                 if self._check_pause_and_cancel():
-                    return
+                    raise VFSTransferCancelledError("Transfer cancelled")
                 self._bytes_copied = initial_bytes + (transferred // 2)
                 self._emit_detailed_progress(src_path)
 
             def _ul_cb(transferred: int, total: int) -> None:
                 if self._check_pause_and_cancel():
-                    return
+                    raise VFSTransferCancelledError("Transfer cancelled")
                 self._bytes_copied = initial_bytes + (file_size // 2) + (transferred // 2)
                 self._emit_detailed_progress(src_path)
 
             try:
                 try:
                     dl_ok = src_vfs.download(src_path, tmp_path, progress_callback=_dl_cb)
+                except VFSTransferCancelledError:
+                    dl_ok = False
                 except TypeError:
                     dl_ok = src_vfs.download(src_path, tmp_path)
 
@@ -750,6 +762,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                         return
                     try:
                         ul_ok = dest_vfs.upload(tmp_path, dest_path, progress_callback=_ul_cb)
+                    except VFSTransferCancelledError:
+                        ul_ok = False
                     except TypeError:
                         ul_ok = dest_vfs.upload(tmp_path, dest_path)
 
@@ -761,9 +775,9 @@ class NetworkTransferWorker(BaseTransferWorker):
                             if is_move:
                                 if not src_vfs.remove(src_path):
                                     self._errors.append(f"Failed to remove source: {src_path}")
-                    else:
+                    elif not self._cancelled:
                         self._errors.append(f"Failed to upload to destination: {dest_path}")
-                else:
+                elif not self._cancelled:
                     self._errors.append(f"Failed to download from source: {src_path}")
 
 

@@ -1,5 +1,5 @@
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch, MagicMock, ANY
 from PySide6.QtWidgets import QMainWindow
 from atbcmder.ui.main_window import MainWindow
 from atbcmder.core.fs_model import FileEntry
@@ -22,7 +22,7 @@ def test_open_vfs_file(mock_tempfile, mock_cache, qtbot):
         window._open_file("vfs://sftp://user@host/path/file.txt")
         
         mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
-        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt", progress_callback=ANY)
         mock_show_viewer.assert_called()
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")
@@ -49,7 +49,7 @@ def test_cmd_view_vfs_file(mock_tempfile, mock_cache, qtbot):
         window.cmd_View()
         
         mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
-        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+        mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt", progress_callback=ANY)
         mock_show_viewer.assert_called()
 
 @patch("atbcmder.ui.main_window.VFSSessionCache")
@@ -79,7 +79,7 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
     window.cmd_Edit()
     
     mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/file.txt")
-    mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt")
+    mock_driver.download.assert_called_with("/path/file.txt", "/tmp/test.txt", progress_callback=ANY)
     mock_editor.assert_called_with("/tmp/test.txt", window)
     mock_dlg.show.assert_called_once()
 
@@ -138,7 +138,7 @@ def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
         window._open_file("vfs://sftp://user@host/path/photo.jpg")
 
         mock_cache.get_or_connect.assert_called_with("vfs://sftp://user@host/path/photo.jpg")
-        mock_driver.download.assert_called_with("/path/photo.jpg", "/tmp/photo.jpg")
+        mock_driver.download.assert_called_with("/path/photo.jpg", "/tmp/photo.jpg", progress_callback=ANY)
         mock_show_viewer.assert_called_once()
 
 
@@ -213,13 +213,13 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
 
         window.cmd_Edit()
 
-        mock_driver.download.assert_called_with("/path/file.txt", str(temp_file))
+        mock_driver.download.assert_called_with("/path/file.txt", str(temp_file), progress_callback=ANY)
         # Simulate user saving edited file
         temp_file.write_text("modified content")
         # Trigger file_saved signal callback on mock_dlg
         save_callback = mock_dlg.file_saved.connect.call_args[0][0]
         save_callback(str(temp_file))
-        mock_driver.upload.assert_called_with(str(temp_file), "/path/file.txt")
+        mock_driver.upload.assert_called_with(str(temp_file), "/path/file.txt", progress_callback=ANY)
 
 
 def test_show_viewer_with_deleted_cpp_object(qtbot):

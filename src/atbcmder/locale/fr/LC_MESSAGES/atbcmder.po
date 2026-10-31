@@ -22,6 +22,9 @@ msgstr "octets"
 msgid " ms"
 msgstr " ms"
 
+msgid " s"
+msgstr " s"
+
 msgid "!= Conflict / Skip"
 msgstr "!= Conflit / Sauter"
 
@@ -1024,6 +1027,9 @@ msgstr "Fonctionnalités avancées et aide"
 #: src/atbcmder/ui/search_dlg.py:77 src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
 msgstr "Filtres avancés"
+
+msgid "Advanced Settings"
+msgstr "Paramètres avancés"
 
 msgid "Advanced features (archives, search, sync, network)"
 msgstr ""
@@ -2054,6 +2060,11 @@ msgstr "Changer…"
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "Encodage des caractères (cliquer pour rouvrir ou enregistrer)"
+
+msgid "Character encoding used for filenames on the remote server"
+msgstr ""
+"Encodage de caractères utilisé pour les noms de fichiers sur le "
+"serveur distant"
 
 msgid "Charging"
 msgstr "Chargement"
@@ -3672,6 +3683,9 @@ msgstr "Danger"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "Sombre"
+
+msgid "Data Mode:"
+msgstr "Mode de données :"
 
 msgid "Database contains no tables or views."
 msgstr "La base de données ne contient aucune table ni vue."
@@ -7917,6 +7931,9 @@ msgstr ""
 "La connexion de lecteur réseau n'est pas encore implémentée sur "
 "cette plateforme."
 
+msgid "Network socket timeout in seconds"
+msgstr "Délai d'attente du socket réseau en secondes"
+
 msgid "Network: -"
 msgstr "Réseau : -"
 
@@ -9031,6 +9048,9 @@ msgstr "Paramètres :"
 
 msgid "Parent Directory"
 msgstr "Dossier parent"
+
+msgid "Passive mode (PASV)"
+msgstr "Mode passif (PASV)"
 
 msgid "Password Mismatch"
 msgstr "Mots de passe non concordants"
@@ -10301,6 +10321,9 @@ msgstr ""
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "Clé d'hôte SSH rejetée pour %s. Connexion interrompue."
+
+msgid "SSL/TLS:"
+msgstr "SSL/TLS :"
 
 msgid "Safe"
 msgstr "Sûr"
@@ -13086,6 +13109,9 @@ msgstr "En mosaïque"
 msgid "Tiled Anti-Copy"
 msgstr "Protection anti-copie en mosaïque"
 
+msgid "Timeout:"
+msgstr "Délai d'attente :"
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "Délais d'attente"
@@ -13726,6 +13752,11 @@ msgstr "Utiliser une visionneuse externe"
 msgid "Use internal command"
 msgstr "Utiliser la commande interne"
 
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr ""
+"Utiliser le mode de transfert passif (PASV), recommandé pour NAT"
+" et pare-feu"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -13767,6 +13798,11 @@ msgstr "L'installation du plugin VFS n'est pas encore implémentée."
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "Valable pour tous vos appareils Mac sur le même identifiant Apple"
 
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr ""
+"Valider les certificats SSL/TLS du serveur auprès d'autorités de"
+" confiance"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
 #: src/atbcmder/ui/connection_manager_dialog.py:471
@@ -13796,6 +13832,9 @@ msgstr "Vérifier les sommes de contrôle"
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "Vérifier le fichier"
+
+msgid "Verify SSL certificate"
+msgstr "Vérifier le certificat SSL"
 
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/options/page_operations.py:158

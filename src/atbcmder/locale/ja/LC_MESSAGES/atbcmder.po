@@ -22,6 +22,9 @@ msgstr "バイト"
 msgid " ms"
 msgstr " ミリ秒"
 
+msgid " s"
+msgstr " 秒"
+
 msgid "!= Conflict / Skip"
 msgstr "!= 競合 / スキップ"
 
@@ -985,6 +988,9 @@ msgstr "高度な機能とヘルプ"
 #: src/atbcmder/ui/search_dlg.py:77 src/atbcmder/ui/search_dlg.py:264
 msgid "Advanced Filters"
 msgstr "高度なフィルター"
+
+msgid "Advanced Settings"
+msgstr "詳細設定"
 
 msgid "Advanced features (archives, search, sync, network)"
 msgstr "Advanced features (archives, search, sync, network)"
@@ -1951,6 +1957,9 @@ msgstr "変更…"
 #: src/atbcmder/ui/editor/status_bar.py:373
 msgid "Character encoding (Click to reopen or save with encoding)"
 msgstr "文字コード (クリックで再読み込みまたはエンコード保存)"
+
+msgid "Character encoding used for filenames on the remote server"
+msgstr "リモートサーバー上のファイル名文字エンコーディング"
 
 msgid "Charging"
 msgstr "充電中"
@@ -3508,6 +3517,9 @@ msgstr "危険"
 #: src/atbcmder/ui/options/page_general.py:97
 msgid "Dark"
 msgstr "暗い"
+
+msgid "Data Mode:"
+msgstr "データモード："
 
 msgid "Database contains no tables or views."
 msgstr "データベースにはテーブルやビューが含まれていません。"
@@ -7621,6 +7633,9 @@ msgstr "ネットワーク切断はまだ実装されていません。"
 msgid "Network drive mapping is not yet implemented on this platform."
 msgstr "ネットワークドライブの割り当てはこのプラットフォームではまだ実装されていません。"
 
+msgid "Network socket timeout in seconds"
+msgstr "ネットワークソケットのタイムアウト（秒）"
+
 msgid "Network: -"
 msgstr "ネットワーク: -"
 
@@ -8693,6 +8708,9 @@ msgstr "パラメータ:"
 
 msgid "Parent Directory"
 msgstr "親ディレクトリ"
+
+msgid "Passive mode (PASV)"
+msgstr "パッシブモード (PASV)"
 
 msgid "Password Mismatch"
 msgstr "パスワードが一致しません"
@@ -9924,6 +9942,9 @@ msgstr "SMB 接続にはパスに共有名が必要です (例: smb://host/Share
 
 msgid "SSH host key rejected for %s. Connection aborted."
 msgstr "%s の SSH ホスト キーが拒否されました。接続が中止されました。"
+
+msgid "SSL/TLS:"
+msgstr "SSL/TLS："
 
 msgid "Safe"
 msgstr "安全"
@@ -12577,6 +12598,9 @@ msgstr "タイル配置"
 msgid "Tiled Anti-Copy"
 msgstr "複製防止（全面タイル）"
 
+msgid "Timeout:"
+msgstr "タイムアウト："
+
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
 msgstr "タイムアウト"
@@ -13204,6 +13228,9 @@ msgstr "外部ビューアを使用する"
 msgid "Use internal command"
 msgstr "内部コマンドを使用する"
 
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr "パッシブ転送モード (PASV) を使用（NATやファイアウォール環境で推奨）"
+
 #: src/atbcmder/ui/universal_viewer/search_bar.py:76
 #: src/atbcmder/ui/universal_viewer/search_bar.py:181
 #: src/atbcmder/ui/editor/replace_bar.py:100
@@ -13241,6 +13268,9 @@ msgstr "VFS プラグインのインストールはまだ実装されていま�
 msgid "Valid for all your Mac devices on the same Apple ID"
 msgstr "同じ Apple ID 上のすべての Mac デバイスに有効"
 
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr "信頼できる認証局に対してサーバーのSSL/TLS証明書を検証"
+
 #: src/atbcmder/ui/connection_manager_dialog.py:451
 #: src/atbcmder/ui/connection_manager_dialog.py:456
 #: src/atbcmder/ui/connection_manager_dialog.py:471
@@ -13270,6 +13300,9 @@ msgstr "チェックサムを検証"
 #: src/atbcmder/ui/checksum_dlg.py:109 src/atbcmder/ui/checksum_dlg.py:261
 msgid "Verify File"
 msgstr "ファイルの検証"
+
+msgid "Verify SSL certificate"
+msgstr "SSL証明書を検証"
 
 #: src/atbcmder/ui/copy_dialog.py:198
 #: src/atbcmder/ui/options/page_operations.py:158

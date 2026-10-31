@@ -1,30 +1,52 @@
 """
 Dialog to input network connection details.
 """
-from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
-    QComboBox, QCheckBox, QPushButton, QMessageBox, QDialogButtonBox, QWidget
-)
-from PySide6.QtGui import QDesktopServices
+from __future__ import annotations
+
 from typing import Optional
 
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
+from PySide6.QtGui import QDesktopServices, QFont
+from PySide6.QtWidgets import (
+    QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
+    QComboBox, QCheckBox, QPushButton, QMessageBox, QWidget, QGroupBox,
+    QSpinBox, QFrame,
+)
 
 from ..vfs.registry import create_driver
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.cloud_auth import CloudAuthManager, get_client_credentials, is_placeholder_credential
+from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 from ..core.i18n import tr
+
+
+_SCHEME_DEFAULTS: dict[str, int] = {
+    "ftp":     21,
+    "ftps":    990,
+    "sftp":    22,
+    "smb":     445,
+    "webdav":  80,
+    "webdavs": 443,
+    "gdrive":  0,
+    "dropbox": 0,
+}
+
+_SCHEME_ICONS: dict[str, str] = {
+    "sftp":    "🔐",
+    "ftp":     "📂",
+    "ftps":    "🔒",
+    "smb":     "🖧",
+    "webdav":  "🌐",
+    "webdavs": "🔐",
+    "gdrive":  "☁️",
+    "dropbox": "📦",
+}
 
 
 def _make_sftp_host_key_callback(parent_widget=None):
     """
     Return a host_key_callback suitable for SFTPVFS that shows a Qt
     confirmation dialog for unknown SSH host keys (TOFU flow).
-
-    The returned callable must be called from the **main thread** because
-    Qt dialogs can only be created there.  ConnectionTestWorker runs in a
-    background thread, so it uses a blocking inter-thread signal instead
-    (see _HostKeyConfirmSignal below).
     """
     def callback(hostname: str, fingerprint: str, key_type: str) -> bool:
         msg = tr(
@@ -48,10 +70,6 @@ def _make_sftp_host_key_callback(parent_widget=None):
 
 class ConnectionTestWorker(QThread):
     finished_test = Signal(bool, str)
-    # Signal emitted from background thread to ask the main thread whether
-    # to accept an unknown SSH host key.  The main thread handles it
-    # synchronously via a blocking connection and stores the answer in
-    # self._host_key_decision before setting self._host_key_event.
     _host_key_confirm = Signal(str, str, str)   # hostname, fingerprint, key_type
 
     def __init__(
@@ -61,6 +79,10 @@ class ConnectionTestWorker(QThread):
         private_key: str = "",
         custom_client_id: str = "",
         custom_client_secret: str = "",
+        verify_ssl: bool = True,
+        passive_mode: bool = True,
+        encoding: str = "utf-8",
+        timeout: int = 15,
         parent_widget=None,
     ):
         super().__init__()
@@ -69,11 +91,13 @@ class ConnectionTestWorker(QThread):
         self.private_key = private_key
         self.custom_client_id = custom_client_id
         self.custom_client_secret = custom_client_secret
+        self.verify_ssl = verify_ssl
+        self.passive_mode = passive_mode
+        self.encoding = encoding
+        self.timeout = timeout
         self._parent_widget = parent_widget
         self._host_key_decision: bool = False
 
-        # Wire up cross-thread host-key confirmation using a threading.Event
-        # so the worker thread can block while the main thread shows the dialog.
         import threading
         self._host_key_event = threading.Event()
         self._host_key_confirm.connect(self._on_host_key_confirm_main, Qt.ConnectionType.BlockingQueuedConnection)
@@ -101,10 +125,7 @@ class ConnectionTestWorker(QThread):
         """Called from worker thread. Delegates decision to main thread via signal."""
         self._host_key_event.clear()
         self._host_key_confirm.emit(hostname, fingerprint, key_type)
-        # BlockingQueuedConnection makes this return only after the slot has run,
-        # so we don't need to wait on the event explicitly.  The event is kept
-        # as a safety net in case the connection type changes in future.
-        self._host_key_event.wait(timeout=300)  # 5-minute timeout
+        self._host_key_event.wait(timeout=300)
         return self._host_key_decision
 
     def run(self):
@@ -117,6 +138,14 @@ class ConnectionTestWorker(QThread):
             url_obj.password = self.password
 
         kwargs = {}
+        if url_obj.scheme in ("ftps", "webdavs"):
+            kwargs["verify_ssl"] = self.verify_ssl
+        if url_obj.scheme in ("ftp", "ftps"):
+            kwargs["passive"] = self.passive_mode
+            kwargs["encoding"] = self.encoding
+        if url_obj.scheme not in ("gdrive", "dropbox"):
+            kwargs["timeout"] = self.timeout
+
         if url_obj.scheme == "sftp":
             kwargs["host_key_callback"] = self._host_key_callback
             if self.private_key:
@@ -144,9 +173,6 @@ class ConnectionTestWorker(QThread):
         finally:
             if driver and driver.is_connected:
                 driver.close()
-
-
-from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
 
 
 class CloudOAuthWorker(QThread):
@@ -210,36 +236,55 @@ class CloudOAuthWorker(QThread):
             self.finished_auth.emit(False, "", str(ex))
 
 
-class NetworkConnectionDialog(QDialog):
-    def __init__(self, parent=None, conn: ConnectionConfig = None):
+class NetworkConnectionForm(QWidget):
+    """Shared form for editing network connection details and credentials."""
+
+    changed = Signal()  # Emitted whenever any field changes
+
+    def __init__(self, parent: Optional[QWidget] = None, show_title: bool = False) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Connect to Network Server"))
-        self.conn_manager = ConnectionManager()
-        self.result_url = ""
-        self.save_connection = False
         self.oauth_worker: Optional[CloudOAuthWorker] = None
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
 
-        form = QFormLayout()
+        if show_title:
+            title = QLabel(tr("Connection Details"))
+            font = QFont()
+            font.setBold(True)
+            font.setPointSize(11)
+            title.setFont(font)
+            layout.addWidget(title)
+
+            sep = QFrame()
+            sep.setFrameShape(QFrame.Shape.HLine)
+            sep.setFrameShadow(QFrame.Shadow.Sunken)
+            layout.addWidget(sep)
+
+        self.form_layout = QFormLayout()
         from .typography import configure_form
-        configure_form(form)
+        configure_form(self.form_layout)
 
         self.label_edit = QLineEdit()
         self.label_edit.setPlaceholderText(tr("My Server (optional)"))
 
         self.scheme_combo = QComboBox()
-        self.scheme_combo.addItems(["ftp", "ftps", "sftp", "smb", "webdav", "webdavs", "gdrive", "dropbox"])
+        self.scheme_combo.addItems(list(_SCHEME_DEFAULTS.keys()))
         self.scheme_combo.currentTextChanged.connect(self._on_scheme_changed)
 
         self.host_edit = QLineEdit()
+        self.host_edit.setPlaceholderText(tr("hostname or IP"))
+
         self.port_edit = QLineEdit()
         self.port_edit.setPlaceholderText(tr("Default"))
-        
+
         self.user_edit = QLineEdit()
+        self.user_edit.setPlaceholderText(tr("username"))
         self.user_edit.textChanged.connect(self._on_user_changed)
+
         self.pass_edit = QLineEdit()
         self.pass_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
 
         key_box = QHBoxLayout()
         self.key_edit = QLineEdit()
@@ -250,7 +295,19 @@ class NetworkConnectionDialog(QDialog):
         key_box.addWidget(self.key_btn)
         self.key_row_label = QLabel(tr("Private Key:"))
 
-        # OAuth UI components for Cloud Drives
+        self.path_edit = QLineEdit()
+        self.path_edit.setText("/")
+
+        self.remember_cb = QCheckBox(tr("Remember password (stored in system keychain)"))
+
+        self.client_id_edit = QLineEdit()
+        self.client_id_row_label = QLabel(tr("Client ID:"))
+        self.client_secret_edit = QLineEdit()
+        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.client_secret_row_label = QLabel(tr("Client Secret:"))
+        self.oauth_help_label = QLabel()
+        self.oauth_help_label.setOpenExternalLinks(True)
+
         self.oauth_box = QWidget()
         oauth_layout = QHBoxLayout(self.oauth_box)
         oauth_layout.setContentsMargins(0, 0, 0, 0)
@@ -262,19 +319,6 @@ class NetworkConnectionDialog(QDialog):
         oauth_layout.addStretch()
         self.oauth_row_label = QLabel(tr("OAuth:"))
 
-        self.client_id_edit = QLineEdit()
-        self.client_id_row_label = QLabel(tr("Client ID:"))
-        self.client_secret_edit = QLineEdit()
-        self.client_secret_edit.setEchoMode(QLineEdit.EchoMode.Password)
-        self.client_secret_row_label = QLabel(tr("Client Secret:"))
-        self.oauth_help_label = QLabel()
-        self.oauth_help_label.setOpenExternalLinks(True)
-
-        self.path_edit = QLineEdit()
-        self.path_edit.setText("/")
-        
-        self.remember_cb = QCheckBox(tr("Remember password"))
-
         self.label_row_label = QLabel(tr("Label:"))
         self.scheme_row_label = QLabel(tr("Protocol:"))
         self.host_row_label = QLabel(tr("Host:"))
@@ -283,51 +327,130 @@ class NetworkConnectionDialog(QDialog):
         self.pass_row_label = QLabel(tr("Password:"))
         self.path_row_label = QLabel(tr("Remote Path:"))
 
-        form.addRow(self.label_row_label, self.label_edit)
-        form.addRow(self.scheme_row_label, self.scheme_combo)
-        form.addRow(self.host_row_label, self.host_edit)
-        form.addRow(self.port_row_label, self.port_edit)
-        form.addRow(self.user_row_label, self.user_edit)
-        form.addRow(self.pass_row_label, self.pass_edit)
-        form.addRow(self.key_row_label, key_box)
-        form.addRow(self.path_row_label, self.path_edit)
-        form.addRow("", self.remember_cb)
-        form.addRow(self.client_id_row_label, self.client_id_edit)
-        form.addRow(self.client_secret_row_label, self.client_secret_edit)
-        form.addRow("", self.oauth_help_label)
-        form.addRow(self.oauth_row_label, self.oauth_box)
+        self.form_layout.addRow(self.label_row_label, self.label_edit)
+        self.form_layout.addRow(self.scheme_row_label, self.scheme_combo)
+        self.form_layout.addRow(self.host_row_label, self.host_edit)
+        self.form_layout.addRow(self.port_row_label, self.port_edit)
+        self.form_layout.addRow(self.user_row_label, self.user_edit)
+        self.form_layout.addRow(self.pass_row_label, self.pass_edit)
+        self.form_layout.addRow(self.key_row_label, key_box)
+        self.form_layout.addRow(self.path_row_label, self.path_edit)
+        self.form_layout.addRow("", self.remember_cb)
+        self.form_layout.addRow(self.client_id_row_label, self.client_id_edit)
+        self.form_layout.addRow(self.client_secret_row_label, self.client_secret_edit)
+        self.form_layout.addRow("", self.oauth_help_label)
+        self.form_layout.addRow(self.oauth_row_label, self.oauth_box)
 
-        layout.addLayout(form)
+        layout.addLayout(self.form_layout)
+
+        # Advanced Settings section
+        self.advanced_group = QGroupBox(tr("Advanced Settings"))
+        adv_form = QFormLayout(self.advanced_group)
+        configure_form(adv_form)
+
+        self.verify_ssl_cb = QCheckBox(tr("Verify SSL certificate"))
+        self.verify_ssl_cb.setChecked(True)
+        self.verify_ssl_cb.setToolTip(tr("Validate server SSL/TLS certificates against trusted authorities"))
+        self.verify_ssl_row_label = QLabel(tr("SSL/TLS:"))
+
+        self.passive_cb = QCheckBox(tr("Passive mode (PASV)"))
+        self.passive_cb.setChecked(True)
+        self.passive_cb.setToolTip(tr("Use passive transfer mode (PASV), recommended for NAT and firewalls"))
+        self.passive_row_label = QLabel(tr("Data Mode:"))
+
+        self.encoding_combo = QComboBox()
+        self.encoding_combo.addItems(["utf-8", "gbk", "gb18030", "big5", "shift_jis", "euc-kr", "latin-1"])
+        self.encoding_combo.setToolTip(tr("Character encoding used for filenames on the remote server"))
+        self.encoding_row_label = QLabel(tr("Encoding:"))
+
+        self.timeout_spin = QSpinBox()
+        self.timeout_spin.setRange(1, 3600)
+        self.timeout_spin.setValue(15)
+        self.timeout_spin.setSuffix(tr(" s"))
+        self.timeout_spin.setToolTip(tr("Network socket timeout in seconds"))
+        self.timeout_row_label = QLabel(tr("Timeout:"))
+
+        adv_form.addRow(self.verify_ssl_row_label, self.verify_ssl_cb)
+        adv_form.addRow(self.passive_row_label, self.passive_cb)
+        adv_form.addRow(self.encoding_row_label, self.encoding_combo)
+        adv_form.addRow(self.timeout_row_label, self.timeout_spin)
+
+        layout.addWidget(self.advanced_group)
+
+        # Connect signals for live change tracking
+        for w in (self.label_edit, self.host_edit, self.port_edit,
+                  self.user_edit, self.pass_edit, self.key_edit, self.path_edit,
+                  self.client_id_edit, self.client_secret_edit):
+            w.textChanged.connect(lambda _: self.changed.emit())
+        self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
+        self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
+        self.verify_ssl_cb.stateChanged.connect(lambda _: self.changed.emit())
+        self.passive_cb.stateChanged.connect(lambda _: self.changed.emit())
+        self.encoding_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
+        self.timeout_spin.valueChanged.connect(lambda _: self.changed.emit())
+
         self._on_scheme_changed(self.scheme_combo.currentText())
 
-        btn_layout = QHBoxLayout()
-        self.test_btn = QPushButton(tr("Test Connection"))
-        self.test_btn.clicked.connect(self.test_connection)
-        
-        self.save_btn = QPushButton(tr("Save Connection"))
-        self.save_btn.clicked.connect(self.do_save_connection)
+    def retranslate_ui(self) -> None:
+        """Update all UI text when the application language changes."""
+        if hasattr(self, "_title_label"):
+            self._title_label.setText(tr("Connection Details"))
+        self.label_edit.setPlaceholderText(tr("My Server (optional)"))
+        self.host_edit.setPlaceholderText(tr("hostname or IP"))
+        self.port_edit.setPlaceholderText(tr("Default"))
+        self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
+        self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
+        self.key_btn.setText(tr("Browse..."))
+        self.key_row_label.setText(tr("Private Key:"))
+        self.remember_cb.setText(tr("Remember password (stored in system keychain)"))
+        self.label_row_label.setText(tr("Label:"))
+        self.scheme_row_label.setText(tr("Protocol:"))
+        self.host_row_label.setText(tr("Host:"))
+        self.port_row_label.setText(tr("Port:"))
+        self.pass_row_label.setText(tr("Password:"))
+        self.path_row_label.setText(tr("Remote Path:"))
+        self.oauth_row_label.setText(tr("OAuth:"))
 
-        self.connect_btn = QPushButton(tr("Connect"))
-        self.connect_btn.clicked.connect(self.do_connect)
-        self.connect_btn.setDefault(True)
-        
-        self.cancel_btn = QPushButton(tr("Cancel"))
-        self.cancel_btn.clicked.connect(self.reject)
+        # Advanced Settings
+        self.advanced_group.setTitle(tr("Advanced Settings"))
+        self.verify_ssl_cb.setText(tr("Verify SSL certificate"))
+        self.verify_ssl_cb.setToolTip(tr("Validate server SSL/TLS certificates against trusted authorities"))
+        self.verify_ssl_row_label.setText(tr("SSL/TLS:"))
 
-        btn_layout.addWidget(self.test_btn)
-        btn_layout.addStretch()
-        btn_layout.addWidget(self.save_btn)
-        btn_layout.addWidget(self.connect_btn)
-        btn_layout.addWidget(self.cancel_btn)
+        self.passive_cb.setText(tr("Passive mode (PASV)"))
+        self.passive_cb.setToolTip(tr("Use passive transfer mode (PASV), recommended for NAT and firewalls"))
+        self.passive_row_label.setText(tr("Data Mode:"))
 
-        layout.addLayout(btn_layout)
+        self.encoding_combo.setToolTip(tr("Character encoding used for filenames on the remote server"))
+        self.encoding_row_label.setText(tr("Encoding:"))
 
-        if conn:
-            self.load_conn(conn)
+        self.timeout_spin.setSuffix(tr(" s"))
+        self.timeout_spin.setToolTip(tr("Network socket timeout in seconds"))
+        self.timeout_row_label.setText(tr("Timeout:"))
 
-    def _on_scheme_changed(self, scheme: str):
+        self._on_scheme_changed(self.scheme_combo.currentText())
+
+    def _browse_private_key(self) -> None:
+        import os
+        from PySide6.QtWidgets import QFileDialog
+        from atbcmder.utils.path_utils import real_home
+        ssh_dir = os.path.join(real_home(), ".ssh")
+        start_dir = ssh_dir if os.path.exists(ssh_dir) else real_home()
+        path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
+        if path:
+            self.key_edit.setText(path)
+
+    def _on_scheme_changed(self, scheme: str) -> None:
         is_cloud = (scheme in ("gdrive", "dropbox"))
         is_sftp = (scheme == "sftp")
+        is_ftp = (scheme in ("ftp", "ftps"))
+        is_ssl = (scheme in ("ftps", "webdavs"))
+
+        default_port = _SCHEME_DEFAULTS.get(scheme, 0)
+        current = self.port_edit.text().strip()
+        known_defaults = {str(v) for v in _SCHEME_DEFAULTS.values() if v}
+        if not current or current in known_defaults:
+            self.port_edit.setText(str(default_port) if default_port else "")
 
         self.host_edit.setVisible(not is_cloud)
         self.host_row_label.setVisible(not is_cloud)
@@ -352,6 +475,17 @@ class NetworkConnectionDialog(QDialog):
         self.client_secret_edit.setVisible(is_cloud)
         self.client_secret_row_label.setVisible(is_cloud)
         self.oauth_help_label.setVisible(is_cloud)
+
+        # Advanced Settings visibility and scheme-dependent state
+        self.advanced_group.setVisible(not is_cloud)
+        self.verify_ssl_cb.setEnabled(is_ssl)
+        self.verify_ssl_row_label.setEnabled(is_ssl)
+        self.passive_cb.setEnabled(is_ftp)
+        self.passive_row_label.setEnabled(is_ftp)
+        self.encoding_combo.setEnabled(is_ftp)
+        self.encoding_row_label.setEnabled(is_ftp)
+        self.timeout_spin.setEnabled(not is_cloud)
+        self.timeout_row_label.setEnabled(not is_cloud)
 
         if is_cloud:
             self.user_row_label.setText(tr("Account:"))
@@ -416,7 +550,7 @@ class NetworkConnectionDialog(QDialog):
                         self.client_secret_edit.setText(sec)
         else:
             self.user_row_label.setText(tr("Username:"))
-            self.user_edit.setPlaceholderText("")
+            self.user_edit.setPlaceholderText(tr("username"))
             self.oauth_help_label.setToolTip("")
             self.client_id_edit.setToolTip("")
             self.client_id_row_label.setToolTip("")
@@ -424,13 +558,15 @@ class NetworkConnectionDialog(QDialog):
             self.client_secret_row_label.setToolTip("")
             self.oauth_btn.setToolTip("")
 
-    def _on_user_changed(self, text: str):
+        self.changed.emit()
+
+    def _on_user_changed(self, text: str) -> None:
         scheme = self.scheme_combo.currentText()
         if scheme in ("gdrive", "dropbox"):
             self._update_oauth_status(scheme)
 
-    def _update_oauth_status(self, scheme: str):
-        user = self.user_edit.text().strip()
+    def _update_oauth_status(self, scheme: str) -> None:
+        user = self.user_edit.text().strip().lower()
         auth = CloudAuthManager()
         token = auth.load_tokens(scheme, user) if user else None
         if token:
@@ -440,7 +576,7 @@ class NetworkConnectionDialog(QDialog):
             self.oauth_status_label.setText(tr("Not Authorized"))
             self.oauth_btn.setText(tr("Log in with Browser..."))
 
-    def _start_oauth_flow(self):
+    def _start_oauth_flow(self) -> None:
         scheme = self.scheme_combo.currentText()
         custom_cid = self.client_id_edit.text().strip()
         custom_sec = self.client_secret_edit.text().strip()
@@ -483,61 +619,77 @@ class NetworkConnectionDialog(QDialog):
             self.oauth_status_label.setText(tr("Browser opened. Please grant access in your browser to authorize ATBCmder."))
         self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
         self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
-        # Automatically schedule Qt object deletion after the thread finishes.
         self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
         self.oauth_worker.start()
 
-    def _on_oauth_finished(self, success: bool, account: str, error: str):
+    def _on_oauth_finished(self, success: bool, account: str, error: str) -> None:
         self.oauth_btn.setEnabled(True)
         scheme = self.scheme_combo.currentText()
         if success:
             self.user_edit.setText(account)
             self._update_oauth_status(scheme)
             try:
-                from atbcmder.vfs.session_cache import vfs_session_cache
-                vfs_session_cache.close(f"{scheme}://{account}")
+                from atbcmder.vfs.session_cache import VFSSessionCache
+                VFSSessionCache.disconnect(f"vfs://{scheme}://{account}/")
             except Exception:
                 pass
+            self.changed.emit()
             QMessageBox.information(self, tr("Authorization Successful"), tr("Successfully authorized account: %s") % account)
         else:
             self._update_oauth_status(scheme)
             QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
 
-    def _browse_private_key(self):
-        import os
-        from PySide6.QtWidgets import QFileDialog
-        from atbcmder.utils.path_utils import real_home
-        ssh_dir = os.path.join(real_home(), ".ssh")
-        start_dir = ssh_dir if os.path.exists(ssh_dir) else real_home()
-        path, _ = QFileDialog.getOpenFileName(self, tr("Select SSH Private Key"), start_dir)
-        if path:
-            self.key_edit.setText(path)
-
-    def load_conn(self, conn: ConnectionConfig):
+    def load(self, conn: ConnectionConfig) -> None:
         self.label_edit.setText(conn.label)
-        self.scheme_combo.setCurrentText(conn.scheme)
+        idx = self.scheme_combo.findText(conn.scheme)
+        if idx >= 0:
+            self.scheme_combo.setCurrentIndex(idx)
+        else:
+            self.scheme_combo.setCurrentText(conn.scheme)
         self.host_edit.setText(conn.host)
-        if conn.port:
-            self.port_edit.setText(str(conn.port))
+        self.port_edit.setText(str(conn.port) if conn.port else "")
         self.user_edit.setText(conn.user)
-        try:
-            from atbcmder.vfs.connection_manager import ConnectionManager
-            cm = ConnectionManager()
-            actual_password = cm.get_password(conn.label) or conn.password
-            cid, sec = cm.get_client_credentials(conn.label)
-        except Exception:
-            actual_password = conn.password
-            cid, sec = "", ""
-
-        self.pass_edit.setText(actual_password)
+        self.pass_edit.setText(conn.password or "")
         self.key_edit.setText(getattr(conn, "private_key", "") or "")
-        self.client_id_edit.setText(cid or getattr(conn, "custom_client_id", "") or "")
-        self.client_secret_edit.setText(sec or getattr(conn, "custom_client_secret", "") or "")
-        self.path_edit.setText(conn.remote_path)
+        self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
+        self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
+        self.path_edit.setText(conn.remote_path or "/")
         self.remember_cb.setChecked(conn.save_password)
-        self._on_scheme_changed(conn.scheme)
 
-    def build_config(self) -> ConnectionConfig:
+        # Advanced settings
+        self.verify_ssl_cb.setChecked(getattr(conn, "verify_ssl", True))
+        self.passive_cb.setChecked(getattr(conn, "passive_mode", True))
+        encoding = getattr(conn, "encoding", "utf-8") or "utf-8"
+        enc_idx = self.encoding_combo.findText(encoding, Qt.MatchFixedString)
+        if enc_idx >= 0:
+            self.encoding_combo.setCurrentIndex(enc_idx)
+        else:
+            self.encoding_combo.setCurrentText(encoding)
+        self.timeout_spin.setValue(int(getattr(conn, "timeout", 15) or 15))
+
+        self._on_scheme_changed(conn.scheme)
+        self.setEnabled(True)
+
+    def clear(self) -> None:
+        self.label_edit.clear()
+        self.scheme_combo.setCurrentIndex(0)
+        self.host_edit.clear()
+        self.port_edit.setText("22")
+        self.user_edit.clear()
+        self.pass_edit.clear()
+        self.key_edit.clear()
+        self.client_id_edit.clear()
+        self.client_secret_edit.clear()
+        self.path_edit.setText("/")
+        self.remember_cb.setChecked(False)
+        self.verify_ssl_cb.setChecked(True)
+        self.passive_cb.setChecked(True)
+        self.encoding_combo.setCurrentText("utf-8")
+        self.timeout_spin.setValue(15)
+        self._on_scheme_changed(self.scheme_combo.currentText())
+        self.setEnabled(True)
+
+    def build(self) -> ConnectionConfig:
         port = 0
         if self.port_edit.text().strip().isdigit():
             port = int(self.port_edit.text().strip())
@@ -546,8 +698,6 @@ class NetworkConnectionDialog(QDialog):
         scheme = self.scheme_combo.currentText()
         is_cloud = scheme in ("gdrive", "dropbox")
 
-        # Normalize cloud account email: strip whitespace and lowercase so
-        # the Keychain key always matches regardless of how the user typed it.
         raw_user = self.user_edit.text().strip()
         user = raw_user.lower() if is_cloud else raw_user
 
@@ -555,7 +705,8 @@ class NetworkConnectionDialog(QDialog):
             if is_cloud:
                 label = f"{scheme.upper()} ({user})"
             else:
-                label = f"{user}@{self.host_edit.text()}"
+                host = self.host_edit.text().strip()
+                label = f"{user}@{host}" if user else f"{scheme}://{host}"
 
         return ConnectionConfig(
             label=label,
@@ -569,7 +720,142 @@ class NetworkConnectionDialog(QDialog):
             private_key=self.key_edit.text().strip(),
             custom_client_id=self.client_id_edit.text().strip(),
             custom_client_secret=self.client_secret_edit.text().strip(),
+            verify_ssl=self.verify_ssl_cb.isChecked(),
+            passive_mode=self.passive_cb.isChecked(),
+            encoding=self.encoding_combo.currentText().strip() or "utf-8",
+            timeout=self.timeout_spin.value(),
         )
+
+
+class NetworkConnectionDialog(QDialog):
+    def __init__(self, parent=None, conn: ConnectionConfig = None):
+        super().__init__(parent)
+        self.setWindowTitle(tr("Connect to Network Server"))
+        self.conn_manager = ConnectionManager()
+        self.result_url = ""
+        self.save_connection = False
+
+        layout = QVBoxLayout(self)
+
+        self.form = NetworkConnectionForm(self)
+        layout.addWidget(self.form)
+
+        # Expose widgets directly on self for full backward compatibility
+        self.label_edit = self.form.label_edit
+        self.label_row_label = self.form.label_row_label
+        self.scheme_combo = self.form.scheme_combo
+        self.scheme_row_label = self.form.scheme_row_label
+        self.host_edit = self.form.host_edit
+        self.host_row_label = self.form.host_row_label
+        self.port_edit = self.form.port_edit
+        self.port_row_label = self.form.port_row_label
+        self.user_edit = self.form.user_edit
+        self.user_row_label = self.form.user_row_label
+        self.pass_edit = self.form.pass_edit
+        self.pass_row_label = self.form.pass_row_label
+        self.key_edit = self.form.key_edit
+        self.key_btn = self.form.key_btn
+        self.key_row_label = self.form.key_row_label
+        self.path_edit = self.form.path_edit
+        self.path_row_label = self.form.path_row_label
+        self.remember_cb = self.form.remember_cb
+        self.client_id_edit = self.form.client_id_edit
+        self.client_id_row_label = self.form.client_id_row_label
+        self.client_secret_edit = self.form.client_secret_edit
+        self.client_secret_row_label = self.form.client_secret_row_label
+        self.oauth_help_label = self.form.oauth_help_label
+        self.oauth_box = self.form.oauth_box
+        self.oauth_status_label = self.form.oauth_status_label
+        self.oauth_btn = self.form.oauth_btn
+        self.oauth_row_label = self.form.oauth_row_label
+
+        # Advanced Settings fields
+        self.advanced_group = self.form.advanced_group
+        self.verify_ssl_cb = self.form.verify_ssl_cb
+        self.passive_cb = self.form.passive_cb
+        self.encoding_combo = self.form.encoding_combo
+        self.timeout_spin = self.form.timeout_spin
+
+        btn_layout = QHBoxLayout()
+        self.test_btn = QPushButton(tr("Test Connection"))
+        self.test_btn.clicked.connect(self.test_connection)
+        
+        self.save_btn = QPushButton(tr("Save Connection"))
+        self.save_btn.clicked.connect(self.do_save_connection)
+
+        self.connect_btn = QPushButton(tr("Connect"))
+        self.connect_btn.clicked.connect(self.do_connect)
+        self.connect_btn.setDefault(True)
+        
+        self.cancel_btn = QPushButton(tr("Cancel"))
+        self.cancel_btn.clicked.connect(self.reject)
+
+        btn_layout.addWidget(self.test_btn)
+        btn_layout.addStretch()
+        btn_layout.addWidget(self.save_btn)
+        btn_layout.addWidget(self.connect_btn)
+        btn_layout.addWidget(self.cancel_btn)
+
+        layout.addLayout(btn_layout)
+
+        if conn:
+            self.load_conn(conn)
+
+    def retranslate_ui(self) -> None:
+        """Update window and action button titles when language changes."""
+        self.setWindowTitle(tr("Connect to Network Server"))
+        self.form.retranslate_ui()
+        self.test_btn.setText(tr("Test Connection"))
+        self.save_btn.setText(tr("Save Connection"))
+        self.connect_btn.setText(tr("Connect"))
+        self.cancel_btn.setText(tr("Cancel"))
+
+    @property
+    def oauth_worker(self) -> Optional[CloudOAuthWorker]:
+        return self.form.oauth_worker
+
+    @oauth_worker.setter
+    def oauth_worker(self, worker: Optional[CloudOAuthWorker]) -> None:
+        self.form.oauth_worker = worker
+
+    def _on_scheme_changed(self, scheme: str) -> None:
+        self.form._on_scheme_changed(scheme)
+
+    def _on_user_changed(self, text: str) -> None:
+        self.form._on_user_changed(text)
+
+    def _update_oauth_status(self, scheme: str) -> None:
+        self.form._update_oauth_status(scheme)
+
+    def _start_oauth_flow(self) -> None:
+        self.form._start_oauth_flow()
+
+    def _on_oauth_finished(self, success: bool, account: str, error: str) -> None:
+        self.form._on_oauth_finished(success, account, error)
+
+    def _browse_private_key(self) -> None:
+        self.form._browse_private_key()
+
+    def load_conn(self, conn: ConnectionConfig) -> None:
+        try:
+            from atbcmder.vfs.connection_manager import ConnectionManager
+            cm = ConnectionManager()
+            actual_password = cm.get_password(conn.label) or conn.password
+            cid, sec = cm.get_client_credentials(conn.label)
+        except Exception:
+            actual_password = conn.password
+            cid, sec = "", ""
+
+        self.form.load(conn)
+        if actual_password:
+            self.form.pass_edit.setText(actual_password)
+        if cid:
+            self.form.client_id_edit.setText(cid)
+        if sec:
+            self.form.client_secret_edit.setText(sec)
+
+    def build_config(self) -> ConnectionConfig:
+        return self.form.build()
 
     def _validate_config(self, cfg: ConnectionConfig) -> bool:
         if cfg.scheme in ("gdrive", "dropbox"):
@@ -610,6 +896,10 @@ class NetworkConnectionDialog(QDialog):
             private_key=cfg.private_key,
             custom_client_id=cfg.custom_client_id,
             custom_client_secret=cfg.custom_client_secret,
+            verify_ssl=cfg.verify_ssl,
+            passive_mode=cfg.passive_mode,
+            encoding=cfg.encoding,
+            timeout=cfg.timeout,
             parent_widget=self,
         )
         self.test_worker.finished_test.connect(self._on_test_finished)
@@ -652,13 +942,11 @@ class NetworkConnectionDialog(QDialog):
         super().accept()
 
     def closeEvent(self, event) -> None:
-        """Stop the OAuth worker thread (and its loopback server) on dialog close.
-
-        Without this, closing the dialog mid-OAuth flow would leave the loopback
-        HTTP server running for up to 5 minutes (the configured timeout).
-        """
-        if self.oauth_worker is not None and self.oauth_worker.isRunning():
-            self.oauth_worker.quit()
-            self.oauth_worker.wait(2000)
+        """Stop the OAuth and Test worker threads on dialog close."""
+        if self.form.oauth_worker is not None and self.form.oauth_worker.isRunning():
+            self.form.oauth_worker.quit()
+            self.form.oauth_worker.wait(2000)
+        if getattr(self, "test_worker", None) is not None and self.test_worker.isRunning():
+            self.test_worker.quit()
+            self.test_worker.wait(2000)
         super().closeEvent(event)
-

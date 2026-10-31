@@ -19,6 +19,8 @@ class VFSConfig(metaclass=Singleton):
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = {"connections": []}
+        self._loaded_mtime_ns: int | None = None
+        self._loaded_path: Path | None = None
 
     def _normalize_connections(self) -> None:
         if not isinstance(self._data, dict):
@@ -39,15 +41,22 @@ class VFSConfig(metaclass=Singleton):
         else:
             self._data["connections"] = []
 
-    def load(self) -> None:
+    def load(self, force: bool = False) -> None:
         if _VFS_CONFIG_FILE.exists():
             try:
+                mtime_ns = _VFS_CONFIG_FILE.stat().st_mtime_ns
+                if not force and self._loaded_path == _VFS_CONFIG_FILE and self._loaded_mtime_ns == mtime_ns:
+                    return
                 content = _VFS_CONFIG_FILE.read_bytes()
                 root = ET.fromstring(content)
                 self._data = xml_to_dict(root)
+                self._loaded_path = _VFS_CONFIG_FILE
+                self._loaded_mtime_ns = mtime_ns
             except Exception:
                 self._data = {"connections": []}
+                self._loaded_mtime_ns = None
         else:
+            self._loaded_mtime_ns = None
             try:
                 ref = importlib.resources.files("atbcmder.resources").joinpath("default_vfs.xml")
                 if hasattr(ref, "exists") and ref.exists():
@@ -84,6 +93,11 @@ class VFSConfig(metaclass=Singleton):
             app_version=get_current_version(),
             root_tag="VFSCONFIG",
         )
+        try:
+            self._loaded_path = _VFS_CONFIG_FILE
+            self._loaded_mtime_ns = _VFS_CONFIG_FILE.stat().st_mtime_ns
+        except OSError:
+            self._loaded_mtime_ns = None
 
     def get_connections(self) -> list[dict[str, Any]]:
         return self._data.get("connections", [])

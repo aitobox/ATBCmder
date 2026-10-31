@@ -75,3 +75,39 @@ def test_main_window_sort_shortcuts_update_header_indicator(qtbot, monkeypatch, 
     window.cmd_SortByName()
     assert tab.model._sort_col == 0
     assert header.sortIndicatorSection() == 0
+
+
+from unittest.mock import MagicMock, patch
+from atbcmder.vfs.base_network import RemoteEntry
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.ui.file_panel import FilePanel
+
+def test_network_vfs_panel_mouse_click_sorting_e2e(qtbot):
+    mock_driver = MagicMock()
+    mock_driver.listdir.return_value = [
+        RemoteEntry(name="zeta.txt", path="/remote/zeta.txt", is_dir=False, size=100, mtime=1000.0),
+        RemoteEntry(name="alpha.txt", path="/remote/alpha.txt", is_dir=False, size=5000, mtime=500.0),
+        RemoteEntry(name="beta_dir", path="/remote/beta_dir", is_dir=True, size=-1, mtime=2000.0),
+    ]
+
+    with patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance") as mock_vm:
+        mock_vm.return_value.get_fs.side_effect = Exception("Force fallback")
+        with patch.object(VFSSessionCache, "get_or_connect", return_value=mock_driver):
+            panel = FilePanel("/tmp")
+            qtbot.addWidget(panel)
+            panel.resize(800, 600)
+            panel.show()
+            tab = panel.current_tab()
+            tab.model.navigate_to("vfs://sftp://user@host/remote")
+            qtbot.waitUntil(lambda: len(tab.model.entries) == 4, timeout=5000)
+
+            header = tab.table_view.horizontalHeader()
+            assert header.sectionsClickable() is True
+
+            # Click Size column header body (section 2)
+            pos_size = QPoint(header.sectionViewportPosition(2) + 50, 10)
+            QTest.mouseClick(header.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, pos_size)
+
+            assert tab.model._sort_col == 2
+            assert [e.name for e in tab.model.entries] == ["..", "beta_dir", "zeta.txt", "alpha.txt"]
+            assert header.sortIndicatorSection() == 2

@@ -93,7 +93,7 @@ class NetworkPasswordDialog(QDialog):
         info_layout.addWidget(self.title_label)
 
         server_desc = f"{self._host}:{self._port}" if self._port else self._host
-        sub_text = tr("Enter authentication password for %s") % (server_desc or display_title)
+        sub_text = safe_tr("Enter authentication password for %s", (server_desc or display_title))
         self.subtitle_label = QLabel(sub_text)
         self.subtitle_label.setWordWrap(True)
         info_layout.addWidget(self.subtitle_label)
@@ -191,7 +191,7 @@ class NetworkPasswordDialog(QDialog):
         self.setWindowTitle(tr("Network Authentication"))
         server_desc = f"{self._host}:{self._port}" if self._port else self._host
         display_title = self._label or (f"{self._scheme.upper()}://{self._host}" if self._host else self._scheme.upper())
-        self.subtitle_label.setText(tr("Enter authentication password for %s") % (server_desc or display_title))
+        self.subtitle_label.setText(safe_tr("Enter authentication password for %s", (server_desc or display_title)))
         self.user_label.setText(tr("Username:"))
         self.user_edit.setPlaceholderText(tr("username"))
         self.pass_label.setText(tr("Password:"))

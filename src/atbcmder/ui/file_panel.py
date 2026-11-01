@@ -1538,6 +1538,24 @@ class DriveComboBox(QComboBox):
     with QTabBar when placed as a corner widget.
     """
 
+    def sizeHint(self) -> QSize:
+        sh = super().sizeHint()
+        base_w = min(sh.width(), self.maximumWidth())
+        if self.minimumWidth() > base_w:
+            base_w = self.minimumWidth()
+        if isinstance(self.parentWidget(), QTabWidget):
+            return QSize(base_w + 7, sh.height())
+        return QSize(base_w, sh.height())
+
+    def minimumSizeHint(self) -> QSize:
+        msh = super().minimumSizeHint()
+        base_w = min(msh.width(), self.maximumWidth())
+        if self.minimumWidth() > base_w:
+            base_w = self.minimumWidth()
+        if isinstance(self.parentWidget(), QTabWidget):
+            return QSize(base_w + 7, msh.height())
+        return QSize(base_w, msh.height())
+
     def moveEvent(self, event: QMoveEvent) -> None:
         super().moveEvent(event)
         parent = self.parentWidget()

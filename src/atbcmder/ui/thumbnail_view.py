@@ -429,7 +429,18 @@ class ThumbnailView(QListView):
                     from PySide6.QtCore import QSortFilterProxyModel
                     src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
                     if hasattr(src, "select_range"):
-                        src.select_range(anchor, row, True)
+                        src_anchor = (
+                            m.mapToSource(m.index(anchor, 0)).row()
+                            if isinstance(m, QSortFilterProxyModel)
+                            else anchor
+                        )
+                        is_anchor_selected = (
+                            src.is_selected(src_anchor)
+                            if hasattr(src, "is_selected")
+                            else (src_anchor in getattr(src, "_selected", set()))
+                        )
+                        target_state = not is_anchor_selected
+                        src.select_range(anchor, row, target_state)
                     elif hasattr(src, "toggle_range_selection"):
                         src.toggle_range_selection(anchor, row)
                     self._drag_start_pos = pos

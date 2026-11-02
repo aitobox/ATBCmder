@@ -1079,6 +1079,63 @@ def test_context_menu_actions_have_icons(qtbot, tmp_path):
             assert not a.icon().isNull(), f"Panel fallback BG action '{a.text()}' must have an icon"
 
 
+def test_file_table_view_shift_click_batch_deselect(qtbot, tmp_path):
+    """Shift+Click on an already-selected anchor deselects the range of items."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(6):
+        (tmp_path / f"doc_{i}.txt").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: model.rowCount() >= 6, timeout=2000)
+
+    view = FileTableView(model)
+    view.space_pressed.connect(model.toggle_selection)
+    view.resize(500, 400)
+    view.show()
+    qtbot.addWidget(view)
+
+    # Pre-select rows 1, 2, 3, 4
+    model.select_indices({1, 2, 3, 4})
+    assert {1, 2, 3, 4}.issubset(model.selected_indices)
+
+    pos3 = QPointF(view.visualRect(model.index(3, 0)).center())
+
+    # Set anchor to row 1 (which is selected)
+    view._anchor_row = 1
+    view.setCurrentIndex(model.index(1, 0))
+
+    # Shift+Click on row 3: since anchor row 1 is selected, it should batch deselect [1..3]
+    ev_shift3 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos3, pos3, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ShiftModifier)
+    view.mousePressEvent(ev_shift3)
+
+    # Rows 1, 2, 3 should be deselected, row 4 should remain selected
+    assert 1 not in model.selected_indices
+    assert 2 not in model.selected_indices
+    assert 3 not in model.selected_indices
+    assert 4 in model.selected_indices
+
+    # Reverse range test:
+    model.select_indices({1, 2, 3, 4})
+    view._anchor_row = 4
+    view.setCurrentIndex(model.index(4, 0))
+
+    # Shift+Click on row 2: anchor 4 is selected, so rows 2, 3, 4 should be deselected
+    pos2 = QPointF(view.visualRect(model.index(2, 0)).center())
+    ev_shift2 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos2, pos2, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ShiftModifier)
+    view.mousePressEvent(ev_shift2)
+
+    assert 2 not in model.selected_indices
+    assert 3 not in model.selected_indices
+    assert 4 not in model.selected_indices
+    assert 1 in model.selected_indices
+
+    model.shutdown()
+
+
+
 
 
 

@@ -1425,6 +1425,10 @@ class FileSystemModel(QAbstractTableModel):
     def selected_indices(self) -> set[int]:
         return self._selected
 
+    def is_selected(self, row: int) -> bool:
+        """Return True if row is currently selected."""
+        return row in self._selected
+
     def selected_entries(self) -> list[FileEntry]:
         return [self._entries[i] for i in sorted(self._selected) if i < len(self._entries)]
 

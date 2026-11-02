@@ -389,4 +389,15 @@ class TestColorTagPolish:
         # Untagged returns "No tag"
         assert model.data(idx2, Qt.ItemDataRole.ToolTipRole) == "No tag"
 
+        # Whitespace-only tag falls back to "No tag"
+        e3 = FileEntry.virtual(name="blank.txt", path="/fake/blank.txt")
+        model.beginResetModel()
+        model._entries.append(e3)
+        model._all_entries.append(e3)
+        model._color_tag_cache["/fake/blank.txt"] = ["   ", ""]
+        model.endResetModel()
+        idx3 = model.index(2, col)
+        assert model.data(idx3, Qt.ItemDataRole.ToolTipRole) == "No tag"
+
+
 

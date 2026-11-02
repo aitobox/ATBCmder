@@ -321,6 +321,10 @@ class TestTagCanonicalizationAndLocalization:
         assert get_canonical_tag_name("orange") == "Orange"
         assert get_canonical_tag_name("vert") == "Green"
         assert get_canonical_tag_name("rot") == "Red"
+        assert get_canonical_tag_name("rojo") == "Red"
+        assert get_canonical_tag_name("красный") == "Red"
+        assert get_canonical_tag_name("빨간색") == "Red"
+        assert get_canonical_tag_name("azul") == "Blue"
         assert get_canonical_tag_name("CustomTag") is None
         assert get_canonical_tag_name("待办") is None
         assert get_canonical_tag_name("") is None

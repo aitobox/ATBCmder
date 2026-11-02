@@ -62,6 +62,22 @@ TAG_COLOR_CANONICAL: dict[str, str] = {
     "vert": "Green", "bleu": "Blue", "violet": "Purple", "gris": "Gray",
     # German
     "rot": "Red", "gelb": "Yellow", "grün": "Green", "blau": "Blue", "lila": "Purple", "grau": "Gray",
+    # Spanish
+    "rojo": "Red", "naranja": "Orange", "amarillo": "Yellow",
+    "verde": "Green", "azul": "Blue", "morado": "Purple", "gris": "Gray",
+    # Italian
+    "rosso": "Red", "arancione": "Orange", "giallo": "Yellow",
+    "blu": "Blue", "viola": "Purple", "grigio": "Gray",
+    # Portuguese
+    "vermelho": "Red", "laranja": "Orange", "amarelo": "Yellow",
+    "roxo": "Purple", "cinza": "Gray",
+    # Russian
+    "красный": "Red", "оранжевый": "Orange", "желтый": "Yellow",
+    "зеленый": "Green", "синий": "Blue", "фиолетовый": "Purple", "серый": "Gray",
+    # Korean
+    "빨간색": "Red", "주황색": "Orange", "노란색": "Yellow",
+    "초록색": "Green", "파란색": "Blue", "보라색": "Purple", "회색": "Gray",
+
 }
 
 #: Finder classic label numbers (1..7) mapping to canonical color names

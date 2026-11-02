@@ -1301,7 +1301,9 @@ class FileSystemModel(QAbstractTableModel):
             tags = self._color_tag_cache.get(path, []) if path else []
             if tags:
                 from atbcmder.platform.macos_color_tags import localize_tag_name
-                return ", ".join(localize_tag_name(t) for t in tags if t)
+                names = [loc for t in tags if t and (loc := localize_tag_name(t))]
+                if names:
+                    return ", ".join(names)
             return tr("No tag")
 
         if role == Qt.ItemDataRole.DecorationRole and col == 0:

@@ -520,5 +520,48 @@ def test_search_btn_is_not_default_button(qtbot, tmp_path):
     )
 
 
+def test_search_dlg_default_focus_on_pattern_input(qtbot, tmp_path):
+    """Opening SearchDialog must default focus to pattern_input (#94)."""
+    SearchDialog._last_pattern = ""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+    dlg.show()
+    qtbot.waitExposed(dlg)
+    dlg.activateWindow()
+
+    assert dlg.focusWidget() == dlg.pattern_input, (
+        f"Expected pattern_input to have focus, but got {dlg.focusWidget()}"
+    )
+
+
+def test_search_dlg_selects_all_pattern_text_on_show(qtbot, tmp_path):
+    """Opening SearchDialog with pre-filled pattern must select all pattern text (#94)."""
+    old_pattern = SearchDialog._last_pattern
+    try:
+        SearchDialog._last_pattern = "*.py"
+        dlg = SearchDialog(str(tmp_path))
+        qtbot.addWidget(dlg)
+        dlg.show()
+        qtbot.waitExposed(dlg)
+        dlg.activateWindow()
+
+        assert dlg.focusWidget() == dlg.pattern_input
+        assert dlg.pattern_input.selectedText() == "*.py", (
+            f"Expected selected text '*.py', got '{dlg.pattern_input.selectedText()}'"
+        )
+    finally:
+        SearchDialog._last_pattern = old_pattern
+
+
+def test_search_dlg_tab_order(qtbot, tmp_path):
+    """Tab order must start with pattern_input -> regex_cb -> path_input (#94)."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    assert dlg.pattern_input.nextInFocusChain() == dlg.regex_cb
+    assert dlg.regex_cb.nextInFocusChain() == dlg.path_input
+
+
+
 
 

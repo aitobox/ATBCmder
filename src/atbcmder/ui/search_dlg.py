@@ -219,6 +219,23 @@ class SearchDialog(QDialog):
         # Set splitter sizes
         splitter.setSizes([300, 250])
 
+        # Configure tab order starting with pattern_input
+        self.setTabOrder(self.pattern_input, self.regex_cb)
+        self.setTabOrder(self.regex_cb, self.path_input)
+        self.setTabOrder(self.path_input, self.browse_btn)
+        self.setTabOrder(self.browse_btn, self.content_input)
+        self.setTabOrder(self.content_input, self.case_sensitive_cb)
+        self.setTabOrder(self.case_sensitive_cb, self.min_size_spin)
+        self.setTabOrder(self.min_size_spin, self.max_size_spin)
+        self.setTabOrder(self.max_size_spin, self.days_spin)
+        self.setTabOrder(self.days_spin, self.search_btn)
+        self.setTabOrder(self.search_btn, self.deep_scan_btn)
+        self.setTabOrder(self.deep_scan_btn, self.results_list)
+        self.setTabOrder(self.results_list, self.view_btn)
+        self.setTabOrder(self.view_btn, self.edit_btn)
+        self.setTabOrder(self.edit_btn, self.go_to_btn)
+        self.setTabOrder(self.go_to_btn, self.feed_to_listbox_btn)
+
     def _on_regex_toggled(self, checked: bool) -> None:
         self._update_pattern_placeholder()
 
@@ -472,6 +489,12 @@ class SearchDialog(QDialog):
             event.accept()
             return
         super().keyPressEvent(event)
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if hasattr(self, "pattern_input") and self.pattern_input.isVisible() and self.pattern_input.isEnabled():
+            self.pattern_input.setFocus()
+            self.pattern_input.selectAll()
 
     def done(self, result: int) -> None:
         self._stop_search()

@@ -395,8 +395,129 @@ def test_search_dlg_path_tooltip(qtbot, tmp_path):
     assert dlg.path_input.toolTip() == updated
 
 
+# ---------------------------------------------------------------------------
+# Regression tests for Issue #95: Enter key double-trigger aborting search
+# ---------------------------------------------------------------------------
+
+def test_enter_key_on_pattern_input_starts_search_not_stops(qtbot, tmp_path, monkeypatch):
+    """Pressing Enter in pattern_input should trigger _start_default_search exactly once
+    and must NOT trigger _stop_search (regression for #95)."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    calls = []
+
+    def fake_start():
+        calls.append("start")
+        dlg._is_searching = True  # simulate the flag being set
+
+    def fake_stop():
+        calls.append("stop")
+
+    monkeypatch.setattr(dlg, "_start_default_search", fake_start)
+    monkeypatch.setattr(dlg, "_stop_search", fake_stop)
+
+    # Emit returnPressed on the pattern input (simulates Enter key press)
+    dlg.pattern_input.returnPressed.emit()
+
+    assert calls == ["start"], (
+        f"Expected only ['start'] but got {calls}. "
+        "Enter key is triggering _stop_search (double-trigger bug #95)."
+    )
 
 
+def test_enter_key_on_path_input_starts_search(qtbot, tmp_path, monkeypatch):
+    """Pressing Enter in path_input should start search, not stop it (regression for #95)."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    calls = []
+
+    def fake_start():
+        calls.append("start")
+        dlg._is_searching = True
+
+    def fake_stop():
+        calls.append("stop")
+
+    monkeypatch.setattr(dlg, "_start_default_search", fake_start)
+    monkeypatch.setattr(dlg, "_stop_search", fake_stop)
+
+    dlg.path_input.returnPressed.emit()
+
+    assert calls == ["start"], (
+        f"path_input Enter key regression: expected ['start'], got {calls}"
+    )
+
+
+def test_enter_key_on_content_input_starts_search(qtbot, tmp_path, monkeypatch):
+    """Pressing Enter in content_input should start search, not stop it (regression for #95)."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    calls = []
+
+    def fake_start():
+        calls.append("start")
+        dlg._is_searching = True
+
+    def fake_stop():
+        calls.append("stop")
+
+    monkeypatch.setattr(dlg, "_start_default_search", fake_start)
+    monkeypatch.setattr(dlg, "_stop_search", fake_stop)
+
+    dlg.content_input.returnPressed.emit()
+
+    assert calls == ["start"], (
+        f"content_input Enter key regression: expected ['start'], got {calls}"
+    )
+
+
+def test_search_btn_click_during_search_stops_it(qtbot, tmp_path, monkeypatch):
+    """Mouse-clicking the search button during an active search should still stop the search.
+    This verifies the fix does not break the stop-search user path."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    calls = []
+
+    def fake_start():
+        calls.append("start")
+        dlg._is_searching = True
+
+    def fake_stop():
+        calls.append("stop")
+        dlg._is_searching = False
+
+    monkeypatch.setattr(dlg, "_start_default_search", fake_start)
+    monkeypatch.setattr(dlg, "_stop_search", fake_stop)
+
+    # Simulate an active search
+    dlg._is_searching = True
+
+    # Mouse click on the button while searching -> should stop
+    dlg.search_btn.click()
+
+    assert "stop" in calls, (
+        "Clicking search button while searching should call _stop_search"
+    )
+    assert "start" not in calls, (
+        "Clicking search button while searching must NOT call _start_default_search"
+    )
+
+
+def test_search_btn_is_not_default_button(qtbot, tmp_path):
+    """search_btn must not be the QDialog default button to prevent Enter double-trigger (#95)."""
+    dlg = SearchDialog(str(tmp_path))
+    qtbot.addWidget(dlg)
+
+    assert not dlg.search_btn.isDefault(), (
+        "search_btn.isDefault() must be False to prevent Enter key double-trigger bug (#95)"
+    )
+    assert not dlg.search_btn.autoDefault(), (
+        "search_btn.autoDefault() must be False to prevent Enter key double-trigger bug (#95)"
+    )
 
 
 

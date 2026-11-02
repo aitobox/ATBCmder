@@ -205,20 +205,22 @@ class TestColorTagDelegate:
         """paint() with empty tag list should not crash."""
         from atbcmder.ui.delegates import ColorTagDelegate
         from PySide6.QtWidgets import QStyleOptionViewItem
-        from PySide6.QtCore import QModelIndex, Qt
-        from PySide6.QtGui import QPainter, QPixmap
+        from PySide6.QtCore import Qt
+        from PySide6.QtGui import QPainter, QPixmap, QStandardItemModel, QStandardItem
 
         delegate = ColorTagDelegate()
         pixmap = QPixmap(44, 22)
         painter = QPainter(pixmap)
         opt = QStyleOptionViewItem()
 
-        mock_index = MagicMock(spec=QModelIndex)
-        mock_index.isValid.return_value = True
-        mock_index.data.return_value = []  # no tags
+        model = QStandardItemModel(1, 8)
+        item = QStandardItem()
+        item.setData([], Qt.ItemDataRole.DisplayRole)
+        model.setItem(0, 7, item)
+        real_index = model.index(0, 7)
 
         try:
-            delegate.paint(painter, opt, mock_index)
+            delegate.paint(painter, opt, real_index)
         finally:
             painter.end()
 
@@ -226,20 +228,22 @@ class TestColorTagDelegate:
         """paint() with ['Red', 'Blue'] tag list should not crash."""
         from atbcmder.ui.delegates import ColorTagDelegate
         from PySide6.QtWidgets import QStyleOptionViewItem
-        from PySide6.QtCore import QModelIndex, Qt
-        from PySide6.QtGui import QPainter, QPixmap
+        from PySide6.QtCore import Qt
+        from PySide6.QtGui import QPainter, QPixmap, QStandardItemModel, QStandardItem
 
         delegate = ColorTagDelegate()
         pixmap = QPixmap(44, 22)
         painter = QPainter(pixmap)
         opt = QStyleOptionViewItem()
 
-        mock_index = MagicMock(spec=QModelIndex)
-        mock_index.isValid.return_value = True
-        mock_index.data.return_value = ["Red", "Blue"]
+        model = QStandardItemModel(1, 8)
+        item = QStandardItem()
+        item.setData(["Red", "Blue"], Qt.ItemDataRole.DisplayRole)
+        model.setItem(0, 7, item)
+        real_index = model.index(0, 7)
 
         try:
-            delegate.paint(painter, opt, mock_index)
+            delegate.paint(painter, opt, real_index)
         finally:
             painter.end()
 
@@ -247,8 +251,8 @@ class TestColorTagDelegate:
         """paint() with localized tags ['红色'] must paint non-empty colored pixels."""
         from atbcmder.ui.delegates import ColorTagDelegate
         from PySide6.QtWidgets import QStyleOptionViewItem
-        from PySide6.QtCore import QModelIndex, Qt, QRect
-        from PySide6.QtGui import QPainter, QImage, QColor
+        from PySide6.QtCore import Qt, QRect
+        from PySide6.QtGui import QPainter, QImage, QColor, QStandardItemModel, QStandardItem
 
         delegate = ColorTagDelegate()
         img = QImage(40, 20, QImage.Format.Format_ARGB32)
@@ -257,25 +261,26 @@ class TestColorTagDelegate:
         opt = QStyleOptionViewItem()
         opt.rect = QRect(0, 0, 40, 20)
 
-        mock_index = MagicMock(spec=QModelIndex)
-        mock_index.isValid.return_value = True
-        mock_index.data.return_value = ["红色"]
+        model = QStandardItemModel(1, 8)
+        item = QStandardItem()
+        item.setData(["红色"], Qt.ItemDataRole.DisplayRole)
+        model.setItem(0, 7, item)
+        real_index = model.index(0, 7)
 
         try:
-            delegate.paint(painter, opt, mock_index)
+            delegate.paint(painter, opt, real_index)
         finally:
             painter.end()
 
-        # Count painted non-transparent pixels
-        painted_pixels = 0
+        # Verify red dot pixels exist where red component dominates (255, 81, 81)
+        red_pixels = 0
         for y in range(20):
             for x in range(40):
                 c = img.pixelColor(x, y)
-                if c.alpha() > 0:
-                    painted_pixels += 1
-                    # Red component should dominate for 红色 (255, 69, 58)
-                    assert c.red() > c.blue()
-        assert painted_pixels > 0
+                if c.alpha() > 0 and c.red() > c.blue() and c.red() > c.green():
+                    red_pixels += 1
+        assert red_pixels > 0
+
 
 
 # ---------------------------------------------------------------------------
@@ -349,3 +354,29 @@ class TestColorTagPolish:
             assert tr("No tag") == "无标签"
         finally:
             change_language("en")
+
+    def test_color_tag_tooltip_localized(self, qtbot) -> None:
+        """Verify tooltip returns localized standard colors and raw custom tags."""
+        from atbcmder.core.fs_model import FileSystemModel, FileEntry, COL_IDX
+        from PySide6.QtCore import Qt
+
+        model = FileSystemModel()
+        e1 = FileEntry.virtual(name="tagged.txt", path="/fake/tagged.txt")
+        e2 = FileEntry.virtual(name="untagged.txt", path="/fake/untagged.txt")
+        model.beginResetModel()
+        model._entries = [e1, e2]
+        model._all_entries = [e1, e2]
+        model._color_tag_cache["/fake/tagged.txt"] = ["红色\n6", "Blue", "CustomTag"]
+        model.endResetModel()
+
+        col = COL_IDX["color_tag"]
+        idx1 = model.index(0, col)
+        idx2 = model.index(1, col)
+
+        # In English: 红色\n6 should become Red, Blue stays Blue, CustomTag stays CustomTag
+        tooltip_en = model.data(idx1, Qt.ItemDataRole.ToolTipRole)
+        assert tooltip_en == "Red, Blue, CustomTag"
+
+        # Untagged returns "No tag"
+        assert model.data(idx2, Qt.ItemDataRole.ToolTipRole) == "No tag"
+

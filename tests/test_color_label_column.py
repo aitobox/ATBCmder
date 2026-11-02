@@ -377,6 +377,16 @@ class TestColorTagPolish:
         tooltip_en = model.data(idx1, Qt.ItemDataRole.ToolTipRole)
         assert tooltip_en == "Red, Blue, CustomTag"
 
+        # In Simplified Chinese: 红色\n6 should become 红色, Blue becomes 蓝色, CustomTag stays CustomTag
+        from atbcmder.core.i18n import change_language
+        change_language("zh_CN")
+        try:
+            tooltip_zh = model.data(idx1, Qt.ItemDataRole.ToolTipRole)
+            assert tooltip_zh == "红色, 蓝色, CustomTag"
+        finally:
+            change_language("en")
+
         # Untagged returns "No tag"
         assert model.data(idx2, Qt.ItemDataRole.ToolTipRole) == "No tag"
+
 

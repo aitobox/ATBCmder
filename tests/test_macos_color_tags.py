@@ -345,4 +345,18 @@ class TestTagCanonicalizationAndLocalization:
             assert localize_tag_name("Work") == "Work"
             assert localize_tag_name("待办") == "待办"
 
+        # Verify real compiled gettext catalogs work dynamically
+        from atbcmder.core.i18n import change_language
+        change_language("zh_CN")
+        try:
+            assert localize_tag_name("Red") == "红色"
+            assert localize_tag_name("red") == "红色"
+            assert localize_tag_name("红色\n6") == "红色"
+            assert localize_tag_name("Blue\n4") == "蓝色"
+            assert localize_tag_name("Work") == "Work"
+            assert localize_tag_name("待办") == "待办"
+        finally:
+            change_language("en")
+
+
 

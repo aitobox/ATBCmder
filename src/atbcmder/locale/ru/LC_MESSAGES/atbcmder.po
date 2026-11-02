@@ -1635,6 +1635,9 @@ msgstr "Черно-белый документ"
 msgid "Block indent:"
 msgstr "Отступ блока:"
 
+msgid "Blue"
+msgstr "Синий"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
 msgid "Bookmarks"
@@ -6287,6 +6290,12 @@ msgstr "Предоставить полный доступ к диску"
 msgid "Grants access only to this specific folder."
 msgstr "Предоставить доступ только к этой конкретной папке."
 
+msgid "Gray"
+msgstr "Серый"
+
+msgid "Green"
+msgstr "Зеленый"
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
@@ -8829,6 +8838,9 @@ msgstr "ПараметрыДерево"
 msgid "OptionsView"
 msgstr "ПараметрыПросмотр"
 
+msgid "Orange"
+msgstr "Оранжевый"
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
 msgid "Original Size"
@@ -9458,6 +9470,9 @@ msgstr "Покупка не удалась. Пожалуйста, проверь
 msgid "Purchase lifetime license via Mac App Store"
 msgstr "Приобретите пожизненную лицензию через Mac App Store."
 
+msgid "Purple"
+msgstr "Фиолетовый"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf недоступен в этой среде."
@@ -9674,6 +9689,9 @@ msgid ""
 msgstr ""
 "Рекурсивно сканировать все подкаталоги и сравнивать файлы на все"
 "х уровнях вложенности"
+
+msgid "Red"
+msgstr "Красный"
 
 msgid "Redo"
 msgstr "Повторить"
@@ -14109,6 +14127,9 @@ msgstr "Записать строку в файл"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Для поддержки YAML требуется библиотека pyyaml."
+
+msgid "Yellow"
+msgstr "Желтый"
 
 msgid "Yes"
 msgstr "Да"

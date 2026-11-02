@@ -1576,6 +1576,9 @@ msgstr "흑백 문서화"
 msgid "Block indent:"
 msgstr "블록 들여쓰기:"
 
+msgid "Blue"
+msgstr "파란색"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
 msgid "Bookmarks"
@@ -6100,6 +6103,12 @@ msgstr "전체 디스크 액세스 권한 부여"
 msgid "Grants access only to this specific folder."
 msgstr "이 특정 폴더에만 액세스 권한을 부여합니다."
 
+msgid "Gray"
+msgstr "회색"
+
+msgid "Green"
+msgstr "초록색"
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
@@ -8561,6 +8570,9 @@ msgstr "옵션트리"
 msgid "OptionsView"
 msgstr "옵션보기"
 
+msgid "Orange"
+msgstr "주황색"
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
 msgid "Original Size"
@@ -9175,6 +9187,9 @@ msgstr "구매에 실패했습니다. 네트워크 연결을 확인하세요."
 msgid "Purchase lifetime license via Mac App Store"
 msgstr "Mac App Store를 통해 평생 라이선스 구매"
 
+msgid "Purple"
+msgstr "보라색"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "이 환경에서는 PySide6.QtPdf를 사용할 수 없습니다."
@@ -9385,6 +9400,9 @@ msgid ""
 "Recursively dive into all subdirectories to compare files across"
 " every nested level"
 msgstr "모든 하위 디렉터리를 재귀적으로 탐색하여 깊은 계층의 파일까지 꼼꼼하게 비교"
+
+msgid "Red"
+msgstr "빨간색"
 
 msgid "Redo"
 msgstr "다시 실행"
@@ -13685,6 +13703,9 @@ msgstr "파일에 문자열 쓰기"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML을 지원하려면 'pyyaml' 라이브러리가 필요합니다."
+
+msgid "Yellow"
+msgstr "노란색"
 
 msgid "Yes"
 msgstr "예"

@@ -1556,6 +1556,9 @@ msgstr "黑白文档"
 msgid "Block indent:"
 msgstr "块缩进"
 
+msgid "Blue"
+msgstr "蓝色"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
 msgid "Bookmarks"
@@ -6104,6 +6107,12 @@ msgstr "授予完全磁盘访问权限"
 msgid "Grants access only to this specific folder."
 msgstr "仅对当前文件夹授予临时访问权限。"
 
+msgid "Gray"
+msgstr "灰色"
+
+msgid "Green"
+msgstr "绿色"
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
@@ -8600,6 +8609,9 @@ msgstr "选项树"
 msgid "OptionsView"
 msgstr "选项视图"
 
+msgid "Orange"
+msgstr "橙色"
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
 msgid "Original Size"
@@ -9218,6 +9230,9 @@ msgstr "购买失败，请检查您的网络连接。"
 msgid "Purchase lifetime license via Mac App Store"
 msgstr "通过 Mac App Store 购买终身授权"
 
+msgid "Purple"
+msgstr "紫色"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "此环境中不可用 PySide6.QtPdf。"
@@ -9429,6 +9444,9 @@ msgstr "深入递归对比所有子目录，连同深层嵌套的文件一并检
 
 msgid "Recycle Bin"
 msgstr "废纸篓"
+
+msgid "Red"
+msgstr "红色"
 
 msgid "Redo"
 msgstr "重做"
@@ -13754,6 +13772,9 @@ msgstr "写入字符串到文件"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "YAML 支持需要“pyyaml”库。"
+
+msgid "Yellow"
+msgstr "黄色"
 
 msgid "Yes"
 msgstr "是"

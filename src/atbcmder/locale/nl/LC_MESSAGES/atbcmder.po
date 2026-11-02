@@ -1646,6 +1646,9 @@ msgstr "Zwart-witdocument"
 msgid "Block indent:"
 msgstr "Inspringing blokkeren:"
 
+msgid "Blue"
+msgstr "Blauw"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:300
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:991
 msgid "Bookmarks"
@@ -6294,6 +6297,12 @@ msgstr "Verleen volledige schijftoegang"
 msgid "Grants access only to this specific folder."
 msgstr "Verleent alleen toegang tot deze specifieke map."
 
+msgid "Gray"
+msgstr "Grijs"
+
+msgid "Green"
+msgstr "Groen"
+
 #: src/atbcmder/ui/properties_dlg.py:95
 #: src/atbcmder/ui/properties_dlg.py:226
 #: src/atbcmder/ui/quick_view_panel.py:135
@@ -8839,6 +8848,9 @@ msgstr "OptiesBoom"
 msgid "OptionsView"
 msgstr "OptiesBekijken"
 
+msgid "Orange"
+msgstr "Oranje"
+
 #: src/atbcmder/ui/universal_viewer/image_panel.py:185
 #: src/atbcmder/ui/universal_viewer/image_panel.py:322
 msgid "Original Size"
@@ -9464,6 +9476,9 @@ msgstr "Aankoop mislukt. Controleer uw netwerkverbinding."
 msgid "Purchase lifetime license via Mac App Store"
 msgstr "Koop een levenslange licentie via de Mac App Store"
 
+msgid "Purple"
+msgstr "Paars"
+
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:74
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr "PySide6.QtPdf is niet beschikbaar in deze omgeving."
@@ -9680,6 +9695,9 @@ msgid ""
 msgstr ""
 "Duik recursief in alle submappen om bestanden op elk genest nive"
 "au te vergelijken"
+
+msgid "Red"
+msgstr "Rood"
 
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"
@@ -14124,6 +14142,9 @@ msgstr "Tekenreeks naar bestand schrijven"
 
 msgid "YAML support requires 'pyyaml' library."
 msgstr "Voor YAML-ondersteuning is de 'pyyaml'-bibliotheek vereist."
+
+msgid "Yellow"
+msgstr "Geel"
 
 msgid "Yes"
 msgstr "Ja"

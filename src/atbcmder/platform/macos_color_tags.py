@@ -76,20 +76,60 @@ LABEL_NUMBER_TO_COLOR: dict[int, str] = {
 }
 
 
+def get_canonical_tag_name(tag_name: str) -> str | None:
+    """Return the canonical English Finder tag name ('Red', 'Orange', etc.), or None if custom.
+
+    Strips whitespace and legacy newline-delimited label indices (e.g. '红色\\n6' -> 'Red').
+    """
+    if not tag_name or not isinstance(tag_name, str):
+        return None
+    cleaned = tag_name.split("\n")[0].strip()
+    if cleaned in MACOS_FINDER_TAGS:
+        return cleaned
+    canon = TAG_COLOR_CANONICAL.get(cleaned) or TAG_COLOR_CANONICAL.get(cleaned.lower())
+    if canon and canon in MACOS_FINDER_TAGS:
+        return canon
+    return None
+
+
 def resolve_tag_color(tag_name: str) -> tuple[int, int, int] | None:
     """Return the RGB tuple for a tag name, resolving canonical or localized names.
 
     Returns ``None`` if the tag is a custom tag with no standard color match.
     """
-    if not tag_name or not isinstance(tag_name, str):
-        return None
-    cleaned = tag_name.strip()
-    if cleaned in MACOS_FINDER_TAGS:
-        return MACOS_FINDER_TAGS[cleaned]
-    canon = TAG_COLOR_CANONICAL.get(cleaned) or TAG_COLOR_CANONICAL.get(cleaned.lower())
-    if canon and canon in MACOS_FINDER_TAGS:
+    canon = get_canonical_tag_name(tag_name)
+    if canon is not None:
         return MACOS_FINDER_TAGS[canon]
     return None
+
+
+def localize_tag_name(tag_name: str) -> str:
+    """Return the localized display string for a Finder tag in the current UI language.
+
+    Standard Finder colors are localized using explicit `tr(...)` calls.
+    Custom user tags with no canonical color match are returned as-is (stripped of newline indices).
+    """
+    if not tag_name or not isinstance(tag_name, str):
+        return ""
+    canon = get_canonical_tag_name(tag_name)
+    if canon is not None:
+        from atbcmder.core.i18n import tr
+        if canon == "Red":
+            return tr("Red")
+        elif canon == "Orange":
+            return tr("Orange")
+        elif canon == "Yellow":
+            return tr("Yellow")
+        elif canon == "Green":
+            return tr("Green")
+        elif canon == "Blue":
+            return tr("Blue")
+        elif canon == "Purple":
+            return tr("Purple")
+        elif canon == "Gray":
+            return tr("Gray")
+    return tag_name.split("\n")[0].strip()
+
 
 
 # ---------------------------------------------------------------------------

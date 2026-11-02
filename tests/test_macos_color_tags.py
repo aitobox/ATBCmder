@@ -301,3 +301,48 @@ class TestGetPrimaryTag:
         from atbcmder.platform import macos_color_tags as mod
         result = mod.get_primary_tag("vfs://archive.zip/file.txt")
         assert result is None
+
+
+# ---------------------------------------------------------------------------
+# Canonicalization and localization tests
+# ---------------------------------------------------------------------------
+
+class TestTagCanonicalizationAndLocalization:
+
+    def test_get_canonical_tag_name(self) -> None:
+        from atbcmder.platform.macos_color_tags import get_canonical_tag_name
+
+        assert get_canonical_tag_name("Red") == "Red"
+        assert get_canonical_tag_name("red") == "Red"
+        assert get_canonical_tag_name("  Red  ") == "Red"
+        assert get_canonical_tag_name("红色") == "Red"
+        assert get_canonical_tag_name("红色\n6") == "Red"
+        assert get_canonical_tag_name("Blue\n4") == "Blue"
+        assert get_canonical_tag_name("orange") == "Orange"
+        assert get_canonical_tag_name("vert") == "Green"
+        assert get_canonical_tag_name("rot") == "Red"
+        assert get_canonical_tag_name("CustomTag") is None
+        assert get_canonical_tag_name("待办") is None
+        assert get_canonical_tag_name("") is None
+        assert get_canonical_tag_name(None) is None  # type: ignore[arg-type]
+
+    def test_localize_tag_name(self) -> None:
+        from atbcmder.platform.macos_color_tags import localize_tag_name
+
+        # In English environment, canonical colors resolve to English
+        assert localize_tag_name("红色") == "Red"
+        assert localize_tag_name("红色\n6") == "Red"
+        assert localize_tag_name("Blue") == "Blue"
+        assert localize_tag_name("Work") == "Work"
+        assert localize_tag_name("待办") == "待办"
+
+        # Verify tr() is invoked for canonical colors, while custom tags pass through unchanged
+        with patch("atbcmder.core.i18n.tr", side_effect=lambda s: {"Red": "红色", "Blue": "蓝色"}.get(s, s)):
+            assert localize_tag_name("Red") == "红色"
+            assert localize_tag_name("red") == "红色"
+            assert localize_tag_name("红色\n6") == "红色"
+            assert localize_tag_name("Blue\n4") == "蓝色"
+            assert localize_tag_name("Work") == "Work"
+            assert localize_tag_name("待办") == "待办"
+
+

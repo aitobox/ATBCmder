@@ -431,6 +431,47 @@ def test_thumbnail_view_shift_click_range_selection(qtbot, tmp_path):
     _cleanup_model(model)
 
 
+def test_thumbnail_view_shift_click_batch_deselect(qtbot, tmp_path):
+    """Shift+Click on an already-selected anchor deselects range of items in thumbnail view."""
+    from PySide6.QtCore import Qt, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    for i in range(6):
+        (tmp_path / f"file_{i:02d}.png").touch()
+
+    model = FileSystemModel()
+    model.navigate_to(str(tmp_path))
+    qtbot.waitUntil(lambda: len(model.entries) > 0, timeout=DEFAULT_WAIT_TIMEOUT)
+
+    thumb = ThumbnailView(model)
+    thumb.space_pressed.connect(model.toggle_selection)
+    thumb.resize(400, 300)
+    thumb.show()
+    qtbot.addWidget(thumb)
+
+    # Pre-select rows 1, 2, 3, 4
+    model.select_indices({1, 2, 3, 4})
+    assert {1, 2, 3, 4}.issubset(model.selected_indices)
+
+    pos4 = QPointF(thumb.visualRect(model.index(4, 0)).center())
+
+    thumb._anchor_row = 1
+    thumb.setCurrentIndex(model.index(1, 0))
+
+    # Shift+Click on row 3: anchor 1 is selected, so [1..3] should be deselected
+    pos3 = QPointF(thumb.visualRect(model.index(3, 0)).center())
+    ev_shift3 = QMouseEvent(QMouseEvent.Type.MouseButtonPress, pos3, pos3, Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.ShiftModifier)
+    thumb.mousePressEvent(ev_shift3)
+
+    assert 1 not in model.selected_indices
+    assert 2 not in model.selected_indices
+    assert 3 not in model.selected_indices
+    assert 4 in model.selected_indices
+
+    _cleanup_model(model)
+
+
+
 def test_thumbnail_view_background_click_deselects(qtbot, tmp_path):
     """Clicking empty background without modifiers deselects all items."""
     from PySide6.QtCore import Qt, QPointF

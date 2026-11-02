@@ -167,7 +167,8 @@ class SearchDialog(QDialog):
         # Search / Control Action buttons
         btn_layout = QHBoxLayout()
         self.search_btn = QPushButton(tr("&Start Search"), results_widget)
-        self.search_btn.setDefault(True)
+        self.search_btn.setDefault(False)
+        self.search_btn.setAutoDefault(False)
         self.search_btn.clicked.connect(self._on_search_btn_clicked)
         self.stop_btn = self.search_btn  # Backward-compatible alias
 

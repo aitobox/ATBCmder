@@ -152,7 +152,7 @@ def generate_workflow_yaml(
 
     # Resolve runner specifications
     x86_os_spec = "[self-hosted, macOS, X64]" if x86_runner == "self-hosted" else "macos-13"
-    arm_os_spec = "[self-hosted, macOS, ARM64]" if arm_runner == "self-hosted" else "macos-14"
+    arm_os_spec = "[self-hosted, macOS, ARM64]" if arm_runner == "self-hosted" else "macos-latest"
 
     # Build matrix entries
     matrix_entries = []
@@ -226,7 +226,7 @@ def generate_workflow_yaml(
         "jobs:",
         "  build-matrix:",
         "    name: Build ${{ matrix.target }}",
-        '    runs-on: ${{ (matrix.arch == \'arm64\' && inputs.arm_runner == \'self-hosted\') && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || ((matrix.arch == \'arm64\' && inputs.arm_runner == \'cloud\') && \'macos-14\' || matrix.os) }}',
+        '    runs-on: ${{ (matrix.arch == \'arm64\' && inputs.arm_runner == \'self-hosted\') && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || ((matrix.arch == \'arm64\' && inputs.arm_runner == \'cloud\') && \'macos-latest\' || matrix.os) }}',
         "    timeout-minutes: 90",
         "    strategy:",
         "      fail-fast: false",
@@ -336,7 +336,7 @@ def generate_workflow_yaml(
             "  build-universal-pkg:",
             "    name: Assemble & Sign Universal PKG",
             "    needs: build-matrix",
-            '    runs-on: ${{ inputs.arm_runner == \'self-hosted\' && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || \'macos-14\' }}',
+            '    runs-on: ${{ inputs.arm_runner == \'self-hosted\' && fromJSON(\'["self-hosted", "macOS", "ARM64"]\') || \'macos-latest\' }}',
             "    timeout-minutes: 45",
             "",
             "    steps:",
@@ -442,7 +442,7 @@ def generate_workflow_yaml(
             "  publish-release:",
             "    name: Publish GitHub Release",
             f"    needs: {needs_str}",
-            "    runs-on: macos-14",
+            "    runs-on: macos-latest",
             "    timeout-minutes: 15",
             "",
             "    steps:",
@@ -547,7 +547,7 @@ def parse_args(args: List[str] = None) -> argparse.Namespace:
         "--arm-runner",
         choices=["cloud", "self-hosted"],
         default="cloud",
-        help="Default runner for arm64 builds: cloud (macos-14) or self-hosted"
+        help="Default runner for arm64 builds: cloud (macos-latest) or self-hosted"
     )
     parser.add_argument(
         "--output",

@@ -11,6 +11,9 @@ def test_generate_workflow_both_both_yes():
     assert 'LDFLAGS: "-Wl,-needed_framework,AppKit"' in yaml_str
     assert "PySide6>=6.8.0" not in yaml_str
     assert "nuitka==4.2.2" in yaml_str
+    assert "macos-latest" in yaml_str
+    assert "macos-14" not in yaml_str
+    assert "macos-15" not in yaml_str
     data = yaml.safe_load(yaml_str)
     jobs = data.get("jobs", {})
     assert "build-matrix" in jobs
@@ -35,6 +38,7 @@ def test_generate_workflow_arm64_dmg_only_no_release():
     assert len(matrix) == 1
     assert matrix[0]["target"] == "dmg-arm64"
     assert matrix[0]["arch"] == "arm64"
+    assert matrix[0]["os"] == "macos-latest"
 
 def test_generate_workflow_x86_pkg_only():
     yaml_str = generate_workflow_yaml(arch="x86_64", package_type="pkg", create_release=True)

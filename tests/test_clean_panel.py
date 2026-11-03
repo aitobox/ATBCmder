@@ -726,3 +726,129 @@ def test_clean_panel_open_in_panel(qapp, tmp_path):
 
     panel.close()
 
+
+def test_atbsys_bridge_running_apps_token_string(monkeypatch):
+    """Verify AtbSysBridge._get_running_apps_token_string extracts tokens and injects into QProcess."""
+    from PySide6.QtCore import QProcess
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+
+    # 1. Environment variable override
+    monkeypatch.setenv("ATBSYS_RUNNING_APPS", "com.test.app1,TestApp1,com.test.app2")
+    assert AtbSysBridge._get_running_apps_token_string() == "com.test.app1,TestApp1,com.test.app2"
+
+    proc = QProcess()
+    AtbSysBridge._configure_plan_storage(proc, None)
+    env = proc.processEnvironment()
+    assert env.contains("ATBSYS_PLAN_HOME")
+    assert env.contains("ATBSYS_RUNNING_APPS")
+    assert env.value("ATBSYS_RUNNING_APPS") == "com.test.app1,TestApp1,com.test.app2"
+
+    # 2. Mock NSWorkspace via sys.modules when ATBSYS_RUNNING_APPS is unset
+    import sys
+    monkeypatch.delenv("ATBSYS_RUNNING_APPS", raising=False)
+    mock_app1 = MagicMock()
+    mock_app1.bundleIdentifier.return_value = "com.apple.dt.Xcode"
+    mock_app1.localizedName.return_value = "Xcode"
+    mock_app2 = MagicMock()
+    mock_app2.bundleIdentifier.return_value = "com.tencent.xinWeChat"
+    mock_app2.localizedName.return_value = "WeChat"
+
+    mock_ws = MagicMock()
+    mock_ws.runningApplications.return_value = [mock_app1, mock_app2]
+    mock_appkit = MagicMock()
+    mock_appkit.NSWorkspace.sharedWorkspace.return_value = mock_ws
+
+    monkeypatch.setitem(sys.modules, "AppKit", mock_appkit)
+    tokens = AtbSysBridge._get_running_apps_token_string()
+    assert "com.apple.dt.Xcode" in tokens
+    assert "Xcode" in tokens
+    assert "com.tencent.xinWeChat" in tokens
+    assert "WeChat" in tokens
+
+
+def test_clean_panel_sandbox_known_sizes_and_running_states(qapp, tmp_path, monkeypatch):
+    """Verify that in sandbox mode items with size_known=True display accurate sizes and Ready status."""
+    from atbcmder.core.atbsys.schemas import CleanCategory, CleanItem, CleanScanResult
+    from atbcmder.core.i18n import tr
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+
+    monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.aitobox.atbcmder")
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+
+    p_xcode = str(tmp_path / "xcode_cache")
+    p_wechat = str(tmp_path / "wechat_cache")
+
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="f" * 48,
+        scan_status="complete",
+        categories=[
+            CleanCategory(id="user_caches", name="User Caches", risk="safe", items=1, size_bytes=1048576, paths=[p_xcode]),
+        ],
+        total_bytes=1048576,
+        items=[
+            CleanItem(
+                id="item-xcode",
+                app_id="com.apple.dt.Xcode",
+                app_name="Xcode",
+                category_id="user_caches",
+                kind="cache",
+                path=p_xcode,
+                size_bytes=1048576,
+                size_known=True,
+                eligibility="ready",
+                selected=True,
+                risk="safe",
+            ),
+            CleanItem(
+                id="item-wechat",
+                app_id="com.tencent.xinWeChat",
+                app_name="WeChat",
+                category_id="user_caches",
+                kind="cache",
+                path=p_wechat,
+                size_bytes=0,
+                size_known=False,
+                eligibility="kept",
+                reason_code="app_running",
+                selected=False,
+                risk="safe",
+            ),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    # Execute button should be enabled because Xcode is ready and selected
+    assert panel.execute_button.isEnabled() is True
+    assert "1.0 MB" in panel.total_size_label.text() or "1 MB" in panel.total_size_label.text()
+
+    # Check status and size rendering in category tree
+    cat_node = view.model.item(0, 0)
+    subgroups = {cat_node.child(r, 0).text(): cat_node.child(r, 0) for r in range(cat_node.rowCount())}
+    assert "Xcode" in subgroups
+    assert "WeChat" in subgroups
+
+    # Xcode (idle, size_known=True)
+    xcode_node = subgroups["Xcode"]
+    xcode_leaf = xcode_node.child(0, 0)
+    xcode_size = xcode_node.child(0, 1)
+    xcode_status = xcode_node.child(0, 2)
+    assert xcode_leaf.checkState() == Qt.CheckState.Checked
+    assert xcode_size.text() == "1.0 MB"
+    assert xcode_status.text() == tr("Ready")
+
+    # WeChat (running, size_known=False)
+    wechat_node = subgroups["WeChat"]
+    wechat_leaf = wechat_node.child(0, 0)
+    wechat_size = wechat_node.child(0, 1)
+    wechat_status = wechat_node.child(0, 2)
+    assert wechat_leaf.checkState() == Qt.CheckState.Unchecked
+    assert wechat_size.text() == tr("Unknown")
+    assert wechat_status.text() == tr("Application is running")
+
+    panel.close()
+
+

@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -281,3 +282,119 @@ func TestExecuteCleanGuardsHomeDir(t *testing.T) {
 		t.Fatalf("CRITICAL: home directory was deleted!")
 	}
 }
+
+func TestOwnerStateWithRunningAppsEnv(t *testing.T) {
+	tempHome := t.TempDir()
+	t.Setenv("ATBSYS_RUNNING_APPS", "com.apple.dt.Xcode,Xcode,com.tencent.xinWeChat.WeChatAppEx")
+
+	env := newCleanupEnvironment(context.Background(), tempHome, nil)
+	if env.runningApps == nil {
+		t.Fatal("expected env.runningApps to be populated from ATBSYS_RUNNING_APPS")
+	}
+
+	// 1. Exact match on app.ID / app.Name / Bundles
+	xcode := application{ID: "com.apple.dt.Xcode", Name: "Xcode", Bundles: []string{"Xcode"}}
+	if state := env.ownerState(context.Background(), xcode); state != "running" {
+		t.Errorf("expected Xcode to be running, got %s", state)
+	}
+
+	// 2. Prefix match on helper process (com.tencent.xinWeChat.WeChatAppEx matches prefix com.tencent.xinWeChat.)
+	wechat := application{ID: "com.tencent.xinWeChat", Name: "WeChat", Bundles: []string{"WeChat"}}
+	if state := env.ownerState(context.Background(), wechat); state != "running" {
+		t.Errorf("expected WeChat to be running via helper prefix, got %s", state)
+	}
+
+	// 3. App not in ATBSYS_RUNNING_APPS should be idle
+	chrome := application{ID: "com.google.Chrome", Name: "Google Chrome", Bundles: []string{"Google Chrome"}}
+	if state := env.ownerState(context.Background(), chrome); state != "idle" {
+		t.Errorf("expected Chrome to be idle, got %s", state)
+	}
+}
+
+func TestScanCleanableSandboxNoSUID(t *testing.T) {
+	tempHome := t.TempDir()
+	t.Setenv("APP_SANDBOX_CONTAINER_ID", "com.aitobox.atbcmder")
+	t.Setenv("ATBSYS_RUNNING_APPS", "com.tencent.xinWeChat,WeChat")
+
+	// Create mock cache for Xcode (idle)
+	xcodeCache := filepath.Join(tempHome, "Library", "Caches", "com.apple.dt.Xcode")
+	if err := os.MkdirAll(xcodeCache, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(xcodeCache, "build.cache"), []byte(strings.Repeat("X", 100)), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Create mock cache for WeChat (running)
+	wechatCache := filepath.Join(tempHome, "Library", "Caches", "com.tencent.xinWeChat")
+	if err := os.MkdirAll(wechatCache, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(wechatCache, "session.cache"), []byte(strings.Repeat("W", 200)), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	res, err := scanCleanableWithProbe(tempHome, nil, func(string, bool) string {
+		return "idle"
+	})
+	if err != nil {
+		t.Fatalf("scanCleanableWithProbe failed: %v", err)
+	}
+
+	if res.ScanStatus != "complete" {
+		t.Errorf("expected ScanStatus complete, got %s", res.ScanStatus)
+	}
+
+	var foundXcode, foundWeChat bool
+	for _, item := range res.Items {
+		if strings.Contains(item.Path, "com.apple.dt.Xcode") {
+			foundXcode = true
+			if !item.SizeKnown {
+				t.Errorf("expected Xcode item.SizeKnown to be true, got false")
+			}
+			if item.SizeBytes != 100 {
+				t.Errorf("expected Xcode item.SizeBytes to be 100, got %d", item.SizeBytes)
+			}
+			if item.Eligibility != "ready" {
+				t.Errorf("expected Xcode item.Eligibility to be ready, got %s", item.Eligibility)
+			}
+		}
+		if strings.Contains(item.Path, "com.tencent.xinWeChat") {
+			foundWeChat = true
+			if item.ReasonCode != "app_running" {
+				t.Errorf("expected WeChat item.ReasonCode to be app_running, got %s", item.ReasonCode)
+			}
+			if item.Eligibility != "kept" {
+				t.Errorf("expected WeChat item.Eligibility to be kept, got %s", item.Eligibility)
+			}
+		}
+	}
+	if !foundXcode {
+		t.Error("expected to find Xcode clean item")
+	}
+	if !foundWeChat {
+		t.Error("expected to find WeChat clean item")
+	}
+}
+
+func TestApplicationCandidatesUnreadableWildcardParent(t *testing.T) {
+	tempHome := t.TempDir()
+
+	// Create an unreadable directory simulating sandbox / TCC restriction on Microsoft Edge parent dir
+	edgeDir := filepath.Join(tempHome, "Library", "Application Support", "Microsoft Edge")
+	if err := os.MkdirAll(edgeDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(edgeDir, 0000); err != nil {
+		t.Skip("chmod 0000 not supported in current environment")
+	}
+	defer os.Chmod(edgeDir, 0755)
+
+	candidates := applicationCandidates(tempHome)
+	for _, c := range candidates {
+		if c.Path == edgeDir && c.Issue == "unavailable" {
+			t.Fatalf("applicationCandidates should silently skip unreadable wildcard parent, but returned: %+v", c)
+		}
+	}
+}
+

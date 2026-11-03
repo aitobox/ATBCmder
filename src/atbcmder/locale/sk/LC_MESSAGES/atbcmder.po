@@ -1,12 +1,10 @@
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <sk@li.org>\nLanguage: sk\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 :"
-" 2;\n"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <sk@li.org>\nLanguage: sk\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -1471,7 +1469,7 @@ msgstr "Späť"
 #: src/atbcmder/ui/audio_player_dialog.py:193
 #: src/atbcmder/ui/audio_player_dialog.py:397 src/atbcmder/ui/dialogs.py:102
 msgid "Background"
-msgstr "Pozadie"
+msgstr "Na pozadí"
 
 #: src/atbcmder/ui/main_window.py:1785
 msgid "Background &Operations..."
@@ -10019,7 +10017,7 @@ msgstr "Odhaliť priamo vo Finderi"
 
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
-msgstr "Odhaliť vo Finderi"
+msgstr "Zobraziť vo Finderi"
 
 msgid "Reverse Directions"
 msgstr "Obrátené pokyny"
@@ -14527,4 +14525,62 @@ msgstr "🔗 Pripojte sa"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Odstrániť"
+
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <sk@li.org>\nLanguage: sk\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 :"
+" 2;\n"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "Spustené aplikácie"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "Hľadať podľa názvu, PID alebo ID balíka…"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "Čas spustenia"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "ID balíka"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "Aktívne"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "Lišta menu"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "Ukončiť %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "Vynútiť ukončenie %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "Preniesť do popredia"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "Ukončiť aplikáciu '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "Vynútiť ukončenie '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "Ukončenie '%1' zlyhalo: %2"
 

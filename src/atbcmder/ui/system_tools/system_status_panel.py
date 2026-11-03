@@ -3,25 +3,34 @@
 Provides real-time visualization of CPU load & history sparkline, Memory distribution &
 pressure, mounted storage volumes, network interfaces & throughput, and a searchable/sortable
 top process monitor.
+
+In the macOS App Store sandbox environment, the bottom section automatically switches from
+the POSIX-based "Top Processes" monitor to a sandbox-compliant "Running Applications" view
+powered by NSWorkspace.sharedWorkspace().runningApplications().
 """
 
 from __future__ import annotations
 
 from collections import deque
+from dataclasses import dataclass, field
 import logging
 import os
 import signal
-from typing import Optional
+import subprocess
+import sys
+from typing import Any, Optional
 
-from PySide6.QtCore import QPoint, QPointF, QRect, Qt, Signal
+from PySide6.QtCore import QPoint, QPointF, QRect, Qt, QThread, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
     QFont,
+    QImage,
     QLinearGradient,
     QPainter,
     QPainterPath,
     QPen,
+    QPixmap,
 )
 from PySide6.QtWidgets import (
     QDialog,
@@ -38,6 +47,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSizePolicy,
+    QStyle,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -59,9 +69,175 @@ from atbcmder.core.atbsys.schemas import (
     format_bytes,
 )
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
-from atbcmder.utils.qt_utils import clear_layout
+from atbcmder.utils.qt_utils import clear_layout, safe_qthread_cleanup
 
 logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------------------------
+# Running Applications data model (sandbox mode)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class RunningAppInfo:
+    """Metadata for a running macOS application (sandbox-safe, NSWorkspace-based)."""
+
+    name: str
+    pid: int
+    bundle_id: str = ""
+    status: str = "Background"   # "Active" | "Background" | "Accessory"
+    icon_pixmap: Optional[Any] = None  # QPixmap or None
+    launch_date: str = ""
+    bundle_path: str = ""
+
+
+class RunningAppsWorker(QThread):
+    """Background thread that polls NSWorkspace for running applications every 3 s.
+
+    Emits ``apps_updated`` with a list of :class:`RunningAppInfo` objects.
+    Falls back gracefully to an empty list when PyObjC / AppKit is unavailable
+    (e.g. non-Darwin platform, CI test environment without Objective-C bridge).
+    """
+
+    apps_updated: Signal = Signal(list)
+
+    def __init__(self, parent: Optional[QWidget | QThread] = None) -> None:
+        super().__init__(parent)
+        self._stop_flag = False
+
+    def stop(self) -> None:
+        """Signal the worker loop to exit on the next iteration."""
+        self._stop_flag = True
+        self.requestInterruption()
+
+    def cancel(self) -> None:
+        """Alias for stop() compatible with standard QThread cleanup protocols."""
+        self.stop()
+
+    def run(self) -> None:
+        """Poll loop — fetches apps every 3 s until stop() is called."""
+        while not self._stop_flag and not self.isInterruptionRequested():
+            try:
+                apps = self._fetch_apps()
+                if not self._stop_flag and not self.isInterruptionRequested():
+                    self.apps_updated.emit(apps)
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("RunningAppsWorker poll error: %s", exc)
+                self.apps_updated.emit([])
+            # Sleep in 100 ms slices so stop() is responsive
+            for _ in range(30):
+                if self._stop_flag or self.isInterruptionRequested():
+                    break
+                self.msleep(100)
+
+    def _fetch_apps(self) -> list[RunningAppInfo]:
+        """Query NSWorkspace for running applications and return RunningAppInfo list."""
+        if sys.platform != "darwin":
+            return []
+        try:
+            from AppKit import NSWorkspace, NSApplicationActivationPolicyRegular  # type: ignore[import]
+            from AppKit import NSApplicationActivationPolicyAccessory  # type: ignore[import]
+        except ImportError:
+            logger.debug("AppKit not available — running apps list empty")
+            return []
+
+        try:
+            workspace = NSWorkspace.sharedWorkspace()
+            running_apps = workspace.runningApplications()
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("NSWorkspace query failed: %s", exc)
+            return []
+
+        result: list[RunningAppInfo] = []
+        for app in running_apps:
+            if self._stop_flag or self.isInterruptionRequested():
+                break
+            try:
+                name: str = str(app.localizedName() or "") or str(app.bundleIdentifier() or "Unknown")
+                pid: int = int(app.processIdentifier())
+                bundle_id: str = str(app.bundleIdentifier() or "")
+                bundle_path: str = ""
+                try:
+                    url = app.bundleURL()
+                    if url:
+                        p = url.path()
+                        if p:
+                            bundle_path = str(p)
+                except Exception:  # noqa: BLE001
+                    pass
+
+                # Activation policy → status string
+                try:
+                    policy = app.activationPolicy()
+                    if policy == NSApplicationActivationPolicyRegular:
+                        status = "Active" if app.isActive() else "Background"
+                    elif policy == NSApplicationActivationPolicyAccessory:
+                        status = "Accessory"
+                    else:
+                        status = "Background"
+                except Exception:  # noqa: BLE001
+                    status = "Background"
+
+                # Launch date
+                launch_date = ""
+                try:
+                    ld = app.launchDate()
+                    if ld:
+                        launch_date = str(ld.descriptionWithLocale_(None) or "")
+                        # Truncate to date+time only (first 19 chars of ISO-like repr)
+                        if len(launch_date) > 19:
+                            launch_date = launch_date[:19]
+                except Exception:  # noqa: BLE001
+                    pass
+
+                # App icon → QPixmap
+                icon_pixmap: Optional[Any] = self._extract_icon_pixmap(app)
+
+                result.append(RunningAppInfo(
+                    name=name,
+                    pid=pid,
+                    bundle_id=bundle_id,
+                    status=status,
+                    icon_pixmap=icon_pixmap,
+                    launch_date=launch_date,
+                    bundle_path=bundle_path,
+                ))
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Error reading app info: %s", exc)
+
+        # Sort: Active first, then alphabetically
+        result.sort(key=lambda a: (0 if a.status == "Active" else 1, a.name.lower()))
+        return result
+
+    def _extract_icon_pixmap(self, app: Any) -> Optional[Any]:
+        """Extract a 24×24 QPixmap from an NSRunningApplication's icon."""
+        try:
+            ns_image = app.icon()
+            if ns_image is None:
+                return None
+
+            # Resize NSImage to 24×24 for consistent table display
+            from AppKit import NSSize  # type: ignore[import]
+            ns_image.setSize_(NSSize(24, 24))
+
+            # Convert NSImage → TIFF bytes → QImage → QPixmap
+            tiff_data = ns_image.TIFFRepresentation()
+            if not tiff_data:
+                return None
+
+            raw_bytes = bytes(tiff_data)
+            qimage = QImage.fromData(raw_bytes)
+            if qimage.isNull():
+                return None
+
+            return QPixmap.fromImage(qimage).scaled(
+                24, 24,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        except Exception:  # noqa: BLE001
+            return None
 
 
 class NumericTableWidgetItem(QTableWidgetItem):
@@ -178,8 +354,8 @@ class SystemStatusPanel(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("System Status"))
         if is_sandboxed():
-            self.resize(980, 500)
-            self.setMinimumSize(840, 440)
+            self.resize(1020, 620)
+            self.setMinimumSize(840, 500)
         else:
             self.resize(1020, 780)
             self.setMinimumSize(880, 640)
@@ -188,8 +364,15 @@ class SystemStatusPanel(QDialog):
         self._total_tx_bytes: int = 0
         self._last_rx_bps: int = 0
         self._last_tx_bps: int = 0
+        self._apps_worker: Optional[RunningAppsWorker] = None  # initialized below if sandboxed
 
         self._build_ui()
+
+        # Sandbox: start running apps worker
+        if is_sandboxed():
+            self._apps_worker = RunningAppsWorker()
+            self._apps_worker.apps_updated.connect(self.slot_apps_updated)
+            self._apps_worker.start()
 
         # Connect to live AtbSysBridge status feed
         self._bridge = AtbSysBridge.instance()
@@ -269,17 +452,301 @@ class SystemStatusPanel(QDialog):
 
         main_layout.addLayout(mid_grid)
 
-        # Bottom section: Searchable Top Processes Table
-        self.proc_section = self._create_processes_card()
-        main_layout.addWidget(self.proc_section, 1)
-
+        # Bottom section: Searchable Top Processes Table OR Running Applications (sandbox)
         if is_sandboxed():
-            self.proc_section.setVisible(False)
-            self.proc_section.hide()
+            self.apps_section = self._create_running_apps_card()
+            main_layout.addWidget(self.apps_section, 1)
+        else:
+            self.proc_section = self._create_processes_card()
+            main_layout.addWidget(self.proc_section, 1)
 
     # -------------------------------------------------------------------------
     # Card Creators
     # -------------------------------------------------------------------------
+
+    def _create_running_apps_card(self) -> QGroupBox:
+        """Construct sandbox-mode Running Applications card with NSWorkspace data.
+
+        Displays running apps with icon, name, PID, status, launch time, and bundle ID.
+        Right-click context menu uses NSRunningApplication for sandbox-compliant management.
+        """
+        box = QGroupBox(tr("Running Applications"))
+        box.setObjectName("appsSection")
+        layout = QVBoxLayout(box)
+        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setSpacing(8)
+
+        # Search bar
+        search_layout = QHBoxLayout()
+        search_label = QLabel(tr("Filter:"))
+        search_layout.addWidget(search_label)
+
+        self.apps_search_input = QLineEdit()
+        self.apps_search_input.setPlaceholderText(tr("Search by name, PID, or bundle ID…"))
+        self.apps_search_input.setClearButtonEnabled(True)
+        self.apps_search_input.textChanged.connect(self._on_apps_search_changed)
+        search_layout.addWidget(self.apps_search_input)
+        layout.addLayout(search_layout)
+
+        # Running apps table
+        self.apps_table = QTableWidget()
+        self.apps_table.setColumnCount(6)
+        self.apps_table.setHorizontalHeaderLabels([
+            "",              # Icon (col 0)
+            tr("Name"),      # col 1
+            tr("PID"),       # col 2
+            tr("Status"),    # col 3
+            tr("Launch Time"),  # col 4
+            tr("Bundle ID"), # col 5
+        ])
+        hh = self.apps_table.horizontalHeader()
+        hh.setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
+        self.apps_table.setColumnWidth(0, 32)
+        hh.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        hh.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        hh.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        hh.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
+        hh.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
+
+        self.apps_table.verticalHeader().setVisible(False)
+        self.apps_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.apps_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.apps_table.setSortingEnabled(True)
+        self.apps_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.apps_table.customContextMenuRequested.connect(self._show_apps_context_menu)
+        self.apps_table.verticalHeader().setDefaultSectionSize(28)
+
+        layout.addWidget(self.apps_table)
+        return box
+
+    def slot_apps_updated(self, apps: list) -> None:
+        """Receive updated running applications list from RunningAppsWorker."""
+        self._populate_running_apps_table(apps)
+
+    def _populate_running_apps_table(self, apps: list) -> None:
+        """Batch-update apps_table from a list of RunningAppInfo objects."""
+        if not hasattr(self, "apps_table"):
+            return
+
+        # Save scroll position and sort column
+        vscroll = self.apps_table.verticalScrollBar().value()
+        sort_col = self.apps_table.horizontalHeader().sortIndicatorSection()
+        sort_order = self.apps_table.horizontalHeader().sortIndicatorOrder()
+        search_filter = self.apps_search_input.text().strip().lower() if hasattr(self, "apps_search_input") else ""
+
+        self.apps_table.setSortingEnabled(False)
+        self.apps_table.setUpdatesEnabled(False)
+
+        try:
+            # Adjust row count
+            current_count = self.apps_table.rowCount()
+            target_count = len(apps)
+            if current_count < target_count:
+                for r in range(current_count, target_count):
+                    self.apps_table.insertRow(r)
+            elif current_count > target_count:
+                for _ in range(current_count - target_count):
+                    self.apps_table.removeRow(self.apps_table.rowCount() - 1)
+
+            # Default fallback icon
+            fallback_pixmap = self.style().standardIcon(
+                QStyle.StandardPixmap.SP_FileIcon
+            ).pixmap(24, 24)
+
+            for row, app_info in enumerate(apps):
+                # Col 0: Icon
+                icon_label = QLabel()
+                icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                pm = app_info.icon_pixmap if app_info.icon_pixmap is not None else fallback_pixmap
+                icon_label.setPixmap(pm)
+                self.apps_table.setCellWidget(row, 0, icon_label)
+
+                # Col 1: Name — store RunningAppInfo in UserRole for context menu
+                name_item = self.apps_table.item(row, 1)
+                if name_item is None:
+                    name_item = QTableWidgetItem(app_info.name)
+                    self.apps_table.setItem(row, 1, name_item)
+                else:
+                    name_item.setText(app_info.name)
+                name_item.setData(Qt.ItemDataRole.UserRole, app_info)
+
+                # Col 2: PID (numeric sort)
+                pid_item = self.apps_table.item(row, 2)
+                if pid_item is None:
+                    pid_item = NumericTableWidgetItem(str(app_info.pid))
+                    pid_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                    self.apps_table.setItem(row, 2, pid_item)
+                else:
+                    pid_item.setText(str(app_info.pid))
+                pid_item.setData(Qt.ItemDataRole.UserRole, app_info.pid)
+
+                # Col 3: Status
+                status_item = self.apps_table.item(row, 3)
+                status_str = self._translate_app_status(app_info.status)
+                if status_item is None:
+                    status_item = QTableWidgetItem(status_str)
+                    status_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                    self.apps_table.setItem(row, 3, status_item)
+                else:
+                    status_item.setText(status_str)
+                # Color-code status
+                if app_info.status == "Active":
+                    status_item.setForeground(QColor("#34c759"))
+                elif app_info.status == "Accessory":
+                    status_item.setForeground(QColor("#ff9500"))
+                else:
+                    status_item.setForeground(QColor("#8e8e93"))
+
+                # Col 4: Launch Time
+                lt_item = self.apps_table.item(row, 4)
+                lt_text = app_info.launch_date if app_info.launch_date else "—"
+                if lt_item is None:
+                    lt_item = QTableWidgetItem(lt_text)
+                    self.apps_table.setItem(row, 4, lt_item)
+                else:
+                    lt_item.setText(lt_text)
+
+                # Col 5: Bundle ID
+                bid_item = self.apps_table.item(row, 5)
+                bid_text = app_info.bundle_id if app_info.bundle_id else "—"
+                if bid_item is None:
+                    bid_item = QTableWidgetItem(bid_text)
+                    self.apps_table.setItem(row, 5, bid_item)
+                else:
+                    bid_item.setText(bid_text)
+
+                # Apply search filter
+                if search_filter:
+                    match = (
+                        search_filter in app_info.name.lower()
+                        or search_filter in str(app_info.pid)
+                        or search_filter in app_info.bundle_id.lower()
+                    )
+                    self.apps_table.setRowHidden(row, not match)
+                else:
+                    self.apps_table.setRowHidden(row, False)
+
+        finally:
+            self.apps_table.setUpdatesEnabled(True)
+            self.apps_table.setSortingEnabled(True)
+            self.apps_table.horizontalHeader().setSortIndicator(sort_col, sort_order)
+            self.apps_table.verticalScrollBar().setValue(vscroll)
+            self.apps_table.viewport().update()
+
+    def _translate_app_status(self, status: str) -> str:
+        """Return i18n-translated status string."""
+        mapping = {
+            "Active": tr("Active"),
+            "Background": tr("Background"),
+            "Accessory": tr("Accessory"),
+        }
+        return mapping.get(status, status)
+
+    def _on_apps_search_changed(self, text: str) -> None:
+        """Filter running apps table rows by substring match on name, PID, or bundle ID."""
+        keyword = text.strip().lower()
+        for row in range(self.apps_table.rowCount()):
+            if not keyword:
+                self.apps_table.setRowHidden(row, False)
+                continue
+            name_item = self.apps_table.item(row, 1)
+            pid_item = self.apps_table.item(row, 2)
+            bid_item = self.apps_table.item(row, 5)
+            name_txt = name_item.text().lower() if name_item else ""
+            pid_txt = pid_item.text().lower() if pid_item else ""
+            bid_txt = bid_item.text().lower() if bid_item else ""
+            matches = keyword in name_txt or keyword in pid_txt or keyword in bid_txt
+            self.apps_table.setRowHidden(row, not matches)
+
+    def _show_apps_context_menu(self, pos: QPoint) -> None:
+        """Show context menu for the running apps table."""
+        item = self.apps_table.itemAt(pos)
+        if not item:
+            return
+        row = item.row()
+        name_item = self.apps_table.item(row, 1)
+        if not name_item:
+            return
+        app_info: Optional[RunningAppInfo] = name_item.data(Qt.ItemDataRole.UserRole)
+        if not isinstance(app_info, RunningAppInfo):
+            return
+
+        menu = QMenu(self)
+        act_quit = menu.addAction(tr("Quit %1").replace("%1", app_info.name))
+        act_force = menu.addAction(tr("Force Quit %1").replace("%1", app_info.name))
+        menu.addSeparator()
+        act_front = menu.addAction(tr("Bring to Front"))
+        act_finder = menu.addAction(tr("Reveal in Finder"))
+
+        act_quit.triggered.connect(lambda: self._quit_app(app_info, force=False))
+        act_force.triggered.connect(lambda: self._quit_app(app_info, force=True))
+        act_front.triggered.connect(lambda: self._bring_app_to_front(app_info))
+        act_finder.triggered.connect(lambda: self._reveal_app_in_finder(app_info))
+
+        if not app_info.bundle_path:
+            act_finder.setEnabled(False)
+
+        try:
+            menu.exec(self.apps_table.viewport().mapToGlobal(pos))
+        finally:
+            menu.deleteLater()
+
+    def _quit_app(self, app_info: "RunningAppInfo", force: bool = False) -> None:
+        """Quit or force-quit an application using NSRunningApplication (no POSIX signals)."""
+        title = tr("Force Quit %1").replace("%1", app_info.name) if force else tr("Quit %1").replace("%1", app_info.name)
+        prompt = (
+            tr("Force quit '%1'?").replace("%1", app_info.name)
+            if force else
+            tr("Quit application '%1'?").replace("%1", app_info.name)
+        )
+        reply = QMessageBox.question(
+            self,
+            title,
+            prompt,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            from AppKit import NSWorkspace  # type: ignore[import]
+            workspace = NSWorkspace.sharedWorkspace()
+            for app in workspace.runningApplications():
+                if int(app.processIdentifier()) == app_info.pid:
+                    if force:
+                        app.forceTerminate()
+                    else:
+                        app.terminate()
+                    break
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to quit app '%s': %s", app_info.name, exc)
+            QMessageBox.warning(
+                self,
+                title,
+                tr("Failed to quit '%1': %2").replace("%1", app_info.name).replace("%2", str(exc)),
+            )
+
+    def _bring_app_to_front(self, app_info: "RunningAppInfo") -> None:
+        """Activate an application and bring its windows to the front."""
+        try:
+            from AppKit import NSWorkspace  # type: ignore[import]
+            workspace = NSWorkspace.sharedWorkspace()
+            for app in workspace.runningApplications():
+                if int(app.processIdentifier()) == app_info.pid:
+                    app.activateWithOptions_(0)
+                    break
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to bring '%s' to front: %s", app_info.name, exc)
+
+    def _reveal_app_in_finder(self, app_info: "RunningAppInfo") -> None:
+        """Open Finder and reveal the application bundle."""
+        if not app_info.bundle_path:
+            return
+        try:
+            subprocess.Popen(["open", "-R", app_info.bundle_path])
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to reveal '%s' in Finder: %s", app_info.bundle_path, exc)
 
     def _create_cpu_card(self) -> QGroupBox:
         """Construct CPU monitor card with model, usage progress, and rolling graph."""
@@ -932,8 +1399,6 @@ class SystemStatusPanel(QDialog):
         self.mem_section.setTitle(tr("Memory (RAM)"))
         self.disk_section.setTitle(tr("Storage Volumes"))
         self.net_section.setTitle(tr("Network & Hardware"))
-        self.proc_section.setTitle(tr("Top Processes"))
-        self.proc_search_input.setPlaceholderText(tr("Search by name or PID..."))
 
         self.disk_table.setHorizontalHeaderLabels([
             tr("Mount Point"),
@@ -942,15 +1407,39 @@ class SystemStatusPanel(QDialog):
             tr("Free"),
             tr("Usage"),
         ])
-        self.proc_table.setHorizontalHeaderLabels([
-            tr("PID"),
-            tr("Process Name"),
-            tr("CPU %"),
-            tr("Memory (MB)"),
-        ])
+
+        # Sandbox mode: running apps card
+        if hasattr(self, "apps_section"):
+            self.apps_section.setTitle(tr("Running Applications"))
+            self.apps_search_input.setPlaceholderText(tr("Search by name, PID, or bundle ID…"))
+            self.apps_table.setHorizontalHeaderLabels([
+                "",
+                tr("Name"),
+                tr("PID"),
+                tr("Status"),
+                tr("Launch Time"),
+                tr("Bundle ID"),
+            ])
+
+        # Non-sandbox mode: top processes card
+        if hasattr(self, "proc_section"):
+            self.proc_section.setTitle(tr("Top Processes"))
+            self.proc_search_input.setPlaceholderText(tr("Search by name or PID..."))
+            self.proc_table.setHorizontalHeaderLabels([
+                tr("PID"),
+                tr("Process Name"),
+                tr("CPU %"),
+                tr("Memory (MB)"),
+            ])
 
     def _cleanup_on_close(self) -> None:
-        """Safely disconnect bridge signals and release retained snapshots."""
+        """Safely disconnect bridge signals, stop apps worker, and release retained snapshots."""
+        # Stop sandbox running apps worker thread safely
+        if self._apps_worker is not None:
+            worker = self._apps_worker
+            self._apps_worker = None
+            safe_qthread_cleanup(worker, wait_ms=1000)
+
         try:
             self._bridge.status_updated.disconnect(self.update_status)
         except (RuntimeError, TypeError):

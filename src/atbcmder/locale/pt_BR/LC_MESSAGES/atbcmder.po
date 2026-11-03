@@ -1,11 +1,10 @@
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <pt_BR@li.org>\nLanguage: pt_BR\nMIME-Version: 1.0\nConten"
-"t-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8b"
-"it\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <pt_BR@li.org>\nLanguage: pt_BR\nMIME-Vers"
+"ion: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Trans"
+"fer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -14640,4 +14639,61 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Excluir"
+
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <pt_BR@li.org>\nLanguage: pt_BR\nMIME-Version: 1.0\nConten"
+"t-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8b"
+"it\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "Aplicativos em execução"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "Buscar por nome, PID ou ID do pacote…"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "Hora de início"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "ID do pacote"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "Ativo"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "Barra de menus"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "Encerrar %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "Forçar encerramento de %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "Trazer para a frente"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "Deseja encerrar o aplicativo '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "Forçar o encerramento de '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "Falha ao encerrar '%1': %2"
 

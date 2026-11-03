@@ -1,11 +1,10 @@
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <ko@li.org>\nLanguage: ko\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=1; plural=0;\n"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <ko@li.org>\nLanguage: ko\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -1442,7 +1441,7 @@ msgstr "뒤로"
 #: src/atbcmder/ui/audio_player_dialog.py:193
 #: src/atbcmder/ui/audio_player_dialog.py:397 src/atbcmder/ui/dialogs.py:102
 msgid "Background"
-msgstr "배경"
+msgstr "백그라운드"
 
 #: src/atbcmder/ui/main_window.py:1785
 msgid "Background &Operations..."
@@ -14163,4 +14162,61 @@ msgstr "🔗 연결"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 삭제"
+
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <ko@li.org>\nLanguage: ko\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=1; plural=0;\n"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "실행 중인 응용 프로그램"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "이름, PID 또는 번들 ID로 검색…"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "시작 시간"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "번들 ID"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "활성"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "메뉴 막대 상주"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "%1 종료"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "%1 강제 종료"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "앞으로 가져오기"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "'%1' 응용 프로그램을 종료하시겠습니까?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "'%1'을(를) 강제 종료하시겠습니까?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "'%1' 종료 실패: %2"
 

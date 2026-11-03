@@ -22,7 +22,7 @@ type processMetadata struct {
 // protection evidence only: command strings never authorize deletion paths.
 func (env *cleanupEnvironment) processApplications(ctx context.Context, data []byte) (map[string]application, bool) {
 	applications := map[string]application{}
-	complete, valid := true, false
+	valid := false
 	for _, line := range strings.Split(string(data), "\n") {
 		fields := strings.Fields(line)
 		if len(fields) < 2 {
@@ -50,21 +50,13 @@ func (env *cleanupEnvironment) processApplications(ctx context.Context, data []b
 				continue
 			}
 			info, err := os.Stat(root)
-			if os.IsNotExist(err) {
-				continue
-			}
-			if err != nil {
-				complete = false
-				continue
-			}
-			if !info.IsDir() {
+			if err != nil || !info.IsDir() {
 				continue
 			}
 			outer = root
 			plist := appmeta.BundlePlistPath(root)
 			info, err = os.Lstat(plist)
 			if err != nil || !info.Mode().IsRegular() {
-				complete = false
 				continue
 			}
 			identity := safety.Identity(info) + ":" + info.ModTime().String() + ":" + info.Mode().String() + ":" + strconv.FormatInt(info.Size(), 10)
@@ -72,7 +64,6 @@ func (env *cleanupEnvironment) processApplications(ctx context.Context, data []b
 			if !ok || cached.identity != identity {
 				values, err := appmeta.ReadPlist(ctx, plist)
 				if err != nil || values["CFBundleIdentifier"] == "" {
-					complete = false
 					continue
 				}
 				name := values["CFBundleDisplayName"]
@@ -92,13 +83,13 @@ func (env *cleanupEnvironment) processApplications(ctx context.Context, data []b
 			applications[app.ID] = app
 		}
 	}
-	return applications, complete && valid
+	return applications, valid && ctx.Err() == nil
 }
 func (env *cleanupEnvironment) captureProcesses(ctx context.Context) ([]byte, error) {
 	if !env.lastAt.IsZero() && time.Since(env.lastAt) < 100*time.Millisecond {
 		return env.lastProcesses, env.lastError
 	}
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	data, err := env.processes(ctx)
 	env.lastAt, env.lastProcesses, env.lastError = time.Now(), data, err

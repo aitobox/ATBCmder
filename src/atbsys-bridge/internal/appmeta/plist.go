@@ -49,7 +49,7 @@ func ReadPlist(ctx context.Context, path string) (map[string]string, error) {
 		return nil, fmt.Errorf("application metadata unavailable or too large")
 	}
 	if bytes.HasPrefix(data, []byte("bplist")) {
-		ctx, cancel := context.WithTimeout(ctx, time.Second)
+		ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 		defer cancel()
 		data, err = exec.CommandContext(ctx, "/usr/bin/plutil", "-convert", "xml1", "-o", "-", path).Output()
 		if err != nil || len(data) > 1<<20 {

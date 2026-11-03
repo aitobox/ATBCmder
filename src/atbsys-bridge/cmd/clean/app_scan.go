@@ -117,7 +117,7 @@ func newCleanupEnvironment(ctx context.Context, home string, read processReader)
 			if tracker != nil || isSandboxed() {
 				return nil, nil
 			}
-			ctx, cancel := context.WithTimeout(ctx, time.Second)
+			ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 			defer cancel()
 			return runProcessListing(ctx)
 		}

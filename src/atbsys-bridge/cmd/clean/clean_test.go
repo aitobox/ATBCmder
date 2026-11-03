@@ -398,3 +398,19 @@ func TestApplicationCandidatesUnreadableWildcardParent(t *testing.T) {
 	}
 }
 
+func TestPerAppUnreadableBundleDoesNotHideOtherIdleApps(t *testing.T) {
+	home := t.TempDir()
+	dummy := filepath.Join(home, "Dummy.app")
+	os.MkdirAll(dummy, 0755) // Directory without Info.plist!
+	reader := func(context.Context) ([]byte, error) {
+		return []byte("1 /sbin/launchd\n54321 " + dummy + "/executable\n"), nil
+	}
+	env := newCleanupEnvironment(context.Background(), home, reader)
+	state := env.ownerState(context.Background(), application{"com.tinyspeck.slackmacgap", "Slack", []string{"Slack"}})
+	if state != "idle" {
+		t.Fatalf("expected idle, got %s", state)
+	}
+}
+
+
+

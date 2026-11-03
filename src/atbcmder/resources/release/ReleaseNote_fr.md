@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.5
+CurrentVersion: 2.4.6
 
 Release Note:
 ===========
+
+## 2.4.6 (2026-11-03)
+
+- Prise en charge avancée du bac à sable App Store pour l'état système et le nettoyage : En environnement restreint, le panneau d'état système active automatiquement un mode alternatif via NSWorkspace pour lister les applications actives avec icônes natives et indicateurs de premier plan (Fixes #102, #104) ; correction des limitations de parcours des caches de navigateurs et des tailles inconnues dans le bac à sable avec calcul précis de l'espace libéré (Fixes #101, #103)
+- Normalisation des étiquettes de couleur Finder et localisation complète en 31 langues : Moteur de normalisation et de traduction (`get_canonical_tag_name` et `localize_tag_name`) éliminant les suffixes d'index internes (`\n<id>`) ; intégration des traductions officielles des 7 couleurs macOS (Rouge, Orange, Jaune, Vert, Bleu, Violet, Gris) dans les 31 langues et infobulles localisées dans la liste des fichiers
+- Désélection par Maj+Clic et améliorations ergonomiques de la recherche : Prise en charge de Maj+Clic pour désélectionner des plages de fichiers d'un seul geste sans perdre le reste de la sélection (Fixes #96, #99) ; focus automatique sur le champ du motif de fichier dès l'ouverture de la boîte de recherche (Fixes #94, #98) ; correction de l'interruption inopinée de la recherche lors de l'appui sur Entrée (Fixes #95, #97) ; ajustement de l'espacement des onglets
+- Modernisation des flux d'intégration et de publication CI/CD : Migration des exécuteurs GitHub Actions macOS vers `macos-latest` afin de bénéficier des dernières chaînes d'outils tout en préservant rigoureusement la matrice de validation x86_64 hébergée
 
 ## 2.4.5 (2026-10-31)
 

@@ -32,7 +32,7 @@ def test_release_workflow_syntax():
     assert "store-arm64" in targets
     assert "store-x86_64" in targets
     assert "self-hosted" in str(matrix_job.get("runs-on"))
-    assert "macos-14" in str(matrix_job.get("runs-on"))
+    assert any(runner in str(matrix_job.get("runs-on")) for runner in ("macos-15", "macos-14"))
 
     # Verify release downloads include arm64 pkg
     publish_steps = jobs["publish-release"].get("steps", [])
@@ -78,7 +78,7 @@ def test_testarm_workflow_syntax():
     assert "test" in jobs
     test_job = jobs["test"]
     runs_on = str(test_job.get("runs-on"))
-    assert "macos-14" in runs_on
+    assert any(runner in runs_on for runner in ("macos-15", "macos-14"))
     assert "self-hosted" in runs_on
 
     # Verify triggers

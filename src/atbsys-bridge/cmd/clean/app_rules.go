@@ -224,6 +224,15 @@ type ruleCandidate struct {
 	Issue string
 }
 
+func hasWildcard(parts []string) bool {
+	for _, part := range parts {
+		if strings.ContainsAny(part, "*?[") {
+			return true
+		}
+	}
+	return false
+}
+
 // Expand each rule without Glob's silent permission-error suppression.
 func applicationCandidates(home string) []ruleCandidate {
 	var result []ruleCandidate
@@ -240,7 +249,7 @@ func applicationCandidates(home string) []ruleCandidate {
 				return
 			}
 			if err != nil {
-				if index < len(parts) {
+				if index < len(parts) && hasWildcard(parts[index:]) {
 					return
 				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})
@@ -251,7 +260,7 @@ func applicationCandidates(home string) []ruleCandidate {
 				return
 			}
 			if info.IsDir() && info.Mode().Perm()&0500 != 0500 {
-				if index < len(parts) {
+				if index < len(parts) && hasWildcard(parts[index:]) {
 					return
 				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})

@@ -39,29 +39,108 @@ type CleanItem struct {
 
 type processReader func(context.Context) ([]byte, error)
 type handleReader func(string, bool) string
+
+type runningAppsTracker struct {
+	tokens    map[string]bool
+	bundleIDs []string
+}
+
+func newRunningAppsTracker(raw string) *runningAppsTracker {
+	tracker := &runningAppsTracker{
+		tokens: make(map[string]bool),
+	}
+	for _, part := range strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ',' || r == '\n' || r == '\r' || r == ';'
+	}) {
+		token := strings.TrimSpace(part)
+		if token == "" {
+			continue
+		}
+		tracker.tokens[token] = true
+		tracker.tokens[strings.ToLower(token)] = true
+		if strings.Contains(token, ".") {
+			tracker.bundleIDs = append(tracker.bundleIDs, token)
+		}
+	}
+	return tracker
+}
+
+func (t *runningAppsTracker) isAppRunning(app application) bool {
+	if t == nil {
+		return false
+	}
+	if app.ID != "" {
+		if t.tokens[app.ID] || t.tokens[strings.ToLower(app.ID)] {
+			return true
+		}
+		prefix := app.ID + "."
+		for _, bid := range t.bundleIDs {
+			if strings.HasPrefix(bid, prefix) {
+				return true
+			}
+		}
+	}
+	for _, b := range app.Bundles {
+		if t.tokens[b] || t.tokens[strings.ToLower(b)] {
+			return true
+		}
+	}
+	if app.Name != "" && (t.tokens[app.Name] || t.tokens[strings.ToLower(app.Name)]) {
+		return true
+	}
+	return false
+}
+
+func isSandboxed() bool {
+	return os.Getenv("APP_SANDBOX_CONTAINER_ID") != "" || strings.Contains(os.Getenv("HOME"), "/Library/Containers/")
+}
+
 type cleanupEnvironment struct {
 	index           applicationIndex
 	processes       processReader
 	processMetadata map[string]processMetadata
+	runningApps     *runningAppsTracker
 	lastAt          time.Time
 	lastProcesses   []byte
 	lastError       error
 }
 
 func newCleanupEnvironment(ctx context.Context, home string, read processReader) *cleanupEnvironment {
+	var tracker *runningAppsTracker
+	if raw := os.Getenv("ATBSYS_RUNNING_APPS"); raw != "" {
+		tracker = newRunningAppsTracker(raw)
+	} else if isSandboxed() {
+		tracker = newRunningAppsTracker("")
+	}
 	if read == nil {
 		read = func(ctx context.Context) ([]byte, error) {
+			if tracker != nil || isSandboxed() {
+				return nil, nil
+			}
 			ctx, cancel := context.WithTimeout(ctx, time.Second)
 			defer cancel()
 			return runProcessListing(ctx)
 		}
 	}
-	env := &cleanupEnvironment{index: readApplicationIndex(ctx, home), processes: read, processMetadata: map[string]processMetadata{}}
-	env.captureProcesses(ctx)
+	env := &cleanupEnvironment{
+		index:           readApplicationIndex(ctx, home),
+		processes:       read,
+		processMetadata: map[string]processMetadata{},
+		runningApps:     tracker,
+	}
+	if env.runningApps == nil {
+		env.captureProcesses(ctx)
+	}
 	return env
 }
 func (env *cleanupEnvironment) ownerState(ctx context.Context, app application) string {
 	if len(app.Bundles) == 0 {
+		return "idle"
+	}
+	if env.runningApps != nil {
+		if env.runningApps.isAppRunning(app) {
+			return "running"
+		}
 		return "idle"
 	}
 	data, err := env.captureProcesses(ctx)
@@ -323,6 +402,9 @@ func cleanupReason(err error) string {
 }
 
 func runProcessListing(ctx context.Context) ([]byte, error) {
+	if isSandboxed() {
+		return nil, fmt.Errorf("process listing unavailable in sandbox")
+	}
 	tool := systemTool("ps")
 	if tool == "" {
 		return nil, fmt.Errorf("process tool unavailable")

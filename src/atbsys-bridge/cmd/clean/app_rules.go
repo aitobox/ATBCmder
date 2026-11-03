@@ -240,6 +240,9 @@ func applicationCandidates(home string) []ruleCandidate {
 				return
 			}
 			if err != nil {
+				if index < len(parts) {
+					return
+				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})
 				return
 			}
@@ -248,6 +251,9 @@ func applicationCandidates(home string) []ruleCandidate {
 				return
 			}
 			if info.IsDir() && info.Mode().Perm()&0500 != 0500 {
+				if index < len(parts) {
+					return
+				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})
 				return
 			}
@@ -266,7 +272,6 @@ func applicationCandidates(home string) []ruleCandidate {
 			}
 			entries, err := os.ReadDir(base)
 			if err != nil {
-				result = append(result, ruleCandidate{base, rule, "unavailable"})
 				return
 			}
 			for _, entry := range entries {

@@ -627,13 +627,40 @@ class AtbSysBridge(QObject):
     # -------------------------------------------------------------------------
 
     @staticmethod
+    def _get_running_apps_token_string() -> str:
+        """Return comma-separated bundle IDs and names of running applications via NSWorkspace."""
+        env_val = os.environ.get("ATBSYS_RUNNING_APPS")
+        if env_val:
+            return env_val
+        try:
+            from AppKit import NSWorkspace  # type: ignore[import-untyped]
+
+            ws = NSWorkspace.sharedWorkspace()
+            apps = ws.runningApplications()
+            tokens: set[str] = set()
+            for a in apps:
+                bid = a.bundleIdentifier()
+                if bid:
+                    tokens.add(str(bid))
+                name = a.localizedName()
+                if name:
+                    tokens.add(str(name))
+            return ",".join(sorted(tokens))
+        except Exception as exc:
+            logger.debug("Cannot query NSWorkspace runningApplications: %s", exc)
+            return ""
+
+    @staticmethod
     def _configure_plan_storage(proc: QProcess, home_dir: str | None) -> None:
-        """Keep sandbox plan writes in the container and target checks in real HOME."""
+        """Keep sandbox plan writes in the container, target checks in real HOME, and pass running apps."""
         from atbcmder.platform.macos_sandbox import is_sandboxed
 
         plan_home = str(Path.home()) if is_sandboxed() else (home_dir or real_home())
         environment = QProcessEnvironment.systemEnvironment()
         environment.insert("ATBSYS_PLAN_HOME", plan_home)
+        running_apps = AtbSysBridge._get_running_apps_token_string()
+        if running_apps:
+            environment.insert("ATBSYS_RUNNING_APPS", running_apps)
         proc.setProcessEnvironment(environment)
 
     def run_clean_scan(self, home_dir: Optional[str] = None) -> bool:

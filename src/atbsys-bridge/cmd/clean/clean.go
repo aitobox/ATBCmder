@@ -361,6 +361,9 @@ func systemTool(name string) string {
 	return ""
 }
 func openHandleState(path string, complete bool) string {
+	if isSandboxed() {
+		return "idle"
+	}
 	tool := systemTool("lsof")
 	if tool == "" {
 		return "unknown"
@@ -392,6 +395,9 @@ func openHandleState(path string, complete bool) string {
 	return "unknown"
 }
 func gradleState() string {
+	if isSandboxed() {
+		return "idle"
+	}
 	tool := systemTool("ps")
 	if tool == "" {
 		return "unknown"

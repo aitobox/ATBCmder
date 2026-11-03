@@ -29,14 +29,14 @@ concurrency:
 jobs:
   build-matrix:
     name: Build ${{ matrix.target }}
-    runs-on: ${{ (matrix.arch == 'arm64' && inputs.arm_runner == 'self-hosted') && fromJSON('["self-hosted", "macOS", "ARM64"]') || ((matrix.arch == 'arm64' && inputs.arm_runner == 'cloud') && 'macos-15' || matrix.os) }}
+    runs-on: ${{ (matrix.arch == 'arm64' && inputs.arm_runner == 'self-hosted') && fromJSON('["self-hosted", "macOS", "ARM64"]') || ((matrix.arch == 'arm64' && inputs.arm_runner == 'cloud') && 'macos-latest' || matrix.os) }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: dmg-arm64
-            os: macos-15
+            os: macos-latest
             type: dmg
             arch: arm64
           - target: dmg-x86_64
@@ -44,7 +44,7 @@ jobs:
             type: dmg
             arch: x86_64
           - target: store-arm64
-            os: macos-15
+            os: macos-latest
             type: store
             arch: arm64
           - target: store-x86_64
@@ -198,7 +198,7 @@ jobs:
   build-universal-pkg:
     name: Assemble & Sign Universal PKG
     needs: build-matrix
-    runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-15' }}
+    runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-latest' }}
     timeout-minutes: 45
 
     steps:
@@ -374,7 +374,7 @@ jobs:
   publish-release:
     name: Publish GitHub Release
     needs: [build-matrix, build-universal-pkg]
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 15
 
     steps:

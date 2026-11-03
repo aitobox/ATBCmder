@@ -32,7 +32,8 @@ def test_release_workflow_syntax():
     assert "store-arm64" in targets
     assert "store-x86_64" in targets
     assert "self-hosted" in str(matrix_job.get("runs-on"))
-    assert any(runner in str(matrix_job.get("runs-on")) for runner in ("macos-15", "macos-14"))
+    assert "macos-latest" in str(matrix_job.get("runs-on"))
+    assert not any(runner in str(matrix_job.get("runs-on")) for runner in ("macos-15", "macos-14"))
 
     # Verify release downloads include arm64 pkg
     publish_steps = jobs["publish-release"].get("steps", [])
@@ -78,7 +79,8 @@ def test_testarm_workflow_syntax():
     assert "test" in jobs
     test_job = jobs["test"]
     runs_on = str(test_job.get("runs-on"))
-    assert any(runner in runs_on for runner in ("macos-15", "macos-14"))
+    assert "macos-latest" in runs_on
+    assert not any(runner in runs_on for runner in ("macos-15", "macos-14"))
     assert "self-hosted" in runs_on
 
     # Verify triggers
@@ -162,5 +164,22 @@ def test_workflow_upload_artifact_retry_resilience():
         assert "sleep 10" in content, f"Workflow {wf} missing backoff sleep"
         # Must continue on error for intermediate attempts
         assert "continue-on-error: true" in content, f"Workflow {wf} missing continue-on-error: true"
+
+
+def test_workflows_use_macos_latest_for_cloud():
+    """Verify that test.yml and release.yml use macos-latest and avoid deprecated macos-14/macos-15."""
+    with open(".github/workflows/test.yml", "r", encoding="utf-8") as f:
+        test_content = f.read()
+    assert "macos-latest" in test_content
+    assert "macos-15" not in test_content
+    assert "macos-14" not in test_content
+
+    with open(".github/workflows/release.yml", "r", encoding="utf-8") as f:
+        release_content = f.read()
+    assert "macos-latest" in release_content
+    assert "macos-15" not in release_content
+    assert "macos-14" not in release_content
+    # Confirm self-hosted x86 runner is strictly preserved
+    assert "[self-hosted, macOS, X64]" in release_content
 
 

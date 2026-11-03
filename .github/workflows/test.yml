@@ -25,7 +25,7 @@ concurrency:
 jobs:
   test:
     name: Pytest on ARM64 macOS
-    runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-15' }}
+    runs-on: ${{ inputs.arm_runner == 'self-hosted' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-latest' }}
     timeout-minutes: 36000
 
     env:

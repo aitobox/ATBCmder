@@ -1,12 +1,10 @@
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <sl@li.org>\nLanguage: sl\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%"
-"100==3 || n%100==4 ? 2 : 3);\n"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <sl@li.org>\nLanguage: sl\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -1495,7 +1493,7 @@ msgstr "Nazaj"
 #: src/atbcmder/ui/audio_player_dialog.py:193
 #: src/atbcmder/ui/audio_player_dialog.py:397 src/atbcmder/ui/dialogs.py:102
 msgid "Background"
-msgstr "Ozadje"
+msgstr "V ozadju"
 
 #: src/atbcmder/ui/main_window.py:1785
 msgid "Background &Operations..."
@@ -10027,7 +10025,7 @@ msgstr "Razkrij desno v Finderju"
 
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
-msgstr "Razkrij v Finderju"
+msgstr "Pokaži v Finderju"
 
 msgid "Reverse Directions"
 msgstr "Obratna navodila"
@@ -14521,4 +14519,62 @@ msgstr "🔗 Povežite se"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Izbriši"
+
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <sl@li.org>\nLanguage: sl\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%"
+"100==3 || n%100==4 ? 2 : 3);\n"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "Zagnani programi"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "Iskanje po imenu, PID ali ID paketa…"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "Čas zagona"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "ID paketa"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "Aktivno"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "Menijska vrstica"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "Zapri %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "Prisilno zapri %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "Postavi v ospredje"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "Ali želite zapreti program '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "Prisilno zapri '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "Zapiranje '%1' ni uspelo: %2"
 

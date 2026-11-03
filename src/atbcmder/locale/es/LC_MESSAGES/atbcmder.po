@@ -1,11 +1,10 @@
-# 
 msgid ""
 msgstr ""
 "Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <es@li.org>\nLanguage: es\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=2; plural=(n != 1);\n"
+"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
+"nguage-Team: atbcmder <es@li.org>\nLanguage: es\nMIME-Version: 1"
+".0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-En"
+"coding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
@@ -10127,7 +10126,7 @@ msgstr "Mostrar derecha en Finder"
 
 #: src/atbcmder/ui/main_window.py:2026
 msgid "Reveal in Finder"
-msgstr "Mostrar en Finder"
+msgstr "Mostrar en el Finder"
 
 msgid "Reverse Directions"
 msgstr "Invertir direcciones de sincronización"
@@ -14696,4 +14695,61 @@ msgstr "🔗 Conectar"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Eliminar"
+
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
+"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
+"cmder <es@li.org>\nLanguage: es\nMIME-Version: 1.0\nContent-Type"
+": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
+"ural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "Aplicaciones en ejecución"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "Buscar por nombre, PID o ID de paquete…"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "Hora de inicio"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "ID de paquete"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "Activo"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "Barra de menús"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "Salir de %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "Forzar salida de %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "Traer al frente"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "¿Salir de la aplicación '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "¿Forzar la salida de '%1'?"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "Error al salir de '%1': %2"
 

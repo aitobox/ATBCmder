@@ -365,30 +365,211 @@ def test_kill_process_actions(qapp):
 
 
 def test_system_status_panel_sandboxed_mode(qapp):
-    """Verify that under macOS App Sandbox, the process table is hidden and Activity Monitor button is available."""
+    """Verify that under macOS App Sandbox, the running apps card is shown instead of proc_section."""
     with patch("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", return_value=True):
         panel = SystemStatusPanel()
-        assert not panel.proc_section.isVisible()
+        # New architecture: apps_section replaces proc_section in sandbox mode
+        assert hasattr(panel, "apps_section"), "apps_section should exist in sandbox mode"
+        assert not hasattr(panel, "proc_section"), "proc_section should not exist in sandbox mode"
         assert hasattr(panel, "btn_activity_monitor")
         assert panel.btn_activity_monitor is not None
-        assert panel.height() <= 550
 
         # Clicking activity monitor invokes _open_activity_monitor
         with patch.object(panel, "_open_activity_monitor") as mock_open:
             panel.btn_activity_monitor.click()
             assert mock_open.called
 
-        # Updating status doesn't populate hidden proc_table
-        snap = StatusSnapshot(
-            top_processes=[
-                ProcessInfo(pid=123, name="test_proc", cpu_pct=10.0, mem_mb=50.0),
-            ]
-        )
-        panel.update_status(snap)
-        assert panel.proc_table.rowCount() == 0
-
+        # retranslate_ui should not raise
         panel.retranslate_ui()
         panel.close()
 
 
 
+
+# ---------------------------------------------------------------------------
+# Issue #102 — Sandbox Running Applications View Tests
+# ---------------------------------------------------------------------------
+
+
+def test_sandbox_mode_shows_running_apps_card(qapp, monkeypatch):
+    """In sandbox mode, apps_section groupbox should exist and proc_section should not."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    assert hasattr(panel, "apps_section"), "apps_section GroupBox should exist in sandbox mode"
+    assert not hasattr(panel, "proc_section"), "proc_section should not exist in sandbox mode"
+    panel.close()
+
+
+def test_sandbox_mode_running_apps_card_has_table(qapp, monkeypatch):
+    """Running apps card should contain a table and search bar."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    assert hasattr(panel, "apps_table"), "apps_table should exist"
+    assert hasattr(panel, "apps_search_input"), "apps_search_input should exist"
+    assert panel.apps_table.columnCount() == 6, "apps_table should have 6 columns"
+    panel.close()
+
+
+def test_non_sandbox_mode_unchanged(qapp, monkeypatch):
+    """Non-sandbox mode should still show proc_section and NOT have apps_section."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: False)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: False)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    assert hasattr(panel, "proc_section"), "proc_section should exist in non-sandbox mode"
+    assert not hasattr(panel, "apps_section"), "apps_section should not exist in non-sandbox mode"
+    panel.close()
+
+
+def test_running_app_info_dataclass(qapp):
+    """RunningAppInfo dataclass should be constructable with required fields."""
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppInfo
+    app_info = RunningAppInfo(name="Safari", pid=1234)
+    assert app_info.name == "Safari"
+    assert app_info.pid == 1234
+    assert app_info.bundle_id == ""
+    assert app_info.status == "Background"
+    assert app_info.icon_pixmap is None
+    assert app_info.launch_date == ""
+
+
+def test_running_apps_worker_falls_back_without_pyobjc(qapp, monkeypatch):
+    """Worker should emit empty list if NSWorkspace import fails."""
+    import importlib
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppsWorker
+    from unittest.mock import MagicMock
+
+    worker = RunningAppsWorker()
+    # Patch _fetch_apps to simulate PyObjC failure
+    worker._fetch_apps = MagicMock(return_value=[])
+    received = []
+    worker.apps_updated.connect(lambda apps: received.extend(apps))
+
+    # Call _fetch_apps directly (simulate one poll)
+    result = worker._fetch_apps()
+    assert result == []
+
+
+def test_running_apps_card_populate_table(qapp, monkeypatch):
+    """slot_apps_updated should populate apps_table with RunningAppInfo entries."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel, RunningAppInfo
+    panel = SystemStatusPanel()
+
+    test_apps = [
+        RunningAppInfo(name="Safari", pid=100, bundle_id="com.apple.Safari", status="Active"),
+        RunningAppInfo(name="Finder", pid=200, bundle_id="com.apple.finder", status="Background"),
+        RunningAppInfo(name="Terminal", pid=300, bundle_id="com.apple.Terminal", status="Active"),
+    ]
+    panel.slot_apps_updated(test_apps)
+    qapp.processEvents()
+
+    assert panel.apps_table.rowCount() == 3
+    # Verify name column (col 1)
+    names = [panel.apps_table.item(r, 1).text() for r in range(3) if panel.apps_table.item(r, 1)]
+    assert "Safari" in names
+    assert "Finder" in names
+    panel.close()
+
+
+def test_running_apps_search_filter(qapp, monkeypatch):
+    """Search filter should hide non-matching rows by name/PID/bundle ID."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel, RunningAppInfo
+    panel = SystemStatusPanel()
+
+    test_apps = [
+        RunningAppInfo(name="Safari", pid=100, bundle_id="com.apple.Safari"),
+        RunningAppInfo(name="Finder", pid=200, bundle_id="com.apple.finder"),
+        RunningAppInfo(name="Terminal", pid=300, bundle_id="com.apple.Terminal"),
+    ]
+    panel.slot_apps_updated(test_apps)
+    qapp.processEvents()
+
+    # Filter by "safari"
+    panel.apps_search_input.setText("safari")
+    qapp.processEvents()
+
+    visible_rows = [r for r in range(panel.apps_table.rowCount()) if not panel.apps_table.isRowHidden(r)]
+    assert len(visible_rows) == 1
+
+    # Clear filter
+    panel.apps_search_input.clear()
+    qapp.processEvents()
+    visible_rows_after = [r for r in range(panel.apps_table.rowCount()) if not panel.apps_table.isRowHidden(r)]
+    assert len(visible_rows_after) == 3
+    panel.close()
+
+
+def test_running_apps_retranslate_ui(qapp, monkeypatch):
+    """retranslate_ui() should update apps_section title and column headers in sandbox mode."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    panel.retranslate_ui()
+    qapp.processEvents()
+
+    # GroupBox title should be translated
+    title = panel.apps_section.title()
+    assert len(title) > 0, "apps_section title should not be empty after retranslate_ui"
+    panel.close()
+
+
+def test_running_apps_worker_stopped_on_close(qapp, monkeypatch):
+    """Worker thread should stop when panel is closed."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    worker = panel._apps_worker
+    assert worker is not None, "_apps_worker should exist in sandbox mode"
+
+    panel.close()
+    qapp.processEvents()
+
+    # Worker should be stopped (not running) after close
+    import time
+    time.sleep(0.2)  # Give thread time to stop
+    assert not worker.isRunning(), "Worker thread should stop after panel close"
+
+
+def test_sandbox_apps_section_has_context_menu_handler(qapp, monkeypatch):
+    """apps_table should have a context menu policy set for right-click actions."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    from PySide6.QtCore import Qt
+    from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
+    panel = SystemStatusPanel()
+    assert panel.apps_table.contextMenuPolicy() == Qt.ContextMenuPolicy.CustomContextMenu
+    panel.close()

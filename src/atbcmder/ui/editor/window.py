@@ -16,11 +16,12 @@ from __future__ import annotations
 import logging
 import os
 import re
+import sys
 import tempfile
 from typing import Any, Optional
 
 import chardet
-from PySide6.QtCore import QEventLoop, Qt, Signal
+from PySide6.QtCore import QEventLoop, QSize, Qt, Signal
 from PySide6.QtGui import (
     QAction,
     QCloseEvent,
@@ -49,6 +50,8 @@ from ...utils.encoding_utils import (
     resolve_codec_name,
 )
 from ...utils.path_utils import real_home
+from ...utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from ..utils import get_app_icon_by_name
 from .code_editor import CodeEditorWidget
 from .replace_bar import EditorReplaceBar
 from .status_bar import EditorStatusBar
@@ -325,33 +328,112 @@ class EditorWindow(QMainWindow):
         self._menu_help.addAction(self._action_about)
 
     def _build_toolbar(self) -> None:
-        """Build top quick-action toolbar."""
+        """Build top quick-action toolbar with squircle icons and dual-shortcut tooltips."""
         self.toolbar = self.addToolBar(tr("Editor"))
         self.toolbar.setObjectName("EditorToolBar")
         self.toolbar.setMovable(False)
+        self.toolbar.setIconSize(QSize(20, 20))
 
-        # File actions
-        self.toolbar.addAction(self._action_save)
-        self.toolbar.addAction(self._action_save_as)
+        # 1. File actions
+        save_text = tr("Save (⌘S)") if sys.platform == "darwin" else tr("Save (Ctrl+S)")
+        save_tip = tr("Save file (⌘S)") if sys.platform == "darwin" else tr("Save file (Ctrl+S)")
+        self._tb_action_save = QAction(get_app_icon_by_name("document-save", 20), save_text, self)
+        self._tb_action_save.setToolTip(enhance_tooltip_with_dual_shortcuts(save_tip))
+        self._tb_action_save.triggered.connect(lambda: self.save_file())
+        self.toolbar.addAction(self._tb_action_save)
+
+        save_as_text = tr("Save As (⇧⌘S)") if sys.platform == "darwin" else tr("Save As (Ctrl+Shift+S)")
+        save_as_tip = tr("Save file as (⇧⌘S)") if sys.platform == "darwin" else tr("Save file as (Ctrl+Shift+S)")
+        self._tb_action_save_as = QAction(get_app_icon_by_name("document-save-as", 20), save_as_text, self)
+        self._tb_action_save_as.setToolTip(enhance_tooltip_with_dual_shortcuts(save_as_tip))
+        self._tb_action_save_as.triggered.connect(self.save_file_as)
+        self.toolbar.addAction(self._tb_action_save_as)
+
+        reload_text = tr("Reload (⌘R)") if sys.platform == "darwin" else tr("Reload (Ctrl+R)")
+        reload_tip = tr("Reload / revert from disk (⌘R)") if sys.platform == "darwin" else tr("Reload / revert from disk (Ctrl+R)")
+        self._tb_action_reload = QAction(get_app_icon_by_name("view-refresh", 20), reload_text, self)
+        self._tb_action_reload.setToolTip(enhance_tooltip_with_dual_shortcuts(reload_tip))
+        self._tb_action_reload.triggered.connect(lambda: self.reload_file())
+        self.toolbar.addAction(self._tb_action_reload)
+
         self.toolbar.addSeparator()
 
-        # Edit actions
-        self.toolbar.addAction(self._action_undo)
-        self.toolbar.addAction(self._action_redo)
+        # 2. Edit actions
+        undo_text = tr("Undo (⌘Z)") if sys.platform == "darwin" else tr("Undo (Ctrl+Z)")
+        undo_tip = tr("Undo last edit (⌘Z)") if sys.platform == "darwin" else tr("Undo last edit (Ctrl+Z)")
+        self._tb_action_undo = QAction(get_app_icon_by_name("edit-undo", 20), undo_text, self)
+        self._tb_action_undo.setToolTip(enhance_tooltip_with_dual_shortcuts(undo_tip))
+        self._tb_action_undo.triggered.connect(self.code_editor.undo)
+        self.toolbar.addAction(self._tb_action_undo)
+
+        redo_text = tr("Redo (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo (Ctrl+Y)")
+        redo_tip = tr("Redo last edit (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo last edit (Ctrl+Y)")
+        self._tb_action_redo = QAction(get_app_icon_by_name("edit-redo", 20), redo_text, self)
+        self._tb_action_redo.setToolTip(enhance_tooltip_with_dual_shortcuts(redo_tip))
+        self._tb_action_redo.triggered.connect(self.code_editor.redo)
+        self.toolbar.addAction(self._tb_action_redo)
+
         self.toolbar.addSeparator()
 
-        # Search actions
-        self.toolbar.addAction(self._action_find)
-        self.toolbar.addAction(self._action_replace)
+        # 3. Search actions
+        find_text = tr("Find (⌘F)") if sys.platform == "darwin" else tr("Find (Ctrl+F)")
+        find_tip = tr("Find text (⌘F)") if sys.platform == "darwin" else tr("Find text (Ctrl+F)")
+        self._tb_action_find = QAction(get_app_icon_by_name("edit-find", 20), find_text, self)
+        self._tb_action_find.setToolTip(enhance_tooltip_with_dual_shortcuts(find_tip))
+        self._tb_action_find.triggered.connect(self.show_find)
+        self.toolbar.addAction(self._tb_action_find)
+
+        replace_text = tr("Replace (⌥⌘F)") if sys.platform == "darwin" else tr("Replace (Ctrl+H)")
+        replace_tip = tr("Find and replace text (⌥⌘F)") if sys.platform == "darwin" else tr("Find and replace text (Ctrl+H)")
+        self._tb_action_replace = QAction(get_app_icon_by_name("editor-replace", 20), replace_text, self)
+        self._tb_action_replace.setToolTip(enhance_tooltip_with_dual_shortcuts(replace_tip))
+        self._tb_action_replace.triggered.connect(self.show_replace)
+        self.toolbar.addAction(self._tb_action_replace)
+
         self.toolbar.addSeparator()
 
-        # View actions
-        self.toolbar.addAction(self._action_wrap)
-        self.toolbar.addAction(self._action_line_nums)
+        # 4. View actions
+        wrap_text = tr("Wrap (⌥W)") if sys.platform == "darwin" else tr("Wrap (Alt+W)")
+        wrap_tip = tr("Toggle Word Wrap (⌥W)") if sys.platform == "darwin" else tr("Toggle Word Wrap (Alt+W)")
+        self._tb_action_wrap = QAction(get_app_icon_by_name("viewer-wrap", 20), wrap_text, self)
+        self._tb_action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(wrap_tip))
+        self._tb_action_wrap.setCheckable(True)
+        self._tb_action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
+        self._tb_action_wrap.triggered.connect(self.toggle_word_wrap)
+        self.toolbar.addAction(self._tb_action_wrap)
+
+        line_nums_text = tr("Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Line Numbers (Alt+L)")
+        line_nums_tip = tr("Toggle Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Toggle Line Numbers (Alt+L)")
+        self._tb_action_line_nums = QAction(get_app_icon_by_name("viewer-linenums", 20), line_nums_text, self)
+        self._tb_action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(line_nums_tip))
+        self._tb_action_line_nums.setCheckable(True)
+        self._tb_action_line_nums.setChecked(self.code_editor.line_numbers_visible)
+        self._tb_action_line_nums.triggered.connect(self.toggle_line_numbers)
+        self.toolbar.addAction(self._tb_action_line_nums)
+
         self.toolbar.addSeparator()
-        self.toolbar.addAction(self._action_zoom_in)
-        self.toolbar.addAction(self._action_zoom_out)
-        self.toolbar.addAction(self._action_zoom_reset)
+
+        # 5. Zoom actions
+        zoom_in_text = tr("Zoom In (⌘+)") if sys.platform == "darwin" else tr("Zoom In (Ctrl++)")
+        zoom_in_tip = tr("Increase font size (⌘+)") if sys.platform == "darwin" else tr("Increase font size (Ctrl++)")
+        self._tb_action_zoom_in = QAction(get_app_icon_by_name("viewer-zoom-in", 20), zoom_in_text, self)
+        self._tb_action_zoom_in.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_in_tip))
+        self._tb_action_zoom_in.triggered.connect(self.zoom_in)
+        self.toolbar.addAction(self._tb_action_zoom_in)
+
+        zoom_out_text = tr("Zoom Out (⌘-)") if sys.platform == "darwin" else tr("Zoom Out (Ctrl+-)")
+        zoom_out_tip = tr("Decrease font size (⌘-)") if sys.platform == "darwin" else tr("Decrease font size (Ctrl+-)")
+        self._tb_action_zoom_out = QAction(get_app_icon_by_name("viewer-zoom-out", 20), zoom_out_text, self)
+        self._tb_action_zoom_out.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_out_tip))
+        self._tb_action_zoom_out.triggered.connect(self.zoom_out)
+        self.toolbar.addAction(self._tb_action_zoom_out)
+
+        zoom_reset_text = tr("Reset Zoom (⌘0)") if sys.platform == "darwin" else tr("Reset Zoom (Ctrl+0)")
+        zoom_reset_tip = tr("Reset font size to default (⌘0)") if sys.platform == "darwin" else tr("Reset font size to default (Ctrl+0)")
+        self._tb_action_zoom_reset = QAction(get_app_icon_by_name("editor-zoom-reset", 20), zoom_reset_text, self)
+        self._tb_action_zoom_reset.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_reset_tip))
+        self._tb_action_zoom_reset.triggered.connect(self.zoom_reset)
+        self.toolbar.addAction(self._tb_action_zoom_reset)
 
     def _connect_signals(self) -> None:
         """Connect child widget signals to internal handlers."""
@@ -1006,6 +1088,8 @@ class EditorWindow(QMainWindow):
         """Toggle word wrap on the code editor."""
         self.code_editor.toggle_word_wrap(not self.code_editor.is_word_wrap_enabled)
         self._action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
+        if hasattr(self, "_tb_action_wrap"):
+            self._tb_action_wrap.setChecked(self.code_editor.is_word_wrap_enabled)
 
     def toggle_line_numbers(self, enabled: bool | None = None) -> None:
         """Toggle line numbers gutter on the code editor."""
@@ -1015,6 +1099,8 @@ class EditorWindow(QMainWindow):
             visible = enabled
         self.code_editor.toggle_line_numbers(visible)
         self._action_line_nums.setChecked(visible)
+        if hasattr(self, "_tb_action_line_nums"):
+            self._tb_action_line_nums.setChecked(visible)
 
     def zoom_in(self) -> None:
         """Increase editor font size."""
@@ -1235,6 +1321,78 @@ class EditorWindow(QMainWindow):
 
         # Toolbar
         self.toolbar.setWindowTitle(tr("Editor"))
+        if hasattr(self, "_tb_action_save"):
+            save_text = tr("Save (⌘S)") if sys.platform == "darwin" else tr("Save (Ctrl+S)")
+            save_tip = tr("Save file (⌘S)") if sys.platform == "darwin" else tr("Save file (Ctrl+S)")
+            self._tb_action_save.setText(save_text)
+            self._tb_action_save.setIcon(get_app_icon_by_name("document-save", 20))
+            self._tb_action_save.setToolTip(enhance_tooltip_with_dual_shortcuts(save_tip))
+
+            save_as_text = tr("Save As (⇧⌘S)") if sys.platform == "darwin" else tr("Save As (Ctrl+Shift+S)")
+            save_as_tip = tr("Save file as (⇧⌘S)") if sys.platform == "darwin" else tr("Save file as (Ctrl+Shift+S)")
+            self._tb_action_save_as.setText(save_as_text)
+            self._tb_action_save_as.setIcon(get_app_icon_by_name("document-save-as", 20))
+            self._tb_action_save_as.setToolTip(enhance_tooltip_with_dual_shortcuts(save_as_tip))
+
+            reload_text = tr("Reload (⌘R)") if sys.platform == "darwin" else tr("Reload (Ctrl+R)")
+            reload_tip = tr("Reload / revert from disk (⌘R)") if sys.platform == "darwin" else tr("Reload / revert from disk (Ctrl+R)")
+            self._tb_action_reload.setText(reload_text)
+            self._tb_action_reload.setIcon(get_app_icon_by_name("view-refresh", 20))
+            self._tb_action_reload.setToolTip(enhance_tooltip_with_dual_shortcuts(reload_tip))
+
+            undo_text = tr("Undo (⌘Z)") if sys.platform == "darwin" else tr("Undo (Ctrl+Z)")
+            undo_tip = tr("Undo last edit (⌘Z)") if sys.platform == "darwin" else tr("Undo last edit (Ctrl+Z)")
+            self._tb_action_undo.setText(undo_text)
+            self._tb_action_undo.setIcon(get_app_icon_by_name("edit-undo", 20))
+            self._tb_action_undo.setToolTip(enhance_tooltip_with_dual_shortcuts(undo_tip))
+
+            redo_text = tr("Redo (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo (Ctrl+Y)")
+            redo_tip = tr("Redo last edit (⇧⌘Z)") if sys.platform == "darwin" else tr("Redo last edit (Ctrl+Y)")
+            self._tb_action_redo.setText(redo_text)
+            self._tb_action_redo.setIcon(get_app_icon_by_name("edit-redo", 20))
+            self._tb_action_redo.setToolTip(enhance_tooltip_with_dual_shortcuts(redo_tip))
+
+            find_text = tr("Find (⌘F)") if sys.platform == "darwin" else tr("Find (Ctrl+F)")
+            find_tip = tr("Find text (⌘F)") if sys.platform == "darwin" else tr("Find text (Ctrl+F)")
+            self._tb_action_find.setText(find_text)
+            self._tb_action_find.setIcon(get_app_icon_by_name("edit-find", 20))
+            self._tb_action_find.setToolTip(enhance_tooltip_with_dual_shortcuts(find_tip))
+
+            replace_text = tr("Replace (⌥⌘F)") if sys.platform == "darwin" else tr("Replace (Ctrl+H)")
+            replace_tip = tr("Find and replace text (⌥⌘F)") if sys.platform == "darwin" else tr("Find and replace text (Ctrl+H)")
+            self._tb_action_replace.setText(replace_text)
+            self._tb_action_replace.setIcon(get_app_icon_by_name("editor-replace", 20))
+            self._tb_action_replace.setToolTip(enhance_tooltip_with_dual_shortcuts(replace_tip))
+
+            wrap_text = tr("Wrap (⌥W)") if sys.platform == "darwin" else tr("Wrap (Alt+W)")
+            wrap_tip = tr("Toggle Word Wrap (⌥W)") if sys.platform == "darwin" else tr("Toggle Word Wrap (Alt+W)")
+            self._tb_action_wrap.setText(wrap_text)
+            self._tb_action_wrap.setIcon(get_app_icon_by_name("viewer-wrap", 20))
+            self._tb_action_wrap.setToolTip(enhance_tooltip_with_dual_shortcuts(wrap_tip))
+
+            line_nums_text = tr("Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Line Numbers (Alt+L)")
+            line_nums_tip = tr("Toggle Line Numbers (⌥L)") if sys.platform == "darwin" else tr("Toggle Line Numbers (Alt+L)")
+            self._tb_action_line_nums.setText(line_nums_text)
+            self._tb_action_line_nums.setIcon(get_app_icon_by_name("viewer-linenums", 20))
+            self._tb_action_line_nums.setToolTip(enhance_tooltip_with_dual_shortcuts(line_nums_tip))
+
+            zoom_in_text = tr("Zoom In (⌘+)") if sys.platform == "darwin" else tr("Zoom In (Ctrl++)")
+            zoom_in_tip = tr("Increase font size (⌘+)") if sys.platform == "darwin" else tr("Increase font size (Ctrl++)")
+            self._tb_action_zoom_in.setText(zoom_in_text)
+            self._tb_action_zoom_in.setIcon(get_app_icon_by_name("viewer-zoom-in", 20))
+            self._tb_action_zoom_in.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_in_tip))
+
+            zoom_out_text = tr("Zoom Out (⌘-)") if sys.platform == "darwin" else tr("Zoom Out (Ctrl+-)")
+            zoom_out_tip = tr("Decrease font size (⌘-)") if sys.platform == "darwin" else tr("Decrease font size (Ctrl+-)")
+            self._tb_action_zoom_out.setText(zoom_out_text)
+            self._tb_action_zoom_out.setIcon(get_app_icon_by_name("viewer-zoom-out", 20))
+            self._tb_action_zoom_out.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_out_tip))
+
+            zoom_reset_text = tr("Reset Zoom (⌘0)") if sys.platform == "darwin" else tr("Reset Zoom (Ctrl+0)")
+            zoom_reset_tip = tr("Reset font size to default (⌘0)") if sys.platform == "darwin" else tr("Reset font size to default (Ctrl+0)")
+            self._tb_action_zoom_reset.setText(zoom_reset_text)
+            self._tb_action_zoom_reset.setIcon(get_app_icon_by_name("editor-zoom-reset", 20))
+            self._tb_action_zoom_reset.setToolTip(enhance_tooltip_with_dual_shortcuts(zoom_reset_tip))
 
         # Child components
         self.replace_bar.retranslate_ui()

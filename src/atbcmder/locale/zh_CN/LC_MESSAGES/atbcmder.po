@@ -819,6 +819,10 @@ msgstr "绝对路径"
 msgid "Access Denied"
 msgstr "访问被拒绝"
 
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Accessory"
+msgstr "菜单栏常驻"
+
 msgid "Account Required"
 msgstr "需要帐户"
 
@@ -864,6 +868,10 @@ msgstr "切换到标签页 9"
 #: src/atbcmder/ui/options/page_tabs.py:92
 msgid "Activate panel on tab click"
 msgstr "点击标签激活面板"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Active"
+msgstr "前台活跃"
 
 #: src/atbcmder/ui/main_window.py:4265 src/atbcmder/ui/main_window.py:4268
 msgid "Active Searches"
@@ -1589,6 +1597,10 @@ msgstr "精简视图模式"
 msgid "Brief view"
 msgstr "精简列表视图"
 
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bring to Front"
+msgstr "切换到前台"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:196
 msgid "Browse network shares"
 msgstr "浏览网络共享"
@@ -1622,6 +1634,10 @@ msgstr "缓冲区大小 (字节):"
 #: src/atbcmder/ui/main_window.py:5390
 msgid "Building Flat View..."
 msgstr "正在构建平铺视图..."
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Bundle ID"
+msgstr "Bundle ID"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:219
 msgid "Buttons bar configuration"
@@ -3553,6 +3569,12 @@ msgstr "调试模式"
 msgid "Decrease font size"
 msgstr "缩小字体"
 
+msgid "Decrease font size (Ctrl+-)"
+msgstr "减小字号 (Ctrl+-)"
+
+msgid "Decrease font size (⌘-)"
+msgstr "减小字号 (⌘-)"
+
 #: src/atbcmder/ui/search_dlg.py:142 src/atbcmder/ui/search_dlg.py:273
 msgid "Deep Scan"
 msgstr "深度扫描"
@@ -5074,6 +5096,10 @@ msgstr "处理 '%s' 失败：%s"
 msgid "Failed to process symlink '%s': %s"
 msgstr "无法处理符号链接“%s”：%s"
 
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Failed to quit '%1': %2"
+msgstr "退出\"%1\"失败：%2"
+
 msgid "Failed to read archive: %s"
 msgstr "读取备份文件失败: %s"
 
@@ -5479,6 +5505,12 @@ msgstr "查找下一个(&N)"
 msgid "Find &Previous"
 msgstr "查找上一个(&P)"
 
+msgid "Find (Ctrl+F)"
+msgstr "查找 (Ctrl+F)"
+
+msgid "Find (⌘F)"
+msgstr "查找 (⌘F)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:212
 msgid "Find Duplicate Files"
 msgstr "查找重复文件"
@@ -5504,6 +5536,12 @@ msgstr "查找上一个"
 msgid "Find Previous"
 msgstr "查找上一个"
 
+msgid "Find and replace text (Ctrl+H)"
+msgstr "查找并替换文本 (Ctrl+H)"
+
+msgid "Find and replace text (⌥⌘F)"
+msgstr "查找并替换文本 (⌥⌘F)"
+
 msgid ""
 "Find files by filename pattern, regex, text content, file size, "
 "or modified dates."
@@ -5511,6 +5549,12 @@ msgstr "按文件名通配符、正则表达式、文本内容、文件大小或
 
 msgid "Find recently modified files and folders, sorted by disk usage."
 msgstr "查找最近修改的文件和文件夹，按磁盘占用从大到小排列。"
+
+msgid "Find text (Ctrl+F)"
+msgstr "查找文本 (Ctrl+F)"
+
+msgid "Find text (⌘F)"
+msgstr "查找文本 (⌘F)"
 
 #: src/atbcmder/ui/search_dlg.py:82 src/atbcmder/ui/search_dlg.py:265
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -5737,6 +5781,14 @@ msgstr "强制结束进程"
 
 msgid "Force Kill Process (SIGKILL)"
 msgstr "强制结束进程 (SIGKILL)"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force Quit %1"
+msgstr "强制退出 %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Force quit '%1'?"
+msgstr "确定要强制退出\"%1\"吗？"
 
 #: src/atbcmder/ui/options/page_fileview.py:135
 msgid ""
@@ -6428,6 +6480,12 @@ msgstr "密码错误，请重试。"
 msgid "Increase font size"
 msgstr "放大字体"
 
+msgid "Increase font size (Ctrl++)"
+msgstr "增大字号 (Ctrl++)"
+
+msgid "Increase font size (⌘+)"
+msgstr "增大字号 (⌘+)"
+
 #: src/atbcmder/ui/editor/window.py:233
 #: src/atbcmder/ui/editor/window.py:1063
 msgid "Indent Selection"
@@ -6722,6 +6780,10 @@ msgstr "最近一周"
 
 msgid "Launch Failed"
 msgstr "启动失败"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Launch Time"
+msgstr "启动时间"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:237
 msgid "Layout configuration"
@@ -9334,6 +9396,14 @@ msgstr "快速搜索全选"
 msgid "QuickSearch uncheckAll"
 msgstr "快速搜索: 全部取消选择"
 
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit %1"
+msgstr "退出 %1"
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Quit application '%1'?"
+msgstr "确定要退出应用程序\"%1\"吗？"
+
 msgid "RAM"
 msgstr "内存"
 
@@ -9450,9 +9520,21 @@ msgstr "红色"
 msgid "Redo"
 msgstr "重做"
 
+msgid "Redo (Ctrl+Y)"
+msgstr "重做 (Ctrl+Y)"
+
+msgid "Redo (⇧⌘Z)"
+msgstr "重做 (⇧⌘Z)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:179
 msgid "Redo Last Action"
 msgstr "重做上一步"
+
+msgid "Redo last edit (Ctrl+Y)"
+msgstr "重做上次编辑 (Ctrl+Y)"
+
+msgid "Redo last edit (⇧⌘Z)"
+msgstr "重做上次编辑 (⇧⌘Z)"
 
 msgid "Refresh"
 msgstr "刷新"
@@ -9531,6 +9613,18 @@ msgstr "发行说明(&N)"
 #: src/atbcmder/ui/options/page_hotkeys.py:71
 msgid "Reload"
 msgstr "重新加载"
+
+msgid "Reload (Ctrl+R)"
+msgstr "重新加载 (Ctrl+R)"
+
+msgid "Reload (⌘R)"
+msgstr "重新加载 (⌘R)"
+
+msgid "Reload / revert from disk (Ctrl+R)"
+msgstr "重新从磁盘加载 / 还原 (Ctrl+R)"
+
+msgid "Reload / revert from disk (⌘R)"
+msgstr "重新从磁盘加载 / 还原 (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:591
 msgid "Reload File"
@@ -9685,6 +9779,12 @@ msgstr "打包时重复密码"
 msgid "Replace"
 msgstr "替换"
 
+msgid "Replace (Ctrl+H)"
+msgstr "替换 (Ctrl+H)"
+
+msgid "Replace (⌥⌘F)"
+msgstr "替换 (⌥⌘F)"
+
 #: src/atbcmder/ui/editor/replace_bar.py:136
 #: src/atbcmder/ui/editor/replace_bar.py:296
 #: src/atbcmder/ui/editor/replace_bar.py:317
@@ -9736,6 +9836,18 @@ msgstr "恢复默认"
 #: src/atbcmder/ui/options/page_hotkeys.py:505
 msgid "Reset Zoom"
 msgstr "重置缩放"
+
+msgid "Reset Zoom (Ctrl+0)"
+msgstr "重置缩放 (Ctrl+0)"
+
+msgid "Reset Zoom (⌘0)"
+msgstr "重置缩放 (⌘0)"
+
+msgid "Reset font size to default (Ctrl+0)"
+msgstr "重置字号为默认大小 (Ctrl+0)"
+
+msgid "Reset font size to default (⌘0)"
+msgstr "重置字号为默认大小 (⌘0)"
 
 msgid "Resize Image"
 msgstr "调整尺寸"
@@ -9961,6 +10073,10 @@ msgstr "请先完成一次完整比较，再开始同步。"
 msgid "Run in terminal"
 msgstr "在终端运行"
 
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Running Applications"
+msgstr "运行中的应用程序"
+
 #: src/atbcmder/core/commands/dummy_i18n.py:281
 msgid "Runtime properties"
 msgstr "运行时属性"
@@ -10041,6 +10157,12 @@ msgstr "全部保存"
 msgid "Save &As..."
 msgstr "另存为(&A)..."
 
+msgid "Save (Ctrl+S)"
+msgstr "保存 (Ctrl+S)"
+
+msgid "Save (⌘S)"
+msgstr "保存 (⌘S)"
+
 msgid "Save All"
 msgstr "全部保存"
 
@@ -10055,6 +10177,12 @@ msgstr "保存压缩包"
 #: src/atbcmder/ui/editor/window.py:570
 msgid "Save As"
 msgstr "另存为"
+
+msgid "Save As (Ctrl+Shift+S)"
+msgstr "另存为 (Ctrl+Shift+S)"
+
+msgid "Save As (⇧⌘S)"
+msgstr "另存为 (⇧⌘S)"
 
 msgid "Save Attachment"
 msgstr "保存附件"
@@ -10168,6 +10296,18 @@ msgstr "将当前所有标签页保存为新收藏组"
 #: src/atbcmder/ui/main_window.py:1743 src/atbcmder/ui/main_window.py:1744
 msgid "Save current window position, size and splitter proportions"
 msgstr "保存当前窗口位置、大小以及面板分割比例"
+
+msgid "Save file (Ctrl+S)"
+msgstr "保存文件 (Ctrl+S)"
+
+msgid "Save file (⌘S)"
+msgstr "保存文件 (⌘S)"
+
+msgid "Save file as (Ctrl+Shift+S)"
+msgstr "文件另存为 (Ctrl+Shift+S)"
+
+msgid "Save file as (⇧⌘S)"
+msgstr "文件另存为 (⇧⌘S)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:290
 msgid "Save tab"
@@ -10347,6 +10487,10 @@ msgstr "搜索路径收藏..."
 
 msgid "Search by name or PID..."
 msgstr "按名称或 PID 搜索..."
+
+# #: src/atbcmder/ui/system_tools/system_status_panel.py
+msgid "Search by name, PID, or bundle ID…"
+msgstr "按名称、PID 或 Bundle ID 搜索…"
 
 msgid "Search cancelled. Partial results are shown."
 msgstr "查找已取消，已保留部分结果。"
@@ -12721,10 +12865,10 @@ msgstr "切换隐藏文件"
 #: src/atbcmder/ui/universal_viewer/dialog.py:95
 #: src/atbcmder/ui/universal_viewer/dialog.py:164
 msgid "Toggle Line Numbers (Alt+L)"
-msgstr "切换行号 (Alt+L)"
+msgstr "显示行号 (Alt+L)"
 
 msgid "Toggle Line Numbers (⌥L)"
-msgstr "切换行号 (⌥L)"
+msgstr "显示行号 (⌥L)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:299
 msgid "Toggle Numlock"
@@ -12763,10 +12907,10 @@ msgstr "切换实时监听模式 (F5)"
 #: src/atbcmder/ui/universal_viewer/dialog.py:90
 #: src/atbcmder/ui/universal_viewer/dialog.py:162
 msgid "Toggle Word Wrap (Alt+W)"
-msgstr "切换自动换行 (Alt+W)"
+msgstr "自动换行 (Alt+W)"
 
 msgid "Toggle Word Wrap (⌥W)"
-msgstr "切换自动换行 (⌥W)"
+msgstr "自动换行 (⌥W)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:382
 msgid "Toggle between panels"
@@ -13064,6 +13208,12 @@ msgstr "无法显示演示文稿。"
 msgid "Undo"
 msgstr "撤销"
 
+msgid "Undo (Ctrl+Z)"
+msgstr "撤销 (Ctrl+Z)"
+
+msgid "Undo (⌘Z)"
+msgstr "撤销 (⌘Z)"
+
 #: src/atbcmder/ui/options/page_hotkeys.py:181
 msgid "Undo Last Action"
 msgstr "撤销上一步"
@@ -13071,6 +13221,12 @@ msgstr "撤销上一步"
 #: src/atbcmder/ui/options/page_hotkeys.py:483
 msgid "Undo Last Selection"
 msgstr "撤销上次选择"
+
+msgid "Undo last edit (Ctrl+Z)"
+msgstr "撤销上次编辑 (Ctrl+Z)"
+
+msgid "Undo last edit (⌘Z)"
+msgstr "撤销上次编辑 (⌘Z)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:393
 msgid "UndoSelection"
@@ -13844,12 +14000,24 @@ msgstr "缩小(&O)"
 msgid "Zoom In"
 msgstr "放大"
 
+msgid "Zoom In (Ctrl++)"
+msgstr "放大 (Ctrl++)"
+
+msgid "Zoom In (⌘+)"
+msgstr "放大 (⌘+)"
+
 #: src/atbcmder/ui/image_viewer.py:128 src/atbcmder/ui/image_viewer.py:410
 #: src/atbcmder/ui/options/page_hotkeys.py:504
 #: src/atbcmder/ui/universal_viewer/image_panel.py:175
 #: src/atbcmder/ui/universal_viewer/image_panel.py:320
 msgid "Zoom Out"
 msgstr "缩小"
+
+msgid "Zoom Out (Ctrl+-)"
+msgstr "缩小 (Ctrl+-)"
+
+msgid "Zoom Out (⌘-)"
+msgstr "缩小 (⌘-)"
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:205
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1007
@@ -14223,61 +14391,4 @@ msgstr "🔗 连接"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 删除"
-
-# 
-msgid ""
-msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: DC Port Mining <mining@local>\nLa"
-"nguage-Team: atbcmder <zh_CN@li.org>\nLanguage: zh_CN\nMIME-Vers"
-"ion: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Trans"
-"fer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Running Applications"
-msgstr "运行中的应用程序"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Search by name, PID, or bundle ID…"
-msgstr "按名称、PID 或 Bundle ID 搜索…"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Launch Time"
-msgstr "启动时间"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Bundle ID"
-msgstr "Bundle ID"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Active"
-msgstr "前台活跃"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Accessory"
-msgstr "菜单栏常驻"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Quit %1"
-msgstr "退出 %1"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Force Quit %1"
-msgstr "强制退出 %1"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Bring to Front"
-msgstr "切换到前台"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Quit application '%1'?"
-msgstr "确定要退出应用程序\"%1\"吗？"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Force quit '%1'?"
-msgstr "确定要强制退出\"%1\"吗？"
-
-# #: src/atbcmder/ui/system_tools/system_status_panel.py
-msgid "Failed to quit '%1': %2"
-msgstr "退出\"%1\"失败：%2"
 

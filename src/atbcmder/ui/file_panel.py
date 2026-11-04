@@ -2353,6 +2353,8 @@ class FilePanel(QWidget):
     def _show_tab_bar_context_menu(self, pos: QPoint) -> None:
         from PySide6.QtWidgets import QMenu
         from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        from atbcmder.core.hotkeys import HotkeyManager
+        from atbcmder.core.cmd_registry import get_registry
 
         # Ensure this panel is activated when showing tab context menu
         self.activate()
@@ -2360,6 +2362,20 @@ class FilePanel(QWidget):
         tab_idx = self.tab_widget.tabBar().tabAt(pos)
         has_tab = 0 <= tab_idx < len(self.tabs)
         can_close = len(self.tabs) > 1
+
+        _hk_mgr = HotkeyManager()
+        _reg = get_registry()
+
+        def _apply_shortcut(action: "QAction", cmd_id: str) -> None:
+            """Apply the current hotkey for cmd_id to action (display-only, WidgetShortcut)."""
+            info = _reg.get_info(cmd_id)
+            ctx = info.hotkey_context if info else "Main"
+            keys = _hk_mgr.keys_for_command(cmd_id, ctx)
+            if not keys:
+                keys = _hk_mgr.keys_for_command(cmd_id, "Main")
+            if keys:
+                action.setShortcut(QKeySequence(keys[0]))
+                action.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
 
         menu = QMenu(self)
 
@@ -2373,6 +2389,7 @@ class FilePanel(QWidget):
         # Standard tab actions
         act_new = menu.addAction(tr("New Tab"))
         act_new.triggered.connect(lambda: (self.activate(), self.add_tab(target_path)))
+        _apply_shortcut(act_new, "cm_NewTab")
 
         if hasattr(self.window(), "cmd_OpenDirInNewTab"):
             act_open_dir = menu.addAction(tr("Open Current Directory in New Tab"))
@@ -2391,6 +2408,7 @@ class FilePanel(QWidget):
             act_close.triggered.connect(lambda: (self.activate(), self.close_tab(tab_idx)))
         else:
             act_close.setEnabled(False)
+        _apply_shortcut(act_close, "cm_CloseTab")
 
         act_close_other = menu.addAction(tr("Close Other Tabs"))
         if has_tab and can_close:
@@ -2403,6 +2421,7 @@ class FilePanel(QWidget):
             act_close_other.triggered.connect(_close_other_tabs)
         else:
             act_close_other.setEnabled(False)
+        _apply_shortcut(act_close_other, "cm_CloseOtherTabs")
 
         if hasattr(self.window(), "cmd_CloseAllTabs"):
             act_close_all = menu.addAction(tr("Close All Tabs"))
@@ -2410,6 +2429,7 @@ class FilePanel(QWidget):
                 act_close_all.triggered.connect(lambda: (self.activate(), self.window().cmd_CloseAllTabs()))
             else:
                 act_close_all.setEnabled(False)
+            _apply_shortcut(act_close_all, "cm_CloseAllTabs")
 
         if hasattr(self.window(), "cmd_CloseDuplicateTabs"):
             act_close_dup = menu.addAction(tr("Close Duplicate Tabs"))
@@ -2432,6 +2452,7 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_SaveFavoriteTabs"):
             act_fav_save = menu.addAction(tr("Save current tabs to a New Favorite Tabs"))
             act_fav_save.triggered.connect(lambda: (self.activate(), self.window().cmd_SaveFavoriteTabs()))
+            _apply_shortcut(act_fav_save, "cm_SaveFavoriteTabs")
 
         if hasattr(self.window(), "_load_favorite_set"):
             fav_menu = menu.addMenu(tr("Load tabs from Favorite Tabs"))

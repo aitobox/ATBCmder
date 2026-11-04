@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sq_grad_editor_zoom_reset" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8E8E93" />
+      <stop offset="100%" stop-color="#636366" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" ry="5.5" fill="url(#sq_grad_editor_zoom_reset)" />
+  <g transform="translate(3.6, 3.6) scale(0.70)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" x2="16.65" y1="21" y2="16.65" />
+    <path d="M8 11a3 3 0 1 0 3-3H8" />
+    <path d="m10 6-2 2 2 2" />
+  </g>
+</svg>

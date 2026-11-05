@@ -1,7 +1,14 @@
-CurrentVersion: 2.4.6
+CurrentVersion: 2.5.0
 
 Release Note:
 ===========
+
+## 2.5.0 (2026-11-05)
+
+- Modernisation de la barre d'outils de l'éditeur de texte avec icônes et infobulles : Refonte complète de la barre d'outils de l'éditeur (F4), remplaçant les boutons texte par des icônes vectorielles élégantes accompagnées d'infobulles explicatives (Fixes #105, #106) ; les raccourcis clavier sont clairement indiqués (Enregistrer, Annuler, Rétablir, Rechercher, Remplacer, Encodage) pour une ergonomie optimale
+- Visibilité des raccourcis pour l'historique de navigation et le menu des onglets : Ajout explicite des raccourcis `Alt+Left` et `Alt+Right` dans les infobulles des boutons d'historique « Précédent » et « Suivant » avec localisation complète en 31 langues ; affichage des raccourcis clavier associés dans le menu contextuel des onglets (Nouvel onglet, Fermer l'onglet, Fermer les autres onglets, Dupliquer) pour une navigation fluide au clavier
+- Sécurisation de la fermeture de l'interpréteur Python et prévention des crashs : Mise en place d'un mécanisme de protection lors de l'arrêt de l'interpréteur (`sys.is_finalizing()`), évitant les nettoyages de QThread ou désinscriptions de filtres d'événements durant la désallocation finale ; élimine définitivement les crashs `SIGABRT` inopinés lors de la fermeture de l'application
+- Fiabilisation de la détection des processus dans le nettoyeur privilégié : Correction de l'analyse des paquets d'applications pour éviter qu'un paquet illisible n'invalide l'ensemble du scan ou ne classe des applications inactives comme inconnues ; allongement des délais d'attente pour l'énumération des processus et la lecture des fichiers plist afin d'assurer un nettoyage fiable même sous forte charge
 
 ## 2.4.6 (2026-11-03)
 

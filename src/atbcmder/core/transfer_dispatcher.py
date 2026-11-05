@@ -61,6 +61,8 @@ class ProcessTransferWorker(QThread):
         an orphan zombie. We attempt a graceful SIGTERM then SIGKILL, followed
         by safe QThread lifecycle cleanup to prevent QThread destroyed while running crashes.
         """
+        if sys.is_finalizing():
+            return
         self._cleanup_process()
         safe_qthread_cleanup(self, wait_ms=300)
 

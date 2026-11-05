@@ -7,6 +7,7 @@ GPU, battery, disk usage, network throughput, and top processes.
 from __future__ import annotations
 
 import logging
+import sys
 from typing import Any, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
@@ -484,6 +485,8 @@ class StatusPopup(QWidget):
                     pass
 
     def __del__(self) -> None:
+        if sys.is_finalizing():
+            return
         try:
             self._remove_filter()
         except Exception:

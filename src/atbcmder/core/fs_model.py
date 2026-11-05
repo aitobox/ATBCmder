@@ -237,6 +237,8 @@ class IsDirChecker(QThread):
             self.result_ready.emit(self.path, False)
 
     def __del__(self) -> None:
+        if sys.is_finalizing():
+            return
         safe_qthread_cleanup(self, wait_ms=100)
 
 
@@ -275,6 +277,8 @@ class DirectoryLoader(QThread):
         self._cancelled = True
 
     def __del__(self) -> None:
+        if sys.is_finalizing():
+            return
         self._cancelled = True
         safe_qthread_cleanup(self, wait_ms=100)
 
@@ -1218,6 +1222,8 @@ class FileSystemModel(QAbstractTableModel):
         self.shutdown()
 
     def __del__(self) -> None:
+        if sys.is_finalizing():
+            return
         try:
             self.shutdown()
         except (RuntimeError, ReferenceError, TypeError, Exception):

@@ -1,7 +1,9 @@
 """Tests for QThread lifecycle safety and garbage-collection crash prevention."""
 
 import gc
+import sys
 import time
+from unittest.mock import patch
 from PySide6.QtCore import QThread, Signal
 from atbcmder.utils.qt_utils import (
     safe_qthread_cleanup,
@@ -84,3 +86,38 @@ def test_isdir_checker_del_safety():
 def test_process_transfer_worker_del_safety():
     worker = ProcessTransferWorker(sources=["/tmp/a"], dest_dir="/tmp/b")
     worker.__del__()
+
+
+def test_finalizing_state_bypasses_qthread_cleanup():
+    """Verify that during interpreter finalization, thread cleanups exit immediately without blocking or importing."""
+    worker = _DummyWorker(duration=10.0)
+    worker.start()
+
+    with patch("sys.is_finalizing", return_value=True):
+        # When finalizing, is_thread_running returns False immediately
+        assert not is_thread_running(worker)
+
+        # safe_qthread_cleanup must return immediately without waiting or hanging
+        t0 = time.time()
+        safe_qthread_cleanup(worker, wait_ms=5000)
+        assert time.time() - t0 < 0.1
+
+        # Universal __del__ must return immediately without exception or blocking
+        t0 = time.time()
+        worker.__del__()
+        assert time.time() - t0 < 0.1
+
+        # Subclasses __del__ must also return immediately
+        loader = DirectoryLoader(path="/tmp", show_hidden=False)
+        loader.__del__()
+
+        checker = IsDirChecker(path="/tmp")
+        checker.__del__()
+
+        ptw = ProcessTransferWorker(sources=["/tmp/a"], dest_dir="/tmp/b")
+        ptw.__del__()
+
+    # Clean up the running dummy thread after test
+    worker.cancel()
+    worker.wait(1000)
+

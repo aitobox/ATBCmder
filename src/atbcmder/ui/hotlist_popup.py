@@ -1,6 +1,7 @@
 """Searchable bookmarks popup positioned within its owning file panel."""
 import os
 import posixpath
+import sys
 from PySide6.QtWidgets import (
     QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
     QPushButton, QWidget, QHBoxLayout, QApplication, QBoxLayout, QSizePolicy
@@ -193,6 +194,8 @@ class HotlistPopup(QFrame):
                     pass
 
     def __del__(self) -> None:
+        if sys.is_finalizing():
+            return
         try:
             self._remove_app_filter()
         except Exception:

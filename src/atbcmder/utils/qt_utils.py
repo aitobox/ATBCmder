@@ -8,6 +8,11 @@ import sys
 from PySide6.QtCore import QThread
 from PySide6.QtWidgets import QLayout
 
+try:
+    import shiboken6
+except ImportError:
+    shiboken6 = None  # type: ignore[assignment]
+
 _ORPHANED_RUNNING_QTHREADS: set[QThread] = set()
 
 
@@ -35,14 +40,15 @@ def is_thread_running(thread: QThread | None) -> bool:
     Prevents 'RuntimeError: libshiboken: Internal C++ object already deleted'
     when checking threads whose C++ objects have been deleted via deleteLater().
     """
-    if thread is None:
+    if thread is None or sys.is_finalizing():
+        return False
+    if shiboken6 is None:
         return False
     try:
-        import shiboken6
         if not shiboken6.isValid(thread):
             return False
         return thread.isRunning()
-    except (RuntimeError, TypeError):
+    except (RuntimeError, TypeError, Exception):
         return False
 
 
@@ -54,11 +60,16 @@ def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:
     the underlying C++ QThread object while the native OS thread is still executing,
     which would otherwise trigger a fatal abort:
     ``QThread: Destroyed while thread '' is still running``.
+
+    Never performs teardown, waiting, or resurrection when the Python interpreter is
+    finalizing (e.g. during application exit), avoiding fatal crashes caused by module
+    unloading or dynamic imports during Py_FinalizeEx.
     """
-    if thread is None:
+    if thread is None or sys.is_finalizing():
+        return
+    if shiboken6 is None:
         return
     try:
-        import shiboken6
         if not shiboken6.isValid(thread):
             return
     except Exception:
@@ -76,27 +87,38 @@ def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:
         thread.quit()
         if not thread.wait(wait_ms):
             # Still running: anchor in global retention set to prevent C++ destruction on GC
-            _ORPHANED_RUNNING_QTHREADS.add(thread)
-            try:
-                thread.finished.connect(
-                    lambda *args, t=thread: _ORPHANED_RUNNING_QTHREADS.discard(t)
-                )
-            except Exception:
-                pass
+            if not sys.is_finalizing():
+                _ORPHANED_RUNNING_QTHREADS.add(thread)
+                try:
+                    thread.finished.connect(
+                        lambda *args, t=thread: _ORPHANED_RUNNING_QTHREADS.discard(t)
+                    )
+                except Exception:
+                    pass
     except (RuntimeError, TypeError, Exception):
         pass
 
 
 def reap_orphaned_qthreads() -> None:
     """Sweep and remove any stopped threads from the orphan retention set."""
+    if sys.is_finalizing():
+        return
     for thread in list(_ORPHANED_RUNNING_QTHREADS):
         if not is_thread_running(thread):
             _ORPHANED_RUNNING_QTHREADS.discard(thread)
 
 
 def _safe_qthread_del(self: QThread) -> None:
-    """Universal __del__ handler for QThread to prevent crash on garbage collection."""
-    safe_qthread_cleanup(self, wait_ms=100)
+    """Universal __del__ handler for QThread to prevent crash on garbage collection.
+
+    Aborts immediately if Python is finalizing to prevent SIGABRT on app exit.
+    """
+    if sys.is_finalizing():
+        return
+    try:
+        safe_qthread_cleanup(self, wait_ms=100)
+    except Exception:
+        pass
 
 
 def install_qthread_lifecycle_safety() -> None:

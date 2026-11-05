@@ -3980,8 +3980,8 @@ msgstr "Marcadores del directorio/Lista activa.\n\nAtajo: Ctrl+D"
 msgid "Directory History List"
 msgstr "Lista del historial del directorio"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Historial del directorio.\n\nAtajo: Alt+Abajo"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Historial del directorio.\n\nAtajo: Alt+Down\nAtrás: Alt+Left\nAdelante: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

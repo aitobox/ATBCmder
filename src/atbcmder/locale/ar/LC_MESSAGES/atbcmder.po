@@ -3198,8 +3198,8 @@ msgstr "الإشارات المرجعية للدليل / القائمة السا
 msgid "Directory History List"
 msgstr "قائمة تاريخ الدليل"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "تاريخ الدليل.\n\nالاختصار: Alt+أسفل"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "تاريخ الدليل.\n\nالاختصار: Alt+Down\nللخلف: Alt+Left\nللأمام: Alt+Right"
 
 msgid "Directory Hotlist"
 msgstr "المجلدات المفضلة"

@@ -4000,8 +4000,8 @@ msgstr "Verzeichnis-Lesezeichen / Hotlist.\n\nTastenkombination: Strg+D"
 msgid "Directory History List"
 msgstr "Verzeichnisverlaufsliste"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Ordner-Historie.\n\nTastenkürzel: Alt+Ab"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Ordner-Historie.\n\nTastenkürzel: Alt+Down\nZurück: Alt+Left\nVor: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

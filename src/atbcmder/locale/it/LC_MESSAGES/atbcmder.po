@@ -3971,8 +3971,8 @@ msgstr "Segnalibri/Hotlist della directory.\n\nScorciatoia: Ctrl+D"
 msgid "Directory History List"
 msgstr "Elenco cronologia directory"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Cronologia delle directory.\n\nScorciatoia: Alt+Giù"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Cronologia delle directory.\n\nScorciatoia: Alt+Down\nIndietro: Alt+Left\nAvanti: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

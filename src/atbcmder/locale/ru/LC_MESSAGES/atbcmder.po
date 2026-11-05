@@ -3957,8 +3957,8 @@ msgstr "Закладки каталога/горячий список.\n\nЯрл
 msgid "Directory History List"
 msgstr "Список истории каталогов"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "История каталогов.\n\nAlt+Вниз"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "История каталогов.\n\nСочетание клавиш: Alt+Down\nНазад: Alt+Left\nВперед: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

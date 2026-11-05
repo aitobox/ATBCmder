@@ -3956,8 +3956,8 @@ msgstr "Director Marcaje / Lista de preferințe.\n\nComandă rapidă: Ctrl+D"
 msgid "Directory History List"
 msgstr "Lista istoricului directorului"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Istoricul directorului.\n\nComandă rapidă: Alt+Jos"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Istoric foldere.\n\nComandă rapidă: Alt+Down\nÎnapoi: Alt+Left\nÎnainte: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

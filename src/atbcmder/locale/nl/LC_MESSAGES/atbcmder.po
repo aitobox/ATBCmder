@@ -3966,8 +3966,8 @@ msgstr "Directory-bladwijzers / Hotlist.\n\nSneltoets: Ctrl+D"
 msgid "Directory History List"
 msgstr "Directorygeschiedenislijst"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Directorygeschiedenis.\n\nSneltoets: Alt+Omlaag"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Directorygeschiedenis.\n\nSneltoets: Alt+Down\nTerug: Alt+Left\nVooruit: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

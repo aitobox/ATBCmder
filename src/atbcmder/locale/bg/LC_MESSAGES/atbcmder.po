@@ -3949,8 +3949,8 @@ msgstr "Директория Отметки/Горещ списък.\n\nПряк
 msgid "Directory History List"
 msgstr "Списък с история на директорията"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "История на директорията.\n\nПряк път: Alt+Надолу"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "История на директорията.\n\nПряк път: Alt+Down\nНазад: Alt+Left\nНапред: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

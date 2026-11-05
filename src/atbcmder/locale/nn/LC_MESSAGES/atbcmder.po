@@ -3905,8 +3905,8 @@ msgstr "Katalog Bokmerker / Hotlist.\n\nSnarvei: Ctrl+D"
 msgid "Directory History List"
 msgstr "Kataloghistorikkliste"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Kataloghistorikk.\n\nSnarvei: Alt+Ned"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Kataloghistorikk.\n\nSnarvei: Alt+Down\nTilbake: Alt+Left\nFram: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

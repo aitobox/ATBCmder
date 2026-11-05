@@ -3946,8 +3946,8 @@ msgstr "Обележивачи именика / Хотлист.\n\nПречиц�
 msgid "Directory History List"
 msgstr "Листа историје именика"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Историја именика.\n\nПречица: Алт+доле"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Историја именика.\n\nПречица: Alt+Down\nНазад: Alt+Left\nНапред: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

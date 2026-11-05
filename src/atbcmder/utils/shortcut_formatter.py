@@ -204,19 +204,37 @@ def enhance_tooltip_with_dual_shortcuts(text: str) -> str:
     if not text or ALREADY_DUAL_RE.search(text):
         return text
 
-    # 1. Expand 'Shortcut: <value>' or '快捷键: <value>' lines
+    # 1. Expand 'Shortcut: <value>', 'Back: <value>', or any 'Label: <shortcut>' lines
+    def _format_value(val: str) -> str:
+        parts = [p.strip() for p in val.split("/")]
+        formatted = [format_dual_shortcut(p) for p in parts]
+        return " | ".join(formatted)
+
     def _replace_prefix_line(m: re.Match) -> str:
+        line = m.group(0)
+        # Check if line contains inline multiple sub-labels, e.g. 'Back: Alt+Left | Forward: Alt+Right'
+        if " | " in line and ":" in line:
+            parts = line.split(" | ")
+            formatted_parts = []
+            for part in parts:
+                if ":" in part:
+                    p_prefix, p_val = part.split(":", 1)
+                    if SHORTCUT_MODIFIERS_RE.search(p_val) and not ALREADY_DUAL_RE.search(p_val):
+                        formatted_parts.append(f"{p_prefix.strip()}: {_format_value(p_val.strip())}")
+                    else:
+                        formatted_parts.append(part)
+                else:
+                    formatted_parts.append(part)
+            return " | ".join(formatted_parts)
+
         prefix = m.group(1)
         value = m.group(2).strip()
-        # If value has modifiers, format it
-        if SHORTCUT_MODIFIERS_RE.search(value):
-            # Might be multiple shortcuts separated by /
-            parts = [p.strip() for p in value.split("/")]
-            formatted_parts = [format_dual_shortcut(p) for p in parts]
-            return f"{prefix}{' | '.join(formatted_parts)}"
-        return m.group(0)
+        # If value has modifiers and not already dual-formatted, format it
+        if SHORTCUT_MODIFIERS_RE.search(value) and not ALREADY_DUAL_RE.search(value):
+            return f"{prefix}{_format_value(value)}"
+        return line
 
-    line_pattern = re.compile(r"^((?:Shortcut|快捷键)\s*:\s*)([^\n]+)$", re.IGNORECASE | re.MULTILINE)
+    line_pattern = re.compile(r"^([^:\n]+:\s*)([^\n]+)$", re.MULTILINE)
     text = line_pattern.sub(_replace_prefix_line, text)
 
     # 2. Expand parenthesized shortcuts: '(Ctrl+F)' or '(Ctrl+Up / Alt+Up)'

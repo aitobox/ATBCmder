@@ -3994,8 +3994,8 @@ msgstr "Σελιδοδείκτες καταλόγου / Hotlist.\n\nΣυντόμ
 msgid "Directory History List"
 msgstr "Λίστα ιστορικού καταλόγου"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Ιστορικό καταλόγου.\n\nΣυντόμευση: Alt+Down"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Ιστορικό καταλόγου.\n\nΣυντόμευση: Alt+Down\nΠίσω: Alt+Left\nΕμπρός: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

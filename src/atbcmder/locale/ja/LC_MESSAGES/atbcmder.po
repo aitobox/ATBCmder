@@ -3840,8 +3840,8 @@ msgstr "ディレクトリのブックマーク/ホットリスト。\n\nショ�
 msgid "Directory History List"
 msgstr "ディレクトリ履歴リスト"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "ディレクトリ履歴。\n\nショートカット: Alt+Down"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "ディレクトリ履歴。\n\nショートカット: Alt+Down\n戻る: Alt+Left\n進む: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

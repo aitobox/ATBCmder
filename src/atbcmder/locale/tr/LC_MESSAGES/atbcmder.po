@@ -3929,8 +3929,8 @@ msgstr "Dizin Yer İmleri / Hotlist.\n\nKısayol: Ctrl+D"
 msgid "Directory History List"
 msgstr "Dizin Geçmişi Listesi"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Dizin Geçmişi.\n\nKısayol: Alt+Aşağı"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Dizin Geçmişi.\n\nKısayol: Alt+Down\nGeri: Alt+Left\nİleri: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

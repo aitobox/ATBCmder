@@ -82,6 +82,25 @@ class TestTooltipEnhancer:
         assert "⌥↓" in enhanced
         assert "Option+Down" in enhanced
 
+    def test_shortcut_history_full_navigation_tooltip(self) -> None:
+        tip = "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+        enhanced = enhance_tooltip_with_dual_shortcuts(tip)
+        assert "Shortcut: Alt+Down / ⌥↓ (Option+Down)" in enhanced
+        assert "Back: Alt+Left / ⌥← (Option+Left)" in enhanced
+        assert "Forward: Alt+Right / ⌥→ (Option+Right)" in enhanced
+
+    def test_shortcut_history_chinese_tooltip(self) -> None:
+        tip = "目录历史记录。\n\n快捷键: Alt+Down\n后退: Alt+Left\n前进: Alt+Right"
+        enhanced = enhance_tooltip_with_dual_shortcuts(tip)
+        assert "快捷键: Alt+Down / ⌥↓ (Option+Down)" in enhanced
+        assert "后退: Alt+Left / ⌥← (Option+Left)" in enhanced
+        assert "前进: Alt+Right / ⌥→ (Option+Right)" in enhanced
+
+    def test_shortcut_inline_pipe_sublabels(self) -> None:
+        tip = "Back: Alt+Left | Forward: Alt+Right"
+        enhanced = enhance_tooltip_with_dual_shortcuts(tip)
+        assert enhanced == "Back: Alt+Left / ⌥← (Option+Left) | Forward: Alt+Right / ⌥→ (Option+Right)"
+
     def test_chinese_shortcut_prefix(self) -> None:
         tip = "书签收藏夹。\n\n快捷键: Ctrl+D"
         enhanced = enhance_tooltip_with_dual_shortcuts(tip)

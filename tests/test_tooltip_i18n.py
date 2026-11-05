@@ -121,3 +121,25 @@ def test_dialog_tooltips_tier1_languages(qapp: QApplication, lang: str, expected
     finally:
         change_language("en")
 
+
+def test_directory_history_tooltip_i18n(qapp: QApplication) -> None:
+    from atbcmder.core.i18n import tr
+    from atbcmder.locale.tooltips_text import TooltipsFilePanel
+    from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+
+    # English
+    change_language("en")
+    tip_en = enhance_tooltip_with_dual_shortcuts(tr(TooltipsFilePanel.BTN_HISTORY))
+    assert "Shortcut: Alt+Down / ⌥↓ (Option+Down)" in tip_en
+    assert "Back: Alt+Left / ⌥← (Option+Left)" in tip_en
+    assert "Forward: Alt+Right / ⌥→ (Option+Right)" in tip_en
+
+    # Chinese
+    change_language("zh_CN")
+    tip_zh = enhance_tooltip_with_dual_shortcuts(tr(TooltipsFilePanel.BTN_HISTORY))
+    assert "快捷键: Alt+Down / ⌥↓ (Option+Down)" in tip_zh
+    assert "后退: Alt+Left / ⌥← (Option+Left)" in tip_zh
+    assert "前进: Alt+Right / ⌥→ (Option+Right)" in tip_zh
+
+
+

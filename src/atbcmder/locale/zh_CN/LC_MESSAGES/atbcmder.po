@@ -3858,8 +3858,8 @@ msgstr "路径收藏夹\n\n快捷键: Ctrl+D"
 msgid "Directory History List"
 msgstr "目录历史列表"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "目录历史记录。\n\n快捷键: Alt+Down"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "目录历史记录。\n\n快捷键: Alt+Down\n后退: Alt+Left\n前进: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

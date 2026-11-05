@@ -3842,8 +3842,8 @@ msgstr "디렉토리 북마크/핫리스트.\n\n단축키: Ctrl+D"
 msgid "Directory History List"
 msgstr "디렉토리 기록 목록"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "디렉토리 기록.\n\n단축키: Alt+아래쪽"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "디렉토리 기록.\n\n단축키: Alt+Down\n뒤로: Alt+Left\n앞으로: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

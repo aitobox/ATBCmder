@@ -3954,8 +3954,8 @@ msgstr ""
 msgid "Directory History List"
 msgstr "Llista d'historial de directoris"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Historial de directoris.\n\nDrecera: Alt+Avall"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Historial de directoris.\n\nDrecera: Alt+Down\nEnrere: Alt+Left\nEndavant: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

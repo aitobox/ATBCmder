@@ -4490,10 +4490,7 @@ msgid "Directory History List"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1758
-msgid ""
-"Directory History.\n"
-"\n"
-"Shortcut: Alt+Down"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
 msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1949

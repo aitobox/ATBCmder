@@ -3908,8 +3908,8 @@ msgstr "Adresář Záložky / Hotlist.\n\nKlávesová zkratka: Ctrl+D"
 msgid "Directory History List"
 msgstr "Seznam historie adresáře"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Historie adresáře.\n\nZkratka: Alt+Dolů"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Historie adresářů.\n\nZkratka: Alt+Down\nZpět: Alt+Left\nVpřed: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

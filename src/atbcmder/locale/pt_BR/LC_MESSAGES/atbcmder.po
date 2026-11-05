@@ -3969,8 +3969,8 @@ msgstr "Favoritos do diretório / lista de favoritos.\n\nAtalho: Ctrl+D"
 msgid "Directory History List"
 msgstr "Lista de histórico de diretório"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Histórico do diretório.\n\nAtalho: Alt + Baixo"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Histórico do diretório.\n\nAtalho: Alt+Down\nVoltar: Alt+Left\nAvançar: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

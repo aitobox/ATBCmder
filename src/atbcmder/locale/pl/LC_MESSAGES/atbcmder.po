@@ -3948,8 +3948,8 @@ msgstr "Zakładki katalogu / Hotlista.\n\nSkrót: Ctrl+D"
 msgid "Directory History List"
 msgstr "Lista historii katalogów"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Historia katalogu.\n\nSkrót: Alt+Dół"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Historia katalogu.\n\nSkrót: Alt+Down\nWstecz: Alt+Left\nDalej: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

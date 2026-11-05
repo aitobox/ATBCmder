@@ -3946,8 +3946,8 @@ msgstr "Imenik Zaznamki / Hotlist.\n\nBližnjica: Ctrl+D"
 msgid "Directory History List"
 msgstr "Seznam zgodovine imenika"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Zgodovina imenika.\n\nBližnjica: Alt+dol"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Zgodovina imenika.\n\nBližnjica: Alt+Down\nNazaj: Alt+Left\nNaprej: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

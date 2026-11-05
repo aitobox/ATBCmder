@@ -3843,8 +3843,8 @@ msgstr "目錄書籤/熱門清單。\n\n快速鍵：Ctrl+D"
 msgid "Directory History List"
 msgstr "目錄歷史列表"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "目錄歷史記錄。\n\n快捷鍵: Alt+Down"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "目錄歷史記錄。\n\n快捷鍵: Alt+Down\n後退: Alt+Left\n前進: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

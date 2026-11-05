@@ -3912,8 +3912,8 @@ msgstr "Directory Bogmærker / Hotlist.\n\nGenvej: Ctrl+D"
 msgid "Directory History List"
 msgstr "Liste over bibliotekshistorik"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Directory historie.\n\nGenvej: Alt+Ned"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Mappehistorik.\n\nGenvej: Alt+Down\nTilbage: Alt+Left\nFrem: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

@@ -4008,8 +4008,8 @@ msgstr "Signets d'annuaire / Liste de favoris.\n\nRaccourci : Ctrl+D"
 msgid "Directory History List"
 msgstr "Liste de l'historique du répertoire"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Historique des dossiers.\n\nRaccourci : Alt+Bas"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Historique des dossiers.\n\nRaccourci : Alt+Down\nPrécédent : Alt+Left\nSuivant : Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

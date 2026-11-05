@@ -3941,8 +3941,8 @@ msgstr "Könyvjelzők könyvtára / Hotlist.\n\nParancsikon: Ctrl+D"
 msgid "Directory History List"
 msgstr "Címtárelőzmények listája"
 
-msgid "Directory History.\n\nShortcut: Alt+Down"
-msgstr "Címtártörténet.\n\nGyorsbillentyű: Alt+Le"
+msgid "Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right"
+msgstr "Címtártörténet.\n\nGyorsbillentyű: Alt+Down\nVissza: Alt+Left\nElőre: Alt+Right"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:159
 #: src/atbcmder/ui/options/page_hotlist.py:14

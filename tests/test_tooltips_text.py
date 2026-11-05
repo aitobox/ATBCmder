@@ -32,6 +32,9 @@ def test_tooltips_file_panel():
     assert len(TooltipsFilePanel.BTN_HOTLIST) > 0
     assert isinstance(TooltipsFilePanel.BTN_HISTORY, str)
     assert len(TooltipsFilePanel.BTN_HISTORY) > 0
+    assert "Alt+Down" in TooltipsFilePanel.BTN_HISTORY
+    assert "Alt+Left" in TooltipsFilePanel.BTN_HISTORY
+    assert "Alt+Right" in TooltipsFilePanel.BTN_HISTORY
     assert isinstance(TooltipsFilePanel.BTN_EQUAL, str)
     assert len(TooltipsFilePanel.BTN_EQUAL) > 0
 

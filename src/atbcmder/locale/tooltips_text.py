@@ -14,7 +14,7 @@ class TooltipsFilePanel:
     BTN_HOME = _("Go to Home Directory.")
     BTN_ROOT = _("Go to Root Directory.\n\nShortcut: Ctrl+\\")
     BTN_HOTLIST = _("Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D")
-    BTN_HISTORY = _("Directory History.\n\nShortcut: Alt+Down")
+    BTN_HISTORY = _("Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right")
     BTN_EQUAL = _("Equal to Opposite Panel Path.\n\nShortcut: Ctrl+=")
 
 class TooltipsDialogs:

@@ -226,6 +226,11 @@ def _check_first_run_tutorial(cfg: Config, window: MainWindow) -> None:
 
 
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "--atb-elevated-helper":
+        # Frozen builds re-launch themselves elevated to run one file operation
+        # (see core/elevation.py); handle it before any Qt/config start-up.
+        from .core.elevated_helper import main as elevated_main
+        sys.exit(elevated_main(sys.argv[2:]))
     if len(sys.argv) > 1 and ("--worker" in sys.argv or "process_main" in sys.argv[1]):
         from .worker.process_main import main as worker_main
         worker_main()

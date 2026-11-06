@@ -5,6 +5,7 @@ Provides a QAbstractTableModel backed by os.scandir for speed.
 from __future__ import annotations
 
 import sys
+import functools
 import logging
 import os
 import stat
@@ -29,7 +30,7 @@ from .i18n import tr
 from .theme_manager import ThemeManager
 from .io_worker_pool import get_io_pool, do_isdir
 from atbcmder.utils.path_utils import expand_path
-from atbcmder.utils.qt_utils import is_thread_running, safe_qthread_cleanup
+from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
 
 logger = logging.getLogger(__name__)
 
@@ -362,46 +363,54 @@ class DirectoryLoader(QThread):
         # a child is pushed/resumed is safe: the iterator object pauses in
         # place and the for-loop resumes from the current position.
         stack: list[tuple[str, object]] = [(root, os.scandir(root))]
-        while stack:
-            if self._cancelled:
-                return
-            dirpath, it = stack[-1]
-            for entry in it:
+        try:
+            while stack:
                 if self._cancelled:
                     return
-                name = entry.name
-                try:
-                    if entry.is_dir(follow_symlinks=False):
-                        if name in self._excludes:
-                            continue
-                        if not self._show_hidden and name.startswith("."):
-                            continue
-                        ndirs += 1
-                        if ndirs % _PROGRESS_EVERY == 0:
-                            self.progress.emit(ndirs, nfiles, dirpath)
-                        stack.append((entry.path, os.scandir(entry.path)))
-                        break  # descend into the child on the next while iteration
-                    else:
-                        if not self._show_hidden and name.startswith("."):
-                            continue
-                        fe = FileEntry(entry=entry, root=root)
-                        buffer.append(fe)
-                        nfiles += 1
-                        if len(buffer) >= self._batch_size:
-                            self.batch.emit(list(buffer), self._path)
-                            sink.extend(buffer)
-                            buffer.clear()
-                except OSError:
-                    # symlink broken / permission denied on a single entry - skip
+                dirpath, it = stack[-1]
+                for entry in it:
+                    if self._cancelled:
+                        return
+                    name = entry.name
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            if name in self._excludes:
+                                continue
+                            if not self._show_hidden and name.startswith("."):
+                                continue
+                            ndirs += 1
+                            if ndirs % _PROGRESS_EVERY == 0:
+                                self.progress.emit(ndirs, nfiles, dirpath)
+                            stack.append((entry.path, os.scandir(entry.path)))
+                            break  # descend into the child on the next while iteration
+                        else:
+                            if not self._show_hidden and name.startswith("."):
+                                continue
+                            fe = FileEntry(entry=entry, root=root)
+                            buffer.append(fe)
+                            nfiles += 1
+                            if len(buffer) >= self._batch_size:
+                                self.batch.emit(list(buffer), self._path)
+                                sink.extend(buffer)
+                                buffer.clear()
+                    except OSError:
+                        # symlink broken / permission denied on a single entry - skip
+                        continue
+                else:
+                    # iterator exhausted: close and pop this directory
+                    stack.pop()[1].close()
+                    if ndirs % _PROGRESS_EVERY == 0:
+                        self.progress.emit(ndirs, nfiles, dirpath)
                     continue
-            else:
-                # iterator exhausted: pop this directory
-                stack.pop()
-                if ndirs % _PROGRESS_EVERY == 0:
-                    self.progress.emit(ndirs, nfiles, dirpath)
+                # If we broke out of the for-loop, continue the while-loop to descend
                 continue
-            # If we broke out of the for-loop, continue the while-loop to descend
-            continue
+        finally:
+            # Cancel / error: release every directory handle still open.
+            for _dirpath, open_it in stack:
+                try:
+                    open_it.close()
+                except OSError:
+                    pass
         if self._cancelled:
             return
         if buffer:
@@ -723,8 +732,8 @@ class ColorTagLoader(QThread):
     """Background worker that reads macOS Finder color tags for a list of FileEntry paths.
 
     Runs in a QThread to avoid blocking the UI. Emits ``tags_ready`` once all
-    entries have been scanned (or the thread is interrupted). Safe on non-macOS:
-    emits an empty dict immediately.
+    entries have been scanned; an interrupted loader emits nothing. Safe on
+    non-macOS: emits an empty dict immediately.
     """
 
     tags_ready = Signal(dict)  # dict[str, list[str]]: path → tag list
@@ -751,7 +760,7 @@ class ColorTagLoader(QThread):
 
         for entry in self._entries:
             if self.isInterruptionRequested():
-                break
+                return  # superseded: never deliver a partial tag dict
             path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
             if not path or not isinstance(path, str):
                 continue
@@ -767,6 +776,8 @@ class ColorTagLoader(QThread):
             except Exception:  # noqa: BLE001
                 result[path] = []
 
+        if self.isInterruptionRequested():
+            return
         self.tags_ready.emit(result)
 
 
@@ -868,6 +879,8 @@ class FileSystemModel(QAbstractTableModel):
         # Color tag cache + background loader (Issues #21/#22)
         self._color_tag_cache: dict[str, list[str]] = {}
         self._tag_loader: ColorTagLoader | None = None
+        # Bumped whenever a loader is retired so late results are discarded.
+        self._tag_generation: int = 0
         # Live-sync polling timer (Issue #24); only starts if feature is enabled
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
@@ -908,22 +921,46 @@ class FileSystemModel(QAbstractTableModel):
             self._cfg.get("view", "show_color_tags", default=False)
         )
         if not self._color_tag_enabled or sys.platform != "darwin":
-            if self._tag_loader is not None and self._tag_loader.isRunning():
-                self._tag_loader.requestInterruption()
-                self._tag_loader.wait(500)
+            self._retire_tag_loader()
             self._color_tag_cache.clear()
             self._color_tag_poll_timer.stop()
             self.color_tag_column_visibility_changed.emit(False)
             return
-        if self._tag_loader is not None and self._tag_loader.isRunning():
-            self._tag_loader.requestInterruption()
-            self._tag_loader.wait(500)
+        self._retire_tag_loader()
         self._color_tag_cache.clear()
         entries = list(self._entries)
         loader = ColorTagLoader(entries, self)
-        loader.tags_ready.connect(self._on_tags_ready)
+        loader.tags_ready.connect(
+            functools.partial(self._on_tags_ready_for_generation, self._tag_generation)
+        )
         self._tag_loader = loader
         loader.start()
+
+    def _retire_tag_loader(self) -> None:
+        """Supersede the current tag loader without blocking the GUI thread.
+
+        The old loader is silenced, asked to stop, detached from the model and
+        kept alive (via ``delete_thread_when_finished``) until its native thread
+        ends.  Bumping the generation discards any result already queued.
+        """
+        self._tag_generation += 1
+        loader = self._tag_loader
+        self._tag_loader = None
+        if loader is None:
+            return
+        try:
+            loader.blockSignals(True)
+            loader.requestInterruption()
+            loader.setParent(None)
+        except RuntimeError:
+            return
+        delete_thread_when_finished(loader)
+
+    def _on_tags_ready_for_generation(self, generation: int, tags: dict) -> None:
+        """Accept *tags* only if they come from the loader of the current generation."""
+        if generation != self._tag_generation:
+            return
+        self._on_tags_ready(tags)
 
     def _on_tags_ready(self, tags: dict) -> None:
         """Receive completed tag dict; update cache, auto-show/hide column, control polling.
@@ -1044,9 +1081,7 @@ class FileSystemModel(QAbstractTableModel):
 
         if not enabled:
             # Stop polling and tell the panel to hide the column immediately
-            if self._tag_loader is not None and self._tag_loader.isRunning():
-                self._tag_loader.requestInterruption()
-                self._tag_loader.wait(500)
+            self._retire_tag_loader()
             self._color_tag_cache.clear()
             self._color_tag_poll_timer.stop()
             self.color_tag_column_visibility_changed.emit(False)

@@ -4,10 +4,18 @@ Background directory-size calculator.
 Uses a pool of QThread workers so that calculating occupied space
 for many directories never blocks the UI.  Each directory's size
 updates independently as its worker finishes.
+
+Workers are cooperatively cancellable, results are tagged with the
+directory path and the calculator generation they were started in, and
+running workers are anchored in a module-level set so that destroying the
+calculator never destroys a QThread whose native thread is still running.
 """
 from dataclasses import dataclass
-from PySide6.QtCore import QObject, QThread, Signal, QMutex
+
+from PySide6.QtCore import QObject, QThread, Signal
+
 from atbcmder.core.file_ops import calc_dir_stats
+from atbcmder.utils.qt_utils import is_thread_running
 
 
 @dataclass
@@ -16,21 +24,38 @@ class DirSizeJob:
     path: str
 
 
+# Strong references to every worker whose native thread has not finished yet.
+# Released from the worker's own native ``finished()`` signal.
+_LIVE_WORKERS: set["_Worker"] = set()
+
+
 class _Worker(QThread):
     """Single-directory size calculation worker."""
 
-    result = Signal(int, int, int, object)  # row, files, dirs, size (object avoids int32 overflow)
+    # generation, row, path, files, dirs, size (object avoids int32 overflow)
+    result = Signal(int, int, str, int, int, object)
 
-    def __init__(self, job: DirSizeJob) -> None:
+    def __init__(self, job: DirSizeJob, generation: int) -> None:
         super().__init__()
         self._job = job
+        self._generation = generation
+        _LIVE_WORKERS.add(self)
+        self.finished.connect(self._release)
 
     def run(self) -> None:
         try:
-            files, dirs, size = calc_dir_stats(self._job.path)
+            files, dirs, size = calc_dir_stats(
+                self._job.path, cancel_check=self.isInterruptionRequested
+            )
         except Exception:
             files, dirs, size = 0, 0, 0  # best-effort
-        self.result.emit(self._job.row, files, dirs, size)
+        if self.isInterruptionRequested():
+            return
+        self.result.emit(self._generation, self._job.row, self._job.path, files, dirs, size)
+
+    def _release(self) -> None:
+        _LIVE_WORKERS.discard(self)
+        self.deleteLater()
 
 
 class DirSizeCalculator(QObject):
@@ -43,7 +68,7 @@ class DirSizeCalculator(QObject):
         calc.add_jobs([DirSizeJob(row=0, path="/a"), DirSizeJob(row=1, path="/b")])
 
         @calc.dir_completed.connect
-        def on_one(row:int, files:int, dirs:int, size): ...
+        def on_one(row: int, path: str, files: int, dirs: int, size): ...
 
         @calc.all_completed.connect
         def on_done(): ...
@@ -51,70 +76,62 @@ class DirSizeCalculator(QObject):
         calc.start()
     """
 
-    dir_completed = Signal(int, int, int, object)  # row, files, dirs, size
+    dir_completed = Signal(int, str, int, int, object)  # row, path, files, dirs, size
     all_completed = Signal()
 
     def __init__(self, max_workers: int = 4, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self._max = max(1, max_workers)
         self._queue: list[DirSizeJob] = []
-        self._active = 0
         self._cancelled = False
+        self._generation = 0
         self._workers: set[_Worker] = set()
-        self._mutex = QMutex()
 
     # -- public API ------------------------------------------------------------
+
+    @property
+    def is_cancelled(self) -> bool:
+        return self._cancelled
 
     def add_jobs(self, jobs: list[DirSizeJob]) -> None:
         self._queue.extend(jobs)
 
     def start(self) -> None:
+        if self._cancelled:
+            self._generation += 1
         self._cancelled = False
         self._schedule()
 
     def cancel(self) -> None:
-        self._mutex.lock()
+        """Drop queued jobs and ask every running worker to stop."""
         self._cancelled = True
+        self._generation += 1
         self._queue.clear()
-        self._mutex.unlock()
+        for worker in list(self._workers):
+            worker.requestInterruption()
+        self._workers.clear()
 
     # -- internal --------------------------------------------------------------
 
-    def _cleanup_worker(self, worker: _Worker) -> None:
-        self._mutex.lock()
-        try:
-            self._workers.discard(worker)
-        finally:
-            self._mutex.unlock()
-        worker.deleteLater()
-
     def _schedule(self) -> None:
-        self._mutex.lock()
-        try:
-            while self._active < self._max and self._queue and not self._cancelled:
-                job = self._queue.pop(0)
-                worker = _Worker(job)
-                self._workers.add(worker)
-                worker.result.connect(self._on_result)
-                worker.finished.connect(lambda w=worker: self._cleanup_worker(w))
-                worker.finished.connect(self._on_finished)
-                worker.start()
-                self._active += 1
-        finally:
-            self._mutex.unlock()
+        while len(self._workers) < self._max and self._queue and not self._cancelled:
+            job = self._queue.pop(0)
+            worker = _Worker(job, self._generation)
+            self._workers.add(worker)
+            worker.result.connect(self._on_result)
+            worker.finished.connect(self._on_finished)
+            worker.start()
 
-    def _on_result(self, row: int, files: int, dirs: int, size: int) -> None:
-        if not self._cancelled:
-            self.dir_completed.emit(row, files, dirs, size)
+    def _on_result(self, generation: int, row: int, path: str,
+                   files: int, dirs: int, size: int) -> None:
+        if self._cancelled or generation != self._generation:
+            return
+        self.dir_completed.emit(row, path, files, dirs, size)
 
     def _on_finished(self) -> None:
-        self._mutex.lock()
-        self._active = max(0, self._active - 1)
-        done = self._active == 0 and not self._queue
-        self._mutex.unlock()
-
-        if not self._cancelled:
-            self._schedule()
-
-        if done and not self._cancelled:
+        self._workers = {w for w in self._workers if is_thread_running(w)}
+        if self._cancelled:
+            return
+        self._schedule()
+        if not self._workers and not self._queue:
             self.all_completed.emit()

@@ -184,3 +184,17 @@ def test_same_named_sibling_is_not_treated_as_descendant(mem) -> None:
     assert results and results[-1][0] is True
     assert fs.cat(f"{root}/src/dir2/dir/a.txt") == b"A"
     assert not fs.exists(f"{root}/src/dir")
+
+
+def test_local_self_or_descendant_detection(tmp_path) -> None:
+    from fsspec.implementations.local import LocalFileSystem
+
+    fs = LocalFileSystem()
+    src = tmp_path / "dir"
+    (src / "sub").mkdir(parents=True)
+    (tmp_path / "dir2").mkdir()
+    check = StreamCopyWorker._is_self_or_descendant
+
+    assert check(fs, str(src), fs, str(src))
+    assert check(fs, str(src), fs, str(src / "sub" / "dir"))
+    assert not check(fs, str(src), fs, str(tmp_path / "dir2" / "dir"))

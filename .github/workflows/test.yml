@@ -2,18 +2,19 @@ name: Test on ARM64 macOS
 
 'on':
   push:
-    tags:
-      - 'v*'
-      - '[0-9]+.*'
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
   workflow_dispatch:
     inputs:
       arm_runner:
         description: 'ARM64 Runner selection'
         type: choice
         options:
-          - 'self-hosted'
           - 'cloud'
-        default: 'self-hosted'
+          - 'self-hosted'
+        default: 'cloud'
 
 permissions:
   contents: read

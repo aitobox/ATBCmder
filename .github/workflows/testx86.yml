@@ -2,10 +2,12 @@ name: Test on Self-Hosted x86 macOS
 
 'on':
   push:
+    tags:
+      - 'v*'
+      - '[0-9]+.*'
     paths-ignore:
       - '**.md'
       - 'docs/**'
-  pull_request:
   workflow_dispatch:
 
 permissions:

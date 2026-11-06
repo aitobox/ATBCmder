@@ -14567,3 +14567,19 @@ msgstr "Nije uspelo premeštanje datoteka: %d; ostaju u izvornoj fascikli."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Greška pri brisanju datoteke: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Fascikla '%s' ne može da se prepiše: preklapa se sa izvorom '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Fascikla '%s' ne može da se zameni simboličkom vezom"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Otkriven je ciklus simboličkih veza, '%s' se preskače"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Postojeće odredište '%s' ne može da se preimenuje: %s"

@@ -11711,3 +11711,19 @@ msgstr "تعذّر نقل %d ملف(ات) وبقيت في المجلد المص�
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "خطأ في حذف الملف: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "لا يمكن الكتابة فوق المجلد '%s': يتداخل مع المصدر '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "لا يمكن استبدال المجلد '%s' بارتباط رمزي"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "تم اكتشاف حلقة في الارتباطات الرمزية، تخطي '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "لا يمكن إعادة تسمية الهدف الموجود '%s': %s"

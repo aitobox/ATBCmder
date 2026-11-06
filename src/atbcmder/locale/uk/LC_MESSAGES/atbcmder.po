@@ -14579,3 +14579,19 @@ msgstr "Не вдалося перемістити файлів: %d; вони з
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Помилка видалення файлу: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Неможливо перезаписати теку '%s': вона перетинається з джерелом '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Неможливо замінити теку '%s' символічним посиланням"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Виявлено цикл символічних посилань, '%s' пропущено"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Неможливо перейменувати наявний об'єкт '%s': %s"

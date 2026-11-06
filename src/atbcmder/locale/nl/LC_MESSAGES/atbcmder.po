@@ -14692,3 +14692,19 @@ msgstr "%d bestand(en) konden niet worden verplaatst en blijven in de bronmap."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Fout bij verwijderen van bestand: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Map '%s' kan niet worden overschreven: deze overlapt met de bron '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Map '%s' kan niet worden vervangen door een symbolische koppeling"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Cyclus in symbolische koppelingen gedetecteerd, '%s' wordt overgeslagen"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Bestaand doel '%s' kan niet worden hernoemd: %s"

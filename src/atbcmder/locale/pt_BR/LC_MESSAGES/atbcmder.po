@@ -14708,3 +14708,19 @@ msgstr "Não foi possível mover %d arquivo(s); eles permanecem na pasta de orig
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Erro ao excluir o arquivo: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Não é possível sobrescrever a pasta '%s': ela se sobrepõe à origem '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Não é possível substituir a pasta '%s' por um link simbólico"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Ciclo de links simbólicos detectado; '%s' ignorado"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Não é possível renomear o destino existente '%s': %s"

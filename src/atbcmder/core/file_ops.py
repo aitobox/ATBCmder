@@ -58,6 +58,7 @@ class CopyMoveWorker(BaseTransferWorker):
         self._move = move
         self._overwrite = overwrite
         self._destinations = dict(destinations) if destinations is not None else None
+        self._link_stack: set[tuple[int, int]] = set()
         if self._destinations is not None:
             if move or set(sources) != set(self._destinations):
                 raise ValueError("Explicit destinations require a complete copy plan")
@@ -145,6 +146,21 @@ class CopyMoveWorker(BaseTransferWorker):
         finally:
             self._dir_mutex.unlock()
 
+    @staticmethod
+    def _paths_overlap(src: str, dest: str) -> bool:
+        """True if src and dest are the same entry, or either contains the other.
+
+        Uses samefile (case-insensitive-FS safe) plus a normcase'd realpath prefix test.
+        """
+        try:
+            if os.path.exists(src) and os.path.exists(dest) and os.path.samefile(src, dest):
+                return True
+        except OSError:
+            pass
+        a = os.path.normcase(os.path.realpath(src))
+        b = os.path.normcase(os.path.realpath(dest))
+        return a == b or a.startswith(b + os.sep) or b.startswith(a + os.sep)
+
     def _handle_dir_conflict(self, src: str, dest: str) -> tuple[bool, bool]:
         """Handle a directory-already-exists conflict.
 
@@ -168,6 +184,12 @@ class CopyMoveWorker(BaseTransferWorker):
         elif conflict_dir == ConflictMode.SKIP:
             return False, False
         elif conflict_dir == ConflictMode.OVERWRITE:
+            # Never delete a destination that is, contains, or lies inside the source.
+            if self._paths_overlap(src, dest):
+                self._errors.append(
+                    tr("Cannot overwrite directory '%s': it overlaps the source '%s'") % (dest, src)
+                )
+                return False, False
             # Delete the entire destination directory before copying.
             try:
                 shutil.rmtree(dest)
@@ -258,8 +280,9 @@ class CopyMoveWorker(BaseTransferWorker):
         elif conflict_file == ConflictMode.AUTO_RENAME_TARGET:
             try:
                 os.rename(dest, auto_rename_target(dest))
-            except OSError:
-                pass
+            except OSError as exc:
+                self._errors.append(tr("Cannot rename existing target '%s': %s") % (dest, exc))
+                return False, dest
             return True, dest
 
         # ConflictMode.ASK -> Emit conflict_detected and wait for UI resolution
@@ -511,8 +534,14 @@ class CopyMoveWorker(BaseTransferWorker):
                     link_target = os.path.relpath(abs_target, os.path.dirname(dest))
                 if self._destinations is None and (os.path.exists(dest) or os.path.islink(dest)):
                     if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
-                    else:
+                        self._errors.append(
+                            tr("Cannot replace directory '%s' with a symbolic link") % dest
+                        )
+                        return
+                    should_copy, dest = self._handle_conflict(src, dest)
+                    if not should_copy:
+                        return
+                    if os.path.lexists(dest):
                         os.unlink(dest)
                 os.symlink(link_target, dest)
                 if not self._cancelled:
@@ -531,8 +560,32 @@ class CopyMoveWorker(BaseTransferWorker):
             # Follow the link: copy the real target file/dir content.
             real_src = os.path.realpath(src)
             if os.path.isdir(real_src):
-                self._copy_or_move_recursive(real_src, dest, is_move)
+                try:
+                    st = os.stat(real_src)
+                    key = (st.st_dev, st.st_ino)
+                except OSError as exc:
+                    self._errors.append(tr("Cannot read directory '%s': %s") % (src, exc))
+                    return
+                if key in self._link_stack:
+                    self._errors.append(tr("Symbolic link cycle detected, skipping '%s'") % src)
+                    return
+                self._link_stack.add(key)
+                try:
+                    # Copy only: moving a link must never move/delete its target.
+                    errs = len(self._errors)
+                    self._copy_or_move_recursive(real_src, dest, False)
+                finally:
+                    self._link_stack.discard(key)
+                if is_move and not self._cancelled and len(self._errors) == errs:
+                    try:
+                        os.unlink(src)
+                    except OSError as exc:
+                        self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
             else:
+                if self._destinations is None:
+                    should_copy, dest = self._handle_conflict(src, dest)
+                    if not should_copy:
+                        return
                 self._copy_file_chunked(real_src, dest)
                 if not self._cancelled:
                     if is_move and self._options.verify:
@@ -560,7 +613,8 @@ class CopyMoveWorker(BaseTransferWorker):
             # Guard against copying a directory into itself or a subdirectory of itself
             src_real = os.path.realpath(src)
             dest_real = os.path.realpath(dest)
-            if dest_real == src_real or dest_real.startswith(src_real + os.sep):
+            if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
+                    or (os.path.exists(dest) and os.path.samefile(src, dest))):
                 self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
                 return
 
@@ -809,7 +863,8 @@ class CopyMoveWorker(BaseTransferWorker):
                 if os.path.isdir(src):
                     src_real = os.path.realpath(src)
                     dest_real = os.path.realpath(dest)
-                    if dest_real == src_real or dest_real.startswith(src_real + os.sep):
+                    if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
+                            or (os.path.exists(dest) and os.path.samefile(src, dest))):
                         self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
                         continue
 

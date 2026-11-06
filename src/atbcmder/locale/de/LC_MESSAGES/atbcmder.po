@@ -14818,3 +14818,19 @@ msgstr "%d Datei(en) konnten nicht verschoben werden und verbleiben im Quellordn
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Fehler beim Löschen der Datei: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Ordner '%s' kann nicht überschrieben werden: Er überschneidet sich mit der Quelle '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Ordner '%s' kann nicht durch einen symbolischen Link ersetzt werden"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Zyklus bei symbolischen Links erkannt, '%s' wird übersprungen"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Vorhandenes Ziel '%s' kann nicht umbenannt werden: %s"

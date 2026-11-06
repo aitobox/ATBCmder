@@ -14526,3 +14526,19 @@ msgstr "%d fil(er) kunne ikkje flyttast og ligg framleis i kjeldemappa."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Feil ved sletting av fil: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Mappa '%s' kan ikkje overskrivast: ho overlappar kjelda '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Mappa '%s' kan ikkje erstattast med ei symbolsk lenkje"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Syklus i symbolske lenkjer oppdaga, hoppar over '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Det eksisterande målet '%s' kan ikkje få nytt namn: %s"

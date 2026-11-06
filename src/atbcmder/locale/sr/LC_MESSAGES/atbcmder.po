@@ -14575,3 +14575,19 @@ msgstr "Није успело премештање датотека: %d; ост�
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Грешка при брисању датотеке: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Фасцикла '%s' не може да се препише: преклапа се са извором '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Фасцикла '%s' не може да се замени симболичком везом"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Откривен је циклус симболичких веза, '%s' се прескаче"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Постојеће одредиште '%s' не може да се преименује: %s"

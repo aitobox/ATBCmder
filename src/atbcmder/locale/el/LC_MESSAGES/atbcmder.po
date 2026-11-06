@@ -14767,3 +14767,19 @@ msgstr "Δεν ήταν δυνατή η μετακίνηση %d αρχείων·
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Σφάλμα διαγραφής αρχείου: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Δεν είναι δυνατή η αντικατάσταση του φακέλου '%s': επικαλύπτεται με την πηγή '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Δεν είναι δυνατή η αντικατάσταση του φακέλου '%s' με συμβολικό σύνδεσμο"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Εντοπίστηκε κύκλος συμβολικών συνδέσμων, παράλειψη του '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Δεν είναι δυνατή η μετονομασία του υπάρχοντος προορισμού '%s': %s"

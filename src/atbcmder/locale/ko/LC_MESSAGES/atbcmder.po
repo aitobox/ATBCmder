@@ -14231,3 +14231,19 @@ msgstr "파일 %d개를 이동하지 못해 원본 폴더에 남아 있습니다
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "파일 삭제 오류: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "폴더 '%s'을(를) 덮어쓸 수 없습니다: 원본 '%s'과(와) 겹칩니다"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "폴더 '%s'을(를) 심볼릭 링크로 바꿀 수 없습니다"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "심볼릭 링크 순환이 감지되어 '%s'을(를) 건너뜁니다"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "기존 대상 '%s'의 이름을 바꿀 수 없습니다: %s"

@@ -14602,3 +14602,79 @@ msgstr "Sembolik bağlantı döngüsü algılandı, '%s' atlanıyor"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Mevcut hedef '%s' yeniden adlandırılamıyor: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Güncellemenin güvenli olmayan bir bağlantı üzerinden indirilmesi reddedildi: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Güncellemenin sağlama toplamı dosyası geçersiz."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Güncelleme izin verilen en büyük boyutu aşıyor."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "İndirme tamamlanmadı. Lütfen yeniden deneyin."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "İndirilen güncelleme bozuk veya üzerinde oynanmış (sağlama toplamı uyuşmuyor)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Güncelleme doğru imzalanmamış ve yüklenmedi."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Güncelleme macOS Gatekeeper tarafından reddedildi ve yüklenmedi."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Güncelleme beklenmeyen bir geliştirici (%s) tarafından imzalanmış ve yüklenmedi."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Güncelleme disk görüntüsü açılamadı."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Güncelleme %s konumuna kopyalanamadı."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Yüklü uygulama değiştirilemedi: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "İndirilen güncelleme dosyası bulunamadı: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "Güncelleme disk görüntüsünde ATBCmder.app bulunamadı."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Güncelleme yüklenemedi: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Güncelleme dosyasının adı geçersiz."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Güncelleme doğrulanıyor ve yükleniyor…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Elle yükleme gerekiyor"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Güncelleme açıldı. Lütfen yüklemeyi elle tamamlayın."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "İndirilen dosya şurada saklandı: %s"

@@ -552,6 +552,10 @@ EOF
         echo "   DMG has been signed, but notarization step was skipped."
     fi
 
+    # SHA-256 sidecar consumed by the in-app updater (upload it next to the DMG).
+    (cd "$(dirname "$DMG_PATH")" && shasum -a 256 "$(basename "$DMG_PATH")" > "$(basename "$DMG_PATH").sha256")
+    echo "   -> Wrote checksum: ${DMG_PATH}.sha256"
+
     echo "🎉 Successfully built DMG for ${TARGET_ARCH}: ${DMG_PATH}"
 }
 

@@ -14259,3 +14259,79 @@ msgstr "シンボリックリンクの循環を検出したため '%s' をスキ
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "既存の宛先 '%s' の名前を変更できません: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "安全でない接続での更新のダウンロードを拒否しました: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "更新のチェックサムファイルが無効です。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "更新ファイルが許容される最大サイズを超えています。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "ダウンロードが完了しませんでした。もう一度お試しください。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "ダウンロードした更新が破損しているか改ざんされています（チェックサム不一致）。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "更新の署名が正しくないため、インストールしませんでした。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "更新が macOS Gatekeeper に拒否されたため、インストールしませんでした。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "更新が想定外の開発元（%s）によって署名されているため、インストールしませんでした。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "更新のディスクイメージを開けませんでした。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "更新を %s にコピーできませんでした。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "インストール済みのアプリケーションを置き換えられませんでした: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "ダウンロードした更新ファイルが見つかりません: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "更新のディスクイメージに ATBCmder.app が見つかりません。"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "更新のインストールに失敗しました: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "更新ファイル名が無効です。"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "更新を検証してインストールしています…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "手動インストールが必要です"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "更新ファイルを開きました。手動でインストールを完了してください。"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "ダウンロードしたファイルの保存場所: %s"

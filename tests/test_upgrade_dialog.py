@@ -225,73 +225,53 @@ class TestDownloadProgressDialog:
             assert rejected, "Dialog should have been rejected"
             dlg.close()
 
-    def test_on_finished_install_calls_install_dmg(self, qapp, monkeypatch) -> None:
-        """on_finished() calls install_dmg when user clicks Yes."""
-        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"):
+    def test_on_finished_yes_starts_install_worker(self, qapp, monkeypatch) -> None:
+        """on_finished() starts an InstallWorker (off the UI thread) on Yes."""
+        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"), \
+                patch("atbcmder.ui.upgrade_dialog.InstallWorker") as MockInstall:
             from atbcmder.ui.upgrade_dialog import DownloadProgressDialog
             from PySide6.QtWidgets import QMessageBox
-            info = _make_version_info()
-            dlg = DownloadProgressDialog(info)
-
-            install_calls = []
+            dlg = DownloadProgressDialog(_make_version_info())
             monkeypatch.setattr(
-                "atbcmder.ui.upgrade_dialog.install_dmg",
-                lambda path: install_calls.append(path),
-            )
-            monkeypatch.setattr(
-                QMessageBox,
-                "question",
+                QMessageBox, "question",
                 lambda *a, **kw: QMessageBox.StandardButton.Yes,
             )
             dlg.on_finished("/tmp/ATBCmder-99.0.0.dmg")
-            assert install_calls == ["/tmp/ATBCmder-99.0.0.dmg"]
+            MockInstall.assert_called_once_with("/tmp/ATBCmder-99.0.0.dmg")
+            MockInstall.return_value.start.assert_called_once()
+            assert not dlg.cancel_btn.isEnabled()
+            rejected = []
+            dlg.rejected.connect(lambda: rejected.append(True))
+            dlg.cancel_download()
+            assert not rejected, "closing must be blocked while installing"
+            dlg.on_installed(True)
             dlg.close()
 
     def test_on_finished_no_skips_install(self, qapp, monkeypatch) -> None:
-        """on_finished() must NOT call install_dmg when user clicks No."""
-        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"):
+        """on_finished() must NOT start an install when user clicks No."""
+        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"), \
+                patch("atbcmder.ui.upgrade_dialog.InstallWorker") as MockInstall:
             from atbcmder.ui.upgrade_dialog import DownloadProgressDialog
             from PySide6.QtWidgets import QMessageBox
-            info = _make_version_info()
-            dlg = DownloadProgressDialog(info)
-
-            install_calls = []
+            dlg = DownloadProgressDialog(_make_version_info())
             monkeypatch.setattr(
-                "atbcmder.ui.upgrade_dialog.install_dmg",
-                lambda path: install_calls.append(path),
-            )
-            monkeypatch.setattr(
-                QMessageBox,
-                "question",
+                QMessageBox, "question",
                 lambda *a, **kw: QMessageBox.StandardButton.No,
             )
             dlg.on_finished("/tmp/ATBCmder-99.0.0.dmg")
-            assert install_calls == []
+            MockInstall.assert_not_called()
             dlg.close()
 
-    def test_on_finished_install_error_shows_critical(self, qapp, monkeypatch) -> None:
-        """on_finished() wraps install_dmg in try/except and shows critical on failure."""
+    def test_install_error_shows_critical(self, qapp, monkeypatch) -> None:
+        """on_install_error() reports the failure instead of claiming success."""
         with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"):
             from atbcmder.ui.upgrade_dialog import DownloadProgressDialog
             from PySide6.QtWidgets import QMessageBox
-            info = _make_version_info()
-            dlg = DownloadProgressDialog(info)
-
-            monkeypatch.setattr(
-                "atbcmder.ui.upgrade_dialog.install_dmg",
-                lambda path: (_ for _ in ()).throw(RuntimeError("mount failed")),
-            )
-            monkeypatch.setattr(
-                QMessageBox,
-                "question",
-                lambda *a, **kw: QMessageBox.StandardButton.Yes,
-            )
-            critical_calls = []
-            monkeypatch.setattr(
-                QMessageBox,
-                "critical",
-                lambda *a, **kw: critical_calls.append(a),
-            )
-            dlg.on_finished("/tmp/ATBCmder-99.0.0.dmg")  # must not raise
-            assert critical_calls, "QMessageBox.critical should have been called on install failure"
+            dlg = DownloadProgressDialog(_make_version_info())
+            critical_calls, info_calls = [], []
+            monkeypatch.setattr(QMessageBox, "critical", lambda *a, **kw: critical_calls.append(a))
+            monkeypatch.setattr(QMessageBox, "information", lambda *a, **kw: info_calls.append(a))
+            dlg.on_install_error("mount failed")
+            assert critical_calls and "mount failed" in critical_calls[0][2]
+            assert not info_calls
             dlg.close()

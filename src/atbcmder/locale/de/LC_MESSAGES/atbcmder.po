@@ -14834,3 +14834,79 @@ msgstr "Zyklus bei symbolischen Links erkannt, '%s' wird übersprungen"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Vorhandenes Ziel '%s' kann nicht umbenannt werden: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Download des Updates über eine unsichere Verbindung abgelehnt: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Die Prüfsummendatei des Updates ist ungültig."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Das Update überschreitet die zulässige Maximalgröße."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Der Download ist unvollständig. Bitte versuchen Sie es erneut."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Das heruntergeladene Update ist beschädigt oder wurde manipuliert (Prüfsumme stimmt nicht überein)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Das Update ist nicht korrekt signiert und wurde nicht installiert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Das Update wurde von macOS Gatekeeper abgelehnt und nicht installiert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Das Update ist von einem unerwarteten Entwickler (%s) signiert und wurde nicht installiert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Das Update-Image konnte nicht geöffnet werden."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Das Update konnte nicht nach %s kopiert werden."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Die installierte Anwendung konnte nicht ersetzt werden: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Die heruntergeladene Update-Datei fehlt: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "ATBCmder.app wurde im Update-Image nicht gefunden."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Installation des Updates fehlgeschlagen: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Der Dateiname des Updates ist ungültig."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Update wird überprüft und installiert …"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Manuelle Installation erforderlich"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Das Update wurde geöffnet. Bitte schließen Sie die Installation manuell ab."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Die heruntergeladene Datei wurde aufbewahrt unter: %s"

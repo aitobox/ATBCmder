@@ -5,7 +5,8 @@ Provides two dialogs:
 - :class:`CheckUpdateDialog` — checks for a new version in the background,
   then either offers to download it or informs the user they are up to date.
 - :class:`DownloadProgressDialog` — downloads the update in the background,
-  shows live progress, and optionally installs the DMG on completion.
+  shows live progress, and optionally installs the DMG on completion
+  (installation runs on a background thread and reports its real outcome).
 """
 from __future__ import annotations
 
@@ -29,9 +30,10 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.upgrade_manager import (
     DownloadWorker,
     FetchWorker,
+    InstallWorker,
     VersionInfo,
     compare_versions,
-    install_dmg,
+    sanitize_dmg_filename,
 )
 from atbcmder.core.version_manager import get_current_version
 
@@ -187,6 +189,8 @@ class DownloadProgressDialog(QDialog):
         # Track start time; reset again when worker actually begins.
         self.start_time: float = time.time()
         self.worker: DownloadWorker | None = None
+        self.install_worker: InstallWorker | None = None
+        self._installing = False
         self.dest_path: str = ""
 
         QTimer.singleShot(100, self._start_download_worker)
@@ -201,8 +205,14 @@ class DownloadProgressDialog(QDialog):
         if not dest_dir:
             dest_dir = tempfile.gettempdir()
 
-        self.dest_path = os.path.join(dest_dir, self.info.filename)
-        self.worker = DownloadWorker(self.info.download_url, self.dest_path)
+        filename = sanitize_dmg_filename(self.info.filename)
+        if not filename:
+            self.on_error(tr("The update file name is invalid."))
+            return
+        self.dest_path = os.path.join(dest_dir, filename)
+        self.worker = DownloadWorker(
+            self.info.download_url, self.dest_path, self.info.sha256_url
+        )
         self.worker.progress.connect(self.on_progress)
         self.worker.finished.connect(self.on_finished)
         self.worker.error.connect(self.on_error)
@@ -241,12 +251,14 @@ class DownloadProgressDialog(QDialog):
 
     def cancel_download(self) -> None:
         """Cancel the in-progress download and close the dialog."""
+        if self._installing:
+            return  # Installation cannot be interrupted safely.
         if self.worker is not None:
             self.worker.cancel()
         self.reject()
 
     def on_finished(self, path: str) -> None:
-        """Ask the user whether to install the update.
+        """Ask the user whether to install the update, then install off the UI thread.
 
         Args:
             path: Absolute path to the downloaded DMG file.
@@ -257,22 +269,65 @@ class DownloadProgressDialog(QDialog):
             tr("Update downloaded successfully. Do you want to install it now?\n(Please restart ATBCmder manually after installation)"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
         )
-        if reply == QMessageBox.StandardButton.Yes:
-            self.hide()
-            try:
-                install_dmg(path)
-                QMessageBox.information(
-                    self.parent(),
-                    tr("Install Complete"),
-                    tr("Update installed successfully. Please restart ATBCmder manually to apply the changes."),
-                )
-            except Exception as exc:  # noqa: BLE001
-                QMessageBox.critical(
-                    self.parent(),
-                    tr("Install Error"),
-                    str(exc),
-                )
+        if reply != QMessageBox.StandardButton.Yes:
+            self.accept()
+            return
+        self.dest_path = path
+        self.label.setText(tr("Verifying and installing update..."))
+        self.progress.setRange(0, 0)
+        self.cancel_btn.setEnabled(False)
+        self._installing = True
+        self.install_worker = InstallWorker(path)
+        self.install_worker.installed.connect(self.on_installed)
+        self.install_worker.error.connect(self.on_install_error)
+        self.install_worker.start()
+
+    def on_installed(self, installed: bool) -> None:
+        """Report the outcome of a successful :class:`InstallWorker` run.
+
+        Args:
+            installed: ``True`` if the app was replaced, ``False`` if the image
+                       was only opened for manual installation.
+        """
+        if installed:
+            QMessageBox.information(
+                self.parent(),
+                tr("Install Complete"),
+                tr("Update installed successfully. Please restart ATBCmder manually to apply the changes."),
+            )
+        else:
+            QMessageBox.information(
+                self.parent(),
+                tr("Manual Installation Required"),
+                tr("The update has been opened. Please complete the installation manually."),
+            )
+        self._finish_install()
         self.accept()
+
+    def on_install_error(self, msg: str) -> None:
+        """Show the real install failure; the installed app is left unchanged.
+
+        Args:
+            msg: Human-readable error description from :class:`InstallWorker`.
+        """
+        detail = msg
+        if self.dest_path and os.path.exists(self.dest_path):
+            detail += "\n\n" + tr("The downloaded file was kept at: %s") % self.dest_path
+        QMessageBox.critical(self.parent(), tr("Install Error"), detail)
+        self._finish_install()
+        self.reject()
+
+    def _finish_install(self) -> None:
+        """Clear the busy flag and let the worker thread exit (keep its reference)."""
+        self._installing = False
+        if self.install_worker is not None:
+            self.install_worker.wait(5000)
+
+    def reject(self) -> None:
+        """Ignore close requests while the installation is running."""
+        if self._installing:
+            return
+        super().reject()
 
     def on_error(self, msg: str) -> None:
         """Show an error message box and close the dialog.

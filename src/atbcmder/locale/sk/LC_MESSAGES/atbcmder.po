@@ -14611,3 +14611,79 @@ msgstr "Zistená slučka symbolických odkazov, '%s' sa preskakuje"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Existujúci cieľ '%s' nemožno premenovať: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Stiahnutie aktualizácie cez nezabezpečené pripojenie bolo odmietnuté: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Súbor kontrolného súčtu aktualizácie je neplatný."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Aktualizácia prekračuje maximálnu povolenú veľkosť."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Sťahovanie nebolo dokončené. Skúste to znova."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Stiahnutá aktualizácia je poškodená alebo bola upravená (kontrolný súčet nesúhlasí)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Aktualizácia nie je správne podpísaná a nebola nainštalovaná."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Aktualizácia bola odmietnutá službou macOS Gatekeeper a nebola nainštalovaná."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Aktualizácia je podpísaná neočakávaným vývojárom (%s) a nebola nainštalovaná."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Obraz disku aktualizácie sa nepodarilo otvoriť."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Aktualizáciu sa nepodarilo skopírovať do %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Nainštalovanú aplikáciu sa nepodarilo nahradiť: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Stiahnutý súbor aktualizácie chýba: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "V obraze disku aktualizácie sa nenašiel ATBCmder.app."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Inštalácia aktualizácie zlyhala: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Názov súboru aktualizácie je neplatný."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Overovanie a inštalácia aktualizácie…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Vyžaduje sa ručná inštalácia"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Aktualizácia bola otvorená. Dokončite inštaláciu ručne."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Stiahnutý súbor bol ponechaný v: %s"

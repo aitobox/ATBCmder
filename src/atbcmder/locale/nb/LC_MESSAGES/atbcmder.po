@@ -14546,3 +14546,79 @@ msgstr "Syklus i symbolske lenker oppdaget, hopper over '%s'"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Det eksisterende målet '%s' kan ikke gis nytt navn: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Nedlasting av oppdateringen over en usikker tilkobling ble avvist: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Kontrollsumfilen for oppdateringen er ugyldig."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Oppdateringen overskrider den tillatte maksimumsstørrelsen."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Nedlastingen ble ikke fullført. Prøv igjen."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Den nedlastede oppdateringen er skadet eller manipulert (kontrollsummen stemmer ikke)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Oppdateringen er ikke riktig signert og ble ikke installert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Oppdateringen ble avvist av macOS Gatekeeper og ble ikke installert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Oppdateringen er signert av en uventet utvikler (%s) og ble ikke installert."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Kunne ikke åpne diskbildet for oppdateringen."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Kunne ikke kopiere oppdateringen til %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Kunne ikke erstatte det installerte programmet: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Den nedlastede oppdateringsfilen mangler: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "Fant ikke ATBCmder.app i diskbildet for oppdateringen."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Installering av oppdateringen mislyktes: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Filnavnet for oppdateringen er ugyldig."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Bekrefter og installerer oppdatering …"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Manuell installering kreves"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Oppdateringen er åpnet. Fullfør installeringen manuelt."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Den nedlastede filen er beholdt i: %s"

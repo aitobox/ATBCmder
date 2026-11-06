@@ -14778,3 +14778,7 @@ msgstr "Загруженный файл сохранён в: %s"
 #: src/atbcmder/vfs/sftp_fsspec.py
 msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
 msgstr "ВНИМАНИЕ: SSH-ключ узла '{host}' не совпадает с ключом, сохранённым в ~/.ssh/known_hosts (сервер предъявил ключ {key_type} {fp}). Возможно, кто-то перехватывает соединение, поэтому оно прервано. Если ключ сервера был изменён намеренно, удалите старую запись из known_hosts и подключитесь снова."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Skipped unsafe remote name: %s"
+msgstr "Пропущено небезопасное удалённое имя: %s"

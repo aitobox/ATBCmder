@@ -25,6 +25,7 @@ except ImportError:
     HAS_GOOGLE_API = False
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
+from atbcmder.vfs.remote_names import sanitize_display_name
 from atbcmder.vfs.cloud_auth import (
     CloudAuthManager,
     DEFAULT_GDRIVE_CLIENT_ID,
@@ -361,7 +362,8 @@ class GDriveVFS(BaseNetworkVFS):
                         mime = item.get("mimeType", "")
                         is_dir = (mime == "application/vnd.google-apps.folder")
 
-                        display_name = raw_name
+                        # Drive allows "/" and ".." in names; never let them become path syntax.
+                        display_name = sanitize_display_name(raw_name)
                         # Google Docs export extension handling
                         if mime in DOCS_EXPORT_MAP:
                             target_ext = DOCS_EXPORT_MAP[mime]["ext"]

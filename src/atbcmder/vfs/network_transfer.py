@@ -13,6 +13,7 @@ from atbcmder.core.i18n import tr
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
+from atbcmder.vfs.remote_names import is_safe_remote_name, safe_local_child
 
 
 class NetworkTransferWorker(BaseTransferWorker):
@@ -172,7 +173,7 @@ class NetworkTransferWorker(BaseTransferWorker):
             if stat_info.is_dir:
                 entries = vfs.listdir(path)
                 for entry in entries:
-                    if entry.name in ('.', '..'):
+                    if not is_safe_remote_name(entry.name):
                         continue
                     child_path = path.rstrip('/') + '/' + entry.name
                     if entry.is_dir:
@@ -485,8 +486,11 @@ class NetworkTransferWorker(BaseTransferWorker):
             for entry in entries:
                 if entry.name in ('.', '..'):
                     continue
+                child_dest = safe_local_child(dest, entry.name)
+                if child_dest is None:
+                    self._report_unsafe_name(src_path, entry.name)
+                    continue
                 child_src = src_path.rstrip('/') + '/' + entry.name
-                child_dest = os.path.join(dest, entry.name)
                 self._copy_or_move_vfs_to_local_recursive(vfs, child_src, child_dest, is_move)
             if is_move and not self._cancelled:
                 if not vfs.rmdir(src_path):
@@ -553,6 +557,10 @@ class NetworkTransferWorker(BaseTransferWorker):
             elif not success and not self._cancelled:
                 self._errors.append(f"Failed to download: {src_path}")
 
+    def _report_unsafe_name(self, parent: str, name: str) -> None:
+        """Record a remote entry skipped because its name would escape the destination."""
+        self._errors.append(tr("Skipped unsafe remote name: %s") % f"{parent.rstrip('/')}/{name!r}")
+
     @staticmethod
     def _discard_temp(path: str) -> None:
         try:
@@ -575,7 +583,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         if stat_info.is_dir:
             entries = vfs.listdir(path)
             for entry in entries:
-                if entry.name in ('.', '..'):
+                if not is_safe_remote_name(entry.name):
                     continue
                 child_path = path.rstrip('/') + '/' + entry.name
                 self._remove_vfs_recursive(vfs, child_path)
@@ -715,6 +723,9 @@ class NetworkTransferWorker(BaseTransferWorker):
             entries = src_vfs.listdir(src_path)
             for entry in entries:
                 if entry.name in ('.', '..'):
+                    continue
+                if not is_safe_remote_name(entry.name):
+                    self._report_unsafe_name(src_path, entry.name)
                     continue
                 child_src = src_path.rstrip('/') + '/' + entry.name
                 child_dest = dest_path.rstrip('/') + '/' + entry.name

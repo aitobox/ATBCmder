@@ -3,6 +3,7 @@
 import calendar
 import datetime
 import errno
+import logging
 import os
 import stat
 import struct
@@ -13,6 +14,9 @@ import zlib
 from copy import copy
 from dataclasses import dataclass
 from typing import Any, Callable
+
+logger = logging.getLogger(__name__)
+
 
 def parse_unicode_path_extra(extra_bytes: bytes, standard_filename_bytes: bytes) -> str | None:
     """Parse Info-ZIP Unicode Path Extra Field (0x7075, tag 'up') to get UTF-8 filename.
@@ -121,6 +125,17 @@ class ArchiveDriver:
     def test_integrity(self) -> bool:
         """Test archive for integrity errors. Returns True if OK."""
         raise NotImplementedError
+
+def _link_target_inside(dest_root: str, link_dir: str, target: str) -> bool:
+    """Return True if a symlink in ``link_dir`` pointing at ``target`` stays inside ``dest_root``."""
+    if not target or "\x00" in target or os.path.isabs(target) or os.path.splitdrive(target)[0]:
+        return False
+    resolved = os.path.realpath(os.path.join(link_dir, target))
+    try:
+        return os.path.commonpath((dest_root, resolved)) == dest_root
+    except ValueError:
+        return False
+
 
 class ZipDriver(ArchiveDriver):
     def __init__(self, path: str, mode: str, compression_level: int = -1, password: str = None):
@@ -244,6 +259,12 @@ class ZipDriver(ArchiveDriver):
 
         if is_link:
             target = self.arc.read(info).decode("utf-8", errors="replace")
+            if not _link_target_inside(dest_root, os.path.dirname(dest_path), target):
+                logger.warning(
+                    "Skipped symlink %r -> %r: target is outside the extraction folder",
+                    member.name, target,
+                )
+                return
             os.makedirs(os.path.dirname(dest_path), exist_ok=True)
             if os.path.lexists(dest_path):
                 os.remove(dest_path)

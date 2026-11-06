@@ -59,6 +59,7 @@ class HotkeyManager:
                 "MultiRename": {},
             }
             cls._instance._user_overrides = {}
+            cls._instance._save_blocked = False
             cls._instance._load()
         return cls._instance
 
@@ -120,6 +121,7 @@ class HotkeyManager:
             "MultiRename": {},
         }
         self._user_overrides = {}
+        self._save_blocked = False
 
         # 1. Load defaults from CommandRegistry
         defaults = self.get_default_bindings()
@@ -156,9 +158,39 @@ class HotkeyManager:
                         self._user_overrides.setdefault(ctx_name, {})[key] = cmd
         except Exception as e:
             logger.warning("Error loading %s: %s", path, e)
+            self._handle_corrupt_file(path)
+
+    def _handle_corrupt_file(self, path: Path) -> None:
+        """Back up an unreadable hotkey file so a later save cannot destroy it.
+
+        Partially applied overrides are discarded (defaults stay active). If the
+        backup cannot be made, saving is blocked for this session so the only
+        copy of the user's bindings is never overwritten.
+        """
+        import shutil
+        import time
+
+        self._user_overrides = {}
+        defaults = self.get_default_bindings()
+        for ctx in self._bindings:
+            self._bindings[ctx] = dict(defaults.get(ctx, {}))
+        backup = path.with_name(f"{path.name}.bak.{int(time.time())}")
+        try:
+            shutil.copy2(path, backup)
+        except OSError as exc:
+            self._save_blocked = True
+            logger.error(
+                "Could not back up corrupt hotkey file %s (%s); hotkey changes will not be saved this session",
+                path, exc,
+            )
+        else:
+            logger.warning("Corrupt hotkey file backed up to %s", backup)
 
     def save_user_hotkeys(self) -> None:
         path = hotkey_config_path()
+        if getattr(self, "_save_blocked", False):
+            logger.error("Not saving hotkeys: %s is corrupt and could not be backed up", path)
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
         from .version_manager import get_current_version
 

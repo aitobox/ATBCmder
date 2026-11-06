@@ -96,9 +96,21 @@ def import_credentials(
     Returns a tuple of (passwords_count, tokens_count).
     Raises ValueError on incorrect password or invalid payload.
     """
-    from atbcmder.vfs.connection_manager import ConnectionManager
-    from atbcmder.vfs.cloud_auth import CloudAuthManager
+    passwords, tokens = decode_credentials(payload, password)
+    return merge_credentials(passwords, tokens)
 
+
+def decode_credentials(
+    payload: Any,
+    password: Optional[str] = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Validate and (if needed) decrypt a backup payload without touching the Keychain.
+
+    Returns ``(passwords, cloud_tokens)``.
+    Raises ValueError on incorrect password or invalid payload.
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("Malformed credentials payload")
     is_encrypted = payload.get("encrypted", False)
 
     if is_encrypted:
@@ -139,6 +151,16 @@ def import_credentials(
         imported_passwords = {}
     if not isinstance(imported_tokens, dict):
         imported_tokens = {}
+    return imported_passwords, imported_tokens
+
+
+def merge_credentials(
+    imported_passwords: dict[str, Any],
+    imported_tokens: dict[str, Any],
+) -> tuple[int, int]:
+    """Incrementally merge decoded credentials into the system Keychain."""
+    from atbcmder.vfs.connection_manager import ConnectionManager
+    from atbcmder.vfs.cloud_auth import CloudAuthManager
 
     # Incremental merge into ConnectionManager (VFS_Passwords_JSON)
     cm = ConnectionManager()

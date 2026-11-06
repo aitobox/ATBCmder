@@ -473,6 +473,11 @@ def coerce_types(parsed: Any, default: Any) -> Any:
     elif isinstance(default, dict):
         if parsed == "":
             return {}
+        if not isinstance(parsed, dict):
+            # A scalar where a section is expected (hand-edited / corrupt file):
+            # keep the defaults instead of letting callers crash on ``.get()``.
+            logger.warning("Config: expected a section, got %r; using defaults", parsed)
+            return _deep_copy(default)
         return parsed
     else:
         if isinstance(default, bool) and not isinstance(parsed, bool):
@@ -483,12 +488,14 @@ def coerce_types(parsed: Any, default: Any) -> Any:
             try:
                 return int(parsed)
             except (ValueError, TypeError):
-                pass
+                logger.warning("Config: invalid integer %r; using default %r", parsed, default)
+                return default
         if isinstance(default, float) and not isinstance(parsed, float):
             try:
                 return float(parsed)
             except (ValueError, TypeError):
-                pass
+                logger.warning("Config: invalid number %r; using default %r", parsed, default)
+                return default
         if isinstance(default, str) and not isinstance(parsed, str):
             return str(parsed)
         return parsed
@@ -516,9 +523,17 @@ class Config:
         if cls._instance is None:
             with cls._lock:
                 if cls._instance is None:
-                    cls._instance = super().__new__(cls)
-                    cls._instance._data = {}
-                    cls._instance._load()
+                    instance = super().__new__(cls)
+                    instance._data = {}
+                    try:
+                        instance._load()
+                    except Exception:
+                        # Never publish a half-initialised singleton and never
+                        # crash at launch: run on pure defaults for this session
+                        # without saving, so the user's file stays untouched.
+                        logger.exception("Failed to load configuration; using defaults")
+                        instance._data = _deep_copy(_DEFAULTS)
+                    cls._instance = instance
         return cls._instance
 
     def _load(self) -> None:
@@ -554,10 +569,13 @@ class Config:
                     except Exception as backup_exc:
                         logger.error("Failed to backup corrupt config: %s", backup_exc)
 
-                # Migration: purge legacy hotkeys block from atbcmder.xml
+                # Migration: before 40c01f8d user bindings lived in a ``hotkeys``
+                # block of atbcmder.xml; they now live in atbcmder_hotkeys.xml.
+                # Move them there before dropping the block so nothing is lost.
                 if "hotkeys" in self._data:
-                    del self._data["hotkeys"]
-                    needs_save = True
+                    if _migrate_legacy_hotkeys(self._data["hotkeys"]):
+                        del self._data["hotkeys"]
+                        needs_save = True
 
                 # Migration: auto_fit_columns -> auto_fit_mode
                 view_data = self._data.get("view", {})
@@ -572,7 +590,8 @@ class Config:
 
                 # Migration: attr_poll_interval <= 1 -> 30
                 auto_refresh = self._data.get("auto_refresh", {})
-                if isinstance(auto_refresh, dict) and auto_refresh.get("attr_poll_interval", 30) <= 1:
+                poll_interval = auto_refresh.get("attr_poll_interval", 30) if isinstance(auto_refresh, dict) else 30
+                if isinstance(poll_interval, (int, float)) and poll_interval <= 1:
                     auto_refresh["attr_poll_interval"] = 30
                     needs_save = True
 
@@ -694,6 +713,7 @@ class Config:
         """
         with self._lock:
             credentials_summary = {"passwords_count": 0, "tokens_count": 0}
+            decoded_credentials: tuple[dict[str, Any], dict[str, Any]] | None = None
             with tempfile.TemporaryDirectory() as tmpdir:
                 tmp_dir_path = Path(tmpdir)
                 with zipfile.ZipFile(zip_path, "r") as zf:
@@ -702,20 +722,34 @@ class Config:
                         if name.endswith(".xml") and "/" not in name and "\\" not in name and ".." not in name:
                             zf.extract(name, path=tmp_dir_path)
 
+                    # Validate everything before applying anything: a bad
+                    # credentials payload or wrong password must not leave
+                    # the live config half-replaced (and vice versa).
                     if import_credentials and "credentials.json" in zf.namelist():
-                        from atbcmder.core.credential_backup import import_credentials as restore_creds
-                        raw_bytes = zf.read("credentials.json")
-                        payload = json.loads(raw_bytes.decode("utf-8"))
-                        num_pwds, num_tokens = restore_creds(payload, credential_password)
-                        credentials_summary["passwords_count"] = num_pwds
-                        credentials_summary["tokens_count"] = num_tokens
+                        from atbcmder.core.credential_backup import decode_credentials
+                        try:
+                            payload = json.loads(zf.read("credentials.json").decode("utf-8"))
+                        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                            raise ValueError(f"Malformed credentials.json: {exc}") from exc
+                        decoded_credentials = decode_credentials(payload, credential_password)
 
-                # Ensure valid files exist before overwriting config dir
                 extracted_xmls = list(tmp_dir_path.glob("*.xml"))
                 if not extracted_xmls:
                     raise ValueError("No valid XML configuration files found in archive")
                 for xml_file in extracted_xmls:
+                    try:
+                        ET.parse(xml_file)
+                    except ET.ParseError as exc:
+                        raise ValueError(f"Invalid XML in archive ({xml_file.name}): {exc}") from exc
+
+                for xml_file in extracted_xmls:
                     shutil.copy2(xml_file, _CONFIG_DIR / xml_file.name)
+
+            if decoded_credentials is not None:
+                from atbcmder.core.credential_backup import merge_credentials
+                num_pwds, num_tokens = merge_credentials(*decoded_credentials)
+                credentials_summary["passwords_count"] = num_pwds
+                credentials_summary["tokens_count"] = num_tokens
             self.load()
             return credentials_summary
 
@@ -844,6 +878,50 @@ class Config:
             self._clipboard_service = ClipboardService()
         return self._clipboard_service
 
+
+
+def _migrate_legacy_hotkeys(legacy: Any) -> bool:
+    """Write a legacy ``{context: {key: command}}`` block to atbcmder_hotkeys.xml.
+
+    Returns True when the legacy block may be dropped from atbcmder.xml: it was
+    migrated, held nothing usable, or a standalone hotkey file already exists
+    (which always wins). Returns False if writing failed, so the block is kept
+    for a later attempt instead of being lost.
+    """
+    target = _CONFIG_DIR / "atbcmder_hotkeys.xml"
+    if target.exists():
+        return True
+    if not isinstance(legacy, dict):
+        return True
+    contexts: dict[str, dict[str, str]] = {}
+    for ctx, bindings in legacy.items():
+        if not isinstance(ctx, str) or not isinstance(bindings, dict):
+            continue
+        clean = {
+            str(key).strip(): ("" if cmd is None else str(cmd)).strip()
+            for key, cmd in bindings.items()
+            if str(key).strip()
+        }
+        if clean:
+            contexts[ctx] = clean
+    if not contexts:
+        return True
+    root = ET.Element("atbcmder_hotkeys", version="1.0", app_version=get_current_version())
+    for ctx in sorted(contexts):
+        ctx_elem = ET.SubElement(root, "context", name=ctx)
+        for key in sorted(contexts[ctx]):
+            ET.SubElement(ctx_elem, "shortcut", key=key, command=contexts[ctx][key])
+    ET.indent(root, space="  ")
+    tmp = target.with_suffix(".xml.tmp")
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")
+        os.replace(tmp, target)
+    except OSError as exc:
+        logger.error("Could not migrate legacy hotkeys to %s: %s", target, exc)
+        return False
+    logger.info("Migrated legacy hotkeys from atbcmder.xml to %s", target)
+    return True
 
 
 def config_directory() -> Path:

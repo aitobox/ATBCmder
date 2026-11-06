@@ -14807,3 +14807,14 @@ msgstr "'%1' sofort beenden?"
 msgid "Failed to quit '%1': %2"
 msgstr "Beenden von '%1' fehlgeschlagen: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Der Ordner \"%s\" kann nicht in sich selbst verschoben werden."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "%d Datei(en) konnten nicht verschoben werden und verbleiben im Quellordner."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Fehler beim Löschen der Datei: "

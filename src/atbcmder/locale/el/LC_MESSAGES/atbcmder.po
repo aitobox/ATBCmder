@@ -14756,3 +14756,14 @@ msgstr "Αναγκαστικός τερματισμός του «%1»;"
 msgid "Failed to quit '%1': %2"
 msgstr "Αποτυχία τερματισμού του «%1»: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Ο φάκελος \"%s\" δεν μπορεί να μετακινηθεί μέσα στον εαυτό του."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Δεν ήταν δυνατή η μετακίνηση %d αρχείων· παραμένουν στον φάκελο προέλευσης."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Σφάλμα διαγραφής αρχείου: "

@@ -14578,3 +14578,14 @@ msgstr "Želite li prisilno zatvoriti '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Nije uspjelo zatvaranje '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Mapu \"%s\" nije moguće premjestiti u samu sebe."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Nije uspjelo premještanje datoteka: %d; ostaju u izvornoj mapi."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Pogreška pri brisanju datoteke: "

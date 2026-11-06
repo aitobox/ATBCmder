@@ -14575,3 +14575,14 @@ msgstr "'%1' çıkmaya zorlansın mı?"
 msgid "Failed to quit '%1': %2"
 msgstr "'%1' kapatılamadı: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "\"%s\" klasörü kendi içine taşınamaz."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "%d dosya taşınamadı ve kaynak klasörde kaldı."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Dosya silinirken hata: "

@@ -14220,3 +14220,14 @@ msgstr "'%1'을(를) 강제 종료하시겠습니까?"
 msgid "Failed to quit '%1': %2"
 msgstr "'%1' 종료 실패: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "폴더 \"%s\"을(를) 자기 자신 안으로 이동할 수 없습니다."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "파일 %d개를 이동하지 못해 원본 폴더에 남아 있습니다."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "파일 삭제 오류: "

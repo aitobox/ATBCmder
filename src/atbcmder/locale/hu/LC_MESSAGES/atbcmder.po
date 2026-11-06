@@ -14642,3 +14642,14 @@ msgstr "Biztosan kényszeríti a(z) '%1' bezárását?"
 msgid "Failed to quit '%1': %2"
 msgstr "Nem sikerült bezárni a(z) '%1' alkalmazást: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "A(z) \"%s\" mappa nem helyezhető át önmagába."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "%d fájlt nem sikerült áthelyezni, ezek a forrásmappában maradtak."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Hiba a fájl törlésekor: "

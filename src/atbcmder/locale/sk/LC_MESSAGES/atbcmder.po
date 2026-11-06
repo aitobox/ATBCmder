@@ -14584,3 +14584,14 @@ msgstr "Vynútiť ukončenie '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Ukončenie '%1' zlyhalo: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Priečinok \"%s\" nemožno presunúť do seba samého."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Nepodarilo sa presunúť súborov: %d; zostávajú v zdrojovom priečinku."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Chyba pri odstraňovaní súboru: "

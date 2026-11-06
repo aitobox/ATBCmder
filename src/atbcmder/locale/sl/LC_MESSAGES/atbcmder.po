@@ -14578,3 +14578,14 @@ msgstr "Prisilno zapri '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Zapiranje '%1' ni uspelo: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Mape \"%s\" ni mogoče premakniti same vase."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Datotek ni bilo mogoče premakniti: %d; ostajajo v izvorni mapi."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Napaka pri brisanju datoteke: "

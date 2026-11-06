@@ -14564,3 +14564,14 @@ msgstr "Желите ли да принудно затворите '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Неуспешно затварање '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Фасцикла \"%s\" не може да се премести у саму себе."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Није успело премештање датотека: %d; остају у изворној фасцикли."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Грешка при брисању датотеке: "

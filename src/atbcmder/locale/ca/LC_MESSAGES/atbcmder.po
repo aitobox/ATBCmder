@@ -14683,3 +14683,14 @@ msgstr "Voleu forçar la sortida de '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "No s'ha pogut sortir de '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "No es pot moure la carpeta \"%s\" dins de si mateixa."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "No s'han pogut moure %d fitxer(s); romanen a la carpeta d'origen."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Error en suprimir el fitxer: "

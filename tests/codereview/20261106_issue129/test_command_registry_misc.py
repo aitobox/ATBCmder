@@ -183,6 +183,29 @@ def test_purge_removes_only_dead_process_dirs(vfs_root: Path, monkeypatch: pytes
     assert (own / "keep.txt").exists()
 
 
+def test_vfs_temp_dir_falls_back_when_planted_as_symlink(vfs_root: Path, tmp_path: Path) -> None:
+    from atbcmder.core import vfs_temp
+    elsewhere = tmp_path / "attacker"
+    elsewhere.mkdir()
+    vfs_root.mkdir()
+    (vfs_root / str(os.getpid())).symlink_to(elsewhere, target_is_directory=True)
+    d = vfs_temp.vfs_temp_dir()
+    assert d.resolve() != elsewhere.resolve()
+    assert d.is_dir() and not d.is_symlink()
+
+
+def test_purge_skips_symlinked_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from atbcmder.core import vfs_temp
+    real = tmp_path / "real"
+    (real / "222222").mkdir(parents=True)
+    link = tmp_path / "atbcmder-vfs"
+    link.symlink_to(real, target_is_directory=True)
+    monkeypatch.setattr(vfs_temp, "vfs_temp_root", lambda: link)
+    monkeypatch.setattr(vfs_temp.psutil, "pid_exists", lambda pid: False)
+    assert vfs_temp.purge_stale_vfs_temp_dirs() == 0
+    assert (real / "222222").exists()
+
+
 def test_purge_without_root_is_noop(vfs_root: Path) -> None:
     from atbcmder.core.vfs_temp import purge_stale_vfs_temp_dirs
     assert purge_stale_vfs_temp_dirs() == 0

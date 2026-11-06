@@ -22,16 +22,51 @@ logger = logging.getLogger(__name__)
 _ROOT_NAME = "atbcmder-vfs"
 
 
+_fallback_dir: Path | None = None
+
+
 def vfs_temp_root() -> Path:
-    """Return the shared parent directory of all per-process VFS temp dirs."""
-    return Path(tempfile.gettempdir()) / _ROOT_NAME
+    """Return this user's parent directory of all per-process VFS temp dirs.
+
+    The name carries the uid on POSIX so users sharing ``/tmp`` never share
+    (or can pre-create) each other's root.
+    """
+    name = f"{_ROOT_NAME}-{os.getuid()}" if hasattr(os, "getuid") else _ROOT_NAME
+    return Path(tempfile.gettempdir()) / name
+
+
+def _is_private_dir(path: Path) -> bool:
+    """True if *path* is a real directory (not a symlink) owned by us."""
+    try:
+        st = path.lstat()
+    except OSError:
+        return False
+    if path.is_symlink() or not path.is_dir():
+        return False
+    return not hasattr(os, "getuid") or st.st_uid == os.getuid()
 
 
 def vfs_temp_dir() -> Path:
-    """Return (creating it if needed) this process's VFS temp directory."""
-    path = vfs_temp_root() / str(os.getpid())
-    path.mkdir(parents=True, exist_ok=True, mode=0o700)
-    return path
+    """Return (creating it if needed) this process's VFS temp directory.
+
+    If the expected location is not a private directory (e.g. another user
+    planted it on a shared ``/tmp``), a fresh ``mkdtemp`` directory is used
+    instead; it is simply not purged on the next start.
+    """
+    global _fallback_dir
+    root = vfs_temp_root()
+    path = root / str(os.getpid())
+    try:
+        root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        path.mkdir(exist_ok=True, mode=0o700)
+        if _is_private_dir(root) and _is_private_dir(path):
+            return path
+        logger.warning("VFS temp dir %s is not private; using a fresh one", path)
+    except OSError as exc:
+        logger.warning("Cannot create VFS temp dir %s: %s", path, exc)
+    if _fallback_dir is None or not _fallback_dir.is_dir():
+        _fallback_dir = Path(tempfile.mkdtemp(prefix=f"{_ROOT_NAME}-"))
+    return _fallback_dir
 
 
 def purge_stale_vfs_temp_dirs() -> int:
@@ -43,6 +78,11 @@ def purge_stale_vfs_temp_dirs() -> int:
     removed; failures are logged, never raised.
     """
     root = vfs_temp_root()
+    if not root.exists():
+        return 0
+    if not _is_private_dir(root):
+        logger.warning("Not purging VFS temp root %s: not a private directory", root)
+        return 0
     try:
         children = list(root.iterdir())
     except FileNotFoundError:

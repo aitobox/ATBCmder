@@ -4,6 +4,7 @@ Coordinates panels, splitters, menu commands, and action buttons.
 """
 from __future__ import annotations
 
+import functools
 import getpass
 import inspect
 import logging
@@ -74,7 +75,7 @@ from .resize_interaction import WindowEdgeResizeController
 from typing import TYPE_CHECKING
 
 from .utils import get_action_icon, get_app_icon, get_tray_icon, generate_fallback_icon
-from .dialogs import DirConflictDialog, FileOpProgressDialog, OptionsDialog, OverwriteDialog
+from .dialogs import DirConflictDialog, FileOpProgressDialog, OverwriteDialog
 from .image_viewer import is_image_file
 from .rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 from .tooltip_registry import TooltipData, get_tooltip_data
@@ -410,16 +411,6 @@ def _qt_key_to_pynput(qt_key: str) -> str:
     return "+".join(result) if result else ""
 
 
-try:
-    from pynput import keyboard as _pynput_keyboard
-    from pynput.keyboard import KeyCode as _pynput_KeyCode
-    _HAS_PYNPUT = True
-except ImportError:
-    _pynput_keyboard = None
-    _pynput_KeyCode = None
-    _HAS_PYNPUT = False
-
-
 _DARWIN_VK_TO_CHAR: dict[int, str] = {
     0: "a", 1: "s", 2: "d", 3: "f", 4: "h", 5: "g", 6: "z", 7: "x", 8: "c", 9: "v",
     11: "b", 12: "q", 13: "w", 14: "e", 15: "r", 16: "y", 17: "t", 18: "1", 19: "2",
@@ -643,26 +634,38 @@ class _CarbonGlobalHotkeyListener:
         pass
 
 
-if sys.platform == "darwin" and _HAS_PYNPUT:
+@functools.cache
+def _load_pynput_hotkeys() -> type | None:
+    """Import pynput and build the hotkey listener class on first need.
+
+    pynput pulls in Quartz/AppKit (~45 MB RSS, ~0.25 s). On macOS the Carbon
+    listener normally handles global hotkeys, so pynput is only a fallback.
+    Returns ``None`` when pynput is not installed.
+    """
     try:
-        from contextlib import contextmanager
-        import pynput._util.darwin as _pud
-        import pynput.keyboard._darwin as _pkd
-        with _pud.keycode_context() as _main_ctx:
-            _CACHED_DARWIN_KEY_CTX = _main_ctx
+        from pynput import keyboard as pynput_keyboard
+        from pynput.keyboard import KeyCode
+    except ImportError:
+        return None
 
-        @contextmanager
-        def _safe_keycode_context():
-            yield _CACHED_DARWIN_KEY_CTX
+    if sys.platform == "darwin":
+        try:
+            from contextlib import contextmanager
+            import pynput._util.darwin as _pud
+            import pynput.keyboard._darwin as _pkd
+            with _pud.keycode_context() as main_ctx:
+                cached_ctx = main_ctx
 
-        _pud.keycode_context = _safe_keycode_context
-        _pkd.keycode_context = _safe_keycode_context
-    except Exception as e:
-        logger.debug("Failed to patch Darwin keycode_context: %s", e)
+            @contextmanager
+            def _safe_keycode_context():
+                yield cached_ctx
 
+            _pud.keycode_context = _safe_keycode_context
+            _pkd.keycode_context = _safe_keycode_context
+        except Exception as e:
+            logger.debug("Failed to patch Darwin keycode_context: %s", e)
 
-if _HAS_PYNPUT and _pynput_keyboard is not None:
-    class _PlatformGlobalHotKeys(_pynput_keyboard.GlobalHotKeys):
+    class _PlatformGlobalHotKeys(pynput_keyboard.GlobalHotKeys):
         """Custom GlobalHotKeys listener that normalizes macOS Option dead-keys.
 
         On macOS, pressing Option (Alt) modifies characters into diacritics / symbols
@@ -671,20 +674,14 @@ if _HAS_PYNPUT and _pynput_keyboard is not None:
         We map key.vk back to the base ASCII character on Darwin to ensure robust matching.
         """
         def canonical(self, key):
-            import sys
-            if _pynput_KeyCode is not None and isinstance(key, _pynput_KeyCode):
+            if isinstance(key, KeyCode):
                 if sys.platform == "darwin" and key.vk is not None and key.vk in _DARWIN_VK_TO_CHAR:
-                    return _pynput_KeyCode.from_char(_DARWIN_VK_TO_CHAR[key.vk])
+                    return KeyCode.from_char(_DARWIN_VK_TO_CHAR[key.vk])
                 if key.char is not None:
-                    return _pynput_KeyCode.from_char(key.char.lower())
+                    return KeyCode.from_char(key.char.lower())
             return key
-else:
-    class _PlatformGlobalHotKeys:  # type: ignore[no-redef]
-        def __init__(self, hotkeys, *args, **kwargs):
-            self.hotkeys = hotkeys
 
-        def canonical(self, key):
-            return key
+    return _PlatformGlobalHotKeys
 
 
 class GlobalHotkeyWorker(QObject):
@@ -708,10 +705,11 @@ class GlobalHotkeyWorker(QObject):
                 if carbon_listener.start():
                     self._listener = carbon_listener
                     return
-            if not _HAS_PYNPUT or _PlatformGlobalHotKeys is None:
+            hotkeys_cls = _load_pynput_hotkeys()
+            if hotkeys_cls is None:
                 logger.warning("pynput is not available, global hotkey listener disabled")
                 return
-            self._listener = _PlatformGlobalHotKeys({
+            self._listener = hotkeys_cls({
                 self.hotkey_str: self._on_activate
             })
             self._listener.daemon = True
@@ -1116,7 +1114,9 @@ class MainWindow(QMainWindow):
         self.cmd_edit.textChanged.connect(self._update_semantic_completions)
         # Let SemanticCommandEdit know at runtime whether semantic mode is active
         self.cmd_edit._semantic_mode_getter = lambda: self._semantic_input_active
-        self._semantic_templates = SemanticTemplateCatalog(self)
+        # Built after the window is up: loading the catalog takes ~0.4 s.
+        self._semantic_templates = SemanticTemplateCatalog(self, defer_load=True)
+        QTimer.singleShot(1500, self._semantic_templates.ensure_loaded)
         self._semantic_history = SemanticCommandHistory()
         self._cmd_history = CommandHistory()
         self._cmd_history.load()
@@ -5488,6 +5488,7 @@ class MainWindow(QMainWindow):
             self.hotkey_worker.stop()
             self.hotkey_worker.wait(200)
         try:
+            from .options.options_dialog import OptionsDialog
             dlg = OptionsDialog(self)
             if isinstance(initial_page, str):
                 dlg._switch_to_page(initial_page)
@@ -6375,6 +6376,7 @@ class MainWindow(QMainWindow):
 
     def cmd_WorkWithDirectoryHotlist(self) -> None:
         """Open options dialog on Directory Hotlist page for managing hotlist."""
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         try:
             dlg._switch_to_page("Directory Hotlist")
@@ -7191,12 +7193,14 @@ class MainWindow(QMainWindow):
 
     def cmd_ConfigHotKeys(self) -> None:
         """Open options dialog on Hot Keys page."""
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         dlg._switch_to_page("Hotkeys")
         dlg.exec()
 
     def cmd_ConfigPlugins(self) -> None:
         """Open options dialog on Plugins page."""
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         try:
             dlg._switch_to_page("Plugins")
@@ -7213,7 +7217,7 @@ class MainWindow(QMainWindow):
 
     def cmd_ConfigFavoriteTabs(self) -> None:
         """Manage favorite tabs sets — open Preferences to Favorite Tabs page."""
-        from atbcmder.ui.options.options_dialog import OptionsDialog
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         try:
             dlg._switch_to_page("Favorite Tabs")
@@ -7223,6 +7227,7 @@ class MainWindow(QMainWindow):
 
     def cmd_ConfigFolderTabs(self) -> None:
         """Configure folder tab options."""
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         try:
             dlg._switch_to_page("Folder Tabs")
@@ -7236,6 +7241,7 @@ class MainWindow(QMainWindow):
 
     def cmd_ConfigArchivers(self) -> None:
         """Configure archiver settings."""
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         try:
             dlg._switch_to_page("Packer")
@@ -8168,6 +8174,7 @@ class MainWindow(QMainWindow):
         prompt.open()
 
     def _open_semantic_provider_preferences(self) -> None:
+        from .options.options_dialog import OptionsDialog
         dlg = OptionsDialog(self)
         dlg._switch_to_page("Semantic Filter")
         if dlg.exec() == QDialog.DialogCode.Accepted:
@@ -9262,6 +9269,9 @@ class MainWindow(QMainWindow):
 # ------------------------------------------------------------------------------
 _LAZY_MODULE_DIALOGS = {
     "QMediaPlayer": lambda: __import__("PySide6.QtMultimedia", fromlist=["QMediaPlayer"]).QMediaPlayer,
+    # pynput-backed hotkey fallback; importing pynput costs ~45 MB RSS.
+    "_PlatformGlobalHotKeys": _load_pynput_hotkeys,
+    "_HAS_PYNPUT": lambda: _load_pynput_hotkeys() is not None,
 }
 
 

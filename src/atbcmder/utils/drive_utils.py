@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass
 from typing import Optional
 
@@ -64,6 +65,35 @@ def format_fs_type(fstype: str) -> str:
     return mapping.get(fs_lower, fstype.upper())
 
 
+# displayNameAtPath_ costs ~20 ms per call and both panels resolve every
+# mount at startup, so results are memoized briefly.
+_DISPLAY_NAME_TTL = 5.0
+_display_name_cache: dict[str, tuple[float, str]] = {}
+
+
+def clear_drive_cache() -> None:
+    """Forget memoized volume display names (e.g. after a mount change)."""
+    _display_name_cache.clear()
+
+
+def _cocoa_display_name(mountpoint: str) -> str:
+    """Return NSFileManager's display name for *mountpoint* ('' on failure)."""
+    now = time.monotonic()
+    cached = _display_name_cache.get(mountpoint)
+    if cached is not None and now - cached[0] < _DISPLAY_NAME_TTL:
+        return cached[1]
+    name_str = ""
+    try:
+        from Foundation import NSFileManager
+        display_name = NSFileManager.defaultManager().displayNameAtPath_(mountpoint)
+        if display_name:
+            name_str = str(display_name).strip()
+    except Exception:
+        name_str = ""
+    _display_name_cache[mountpoint] = (now, name_str)
+    return name_str
+
+
 def get_native_volume_name(mountpoint: str) -> str:
     """
     Obtain the native, human-friendly volume name for a mountpoint path.
@@ -75,16 +105,9 @@ def get_native_volume_name(mountpoint: str) -> str:
 
     # 1. macOS native resolution via Cocoa NSFileManager
     if sys.platform == "darwin":
-        try:
-            from Foundation import NSFileManager
-            fm = NSFileManager.defaultManager()
-            display_name = fm.displayNameAtPath_(mountpoint)
-            if display_name:
-                name_str = str(display_name).strip()
-                if name_str and name_str != "/":
-                    return name_str
-        except Exception:
-            pass
+        name_str = _cocoa_display_name(mountpoint)
+        if name_str and name_str != "/":
+            return name_str
 
         # Fallbacks for macOS
         if mountpoint == "/":

@@ -10,6 +10,7 @@ import os
 import posixpath
 import tempfile
 import time
+import uuid
 from typing import Any, Callable, Optional, TYPE_CHECKING
 
 from PySide6.QtCore import QObject, Signal
@@ -167,14 +168,36 @@ def stream_copy_file(
     if is_same_file:
         raise OSError(tr("Cannot copy file '%s' onto itself") % src_path)
 
-    with src_fs.open(src_path, "rb") as sf, dst_fs.open(dst_path, "wb") as df:
-        while True:
-            chunk = sf.read(chunk_size)
-            if not chunk:
-                break
-            df.write(chunk)
-            if progress_callback:
-                progress_callback(len(chunk))
+    # Local destinations are written to a sibling temp file and atomically
+    # swapped in, so a mid-copy failure never destroys an existing target.
+    write_path = dst_path
+    if is_dst_local:
+        write_path = os.path.join(
+            os.path.dirname(dst_path) or ".",
+            f".{os.path.basename(dst_path)}.{uuid.uuid4().hex[:8]}.atbtmp",
+        )
+    try:
+        with src_fs.open(src_path, "rb") as sf, dst_fs.open(write_path, "wb") as df:
+            while True:
+                chunk = sf.read(chunk_size)
+                if not chunk:
+                    break
+                df.write(chunk)
+                if progress_callback:
+                    progress_callback(len(chunk))
+        if write_path != dst_path:
+            try:
+                os.chmod(write_path, os.stat(dst_path).st_mode & 0o7777)
+            except OSError:
+                pass
+            os.replace(write_path, dst_path)
+    except BaseException:
+        if write_path != dst_path:
+            try:
+                os.unlink(write_path)
+            except OSError:
+                pass
+        raise
 
 
 

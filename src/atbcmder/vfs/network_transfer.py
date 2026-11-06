@@ -2,6 +2,7 @@ import os
 import shutil
 import time
 import tempfile
+import uuid
 from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 
 from atbcmder.core.config import Config
@@ -500,12 +501,11 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
                     return
-                # overwrite
+                # overwrite: files are replaced atomically after a successful
+                # download (see below); only a directory target is removed up front.
                 try:
-                    if os.path.isdir(dest):
+                    if os.path.isdir(dest) and not os.path.islink(dest):
                         shutil.rmtree(dest)
-                    else:
-                        os.unlink(dest)
                 except OSError as e:
                     self._errors.append(f"Failed to overwrite {dest}: {e}")
                     return
@@ -519,17 +519,29 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self._emit_detailed_progress(src_path)
 
             self._emit_detailed_progress(src_path)
+            # Download to a sibling temp file so an existing destination survives failure.
+            final_dest = dest
+            dest = os.path.join(
+                os.path.dirname(final_dest) or ".",
+                f".{os.path.basename(final_dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
+            )
             try:
                 success = vfs.download(src_path, dest, progress_callback=_dl_cb)
             except VFSTransferCancelledError:
-                if os.path.exists(dest):
-                    try:
-                        os.unlink(dest)
-                    except OSError:
-                        pass
                 success = False
             except TypeError:
                 success = vfs.download(src_path, dest)
+            except Exception:
+                self._discard_temp(dest)
+                raise
+            if success and not self._cancelled:
+                try:
+                    os.replace(dest, final_dest)
+                except OSError as e:
+                    self._errors.append(f"Failed to overwrite {final_dest}: {e}")
+                    success = False
+            self._discard_temp(dest)
+            dest = final_dest
             if success and not self._cancelled:
 
                 self._files_copied += 1
@@ -540,6 +552,13 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._errors.append(f"Failed to remove source: {src_path}")
             elif not success and not self._cancelled:
                 self._errors.append(f"Failed to download: {src_path}")
+
+    @staticmethod
+    def _discard_temp(path: str) -> None:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
 
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
         return vfs.stat(path) is not None
@@ -714,11 +733,11 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._bytes_copied += max(0, stat_info.size)
                     return
                 # overwrite
+                # Files are overwritten in place by the upload; deleting first would
+                # lose the original if the upload fails.
                 dst_stat = dest_vfs.stat(dest_path)
                 if dst_stat and dst_stat.is_dir:
                     self._remove_vfs_recursive(dest_vfs, dest_path)
-                else:
-                    dest_vfs.remove(dest_path)
 
             # Download to temp, upload to dest
             self._emit_detailed_progress(src_path)

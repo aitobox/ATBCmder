@@ -9,6 +9,7 @@ import os
 import shutil
 import stat
 import time
+import uuid
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -448,34 +449,59 @@ class CopyMoveWorker(BaseTransferWorker):
 
         # Pre-allocate space if requested (reduces fragmentation on modern FS).
         reserve_space = self._options.reserve_space
-        with open(src, "rb") as fsrc:
-            with open(dest, "xb" if self._destinations is not None else "wb") as fdst:
-                # Reserve space via ftruncate before writing (best-effort).
-                if reserve_space:
-                    try:
-                        src_size = os.fstat(fsrc.fileno()).st_size
-                        if src_size > 0:
-                            fdst.truncate(src_size)
-                    except OSError:
-                        pass
-                while True:
-                    if self._check_pause_and_cancel():
-                        fdst.close()
+        # Overwrites go to a sibling temp file and replace the destination only
+        # after the whole copy succeeded, so a failure never destroys the original.
+        exclusive = self._destinations is not None
+        write_path = dest
+        if not exclusive and os.path.lexists(dest):
+            write_path = os.path.join(
+                os.path.dirname(dest) or ".",
+                f".{os.path.basename(dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
+            )
+        replacing = write_path != dest
+        try:
+            with open(src, "rb") as fsrc:
+                with open(write_path, "xb" if (exclusive or replacing) else "wb") as fdst:
+                    # Reserve space via ftruncate before writing (best-effort).
+                    if reserve_space:
                         try:
-                            os.unlink(dest)
+                            src_size = os.fstat(fsrc.fileno()).st_size
+                            if src_size > 0:
+                                fdst.truncate(src_size)
                         except OSError:
                             pass
-                        self._bytes_copied -= bytes_this_file
-                        return
+                    while True:
+                        if self._check_pause_and_cancel():
+                            fdst.close()
+                            try:
+                                os.unlink(write_path)
+                            except OSError:
+                                pass
+                            self._bytes_copied -= bytes_this_file
+                            return
 
-                    chunk = fsrc.read(self._buffer_size)
-                    if not chunk:
-                        break
-                    fdst.write(chunk)
+                        chunk = fsrc.read(self._buffer_size)
+                        if not chunk:
+                            break
+                        fdst.write(chunk)
 
-                    self._bytes_copied += len(chunk)
-                    bytes_this_file += len(chunk)
-                    self._emit_detailed_progress(src)
+                        self._bytes_copied += len(chunk)
+                        bytes_this_file += len(chunk)
+                        self._emit_detailed_progress(src)
+            if replacing:
+                try:
+                    shutil.copystat(dest, write_path)  # keep existing mode where possible
+                except OSError:
+                    pass
+                os.replace(write_path, dest)
+        except BaseException:
+            self._bytes_copied -= bytes_this_file
+            if not exclusive or replacing:
+                try:
+                    os.unlink(write_path)
+                except OSError:
+                    pass
+            raise
 
         # Preserve POSIX metadata (mode, times, flags) via copystat — but only
         # when copy_date_time is True. If False, we still copy mode but reset times.
@@ -1272,6 +1298,21 @@ def make_directory(path: str) -> FileOpResult:
 def rename_file(old: str, new: str) -> FileOpResult:
     is_vfs = old.startswith("vfs://") or new.startswith("vfs://") or "://" in old or "://" in new
     if is_vfs:
+        # Never silently overwrite an existing remote target.
+        try:
+            from atbcmder.vfs.vfs_manager import VFSManager
+            _fs, _clean_new = VFSManager.get_instance().get_fs(new)
+            target_exists = bool(_fs.exists(_clean_new))
+        except Exception as ex:
+            logger.debug("VFS rename target existence check failed: %s", ex)
+            target_exists = False
+        if target_exists:
+            log_operation(
+                f"Rename VFS path {old} -> {new}: already exists",
+                [LogCategory.COPY_MOVE_LINK],
+                LogStatus.ERROR,
+            )
+            return FileOpResult(False, tr("File already exists: %s") % new)
         try:
             old_url = parse_vfs_url(old)
             new_url = parse_vfs_url(new)

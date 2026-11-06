@@ -121,6 +121,7 @@ class HotkeyManager:
             "MultiRename": {},
         }
         self._user_overrides = {}
+        self._save_blocked = False
 
         # 1. Load defaults from CommandRegistry
         defaults = self.get_default_bindings()

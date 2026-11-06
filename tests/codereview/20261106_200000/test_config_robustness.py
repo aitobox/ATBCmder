@@ -88,11 +88,19 @@ def test_corrupt_hotkey_file_not_overwritten_when_backup_fails(monkeypatch: pyte
     def fail_copy(*_a: object, **_k: object) -> None:
         raise OSError("disk full")
 
-    monkeypatch.setattr(shutil, "copy2", fail_copy)
-    mgr = HotkeyManager()
+    with monkeypatch.context() as m:
+        m.setattr(shutil, "copy2", fail_copy)
+        mgr = HotkeyManager()
+        mgr.bind("Main", "Ctrl+Alt+Shift+F12", "cm_View")
+        mgr.save_user_hotkeys()
+        assert path.read_bytes() == corrupt
+
+    # Once the file is repaired and reloaded, saving works again.
+    path.write_bytes(b'<?xml version="1.0"?><atbcmder_hotkeys version="1.0" />')
+    mgr._load()
     mgr.bind("Main", "Ctrl+Alt+Shift+F12", "cm_View")
     mgr.save_user_hotkeys()
-    assert path.read_bytes() == corrupt
+    assert b"Ctrl+Alt+Shift+F12" in path.read_bytes()
 
 
 # --- legacy hotkeys block ----------------------------------------------------------

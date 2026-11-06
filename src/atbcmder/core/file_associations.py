@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import logging
 import os
+import re
+import shlex
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -31,32 +33,54 @@ def associations_file_path() -> Path:
 # Token substitution
 # ---------------------------------------------------------------------------
 
+def _quote_unquoted(val: str) -> str:
+    """Quote *val* for a bare shell word on the current platform."""
+    if sys.platform == "win32":
+        # cmd.exe: wrap in double quotes (neutralises & | < > ^); '"' cannot
+        # appear in Windows file names and is dropped defensively.
+        return '"' + val.replace('"', "") + '"'
+    return shlex.quote(val)
+
+
+def _escape_in_double_quotes(val: str) -> str:
+    if sys.platform == "win32":
+        return val.replace('"', "")
+    for ch in ("\\", '"', "$", "`"):
+        val = val.replace(ch, "\\" + ch)
+    return val
+
+
 def substitute_tokens(command: str, filepath: str) -> str:
     """Replace %f, %d, %n, %e tokens in *command* with values from *filepath*.
 
-    If a replaced value contains spaces and is not already surrounded by quotes,
-    it will be safely enclosed in double quotes.
+    Values are shell-escaped so hostile file names (backticks, ``$()``, quotes,
+    ``;``, ``&``) cannot inject extra commands.  Tokens already wrapped by the
+    user in single or double quotes are escaped for that quoting context.
+    Plain tokens are quoted with ``shlex.quote`` (POSIX) or double quotes (Windows).
     """
     directory = os.path.dirname(filepath)
     filename = os.path.basename(filepath)
     name, ext = os.path.splitext(filename)
     ext_no_dot = ext.lstrip(".")
+    values = {"%f": filepath, "%d": directory, "%n": name, "%e": ext_no_dot}
 
-    def _safe_replace(cmd: str, token: str, val: str) -> str:
-        if f'"{token}"' in cmd:
-            return cmd.replace(f'"{token}"', f'"{val}"')
-        if f"'{token}'" in cmd:
-            return cmd.replace(f"'{token}'", f"'{val}'")
-        if " " in val:
-            return cmd.replace(token, f'"{val}"')
-        return cmd.replace(token, val)
+    def _sub(match: re.Match[str]) -> str:
+        tok = match.group(0)
+        # group 1/2: token inside user-written double/single quotes
+        if match.group(1):
+            return '"' + _escape_in_double_quotes(values[match.group(1)]) + '"'
+        if match.group(2):
+            if sys.platform == "win32":
+                return _quote_unquoted(values[match.group(2)])
+            return "'" + values[match.group(2)].replace("'", "'\\''") + "'"
+        val = values[tok]
+        # Plain safe values stay unquoted (e.g. "cd /path/to", "txt")
+        if val and re.fullmatch(r"[\w@%+=:,./-]+", val):
+            return val
+        return _quote_unquoted(val) if val else "''" if sys.platform != "win32" else '""'
 
-    result = _safe_replace(command, "%f", filepath)
-    result = _safe_replace(result, "%d", directory)
-    result = _safe_replace(result, "%n", name)
-    result = _safe_replace(result, "%e", ext_no_dot)
-    return result
-
+    pattern = re.compile(r'"(%[fdne])"|\'(%[fdne])\'|%[fdne]')
+    return pattern.sub(_sub, command)
 
 
 # ---------------------------------------------------------------------------

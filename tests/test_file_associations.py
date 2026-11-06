@@ -50,7 +50,7 @@ class TestTokenSubstitution:
 
     def test_substitute_path_with_spaces(self):
         result = substitute_tokens("open %f", "/path/with spaces/my file.txt")
-        assert result == 'open "/path/with spaces/my file.txt"'
+        assert result == "open '/path/with spaces/my file.txt'"
 
     def test_substitute_already_quoted_preserves_single_quotes(self):
         result = substitute_tokens('open "%f"', "/path/with spaces/my file.txt")

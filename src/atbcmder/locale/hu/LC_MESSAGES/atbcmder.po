@@ -14769,3 +14769,19 @@ msgstr "Nem sikerült menteni a jelszót a rendszer kulcskarikájába: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "A mentett felhőbejelentkezéseket nem sikerült beolvasni a rendszer kulcskarikájából, ezért nem módosultak, hogy ne törlődjenek. Oldja fel a kulcskarikát vagy engedélyezze a hozzáférést, majd próbálja újra."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Eredeti felülírása"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Felülírja az eredeti képet ('%s')?\nMentés után ez nem vonható vissza."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "A(z) '%s' nem menthető: nem támogatott képformátum."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "A kép nem kódolható %s formátumba."

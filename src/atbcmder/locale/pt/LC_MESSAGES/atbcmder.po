@@ -14836,3 +14836,19 @@ msgstr "Não foi possível guardar a palavra-passe no porta-chaves do sistema: %
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Não foi possível ler os inícios de sessão na nuvem guardados do porta-chaves do sistema, por isso não foram alterados para evitar apagá-los. Desbloqueie o porta-chaves ou permita o acesso e tente novamente."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Substituir o original"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Substituir a imagem original '%s'?\nDepois de guardar, não será possível anular."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Não é possível guardar '%s': formato de imagem não suportado."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Não é possível codificar a imagem como %s."

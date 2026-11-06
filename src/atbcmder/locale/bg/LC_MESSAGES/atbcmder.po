@@ -14792,3 +14792,19 @@ msgstr "Паролата не можа да бъде запазена в сис�
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Запазените облачни вписвания не можаха да бъдат прочетени от системния ключодържател, затова не бяха променени, за да не бъдат изтрити. Отключете ключодържателя или разрешете достъп и опитайте отново."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Презаписване на оригинала"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Да се презапише ли оригиналното изображение '%s'?\nСлед запазване това не може да бъде отменено."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "'%s' не може да бъде запазен: форматът на изображението не се поддържа."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Изображението не може да бъде кодирано във формат %s."

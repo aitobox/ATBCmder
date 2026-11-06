@@ -14646,3 +14646,19 @@ msgstr "Kunne ikke lagre passordet i systemets nøkkelring: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Lagrede skypålogginger kunne ikke leses fra systemets nøkkelring, så de ble ikke endret for å unngå at de slettes. Lås opp nøkkelringen eller gi tilgang, og prøv igjen."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Overskriv originalen"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Vil du overskrive originalbildet «%s»?\nDette kan ikke angres etter lagring."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Kan ikke lagre «%s»: bildeformatet støttes ikke."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Kan ikke kode bildet som %s."

@@ -14810,3 +14810,19 @@ msgstr "No s'ha pogut desar la contrasenya al clauer del sistema: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "No s'han pogut llegir els inicis de sessió al núvol desats del clauer del sistema, de manera que no s'han modificat per no esborrar-los. Desbloquegeu el clauer o permeteu-hi l'accés i torneu-ho a provar."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Sobreescriu l'original"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Voleu sobreescriure la imatge original '%s'?\nUn cop desada, no es podrà desfer."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "No s'ha pogut desar '%s': el format d'imatge no és compatible."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "No s'ha pogut codificar la imatge com a %s."

@@ -14668,3 +14668,19 @@ msgstr "Nie udało się przenieść plików: %d; pozostają w folderze źródło
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Błąd usuwania pliku: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Nie można nadpisać folderu '%s': pokrywa się ze źródłem '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Nie można zastąpić folderu '%s' dowiązaniem symbolicznym"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Wykryto cykl dowiązań symbolicznych, pomijanie '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Nie można zmienić nazwy istniejącego celu '%s': %s"

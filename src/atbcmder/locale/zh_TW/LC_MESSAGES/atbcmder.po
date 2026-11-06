@@ -14280,3 +14280,19 @@ msgstr "有 %d 個檔案未能移動，已保留在來源資料夾中。"
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "刪除檔案發生錯誤："
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "無法覆寫目錄「%s」：它與來源「%s」重疊"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "無法以符號連結取代目錄「%s」"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "偵測到符號連結循環，已略過「%s」"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "無法重新命名既有目標「%s」：%s"

@@ -14653,3 +14653,19 @@ msgstr "%d fájlt nem sikerült áthelyezni, ezek a forrásmappában maradtak."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Hiba a fájl törlésekor: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "A(z) '%s' mappa nem írható felül: átfedésben van a(z) '%s' forrással"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "A(z) '%s' mappa nem cserélhető le szimbolikus hivatkozásra"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Szimbolikus hivatkozási ciklus észlelve, '%s' kihagyva"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "A meglévő '%s' célt nem lehet átnevezni: %s"

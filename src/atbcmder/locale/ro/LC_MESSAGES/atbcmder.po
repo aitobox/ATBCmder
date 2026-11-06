@@ -14665,3 +14665,19 @@ msgstr "%d fișier(e) nu au putut fi mutate și rămân în folderul sursă."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Eroare la ștergerea fișierului: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Folderul '%s' nu poate fi suprascris: se suprapune cu sursa '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Folderul '%s' nu poate fi înlocuit cu o legătură simbolică"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Ciclu de legături simbolice detectat, '%s' este omis"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Ținta existentă '%s' nu poate fi redenumită: %s"

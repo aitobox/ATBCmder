@@ -14586,3 +14586,19 @@ msgstr "%d dosya taşınamadı ve kaynak klasörde kaldı."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Dosya silinirken hata: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "'%s' klasörünün üzerine yazılamaz: kaynak '%s' ile çakışıyor"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "'%s' klasörü sembolik bağlantıyla değiştirilemez"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Sembolik bağlantı döngüsü algılandı, '%s' atlanıyor"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Mevcut hedef '%s' yeniden adlandırılamıyor: %s"

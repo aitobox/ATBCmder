@@ -14595,3 +14595,19 @@ msgstr "Nepodarilo sa presunúť súborov: %d; zostávajú v zdrojovom priečink
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "Chyba pri odstraňovaní súboru: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "Priečinok '%s' nemožno prepísať: prekrýva sa so zdrojom '%s'"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "Priečinok '%s' nemožno nahradiť symbolickým odkazom"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "Zistená slučka symbolických odkazov, '%s' sa preskakuje"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "Existujúci cieľ '%s' nemožno premenovať: %s"

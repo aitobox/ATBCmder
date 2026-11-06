@@ -14243,3 +14243,19 @@ msgstr "%d 個のファイルを移動できなかったため、移動元フォ
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "Error deleting file: "
 msgstr "ファイルの削除エラー: "
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr "フォルダー '%s' を上書きできません: コピー元 '%s' と重なっています"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot replace directory '%s' with a symbolic link"
+msgstr "フォルダー '%s' をシンボリックリンクで置き換えることはできません"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Symbolic link cycle detected, skipping '%s'"
+msgstr "シンボリックリンクの循環を検出したため '%s' をスキップします"
+
+#: src/atbcmder/core/file_ops.py
+msgid "Cannot rename existing target '%s': %s"
+msgstr "既存の宛先 '%s' の名前を変更できません: %s"

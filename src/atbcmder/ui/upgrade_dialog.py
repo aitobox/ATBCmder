@@ -190,6 +190,7 @@ class DownloadProgressDialog(QDialog):
         self.start_time: float = time.time()
         self.worker: DownloadWorker | None = None
         self.install_worker: InstallWorker | None = None
+        self._installing = False
         self.dest_path: str = ""
 
         QTimer.singleShot(100, self._start_download_worker)
@@ -250,7 +251,7 @@ class DownloadProgressDialog(QDialog):
 
     def cancel_download(self) -> None:
         """Cancel the in-progress download and close the dialog."""
-        if self.install_worker is not None:
+        if self._installing:
             return  # Installation cannot be interrupted safely.
         if self.worker is not None:
             self.worker.cancel()
@@ -275,6 +276,7 @@ class DownloadProgressDialog(QDialog):
         self.label.setText(tr("Verifying and installing update..."))
         self.progress.setRange(0, 0)
         self.cancel_btn.setEnabled(False)
+        self._installing = True
         self.install_worker = InstallWorker(path)
         self.install_worker.installed.connect(self.on_installed)
         self.install_worker.error.connect(self.on_install_error)
@@ -299,7 +301,7 @@ class DownloadProgressDialog(QDialog):
                 tr("Manual Installation Required"),
                 tr("The update has been opened. Please complete the installation manually."),
             )
-        self.install_worker = None
+        self._finish_install()
         self.accept()
 
     def on_install_error(self, msg: str) -> None:
@@ -312,12 +314,18 @@ class DownloadProgressDialog(QDialog):
         if self.dest_path and os.path.exists(self.dest_path):
             detail += "\n\n" + tr("The downloaded file was kept at: %s") % self.dest_path
         QMessageBox.critical(self.parent(), tr("Install Error"), detail)
-        self.install_worker = None
+        self._finish_install()
         self.reject()
+
+    def _finish_install(self) -> None:
+        """Clear the busy flag and let the worker thread exit (keep its reference)."""
+        self._installing = False
+        if self.install_worker is not None:
+            self.install_worker.wait(5000)
 
     def reject(self) -> None:
         """Ignore close requests while the installation is running."""
-        if self.install_worker is not None:
+        if self._installing:
             return
         super().reject()
 

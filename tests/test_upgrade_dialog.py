@@ -240,7 +240,11 @@ class TestDownloadProgressDialog:
             MockInstall.assert_called_once_with("/tmp/ATBCmder-99.0.0.dmg")
             MockInstall.return_value.start.assert_called_once()
             assert not dlg.cancel_btn.isEnabled()
-            dlg.install_worker = None
+            rejected = []
+            dlg.rejected.connect(lambda: rejected.append(True))
+            dlg.cancel_download()
+            assert not rejected, "closing must be blocked while installing"
+            dlg.on_installed(True)
             dlg.close()
 
     def test_on_finished_no_skips_install(self, qapp, monkeypatch) -> None:

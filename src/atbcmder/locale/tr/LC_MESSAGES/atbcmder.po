@@ -14718,3 +14718,19 @@ msgstr "'%s' kaydedilemiyor: görüntü biçimi desteklenmiyor."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Görüntü %s olarak kodlanamıyor."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Tüm sekmeleri karşı panele kopyala"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Aynı İsim ve Uzantıya Sahip Olanların Tümünü Seç"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Aynı İsim ve Uzantıya Sahip Olanların Tümünün Seçimini Kaldır"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Sürüm notları"

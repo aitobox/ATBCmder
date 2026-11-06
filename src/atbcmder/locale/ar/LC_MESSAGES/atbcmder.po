@@ -11843,3 +11843,19 @@ msgstr "تعذّر حفظ '%s': تنسيق الصورة غير مدعوم."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "تعذّر ترميز الصورة بتنسيق %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "نسخ كل علامات التبويب إلى اللوحة المقابلة"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "تحديد كل ما له نفس الاسم والامتداد"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "إلغاء تحديد كل ما له نفس الاسم والامتداد"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "ملاحظات الإصدار"

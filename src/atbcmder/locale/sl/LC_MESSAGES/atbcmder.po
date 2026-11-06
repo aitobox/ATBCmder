@@ -14721,3 +14721,19 @@ msgstr "Datoteke '%s' ni mogoče shraniti: oblika slike ni podprta."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Slike ni mogoče kodirati kot %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopiraj vse zavihke na nasprotno ploščo"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Izberi vse z enakim imenom in končnico"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Odstrani izbor vseh z enakim imenom in končnico"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Opombe ob izdaji"

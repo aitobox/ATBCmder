@@ -14412,3 +14412,19 @@ msgstr "無法儲存「%s」：不支援此圖片格式。"
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "無法將圖片編碼為 %s 格式。"
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "複製所有分頁至對側面板"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "選取所有同名同副檔名檔案"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "取消選取所有同名同副檔名檔案"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "版本資訊"

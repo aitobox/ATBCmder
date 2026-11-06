@@ -32,6 +32,11 @@ _COMMANDS = [
     ("cm_OptionsMenu", "Show options menu", [], "Main", ""),
     ("cm_ExportConfiguration", "Export configuration to file", [], "Main", "document-export"),
     ("cm_ImportConfiguration", "Import configuration from file", [], "Main", "document-import"),
+    ("cm_ConfigSaveSettings", "Save Settings", [], "Main", ""),
+    ("cm_ConfigSavePos", "Save Position", [], "Main", ""),
+    ("cm_ConfigArchivers", "Configuration of Archivers", [], "Main", ""),
+    ("cm_ConfigFolderTabs", "Configuration of folder tabs", [], "Main", ""),
+    ("cm_GrantFilesystemAccess", "Grant Filesystem Access", [], "Main", ""),
 ]
 
 

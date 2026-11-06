@@ -16814,3 +16814,19 @@ msgstr ""
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr ""

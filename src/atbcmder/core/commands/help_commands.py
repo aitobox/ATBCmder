@@ -15,6 +15,9 @@ _COMMANDS = [
     ("cm_Keyboard", "Keyboard reference", [], "Main", ""),
     ("cm_CheckForUpdate", "Check for updates", [], "Main", ""),
     ("cm_Changelog", "Show changelog", [], "Main", ""),
+    ("cm_ReleaseNotes", "Release Notes", [], "Main", ""),
+    ("cm_VisitHomePage", "Visit Homepage", [], "Main", ""),
+    ("cm_CheckForUpdates", "Check for Updates", [], "Main", ""),
 ]
 
 

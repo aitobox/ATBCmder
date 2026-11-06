@@ -14852,3 +14852,19 @@ msgstr "Não é possível guardar '%s': formato de imagem não suportado."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Não é possível codificar a imagem como %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Copiar todas as abas para o painel oposto"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Selecionar todos com o mesmo nome e extensão"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Desmarcar todos com o mesmo nome e extensão"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Notas de lançamento"

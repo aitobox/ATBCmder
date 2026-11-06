@@ -14797,3 +14797,19 @@ msgstr "„%s” nu poate fi salvat: format de imagine neacceptat."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Imaginea nu poate fi codificată ca %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Copiază toate filele în panoul opus"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Selectează tot cu același nume și extensie"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Deselectează tot cu același nume și extensie"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Note de lansare"

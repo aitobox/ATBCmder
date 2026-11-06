@@ -30,6 +30,10 @@ _COMMANDS = [
     ("cm_MarkByAttr", "Mark by attributes", [], "Main", ""),
     ("cm_MarkByContent", "Mark by content", [], "Main", ""),
     ("cm_CompareDirectories", "Compare directories", [], "Main", ""),
+    ("cm_MarkCurrentNameExt", "Select All with Same Name and Extension", [], "Main", ""),
+    ("cm_UnmarkCurrentNameExt", "Unselect All with Same Name and Extension", [], "Main", ""),
+    ("cm_UnmarkCurrentExtension", "Unmark Current Extension", [], "Main", ""),
+    ("cm_LoadSelectionFromClip", "Load Selection from Clipboard", [], "Main", ""),
 ]
 
 

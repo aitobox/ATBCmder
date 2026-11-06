@@ -45,6 +45,10 @@ _COMMANDS = [
     ("cm_License", "License and Registration", [], "Main", "dialog-password"),
     ("cm_About", "About ATBCmder", [], "Main", "help-about"),
     ("cm_Exit", "Exit application", ['F10', 'Alt+F4', 'Alt+X'], "Main", "application-exit"),
+    ("cm_RenameTab", "Rename Tab", [], "Main", ""),
+    ("cm_OpenDirInNewTab", "Open Current Directory in New Tab", [], "Main", ""),
+    ("cm_CloseDuplicateTabs", "Close Duplicate Tabs", [], "Main", ""),
+    ("cm_CopyAllTabsToOpposite", "Copy All Tabs to Opposite Panel", [], "Main", ""),
 ]
 
 

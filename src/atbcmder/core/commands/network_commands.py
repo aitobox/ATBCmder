@@ -22,6 +22,7 @@ _COMMANDS = [
     ("cm_NetworkDisconnect", "Network disconnect (general)", [], "Main", ""),
     ("cm_NetworkBrowser", "Browse network shares", [], "Main", ""),
     ("cm_RefreshNetwork", "Refresh network connections", [], "Main", ""),
+    ("cm_ManageConnections", "Manage Connections...", [], "Main", ""),
 ]
 
 

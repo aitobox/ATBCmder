@@ -12,6 +12,7 @@ to the original (English).
 from __future__ import annotations
 
 import gettext as _gettext
+import inspect
 import locale as _locale
 import os
 import sys
@@ -349,6 +350,26 @@ def on_language_changed(callback: Callable[[str], None]) -> Callable[[], None]:
     return _unsubscribe
 
 
+def _accepts_language_arg(cb: Callable[..., Any]) -> bool:
+    """Return True if *cb* can be called with one positional argument.
+
+    Deciding from the signature (instead of calling and catching
+    ``TypeError``) ensures a ``TypeError`` raised *inside* a callback is
+    reported, not mistaken for an arity mismatch and retried.  Callables
+    whose signature cannot be inspected (some builtins / C slots) are
+    assumed to take the language code.
+    """
+    try:
+        sig = inspect.signature(cb)
+    except (TypeError, ValueError):
+        return True
+    try:
+        sig.bind("en")
+    except TypeError:
+        return False
+    return True
+
+
 def change_language(language: Optional[str]) -> str:
     """Switch to *language* at runtime and notify subscribers.
 
@@ -387,9 +408,9 @@ def change_language(language: Optional[str]) -> str:
             cb = sub
 
         try:
-            try:
+            if _accepts_language_arg(cb):
                 cb(resolved)
-            except TypeError:
+            else:
                 cb()
         except Exception as exc:
             try:

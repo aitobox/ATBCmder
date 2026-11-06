@@ -14699,3 +14699,19 @@ msgstr "Nije moguće sačuvati „%s”: format slike nije podržan."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Nije moguće kodirati sliku kao %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopiraj sve kartice na suprotni panel"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Označi sve sa istim imenom i ekstenzijom"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Poništi označavanje svih sa istim imenom i ekstenzijom"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Beleške o izdanju"

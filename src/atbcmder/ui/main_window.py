@@ -34,6 +34,7 @@ from ..core.config import Config
 from ..core.theme_manager import ThemeManager
 from ..core.toolbar_appearance import ToolbarMetrics
 from ..core import i18n
+from ..core.vfs_temp import vfs_temp_dir
 from ..core.i18n import tr, safe_tr
 from ..core.retranslate import retranslate_all
 from .. import __version__
@@ -3881,7 +3882,7 @@ class MainWindow(QMainWindow):
         remote_subpath = url_obj.path or "/"
         ext = Path(remote_subpath).suffix
         try:
-            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir())
             tmp_path = tmp.name
             tmp.close()
 

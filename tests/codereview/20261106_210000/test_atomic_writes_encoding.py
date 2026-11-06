@@ -61,6 +61,19 @@ def test_failed_replace_keeps_original_and_removes_temp(tmp_path: Path) -> None:
     assert [p.name for p in tmp_path.iterdir()] == ["data.bin"]
 
 
+def test_read_only_target_is_not_replaced(tmp_path: Path) -> None:
+    target = tmp_path / "locked.txt"
+    target.write_text("original")
+    target.chmod(0o444)
+    try:
+        with pytest.raises(PermissionError):
+            atomic_write_text(target, "new")
+        assert target.read_text() == "original"
+        assert [p.name for p in tmp_path.iterdir()] == ["locked.txt"]
+    finally:
+        target.chmod(0o644)
+
+
 def test_new_file_gets_default_umask_mode(tmp_path: Path) -> None:
     target = tmp_path / "fresh.txt"
     atomic_write_bytes(target, b"x")

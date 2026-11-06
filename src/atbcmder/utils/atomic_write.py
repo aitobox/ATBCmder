@@ -7,6 +7,7 @@ file so the link survives, and the original permission bits are preserved.
 
 from __future__ import annotations
 
+import errno
 import os
 import tempfile
 
@@ -28,11 +29,15 @@ def _target_mode(target: str) -> int:
 def atomic_write_bytes(path: str | os.PathLike[str], data: bytes) -> None:
     """Atomically replace *path* with *data*.
 
-    Raises ``OSError`` on failure; the original file is left untouched and the
-    temporary file is removed.
+    Raises ``OSError`` on failure (``PermissionError`` for a read-only target);
+    the original file is left untouched and the temporary file is removed.
     """
     target = _resolve_target(path)
     directory = os.path.dirname(target) or "."
+    # os.replace only needs a writable directory; keep honouring a read-only
+    # file the way a plain open(path, "w") would.
+    if os.path.exists(target) and not os.access(target, os.W_OK):
+        raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), target)
     mode = _target_mode(target)
 
     fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp_atb_save_")

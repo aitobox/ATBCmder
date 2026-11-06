@@ -14707,3 +14707,19 @@ msgstr "Није могуће сачувати „%s”: формат слике
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Није могуће кодирати слику као %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Копирај све картице на супротни панел"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Означи све са истим именом и екстензијом"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Поништи означавање свих са истим именом и екстензијом"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Белешке о издању"

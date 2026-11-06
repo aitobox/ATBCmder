@@ -14363,3 +14363,19 @@ msgstr "'%s'을(를) 저장할 수 없습니다: 지원하지 않는 이미지 �
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "이미지를 %s 형식으로 인코딩할 수 없습니다."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "모든 탭을 반대쪽 패널로 복사"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "이름과 확장자가 같은 파일 모두 선택"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "이름과 확장자가 같은 파일 모두 선택 해제"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "릴리스 노트"

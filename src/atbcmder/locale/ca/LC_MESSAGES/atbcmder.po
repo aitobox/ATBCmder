@@ -14826,3 +14826,19 @@ msgstr "No s'ha pogut desar '%s': el format d'imatge no és compatible."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "No s'ha pogut codificar la imatge com a %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Copia totes les pestanyes al panell oposat"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Selecciona-ho tot amb el mateix nom i extensió"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Deselecciona-ho tot amb el mateix nom i extensió"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Notes de la versió"

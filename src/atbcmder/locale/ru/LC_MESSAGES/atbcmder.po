@@ -14814,3 +14814,19 @@ msgstr "Не удалось сохранить «%s»: формат изобра
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Не удалось закодировать изображение в формате %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Копировать все вкладки на соседнюю панель"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Выделить всё с тем же именем и расширением"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Снять выделение со всего с тем же именем и расширением"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Примечания к выпуску"

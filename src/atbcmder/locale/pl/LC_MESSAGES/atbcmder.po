@@ -14800,3 +14800,19 @@ msgstr "Nie można zapisać '%s': nieobsługiwany format obrazu."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Nie można zakodować obrazu jako %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopiuj wszystkie karty do drugiego panelu"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Zaznacz wszystko o tej samej nazwie i rozszerzeniu"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Odznacz wszystko o tej samej nazwie i rozszerzeniu"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Informacje o wydaniu"

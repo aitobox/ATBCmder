@@ -36,6 +36,11 @@ _COMMANDS = [
     ("cm_ShowLog", "Show log window", [], "Main", ""),
     ("cm_ShowQuickFilter", "Toggle quick filter panel", [], "Main", ""),
     ("cm_TwoDrives", "Two drives view", [], "Main", ""),
+    ("cm_VisKeyButtons", "Show function key buttons", [], "Main", ""),
+    ("cm_VisSemanticCommand", "Show/Hide Semantic Command", [], "Main", ""),
+    ("cm_HorizontalPanels", "Horizontal file panels", [], "Main", ""),
+    ("cm_TreeViewBoth", "Tree View (Both Panels)", [], "Main", ""),
+    ("cm_TreeViewSplit", "Tree View (Split)", [], "Main", ""),
 ]
 
 

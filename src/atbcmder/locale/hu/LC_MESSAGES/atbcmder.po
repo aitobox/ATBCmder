@@ -14785,3 +14785,19 @@ msgstr "A(z) '%s' nem menthető: nem támogatott képformátum."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "A kép nem kódolható %s formátumba."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Összes fül másolása a szemközti panelre"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Összes azonos nevű és kiterjesztésű kijelölése"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Összes azonos nevű és kiterjesztésű kijelölésének megszüntetése"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Kiadási megjegyzések"

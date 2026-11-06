@@ -14824,3 +14824,19 @@ msgstr "Kan '%s' niet opslaan: afbeeldingsformaat wordt niet ondersteund."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Kan de afbeelding niet coderen als %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopieer alle tabbladen naar het tegenoverliggende paneel"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Alles met dezelfde naam en extensie selecteren"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Alles met dezelfde naam en extensie deselecteren"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Release-opmerkingen"

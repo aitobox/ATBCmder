@@ -42,6 +42,11 @@ _COMMANDS = [
     ("cm_QuickFilter", "Quick filter in panel", [], "Main", ""),
     ("cm_CopyNoConfirm", "Copy without confirmation", [], "Main", ""),
     ("cm_MoveNoConfirm", "Move without confirmation", [], "Main", ""),
+    ("cm_CompareContents", "Compare Contents", [], "Main", ""),
+    ("cm_FileProperties", "File Properties", [], "Main", ""),
+    ("cm_FileLinker", "Combine Files", [], "Main", ""),
+    ("cm_FileSpliter", "Split File", [], "Main", ""),
+    ("cm_CopyFileDetailsToClip", "Copy File Details", [], "Main", ""),
 ]
 
 

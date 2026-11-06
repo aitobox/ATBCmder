@@ -13,10 +13,13 @@ command definition modules) to avoid circular imports.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Literal, Optional
 
 from PySide6.QtCore import QObject, Signal
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -193,8 +196,14 @@ class CommandRegistry(QObject):
     def execute(self, name: str, *args: Any, **kwargs: Any) -> Any:
         """Execute the command callback registered under *name*."""
         info = self._commands.get(name)
-        if info is None or info.handler is None:
+        if info is None:
+            logger.warning("Unknown command: %s", name)
             return None
+        if info.handler is None:
+            logger.warning("Command %s has no handler bound (not implemented)", name)
+            return None
+        if info.status == "stub":
+            logger.warning("Command %s is not implemented yet (stub)", name)
         result = info.handler(*args, **kwargs)
         # Notify all listeners (e.g. TutorialEngine) that a command ran.
         self.command_executed.emit(name)

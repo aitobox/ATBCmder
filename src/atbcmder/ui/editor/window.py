@@ -600,6 +600,7 @@ class EditorWindow(QMainWindow):
         except OSError:
             pass
 
+        tmp_path: str | None = None
         try:
             os.makedirs(target_dir, exist_ok=True)
             with tempfile.NamedTemporaryFile(
@@ -608,10 +609,10 @@ class EditorWindow(QMainWindow):
                 prefix=".tmp_atb_edit_",
                 mode="wb",
             ) as tmp:
+                tmp_path = tmp.name
                 tmp.write(raw_data)
                 tmp.flush()
                 os.fsync(tmp.fileno())
-                tmp_path = tmp.name
 
             # Preserve original permissions (e.g. +x for executables/scripts)
             if orig_mode is not None:
@@ -628,13 +629,15 @@ class EditorWindow(QMainWindow):
                     pass
 
             os.replace(tmp_path, actual_target)
-        except OSError as exc:
-            # Clean up temp file if present
-            if "tmp_path" in locals() and os.path.exists(tmp_path):
+        except BaseException as exc:
+            # Clean up temp file if present, whatever the failure was
+            if tmp_path is not None and os.path.exists(tmp_path):
                 try:
                     os.unlink(tmp_path)
                 except OSError:
                     pass
+            if not isinstance(exc, OSError):
+                raise
             QMessageBox.critical(
                 self,
                 tr("Save Error"),

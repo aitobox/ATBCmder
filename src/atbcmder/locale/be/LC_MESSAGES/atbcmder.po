@@ -14741,3 +14741,19 @@ msgstr "Не ўдалося захаваць '%s': фармат відарыса
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Не ўдалося закадаваць відарыс у фармаце %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Капіяваць усе ўкладкі на супрацьлеглую панэль"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Вылучыць усё з той жа назваю і пашырэннем"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Зняць вылучэнне з усяго з той жа назваю і пашырэннем"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Нататкі да выпуску"

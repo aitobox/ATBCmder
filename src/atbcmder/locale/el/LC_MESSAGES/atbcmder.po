@@ -14899,3 +14899,19 @@ msgstr "Δεν είναι δυνατή η αποθήκευση του '%s': η �
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Δεν είναι δυνατή η κωδικοποίηση της εικόνας ως %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Αντιγραφή όλων των καρτελών στο αντίθετο πάνελ"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Επιλογή όλων με το ίδιο όνομα και επέκταση"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Αποεπιλογή όλων με το ίδιο όνομα και επέκταση"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Σημειώσεις έκδοσης"

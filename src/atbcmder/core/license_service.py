@@ -35,6 +35,27 @@ C_RESULT_CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int32, ctypes.c_int32)
 C_REFRESH_CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int32)
 
 
+_mock_ignored_warned = False
+
+
+def _license_mock_env() -> str | None:
+    """Return ``ATB_LICENSE_MOCK`` only in development (unfrozen) runs.
+
+    Packaged builds must never let an environment variable override the
+    real license state, so the mock is ignored there (warned once).
+    """
+    global _mock_ignored_warned
+    value = os.environ.get("ATB_LICENSE_MOCK")
+    if not value:
+        return None
+    if getattr(sys, "frozen", False):
+        if not _mock_ignored_warned:
+            logger.warning("ATB_LICENSE_MOCK is ignored in packaged builds")
+            _mock_ignored_warned = True
+        return None
+    return value
+
+
 class LicenseService(QObject):
     """Singleton service managing application licensing and trial period."""
 
@@ -150,7 +171,7 @@ class LicenseService(QObject):
     def check(self) -> LicenseState:
         """Evaluate and return current licensing state."""
         # 1. Check environment variable mock (for testing/CI)
-        mock_env = os.environ.get("ATB_LICENSE_MOCK")
+        mock_env = _license_mock_env()
         if mock_env:
             try:
                 state = LicenseState[mock_env.strip().upper()]
@@ -250,7 +271,7 @@ class LicenseService(QObject):
 
     def refresh(self) -> None:
         """Refresh licensing status from Keychain / StoreKit."""
-        mock_env = os.environ.get("ATB_LICENSE_MOCK")
+        mock_env = _license_mock_env()
         if mock_env:
             old_state = self._current_state
             old_days = self._days_remaining

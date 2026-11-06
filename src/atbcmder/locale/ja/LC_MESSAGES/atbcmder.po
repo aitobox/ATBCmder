@@ -14375,3 +14375,19 @@ msgstr "「%s」を保存できません：対応していない画像形式で�
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "画像を %s 形式にエンコードできません。"
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "反対側のパネルへ全タブをコピー"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "同名・同一拡張子のファイルをすべて選択"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "同名・同一拡張子のファイルの選択をすべて解除"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "リリースノート"

@@ -14661,3 +14661,19 @@ msgstr "Kan ikke gemme '%s': billedformatet understøttes ikke."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Billedet kan ikke kodes som %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopier alle faner til modsat panel"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Marker alle med samme navn og udvidelse"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Afsmarker alle med samme navn og udvidelse"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Udgivelsesnoter"

@@ -14658,3 +14658,19 @@ msgstr "Kan ikkje lagre «%s»: biletformatet er ikkje støtta."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Kan ikkje koda biletet som %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopier alle faner til motsatt panel"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Marker alle med same namn og filending"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Avmarker alle med same namn og filending"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Versjonsmerknader"

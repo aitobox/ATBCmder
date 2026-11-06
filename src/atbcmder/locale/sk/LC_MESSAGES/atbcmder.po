@@ -14727,3 +14727,19 @@ msgstr "Súbor '%s' nemožno uložiť: nepodporovaný formát obrázka."
 #: src/atbcmder/ui/image_editor.py
 msgid "Cannot encode the image as %s."
 msgstr "Obrázok nemožno zakódovať do formátu %s."
+
+#: src/atbcmder/core/commands
+msgid "Copy All Tabs to Opposite Panel"
+msgstr "Kopírovať všetky karty do protiľahlého panelu"
+
+#: src/atbcmder/core/commands
+msgid "Select All with Same Name and Extension"
+msgstr "Vybrať všetko s rovnakým názvom a príponou"
+
+#: src/atbcmder/core/commands
+msgid "Unselect All with Same Name and Extension"
+msgstr "Odznačiť všetko s rovnakým názvom a príponou"
+
+#: src/atbcmder/core/commands
+msgid "Release Notes"
+msgstr "Poznámky k vydaniu"

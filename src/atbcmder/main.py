@@ -311,6 +311,10 @@ def main() -> None:
     from .ui.drag_helper import DragPayloadHelper
     # On startup: clean stale temp drag caches from previous runs
     DragPayloadHelper.cleanup_stale_caches()
+    # VFS files handed to external apps are kept until this process exits;
+    # purge copies left behind by previous (no longer running) instances.
+    from .core.vfs_temp import purge_stale_vfs_temp_dirs
+    purge_stale_vfs_temp_dirs()
     # On shutdown: register cleanup for this process
     atexit.register(DragPayloadHelper.cleanup_cache)
     app.aboutToQuit.connect(DragPayloadHelper.cleanup_cache)

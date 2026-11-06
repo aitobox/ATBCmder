@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -386,7 +387,8 @@ def _resolve_desktop_exec(desktop_file: str) -> str:
 def _find_app_windows(filepath: str) -> Optional[ExternalAppInfo]:
     """Use Windows shell associations to find the default app."""
     ext = Path(filepath).suffix.lower()
-    if not ext:
+    if not ext or not re.fullmatch(r"\.[\w-]+", ext):
+        # Reject exotic extensions (e.g. ``.x&calc``) before they reach cmd.exe
         return None
 
     try:

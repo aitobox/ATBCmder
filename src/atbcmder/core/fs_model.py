@@ -802,6 +802,7 @@ class FileSystemModel(QAbstractTableModel):
         self._filter_text: str = ""
         self._filter_options: QuickSearchOptions | None = None
         self._selected: set[int] = set()   # row indices
+        self._hidden_selected: list[FileEntry] = []  # selected but filtered out
         self._loader: DirectoryLoader | None = None
         self._loader_token: int = 0
         self._internal_is_loading_flag = False        # incremented on every new load
@@ -1217,6 +1218,7 @@ class FileSystemModel(QAbstractTableModel):
         self._last_attr_snapshot.clear()
         self._semantic_snapshot = None
         self._selected.clear()
+        self._hidden_selected = []
 
     def cleanup(self) -> None:
         self.shutdown()
@@ -1404,7 +1406,22 @@ class FileSystemModel(QAbstractTableModel):
         self._sort_col = column
         self._sort_order = order
         self.layoutAboutToBeChanged.emit()
+        old_entries = list(self._entries)
+        selected_objs = [old_entries[r] for r in self._selected if 0 <= r < len(old_entries)]
+        active_obj = old_entries[self._active_row] if 0 <= self._active_row < len(old_entries) else None
+        persistent = self.persistentIndexList()
+        persistent_objs = [old_entries[i.row()] if 0 <= i.row() < len(old_entries) else None for i in persistent]
         self._sort_entries()
+        # Selection/cursor are row numbers: remap them by entry identity.
+        new_row = {id(e): i for i, e in enumerate(self._entries)}
+        self._selected = {new_row[id(e)] for e in selected_objs if id(e) in new_row}
+        if active_obj is not None and id(active_obj) in new_row:
+            self._active_row = new_row[id(active_obj)]
+        if persistent:
+            self.changePersistentIndexList(persistent, [
+                self.index(new_row[id(o)], i.column()) if o is not None and id(o) in new_row else QModelIndex()
+                for i, o in zip(persistent, persistent_objs)
+            ])
         self.layoutChanged.emit()
 
     # ------------------------------------------------------------------
@@ -1517,6 +1534,7 @@ class FileSystemModel(QAbstractTableModel):
             self._nav_history.set_current(path)
         self._path = path
         self._selected.clear()
+        self._hidden_selected = []
         self._is_navigation = True
         self._is_path_navigation = True
         self.path_changed.emit(self._path)
@@ -1692,6 +1710,7 @@ class FileSystemModel(QAbstractTableModel):
         self._all_entries = list(entries)
         self._entries = list(entries)
         self._selected.clear()
+        self._hidden_selected = []
         self._active_row = 0 if entries else -1
         self._filter_text = ""
         self._semantic_query = query
@@ -1762,6 +1781,7 @@ class FileSystemModel(QAbstractTableModel):
         self._all_entries = list(entries)
         self._entries = list(entries)
         self._selected.clear()
+        self._hidden_selected = []
         self._active_row = 0 if entries else -1
         self._filter_text = ""
         self.endResetModel()
@@ -1887,6 +1907,7 @@ class FileSystemModel(QAbstractTableModel):
         else:
             if replace:
                 self._selected.clear()
+                self._hidden_selected = []
             else:
                 self._selected -= matched_rows
 
@@ -1933,6 +1954,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def deselect_all(self) -> None:
         self._selected.clear()
+        self._hidden_selected = []
         if hasattr(self, "_nav_history") and self._path:
             self._nav_history.save_selection(self._path, set())
         if self._entries:
@@ -2015,6 +2037,11 @@ class FileSystemModel(QAbstractTableModel):
         new_options = options or QuickSearchOptions.from_config(self._cfg)
         if self._filter_text != filter_text or getattr(self, "_filter_options", None) != new_options:
             active_name = self.active_entry_name()
+            # Selection survives filtering by identity: visible rows are
+            # remapped, hidden ones are parked and restored when shown again.
+            keep_ids = {id(e) for e in self._all_entries}
+            selected_objs = [self._entries[r] for r in self._selected if 0 <= r < len(self._entries)]
+            selected_objs += [e for e in self._hidden_selected if id(e) in keep_ids]
 
             self._filter_text = filter_text
             self._filter_options = new_options
@@ -2040,6 +2067,10 @@ class FileSystemModel(QAbstractTableModel):
                             break
                 if new_active_row < 0:
                     new_active_row = 0 if len(self._entries) > 0 else -1
+
+            new_row = {id(e): i for i, e in enumerate(self._entries)}
+            self._selected = {new_row[id(e)] for e in selected_objs if id(e) in new_row}
+            self._hidden_selected = [e for e in selected_objs if id(e) not in new_row]
 
             self.endResetModel()
 
@@ -2265,6 +2296,7 @@ class FileSystemModel(QAbstractTableModel):
         self._sort_entries()
         
         self._selected.clear()
+        self._hidden_selected = []
         new_active_row = -1
         for i, entry in enumerate(self._entries):
             if entry.name in selected_names:
@@ -2364,6 +2396,7 @@ class FileSystemModel(QAbstractTableModel):
                     self.index(len(self._entries) - 1, NUM_COLS - 1),
                 )
             self._selected.clear()
+            self._hidden_selected = []
             new_active_row = -1
             for i, entry in enumerate(self._entries):
                 if entry.name in selected_names:
@@ -2394,6 +2427,7 @@ class FileSystemModel(QAbstractTableModel):
 
             old_active_row = self._active_row
             self._selected.clear()
+            self._hidden_selected = []
             new_active_row = -1
             for i, entry in enumerate(self._entries):
                 if entry.name in selected_names:
@@ -2671,6 +2705,7 @@ class FileSystemModel(QAbstractTableModel):
         """Select entries whose path is in the given list of paths."""
         path_set = set(paths)
         self._selected.clear()
+        self._hidden_selected = []
         for i, entry in enumerate(self._entries):
             if entry.path in path_set:
                 self._selected.add(i)
@@ -2680,6 +2715,7 @@ class FileSystemModel(QAbstractTableModel):
 
     def restore_selection(self) -> None:
         self._selected.clear()
+        self._hidden_selected = []
         for i, entry in enumerate(self._entries):
             if entry.name in getattr(self, "_saved_selection", set()):
                 self._selected.add(i)

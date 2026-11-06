@@ -14675,3 +14675,19 @@ msgstr "УПОЗОРЕЊЕ: SSH кључ хоста '{host}' се не покл�
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Прескочено небезбедно удаљено име: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Грешка привеска кључева"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Сачуване лозинке није могуће прочитати из системског привеска кључева, па нису мењане да се не би обрисале. Откључајте привезак или дозволите приступ, па покушајте поново."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Лозинку није могуће сачувати у системски привезак кључева: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Сачуване пријаве у облак није могуће прочитати из системског привеска кључева, па нису мењане да се не би обрисале. Откључајте привезак или дозволите приступ, па покушајте поново."

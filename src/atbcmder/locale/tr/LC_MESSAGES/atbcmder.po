@@ -14686,3 +14686,19 @@ msgstr "UYARI: '{host}' için SSH ana bilgisayar anahtarı ~/.ssh/known_hosts do
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Güvenli olmayan uzak ad atlandı: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Anahtar Zinciri Hatası"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Kayıtlı parolalar sistem anahtar zincirinden okunamadı; silinmemeleri için değiştirilmediler. Anahtar zincirinin kilidini açın veya erişime izin verin, ardından yeniden deneyin."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Parola sistem anahtar zincirine kaydedilemedi: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Kayıtlı bulut oturum açma bilgileri sistem anahtar zincirinden okunamadı; silinmemeleri için değiştirilmediler. Anahtar zincirinin kilidini açın veya erişime izin verin, ardından yeniden deneyin."

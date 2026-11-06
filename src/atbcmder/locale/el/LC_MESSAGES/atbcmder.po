@@ -14867,3 +14867,19 @@ msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: το κλειδί κεντρικού υπο�
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Παραλείφθηκε μη ασφαλές απομακρυσμένο όνομα: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Σφάλμα κλειδοθήκης"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων κωδικών από την κλειδοθήκη του συστήματος, γι’ αυτό δεν τροποποιήθηκαν ώστε να μη διαγραφούν. Ξεκλειδώστε την κλειδοθήκη ή επιτρέψτε την πρόσβαση και δοκιμάστε ξανά."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του κωδικού στην κλειδοθήκη του συστήματος: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων συνδέσεων cloud από την κλειδοθήκη του συστήματος, γι’ αυτό δεν τροποποιήθηκαν ώστε να μη διαγραφούν. Ξεκλειδώστε την κλειδοθήκη ή επιτρέψτε την πρόσβαση και δοκιμάστε ξανά."

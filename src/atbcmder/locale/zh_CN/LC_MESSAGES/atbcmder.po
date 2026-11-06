@@ -14503,3 +14503,19 @@ msgstr "警告：主机“{host}”的 SSH 主机密钥与 ~/.ssh/known_hosts �
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "已跳过不安全的远程文件名：%s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "钥匙串错误"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "无法从系统钥匙串读取已保存的密码，为避免将其清空，本次未作任何修改。请解锁钥匙串或允许访问后重试。"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "无法将密码保存到系统钥匙串：%s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "无法从系统钥匙串读取已保存的云盘登录信息，为避免将其清空，本次未作任何修改。请解锁钥匙串或允许访问后重试。"

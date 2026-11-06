@@ -14331,3 +14331,19 @@ msgstr "경고: '{host}'의 SSH 호스트 키가 ~/.ssh/known_hosts에 저장된
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "안전하지 않은 원격 이름을 건너뛰었습니다: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "키체인 오류"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "시스템 키체인에서 저장된 암호를 읽을 수 없어, 지워지지 않도록 변경하지 않았습니다. 키체인 잠금을 해제하거나 접근을 허용한 뒤 다시 시도하세요."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "시스템 키체인에 암호를 저장하지 못했습니다: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "시스템 키체인에서 저장된 클라우드 로그인 정보를 읽을 수 없어, 지워지지 않도록 변경하지 않았습니다. 키체인 잠금을 해제하거나 접근을 허용한 뒤 다시 시도하세요."

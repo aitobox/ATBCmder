@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
 from ..vfs.registry import create_driver
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.cloud_auth import CloudAuthManager, get_client_credentials, is_placeholder_credential
-from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
+from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import tr
 
 
@@ -919,10 +919,14 @@ class NetworkConnectionDialog(QDialog):
             return
 
         existing = self.conn_manager.get_connection(cfg.label)
-        if existing:
-            self.conn_manager.update_connection(cfg.label, cfg)
-        else:
-            self.conn_manager.add_connection(cfg)
+        try:
+            if existing:
+                self.conn_manager.update_connection(cfg.label, cfg)
+            else:
+                self.conn_manager.add_connection(cfg)
+        except CredentialStoreError as e:
+            QMessageBox.warning(self, tr("Keychain Error"), str(e))
+            return
         QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
 
     def do_connect(self):

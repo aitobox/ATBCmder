@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
     QSizePolicy, QAbstractItemView,
 )
 
-from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
+from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
 from ..vfs.cloud_auth import CloudAuthManager
@@ -410,7 +410,10 @@ class ConnectionManagerDialog(QDialog):
             counter += 1
         import dataclasses
         dup = dataclasses.replace(conn, label=label)
-        self._cm.add_connection(dup)
+        try:
+            self._cm.add_connection(dup)
+        except CredentialStoreError as e:
+            self._warn_credential_error(e)
         self._populate_list(select_label=label)
 
     def _on_delete(self) -> None:
@@ -426,10 +429,16 @@ class ConnectionManagerDialog(QDialog):
             return
         if self._current_label in self._edit._working_passwords:
             del self._edit._working_passwords[self._current_label]
-        self._cm.delete_connection(self._current_label)
+        try:
+            self._cm.delete_connection(self._current_label)
+        except CredentialStoreError as e:
+            self._warn_credential_error(e)
         self._current_label = None
         self._is_new = False
         self._populate_list()
+
+    def _warn_credential_error(self, error: CredentialStoreError) -> None:
+        QMessageBox.warning(self, tr("Keychain Error"), str(error))
 
     def _validate_config(self, cfg: ConnectionConfig) -> bool:
         if cfg.scheme in ("gdrive", "dropbox"):
@@ -462,6 +471,7 @@ class ConnectionManagerDialog(QDialog):
             return False
         if cfg.password:
             self._edit._working_passwords[cfg.label] = cfg.password
+        cred_error: Optional[CredentialStoreError] = None
         if self._is_new:
             if self._cm.get_connection(cfg.label) is not None:
                 QMessageBox.warning(
@@ -469,7 +479,10 @@ class ConnectionManagerDialog(QDialog):
                     tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
                 )
                 return False
-            self._cm.add_connection(cfg)
+            try:
+                self._cm.add_connection(cfg)
+            except CredentialStoreError as e:
+                cred_error = e
             self._is_new = False
             self._current_label = cfg.label
         else:
@@ -486,10 +499,15 @@ class ConnectionManagerDialog(QDialog):
                     return False
                 if old_label in self._edit._working_passwords:
                     self._edit._working_passwords[cfg.label] = self._edit._working_passwords.pop(old_label)
-            self._cm.update_connection(old_label or cfg.label, cfg)
+            try:
+                self._cm.update_connection(old_label or cfg.label, cfg)
+            except CredentialStoreError as e:
+                cred_error = e
             self._current_label = cfg.label
         self._populate_list(select_label=self._current_label)
-        if show_message:
+        if cred_error is not None:
+            self._warn_credential_error(cred_error)
+        elif show_message:
             QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
         return True
 

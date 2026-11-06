@@ -14820,3 +14820,19 @@ msgstr "AVISO: a chave de anfitrião SSH de '{host}' não corresponde à guardad
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Nome remoto inseguro ignorado: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Erro do porta-chaves"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Não foi possível ler as palavras-passe guardadas do porta-chaves do sistema, por isso não foram alteradas para evitar apagá-las. Desbloqueie o porta-chaves ou permita o acesso e tente novamente."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Não foi possível guardar a palavra-passe no porta-chaves do sistema: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Não foi possível ler os inícios de sessão na nuvem guardados do porta-chaves do sistema, por isso não foram alterados para evitar apagá-los. Desbloqueie o porta-chaves ou permita o acesso e tente novamente."

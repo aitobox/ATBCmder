@@ -14864,3 +14864,19 @@ msgstr "ADVERTENCIA: la clave de host SSH de '{host}' no coincide con la guardad
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Se omitió un nombre remoto no seguro: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Error del llavero"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "No se pudieron leer las contraseñas guardadas del llavero del sistema, así que no se modificaron para no borrarlas. Desbloquee el llavero o permita el acceso e inténtelo de nuevo."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "No se pudo guardar la contraseña en el llavero del sistema: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "No se pudieron leer los inicios de sesión en la nube guardados del llavero del sistema, así que no se modificaron para no borrarlos. Desbloquee el llavero o permita el acceso e inténtelo de nuevo."

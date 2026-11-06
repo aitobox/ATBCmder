@@ -14918,3 +14918,19 @@ msgstr "WARNUNG: Der SSH-Hostschlüssel für '{host}' stimmt nicht mit dem in ~/
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Unsicherer entfernter Name übersprungen: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Schlüsselbundfehler"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Gespeicherte Passwörter konnten nicht aus dem System-Schlüsselbund gelesen werden. Sie wurden daher nicht geändert, damit sie nicht gelöscht werden. Entsperren Sie den Schlüsselbund oder erlauben Sie den Zugriff und versuchen Sie es erneut."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Das Passwort konnte nicht im System-Schlüsselbund gespeichert werden: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Gespeicherte Cloud-Anmeldungen konnten nicht aus dem System-Schlüsselbund gelesen werden. Sie wurden daher nicht geändert, damit sie nicht gelöscht werden. Entsperren Sie den Schlüsselbund oder erlauben Sie den Zugriff und versuchen Sie es erneut."

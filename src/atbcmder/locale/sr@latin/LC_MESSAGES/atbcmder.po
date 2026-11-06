@@ -14667,3 +14667,19 @@ msgstr "UPOZORENJE: SSH ključ hosta '{host}' se ne poklapa sa ključem sačuvan
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Preskočeno nebezbedno udaljeno ime: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Greška priveska ključeva"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Sačuvane lozinke nije moguće pročitati iz sistemskog priveska ključeva, pa nisu menjane da se ne bi obrisale. Otključajte privezak ili dozvolite pristup, pa pokušajte ponovo."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Lozinku nije moguće sačuvati u sistemski privezak ključeva: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Sačuvane prijave u oblak nije moguće pročitati iz sistemskog priveska ključeva, pa nisu menjane da se ne bi obrisale. Otključajte privezak ili dozvolite pristup, pa pokušajte ponovo."

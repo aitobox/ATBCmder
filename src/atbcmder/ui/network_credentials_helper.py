@@ -7,13 +7,14 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from ..vfs.base_network import parse_vfs_url
-from ..vfs.connection_manager import ConnectionConfig, ConnectionManager
+from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.session_cache import VFSSessionCache
 from ..vfs.vfs_manager import _resolve_password, DEFAULT_PORTS
 from .network_password_dialog import NetworkPasswordDialog
+from ..core.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -127,6 +128,12 @@ def resolve_or_prompt_network_credentials(
             password=entered_password,
             save_password=True,
         )
-        cm.update_connection(matched_conn.label, updated_conn)
+        try:
+            cm.update_connection(matched_conn.label, updated_conn)
+        except CredentialStoreError as e:
+            # The password is still cached for this session; tell the user it
+            # was not remembered instead of failing silently.
+            logger.error("Could not remember network password: %s", e)
+            QMessageBox.warning(parent, tr("Keychain Error"), str(e))
 
     return True, target_uri

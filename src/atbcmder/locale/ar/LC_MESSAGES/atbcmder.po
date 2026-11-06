@@ -11811,3 +11811,19 @@ msgstr "تحذير: مفتاح المضيف SSH للخادم '{host}' لا يط�
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "تم تخطي اسم بعيد غير آمن: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "خطأ في سلسلة المفاتيح"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "تعذّرت قراءة كلمات المرور المحفوظة من سلسلة مفاتيح النظام، لذا لم تُعدَّل حتى لا تُمحى. افتح سلسلة المفاتيح أو اسمح بالوصول، ثم حاول مجددًا."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "تعذّر حفظ كلمة المرور في سلسلة مفاتيح النظام: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "تعذّرت قراءة تسجيلات الدخول السحابية المحفوظة من سلسلة مفاتيح النظام، لذا لم تُعدَّل حتى لا تُمحى. افتح سلسلة المفاتيح أو اسمح بالوصول، ثم حاول مجددًا."

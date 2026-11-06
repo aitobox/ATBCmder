@@ -14794,3 +14794,19 @@ msgstr "ATENCIÓ: la clau d'amfitrió SSH de '{host}' no coincideix amb la desad
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "S'ha omès un nom remot no segur: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Error del clauer"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "No s'han pogut llegir les contrasenyes desades del clauer del sistema, de manera que no s'han modificat per no esborrar-les. Desbloquegeu el clauer o permeteu-hi l'accés i torneu-ho a provar."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "No s'ha pogut desar la contrasenya al clauer del sistema: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "No s'han pogut llegir els inicis de sessió al núvol desats del clauer del sistema, de manera que no s'han modificat per no esborrar-los. Desbloquegeu el clauer o permeteu-hi l'accés i torneu-ho a provar."

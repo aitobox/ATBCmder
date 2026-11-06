@@ -14753,3 +14753,19 @@ msgstr "FIGYELEM: a(z) '{host}' SSH-gazdagépkulcsa nem egyezik a ~/.ssh/known_h
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Nem biztonságos távoli név kihagyva: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Kulcskarika-hiba"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "A mentett jelszavakat nem sikerült beolvasni a rendszer kulcskarikájából, ezért nem módosultak, hogy ne törlődjenek. Oldja fel a kulcskarikát vagy engedélyezze a hozzáférést, majd próbálja újra."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Nem sikerült menteni a jelszót a rendszer kulcskarikájába: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "A mentett felhőbejelentkezéseket nem sikerült beolvasni a rendszer kulcskarikájából, ezért nem módosultak, hogy ne törlődjenek. Oldja fel a kulcskarikát vagy engedélyezze a hozzáférést, majd próbálja újra."

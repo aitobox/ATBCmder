@@ -231,22 +231,38 @@ class CloudAuthManager:
         with _cloud_tokens_lock:
             try:
                 raw_json = keyring.get_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
-                if raw_json:
-                    _cloud_tokens_cache = json.loads(raw_json)
-                    return _cloud_tokens_cache
+                loaded = json.loads(raw_json) if raw_json else {}
+                if not isinstance(loaded, dict):
+                    raise ValueError("token blob is not a JSON object")
             except Exception as ex:
+                # Leave the cache unloaded so _save_all_tokens refuses to
+                # overwrite the real blob with this empty placeholder.
                 logger.error("Failed to load VFS cloud tokens from keyring: %s", ex)
-        _cloud_tokens_cache = {}
-        return _cloud_tokens_cache
+                _cloud_tokens_cache = None
+                return {}
+            _cloud_tokens_cache = loaded
+            return _cloud_tokens_cache
 
     @classmethod
     def _save_all_tokens(cls, tokens: dict[str, str]) -> None:
+        """Persist the aggregate token blob.
+
+        Raises :class:`RuntimeError` if the blob was never read successfully,
+        because writing *tokens* would erase every other saved account.
+        """
         global _cloud_tokens_cache
-        _cloud_tokens_cache = dict(tokens)
         if not HAS_KEYRING:
+            _cloud_tokens_cache = dict(tokens)
             return
         to_persist = {k: v for k, v in tokens.items() if v}
         with _cloud_tokens_lock:
+            if _cloud_tokens_cache is None:
+                raise RuntimeError(tr(
+                    "Saved cloud sign-ins could not be read from the system keychain, "
+                    "so they were not changed to avoid erasing them. "
+                    "Unlock the keychain or allow access, then try again."
+                ))
+            _cloud_tokens_cache = dict(tokens)
             if not to_persist:
                 try:
                     keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
@@ -304,7 +320,12 @@ class CloudAuthManager:
                 if old_token:
                     tokens = dict(self._load_all_tokens())
                     tokens[token_id] = old_token
-                    self._save_all_tokens(tokens)
+                    try:
+                        self._save_all_tokens(tokens)
+                    except Exception as ex:
+                        # Keep the legacy item; migration is retried next time.
+                        logger.error("Deferred legacy cloud token migration: %s", ex)
+                        return old_token
                     try:
                         keyring.delete_password(KEYRING_SERVICE, legacy_key)
                     except Exception:

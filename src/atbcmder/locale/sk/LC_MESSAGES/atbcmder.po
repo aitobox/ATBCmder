@@ -14695,3 +14695,19 @@ msgstr "UPOZORNENIE: SSH kľúč hostiteľa '{host}' sa nezhoduje s kľúčom ul
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Preskočený nebezpečný vzdialený názov: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Chyba kľúčenky"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Uložené heslá sa nepodarilo prečítať zo systémovej kľúčenky, preto neboli zmenené, aby sa nevymazali. Odomknite kľúčenku alebo povoľte prístup a skúste to znova."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Heslo sa nepodarilo uložiť do systémovej kľúčenky: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Uložené cloudové prihlásenia sa nepodarilo prečítať zo systémovej kľúčenky, preto neboli zmenené, aby sa nevymazali. Odomknite kľúčenku alebo povoľte prístup a skúste to znova."

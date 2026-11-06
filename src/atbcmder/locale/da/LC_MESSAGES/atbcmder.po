@@ -14629,3 +14629,19 @@ msgstr "ADVARSEL: SSH-værtsnøglen for '{host}' svarer ikke til nøglen gemt i 
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Usikkert fjernnavn sprunget over: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Nøgleringsfejl"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Gemte adgangskoder kunne ikke læses fra systemets nøglering, så de blev ikke ændret for ikke at slette dem. Lås nøgleringen op eller giv adgang, og prøv igen."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Adgangskoden kunne ikke gemmes i systemets nøglering: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Gemte cloud-logins kunne ikke læses fra systemets nøglering, så de blev ikke ændret for ikke at slette dem. Lås nøgleringen op eller giv adgang, og prøv igen."

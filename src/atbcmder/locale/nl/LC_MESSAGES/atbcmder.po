@@ -14792,3 +14792,19 @@ msgstr "WAARSCHUWING: de SSH-hostsleutel van '{host}' komt niet overeen met de s
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Onveilige externe naam overgeslagen: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Sleutelhangerfout"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Opgeslagen wachtwoorden konden niet uit de systeemsleutelhanger worden gelezen en zijn daarom niet gewijzigd, zodat ze niet worden gewist. Ontgrendel de sleutelhanger of sta toegang toe en probeer het opnieuw."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Kan het wachtwoord niet in de systeemsleutelhanger opslaan: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Opgeslagen cloudaanmeldingen konden niet uit de systeemsleutelhanger worden gelezen en zijn daarom niet gewijzigd, zodat ze niet worden gewist. Ontgrendel de sleutelhanger of sta toegang toe en probeer het opnieuw."

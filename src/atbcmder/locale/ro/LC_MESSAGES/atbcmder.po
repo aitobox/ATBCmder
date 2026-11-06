@@ -14765,3 +14765,19 @@ msgstr "AVERTISMENT: cheia de gazdă SSH pentru '{host}' nu corespunde cu cea sa
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "S-a omis un nume la distanță nesigur: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Eroare a portchei-ului"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Parolele salvate nu au putut fi citite din portcheiul sistemului, așa că nu au fost modificate, pentru a nu fi șterse. Deblocați portcheiul sau permiteți accesul, apoi încercați din nou."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Parola nu a putut fi salvată în portcheiul sistemului: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Autentificările cloud salvate nu au putut fi citite din portcheiul sistemului, așa că nu au fost modificate, pentru a nu fi șterse. Deblocați portcheiul sau permiteți accesul, apoi încercați din nou."

@@ -14914,3 +14914,19 @@ msgstr "AVERTISSEMENT : la clé d'hôte SSH de '{host}' ne correspond pas à cel
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Nom distant dangereux ignoré : %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Erreur du trousseau"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Impossible de lire les mots de passe enregistrés dans le trousseau du système ; ils n'ont donc pas été modifiés afin de ne pas les effacer. Déverrouillez le trousseau ou autorisez l'accès, puis réessayez."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Impossible d'enregistrer le mot de passe dans le trousseau du système : %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Impossible de lire les connexions cloud enregistrées dans le trousseau du système ; elles n'ont donc pas été modifiées afin de ne pas les effacer. Déverrouillez le trousseau ou autorisez l'accès, puis réessayez."

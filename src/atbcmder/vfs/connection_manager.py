@@ -26,11 +26,36 @@ def _keyring() -> Any:
     import keyring
     return keyring
 
+from atbcmder.core.i18n import tr
 from atbcmder.vfs.vfs_config import VFSConfig
 
 
 KEYRING_SERVICE = "ATBCmder_VFS"
 _keyring_lock = threading.RLock()
+
+
+def _is_password_missing(exc: BaseException) -> bool:
+    """True if *exc* is keyring's "nothing to delete" error."""
+    try:
+        from keyring.errors import PasswordDeleteError
+    except ImportError:
+        return False
+    return isinstance(exc, PasswordDeleteError)
+
+
+class CredentialStoreError(RuntimeError):
+    """Saved credentials could not be read from or written to the OS keychain.
+
+    The message is translated and suitable for showing to the user.
+    """
+
+
+def _unreadable_store_error() -> CredentialStoreError:
+    return CredentialStoreError(tr(
+        "Saved passwords could not be read from the system keychain, "
+        "so they were not changed to avoid erasing them. "
+        "Unlock the keychain or allow access, then try again."
+    ))
 
 
 @dataclass
@@ -71,10 +96,12 @@ class ConnectionManager:
 
     _connections: list[ConnectionConfig] = field(default_factory=list)
     _passwords_cache: Optional[dict] = field(default=None, init=False, repr=False)
+    _passwords_read_failed: bool = field(default=False, init=False, repr=False)
 
     def __init__(self) -> None:
         self._connections = []
         self._passwords_cache = None
+        self._passwords_read_failed = False
         self.load()
 
     # --- persistence ---------------------------------------------------------
@@ -128,8 +155,14 @@ class ConnectionManager:
                     migrated = True
 
             if migrated:
-                self._save_all_passwords(pwds)
-                self.save()
+                try:
+                    self._save_all_passwords(pwds)
+                except CredentialStoreError as e:
+                    # Keep the plaintext copy in the XML until it is safely in
+                    # the keychain; migration is retried on the next load.
+                    logger.error("Deferred client credential migration: %s", e)
+                else:
+                    self.save()
 
     def save(self) -> None:
         """Persist connections to VFSConfig, ensuring secrets are never saved in plaintext."""
@@ -170,10 +203,12 @@ class ConnectionManager:
         """Update an existing connection by label."""
         for i, existing in enumerate(self._connections):
             if existing.label == label:
-                if label != conn.label:
-                    self._delete_password(label)
+                # Persist the metadata first so a keychain failure below
+                # (raised as CredentialStoreError) cannot leave it half-updated.
                 self._connections[i] = conn
                 self.save()
+                if label != conn.label:
+                    self._delete_password(label)
                 self._save_credentials(conn)
                 return True
         return False
@@ -189,6 +224,12 @@ class ConnectionManager:
         return False
 
     def _load_all_passwords(self, force_reload: bool = False) -> dict:
+        """Return the aggregate password blob from the keychain (cached).
+
+        A failed read (locked keychain, access denied, corrupt JSON) returns a
+        throw-away empty dict and leaves the cache *unloaded*, so a later
+        :meth:`_save_all_passwords` cannot overwrite the real blob with it.
+        """
         if not HAS_KEYRING:
             return {}
         if not force_reload and self._passwords_cache is not None:
@@ -196,26 +237,44 @@ class ConnectionManager:
         with _keyring_lock:
             try:
                 pwd_json = _keyring().get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
-                if pwd_json:
-                    self._passwords_cache = json.loads(pwd_json)
-                    return self._passwords_cache
+                loaded = json.loads(pwd_json) if pwd_json else {}
+                if not isinstance(loaded, dict):
+                    raise ValueError("password blob is not a JSON object")
             except Exception as e:
-                logger.error(f"Failed to load VFS passwords from keyring: {e}")
-        self._passwords_cache = {}
-        return self._passwords_cache
+                logger.error("Failed to load VFS passwords from keyring: %s", e)
+                self._passwords_cache = None
+                self._passwords_read_failed = True
+                return {}
+            self._passwords_cache = loaded
+            self._passwords_read_failed = False
+            return self._passwords_cache
 
     def _save_all_passwords(self, pwds: dict) -> None:
-        self._passwords_cache = pwds
+        """Persist the aggregate password blob.
+
+        Raises :class:`CredentialStoreError` when the blob was never read
+        successfully (writing would erase every other saved secret) or when the
+        keychain write itself fails.
+        """
         if not HAS_KEYRING:
+            self._passwords_cache = pwds
             return
         with _keyring_lock:
+            if self._passwords_cache is None:
+                raise _unreadable_store_error()
+            self._passwords_cache = pwds
             try:
                 if not pwds:
                     _keyring().delete_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 else:
                     _keyring().set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(pwds))
             except Exception as e:
-                logger.error(f"Failed to save VFS passwords to keyring: {e}")
+                if not pwds and _is_password_missing(e):
+                    return
+                logger.error("Failed to save VFS passwords to keyring: %s", e)
+                raise CredentialStoreError(
+                    tr("Failed to save the password to the system keychain: %s") % e
+                ) from e
 
     def get_password(self, label: str) -> str:
         """Fetch password for a given connection label lazily."""
@@ -309,6 +368,8 @@ class ConnectionManager:
         if not HAS_KEYRING:
             return
         pwds = self._load_all_passwords()
+        if self._passwords_cache is None:
+            raise _unreadable_store_error()
         if label in pwds:
             del pwds[label]
             self._save_all_passwords(pwds)

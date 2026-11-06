@@ -14626,3 +14626,19 @@ msgstr "ÅTVARING: SSH-vertsnøkkelen for '{host}' samsvarar ikkje med nøkkelen
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Hoppa over usikkert eksternt namn: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Nøkkelringfeil"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Lagra passord kunne ikkje lesast frå nøkkelringen til systemet, så dei vart ikkje endra for å unngå at dei vert sletta. Lås opp nøkkelringen eller gje tilgang, og prøv igjen."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Kunne ikkje lagre passordet i nøkkelringen til systemet: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Lagra skypåloggingar kunne ikkje lesast frå nøkkelringen til systemet, så dei vart ikkje endra for å unngå at dei vert sletta. Lås opp nøkkelringen eller gje tilgang, og prøv igjen."

@@ -14709,3 +14709,19 @@ msgstr "УВАГА: SSH-ключ вузла '{host}' не супадае з кл
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Прапушчана небяспечная аддаленая назва: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Памылка сховішча ключоў"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Не ўдалося прачытаць захаваныя паролі з сістэмнага сховішча ключоў, таму яны не змяняліся, каб не страціць іх. Разблакуйце сховішча або дазвольце доступ і паспрабуйце зноў."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Не ўдалося захаваць пароль у сістэмным сховішчы ключоў: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Не ўдалося прачытаць захаваныя ўваходы ў воблака з сістэмнага сховішча ключоў, таму яны не змяняліся, каб не страціць іх. Разблакуйце сховішча або дазвольце доступ і паспрабуйце зноў."

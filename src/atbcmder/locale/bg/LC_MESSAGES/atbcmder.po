@@ -14776,3 +14776,19 @@ msgstr "ВНИМАНИЕ: SSH ключът на хоста '{host}' не съв�
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Пропуснато опасно отдалечено име: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Грешка в ключодържателя"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Запазените пароли не можаха да бъдат прочетени от системния ключодържател, затова не бяха променени, за да не бъдат изтрити. Отключете ключодържателя или разрешете достъп и опитайте отново."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Паролата не можа да бъде запазена в системния ключодържател: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Запазените облачни вписвания не можаха да бъдат прочетени от системния ключодържател, затова не бяха променени, за да не бъдат изтрити. Отключете ключодържателя или разрешете достъп и опитайте отново."

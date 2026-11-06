@@ -14768,3 +14768,19 @@ msgstr "OSTRZEŻENIE: klucz hosta SSH dla '{host}' nie zgadza się z kluczem zap
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Pominięto niebezpieczną nazwę zdalną: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Błąd pęku kluczy"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Nie udało się odczytać zapisanych haseł z systemowego pęku kluczy, dlatego nie zostały zmienione, aby ich nie usunąć. Odblokuj pęk kluczy lub zezwól na dostęp i spróbuj ponownie."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Nie udało się zapisać hasła w systemowym pęku kluczy: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Nie udało się odczytać zapisanych logowań do chmury z systemowego pęku kluczy, dlatego nie zostały zmienione, aby ich nie usunąć. Odblokuj pęk kluczy lub zezwól na dostęp i spróbuj ponownie."

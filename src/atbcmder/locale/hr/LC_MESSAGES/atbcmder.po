@@ -14689,3 +14689,19 @@ msgstr "UPOZORENJE: SSH ključ poslužitelja '{host}' ne odgovara ključu spreml
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "Preskočen nesiguran udaljeni naziv: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "Pogreška privjeska ključeva"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Spremljene lozinke nije moguće pročitati iz sustavnog privjeska ključeva pa nisu mijenjane kako se ne bi izbrisale. Otključajte privjesak ili dopustite pristup pa pokušajte ponovno."
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "Lozinku nije moguće spremiti u sustavni privjesak ključeva: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "Spremljene prijave u oblak nije moguće pročitati iz sustavnog privjeska ključeva pa nisu mijenjane kako se ne bi izbrisale. Otključajte privjesak ili dopustite pristup pa pokušajte ponovno."

@@ -14343,3 +14343,19 @@ msgstr "警告: '{host}' の SSH ホスト鍵が ~/.ssh/known_hosts に保存さ
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "安全でないリモート名をスキップしました: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "キーチェーンのエラー"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "システムのキーチェーンから保存済みのパスワードを読み取れなかったため、消去を防ぐために変更していません。キーチェーンのロックを解除するかアクセスを許可してから、もう一度お試しください。"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "システムのキーチェーンにパスワードを保存できませんでした: %s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "システムのキーチェーンから保存済みのクラウドのサインイン情報を読み取れなかったため、消去を防ぐために変更していません。キーチェーンのロックを解除するかアクセスを許可してから、もう一度お試しください。"

@@ -14380,3 +14380,19 @@ msgstr "警告：主機「{host}」的 SSH 主機金鑰與 ~/.ssh/known_hosts �
 #: src/atbcmder/vfs/network_transfer.py
 msgid "Skipped unsafe remote name: %s"
 msgstr "已略過不安全的遠端檔名：%s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Keychain Error"
+msgstr "鑰匙圈錯誤"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved passwords could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "無法從系統鑰匙圈讀取已儲存的密碼，為避免將其清除，這次未做任何變更。請解鎖鑰匙圈或允許存取後再試一次。"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Failed to save the password to the system keychain: %s"
+msgstr "無法將密碼儲存到系統鑰匙圈：%s"
+
+#: src/atbcmder/vfs/connection_manager.py
+msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
+msgstr "無法從系統鑰匙圈讀取已儲存的雲端登入資訊，為避免將其清除，這次未做任何變更。請解鎖鑰匙圈或允許存取後再試一次。"

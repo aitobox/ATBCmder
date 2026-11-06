@@ -14783,3 +14783,79 @@ msgstr "Εντοπίστηκε κύκλος συμβολικών συνδέσμ�
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Δεν είναι δυνατή η μετονομασία του υπάρχοντος προορισμού '%s': %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Απορρίφθηκε η λήψη της ενημέρωσης μέσω μη ασφαλούς σύνδεσης: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Το αρχείο αθροίσματος ελέγχου της ενημέρωσης δεν είναι έγκυρο."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Η ενημέρωση υπερβαίνει το μέγιστο επιτρεπόμενο μέγεθος."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Η λήψη δεν ολοκληρώθηκε. Δοκιμάστε ξανά."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Η ενημέρωση που λήφθηκε είναι κατεστραμμένη ή έχει αλλοιωθεί (το άθροισμα ελέγχου δεν ταιριάζει)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Η ενημέρωση δεν είναι σωστά υπογεγραμμένη και δεν εγκαταστάθηκε."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Η ενημέρωση απορρίφθηκε από το macOS Gatekeeper και δεν εγκαταστάθηκε."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Η ενημέρωση είναι υπογεγραμμένη από μη αναμενόμενο προγραμματιστή (%s) και δεν εγκαταστάθηκε."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Δεν ήταν δυνατό το άνοιγμα της εικόνας δίσκου της ενημέρωσης."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Δεν ήταν δυνατή η αντιγραφή της ενημέρωσης στο %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Δεν ήταν δυνατή η αντικατάσταση της εγκατεστημένης εφαρμογής: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Το αρχείο ενημέρωσης που λήφθηκε λείπει: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "Το ATBCmder.app δεν βρέθηκε στην εικόνα δίσκου της ενημέρωσης."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Η εγκατάσταση της ενημέρωσης απέτυχε: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Το όνομα αρχείου της ενημέρωσης δεν είναι έγκυρο."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Επαλήθευση και εγκατάσταση της ενημέρωσης…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Απαιτείται χειροκίνητη εγκατάσταση"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Η ενημέρωση άνοιξε. Ολοκληρώστε την εγκατάσταση χειροκίνητα."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Το αρχείο που λήφθηκε διατηρήθηκε στο: %s"

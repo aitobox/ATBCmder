@@ -14681,3 +14681,79 @@ msgstr "Ciclu de legături simbolice detectat, '%s' este omis"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Ținta existentă '%s' nu poate fi redenumită: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Descărcarea actualizării printr-o conexiune nesecurizată a fost refuzată: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Fișierul cu suma de control a actualizării nu este valid."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Actualizarea depășește dimensiunea maximă permisă."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Descărcarea este incompletă. Încercați din nou."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Actualizarea descărcată este deteriorată sau a fost modificată (suma de control nu corespunde)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Actualizarea nu este semnată corect și nu a fost instalată."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Actualizarea a fost respinsă de macOS Gatekeeper și nu a fost instalată."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Actualizarea este semnată de un dezvoltator neașteptat (%s) și nu a fost instalată."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Imaginea de disc a actualizării nu a putut fi deschisă."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Actualizarea nu a putut fi copiată în %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Aplicația instalată nu a putut fi înlocuită: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Fișierul de actualizare descărcat lipsește: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "ATBCmder.app nu a fost găsit în imaginea de disc a actualizării."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Instalarea actualizării a eșuat: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Numele fișierului de actualizare nu este valid."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Se verifică și se instalează actualizarea…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Este necesară instalarea manuală"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Actualizarea a fost deschisă. Finalizați instalarea manual."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Fișierul descărcat a fost păstrat în: %s"

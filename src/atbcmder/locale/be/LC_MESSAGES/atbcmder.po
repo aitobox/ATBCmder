@@ -14625,3 +14625,79 @@ msgstr "Выяўлены цыкл сімвалічных спасылак, '%s' 
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Немагчыма перайменаваць існуючую мэту '%s': %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Спампоўка абнаўлення праз неабароненае злучэнне адхілена: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Файл кантрольнай сумы абнаўлення несапраўдны."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Памер абнаўлення перавышае дапушчальны максімум."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Спампоўка не завершана. Паспрабуйце яшчэ раз."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Спампаванае абнаўленне пашкоджана або падроблена (кантрольная сума не супадае)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Абнаўленне падпісана няправільна і не было ўсталявана."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Абнаўленне адхілена macOS Gatekeeper і не было ўсталявана."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Абнаўленне падпісана нечаканым распрацоўшчыкам (%s) і не было ўсталявана."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Не ўдалося адкрыць вобраз дыска абнаўлення."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Не ўдалося скапіяваць абнаўленне ў %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Не ўдалося замяніць усталяваную праграму: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Спампаваны файл абнаўлення адсутнічае: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "У вобразе дыска абнаўлення не знойдзена ATBCmder.app."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Не ўдалося ўсталяваць абнаўленне: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Недапушчальная назва файла абнаўлення."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Праверка і ўсталёўка абнаўлення…"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Патрабуецца ручная ўсталёўка"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Абнаўленне адкрыта. Завяршыце ўсталёўку ўручную."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Спампаваны файл захаваны ў: %s"

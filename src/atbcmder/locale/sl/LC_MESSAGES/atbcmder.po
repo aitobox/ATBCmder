@@ -14605,3 +14605,79 @@ msgstr "Zaznan je cikel simbolnih povezav, '%s' je preskočen"
 #: src/atbcmder/core/file_ops.py
 msgid "Cannot rename existing target '%s': %s"
 msgstr "Obstoječega cilja '%s' ni mogoče preimenovati: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Refusing to download update over an insecure connection: %s"
+msgstr "Prenos posodobitve prek nezavarovane povezave je bil zavrnjen: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update checksum file is invalid."
+msgstr "Datoteka s kontrolno vsoto posodobitve ni veljavna."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is larger than the allowed maximum size."
+msgstr "Posodobitev presega največjo dovoljeno velikost."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The download was incomplete. Please try again."
+msgstr "Prenos ni bil dokončan. Poskusite znova."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update is corrupted or has been tampered with (checksum mismatch)."
+msgstr "Prenesena posodobitev je poškodovana ali spremenjena (kontrolna vsota se ne ujema)."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is not correctly signed and was not installed."
+msgstr "Posodobitev ni pravilno podpisana in ni bila nameščena."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update was rejected by macOS Gatekeeper and was not installed."
+msgstr "Posodobitev je zavrnil macOS Gatekeeper in ni bila nameščena."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The update is signed by an unexpected developer (%s) and was not installed."
+msgstr "Posodobitev je podpisal nepričakovan razvijalec (%s) in ni bila nameščena."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not open the update disk image."
+msgstr "Slike diska posodobitve ni mogoče odpreti."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not copy the update into %s."
+msgstr "Posodobitve ni mogoče kopirati v %s."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Could not replace the installed application: %s"
+msgstr "Nameščenega programa ni mogoče zamenjati: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "The downloaded update file is missing: %s"
+msgstr "Prenesena datoteka posodobitve manjka: %s"
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "ATBCmder.app was not found in the update disk image."
+msgstr "V sliki diska posodobitve ni mogoče najti ATBCmder.app."
+
+#: src/atbcmder/core/upgrade_manager.py
+msgid "Installing the update failed: %s"
+msgstr "Namestitev posodobitve ni uspela: %s"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update file name is invalid."
+msgstr "Ime datoteke posodobitve ni veljavno."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Verifying and installing update..."
+msgstr "Preverjanje in nameščanje posodobitve …"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "Manual Installation Required"
+msgstr "Potrebna je ročna namestitev"
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The update has been opened. Please complete the installation manually."
+msgstr "Posodobitev je odprta. Namestitev dokončajte ročno."
+
+#: src/atbcmder/ui/upgrade_dialog.py
+msgid "The downloaded file was kept at: %s"
+msgstr "Prenesena datoteka je shranjena v: %s"

@@ -87,6 +87,30 @@ class NavigationHistory(QObject):
         self.history_changed.emit()
         return self._current
 
+    # --- transactional support (used to roll back failed navigations) ---
+
+    def snapshot(self) -> tuple[list[str], list[str], Optional[str]]:
+        """Return the back stack, forward stack and current path."""
+        return list(self._back_stack), list(self._forward_stack), self._current
+
+    def restore(self, snap: tuple[list[str], list[str], Optional[str]]) -> None:
+        """Restore a state previously returned by :meth:`snapshot`."""
+        back, forward, current = snap
+        self._back_stack = list(back)
+        self._forward_stack = list(forward)
+        self._current = current
+        self.history_changed.emit()
+
+    def discard(self, path: str) -> None:
+        """Drop *path* (e.g. a directory that no longer opens) from back/forward stacks."""
+        back = [p for p in self._back_stack if p != path]
+        forward = [p for p in self._forward_stack if p != path]
+        if back == self._back_stack and forward == self._forward_stack:
+            return
+        self._back_stack = back
+        self._forward_stack = forward
+        self.history_changed.emit()
+
     # --- query ---
 
     def can_go_back(self) -> bool:

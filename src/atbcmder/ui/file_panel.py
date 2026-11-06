@@ -3105,13 +3105,21 @@ class FilePanel(QWidget):
         if is_sandboxed() and is_permission_error:
             model = self.current_model()
             if model:
-                path = model.current_path
+                # The model rolls back to the previous directory on failure, so ask
+                # for access to the directory that actually failed (issue #114).
+                path = getattr(model, "last_failed_path", "") or model.current_path
+
+                def _open_target(m) -> None:
+                    if m.current_path == path:
+                        m.refresh()
+                    else:
+                        m.navigate_to(path)
 
                 # Fast-path: if the directory is already readable (e.g. stale
                 # error or bookmark just activated), retry without showing a dialog.
                 from ..platform.macos_sandbox import has_full_disk_access
                 if is_dir_readable(path):
-                    model.refresh()
+                    _open_target(model)
                     return
 
                 # If both Full Disk Access and a Sandbox Bookmark already cover
@@ -3127,8 +3135,8 @@ class FilePanel(QWidget):
                     # 400 ms later, but the refresh fires as soon as the signal is emitted).
                     def _on_access_granted(granted_path: str) -> None:
                         m = self.current_model()
-                        if m and is_dir_readable(m.current_path):
-                            m.refresh()
+                        if m and is_dir_readable(path):
+                            _open_target(m)
 
                     dlg.access_granted.connect(_on_access_granted)
                     dlg.exec()
@@ -3137,10 +3145,13 @@ class FilePanel(QWidget):
                     # via a path that did not emit access_granted (e.g. user granted FDA
                     # and restarted while the dialog was still open).
                     if is_dir_readable(path):
-                        model.refresh()
+                        _open_target(model)
                         return
 
-                    # User cancelled or did not grant access → fall back to safe path
+                    # User cancelled or did not grant access. If the model already
+                    # rolled back to a readable directory, stay there.
+                    if model.current_path != path:
+                        return
                     from ..core.config import _default_panel_path
                     fallback = _default_panel_path()
                     if fallback != path:

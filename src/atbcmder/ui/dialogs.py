@@ -285,7 +285,12 @@ class FileOpProgressDialog(QDialog):
 
 
 
-from atbcmder.ui.options.options_dialog import OptionsDialog
+def __getattr__(name: str):
+    """Re-export ``OptionsDialog`` lazily; importing it pulls in every options page."""
+    if name == "OptionsDialog":
+        from atbcmder.ui.options.options_dialog import OptionsDialog
+        return OptionsDialog
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 class DirConflictDialog(QDialog):

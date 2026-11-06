@@ -234,6 +234,8 @@ class SFTPVFS(BaseNetworkVFS):
 
     def connect(self) -> bool:
         try:
+            from atbcmder.vfs.vfs_manager import ensure_paramiko_patched
+            ensure_paramiko_patched()
             import paramiko
         except ImportError as exc:
             raise ImportError(

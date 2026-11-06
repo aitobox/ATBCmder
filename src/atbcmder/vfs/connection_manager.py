@@ -6,6 +6,7 @@ Connections are stored in the app config XML under <network_connections>.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import logging
 import threading
@@ -15,11 +16,15 @@ from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
-try:
+# ``keyring`` is imported on first use: importing it eagerly pulls its whole
+# backend stack into every launch even when no network connection is used.
+HAS_KEYRING = importlib.util.find_spec("keyring") is not None
+
+
+def _keyring() -> Any:
+    """Return the lazily imported ``keyring`` module."""
     import keyring
-    HAS_KEYRING = True
-except ImportError:
-    HAS_KEYRING = False
+    return keyring
 
 from atbcmder.vfs.vfs_config import VFSConfig
 
@@ -190,7 +195,7 @@ class ConnectionManager:
             return self._passwords_cache
         with _keyring_lock:
             try:
-                pwd_json = keyring.get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
+                pwd_json = _keyring().get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 if pwd_json:
                     self._passwords_cache = json.loads(pwd_json)
                     return self._passwords_cache
@@ -206,9 +211,9 @@ class ConnectionManager:
         with _keyring_lock:
             try:
                 if not pwds:
-                    keyring.delete_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
+                    _keyring().delete_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 else:
-                    keyring.set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(pwds))
+                    _keyring().set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(pwds))
             except Exception as e:
                 logger.error(f"Failed to save VFS passwords to keyring: {e}")
 
@@ -223,12 +228,12 @@ class ConnectionManager:
         if label not in pwds and HAS_KEYRING:
             with _keyring_lock:
                 try:
-                    old_pwd = keyring.get_password(KEYRING_SERVICE, label)
+                    old_pwd = _keyring().get_password(KEYRING_SERVICE, label)
                     if old_pwd:
                         pwds[label] = old_pwd
                         self._save_all_passwords(pwds)
                         # Optionally delete old keyring item, but maybe it's fine to leave it.
-                        keyring.delete_password(KEYRING_SERVICE, label)
+                        _keyring().delete_password(KEYRING_SERVICE, label)
                     else:
                         # Cache empty in memory so we do not repeatedly probe keychain for missing legacy items
                         if self._passwords_cache is not None:
@@ -310,8 +315,8 @@ class ConnectionManager:
         # Also clean up legacy individual keychain item
         with _keyring_lock:
             try:
-                if keyring.get_password(KEYRING_SERVICE, label):
-                    keyring.delete_password(KEYRING_SERVICE, label)
+                if _keyring().get_password(KEYRING_SERVICE, label):
+                    _keyring().delete_password(KEYRING_SERVICE, label)
             except Exception:
                 pass
 

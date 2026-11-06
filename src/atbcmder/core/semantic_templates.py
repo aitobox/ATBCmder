@@ -129,6 +129,7 @@ class SemanticTemplateCatalog(QObject):
         resource_path: Path | None = None,
         user_path: Path | None = None,
         watch: bool = True,
+        defer_load: bool = False,
     ) -> None:
         super().__init__(parent)
         self.resource_path = resource_path or (
@@ -150,6 +151,9 @@ class SemanticTemplateCatalog(QObject):
         self._canonical_cache_max = 500
         self._translations: dict[str, gettext.NullTranslations] = {}
         self.last_error = ""
+        # With defer_load, the catalog (≈0.4 s: 29 gettext catalogs and ~3k
+        # regexes) is built on first use instead of during window startup.
+        self._loaded = False
 
         self._watcher = QFileSystemWatcher(self)
         self._reload_timer = QTimer(self)
@@ -160,7 +164,8 @@ class SemanticTemplateCatalog(QObject):
 
         if user_path is not None or "pytest" not in sys.modules:
             self._ensure_user_template()
-        self.reload()
+        if not defer_load:
+            self.reload()
         if watch:
             self._ensure_watch_path()
 
@@ -226,7 +231,22 @@ class SemanticTemplateCatalog(QObject):
             summary_aliases[kind] = kind_list
         self._summary_aliases_by_kind = summary_aliases
 
+    def ensure_loaded(self) -> None:
+        """Load the catalog now if it was constructed with ``defer_load``."""
+        if not self._loaded:
+            self.reload()
+
     def reload(self) -> bool:
+        self._loaded = True
+        try:
+            return self._reload()
+        finally:
+            # Alias/example indexes keep the translated strings they need; the
+            # parsed gettext catalogs for every locale are no longer required
+            # and are re-read on demand by label_for().
+            self._translations.clear()
+
+    def _reload(self) -> bool:
         try:
             definitions, kinds, locales, examples = self._load_base()
         except (OSError, ValueError, ET.ParseError, SemanticTemplateError) as exc:
@@ -515,6 +535,7 @@ class SemanticTemplateCatalog(QObject):
         return expanded
 
     def label_for(self, definition: TemplateDefinition, locale: str) -> str:
+        self.ensure_loaded()
         if locale in definition.labels:
             return definition.labels[locale]
         translated = _clean_translation(
@@ -523,6 +544,7 @@ class SemanticTemplateCatalog(QObject):
         return translated or definition.canonical
 
     def canonicalize(self, text: str) -> str:
+        self.ensure_loaded()
         cache = self._canonical_cache
         if text in cache:
             cache.move_to_end(text)  # LRU: promote hit to tail
@@ -604,6 +626,7 @@ class SemanticTemplateCatalog(QObject):
         return re.compile(pattern, re.IGNORECASE)
 
     def action_for_text(self, text: str, *, allow_partial: bool = False) -> str | None:
+        self.ensure_loaded()
         normalized = normalize_template_text(text.lstrip("/? "))
         example = self._example_for_text(normalized)
         if example is not None:
@@ -670,6 +693,7 @@ class SemanticTemplateCatalog(QObject):
         return self.action_for_text(text) is not None
 
     def help_entries(self, locale: str) -> list[tuple[str, str]]:
+        self.ensure_loaded()
         examples = [
             example for example in self.examples
             if example.locale == locale and example.action_id != "help.show"
@@ -690,6 +714,7 @@ class SemanticTemplateCatalog(QObject):
         ]
 
     def complete(self, text: str, locale: str = "en", limit: int = 8) -> list[CompletionCandidate]:
+        self.ensure_loaded()
         raw = text.strip()
         semantic_prefix = "//" if raw.startswith("//") else "/" if raw.startswith("/") else ""
         query = raw[len(semantic_prefix):].lstrip() if semantic_prefix else raw

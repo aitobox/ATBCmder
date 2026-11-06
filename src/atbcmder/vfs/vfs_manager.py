@@ -128,23 +128,37 @@ except ImportError:
 # We patch paramiko.util.u to use surrogateescape so bad bytes become
 # surrogate characters instead of raising UnicodeDecodeError. The
 # fix_vfs_filename cascade later recovers them to the correct encoding.
-try:
-    import paramiko.util as _paramiko_util
+# Applied on first SFTP use rather than at import: importing paramiko costs
+# ~17 MB RSS and ~0.1 s of startup for users who never open SFTP.
+_paramiko_patched = False
+_paramiko_patch_lock = threading.Lock()
 
-    _orig_paramiko_u = _paramiko_util.u
 
-    def _patched_paramiko_u(s, encoding='utf-8'):
-        """Decode bytes with surrogateescape to avoid UnicodeDecodeError."""
-        if isinstance(s, bytes):
-            try:
-                return s.decode(encoding)
-            except UnicodeDecodeError:
-                return s.decode('latin-1')
-        return s
+def ensure_paramiko_patched() -> None:
+    """Patch ``paramiko.util.u`` once; safe to call repeatedly."""
+    global _paramiko_patched
+    if _paramiko_patched:
+        return
+    with _paramiko_patch_lock:
+        if _paramiko_patched:
+            return
+        try:
+            import paramiko.util as _paramiko_util
+        except ImportError:
+            _paramiko_patched = True
+            return
 
-    _paramiko_util.u = _patched_paramiko_u
-except ImportError:
-    pass
+        def _patched_paramiko_u(s, encoding='utf-8'):
+            """Decode bytes with surrogateescape to avoid UnicodeDecodeError."""
+            if isinstance(s, bytes):
+                try:
+                    return s.decode(encoding)
+                except UnicodeDecodeError:
+                    return s.decode('latin-1')
+            return s
+
+        _paramiko_util.u = _patched_paramiko_u
+        _paramiko_patched = True
 # ---------------------------------------------------------------------------
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
@@ -757,6 +771,8 @@ class VFSManager:
         custom_passive = fs_kwargs.pop("passive_mode", None) if scheme == "ftp" else None
         fs_kwargs.pop("verify_ssl", None)
 
+        if scheme == "sftp":
+            ensure_paramiko_patched()
         # Create fsspec filesystem instance
         fs = fsspec.filesystem(scheme, **fs_kwargs)
         if scheme == "ftp":

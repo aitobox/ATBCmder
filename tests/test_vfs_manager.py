@@ -48,11 +48,12 @@ def test_vfs_sftp_url_parsing():
     assert parsed["cache_key"] == "sftp://user@example.com:22"
 
     mock_fs = MagicMock()
-    with patch("fsspec.filesystem", return_value=mock_fs) as mock_fsspec:
+    # SFTP uses the host-key-verifying subclass, not fsspec.filesystem (#117).
+    with patch("atbcmder.vfs.sftp_fsspec.ATBSFTPFileSystem", return_value=mock_fs) as mock_fsspec:
         fs1, clean_path1 = mgr.get_fs(url)
         assert fs1 is mock_fs
         assert clean_path1 == "/home/user/docs"
-        mock_fsspec.assert_called_once_with("sftp", host="example.com", port=22, username="user")
+        mock_fsspec.assert_called_once_with("example.com", port=22, username="user")
 
         # Second call should return cached fs instance without re-instantiating fsspec.filesystem
         fs2, clean_path2 = mgr.get_fs(url)
@@ -133,7 +134,7 @@ def test_password_resolution():
 def test_clear_cache():
     mgr = VFSManager.get_instance()
     mock_fs = MagicMock()
-    with patch("fsspec.filesystem", return_value=mock_fs):
+    with patch("atbcmder.vfs.sftp_fsspec.ATBSFTPFileSystem", return_value=mock_fs):
         mgr.get_fs("vfs://sftp://user@example.com:22/home")
         assert len(mgr._fs_cache) == 1
         mgr.clear_cache()

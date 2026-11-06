@@ -14671,3 +14671,7 @@ msgstr "Оновлення відкрито. Завершіть встановл
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "Завантажений файл збережено в: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "УВАГА: SSH-ключ вузла '{host}' не збігається з ключем, збереженим у ~/.ssh/known_hosts (сервер надав ключ {key_type} {fp}). Можливо, хтось перехоплює з'єднання, тому його перервано. Якщо ключ сервера змінено навмисно, видаліть старий запис із known_hosts і підключіться знову."

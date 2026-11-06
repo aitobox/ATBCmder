@@ -14667,3 +14667,7 @@ msgstr "Ажурирање је отворено. Довршите инстал�
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "Преузета датотека је задржана у: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "УПОЗОРЕЊЕ: SSH кључ хоста '{host}' се не поклапа са кључем сачуваним у ~/.ssh/known_hosts (сервер је понудио кључ {key_type} {fp}). Неко можда пресреће везу, па је прекинута. Ако је кључ сервера намерно промењен, уклоните стари унос из known_hosts и поново се повежите."

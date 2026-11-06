@@ -14335,3 +14335,7 @@ msgstr "更新ファイルを開きました。手動でインストールを完
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "ダウンロードしたファイルの保存場所: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "警告: '{host}' の SSH ホスト鍵が ~/.ssh/known_hosts に保存された鍵と一致しません (サーバーが提示した鍵: {key_type} {fp})。通信が傍受されている可能性があるため、接続を中止しました。サーバーの鍵を意図的に変更した場合は、known_hosts から古いエントリを削除して再接続してください。"

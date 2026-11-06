@@ -117,6 +117,13 @@ def _known_hosts_path() -> str:
     return os.path.join(real_home(), ".ssh/known_hosts")
 
 
+def fingerprint_sha256(key: Any) -> str:
+    """Return an OpenSSH-style SHA-256 fingerprint (``SHA256:abc…``) for *key*."""
+    import base64
+    digest = hashlib.sha256(key.asbytes()).digest()
+    return "SHA256:" + base64.b64encode(digest).rstrip(b"=").decode()
+
+
 class _ATBHostKeyPolicy:
     """
     Custom Paramiko MissingHostKeyPolicy that implements TOFU.
@@ -142,10 +149,7 @@ class _ATBHostKeyPolicy:
         import paramiko
 
         key_type = key.get_name()
-        # Use SHA-256 fingerprint (same format as OpenSSH, e.g. "SHA256:abc…")
-        digest = hashlib.sha256(key.asbytes()).digest()
-        import base64
-        fingerprint = "SHA256:" + base64.b64encode(digest).rstrip(b"=").decode()
+        fingerprint = fingerprint_sha256(key)
 
         logger.info(
             "Unknown SSH host key for %s: %s %s", hostname, key_type, fingerprint
@@ -289,7 +293,9 @@ class SFTPVFS(BaseNetworkVFS):
             self._connected = True
             return True
         except Exception as e:
+            from atbcmder.vfs.sftp_fsspec import host_key_error_message
             logger.error("SFTP connect error: %s", e)
+            self.last_error = host_key_error_message(e) or str(e)
             self.close()
             self._connected = False
             return False

@@ -21,6 +21,31 @@ from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
 # Import to register custom backends
 import atbcmder.vfs.sevenzip_fs
 
+
+_ATB_SFTP_CLASS_PATH = "atbcmder.vfs.sftp_fsspec.ATBSFTPFileSystem"
+
+
+def register_hardened_sftp() -> None:
+    """Make fsspec resolve ``sftp``/``ssh`` to the host-key-verifying class.
+
+    Chained URLs (``zip://::sftp://…``) and ``fsspec.open`` instantiate the
+    target filesystem themselves, so the registry must point at the hardened
+    class. The class path is registered lazily to avoid importing paramiko at
+    startup, unless fsspec has already materialised its own class.
+    """
+    from fsspec.registry import register_implementation, registry
+
+    for proto in ("sftp", "ssh"):
+        if proto in registry:
+            from atbcmder.vfs.sftp_fsspec import ATBSFTPFileSystem
+            if registry[proto] is not ATBSFTPFileSystem:
+                register_implementation(proto, ATBSFTPFileSystem, clobber=True)
+        else:
+            register_implementation(proto, _ATB_SFTP_CLASS_PATH, clobber=True)
+
+
+register_hardened_sftp()
+
 # ---------------------------------------------------------------------------
 # Shared encoding utilities for VFS protocols
 # ---------------------------------------------------------------------------
@@ -776,8 +801,14 @@ class VFSManager:
 
         if scheme == "sftp":
             ensure_paramiko_patched()
-        # Create fsspec filesystem instance
-        fs = fsspec.filesystem(scheme, **fs_kwargs)
+            # Host key is verified (known_hosts + TOFU) before authentication;
+            # failures propagate to the caller.
+            from atbcmder.vfs import sftp_fsspec
+            host = fs_kwargs.pop("host")
+            fs = sftp_fsspec.ATBSFTPFileSystem(host, **fs_kwargs)
+        else:
+            # Create fsspec filesystem instance
+            fs = fsspec.filesystem(scheme, **fs_kwargs)
         if scheme == "ftp":
             if custom_encoding:
                 fs._custom_encoding = custom_encoding
@@ -790,20 +821,6 @@ class VFSManager:
                         fs.ftp.set_pasv(bool(custom_passive))
                     except Exception:
                         pass
-        elif scheme == "sftp":
-            try:
-                from atbcmder.vfs.sftp_vfs import _ATBHostKeyPolicy, get_ui_host_key_callback, _known_hosts_path
-                ssh_client = getattr(fs, "ssh", None)
-                if ssh_client is not None:
-                    kh = _known_hosts_path()
-                    if os.path.isfile(kh):
-                        try:
-                            ssh_client.load_host_keys(kh)
-                        except Exception:
-                            pass
-                    ssh_client.set_missing_host_key_policy(_ATBHostKeyPolicy(get_ui_host_key_callback()))
-            except Exception:
-                pass
         if isinstance(fs, ZipFileSystem):
             try:
                 prepare_zip_filesystem(fs)

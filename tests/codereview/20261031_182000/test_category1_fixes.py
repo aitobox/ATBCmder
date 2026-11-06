@@ -49,26 +49,35 @@ def test_sftp_default_host_key_callback_injected_in_session_cache(monkeypatch):
 
 
 def test_vfs_manager_sftp_injects_tofu_host_key_policy(monkeypatch):
-    """VFSManager.get_fs for sftp:// should ensure paramiko SSHClient uses _ATBHostKeyPolicy."""
+    """VFSManager.get_fs for sftp:// must use a client with _ATBHostKeyPolicy set before connect (#117)."""
+    import atbcmder.vfs.sftp_fsspec as sftp_fsspec
+
     VFSManager.reset_instance()
     vm = VFSManager.get_instance()
+    calls = []
 
-    mock_ssh = MagicMock()
-    mock_fs = MagicMock()
-    mock_fs.ssh = mock_ssh
+    class FakeClient:
+        def load_host_keys(self, path):
+            calls.append("load")
 
-    def fake_filesystem(scheme, **kwargs):
-        assert scheme == "sftp"
-        return mock_fs
+        def set_missing_host_key_policy(self, policy):
+            calls.append(("policy", policy.__class__.__name__))
 
-    monkeypatch.setattr("fsspec.filesystem", fake_filesystem)
+        def connect(self, host, **kw):
+            calls.append(("connect", host))
+
+        def open_sftp(self):
+            return MagicMock()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(sftp_fsspec.paramiko, "SSHClient", FakeClient)
     fs, clean_path = vm.get_fs("vfs://sftp://alice@example.com:22/data")
-    assert fs is mock_fs
+    assert isinstance(fs, sftp_fsspec.ATBSFTPFileSystem)
     assert clean_path == "/data"
-    # Verify set_missing_host_key_policy was called with _ATBHostKeyPolicy
-    assert mock_ssh.set_missing_host_key_policy.called
-    policy_arg = mock_ssh.set_missing_host_key_policy.call_args[0][0]
-    assert policy_arg.__class__.__name__ == "_ATBHostKeyPolicy"
+    assert ("policy", "_ATBHostKeyPolicy") in calls
+    assert calls.index(("policy", "_ATBHostKeyPolicy")) < calls.index(("connect", "example.com"))
     VFSManager.reset_instance()
 
 

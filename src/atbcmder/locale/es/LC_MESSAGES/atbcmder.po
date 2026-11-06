@@ -14856,3 +14856,7 @@ msgstr "Se abrió la actualización. Complete la instalación manualmente."
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "El archivo descargado se conservó en: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "ADVERTENCIA: la clave de host SSH de '{host}' no coincide con la guardada en ~/.ssh/known_hosts (el servidor ofreció la clave {key_type} {fp}). Es posible que alguien esté interceptando la conexión, por lo que se ha interrumpido. Si la clave del servidor se cambió a propósito, elimine la entrada antigua de known_hosts y vuelva a conectarse."

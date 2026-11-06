@@ -197,7 +197,9 @@ class TransferQueue(QThread):
                     with QMutexLocker(self._mutex):
                         task.worker = None
                         task.status = STATUS_CANCELLED
-                    worker.deleteLater()
+                    # Never started: dropping the last reference frees it safely
+                    # (deleteLater would need an event loop in this thread).
+                    del worker
                     self.task_finished.emit(task, False, "Cancelled")
                     self.queue_changed.emit()
                     continue

@@ -236,6 +236,46 @@ class StreamCopyWorker(BaseTransferWorker):
             return posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/"))
         return False
 
+    @staticmethod
+    def _is_self_or_descendant(
+        src_fs: AbstractFileSystem,
+        src_path: str,
+        dst_fs: AbstractFileSystem,
+        target_path: str,
+    ) -> bool:
+        """True if *target_path* is *src_path* itself or lies inside it (same backend only)."""
+        if _is_local_fs(src_fs) and _is_local_fs(dst_fs):
+            src = os.path.realpath(src_path)
+            tgt = os.path.realpath(target_path)
+            try:
+                return os.path.commonpath([src, tgt]) == src
+            except ValueError:  # different drives on Windows
+                return False
+        if src_fs is not dst_fs:
+            return False
+        src = posixpath.normpath("/" + src_path.strip("/"))
+        tgt = posixpath.normpath("/" + target_path.strip("/"))
+        return tgt == src or tgt.startswith(src.rstrip("/") + "/")
+
+    def _remove_moved_sources(
+        self,
+        src_fs: AbstractFileSystem,
+        moved_files: list[str],
+        walked_dirs: list[str],
+    ) -> None:
+        """Delete only successfully moved source files, then prune empty source dirs deepest-first."""
+        for path in moved_files:
+            try:
+                src_fs.rm(path)
+            except Exception as e:
+                self.operation_failed.emit(tr("Error deleting file: ") + str(e))
+        for d in sorted(set(walked_dirs), key=lambda p: p.rstrip("/").count("/"), reverse=True):
+            try:
+                if src_fs.isdir(d) and not src_fs.ls(d, detail=False):
+                    src_fs.rmdir(d)
+            except Exception:
+                pass  # Non-empty or backend without real directories: leave in place
+
     def _remove_incomplete_copy(
         self,
         src_fs: AbstractFileSystem,
@@ -413,6 +453,23 @@ class StreamCopyWorker(BaseTransferWorker):
 
             dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
 
+            # Reject moving a folder onto itself or into its own subfolder before touching anything:
+            # every file would be a same-target skip (or recurse) and the final source removal
+            # would destroy the only copy.
+            if self.is_move:
+                for src_url in self.sources:
+                    src_fs, clean_src = vm.get_fs(src_url)
+                    item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
+                    target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
+                    if src_fs.isdir(clean_src) and self._is_self_or_descendant(
+                        src_fs, clean_src, dst_fs, target_item_path,
+                    ):
+                        msg = tr('Cannot move folder "%s" into itself.') % item_name
+                        self.operation_failed.emit(msg)
+                        self.operation_completed.emit(False, msg)
+                        self.finished.emit(False, msg)
+                        return
+
             if clean_dest_dir:
                 self._safe_makedirs(dst_fs, clean_dest_dir)
 
@@ -482,10 +539,14 @@ class StreamCopyWorker(BaseTransferWorker):
                     self._safe_makedirs(dst_fs, target_base_dir)
                     
                     _copy_errors = 0
+                    _skipped = 0
+                    moved_files: list[str] = []
+                    walked_dirs: list[str] = []
 
                     for root, dirs, files in src_fs.walk(clean_src):
                         if self._cancelled:
                             break
+                        walked_dirs.append(root)
 
                         rel_path = posixpath.relpath(root, clean_src)
                         if rel_path == ".":
@@ -508,6 +569,7 @@ class StreamCopyWorker(BaseTransferWorker):
                                 s_file, dst_fs, d_file, src_fs=src_fs,
                             )
                             if not should_copy or self._cancelled:
+                                _skipped += 1
                                 continue
 
                             def on_progress(chunk_len: int, d_name: str = display_name) -> None:
@@ -532,6 +594,7 @@ class StreamCopyWorker(BaseTransferWorker):
                                 if dst_parent in self._dir_ls_cache:
                                     self._dir_ls_cache[dst_parent].add(final_d_file.strip("/"))
                                 self._files_copied += 1
+                                moved_files.append(s_file)
                                 self._emit_detailed_progress(display_name)
                             except CancelledError:
                                 self._remove_incomplete_copy(src_fs, dst_fs, final_d_file, src_path=s_file)
@@ -542,10 +605,16 @@ class StreamCopyWorker(BaseTransferWorker):
                                 self.operation_failed.emit(tr("Error copying file: ") + str(e))
 
                     if self.is_move and not self._cancelled:
-                        if _copy_errors == 0:
+                        if _copy_errors == 0 and _skipped == 0:
                             src_fs.rm(clean_src, recursive=True)
                         else:
-                            self.operation_failed.emit(tr("Source preserved due to %d copy errors.") % _copy_errors)
+                            # Only remove what was really moved; skipped/failed files stay in the source.
+                            self._remove_moved_sources(src_fs, moved_files, walked_dirs)
+                            if _copy_errors:
+                                self.operation_failed.emit(
+                                    tr("%d file(s) could not be moved and remain in the source folder.")
+                                    % _copy_errors
+                                )
                 else:
                     raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), clean_src)
 

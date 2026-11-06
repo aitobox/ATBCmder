@@ -14665,3 +14665,14 @@ msgstr "Принудително прекратяване на „%1“?"
 msgid "Failed to quit '%1': %2"
 msgstr "Неуспешно прекратяване на „%1“: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Папката \"%s\" не може да бъде преместена в самата себе си."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "%d файл(а) не можаха да бъдат преместени и остават в изходната папка."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Грешка при изтриване на файл: "

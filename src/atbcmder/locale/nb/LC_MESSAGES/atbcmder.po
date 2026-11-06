@@ -14519,3 +14519,14 @@ msgstr "Tving avslutning av '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Kunne ikke avslutte '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Mappen \"%s\" kan ikke flyttes inn i seg selv."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "%d fil(er) kunne ikke flyttes og ligger fortsatt i kildemappen."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Feil ved sletting av fil: "

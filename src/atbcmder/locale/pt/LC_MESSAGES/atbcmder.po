@@ -14709,3 +14709,14 @@ msgstr "Forçar a saída de '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Falha ao sair de '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Não é possível mover a pasta \"%s\" para dentro de si própria."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Não foi possível mover %d ficheiro(s); permanecem na pasta de origem."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Erro ao eliminar o ficheiro: "

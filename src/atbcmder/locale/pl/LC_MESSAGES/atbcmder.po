@@ -14657,3 +14657,14 @@ msgstr "Wymusić zakończenie '%1'?"
 msgid "Failed to quit '%1': %2"
 msgstr "Nie udało się zakończyć '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Nie można przenieść folderu \"%s\" do niego samego."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Nie udało się przenieść plików: %d; pozostają w folderze źródłowym."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Błąd usuwania pliku: "

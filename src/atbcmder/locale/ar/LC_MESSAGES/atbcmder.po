@@ -11700,3 +11700,14 @@ msgstr "هل تريد فرض إنهاء '%1'؟"
 msgid "Failed to quit '%1': %2"
 msgstr "فشل إنهاء '%1': %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "لا يمكن نقل المجلد \"%s\" إلى داخل نفسه."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "تعذّر نقل %d ملف(ات) وبقيت في المجلد المصدر."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "خطأ في حذف الملف: "

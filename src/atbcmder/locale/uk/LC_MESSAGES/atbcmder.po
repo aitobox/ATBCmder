@@ -14568,3 +14568,14 @@ msgstr "Примусово завершити «%1»?"
 msgid "Failed to quit '%1': %2"
 msgstr "Не вдалося завершити «%1»: %2"
 
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot move folder \"%s\" into itself."
+msgstr "Неможливо перемістити теку \"%s\" саму в себе."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be moved and remain in the source folder."
+msgstr "Не вдалося перемістити файлів: %d; вони залишилися у вихідній теці."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Error deleting file: "
+msgstr "Помилка видалення файлу: "

@@ -14745,3 +14745,7 @@ msgstr "A frissítés megnyílt. Fejezze be a telepítést kézzel."
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "A letöltött fájl itt maradt: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "FIGYELEM: a(z) '{host}' SSH-gazdagépkulcsa nem egyezik a ~/.ssh/known_hosts fájlban mentett kulccsal (a kiszolgáló {key_type} kulcsot kínált: {fp}). Lehet, hogy valaki lehallgatja a kapcsolatot, ezért megszakadt. Ha a kiszolgáló kulcsát szándékosan cserélték, törölje a régi bejegyzést a known_hosts fájlból, és csatlakozzon újra."

@@ -14784,3 +14784,7 @@ msgstr "De update is geopend. Voltooi de installatie handmatig."
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "Het gedownloade bestand is bewaard in: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "WAARSCHUWING: de SSH-hostsleutel van '{host}' komt niet overeen met de sleutel in ~/.ssh/known_hosts (server bood {key_type}-sleutel {fp} aan). Mogelijk onderschept iemand de verbinding, daarom is deze afgebroken. Is de serversleutel bewust gewijzigd, verwijder dan de oude regel uit known_hosts en maak opnieuw verbinding."

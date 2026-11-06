@@ -14678,3 +14678,7 @@ msgstr "Güncelleme açıldı. Lütfen yüklemeyi elle tamamlayın."
 #: src/atbcmder/ui/upgrade_dialog.py
 msgid "The downloaded file was kept at: %s"
 msgstr "İndirilen dosya şurada saklandı: %s"
+
+#: src/atbcmder/vfs/sftp_fsspec.py
+msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
+msgstr "UYARI: '{host}' için SSH ana bilgisayar anahtarı ~/.ssh/known_hosts dosyasında kayıtlı anahtarla eşleşmiyor (sunucu {key_type} anahtarı {fp} sundu). Bağlantı birisi tarafından dinleniyor olabilir, bu yüzden iptal edildi. Sunucu anahtarı bilerek değiştirildiyse eski kaydı known_hosts dosyasından silip yeniden bağlanın."

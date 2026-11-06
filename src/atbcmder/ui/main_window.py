@@ -69,6 +69,7 @@ from .command_parser import CommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from ..utils.path_utils import expand_path, expand_user, real_home
+from ..utils.qt_utils import delete_thread_when_finished
 from .semantic_help_dialog import SemanticHelpDialog
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
@@ -854,6 +855,18 @@ def _safe_delete_later(obj: Any) -> None:
             pass
 
 
+def _connect_worker_completion(worker: Any, slot: Any) -> None:
+    """Connect exactly one completion signal of ``worker`` to ``slot``.
+
+    StreamCopyWorker emits both ``operation_completed`` and ``finished`` for the
+    same outcome; connecting both would run the slot (and its error dialog) twice.
+    """
+    if hasattr(worker, "operation_completed"):
+        worker.operation_completed.connect(slot)
+    elif hasattr(worker, "finished"):
+        worker.finished.connect(slot)
+
+
 class MainWindow(QMainWindow):
     """
     ATBCmder main window containing menus, dual panels,
@@ -1077,6 +1090,7 @@ class MainWindow(QMainWindow):
         for q in get_queue_manager().queues:
             q.task_finished.connect(self._on_queue_task_finished)
         get_queue_manager().conflict_detected.connect(self._on_queue_conflict_detected)
+        get_queue_manager().dir_conflict_detected.connect(self._on_queue_dir_conflict_detected)
 
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
@@ -4912,10 +4926,7 @@ class MainWindow(QMainWindow):
         if hasattr(self._op_worker, "dir_conflict_detected"):
             self._op_worker.dir_conflict_detected.connect(self._on_dir_conflict_detected)
 
-        if hasattr(self._op_worker, "finished"):
-            self._op_worker.finished.connect(self._on_operation_finished)
-        if hasattr(self._op_worker, "operation_completed"):
-            self._op_worker.operation_completed.connect(self._on_operation_finished)
+        _connect_worker_completion(self._op_worker, self._on_operation_finished)
 
 
         if hasattr(self._op_worker, "cancel"):
@@ -5245,7 +5256,12 @@ class MainWindow(QMainWindow):
         worker = self.sender()
         if worker in getattr(self, '_active_workers', set()):
             self._active_workers.discard(worker)
-            _safe_delete_later(worker)
+            # The custom finished(bool, str) is emitted inside run(); delete only
+            # once the native QThread has actually stopped.
+            if isinstance(worker, QThread):
+                delete_thread_when_finished(worker)
+            else:
+                _safe_delete_later(worker)
 
         # Clean up any background indicator for this worker
         for entry in list(self._background_ops):
@@ -5333,6 +5349,18 @@ class MainWindow(QMainWindow):
         worker = getattr(task, "worker", None)
         if worker and hasattr(worker, "resolve_conflict"):
             worker.resolve_conflict(choice)
+
+    def _on_queue_dir_conflict_detected(self, task, src: str, dest: str) -> None:
+        """Answer a directory conflict raised by a background queue task."""
+        dlg = DirConflictDialog(src, dest, self)
+        try:
+            dlg.exec()
+            choice = dlg.resolution
+        finally:
+            _safe_delete_later(dlg)
+        worker = getattr(task, "worker", None)
+        if worker and hasattr(worker, "resolve_dir_conflict"):
+            worker.resolve_dir_conflict(choice)
 
     def _on_dir_conflict_detected(self, src: str, dest: str) -> None:
         """Handle a directory-already-exists conflict by showing DirConflictDialog."""

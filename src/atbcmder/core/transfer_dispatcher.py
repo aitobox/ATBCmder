@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import subprocess
 import os
+import threading
 import time
 from PySide6.QtCore import QThread, Signal
 from atbcmder.core.file_ops import CopyMoveWorker
@@ -132,6 +133,26 @@ class ProcessTransferWorker(QThread):
 
     def _run_transfer(self) -> None:
         """Inner transfer loop — reads IPC events from the child process."""
+        # Drain stderr concurrently: if the child fills the stderr pipe while we
+        # block on stdout, both sides would wait on each other forever.
+        stderr_chunks: list[str] = []
+        stderr_thread: threading.Thread | None = None
+        if self.process.stderr is not None:
+            stderr_pipe = self.process.stderr
+
+            def _drain_stderr() -> None:
+                try:
+                    for chunk in iter(lambda: stderr_pipe.read(65536), ""):
+                        stderr_chunks.append(chunk)
+                        # Keep only the tail: it carries the actual error.
+                        if len(stderr_chunks) > 4:
+                            del stderr_chunks[0]
+                except (OSError, ValueError):
+                    pass
+
+            stderr_thread = threading.Thread(target=_drain_stderr, name="transfer-stderr", daemon=True)
+            stderr_thread.start()
+
         # Send the 'start' command to the worker process via stdin.
         start_msg = serialize_ipc_message(
             IPCMessageType.COMMAND,
@@ -194,13 +215,9 @@ class ProcessTransferWorker(QThread):
 
         if not finished_emitted:
             err_msg = ""
-            if self.process and self.process.stderr:
-                try:
-                    stderr_data = self.process.stderr.read()
-                    if stderr_data:
-                        err_msg = stderr_data.strip()
-                except Exception:
-                    pass
+            if stderr_thread is not None:
+                stderr_thread.join(timeout=5)
+                err_msg = "".join(stderr_chunks).strip()[-4000:]
             self.finished.emit(False, err_msg or "Transfer process terminated unexpectedly")
 
     def cancel(self) -> None:

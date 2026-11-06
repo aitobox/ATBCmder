@@ -5,7 +5,7 @@ Qt / PySide6 utility functions.
 from __future__ import annotations
 
 import sys
-from PySide6.QtCore import QThread
+from PySide6.QtCore import SIGNAL, SLOT, QObject, QThread
 from PySide6.QtWidgets import QLayout
 
 try:
@@ -14,6 +14,8 @@ except ImportError:
     shiboken6 = None  # type: ignore[assignment]
 
 _ORPHANED_RUNNING_QTHREADS: set[QThread] = set()
+# Threads awaiting deferred deletion; see delete_thread_when_finished().
+_PENDING_DELETE_QTHREADS: set[QThread] = set()
 
 
 def clear_layout(layout: QLayout | None) -> None:
@@ -50,6 +52,35 @@ def is_thread_running(thread: QThread | None) -> bool:
         return thread.isRunning()
     except (RuntimeError, TypeError, Exception):
         return False
+
+
+def delete_thread_when_finished(thread: QThread | None) -> None:
+    """Schedule ``deleteLater`` for a QThread only once its native thread has stopped.
+
+    Many workers shadow ``QThread.finished`` with a custom ``finished(bool, str)``
+    signal emitted from *inside* ``run()``. Deleting the worker from that slot can
+    destroy the QThread while ``run()`` is still unwinding, aborting with
+    ``QThread: Destroyed while thread is still running``. This ties the deletion to
+    the native ``finished()`` signal (reached by its C++ signature, since the
+    Python attribute is shadowed) and keeps a Python reference until then so the
+    garbage collector cannot destroy the thread early either.
+    """
+    if thread is None or sys.is_finalizing() or shiboken6 is None:
+        return
+    try:
+        if not shiboken6.isValid(thread):
+            return
+        if thread.isRunning():
+            _PENDING_DELETE_QTHREADS.add(thread)
+            thread.destroyed.connect(lambda *_, t=thread: _PENDING_DELETE_QTHREADS.discard(t))
+            QObject.connect(thread, SIGNAL("finished()"), thread, SLOT("deleteLater()"))
+            if thread.isRunning():
+                return
+            # Finished between the check and the connect: fall through.
+        thread.wait(1000)
+        thread.deleteLater()
+    except RuntimeError:
+        pass
 
 
 def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:

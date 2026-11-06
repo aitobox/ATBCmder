@@ -15,7 +15,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Optional
 
-from PySide6.QtCore import QObject, QThread, Signal, Qt, QMutex, QMutexLocker
+from PySide6.QtCore import QMetaMethod, QObject, QThread, Signal, Qt, QMutex, QMutexLocker
 
 from atbcmder.core.copy_options import CopyOptions, from_config
 
@@ -39,6 +39,9 @@ class TransferTask:
     status: str = STATUS_QUEUED
     error_msg: str = ""
     worker: Optional[QThread] = None
+    # Set by cancel_task(); honoured even when the cancel lands before the
+    # worker exists (between dequeue and worker creation).
+    cancel_requested: bool = False
     # Source description for display in the queue viewer.
     description: str = ""
 
@@ -55,6 +58,7 @@ class TransferQueue(QThread):
     task_finished = Signal(object, bool, str)  # TransferTask, success, message
     queue_changed = Signal()        # Generic change notification (add/remove/reorder)
     conflict_detected = Signal(object, str, str)  # TransferTask, src, dest
+    dir_conflict_detected = Signal(object, str, str)  # TransferTask, src_dir, dest_dir
 
     def __init__(self, queue_id: int, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -104,16 +108,21 @@ class TransferQueue(QThread):
         """Cancel a queued or running task."""
         is_current = False
         is_in_queue = False
+        worker = None
         with QMutexLocker(self._mutex):
+            task.cancel_requested = True
             if self._current is not None and self._current is task:
                 is_current = True
+                worker = task.worker
             elif task in self._tasks:
                 is_in_queue = True
                 self._tasks.remove(task)
 
         if is_current:
-            if task.worker is not None:
-                task.worker.cancel()
+            # If the worker does not exist yet, run() sees cancel_requested
+            # right after creating it and never starts the transfer.
+            if worker is not None:
+                worker.cancel()
             task.status = STATUS_CANCELLED
         elif is_in_queue:
             task.status = STATUS_CANCELLED
@@ -128,6 +137,16 @@ class TransferQueue(QThread):
             )
         self.queue_changed.emit()
 
+    def _has_listener(self, signal_name: str) -> bool:
+        """True if someone outside the queue will answer ``signal_name``.
+
+        Inside a TransferQueueManager the queue signal is always relayed to the
+        manager's signal of the same name, so the manager's receivers decide.
+        """
+        owner = self.parent()
+        target = owner if isinstance(owner, TransferQueueManager) else self
+        return target.isSignalConnected(QMetaMethod.fromSignal(getattr(target, signal_name)))
+
     def run(self) -> None:
         """Process tasks from the queue sequentially."""
         try:
@@ -138,7 +157,7 @@ class TransferQueue(QThread):
                         self._running = False
                         break
                     task = self._tasks.popleft()
-                    if task.status == STATUS_CANCELLED:
+                    if task.status == STATUS_CANCELLED or task.cancel_requested:
                         continue
                     task.status = STATUS_RUNNING
                     self._current = task
@@ -172,6 +191,16 @@ class TransferQueue(QThread):
 
                 with QMutexLocker(self._mutex):
                     task.worker = worker
+                    cancelled_early = task.cancel_requested
+
+                if cancelled_early:
+                    with QMutexLocker(self._mutex):
+                        task.worker = None
+                        task.status = STATUS_CANCELLED
+                    worker.deleteLater()
+                    self.task_finished.emit(task, False, "Cancelled")
+                    self.queue_changed.emit()
+                    continue
 
                 # Capture the worker's finished signal via DirectConnection so the
                 # slot runs immediately in the worker's thread when emitted (no
@@ -185,15 +214,25 @@ class TransferQueue(QThread):
                 worker.finished.connect(_on_finished, Qt.ConnectionType.DirectConnection)
 
                 if hasattr(worker, "conflict_detected"):
-                    from PySide6.QtCore import QMetaMethod
                     def _on_conflict(s: str, d: str, w=worker, t=task) -> None:
-                        if self.isSignalConnected(QMetaMethod.fromSignal(self.conflict_detected)):
+                        if self._has_listener("conflict_detected"):
                             self.conflict_detected.emit(t, s, d)
                         else:
                             if hasattr(w, "resolve_conflict"):
                                 w.resolve_conflict("skip")
 
                     worker.conflict_detected.connect(_on_conflict, Qt.ConnectionType.DirectConnection)
+
+                if hasattr(worker, "dir_conflict_detected"):
+                    def _on_dir_conflict(s: str, d: str, w=worker, t=task) -> None:
+                        # Forward to the UI; with no listener answer immediately so
+                        # a ConflictMode.ASK worker never blocks the queue forever.
+                        if self._has_listener("dir_conflict_detected"):
+                            self.dir_conflict_detected.emit(t, s, d)
+                        elif hasattr(w, "resolve_dir_conflict"):
+                            w.resolve_dir_conflict("skip")
+
+                    worker.dir_conflict_detected.connect(_on_dir_conflict, Qt.ConnectionType.DirectConnection)
 
                 try:
                     worker.start()
@@ -225,6 +264,7 @@ class TransferQueueManager(QObject):
 
     queues_changed = Signal()
     conflict_detected = Signal(object, str, str)  # TransferTask, src, dest
+    dir_conflict_detected = Signal(object, str, str)  # TransferTask, src_dir, dest_dir
 
     def __init__(self, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -233,6 +273,7 @@ class TransferQueueManager(QObject):
             q = TransferQueue(i, self)
             q.queue_changed.connect(self.queues_changed)
             q.conflict_detected.connect(self.conflict_detected)
+            q.dir_conflict_detected.connect(self.dir_conflict_detected)
             self._queues.append(q)
 
     @property

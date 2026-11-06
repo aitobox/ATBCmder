@@ -421,7 +421,10 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         **kwargs: Any,
     ) -> Any:
         """Open a remote file for reading or writing."""
-        if "w" in mode or "a" in mode or "x" in mode:
+        if "a" in mode:
+            # Uploading only the appended bytes would replace the remote file.
+            raise OSError(f"Append mode is not supported on this remote backend: {path}")
+        if "w" in mode or "x" in mode:
             writer = _CloudVFSWriteFile(self, path, mode=mode)
             if "b" not in mode:
                 return io.TextIOWrapper(writer, encoding=kwargs.get("encoding", "utf-8"))

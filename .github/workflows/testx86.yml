@@ -5,9 +5,6 @@ name: Test on Self-Hosted x86 macOS
     tags:
       - 'v*'
       - '[0-9]+.*'
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
   workflow_dispatch:
 
 permissions:

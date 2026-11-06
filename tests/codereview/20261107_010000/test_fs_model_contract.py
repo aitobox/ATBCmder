@@ -208,3 +208,26 @@ def test_semantic_results_clear_loading_flag(qtbot, tmp_path, model) -> None:
     assert model.is_loading
     model.set_semantic_results([FileEntry(filepath=str(f))], "query")
     assert not model.is_loading
+
+
+def test_watcher_refresh_row_count_change_restores_cursor(qtbot, tmp_path, model) -> None:
+    for name in ("a.txt", "b.txt", "c.txt"):
+        (tmp_path / name).write_text("x")
+    model.navigate_to(str(tmp_path))
+    _wait_loaded(qtbot, model)
+    model.set_active_row(0)  # "..": same row before and after the reset
+    # Simulate a metadata-dependent filter hiding a row on refresh.
+    real_filter = model._apply_filter
+
+    def hide_a(emit_reset: bool = True) -> None:
+        real_filter(emit_reset)
+        model._entries = [e for e in model._entries if e.name != "a.txt"]
+
+    model._apply_filter = hide_a
+    restored: list[int] = []
+    resets: list[str] = []
+    model.cursor_restored.connect(restored.append)
+    model.modelReset.connect(lambda: resets.append("reset"))
+    model._apply_watcher_refresh(_fresh_entries(tmp_path))
+    assert resets == ["reset"]
+    assert restored and model.entry_at(restored[-1]).name == ".."

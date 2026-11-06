@@ -2573,11 +2573,13 @@ class FileSystemModel(QAbstractTableModel):
                 self._active_row = len(self._entries) - 1
 
             if new_order != old_order:
-                if len(new_order) == len(old_order):
-                    self.layoutChanged.emit()
-                else:
+                was_reset = len(new_order) != len(old_order)
+                if was_reset:
                     self.endResetModel()
-                if self._active_row >= 0 and self._active_row != old_active_row:
+                else:
+                    self.layoutChanged.emit()
+                # A reset drops the view's current index; a move may shift it.
+                if self._active_row >= 0 and (was_reset or self._active_row != old_active_row):
                     self.cursor_restored.emit(self._active_row)
         else:
             # Files added or removed: cleanly reset model with new entries

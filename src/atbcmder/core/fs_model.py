@@ -646,16 +646,7 @@ class DirectoryLoader(QThread):
         from atbcmder.core.archive_drivers import get_driver
         import os
 
-        path_without_scheme = self._path[6:]
-        parts = path_without_scheme.split('/')
-        archive_path = ""
-        internal_path = ""
-        for i in range(1, len(parts)):
-            candidate = '/'.join(parts[:i])
-            if os.path.isfile(candidate):
-                archive_path = candidate
-                internal_path = '/'.join(parts[i:])
-                break
+        archive_path, internal_path = split_archive_vfs_path(self._path)
 
         if not archive_path:
             self.error.emit(tr("Invalid VFS path: %s") % self._path, self._path)
@@ -704,6 +695,20 @@ class DirectoryLoader(QThread):
         except Exception as e:
             if not self._cancelled:
                 self.error.emit(str(e), self._path)
+
+
+def split_archive_vfs_path(uri: str) -> tuple[str, str]:
+    """Split ``vfs:///path/to/archive.zip/inner`` into ``(archive_path, inner)``.
+
+    Works with and without a trailing slash after the archive name.  Returns
+    ``("", "")`` when no prefix of the path is an existing file.
+    """
+    parts = uri[len("vfs://"):].split("/")
+    for i in range(1, len(parts) + 1):
+        candidate = "/".join(parts[:i])
+        if candidate and os.path.isfile(candidate):
+            return candidate, "/".join(parts[i:])
+    return "", ""
 
 
 def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, token: int, flat_view: bool | None = None) -> None:
@@ -820,6 +825,9 @@ class FileSystemModel(QAbstractTableModel):
         self._history: list[str] = []
         self._history_pos: int = -1
         self._nav_history = NavigationHistory(max_size=20)
+        # Last committed navigation state while a navigation is in flight (issue #114).
+        self._nav_rollback: dict | None = None
+        self.last_failed_path: str = ""
         self._watcher = QFileSystemWatcher(self)
         self._watcher.directoryChanged.connect(self._on_dir_changed)
         self._thumbnail_mode = False
@@ -1470,8 +1478,14 @@ class FileSystemModel(QAbstractTableModel):
         """Request that the given entry name be focused upon the next load or refresh."""
         self._pending_focus_name = name
 
-    def navigate_to(self, path: str, push_history: bool = True, flat_view: bool | None = None) -> None:
-        """Change the directory. Does nothing if already there."""
+    def navigate_to(self, path: str, push_history: bool = True, flat_view: bool | None = None,
+                    _history_snapshot: tuple | None = None) -> None:
+        """Change the directory. Does nothing if already there.
+
+        The change is committed only once the listing loads; if the target turns
+        out not to be a directory or cannot be read, the model rolls back to the
+        last directory that was displayed successfully (issue #114).
+        """
         if self.is_semantic_results:
             self.exit_semantic_results()
         if path.startswith("search://"):
@@ -1483,6 +1497,7 @@ class FileSystemModel(QAbstractTableModel):
         if self._path == path and flat_view is None:
             return
 
+        self._begin_navigation(_history_snapshot)
         self._nav_token += 1
         token = self._nav_token
         self._pending_nav_token = token
@@ -1501,6 +1516,63 @@ class FileSystemModel(QAbstractTableModel):
             self._isdir_checkers.append(checker)
             checker.start()
 
+    def _begin_navigation(self, history_snapshot: tuple | None = None) -> None:
+        """Remember the last committed state unless a navigation is already pending."""
+        if self._nav_rollback is not None:
+            return  # keep the state that was actually displayed
+        self._nav_rollback = {
+            "path": self._path,
+            "flat_view": self._flat_view,
+            "selected": set(self._selected),
+            "hidden_selected": list(self._hidden_selected),
+            "history": history_snapshot if history_snapshot is not None else self._nav_history.snapshot(),
+        }
+
+    def _rollback_navigation(self, failed_path: str) -> None:
+        """Undo an uncommitted navigation to *failed_path* after it could not be loaded."""
+        rb = self._nav_rollback
+        self._nav_rollback = None
+        self.last_failed_path = failed_path
+        if rb is None:
+            return
+        self._nav_history.restore(rb["history"])
+        self._nav_history.discard(failed_path)
+        flat_changed = rb["flat_view"] != self._flat_view
+        if flat_changed:
+            self._flat_view = rb["flat_view"]
+            self.flat_view_changed.emit(self._flat_view)
+        old_path = rb["path"]
+        if not old_path:
+            # First load failed: never show a listing that does not belong to the path.
+            self.beginResetModel()
+            self._all_entries = []
+            self._entries = []
+            self._selected.clear()
+            self._hidden_selected = []
+            self._active_row = -1
+            self.endResetModel()
+            self._emit_selection_changed()
+            return
+        if old_path == self._path:
+            # Path unchanged (is-dir check failed, or a flat-view toggle failed):
+            # only reload if the flat-view switch already discarded the listing.
+            if flat_changed:
+                self._is_navigation = True
+                self._load_directory()
+            return
+        self._path = old_path
+        self._selected = rb["selected"]
+        self._hidden_selected = rb["hidden_selected"]
+        self._is_path_navigation = False
+        self.path_changed.emit(self._path)
+        self._update_watcher_path()
+        if self._flat_view or not self._all_entries:
+            # Previous entries were discarded while loading (flat view): reload them.
+            self._is_navigation = True
+            self._load_directory()
+        else:
+            self._emit_selection_changed()
+
     def _remove_isdir_checker(self, checker) -> None:
         try:
             self._isdir_checkers.remove(checker)
@@ -1514,6 +1586,7 @@ class FileSystemModel(QAbstractTableModel):
         self._pending_nav_token = None
         if not is_dir:
             self._is_loading_flag = False
+            self._rollback_navigation(path)
             self.load_error.emit(tr("Not a directory: %s") % path)
             return
 
@@ -1607,16 +1680,11 @@ class FileSystemModel(QAbstractTableModel):
             
             # Archive VFS: vfs:///local/path/to/archive.zip/inner/path
             current_path = self._path.rstrip("/")
-            parts = path_without_vfs.split('/')
-            archive_path = ""
-            internal_path = ""
-            for i in range(1, len(parts)):
-                candidate = '/'.join(parts[:i])
-                if os.path.isfile(candidate):
-                    archive_path = candidate
-                    internal_path = '/'.join(parts[i:])
-                    break
-            if not internal_path:
+            archive_path, internal_path = split_archive_vfs_path(self._path)
+            if not archive_path:
+                # Archive vanished or URI is malformed: never fall back to dirname("") (= CWD).
+                return
+            if not internal_path.strip("/"):
                 parent = os.path.dirname(archive_path)
                 self._save_cursor_for_path(parent, os.path.basename(archive_path))
                 self.navigate_to(parent)
@@ -1639,10 +1707,11 @@ class FileSystemModel(QAbstractTableModel):
             active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
+        snap = self._nav_history.snapshot()
         prev = self._nav_history.back()
         if prev is None:
             return False
-        self.navigate_to(prev, push_history=False)
+        self.navigate_to(prev, push_history=False, _history_snapshot=snap)
         return True
 
     def history_forward(self) -> bool:
@@ -1650,10 +1719,11 @@ class FileSystemModel(QAbstractTableModel):
             active_name = self.active_entry_name()
             if active_name:
                 self._nav_history.save_cursor(self._path, active_name)
+        snap = self._nav_history.snapshot()
         nxt = self._nav_history.forward()
         if nxt is None:
             return False
-        self.navigate_to(nxt, push_history=False)
+        self.navigate_to(nxt, push_history=False, _history_snapshot=snap)
         return True
 
     def refresh(self) -> None:
@@ -1776,6 +1846,7 @@ class FileSystemModel(QAbstractTableModel):
         if watched:
             self._watcher.removePaths(watched)
 
+        self._nav_rollback = None
         self.beginResetModel()
         self._path = f"search://{search_name}"
         self._all_entries = list(entries)
@@ -2259,6 +2330,8 @@ class FileSystemModel(QAbstractTableModel):
             return
         if entries is None:
             return
+        if self._pending_nav_token is None:
+            self._nav_rollback = None  # navigation committed
         if self._pending_nav_token != self._nav_token:
             self._is_loading_flag = False
         # pending batches were progressive preview; loaded is authoritative
@@ -2462,6 +2535,10 @@ class FileSystemModel(QAbstractTableModel):
         if token != -1 and token != self._loader_token:
             return
         self._is_loading_flag = False
+        if self._nav_rollback is not None and self._pending_nav_token is None:
+            self._rollback_navigation(path)
+        else:
+            self.last_failed_path = path
         self.load_error.emit(msg)
 
     def mute_path(self, path: str) -> None:

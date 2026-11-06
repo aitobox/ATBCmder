@@ -14376,3 +14376,7 @@ msgstr "下載的檔案已保留於：%s"
 #: src/atbcmder/vfs/sftp_fsspec.py
 msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
 msgstr "警告：主機「{host}」的 SSH 主機金鑰與 ~/.ssh/known_hosts 中儲存的金鑰不符（伺服器提供的是 {key_type} 金鑰 {fp}）。連線可能遭到他人攔截，已中止。若伺服器金鑰確實是刻意更換，請從 known_hosts 中刪除舊項目後重新連線。"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Skipped unsafe remote name: %s"
+msgstr "已略過不安全的遠端檔名：%s"

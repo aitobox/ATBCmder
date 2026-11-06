@@ -69,13 +69,14 @@ def test_zip_driver_symlinks(tmp_path):
     target.write_text("hello target")
     
     valid_link = tmp_path / "valid_link"
-    valid_link.symlink_to(target)
+    valid_link.symlink_to("target.txt")  # relative: stays inside the extraction root
     
     broken_link = tmp_path / "broken_link"
-    broken_link.symlink_to(tmp_path / "non_existent.txt")
+    broken_link.symlink_to("non_existent.txt")
     
     zip_path = str(tmp_path / "test_symlinks.zip")
     driver = ZipDriver(zip_path, "w")
+    driver.add_file(str(target), "target.txt")
     driver.add_file(str(valid_link), "valid_link")
     driver.add_file(str(broken_link), "broken_link")
     driver.close()
@@ -83,7 +84,7 @@ def test_zip_driver_symlinks(tmp_path):
     # Read & extract
     driver = ZipDriver(zip_path, "r")
     members = driver.get_members()
-    assert len(members) == 2
+    assert len(members) == 3
     out_dir = tmp_path / "out_symlinks"
     for m in members:
         assert not m.is_dir
@@ -191,7 +192,7 @@ def test_zip_driver_chinese_packing_and_extraction(tmp_path):
     symlink_target.write_text("目标文件内容", encoding="utf-8")
 
     symlink_file = chinese_dir / "中文软链接"
-    symlink_file.symlink_to(symlink_target)
+    symlink_file.symlink_to(symlink_target.name)
 
     zip_path = str(tmp_path / "中文归档.zip")
     driver = ZipDriver(zip_path, "w")
@@ -234,7 +235,7 @@ def test_zip_driver_chinese_packing_and_extraction(tmp_path):
 
     extracted_link = extract_dir / "中文测试目录" / "中文软链接"
     assert extracted_link.is_symlink()
-    assert os.readlink(str(extracted_link)) == str(symlink_target)
+    assert os.readlink(str(extracted_link)) == symlink_target.name
 
 
 def test_tar_driver_chinese_legacy_and_utf8(tmp_path):

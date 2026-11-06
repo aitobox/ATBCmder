@@ -14685,3 +14685,7 @@ msgstr "Prenesena datoteka je shranjena v: %s"
 #: src/atbcmder/vfs/sftp_fsspec.py
 msgid "WARNING: the SSH host key for '{host}' does not match the key saved in ~/.ssh/known_hosts (server offered {key_type} key {fp}). Someone may be intercepting the connection, so it was aborted. If the server key was changed on purpose, remove the old entry from known_hosts and reconnect."
 msgstr "OPOZORILO: SSH-ključ gostitelja '{host}' se ne ujema s ključem, shranjenim v ~/.ssh/known_hosts (strežnik je ponudil ključ {key_type} {fp}). Morda nekdo prestreza povezavo, zato je bila prekinjena. Če je bil ključ strežnika namerno spremenjen, odstranite stari vnos iz known_hosts in se znova povežite."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Skipped unsafe remote name: %s"
+msgstr "Preskočeno nevarno oddaljeno ime: %s"

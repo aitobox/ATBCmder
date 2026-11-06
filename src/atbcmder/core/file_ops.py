@@ -1051,7 +1051,9 @@ class DeleteWorker(QThread):
                             send2trash.send2trash(path)
                             trash_ok = True
                         except ImportError:
-                            pass
+                            # No trash backend at all: treat as "trash unavailable"
+                            # so the user is asked before any permanent delete.
+                            trash_error = RuntimeError("Trash backend unavailable")
                         except Exception as te:
                             trash_error = te
 
@@ -1138,12 +1140,15 @@ class WipeWorker(QThread):
 
             try:
                 is_directory = os.path.isdir(path) and not os.path.islink(path)
-                self._wipe_recursive(path)
+                wipe_path(path, self._passes, lambda: self._cancelled)
                 action = "Wipe directory" if is_directory else "Wipe file"
                 categories = [LogCategory.DELETE]
                 if is_directory:
                     categories.append(LogCategory.DIRECTORY_OPERATIONS)
                 log_operation(f"{action} {path}", categories, LogStatus.SUCCESS)
+            except InterruptedError:
+                self.finished.emit(False, "Cancelled")
+                return
             except Exception as e:
                 errors.append(f"{name}: {e}")
                 action = "Wipe directory" if is_directory else "Wipe file"
@@ -1161,78 +1166,45 @@ class WipeWorker(QThread):
         else:
             self.finished.emit(True, tr("Wiped %d item(s)") % total)
 
-    def _wipe_recursive(self, path: str) -> None:
-        if self._cancelled:
-            return
-        if os.path.isdir(path) and not os.path.islink(path):
-            for entry in os.scandir(path):
-                if self._cancelled:
-                    return
-                self._wipe_recursive(entry.path)
-            if not self._cancelled:
-                try:
-                    os.rmdir(path)
-                except OSError:
-                    pass
-        else:
-            wipe_path(path, self._passes)
 
+def wipe_path(path: str, passes: int = 3, cancelled: Callable[[], bool] | None = None) -> None:
+    """Overwrite file(s) with random/zero bytes several times, then delete them.
 
-def wipe_path(path: str, passes: int = 3) -> None:
-    """Overwrites file with random bytes or zeros multiple times before deleting it."""
+    Raises on any failure (never silently falls back to a plain delete) and raises
+    ``InterruptedError`` if ``cancelled()`` returns True (checked per chunk).
+    """
+    def _check() -> None:
+        if cancelled is not None and cancelled():
+            raise InterruptedError("Cancelled")
+
     if not os.path.exists(path) and not os.path.islink(path):
         return
 
     if os.path.isdir(path) and not os.path.islink(path):
-        for root, dirs, files in os.walk(path, topdown=False):
-            for file in files:
-                filepath = os.path.join(root, file)
-                try:
-                    wipe_path(filepath, passes)
-                except Exception:
-                    pass
-            for dir_name in dirs:
-                dirpath = os.path.join(root, dir_name)
-                try:
-                    os.rmdir(dirpath)
-                except Exception:
-                    pass
-        try:
-            os.rmdir(path)
-        except Exception:
-            pass
-    else:
-        try:
-            if not os.path.islink(path):
-                size = os.path.getsize(path)
-                if size > 0:
-                    with open(path, "r+b") as f:
-                        for p in range(passes):
-                            f.seek(0)
-                            bytes_written = 0
-                            while bytes_written < size:
-                                chunk_size = min(65536, size - bytes_written)
-                                if p % 2 == 0:
-                                    chunk = os.urandom(chunk_size)
-                                else:
-                                    chunk = b'\x00' * chunk_size
-                                f.write(chunk)
-                                bytes_written += chunk_size
-                            f.flush()
-                            os.fsync(f.fileno())
-                # Truncate to 0
-                with open(path, "wb") as f:
-                    f.truncate(0)
-            os.unlink(path)
-        except Exception:
-            # Fallback to standard delete if wipe fails
-            try:
-                if os.path.islink(path) or os.path.isfile(path):
-                    os.unlink(path)
-                elif os.path.isdir(path):
-                    shutil.rmtree(path)
-            except Exception:
-                pass
+        for entry in os.scandir(path):
+            _check()
+            wipe_path(entry.path, passes, cancelled)
+        os.rmdir(path)
+        return
+
+    if not os.path.islink(path):
+        size = os.path.getsize(path)
+        if size > 0:
+            with open(path, "r+b") as f:
+                for p in range(passes):
+                    f.seek(0)
+                    bytes_written = 0
+                    while bytes_written < size:
+                        _check()
+                        chunk_size = min(65536, size - bytes_written)
+                        chunk = os.urandom(chunk_size) if p % 2 == 0 else b"\x00" * chunk_size
+                        f.write(chunk)
+                        bytes_written += chunk_size
+                    f.flush()
+                    os.fsync(f.fileno())
+        with open(path, "wb") as f:
+            f.truncate(0)
+    os.unlink(path)
 
 
 def make_directory(path: str) -> FileOpResult:

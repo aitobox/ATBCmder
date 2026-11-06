@@ -6095,14 +6095,12 @@ class MainWindow(QMainWindow):
 
         calc = DirSizeCalculator(max_workers=4, parent=self)
 
-        job_paths: dict[int, str] = {j.row: j.path for j in jobs}
-
-        def _on_dir_done(row: int, files: int, dirs: int, size: int) -> None:
+        def _on_dir_done(row: int, path: str, files: int, dirs: int, size: int) -> None:
             if model.current_path != current_path:
                 return
             e = model.entry_at(row)
-            expected = job_paths.get(row)
-            if e is None or (expected is not None and e.path != expected):
+            expected = path
+            if e is None or e.path != expected:
                 # The model was reloaded/reordered while this job ran: the row
                 # index is stale, so re-locate the entry by its path instead.
                 row = next(
@@ -6138,7 +6136,7 @@ class MainWindow(QMainWindow):
             _cleanup()
 
         def _on_path_changed(new_path: str) -> None:
-            if new_path != current_path and not calc._cancelled:
+            if new_path != current_path and not calc.is_cancelled:
                 self._show_panel_message(tr("Calculation cancelled"), 2000)
                 calc.cancel()
                 for j in jobs:

@@ -1519,21 +1519,28 @@ def calc_dir_size(path: str) -> int:
     return total
 
 
-def calc_dir_stats(path: str) -> tuple[int, int, int]:
+def calc_dir_stats(
+    path: str, cancel_check: Callable[[], bool] | None = None
+) -> tuple[int, int, int]:
     """Calculate detailed statistics for a directory tree.
 
     Returns (file_count, dir_count, total_size) for *path* and all
-    its subdirectories.  Symlinks are not followed.
+    its subdirectories.  Symlinks are not followed.  When *cancel_check*
+    returns True the walk stops early and the partial totals are returned.
     """
     file_count = 0
     dir_count = 0
     total_size = 0
     dirs = [path]
     while dirs:
+        if cancel_check is not None and cancel_check():
+            break
         current_dir = dirs.pop()
         try:
             with os.scandir(current_dir) as it:
-                for entry in it:
+                for n, entry in enumerate(it):
+                    if cancel_check is not None and n % 256 == 255 and cancel_check():
+                        return file_count, dir_count, total_size
                     try:
                         if entry.is_dir(follow_symlinks=False):
                             dir_count += 1

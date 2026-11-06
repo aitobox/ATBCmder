@@ -12,11 +12,11 @@ import os
 import datetime
 from enum import Enum
 import numpy as np
-from PySide6.QtCore import Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
+from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
 from PySide6.QtGui import (
     QPixmap, QImageReader, QPainter, QBrush, QColor, QIcon, QImage,
     QTransform, QPainterPath, QPen, QPolygonF, QFont, QKeySequence, QShortcut,
-    QCloseEvent
+    QCloseEvent, QImageWriter
 )
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QApplication,
@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import tr, safe_tr, on_language_changed
+from ..utils.atomic_write import atomic_write_bytes
 
 
 class CheckerboardScene(QGraphicsScene):
@@ -1916,31 +1917,88 @@ class ImageEditorDialog(QMainWindow):
                 self._reset_fine_rot_ui()
                 self.canvas.set_image(self.current_image)
 
-    def _bake_annotations(self):
-        if self.current_image.isNull():
-            return
-            
+    def _is_annotation_item(self, item: object) -> bool:
+        return item not in (
+            self.canvas.pixmap_item, self.canvas._guide_h, self.canvas._guide_v,
+            getattr(self.canvas, 'watermark_item', None),
+        )
+
+    def _render_annotated_image(self) -> QImage:
+        """Return a copy of the image with annotations/watermark rendered in.
+
+        Does not modify the editor: annotations stay editable until the caller
+        commits the result (see ``_commit_baked_image``).
+        """
         self.canvas.scene._disable_bg = True
         img = self.current_image.copy()
         painter = QPainter(img)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        
-        target_rect = QRectF(img.rect())
-        source_rect = self.canvas.pixmap_item.sceneBoundingRect()
-        self.canvas.scene.render(painter, target_rect, source_rect)
-        painter.end()
-        self.canvas.scene._disable_bg = False
-        
+        try:
+            target_rect = QRectF(img.rect())
+            source_rect = self.canvas.pixmap_item.sceneBoundingRect()
+            self.canvas.scene.render(painter, target_rect, source_rect)
+        finally:
+            painter.end()
+            self.canvas.scene._disable_bg = False
+        return img
+
+    def _commit_baked_image(self, img: QImage) -> None:
+        """Replace the image with *img* and drop the now-baked vector items."""
         self.current_image = img
         for item in self.canvas.scene.items():
-            if item not in (self.canvas.pixmap_item, self.canvas._guide_h, self.canvas._guide_v, getattr(self.canvas, 'watermark_item', None)):
+            if self._is_annotation_item(item):
                 self.canvas.scene.removeItem(item)
-                
+        self._annotations.clear()
+        if hasattr(self, '_anno_list'):
+            self._anno_list.clear()
+            self._anno_group.setTitle(safe_tr("Annotations (%d)", 0))
         if hasattr(self.canvas, 'watermark_item'):
             self.canvas.watermark_item.setVisible(False)
         self.canvas.set_image(self.current_image)
+
+    def _bake_annotations(self) -> None:
+        """Flatten annotations/watermark into the image immediately."""
+        if not self.current_image.isNull():
+            self._commit_baked_image(self._render_annotated_image())
+
+    def _write_image(self, image: QImage, path: str) -> bool:
+        """Encode *image* by the extension of *path* and save it atomically.
+
+        Reports failures to the user; the existing file is never truncated.
+        """
+        fmt = os.path.splitext(path)[1].lstrip('.').lower()
+        if fmt == "jpeg":
+            fmt = "jpg"
+        supported = {bytes(f).decode("ascii", "ignore").lower()
+                     for f in QImageWriter.supportedImageFormats()}
+        if fmt not in supported:
+            QMessageBox.critical(
+                self, tr("Save Error"),
+                safe_tr("Cannot save '%s': unsupported image format.", os.path.basename(path)),
+            )
+            return False
+        data = QByteArray()
+        buffer = QBuffer(data)
+        buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+        encoded = image.save(buffer, fmt.upper())
+        buffer.close()
+        if not encoded or data.isEmpty():
+            QMessageBox.critical(
+                self, tr("Save Error"),
+                safe_tr("Cannot encode the image as %s.", fmt.upper()),
+            )
+            return False
+        try:
+            atomic_write_bytes(path, bytes(data))
+        except OSError as exc:
+            QMessageBox.critical(
+                self, tr("Save Error"),
+                safe_tr("Failed to save file '%s':\n%s", path, str(exc)),
+            )
+            return False
+        return True
 
     def _create_status_bar(self) -> QWidget:
         bar = QWidget(self)
@@ -1998,8 +2056,7 @@ class ImageEditorDialog(QMainWindow):
 
     def _copy_to_clipboard(self) -> None:
         if not self.current_image.isNull():
-            self._bake_annotations()
-            QApplication.clipboard().setImage(self.current_image)
+            QApplication.clipboard().setImage(self._render_annotated_image())
 
     def _reset_fine_rot_ui(self) -> None:
         self._fine_rot_base_image = None
@@ -2158,38 +2215,58 @@ class ImageEditorDialog(QMainWindow):
                 return True
         return False
 
-    def _save_overwrite(self) -> bool:
-        if not self.current_image.isNull():
-            self._bake_annotations()
-            if self.current_image.save(self.filepath):
-                self._undo_stack.clear()
-                self._redo_stack.clear()
-                self.file_saved.emit(self.filepath)
-                return True
-        return False
-                
+    def _save_overwrite(self, confirm: bool = True) -> bool:
+        """Save over the original file.
+
+        *confirm* asks before replacing an existing file; the close dialog's
+        "Save" button already is that confirmation, so it passes False.
+        """
+        if self.current_image.isNull():
+            return False
+        if not self.filepath:
+            return self._save_as()
+        if confirm and os.path.exists(self.filepath):
+            answer = QMessageBox.question(
+                self,
+                tr("Overwrite Original"),
+                safe_tr("Overwrite the original image '%s'?\nThis cannot be undone after saving.",
+                        os.path.basename(self.filepath)),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return False
+        baked = self._render_annotated_image()
+        if not self._write_image(baked, self.filepath):
+            return False
+        self._commit_baked_image(baked)
+        self._undo_stack.clear()
+        self._redo_stack.clear()
+        self.file_saved.emit(self.filepath)
+        return True
+
     def _save_as(self) -> bool:
         from PySide6.QtWidgets import QFileDialog
-        if not self.current_image.isNull():
-            self._bake_annotations()
-            path, _ = QFileDialog.getSaveFileName(self, tr("Save Image As"), self.filepath)
-            if path:
-                if self.current_image.save(path):
-                    self.filepath = path
-                    self.setWindowTitle(f"{tr('Image Editor')} - {os.path.basename(path)}")
-                    self._undo_stack.clear()
-                    self._redo_stack.clear()
-                    self.file_saved.emit(path)
-                    self._update_image_info_label()
-                    return True
-        return False
+        if self.current_image.isNull():
+            return False
+        # The native dialog already confirms replacing an existing file.
+        path, _ = QFileDialog.getSaveFileName(self, tr("Save Image As"), self.filepath)
+        if not path:
+            return False
+        baked = self._render_annotated_image()
+        if not self._write_image(baked, path):
+            return False
+        self._commit_baked_image(baked)
+        self.filepath = path
+        self.setWindowTitle(f"{tr('Image Editor')} - {os.path.basename(path)}")
+        self._undo_stack.clear()
+        self._redo_stack.clear()
+        self.file_saved.emit(path)
+        self._update_image_info_label()
+        return True
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Intercept window close to protect against losing unsaved changes."""
-        if hasattr(self, '_unsubscribe_i18n') and callable(self._unsubscribe_i18n):
-            self._unsubscribe_i18n()
-            self._unsubscribe_i18n = None
-
         if self._is_modified():
             base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
             res = QMessageBox.warning(
@@ -2202,20 +2279,20 @@ class ImageEditorDialog(QMainWindow):
                 QMessageBox.StandardButton.Save,
             )
             if res == QMessageBox.StandardButton.Save:
-                if not self._save_overwrite():
+                if not self._save_overwrite(confirm=False):
                     event.ignore()
                     return
-                self.closed.emit()
-                event.accept()
-            elif res == QMessageBox.StandardButton.Discard:
-                self.closed.emit()
-                event.accept()
-            else:
+            elif res != QMessageBox.StandardButton.Discard:
                 event.ignore()
                 return
-        else:
-            self.closed.emit()
-            event.accept()
+
+        # Close accepted: only now stop following language changes, so a
+        # cancelled close leaves the window fully live-translatable.
+        if callable(getattr(self, '_unsubscribe_i18n', None)):
+            self._unsubscribe_i18n()
+            self._unsubscribe_i18n = None
+        self.closed.emit()
+        event.accept()
 
     def retranslate_ui(self, lang: str | None = None) -> None:
         """Dynamically retranslate all labels, buttons, tooltips and titles."""

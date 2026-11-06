@@ -130,13 +130,27 @@ def _rotate_size_log(path: Path, maximum_files: int) -> bool:
         return False
 
 
+_DATED_NAME_RE = re.compile(r"^(?P<prefix>.+)_\d{4}-\d{2}-\d{2}(?P<suffix>.*)\Z")
+
+
 def _prune_date_logs(path: Path, maximum: int) -> None:
     if maximum <= 0:
         return
-    pattern = f"*_????-??-??{path.suffix}"
+    # Only this log's own family: "<prefix>_YYYY-MM-DD<suffix>". Never touch
+    # unrelated files that merely look dated (e.g. "notes_2026-01-01.log").
+    match = _DATED_NAME_RE.match(path.name)
+    if match is None:
+        return
+    own_name = re.compile(
+        re.escape(match.group("prefix"))
+        + r"_\d{4}-\d{2}-\d{2}"
+        + re.escape(match.group("suffix"))
+        + r"\Z"
+    )
     try:
         dated_logs = sorted(
-            path.parent.glob(pattern),
+            (item for item in path.parent.iterdir()
+             if item.is_file() and own_name.match(item.name)),
             key=lambda item: item.name.lower(),
             reverse=True,
         )

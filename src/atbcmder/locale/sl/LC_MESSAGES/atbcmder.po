@@ -14705,3 +14705,19 @@ msgstr "Gesla ni bilo mogoče shraniti v sistemski obesek za ključe: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Shranjenih prijav v oblak ni bilo mogoče prebrati iz sistemskega obeska za ključe, zato niso bile spremenjene, da se ne bi izbrisale. Odklenite obesek ali dovolite dostop in poskusite znova."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Prepiši izvirnik"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Ali želite prepisati izvirno sliko '%s'?\nPo shranjevanju tega ni mogoče razveljaviti."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Datoteke '%s' ni mogoče shraniti: oblika slike ni podprta."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Slike ni mogoče kodirati kot %s."

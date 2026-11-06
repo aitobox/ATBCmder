@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Optional
 
 from atbcmder.core.config import Config, config_directory
+from atbcmder.utils.atomic_write import atomic_write_bytes
 
 _log = logging.getLogger(__name__)
 
@@ -231,9 +232,10 @@ class AssociationManager:
                     icon_elem = ET.SubElement(action_elem, "Icon")
                     icon_elem.text = action.icon
 
-        tree = ET.ElementTree(root)
-        ET.indent(tree, space="  ")
-        tree.write(path, encoding="utf-8", xml_declaration=True)
+        ET.indent(root, space="  ")
+        atomic_write_bytes(
+            path, ET.tostring(root, encoding="utf-8", xml_declaration=True)
+        )
 
     # --- migration from legacy config ---
 

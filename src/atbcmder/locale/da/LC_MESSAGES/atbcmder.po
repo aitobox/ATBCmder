@@ -14645,3 +14645,19 @@ msgstr "Adgangskoden kunne ikke gemmes i systemets nøglering: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Gemte cloud-logins kunne ikke læses fra systemets nøglering, så de blev ikke ændret for ikke at slette dem. Lås nøgleringen op eller giv adgang, og prøv igen."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Overskriv originalen"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Vil du overskrive det originale billede '%s'?\nDet kan ikke fortrydes, når det er gemt."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Kan ikke gemme '%s': billedformatet understøttes ikke."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Billedet kan ikke kodes som %s."

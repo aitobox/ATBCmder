@@ -14824,3 +14824,19 @@ msgstr "Não foi possível salvar a senha no chaveiro do sistema: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Não foi possível ler os logins na nuvem salvos do chaveiro do sistema, então eles não foram alterados para evitar apagá-los. Desbloqueie o chaveiro ou permita o acesso e tente novamente."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Substituir o original"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Substituir a imagem original '%s'?\nDepois de salvar, não será possível desfazer."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Não foi possível salvar '%s': formato de imagem não suportado."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Não foi possível codificar a imagem como %s."

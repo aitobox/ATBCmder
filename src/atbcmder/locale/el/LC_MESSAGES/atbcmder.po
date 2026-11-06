@@ -14883,3 +14883,19 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση του κωδικο
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Δεν ήταν δυνατή η ανάγνωση των αποθηκευμένων συνδέσεων cloud από την κλειδοθήκη του συστήματος, γι’ αυτό δεν τροποποιήθηκαν ώστε να μη διαγραφούν. Ξεκλειδώστε την κλειδοθήκη ή επιτρέψτε την πρόσβαση και δοκιμάστε ξανά."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Αντικατάσταση πρωτοτύπου"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Να αντικατασταθεί η αρχική εικόνα '%s';\nΜετά την αποθήκευση δεν θα είναι δυνατή η αναίρεση."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Δεν είναι δυνατή η αποθήκευση του '%s': η μορφή εικόνας δεν υποστηρίζεται."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Δεν είναι δυνατή η κωδικοποίηση της εικόνας ως %s."

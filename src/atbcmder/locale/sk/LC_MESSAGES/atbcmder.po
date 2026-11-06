@@ -14711,3 +14711,19 @@ msgstr "Heslo sa nepodarilo uložiť do systémovej kľúčenky: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Uložené cloudové prihlásenia sa nepodarilo prečítať zo systémovej kľúčenky, preto neboli zmenené, aby sa nevymazali. Odomknite kľúčenku alebo povoľte prístup a skúste to znova."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Prepísať originál"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Prepísať pôvodný obrázok '%s'?\nPo uložení to nebude možné vrátiť späť."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Súbor '%s' nemožno uložiť: nepodporovaný formát obrázka."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Obrázok nemožno zakódovať do formátu %s."

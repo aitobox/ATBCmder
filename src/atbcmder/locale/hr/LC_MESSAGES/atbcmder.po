@@ -14705,3 +14705,19 @@ msgstr "Lozinku nije moguće spremiti u sustavni privjesak ključeva: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Spremljene prijave u oblak nije moguće pročitati iz sustavnog privjeska ključeva pa nisu mijenjane kako se ne bi izbrisale. Otključajte privjesak ili dopustite pristup pa pokušajte ponovno."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Prepiši izvornik"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Prepisati izvornu sliku '%s'?\nNakon spremanja to se ne može poništiti."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Nije moguće spremiti '%s': format slike nije podržan."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Sliku nije moguće kodirati kao %s."

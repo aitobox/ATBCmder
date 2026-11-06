@@ -14691,3 +14691,19 @@ msgstr "Лозинку није могуће сачувати у системс�
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Сачуване пријаве у облак није могуће прочитати из системског привеска кључева, па нису мењане да се не би обрисале. Откључајте привезак или дозволите приступ, па покушајте поново."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Препиши оригинал"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Да ли желите да препишете оригиналну слику „%s”?\nНакон чувања ово се не може опозвати."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Није могуће сачувати „%s”: формат слике није подржан."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Није могуће кодирати слику као %s."

@@ -14347,3 +14347,19 @@ msgstr "시스템 키체인에 암호를 저장하지 못했습니다: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "시스템 키체인에서 저장된 클라우드 로그인 정보를 읽을 수 없어, 지워지지 않도록 변경하지 않았습니다. 키체인 잠금을 해제하거나 접근을 허용한 뒤 다시 시도하세요."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "원본 덮어쓰기"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "원본 이미지 '%s'을(를) 덮어쓰시겠습니까?\n저장한 후에는 되돌릴 수 없습니다."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "'%s'을(를) 저장할 수 없습니다: 지원하지 않는 이미지 형식입니다."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "이미지를 %s 형식으로 인코딩할 수 없습니다."

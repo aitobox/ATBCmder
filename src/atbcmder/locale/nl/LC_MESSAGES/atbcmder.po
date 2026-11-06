@@ -14808,3 +14808,19 @@ msgstr "Kan het wachtwoord niet in de systeemsleutelhanger opslaan: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Opgeslagen cloudaanmeldingen konden niet uit de systeemsleutelhanger worden gelezen en zijn daarom niet gewijzigd, zodat ze niet worden gewist. Ontgrendel de sleutelhanger of sta toegang toe en probeer het opnieuw."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Origineel overschrijven"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "De originele afbeelding '%s' overschrijven?\nNa het opslaan kan dit niet ongedaan worden gemaakt."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Kan '%s' niet opslaan: afbeeldingsformaat wordt niet ondersteund."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Kan de afbeelding niet coderen als %s."

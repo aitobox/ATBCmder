@@ -14702,3 +14702,19 @@ msgstr "Parola sistem anahtar zincirine kaydedilemedi: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Kayıtlı bulut oturum açma bilgileri sistem anahtar zincirinden okunamadı; silinmemeleri için değiştirilmediler. Anahtar zincirinin kilidini açın veya erişime izin verin, ardından yeniden deneyin."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Orijinalin üzerine yaz"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Orijinal görüntü '%s' üzerine yazılsın mı?\nKaydettikten sonra bu işlem geri alınamaz."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "'%s' kaydedilemiyor: görüntü biçimi desteklenmiyor."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Görüntü %s olarak kodlanamıyor."

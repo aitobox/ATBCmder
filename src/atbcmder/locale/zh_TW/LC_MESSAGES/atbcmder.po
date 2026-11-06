@@ -14396,3 +14396,19 @@ msgstr "無法將密碼儲存到系統鑰匙圈：%s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "無法從系統鑰匙圈讀取已儲存的雲端登入資訊，為避免將其清除，這次未做任何變更。請解鎖鑰匙圈或允許存取後再試一次。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "覆寫原圖"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "要覆寫原始圖片「%s」嗎？\n儲存後將無法復原。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "無法儲存「%s」：不支援此圖片格式。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "無法將圖片編碼為 %s 格式。"

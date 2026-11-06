@@ -14725,3 +14725,19 @@ msgstr "Не ўдалося захаваць пароль у сістэмным 
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Не ўдалося прачытаць захаваныя ўваходы ў воблака з сістэмнага сховішча ключоў, таму яны не змяняліся, каб не страціць іх. Разблакуйце сховішча або дазвольце доступ і паспрабуйце зноў."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Перазапісаць арыгінал"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Перазапісаць арыгінальны відарыс '%s'?\nПасля захавання гэта нельга будзе адрабіць."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Не ўдалося захаваць '%s': фармат відарыса не падтрымліваецца."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Не ўдалося закадаваць відарыс у фармаце %s."

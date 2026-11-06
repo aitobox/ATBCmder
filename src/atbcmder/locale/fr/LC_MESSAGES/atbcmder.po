@@ -14930,3 +14930,19 @@ msgstr "Impossible d'enregistrer le mot de passe dans le trousseau du système :
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Impossible de lire les connexions cloud enregistrées dans le trousseau du système ; elles n'ont donc pas été modifiées afin de ne pas les effacer. Déverrouillez le trousseau ou autorisez l'accès, puis réessayez."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Écraser l'original"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Écraser l'image d'origine « %s » ?\nUne fois enregistrée, cette action est irréversible."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Impossible d'enregistrer « %s » : format d'image non pris en charge."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Impossible d'encoder l'image au format %s."

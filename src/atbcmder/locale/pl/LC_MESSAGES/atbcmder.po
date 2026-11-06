@@ -14784,3 +14784,19 @@ msgstr "Nie udało się zapisać hasła w systemowym pęku kluczy: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Nie udało się odczytać zapisanych logowań do chmury z systemowego pęku kluczy, dlatego nie zostały zmienione, aby ich nie usunąć. Odblokuj pęk kluczy lub zezwól na dostęp i spróbuj ponownie."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Zastąp oryginał"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Zastąpić oryginalny obraz '%s'?\nPo zapisaniu nie będzie można tego cofnąć."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Nie można zapisać '%s': nieobsługiwany format obrazu."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Nie można zakodować obrazu jako %s."

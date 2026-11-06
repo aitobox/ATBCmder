@@ -14519,3 +14519,19 @@ msgstr "无法将密码保存到系统钥匙串：%s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "无法从系统钥匙串读取已保存的云盘登录信息，为避免将其清空，本次未作任何修改。请解锁钥匙串或允许访问后重试。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "覆盖原图"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "要覆盖原图“%s”吗？\n保存后将无法撤销。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "无法保存“%s”：不支持该图片格式。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "无法将图片编码为 %s 格式。"

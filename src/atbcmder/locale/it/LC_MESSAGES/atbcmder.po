@@ -14856,3 +14856,19 @@ msgstr "Impossibile salvare la password nel portachiavi di sistema: %s"
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "Impossibile leggere gli accessi cloud salvati dal portachiavi di sistema, quindi non sono stati modificati per evitare di cancellarli. Sblocca il portachiavi o consenti l'accesso, quindi riprova."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "Sovrascrivi l'originale"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "Sovrascrivere l'immagine originale '%s'?\nDopo il salvataggio non sarà possibile annullare."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "Impossibile salvare '%s': formato immagine non supportato."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "Impossibile codificare l'immagine come %s."

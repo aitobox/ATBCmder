@@ -11827,3 +11827,19 @@ msgstr "تعذّر حفظ كلمة المرور في سلسلة مفاتيح ا�
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "تعذّرت قراءة تسجيلات الدخول السحابية المحفوظة من سلسلة مفاتيح النظام، لذا لم تُعدَّل حتى لا تُمحى. افتح سلسلة المفاتيح أو اسمح بالوصول، ثم حاول مجددًا."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "استبدال الأصل"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "هل تريد استبدال الصورة الأصلية '%s'؟\nلا يمكن التراجع عن ذلك بعد الحفظ."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "تعذّر حفظ '%s': تنسيق الصورة غير مدعوم."
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "تعذّر ترميز الصورة بتنسيق %s."

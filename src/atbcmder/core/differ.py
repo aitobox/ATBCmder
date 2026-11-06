@@ -13,6 +13,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Generator, Optional
 
+import codecs
 import difflib
 import filecmp
 import hashlib
@@ -69,6 +70,23 @@ class TextDiffResult:
     total_right_lines: int
 
 
+_SAMPLE_SIZE = 8192
+
+
+def _decodes(sample: bytes, encoding: str, truncated: bool) -> bool:
+    """Return True if *sample* decodes cleanly.
+
+    When the sample is only a prefix of the file, an incomplete multibyte
+    sequence at its end is tolerated (incremental decoder, ``final=False``).
+    """
+    decoder = codecs.getincrementaldecoder(encoding)()
+    try:
+        decoder.decode(sample, final=not truncated)
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
 def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     """Detect if file is binary, its encoding, and its predominant line ending ('\r\n' or '\n').
 
@@ -79,7 +97,9 @@ def detect_file_attributes(path: str) -> tuple[bool, str, str]:
 
     try:
         with open(path, "rb") as f:
-            sample = f.read(8192)
+            sample = f.read(_SAMPLE_SIZE)
+            # A full sample may end mid-way through a multibyte sequence.
+            truncated = len(sample) == _SAMPLE_SIZE and bool(f.read(1))
     except Exception as exc:
         logger.warning("Failed to inspect %s: %s", path, exc)
         return False, "utf-8", "\n"
@@ -101,15 +121,12 @@ def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     elif sample.startswith(b"\xfe\xff"):
         encoding = "utf-16-be"
     else:
-        try:
-            sample.decode("utf-8")
+        if _decodes(sample, "utf-8", truncated):
             encoding = "utf-8"
-        except UnicodeDecodeError:
-            try:
-                sample.decode("gb18030")
-                encoding = "gb18030"
-            except UnicodeDecodeError:
-                encoding = "latin-1"
+        elif _decodes(sample, "gb18030", truncated):
+            encoding = "gb18030"
+        else:
+            encoding = "latin-1"
 
     return is_binary, encoding, newline
 

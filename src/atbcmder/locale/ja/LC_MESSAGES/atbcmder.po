@@ -14359,3 +14359,19 @@ msgstr "システムのキーチェーンにパスワードを保存できませ
 #: src/atbcmder/vfs/connection_manager.py
 msgid "Saved cloud sign-ins could not be read from the system keychain, so they were not changed to avoid erasing them. Unlock the keychain or allow access, then try again."
 msgstr "システムのキーチェーンから保存済みのクラウドのサインイン情報を読み取れなかったため、消去を防ぐために変更していません。キーチェーンのロックを解除するかアクセスを許可してから、もう一度お試しください。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite Original"
+msgstr "元の画像を上書き"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Overwrite the original image '%s'?\nThis cannot be undone after saving."
+msgstr "元の画像「%s」を上書きしますか？\n保存すると元に戻せません。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot save '%s': unsupported image format."
+msgstr "「%s」を保存できません：対応していない画像形式です。"
+
+#: src/atbcmder/ui/image_editor.py
+msgid "Cannot encode the image as %s."
+msgstr "画像を %s 形式にエンコードできません。"

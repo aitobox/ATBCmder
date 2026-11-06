@@ -26,6 +26,7 @@ from atbcmder.core.differ import (
     compute_inline_diff,
 )
 from atbcmder.core.i18n import tr
+from atbcmder.utils.atomic_write import atomic_write_text
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
 
@@ -981,8 +982,7 @@ class DiffViewerDialog(QDialog):
             content = content.replace("\r\n", "\n").replace("\n", "\r\n")
 
         try:
-            with open(path, "w", encoding=encoding, newline="") as f:
-                f.write(content)
+            atomic_write_text(path, content, encoding)
             editor.set_modified(False)
             self._update_title_and_labels()
             self._status.showMessage(tr("Saved %s") % os.path.basename(path), 3000)

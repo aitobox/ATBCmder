@@ -62,6 +62,14 @@ def _path_match_key(path: str) -> str:
     return unicodedata.normalize("NFC", os.path.normcase(normalized))
 
 
+def _fold_accents(text: str) -> str:
+    """Strip combining marks (``é`` → ``e``) for locale-like name collation."""
+    if text.isascii():
+        return text
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
 def _col_names() -> list[str]:
     """Return translatable column header labels for the current language."""
     from .i18n import tr
@@ -181,7 +189,10 @@ class FileEntry:
             Config().get("view", "datetime_format_long", default="")
             or Config().get("view", "date_format", default="%Y-%m-%d %H:%M")
         )
-        return datetime.datetime.fromtimestamp(self.mtime).strftime(fmt)
+        try:
+            return datetime.datetime.fromtimestamp(self.mtime).strftime(fmt)
+        except (OverflowError, OSError, ValueError):
+            return ""
 
     @property
     def pinyin_initials(self) -> str:
@@ -1275,9 +1286,13 @@ class FileSystemModel(QAbstractTableModel):
             pass
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        if parent.isValid():
+            return 0  # flat table: items have no children
         return len(self._entries)
 
     def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+        if parent.isValid():
+            return 0
         return NUM_COLS
 
     def headerData(self, section: int, orientation: Qt.Orientation,
@@ -1819,7 +1834,9 @@ class FileSystemModel(QAbstractTableModel):
         self._active_row = 0 if entries else -1
         self._filter_text = ""
         self._semantic_query = query
+        self._pending_entries = []
         self.endResetModel()
+        self._is_loading_flag = False
         self._emit_selection_changed()
         if self._active_row >= 0:
             self.cursor_restored.emit(self._active_row)
@@ -1890,7 +1907,10 @@ class FileSystemModel(QAbstractTableModel):
         self._hidden_selected = []
         self._active_row = 0 if entries else -1
         self._filter_text = ""
+        self._pending_entries = []
+        self._pending_nav_token = None
         self.endResetModel()
+        self._is_loading_flag = False
         self.path_changed.emit(self._path)
         self._emit_selection_changed()
         if self._active_row >= 0:
@@ -2123,10 +2143,15 @@ class FileSystemModel(QAbstractTableModel):
     def set_flat_view(self, val: bool) -> None:
         if self._flat_view != val:
             self._flat_view = val
-            self._is_navigation = True
             self.apply_auto_refresh_config()
             self.flat_view_changed.emit(val)
-            self.refresh()
+            if self.is_semantic_results or self.is_search_results:
+                self.refresh()
+                return
+            # refresh() would mark this as a watcher reload (_is_navigation=False)
+            # and drop the streamed batches; a view switch is a navigation.
+            self._is_navigation = True
+            self._load_directory()
 
     def set_thumbnail_mode(self, enabled: bool) -> None:
         """Toggle thumbnail mode — image files show actual content thumbnails."""
@@ -2135,9 +2160,10 @@ class FileSystemModel(QAbstractTableModel):
             if enabled and self._thumb_mgr is None:
                 from .thumbnail_manager import ThumbnailManager
                 self._thumb_mgr = ThumbnailManager()
-            top_left = self.index(0, 0)
-            bottom_right = self.index(max(len(self._entries) - 1, 0), 0)
-            self.dataChanged.emit(top_left, bottom_right, [Qt.ItemDataRole.DecorationRole])
+            if self._entries:
+                top_left = self.index(0, 0)
+                bottom_right = self.index(len(self._entries) - 1, 0)
+                self.dataChanged.emit(top_left, bottom_right, [Qt.ItemDataRole.DecorationRole])
 
     def set_filter(self, filter_text: str, options: QuickSearchOptions | None = None) -> None:
         new_options = options or QuickSearchOptions.from_config(self._cfg)
@@ -2340,6 +2366,9 @@ class FileSystemModel(QAbstractTableModel):
             )
             if is_thread_running(self._loader):
                 self._loader.cancel()
+            # A cancelled loader never emits ``loaded``: finish the load here so
+            # the capped results are shown and is_loading clears.
+            self._on_loaded(list(self._pending_entries), path, token)
             return
         self._pending_entries.extend(entries)
         if not self._is_navigation:
@@ -2473,21 +2502,21 @@ class FileSystemModel(QAbstractTableModel):
         selected_names = self._selected_entry_names()
 
         if old_name_set == new_name_set:
-            # Fast path: same files, only metadata may have changed
-            self._all_entries = [
-                new_by_name[e.name] for e in self._all_entries
-            ]
+            # Fast path: same files, only metadata may have changed.
+            # Capture the old state before replacing entries: mtimes for
+            # updated_files_position, row order for the change notification.
+            old_mtimes: dict[str, float] = {e.name: e.mtime for e in self._all_entries}
+            old_order: list[str] = [e.name for e in self._entries]
+            old_all, old_visible = self._all_entries, self._entries
+
+            self._all_entries = [new_by_name[e.name] for e in old_all]
             self._apply_filter(emit_reset=False)
             self._sort_entries()
 
-            # Apply updated_files_position: detect entries whose mtime changed
             if upd_pos in ("top", "bottom"):
-                old_mtimes: dict[str, float] = {
-                    e.name: e.mtime for e in self._all_entries
-                }
                 changed_names: set[str] = {
                     name for name, mt in old_mtimes.items()
-                    if new_by_name.get(name) and new_by_name[name].mtime != mt
+                    if name != ".." and new_by_name[name].mtime != mt
                 }
                 if changed_names:
                     parent = [e for e in self._entries if e.name == ".."]
@@ -2498,11 +2527,38 @@ class FileSystemModel(QAbstractTableModel):
                     else:
                         self._entries = parent + rest + changed
 
-            if self._entries:
-                self.dataChanged.emit(
-                    self.index(0, 0),
-                    self.index(len(self._entries) - 1, NUM_COLS - 1),
-                )
+            new_all, new_visible = self._all_entries, self._entries
+            new_order = [e.name for e in new_visible]
+            old_active_row = self._active_row
+            if new_order == old_order:
+                if self._entries:
+                    self.dataChanged.emit(
+                        self.index(0, 0),
+                        self.index(len(self._entries) - 1, NUM_COLS - 1),
+                    )
+            elif len(new_order) == len(old_order):
+                # Rows moved: views must remap persistent indexes (selection,
+                # current index, editors), so dataChanged alone is not enough.
+                self._all_entries, self._entries = old_all, old_visible
+                self.layoutAboutToBeChanged.emit()
+                persistent = self.persistentIndexList()
+                persistent_names = [
+                    old_order[i.row()] if 0 <= i.row() < len(old_order) else None
+                    for i in persistent
+                ]
+                self._all_entries, self._entries = new_all, new_visible
+                new_row = {name: i for i, name in enumerate(new_order)}
+                if persistent:
+                    self.changePersistentIndexList(persistent, [
+                        self.index(new_row[n], i.column()) if n in new_row else QModelIndex()
+                        for i, n in zip(persistent, persistent_names)
+                    ])
+            else:
+                # Visible row count changed (filter depends on metadata): reset.
+                self._all_entries, self._entries = old_all, old_visible
+                self.beginResetModel()
+                self._all_entries, self._entries = new_all, new_visible
+
             self._selected.clear()
             self._hidden_selected = []
             new_active_row = -1
@@ -2515,6 +2571,16 @@ class FileSystemModel(QAbstractTableModel):
                 self._active_row = new_active_row
             elif self._active_row >= len(self._entries):
                 self._active_row = len(self._entries) - 1
+
+            if new_order != old_order:
+                was_reset = len(new_order) != len(old_order)
+                if was_reset:
+                    self.endResetModel()
+                else:
+                    self.layoutChanged.emit()
+                # A reset drops the view's current index; a move may shift it.
+                if self._active_row >= 0 and (was_reset or self._active_row != old_active_row):
+                    self.cursor_restored.emit(self._active_row)
         else:
             # Files added or removed: cleanly reset model with new entries
             added_names: set[str] = new_name_set - old_name_set
@@ -2661,6 +2727,24 @@ class FileSystemModel(QAbstractTableModel):
                 p = 0 if e.is_dir else 1
             return (1 - p) if reverse else p
 
+        def _primary_text(e: FileEntry) -> str:
+            """Collation text for the primary name key.
+
+            Case-insensitive: pinyin (CJK-friendly), accent-folded so ``école``
+            sorts beside ``ecole`` instead of after ``z``.
+            Case-sensitive: case-preserving text compared ordinally (DC's
+            ``cstCharValue``); the lowercased pinyin key would hide case.
+            """
+            if not sort_case:
+                return _fold_accents(e.pinyin_full)
+            if e.name.isascii():
+                return e.name
+            try:
+                from pypinyin import lazy_pinyin
+                return "".join(lazy_pinyin(e.name))
+            except ImportError:
+                return e.name
+
         def _name_key(name: str):
             """Return a sort key for a filename obeying sort_natural, sort_case, sort_special.
 
@@ -2691,7 +2775,7 @@ class FileSystemModel(QAbstractTableModel):
             # ASCII names it equals name.lower(). Pass it through _name_key so
             # natural-sort and case-sensitivity both apply uniformly.
             if col == COL_IDX.get("name", 0):
-                return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
+                return (prefix, _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("ext", 1):
                 if folder_mode == "mixed" and e.is_dir:
                     raw_ext = os.path.splitext(e.name)[1].lstrip(".")
@@ -2699,20 +2783,20 @@ class FileSystemModel(QAbstractTableModel):
                     raw_ext = e.ext
                 ext_val = raw_ext if sort_case else raw_ext.lower()
                 return (prefix, ext_val,
-                        _name_key(e.pinyin_full), _name_key(e.name))
+                        _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("size", 2):
                 if e.size >= 0:
                     sz = e.size
                 else:
                     sz = 0 if folder_mode == "mixed" else -1
-                return (prefix, sz, _name_key(e.pinyin_full), _name_key(e.name))
+                return (prefix, sz, _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("modified", 3):
-                return (prefix, e.mtime, _name_key(e.pinyin_full), _name_key(e.name))
+                return (prefix, e.mtime, _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("permissions", 4):
                 perm_val = e.perm_str[1:] if folder_mode == "mixed" and len(e.perm_str) > 1 else e.perm_str
-                return (prefix, perm_val, _name_key(e.pinyin_full), _name_key(e.name))
+                return (prefix, perm_val, _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("owner", 5):
-                return (prefix, e.owner, _name_key(e.pinyin_full), _name_key(e.name))
+                return (prefix, e.owner, _name_key(_primary_text(e)), _name_key(e.name))
             elif col == COL_IDX.get("path", 6):
                 return (prefix, e.rel_dir, _name_key(e.name))
             elif col == COL_IDX.get("color_tag", 7):
@@ -2720,7 +2804,7 @@ class FileSystemModel(QAbstractTableModel):
                 path = getattr(e, "path", None) or getattr(e, "full_path", None)
                 tags = self._color_tag_cache.get(path, []) if path else []
                 return (prefix, ColorTagSortKey(tags), _name_key(e.name))
-            return (prefix, _name_key(e.pinyin_full), _name_key(e.name))
+            return (prefix, _name_key(_primary_text(e)), _name_key(e.name))
 
         if self._entries and self._entries[0].name == "..":
             parent_entry = self._entries[0]

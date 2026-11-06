@@ -2,10 +2,15 @@ name: Test on ARM64 macOS
 
 'on':
   push:
+    branches:
+      - main
     paths-ignore:
       - '**.md'
       - 'docs/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       arm_runner:
@@ -32,6 +37,14 @@ jobs:
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONPATH: src:.
+
+    if: |
+      github.event_name != 'push' ||
+      (
+        !startsWith(github.event.head_commit.message, 'Merge pull request') &&
+        !startsWith(github.event.head_commit.message, 'Merge branch') &&
+        !contains(github.event.head_commit.message, '(#')
+      )
 
     steps:
       - name: Check out repository

@@ -1,0 +1,324 @@
+"""
+A single file panel tab: list/thumbnail/tree views around one file system model.
+
+Split out of ``file_panel.py`` (issue #130).
+"""
+from __future__ import annotations
+
+import os
+from PySide6.QtCore import Qt, Signal, QItemSelectionModel
+from PySide6.QtWidgets import (
+    QWidget, QVBoxLayout, QLineEdit, QAbstractItemView, QStackedWidget, QSplitter, QApplication
+)
+
+from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
+from ..core.session_manager import TabState
+from ..utils.path_utils import real_home
+from .file_table_view import FileTableView
+
+
+class FilePanelTab(QWidget):
+    """
+    A single panel tab representing a path view.
+    """
+    path_changed = Signal(str)
+    activated_entry = Signal(FileEntry)
+    active_item_changed = Signal(str)
+    files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
+    quick_search_triggered = Signal(str)
+    loading_changed = Signal(bool)
+    model_error = Signal(str)
+
+    def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left", tab_state: TabState | None = None) -> None:
+        super().__init__(parent)
+        self.initial_path = initial_path
+        self.lock_mode = "normal"
+        self.tree_mode = "none"
+        self.model = FileSystemModel(self)
+        self._vfs_model = None
+        self._tree_view = None
+        self._thumb_view = None
+
+        # Connect model signals
+        if hasattr(self.model, "loading_changed"):
+            self.model.loading_changed.connect(self.loading_changed.emit)
+        if hasattr(self.model, "model_error"):
+            self.model.model_error.connect(self.model_error.emit)
+
+        # Table view (default)
+        self.table_view = FileTableView(self.model, self, side=side)
+
+        # Stacked widget to switch between views
+        self.stacked = QStackedWidget(self)
+        self.table_idx = self.stacked.addWidget(self.table_view)
+        self._thumb_idx = -1
+        self.stacked.setCurrentIndex(self.table_idx)
+
+        # ``self.view`` always points to whichever view is currently active.
+        # Initially that's the table view.
+        self.view = self.table_view
+
+        # Replace QVBoxLayout's stacked widget with a QSplitter
+        self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
+        self.splitter.addWidget(self.stacked)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.splitter)
+
+        self.setFocusProxy(self.table_view)
+
+        # Wire signals for table view initially
+        self._wire_view_signals(self.table_view)
+
+        self.model.path_changed.connect(self.path_changed.emit)
+        self.model.cursor_restored.connect(self._on_cursor_restored)
+        self.model.flat_view_changed.connect(self._on_flat_view_changed)
+
+        if initial_path.startswith("search://"):
+            self.model._path = initial_path
+        elif tab_state:
+            self.restore_tab_state(tab_state, load_path=False)
+            fv = getattr(tab_state, "flat_view", False) or tab_state.view_mode == "flat"
+            self.model.navigate_to(initial_path, push_history=False, flat_view=fv)
+        else:
+            self.model.navigate_to(initial_path, push_history=False)
+
+    def _wire_view_signals(self, v) -> None:
+        v.activated_entry.connect(self._on_activated_entry)
+        v.space_pressed.connect(self.model.toggle_selection)
+        v.files_dropped.connect(self.files_dropped.emit)
+        if hasattr(v, "active_item_changed"):
+            v.active_item_changed.connect(self.active_item_changed.emit)
+        if hasattr(v, "drop_requested"):
+            v.drop_requested.connect(self.drop_requested.emit)
+        if hasattr(v, "quick_search_triggered"):
+            v.quick_search_triggered.connect(self.quick_search_triggered.emit)
+
+    @property
+    def vfs_model(self):
+        if self._vfs_model is None:
+            from atbcmder.core.vfs_table_model import VfsTableModel
+            self._vfs_model = VfsTableModel(parent=self)
+            self._vfs_model.loading_changed.connect(self.loading_changed.emit)
+            self._vfs_model.model_error.connect(self.model_error.emit)
+        return self._vfs_model
+
+    @vfs_model.setter
+    def vfs_model(self, model) -> None:
+        self._vfs_model = model
+
+    @property
+    def tree_view(self):
+        if self._tree_view is None:
+            from .tree_view import DirTreeView
+            fs_root = os.path.abspath(os.sep)
+            self._tree_view = DirTreeView(fs_root, self)
+            self._tree_view.path_selected.connect(self._on_tree_path_selected)
+            self.model.path_changed.connect(self._tree_view.sync_to_path)
+            self.splitter.insertWidget(0, self._tree_view)
+            if self.tree_mode == "none":
+                self._tree_view.hide()
+            else:
+                self._tree_view.sync_to_path(self.model.current_path)
+        return self._tree_view
+
+    @property
+    def thumb_idx(self) -> int:
+        if self._thumb_idx == -1:
+            _ = self.thumb_view
+        return self._thumb_idx
+
+    @thumb_idx.setter
+    def thumb_idx(self, val: int) -> None:
+        self._thumb_idx = val
+
+    @property
+    def thumb_view(self):
+        if self._thumb_view is None:
+            from .thumbnail_view import ThumbnailView
+            self._thumb_view = ThumbnailView(self.model, self)
+            self._wire_view_signals(self._thumb_view)
+            self._thumb_idx = self.stacked.addWidget(self._thumb_view)
+        return self._thumb_view
+
+    def _on_tree_path_selected(self, path: str) -> None:
+        if path != self.model.current_path:
+            self.model.navigate_to(path)
+
+    def set_tree_mode(self, mode: str) -> None:
+        self.tree_mode = mode
+        active_panel = getattr(self.window(), "active_panel", None)
+        is_active = (active_panel is not None and active_panel.current_tab() is self)
+
+        if mode == "none":
+            self.stacked.show()
+            if is_active and getattr(self, "view", None):
+                self.view.setFocus()
+            if self._tree_view is not None:
+                self._tree_view.hide()
+        elif mode == "tree_only":
+            self.tree_view.show()
+            if is_active:
+                self.tree_view.setFocus()
+            self.stacked.hide()
+        elif mode == "split":
+            self.tree_view.show()
+            self.stacked.show()
+
+    def _on_cursor_restored(self, row: int) -> None:
+        if 0 <= row < self.model.rowCount():
+            index = self.model.index(row, 0)
+            views = [self.table_view]
+            if self._thumb_view is not None:
+                views.append(self._thumb_view)
+            for view in views:
+                view.setCurrentIndex(index)
+                selection_model = view.selectionModel()
+                if selection_model:
+                    selection_model.setCurrentIndex(
+                        index,
+                        QItemSelectionModel.SelectionFlag.NoUpdate,
+                    )
+                view.scrollTo(index, QAbstractItemView.ScrollHint.EnsureVisible)
+            focus = QApplication.focusWidget()
+            if focus is None or not isinstance(focus, QLineEdit):
+                active_panel = getattr(self.window(), "active_panel", None)
+                if active_panel is not None and active_panel.current_tab() is self:
+                    self.view.setFocus()
+
+    def set_view_mode(self, mode: str) -> None:
+        """Set base view mode: 'columns' (or 'normal'), 'brief', or 'thumbnail'."""
+        if mode == "thumbnail":
+            self.set_thumbnail_view(True)
+            self.table_view.set_brief_view(False)
+        elif mode == "brief":
+            self.set_thumbnail_view(False)
+            self.set_brief_view(True)
+        else:  # "columns" / "normal"
+            self.set_thumbnail_view(False)
+            self.set_brief_view(False)
+
+    def is_brief_view(self) -> bool:
+        return bool(getattr(self.table_view, "_brief_view", False)) and not self.is_thumbnail_view()
+
+    def is_thumbnail_view(self) -> bool:
+        return bool(getattr(self.model, "_thumbnail_mode", False))
+
+    def is_columns_view(self) -> bool:
+        return not self.is_brief_view() and not self.is_thumbnail_view()
+
+    def is_flat_view(self) -> bool:
+        return bool(getattr(self.model, "_flat_view", False))
+
+    def get_tree_mode(self) -> str:
+        return getattr(self, "tree_mode", "none")
+
+    def set_thumbnail_view(self, enabled: bool) -> None:
+        """Switch between table view and thumbnail (icon) view."""
+        if enabled:
+            th = self.thumb_view
+            self.stacked.setCurrentWidget(th)
+            self.view = th
+            self.model.set_thumbnail_mode(True)
+        else:
+            self.stacked.setCurrentIndex(self.table_idx)
+            self.view = self.table_view
+            self.model.set_thumbnail_mode(False)
+        self.setFocusProxy(self.view)
+        self.view.setFocus()
+
+    def set_brief_view(self, enabled: bool) -> None:
+        if enabled and self.model._thumbnail_mode:
+            self.set_thumbnail_view(False)
+        self.table_view.set_brief_view(enabled)
+
+    def set_flat_view(self, enabled: bool) -> None:
+        self.model.set_flat_view(enabled)
+
+    def collect_tab_state(self) -> TabState:
+        model = getattr(self, "model", None)
+        view_mode = "normal"
+        if getattr(model, "_thumbnail_mode", False):
+            view_mode = "thumbnail"
+        elif getattr(self.table_view, "_brief_view", False):
+            view_mode = "brief"
+
+        flat_view = bool(getattr(model, "_flat_view", False))
+        tree_mode = getattr(self, "tree_mode", "none")
+
+        sort_col = model._sort_col if model else 0
+        sort_order = "desc" if (model and model._sort_order == Qt.SortOrder.DescendingOrder) else "asc"
+
+        return TabState(
+            path=model.current_path if model else real_home(),
+            view_mode=view_mode,
+            sort_col=sort_col,
+            sort_order=sort_order,
+            flat_view=flat_view,
+            tree_mode=tree_mode,
+        )
+
+    def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
+        if state.view_mode == "brief":
+            self.set_view_mode("brief")
+        elif state.view_mode == "thumbnail":
+            self.set_view_mode("thumbnail")
+        else:
+            self.set_view_mode("columns")
+
+        is_flat = getattr(state, "flat_view", False) or state.view_mode == "flat"
+        if load_path:
+            self.set_flat_view(is_flat)
+        else:
+            self.model._flat_view = is_flat
+
+        tree_mode = getattr(state, "tree_mode", "none")
+        self.set_tree_mode(tree_mode)
+
+        order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
+        if getattr(self, "table_view", None):
+            self.table_view.sortByColumn(state.sort_col, order)
+        elif getattr(self, "model", None):
+            self.model.sort(state.sort_col, order)
+
+    def _on_flat_view_changed(self, enabled: bool) -> None:
+        """React to flat view toggling — update Path column visibility."""
+        path_col = COL_IDX.get("path")
+        if path_col is not None:
+            self.table_view.setColumnHidden(path_col, not enabled)
+        self.table_view._apply_column_widths()
+        # Keep the MainWindow's menu/toolbar action in sync.
+        window = self.window()
+        if hasattr(window, "_update_view_actions_state"):
+            window._update_view_actions_state()
+
+    def _on_activated_entry(self, entry: FileEntry) -> None:
+        if entry.is_dir:
+            if entry.name == "..":
+                window = self.window()
+                if hasattr(window, "execute_command"):
+                    window.execute_command("cm_ChangeDirToParent")
+                else:
+                    self.model.navigate_parent()
+            else:
+                self.model.navigate_to(entry.path)
+        else:
+            ext = os.path.splitext(entry.name)[1].lower()
+            archive_exts = {'.zip': 'zip', '.tar': 'tar', '.gz': 'tar', '.tgz': 'tar', '.bz2': 'tar', '.xz': 'tar', '.7z': '7zip'}
+            if ext in archive_exts:
+                if entry.path.startswith("vfs://"):
+                    scheme = archive_exts[ext]
+                    target_vfs = entry.path[6:]
+                    self.model.navigate_to(f"vfs://{scheme}://::{target_vfs}/")
+                    return
+                else:
+                    from atbcmder.core.archive_drivers import get_driver
+                    try:
+                        get_driver(entry.path)
+                        self.model.navigate_to(f"vfs://{entry.path}/")
+                        return
+                    except ValueError:
+                        pass
+            self.activated_entry.emit(entry)

@@ -1,0 +1,1092 @@
+"""
+File list table view used by file panel tabs (selection, keyboard, drag & drop, column sizing).
+
+Split out of ``file_panel.py`` (issue #130).
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QTimer, QPoint, QSize, QRect
+from PySide6.QtGui import (
+    QKeyEvent, QMouseEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
+)
+from PySide6.QtWidgets import (
+    QWidget, QTableView, QHeaderView, QAbstractItemView, QApplication, QRubberBand, QToolTip, QStyleOptionViewItem
+)
+
+from ..core.config import Config
+from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
+from ..core.hotkeys import HotkeyManager
+from .delegates import (
+    RenameDelegate,
+    MacFileItemDelegate,
+    ColorTagDelegate,
+    safe_hide_tooltip,
+)
+from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
+from ..core.theme_manager import ThemeManager
+
+
+class FileTableView(QTableView):
+    """
+    QTableView customized for file listing with custom keyboard navigation
+    and double-click handling.
+    """
+    activated_entry = Signal(FileEntry)
+    space_pressed = Signal(int)
+    files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
+    quick_search_triggered = Signal(str)
+    active_item_changed = Signal(str)
+
+    def focusNextPrevChild(self, next: bool) -> bool:
+        """Prevent Qt from swallowing Tab for widget focus navigation."""
+        return False
+
+    def __init__(self, model: FileSystemModel, parent: QWidget | None = None, side: str = "left") -> None:
+        super().__init__(parent)
+        self.setModel(model)
+        self._side = side
+        self._cfg = Config()
+        self._auto_fitting = False
+        self._width_dirty = False
+        self._brief_view = False
+        self._init_done = False
+        self._header_mouse_pressed = False
+        self._simulating_user_drag = False
+
+        # Configure visual behavior
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.setShowGrid(False)
+        self.setCornerButtonEnabled(False)
+        self.setAlternatingRowColors(False)
+        self.verticalHeader().setVisible(False)
+        from .typography import row_height
+        self.verticalHeader().setDefaultSectionSize(row_height(self.font()))
+
+        # Enable whole-row mouse hover tracking
+        self.setMouseTracking(True)
+        self.viewport().setMouseTracking(True)
+        self._hovered_row: int = -1
+        self._drop_target_row: int = -1
+
+        # Adjust headers
+        self.setHorizontalHeader(DividerHeaderView(Qt.Orientation.Horizontal, self))
+        header = self.horizontalHeader()
+        header.setSectionsClickable(True)
+        header.setSectionsMovable(True)
+        header.setStretchLastSection(True)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        header.setMouseTracking(True)
+        self._header_resize_cursor = HeaderResizeCursorController(header)
+        
+        if ThemeManager.instance().get_theme() == "stylish":
+            self.setItemDelegate(MacFileItemDelegate(self))
+        else:
+            self.setItemDelegate(RenameDelegate(self))
+
+
+        # Apply column widths (auto-fit or restored from config).
+        # Guard with _auto_fitting so the initial programmatic resizes are not
+        # mistaken for a user drag (which would flip auto_fit off).
+        self._auto_fitting = True
+        try:
+            if "path" in COL_IDX:
+                self.setColumnHidden(COL_IDX["path"], True)
+            # Color tag column: register delegate; hidden by default,
+            # auto-shown only when the current directory has tagged files and feature is enabled.
+            if "color_tag" in COL_IDX:
+                import sys as _sys
+                self.setItemDelegateForColumn(COL_IDX["color_tag"], ColorTagDelegate(self))
+                self.setColumnHidden(COL_IDX["color_tag"], True)
+                if _sys.platform == "darwin":
+                    model.color_tag_column_visibility_changed.connect(
+                        self._on_color_tag_column_visibility
+                    )
+            self._apply_column_widths()
+        finally:
+            self._auto_fitting = False
+
+        # Recalc triggers: model reset (dir load/filter) re-fits when auto-fit on.
+        model.modelAboutToBeReset.connect(self._on_model_about_to_reset)
+        model.modelReset.connect(self._on_model_reset)
+        # Debounced persistence of manually-dragged widths.
+        self._persist_timer = QTimer(self)
+        self._persist_timer.setSingleShot(True)
+        self._persist_timer.setInterval(300)
+        self._persist_timer.timeout.connect(self._persist_widths)
+        # Viewport tracking: keep model informed of visible rows for targeted polling
+        self.verticalScrollBar().valueChanged.connect(self._update_viewport_rows)
+        self.verticalScrollBar().valueChanged.connect(self._on_scroll_update_hover)
+
+        # Enable sorting
+        self.setSortingEnabled(True)
+        self.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+        
+        # Enable drag and drop
+        self.setDragEnabled(True)
+        self.setAcceptDrops(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
+        self.setDefaultDropAction(Qt.DropAction.CopyAction)
+        
+        # Connect signals
+        self.doubleClicked.connect(self._on_double_clicked)
+        self.selectionModel().currentChanged.connect(self._on_current_changed)
+        self.verticalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
+        self.horizontalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
+
+        self._is_background_click = False
+        self._anchor_row = -1
+        self._rubber_band: QRubberBand | None = None
+        self._rubberband_active = False
+        self._rubberband_origin = QPoint()
+        self._rubberband_initial_selected: set[int] = set()
+
+        # Spring-loaded folder timer
+        self._spring_timer = QTimer(self)
+        self._spring_timer.setSingleShot(True)
+        self._spring_timer.timeout.connect(self._on_spring_timer_timeout)
+        self._spring_target_dir: str | None = None
+
+        try:
+            cs = self._cfg.clipboard_service
+            if cs:
+                cs.clipboard_changed.connect(self.viewport().update)
+        except Exception:
+            pass
+
+        # Detect manual user drags to auto-disable auto-fit and persist widths.
+        header.installEventFilter(self)
+        header.sectionResized.connect(self._on_section_resized)
+        self._init_done = True
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self.horizontalHeader():
+            etype = event.type()
+            if etype == QEvent.Type.MouseButtonPress:
+                if getattr(event, "button", None) and event.button() == Qt.MouseButton.LeftButton:
+                    self._header_mouse_pressed = True
+            elif etype == QEvent.Type.MouseButtonRelease:
+                if getattr(event, "button", None) and event.button() == Qt.MouseButton.LeftButton:
+                    self._header_mouse_pressed = False
+                    QTimer.singleShot(0, self._check_and_show_selection_tooltip)
+        return super().eventFilter(watched, event)
+
+    def _on_double_clicked(self, index: QModelIndex) -> None:
+        safe_hide_tooltip()
+        if not index.isValid():
+            return
+        entry = self.model().entry_at(index.row())
+        if entry:
+            self.activated_entry.emit(entry)
+
+    def focusInEvent(self, event: QEvent) -> None:
+        super().focusInEvent(event)
+        model = self.model()
+        if model and hasattr(model, "set_active_panel"):
+            model.set_active_panel(True)
+        self.viewport().update()
+        if self.currentIndex().isValid():
+            self._check_and_show_selection_tooltip()
+
+    def focusOutEvent(self, event: QEvent) -> None:
+        self._header_mouse_pressed = False
+        super().focusOutEvent(event)
+        safe_hide_tooltip()
+        model = self.model()
+        if model and hasattr(model, "set_active_panel"):
+            model.set_active_panel(False)
+        self.viewport().update()
+
+    def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        if current.isValid():
+            self.model().set_active_row(current.row())
+            if not (QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier):
+                self._anchor_row = current.row()
+            entry = self.model().entry_at(current.row())
+            if entry:
+                self.active_item_changed.emit(str(entry.path))
+            self._check_and_show_selection_tooltip(current)
+        else:
+            self.model().set_active_row(-1)
+            self._anchor_row = -1
+            safe_hide_tooltip()
+
+    def _check_and_show_selection_tooltip(self, index: QModelIndex | None = None) -> bool:
+        if index is None:
+            index = self.currentIndex()
+        if not index.isValid():
+            safe_hide_tooltip()
+            return False
+
+        name_col = COL_IDX.get("name", 0)
+        name_idx = index.siblingAtColumn(name_col) if hasattr(index, "siblingAtColumn") else self.model().index(index.row(), name_col)
+        m = self.model()
+        entry = None
+        if hasattr(m, "mapToSource"):
+            src_idx = m.mapToSource(name_idx)
+            src_model = m.sourceModel()
+            if hasattr(src_model, "entry_at"):
+                entry = src_model.entry_at(src_idx.row())
+            elif hasattr(src_model, "data"):
+                entry = src_model.data(src_idx, Qt.ItemDataRole.UserRole)
+        elif hasattr(m, "entry_at"):
+            entry = m.entry_at(name_idx.row())
+        elif hasattr(m, "data"):
+            entry = m.data(name_idx, Qt.ItemDataRole.UserRole)
+
+        if not entry or getattr(entry, "name", "") == "..":
+            safe_hide_tooltip()
+            return False
+
+        rect = self.visualRect(name_idx)
+        if not rect.isValid() or rect.width() <= 0:
+            safe_hide_tooltip()
+            return False
+
+        opt = QStyleOptionViewItem()
+        self.initViewItemOption(opt)
+        # NOTE: do NOT set opt.rect here — Qt macOS style wraps CJK text to
+        # the cell width when rect is set, returning a wrapped (small) width
+        # instead of the full text width, so truncation detection silently
+        # fails for Chinese/Japanese/Korean filenames.
+        delegate = self.itemDelegateForIndex(name_idx) if hasattr(self, "itemDelegateForIndex") else self.itemDelegate()
+        if delegate:
+            needed_w = delegate.sizeHint(opt, name_idx).width()
+            if needed_w > rect.width():
+                full_text = str(name_idx.data(Qt.ItemDataRole.DisplayRole) or entry.name or "")
+                if full_text:
+                    global_pos = self.viewport().mapToGlobal(rect.bottomLeft() + QPoint(8, 2))
+                    row_rect = QRect(0, rect.y(), max(self.viewport().width(), rect.width()), rect.height())
+                    QToolTip.showText(global_pos, full_text, self.viewport(), row_rect, 3000)
+                    return True
+        safe_hide_tooltip()
+        return False
+
+    def set_brief_view(self, enabled: bool) -> None:
+        self._brief_view = enabled
+        # Hide/show columns 1..5 (ext, size, modified, permissions, owner).
+        # Column 6 (path) is managed exclusively by flat-view toggling.
+        # Column 7 (color_tag) is managed exclusively by color tag visibility.
+        path_col = COL_IDX.get("path")
+        color_tag_col = COL_IDX.get("color_tag")
+        for col in range(1, self.model().columnCount()):
+            if col in (path_col, color_tag_col):
+                continue
+            self.setColumnHidden(col, enabled)
+        self._apply_column_widths()
+
+    # ------------------------------------------------------------------
+    # Column width: auto-fit vs fixed
+    # ------------------------------------------------------------------
+
+    _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200, 7: 40}
+    _MIN_WIDTH = 24
+    _MAX_SAMPLE = 500  # cap rows sampled for average-text-width computation
+
+    def _on_model_about_to_reset(self) -> None:
+        safe_hide_tooltip()
+        self._saved_vscroll = self.verticalScrollBar().value()
+        self._saved_hscroll = self.horizontalScrollBar().value()
+
+    def _on_color_tag_column_visibility(self, visible: bool) -> None:
+        """Show or hide col 7 based on whether the current directory has tagged files."""
+        if "color_tag" not in COL_IDX:
+            return
+        col = COL_IDX["color_tag"]
+        # If the feature is disabled in config, column must ALWAYS stay hidden
+        if not self._cfg.get("view", "show_color_tags", default=False):
+            visible = False
+        self.setColumnHidden(col, not visible)
+        if visible:
+            fallback = self._FALLBACK_WIDTHS.get(col, 40)
+            # Ensure the column stays compact (never blown up by text metrics)
+            if self.columnWidth(col) < 20 or self.columnWidth(col) > 60:
+                self.setColumnWidth(col, fallback)
+
+    def _update_viewport_rows(self) -> None:
+        """Notify the model of the currently visible row range for viewport-targeted polling."""
+        model = self.model()
+        if model is None or not hasattr(model, "set_viewport_rows"):
+            return
+        vp = self.viewport()
+        top_idx = self.indexAt(vp.rect().topLeft())
+        bottom_idx = self.indexAt(vp.rect().bottomLeft())
+        first = top_idx.row() if top_idx.isValid() else 0
+        last = bottom_idx.row() if bottom_idx.isValid() else model.rowCount() - 1
+        if first >= 0 and last >= first:
+            model.set_viewport_rows(first, last)
+
+    def _update_row_viewport(self, row: int) -> None:
+        """Repaint the specified visual row's viewport rectangle."""
+        if row < 0:
+            return
+        m = self.model()
+        if not m or row >= m.rowCount():
+            return
+        y = self.rowViewportPosition(row)
+        h = self.rowHeight(row)
+        if y + h >= 0 and y <= self.viewport().height():
+            self.viewport().update(0, y, self.viewport().width(), h)
+
+    def _on_scroll_update_hover(self, *_) -> None:
+        """Update hovered row when scrolling while cursor is inside viewport."""
+        from PySide6.QtGui import QCursor
+        cursor_pos = self.viewport().mapFromGlobal(QCursor.pos())
+        if self.viewport().rect().contains(cursor_pos):
+            new_row = self.rowAt(cursor_pos.y())
+            if new_row != self._hovered_row:
+                old_row = self._hovered_row
+                self._hovered_row = new_row
+                self._update_row_viewport(old_row)
+                self._update_row_viewport(new_row)
+        elif self._hovered_row != -1:
+            old_row = self._hovered_row
+            self._hovered_row = -1
+            self._update_row_viewport(old_row)
+
+    def _on_model_reset(self) -> None:
+        """Re-apply column widths and restore scroll position after a directory load/filter reset."""
+        self._hovered_row = -1
+        # A quick-filter keystroke only hides rows: keep the widths fitted to
+        # the full listing instead of re-measuring every cell per keystroke.
+        if not getattr(self.model(), "filter_reset_in_progress", False):
+            self._apply_column_widths()
+        if hasattr(self, "_saved_vscroll"):
+            self.verticalScrollBar().setValue(self._saved_vscroll)
+        if hasattr(self, "_saved_hscroll"):
+            self.horizontalScrollBar().setValue(self._saved_hscroll)
+        self._check_and_show_selection_tooltip()
+
+    def _apply_column_widths(self) -> None:
+        """Apply either auto-fit or restored fixed widths to all visible columns."""
+        mode = self._cfg.get("view", "auto_fit_mode", default="average")
+        if mode in ("max", "average"):
+            self._auto_fit_columns(mode)
+        else:
+            self._restore_fixed_widths()
+
+    def _auto_fit_columns(self, mode: str) -> None:
+        """Size each visible column based on the chosen mode (max or average)."""
+        model = self.model()
+        if model is None or model.rowCount() == 0:
+            return
+        fm = QFontMetrics(self.font())
+        padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
+        n_rows = model.rowCount()
+        step = max(1, (n_rows + self._MAX_SAMPLE - 1) // self._MAX_SAMPLE) if n_rows > self._MAX_SAMPLE else 1
+        # Skip parent directory entry ".." so it does not skew file width
+        # metrics; resolved once per row instead of once per row and column.
+        rows = [
+            row for row in range(0, n_rows, step)
+            if model.data(model.index(row, 0), Qt.ItemDataRole.DisplayRole) != ".."
+        ]
+        self._auto_fitting = True
+        try:
+            for col in range(model.columnCount()):
+                if self.isColumnHidden(col):
+                    continue
+                widths = []
+                for row in rows:
+                    idx = model.index(row, col)
+                    text = model.data(idx, Qt.ItemDataRole.DisplayRole)
+                    if text:
+                        widths.append(fm.horizontalAdvance(str(text)))
+
+                header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
+                header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+                min_header_w = header_w + 35 if header_w else self._MIN_WIDTH
+
+                if not widths:
+                    avg = 0
+                    max_w = 0
+                else:
+                    avg = int(sum(widths) / len(widths))
+                    max_w = max(widths)
+
+                if col == 0:
+                    # Name column: accounts for icon (16px), cell padding and breathing room
+                    extra = 40
+                    if not widths:
+                        w = max(min_header_w, 200)
+                    elif mode == "max":
+                        w = max(min_header_w, max_w + 50, 200)
+                    else:
+                        calc_w = int(avg * padding) + extra
+                        w = max(min_header_w, max_w + extra, calc_w, 200)
+                else:
+                    # Secondary columns (Ext, Size, Date, Permissions, Owner, Path)
+                    fallback = self._FALLBACK_WIDTHS.get(col, 100)
+                    if col == COL_IDX.get("color_tag", 7):
+                        # Color tag indicator column: contains dots only (no text cells), keep compact
+                        col_header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+                        w = max(col_header_w + 12, fallback)
+                        w = min(w, 42)
+                    elif not widths:
+                        w = max(min_header_w, fallback)
+                    elif col == 6 and mode == "average":  # Path column in flat view
+                        calc_w = int(avg * padding) + 20
+                        w = max(min_header_w, max_w + 20, calc_w)
+                    elif mode == "max":
+                        w = max(min_header_w, max_w + 30)
+                    else:
+                        w = max(min_header_w, max_w + 30)
+                        w = min(w, fallback * 2)
+
+                self.setColumnWidth(col, w)
+        finally:
+            self._auto_fitting = False
+
+    def _restore_fixed_widths(self):
+        """Restore manually-set column widths from config, falling back to defaults."""
+        key = "column_widths_left" if self._side == "left" else "column_widths_right"
+        saved = self._cfg.get("view", key, default={}) or {}
+        self._auto_fitting = True
+        try:
+            for col in range(self.model().columnCount()):
+                if self.isColumnHidden(col):
+                    continue
+                col_name = self._col_name_for(col)
+                if col_name and col_name in saved and saved[col_name] > 0:
+                    self.setColumnWidth(col, int(saved[col_name]))
+                elif col in self._FALLBACK_WIDTHS:
+                    self.setColumnWidth(col, self._FALLBACK_WIDTHS[col])
+        finally:
+            self._auto_fitting = False
+
+    def _on_section_resized(self, logical: int, old: int, new: int) -> None:
+        if self._init_done and new != old and not self._header_mouse_pressed:
+            self._check_and_show_selection_tooltip()
+        # Ignore our own programmatic resizes (auto-fit / restore) and any
+        # no-op emissions (Qt can fire with old == new).
+        if self._auto_fitting or not self._init_done or new == old:
+            return
+        # Ignore programmatic hiding/collapsing of columns (e.g. setColumnHidden)
+        if new <= 0 or self.isColumnHidden(logical):
+            return
+        # With StretchLastSection=True, Qt stretches the last visible column to
+        # fill leftover space whenever other sections are resized or the view
+        # width changes (e.g. async model reset).  Those auto-stretches are NOT
+        # user drags and must not disable auto-fit, so ignore them.
+        header = self.horizontalHeader()
+        if header.stretchLastSection():
+            last_logical = -1
+            for c in range(self.model().columnCount()):
+                if not self.isColumnHidden(c):
+                    last_logical = c
+            if logical == last_logical:
+                return
+        # Only treat as a user drag if the mouse was actually pressed on the header
+        # or if explicitly flagged during testing.
+        is_user_drag = getattr(self, "_header_mouse_pressed", False) or getattr(self, "_simulating_user_drag", False)
+        if not is_user_drag:
+            return
+        # A user manually resized a column in this view.
+        # Manual adjustments are local/temporary to this view and MUST NOT alter
+        # the global configuration (such as auto_fit_mode).
+        # Only persist fixed column widths if the global mode is already 'fixed'.
+        if self._cfg.get("view", "auto_fit_mode", default="average") == "fixed":
+            self._width_dirty = True
+            self._persist_timer.start()
+
+    def _persist_widths(self) -> None:
+        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
+            self._persist_timer.stop()
+        if not self._width_dirty:
+            return
+        self._width_dirty = False
+        key = "column_widths_left" if self._side == "left" else "column_widths_right"
+        widths = self._cfg.get("view", key, default={}) or {}
+        for col in range(self.model().columnCount()):
+            if self.isColumnHidden(col):
+                continue
+            col_name = self._col_name_for(col)
+            if col_name:
+                widths[col_name] = self.columnWidth(col)
+        self._cfg.set("view", key, widths)
+        self._cfg.save()
+
+    def closeEvent(self, event) -> None:
+        self._header_mouse_pressed = False
+        if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
+            self._persist_timer.stop()
+        if hasattr(self, "_quick_view_container") and self._quick_view_container:
+            if hasattr(self._quick_view_container, "cleanup"):
+                self._quick_view_container.cleanup()
+        super().closeEvent(event)
+
+    @staticmethod
+    def _col_name_for(col: int) -> str | None:
+        for name, idx in COL_IDX.items():
+            if idx == col:
+                return name
+        return None
+
+    def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
+        safe_hide_tooltip()
+        if super().edit(index, trigger, event):
+            model = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            if isinstance(model, QSortFilterProxyModel):
+                model = model.sourceModel()
+            if hasattr(model, '_is_editing'):
+                model._is_editing = True
+            return True
+        return False
+        
+    def closeEditor(self, editor: QWidget, hint) -> None:
+        super().closeEditor(editor, hint)
+        model = self.model()
+        from PySide6.QtCore import QSortFilterProxyModel
+        if isinstance(model, QSortFilterProxyModel):
+            model = model.sourceModel()
+        if hasattr(model, '_is_editing'):
+            model._is_editing = False
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        index = self.indexAt(event.position().toPoint())
+        if index.isValid():
+            self._on_double_clicked(index)
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:
+        pos = event.position().toPoint()
+
+        # Update hovered row when not rubberbanding
+        if not self._rubberband_active:
+            new_row = self.rowAt(pos.y())
+            if new_row != self._hovered_row:
+                old_row = self._hovered_row
+                self._hovered_row = new_row
+                self._update_row_viewport(old_row)
+                self._update_row_viewport(new_row)
+        else:
+            if self._hovered_row != -1:
+                old_row = self._hovered_row
+                self._hovered_row = -1
+                self._update_row_viewport(old_row)
+
+        if self._rubberband_active and self._rubber_band:
+            rect = QRect(self._rubberband_origin, pos).normalized()
+            self._rubber_band.setGeometry(rect)
+
+            # Auto-scroll when dragging near or outside viewport edge
+            if pos.y() < 0:
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value() - 20)
+            elif pos.y() > self.viewport().height():
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value() + 20)
+
+            m = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+
+            intersecting = set()
+            total_rows = m.rowCount()
+            if total_rows > 0:
+                r_start = self.rowAt(rect.top())
+                if r_start < 0:
+                    if rect.top() <= 0:
+                        top_vis = self.rowAt(0)
+                        r_start = top_vis if top_vis >= 0 else 0
+                    else:
+                        last_y = self.rowViewportPosition(total_rows - 1) + self.rowHeight(total_rows - 1)
+                        if rect.top() >= last_y:
+                            r_start = -1
+
+                r_end = self.rowAt(rect.bottom())
+                if r_end < 0:
+                    last_y = self.rowViewportPosition(total_rows - 1)
+                    if rect.bottom() >= last_y:
+                        r_end = total_rows - 1
+                    elif rect.bottom() < 0:
+                        r_end = -1
+
+                if r_start >= 0 and r_end >= 0 and r_start <= r_end:
+                    for r in range(r_start, r_end + 1):
+                        src_row = m.mapToSource(m.index(r, 0)).row() if isinstance(m, QSortFilterProxyModel) else r
+                        entry = src.entry_at(src_row) if hasattr(src, "entry_at") else None
+                        if entry and entry.name == "..":
+                            continue
+                        intersecting.add(src_row)
+
+            combined = set(self._rubberband_initial_selected) | intersecting
+            if hasattr(src, "select_indices"):
+                src.select_indices(combined, add=False)
+            self.viewport().update()
+            event.accept()
+            return
+
+        if bool(event.buttons() & Qt.MouseButton.LeftButton) and getattr(self, "_drag_start_pos", None) is not None:
+            dist = (pos - self._drag_start_pos).manhattanLength()
+            if dist >= QApplication.startDragDistance():
+                self._drag_start_pos = None
+                self.startDrag(Qt.DropAction.CopyAction | Qt.DropAction.MoveAction)
+                return
+
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event) -> None:
+        self._drag_start_pos = None
+        if self._rubberband_active:
+            if self._rubber_band:
+                self._rubber_band.hide()
+            self._rubberband_active = False
+            self.viewport().update()
+
+        super().mouseReleaseEvent(event)
+        if event.button() == Qt.MouseButton.LeftButton and not self._is_background_click:
+            QTimer.singleShot(0, self._check_and_show_selection_tooltip)
+
+    def leaveEvent(self, event) -> None:
+        if self._hovered_row != -1:
+            old_row = self._hovered_row
+            self._hovered_row = -1
+            self._update_row_viewport(old_row)
+        super().leaveEvent(event)
+
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_viewport_rows()
+
+    def mousePressEvent(self, event) -> None:
+        pos = event.position().toPoint()
+        index = self.indexAt(pos)
+        self._is_background_click = not index.isValid()
+        mods = event.modifiers()
+        has_cmd_or_ctrl = bool(mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+        has_shift = bool(mods & Qt.KeyboardModifier.ShiftModifier)
+
+        if not self._is_background_click:
+            row = index.row()
+            if event.button() == Qt.MouseButton.LeftButton:
+                if has_cmd_or_ctrl:
+                    self.setCurrentIndex(index)
+                    self._anchor_row = row
+                    self.space_pressed.emit(row)
+                    self._drag_start_pos = pos
+                    event.accept()
+                    return
+                elif has_shift:
+                    anchor = getattr(self, "_anchor_row", -1)
+                    if anchor < 0:
+                        anchor = row
+                        self._anchor_row = anchor
+                    m = self.model()
+                    from PySide6.QtCore import QSortFilterProxyModel
+                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                    if hasattr(src, "select_range"):
+                        src_anchor = (
+                            m.mapToSource(m.index(anchor, 0)).row()
+                            if isinstance(m, QSortFilterProxyModel)
+                            else anchor
+                        )
+                        is_anchor_selected = (
+                            src.is_selected(src_anchor)
+                            if hasattr(src, "is_selected")
+                            else (src_anchor in getattr(src, "_selected", set()))
+                        )
+                        target_state = not is_anchor_selected
+                        src.select_range(anchor, row, target_state)
+                    self.setCurrentIndex(index)
+                    event.accept()
+                    return
+                else:
+                    self.setCurrentIndex(index)
+                    self._anchor_row = row
+                    self._drag_start_pos = pos
+        else:
+            self._drag_start_pos = None
+            if event.button() == Qt.MouseButton.LeftButton:
+                m = self.model()
+                from PySide6.QtCore import QSortFilterProxyModel
+                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                if has_cmd_or_ctrl:
+                    self._rubberband_initial_selected = set(getattr(src, "_selected", set()))
+                else:
+                    if hasattr(src, "deselect_all"):
+                        src.deselect_all()
+                    self._rubberband_initial_selected = set()
+
+                self._rubberband_origin = pos
+                if self._rubber_band is None:
+                    self._rubber_band = QRubberBand(QRubberBand.Shape.Rectangle, self.viewport())
+                self._rubber_band.setGeometry(QRect(self._rubberband_origin, QSize()))
+                self._rubber_band.show()
+                self._rubberband_active = True
+                event.accept()
+                return
+
+        # Right click shows context menu (foreground or background) immediately
+        if event.button() == Qt.MouseButton.RightButton:
+            if not self._is_background_click:
+                self.setCurrentIndex(index)
+                self._anchor_row = row
+
+            pos = event.globalPosition().toPoint()
+            window = self.window()
+            panel = self.parent()
+            while panel and type(panel).__name__ != "FilePanel":
+                panel = panel.parent()
+
+            if hasattr(window, "show_context_menu"):
+                window.show_context_menu(pos, panel, background=self._is_background_click)
+            elif panel and hasattr(panel, "_show_context_menu"):
+                panel._show_context_menu(pos, background=self._is_background_click)
+
+            event.accept()
+            return
+
+        super().mousePressEvent(event)
+
+    def select_or_deselect_current(self, calculate_size: bool = True) -> None:
+        row = self.currentIndex().row()
+        if row < 0 and self.model().rowCount() > 0:
+            row = 0
+            self.setCurrentIndex(self.model().index(0, 0))
+        if row >= 0:
+            self.space_pressed.emit(row)
+            if calculate_size:
+                entry = self.model().entry_at(row)
+                if entry and entry.is_dir and entry.name != "..":
+                    self.model().calculate_dir_size(row)
+
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if self.state() == QAbstractItemView.State.EditingState:
+            super().keyPressEvent(event)
+            return
+
+        key = event.key()
+        mods = event.modifiers()
+        alt = Qt.KeyboardModifier.AltModifier
+        shift = Qt.KeyboardModifier.ShiftModifier
+        only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == alt
+
+        window = self.window()
+        no_modifiers = not bool(
+            mods & (
+                Qt.KeyboardModifier.AltModifier
+                | Qt.KeyboardModifier.ControlModifier
+                | Qt.KeyboardModifier.MetaModifier
+                | Qt.KeyboardModifier.ShiftModifier
+            )
+        )
+        if key == Qt.Key.Key_Slash and no_modifiers and hasattr(window, "show_semantic_filter"):
+            window.show_semantic_filter("/")
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_Escape:
+            model = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            source = model.sourceModel() if isinstance(model, QSortFilterProxyModel) else model
+            if getattr(source, "is_semantic_results", False) and hasattr(window, "exit_semantic_filter"):
+                window.exit_semantic_filter()
+                event.accept()
+                return
+
+        # --- Handle Alt+Down explicitly before HotkeyManager (macOS sends different key codes
+        #     for Option+arrow via the input method, so keyCombination() may be unreliable) ---
+        if key == Qt.Key.Key_Down and only_alt:
+            window = self.window()
+            if hasattr(window, 'execute_command'):
+                window.execute_command('cm_DirHistory', event)
+            event.accept()
+            return
+
+        cmd = HotkeyManager().resolve_key("FilePanel", event)
+        if cmd:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command(cmd, event)
+                event.accept()
+                return
+
+        # Intercept key press events for commander-style navigation
+        row = self.currentIndex().row()
+
+        # Exit Branch/Flat View via Esc or Backspace - must run before the
+        # backspace -> navigate_parent block below.
+        if key in (Qt.Key.Key_Escape, Qt.Key.Key_Backspace):
+            m = self.model()
+            from PySide6.QtCore import QSortFilterProxyModel
+            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+            if getattr(src, "_flat_view", False):
+                src.set_flat_view(False)
+                if "path" in COL_IDX:
+                    self.setColumnHidden(COL_IDX["path"], True)
+                window = self.window()
+                if hasattr(window, "_update_view_actions_state"):
+                    window._update_view_actions_state()
+                event.accept()
+                return
+
+        if event.key() == Qt.Key.Key_Space or event.key() == Qt.Key.Key_Insert:
+            if row >= 0:
+                self.space_pressed.emit(row)
+                if event.key() == Qt.Key.Key_Space:
+                    entry = self.model().entry_at(row)
+                    if entry and entry.is_dir and entry.name != "..":
+                        self.model().calculate_dir_size(row)
+                # Move to next row
+                next_row = (row + 1) % self.model().rowCount()
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+            
+        if event.key() == Qt.Key.Key_Return or event.key() == Qt.Key.Key_Enter:
+            if row >= 0:
+                entry = self.model().entry_at(row)
+                if entry:
+                    self.activated_entry.emit(entry)
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Backspace:
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+            elif hasattr(self.model(), 'navigate_parent'):
+                self.model().navigate_parent()
+            event.accept()
+            return
+
+        if (
+            event.key() == Qt.Key.Key_Up
+            and bool(mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+            and not bool(mods & Qt.KeyboardModifier.AltModifier)
+        ):
+            window = self.window()
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_ChangeDirToParent", event)
+                event.accept()
+                return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), 'history_back'):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.AltModifier:
+            if hasattr(self.model(), 'history_forward'):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), 'history_back'):
+                self.model().history_back()
+            event.accept()
+            return
+
+        if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
+            if hasattr(self.model(), 'history_forward'):
+                self.model().history_forward()
+            event.accept()
+            return
+
+        # Home (Fn+Left) / End (Fn+Right) / Cmd+Up / Cmd+Down / Cmd+Home / Cmd+End navigation to top/bottom
+        meta_or_ctrl = bool(mods & (Qt.KeyboardModifier.MetaModifier | Qt.KeyboardModifier.ControlModifier))
+        is_top_key = (key == Qt.Key.Key_Home) or (meta_or_ctrl and key in (Qt.Key.Key_Up, Qt.Key.Key_Home))
+        is_bottom_key = (key == Qt.Key.Key_End) or (meta_or_ctrl and key in (Qt.Key.Key_Down, Qt.Key.Key_End))
+
+        if (is_top_key or is_bottom_key) and not bool(mods & Qt.KeyboardModifier.AltModifier):
+            if self.model().rowCount() > 0:
+                target_row = 0 if is_top_key else self.model().rowCount() - 1
+                if mods & shift:
+                    if row < 0:
+                        row = 0
+                    m = self.model()
+                    from PySide6.QtCore import QSortFilterProxyModel
+                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                    if hasattr(src, "toggle_range_selection"):
+                        src.toggle_range_selection(row, target_row)
+                self.setCurrentIndex(self.model().index(target_row, 0))
+            event.accept()
+            return
+
+        # Up / Down arrows: move focus manually because selectionMode is NoSelection
+        # Explicitly exclude any modifier key (Alt, Ctrl, Shift, Meta) so hotkeys like
+        # Alt+Down (DirHistory) are not swallowed here.
+        no_significant_mods = not bool(
+            mods & (Qt.KeyboardModifier.AltModifier
+                    | Qt.KeyboardModifier.ControlModifier
+                    | Qt.KeyboardModifier.MetaModifier)
+        )
+        if key in (Qt.Key.Key_Down, Qt.Key.Key_Up) and no_significant_mods and not (mods & shift):
+            if self.model().rowCount() > 0:
+                if row < 0:
+                    next_row = 0
+                elif event.key() == Qt.Key.Key_Down:
+                    next_row = min(row + 1, self.model().rowCount() - 1)
+                else:
+                    next_row = max(row - 1, 0)
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        # Shift+Down / Shift+Up: toggle selection on current row, then move
+        if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+            if row >= 0:
+                self.space_pressed.emit(row)
+                # Move cursor to next/previous row
+                if event.key() == Qt.Key.Key_Down:
+                    next_row = min(row + 1, self.model().rowCount() - 1)
+                else:
+                    next_row = max(row - 1, 0)
+                self.setCurrentIndex(self.model().index(next_row, 0))
+            event.accept()
+            return
+
+        # Shift+PageDown / Shift+PageUp: batch toggle selection across page range
+        if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown) and (mods & shift):
+            if row < 0 and self.model().rowCount() > 0:
+                row = 0
+            if row >= 0:
+                action = (
+                    QAbstractItemView.CursorAction.MovePageUp
+                    if key == Qt.Key.Key_PageUp
+                    else QAbstractItemView.CursorAction.MovePageDown
+                )
+                target_index = self.moveCursor(action, mods)
+                if target_index.isValid():
+                    target_row = target_index.row()
+                else:
+                    page_step = max(1, self.verticalScrollBar().pageStep())
+                    if key == Qt.Key.Key_PageUp:
+                        target_row = max(0, row - page_step)
+                    else:
+                        target_row = min(self.model().rowCount() - 1, row + page_step)
+
+                m = self.model()
+                from PySide6.QtCore import QSortFilterProxyModel
+                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                if hasattr(src, "toggle_range_selection"):
+                    src.toggle_range_selection(row, target_row)
+
+                self.setCurrentIndex(self.model().index(target_row, 0))
+            event.accept()
+            return
+
+        # Handle quick search activation
+        trigger_mode = self._cfg.get("quick_search", "trigger_mode", default="letter_explicit")
+        if trigger_mode != "disabled":
+            text = event.text()
+            if text and text.isprintable():
+                alt_pressed = bool(mods & Qt.KeyboardModifier.AltModifier)
+                ctrl_pressed = bool(mods & Qt.KeyboardModifier.ControlModifier)
+                meta_pressed = bool(mods & Qt.KeyboardModifier.MetaModifier)
+                
+                trigger = False
+                if trigger_mode in ("letter", "letter_explicit", "letter_implicit") and not (alt_pressed or ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "opt_letter" and alt_pressed and not (ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "cmd_opt_letter" and alt_pressed and meta_pressed and not ctrl_pressed:
+                    trigger = True
+                    
+                if trigger:
+                    self.quick_search_triggered.emit(text)
+                    event.accept()
+                    return
+
+        super().keyPressEvent(event)
+
+    def _stop_spring_loaded_timer(self) -> None:
+        if hasattr(self, "_spring_timer") and self._spring_timer.isActive():
+            self._spring_timer.stop()
+        self._spring_target_dir = None
+        self._drop_target_row = -1
+        self.viewport().update()
+
+    def _on_spring_timer_timeout(self) -> None:
+        if self._spring_target_dir:
+            path = self._spring_target_dir
+            self._stop_spring_loaded_timer()
+            self.model().navigate_to(path)
+
+    def startDrag(self, supportedActions: Qt.DropAction) -> None:
+        from atbcmder.ui.drag_helper import DragPayloadHelper
+        DragPayloadHelper.start_drag(self, supportedActions)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            event.acceptProposedAction()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if event.mimeData().hasFormat("text/uri-list"):
+            try:
+                modifiers = event.modifiers()
+                if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
+                    event.setDropAction(Qt.DropAction.MoveAction)
+                elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                    event.setDropAction(Qt.DropAction.CopyAction)
+            except TypeError:
+                pass
+
+            try:
+                pos = event.position().toPoint()
+                index = self.indexAt(pos)
+                if index.isValid():
+                    entry = self.model().entry_at(index.row())
+                    if entry and entry.is_dir and entry.name != "..":
+                        self._drop_target_row = index.row()
+                        self.viewport().update()
+                        if self._spring_target_dir != entry.path:
+                            self._spring_target_dir = entry.path
+                            self._spring_timer.start(750)
+                    else:
+                        self._stop_spring_loaded_timer()
+                else:
+                    self._stop_spring_loaded_timer()
+            except (AttributeError, TypeError):
+                self._stop_spring_loaded_timer()
+
+            event.acceptProposedAction()
+        else:
+            super().dragMoveEvent(event)
+
+    def dragLeaveEvent(self, event) -> None:
+        self._stop_spring_loaded_timer()
+        super().dragLeaveEvent(event)
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        self._stop_spring_loaded_timer()
+        if event.mimeData().hasFormat("text/uri-list"):
+            urls = event.mimeData().urls()
+            paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
+            if paths:
+                action = event.dropAction()
+                try:
+                    modifiers = event.modifiers()
+                    if modifiers & Qt.KeyboardModifier.ControlModifier:   # Cmd on macOS → Move
+                        action = Qt.DropAction.MoveAction
+                    elif modifiers & Qt.KeyboardModifier.AltModifier:     # Option on macOS → Copy
+                        action = Qt.DropAction.CopyAction
+                    else:
+                        action = Qt.DropAction.CopyAction  # default
+                except TypeError:
+                    pass
+
+                dest_dir = self.model().current_path
+                try:
+                    pos = event.position().toPoint()
+                    index = self.indexAt(pos)
+                    if index.isValid():
+                        entry = self.model().entry_at(index.row())
+                        if entry and entry.is_dir and entry.name != "..":
+                            dest_dir = entry.path
+                except (AttributeError, TypeError):
+                    pass
+
+                move = (action == Qt.DropAction.MoveAction)
+                self.drop_requested.emit(paths, dest_dir, action)
+                event.acceptProposedAction()
+                return
+        super().dropEvent(event)

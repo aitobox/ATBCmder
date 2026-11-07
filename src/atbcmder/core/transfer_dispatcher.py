@@ -35,6 +35,7 @@ class ProcessTransferWorker(QThread):
     progress_detailed = Signal(str, float, float, int, int, float, float)
     finished = Signal(bool, str)
     conflict_detected = Signal(str, str)
+    dir_conflict_detected = Signal(str, str)
 
     def __init__(
         self,
@@ -51,6 +52,8 @@ class ProcessTransferWorker(QThread):
         self.options = options or from_config()
         self.low_impact = low_impact
         self.process: subprocess.Popen | None = None
+        # Set by cancel(); honoured even before the child process exists.
+        self._cancelled = False
 
         self._last_emit_time = 0.0
 
@@ -110,6 +113,10 @@ class ProcessTransferWorker(QThread):
         env["PYTHONPATH"] = f"{src_dir}:{existing_pythonpath}" if existing_pythonpath else src_dir
         env["PYTHONIOENCODING"] = "utf-8"
 
+        if self._cancelled:
+            self.finished.emit(False, "Cancelled")
+            return
+
         try:
             self.process = subprocess.Popen(
                 cmd,
@@ -125,6 +132,11 @@ class ProcessTransferWorker(QThread):
             return
 
         try:
+            # cancel() may have run while Popen was starting, when there was no
+            # process to notify yet: stop before any file is touched.
+            if self._cancelled:
+                self.finished.emit(False, "Cancelled")
+                return
             self._run_transfer()
         finally:
             # C2-1: Always clean up the child process when this thread exits,
@@ -202,6 +214,8 @@ class ProcessTransferWorker(QThread):
                         )
                 elif evt == "conflict":
                     self.conflict_detected.emit(payload.get("src", ""), payload.get("dest", ""))
+                elif evt == "dir_conflict":
+                    self.dir_conflict_detected.emit(payload.get("src", ""), payload.get("dest", ""))
                 elif evt == "finished":
                     finished_emitted = True
                     success = payload.get("success", False)
@@ -221,11 +235,16 @@ class ProcessTransferWorker(QThread):
             self.finished.emit(False, err_msg or "Transfer process terminated unexpectedly")
 
     def cancel(self) -> None:
-        if self.process and self.process.poll() is None:
+        self._cancelled = True
+        self._send_command({"cmd": "cancel"})
+
+    def _send_command(self, payload: dict) -> None:
+        """Write one IPC command to the child process, if it is still running."""
+        proc = self.process
+        if proc and proc.poll() is None:
             try:
-                cancel_msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "cancel"})
-                self.process.stdin.write(cancel_msg)
-                self.process.stdin.flush()
+                proc.stdin.write(serialize_ipc_message(IPCMessageType.COMMAND, payload))
+                proc.stdin.flush()
             except Exception:
                 pass
 
@@ -248,13 +267,10 @@ class ProcessTransferWorker(QThread):
                 pass
 
     def resolve_conflict(self, resolution: str) -> None:
-        if self.process and self.process.poll() is None:
-            try:
-                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "resolve_conflict", "resolution": resolution})
-                self.process.stdin.write(msg)
-                self.process.stdin.flush()
-            except Exception:
-                pass
+        self._send_command({"cmd": "resolve_conflict", "resolution": resolution})
+
+    def resolve_dir_conflict(self, resolution: str) -> None:
+        self._send_command({"cmd": "resolve_dir_conflict", "resolution": resolution})
 
 class TransferDispatcher:
     """Dispatcher selecting between in-process QThread worker and subprocess ProcessTransferWorker."""

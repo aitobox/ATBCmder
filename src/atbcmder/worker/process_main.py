@@ -60,6 +60,9 @@ def main() -> None:
                 elif cmd == "resolve_conflict":
                     if state["engine"]:
                         state["engine"].resolution = payload.get("resolution")
+                elif cmd == "resolve_dir_conflict":
+                    if state["engine"]:
+                        state["engine"].dir_resolution = payload.get("resolution")
 
             except Exception:
                 pass
@@ -90,7 +93,16 @@ def main() -> None:
             def on_conflict(src, dest):
                 send_event("conflict", src=src, dest=dest)
 
-            engine = ProcessIOEngine(on_progress=on_progress, on_conflict=on_conflict, low_impact=low_impact, is_remote=is_remote)
+            def on_dir_conflict(src, dest):
+                send_event("dir_conflict", src=src, dest=dest)
+
+            engine = ProcessIOEngine(
+                on_progress=on_progress,
+                on_conflict=on_conflict,
+                on_dir_conflict=on_dir_conflict,
+                low_impact=low_impact,
+                is_remote=is_remote,
+            )
             state["engine"] = engine
 
             

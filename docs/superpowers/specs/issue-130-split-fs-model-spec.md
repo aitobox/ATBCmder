@@ -34,3 +34,21 @@ Split by responsibility. No logic changes: code blocks are moved verbatim.
 - [x] Add re-exports in `fs_model`; point the 2 internal patch targets at the new modules
 - [x] Add `tests/test_fs_model_split.py` to check re-export identity and the shared cache
 - [x] Full suite: same results as the baseline
+
+## Verification
+- Baseline (`main`, 28908f97): 3694 passed, 7 skipped, 0 failed.
+- Branch, first full run: 3699 passed, 3 failed.
+  - 2 failures were `fsm.do_isdir` patch targets that the first grep missed
+    because the test imports `fs_model` under the alias `fsm`. Fixed in f721f919.
+  - 1 failure was a `DirSizeCalculator` timing flake (`test_results_carry_path`).
+    That module is not touched by this PR. The failure happened while two full
+    suites were running at once, and the test passes on re-run.
+- Affected files re-run 3 times (navigation, background workers, split guard): 42/42 passed each time.
+- A sorted line multiset diff of the old `fs_model.py` against the 4 new files
+  shows only import and header lines changed. All code bodies moved verbatim.
+
+## Review notes
+- `logging.getLogger(__name__)` in `fs_loaders` now logs under
+  `atbcmder.core.fs_loaders`. Logging configured on the parent `atbcmder.core`
+  logger still applies.
+- `FileEntry.__module__` is now `atbcmder.core.fs_entry`. Nothing pickles `FileEntry`.

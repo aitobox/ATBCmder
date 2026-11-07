@@ -75,14 +75,8 @@ def test_cross_device_verified_move_preserves_source_on_mismatch(qtbot, tmp_path
     opts = CopyOptions(verify=True, verify_algorithm="sha256")
     worker = CopyMoveWorker([str(src)], str(dest_dir), move=True, options=opts)
 
-    orig_copy = worker._copy_file_chunked
-
-    def corrupting_copy(s: str, d: str) -> None:
-        orig_copy(s, d)
-        with open(d, "wb") as f:
-            f.write(b"corrupted destination bytes")
-
-    monkeypatch.setattr(worker, "_copy_file_chunked", corrupting_copy)
+    # Simulate a corrupted write: checksum verification of the copied data fails.
+    monkeypatch.setattr(worker, "_verify_pairs", lambda pairs: (False, "Verify failed: important.txt"))
 
     with qtbot.waitSignal(worker.finished, timeout=10000) as blocker:
         worker.start()
@@ -92,6 +86,8 @@ def test_cross_device_verified_move_preserves_source_on_mismatch(qtbot, tmp_path
     assert blocker.args[0] is False
     assert src.exists(), "Source file was deleted despite verification failure!"
     assert src.read_text() == "original precious content"
+    assert not (dest_dir / "important.txt").exists(), "unverified copy left at destination"
+    assert list(dest_dir.iterdir()) == []
 
 
 def test_verified_copy_skips_unoverwritten_and_verifies_renamed(qtbot, tmp_path) -> None:

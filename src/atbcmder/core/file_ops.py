@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import logging
 import os
+import posixpath
 import shutil
 import stat
 import time
@@ -113,6 +114,8 @@ class CopyMoveWorker(BaseTransferWorker):
         self._always_merge_dir = self._options.conflict_dir in (ConflictMode.MERGE, ConflictMode.OVERWRITE)
         self._always_skip_dir = self._options.conflict_dir == ConflictMode.SKIP
         self._copied_pairs: list[tuple[str, str]] = []
+        # Items left untouched by a skip decision (file or directory conflict).
+        self._skipped_count = 0
 
 
     @property
@@ -435,12 +438,17 @@ class CopyMoveWorker(BaseTransferWorker):
         if self._options.conflict_attr == ConflictMode.ASK:
             self._errors.append(message)
 
-    def _copy_file_chunked(self, src: str, dest: str) -> None:
+    def _copy_file_chunked(self, src: str, dest: str, verify: bool = False) -> bool:
+        """Copy *src* to *dest*; return True only if *dest* now holds the copy.
+
+        With *verify*, the written data is checksummed before it replaces an
+        existing destination, so a failed verification leaves *dest* untouched.
+        """
         # Prevent truncating if src and dest are the same file
         try:
             if os.path.exists(dest) and os.path.samefile(src, dest):
                 self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
-                return
+                return False
         except OSError:
             pass
 
@@ -478,7 +486,7 @@ class CopyMoveWorker(BaseTransferWorker):
                             except OSError:
                                 pass
                             self._bytes_copied -= bytes_this_file
-                            return
+                            return False
 
                         chunk = fsrc.read(self._buffer_size)
                         if not chunk:
@@ -488,6 +496,17 @@ class CopyMoveWorker(BaseTransferWorker):
                         self._bytes_copied += len(chunk)
                         bytes_this_file += len(chunk)
                         self._emit_detailed_progress(src)
+            if verify:
+                ok, msg = self._verify_pairs([(src, write_path)])
+                if not ok:
+                    self._bytes_copied -= bytes_this_file
+                    try:
+                        os.unlink(write_path)
+                    except OSError:
+                        pass
+                    if msg != "Cancelled":
+                        self._errors.append(msg)
+                    return False
             if replacing:
                 try:
                     shutil.copystat(dest, write_path)  # keep existing mode where possible
@@ -539,6 +558,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 os.chmod(dest, mode | stat.S_IWUSR)
             except OSError as exc:
                 self._report_attr_error(safe_tr("Failed to drop readonly flag for '%s': %s", dest, exc))
+        return True
 
     def _copy_or_move_recursive(self, src: str, dest: str, is_move: bool) -> None:
         if self._check_pause_and_cancel():
@@ -559,13 +579,16 @@ class CopyMoveWorker(BaseTransferWorker):
                     abs_target = os.path.normpath(os.path.join(os.path.dirname(src), link_target))
                     link_target = os.path.relpath(abs_target, os.path.dirname(dest))
                 if self._destinations is None and (os.path.exists(dest) or os.path.islink(dest)):
+                    should_copy, dest = self._handle_conflict(src, dest)
+                    if not should_copy:
+                        self._skipped_count += 1
+                        return
+                    # Overwrite never deletes a real directory to make room for a link;
+                    # rename/auto-rename resolutions free the name instead.
                     if os.path.isdir(dest) and not os.path.islink(dest):
                         self._errors.append(
                             safe_tr("Cannot replace directory '%s' with a symbolic link", dest)
                         )
-                        return
-                    should_copy, dest = self._handle_conflict(src, dest)
-                    if not should_copy:
                         return
                     if os.path.lexists(dest):
                         os.unlink(dest)
@@ -599,41 +622,41 @@ class CopyMoveWorker(BaseTransferWorker):
                 try:
                     # Copy only: moving a link must never move/delete its target.
                     errs = len(self._errors)
+                    skipped = self._skipped_count
                     self._copy_or_move_recursive(real_src, dest, False)
                 finally:
                     self._link_stack.discard(key)
-                if is_move and not self._cancelled and len(self._errors) == errs:
+                # Keep the link unless every item behind it was really copied.
+                if (is_move and not self._cancelled and len(self._errors) == errs
+                        and self._skipped_count == skipped):
                     try:
                         os.unlink(src)
                     except OSError as exc:
                         self._errors.append(safe_tr("Failed to remove source file '%s': %s", src, exc))
             else:
-                if self._destinations is None:
-                    should_copy, dest = self._handle_conflict(src, dest)
-                    if not should_copy:
-                        return
-                self._copy_file_chunked(real_src, dest)
-                if not self._cancelled:
-                    if is_move and self._options.verify:
-                        ok, msg = self._verify_pairs([(real_src, dest)])
-                        if not ok:
-                            try:
-                                if os.path.lexists(dest):
-                                    os.unlink(dest)
-                            except OSError:
-                                pass
-                            if msg != "Cancelled":
-                                self._errors.append(msg)
+                try:
+                    if self._destinations is None:
+                        should_copy, dest = self._handle_conflict(src, dest)
+                        if not should_copy:
+                            self._skipped_count += 1
                             return
-                    elif not is_move and self._options.verify:
-                        self._copied_pairs.append((real_src, dest))
-                    self._files_copied += 1
-                    self._emit_detailed_progress(real_src)
-                    if is_move:
-                        try:
-                            os.unlink(src)
-                        except OSError:
-                            pass
+                    written = self._copy_file_chunked(
+                        real_src, dest, verify=is_move and self._options.verify
+                    )
+                    if written and not self._cancelled:
+                        if not is_move and self._options.verify:
+                            self._copied_pairs.append((real_src, dest))
+                        self._files_copied += 1
+                        self._emit_detailed_progress(real_src)
+                        if is_move:
+                            try:
+                                os.unlink(src)
+                            except OSError as exc:
+                                self._errors.append(
+                                    safe_tr("Failed to remove source file '%s': %s", src, exc)
+                                )
+                except Exception as exc:
+                    self._errors.append(safe_tr("Failed to copy '%s': %s", src, exc))
 
         elif os.path.isdir(src):
             # Guard against copying a directory into itself or a subdirectory of itself
@@ -648,10 +671,12 @@ class CopyMoveWorker(BaseTransferWorker):
             if self._destinations is None and os.path.exists(dest) and os.path.isdir(dest):
                 should_proceed, _ = self._handle_dir_conflict(src, dest)
                 if not should_proceed:
+                    self._skipped_count += 1
                     return
 
             try:
                 entries = list(os.scandir(src))
+                st = os.stat(src)
             except OSError as exc:
                 self._errors.append(safe_tr("Cannot read directory '%s': %s", src, exc))
                 return
@@ -684,14 +709,22 @@ class CopyMoveWorker(BaseTransferWorker):
                     self._errors.append(safe_tr("Cannot create directory '%s': %s", dest, exc))
                     return
 
-            for entry in entries:
-                if self._check_pause_and_cancel():
-                    return
-                child_dest = os.path.join(dest, entry.name)
-                try:
-                    self._copy_or_move_recursive(entry.path, child_dest, is_move)
-                except Exception as exc:
-                    self._errors.append(safe_tr("Failed to process '%s': %s", entry.path, exc))
+            # Register this directory so a followed link back to it is seen as a cycle.
+            dir_key = (st.st_dev, st.st_ino)
+            added_key = dir_key not in self._link_stack
+            self._link_stack.add(dir_key)
+            try:
+                for entry in entries:
+                    if self._check_pause_and_cancel():
+                        return
+                    child_dest = os.path.join(dest, entry.name)
+                    try:
+                        self._copy_or_move_recursive(entry.path, child_dest, is_move)
+                    except Exception as exc:
+                        self._errors.append(safe_tr("Failed to process '%s': %s", entry.path, exc))
+            finally:
+                if added_key:
+                    self._link_stack.discard(dir_key)
 
             if is_move and not self._cancelled:
                 try:
@@ -703,6 +736,7 @@ class CopyMoveWorker(BaseTransferWorker):
             if self._destinations is None:
                 should_copy, resolved_dest = self._handle_conflict(src, dest)
                 if not should_copy:
+                    self._skipped_count += 1
                     return
             else:
                 # Explicit copy plans never skip or overwrite a raced target;
@@ -723,20 +757,11 @@ class CopyMoveWorker(BaseTransferWorker):
                 except OSError:
                     pass  # Cross-device move or Windows existing file, fall back to chunked copy + unlink
             try:
-                self._copy_file_chunked(src, resolved_dest)
-                if not self._cancelled:
-                    if is_move and self._options.verify:
-                        ok, msg = self._verify_pairs([(src, resolved_dest)])
-                        if not ok:
-                            try:
-                                if os.path.lexists(resolved_dest):
-                                    os.unlink(resolved_dest)
-                            except OSError:
-                                pass
-                            if msg != "Cancelled":
-                                self._errors.append(msg)
-                            return
-                    elif not is_move and self._options.verify:
+                written = self._copy_file_chunked(
+                    src, resolved_dest, verify=is_move and self._options.verify
+                )
+                if written and not self._cancelled:
+                    if not is_move and self._options.verify:
                         self._copied_pairs.append((src, resolved_dest))
                     self._files_copied += 1
                     self._emit_detailed_progress(src)
@@ -886,7 +911,9 @@ class CopyMoveWorker(BaseTransferWorker):
 
             errs_before = len(self._errors)
             try:
-                if os.path.isdir(src):
+                # A symlink is handled by _copy_or_move_recursive (kept or followed
+                # there); its target must not feed the self-copy check or fast rename.
+                if os.path.isdir(src) and not os.path.islink(src):
                     src_real = os.path.realpath(src)
                     dest_real = os.path.realpath(dest)
                     if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
@@ -1295,14 +1322,34 @@ def make_directory(path: str) -> FileOpResult:
         return FileOpResult(False, str(e))
 
 
+def _is_vfs_case_only_rename(fs: Any, clean_old: str, clean_new: str) -> bool:
+    """True if *clean_new* differs from *clean_old* only in case and is not a distinct entry.
+
+    On case-insensitive mounts (e.g. SMB) ``exists(new)`` reports the old entry itself.
+    """
+    if clean_old == clean_new or clean_old.lower() != clean_new.lower():
+        return False
+    parent, new_name = posixpath.split(clean_new.rstrip("/"))
+    try:
+        listing = fs.ls(parent or "/", detail=False)
+    except Exception as ex:
+        logger.debug("VFS listing for case-only rename check failed: %s", ex)
+        return False  # cannot prove it is the same entry: keep blocking the overwrite
+    names = {posixpath.basename(str(p).rstrip("/")) for p in listing}
+    return new_name not in names
+
+
 def rename_file(old: str, new: str) -> FileOpResult:
     is_vfs = old.startswith("vfs://") or new.startswith("vfs://") or "://" in old or "://" in new
     if is_vfs:
         # Never silently overwrite an existing remote target.
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
-            _fs, _clean_new = VFSManager.get_instance().get_fs(new)
-            target_exists = bool(_fs.exists(_clean_new))
+            _vm = VFSManager.get_instance()
+            _fs, _clean_new = _vm.get_fs(new)
+            _, _clean_old = _vm.get_fs(old)
+            target_exists = (bool(_fs.exists(_clean_new))
+                             and not _is_vfs_case_only_rename(_fs, _clean_old, _clean_new))
         except Exception as ex:
             logger.debug("VFS rename target existence check failed: %s", ex)
             target_exists = False

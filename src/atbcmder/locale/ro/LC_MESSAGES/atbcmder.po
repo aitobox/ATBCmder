@@ -14913,3 +14913,19 @@ msgstr "Dosarul „%s” nu poate fi copiat în el însuși."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "%d fișier(e) nu au putut fi copiate."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Dosarul „%s” nu poate fi suprascris cu „%s”, care nu este un dosar"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "„%s” nu poate fi mutat peste el însuși"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "„%s” nu poate fi înlocuit: fișierul existent nu a putut fi eliminat"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Noua copie a fost încărcată ca „%s”, dar nu a putut fi redenumită în „%s”"

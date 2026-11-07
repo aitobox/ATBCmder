@@ -14528,3 +14528,19 @@ msgstr "無法將資料夾「%s」複製到其自身內部。"
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "有 %d 個檔案無法複製。"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "無法覆寫資料夾「%s」：「%s」不是資料夾"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "無法將「%s」移動到其自身"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "無法取代「%s」：未能刪除現有檔案"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "新副本已上傳為「%s」，但未能重新命名為「%s」"

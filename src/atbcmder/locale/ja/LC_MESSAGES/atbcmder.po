@@ -14491,3 +14491,19 @@ msgstr "フォルダー「%s」をそれ自身の中へコピーすることは�
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "%d 個のファイルをコピーできませんでした。"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "フォルダー「%s」を、フォルダーではない「%s」で上書きすることはできません"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "「%s」をそれ自身の上に移動することはできません"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "「%s」を置き換えられません: 既存のファイルを削除できませんでした"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "新しいコピーは「%s」としてアップロードされましたが、「%s」に名前を変更できませんでした"

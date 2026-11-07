@@ -14827,3 +14827,19 @@ msgstr "Неможливо скопіювати теку «%s» саму в се
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Не вдалося скопіювати файлів: %d."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Неможливо замінити теку «%s» елементом «%s», який не є текою"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "Неможливо перемістити «%s» на самого себе"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "Неможливо замінити «%s»: не вдалося видалити наявний файл"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Нову копію вивантажено як «%s», але перейменувати її на «%s» не вдалося"

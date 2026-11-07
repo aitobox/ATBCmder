@@ -14930,3 +14930,19 @@ msgstr "Невозможно скопировать папку «%s» в сам�
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Не удалось скопировать файлов: %d."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Невозможно заменить папку «%s» элементом «%s», который не является папкой"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "Невозможно переместить «%s» в самого себя"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "Невозможно заменить «%s»: не удалось удалить существующий файл"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Новая копия загружена как «%s», но переименовать её в «%s» не удалось"

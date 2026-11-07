@@ -14843,3 +14843,19 @@ msgstr "Priečinok „%s“ nemožno kopírovať do seba samého."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Nepodarilo sa skopírovať súborov: %d."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Priečinok „%s“ nemožno prepísať položkou „%s“, ktorá nie je priečinkom"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "„%s“ nemožno presunúť sám na seba"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "„%s“ nemožno nahradiť: existujúci súbor sa nepodarilo odstrániť"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Nová kópia bola nahraná ako „%s“, ale nepodarilo sa ju premenovať na „%s“"

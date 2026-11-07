@@ -14815,3 +14815,19 @@ msgstr "Fascikla „%s” ne može da se kopira sama u sebe."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Nije moguće kopirati datoteka: %d."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Fascikla „%s” ne može da se zameni stavkom „%s”, koja nije fascikla"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "„%s” ne može da se premesti sam na sebe"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "„%s” ne može da se zameni: postojeća datoteka nije mogla da se ukloni"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Nova kopija je otpremljena kao „%s”, ali nije mogla da se preimenuje u „%s”"

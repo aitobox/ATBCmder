@@ -14988,3 +14988,19 @@ msgstr "Impossibile copiare la cartella «%s» al suo interno."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Impossibile copiare %d file."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Impossibile sovrascrivere la cartella «%s» con «%s», che non è una cartella"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "Impossibile spostare «%s» su se stesso"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "Impossibile sostituire «%s»: non è stato possibile rimuovere il file esistente"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "La nuova copia è stata caricata come «%s», ma non è stato possibile rinominarla in «%s»"

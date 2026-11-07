@@ -14774,3 +14774,19 @@ msgstr "Mappa «%s» kan ikkje kopierast inn i seg sjølv."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "%d fil(er) kunne ikkje kopierast."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Mappa «%s» kan ikkje overskrivast med «%s», som ikkje er ei mappe"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "«%s» kan ikkje flyttast oppå seg sjølv"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "«%s» kan ikkje erstattast: den eksisterande fila kunne ikkje fjernast"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Den nye kopien vart lasta opp som «%s», men kunne ikkje få nytt namn til «%s»"

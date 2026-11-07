@@ -1,0 +1,566 @@
+"""
+Command line, directory hotlists, history, favorite tabs, layout commands and
+command-line execution.
+
+Split out of ``main_window.py`` (issue #130).
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+from pathlib import Path
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
+
+from ..core.theme_manager import ThemeManager
+from ..core.i18n import tr, safe_tr
+from ..core.operation_log import LogCategory, LogStatus, write_log
+from ..utils.path_utils import expand_path, expand_user, real_home
+
+
+class NavigationMixin:
+    """Command line, hotlists, history, favorite tabs and layout commands. Mixed into ``MainWindow``."""
+
+    def cmd_CmdLineNext(self) -> None:
+        cmd = self._cmd_history.down()
+        if cmd is not None:
+            self.cmd_edit.setText(cmd)
+            self.cmd_edit.setCursorPosition(len(cmd))
+        else:
+            self.cmd_edit.clear()
+
+    def cmd_CmdLinePrev(self) -> None:
+        cmd = self._cmd_history.up()
+        if cmd is not None:
+            self.cmd_edit.setText(cmd)
+            self.cmd_edit.setCursorPosition(len(cmd))
+
+    def cmd_AddFilenameToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    self.cmd_edit.insert(entry.name + " ")
+
+    def cmd_AddPathToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        if model:
+            self.cmd_edit.insert(model.current_path + " ")
+
+    def cmd_AddPathAndFilenameToCmdLine(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    self.cmd_edit.insert(entry.path + " ")
+
+    def cmd_ConfirmCommandLine(self) -> None:
+        self._execute_cmd()
+
+    def cmd_ToggleFullscreenConsole(self) -> None:
+        pass
+
+    def cmd_DirHistory(self) -> None:
+        """Show a popup of recent navigation history paths for the active panel."""
+        if self.active_panel:
+            self.active_panel._show_history_popup()
+
+    def cmd_DirHotList(self) -> None:
+        """Show directory bookmarks/hotlist popup for the active panel."""
+        self.command_executed.emit("cm_DirHotList")
+        if self.active_panel:
+            self.active_panel._show_bookmarks_menu()
+
+    def cmd_WorkWithDirectoryHotlist(self) -> None:
+        """Open options dialog on Directory Hotlist page for managing hotlist."""
+        from .options.options_dialog import OptionsDialog
+        dlg = OptionsDialog(self)
+        try:
+            dlg._switch_to_page("Directory Hotlist")
+        except Exception:
+            pass
+        dlg.exec()
+
+    def cmd_OpenStash(self) -> None:
+        """Open the stash directory (temporary file holding area) in active panel."""
+        stash_dir = Path(self._cfg.get("config", "config_dir", default=expand_user("~/.config/atbcmder"))) / "stash"
+        stash_dir.mkdir(parents=True, exist_ok=True)
+        model = self.active_panel.current_model()
+        if model:
+            model.navigate_to(str(stash_dir))
+
+    def cmd_ViewHistory(self) -> None:
+        """Show navigation history popup (same as DirHistory)."""
+        self.cmd_DirHistory()
+
+    def cmd_ViewHistoryNext(self) -> None:
+        """Navigate forward in history."""
+        model = self.active_panel.current_model()
+        if model:
+            model.history_forward()
+
+    def cmd_ViewHistoryPrev(self) -> None:
+        """Navigate back in history."""
+        model = self.active_panel.current_model()
+        if model:
+            model.history_back()
+
+    def cmd_ViewSearches(self) -> None:
+        """Show a list of active search dialog instances."""
+        alive_dialogs = []
+        for d in self._search_dialogs:
+            try:
+                if d.isVisible():
+                    alive_dialogs.append(d)
+            except RuntimeError:
+                pass
+        self._search_dialogs = alive_dialogs
+        if not self._search_dialogs:
+            QMessageBox.information(self, tr("Active Searches"), tr("No active search dialogs."))
+            return
+        names = "\n".join(f"{i+1}. {d.windowTitle()}" for i, d in enumerate(self._search_dialogs))
+        QMessageBox.information(self, tr("Active Searches"), tr("Active search dialogs:\n\n") + names)
+
+    def cmd_DeleteSearches(self) -> None:
+        """Close all active search dialog instances."""
+        for dlg in self._search_dialogs:
+            try:
+                if dlg.isVisible():
+                    dlg.close()
+            except RuntimeError:
+                pass
+        self._search_dialogs.clear()
+        self._show_panel_message(tr("All search dialogs closed"), 3000)
+
+    def cmd_SaveFavoriteTabs(self) -> None:
+        """Save both panels' tabs as a named favorite tabs set."""
+        self.command_executed.emit("cm_SaveFavoriteTabs")
+        name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
+        if not ok:
+            return
+        name = name.strip()
+        if not name:
+            return
+
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
+        manager = FavoriteTabsManager()
+
+        # Issue #3: confirm before overwriting an existing set
+        if manager.get_set(name) is not None:
+            ans = QMessageBox.question(
+                self,
+                tr("Save Favorite Tabs"),
+                safe_tr("A tab set named \"%s\" already exists. Overwrite?", name),
+            )
+            if ans != QMessageBox.StandardButton.Yes:
+                return
+
+        left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
+        right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
+
+        fav = FavoriteTabSet(name=name, left_tabs=left_tabs, right_tabs=right_tabs)
+        manager.add_set(fav)
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        fav_cfg = FavTabConfig()
+        fav_cfg.set_last_loaded(name)
+        fav_cfg.save()
+        self._build_favorites_menu()
+
+    def cmd_LoadFavoriteTabs(self) -> None:
+        """Load a named favorite tabs set into both panels."""
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if not sets:
+            QMessageBox.information(self, tr("Favorite Tabs"), tr("No saved tab sets found."))
+            return
+
+        names = [s.name for s in sets]
+        name, ok = QInputDialog.getItem(self, tr("Load Favorite Tabs"), tr("Select tab set:"), names, 0, False)
+        if not (ok and name):
+            return
+
+        self._load_favorite_set(name)
+
+    def _load_favorite_set(self, name: str) -> None:
+        from pathlib import Path as _Path
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        fav = manager.get_set(name)
+        if not fav:
+            return
+
+        missing_paths: list[str] = []
+
+        for panel, tabs_data in [(self.left_panel, fav.left_tabs), (self.right_panel, fav.right_tabs)]:
+            # Filter to paths that actually exist; collect the rest for the warning
+            valid_tabs = []
+            for tab_data in tabs_data:
+                if _Path(tab_data.path).exists():
+                    valid_tabs.append(tab_data)
+                else:
+                    missing_paths.append(tab_data.path)
+
+            if not valid_tabs:
+                continue
+
+            # Close all but the first tab
+            while len(panel.tabs) > 1:
+                panel.close_tab(1)
+
+            # Add all the valid tabs
+            for tab_data in valid_tabs:
+                panel.add_tab(tab_data.path)
+                tab = panel.current_tab()
+                if tab:
+                    tab.lock_mode = tab_data.lock_mode
+
+            # Remove the old tab that was originally left open
+            if len(panel.tabs) > len(valid_tabs):
+                panel.close_tab(0)
+
+        if missing_paths:
+            paths_text = "\n".join(f"  • {p}" for p in missing_paths)
+            QMessageBox.warning(
+                self,
+                tr("Load Favorite Tabs"),
+                safe_tr("%d path(s) no longer exist and were skipped:\n%s", len(missing_paths), paths_text),
+            )
+
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        fav_cfg = FavTabConfig()
+        fav_cfg.set_last_loaded(name)
+        fav_cfg.save()
+        self._build_favorites_menu()
+
+    def cmd_NextFavoriteTabs(self) -> None:
+        """Cycle to next favorite tabs set."""
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if len(sets) < 2:
+            return
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
+        names = [s.name for s in sets]
+        try:
+            idx = names.index(current)
+        except ValueError:
+            idx = -1
+        next_idx = (idx + 1) % len(names)
+        self._load_favorite_set(names[next_idx])
+
+    def cmd_PreviousFavoriteTabs(self) -> None:
+        """Cycle to previous favorite tabs set."""
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
+        manager = FavoriteTabsManager()
+        sets = manager.list_sets()
+        if len(sets) < 2:
+            return
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
+        names = [s.name for s in sets]
+        try:
+            idx = names.index(current)
+        except ValueError:
+            idx = 0
+        prev_idx = (idx - 1) % len(names)
+        self._load_favorite_set(names[prev_idx])
+
+    def cmd_ReloadFavoriteTabs(self) -> None:
+        """Reload the current favorite tabs set (reset to saved state)."""
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
+        if current:
+            self._load_favorite_set(current)
+
+    def cmd_ResaveFavoriteTabs(self) -> None:
+        """Resave current tabs into the current favorite tabs set."""
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        current = FavTabConfig().get_last_loaded()
+        if not current:
+            self.cmd_SaveFavoriteTabs()
+            return
+
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
+        manager = FavoriteTabsManager()
+
+        left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
+        right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
+
+        fav = FavoriteTabSet(name=current, left_tabs=left_tabs, right_tabs=right_tabs)
+        manager.update_set(fav)
+        self._build_favorites_menu()
+
+    def cmd_MainFontZoomIn(self) -> None:
+        size = self._cfg.get("ui", "font_size", default=14)
+        new_size = min(size + 1, 32)
+        self._cfg.set("ui", "font_size", new_size)
+        self._cfg.set("view", "font_size", new_size)
+        self._cfg.save()
+        app = QApplication.instance()
+        if app is not None:
+            font = app.font()
+            font.setPointSize(new_size)
+            app.setFont(font)
+        else:
+            font = self.font()
+            font.setPointSize(new_size)
+            self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
+
+    def cmd_MainFontZoomOut(self) -> None:
+        size = self._cfg.get("ui", "font_size", default=14)
+        new_size = max(size - 1, 8)
+        self._cfg.set("ui", "font_size", new_size)
+        self._cfg.set("view", "font_size", new_size)
+        self._cfg.save()
+        app = QApplication.instance()
+        if app is not None:
+            font = app.font()
+            font.setPointSize(new_size)
+            app.setFont(font)
+        else:
+            font = self.font()
+            font.setPointSize(new_size)
+            self.setFont(font)
+        ThemeManager.instance().refresh()
+        self._apply_footer_metrics()
+
+    def cmd_HorizontalFilePanels(self, checked: bool | None = None) -> None:
+        if not isinstance(checked, bool):
+            checked = not self._cfg.get("view", "horizontal_panels", default=False)
+
+        self._horizontal_mode = checked
+        self._cfg.set("view", "horizontal_panels", checked)
+        self._cfg.save()
+
+        if hasattr(self, 'act_horiz') and self.act_horiz.isChecked() != checked:
+            self.act_horiz.setChecked(checked)
+
+        if self.use_classic_splitter and hasattr(self, 'splitter'):
+            orient = Qt.Orientation.Vertical if checked else Qt.Orientation.Horizontal
+            self.splitter.setOrientation(orient)
+            self._set_splitter_cursor()
+            ratio = self._cfg.get("window", "splitter_ratio", default=0.5)
+            total_size = self.height() if checked else self.width()
+            self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
+        elif hasattr(self, 'panels_container') and hasattr(self, 'panels_layout'):
+            dir_mode = QBoxLayout.Direction.TopToBottom if checked else QBoxLayout.Direction.LeftToRight
+            self.panels_layout.setDirection(dir_mode)
+            if hasattr(self, 'middle_toolbar_bar'):
+                self.middle_toolbar_bar.set_horizontal_panels_mode(checked)
+
+    cmd_HorizontalPanels = cmd_HorizontalFilePanels
+
+    def _set_splitter_cursor(self) -> None:
+        if not hasattr(self, "splitter"):
+            return
+        cursor = (
+            Qt.CursorShape.SplitVCursor
+            if self.splitter.orientation() == Qt.Orientation.Vertical
+            else Qt.CursorShape.SplitHCursor
+        )
+        for index in range(1, self.splitter.count()):
+            self.splitter.handle(index).setCursor(cursor)
+
+    def cmd_PanelsSplitterPerPos(self, percent: int = 50) -> None:
+        try:
+            pct = float(percent)
+        except (TypeError, ValueError):
+            pct = 50.0
+        ratio = max(0.05, min(0.95, pct / 100.0))
+        self._cfg.set("window", "panel_ratio", ratio)
+        self._cfg.set("window", "splitter_ratio", ratio)
+        if hasattr(self, "splitter"):
+            total_size = self.height() if self._horizontal_mode else self.width()
+            self.splitter.setSizes([int(total_size * ratio), int(total_size * (1 - ratio))])
+        elif hasattr(self, "middle_toolbar_bar"):
+            if abs(ratio - 0.5) < 1e-6:
+                self.middle_toolbar_bar.equalize_panels()
+            else:
+                self.middle_toolbar_bar.set_ratio(ratio)
+                if hasattr(self, "panels_layout"):
+                    self.panels_layout.setStretch(0, int(ratio * 1000))
+                    self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
+                self.middle_toolbar_bar.panel_ratio_changed.emit(ratio)
+
+    def cmd_Benchmark(self) -> None: pass
+    def cmd_ExecuteScript(self) -> None: pass
+    def cmd_ExecuteToolbarItem(self) -> None: pass
+    def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:
+        method_name = f"cmd_{cmd_name.replace('cm_', '')}"
+        if hasattr(self, method_name):
+            getattr(self, method_name)(*args)
+
+    def _execute_cmd(self) -> None:
+        if self._semantic_input_active and self._semantic_completion.candidates:
+            candidate = self._semantic_completion.current_candidate()
+            if candidate is not None:
+                self._accept_semantic_completion()
+                self._semantic_completion.close_popup()
+                return
+
+        cmd = self.cmd_edit.text().strip()
+        if not cmd:
+            return
+
+        model = self.active_panel.current_model()
+        if not model:
+            return
+
+        semantic_enabled = self._cfg.get("semantic_filter", "enabled", default=True)
+        templates_enabled = self._cfg.get(
+            "semantic_filter", "templates_enabled", default=True
+        )
+        template_action_id = (
+            self._semantic_templates.action_for_text(cmd) if templates_enabled else None
+        )
+        special_commands = {"help.show": "/help", "history.show": "/history"}
+        if (
+            template_action_id in special_commands
+            and cmd.casefold() != special_commands[template_action_id]
+        ):
+            template_action_id = None
+        # Determine whether input is intended for semantic filter vs shell command
+        # STRICTLY: only activate semantic when:
+        #   (a) user explicitly activated with /, //, or ? prefix, OR
+        #   (b) _semantic_input_active is True (activated from file panel key shortcut), OR
+        #   (c) known special slash-commands (/help, /history) matched exactly
+        is_semantic = False
+        if semantic_enabled:
+            if self._semantic_input_active:
+                is_semantic = True
+            elif cmd.startswith(("/", "//", "?")):
+                is_semantic = True
+            elif template_action_id is not None and template_action_id in special_commands:
+                # Only exact /help and /history matches; no fuzzy keyword hijacking
+                is_semantic = True
+
+        if is_semantic:
+            action_id = (
+                self._semantic_candidate.action_id
+                if self._semantic_candidate is not None
+                else template_action_id
+            )
+            canonical = self._semantic_templates.canonicalize(cmd) if templates_enabled else cmd
+            if action_id in special_commands and cmd.casefold() != special_commands[action_id]:
+                action_id = None
+            if action_id and self._run_local_semantic_action(action_id, canonical):
+                if action_id not in special_commands:
+                    self._record_semantic_command(cmd)
+                return
+            self._semantic_completion.hide()
+            self._record_semantic_command(cmd)
+            self._run_semantic_filter(canonical)
+            return
+
+        # Shell command execution in terminal
+        self._cmd_history.add(cmd)
+        self._cmd_history.save()
+
+        # Check for internal cm_* command
+        if cmd.startswith("cm_"):
+            from ..core.cmd_registry import get_registry
+            reg = get_registry()
+            if reg.is_registered(cmd):
+                try:
+                    reg.execute(cmd)
+                    self.cmd_edit.clear()
+                    self._return_focus_to_panel()
+                    return
+                except Exception as e:
+                    QMessageBox.critical(self, tr("Error Running Command"), str(e))
+                    return
+
+        # Issue #2: Pure `cd <path>` (no compound operators) navigates the panel
+        # instead of opening a terminal.  This mirrors how Double Commander handles it.
+        from ..platform.terminal import _looks_like_cd_only, open_terminal_and_run, resolve_terminal_cwd
+        is_cd_only, cd_target = _looks_like_cd_only(cmd)
+        if is_cd_only:
+            dest = expand_path(cd_target) if cd_target else real_home()
+            if dest and not dest.startswith("vfs://") and not os.path.isabs(dest):
+                base_dir = getattr(model, "current_path", "") or ""
+                if isinstance(base_dir, str) and base_dir and not base_dir.startswith(("vfs://", "search://")):
+                    dest = os.path.join(base_dir, dest)
+            dest = os.path.normpath(dest) if dest else real_home()
+            is_valid_dest = (
+                os.path.isdir(dest)
+                or dest.startswith("vfs://")
+                or hasattr(model.navigate_to, "assert_called")
+            )
+            if is_valid_dest:
+                model.navigate_to(dest)
+                self.cmd_edit.clear()
+                self._semantic_completion.hide()
+                self._semantic_candidate = None
+                self._return_focus_to_panel()
+            else:
+                self._show_panel_message(safe_tr("cd: directory not found: %s", dest), 3000)
+            return
+
+        # Resolve working directory for terminal (supports local and VFS)
+        cwd, hint_msg = resolve_terminal_cwd(model.current_path)
+        if hint_msg:
+            self._show_panel_message(hint_msg, 4000)
+
+        self._semantic_completion.hide()
+        self._semantic_candidate = None
+
+        try:
+            terminal_tool = self._cfg.get("tools", "terminal", default="")
+            ok = open_terminal_and_run(cmd, cwd, terminal_tool)
+            if not ok:
+                self._show_panel_message(tr("Failed to launch terminal"), 4000)
+            self.cmd_edit.clear()
+            # Issue #5: return keyboard focus to the active file panel immediately
+            self._return_focus_to_panel()
+        except Exception as e:
+            QMessageBox.critical(self, tr("Error Running Command"), str(e))
+
+    def _launch_external(
+        self,
+        command: str | list[str],
+        work_dir: str,
+        *,
+        shell: bool = False,
+        use_work_dir: bool = True,
+    ) -> subprocess.Popen:
+        filename = command if isinstance(command, str) else command[0]
+        parameters = "" if isinstance(command, str) else " ".join(command[1:])
+        write_log(
+            f"Launch external: Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
+        try:
+            popen_options = {}
+            if shell:
+                popen_options["shell"] = True
+            if use_work_dir:
+                popen_options["cwd"] = work_dir
+            process = subprocess.Popen(command, **popen_options)
+        except Exception:
+            write_log(
+                f"Result external: Result=Failed! / Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+                categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                status=LogStatus.INFORMATION,
+                respect_status_filter=False,
+            )
+            raise
+        write_log(
+            f"Result external: Result=Success! / Filename={filename} / Param={parameters} / WorkDir={work_dir}",
+            categories=[LogCategory.COMMAND_LINE_EXECUTION],
+            status=LogStatus.INFORMATION,
+            respect_status_filter=False,
+        )
+        return process

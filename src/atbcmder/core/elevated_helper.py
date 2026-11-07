@@ -14,6 +14,9 @@ Usage::
     elevated_helper.py delete PATH
     elevated_helper.py mkdir  PATH [MODE]
 
+``DST`` is the exact destination path (as passed by ``FileCopyUAC`` /
+``RenameFileUAC`` in the original), never a directory to copy *into*.
+
 Exit codes: 0 success, 1 operation error, 2 usage error,
 3 destination already exists (retry with ``--overwrite``).
 """
@@ -43,24 +46,62 @@ def _remove(path: str) -> None:
         os.remove(path)
 
 
-def _resolve_target(src: str, dst: str) -> str:
-    """Mirror ``cp``/``mv`` semantics: copying into an existing dir lands inside it."""
-    if os.path.isdir(dst) and not os.path.islink(dst):
-        return os.path.join(dst, os.path.basename(src.rstrip(os.sep)))
-    return dst
-
-
 def _is_real_dir(path: str) -> bool:
     return os.path.isdir(path) and not os.path.islink(path)
+
+
+def _is_same_entry(src: str, target: str) -> bool:
+    """True if *target* names the very entry *src* (symlinks not followed).
+
+    Catches aliases ``abspath`` misses: case variants on case-insensitive
+    volumes, symlinked parent directories and hard links.
+    """
+    try:
+        return os.path.samestat(os.lstat(src), os.lstat(target))
+    except OSError:
+        return False
+
+
+def _has_ancestor(path: str, directory: str) -> bool:
+    """True if an existing proper ancestor of *path* is the directory *directory*."""
+    try:
+        dir_stat = os.stat(directory)
+    except OSError:
+        return False
+    current = os.path.dirname(os.path.abspath(path))
+    while True:
+        try:
+            if os.path.samestat(os.stat(current), dir_stat):
+                return True
+        except OSError:
+            pass
+        parent = os.path.dirname(current)
+        if parent == current:
+            return False
+        current = parent
+
+
+def _check_overlap(src: str, target: str) -> None:
+    """Refuse targets inside *src* or ancestors of *src*.
+
+    Either would make the root-owned ``copytree``/``rmtree`` (or the removal of
+    a mismatched target) destroy the source tree.
+    """
+    if _is_real_dir(src) and _has_ancestor(target, src):
+        raise OSError(errno.EINVAL, "Cannot copy or move a directory into itself", target)
+    if _is_real_dir(target) and _has_ancestor(src, target):
+        raise OSError(errno.EINVAL, "Destination contains the source", target)
 
 
 def _prepare_target(src: str, target: str, overwrite: bool) -> bool:
     """Handle an existing *target*.
 
     Raises :class:`_Conflict` unless *overwrite*.  When overwriting, a directory
-    onto a directory is merged (returns True) and a file onto a regular file is
-    replaced in place; only a type mismatch or a symlink target is removed first,
-    so a failed transfer never destroys a same-type destination up front.
+    onto a directory is merged (returns True) and a regular file onto a regular
+    file is replaced in place; a type mismatch, a symlink source or a symlink
+    target is removed first, so a failed transfer never destroys a same-type
+    destination up front.  Callers must have ruled out ``src``/``target``
+    identity and overlap.
     """
     if not os.path.lexists(target):
         return False
@@ -68,14 +109,19 @@ def _prepare_target(src: str, target: str, overwrite: bool) -> bool:
         raise _Conflict(target)
     if _is_real_dir(src) and _is_real_dir(target):
         return True
-    if not _is_real_dir(src) and not _is_real_dir(target) and not os.path.islink(target):
+    if (not os.path.islink(src) and not _is_real_dir(src)
+            and not os.path.islink(target) and not _is_real_dir(target)):
         return False
     _remove(target)
     return False
 
 
-def _copy(src: str, dst: str, overwrite: bool) -> None:
-    target = _resolve_target(src, dst)
+def _copy(src: str, target: str, overwrite: bool) -> None:
+    if not os.path.lexists(src):
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), src)
+    if _is_same_entry(src, target):
+        raise OSError(errno.EINVAL, "Source and destination are the same", target)
+    _check_overlap(src, target)
     merge = _prepare_target(src, target, overwrite)
     if _is_real_dir(src):
         shutil.copytree(src, target, symlinks=True, dirs_exist_ok=merge)
@@ -83,10 +129,16 @@ def _copy(src: str, dst: str, overwrite: bool) -> None:
         shutil.copy2(src, target, follow_symlinks=False)
 
 
-def _move(src: str, dst: str, overwrite: bool) -> None:
-    target = _resolve_target(src, dst)
-    if os.path.abspath(target) == os.path.abspath(src):
+def _move(src: str, target: str, overwrite: bool) -> None:
+    if not os.path.lexists(src):
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), src)
+    if _is_same_entry(src, target):
+        # Same entry under another spelling: only a case-only rename can
+        # change anything, and a plain rename never deletes data.
+        if os.path.basename(os.path.abspath(src)) != os.path.basename(os.path.abspath(target)):
+            os.rename(src, target)
         return
+    _check_overlap(src, target)
     merge = _prepare_target(src, target, overwrite)
     if merge:
         shutil.copytree(src, target, symlinks=True, dirs_exist_ok=True)

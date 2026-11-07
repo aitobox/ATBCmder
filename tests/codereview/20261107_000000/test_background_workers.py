@@ -303,7 +303,7 @@ def test_helper_copy_dir_into_dir_with_existing_target(tmp_path: Path) -> None:
     (src / "a.txt").write_text("a")
     dest = tmp_path / "dest"
     (dest / "src").mkdir(parents=True)
-    rc = elevated_helper.main(["copy", str(src), str(dest)])
+    rc = elevated_helper.main(["copy", str(src), str(dest / "src")])
     assert rc == elevated_helper.EXIT_CONFLICT
     assert not (dest / "src" / "a.txt").exists()
 

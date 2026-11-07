@@ -54,6 +54,8 @@ class ProcessTransferWorker(QThread):
         self.process: subprocess.Popen | None = None
         # Set by cancel(); honoured even before the child process exists.
         self._cancelled = False
+        # The child expects "start" as its first command; cancel is sent only after it.
+        self._start_sent = False
 
         self._last_emit_time = 0.0
 
@@ -179,6 +181,9 @@ class ProcessTransferWorker(QThread):
         )
         self.process.stdin.write(start_msg)
         self.process.stdin.flush()
+        self._start_sent = True
+        if self._cancelled:  # cancel() ran before "start" went out
+            self._send_command({"cmd": "cancel"})
 
         finished_emitted = False
         start_time = time.time()
@@ -236,7 +241,8 @@ class ProcessTransferWorker(QThread):
 
     def cancel(self) -> None:
         self._cancelled = True
-        self._send_command({"cmd": "cancel"})
+        if self._start_sent:
+            self._send_command({"cmd": "cancel"})
 
     def _send_command(self, payload: dict) -> None:
         """Write one IPC command to the child process, if it is still running."""

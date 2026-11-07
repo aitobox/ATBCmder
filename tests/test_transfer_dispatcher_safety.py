@@ -46,6 +46,35 @@ def test_cancel_while_popen_starting_stops_before_transfer(tmp_path: Path) -> No
     assert results == [(False, "Cancelled")]
 
 
+def test_cancel_before_start_command_is_sent_after_start(tmp_path: Path) -> None:
+    src = tmp_path / "a.txt"
+    src.write_text("a")
+    worker = ProcessTransferWorker([str(src)], str(tmp_path / "out"))
+    results = _collect_finished(worker)
+    real_write = None
+
+    def run_transfer_with_early_cancel() -> None:
+        nonlocal real_write
+        stdin = worker.process.stdin
+        real_write = stdin.write
+        written: list[str] = []
+
+        def recording_write(data: str) -> int:
+            written.append(data)
+            return real_write(data)
+
+        stdin.write = recording_write
+        worker.cancel()  # before "start" is written: must not reach the child first
+        assert written == []
+        ProcessTransferWorker._run_transfer(worker)
+        assert '"start"' in written[0] and '"cancel"' in written[1]
+
+    with patch.object(worker, "_run_transfer", side_effect=run_transfer_with_early_cancel):
+        worker.run()
+
+    assert results and results[-1][0] is False
+
+
 def test_resolve_dir_conflict_writes_ipc_command() -> None:
     worker = ProcessTransferWorker(["/x"], "/y")
     proc = MagicMock()

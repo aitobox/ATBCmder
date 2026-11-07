@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from typing import Optional
+from typing import Callable, Optional
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTabWidget, QWidget, QFormLayout,
@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 try:
     from PySide6.QtPdf import QPdfDocument
@@ -22,13 +22,13 @@ except ImportError:
 def _format_size(size_bytes: int) -> str:
     """Format bytes into a human-readable string."""
     if size_bytes < 1024:
-        return tr("%d B") % size_bytes
+        return safe_tr("%d B", size_bytes)
     elif size_bytes < 1024 * 1024:
-        return tr("%.1f KB (%s bytes)") % (size_bytes / 1024, f"{size_bytes:,}")
+        return safe_tr("%.1f KB (%s bytes)", size_bytes / 1024, f"{size_bytes:,}")
     elif size_bytes < 1024 * 1024 * 1024:
-        return tr("%.2f MB (%s bytes)") % (size_bytes / (1024 * 1024), f"{size_bytes:,}")
+        return safe_tr("%.2f MB (%s bytes)", size_bytes / (1024 * 1024), f"{size_bytes:,}")
     else:
-        return tr("%.2f GB (%s bytes)") % (size_bytes / (1024 * 1024 * 1024), f"{size_bytes:,}")
+        return safe_tr("%.2f GB (%s bytes)", size_bytes / (1024 * 1024 * 1024), f"{size_bytes:,}")
 
 
 def _format_page_size(point_size) -> str:
@@ -65,18 +65,19 @@ class PdfPropertiesDialog(QDialog):
         parent: Optional[QWidget] = None
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Document Properties"))
         self.setModal(True)
         self.resize(520, 420)
 
         self.doc = doc
         self.filepath = filepath
+        # (label widget, label text factory, value widget, value factory or None)
+        self._rows: list[tuple[QLabel, Callable[[], str], QLineEdit, Optional[Callable[[], str]]]] = []
 
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(15, 15, 15, 15)
         main_layout.setSpacing(12)
 
-        tabs = QTabWidget(self)
+        self._tabs = QTabWidget(self)
 
         # Tab 1: Description / Metadata
         tab_desc = QWidget()
@@ -93,16 +94,16 @@ class PdfPropertiesDialog(QDialog):
         created = self._get_meta(QPdfDocument.MetaDataField.CreationDate) if (QTPDF_AVAILABLE and doc) else ""
         modified = self._get_meta(QPdfDocument.MetaDataField.ModificationDate) if (QTPDF_AVAILABLE and doc) else ""
 
-        self._add_readonly_row(form_desc, tr("Title:"), title or "—")
-        self._add_readonly_row(form_desc, tr("Author:"), author or "—")
-        self._add_readonly_row(form_desc, tr("Subject:"), subject or "—")
-        self._add_readonly_row(form_desc, tr("Keywords:"), keywords or "—")
-        self._add_readonly_row(form_desc, tr("Creator:"), creator or "—")
-        self._add_readonly_row(form_desc, tr("Producer:"), producer or "—")
-        self._add_readonly_row(form_desc, tr("Created:"), str(created) if created else "—")
-        self._add_readonly_row(form_desc, tr("Modified:"), str(modified) if modified else "—")
+        self._add_readonly_row(form_desc, lambda: tr("Title:"), title or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Author:"), author or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Subject:"), subject or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Keywords:"), keywords or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Creator:"), creator or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Producer:"), producer or "—")
+        self._add_readonly_row(form_desc, lambda: tr("Created:"), str(created) if created else "—")
+        self._add_readonly_row(form_desc, lambda: tr("Modified:"), str(modified) if modified else "—")
 
-        tabs.addTab(tab_desc, tr("Description"))
+        self._tabs.addTab(tab_desc, "")
 
         # Tab 2: Document / File Details
         tab_details = QWidget()
@@ -111,41 +112,71 @@ class PdfPropertiesDialog(QDialog):
         form_details.setSpacing(8)
 
         filename = os.path.basename(filepath)
-        size_str = "—"
+        size_bytes: Optional[int] = None
         if os.path.exists(filepath):
             try:
                 size_bytes = os.path.getsize(filepath)
-                size_str = _format_size(size_bytes)
             except OSError:
                 pass
 
         page_count = doc.pageCount() if doc else 0
-        page_size_str = "—"
+        page_point_size = None
         if doc and page_count > 0:
             try:
-                page_size_str = _format_page_size(doc.pagePointSize(0))
+                page_point_size = doc.pagePointSize(0)
             except Exception:
                 pass
 
-        self._add_readonly_row(form_details, tr("File Name:"), filename)
-        self._add_readonly_row(form_details, tr("Location:"), filepath)
-        self._add_readonly_row(form_details, tr("File Size:"), size_str)
-        self._add_readonly_row(form_details, tr("Page Count:"), str(page_count))
-        self._add_readonly_row(form_details, tr("Page Size (Page 1):"), page_size_str)
-        self._add_readonly_row(form_details, tr("Security:"), tr("Password Protected") if (doc and doc.password()) else tr("None"))
+        def _size_text() -> str:
+            return _format_size(size_bytes) if size_bytes is not None else "—"
 
-        tabs.addTab(tab_details, tr("Details"))
+        def _page_size_text() -> str:
+            if page_point_size is None:
+                return "—"
+            try:
+                return _format_page_size(page_point_size)
+            except Exception:
+                return "—"
 
-        main_layout.addWidget(tabs)
+        protected = bool(doc and doc.password())
+
+        self._add_readonly_row(form_details, lambda: tr("File Name:"), filename)
+        self._add_readonly_row(form_details, lambda: tr("Location:"), filepath)
+        self._add_readonly_row(form_details, lambda: tr("File Size:"), _size_text)
+        self._add_readonly_row(form_details, lambda: tr("Page Count:"), str(page_count))
+        self._add_readonly_row(form_details, lambda: tr("Page Size (Page 1):"), _page_size_text)
+        self._add_readonly_row(
+            form_details,
+            lambda: tr("Security:"),
+            lambda: tr("Password Protected") if protected else tr("None"),
+        )
+
+        self._tabs.addTab(tab_details, "")
+
+        main_layout.addWidget(self._tabs)
 
         # Close button
         btn_box = QHBoxLayout()
         btn_box.addStretch()
-        close_btn = QPushButton(tr("Close"), self)
-        close_btn.setDefault(True)
-        close_btn.clicked.connect(self.accept)
-        btn_box.addWidget(close_btn)
+        self._close_btn = QPushButton(self)
+        self._close_btn.setDefault(True)
+        self._close_btn.clicked.connect(self.accept)
+        btn_box.addWidget(self._close_btn)
         main_layout.addLayout(btn_box)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Document Properties"))
+        self._tabs.setTabText(0, tr("Description"))
+        self._tabs.setTabText(1, tr("Details"))
+        for label, label_fn, line, value_fn in self._rows:
+            label.setText(label_fn())
+            if value_fn is not None:
+                line.setText(value_fn())
+                line.setCursorPosition(0)
+        self._close_btn.setText(tr("Close"))
 
     def _get_meta(self, field) -> str:
         if not self.doc:
@@ -156,10 +187,19 @@ class PdfPropertiesDialog(QDialog):
         except Exception:
             return ""
 
-    def _add_readonly_row(self, form: QFormLayout, label_text: str, value: str) -> None:
+    def _add_readonly_row(
+        self,
+        form: QFormLayout,
+        label_fn: Callable[[], str],
+        value: str | Callable[[], str],
+    ) -> None:
+        """Add a label/read-only value row; callables are re-evaluated on retranslate."""
         line = QLineEdit(self)
-        line.setText(value)
+        value_fn = value if callable(value) else None
+        line.setText(value_fn() if value_fn else value)
         line.setReadOnly(True)
         line.setCursorPosition(0)
         line.setStyleSheet("background-color: transparent; border: none;")
-        form.addRow(QLabel(label_text), line)
+        label = QLabel(label_fn())
+        form.addRow(label, line)
+        self._rows.append((label, label_fn, line, value_fn))

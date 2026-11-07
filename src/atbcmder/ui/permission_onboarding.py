@@ -44,7 +44,6 @@ class PermissionOnboardingDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.setWindowTitle(tr("Grant Filesystem Access"))
         self.setModal(False)
         self.resize(580, 500)
         self.target_path = target_path
@@ -54,10 +53,87 @@ class PermissionOnboardingDialog(QDialog):
 
         layout = QVBoxLayout(self)
 
-        lbl_title = QLabel(tr("Grant Filesystem Access"))
-        lbl_title.setStyleSheet("font-size: 18px; font-weight: bold;")
-        layout.addWidget(lbl_title)
+        self._lbl_title = QLabel()
+        self._lbl_title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        layout.addWidget(self._lbl_title)
 
+        self.lbl_desc = QLabel()
+        self.lbl_desc.setWordWrap(True)
+        layout.addWidget(self.lbl_desc)
+
+        # Full Disk Access — directs user to System Settings (TCC permission,
+        # cannot be granted via NSOpenPanel; this is the only correct approach).
+        self._fda_granted = has_full_disk_access()
+        self._drag_panel: DragToGrantPanel | None = None
+
+        # --- Drag-to-grant button (preferred UX when available) ---
+        if DragToGrantPanel.is_supported():
+            self.btn_drag: QPushButton | None = QPushButton()
+            self.btn_drag.setEnabled(not self._fda_granted)
+            self.btn_drag.clicked.connect(self._show_drag_panel)
+            layout.addWidget(self.btn_drag)
+        else:
+            self.btn_drag = None
+
+        # --- Standard fallback: open System Settings manually ---
+        self.btn_fda = QPushButton()
+        self.btn_fda.setEnabled(not self._fda_granted)
+        self.btn_fda.clicked.connect(self._request_full_disk_access)
+        layout.addWidget(self.btn_fda)
+        if self.btn_drag is not None:
+            self.btn_fda.setVisible(False)
+
+        if self._sandboxed:
+            self.btn_volumes: QPushButton | None = QPushButton()
+            self.btn_volumes.clicked.connect(self._grant_volumes)
+            layout.addWidget(self.btn_volumes)
+        else:
+            self.btn_volumes = None
+
+        # --- Specific target folder via NSOpenPanel (only when outside ~ and /Volumes) ---
+        if (
+            self._sandboxed
+            and self._promoted_target
+            and self._promoted_target not in ("/", "/Volumes", self._home_path)
+        ):
+            self.btn_target = QPushButton()
+            self.btn_target.clicked.connect(self._grant_target_deferred)
+            layout.addWidget(self.btn_target)
+        else:
+            self.btn_target = None
+
+        self._fda_granted_live = False  # FDA toggled on while this dialog was open
+        self._lbl_hint = QLabel()
+        self._lbl_hint.setWordWrap(True)
+        layout.addWidget(self._lbl_hint)
+
+        layout.addStretch()
+
+        bottom_layout = QHBoxLayout()
+        self.btn_restart = QPushButton()
+        self.btn_restart.setStyleSheet(
+            "background-color: #2e7d32; color: white; font-weight: bold; padding: 6px 14px; border-radius: 4px;"
+        )
+        self.btn_restart.clicked.connect(relaunch_app)
+        self.btn_restart.setVisible(False)
+        bottom_layout.addWidget(self.btn_restart)
+        bottom_layout.addStretch()
+
+        self._btn_close = QPushButton()
+        self._btn_close.clicked.connect(self.accept)
+        bottom_layout.addWidget(self._btn_close)
+        layout.addLayout(bottom_layout)
+
+        # Background polling: continuously detect when FDA is toggled ON in System Settings
+        self._fda_poll_timer = QTimer(self)
+        self._fda_poll_timer.setInterval(600)
+        self._fda_poll_timer.timeout.connect(self._update_button_states)
+        self._fda_poll_timer.start()
+
+        self.retranslate_ui()
+
+    def _description_text(self) -> str:
+        target_path = self.target_path
         if target_path and self._sandboxed:
             desc_text = safe_tr(
                 "ATBCmder needs your permission to access:\n%s\n\n"
@@ -90,20 +166,17 @@ class PermissionOnboardingDialog(QDialog):
                 "protected data."
             )
 
-        self.lbl_desc = QLabel(desc_text)
-        self.lbl_desc.setWordWrap(True)
-        layout.addWidget(self.lbl_desc)
+        return desc_text
 
-        # Full Disk Access — directs user to System Settings (TCC permission,
-        # cannot be granted via NSOpenPanel; this is the only correct approach).
-        self._fda_granted = has_full_disk_access()
-        self._drag_panel: DragToGrantPanel | None = None
-
-        # --- Drag-to-grant button (preferred UX when available) ---
-        if DragToGrantPanel.is_supported():
-            self.btn_drag: QPushButton | None = QPushButton(
-                tr("Full Disk Access Granted ✓") if self._fda_granted
-                else tr("Drag Icon to Grant Full Disk Access…")
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Grant Filesystem Access"))
+        self._lbl_title.setText(tr("Grant Filesystem Access"))
+        self.lbl_desc.setText(self._description_text())
+        fda_text = tr("Full Disk Access Granted ✓")
+        if self.btn_drag is not None:
+            self.btn_drag.setText(
+                fda_text if self._fda_granted else tr("Drag Icon to Grant Full Disk Access…")
             )
             self.btn_drag.setToolTip(
                 tr(
@@ -112,103 +185,51 @@ class PermissionOnboardingDialog(QDialog):
                     "to grant permission without clicking [+]."
                 )
             )
-            self.btn_drag.setEnabled(not self._fda_granted)
-            self.btn_drag.clicked.connect(self._show_drag_panel)
-            layout.addWidget(self.btn_drag)
-        else:
-            self.btn_drag = None
-
-        # --- Standard fallback: open System Settings manually ---
-        self.btn_fda = QPushButton(
-            tr("Full Disk Access Granted ✓") if self._fda_granted
-            else tr("Open Full Disk Access Settings…")
-        )
+        self.btn_fda.setText(fda_text if self._fda_granted else tr("Open Full Disk Access Settings…"))
         self.btn_fda.setToolTip(
             tr(
                 "Opens macOS System Settings → Privacy & Security → Full Disk Access.\n"
                 "macOS requires this permission to be enabled manually."
             )
         )
-        self.btn_fda.setEnabled(not self._fda_granted)
-        self.btn_fda.clicked.connect(self._request_full_disk_access)
-        layout.addWidget(self.btn_fda)
-        if self.btn_drag is not None:
-            self.btn_fda.setVisible(False)
-
-        if self._sandboxed:
-            self.btn_volumes: QPushButton | None = QPushButton(
-                tr("Grant Access to External Disks (/Volumes)")
-            )
+        if self.btn_volumes is not None:
+            self.btn_volumes.setText(tr("Grant Access to External Disks (/Volumes)"))
             self.btn_volumes.setToolTip(
                 tr(
                     "Recommended: One-click ticket to unlock all drives and folders across your Mac (/Volumes).\n"
                     "Say goodbye to App Store sandbox prompts forever!"
                 )
             )
-            self.btn_volumes.clicked.connect(self._grant_volumes)
-            layout.addWidget(self.btn_volumes)
-        else:
-            self.btn_volumes = None
-
-        # --- Specific target folder via NSOpenPanel (only when outside ~ and /Volumes) ---
-        if (
-            self._sandboxed
-            and self._promoted_target
-            and self._promoted_target not in ("/", "/Volumes", self._home_path)
-        ):
-            self.btn_target = QPushButton(tr("Grant Access to Folder (%s)") % self._promoted_target)
+        if self.btn_target is not None:
+            self.btn_target.setText(safe_tr("Grant Access to Folder (%s)", self._promoted_target))
             self.btn_target.setToolTip(
                 tr("Just passing by? Grants temporary access to this folder only.")
             )
-            self.btn_target.clicked.connect(self._grant_target_deferred)
-            layout.addWidget(self.btn_target)
-        else:
-            self.btn_target = None
+        self._apply_hint()
+        self.btn_restart.setText(tr("Restart ATBCmder Now"))
+        self._btn_close.setText(tr("Done"))
+        # Re-apply state-dependent labels (granted ✓ texts) on top of the defaults.
+        self._update_button_states()
 
-        # FDA status hint
-        if self._fda_granted:
-            hint_text = tr(
+    def _apply_hint(self) -> None:
+        if self._fda_granted_live:
+            self._lbl_hint.setText(tr(
+                "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
+            ))
+            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px; font-weight: bold;")
+        elif self._fda_granted:
+            self._lbl_hint.setText(tr(
                 "<i>✓ Full Disk Access is already granted. "
                 "If ATBCmder still cannot read some folders, try quitting and restarting the app.</i>"
-            )
-            hint_color = "#2e7d32"  # green
+            ))
+            self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px;")  # green
         else:
-            hint_text = tr(
+            self._lbl_hint.setText(tr(
                 "<i>Full Disk Access is a macOS permission for protected user data. "
                 "After enabling it in System Settings, <b>quit and relaunch ATBCmder</b> "
                 "for the permission to take effect.</i>"
-            )
-            hint_color = "gray"
-
-        self._lbl_hint = QLabel(hint_text)
-        self._lbl_hint.setWordWrap(True)
-        self._lbl_hint.setStyleSheet(f"color: {hint_color}; font-size: 11px;")
-        layout.addWidget(self._lbl_hint)
-
-        layout.addStretch()
-
-        bottom_layout = QHBoxLayout()
-        self.btn_restart = QPushButton(tr("Restart ATBCmder Now"))
-        self.btn_restart.setStyleSheet(
-            "background-color: #2e7d32; color: white; font-weight: bold; padding: 6px 14px; border-radius: 4px;"
-        )
-        self.btn_restart.clicked.connect(relaunch_app)
-        self.btn_restart.setVisible(False)
-        bottom_layout.addWidget(self.btn_restart)
-        bottom_layout.addStretch()
-
-        btn_close = QPushButton(tr("Done"))
-        btn_close.clicked.connect(self.accept)
-        bottom_layout.addWidget(btn_close)
-        layout.addLayout(bottom_layout)
-
-        # Background polling: continuously detect when FDA is toggled ON in System Settings
-        self._fda_poll_timer = QTimer(self)
-        self._fda_poll_timer.setInterval(600)
-        self._fda_poll_timer.timeout.connect(self._update_button_states)
-        self._fda_poll_timer.start()
-
-        self._update_button_states()
+            ))
+            self._lbl_hint.setStyleSheet("color: gray; font-size: 11px;")
 
     def exec(self) -> int:
         """Run event loop without AppKit modal session to allow OS termination.
@@ -273,10 +294,8 @@ class PermissionOnboardingDialog(QDialog):
         if hasattr(self, "btn_drag") and self.btn_drag:
             self.btn_drag.setText(tr("Full Disk Access Granted ✓"))
             self.btn_drag.setEnabled(False)
-        self._lbl_hint.setText(tr(
-            "<i>✓ Full Disk Access granted! Please restart ATBCmder for changes to take full effect.</i>"
-        ))
-        self._lbl_hint.setStyleSheet("color: #2e7d32; font-size: 11px; font-weight: bold;")
+        self._fda_granted_live = True
+        self._apply_hint()
         if hasattr(self, "btn_restart"):
             self.btn_restart.setVisible(True)
 

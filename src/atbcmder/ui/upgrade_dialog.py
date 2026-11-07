@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.config import Config
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.upgrade_manager import (
     DownloadWorker,
     FetchWorker,
@@ -50,14 +50,16 @@ class CheckUpdateDialog(QDialog):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Check for Updates"))
         self.setFixedSize(380, 180)
+        # Current status, re-rendered on language change:
+        # ("checking",) | ("up_to_date", current) | ("available", latest, current) | ("error", msg)
+        self._status: tuple[str, ...] = ("checking",)
 
         layout = QVBoxLayout(self)
         layout.setSpacing(10)
         layout.setContentsMargins(16, 16, 16, 16)
 
-        self.status_label = QLabel(tr("Checking for updates..."), self)
+        self.status_label = QLabel(self)
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_label.setWordWrap(True)
         layout.addWidget(self.status_label)
@@ -65,12 +67,12 @@ class CheckUpdateDialog(QDialog):
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
 
-        self.action_btn = QPushButton(tr("Download and Install"), self)
+        self.action_btn = QPushButton(self)
         self.action_btn.hide()
         self.action_btn.clicked.connect(self.start_download)
         btn_layout.addWidget(self.action_btn)
 
-        self.cancel_btn = QPushButton(tr("Cancel"), self)
+        self.cancel_btn = QPushButton(self)
         self.cancel_btn.clicked.connect(self.reject)
         btn_layout.addWidget(self.cancel_btn)
 
@@ -80,8 +82,32 @@ class CheckUpdateDialog(QDialog):
         self.worker: FetchWorker | None = None
         self.latest_info: VersionInfo | None = None
 
+        self.retranslate_ui()
+
         # Delay the network call so the dialog paints first.
         QTimer.singleShot(100, self.start_check)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Check for Updates"))
+        self.action_btn.setText(tr("Download and Install"))
+        self.cancel_btn.setText(tr("Cancel"))
+        self._render_status()
+
+    def _render_status(self) -> None:
+        kind = self._status[0]
+        if kind == "up_to_date":
+            text = f"{tr('You are up to date.')}\n{tr('Current version:')} {self._status[1]}"
+        elif kind == "available":
+            text = (
+                f"{tr('New version available:')} {self._status[1]}\n"
+                f"{tr('Current version:')} {self._status[2]}"
+            )
+        elif kind == "error":
+            text = f"{tr('Error checking for updates:')}\n{self._status[1]}"
+        else:
+            text = tr("Checking for updates...")
+        self.status_label.setText(text)
 
     # ------------------------------------------------------------------
     # Slots
@@ -108,31 +134,18 @@ class CheckUpdateDialog(QDialog):
         """
         current = get_current_version()
         
-        if not info:
-            self.status_label.setText(
-                f"{tr('You are up to date.')}\n"
-                f"{tr('Current version:')} {current}"
-            )
-            return
-
-        if compare_versions(info.version, current) > 0:
+        if info and compare_versions(info.version, current) > 0:
             self.latest_info = info
-            self.status_label.setText(
-                f"{tr('New version available:')} {info.version}\n"
-                f"{tr('Current version:')} {current}"
-            )
+            self._status = ("available", info.version, current)
             self.action_btn.show()
         else:
-            self.status_label.setText(
-                f"{tr('You are up to date.')}\n"
-                f"{tr('Current version:')} {current}"
-            )
+            self._status = ("up_to_date", current)
+        self._render_status()
 
     def show_error(self, msg: str) -> None:
         """Display *msg* in the status label (does not close the dialog)."""
-        self.status_label.setText(
-            f"{tr('Error checking for updates:')}\n{msg}"
-        )
+        self._status = ("error", msg)
+        self._render_status()
 
     def start_download(self) -> None:
         """Accept this dialog and open the download progress dialog."""
@@ -156,16 +169,13 @@ class DownloadProgressDialog(QDialog):
     def __init__(self, info: VersionInfo, parent=None) -> None:
         super().__init__(parent)
         self.info = info
-        self.setWindowTitle(tr("Downloading Update"))
         self.setFixedSize(420, 160)
 
         layout = QVBoxLayout(self)
         layout.setSpacing(8)
         layout.setContentsMargins(16, 16, 16, 16)
 
-        self.label = QLabel(
-            f"{tr('Downloading:')} {info.filename}", self
-        )
+        self.label = QLabel(self)
         self.label.setWordWrap(True)
         layout.addWidget(self.label)
 
@@ -180,7 +190,7 @@ class DownloadProgressDialog(QDialog):
 
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
-        self.cancel_btn = QPushButton(tr("Cancel"), self)
+        self.cancel_btn = QPushButton(self)
         self.cancel_btn.clicked.connect(self.cancel_download)
         btn_layout.addWidget(self.cancel_btn)
         btn_layout.addStretch()
@@ -193,7 +203,17 @@ class DownloadProgressDialog(QDialog):
         self._installing = False
         self.dest_path: str = ""
 
+        self.retranslate_ui()
         QTimer.singleShot(100, self._start_download_worker)
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Downloading Update"))
+        if self._installing:
+            self.label.setText(tr("Verifying and installing update..."))
+        else:
+            self.label.setText(f"{tr('Downloading:')} {self.info.filename}")
+        self.cancel_btn.setText(tr("Cancel"))
 
     # ------------------------------------------------------------------
     # Internals
@@ -273,10 +293,10 @@ class DownloadProgressDialog(QDialog):
             self.accept()
             return
         self.dest_path = path
-        self.label.setText(tr("Verifying and installing update..."))
+        self._installing = True
+        self.retranslate_ui()
         self.progress.setRange(0, 0)
         self.cancel_btn.setEnabled(False)
-        self._installing = True
         self.install_worker = InstallWorker(path)
         self.install_worker.installed.connect(self.on_installed)
         self.install_worker.error.connect(self.on_install_error)
@@ -312,7 +332,7 @@ class DownloadProgressDialog(QDialog):
         """
         detail = msg
         if self.dest_path and os.path.exists(self.dest_path):
-            detail += "\n\n" + tr("The downloaded file was kept at: %s") % self.dest_path
+            detail += "\n\n" + safe_tr("The downloaded file was kept at: %s", self.dest_path)
         QMessageBox.critical(self.parent(), tr("Install Error"), detail)
         self._finish_install()
         self.reject()

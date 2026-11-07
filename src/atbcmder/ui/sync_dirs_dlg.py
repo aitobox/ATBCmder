@@ -309,7 +309,7 @@ class SyncCompareWorker(QThread):
             self.permission_errors.append(path)
 
     def _record_scan_change(self, path: str) -> None:
-        message = f"{path}: entry changed while it was being compared"
+        message = safe_tr("%s: entry changed while it was being compared", path)
         if message not in self.scan_errors:
             self.scan_errors.append(message)
 
@@ -870,7 +870,7 @@ class SyncExecuteWorker(QThread):
         parent = os.path.realpath(os.path.dirname(os.path.abspath(path)))
         relative_parent = os.path.relpath(parent, canonical_root)
         if relative_parent == os.pardir or relative_parent.startswith(os.pardir + os.sep):
-            raise _StaleSyncActionError(f"{path} is outside its synchronization root")
+            raise _StaleSyncActionError(safe_tr("%s is outside its synchronization root", path))
 
         flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
         try:
@@ -885,12 +885,12 @@ class SyncExecuteWorker(QThread):
                 root_stat.st_ino,
                 stat.S_IFMT(root_stat.st_mode),
             ) != expected_identity:
-                raise _StaleSyncActionError(f"{canonical_root} was replaced after comparison")
+                raise _StaleSyncActionError(safe_tr("%s was replaced after comparison", canonical_root))
 
             components = [] if relative_parent == "." else relative_parent.split(os.sep)
             for component in components:
                 if component in ("", ".", os.pardir):
-                    raise _StaleSyncActionError(f"Invalid path component in {path}")
+                    raise _StaleSyncActionError(safe_tr("Invalid path component in %s", path))
                 next_fd = os.open(component, flags, dir_fd=current_fd)
                 os.close(current_fd)
                 current_fd = next_fd
@@ -919,7 +919,7 @@ class SyncExecuteWorker(QThread):
         canonical_root = expected_root or os.path.realpath(root)
         relative_parent = os.path.relpath(parent_path, canonical_root)
         if relative_parent == os.pardir or relative_parent.startswith(os.pardir + os.sep):
-            raise _StaleSyncActionError(f"{path} is outside its synchronization root")
+            raise _StaleSyncActionError(safe_tr("%s is outside its synchronization root", path))
 
         flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
         current_fd = os.open(canonical_root, flags)
@@ -931,12 +931,12 @@ class SyncExecuteWorker(QThread):
                 root_stat.st_ino,
                 stat.S_IFMT(root_stat.st_mode),
             ) != expected_identity:
-                raise _StaleSyncActionError(f"{canonical_root} was replaced after comparison")
+                raise _StaleSyncActionError(safe_tr("%s was replaced after comparison", canonical_root))
 
             components = [] if relative_parent == "." else relative_parent.split(os.sep)
             for component in components:
                 if component in ("", ".", os.pardir):
-                    raise _StaleSyncActionError(f"Invalid path component in {path}")
+                    raise _StaleSyncActionError(safe_tr("Invalid path component in %s", path))
                 try:
                     next_fd = os.open(component, flags, dir_fd=current_fd)
                 except FileNotFoundError:
@@ -982,7 +982,7 @@ class SyncExecuteWorker(QThread):
             stat.S_IFMT(root_stat.st_mode),
         ) != expected_identity:
             os.close(current_fd)
-            raise _StaleSyncActionError(f"{canonical_root} was replaced before staging")
+            raise _StaleSyncActionError(safe_tr("%s was replaced before staging", canonical_root))
 
         anchor_fd: int | None = None
         anchor_path = ""
@@ -997,7 +997,7 @@ class SyncExecuteWorker(QThread):
             for component in components:
                 if component in ("", ".", os.pardir):
                     raise _StaleSyncActionError(
-                        f"{destination} is outside its synchronization root"
+                        safe_tr("%s is outside its synchronization root", destination)
                     )
                 next_fd = os.open(component, flags, dir_fd=current_fd)
                 os.close(current_fd)
@@ -1037,7 +1037,7 @@ class SyncExecuteWorker(QThread):
                     entry_stat.st_dev,
                     entry_stat.st_ino,
                 ):
-                    raise _StaleSyncActionError(f"{name} changed during cleanup")
+                    raise _StaleSyncActionError(safe_tr("%s changed during cleanup", name))
                 for child_name in os.listdir(child_fd):
                     if not self._remove_entry_at(
                         child_fd, child_name, ignore_cancellation=ignore_cancellation
@@ -1079,11 +1079,11 @@ class SyncExecuteWorker(QThread):
                 return
             is_directory = stat.S_ISDIR(original_stat.st_mode)
             if expected_directory is not None and is_directory != expected_directory:
-                raise _StaleSyncActionError(f"{path} changed type during synchronization")
+                raise _StaleSyncActionError(safe_tr("%s changed type during synchronization", path))
             if expected_fingerprint is not None and not self._matches_expected_before_rename(
                 original_stat, expected_fingerprint
             ):
-                raise _StaleSyncActionError(f"{path} changed after comparison")
+                raise _StaleSyncActionError(safe_tr("%s changed after comparison", path))
             quarantine_path = os.path.join(
                 os.path.dirname(path), f".atbcmder-sync-delete-{uuid.uuid4().hex}"
             )
@@ -1107,17 +1107,21 @@ class SyncExecuteWorker(QThread):
                         preserved_path = ""
                     except OSError:
                         pass
-                detail = f"; item preserved at {preserved_path}" if preserved_path else ""
-                raise _StaleSyncActionError(
-                    f"{path} changed during synchronization{detail}"
-                )
+                if preserved_path:
+                    stale_msg = safe_tr(
+                        "%s changed during synchronization; item preserved at %s",
+                        path, preserved_path,
+                    )
+                else:
+                    stale_msg = safe_tr("%s changed during synchronization", path)
+                raise _StaleSyncActionError(stale_msg)
             try:
                 self._assert_path_within_root(
                     path, root, expected_root, expected_identity
                 )
             except _StaleSyncActionError as exc:
                 raise _StaleSyncActionError(
-                    f"{exc}; item preserved at {quarantine_path}"
+                    safe_tr("%s; item preserved at %s", exc, quarantine_path)
                 ) from exc
             try:
                 if is_directory and not recursive_directory:
@@ -1140,11 +1144,11 @@ class SyncExecuteWorker(QThread):
                 return
             is_directory = stat.S_ISDIR(entry_stat.st_mode)
             if expected_directory is not None and is_directory != expected_directory:
-                raise _StaleSyncActionError(f"{path} changed type during synchronization")
+                raise _StaleSyncActionError(safe_tr("%s changed type during synchronization", path))
             if expected_fingerprint is not None and not self._matches_expected_before_rename(
                 entry_stat, expected_fingerprint
             ):
-                raise _StaleSyncActionError(f"{path} changed after comparison")
+                raise _StaleSyncActionError(safe_tr("%s changed after comparison", path))
             quarantine_name = f".atbcmder-sync-delete-{uuid.uuid4().hex}"
             os.rename(name, quarantine_name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
             try:
@@ -1165,10 +1169,14 @@ class SyncExecuteWorker(QThread):
                     preserved_path = self._restore_quarantined_entry(
                         parent_fd, quarantine_name, name, path
                     )
-                    detail = f"; item preserved at {preserved_path}" if preserved_path else ""
-                    raise _StaleSyncActionError(
-                        f"{path} changed during synchronization{detail}"
-                    )
+                    if preserved_path:
+                        stale_msg = safe_tr(
+                            "%s changed during synchronization; item preserved at %s",
+                            path, preserved_path,
+                        )
+                    else:
+                        stale_msg = safe_tr("%s changed during synchronization", path)
+                    raise _StaleSyncActionError(stale_msg)
                 if is_directory and not recursive_directory:
                     os.rmdir(quarantine_name, dir_fd=parent_fd)
                 elif not self._remove_entry_at(parent_fd, quarantine_name):
@@ -1219,10 +1227,10 @@ class SyncExecuteWorker(QThread):
         expected = expected_snapshot[0] if expected_snapshot else None
         if current is None:
             if expected is not None:
-                raise _StaleSyncActionError(f"{path} disappeared after comparison")
+                raise _StaleSyncActionError(safe_tr("%s disappeared after comparison", path))
             return None
         if expected is None or _stat_metadata(current) != expected[1:]:
-            raise _StaleSyncActionError(f"{path} changed after comparison")
+            raise _StaleSyncActionError(safe_tr("%s changed after comparison", path))
         return current
 
     def _assert_moved_entry_identity(
@@ -1243,7 +1251,7 @@ class SyncExecuteWorker(QThread):
             expected_stat.st_ino,
             stat.S_IFMT(expected_stat.st_mode),
         ):
-            raise _StaleSyncActionError(f"{path} changed during synchronization")
+            raise _StaleSyncActionError(safe_tr("%s changed during synchronization", path))
 
     @staticmethod
     def _matches_expected_after_rename(
@@ -1354,7 +1362,7 @@ class SyncExecuteWorker(QThread):
                         self._pending_type_replacements.append(
                             (path, backup, root, expected_root, expected_identity)
                         )
-                    raise _StaleSyncActionError(f"{path} changed during synchronization")
+                    raise _StaleSyncActionError(safe_tr("%s changed during synchronization", path))
                 try:
                     os.mkdir(path)
                 except OSError:
@@ -1467,7 +1475,7 @@ class SyncExecuteWorker(QThread):
                         destination_stat.st_dev,
                         destination_stat.st_ino,
                     ):
-                        raise _StaleSyncActionError(f"{destination} changed during synchronization")
+                        raise _StaleSyncActionError(safe_tr("%s changed during synchronization", destination))
                     os.link(
                         os.path.join(temp_dir, "payload"),
                         destination,
@@ -1587,14 +1595,14 @@ class SyncExecuteWorker(QThread):
             os.path.realpath(root) != expected_realpath
             or not _path_parent_within_root(path, expected_realpath)
         ):
-            raise _StaleSyncActionError(f"{path} is outside its synchronization root")
+            raise _StaleSyncActionError(safe_tr("%s is outside its synchronization root", path))
         if root and expected_identity is not None:
             try:
                 current_identity = _directory_identity(root)
             except OSError as exc:
                 raise _StaleSyncActionError(f"{root}: {exc}") from exc
             if current_identity != expected_identity:
-                raise _StaleSyncActionError(f"{root} was replaced after comparison")
+                raise _StaleSyncActionError(safe_tr("%s was replaced after comparison", root))
 
     def _expected_root(self, diff: SyncDiffItem, side: str) -> tuple[str, tuple[object, ...] | None]:
         identity = diff.left_root_identity if side == "left" else diff.right_root_identity
@@ -1641,7 +1649,7 @@ class SyncExecuteWorker(QThread):
             self._assert_path_within_root(dst, destination_root, expected_destination_root, expected_destination_identity)
             if validate_snapshots:
                 if expected_source_snapshot is None:
-                    raise _StaleSyncActionError(f"{src} has no captured source snapshot")
+                    raise _StaleSyncActionError(safe_tr("%s has no captured source snapshot", src))
                 self._assert_snapshot(src, expected_source_snapshot)
             self._make_directory_safely(
                 dst,
@@ -1655,7 +1663,7 @@ class SyncExecuteWorker(QThread):
             if source_tree_snapshot is None:
                 source_tree_snapshot = _path_snapshot(src, lambda: self._cancelled)
             if source_tree_snapshot is None:
-                raise _StaleSyncActionError(f"{src} disappeared during synchronization")
+                raise _StaleSyncActionError(safe_tr("%s disappeared during synchronization", src))
             direct_children = sorted(
                 (entry for entry in source_tree_snapshot if entry[0] and os.path.dirname(str(entry[0])) == ""),
                 key=lambda entry: str(entry[0]),
@@ -1965,13 +1973,13 @@ class SyncExecuteWorker(QThread):
                 or not _path_parent_within_root(path, expected_root)
             ):
                 error = tr("A path changed since comparison. Compare again before synchronizing.")
-                self.errors.append(f"{diff.rel_path}: {error} ({path} is outside its synchronization root)")
+                self.errors.append(f"{diff.rel_path}: {error} ({safe_tr('%s is outside its synchronization root', path)})")
                 self.stale_detected = True
                 return False
             if root and identity is not None:
                 try:
                     if _directory_identity(root) != identity:
-                        raise _StaleSyncActionError(f"{root} was replaced after comparison")
+                        raise _StaleSyncActionError(safe_tr("%s was replaced after comparison", root))
                 except OSError as exc:
                     self.errors.append(f"{diff.rel_path}: {exc}")
                     self.stale_detected = True
@@ -2027,7 +2035,7 @@ class SyncExecuteWorker(QThread):
             key = "" if relative == "." else relative
             if key not in expected_entries:
                 raise _StaleSyncActionError(
-                    f"{path} appeared after comparison and was not reviewed"
+                    safe_tr("%s appeared after comparison and was not reviewed", path)
                 )
             return expected_entries[key]
 
@@ -2440,33 +2448,33 @@ class OverwriteConfirmDialog(QDialog):
         parent=None,
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Confirm File Overwrite"))
         self.resize(520, 240)
         self.decision = "cancel"
+        self._src, self._dst = src, dst
+        self._src_size, self._src_mtime = src_size, src_mtime
+        self._dst_size, self._dst_mtime = dst_size, dst_mtime
 
         layout = QVBoxLayout(self)
-        msg_lbl = QLabel(tr("Target file already exists. Overwrite?"), self)
-        msg_lbl.setStyleSheet("font-weight: bold; font-size: 13px;")
-        layout.addWidget(msg_lbl)
+        self._msg_lbl = QLabel(self)
+        self._msg_lbl.setStyleSheet("font-weight: bold; font-size: 13px;")
+        layout.addWidget(self._msg_lbl)
 
-        info_gb = QGroupBox(tr("File Details"), self)
-        info_layout = QVBoxLayout(info_gb)
-        info_layout.addWidget(QLabel(f"<b>{tr('Target:')}</b> {dst}", self))
-        info_layout.addWidget(QLabel(
-            f"   {tr('Existing:')} {_format_file_size(dst_size)}, {_format_mtime(dst_mtime)}", self
-        ))
-        info_layout.addWidget(QLabel(f"<b>{tr('Source:')}</b> {src}", self))
-        info_layout.addWidget(QLabel(
-            f"   {tr('New:')} {_format_file_size(src_size)}, {_format_mtime(src_mtime)}", self
-        ))
-        layout.addWidget(info_gb)
+        self._info_gb = QGroupBox(self)
+        info_layout = QVBoxLayout(self._info_gb)
+        self._lbl_target = QLabel(self)
+        self._lbl_existing = QLabel(self)
+        self._lbl_source = QLabel(self)
+        self._lbl_new = QLabel(self)
+        for lbl in (self._lbl_target, self._lbl_existing, self._lbl_source, self._lbl_new):
+            info_layout.addWidget(lbl)
+        layout.addWidget(self._info_gb)
 
         btn_layout = QHBoxLayout()
-        btn_overwrite = QPushButton(tr("Overwrite"), self)
-        btn_overwrite_all = QPushButton(tr("Overwrite All"), self)
-        btn_skip = QPushButton(tr("Skip"), self)
-        btn_skip_all = QPushButton(tr("Skip All"), self)
-        btn_cancel = QPushButton(tr("Cancel"), self)
+        self._btn_overwrite = QPushButton(self)
+        self._btn_overwrite_all = QPushButton(self)
+        self._btn_skip = QPushButton(self)
+        self._btn_skip_all = QPushButton(self)
+        self._btn_cancel = QPushButton(self)
 
         def make_handler(dec: str):
             def handler():
@@ -2474,18 +2482,39 @@ class OverwriteConfirmDialog(QDialog):
                 self.accept()
             return handler
 
-        btn_overwrite.clicked.connect(make_handler("overwrite"))
-        btn_overwrite_all.clicked.connect(make_handler("overwrite_all"))
-        btn_skip.clicked.connect(make_handler("skip"))
-        btn_skip_all.clicked.connect(make_handler("skip_all"))
-        btn_cancel.clicked.connect(make_handler("cancel"))
+        self._btn_overwrite.clicked.connect(make_handler("overwrite"))
+        self._btn_overwrite_all.clicked.connect(make_handler("overwrite_all"))
+        self._btn_skip.clicked.connect(make_handler("skip"))
+        self._btn_skip_all.clicked.connect(make_handler("skip_all"))
+        self._btn_cancel.clicked.connect(make_handler("cancel"))
 
-        btn_layout.addWidget(btn_overwrite)
-        btn_layout.addWidget(btn_overwrite_all)
-        btn_layout.addWidget(btn_skip)
-        btn_layout.addWidget(btn_skip_all)
-        btn_layout.addWidget(btn_cancel)
+        for btn in (
+            self._btn_overwrite, self._btn_overwrite_all, self._btn_skip,
+            self._btn_skip_all, self._btn_cancel,
+        ):
+            btn_layout.addWidget(btn)
         layout.addLayout(btn_layout)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Confirm File Overwrite"))
+        self._msg_lbl.setText(tr("Target file already exists. Overwrite?"))
+        self._info_gb.setTitle(tr("File Details"))
+        self._lbl_target.setText(f"<b>{tr('Target:')}</b> {self._dst}")
+        self._lbl_existing.setText(
+            f"   {tr('Existing:')} {_format_file_size(self._dst_size)}, {_format_mtime(self._dst_mtime)}"
+        )
+        self._lbl_source.setText(f"<b>{tr('Source:')}</b> {self._src}")
+        self._lbl_new.setText(
+            f"   {tr('New:')} {_format_file_size(self._src_size)}, {_format_mtime(self._src_mtime)}"
+        )
+        self._btn_overwrite.setText(tr("Overwrite"))
+        self._btn_overwrite_all.setText(tr("Overwrite All"))
+        self._btn_skip.setText(tr("Skip"))
+        self._btn_skip_all.setText(tr("Skip All"))
+        self._btn_cancel.setText(tr("Cancel"))
 
 
 class SyncPerformDialog(QDialog):
@@ -2502,9 +2531,9 @@ class SyncPerformDialog(QDialog):
         skipped_count: int = 0,
     ) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Synchronize"))
         self.resize(540, 360)
         self.skipped_count = skipped_count
+        self._left_dir, self._right_dir = left_dir, right_dir
 
         self.copy_r = sum(1 for d in diffs if d.operation == OP_COPY_RIGHT)
         self.copy_l = sum(1 for d in diffs if d.operation == OP_COPY_LEFT)
@@ -2522,83 +2551,104 @@ class SyncPerformDialog(QDialog):
         layout = QVBoxLayout(self)
 
         # Paths overview
-        paths_gb = QGroupBox(tr("Paths"), self)
-        paths_layout = QVBoxLayout(paths_gb)
-        lbl_l = QLabel(f"<b>{tr('Left:')}</b> {left_dir}", self)
-        lbl_l.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        lbl_r = QLabel(f"<b>{tr('Right:')}</b> {right_dir}", self)
-        lbl_r.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        paths_layout.addWidget(lbl_l)
-        paths_layout.addWidget(lbl_r)
-        layout.addWidget(paths_gb)
+        self._paths_gb = QGroupBox(self)
+        paths_layout = QVBoxLayout(self._paths_gb)
+        self._lbl_l = QLabel(self)
+        self._lbl_l.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self._lbl_r = QLabel(self)
+        self._lbl_r.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        paths_layout.addWidget(self._lbl_l)
+        paths_layout.addWidget(self._lbl_r)
+        layout.addWidget(self._paths_gb)
 
         # Operations group
-        ops_gb = QGroupBox(tr("Operations"), self)
-        ops_layout = QVBoxLayout(ops_gb)
+        self._ops_gb = QGroupBox(self)
+        ops_layout = QVBoxLayout(self._ops_gb)
 
-        self.chk_copy_right = QCheckBox(
-            safe_tr("Copy Left -> Right (%d %s)", self.copy_r, ntr("item", "items", self.copy_r)), self
-        )
+        self.chk_copy_right = QCheckBox(self)
         self.chk_copy_right.setChecked(self.copy_r > 0)
         self.chk_copy_right.setEnabled(self.copy_r > 0)
         ops_layout.addWidget(self.chk_copy_right)
 
-        self.chk_copy_left = QCheckBox(
-            safe_tr("Copy Right -> Left (%d %s)", self.copy_l, ntr("item", "items", self.copy_l)), self
-        )
+        self.chk_copy_left = QCheckBox(self)
         self.chk_copy_left.setChecked(self.copy_l > 0)
         self.chk_copy_left.setEnabled(self.copy_l > 0)
         ops_layout.addWidget(self.chk_copy_left)
 
-        self.chk_delete_right = QCheckBox(
-            safe_tr("Delete from Right (%d %s)", self.del_r, ntr("item", "items", self.del_r)), self
-        )
+        self.chk_delete_right = QCheckBox(self)
         self.chk_delete_right.setChecked(self.del_r > 0)
         self.chk_delete_right.setEnabled(self.del_r > 0)
         ops_layout.addWidget(self.chk_delete_right)
 
-        self.chk_delete_left = QCheckBox(
-            safe_tr("Delete from Left (%d %s)", self.del_l, ntr("item", "items", self.del_l)), self
-        )
+        self.chk_delete_left = QCheckBox(self)
         self.chk_delete_left.setChecked(self.del_l > 0)
         self.chk_delete_left.setEnabled(self.del_l > 0)
         ops_layout.addWidget(self.chk_delete_left)
 
-        self.chk_delete_both = QCheckBox(
-            safe_tr("Delete on Both (%d %s)", self.del_b, ntr("item", "items", self.del_b)), self
-        )
+        self.chk_delete_both = QCheckBox(self)
         self.chk_delete_both.setChecked(self.del_b > 0)
         self.chk_delete_both.setEnabled(self.del_b > 0)
         ops_layout.addWidget(self.chk_delete_both)
 
         # Overwrite confirm
-        if self.overwrites > 0:
-            ov_text = safe_tr("Confirm overwrite of existing files (%d will be overwritten)", self.overwrites)
-        else:
-            ov_text = tr("Confirm overwrite of existing files")
-        self.chk_confirm_overwrites = QCheckBox(ov_text, self)
+        self.chk_confirm_overwrites = QCheckBox(self)
         self.chk_confirm_overwrites.setChecked(self.overwrites > 0)
         self.chk_confirm_overwrites.setEnabled(self.overwrites > 0)
         ops_layout.addWidget(self.chk_confirm_overwrites)
 
+        self.lbl_skipped: QLabel | None = None
         if self.skipped_count > 0:
-            self.lbl_skipped = QLabel(
-                safe_tr("Skipped / Conflicts: %d items (will not be synchronized)", self.skipped_count),
-                self,
-            )
+            self.lbl_skipped = QLabel(self)
             self.lbl_skipped.setStyleSheet("color: #888888; font-style: italic;")
             ops_layout.addWidget(self.lbl_skipped)
 
-        layout.addWidget(ops_gb)
+        layout.addWidget(self._ops_gb)
 
         # Buttons
         self.button_box = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self
         )
-        self.button_box.button(QDialogButtonBox.StandardButton.Ok).setText(tr("Start Synchronization"))
         self.button_box.accepted.connect(self.accept)
         self.button_box.rejected.connect(self.reject)
         layout.addWidget(self.button_box)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self.setWindowTitle(tr("Synchronize"))
+        self._paths_gb.setTitle(tr("Paths"))
+        self._lbl_l.setText(f"<b>{tr('Left:')}</b> {self._left_dir}")
+        self._lbl_r.setText(f"<b>{tr('Right:')}</b> {self._right_dir}")
+        self._ops_gb.setTitle(tr("Operations"))
+        self.chk_copy_right.setText(
+            safe_tr("Copy Left -> Right (%d %s)", self.copy_r, ntr("item", "items", self.copy_r))
+        )
+        self.chk_copy_left.setText(
+            safe_tr("Copy Right -> Left (%d %s)", self.copy_l, ntr("item", "items", self.copy_l))
+        )
+        self.chk_delete_right.setText(
+            safe_tr("Delete from Right (%d %s)", self.del_r, ntr("item", "items", self.del_r))
+        )
+        self.chk_delete_left.setText(
+            safe_tr("Delete from Left (%d %s)", self.del_l, ntr("item", "items", self.del_l))
+        )
+        self.chk_delete_both.setText(
+            safe_tr("Delete on Both (%d %s)", self.del_b, ntr("item", "items", self.del_b))
+        )
+        if self.overwrites > 0:
+            self.chk_confirm_overwrites.setText(
+                safe_tr("Confirm overwrite of existing files (%d will be overwritten)", self.overwrites)
+            )
+        else:
+            self.chk_confirm_overwrites.setText(tr("Confirm overwrite of existing files"))
+        if self.lbl_skipped is not None:
+            self.lbl_skipped.setText(
+                safe_tr("Skipped / Conflicts: %d items (will not be synchronized)", self.skipped_count)
+            )
+        ok_btn = self.button_box.button(QDialogButtonBox.StandardButton.Ok)
+        if ok_btn:
+            ok_btn.setText(tr("Start Synchronization"))
 
     def enabled_operations(self) -> set[str]:
         ops: set[str] = set()
@@ -2622,7 +2672,6 @@ class SyncErrorsDialog(QDialog):
     """Scrollable error report dialog shown after a sync with failures."""
     def __init__(self, errors: list[str], summary: str, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("Sync Errors Summary"))
         self.resize(640, 400)
         layout = QVBoxLayout(self)
         lbl = QLabel(summary, self)
@@ -2633,14 +2682,26 @@ class SyncErrorsDialog(QDialog):
         self._error_text.setPlainText("\n".join(errors))
         layout.addWidget(self._error_text)
         btn_layout = QHBoxLayout()
-        copy_btn = QPushButton(tr("Copy All"), self)
-        copy_btn.clicked.connect(self._copy_all)
-        close_btn = QPushButton(tr("Close"), self)
-        close_btn.clicked.connect(self.accept)
-        btn_layout.addWidget(copy_btn)
+        self._copy_btn = QPushButton(self)
+        self._copy_btn.clicked.connect(self._copy_all)
+        self._close_btn = QPushButton(self)
+        self._close_btn.clicked.connect(self.accept)
+        btn_layout.addWidget(self._copy_btn)
         btn_layout.addStretch()
-        btn_layout.addWidget(close_btn)
+        btn_layout.addWidget(self._close_btn)
         layout.addLayout(btn_layout)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change).
+
+        The summary and error lines are produced (already translated) by the
+        caller at sync time and are left as-is.
+        """
+        self.setWindowTitle(tr("Sync Errors Summary"))
+        self._copy_btn.setText(tr("Copy All"))
+        self._close_btn.setText(tr("Close"))
 
     def _copy_all(self) -> None:
         QApplication.clipboard().setText(self._error_text.toPlainText())

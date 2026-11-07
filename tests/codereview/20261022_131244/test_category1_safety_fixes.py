@@ -447,7 +447,7 @@ def test_compare_marks_entry_changed_during_decision_as_incomplete(
             target.write_text("changed during comparison")
         return real_snapshot(path, cancel_check)
 
-    monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg._path_snapshot", change_before_snapshot)
+    monkeypatch.setattr("atbcmder.ui.sync_dirs_workers._path_snapshot", change_before_snapshot)
     worker = SyncCompareWorker(str(left), str(right), True, False, False, asymmetric=True)
     captured = []
     worker.finished_compare.connect(captured.append)
@@ -545,7 +545,7 @@ def test_compare_cancellation_during_snapshot_is_reported_as_cancelled(
         worker.cancel()
         return real_snapshot(path, cancel_check)
 
-    monkeypatch.setattr("atbcmder.ui.sync_dirs_dlg._path_snapshot", cancel_before_snapshot)
+    monkeypatch.setattr("atbcmder.ui.sync_dirs_workers._path_snapshot", cancel_before_snapshot)
     captured = []
     worker.finished_compare.connect(captured.append)
     worker.run()

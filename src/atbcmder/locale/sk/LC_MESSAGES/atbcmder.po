@@ -14827,3 +14827,11 @@ msgstr "[Skrátené: prekročený limit %d riadkov]"
 #: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
 msgid "Styles: %s"
 msgstr "Štýly: %s"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Loading…"
+msgstr "Načítava sa…"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connecting to Remote Server"
+msgstr "Pripája sa k vzdialenému serveru"

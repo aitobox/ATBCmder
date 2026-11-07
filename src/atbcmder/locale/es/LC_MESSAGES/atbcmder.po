@@ -14996,3 +14996,11 @@ msgstr "[Truncado: se superó el límite de %d líneas]"
 #: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
 msgid "Styles: %s"
 msgstr "Estilos: %s"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connecting to Remote Server"
+msgstr "Conectando con el servidor remoto"

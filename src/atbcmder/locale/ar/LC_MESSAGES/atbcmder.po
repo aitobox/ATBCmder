@@ -11943,3 +11943,11 @@ msgstr "[مقتطع: تم تجاوز حد %d سطر]"
 #: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
 msgid "Styles: %s"
 msgstr "الأنماط: %s"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connecting to Remote Server"
+msgstr "جارٍ الاتصال بالخادم البعيد"

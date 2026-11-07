@@ -1,22 +1,50 @@
+"""Lazy directory tree model; child scans run off the GUI thread."""
 from __future__ import annotations
 import os
 import logging
 import typing
 from datetime import datetime
 from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, QObject, QFileInfo
+from PySide6.QtGui import QIcon
+from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import QFileIconProvider
+from atbcmder.core.background_call import BackgroundCall
 from atbcmder.core.i18n import tr
 from .fs_model import FileEntry
 from atbcmder.core.archive_drivers import get_driver
 
+# Max time fetchMore() waits synchronously before finishing the scan in the
+# background (keeps local expansion instant, network mounts non-blocking).
+_FETCH_GRACE_MS = 150
+
+
+def _scan_entries(path: str, show_files: bool) -> list[FileEntry]:
+    """Scan *path* for tree children.  Safe to call from a worker thread."""
+    entries: list[FileEntry] = []
+    if path.startswith("vfs://"):
+        # VFS browsing in the tree is not supported yet. Do NOT call
+        # get_driver() here: it only understands archive suffixes and
+        # raises ValueError for network VFS URLs (sftp://, ftp://, ...).
+        return entries
+    try:
+        with os.scandir(path) as it:
+            for de in it:
+                e = FileEntry(entry=de)
+                if show_files or e.is_dir:
+                    entries.append(e)
+    except OSError as e:
+        logging.error(f"Failed to access directory {path}: {e}")
+    return entries
+
 class TreeNode:
-    __slots__ = ('entry', 'parent', 'children', 'fetched', 'row_index')
+    __slots__ = ('entry', 'parent', 'children', 'fetched', 'loading', 'row_index')
 
     def __init__(self, entry: FileEntry, parent: TreeNode | None = None, row_index: int = 0):
         self.entry = entry
         self.parent = parent
         self.children: list[TreeNode] = []
         self.fetched = False
+        self.loading = False
         self.row_index = row_index
 
     def child_count(self) -> int:
@@ -37,6 +65,9 @@ class DirTreeModel(QAbstractItemModel):
         self.icon_provider = QFileIconProvider()
         self.sort_column = 0
         self.sort_order = Qt.SortOrder.AscendingOrder
+        self._icon_cache: dict[str, QIcon] = {}
+        # In-flight background scans (kept alive until they report back).
+        self._pending_fetches: set[BackgroundCall] = set()
         self.root_entry = FileEntry(filepath=root_path, display_name=os.path.basename(root_path) or "/")
         self.root_node = TreeNode(self.root_entry)
         
@@ -58,21 +89,10 @@ class DirTreeModel(QAbstractItemModel):
         return entry.name.lower()
 
     def _fetch_children(self, node: TreeNode) -> list[FileEntry]:
-        entries = []
-        try:
-            if node.entry.path.startswith("vfs://"):
-                # VFS browsing in the tree is not supported yet. Do NOT call
-                # get_driver() here: it only understands archive suffixes and
-                # raises ValueError for network VFS URLs (sftp://, ftp://, ...).
-                pass
-            else:
-                for it in os.scandir(node.entry.path):
-                    e = FileEntry(entry=it)
-                    if self.show_files or e.is_dir:
-                        entries.append(e)
-        except OSError as e:
-            logging.error(f"Failed to access directory {node.entry.path}: {e}")
-            
+        """Synchronously scan and sort the children of *node*."""
+        return self._sort_entries(_scan_entries(node.entry.path, self.show_files))
+
+    def _sort_entries(self, entries: list[FileEntry]) -> list[FileEntry]:
         reverse = (self.sort_order == Qt.SortOrder.DescendingOrder)
         entries.sort(key=self._get_sort_key, reverse=reverse)
         from atbcmder.core.config import Config
@@ -111,7 +131,9 @@ class DirTreeModel(QAbstractItemModel):
         current_node = self.root_node
         
         for part in parts:
-            self.fetchMore(current_idx)
+            # Path sync needs the children now; scan synchronously.  A
+            # background fetch still in flight for this node is then ignored.
+            self._fetch_sync(current_idx, current_node)
             found = False
             for row, child in enumerate(current_node.children):
                 if child.entry.name == part:
@@ -172,19 +194,30 @@ class DirTreeModel(QAbstractItemModel):
                 return ext if ext else tr("File")
 
         elif role == Qt.ItemDataRole.DecorationRole and col == 0:
-            if not node.entry.path.startswith("vfs://"):
-                file_info = QFileInfo(node.entry.path)
-                return self.icon_provider.icon(file_info)
-            else:
-                return self.icon_provider.icon(
-                    QFileIconProvider.IconType.Folder if node.entry.is_dir else QFileIconProvider.IconType.File
-                )
+            return self._icon_for(node.entry)
 
         elif role == Qt.ItemDataRole.TextAlignmentRole:
             if col == 2:
                 return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
 
         return None
+
+    def _icon_for(self, entry: FileEntry) -> QIcon:
+        """Return the (cached) icon for *entry*; providers are slow per paint."""
+        if entry.path.startswith("vfs://"):
+            key = "\0dir" if entry.is_dir else "\0file"
+        else:
+            key = entry.path
+        icon = self._icon_cache.get(key)
+        if icon is None:
+            if entry.path.startswith("vfs://"):
+                icon = self.icon_provider.icon(
+                    QFileIconProvider.IconType.Folder if entry.is_dir else QFileIconProvider.IconType.File
+                )
+            else:
+                icon = self.icon_provider.icon(QFileInfo(entry.path))
+            self._icon_cache[key] = icon
+        return icon
 
     def hasChildren(self, parent: QModelIndex = QModelIndex()) -> bool:
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
@@ -194,20 +227,47 @@ class DirTreeModel(QAbstractItemModel):
 
     def canFetchMore(self, parent: QModelIndex) -> bool:
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
-        return parent_node.entry.is_dir and not parent_node.fetched
+        return parent_node.entry.is_dir and not parent_node.fetched and not parent_node.loading
 
     def fetchMore(self, parent: QModelIndex) -> None:
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
-        if parent_node.fetched: return
-        
-        entries = self._fetch_children(parent_node)
+        if parent_node.fetched or parent_node.loading:
+            return
+
+        path, show_files = parent_node.entry.path, self.show_files
+        call = BackgroundCall(lambda: _scan_entries(path, show_files))
+        call.finished.connect(lambda entries, n=parent_node, c=call: self._on_fetch_finished(c, n, entries))
+        done, entries = call.start(_FETCH_GRACE_MS)
+        if done:
+            self._insert_children(parent, parent_node, entries or [])
+        else:
+            parent_node.loading = True
+            self._pending_fetches.add(call)
+
+    def _fetch_sync(self, parent: QModelIndex, node: TreeNode) -> None:
+        if not node.fetched:
+            self._insert_children(parent, node, _scan_entries(node.entry.path, self.show_files))
+
+    def _on_fetch_finished(self, call: BackgroundCall, node: TreeNode, entries: object) -> None:
+        self._pending_fetches.discard(call)
+        if not shiboken_is_valid(self):
+            return  # model was replaced (e.g. "show files" toggled) mid-scan
+        node.loading = False
+        if node.fetched:
+            return  # already filled synchronously (index_from_path)
+        parent = QModelIndex() if node is self.root_node else self.createIndex(node.row(), 0, node)
+        self._insert_children(parent, node, entries if isinstance(entries, list) else [])
+
+    def _insert_children(self, parent: QModelIndex, node: TreeNode, entries: list[FileEntry]) -> None:
+        """Insert scanned *entries* under *node*, sorted by the current sort settings."""
+        entries = self._sort_entries(entries)
         if entries:
             self.beginInsertRows(parent, 0, len(entries) - 1)
             for row_idx, e in enumerate(entries):
-                parent_node.children.append(TreeNode(e, parent_node, row_idx))
+                node.children.append(TreeNode(e, node, row_idx))
             self.endInsertRows()
-            
-        parent_node.fetched = True
+        node.fetched = True
+        node.loading = False
 
     def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
         self.sort_column = column

@@ -51,11 +51,15 @@ def test_panel_resolves_patched_helpers_through_its_own_namespace() -> None:
         assert name in vars(file_panel), name
 
 
-def test_tabbar_finds_enclosing_panel_without_explicit_reference(qtbot) -> None:
+def test_tabbar_finds_enclosing_panel_via_lazy_import(qtbot, tmp_path) -> None:
     """ATBTabBar resolves FilePanel lazily (circular import); the parent walk must still work."""
     from PySide6.QtWidgets import QWidget
 
     holder = QWidget()
     qtbot.addWidget(holder)
-    bar = file_panel_tabbar.ATBTabBar(holder)
-    assert bar._get_panel() is None
+    assert file_panel_tabbar.ATBTabBar(holder)._get_panel() is None
+
+    panel = file_panel.FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    orphan_bar = file_panel_tabbar.ATBTabBar(panel.tab_widget)  # no explicit panel=
+    assert orphan_bar._get_panel() is panel

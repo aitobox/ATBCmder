@@ -14,7 +14,7 @@ from atbcmder.ui.main_window import MainWindow
 
 def test_file_panel_tab_vfs_model_signals(qtbot, tmp_path):
     with patch.object(DirectoryLoader, "start"), \
-         patch("atbcmder.core.fs_model.do_isdir", return_value=True), \
+         patch("atbcmder.core.fs_loaders.do_isdir", return_value=True), \
          patch("atbcmder.core.io_worker_pool.IoWorkerPool.submit"):
         tab = FilePanelTab(str(tmp_path))
         qtbot.addWidget(tab)
@@ -37,7 +37,7 @@ def test_file_panel_tab_vfs_model_signals(qtbot, tmp_path):
 
 def test_file_panel_loading_indicator_and_error(qtbot, tmp_path):
     with patch.object(DirectoryLoader, "start"), \
-         patch("atbcmder.core.fs_model.do_isdir", return_value=True), \
+         patch("atbcmder.core.fs_loaders.do_isdir", return_value=True), \
          patch("atbcmder.core.io_worker_pool.IoWorkerPool.submit"):
         panel = FilePanel(str(tmp_path))
         qtbot.addWidget(panel)
@@ -60,7 +60,7 @@ def test_file_panel_loading_indicator_and_error(qtbot, tmp_path):
 
 def test_file_panel_inactive_background_tab_error_ignored(qtbot, tmp_path):
     with patch.object(DirectoryLoader, "start"), \
-         patch("atbcmder.core.fs_model.do_isdir", return_value=True), \
+         patch("atbcmder.core.fs_loaders.do_isdir", return_value=True), \
          patch("atbcmder.core.io_worker_pool.IoWorkerPool.submit"):
         panel = FilePanel(str(tmp_path))
         qtbot.addWidget(panel)
@@ -79,7 +79,7 @@ def test_file_panel_inactive_background_tab_error_ignored(qtbot, tmp_path):
 
 def test_main_window_execute_copy_move_uses_stream_copy_worker(tmp_path):
     with patch.object(DirectoryLoader, "start"), \
-         patch("atbcmder.core.fs_model.do_isdir", return_value=True), \
+         patch("atbcmder.core.fs_loaders.do_isdir", return_value=True), \
          patch("atbcmder.core.io_worker_pool.IoWorkerPool.submit"):
         win = MagicMock(spec=MainWindow)
         src = "vfs://sftp://user@host/remote/file.txt"

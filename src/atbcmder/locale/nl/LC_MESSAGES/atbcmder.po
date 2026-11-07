@@ -14940,3 +14940,19 @@ msgstr "De map ‘%s’ kan niet naar zichzelf worden gekopieerd."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "%d bestand(en) kon(den) niet worden gekopieerd."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "De map ‘%s’ kan niet worden overschreven door ‘%s’, omdat dat geen map is"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "‘%s’ kan niet naar zichzelf worden verplaatst"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "‘%s’ kan niet worden vervangen: het bestaande bestand kon niet worden verwijderd"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "De nieuwe kopie is geüpload als ‘%s’, maar kon niet worden hernoemd naar ‘%s’"

@@ -14956,3 +14956,19 @@ msgstr "Não é possível copiar a pasta \"%s\" para dentro dela mesma."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "Não foi possível copiar %d arquivo(s)."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "Não é possível substituir a pasta \"%s\" por \"%s\", que não é uma pasta"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "Não é possível mover \"%s\" sobre ele mesmo"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "Não é possível substituir \"%s\": não foi possível remover o arquivo existente"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "A nova cópia foi enviada como \"%s\", mas não foi possível renomeá-la para \"%s\""

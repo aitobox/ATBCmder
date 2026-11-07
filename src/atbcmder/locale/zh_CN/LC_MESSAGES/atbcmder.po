@@ -14651,3 +14651,19 @@ msgstr "无法将文件夹“%s”复制到其自身内部。"
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "有 %d 个文件未能复制。"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "无法覆盖文件夹“%s”：“%s”不是文件夹"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "无法将“%s”移动到其自身"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "无法替换“%s”：未能删除现有文件"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "新副本已上传为“%s”，但未能重命名为“%s”"

@@ -14901,3 +14901,19 @@ msgstr "A(z) „%s” mappa nem másolható önmagába."
 #: src/atbcmder/core/stream_copy_worker.py
 msgid "%d file(s) could not be copied."
 msgstr "%d fájlt nem sikerült átmásolni."
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot overwrite directory '%s' with non-directory '%s'"
+msgstr "A(z) „%s” mappa nem írható felül a(z) „%s” elemmel, mert az nem mappa"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot move '%s' onto itself"
+msgstr "A(z) „%s” nem helyezhető át önmagára"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr "A(z) „%s” nem cserélhető le: a meglévő fájlt nem sikerült eltávolítani"
+
+#: src/atbcmder/vfs/network_transfer.py
+msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
+msgstr "Az új másolat „%s” néven feltöltődött, de nem sikerült átnevezni erre: „%s”"

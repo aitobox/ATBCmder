@@ -314,16 +314,17 @@ class NetworkTransferWorker(BaseTransferWorker):
             return False
             
         bytes_this_file = 0
+        # Overwrites go to a sibling temp file that replaces the destination only
+        # after the whole copy succeeded, so a failure never destroys the original.
+        write_path = self._local_temp_path(dest) if os.path.lexists(dest) else dest
+        replacing = write_path != dest
         try:
             with open(src, "rb") as fsrc:
-                with open(dest, "wb") as fdst:
+                with open(write_path, "xb" if replacing else "wb") as fdst:
                     while True:
                         if self._check_pause_and_cancel():
                             fdst.close()
-                            try:
-                                os.unlink(dest)
-                            except OSError:
-                                pass
+                            self._discard_temp(write_path)
                             self._bytes_copied -= bytes_this_file
                             return False
 
@@ -335,13 +336,17 @@ class NetworkTransferWorker(BaseTransferWorker):
                         self._bytes_copied += len(chunk)
                         bytes_this_file += len(chunk)
                         self._emit_detailed_progress(src)
+            if replacing:
+                os.replace(write_path, dest)
             try:
                 shutil.copystat(src, dest)
             except OSError:
                 pass
             return True
         except OSError as e:
-            self._errors.append(f"Copy error {src}: {e}")
+            self._bytes_copied -= bytes_this_file
+            self._discard_temp(write_path)
+            self._errors.append(safe_tr("Failed to copy '%s': %s", src, e))
             return False
 
     def _transfer_local_to_local(self, src: str, dest_dir: str):
@@ -366,12 +371,12 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError:
                         pass
                     return
-                # overwrite
+                # overwrite: never delete a real directory to make room for a link.
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    self._errors.append(safe_tr("Cannot replace directory '%s' with a symbolic link", dest))
+                    return
                 try:
-                    if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
-                    else:
-                        os.unlink(dest)
+                    os.unlink(dest)
                 except OSError as e:
                     self._errors.append(f"{dest}: {e}")
                     return
@@ -417,6 +422,18 @@ class NetworkTransferWorker(BaseTransferWorker):
                     pass
         else:
             if os.path.exists(dest):
+                try:
+                    same_file = os.path.samefile(src, dest)
+                except OSError:
+                    same_file = False
+                if same_file:
+                    self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
+                    return
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    self._errors.append(
+                        safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
+                    )
+                    return
                 res = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
@@ -426,15 +443,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += f
                     self._bytes_copied += b
                     return
-                # overwrite
-                try:
-                    if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
-                    else:
-                        os.unlink(dest)
-                except OSError as e:
-                    self._errors.append(f"{dest}: {e}")
-                    return
+                # overwrite: os.rename() and the staged chunked copy below both
+                # replace the destination atomically, so it is not deleted up front.
 
             self._emit_detailed_progress(src)
             if is_move:
@@ -555,7 +565,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     if not vfs.remove(src_path):
                         self._errors.append(f"Failed to remove source: {src_path}")
             elif not success and not self._cancelled:
-                self._errors.append(f"Failed to download: {src_path}")
+                self._errors.append(safe_tr("Failed to download remote file: %s", src_path))
 
     def _report_unsafe_name(self, parent: str, name: str) -> None:
         """Record a remote entry skipped because its name would escape the destination."""
@@ -566,6 +576,68 @@ class NetworkTransferWorker(BaseTransferWorker):
         try:
             os.unlink(path)
         except OSError:
+            pass
+
+    @staticmethod
+    def _local_temp_path(dest: str) -> str:
+        return os.path.join(
+            os.path.dirname(dest) or ".",
+            f".{os.path.basename(dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
+        )
+
+    def _call_upload(self, vfs: BaseNetworkVFS, local_path: str, remote_path: str, callback) -> bool:
+        """Upload with progress when the backend supports it; a cancel returns False."""
+        try:
+            return bool(vfs.upload(local_path, remote_path, progress_callback=callback))
+        except VFSTransferCancelledError:
+            return False
+        except TypeError:
+            return bool(vfs.upload(local_path, remote_path))
+
+    def _upload_replacing(
+        self, vfs: BaseNetworkVFS, local_path: str, dest_path: str, callback, replace_existing: bool
+    ) -> tuple[bool, str | None]:
+        """Upload *local_path* to *dest_path*, keeping an existing remote file until
+        the new one is complete.
+
+        The data goes to a hidden sibling ``.atbtmp`` path first; only after it
+        arrived intact is the old file removed and the temp renamed into place
+        (remove-then-rename works both where rename refuses an existing target and
+        where names may repeat). Returns ``(ok, error)``; ``error`` is a specific
+        message for failures after the upload itself succeeded.
+        """
+        if not replace_existing:
+            return self._call_upload(vfs, local_path, dest_path, callback), None
+
+        parent, _, name = dest_path.rstrip("/").rpartition("/")
+        temp_path = f"{parent}/.{name}.{uuid.uuid4().hex[:8]}.atbtmp"
+        try:
+            ok = self._call_upload(vfs, local_path, temp_path, callback)
+        except BaseException:
+            self._remove_remote_quietly(vfs, temp_path)
+            raise
+        if not ok or self._cancelled:
+            self._remove_remote_quietly(vfs, temp_path)
+            return False, None
+        if not vfs.remove(dest_path):
+            self._remove_remote_quietly(vfs, temp_path)
+            return False, safe_tr("Cannot replace '%s': the existing file could not be removed", dest_path)
+        try:
+            renamed = vfs.rename(temp_path, dest_path)
+        except Exception:
+            renamed = False
+        if not renamed:
+            return False, safe_tr(
+                "The new copy was uploaded as '%s' but could not be renamed to '%s'", temp_path, dest_path
+            )
+        return True, None
+
+    @staticmethod
+    def _remove_remote_quietly(vfs: BaseNetworkVFS, path: str) -> None:
+        try:
+            if vfs.stat(path):
+                vfs.remove(path)
+        except Exception:
             pass
 
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
@@ -594,6 +666,7 @@ class NetworkTransferWorker(BaseTransferWorker):
     def _copy_or_move_local_to_vfs_recursive(self, src: str, vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
         if self._check_pause_and_cancel():
             return
+        replace_existing = False
 
         if os.path.isdir(src):
             if not self._vfs_exists(vfs, dest_path):
@@ -631,12 +704,13 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError:
                         pass
                     return
-                # overwrite
+                # overwrite: a remote directory is removed; a remote file is only
+                # replaced once the new upload is complete (see _upload_replacing).
                 stat_info = vfs.stat(dest_path)
                 if stat_info and stat_info.is_dir:
                     self._remove_vfs_recursive(vfs, dest_path)
                 else:
-                    vfs.remove(dest_path)
+                    replace_existing = True
 
             initial_bytes = self._bytes_copied
             src_size = 0
@@ -652,12 +726,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self._emit_detailed_progress(src)
 
             self._emit_detailed_progress(src)
-            try:
-                success = vfs.upload(src, dest_path, progress_callback=_ul_cb)
-            except VFSTransferCancelledError:
-                success = False
-            except TypeError:
-                success = vfs.upload(src, dest_path)
+            success, upload_error = self._upload_replacing(vfs, src, dest_path, _ul_cb, replace_existing)
             if success and not self._cancelled:
 
                 self._files_copied += 1
@@ -670,12 +739,21 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError as e:
                         self._errors.append(f"Failed to unlink {src}: {e}")
             elif not success and not self._cancelled:
-                self._errors.append(f"Failed to upload {src} to {dest_path}")
+                self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
 
     def _transfer_vfs_to_vfs(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_dir: str):
         name = src_path.rstrip('/').split('/')[-1]
         dest_path = dest_dir.rstrip('/') + '/' + name
-        
+
+        if src_vfs is dest_vfs and src_path.rstrip('/') == dest_path.rstrip('/'):
+            # The "existing destination" is the source itself: overwriting it
+            # would delete the very file being transferred.
+            if self._move:
+                self._errors.append(safe_tr("Cannot move '%s' onto itself", src_path))
+            else:
+                self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src_path))
+            return
+
         if src_vfs is dest_vfs and self._move:
             if self._vfs_exists(dest_vfs, dest_path):
                 res = self._handle_conflict(src_path, dest_path)
@@ -709,6 +787,7 @@ class NetworkTransferWorker(BaseTransferWorker):
     def _copy_or_move_vfs_to_vfs_recursive(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
         if self._check_pause_and_cancel():
             return
+        replace_existing = False
 
         stat_info = src_vfs.stat(src_path)
         if not stat_info:
@@ -743,12 +822,13 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
                     return
-                # overwrite
-                # Files are overwritten in place by the upload; deleting first would
-                # lose the original if the upload fails.
+                # overwrite: a remote directory is removed; a remote file is only
+                # replaced once the new upload is complete (see _upload_replacing).
                 dst_stat = dest_vfs.stat(dest_path)
                 if dst_stat and dst_stat.is_dir:
                     self._remove_vfs_recursive(dest_vfs, dest_path)
+                else:
+                    replace_existing = True
 
             # Download to temp, upload to dest
             self._emit_detailed_progress(src_path)
@@ -790,12 +870,9 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if dl_ok:
                     if self._check_pause_and_cancel():
                         return
-                    try:
-                        ul_ok = dest_vfs.upload(tmp_path, dest_path, progress_callback=_ul_cb)
-                    except VFSTransferCancelledError:
-                        ul_ok = False
-                    except TypeError:
-                        ul_ok = dest_vfs.upload(tmp_path, dest_path)
+                    ul_ok, upload_error = self._upload_replacing(
+                        dest_vfs, tmp_path, dest_path, _ul_cb, replace_existing
+                    )
 
                     if ul_ok:
                         if not self._cancelled:
@@ -806,9 +883,9 @@ class NetworkTransferWorker(BaseTransferWorker):
                                 if not src_vfs.remove(src_path):
                                     self._errors.append(f"Failed to remove source: {src_path}")
                     elif not self._cancelled:
-                        self._errors.append(f"Failed to upload to destination: {dest_path}")
+                        self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
                 elif not self._cancelled:
-                    self._errors.append(f"Failed to download from source: {src_path}")
+                    self._errors.append(safe_tr("Failed to download remote file: %s", src_path))
 
 
             finally:

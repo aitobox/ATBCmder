@@ -227,10 +227,10 @@ def test_disk_tree_model_breaks_reference_cycles_on_reset_and_close(qapp):
     assert grand_ref() is None
 
 
-def test_thumbnail_manager_caches_qicon_in_lru(qapp, tmp_path):
+def test_thumbnail_manager_caches_qicon_in_lru(qtbot, tmp_path):
     """Verify _thumbnail_for_entry returns cached QIcon instance without per-call QIcon wrapper allocation."""
     from PySide6.QtGui import QImage
-    from atbcmder.core.fs_model import FileEntry, _thumbnail_for_entry
+    from atbcmder.core.fs_model import FileEntry, _get_thumb_mgr, _thumbnail_for_entry
 
     img_path = tmp_path / "photo.png"
     img = QImage(32, 32, QImage.Format.Format_ARGB32)
@@ -239,6 +239,9 @@ def test_thumbnail_manager_caches_qicon_in_lru(qapp, tmp_path):
 
     entry = FileEntry(filepath=str(img_path))
 
+    # Thumbnails decode in the background (issue #126); wait for the first one.
+    with qtbot.waitSignal(_get_thumb_mgr().thumbnail_ready, timeout=5000):
+        _thumbnail_for_entry(entry)
     icon1 = _thumbnail_for_entry(entry)
     icon2 = _thumbnail_for_entry(entry)
     assert icon1 is not None

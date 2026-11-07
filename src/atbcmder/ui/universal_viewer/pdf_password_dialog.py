@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 
 class PdfPasswordDialog(QDialog):
@@ -26,7 +26,7 @@ class PdfPasswordDialog(QDialog):
 
         # Header / prompt
         prompt_text = (
-            tr("The document '%s' is password-protected. Please enter the password:") % filename
+            safe_tr("The document '%s' is password-protected. Please enter the password:", filename)
             if filename
             else tr("This PDF document is password-protected. Please enter the password:")
         )

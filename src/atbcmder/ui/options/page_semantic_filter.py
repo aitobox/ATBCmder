@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.llm_config import LlmConfig
 from atbcmder.core.semantic_filter import AIProviderSettings, SemanticAIClient
 from atbcmder.ui.options.base_page import BaseOptionsPage
@@ -280,7 +280,7 @@ class SemanticFilterPage(BaseOptionsPage):
 
     def _on_provider_test_failed(self, worker: _ProviderTestWorker, message: str) -> None:
         if worker in self._test_workers:
-            self._test_result_label.setText(tr("Model API test failed: %s") % message)
+            self._test_result_label.setText(safe_tr("Model API test failed: %s", message))
 
     def _on_provider_test_finished(self, worker: _ProviderTestWorker) -> None:
         self._test_workers.discard(worker)

@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from typing import Optional
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from ..platform.macos_sandbox import is_sandboxed
 from ..utils.path_utils import expand_user, real_home
 from ..vfs.base_network import parse_vfs_url
@@ -98,11 +98,11 @@ def resolve_terminal_cwd(path: str) -> tuple[str, Optional[str]]:
                 except OSError as err:
                     logger.debug("Error listing volumes directory: %s", err)
 
-        msg = tr("VFS path '%s' is not mounted locally; opened terminal in Home directory.") % clean_path
+        msg = safe_tr("VFS path '%s' is not mounted locally; opened terminal in Home directory.", clean_path)
         return home, msg
 
     # Fallback for any other VFS path
-    msg = tr("VFS path '%s' is not mounted locally; opened terminal in Home directory.") % clean_path
+    msg = safe_tr("VFS path '%s' is not mounted locally; opened terminal in Home directory.", clean_path)
     return home, msg
 
 

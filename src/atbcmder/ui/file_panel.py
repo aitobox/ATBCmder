@@ -2317,13 +2317,13 @@ class FilePanel(QWidget):
             _GB = 1_000_000_000  # decimal GB to match macOS Storage panel
             free_gb = free / _GB
             total_gb = total / _GB
-            self.drive_info_label.setText(tr("%s / %s Free") % (f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
+            self.drive_info_label.setText(safe_tr("%s / %s Free", f"{free_gb:.1f}GB", f"{total_gb:.1f}GB"))
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.set_usage(used, total)
         elif used > 0:
             _GB = 1_000_000_000
             used_gb = used / _GB
-            self.drive_info_label.setText(tr("%s Used") % f"{used_gb:.1f}GB")
+            self.drive_info_label.setText(safe_tr("%s Used", f"{used_gb:.1f}GB"))
             if hasattr(self, "storage_meter") and self.storage_meter:
                 self.storage_meter.set_usage(used, 0)
         else:
@@ -2536,7 +2536,7 @@ class FilePanel(QWidget):
                         with fs.open(clean_path, "wb") as f:
                             f.write(b"")
                 except Exception as e:
-                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
                     return
                 model.refresh()
                 model.request_focus(filename)
@@ -2553,7 +2553,7 @@ class FilePanel(QWidget):
                     with open(filepath, "w", encoding="utf-8") as f:
                         f.write("")
                 except OSError as e:
-                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
                     return
                 model.refresh()
                 model.request_focus(filename)
@@ -2878,7 +2878,7 @@ class FilePanel(QWidget):
             categories=[LogCategory.DIRECTORY_OPERATIONS],
             status=LogStatus.ERROR,
         )
-        self.show_status_message(tr("Error: %s") % error_msg, timeout_ms=5000)
+        self.show_status_message(safe_tr("Error: %s", error_msg), timeout_ms=5000)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):
@@ -2934,7 +2934,7 @@ class FilePanel(QWidget):
                 res = QMessageBox.question(
                     self,
                     tr("Close Locked Tab"),
-                    tr("Tab '%s' is locked. Do you really want to close it?") % title,
+                    safe_tr("Tab '%s' is locked. Do you really want to close it?", title),
                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                     QMessageBox.StandardButton.No,
                 )
@@ -3159,7 +3159,7 @@ class FilePanel(QWidget):
                     return
 
         # Non-sandbox error: show non-blocking status message on panel status bar
-        self.show_status_message(tr("Error loading directory: %s") % msg, timeout_ms=5000)
+        self.show_status_message(safe_tr("Error loading directory: %s", msg), timeout_ms=5000)
 
         # Fallback panel path if the current path is a broken VFS URL and has no entries to display
         model = self.current_model()

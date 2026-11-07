@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.file_ops import rename_file
-from ..core.i18n import tr, ntr
+from ..core.i18n import safe_tr, tr, ntr
 
 
 class MultiRenameDialog(QDialog):
@@ -440,7 +440,7 @@ class MultiRenameDialog(QDialog):
             if len(errors) > 10:
                 more_cnt = len(errors) - 10
                 try:
-                    err_msg += "\n" + (tr("... and %d more errors.") % more_cnt)
+                    err_msg += "\n" + (safe_tr("... and %d more errors.", more_cnt))
                 except (TypeError, ValueError):
                     err_msg += f"\n... and {more_cnt} more errors."
             QMessageBox.warning(self, tr("Rename Errors"), err_msg)

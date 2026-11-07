@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.copy_options import (
     CopyOptions, ConflictMode, from_config, to_config,
 )
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.path_utils import real_home
 
 
@@ -73,9 +73,9 @@ class CopyDialog(QDialog):
         count = len(self._sources)
         if count == 1:
             name = os.path.basename(self._sources[0])
-            prompt_text = tr("Copy selected %s?") % name if not self._move else tr("Move selected %s?") % name
+            prompt_text = safe_tr("Copy selected %s?", name) if not self._move else safe_tr("Move selected %s?", name)
         else:
-            prompt_text = tr("Copy selected %d files?") % count if not self._move else tr("Move selected %d files?") % count
+            prompt_text = safe_tr("Copy selected %d files?", count) if not self._move else safe_tr("Move selected %d files?", count)
 
         self.prompt_label = QLabel(prompt_text, self)
         self.prompt_label.setWordWrap(True)
@@ -366,11 +366,11 @@ class CopyDialog(QDialog):
         if count == 1:
             name = os.path.basename(self._sources[0])
             self.prompt_label.setText(
-                tr("Move selected %s?") % name if self._move else tr("Copy selected %s?") % name
+                safe_tr("Move selected %s?", name) if self._move else safe_tr("Copy selected %s?", name)
             )
         else:
             self.prompt_label.setText(
-                tr("Move selected %d files?") % count if self._move else tr("Copy selected %d files?") % count
+                safe_tr("Move selected %d files?", count) if self._move else safe_tr("Copy selected %d files?", count)
             )
         self.setWindowTitle(tr("Move file(s)") if self._move else tr("Copy file(s)"))
         self.dest_label.setText(tr("To:"))

@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
@@ -48,6 +48,8 @@ class FontPanel(BaseViewerPanel):
 
         self._font_id: int = -1
         self._font_family: str = ""
+        # (extension, size in bytes, file name, style names) of the loaded font
+        self._font_info: tuple[str, int, str, list[str]] | None = None
         self._waterfall_labels: list[tuple[int, QLabel]] = []
 
         self._setup_ui()
@@ -207,11 +209,9 @@ class FontPanel(BaseViewerPanel):
         self._font_family = family_name
 
         self.font_title_label.setText(family_name)
-        styles = QFontDatabase.styles(family_name)
-        styles_str = f" • Styles: {', '.join(styles[:4])}" if styles else ""
-        self.font_info_label.setText(
-            f"{ext} • {_format_size(file_size)} • {os.path.basename(filepath)}{styles_str}"
-        )
+        styles = list(QFontDatabase.styles(family_name))
+        self._font_info = (ext, file_size, os.path.basename(filepath), styles)
+        self._render_font_info()
 
         # Apply custom font to glyph overview labels
         overview_font = QFont(family_name, 16)
@@ -255,7 +255,16 @@ class FontPanel(BaseViewerPanel):
             self._font_family = ""
 
         self.font_title_label.setText(tr("No Font Loaded"))
+        self._font_info = None
         self.font_info_label.setText("")
+
+    def _render_font_info(self) -> None:
+        """Render the "EXT • size • name • Styles: …" line for the loaded font."""
+        if self._font_info is None:
+            return
+        ext, file_size, name, styles = self._font_info
+        styles_str = f" • {safe_tr('Styles: %s', ', '.join(styles[:4]))}" if styles else ""
+        self.font_info_label.setText(f"{ext} • {_format_size(file_size)} • {name}{styles_str}")
 
     def retranslate_ui(self) -> None:
         self.btn_reset_text.setText(tr("Reset"))
@@ -264,3 +273,4 @@ class FontPanel(BaseViewerPanel):
         self.ac_title.setText(tr("GLYPH OVERVIEW"))
         if self._font_id < 0:
             self.font_title_label.setText(tr("No Font Loaded"))
+        self._render_font_info()

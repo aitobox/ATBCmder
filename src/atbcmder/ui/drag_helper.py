@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QAbstractItemView, QMessageBox, QStyle, QWidget
 
 from atbcmder.core.config import Config
 from atbcmder.core.fs_model import FileEntry
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 logger = logging.getLogger(__name__)
 
@@ -191,12 +191,9 @@ class DragPayloadHelper:
             count = len(vfs_entries)
             title = tr("Extract Files for Drag & Drop")
             msg = (
-                tr(
-                    "The selected %d virtual file(s) total %.1f MB.\n"
+                safe_tr("The selected %d virtual file(s) total %.1f MB.\n"
                     "Dragging to an external application requires extracting them to a temporary folder first.\n\n"
-                    "Do you want to extract and continue?"
-                )
-                % (count, size_mb)
+                    "Do you want to extract and continue?", count, size_mb)
             )
             res = QMessageBox.question(
                 parent_widget,

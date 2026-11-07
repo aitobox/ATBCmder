@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
@@ -477,7 +477,7 @@ class MarkdownPanel(BaseViewerPanel):
             lines = content.count("\n") + 1
             headings_count = len(self._outline_items)
             self.info_label.setText(
-                tr("%d lines, %d words, %d headings") % (lines, words, headings_count)
+                safe_tr("%d lines, %d words, %d headings", lines, words, headings_count)
             )
 
             # Default to preview
@@ -489,7 +489,7 @@ class MarkdownPanel(BaseViewerPanel):
             _log.warning("Failed to render Markdown file %s: %s", filepath, e)
             self.source_edit.setPlainText(self._raw_content)
             self.stack.setCurrentIndex(1)
-            self.info_label.setText(tr("Error rendering: %s") % str(e))
+            self.info_label.setText(safe_tr("Error rendering: %s", str(e)))
 
     def _build_outline(self, tokens: list[dict[str, Any]]) -> None:
         self.outline_tree.setUpdatesEnabled(False)

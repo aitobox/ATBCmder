@@ -14854,3 +14854,75 @@ msgstr "Per exportar les credencials sense contrasenya cal una confirmació expl
 #: src/atbcmder/core/commands
 msgid "State parameter did not match."
 msgstr "El paràmetre state no coincideix."
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization; item preserved at %s"
+msgstr "%s ha canviat durant la sincronització; l'element s'ha conservat a %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s; item preserved at %s"
+msgstr "%s; l'element s'ha conservat a %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s is outside its synchronization root"
+msgstr "%s és fora de la seva arrel de sincronització"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s: entry changed while it was being compared"
+msgstr "%s: l'entrada ha canviat mentre es comparava"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced after comparison"
+msgstr "%s s'ha substituït després de la comparació"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced before staging"
+msgstr "%s s'ha substituït abans de preparar-lo"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Invalid path component in %s"
+msgstr "Component de camí no vàlid a %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during cleanup"
+msgstr "%s ha canviat durant la neteja"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed type during synchronization"
+msgstr "%s ha canviat de tipus durant la sincronització"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed after comparison"
+msgstr "%s ha canviat després de la comparació"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization"
+msgstr "%s ha canviat durant la sincronització"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared after comparison"
+msgstr "%s ha desaparegut després de la comparació"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared during synchronization"
+msgstr "%s ha desaparegut durant la sincronització"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s has no captured source snapshot"
+msgstr "%s no té cap instantània d'origen capturada"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s appeared after comparison and was not reviewed"
+msgstr "%s ha aparegut després de la comparació i no s'ha revisat"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[File '%s' exceeds maximum diff size limit]"
+msgstr "[El fitxer «%s» supera la mida màxima per comparar]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[Truncated: Exceeded %d lines limit]"
+msgstr "[Truncat: s'ha superat el límit de %d línies]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Styles: %s"
+msgstr "Estils: %s"

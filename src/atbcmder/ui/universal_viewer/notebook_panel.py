@@ -336,7 +336,7 @@ class NotebookPanel(BaseViewerPanel):
 
         except Exception as e:
             _log.warning("Failed to render notebook %s: %s", filepath, e)
-            self._show_error(tr("Could not parse notebook file: %s") % str(e))
+            self._show_error(safe_tr("Could not parse notebook file: %s", str(e)))
 
     def _render_markdown_cell(self, src: str) -> str:
         try:

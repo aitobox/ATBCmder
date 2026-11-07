@@ -21,7 +21,7 @@ from .base_panel import BaseViewerPanel
 from .subtitle_overlay import SubtitleOverlayWidget
 from .video_osd_overlay import VideoOsdControls, VideoHudFeedback, format_time_ms
 from .playlist_popup import PlaylistPopup
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
     PlaybackHistoryManager
@@ -384,7 +384,7 @@ class MediaPanel(BaseViewerPanel):
         if not getattr(self, "_is_active", True):
             return
         self.player.setPosition(pos_ms)
-        self.show_hud("⏱", tr("Resumed from %s") % format_time_ms(pos_ms))
+        self.show_hud("⏱", safe_tr("Resumed from %s", format_time_ms(pos_ms)))
 
     def _load_subtitles(self) -> None:
         self.subtitle_paths = find_subtitles_for_video(self.filepath)
@@ -443,7 +443,7 @@ class MediaPanel(BaseViewerPanel):
         self.player.setPlaybackRate(rate)
         self.osd_controls.set_speed_display(rate)
         rate_str = f"{rate:.2f}".rstrip('0').rstrip('.')
-        self.show_hud("⚡", tr("%sx Speed") % rate_str)
+        self.show_hud("⚡", safe_tr("%sx Speed", rate_str))
 
     def cycle_playback_rate(self, increase: bool = True) -> None:
         if increase:
@@ -498,7 +498,7 @@ class MediaPanel(BaseViewerPanel):
 
     def rotate_video(self) -> None:
         self.rotation_degrees = (self.rotation_degrees + 90) % 360
-        self.show_hud("🔄", tr("Rotate: %d°") % self.rotation_degrees)
+        self.show_hud("🔄", safe_tr("Rotate: %d°", self.rotation_degrees))
 
     def cycle_aspect_ratio(self) -> None:
         curr = self.video_container.video_widget.aspectRatioMode()

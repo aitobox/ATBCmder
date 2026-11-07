@@ -422,7 +422,7 @@ class ConnectionManagerDialog(QDialog):
         reply = QMessageBox.question(
             self,
             tr("Delete Connection"),
-            tr("Delete connection '%s'?") % self._current_label,
+            safe_tr("Delete connection '%s'?", self._current_label),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
         )
         if reply != QMessageBox.StandardButton.Yes:
@@ -447,7 +447,7 @@ class ConnectionManagerDialog(QDialog):
                 return False
             auth = CloudAuthManager()
             if not auth.load_tokens(cfg.scheme, cfg.user):
-                QMessageBox.warning(self, tr("Not Authorized"), tr("No authorization token found for %s. Please click 'Log in with Browser...'.") % cfg.user)
+                QMessageBox.warning(self, tr("Not Authorized"), safe_tr("No authorization token found for %s. Please click 'Log in with Browser...'.", cfg.user))
                 return False
             return True
 
@@ -476,7 +476,7 @@ class ConnectionManagerDialog(QDialog):
             if self._cm.get_connection(cfg.label) is not None:
                 QMessageBox.warning(
                     self, tr("Validation"),
-                    tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
+                    safe_tr("A connection named '%s' already exists.\nUse a different label.", cfg.label)
                 )
                 return False
             try:
@@ -494,7 +494,7 @@ class ConnectionManagerDialog(QDialog):
                 if existing is not None:
                     QMessageBox.warning(
                         self, tr("Validation"),
-                        tr("A connection named '%s' already exists.\nUse a different label.") % cfg.label
+                        safe_tr("A connection named '%s' already exists.\nUse a different label.", cfg.label)
                     )
                     return False
                 if old_label in self._edit._working_passwords:
@@ -508,7 +508,7 @@ class ConnectionManagerDialog(QDialog):
         if cred_error is not None:
             self._warn_credential_error(cred_error)
         elif show_message:
-            QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
+            QMessageBox.information(self, tr("Saved"), safe_tr("Connection '%s' saved.", cfg.label))
         return True
 
     def _on_save(self) -> None:
@@ -545,7 +545,7 @@ class ConnectionManagerDialog(QDialog):
         if success:
             QMessageBox.information(self, tr("Test Result"), message)
         else:
-            QMessageBox.critical(self, tr("Test Result"), tr("Failed: %s") % message)
+            QMessageBox.critical(self, tr("Test Result"), safe_tr("Failed: %s", message))
 
     def _on_connect(self) -> None:
         cfg = self._edit.build()

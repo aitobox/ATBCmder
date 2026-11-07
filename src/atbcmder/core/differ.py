@@ -20,6 +20,8 @@ import hashlib
 import logging
 import os
 
+from atbcmder.core.i18n import safe_tr
+
 logger = logging.getLogger(__name__)
 
 
@@ -179,7 +181,7 @@ class TextDiffer:
             size = os.path.getsize(path)
             if size > cls.MAX_DIFF_FILE_SIZE:
                 return (
-                    [f"[File '{os.path.basename(path)}' exceeds maximum diff size limit]"],
+                    [safe_tr("[File '%s' exceeds maximum diff size limit]", os.path.basename(path))],
                     encoding,
                     newline,
                     False,
@@ -191,7 +193,7 @@ class TextDiffer:
             with open(path, "r", encoding=encoding, errors="replace") as f:
                 for idx, line in enumerate(f):
                     if idx >= cls.MAX_DIFF_LINES:
-                        lines.append(f"[Truncated: Exceeded {cls.MAX_DIFF_LINES} lines limit]")
+                        lines.append(safe_tr("[Truncated: Exceeded %d lines limit]", cls.MAX_DIFF_LINES))
                         is_truncated = True
                         break
                     lines.append(line.rstrip("\r\n"))

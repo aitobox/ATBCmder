@@ -18,6 +18,7 @@ import os
 import sys
 import types
 import weakref
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Callable, Optional
 from PySide6.QtCore import QCoreApplication, QTranslator, QLibraryInfo
@@ -456,21 +457,25 @@ def safe_tr(message: str, *args: object) -> str:
     from the ``.po`` file.  In that case it falls back to the untranslated
     English string so the application never crashes due to a bad translation.
 
+    A single mapping argument is used for ``%(name)s`` style placeholders.
+
     Usage::
 
         safe_tr("Copied %s files", count)       # single arg
         safe_tr("Failed to copy '%s': %s", name, exc)  # multiple args
+        safe_tr("Could not save '%(path)s'", {"path": p})  # named placeholders
     """
     translated = _translation.gettext(message)
     if not args:
         return translated
+    values: Any = args[0] if len(args) == 1 and isinstance(args[0], Mapping) else args
     try:
-        return translated % args
-    except (TypeError, ValueError):
+        return translated % values
+    except (TypeError, ValueError, KeyError):
         # Bad translation — fall back to the original English string + raw args
         try:
-            return message % args
-        except (TypeError, ValueError):
+            return message % values
+        except (TypeError, ValueError, KeyError):
             return f"{message} {args}"
 
 

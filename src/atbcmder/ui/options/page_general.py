@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QKeyEvent, QKeySequence
 from atbcmder.core.config import Config
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 # Default global hotkey in Qt portable-text format.
 # On macOS: Ctrl=⌘Command, Alt=⌥Option → "Ctrl+Alt+H" = ⌘⌥H
@@ -169,7 +169,7 @@ class GeneralPage(QWidget):
         self.minimize_to_tray_cb.setText(tr("Minimize to system tray (Requires Restart)"))
         self._global_hotkey_row_label.setText(tr("Show/Hide Window Hotkey:"))
         self._global_hotkey_reset_btn.setText(tr("Reset"))
-        self._global_hotkey_reset_btn.setToolTip(tr("Restore default hotkey (%s)") % _DEFAULT_GLOBAL_HOTKEY)
+        self._global_hotkey_reset_btn.setToolTip(safe_tr("Restore default hotkey (%s)", _DEFAULT_GLOBAL_HOTKEY))
         self.global_hotkey_edit.setToolTip(
             tr("Global hotkey to show or hide the main window.\n"
                "On macOS: Ctrl=⌘Command, Alt=⌥Option, Meta=⌃Control.\n"

@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 
 try:
@@ -477,7 +477,7 @@ class EpubPanel(BaseViewerPanel):
             QMessageBox.critical(
                 self,
                 tr("Error"),
-                tr("Failed to load EPUB:\n%s") % str(exc),
+                safe_tr("Failed to load EPUB:\n%s", str(exc)),
             )
             return
 
@@ -862,7 +862,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         try:
             self.model.load(filepath)
         except Exception as exc:
-            QMessageBox.critical(self, tr("Error"), tr("Failed to load EPUB:\n%s") % str(exc))
+            QMessageBox.critical(self, tr("Error"), safe_tr("Failed to load EPUB:\n%s", str(exc)))
             return
             
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())

@@ -78,7 +78,7 @@ import urllib.request
 
 from PySide6.QtCore import QThread, Signal
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 #: Developer ID Team that signs official releases (``TEAM_ID`` in scripts/build_app_dmg.sh).
 RELEASE_TEAM_ID = "WC7C59Q92T"
@@ -110,7 +110,7 @@ def make_ssl_context() -> ssl.SSLContext:
 
 def _require_https(url: str) -> None:
     if urllib.parse.urlparse(url).scheme.lower() != "https":
-        raise UpgradeError(tr("Refusing to download update over an insecure connection: %s") % url)
+        raise UpgradeError(safe_tr("Refusing to download update over an insecure connection: %s", url))
 
 
 def sanitize_dmg_filename(name: str) -> str | None:
@@ -411,7 +411,7 @@ def verify_app_bundle(app_path: str, team_id: str | None = None) -> None:
             break
     if found != expected:
         raise UpgradeError(
-            tr("The update is signed by an unexpected developer (%s) and was not installed.") % (found or "-")
+            safe_tr("The update is signed by an unexpected developer (%s) and was not installed.", found or "-")
         )
 
 
@@ -444,7 +444,7 @@ def _swap_into_place(src_app: str, apps_dir: str) -> None:
     if copy.returncode != 0:
         _remove_quietly(staging)
         raise UpgradeError(
-            tr("Could not copy the update into %s.") % apps_dir + f"\n{copy.stderr.strip()}"
+            safe_tr("Could not copy the update into %s.", apps_dir) + f"\n{copy.stderr.strip()}"
         )
     had_old = os.path.lexists(target)
     try:
@@ -456,7 +456,7 @@ def _swap_into_place(src_app: str, apps_dir: str) -> None:
         if had_old and not os.path.lexists(target) and os.path.lexists(backup):
             os.rename(backup, target)
         _remove_quietly(staging)
-        raise UpgradeError(tr("Could not replace the installed application: %s") % exc.strerror) from exc
+        raise UpgradeError(safe_tr("Could not replace the installed application: %s", exc.strerror)) from exc
     _remove_quietly(backup)
 
 
@@ -484,7 +484,7 @@ def install_dmg(dmg_path: str, apps_dir: str = APPLICATIONS_DIR) -> bool:
         return False
 
     if not os.path.isfile(dmg_path):
-        raise UpgradeError(tr("The downloaded update file is missing: %s") % dmg_path)
+        raise UpgradeError(safe_tr("The downloaded update file is missing: %s", dmg_path))
     try:
         mount_point = _attach(dmg_path)
     except (OSError, subprocess.SubprocessError) as exc:
@@ -496,7 +496,7 @@ def install_dmg(dmg_path: str, apps_dir: str = APPLICATIONS_DIR) -> bool:
         verify_app_bundle(app_path)
         _swap_into_place(app_path, apps_dir)
     except (OSError, subprocess.SubprocessError) as exc:
-        raise UpgradeError(tr("Installing the update failed: %s") % exc) from exc
+        raise UpgradeError(safe_tr("Installing the update failed: %s", exc)) from exc
     finally:
         try:
             _detach(mount_point)

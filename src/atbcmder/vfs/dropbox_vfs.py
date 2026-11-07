@@ -39,7 +39,7 @@ from atbcmder.vfs.cloud_auth import (
     get_client_credentials,
     is_placeholder_credential,
 )
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 
 CHUNK_SIZE = 8 * 1024 * 1024  # 8MB chunk for session uploads
@@ -101,9 +101,7 @@ class DropboxVFS(BaseNetworkVFS):
             auth = CloudAuthManager()
             token = auth.load_tokens("dropbox", self._url.user)
             if not token:
-                self.last_error = tr(
-                    "No authorization token found for %s. Please authenticate in Network Connection Manager."
-                ) % (self._url.user or "account")
+                self.last_error = safe_tr("No authorization token found for %s. Please authenticate in Network Connection Manager.", self._url.user or "account")
                 return False
 
             try:
@@ -124,8 +122,8 @@ class DropboxVFS(BaseNetworkVFS):
                         err_msg = str(probe_ex)
                         if "invalid_grant" in err_msg or "expired_access_token" in err_msg or "invalid_access_token" in err_msg or "AuthError" in type(probe_ex).__name__:
                             raise VFSAuthExpiredError(
-                                tr("Dropbox token has expired or been revoked for %s. "
-                                   "Please re-authorize in Network Connection Manager.") % self._url.user
+                                safe_tr("Dropbox token has expired or been revoked for %s. "
+                                   "Please re-authorize in Network Connection Manager.", self._url.user)
                             )
                         last_probe_err = probe_ex
                         if attempt < self.MAX_RETRIES - 1:
@@ -440,7 +438,7 @@ class DropboxVFS(BaseNetworkVFS):
                 st = self.stat(curr)
                 if st:
                     if not st.is_dir:
-                        self.last_error = tr("Path exists and is not a directory: %s") % curr
+                        self.last_error = safe_tr("Path exists and is not a directory: %s", curr)
                         return False
                 else:
                     if not self.mkdir(curr):

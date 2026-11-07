@@ -240,11 +240,11 @@ class DataPanel(BaseViewerPanel):
                 self.tree.setUpdatesEnabled(updates_enabled)
 
             total_nodes = len(self._all_items)
-            self.summary_label.setText(tr("%d items") % total_nodes)
+            self.summary_label.setText(safe_tr("%d items", total_nodes))
 
         except Exception as e:
             _log.warning("Failed to parse data file %s: %s", filepath, e)
-            self._show_error(tr("Could not parse file (%s): %s") % (ext, str(e)))
+            self._show_error(safe_tr("Could not parse file (%s): %s", ext, str(e)))
 
     def _parse_xml(self, filepath: str) -> dict[str, Any]:
         """Convert XML Document to a nested dictionary/list structure."""

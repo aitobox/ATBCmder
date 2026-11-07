@@ -25,7 +25,7 @@ from atbcmder.core.differ import (
     BinaryDiffer, DiffHunk, DiffType, TextDiffResult, TextDiffer,
     compute_inline_diff,
 )
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.atomic_write import atomic_write_text
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
@@ -364,6 +364,8 @@ class DiffViewerDialog(QDialog):
         self._result: TextDiffResult | None = None
         self._current_hunk_idx = -1
         self._hunk_positions: list[int] = []  # line numbers for each hunk (left side)
+        # (BinaryDiffResult, left sha256, right sha256) once in binary comparison mode
+        self._binary_info: tuple | None = None
 
         # File metadata and safety guards
         self._left_encoding = "utf-8"
@@ -413,70 +415,61 @@ class DiffViewerDialog(QDialog):
         layout.addWidget(self._toolbar)
 
         # Save actions
-        self._btn_save_left = QPushButton(tr("💾 Save Left"))
-        self._btn_save_left.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to left file (Ctrl+S when left focused)")))
+        self._btn_save_left = QPushButton()
         self._btn_save_left.clicked.connect(lambda: self._save_file("left"))
         self._toolbar.addWidget(self._btn_save_left)
 
-        self._btn_save_right = QPushButton(tr("💾 Save Right"))
-        self._btn_save_right.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to right file (Ctrl+S when right focused)")))
+        self._btn_save_right = QPushButton()
         self._btn_save_right.clicked.connect(lambda: self._save_file("right"))
         self._toolbar.addWidget(self._btn_save_right)
 
         self._toolbar.addSeparator()
 
         # Copy hunk actions (vimdiff dp / do)
-        self._btn_copy_l2r = QPushButton(tr("Copy to Right →"))
-        self._btn_copy_l2r.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / Alt+P)")))
+        self._btn_copy_l2r = QPushButton()
         self._btn_copy_l2r.clicked.connect(self._copy_left_to_right)
         self._toolbar.addWidget(self._btn_copy_l2r)
 
-        self._btn_copy_r2l = QPushButton(tr("← Copy to Left"))
-        self._btn_copy_r2l.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / Alt+O)")))
+        self._btn_copy_r2l = QPushButton()
         self._btn_copy_r2l.clicked.connect(self._copy_right_to_left)
         self._toolbar.addWidget(self._btn_copy_r2l)
 
         self._toolbar.addSeparator()
 
-        self._btn_first = QPushButton(tr("⏮ First"))
-        self._btn_first.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("First difference (Ctrl+Home)")))
+        self._btn_first = QPushButton()
         self._btn_first.clicked.connect(self._goto_first_hunk)
         self._toolbar.addWidget(self._btn_first)
 
-        self._btn_prev = QPushButton(tr("← Prev"))
-        self._btn_prev.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Previous difference (Ctrl+Up / Alt+Up)")))
+        self._btn_prev = QPushButton()
         self._btn_prev.clicked.connect(self._goto_prev_hunk)
         self._toolbar.addWidget(self._btn_prev)
 
-        self._btn_next = QPushButton(tr("Next →"))
-        self._btn_next.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Next difference (Ctrl+Down / Alt+Down)")))
+        self._btn_next = QPushButton()
         self._btn_next.clicked.connect(self._goto_next_hunk)
         self._toolbar.addWidget(self._btn_next)
 
-        self._btn_last = QPushButton(tr("⏭ Last"))
-        self._btn_last.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Last difference (Ctrl+End)")))
+        self._btn_last = QPushButton()
         self._btn_last.clicked.connect(self._goto_last_hunk)
         self._toolbar.addWidget(self._btn_last)
 
-        self._btn_refresh = QPushButton(tr("🔄 Re-compare"))
-        self._btn_refresh.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Recalculate differences (F5 / Ctrl+R)")))
+        self._btn_refresh = QPushButton()
         self._btn_refresh.clicked.connect(self._recompare_editors)
         self._toolbar.addWidget(self._btn_refresh)
 
         self._toolbar.addSeparator()
 
         # Options
-        self._cb_ws = QCheckBox(tr("Ignore &whitespace"))
+        self._cb_ws = QCheckBox()
         self._cb_ws.setChecked(self._IGNORE_WS_DEFAULT)
         self._cb_ws.toggled.connect(lambda: self._compare(initial=False))
         self._toolbar.addWidget(self._cb_ws)
 
-        self._cb_case = QCheckBox(tr("Ignore &case"))
+        self._cb_case = QCheckBox()
         self._cb_case.setChecked(self._IGNORE_CASE_DEFAULT)
         self._cb_case.toggled.connect(lambda: self._compare(initial=False))
         self._toolbar.addWidget(self._cb_case)
 
-        self._cb_blank = QCheckBox(tr("Ignore &blank lines"))
+        self._cb_blank = QCheckBox()
         self._cb_blank.setChecked(self._IGNORE_BLANK_DEFAULT)
         self._cb_blank.toggled.connect(lambda: self._compare(initial=False))
         self._toolbar.addWidget(self._cb_blank)
@@ -534,6 +527,54 @@ class DiffViewerDialog(QDialog):
         self._status.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         layout.addWidget(self._status, 0)
         self._status.showMessage(tr("Ready"))
+
+        self._retranslate_toolbar()
+
+    def _retranslate_toolbar(self) -> None:
+        self._btn_save_left.setText(tr("💾 Save Left"))
+        self._btn_save_right.setText(tr("💾 Save Right"))
+        self._btn_copy_l2r.setText(tr("Copy to Right →"))
+        self._btn_copy_r2l.setText(tr("← Copy to Left"))
+        self._btn_first.setText(tr("⏮ First"))
+        self._btn_prev.setText(tr("← Prev"))
+        self._btn_next.setText(tr("Next →"))
+        self._btn_last.setText(tr("⏭ Last"))
+        self._btn_refresh.setText(tr("🔄 Re-compare"))
+        self._cb_ws.setText(tr("Ignore &whitespace"))
+        self._cb_case.setText(tr("Ignore &case"))
+        self._cb_blank.setText(tr("Ignore &blank lines"))
+        self._btn_save_left.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to left file (Ctrl+S when left focused)")))
+        self._btn_save_right.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Save changes to right file (Ctrl+S when right focused)")))
+        self._btn_copy_l2r.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from left to right (Alt+Right / Ctrl+Alt+Right / Alt+P)")))
+        self._btn_copy_r2l.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Copy current difference from right to left (Alt+Left / Ctrl+Alt+Left / Alt+O)")))
+        self._btn_first.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("First difference (Ctrl+Home)")))
+        self._btn_prev.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Previous difference (Ctrl+Up / Alt+Up)")))
+        self._btn_next.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Next difference (Ctrl+Down / Alt+Down)")))
+        self._btn_last.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Last difference (Ctrl+End)")))
+        self._btn_refresh.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Recalculate differences (F5 / Ctrl+R)")))
+
+    def retranslate_ui(self) -> None:
+        """Re-apply every translatable string (called on live language change)."""
+        self._retranslate_toolbar()
+        self._lbl_hunk.setText(self._hunk_label_text())
+        if self._binary_info is not None:
+            self._render_binary_info()
+        self._update_title_and_labels()
+
+    def _hunk_label_text(self) -> str:
+        """Text for the toolbar hunk indicator derived from the current diff state."""
+        if self._binary_info is not None:
+            bd = self._binary_info[0]
+            if bd.identical:
+                return tr("Binary files are identical")
+            return safe_tr("Binary files differ (first diff at byte offset %d)", bd.first_diff_offset)
+        if self._result is None:
+            return tr("No differences")
+        n = len(self._result.hunks)
+        if n == 0:
+            return tr("Files are identical")
+        idx = self._current_hunk_idx if 0 <= self._current_hunk_idx < n else 0
+        return safe_tr("Difference %d of %d", idx + 1, n)
 
     def _setup_shortcuts(self) -> None:
         QShortcut(QKeySequence("Ctrl+Home"), self, self._goto_first_hunk)
@@ -622,8 +663,7 @@ class DiffViewerDialog(QDialog):
             if h_start <= line <= h_end:
                 if self._current_hunk_idx != idx:
                     self._current_hunk_idx = idx
-                    self._lbl_hunk.setText(
-                        tr("Difference %d of %d") % (idx + 1, len(self._result.hunks)))
+                    self._lbl_hunk.setText(self._hunk_label_text())
                     self._update_nav_buttons()
                     self._editor_left.apply_hunks(self._result.hunks, active_idx=idx)
                     self._editor_right.apply_hunks(self._result.hunks, active_idx=idx)
@@ -639,41 +679,42 @@ class DiffViewerDialog(QDialog):
         bd = differ.compare(self._left_path, self._right_path)
         hash_left = differ.file_hash(self._left_path)
         hash_right = differ.file_hash(self._right_path)
+        self._binary_info = (bd, hash_left, hash_right)
 
-        if bd.identical:
-            msg = tr("Binary files are identical")
-        else:
-            msg = tr("Binary files differ (first diff at byte offset %d)") % bd.first_diff_offset
-
+        msg = self._hunk_label_text()
         self._lbl_hunk.setText(msg)
         self._status.showMessage(msg)
+        self._render_binary_info()
+        self._editor_left.setReadOnly(True)
+        self._editor_right.setReadOnly(True)
+        self._current_hunk_idx = -1
+        self._update_nav_buttons()
+        self._update_save_buttons()
 
+    def _render_binary_info(self) -> None:
+        """Fill both editors with the (translated) read-only binary summary."""
+        bd, hash_left, hash_right = self._binary_info
         info_left = [
             tr("=== BINARY FILE (READ-ONLY) ==="),
             "",
-            tr("Path: %s") % self._left_path,
-            tr("Size: %s bytes") % f"{bd.left_size:,}",
-            tr("SHA-256: %s") % hash_left,
+            safe_tr("Path: %s", self._left_path),
+            safe_tr("Size: %s bytes", f"{bd.left_size:,}"),
+            safe_tr("SHA-256: %s", hash_left),
             "",
             tr("Binary comparison mode: editing and merging disabled."),
         ]
         info_right = [
             tr("=== BINARY FILE (READ-ONLY) ==="),
             "",
-            tr("Path: %s") % self._right_path,
-            tr("Size: %s bytes") % f"{bd.right_size:,}",
-            tr("SHA-256: %s") % hash_right,
+            safe_tr("Path: %s", self._right_path),
+            safe_tr("Size: %s bytes", f"{bd.right_size:,}"),
+            safe_tr("SHA-256: %s", hash_right),
             "",
             tr("Binary comparison mode: editing and merging disabled."),
         ]
 
         self._editor_left.set_lines(info_left, [])
         self._editor_right.set_lines(info_right, [])
-        self._editor_left.setReadOnly(True)
-        self._editor_right.setReadOnly(True)
-        self._current_hunk_idx = -1
-        self._update_nav_buttons()
-        self._update_save_buttons()
 
     def _handle_truncated_warning(self) -> None:
         """Lock truncated files to read-only to prevent destructive overwriting of remainder."""
@@ -685,7 +726,7 @@ class DiffViewerDialog(QDialog):
             self._editor_right.setReadOnly(True)
             parts.append(os.path.basename(self._right_path))
 
-        msg = tr("Warning: %s exceeded line/size limit. Read-only protection enabled.") % ", ".join(parts)
+        msg = safe_tr("Warning: %s exceeded line/size limit. Read-only protection enabled.", ", ".join(parts))
         self._status.showMessage(msg, 10000)
 
     def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
@@ -766,13 +807,9 @@ class DiffViewerDialog(QDialog):
             elif self._current_hunk_idx < 0 or self._current_hunk_idx >= n:
                 self._current_hunk_idx = 0
 
-            self._lbl_hunk.setText(
-                tr("Difference %d of %d") % (self._current_hunk_idx + 1, n))
+            self._lbl_hunk.setText(self._hunk_label_text())
             self._status.showMessage(
-                tr("Left: %d lines  |  Right: %d lines  |  %d differences") % (
-                    self._result.total_left_lines,
-                    self._result.total_right_lines,
-                    n))
+                safe_tr("Left: %d lines  |  Right: %d lines  |  %d differences", self._result.total_left_lines, self._result.total_right_lines, n))
 
             self._editor_left.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
             self._editor_right.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
@@ -844,9 +881,7 @@ class DiffViewerDialog(QDialog):
             hunk = self._result.hunks[self._current_hunk_idx]
             self._editor_left.goto_line(hunk.left_start)
             self._editor_right.goto_line(hunk.right_start)
-            self._lbl_hunk.setText(
-                tr("Difference %d of %d") % (
-                    self._current_hunk_idx + 1, len(self._result.hunks)))
+            self._lbl_hunk.setText(self._hunk_label_text())
             self._update_nav_buttons()
             self._editor_left.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
             self._editor_right.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
@@ -880,7 +915,7 @@ class DiffViewerDialog(QDialog):
         left_disp = f"{left_name} *" if left_mod else left_name
         right_disp = f"{right_name} *" if right_mod else right_name
 
-        self.setWindowTitle(tr("Compare — %s ↔ %s") % (left_disp, right_disp))
+        self.setWindowTitle(safe_tr("Compare — %s ↔ %s", left_disp, right_disp))
         self._lbl_left.setText(f"{self._left_path} *" if left_mod else self._left_path)
         self._lbl_right.setText(f"{self._right_path} *" if right_mod else self._right_path)
         self._update_save_buttons()
@@ -985,12 +1020,12 @@ class DiffViewerDialog(QDialog):
             atomic_write_text(path, content, encoding)
             editor.set_modified(False)
             self._update_title_and_labels()
-            self._status.showMessage(tr("Saved %s") % os.path.basename(path), 3000)
+            self._status.showMessage(safe_tr("Saved %s", os.path.basename(path)), 3000)
             return True
         except Exception as exc:
             QMessageBox.critical(
                 self, tr("Save Error"),
-                tr("Failed to save file '%s':\n%s") % (path, str(exc)))
+                safe_tr("Failed to save file '%s':\n%s", path, str(exc)))
             return False
 
     def _save_active_or_all(self) -> None:
@@ -1025,7 +1060,7 @@ class DiffViewerDialog(QDialog):
             reply = QMessageBox.question(
                 self,
                 tr("Unsaved Changes"),
-                tr("Save changes to %s before closing?") % file_str,
+                safe_tr("Save changes to %s before closing?", file_str),
                 QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel,
                 QMessageBox.StandardButton.Save,
             )

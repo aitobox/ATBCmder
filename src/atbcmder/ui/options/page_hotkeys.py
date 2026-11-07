@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
 from atbcmder.core.config import Config
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.shortcut_formatter import format_dual_shortcut
 
 
@@ -733,7 +733,7 @@ class HotkeysPage(QWidget):
                     reply = QMessageBox.question(
                         self,
                         tr("Shortcut Conflict"),
-                        tr("The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?") % (check_key, existing_cmd),
+                        safe_tr("The shortcut '%s' is already assigned to '%s' in this context.\nDo you want to overwrite it?", check_key, existing_cmd),
                         QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                         QMessageBox.StandardButton.No
                     )

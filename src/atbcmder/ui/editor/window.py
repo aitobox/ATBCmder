@@ -43,7 +43,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...core.i18n import on_language_changed, tr
+from ...core.i18n import on_language_changed, safe_tr, tr
 from ...utils.encoding_utils import (
     detect_text_encoding,
     format_display_encoding,
@@ -493,7 +493,7 @@ class EditorWindow(QMainWindow):
                 QMessageBox.critical(
                     self,
                     tr("Error"),
-                    tr("Could not read file:\n%s") % str(exc),
+                    safe_tr("Could not read file:\n%s", str(exc)),
                 )
                 return False
 
@@ -572,19 +572,21 @@ class EditorWindow(QMainWindow):
             QMessageBox.critical(
                 self,
                 tr("Encoding Error"),
-                tr(
+                safe_tr(
                     "The document contains characters that cannot be encoded in %(encoding)s:\n%(error)s\n\n"
-                    "Please choose a different encoding (such as UTF-8) before saving."
-                )
-                % {"encoding": cur_enc, "error": str(exc)},
+                    "Please choose a different encoding (such as UTF-8) before saving.",
+                    {"encoding": cur_enc, "error": str(exc)},
+                ),
             )
             return False
         except LookupError as exc:
             QMessageBox.critical(
                 self,
                 tr("Encoding Error"),
-                tr("Unsupported encoding '%(encoding)s': %(error)s")
-                % {"encoding": self._current_encoding, "error": str(exc)},
+                safe_tr(
+                    "Unsupported encoding '%(encoding)s': %(error)s",
+                    {"encoding": self._current_encoding, "error": str(exc)},
+                ),
             )
             return False
 
@@ -641,8 +643,10 @@ class EditorWindow(QMainWindow):
             QMessageBox.critical(
                 self,
                 tr("Save Error"),
-                tr("Could not save file '%(path)s':\n%(error)s")
-                % {"path": target_path, "error": str(exc)},
+                safe_tr(
+                    "Could not save file '%(path)s':\n%(error)s",
+                    {"path": target_path, "error": str(exc)},
+                ),
             )
             return False
 
@@ -1126,7 +1130,7 @@ class EditorWindow(QMainWindow):
             val, ok = QInputDialog.getInt(
                 self,
                 tr("Go to Line"),
-                tr("Line number (1-%d):") % total_lines,
+                safe_tr("Line number (1-%d):", total_lines),
                 current_line,
                 1,
                 total_lines,
@@ -1156,7 +1160,7 @@ class EditorWindow(QMainWindow):
         """Update window title based on file basename and dirty state."""
         base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
         star = "*" if self._is_dirty else ""
-        self.setWindowTitle(tr("Edit - %s%s") % (base, star))
+        self.setWindowTitle(safe_tr("Edit - %s%s", base, star))
 
     def _on_text_changed(self) -> None:
         """Handle text modifications in the editor buffer."""
@@ -1237,7 +1241,7 @@ class EditorWindow(QMainWindow):
             res = QMessageBox.warning(
                 self,
                 tr("Unsaved Changes"),
-                tr("File '%s' has unsaved changes.\nDo you want to save them before closing?") % base,
+                safe_tr("File '%s' has unsaved changes.\nDo you want to save them before closing?", base),
                 QMessageBox.StandardButton.Save
                 | QMessageBox.StandardButton.Discard
                 | QMessageBox.StandardButton.Cancel,

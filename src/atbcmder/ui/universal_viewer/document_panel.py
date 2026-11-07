@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
@@ -389,7 +389,7 @@ class DocumentPanel(BaseViewerPanel):
         if pages:
             cards = []
             for idx, p_html in enumerate(pages, start=1):
-                header_tag = tr("Page %d / %d") % (idx, total_pages)
+                header_tag = safe_tr("Page %d / %d", idx, total_pages)
                 cards.append(
                     f'<div class="doc-page">'
                     f'<a name="page_{idx}"></a>'
@@ -404,7 +404,7 @@ class DocumentPanel(BaseViewerPanel):
             # Index page header block numbers for scroll tracking
             self._page_start_blocks.clear()
             for idx in range(1, total_pages + 1):
-                hdr = tr("Page %d / %d") % (idx, total_pages)
+                hdr = safe_tr("Page %d / %d", idx, total_pages)
                 cursor = self.browser.document().find(hdr)
                 if not cursor.isNull():
                     self._page_start_blocks.append(cursor.blockNumber())
@@ -424,9 +424,9 @@ class DocumentPanel(BaseViewerPanel):
 
         self.total_lbl.setText(f"/ {total_pages}")
         if total_words > 0:
-            self.info_lbl.setText(tr("%d pages, %d words") % (total_pages, total_words))
+            self.info_lbl.setText(safe_tr("%d pages, %d words", total_pages, total_words))
         elif total_pages > 1:
-            self.info_lbl.setText(tr("%d pages") % total_pages)
+            self.info_lbl.setText(safe_tr("%d pages", total_pages))
         else:
             self.info_lbl.setText("")
 
@@ -598,7 +598,7 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages(pages, total_words)
 
         except (zipfile.BadZipFile, Exception) as e:
-            self._show_error(tr("Could not read DOCX document: %s") % str(e))
+            self._show_error(safe_tr("Could not read DOCX document: %s", str(e)))
             self.browser.setPlainText(tr("Unable to display document."))
             self._render_pages([], 0)
 
@@ -644,7 +644,7 @@ class DocumentPanel(BaseViewerPanel):
                 raw = f.read(1024 * 1024)
             extracted = _extract_printable_text(raw)
             self._show_error(
-                tr("Showing extracted text preview for legacy format (%s).") % ext
+                safe_tr("Showing extracted text preview for legacy format (%s).", ext)
             )
             paragraphs = extracted.split("<br/>")
             pages = []
@@ -666,7 +666,7 @@ class DocumentPanel(BaseViewerPanel):
                 pages.append("".join(curr_page))
             self._render_pages(pages or [f"<p>{extracted}</p>"], total_words)
         except Exception as e:
-            self._show_error(tr("Error loading file: %s") % str(e))
+            self._show_error(safe_tr("Error loading file: %s", str(e)))
             self.browser.setPlainText("")
             self._render_pages([], 0)
 

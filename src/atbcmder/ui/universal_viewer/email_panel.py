@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -328,7 +328,7 @@ class EmailPanel(BaseViewerPanel):
 
         except Exception as e:
             _log.warning("Failed to parse email %s: %s", filepath, e)
-            self._show_error(tr("Could not read email file: %s") % str(e))
+            self._show_error(safe_tr("Could not read email file: %s", str(e)))
 
     def _save_selected_attachment(self) -> None:
         idx = self.attach_list.currentRow()
@@ -343,7 +343,7 @@ class EmailPanel(BaseViewerPanel):
                         out.write(data)
                     QMessageBox.information(self, tr("Saved"), tr("Attachment saved successfully."))
                 except Exception as e:
-                    QMessageBox.warning(self, tr("Error"), tr("Failed to save attachment: %s") % str(e))
+                    QMessageBox.warning(self, tr("Error"), safe_tr("Failed to save attachment: %s", str(e)))
 
     def zoom_in(self) -> None:
         self.browser.zoomIn(1)

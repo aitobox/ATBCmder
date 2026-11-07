@@ -239,14 +239,14 @@ class QuickViewPropertiesWidget(QWidget):
                     files_cnt = sum(1 for e in entries if os.path.isfile(os.path.join(filepath, e)))
                     dirs_cnt = sum(1 for e in entries if os.path.isdir(os.path.join(filepath, e)))
                     self.lbl_md5_title.setText(tr("Contents:"))
-                    self.lbl_md5_val.setText(tr("%d files, %d folders") % (files_cnt, dirs_cnt))
+                    self.lbl_md5_val.setText(safe_tr("%d files, %d folders", files_cnt, dirs_cnt))
                     self.lbl_sha256_title.setText("")
                     self.lbl_sha256_val.setText("")
                 except OSError:
                     self.lbl_md5_val.setText(tr("N/A"))
                     self.lbl_sha256_val.setText(tr("N/A"))
         except OSError as e:
-            self.lbl_size_val.setText(tr("Error reading file: %s") % str(e))
+            self.lbl_size_val.setText(safe_tr("Error reading file: %s", str(e)))
 
     def _on_hash_finished(self, md5: str, sha256: str) -> None:
         self.lbl_md5_title.setText(tr("MD5:"))

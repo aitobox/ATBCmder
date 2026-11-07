@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
@@ -686,7 +686,7 @@ class PresentationPanel(BaseViewerPanel):
         self.slide_spin.blockSignals(False)
         self.total_lbl.setText(f"/ {max(1, total)}")
         if total > 0:
-            self.info_lbl.setText(tr("%d slides") % total)
+            self.info_lbl.setText(safe_tr("%d slides", total))
         else:
             self.info_lbl.setText("")
         self._update_nav_buttons()
@@ -721,7 +721,7 @@ class PresentationPanel(BaseViewerPanel):
                     pass
 
                 # Build slide card HTML
-                badge_text = tr("Slide %d / %d") % (idx, total)
+                badge_text = safe_tr("Slide %d / %d", idx, total)
                 card = ['<div class="slide-card">']
                 card.append(f'<a name="slide_{idx}"></a>')
                 card.append('<div class="slide-header">')
@@ -755,7 +755,7 @@ class PresentationPanel(BaseViewerPanel):
             # Index block numbers for scroll synchronization
             self._slide_start_blocks.clear()
             for idx in range(1, total + 1):
-                hdr = tr("Slide %d / %d") % (idx, total)
+                hdr = safe_tr("Slide %d / %d", idx, total)
                 cursor = self.browser.document().find(hdr)
                 if not cursor.isNull():
                     self._slide_start_blocks.append(cursor.blockNumber())
@@ -767,7 +767,7 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(total)
 
         except (zipfile.BadZipFile, Exception) as e:
-            self._show_error(tr("Could not read PPTX presentation: %s") % str(e))
+            self._show_error(safe_tr("Could not read PPTX presentation: %s", str(e)))
             self.browser.setPlainText(tr("Unable to display presentation."))
             self._update_footer_state(0)
 
@@ -788,7 +788,7 @@ class PresentationPanel(BaseViewerPanel):
             self.browser.setHtml(full_html)
             self._update_footer_state(1)
         except Exception as e:
-            self._show_error(tr("Error loading presentation: %s") % str(e))
+            self._show_error(safe_tr("Error loading presentation: %s", str(e)))
             self.browser.setPlainText("")
             self._update_footer_state(0)
 

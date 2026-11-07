@@ -19,7 +19,7 @@ from atbcmder.core.transfer_queue import (
     STATUS_QUEUED, STATUS_RUNNING, STATUS_COMPLETED, STATUS_FAILED,
     STATUS_CANCELLED, TransferTask,
 )
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .empty_state import EmptyStateWidget
 from PySide6.QtGui import QColor
 
@@ -80,7 +80,7 @@ class QueueViewerDialog(QDialog):
             tab_layout.addWidget(lst)
 
             empty = EmptyStateWidget(
-                tr("No Tasks in Queue #%d") % (i + 1),
+                safe_tr("No Tasks in Queue #%d", i + 1),
                 tr("Background file copies and operations will appear here."),
                 icon_name="empty_box",
                 parent=tab
@@ -99,7 +99,7 @@ class QueueViewerDialog(QDialog):
             btn_row.addWidget(clear_btn)
             tab_layout.addLayout(btn_row)
 
-            self.tab_widget.addTab(tab, tr("Queue #%d") % (i + 1))
+            self.tab_widget.addTab(tab, safe_tr("Queue #%d", i + 1))
 
         layout.addWidget(self.tab_widget)
 
@@ -172,4 +172,4 @@ class QueueViewerDialog(QDialog):
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Background Operations"))
         for i in range(self.tab_widget.count()):
-            self.tab_widget.setTabText(i, tr("Queue #%d") % (i + 1))
+            self.tab_widget.setTabText(i, safe_tr("Queue #%d", i + 1))

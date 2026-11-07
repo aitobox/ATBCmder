@@ -26,7 +26,7 @@ def _keyring() -> Any:
     import keyring
     return keyring
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.vfs.vfs_config import VFSConfig
 
 
@@ -273,7 +273,7 @@ class ConnectionManager:
                     return
                 logger.error("Failed to save VFS passwords to keyring: %s", e)
                 raise CredentialStoreError(
-                    tr("Failed to save the password to the system keychain: %s") % e
+                    safe_tr("Failed to save the password to the system keychain: %s", e)
                 ) from e
 
     def get_password(self, label: str) -> str:

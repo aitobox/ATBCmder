@@ -142,7 +142,7 @@ class FavoriteTabsPage(BaseOptionsPage):
             
         item = selected[0]
         name = item.text(0)
-        ans = QMessageBox.question(self, tr("Confirm"), tr("Delete favorite tab set '%s'?") % name)
+        ans = QMessageBox.question(self, tr("Confirm"), safe_tr("Delete favorite tab set '%s'?", name))
         if ans == QMessageBox.StandardButton.Yes:
             self._manager.remove_set(name)
             self._tree.takeTopLevelItem(self._tree.indexOfTopLevelItem(item))

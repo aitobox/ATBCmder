@@ -20,7 +20,7 @@ from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +158,7 @@ class _ATBHostKeyPolicy:
         accepted = self._callback(hostname, fingerprint, key_type)
         if not accepted:
             raise paramiko.SSHException(
-                tr("SSH host key rejected for %s. Connection aborted.") % hostname
+                safe_tr("SSH host key rejected for %s. Connection aborted.", hostname)
             )
 
         # Persist accepted key to ~/.ssh/known_hosts (OpenSSH-compatible)

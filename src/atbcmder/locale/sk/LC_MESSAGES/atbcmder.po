@@ -14835,3 +14835,11 @@ msgstr "Načítava sa…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Pripája sa k vzdialenému serveru"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Priečinok „%s“ nemožno kopírovať do seba samého."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Nepodarilo sa skopírovať súborov: %d."

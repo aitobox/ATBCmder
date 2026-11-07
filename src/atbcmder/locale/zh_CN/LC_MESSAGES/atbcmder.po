@@ -14643,3 +14643,11 @@ msgstr "正在加载…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "正在连接远程服务器"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "无法将文件夹“%s”复制到其自身内部。"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "有 %d 个文件未能复制。"

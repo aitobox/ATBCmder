@@ -14826,3 +14826,11 @@ msgstr "Yükleniyor…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Uzak sunucuya bağlanılıyor"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "\"%s\" klasörü kendi içine kopyalanamaz."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "%d dosya kopyalanamadı."

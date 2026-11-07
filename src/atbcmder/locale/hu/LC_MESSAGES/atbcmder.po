@@ -14893,3 +14893,11 @@ msgstr "Betöltés…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Csatlakozás a távoli kiszolgálóhoz"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "A(z) „%s” mappa nem másolható önmagába."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "%d fájlt nem sikerült átmásolni."

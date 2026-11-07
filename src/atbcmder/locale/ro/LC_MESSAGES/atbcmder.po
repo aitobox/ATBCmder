@@ -14905,3 +14905,11 @@ msgstr "Se încarcă…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Conectare la serverul la distanță"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Dosarul „%s” nu poate fi copiat în el însuși."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "%d fișier(e) nu au putut fi copiate."

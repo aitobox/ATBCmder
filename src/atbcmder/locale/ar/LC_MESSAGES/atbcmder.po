@@ -11951,3 +11951,11 @@ msgstr "جارٍ التحميل…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "جارٍ الاتصال بالخادم البعيد"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "لا يمكن نسخ المجلد \"%s\" إلى داخل نفسه."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "تعذّر نسخ %d ملف (ملفات)."

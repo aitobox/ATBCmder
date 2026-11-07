@@ -14948,3 +14948,11 @@ msgstr "Carregando…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Conectando ao servidor remoto"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Não é possível copiar a pasta \"%s\" para dentro dela mesma."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Não foi possível copiar %d arquivo(s)."

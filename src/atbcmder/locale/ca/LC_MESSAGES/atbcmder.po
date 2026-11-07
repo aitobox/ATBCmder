@@ -14926,3 +14926,15 @@ msgstr "[Truncat: s'ha superat el límit de %d línies]"
 #: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
 msgid "Styles: %s"
 msgstr "Estils: %s"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Loading…"
+msgstr "S'està carregant…"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connecting to Remote Server"
+msgstr "S'està connectant al servidor remot"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connection Error"
+msgstr "Error de connexió"

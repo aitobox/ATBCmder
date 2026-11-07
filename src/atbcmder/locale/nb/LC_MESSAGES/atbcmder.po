@@ -14762,3 +14762,15 @@ msgstr "[Avkortet: grensen på %d linjer er overskredet]"
 #: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
 msgid "Styles: %s"
 msgstr "Stiler: %s"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Loading…"
+msgstr "Laster inn…"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connecting to Remote Server"
+msgstr "Kobler til ekstern server"
+
+#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
+msgid "Connection Error"
+msgstr "Tilkoblingsfeil"

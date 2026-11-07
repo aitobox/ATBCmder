@@ -147,6 +147,42 @@ from ..vfs.base_network import parse_vfs_url, BaseNetworkVFS
 AUDIO_EXTS = (".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac")
 
 
+def _vfs_connect_error() -> str:
+    """Return the session cache's last connection error (empty if none)."""
+    err = getattr(VFSSessionCache, "last_error", "")
+    return err if isinstance(err, str) else ""
+
+
+class VFSConnectWorker(QThread):
+    """Background thread that establishes (or reuses) a network VFS session.
+
+    ``VFSSessionCache.get_or_connect`` can block for the full connect timeout
+    (15–30 s on an unreachable host), so it must never run on the GUI thread.
+    """
+    finished_signal = Signal(object, str)  # (driver or None, error message)
+
+    def __init__(self, vfs_uri: str, parent=None) -> None:
+        super().__init__(parent)
+        self.vfs_uri = vfs_uri
+        self.driver: BaseNetworkVFS | None = None
+        self.error_msg = ""
+        self.cancelled = False
+
+    def cancel(self) -> None:
+        # Connecting cannot be interrupted; the result is simply discarded.
+        self.cancelled = True
+
+    def run(self) -> None:
+        try:
+            self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
+            if self.driver is None:
+                self.error_msg = _vfs_connect_error() or tr("Could not connect to network share.")
+        except Exception as e:  # noqa: BLE001 - surfaced to the user below
+            self.driver = None
+            self.error_msg = str(e) or tr("Could not connect to network share.")
+        self.finished_signal.emit(self.driver, self.error_msg)
+
+
 class VFSDownloadWorker(QThread):
     """Background thread worker for downloading a remote VFS file to a local temp path."""
     finished_signal = Signal(bool, str)
@@ -169,9 +205,12 @@ class VFSDownloadWorker(QThread):
         from atbcmder.vfs.exceptions import VFSTransferCancelledError
         from atbcmder.core.stream_copy_worker import CancelledError
         filename = os.path.basename(self.remote_path.rstrip("/")) or self.remote_path
+        connect_error = ""
         try:
             if self.driver is None and self.vfs_uri:
                 self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
+                if self.driver is None:
+                    connect_error = _vfs_connect_error()
 
             if self.driver is not None:
                 def _drv_cb(transferred: int, total: int) -> None:
@@ -241,11 +280,11 @@ class VFSDownloadWorker(QThread):
                 return
 
             self.success = False
-            self.error_msg = tr("Could not connect to network share.")
+            self.error_msg = connect_error or tr("Could not connect to network share.")
             self.finished_signal.emit(False, self.error_msg)
         except Exception as e:
             self.success = False
-            self.error_msg = str(e)
+            self.error_msg = connect_error or str(e)
             self.finished_signal.emit(False, self.error_msg)
 
 
@@ -271,10 +310,13 @@ class VFSUploadWorker(QThread):
         from atbcmder.vfs.exceptions import VFSTransferCancelledError
         from atbcmder.core.stream_copy_worker import CancelledError
         filename = os.path.basename(self.remote_path.rstrip("/")) or self.remote_path
+        connect_error = ""
         try:
             total_bytes = os.path.getsize(self.local_path) if os.path.exists(self.local_path) else 0
             if self.driver is None and self.vfs_uri:
                 self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
+                if self.driver is None:
+                    connect_error = _vfs_connect_error()
 
             if self.driver is not None:
                 def _drv_cb(transferred: int, total: int) -> None:
@@ -336,11 +378,11 @@ class VFSUploadWorker(QThread):
                 return
 
             self.success = False
-            self.error_msg = tr("Could not connect to network share.")
+            self.error_msg = connect_error or tr("Could not connect to network share.")
             self.finished_signal.emit(False, self.error_msg)
         except Exception as e:
             self.success = False
-            self.error_msg = str(e)
+            self.error_msg = connect_error or str(e)
             self.finished_signal.emit(False, self.error_msg)
 
 
@@ -3879,19 +3921,20 @@ class MainWindow(QMainWindow):
             editor.file_saved.connect(self._on_editor_file_saved)
             self._show_editor(editor)
 
-    def _download_vfs_temp(self, vfs_path: str) -> str | None:
-        """Download a remote VFS file to a local temporary file asynchronously with a progress & cancel dialog."""
+    def _download_vfs_temp(self, vfs_path: str, driver: BaseNetworkVFS | None = None) -> str | None:
+        """Download a remote VFS file to a local temporary file asynchronously with a progress & cancel dialog.
+
+        Only an already-connected session is reused here; establishing a new
+        connection happens inside the worker so the GUI never blocks on it.
+        """
         url_obj = parse_vfs_url(vfs_path)
         parent_widget = self if isinstance(self, QWidget) else None
         if not url_obj:
             QMessageBox.critical(parent_widget, tr("Error"), safe_tr("Invalid VFS path: %s", vfs_path))
             return None
 
-        driver = None
-        try:
-            driver = VFSSessionCache.get_or_connect(vfs_path)
-        except Exception:
-            driver = None
+        if driver is None:
+            driver = VFSSessionCache.get_session(vfs_path)
 
         remote_subpath = url_obj.path or "/"
         ext = Path(remote_subpath).suffix
@@ -3949,11 +3992,8 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(parent_widget, tr("Error"), safe_tr("Invalid VFS path: %s", vfs_path))
             return False
 
-        driver = None
-        try:
-            driver = VFSSessionCache.get_or_connect(vfs_path)
-        except Exception:
-            driver = None
+        # Reuse a live session only; the worker connects if needed (off the GUI thread).
+        driver = VFSSessionCache.get_session(vfs_path)
 
         remote_subpath = url_obj.path or "/"
         try:
@@ -3989,6 +4029,50 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(parent_widget, tr("Upload Error"), str(e))
             return False
 
+    def _connect_vfs_in_background(self, vfs_path: str) -> tuple[BaseNetworkVFS | None, str, bool]:
+        """Return ``(driver, error, cancelled)`` for *vfs_path* without blocking the GUI.
+
+        A live cached session is returned immediately.  Otherwise the connect
+        runs in :class:`VFSConnectWorker` behind a cancellable progress dialog;
+        cancelling abandons the attempt (the worker finishes and self-deletes).
+        """
+        driver = VFSSessionCache.get_session(vfs_path)
+        if driver is not None:
+            return driver, "", False
+
+        parent_widget = self if isinstance(self, QWidget) else None
+        dlg = FileOpProgressDialog(tr("Connecting to Remote Server"), parent_widget)
+        worker = VFSConnectWorker(vfs_path, parent_widget)
+        loop = QEventLoop(parent_widget)
+        done = {"finished": False}
+
+        def _on_finished(*_args: object) -> None:
+            done["finished"] = True
+            loop.quit()
+
+        worker.finished_signal.connect(_on_finished)
+        dlg.cancel_requested.connect(worker.cancel)
+        dlg.cancel_requested.connect(loop.quit)
+
+        dlg.show()
+        try:
+            worker.start()
+            if not done["finished"] and not worker.isFinished():
+                loop.exec()
+        finally:
+            dlg.close()
+            _safe_delete_later(dlg)
+            if worker.cancelled:
+                # The connect cannot be aborted: let it finish, then delete it.
+                delete_thread_when_finished(worker)
+            else:
+                worker.wait()
+                _safe_delete_later(worker)
+
+        if worker.cancelled:
+            return None, "", True
+        return worker.driver, worker.error_msg, False
+
     def _open_vfs_file(self, vfs_path: str) -> None:
         """Download and open a remote VFS file for viewing.
 
@@ -3997,8 +4081,18 @@ class MainWindow(QMainWindow):
         that directly so the media player can stream / seek without waiting
         for the whole file to download first.
         """
+        # --- Connect off the GUI thread (reuses a live session instantly) -----
+        driver, error, cancelled = self._connect_vfs_in_background(vfs_path)
+        if cancelled:
+            return
+        if driver is None:
+            QMessageBox.critical(
+                self, tr("Connection Error"),
+                error or tr("Could not connect to network share."),
+            )
+            return
+
         # --- Fast path: driver exposes a real local mount path ---------------
-        driver = VFSSessionCache.get_or_connect(vfs_path)
         if driver is not None:
             url_obj = parse_vfs_url(vfs_path)
             if url_obj:
@@ -4023,7 +4117,7 @@ class MainWindow(QMainWindow):
                     return
 
         # --- Slow path: download to temp file first --------------------------
-        tmp_path = self._download_vfs_temp(vfs_path)
+        tmp_path = self._download_vfs_temp(vfs_path, driver)
         if not tmp_path:
             return
 

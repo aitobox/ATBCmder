@@ -13,6 +13,7 @@ def test_open_vfs_file(mock_tempfile, mock_cache, qtbot):
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
     
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
@@ -34,6 +35,7 @@ def test_cmd_view_vfs_file(mock_tempfile, mock_cache, qtbot):
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
@@ -62,6 +64,7 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
@@ -97,6 +100,7 @@ def test_open_vfs_file_connect_failed(mock_critical, mock_cache, qtbot):
     window = MainWindow()
     qtbot.addWidget(window)
     mock_cache.get_or_connect.return_value = None
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     window._open_file("vfs://sftp://user@host/path/file.txt")
     qtbot.waitUntil(lambda: mock_critical.called, timeout=5000)
@@ -112,6 +116,7 @@ def test_open_vfs_file_download_exception(mock_critical, mock_tempfile, mock_cac
     mock_driver.local_path.return_value = None  # SFTP: no local mount → use slow path
     mock_driver.download.side_effect = RuntimeError("Connection timed out")
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
@@ -129,6 +134,7 @@ def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = None  # SFTP has no local mount
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/photo.jpg"
@@ -155,6 +161,7 @@ def test_open_vfs_smb_fast_path(mock_cache, tmp_path, qtbot):
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = str(mounted_video)
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     with patch.object(window, '_show_viewer') as mock_show_viewer:
         with patch("atbcmder.core.file_type_detector.is_viewer_supported", return_value=True):
@@ -177,6 +184,7 @@ def test_open_vfs_file_download_returns_false(mock_critical, mock_cache, tmp_pat
     mock_driver = MagicMock()
     mock_driver.download.return_value = False
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     result = window._download_vfs_temp("vfs://sftp://user@host/path/file.txt")
     assert result is None
@@ -193,6 +201,7 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
     mock_driver.download.return_value = True
     mock_driver.upload.return_value = True
     mock_cache.get_or_connect.return_value = mock_driver
+    mock_cache.get_session.return_value = None  # no live session: connect off the GUI thread
 
     temp_file = tmp_path / "test.txt"
     temp_file.write_text("initial content")

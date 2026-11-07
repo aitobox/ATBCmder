@@ -8,7 +8,7 @@ import subprocess
 from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QTimer, QRect
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QContextMenuEvent, QAction, QPainter, QColor,
-    QFontMetrics, QFont, QResizeEvent
+    QFontMetrics, QFont, QResizeEvent, QIcon
 )
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
@@ -18,6 +18,9 @@ from PySide6.QtWidgets import (
     QScrollArea
 )
 
+from shiboken6 import isValid as shiboken_is_valid
+
+from atbcmder.core.background_call import BackgroundCall
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 
 
@@ -316,6 +319,33 @@ def _has_subdirectories(path: str) -> bool:
     return False
 
 
+# Max time the popup waits synchronously for a folder scan before showing a
+# "Loading…" placeholder and finishing the scan in the background.
+_SCAN_GRACE_MS = 150
+
+
+def _scan_subfolders(path: str) -> list[tuple[str, bool]]:
+    """Return sorted ``(name, has_subfolders)`` pairs for visible subfolders of *path*.
+
+    Runs on a background thread (see :class:`BackgroundCall`): it performs one
+    ``scandir`` per child, which can block for seconds on network mounts.
+    """
+    names: list[str] = []
+    try:
+        if os.path.isdir(path):
+            with os.scandir(path) as it:
+                for entry in it:
+                    try:
+                        if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
+                            names.append(entry.name)
+                    except OSError:
+                        continue
+    except OSError:
+        return []
+    names.sort(key=lambda s: s.lower())
+    return [(name, _has_subdirectories(os.path.join(path, name))) for name in names]
+
+
 class BreadcrumbFolderDelegate(QStyledItemDelegate):
     """Delegate for folder list items with icon, text, and cascade chevron."""
 
@@ -385,6 +415,9 @@ class BreadcrumbFolderMenu(QFrame):
         self.root_path = root_path
         self.full_path = root_path
         self._icon_provider = QFileIconProvider()
+        self._cached_folder_icon: QIcon | None = None
+        # In-flight background scans (kept alive until they report back).
+        self._pending_scans: set[BackgroundCall] = set()
         # Each column entry: (list_widget, path, wrapper_widget, top_offset)
         self._columns: list[tuple[QListWidget, str, QWidget, int]] = []
         self._origin_pos: QPoint | None = None
@@ -596,8 +629,6 @@ class BreadcrumbFolderMenu(QFrame):
             QTimer.singleShot(0, self._scroll_to_end)
 
     def _add_column(self, path: str, top_offset: int = 0) -> QListWidget:
-        from atbcmder.core.i18n import tr
-
         wrapper = QWidget(self._container)
         wrapper_layout = QVBoxLayout(wrapper)
         wrapper_layout.setContentsMargins(0, top_offset, 0, 0)
@@ -614,23 +645,49 @@ class BreadcrumbFolderMenu(QFrame):
         col_idx = len(self._columns)
         list_widget.itemClicked.connect(self._on_item_clicked)
         list_widget.itemEntered.connect(lambda item, idx=col_idx: self._on_item_entered(item, idx))
+        wrapper_layout.addWidget(list_widget)
+        self._layout.addWidget(wrapper, 0, Qt.AlignmentFlag.AlignTop)
+        self._columns.append((list_widget, path, wrapper, top_offset))
 
-        subdirs: list[str] = []
-        try:
-            if os.path.exists(path) and os.path.isdir(path):
-                with os.scandir(path) as it:
-                    for entry in it:
-                        try:
-                            if entry.is_dir(follow_symlinks=True) and not entry.name.startswith("."):
-                                subdirs.append(entry.name)
-                        except (PermissionError, OSError):
-                            continue
-            subdirs.sort(key=lambda s: s.lower())
-        except (PermissionError, OSError):
-            subdirs = []
+        # Scan off the GUI thread: a stalled network mount must not freeze the
+        # popup.  Fast local scans still complete within the grace period and
+        # are filled synchronously (no placeholder flicker).
+        call = BackgroundCall(lambda p=path: _scan_subfolders(p))
+        call.finished.connect(lambda entries, lw=list_widget, c=call: self._on_scan_finished(c, lw, entries))
+        done, entries = call.start(_SCAN_GRACE_MS)
+        if done:
+            self._fill_column(list_widget, entries or [])
+        else:
+            self._pending_scans.add(call)
+            self._fill_column(list_widget, None)
+        return list_widget
 
-        if not subdirs:
-            item = QListWidgetItem(tr("(No subfolders)"))
+    def _on_scan_finished(self, call: BackgroundCall, list_widget: QListWidget, entries: object) -> None:
+        self._pending_scans.discard(call)
+        if not shiboken_is_valid(self):
+            return  # popup destroyed while the scan was blocked
+        # The column may have been closed (hover moved on) while scanning.
+        if not any(col[0] is list_widget for col in self._columns):
+            return
+        self._fill_column(list_widget, entries if isinstance(entries, list) else [])
+
+    def _folder_icon(self) -> QIcon:
+        if self._cached_folder_icon is None:
+            self._cached_folder_icon = self._icon_provider.icon(QFileIconProvider.IconType.Folder)
+        return self._cached_folder_icon
+
+    def _fill_column(self, list_widget: QListWidget, entries: list[tuple[str, bool]] | None) -> None:
+        """Populate *list_widget*; ``entries is None`` shows the loading placeholder."""
+        from atbcmder.core.i18n import tr
+
+        col_pos = next((i for i, col in enumerate(self._columns) if col[0] is list_widget), -1)
+        if col_pos < 0:
+            return
+        _, path, wrapper, top_offset = self._columns[col_pos]
+        list_widget.clear()
+
+        if entries is None or not entries:
+            item = QListWidgetItem(tr("Loading…") if entries is None else tr("(No subfolders)"))
             item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEnabled)
             list_widget.addItem(item)
             calc_width = 180
@@ -638,12 +695,10 @@ class BreadcrumbFolderMenu(QFrame):
         else:
             font_metrics = list_widget.fontMetrics()
             max_text_width = 180
-            for name in subdirs:
-                target_path = os.path.join(path, name)
-                icon = self._icon_provider.icon(QFileInfo(target_path))
-                has_children = _has_subdirectories(target_path)
+            icon = self._folder_icon()
+            for name, has_children in entries:
                 item = QListWidgetItem(icon, name)
-                item.setData(Qt.ItemDataRole.UserRole, target_path)
+                item.setData(Qt.ItemDataRole.UserRole, os.path.join(path, name))
                 item.setData(Qt.ItemDataRole.UserRole + 1, has_children)
                 list_widget.addItem(item)
                 text_w = font_metrics.horizontalAdvance(name) + (50 if has_children else 36)
@@ -651,7 +706,7 @@ class BreadcrumbFolderMenu(QFrame):
                     max_text_width = text_w
 
             calc_width = min(360, max(220, max_text_width + 24))
-            calc_height = min(380, max(60, len(subdirs) * 26 + 10))
+            calc_height = min(380, max(60, len(entries) * 26 + 10))
 
         # Check screen boundary to prevent bottom overflow
         screen = self.screen() or QApplication.primaryScreen()
@@ -664,19 +719,15 @@ class BreadcrumbFolderMenu(QFrame):
                 adjusted_offset = max(0, top_offset - overflow)
                 if adjusted_offset != top_offset:
                     top_offset = adjusted_offset
-                    wrapper_layout.setContentsMargins(0, top_offset, 0, 0)
+                    wrapper.layout().setContentsMargins(0, top_offset, 0, 0)
 
             max_allowed_h = max(60, avail_geom.height() - 60)
             if calc_height > max_allowed_h:
                 calc_height = max_allowed_h
 
         list_widget.setFixedSize(calc_width, calc_height)
-        wrapper_layout.addWidget(list_widget)
-
-        self._layout.addWidget(wrapper, 0, Qt.AlignmentFlag.AlignTop)
-        self._columns.append((list_widget, path, wrapper, top_offset))
+        self._columns[col_pos] = (list_widget, path, wrapper, top_offset)
         self._adjust_geometry_and_scroll()
-        return list_widget
 
     def _on_item_entered(self, item: QListWidgetItem, col_idx: int) -> None:
         while len(self._columns) > col_idx + 1:

@@ -298,7 +298,7 @@ class ProcessIOEngine:
                 ok, msg = self.copy_path(real_src, dest, options, is_move=False)
             else:
                 if os.path.isdir(dest) and not os.path.islink(dest):
-                    return False, _("Cannot overwrite directory %s with non-directory %s") % (dest, src)
+                    return False, safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
                 should_copy, final_dest = self._should_copy_file(src, dest, options)
                 if self.cancelled:
                     return False, "Cancelled"

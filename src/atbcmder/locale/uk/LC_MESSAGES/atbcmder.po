@@ -14727,3 +14727,15 @@ msgstr "Зняти виділення з усього з тим же імене�
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Примітки до випуску"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Файл резервної копії використовує непідтримуваний рівень шифрування, тому його неможливо імпортувати."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Для експорту облікових даних без пароля потрібне явне підтвердження."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Параметр state не збігається."

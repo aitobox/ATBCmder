@@ -7342,6 +7342,9 @@ class MainWindow(QMainWindow):
                 filename,
                 include_credentials=include_creds,
                 credential_password=pwd,
+                # The dialog only accepts a password-less credential export
+                # after the user confirmed the unencrypted-backup warning.
+                allow_plaintext_credentials=include_creds and not pwd,
             )
         except Exception as exc:
             QMessageBox.critical(

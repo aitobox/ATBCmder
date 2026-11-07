@@ -15,7 +15,12 @@ from PySide6.QtWidgets import (
 
 from ..vfs.registry import create_driver
 from ..vfs.base_network import parse_vfs_url
-from ..vfs.cloud_auth import CloudAuthManager, get_client_credentials, is_placeholder_credential
+from ..vfs.cloud_auth import (
+    CloudAuthManager,
+    generate_pkce_pair,
+    get_client_credentials,
+    is_placeholder_credential,
+)
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import tr
 
@@ -193,6 +198,7 @@ class CloudOAuthWorker(QThread):
             server_info = self._auth.create_loopback_server(state=state, timeout=300, port=fixed_port)
             port = server_info["port"]
             redirect_uri = f"http://127.0.0.1:{port}/callback"
+            code_verifier, code_challenge = generate_pkce_pair()
 
             auth_url = self._auth.get_auth_url(
                 self.provider,
@@ -200,6 +206,7 @@ class CloudOAuthWorker(QThread):
                 state=state,
                 custom_client_id=self.custom_client_id,
                 custom_client_secret=self.custom_client_secret,
+                code_challenge=code_challenge,
             )
             QDesktopServices.openUrl(QUrl(auth_url))
 
@@ -216,6 +223,7 @@ class CloudOAuthWorker(QThread):
                 redirect_uri=redirect_uri,
                 custom_client_id=self.custom_client_id,
                 custom_client_secret=self.custom_client_secret,
+                code_verifier=code_verifier,
             )
             account = tokens.get("account_id") or tokens.get("email") or "account"
             refresh_token = tokens.get("refresh_token") or ""

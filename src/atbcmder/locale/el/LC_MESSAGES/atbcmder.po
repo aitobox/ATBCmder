@@ -14915,3 +14915,15 @@ msgstr "Αποεπιλογή όλων με το ίδιο όνομα και επ�
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Σημειώσεις έκδοσης"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Το αρχείο αντιγράφου ασφαλείας χρησιμοποιεί μη υποστηριζόμενη ρύθμιση ισχύος κρυπτογράφησης και δεν μπορεί να εισαχθεί."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Η εξαγωγή διαπιστευτηρίων χωρίς κωδικό πρόσβασης απαιτεί ρητή επιβεβαίωση."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Η παράμετρος state δεν ταιριάζει."

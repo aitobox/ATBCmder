@@ -14813,3 +14813,15 @@ msgstr "Deselectează tot cu același nume și extensie"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Note de lansare"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Fișierul de backup folosește o setare de putere a criptării neacceptată și nu poate fi importat."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Exportul datelor de autentificare fără parolă necesită o confirmare explicită."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Parametrul state nu se potrivește."

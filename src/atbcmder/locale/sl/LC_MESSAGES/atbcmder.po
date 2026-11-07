@@ -14737,3 +14737,15 @@ msgstr "Odstrani izbor vseh z enakim imenom in končnico"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Opombe ob izdaji"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Datoteka varnostne kopije uporablja nepodprto nastavitev moči šifriranja in je ni mogoče uvoziti."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Izvoz poverilnic brez gesla zahteva izrecno potrditev."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Parameter state se ne ujema."

@@ -14912,3 +14912,15 @@ msgstr "Deseleccionar todo con el mismo nombre y extensión"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Notas de la versión"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "El archivo de copia de seguridad usa un nivel de cifrado no compatible y no se puede importar."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Exportar las credenciales sin contraseña requiere una confirmación explícita."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "El parámetro state no coincide."

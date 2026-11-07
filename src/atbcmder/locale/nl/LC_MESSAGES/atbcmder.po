@@ -14840,3 +14840,15 @@ msgstr "Alles met dezelfde naam en extensie deselecteren"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Release-opmerkingen"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Het back-upbestand gebruikt een niet-ondersteunde versleutelingssterkte en kan niet worden geïmporteerd."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Het exporteren van inloggegevens zonder wachtwoord vereist een uitdrukkelijke bevestiging."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "De state-parameter komt niet overeen."

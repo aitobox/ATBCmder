@@ -14723,3 +14723,15 @@ msgstr "Поништи означавање свих са истим имено�
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Белешке о издању"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Датотека резервне копије користи неподржано подешавање јачине шифровања и не може да се увезе."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Извоз акредитива без лозинке захтева изричиту потврду."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Параметар state се не поклапа."

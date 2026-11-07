@@ -20,12 +20,19 @@ try:
 except ImportError:
     HAS_CRYPTO = False
 
+from atbcmder.core.i18n import tr
+
 logger = logging.getLogger(__name__)
 
 KDF_ITERATIONS = 100_000
+# Bounds accepted when importing a backup: the iteration count comes from the
+# (untrusted) file, so an absurd value must not hang the app in PBKDF2 and a
+# tiny one must not silently weaken the key derivation.
+MIN_KDF_ITERATIONS = 10_000
+MAX_KDF_ITERATIONS = 2_000_000
 
 
-def _derive_key(password: str, salt: bytes) -> bytes:
+def _derive_key(password: str, salt: bytes, iterations: int = KDF_ITERATIONS) -> bytes:
     """Derive a 256-bit AES key from a passphrase using PBKDF2-HMAC-SHA256."""
     if not HAS_CRYPTO:
         raise RuntimeError("The 'cryptography' library is required for encrypting credentials.")
@@ -33,18 +40,37 @@ def _derive_key(password: str, salt: bytes) -> bytes:
         algorithm=hashes.SHA256(),
         length=32,
         salt=salt,
-        iterations=KDF_ITERATIONS,
+        iterations=iterations,
     )
     return kdf.derive(password.encode("utf-8"))
 
 
-def export_credentials(password: Optional[str] = None) -> dict[str, Any]:
+def _validated_iterations(raw: Any) -> int:
+    """Return the backup's PBKDF2 iteration count, rejecting out-of-range values."""
+    if isinstance(raw, int) and not isinstance(raw, bool):
+        if MIN_KDF_ITERATIONS <= raw <= MAX_KDF_ITERATIONS:
+            return raw
+    raise ValueError(
+        tr("The backup file uses an unsupported encryption strength setting and cannot be imported.")
+    )
+
+
+def export_credentials(
+    password: Optional[str] = None,
+    *,
+    allow_plaintext: bool = False,
+) -> dict[str, Any]:
     """Export VFS passwords and cloud tokens from system Keychain.
 
     If *password* is provided, the payload is encrypted using AES-GCM-256 with
-    a key derived via PBKDF2-HMAC-SHA256. Otherwise, credentials are saved as
-    a plain JSON object.
+    a key derived via PBKDF2-HMAC-SHA256. Without a password the credentials
+    are written as plain JSON, which requires the caller to pass
+    ``allow_plaintext=True`` after obtaining the user's explicit consent.
     """
+    if not password and not allow_plaintext:
+        raise ValueError(
+            tr("Exporting credentials without a password requires explicit confirmation.")
+        )
     from atbcmder.vfs.connection_manager import ConnectionManager
     from atbcmder.vfs.cloud_auth import CloudAuthManager
 
@@ -123,17 +149,11 @@ def decode_credentials(
             salt = bytes.fromhex(payload["salt"])
             nonce = bytes.fromhex(payload["nonce"])
             ciphertext = bytes.fromhex(payload["ciphertext"])
-            iterations = int(payload.get("iterations", KDF_ITERATIONS))
-        except (KeyError, ValueError) as ex:
+        except (KeyError, TypeError, ValueError) as ex:
             raise ValueError(f"Malformed encrypted credentials payload: {ex}") from ex
+        iterations = _validated_iterations(payload.get("iterations", KDF_ITERATIONS))
 
-        kdf = PBKDF2HMAC(
-            algorithm=hashes.SHA256(),
-            length=32,
-            salt=salt,
-            iterations=iterations,
-        )
-        key = kdf.derive(password.encode("utf-8"))
+        key = _derive_key(password, salt, iterations)
         aesgcm = AESGCM(key)
 
         try:

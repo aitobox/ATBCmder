@@ -4,10 +4,14 @@ Unified OAuth 2.0 authentication manager and local loopback callback server for 
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import html
 import http.server
 import json
 import logging
 import os
+import secrets
 import socket
 import threading
 import urllib.parse
@@ -137,6 +141,26 @@ def get_client_credentials(
     return "", ""
 
 
+def generate_pkce_pair() -> tuple[str, str]:
+    """Return a fresh PKCE ``(code_verifier, code_challenge)`` pair (RFC 7636, S256)."""
+    verifier = secrets.token_urlsafe(64)[:96]
+    digest = hashlib.sha256(verifier.encode("ascii")).digest()
+    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
+    return verifier, challenge
+
+
+def _callback_page(heading: str, detail: str, color: str) -> str:
+    """Build the HTML shown in the browser; every dynamic value is escaped."""
+    return (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        "<title>ATBCmder Authorization</title></head>"
+        "<body style='font-family: sans-serif; text-align: center; padding-top: 50px;'>"
+        f"<h2 style='color: {color};'>{html.escape(heading)}</h2>"
+        f"<p>{html.escape(detail)}</p>"
+        "</body></html>"
+    )
+
+
 class VFSAuthExpiredError(Exception):
     """Raised when cloud storage authentication token has expired or been revoked."""
     pass
@@ -176,25 +200,27 @@ class _OAuthCallbackHandler(http.server.BaseHTTPRequestHandler):
         result_box = getattr(self.server, "result_box", {})
         expected_state = getattr(self.server, "expected_state", "")
 
-        if error:
+        if expected_state and state != expected_state:
+            # Not a response to *our* authorization request (stale tab, another
+            # local page, or a forged hit): reject it without ending the flow,
+            # so the genuine redirect can still arrive.
+            status = 400
+            msg = _callback_page(
+                tr("Security Check Failed"), tr("State parameter did not match."), "#c62828"
+            )
+        elif error:
+            # Providers echo our state on error redirects (RFC 6749 4.1.2.1).
             result_box["error"] = error
             status = 400
-            msg = f"<h3>{tr('Authentication Failed')}</h3><p>{error}</p>"
-        elif expected_state and state != expected_state:
-            result_box["error"] = "State mismatch (possible CSRF attack)"
-            status = 400
-            msg = f"<h3>{tr('Security Check Failed')}</h3><p>State parameter did not match.</p>"
+            msg = _callback_page(tr("Authentication Failed"), error, "#c62828")
         else:
             result_box["code"] = code
             result_box["state"] = state
             status = 200
-            msg = (
-                "<!DOCTYPE html><html><head><meta charset='utf-8'>"
-                "<title>ATBCmder Authorization</title></head>"
-                "<body style='font-family: sans-serif; text-align: center; padding-top: 50px;'>"
-                f"<h2 style='color: #2e7d32;'>✓ {tr('Authorization Successful')}</h2>"
-                f"<p>{tr('You may close this browser window and return to ATBCmder.')}</p>"
-                "</body></html>"
+            msg = _callback_page(
+                "✓ " + tr("Authorization Successful"),
+                tr("You may close this browser window and return to ATBCmder."),
+                "#2e7d32",
             )
 
         self.send_response(status)
@@ -444,7 +470,7 @@ class CloudAuthManager:
             except Exception:
                 pass
 
-        if "code" in result_box:
+        if "code" in result_box or "error" in result_box:
             return result_box
         return None
 
@@ -457,8 +483,12 @@ class CloudAuthManager:
         state: str,
         custom_client_id: str = "",
         custom_client_secret: str = "",
+        code_challenge: str = "",
     ) -> str:
-        """Generate the authorization URL to open in the user's browser."""
+        """Generate the authorization URL to open in the user's browser.
+
+        Pass *code_challenge* (see :func:`generate_pkce_pair`) to enable PKCE.
+        """
         provider = provider.lower()
         client_id, client_secret = get_client_credentials(
             provider, custom_client_id=custom_client_id, custom_client_secret=custom_client_secret
@@ -480,6 +510,8 @@ class CloudAuthManager:
                 "access_type": "offline",
                 "prompt": "consent",
             }
+            if code_challenge:
+                params.update(code_challenge=code_challenge, code_challenge_method="S256")
             return f"https://accounts.google.com/o/oauth2/v2/auth?{urllib.parse.urlencode(params)}"
 
         elif provider == "dropbox":
@@ -490,6 +522,8 @@ class CloudAuthManager:
                 "token_access_type": "offline",
                 "state": state,
             }
+            if code_challenge:
+                params.update(code_challenge=code_challenge, code_challenge_method="S256")
             return f"https://www.dropbox.com/oauth2/authorize?{urllib.parse.urlencode(params)}"
 
         raise ValueError(f"Unsupported cloud provider: {provider}")
@@ -501,8 +535,13 @@ class CloudAuthManager:
         redirect_uri: str,
         custom_client_id: str = "",
         custom_client_secret: str = "",
+        code_verifier: str = "",
     ) -> dict[str, Any]:
-        """Exchange the authorization code for access and refresh tokens."""
+        """Exchange the authorization code for access and refresh tokens.
+
+        *code_verifier* must be the PKCE verifier whose challenge was sent in
+        :meth:`get_auth_url` (empty when PKCE was not used).
+        """
         provider = provider.lower()
         client_id, client_secret = get_client_credentials(
             provider, custom_client_id=custom_client_id, custom_client_secret=custom_client_secret
@@ -532,6 +571,8 @@ class CloudAuthManager:
                 client_config,
                 scopes=GDRIVE_SCOPES,
                 redirect_uri=redirect_uri,
+                code_verifier=code_verifier or None,
+                autogenerate_code_verifier=False,
             )
             flow.fetch_token(code=code)
             credentials = flow.credentials
@@ -570,11 +611,14 @@ class CloudAuthManager:
             import base64 as _b64
 
             credentials = _b64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
-            token_data = urllib.parse.urlencode({
+            token_fields = {
                 "code": code,
                 "grant_type": "authorization_code",
                 "redirect_uri": redirect_uri,
-            }).encode()
+            }
+            if code_verifier:
+                token_fields["code_verifier"] = code_verifier
+            token_data = urllib.parse.urlencode(token_fields).encode()
             req = urllib.request.Request(
                 "https://api.dropboxapi.com/oauth2/token",
                 data=token_data,

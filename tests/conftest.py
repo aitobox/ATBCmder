@@ -331,6 +331,34 @@ def _isolate_config_global(tmp_path, monkeypatch):
     _restore_user_configs()
 
 
+class _InMemoryKeyring:
+    """Minimal keyring stand-in so tests never touch the real OS keychain."""
+
+    def __init__(self) -> None:
+        self._store: dict[tuple[str, str], str] = {}
+
+    def get_password(self, service: str, user: str):
+        return self._store.get((service, user))
+
+    def set_password(self, service: str, user: str, value: str) -> None:
+        self._store[(service, user)] = value
+
+    def delete_password(self, service: str, user: str) -> None:
+        self._store.pop((service, user), None)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_llm_keyring(monkeypatch):
+    """Keep LLM API keys (stored in the keyring) inside a per-test in-memory store."""
+    from atbcmder.core import llm_config
+
+    fake = _InMemoryKeyring()
+    monkeypatch.setattr(llm_config, "_keyring", lambda: fake)
+    llm_config.LlmConfig._reset_instance()
+    yield fake
+    llm_config.LlmConfig._reset_instance()
+
+
 @pytest.fixture(autouse=True)
 def _mock_qmessagebox(monkeypatch):
     """Prevent QMessageBox from blocking tests."""

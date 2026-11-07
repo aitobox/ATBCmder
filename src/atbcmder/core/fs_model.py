@@ -2359,7 +2359,6 @@ class FileSystemModel(QAbstractTableModel):
             entries = entries[: max(0, cap - len(self._pending_entries))]
             self._pending_entries.extend(entries)
             self._flat_capped = True
-            from .i18n import tr
             self.status_changed.emit(
                 safe_tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings", cap)
             )
@@ -2381,7 +2380,6 @@ class FileSystemModel(QAbstractTableModel):
             self.endInsertRows()
 
     def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
-        from .i18n import tr
         self.status_changed.emit(
             safe_tr("Scanning... %d dirs, %d files", ndirs, nfiles)
         )
@@ -2460,7 +2458,6 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         self._update_attr_snapshot()
         self._update_watcher_path()
-        from .i18n import tr
         self.status_changed.emit(
             safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
         )
@@ -2624,7 +2621,6 @@ class FileSystemModel(QAbstractTableModel):
 
         self._update_attr_snapshot()
         self._emit_selection_changed()
-        from .i18n import tr
         self.status_changed.emit(
             safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
         )

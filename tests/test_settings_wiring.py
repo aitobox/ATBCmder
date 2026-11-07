@@ -55,7 +55,7 @@ class TestMtimeStrUsesDatetimeFormatLong(unittest.TestCase):
 
         mock_cfg = _make_cfg(cfg_overrides)
 
-        with patch("atbcmder.core.fs_model.Config", return_value=mock_cfg):
+        with patch("atbcmder.core.fs_entry.Config", return_value=mock_cfg):
             from atbcmder.core.fs_model import FileEntry
             entry = FileEntry.__new__(FileEntry)
             # Set a known timestamp: 2024-03-15 10:30:00 UTC+8
@@ -69,7 +69,7 @@ class TestMtimeStrUsesDatetimeFormatLong(unittest.TestCase):
         """When datetime_format_long is non-empty, mtime_str should use it."""
         from atbcmder.core.fs_model import FileEntry
         mock_cfg = _make_cfg({"view.datetime_format_long": "%d/%m/%Y"})
-        with patch("atbcmder.core.fs_model.Config", return_value=mock_cfg):
+        with patch("atbcmder.core.fs_entry.Config", return_value=mock_cfg):
             entry = FileEntry.__new__(FileEntry)
             entry.mtime = datetime.datetime(2024, 3, 15, 10, 30, 0).timestamp()
             result = entry.mtime_str
@@ -83,7 +83,7 @@ class TestMtimeStrUsesDatetimeFormatLong(unittest.TestCase):
             "view.datetime_format_long": "",
             "view.date_format": "%Y|%m|%d",
         })
-        with patch("atbcmder.core.fs_model.Config", return_value=mock_cfg):
+        with patch("atbcmder.core.fs_entry.Config", return_value=mock_cfg):
             entry = FileEntry.__new__(FileEntry)
             entry.mtime = datetime.datetime(2024, 3, 15, 10, 30, 0).timestamp()
             result = entry.mtime_str
@@ -93,7 +93,7 @@ class TestMtimeStrUsesDatetimeFormatLong(unittest.TestCase):
         """mtime == 0 should always return an empty string."""
         from atbcmder.core.fs_model import FileEntry
         mock_cfg = _make_cfg({"view.datetime_format_long": "%Y-%m-%d"})
-        with patch("atbcmder.core.fs_model.Config", return_value=mock_cfg):
+        with patch("atbcmder.core.fs_entry.Config", return_value=mock_cfg):
             entry = FileEntry.__new__(FileEntry)
             entry.mtime = 0
             self.assertEqual(entry.mtime_str, "")

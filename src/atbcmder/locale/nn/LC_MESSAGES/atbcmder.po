@@ -14766,3 +14766,11 @@ msgstr "Lastar inn…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Koplar til ekstern tenar"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Mappa «%s» kan ikkje kopierast inn i seg sjølv."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "%d fil(er) kunne ikkje kopierast."

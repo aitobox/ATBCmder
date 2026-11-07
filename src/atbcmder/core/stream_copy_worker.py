@@ -39,6 +39,33 @@ def _is_local_fs(fs: Any) -> bool:
     return fs.__class__.__name__ == "LocalFileSystem"
 
 
+def _same_backend(a: Any, b: Any) -> bool:
+    """Whether two filesystems address the same backend (same instance or same cloud driver)."""
+    if a is None or b is None:
+        return False
+    if a is b:
+        return True
+    driver = getattr(a, "driver", None)
+    return driver is not None and driver is getattr(b, "driver", None)
+
+
+def _staging_path(dst_path: str) -> str:
+    """Sibling temporary path used to stage a local destination before atomic replace."""
+    return os.path.join(
+        os.path.dirname(dst_path) or ".",
+        f".{os.path.basename(dst_path)}.{uuid.uuid4().hex[:8]}.atbtmp",
+    )
+
+
+def _replace_staged(write_path: str, dst_path: str) -> None:
+    """Carry over the existing target's permissions, then atomically swap the staged file in."""
+    try:
+        os.chmod(write_path, os.stat(dst_path).st_mode & 0o7777)
+    except OSError:
+        pass
+    os.replace(write_path, dst_path)
+
+
 def _is_zip_to_local(src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem) -> bool:
     """Whether copying uses a temporary local file to protect the destination."""
     return isinstance(src_fs, ZipFileSystem) and _is_local_fs(dst_fs)
@@ -143,12 +170,25 @@ def stream_copy_file(
                         cancelled = True
                         raise
 
-        ok = src_fs.driver.download(src_path, dst_path, progress_callback=download_progress if progress_callback else None)
-        if cancelled:
-            raise CancelledError()
-        if not ok:
-            err = getattr(src_fs.driver, "last_error", "") or tr("download failed")
-            raise OSError(f"{tr('Failed to download file:')} {src_path} -> {dst_path}: {err}")
+        # Download into a sibling temp file so a failed or cancelled download
+        # never corrupts a pre-existing local target.
+        write_path = _staging_path(dst_path)
+        try:
+            ok = src_fs.driver.download(
+                src_path, write_path, progress_callback=download_progress if progress_callback else None,
+            )
+            if cancelled:
+                raise CancelledError()
+            if not ok:
+                err = getattr(src_fs.driver, "last_error", "") or tr("download failed")
+                raise OSError(f"{tr('Failed to download file:')} {src_path} -> {dst_path}: {err}")
+            _replace_staged(write_path, dst_path)
+        except BaseException:
+            try:
+                os.unlink(write_path)
+            except OSError:
+                pass
+            raise
         return
 
     # Guard against copying file onto itself (opening dst with "wb" would truncate src).
@@ -163,19 +203,14 @@ def stream_copy_file(
             )
         except OSError:
             is_same_file = False
-    elif src_fs is dst_fs and posixpath.normpath(src_path.strip("/")) == posixpath.normpath(dst_path.strip("/")):
+    elif _same_backend(src_fs, dst_fs) and posixpath.normpath(src_path.strip("/")) == posixpath.normpath(dst_path.strip("/")):
         is_same_file = True
     if is_same_file:
         raise OSError(safe_tr("Cannot copy file '%s' onto itself", src_path))
 
     # Local destinations are written to a sibling temp file and atomically
     # swapped in, so a mid-copy failure never destroys an existing target.
-    write_path = dst_path
-    if is_dst_local:
-        write_path = os.path.join(
-            os.path.dirname(dst_path) or ".",
-            f".{os.path.basename(dst_path)}.{uuid.uuid4().hex[:8]}.atbtmp",
-        )
+    write_path = _staging_path(dst_path) if is_dst_local else dst_path
     try:
         with src_fs.open(src_path, "rb") as sf, dst_fs.open(write_path, "wb") as df:
             while True:
@@ -186,11 +221,7 @@ def stream_copy_file(
                 if progress_callback:
                     progress_callback(len(chunk))
         if write_path != dst_path:
-            try:
-                os.chmod(write_path, os.stat(dst_path).st_mode & 0o7777)
-            except OSError:
-                pass
-            os.replace(write_path, dst_path)
+            _replace_staged(write_path, dst_path)
     except BaseException:
         if write_path != dst_path:
             try:
@@ -228,6 +259,10 @@ class StreamCopyWorker(BaseTransferWorker):
         self.options = options or from_config()
         self._always_overwrite = False
         self._always_skip = False
+        self._copy_errors = 0
+        # Targets that already existed and are being overwritten in place; never
+        # delete these on failure, since that would destroy the user's original file.
+        self._overwritten_targets: set[str] = set()
         
         # Caches to drastically reduce network overhead for VFS during batch copies
         self._dir_ls_cache: dict[str, set[str]] = {}
@@ -255,7 +290,7 @@ class StreamCopyWorker(BaseTransferWorker):
                 )
             except OSError:
                 return False
-        if (src_fs is None or src_fs is dst_fs) and not is_src_local and not is_dst_local:
+        if (src_fs is None or _same_backend(src_fs, dst_fs)) and not is_src_local and not is_dst_local:
             return posixpath.normpath(src_path.strip("/")) == posixpath.normpath(target_path.strip("/"))
         return False
 
@@ -274,7 +309,7 @@ class StreamCopyWorker(BaseTransferWorker):
                 return os.path.commonpath([src, tgt]) == src
             except ValueError:  # different drives on Windows
                 return False
-        if src_fs is not dst_fs:
+        if not _same_backend(src_fs, dst_fs):
             return False
         src = posixpath.normpath("/" + src_path.strip("/"))
         tgt = posixpath.normpath("/" + target_path.strip("/"))
@@ -306,8 +341,12 @@ class StreamCopyWorker(BaseTransferWorker):
         dst_path: str,
         src_path: str | None = None,
     ) -> None:
-        """Remove partial transfers; ZIP-to-local staging cleans up its own files."""
-        if _is_zip_to_local(src_fs, dst_fs):
+        """Remove a partial target created by this transfer.
+
+        Local destinations are staged in a temp file that cleans up after itself, and
+        targets that existed before the transfer are never deleted.
+        """
+        if _is_local_fs(dst_fs) or dst_path in self._overwritten_targets:
             return
         if src_path is not None and self._is_same_target(src_fs, src_path, dst_fs, dst_path):
             return
@@ -358,6 +397,33 @@ class StreamCopyWorker(BaseTransferWorker):
         if not _safe_exists(dst_fs, target_path):
             return True, target_path
 
+        should_copy, final_path = self._resolve_existing_target(src_path, dst_fs, target_path, src_fs)
+        if should_copy and final_path == target_path and dst_fs.exists(target_path):
+            self._overwritten_targets.add(target_path)
+        return should_copy, final_path
+
+    def _rename_existing_target(self, dst_fs: AbstractFileSystem, target_path: str) -> tuple[bool, str]:
+        """Move the existing target aside so the incoming file can take its name."""
+        try:
+            new_dest = self._auto_rename_vfs_path(dst_fs, target_path)
+            dst_fs.rename(target_path, new_dest)
+        except Exception as e:
+            self.operation_failed.emit(tr("Auto-rename existing file failed: ") + str(e))
+            return False, target_path
+        parent = dst_fs._parent(target_path)
+        if parent in self._dir_ls_cache:
+            self._dir_ls_cache[parent].discard(target_path.strip("/"))
+            self._dir_ls_cache[parent].add(new_dest.strip("/"))
+        return True, target_path
+
+    def _resolve_existing_target(
+        self,
+        src_path: str,
+        dst_fs: AbstractFileSystem,
+        target_path: str,
+        src_fs: AbstractFileSystem | None,
+    ) -> tuple[bool, str]:
+        """Apply the conflict policy to an existing target. Returns (should_copy, final_dst_path)."""
         # Guard against copying file onto itself
         if self._is_same_target(src_fs, src_path, dst_fs, target_path):
             conflict_mode = self.options.conflict_file if self.options else ConflictMode.ASK
@@ -376,8 +442,10 @@ class StreamCopyWorker(BaseTransferWorker):
             return True, target_path
         elif conflict_mode == ConflictMode.SKIP:
             return False, target_path
-        elif conflict_mode == ConflictMode.AUTO_RENAME_TARGET:
+        elif conflict_mode == ConflictMode.RENAME_COPIED:
             return True, self._auto_rename_vfs_path(dst_fs, target_path)
+        elif conflict_mode == ConflictMode.AUTO_RENAME_TARGET:
+            return self._rename_existing_target(dst_fs, target_path)
 
         # ConflictMode.ASK -> Emit conflict_detected and wait for UI resolution
         self._mutex.lock()
@@ -408,14 +476,7 @@ class StreamCopyWorker(BaseTransferWorker):
         elif res == "rename_copied":
             return True, self._auto_rename_vfs_path(dst_fs, target_path)
         elif res == "auto_rename":
-            try:
-                new_dest = self._auto_rename_vfs_path(dst_fs, target_path)
-                # Rename the existing target so current copy can use target_path
-                dst_fs.rename(target_path, new_dest)
-                return True, target_path
-            except Exception as e:
-                self.operation_failed.emit(tr("Auto-rename existing file failed: ") + str(e))
-                return False, target_path
+            return self._rename_existing_target(dst_fs, target_path)
         elif res == "overwrite":
             return True, target_path
 
@@ -476,22 +537,24 @@ class StreamCopyWorker(BaseTransferWorker):
 
             dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
 
-            # Reject moving a folder onto itself or into its own subfolder before touching anything:
-            # every file would be a same-target skip (or recurse) and the final source removal
-            # would destroy the only copy.
-            if self.is_move:
-                for src_url in self.sources:
-                    src_fs, clean_src = vm.get_fs(src_url)
-                    item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
-                    target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
-                    if src_fs.isdir(clean_src) and self._is_self_or_descendant(
-                        src_fs, clean_src, dst_fs, target_item_path,
-                    ):
+            # Reject copying/moving a folder onto itself or into its own subfolder before touching
+            # anything: a copy would recurse into its own output, and for a move every file would be
+            # a same-target skip and the final source removal would destroy the only copy.
+            for src_url in self.sources:
+                src_fs, clean_src = vm.get_fs(src_url)
+                item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
+                target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
+                if src_fs.isdir(clean_src) and self._is_self_or_descendant(
+                    src_fs, clean_src, dst_fs, target_item_path,
+                ):
+                    if self.is_move:
                         msg = safe_tr('Cannot move folder "%s" into itself.', item_name)
-                        self.operation_failed.emit(msg)
-                        self.operation_completed.emit(False, msg)
-                        self.finished.emit(False, msg)
-                        return
+                    else:
+                        msg = safe_tr('Cannot copy folder "%s" into itself.', item_name)
+                    self.operation_failed.emit(msg)
+                    self.operation_completed.emit(False, msg)
+                    self.finished.emit(False, msg)
+                    return
 
             if clean_dest_dir:
                 self._safe_makedirs(dst_fs, clean_dest_dir)
@@ -625,6 +688,7 @@ class StreamCopyWorker(BaseTransferWorker):
                             except Exception as e:
                                 self._remove_incomplete_copy(src_fs, dst_fs, final_d_file, src_path=s_file)
                                 _copy_errors += 1
+                                self._copy_errors += 1
                                 self.operation_failed.emit(tr("Error copying file: ") + str(e))
 
                     if self.is_move and not self._cancelled:
@@ -644,6 +708,10 @@ class StreamCopyWorker(BaseTransferWorker):
                 self.operation_failed.emit(tr("Operation cancelled"))
                 self.operation_completed.emit(False, tr("Operation cancelled"))
                 self.finished.emit(False, tr("Operation cancelled"))
+            elif self._copy_errors:
+                msg = safe_tr("%d file(s) could not be copied.", self._copy_errors)
+                self.operation_completed.emit(False, msg)
+                self.finished.emit(False, msg)
             else:
                 self.operation_completed.emit(True, tr("Transfer completed successfully"))
                 self.finished.emit(True, tr("Transfer completed successfully"))

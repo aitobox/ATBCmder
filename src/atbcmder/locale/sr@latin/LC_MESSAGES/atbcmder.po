@@ -14807,3 +14807,11 @@ msgstr "Učitavanje…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Povezivanje sa udaljenim serverom"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Fascikla „%s” ne može da se kopira sama u sebe."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Nije moguće kopirati datoteka: %d."

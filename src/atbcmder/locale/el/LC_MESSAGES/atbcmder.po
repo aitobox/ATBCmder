@@ -15007,3 +15007,11 @@ msgstr "Φόρτωση…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Σύνδεση με τον απομακρυσμένο διακομιστή"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Δεν είναι δυνατή η αντιγραφή του φακέλου «%s» μέσα στον εαυτό του."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Δεν ήταν δυνατή η αντιγραφή %d αρχείου(ων)."

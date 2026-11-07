@@ -14769,3 +14769,11 @@ msgstr "Indlæser…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Opretter forbindelse til fjernserver"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Mappen \"%s\" kan ikke kopieres ind i sig selv."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "%d fil(er) kunne ikke kopieres."

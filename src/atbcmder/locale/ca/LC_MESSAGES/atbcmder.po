@@ -14934,3 +14934,11 @@ msgstr "S'està carregant…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "S'està connectant al servidor remot"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "No es pot copiar la carpeta «%s» dins d'ella mateixa."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "No s'han pogut copiar %d fitxer(s)."

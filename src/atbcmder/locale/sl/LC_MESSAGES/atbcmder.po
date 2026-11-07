@@ -14829,3 +14829,11 @@ msgstr "Nalaganje …"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Povezovanje z oddaljenim strežnikom"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Mape »%s« ni mogoče kopirati same vase."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Datotek ni bilo mogoče kopirati: %d."

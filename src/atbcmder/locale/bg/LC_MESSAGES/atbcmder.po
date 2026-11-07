@@ -14916,3 +14916,11 @@ msgstr "Зареждане…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Свързване с отдалечения сървър"
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "Cannot copy folder \"%s\" into itself."
+msgstr "Папката „%s“ не може да бъде копирана в самата себе си."
+
+#: src/atbcmder/core/stream_copy_worker.py
+msgid "%d file(s) could not be copied."
+msgstr "Неуспешно копиране на %d файл(а)."

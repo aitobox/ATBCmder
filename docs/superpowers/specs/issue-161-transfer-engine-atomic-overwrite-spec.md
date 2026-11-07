@@ -44,15 +44,15 @@ same-path VFS move deletes its own source.
   into place. Failure/cancel removes only the temp. (Works on backends where `rename`
   refuses existing targets — SFTP — or allows duplicates — Google Drive.)
 - Same-VFS move where `src_path == dest_path` is reported as an error and touches nothing.
-- Download/upload/rename error strings use `safe_tr()`.
+- Download/upload error strings use `safe_tr()` (existing translated messages are reused).
 
 ## Out of scope
 Folder-conflict prompts for `NetworkTransferWorker` local folders; other epic subtasks.
 
 ## Task list
-- [ ] Task 1: ProcessIOEngine atomic `.atbtmp` file staging + tests
-- [ ] Task 2: ProcessIOEngine dir-overwrite overlap guard, self-copy guard, follow-links symlink move/cycle fixes + tests
-- [ ] Task 3: ProcessTransferWorker dir-conflict IPC + pre-Popen cancel + tests
-- [ ] Task 4: NetworkTransferWorker local `.atbtmp` staging and directory-replace guards + tests
-- [ ] Task 5: NetworkTransferWorker staged remote upload, same-path move guard, `safe_tr` messages + tests
-- [ ] Task 6: Full test suite, self-audit, review, PR
+- [x] Task 1: ProcessIOEngine atomic `.atbtmp` file staging + tests
+- [x] Task 2: ProcessIOEngine dir-overwrite overlap guard, self-copy guard, follow-links symlink move/cycle fixes + tests
+- [x] Task 3: ProcessTransferWorker dir-conflict IPC + pre-Popen cancel + tests
+- [x] Task 4: NetworkTransferWorker local `.atbtmp` staging and directory-replace guards + tests
+- [x] Task 5: NetworkTransferWorker staged remote upload, same-path move guard, `safe_tr` messages + tests
+- [x] Task 6: Full test suite, self-audit, review, PR

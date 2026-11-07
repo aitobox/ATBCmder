@@ -11,7 +11,7 @@ import os
 import time
 import weakref
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 from PySide6.QtCore import (
     Qt, QAbstractTableModel, QModelIndex, QFileSystemWatcher,
@@ -94,6 +94,9 @@ class FileSystemModel(QAbstractTableModel):
         self._filter_options: QuickSearchOptions | None = None
         self._selected: set[int] = set()   # row indices
         self._hidden_selected: list[FileEntry] = []  # selected but filtered out
+        # Full paths to re-select after a reload that discards the listing
+        # (flat-view toggle, rollback reload); row indices do not survive it.
+        self._pending_selected_paths: set[str] | None = None
         self._loader: DirectoryLoader | None = None
         self._loader_token: int = 0
         self._internal_is_loading_flag = False        # incremented on every new load
@@ -883,6 +886,7 @@ class FileSystemModel(QAbstractTableModel):
             "flat_view": self._flat_view,
             "selected": set(self._selected),
             "hidden_selected": list(self._hidden_selected),
+            "selected_paths": self._selection_paths(),
             "history": history_snapshot if history_snapshot is not None else self._nav_history.snapshot(),
         }
 
@@ -898,6 +902,8 @@ class FileSystemModel(QAbstractTableModel):
         flat_changed = rb["flat_view"] != self._flat_view
         if flat_changed:
             self._flat_view = rb["flat_view"]
+            if self._flat_view:
+                self._attr_poll_timer.stop()  # attribute polling is off in flat view
             self.flat_view_changed.emit(self._flat_view)
         old_path = rb["path"]
         if not old_path:
@@ -915,20 +921,35 @@ class FileSystemModel(QAbstractTableModel):
             # Path unchanged (is-dir check failed, or a flat-view toggle failed):
             # only reload if the flat-view switch already discarded the listing.
             if flat_changed:
+                if not self._flat_view:
+                    self.apply_auto_refresh_config()
+                self._selected.clear()
+                self._hidden_selected = []
+                self._pending_selected_paths = rb["selected_paths"]
+                self._is_path_navigation = False
                 self._is_navigation = True
                 self._load_directory()
             return
         self._path = old_path
-        self._selected = rb["selected"]
-        self._hidden_selected = rb["hidden_selected"]
         self._is_path_navigation = False
         self.path_changed.emit(self._path)
         self._update_watcher_path()
         if self._flat_view or not self._all_entries:
             # Previous entries were discarded while loading (flat view): reload them.
+            self._selected.clear()
+            self._hidden_selected = []
+            self._pending_selected_paths = rb["selected_paths"]
             self._is_navigation = True
             self._load_directory()
         else:
+            # The old listing is still displayed: its row indices are valid.
+            self._selected = rb["selected"]
+            self._hidden_selected = rb["hidden_selected"]
+            if self._entries:
+                self.dataChanged.emit(
+                    self.index(0, 0),
+                    self.index(len(self._entries) - 1, NUM_COLS - 1),
+                )
             self._emit_selection_changed()
 
     def _remove_isdir_checker(self, checker) -> None:
@@ -1292,6 +1313,7 @@ class FileSystemModel(QAbstractTableModel):
             self._selected.update(valid_indices)
         else:
             self._selected = valid_indices
+            self._hidden_selected = []
 
         if self._entries:
             self.dataChanged.emit(
@@ -1449,17 +1471,25 @@ class FileSystemModel(QAbstractTableModel):
         return self._is_loading_flag or bool(self._pending_entries)
 
     def set_flat_view(self, val: bool) -> None:
-        if self._flat_view != val:
+        if self._flat_view == val:
+            return
+        if self.is_semantic_results or self.is_search_results:
             self._flat_view = val
             self.apply_auto_refresh_config()
             self.flat_view_changed.emit(val)
-            if self.is_semantic_results or self.is_search_results:
-                self.refresh()
-                return
-            # refresh() would mark this as a watcher reload (_is_navigation=False)
-            # and drop the streamed batches; a view switch is a navigation.
-            self._is_navigation = True
-            self._load_directory()
+            self.refresh()
+            return
+        # A view switch is a navigation: remember the displayed state so a
+        # failed load rolls back instead of leaving the panel empty.
+        self._begin_navigation()
+        self._pending_selected_paths = self._selection_paths()
+        self._flat_view = val
+        self.apply_auto_refresh_config()
+        self.flat_view_changed.emit(val)
+        # refresh() would mark this as a watcher reload (_is_navigation=False)
+        # and drop the streamed batches.
+        self._is_navigation = True
+        self._load_directory()
 
     def _on_thumbnail_ready(self, _path: str, _pixmap: object) -> None:
         if self._thumbnail_mode and not self._thumb_repaint_timer.isActive():
@@ -1536,6 +1566,7 @@ class FileSystemModel(QAbstractTableModel):
             self._active_row = new_active_row
             if self._active_row >= 0:
                 self.cursor_restored.emit(self._active_row)
+            self._emit_selection_changed()
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
         if not self._filter_text:
@@ -1608,10 +1639,17 @@ class FileSystemModel(QAbstractTableModel):
         self._pending_entries = []
         self._flat_capped = False
 
-        if self._flat_view:
+        if self._flat_view and self._is_navigation:
+            # A flat navigation streams a fresh listing; a refresh keeps the
+            # current one so _apply_watcher_refresh can diff it (and keep the
+            # selection). Row indices do not survive the clear: park by path.
+            if self._pending_selected_paths is None and not getattr(self, "_is_path_navigation", False):
+                self._pending_selected_paths = self._selection_paths()
             self.beginResetModel()
             self._all_entries = []
             self._entries = []
+            self._selected.clear()
+            self._hidden_selected = []
             self.endResetModel()
 
         loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view,
@@ -1691,9 +1729,11 @@ class FileSystemModel(QAbstractTableModel):
             )
             if is_thread_running(self._loader):
                 self._loader.cancel()
-            # A cancelled loader never emits ``loaded``: finish the load here so
-            # the capped results are shown and is_loading clears.
-            self._on_loaded(list(self._pending_entries), path, token)
+            # Finish the load here so the capped results are shown and
+            # is_loading clears. Retire the token first: a ``loaded`` the
+            # loader queued before the cancel took effect must be ignored.
+            self._loader_token += 1
+            self._on_loaded(list(self._pending_entries), path, self._loader_token)
             return
         self._pending_entries.extend(entries)
         if not self._is_navigation:
@@ -1729,7 +1769,11 @@ class FileSystemModel(QAbstractTableModel):
             if cap and len(entries) > cap:
                 entries = entries[:cap]
         if not self._is_navigation:
-            self._apply_watcher_refresh(entries)
+            # A refresh superseded a flat navigation that had parked the
+            # selection by path: hand it to the diff so it is not lost.
+            pending_paths = self._pending_selected_paths
+            self._pending_selected_paths = None
+            self._apply_watcher_refresh(entries, pending_paths)
             return
         # --- rest unchanged (existing navigation reset path) ---
         active_name = None
@@ -1744,27 +1788,30 @@ class FileSystemModel(QAbstractTableModel):
                 active_name = self._entries[self._active_row].name
 
         is_path_nav = getattr(self, "_is_path_navigation", False)
+        pending_paths = self._pending_selected_paths
+        self._pending_selected_paths = None
         if is_path_nav:
-            selected_names = set()
+            selected_paths: set[str] = set()
             self._is_path_navigation = False
+        elif pending_paths is not None:
+            selected_paths = pending_paths
         else:
-            selected_names = {self._entries[r].name for r in self._selected if 0 <= r < len(self._entries)}
-        
+            selected_paths = self._selection_paths()
+
         old_active_row = self._active_row
         self.beginResetModel()
         self._all_entries = entries
         self._apply_filter(emit_reset=False)
         self._sort_entries()
-        
-        self._selected.clear()
-        self._hidden_selected = []
+
+        # Match by full path: basenames collide across flat-view subdirectories.
+        self._restore_selection_by_keys(selected_paths, self._path_key)
         new_active_row = -1
         for i, entry in enumerate(self._entries):
-            if entry.name in selected_names:
-                self._selected.add(i)
             if entry.name == active_name:
                 new_active_row = i
-                
+                break
+
         self.endResetModel()
         
         if new_active_row >= 0:
@@ -1785,13 +1832,60 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         self._update_attr_snapshot()
         self._update_watcher_path()
-        self.status_changed.emit(
-            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
-        )
+        self._emit_loaded_status()
         # Start background color tag scan for the newly loaded directory (macOS only)
         self._start_tag_loader()
 
-    def _apply_watcher_refresh(self, entries: list[FileEntry]) -> None:
+    def _emit_loaded_status(self) -> None:
+        if self._flat_capped and self._flat_view:
+            self.status_changed.emit(safe_tr(
+                "Flat view truncated at %d files - narrow scope or raise soft_cap in settings",
+                self._flat_soft_cap,
+            ))
+            return
+        self.status_changed.emit(
+            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
+        )
+
+    @staticmethod
+    def _path_key(entry: FileEntry) -> str:
+        return entry.path or entry.name
+
+    def _entry_key(self, entry: FileEntry) -> str:
+        """Identity of an entry within the listing (full path in flat view)."""
+        return self._path_key(entry) if self._flat_view else entry.name
+
+    def _selection_paths(self) -> set[str]:
+        """Full paths of all selected entries, visible and filtered-out."""
+        paths = {
+            self._path_key(self._entries[r])
+            for r in self._selected
+            if 0 <= r < len(self._entries)
+        }
+        paths.update(self._path_key(e) for e in self._hidden_selected)
+        return paths
+
+    def _restore_selection_by_keys(
+        self, keys: set[str], key_fn: Callable[[FileEntry], str]
+    ) -> None:
+        """Re-select entries whose key is in *keys*; park filtered-out ones."""
+        self._selected.clear()
+        self._hidden_selected = []
+        if not keys:
+            return
+        visible_ids: set[int] = set()
+        for i, entry in enumerate(self._entries):
+            visible_ids.add(id(entry))
+            if entry.name != ".." and key_fn(entry) in keys:
+                self._selected.add(i)
+        self._hidden_selected = [
+            e for e in self._all_entries
+            if id(e) not in visible_ids and e.name != ".." and key_fn(e) in keys
+        ]
+
+    def _apply_watcher_refresh(
+        self, entries: list[FileEntry], extra_selected_paths: set[str] | None = None
+    ) -> None:
         """Apply a watcher-triggered refresh without touching scroll position.
 
         Strategy:
@@ -1805,53 +1899,70 @@ class FileSystemModel(QAbstractTableModel):
         new_pos: str = cfg.get("view", "new_files_position", default="sorted")
         upd_pos: str = cfg.get("view", "updated_files_position", default="no_change")
 
-        new_by_name: dict[str, FileEntry] = {e.name: e for e in entries}
+        # Flat view lists files from many subdirectories: key by full path
+        # there, since basenames collide.
+        k = self._entry_key
+        new_by_name: dict[str, FileEntry] = {k(e): e for e in entries}
 
         # PRESERVE calculated directory sizes that would otherwise be overwritten
         # by the fresh uncalculated (-1) sizes from the DirectoryLoader.
         for old_entry in self._all_entries:
             if old_entry.is_dir and old_entry.size != -1:
-                new_entry = new_by_name.get(old_entry.name)
+                new_entry = new_by_name.get(k(old_entry))
                 if new_entry:
                     new_entry.size = old_entry.size
 
-        old_name_set: set[str] = {e.name for e in self._all_entries}
+        old_name_set: set[str] = {k(e) for e in self._all_entries}
         new_name_set: set[str] = set(new_by_name.keys())
 
-        active_name = self.active_entry_name()
-        if self._pending_focus_name:
-            active_name = self._pending_focus_name
-            self._pending_focus_name = ""
-        selected_names = self._selected_entry_names()
+        active_entry = self.get_active_entry()
+        active_key = k(active_entry) if active_entry is not None else ""
+        focus_name = self._pending_focus_name
+        self._pending_focus_name = ""
+        # Visible and filtered-out selections both survive the reload as long
+        # as the entry still exists.
+        selected_keys = {
+            k(self._entries[r]) for r in self._selected if 0 <= r < len(self._entries)
+        }
+        selected_keys.update(k(e) for e in self._hidden_selected)
+        if extra_selected_paths:
+            selected_keys.update(
+                k(e) for e in entries if self._path_key(e) in extra_selected_paths
+            )
+
+        def _is_active(entry: FileEntry) -> bool:
+            if focus_name:
+                return entry.name == focus_name
+            return bool(active_key) and k(entry) == active_key
 
         if old_name_set == new_name_set:
             # Fast path: same files, only metadata may have changed.
             # Capture the old state before replacing entries: mtimes for
             # updated_files_position, row order for the change notification.
-            old_mtimes: dict[str, float] = {e.name: e.mtime for e in self._all_entries}
-            old_order: list[str] = [e.name for e in self._entries]
+            old_mtimes: dict[str, float] = {k(e): e.mtime for e in self._all_entries}
+            old_order: list[str] = [k(e) for e in self._entries]
             old_all, old_visible = self._all_entries, self._entries
 
-            self._all_entries = [new_by_name[e.name] for e in old_all]
+            self._all_entries = [new_by_name[k(e)] for e in old_all]
             self._apply_filter(emit_reset=False)
             self._sort_entries()
 
             if upd_pos in ("top", "bottom"):
                 changed_names: set[str] = {
-                    name for name, mt in old_mtimes.items()
-                    if name != ".." and new_by_name[name].mtime != mt
+                    key for key, mt in old_mtimes.items()
+                    if new_by_name[key].name != ".." and new_by_name[key].mtime != mt
                 }
                 if changed_names:
                     parent = [e for e in self._entries if e.name == ".."]
-                    changed = [e for e in self._entries if e.name in changed_names]
-                    rest = [e for e in self._entries if e.name not in changed_names and e.name != ".."]
+                    changed = [e for e in self._entries if k(e) in changed_names]
+                    rest = [e for e in self._entries if k(e) not in changed_names and e.name != ".."]
                     if upd_pos == "top":
                         self._entries = parent + changed + rest
                     else:
                         self._entries = parent + rest + changed
 
             new_all, new_visible = self._all_entries, self._entries
-            new_order = [e.name for e in new_visible]
+            new_order = [k(e) for e in new_visible]
             old_active_row = self._active_row
             if new_order == old_order:
                 if self._entries:
@@ -1882,14 +1993,12 @@ class FileSystemModel(QAbstractTableModel):
                 self.beginResetModel()
                 self._all_entries, self._entries = new_all, new_visible
 
-            self._selected.clear()
-            self._hidden_selected = []
+            self._restore_selection_by_keys(selected_keys, k)
             new_active_row = -1
             for i, entry in enumerate(self._entries):
-                if entry.name in selected_names:
-                    self._selected.add(i)
-                if active_name and entry.name == active_name:
+                if _is_active(entry):
                     new_active_row = i
+                    break
             if new_active_row >= 0:
                 self._active_row = new_active_row
             elif self._active_row >= len(self._entries):
@@ -1915,22 +2024,20 @@ class FileSystemModel(QAbstractTableModel):
             # Apply new_files_position: move newly appeared entries to top/bottom
             if new_pos in ("top", "bottom") and added_names:
                 parent = [e for e in self._entries if e.name == ".."]
-                new_entries = [e for e in self._entries if e.name in added_names]
-                rest = [e for e in self._entries if e.name not in added_names and e.name != ".."]
+                new_entries = [e for e in self._entries if k(e) in added_names]
+                rest = [e for e in self._entries if k(e) not in added_names and e.name != ".."]
                 if new_pos == "top":
                     self._entries = parent + new_entries + rest
                 else:
                     self._entries = parent + rest + new_entries
 
             old_active_row = self._active_row
-            self._selected.clear()
-            self._hidden_selected = []
+            self._restore_selection_by_keys(selected_keys, k)
             new_active_row = -1
             for i, entry in enumerate(self._entries):
-                if entry.name in selected_names:
-                    self._selected.add(i)
-                if active_name and entry.name == active_name:
+                if _is_active(entry):
                     new_active_row = i
+                    break
 
             if new_active_row >= 0:
                 self._active_row = new_active_row
@@ -1948,9 +2055,7 @@ class FileSystemModel(QAbstractTableModel):
 
         self._update_attr_snapshot()
         self._emit_selection_changed()
-        self.status_changed.emit(
-            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
-        )
+        self._emit_loaded_status()
         # Refresh color tag cache after directory content changes
         self._start_tag_loader()
 
@@ -1958,6 +2063,7 @@ class FileSystemModel(QAbstractTableModel):
         if token != -1 and token != self._loader_token:
             return
         self._is_loading_flag = False
+        self._pending_selected_paths = None  # the reload it was parked for failed
         if self._nav_rollback is not None and self._pending_nav_token is None:
             self._rollback_navigation(path)
         else:
@@ -2183,13 +2289,6 @@ class FileSystemModel(QAbstractTableModel):
             self._is_active_panel = active
             if 0 <= self._active_row < len(self._entries):
                 self._emit_row_changed(self._active_row)
-
-    def _selected_entry_names(self) -> set[str]:
-        return {
-        self._entries[r].name
-        for r in self._selected
-        if 0 <= r < len(self._entries)
-    }
 
     def active_entry_name(self) -> str:
         if 0 <= self._active_row < len(self._entries):

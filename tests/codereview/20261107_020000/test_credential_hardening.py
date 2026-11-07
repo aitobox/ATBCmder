@@ -219,6 +219,22 @@ def test_clearing_a_key_removes_it(fake_keyring: _FakeKeyring) -> None:
     assert fake_keyring.blob() == {}
 
 
+def test_clearing_keys_when_delete_fails_overwrites_blob(fake_keyring: _FakeKeyring, monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = LlmConfig()
+    cfg.set("openai_api_key", "sk-1")
+    cfg.save()
+
+    def _deny(*_a: Any) -> None:
+        raise RuntimeError("delete denied")
+
+    monkeypatch.setattr(fake_keyring, "delete_password", _deny)
+    cfg.set("openai_api_key", "")
+    cfg.save()
+    assert fake_keyring.blob() == {}
+    LlmConfig._reset_instance()
+    assert LlmConfig().get("openai_api_key") == ""
+
+
 def test_unchanged_keys_do_not_rewrite_keyring(fake_keyring: _FakeKeyring) -> None:
     cfg = LlmConfig()
     cfg.save()

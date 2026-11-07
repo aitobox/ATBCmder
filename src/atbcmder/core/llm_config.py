@@ -84,7 +84,9 @@ def _store_secrets(secrets: dict[str, str]) -> bool:
             try:
                 kr.delete_password(KEYRING_SERVICE, KEYRING_USER)
             except Exception:
-                pass  # nothing stored yet
+                # Either nothing was stored or deletion is not permitted;
+                # overwrite with an empty blob so cleared keys cannot reappear.
+                kr.set_password(KEYRING_SERVICE, KEYRING_USER, "{}")
     except Exception as e:
         logging.warning("Failed to store LLM API keys in keyring: %s", e)
         return False

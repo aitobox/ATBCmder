@@ -8,6 +8,7 @@ import zipfile
 
 import pytest
 
+from atbcmder.core import fs_loaders
 from atbcmder.core import fs_model as fsm
 from atbcmder.core.fs_model import FileSystemModel, split_archive_vfs_path
 from atbcmder.core.navigation_history import NavigationHistory
@@ -72,8 +73,8 @@ def test_deleted_dir_between_check_and_load_reverts(qtbot, tree, tmp_path, monke
     model = FileSystemModel()
     _open(qtbot, model, a)
     # Simulate the race: the is-dir check succeeds, the directory vanishes before scandir.
-    real = fsm.do_isdir
-    monkeypatch.setattr(fsm, "do_isdir", lambda p: True if p == ghost else real(p))
+    real = fs_loaders.do_isdir
+    monkeypatch.setattr(fs_loaders, "do_isdir", lambda p: True if p == ghost else real(p))
     _wait_error(qtbot, model, lambda: model.navigate_to(ghost))
     assert model.current_path == str(a)
     assert _names(model) == {"in_a.txt"}
@@ -115,8 +116,8 @@ def test_history_back_to_deleted_dir_keeps_history_consistent(qtbot, tree, tmp_p
 
 def test_failed_first_load_clears_listing(qtbot, tmp_path, monkeypatch) -> None:
     ghost = str(tmp_path / "ghost")
-    real = fsm.do_isdir
-    monkeypatch.setattr(fsm, "do_isdir", lambda p: True if p == ghost else real(p))
+    real = fs_loaders.do_isdir
+    monkeypatch.setattr(fs_loaders, "do_isdir", lambda p: True if p == ghost else real(p))
     model = FileSystemModel()
     _wait_error(qtbot, model, lambda: model.navigate_to(ghost))
     assert model.entries == []

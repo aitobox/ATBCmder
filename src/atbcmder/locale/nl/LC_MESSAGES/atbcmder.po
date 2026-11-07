@@ -14932,7 +14932,3 @@ msgstr "Laden…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Verbinding maken met externe server"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "Verbindingsfout"

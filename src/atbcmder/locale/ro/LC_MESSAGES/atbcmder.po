@@ -14905,7 +14905,3 @@ msgstr "Se încarcă…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Conectare la serverul la distanță"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "Eroare de conexiune"

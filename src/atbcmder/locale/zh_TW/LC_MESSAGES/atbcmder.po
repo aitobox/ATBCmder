@@ -14520,7 +14520,3 @@ msgstr "正在載入…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "正在連線遠端伺服器"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "連線錯誤"

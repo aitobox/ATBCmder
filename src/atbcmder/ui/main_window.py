@@ -188,12 +188,16 @@ class VFSDownloadWorker(QThread):
     finished_signal = Signal(bool, str)
     progress_signal = Signal(str, int, int)
 
-    def __init__(self, driver: BaseNetworkVFS | None, remote_path: str, local_path: str, parent=None, vfs_uri: str = "") -> None:
+    def __init__(self, driver: BaseNetworkVFS | None, remote_path: str, local_path: str, parent=None,
+                 vfs_uri: str = "", connect_error: str = "") -> None:
         super().__init__(parent)
         self.driver = driver
         self.remote_path = remote_path
         self.local_path = local_path
         self.vfs_uri = vfs_uri
+        # A connect attempt already failed: skip straight to the fsspec fallback
+        # instead of blocking on a second native connect.
+        self.connect_error = connect_error
         self.success = False
         self.cancelled = False
         self.error_msg = ""
@@ -205,9 +209,9 @@ class VFSDownloadWorker(QThread):
         from atbcmder.vfs.exceptions import VFSTransferCancelledError
         from atbcmder.core.stream_copy_worker import CancelledError
         filename = os.path.basename(self.remote_path.rstrip("/")) or self.remote_path
-        connect_error = ""
+        connect_error = self.connect_error
         try:
-            if self.driver is None and self.vfs_uri:
+            if self.driver is None and self.vfs_uri and not connect_error:
                 self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
                 if self.driver is None:
                     connect_error = _vfs_connect_error()
@@ -3921,7 +3925,8 @@ class MainWindow(QMainWindow):
             editor.file_saved.connect(self._on_editor_file_saved)
             self._show_editor(editor)
 
-    def _download_vfs_temp(self, vfs_path: str, driver: BaseNetworkVFS | None = None) -> str | None:
+    def _download_vfs_temp(self, vfs_path: str, driver: BaseNetworkVFS | None = None,
+                           connect_error: str = "") -> str | None:
         """Download a remote VFS file to a local temporary file asynchronously with a progress & cancel dialog.
 
         Only an already-connected session is reused here; establishing a new
@@ -3944,7 +3949,8 @@ class MainWindow(QMainWindow):
             tmp.close()
 
             dlg = FileOpProgressDialog(tr("Downloading Remote File"), parent_widget)
-            worker = VFSDownloadWorker(driver, remote_subpath, tmp_path, parent_widget, vfs_uri=vfs_path)
+            worker = VFSDownloadWorker(driver, remote_subpath, tmp_path, parent_widget, vfs_uri=vfs_path,
+                                       connect_error=connect_error)
             loop = QEventLoop(parent_widget)
 
             worker.progress_signal.connect(dlg.update_progress)
@@ -4042,7 +4048,9 @@ class MainWindow(QMainWindow):
 
         parent_widget = self if isinstance(self, QWidget) else None
         dlg = FileOpProgressDialog(tr("Connecting to Remote Server"), parent_widget)
-        worker = VFSConnectWorker(vfs_path, parent_widget)
+        # Parentless: a cancelled connect may outlive this window; it is kept
+        # alive and deleted by delete_thread_when_finished().
+        worker = VFSConnectWorker(vfs_path)
         loop = QEventLoop(parent_widget)
         done = {"finished": False}
 
@@ -4085,12 +4093,6 @@ class MainWindow(QMainWindow):
         driver, error, cancelled = self._connect_vfs_in_background(vfs_path)
         if cancelled:
             return
-        if driver is None:
-            QMessageBox.critical(
-                self, tr("Connection Error"),
-                error or tr("Could not connect to network share."),
-            )
-            return
 
         # --- Fast path: driver exposes a real local mount path ---------------
         if driver is not None:
@@ -4117,7 +4119,9 @@ class MainWindow(QMainWindow):
                     return
 
         # --- Slow path: download to temp file first --------------------------
-        tmp_path = self._download_vfs_temp(vfs_path, driver)
+        # When the native connect failed, the download falls back to fsspec
+        # (without reconnecting) and reports the connection error if that fails too.
+        tmp_path = self._download_vfs_temp(vfs_path, driver, connect_error=error if driver is None else "")
         if not tmp_path:
             return
 

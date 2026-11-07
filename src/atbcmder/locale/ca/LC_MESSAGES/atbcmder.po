@@ -14934,7 +14934,3 @@ msgstr "S'està carregant…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "S'està connectant al servidor remot"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "Error de connexió"

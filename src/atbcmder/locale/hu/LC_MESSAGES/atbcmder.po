@@ -14893,7 +14893,3 @@ msgstr "Betöltés…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Csatlakozás a távoli kiszolgálóhoz"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "Kapcsolódási hiba"

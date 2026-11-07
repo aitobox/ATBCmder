@@ -15007,7 +15007,3 @@ msgstr "Φόρτωση…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "Σύνδεση με τον απομακρυσμένο διακομιστή"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "Σφάλμα σύνδεσης"

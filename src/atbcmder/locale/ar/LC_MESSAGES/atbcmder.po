@@ -11951,7 +11951,3 @@ msgstr "جارٍ التحميل…"
 #: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
 msgid "Connecting to Remote Server"
 msgstr "جارٍ الاتصال بالخادم البعيد"
-
-#: src/atbcmder/ui/breadcrumb_bar.py src/atbcmder/ui/main_window.py
-msgid "Connection Error"
-msgstr "خطأ في الاتصال"

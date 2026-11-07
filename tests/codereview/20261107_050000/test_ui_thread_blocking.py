@@ -220,12 +220,14 @@ def test_open_vfs_file_connects_off_gui_thread_and_surfaces_error(qapp):
 
     win = _dummy_window()
     with patch("atbcmder.ui.main_window.VFSSessionCache") as cache, \
+         patch("atbcmder.vfs.vfs_manager.VFSManager.get_instance", side_effect=RuntimeError("fsspec noise")), \
          patch("atbcmder.ui.main_window.QMessageBox.critical") as critical:
         cache.get_session.return_value = None
         cache.get_or_connect.side_effect = fake_connect
         win._open_vfs_file("vfs://sftp://user@host/path/file.txt")
 
-    assert calls == [False]  # connected exactly once, on a worker thread
+    # Connected exactly once, on a worker thread; the fsspec fallback did not reconnect.
+    assert calls == [False]
     critical.assert_called_once()
     assert "Host unreachable" in critical.call_args[0][2]
     win._show_viewer.assert_not_called()

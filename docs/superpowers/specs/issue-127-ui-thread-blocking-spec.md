@@ -25,8 +25,10 @@ Parent epic: #108 (Step 19 of 22). Scope strictly limited to audit items 52, 56,
   `_connect_vfs_in_background()` (cancellable progress dialog; live sessions are
   reused instantly via `VFSSessionCache.get_session`). `_download_vfs_temp` /
   `_upload_vfs_temp` only reuse live sessions and let their workers connect.
-  Connection errors (`VFSSessionCache.last_error` / exception text) are shown in
-  a `tr("Connection Error")` dialog instead of being swallowed.
+  If the native connect fails, the download still tries the fsspec fallback
+  (without a second blocking connect) and, if that fails too, shows the real
+  connection error (`VFSSessionCache.last_error` / exception text) instead of
+  swallowing it.
 
 ## Tradeoffs
 

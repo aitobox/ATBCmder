@@ -5,9 +5,11 @@ import os
 import shutil
 import stat
 import time
+import uuid
 from gettext import gettext as _
 from typing import Callable, Optional
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
+from atbcmder.core.i18n import safe_tr
 
 class ProcessIOEngine:
     def __init__(
@@ -33,6 +35,9 @@ class ProcessIOEngine:
         self.always_skip_dir = False
         self.bytes_copied = 0
         self.total_bytes = 0
+        # (st_dev, st_ino) of directories on the current recursion path; a followed
+        # link that resolves to one of them is a cycle.
+        self._link_stack: set[tuple[int, int]] = set()
 
         if is_remote:
             self.buffer_size = 262144  # 256KB default for remote/network shares
@@ -44,28 +49,46 @@ class ProcessIOEngine:
         else:
             self.yield_delay = 0.0  # Dedicated worker process does not need artificial sleep
 
-    def _handle_dir_conflict(self, src: str, dest: str, options: "CopyOptions") -> bool:
-        """Handle directory-already-exists conflict. Returns True if copy should proceed."""
-        from atbcmder.core.copy_options import ConflictMode
+    @staticmethod
+    def _paths_overlap(src: str, dest: str) -> bool:
+        """True if src and dest are the same entry, or either contains the other."""
+        try:
+            if os.path.exists(src) and os.path.exists(dest) and os.path.samefile(src, dest):
+                return True
+        except OSError:
+            pass
+        a = os.path.normcase(os.path.realpath(src))
+        b = os.path.normcase(os.path.realpath(dest))
+        return a == b or a.startswith(b + os.sep) or b.startswith(a + os.sep)
+
+    def _handle_dir_conflict(self, src: str, dest: str, options: "CopyOptions") -> tuple[bool, str | None]:
+        """Handle a directory-already-exists conflict.
+
+        Returns ``(proceed, error)``: ``proceed`` is False to skip the tree, and
+        ``error`` is set when the conflict could not be resolved safely.
+        """
         if not os.path.exists(dest):
-            return True
+            return True, None
 
         if self.always_merge_dir:
-            return True
+            return True, None
         if self.always_skip_dir:
-            return False
+            return False, None
 
         mode = options.conflict_dir
         if mode == ConflictMode.MERGE:
-            return True
+            return True, None
         elif mode == ConflictMode.SKIP:
-            return False
+            return False, None
         elif mode == ConflictMode.OVERWRITE:
+            # Never delete a destination that is, contains, or lies inside the source.
+            if self._paths_overlap(src, dest):
+                return False, safe_tr("Cannot overwrite directory '%s': it overlaps the source '%s'", dest, src)
             try:
                 shutil.rmtree(dest)
-            except OSError:
-                pass
-            return True
+            except OSError as exc:
+                return False, safe_tr("Cannot remove directory '%s': %s", dest, exc)
+            return True, None
 
         # ASK mode: delegate to on_dir_conflict callback (IPC)
         if self.on_dir_conflict:
@@ -76,20 +99,27 @@ class ProcessIOEngine:
 
             res = self.dir_resolution
             if self.cancelled or res == "cancel":
-                return False
+                self.cancelled = True
+                return False, None
             elif res == "merge_all":
                 self.always_merge_dir = True
-                return True
+                return True, None
             elif res == "skip_all":
                 self.always_skip_dir = True
-                return False
+                return False, None
             elif res == "skip":
-                return False
+                return False, None
             else:  # "merge" or anything else
-                return True
+                return True, None
 
         # No callback available — default to merge
-        return True
+        return True, None
+
+    def _skip_progress(self, src: str) -> None:
+        """Count a skipped item as done so overall progress still reaches 100%."""
+        self.bytes_copied += self.scan_size(src)
+        if self.on_progress:
+            self.on_progress(src, self.bytes_copied, max(self.total_bytes, self.bytes_copied))
 
     def scan_size(self, path: str) -> int:
         """Calculate total size of a file or directory tree."""
@@ -235,11 +265,10 @@ class ProcessIOEngine:
                 if options.correct_links and not os.path.isabs(link_target):
                     abs_target = os.path.normpath(os.path.join(os.path.dirname(src), link_target))
                     link_target = os.path.relpath(abs_target, os.path.dirname(final_dest))
-                if os.path.exists(final_dest) or os.path.islink(final_dest):
-                    if os.path.isdir(final_dest) and not os.path.islink(final_dest):
-                        shutil.rmtree(final_dest)
-                    else:
-                        os.unlink(final_dest)
+                if os.path.isdir(final_dest) and not os.path.islink(final_dest):
+                    return False, safe_tr("Cannot replace directory '%s' with a symbolic link", final_dest)
+                if os.path.lexists(final_dest):
+                    os.unlink(final_dest)
                 os.symlink(link_target, final_dest)
                 try:
                     self.bytes_copied += os.lstat(src).st_size
@@ -255,12 +284,30 @@ class ProcessIOEngine:
                 return False, str(e)
 
         elif os.path.islink(src) and follow:
+            # Copy what the link points to; a move removes only the link itself,
+            # never its target.
             real_src = os.path.realpath(src)
             if os.path.isdir(real_src):
-                ok, msg = self.copy_path(real_src, dest, options, is_move=is_move)
+                try:
+                    st = os.stat(real_src)
+                except OSError as exc:
+                    return False, safe_tr("Cannot read directory '%s': %s", src, exc)
+                key = (st.st_dev, st.st_ino)
+                if key in self._link_stack:
+                    return False, safe_tr("Symbolic link cycle detected, skipping '%s'", src)
+                ok, msg = self.copy_path(real_src, dest, options, is_move=False)
             else:
-                ok, msg = self.copy_file(real_src, dest, options, is_move=is_move)
-            if ok and is_move:
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    return False, _("Cannot overwrite directory %s with non-directory %s") % (dest, src)
+                should_copy, final_dest = self._should_copy_file(src, dest, options)
+                if self.cancelled:
+                    return False, "Cancelled"
+                if not should_copy:
+                    self._skip_progress(src)
+                    return True, "Skipped"
+                ok, msg = self.copy_file(real_src, final_dest, options, is_move=False)
+            # Keep the link unless everything behind it was really copied.
+            if ok and is_move and msg == "Success" and not self.cancelled:
                 self._remove_file(src)
             return ok, msg
 
@@ -268,12 +315,21 @@ class ProcessIOEngine:
             if os.path.exists(dest) and not os.path.isdir(dest):
                 return False, _("Cannot overwrite non-directory %s with directory %s") % (dest, src)
 
+            src_real = os.path.normcase(os.path.realpath(src))
+            dest_real = os.path.normcase(os.path.realpath(dest))
+            if dest_real == src_real or dest_real.startswith(src_real + os.sep):
+                return False, safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src)
+
             # Resolve directory conflict before proceeding
             if os.path.exists(dest) and os.path.isdir(dest):
-                if not self._handle_dir_conflict(src, dest, options):
-                    return True, "Skipped"
+                proceed, error = self._handle_dir_conflict(src, dest, options)
+                if error:
+                    return False, error
                 if self.cancelled:
                     return False, "Cancelled"
+                if not proceed:
+                    self._skip_progress(src)
+                    return True, "Skipped"
 
             # Fast path for directory move when destination does not exist
             if is_move and not os.path.exists(dest):
@@ -308,13 +364,28 @@ class ProcessIOEngine:
             except OSError as e:
                 return False, _("Failed to create directory %s: %s") % (dest, e)
 
-            for entry in entries:
-                if self.cancelled:
-                    return False, "Cancelled"
-                child_dest = os.path.join(dest, entry.name)
-                ok, msg = self.copy_path(entry.path, child_dest, options, is_move=is_move)
-                if not ok:
-                    return False, msg
+            try:
+                st = os.stat(src)
+                dir_key: tuple[int, int] | None = (st.st_dev, st.st_ino)
+            except OSError:
+                dir_key = None
+            added_key = dir_key is not None and dir_key not in self._link_stack
+            if added_key:
+                self._link_stack.add(dir_key)
+            fully_copied = True
+            try:
+                for entry in entries:
+                    if self.cancelled:
+                        return False, "Cancelled"
+                    child_dest = os.path.join(dest, entry.name)
+                    ok, msg = self.copy_path(entry.path, child_dest, options, is_move=is_move)
+                    if not ok:
+                        return False, msg
+                    if msg != "Success":
+                        fully_copied = False
+            finally:
+                if added_key:
+                    self._link_stack.discard(dir_key)
 
             if options.copy_date_time:
                 try:
@@ -328,7 +399,7 @@ class ProcessIOEngine:
                 except OSError:
                     pass
 
-            return True, "Success"
+            return True, "Success" if fully_copied else "Partial"
 
         else:
             if os.path.exists(dest) and os.path.isdir(dest):
@@ -379,9 +450,21 @@ class ProcessIOEngine:
 
         bytes_this_file = 0
         last_progress_time = 0.0
-        
+
+        # An existing destination is replaced only after the new data is complete:
+        # write to a sibling temp file and os.replace() it at the end, so a cancel
+        # or error never destroys the original.
+        write_path = dest
+        if os.path.lexists(dest):
+            write_path = os.path.join(
+                os.path.dirname(dest) or ".",
+                f".{os.path.basename(dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
+            )
+        replacing = write_path != dest
+        committed = False
+
         try:
-            with open(src, "rb") as fsrc, open(dest, "wb") as fdst:
+            with open(src, "rb") as fsrc, open(write_path, "xb" if replacing else "wb") as fdst:
                 # Bypass OS page cache for huge files to avoid system IO stalls (macOS/Linux)
                 if file_size > 50 * 1024 * 1024:
                     try:
@@ -434,10 +517,18 @@ class ProcessIOEngine:
             if self.cancelled:
                 self.bytes_copied -= bytes_this_file
                 try:
-                    os.unlink(dest)
+                    os.unlink(write_path)
                 except OSError:
                     pass
                 return False, "Cancelled"
+
+            if replacing:
+                try:
+                    shutil.copystat(dest, write_path)  # keep the existing mode where possible
+                except OSError:
+                    pass
+                os.replace(write_path, dest)
+            committed = True
 
             if options.copy_date_time:
                 try:
@@ -472,6 +563,12 @@ class ProcessIOEngine:
 
             return True, "Success"
         except Exception as e:
+            if not committed:
+                self.bytes_copied -= bytes_this_file
+                try:
+                    os.unlink(write_path)  # the temp file, or a partial fresh copy
+                except OSError:
+                    pass
             return False, str(e)
 
 

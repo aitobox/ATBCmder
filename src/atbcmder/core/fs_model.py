@@ -2272,7 +2272,8 @@ class FileSystemModel(QAbstractTableModel):
                 self._thumb_mgr = _get_thumb_mgr()
                 self._thumb_mgr.thumbnail_ready.connect(self._on_thumbnail_ready)
             if not enabled and self._thumb_mgr is not None:
-                self._thumb_mgr.cancel_pending()
+                # The manager is shared: only cancel this panel's directory.
+                self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
             if self._entries:
                 top_left = self.index(0, 0)
                 bottom_right = self.index(len(self._entries) - 1, 0)

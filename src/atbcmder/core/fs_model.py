@@ -13,6 +13,7 @@ import time
 import datetime
 import unicodedata
 import weakref
+from collections import OrderedDict
 from pathlib import Path
 from typing import Optional
 
@@ -792,6 +793,61 @@ class ColorTagLoader(QThread):
         self.tags_ready.emit(result)
 
 
+def _attr_key(is_dir: bool, size: int, mtime: float) -> tuple[int, float]:
+    """Comparable attribute key: directory sizes are never compared."""
+    return (-1 if is_dir else size, mtime)
+
+
+def scan_attr_snapshot(path: str, show_hidden: bool,
+                       should_stop=lambda: False) -> dict[str, tuple[int, float]] | None:
+    """Scan *path* into ``{name: _attr_key(...)}`` mirroring ``FileEntry(entry)``.
+
+    Uses the same ``is_dir(follow_symlinks=True)`` / ``stat(follow_symlinks=False)``
+    calls and OSError fallback as :class:`FileEntry`, so an unchanged directory
+    always matches the snapshot taken from the loaded entries.  Returns ``None``
+    when the directory cannot be read or the scan was stopped.
+    """
+    result: dict[str, tuple[int, float]] = {}
+    try:
+        with os.scandir(path) as it:
+            for entry in it:
+                if should_stop():
+                    return None
+                if not show_hidden and entry.name.startswith("."):
+                    continue
+                try:
+                    is_dir = entry.is_dir(follow_symlinks=True)
+                    st = entry.stat(follow_symlinks=False)
+                    result[entry.name] = _attr_key(is_dir, st.st_size, st.st_mtime)
+                except OSError:
+                    try:
+                        is_dir = entry.is_dir(follow_symlinks=False)
+                    except OSError:
+                        is_dir = False
+                    result[entry.name] = _attr_key(is_dir, 0, 0.0)
+    except OSError:
+        return None
+    return result
+
+
+class AttrPollWorker(QThread):
+    """Background scan for the attribute-change poll (keeps ``scandir`` off the GUI thread)."""
+
+    scanned = Signal(int, str, object)  # generation, path, snapshot dict or None
+
+    def __init__(self, generation: int, path: str, show_hidden: bool,
+                 parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._generation = generation
+        self._path = path
+        self._show_hidden = show_hidden
+
+    def run(self) -> None:
+        snapshot = scan_attr_snapshot(self._path, self._show_hidden, self.isInterruptionRequested)
+        if not self.isInterruptionRequested():
+            self.scanned.emit(self._generation, self._path, snapshot)
+
+
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
     status_changed = Signal(str)
@@ -853,7 +909,13 @@ class FileSystemModel(QAbstractTableModel):
         self._watcher = QFileSystemWatcher(self)
         self._watcher.directoryChanged.connect(self._on_dir_changed)
         self._thumbnail_mode = False
-        self._thumb_mgr = None  # lazy-init ThumbnailManager
+        self._filter_reset_in_progress = False
+        self._thumb_mgr = None  # shared ThumbnailManager, connected on first use
+        # Coalesce thumbnail_ready bursts into a single column-0 repaint.
+        self._thumb_repaint_timer = QTimer(self)
+        self._thumb_repaint_timer.setSingleShot(True)
+        self._thumb_repaint_timer.setInterval(50)
+        self._thumb_repaint_timer.timeout.connect(self._emit_thumbnail_repaint)
         self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
@@ -875,7 +937,10 @@ class FileSystemModel(QAbstractTableModel):
         self._is_active_panel = True
         self._attr_poll_timer = QTimer(self)
         self._attr_poll_timer.timeout.connect(self._poll_attributes)
-        self._last_attr_snapshot: dict[str, tuple[int, int]] = {}
+        self._last_attr_snapshot: dict[str, tuple[int, float]] = {}
+        self._attr_poll_worker: AttrPollWorker | None = None
+        # Bumped on every navigation/retire so stale poll results are dropped.
+        self._attr_poll_generation: int = 0
         # We don't store them in self._isdir_checkers anymore to avoid parenting them to the model,
         # but we track them globally or rely on their finished signal.
         self._nav_token: int = 0
@@ -902,6 +967,11 @@ class FileSystemModel(QAbstractTableModel):
     # ------------------------------------------------------------------
     # Qt model interface
     # ------------------------------------------------------------------
+
+    @property
+    def filter_reset_in_progress(self) -> bool:
+        """True while a quick-filter change is resetting the model."""
+        return self._filter_reset_in_progress
 
     @property
     def file_op_in_progress(self) -> bool:
@@ -1147,43 +1217,62 @@ class FileSystemModel(QAbstractTableModel):
 
     def _update_attr_snapshot(self) -> None:
         self._last_attr_snapshot = {
-            e.name: (e.size, e.mtime) for e in self._all_entries if e.name != ".."
+            e.name: _attr_key(e.is_dir, e.size, e.mtime)
+            for e in self._all_entries if e.name != ".."
         }
 
     def _poll_attributes(self) -> None:
+        """Timer tick: start a background scan; the result is compared on the GUI thread."""
         if self._flat_view or self.is_loading or self._calc_in_progress or self._is_editing or self._file_op_in_progress:
             return
-            
+
         cfg = Config()
         if cfg.get("auto_refresh", "watch_only_foreground") and not self._app_is_active:
             return
-            
-        if not os.path.isdir(self._path) or self._path.startswith("vfs://") or self._is_path_excluded(self._path):
-            return
 
+        if "://" in self._path or self._is_path_excluded(self._path):
+            return
+        if self._attr_poll_worker is not None:
+            return  # previous scan still running (slow disk): skip this tick
+
+        worker = AttrPollWorker(self._attr_poll_generation, self._path, self.show_hidden, self)
+        worker.scanned.connect(self._on_attr_poll_result)
+        worker.finished.connect(functools.partial(self._on_attr_poll_finished, worker))
+        self._attr_poll_worker = worker
+        worker.start()
+
+    def _on_attr_poll_finished(self, worker: AttrPollWorker) -> None:
+        if self._attr_poll_worker is worker:
+            self._attr_poll_worker = None
         try:
-            changed = False
-            current_names = set()
-            for entry in os.scandir(self._path):
-                if not self.show_hidden and entry.name.startswith("."):
-                    continue
-                current_names.add(entry.name)
-                stat = entry.stat()
-                size = stat.st_size
-                mtime = stat.st_mtime
-                
-                prev = self._last_attr_snapshot.get(entry.name)
-                if not prev or prev[0] != size or prev[1] != mtime:
-                    changed = True
-                    break
-                    
-            if not changed and current_names != set(self._last_attr_snapshot.keys()):
-                changed = True
-                
-            if changed:
-                self._do_refresh()
-        except OSError:
+            worker.deleteLater()
+        except RuntimeError:
             pass
+
+    def _retire_attr_poll_worker(self) -> None:
+        """Supersede a running poll scan without blocking the GUI thread."""
+        self._attr_poll_generation += 1
+        worker = self._attr_poll_worker
+        self._attr_poll_worker = None
+        if worker is None:
+            return
+        try:
+            worker.blockSignals(True)
+            worker.requestInterruption()
+            worker.setParent(None)
+        except RuntimeError:
+            return
+        delete_thread_when_finished(worker)
+
+    def _on_attr_poll_result(self, generation: int, path: str, snapshot: object) -> None:
+        if generation != self._attr_poll_generation or path != self._path:
+            return
+        if snapshot is None:
+            return  # unreadable/vanished dir: the watcher/load-error path handles it
+        if self._flat_view or self.is_loading or self._calc_in_progress or self._is_editing or self._file_op_in_progress:
+            return
+        if snapshot != self._last_attr_snapshot:
+            self._do_refresh()
 
     def _is_path_excluded(self, path: str) -> bool:
         cfg = Config()
@@ -1216,6 +1305,14 @@ class FileSystemModel(QAbstractTableModel):
         self._nav_token += 1
         try:
             self._attr_poll_timer.stop()
+            self._retire_attr_poll_worker()
+            self._thumb_repaint_timer.stop()
+            if self._thumb_mgr is not None:
+                try:
+                    self._thumb_mgr.thumbnail_ready.disconnect(self._on_thumbnail_ready)
+                except (RuntimeError, TypeError):
+                    pass
+                self._thumb_mgr = None
             self._refresh_timer.stop()
             self._color_tag_poll_timer.stop()
         except (TypeError, RuntimeError, AttributeError):
@@ -1548,6 +1645,9 @@ class FileSystemModel(QAbstractTableModel):
             return
 
         self._begin_navigation(_history_snapshot)
+        self._retire_attr_poll_worker()
+        if self._thumb_mgr is not None:
+            self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
         self._nav_token += 1
         token = self._nav_token
         self._pending_nav_token = token
@@ -2153,13 +2253,27 @@ class FileSystemModel(QAbstractTableModel):
             self._is_navigation = True
             self._load_directory()
 
+    def _on_thumbnail_ready(self, _path: str, _pixmap: object) -> None:
+        if self._thumbnail_mode and not self._thumb_repaint_timer.isActive():
+            self._thumb_repaint_timer.start()
+
+    def _emit_thumbnail_repaint(self) -> None:
+        if self._thumbnail_mode and self._entries:
+            self.dataChanged.emit(
+                self.index(0, 0), self.index(len(self._entries) - 1, 0),
+                [Qt.ItemDataRole.DecorationRole],
+            )
+
     def set_thumbnail_mode(self, enabled: bool) -> None:
         """Toggle thumbnail mode — image files show actual content thumbnails."""
         if self._thumbnail_mode != enabled:
             self._thumbnail_mode = enabled
             if enabled and self._thumb_mgr is None:
-                from .thumbnail_manager import ThumbnailManager
-                self._thumb_mgr = ThumbnailManager()
+                self._thumb_mgr = _get_thumb_mgr()
+                self._thumb_mgr.thumbnail_ready.connect(self._on_thumbnail_ready)
+            if not enabled and self._thumb_mgr is not None:
+                # The manager is shared: only cancel this panel's directory.
+                self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
             if self._entries:
                 top_left = self.index(0, 0)
                 bottom_right = self.index(len(self._entries) - 1, 0)
@@ -2177,6 +2291,8 @@ class FileSystemModel(QAbstractTableModel):
 
             self._filter_text = filter_text
             self._filter_options = new_options
+            # Views skip column auto-fit for filter resets (one per keystroke).
+            self._filter_reset_in_progress = True
             self.beginResetModel()
             self._apply_filter(emit_reset=False)
             self._sort_entries()
@@ -2204,7 +2320,10 @@ class FileSystemModel(QAbstractTableModel):
             self._selected = {new_row[id(e)] for e in selected_objs if id(e) in new_row}
             self._hidden_selected = [e for e in selected_objs if id(e) not in new_row]
 
-            self.endResetModel()
+            try:
+                self.endResetModel()
+            finally:
+                self._filter_reset_in_progress = False
 
             self._active_row = new_active_row
             if self._active_row >= 0:
@@ -2980,46 +3099,32 @@ def _format_size(size: int) -> str:
 
 
 _shared_icon_provider = None
-# Extension → QIcon cache with a hard LRU cap so exotic directories with
-# thousands of unique file types don't accumulate unbounded QIcon objects.
-# 200 covers all common extensions many times over.
-_ICON_CACHE_MAX = 200
-_icon_cache: "OrderedDict[str, QIcon]"
+# Two separate LRUs so per-path lookups (extension-less files) can never evict
+# the small, hot set of type icons (folder / extension / default file).
+_ICON_CACHE_MAX = 512        # type icons; also kept as the historical name
+_PATH_ICON_CACHE_MAX = 256   # per-path icons
+_type_icon_cache: "OrderedDict[str, QIcon]" = OrderedDict()
+_path_icon_cache: "OrderedDict[str, QIcon]" = OrderedDict()
 
 
-def _icon_cache_init() -> "OrderedDict[str, QIcon]":
-    from collections import OrderedDict as _OD
-    return _OD()
-
-
-# Lazily initialise so the import of collections is deferred until first use.
-try:
-    _icon_cache  # type: ignore[used-before-def]
-except NameError:
-    from collections import OrderedDict as _OD
-    _icon_cache = _OD()
-
-
-def _icon_cache_get(key: str) -> "QIcon | None":
-    global _icon_cache
-    val = _icon_cache.get(key)
+def _lru_get(cache: "OrderedDict[str, QIcon]", key: str) -> "QIcon | None":
+    val = cache.get(key)
     if val is not None:
-        _icon_cache.move_to_end(key)
+        cache.move_to_end(key)
     return val
 
 
-def _icon_cache_set(key: str, icon: "QIcon") -> None:
-    global _icon_cache
-    _icon_cache[key] = icon
-    _icon_cache.move_to_end(key)
-    if len(_icon_cache) > _ICON_CACHE_MAX:
-        _icon_cache.popitem(last=False)
+def _lru_set(cache: "OrderedDict[str, QIcon]", key: str, icon: "QIcon", cap: int) -> None:
+    cache[key] = icon
+    cache.move_to_end(key)
+    while len(cache) > cap:
+        cache.popitem(last=False)
 
 
 def _icon_cache_clear() -> None:
-    """Clear the extension icon cache (e.g. after a theme switch)."""
-    global _icon_cache
-    _icon_cache.clear()
+    """Clear both icon caches (e.g. after a theme switch)."""
+    _type_icon_cache.clear()
+    _path_icon_cache.clear()
 
 
 def _get_icon_provider():
@@ -3031,50 +3136,43 @@ def _get_icon_provider():
 
 
 def _icon_for_entry(entry: FileEntry) -> QIcon:
-    """Return a system icon for the file entry with extension-level LRU caching."""
+    """Return a system icon for the entry; type icons and path icons are cached separately."""
     provider = _get_icon_provider()
+    from PySide6.QtCore import QFileInfo
     from PySide6.QtWidgets import QFileIconProvider
 
     if entry.is_dir:
-        cached = _icon_cache_get("__folder__")
-        if cached is not None:
-            return cached
-        ic = provider.icon(QFileIconProvider.IconType.Folder)
-        _icon_cache_set("__folder__", ic)
-        return ic
+        cached = _lru_get(_type_icon_cache, "__folder__")
+        if cached is None:
+            cached = provider.icon(QFileIconProvider.IconType.Folder)
+            _lru_set(_type_icon_cache, "__folder__", cached, _ICON_CACHE_MAX)
+        return cached
 
     ext = entry.ext
-    # For common extensions, cache by extension to avoid LaunchServices syscalls
     if ext:
-        cached = _icon_cache_get(ext)
+        # Cached by extension to avoid LaunchServices syscalls.  A null result
+        # is cached too, so unknown extensions don't re-query on every paint.
+        cached = _lru_get(_type_icon_cache, ext)
+        if cached is None:
+            cached = provider.icon(QFileInfo(f"dummy.{ext}"))
+            _lru_set(_type_icon_cache, ext, cached, _ICON_CACHE_MAX)
+        if not cached.isNull():
+            return cached
+
+    if not entry.path.startswith("vfs://"):
+        cached = _lru_get(_path_icon_cache, entry.path)
         if cached is not None:
             return cached
-        from PySide6.QtCore import QFileInfo
-        info = QFileInfo(f"dummy.{ext}")
-        ic = provider.icon(info)
+        ic = provider.icon(QFileInfo(entry.path))
         if not ic.isNull():
-            _icon_cache_set(ext, ic)
+            _lru_set(_path_icon_cache, entry.path, ic, _PATH_ICON_CACHE_MAX)
             return ic
 
-    if not entry.path.startswith("vfs://") and os.path.exists(entry.path):
-        cached = _icon_cache_get(entry.path)
-        if cached is not None:
-            return cached
-        from PySide6.QtCore import QFileInfo
-        info = QFileInfo(entry.path)
-        ic = provider.icon(info)
-        if not ic.isNull():
-            _icon_cache_set(entry.path, ic)
-            return ic
-        return ic
-
-
-    cached = _icon_cache_get("__default_file__")
-    if cached is not None:
-        return cached
-    ic = provider.icon(QFileIconProvider.IconType.File)
-    _icon_cache_set("__default_file__", ic)
-    return ic
+    cached = _lru_get(_type_icon_cache, "__default_file__")
+    if cached is None:
+        cached = provider.icon(QFileIconProvider.IconType.File)
+        _lru_set(_type_icon_cache, "__default_file__", cached, _ICON_CACHE_MAX)
+    return cached
 
 
 # Module-level thumbnail manager singleton (lazy)
@@ -3083,14 +3181,31 @@ _thumb_mgr_singleton = None
 _THUMBNAIL_ICON_SIZE = 96
 
 
-def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
-    """Return a cached thumbnail QIcon for image files, or None for non-images."""
+def _get_thumb_mgr():
+    """Return the shared ThumbnailManager (memory cache shared by all panels)."""
     global _thumb_mgr_singleton
+    if _thumb_mgr_singleton is None:
+        from .thumbnail_manager import ThumbnailManager
+        _thumb_mgr_singleton = ThumbnailManager()
+    return _thumb_mgr_singleton
+
+
+def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
+    """Return a cached thumbnail QIcon, or ``None`` (caller shows the type icon).
+
+    Never stats or decodes on the calling (GUI) thread: a cache miss queues a
+    background request keyed by the entry's known mtime; ``thumbnail_ready``
+    then triggers a repaint.  Failed decodes are not re-queued.
+    """
     if entry.is_dir:
         return None
     from .thumbnail_manager import ThumbnailManager
     if not ThumbnailManager.is_supported(entry.path):
         return None
-    if _thumb_mgr_singleton is None:
-        _thumb_mgr_singleton = ThumbnailManager()
-    return _thumb_mgr_singleton.get_thumbnail_icon(entry.path, _THUMBNAIL_ICON_SIZE)
+    mgr = _get_thumb_mgr()
+    icon = mgr.cached_icon(entry.path, _THUMBNAIL_ICON_SIZE, entry.mtime)
+    if icon is not None:
+        return icon
+    if not mgr.is_failed(entry.path, _THUMBNAIL_ICON_SIZE, entry.mtime):
+        mgr.request_async(entry.path, _THUMBNAIL_ICON_SIZE, entry.mtime)
+    return None

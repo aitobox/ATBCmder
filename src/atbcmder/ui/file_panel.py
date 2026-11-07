@@ -305,7 +305,7 @@ class FileTableView(QTableView):
 
     _FALLBACK_WIDTHS = {0: 500, 1: 60, 2: 90, 3: 140, 4: 100, 5: 100, 6: 200, 7: 40}
     _MIN_WIDTH = 24
-    _MAX_SAMPLE = 2000  # cap rows sampled for average-text-width computation
+    _MAX_SAMPLE = 500  # cap rows sampled for average-text-width computation
 
     def _on_model_about_to_reset(self) -> None:
         safe_hide_tooltip()
@@ -371,7 +371,10 @@ class FileTableView(QTableView):
     def _on_model_reset(self) -> None:
         """Re-apply column widths and restore scroll position after a directory load/filter reset."""
         self._hovered_row = -1
-        self._apply_column_widths()
+        # A quick-filter keystroke only hides rows: keep the widths fitted to
+        # the full listing instead of re-measuring every cell per keystroke.
+        if not getattr(self.model(), "filter_reset_in_progress", False):
+            self._apply_column_widths()
         if hasattr(self, "_saved_vscroll"):
             self.verticalScrollBar().setValue(self._saved_vscroll)
         if hasattr(self, "_saved_hscroll"):
@@ -395,17 +398,19 @@ class FileTableView(QTableView):
         padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
         n_rows = model.rowCount()
         step = max(1, (n_rows + self._MAX_SAMPLE - 1) // self._MAX_SAMPLE) if n_rows > self._MAX_SAMPLE else 1
+        # Skip parent directory entry ".." so it does not skew file width
+        # metrics; resolved once per row instead of once per row and column.
+        rows = [
+            row for row in range(0, n_rows, step)
+            if model.data(model.index(row, 0), Qt.ItemDataRole.DisplayRole) != ".."
+        ]
         self._auto_fitting = True
         try:
             for col in range(model.columnCount()):
                 if self.isColumnHidden(col):
                     continue
                 widths = []
-                for row in range(0, n_rows, step):
-                    # Skip parent directory entry ".." so it does not skew file width metrics
-                    name_idx = model.index(row, 0)
-                    if model.data(name_idx, Qt.ItemDataRole.DisplayRole) == "..":
-                        continue
+                for row in rows:
                     idx = model.index(row, col)
                     text = model.data(idx, Qt.ItemDataRole.DisplayRole)
                     if text:

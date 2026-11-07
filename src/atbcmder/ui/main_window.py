@@ -868,6 +868,24 @@ def _connect_worker_completion(worker: Any, slot: Any) -> None:
         worker.finished.connect(slot)
 
 
+def _sort_model_once(view, model, column: int, order: Qt.SortOrder) -> None:
+    """Update the header indicator and sort *model* exactly once.
+
+    A sorting-enabled view already calls ``model.sort`` when its indicator
+    changes, so the explicit call is only made when the indicator stays put
+    (or there is no such view).
+    """
+    header = view.horizontalHeader() if hasattr(view, "horizontalHeader") else None
+    if header is not None and view.isSortingEnabled() and (
+        header.sortIndicatorSection() != column or header.sortIndicatorOrder() != order
+    ):
+        header.setSortIndicator(column, order)  # the view re-sorts the model
+        return
+    if header is not None:
+        header.setSortIndicator(column, order)
+    model.sort(column, order)
+
+
 class MainWindow(QMainWindow):
     """
     ATBCmder main window containing menus, dual panels,
@@ -4256,11 +4274,8 @@ class MainWindow(QMainWindow):
             if model._sort_col == col_index:
                 order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
         tab = panel.current_tab()
-        if tab and hasattr(tab, "table_view") and tab.table_view:
-            header = tab.table_view.horizontalHeader()
-            if header:
-                header.setSortIndicator(col_index, order)
-        model.sort(col_index, order)
+        view = tab.table_view if tab and getattr(tab, "table_view", None) else None
+        _sort_model_once(view, model, col_index, order)
 
     def _sort_active_panel(self, col_index: int) -> None:
         self._apply_panel_sort(self.active_panel, col_index)
@@ -8509,10 +8524,7 @@ class MainWindow(QMainWindow):
                     if "descending" in canonical.casefold()
                     else Qt.SortOrder.AscendingOrder
                 )
-            model.sort(column, order)
-            view = panel.current_view()
-            if view:
-                view.horizontalHeader().setSortIndicator(column, order)
+            _sort_model_once(panel.current_view(), model, column, order)
             message = tr("Sorting applied")
         elif action_id in ("group.apply", "group.clear"):
             if action_id == "group.clear":

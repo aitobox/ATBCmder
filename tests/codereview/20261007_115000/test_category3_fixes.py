@@ -13,7 +13,7 @@ from PySide6.QtGui import QIcon, QColor
 from atbcmder.ui.universal_viewer.dialog import UniversalViewerDialog
 from atbcmder.ui.universal_viewer.text_panel import TextPanel
 from atbcmder.ui.icons import get_symbol_icon, clear_symbol_icon_cache, _symbol_icon_cache
-from atbcmder.core.fs_model import FileEntry, _icon_for_entry, _icon_cache_get, _icon_cache_clear
+from atbcmder.core.fs_model import FileEntry, _icon_for_entry, _path_icon_cache, _icon_cache_clear
 
 
 def test_universal_viewer_package_lazy_loading():
@@ -93,13 +93,13 @@ def test_fs_model_path_icon_caching(tmp_path, qapp):
     assert entry.ext == ""
     
     # Before calling _icon_for_entry, path should not be cached
-    assert _icon_cache_get(str(makefile)) is None
+    assert _path_icon_cache.get(str(makefile)) is None
     
     # Call _icon_for_entry
     ic1 = _icon_for_entry(entry)
     assert isinstance(ic1, QIcon)
     
-    # Now path should be cached in _icon_cache
-    cached_ic = _icon_cache_get(str(makefile))
+    # Now path should be cached in the per-path icon cache
+    cached_ic = _path_icon_cache.get(str(makefile))
     assert cached_ic is not None
     assert cached_ic is ic1

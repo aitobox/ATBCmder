@@ -16830,3 +16830,15 @@ msgstr ""
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr ""
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr ""

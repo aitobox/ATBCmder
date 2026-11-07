@@ -14734,3 +14734,15 @@ msgstr "Aynı İsim ve Uzantıya Sahip Olanların Tümünün Seçimini Kaldır"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Sürüm notları"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Yedek dosyası desteklenmeyen bir şifreleme gücü ayarı kullanıyor ve içe aktarılamıyor."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Kimlik bilgilerini parola olmadan dışa aktarmak açık onay gerektirir."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "State parametresi eşleşmiyor."

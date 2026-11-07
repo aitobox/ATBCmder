@@ -14379,3 +14379,15 @@ msgstr "이름과 확장자가 같은 파일 모두 선택 해제"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "릴리스 노트"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "백업 파일이 지원되지 않는 암호화 강도 설정을 사용하므로 가져올 수 없습니다."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "암호 없이 자격 증명을 내보내려면 명시적인 확인이 필요합니다."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "state 매개변수가 일치하지 않습니다."

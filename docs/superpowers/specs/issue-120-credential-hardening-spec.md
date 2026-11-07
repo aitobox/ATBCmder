@@ -43,10 +43,10 @@ Parent epic: #108 (Step 12 of 22). Scope is limited to the three findings below.
 Including LLM keys in the encrypted credential export; other epic subtasks.
 
 ## Task checklist
-- [ ] Task 1: Tests for iteration clamping and plaintext-export consent
-- [ ] Task 2: Implement clamping + `allow_plaintext` and thread consent through Config/UI
-- [ ] Task 3: Tests for LLM key keyring storage, migration, failure fallbacks
-- [ ] Task 4: Implement keyring-backed LLM keys + conftest keyring isolation
-- [ ] Task 5: Tests for escaped callback output, state-gated errors, PKCE
-- [ ] Task 6: Implement callback escaping, state gating, PKCE + worker wiring
-- [ ] Task 7: i18n for new strings in all 31 locales; full suite green
+- [x] Task 1: Tests for iteration clamping and plaintext-export consent
+- [x] Task 2: Implement clamping + `allow_plaintext` and thread consent through Config/UI
+- [x] Task 3: Tests for LLM key keyring storage, migration, failure fallbacks
+- [x] Task 4: Implement keyring-backed LLM keys + conftest keyring isolation
+- [x] Task 5: Tests for escaped callback output, state-gated errors, PKCE
+- [x] Task 6: Implement callback escaping, state gating, PKCE + worker wiring
+- [x] Task 7: i18n for new strings in all 31 locales; full suite green

@@ -14856,3 +14856,15 @@ msgstr "Desmarcar todos com o mesmo nome e extensão"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Notas da versão"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "O arquivo de backup usa uma configuração de força de criptografia não suportada e não pode ser importado."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Exportar as credenciais sem senha requer uma confirmação explícita."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "O parâmetro state não corresponde."

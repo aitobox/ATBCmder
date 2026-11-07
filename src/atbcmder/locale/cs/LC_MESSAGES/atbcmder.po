@@ -14702,3 +14702,15 @@ msgstr "Odznačit vše se stejným názvem a příponou"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Poznámky k vydání"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Záložní soubor používá nepodporované nastavení síly šifrování a nelze jej importovat."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Export přihlašovacích údajů bez hesla vyžaduje výslovné potvrzení."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Parametr state se neshoduje."

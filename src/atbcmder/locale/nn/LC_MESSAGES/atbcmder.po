@@ -14674,3 +14674,15 @@ msgstr "Avmarker alle med same namn og filending"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Versjonsmerknader"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Tryggleikskopien brukar ei krypteringsstyrke som ikkje er støtta, og kan ikkje importerast."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Eksport av påloggingsinformasjon utan passord krev uttrykkeleg stadfesting."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "State-parameteren samsvarar ikkje."

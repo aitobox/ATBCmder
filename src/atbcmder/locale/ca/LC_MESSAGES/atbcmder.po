@@ -14842,3 +14842,15 @@ msgstr "Deselecciona-ho tot amb el mateix nom i extensió"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Notes de la versió"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "El fitxer de còpia de seguretat utilitza un nivell de xifratge no compatible i no es pot importar."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Per exportar les credencials sense contrasenya cal una confirmació explícita."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "El paràmetre state no coincideix."

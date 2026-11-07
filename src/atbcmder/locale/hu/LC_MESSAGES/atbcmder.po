@@ -14801,3 +14801,15 @@ msgstr "Összes azonos nevű és kiterjesztésű kijelölésének megszüntetés
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Kiadási megjegyzések"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "A biztonsági mentés nem támogatott titkosítási erősséget használ, ezért nem importálható."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "A hitelesítő adatok jelszó nélküli exportálásához kifejezett megerősítés szükséges."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "A state paraméter nem egyezik."

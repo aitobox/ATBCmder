@@ -14824,3 +14824,15 @@ msgstr "Отмаркиране на всички със същото име и �
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "Бележки към изданието"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "Архивният файл използва неподдържана настройка за сила на шифроването и не може да бъде импортиран."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "Експортирането на идентификационни данни без парола изисква изрично потвърждение."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "Параметърът state не съвпада."

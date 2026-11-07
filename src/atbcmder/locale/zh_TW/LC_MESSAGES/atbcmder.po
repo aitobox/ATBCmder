@@ -14428,3 +14428,15 @@ msgstr "取消選取所有同名同副檔名檔案"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "版本資訊"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "此備份檔使用了不受支援的加密強度設定，無法匯入。"
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "不設密碼匯出憑證需要明確確認。"
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "state 參數不相符。"

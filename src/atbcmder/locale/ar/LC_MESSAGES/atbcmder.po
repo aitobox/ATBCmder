@@ -11859,3 +11859,15 @@ msgstr "إلغاء تحديد كل ما له نفس الاسم والامتدا�
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "ملاحظات الإصدار"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "يستخدم ملف النسخة الاحتياطية إعداد قوة تشفير غير مدعوم، ولا يمكن استيراده."
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "يتطلب تصدير بيانات الاعتماد بدون كلمة مرور تأكيدًا صريحًا."
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "معلمة الحالة (state) غير مطابقة."

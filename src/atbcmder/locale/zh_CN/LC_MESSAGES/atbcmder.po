@@ -14551,3 +14551,15 @@ msgstr "取消选择所有同名同扩展名文件"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "发行说明"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "该备份文件使用了不受支持的加密强度设置，无法导入。"
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "不设密码导出凭据需要明确确认。"
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "state 参数不匹配。"

@@ -14391,3 +14391,15 @@ msgstr "同名・同一拡張子のファイルの選択をすべて解除"
 #: src/atbcmder/core/commands
 msgid "Release Notes"
 msgstr "リリースノート"
+
+#: src/atbcmder/core/commands
+msgid "The backup file uses an unsupported encryption strength setting and cannot be imported."
+msgstr "このバックアップファイルはサポートされていない暗号化強度の設定を使用しているため、インポートできません。"
+
+#: src/atbcmder/core/commands
+msgid "Exporting credentials without a password requires explicit confirmation."
+msgstr "パスワードなしで認証情報をエクスポートするには、明示的な確認が必要です。"
+
+#: src/atbcmder/core/commands
+msgid "State parameter did not match."
+msgstr "state パラメーターが一致しません。"

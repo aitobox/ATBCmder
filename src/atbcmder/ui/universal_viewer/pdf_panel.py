@@ -20,7 +20,7 @@ from .base_panel import BaseViewerPanel
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
@@ -617,7 +617,7 @@ class PdfPanel(BaseViewerPanel):
             self.search_count_lbl.setText(tr("No matches"))
             self.search_results_list.clear()
         else:
-            self.search_count_lbl.setText(tr("%d matches") % count)
+            self.search_count_lbl.setText(safe_tr("%d matches", count))
             self._populate_search_results_list(query, count)
 
     def _populate_search_results_list(self, query: str, count: int) -> None:

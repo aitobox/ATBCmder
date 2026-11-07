@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
@@ -188,14 +188,14 @@ class CopyMoveWorker(BaseTransferWorker):
             # Never delete a destination that is, contains, or lies inside the source.
             if self._paths_overlap(src, dest):
                 self._errors.append(
-                    tr("Cannot overwrite directory '%s': it overlaps the source '%s'") % (dest, src)
+                    safe_tr("Cannot overwrite directory '%s': it overlaps the source '%s'", dest, src)
                 )
                 return False, False
             # Delete the entire destination directory before copying.
             try:
                 shutil.rmtree(dest)
             except OSError as exc:
-                self._errors.append(tr("Cannot remove directory '%s': %s") % (dest, exc))
+                self._errors.append(safe_tr("Cannot remove directory '%s': %s", dest, exc))
                 return False, False
             return True, False
 
@@ -249,7 +249,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         dest = auto_rename_target(dest)
                         return True, dest
                     else:
-                        self._errors.append(tr("Cannot copy file '%s' onto itself") % src)
+                        self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
                         return False, dest
                 else:
                     return False, dest
@@ -282,7 +282,7 @@ class CopyMoveWorker(BaseTransferWorker):
             try:
                 os.rename(dest, auto_rename_target(dest))
             except OSError as exc:
-                self._errors.append(tr("Cannot rename existing target '%s': %s") % (dest, exc))
+                self._errors.append(safe_tr("Cannot rename existing target '%s': %s", dest, exc))
                 return False, dest
             return True, dest
 
@@ -439,7 +439,7 @@ class CopyMoveWorker(BaseTransferWorker):
         # Prevent truncating if src and dest are the same file
         try:
             if os.path.exists(dest) and os.path.samefile(src, dest):
-                self._errors.append(tr("Cannot copy file '%s' onto itself") % src)
+                self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
                 return
         except OSError:
             pass
@@ -508,13 +508,13 @@ class CopyMoveWorker(BaseTransferWorker):
         try:
             shutil.copystat(src, dest)
         except OSError as exc:
-            self._report_attr_error(tr("Failed to set properties for '%s': %s") % (dest, exc))
+            self._report_attr_error(safe_tr("Failed to set properties for '%s': %s", dest, exc))
         if not self._options.copy_date_time:
             try:
                 now = time.time()
                 os.utime(dest, (now, now))
             except OSError as exc:
-                self._report_attr_error(tr("Failed to set time for '%s': %s") % (dest, exc))
+                self._report_attr_error(safe_tr("Failed to set time for '%s': %s", dest, exc))
 
         # Copy macOS extended attributes (Finder tags, comments, quarantine, etc.)
         if self._options.copy_attributes:
@@ -522,7 +522,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 from atbcmder.platform.macos_xattr import copy_xattrs
                 copy_xattrs(src, dest)
             except Exception as exc:
-                self._report_attr_error(tr("Failed to copy attributes for '%s': %s") % (dest, exc))
+                self._report_attr_error(safe_tr("Failed to copy attributes for '%s': %s", dest, exc))
 
         # Copy ownership (UID/GID) — usually requires root; silently skip on failure if skip mode.
         if self._options.copy_ownership:
@@ -530,7 +530,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 st = os.stat(src)
                 os.chown(dest, st.st_uid, st.st_gid)
             except (OSError, PermissionError) as exc:
-                self._report_attr_error(tr("Failed to copy ownership for '%s': %s") % (dest, exc))
+                self._report_attr_error(safe_tr("Failed to copy ownership for '%s': %s", dest, exc))
 
         # Drop readonly flag on the destination if requested.
         if self._options.drop_readonly:
@@ -538,7 +538,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 mode = os.stat(dest).st_mode
                 os.chmod(dest, mode | stat.S_IWUSR)
             except OSError as exc:
-                self._report_attr_error(tr("Failed to drop readonly flag for '%s': %s") % (dest, exc))
+                self._report_attr_error(safe_tr("Failed to drop readonly flag for '%s': %s", dest, exc))
 
     def _copy_or_move_recursive(self, src: str, dest: str, is_move: bool) -> None:
         if self._check_pause_and_cancel():
@@ -561,7 +561,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 if self._destinations is None and (os.path.exists(dest) or os.path.islink(dest)):
                     if os.path.isdir(dest) and not os.path.islink(dest):
                         self._errors.append(
-                            tr("Cannot replace directory '%s' with a symbolic link") % dest
+                            safe_tr("Cannot replace directory '%s' with a symbolic link", dest)
                         )
                         return
                     should_copy, dest = self._handle_conflict(src, dest)
@@ -580,7 +580,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     if is_move:
                         os.unlink(src)
             except Exception as exc:
-                self._errors.append(tr("Failed to process symlink '%s': %s") % (src, exc))
+                self._errors.append(safe_tr("Failed to process symlink '%s': %s", src, exc))
 
         elif os.path.islink(src) and follow:
             # Follow the link: copy the real target file/dir content.
@@ -590,10 +590,10 @@ class CopyMoveWorker(BaseTransferWorker):
                     st = os.stat(real_src)
                     key = (st.st_dev, st.st_ino)
                 except OSError as exc:
-                    self._errors.append(tr("Cannot read directory '%s': %s") % (src, exc))
+                    self._errors.append(safe_tr("Cannot read directory '%s': %s", src, exc))
                     return
                 if key in self._link_stack:
-                    self._errors.append(tr("Symbolic link cycle detected, skipping '%s'") % src)
+                    self._errors.append(safe_tr("Symbolic link cycle detected, skipping '%s'", src))
                     return
                 self._link_stack.add(key)
                 try:
@@ -606,7 +606,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     try:
                         os.unlink(src)
                     except OSError as exc:
-                        self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
+                        self._errors.append(safe_tr("Failed to remove source file '%s': %s", src, exc))
             else:
                 if self._destinations is None:
                     should_copy, dest = self._handle_conflict(src, dest)
@@ -641,7 +641,7 @@ class CopyMoveWorker(BaseTransferWorker):
             dest_real = os.path.realpath(dest)
             if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
                     or (os.path.exists(dest) and os.path.samefile(src, dest))):
-                self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
+                self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
                 return
 
             # Resolve directory conflict if dest already exists
@@ -653,7 +653,7 @@ class CopyMoveWorker(BaseTransferWorker):
             try:
                 entries = list(os.scandir(src))
             except OSError as exc:
-                self._errors.append(tr("Cannot read directory '%s': %s") % (src, exc))
+                self._errors.append(safe_tr("Cannot read directory '%s': %s", src, exc))
                 return
 
             if self._options.exclude_empty_dirs:
@@ -674,14 +674,14 @@ class CopyMoveWorker(BaseTransferWorker):
                 try:
                     os.makedirs(dest, exist_ok=self._destinations is None)
                 except OSError as exc:
-                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
+                    self._errors.append(safe_tr("Cannot create directory '%s': %s", dest, exc))
                     return
             else:
                 # Always create the destination directory
                 try:
                     os.makedirs(dest, exist_ok=self._destinations is None)
                 except OSError as exc:
-                    self._errors.append(tr("Cannot create directory '%s': %s") % (dest, exc))
+                    self._errors.append(safe_tr("Cannot create directory '%s': %s", dest, exc))
                     return
 
             for entry in entries:
@@ -691,7 +691,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 try:
                     self._copy_or_move_recursive(entry.path, child_dest, is_move)
                 except Exception as exc:
-                    self._errors.append(tr("Failed to process '%s': %s") % (entry.path, exc))
+                    self._errors.append(safe_tr("Failed to process '%s': %s", entry.path, exc))
 
             if is_move and not self._cancelled:
                 try:
@@ -748,11 +748,11 @@ class CopyMoveWorker(BaseTransferWorker):
                                 os.chmod(src, stat.S_IWUSR | stat.S_IRUSR)
                                 os.unlink(src)
                             except OSError as exc:
-                                self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
+                                self._errors.append(safe_tr("Failed to remove source file '%s': %s", src, exc))
                         except OSError as exc:
-                            self._errors.append(tr("Failed to remove source file '%s': %s") % (src, exc))
+                            self._errors.append(safe_tr("Failed to remove source file '%s': %s", src, exc))
             except Exception as exc:
-                self._errors.append(tr("Failed to copy '%s': %s") % (src, exc))
+                self._errors.append(safe_tr("Failed to copy '%s': %s", src, exc))
 
     def _collect_verify_pairs(self, sources: list[str], dest_dir: str) -> list[tuple[str, str]]:
         """Collect (src, dest) pairs for regular files that were copied.
@@ -831,9 +831,9 @@ class CopyMoveWorker(BaseTransferWorker):
         if mismatches:
             msg = tr("Verify failed: ") + ", ".join(mismatches[:20])
             if len(mismatches) > 20:
-                msg += " " + (tr("... and %d more") % (len(mismatches) - 20))
+                msg += " " + (safe_tr("... and %d more", len(mismatches) - 20))
             return False, msg
-        return True, tr("Verified %d file pair(s)") % len(pairs)
+        return True, safe_tr("Verified %d file pair(s)", len(pairs))
 
     def run(self) -> None:
         self._paused = False
@@ -863,7 +863,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     if disk.free < self._total_bytes:
                         self.finished.emit(
                             False,
-                            tr("Insufficient space: need %d bytes, have %d bytes") % (self._total_bytes, disk.free),
+                            safe_tr("Insufficient space: need %d bytes, have %d bytes", self._total_bytes, disk.free),
                         )
                         return
                 except OSError:
@@ -891,7 +891,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     dest_real = os.path.realpath(dest)
                     if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
                             or (os.path.exists(dest) and os.path.samefile(src, dest))):
-                        self._errors.append(tr("Cannot copy directory '%s' into itself or a subdirectory of itself") % src)
+                        self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
                         continue
 
                     # Fast path for directory move when destination does not exist
@@ -958,11 +958,11 @@ class CopyMoveWorker(BaseTransferWorker):
         if errors:
             msg = "\n".join(errors[:10])
             if len(errors) > 10:
-                msg += "\n" + tr("... and %d more errors") % (len(errors) - 10)
+                msg += "\n" + safe_tr("... and %d more errors", len(errors) - 10)
             self.finished.emit(False, msg)
         else:
             op = tr("Moved") if self._move else tr("Copied")
-            self.finished.emit(True, tr("%s %d item(s)") % (op, self._files_copied))
+            self.finished.emit(True, safe_tr("%s %d item(s)", op, self._files_copied))
 
 
 class DeleteWorker(QThread):
@@ -1118,7 +1118,7 @@ class DeleteWorker(QThread):
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
         else:
-            self.finished.emit(True, tr("Deleted %d item(s)") % total)
+            self.finished.emit(True, safe_tr("Deleted %d item(s)", total))
 
 
     @staticmethod
@@ -1190,7 +1190,7 @@ class WipeWorker(QThread):
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
         else:
-            self.finished.emit(True, tr("Wiped %d item(s)") % total)
+            self.finished.emit(True, safe_tr("Wiped %d item(s)", total))
 
 
 def wipe_path(path: str, passes: int = 3, cancelled: Callable[[], bool] | None = None) -> None:
@@ -1285,7 +1285,7 @@ def make_directory(path: str) -> FileOpResult:
             [LogCategory.DIRECTORY_OPERATIONS],
             LogStatus.ERROR,
         )
-        return FileOpResult(False, tr("Already exists: %s") % path)
+        return FileOpResult(False, safe_tr("Already exists: %s", path))
     except OSError as e:
         log_operation(
             f"Create directory {path}: {e}",
@@ -1312,7 +1312,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
                 [LogCategory.COPY_MOVE_LINK],
                 LogStatus.ERROR,
             )
-            return FileOpResult(False, tr("File already exists: %s") % new)
+            return FileOpResult(False, safe_tr("File already exists: %s", new))
         try:
             old_url = parse_vfs_url(old)
             new_url = parse_vfs_url(new)
@@ -1365,7 +1365,7 @@ def rename_file(old: str, new: str) -> FileOpResult:
                     [LogCategory.COPY_MOVE_LINK],
                     LogStatus.ERROR,
                 )
-                return FileOpResult(False, tr("File already exists: %s") % new)
+                return FileOpResult(False, safe_tr("File already exists: %s", new))
         except OSError:
             pass
 
@@ -1678,7 +1678,7 @@ class VFSDeleteWorker(QThread):
                         last_detail = str(fb_ex)
 
                 if not deleted:
-                    msg = tr("Failed to delete %s") % path
+                    msg = safe_tr("Failed to delete %s", path)
                     if last_detail:
                         msg = f"{msg}: {last_detail}"
                     errors.append(msg)
@@ -1690,7 +1690,7 @@ class VFSDeleteWorker(QThread):
             if errors:
                 self.finished.emit(False, "\n".join(errors))
             else:
-                self.finished.emit(True, tr("Deleted %d item(s)") % total)
+                self.finished.emit(True, safe_tr("Deleted %d item(s)", total))
         except Exception as outer_err:
             logger.error("VFSDeleteWorker outer exception: %s", outer_err, exc_info=True)
             self.finished.emit(False, str(outer_err))

@@ -16842,3 +16842,75 @@ msgstr ""
 #: src/atbcmder/core/commands
 msgid "State parameter did not match."
 msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization; item preserved at %s"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s; item preserved at %s"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s is outside its synchronization root"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s: entry changed while it was being compared"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced after comparison"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced before staging"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Invalid path component in %s"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during cleanup"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed type during synchronization"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed after comparison"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared after comparison"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared during synchronization"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s has no captured source snapshot"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s appeared after comparison and was not reviewed"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[File '%s' exceeds maximum diff size limit]"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[Truncated: Exceeded %d lines limit]"
+msgstr ""
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Styles: %s"
+msgstr ""

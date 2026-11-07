@@ -20,7 +20,7 @@ from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
@@ -166,7 +166,7 @@ def stream_copy_file(
     elif src_fs is dst_fs and posixpath.normpath(src_path.strip("/")) == posixpath.normpath(dst_path.strip("/")):
         is_same_file = True
     if is_same_file:
-        raise OSError(tr("Cannot copy file '%s' onto itself") % src_path)
+        raise OSError(safe_tr("Cannot copy file '%s' onto itself", src_path))
 
     # Local destinations are written to a sibling temp file and atomically
     # swapped in, so a mid-copy failure never destroys an existing target.
@@ -487,7 +487,7 @@ class StreamCopyWorker(BaseTransferWorker):
                     if src_fs.isdir(clean_src) and self._is_self_or_descendant(
                         src_fs, clean_src, dst_fs, target_item_path,
                     ):
-                        msg = tr('Cannot move folder "%s" into itself.') % item_name
+                        msg = safe_tr('Cannot move folder "%s" into itself.', item_name)
                         self.operation_failed.emit(msg)
                         self.operation_completed.emit(False, msg)
                         self.finished.emit(False, msg)
@@ -635,8 +635,7 @@ class StreamCopyWorker(BaseTransferWorker):
                             self._remove_moved_sources(src_fs, moved_files, walked_dirs)
                             if _copy_errors:
                                 self.operation_failed.emit(
-                                    tr("%d file(s) could not be moved and remain in the source folder.")
-                                    % _copy_errors
+                                    safe_tr("%d file(s) could not be moved and remain in the source folder.", _copy_errors)
                                 )
                 else:
                     raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), clean_src)

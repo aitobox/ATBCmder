@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QSplitter, QListWidgetItem, QWidget
 )
 
-from ..core.i18n import ntr, tr
+from ..core.i18n import ntr, safe_tr, tr
 from ..core.search_backends import (
     BaseSearchWorker,
     DeepScanWorker,
@@ -288,7 +288,7 @@ class SearchDialog(QDialog):
             self.search_btn.setText(tr("&Start Search"))
             self.deep_scan_btn.setEnabled(True)
             self.feed_to_listbox_btn.setEnabled(False)
-            self.status_label.setText(tr("Directory not found: %s") % (start_dir or "''"))
+            self.status_label.setText(safe_tr("Directory not found: %s", start_dir or "''"))
             return
         
         is_regex = self.regex_cb.isChecked()
@@ -311,7 +311,7 @@ class SearchDialog(QDialog):
                 self.search_btn.setText(tr("&Start Search"))
                 self.deep_scan_btn.setEnabled(True)
                 self.feed_to_listbox_btn.setEnabled(False)
-                self.status_label.setText(tr("Invalid regular expression: %s") % err)
+                self.status_label.setText(safe_tr("Invalid regular expression: %s", err))
                 return
 
         self.results_list.setUpdatesEnabled(False)
@@ -353,7 +353,7 @@ class SearchDialog(QDialog):
         if not self._is_searching:
             return
         if self._found_filepaths:
-            self.status_label.setText(f"{msg} ({tr('Found %d item(s)...') % len(self._found_filepaths)})")
+            self.status_label.setText(f"{msg} ({safe_tr('Found %d item(s)...', len(self._found_filepaths))})")
         else:
             self.status_label.setText(msg)
 
@@ -404,7 +404,7 @@ class SearchDialog(QDialog):
         now = time.time()
         if now - self._last_status_update >= 0.1:
             self.status_label.setText(
-                tr("Found %d item(s)...") % len(self._found_filepaths)
+                safe_tr("Found %d item(s)...", len(self._found_filepaths))
             )
             self._last_status_update = now
             QCoreApplication.processEvents()
@@ -424,7 +424,7 @@ class SearchDialog(QDialog):
         noun = ntr("file", "files", count)
         if cancelled:
             self.status_label.setText(
-                tr("Search stopped. %d %s found.") % (count, noun)
+                safe_tr("Search stopped. %d %s found.", count, noun)
             )
         elif count == 0 and isinstance(self.worker, SpotlightSearchWorker):
             self.status_label.setText(
@@ -432,7 +432,7 @@ class SearchDialog(QDialog):
             )
         else:
             self.status_label.setText(
-                tr("Search finished. %d %s found.") % (count, noun)
+                safe_tr("Search finished. %d %s found.", count, noun)
             )
 
     def _get_selected_filepath(self) -> str | None:

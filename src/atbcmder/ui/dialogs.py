@@ -202,11 +202,11 @@ class FileOpProgressDialog(QDialog):
         self.bg_btn.setVisible(enabled)
 
     def update_progress(self, current_file: str, value: int, total: int) -> None:
-        self.file_label.setText(tr("Processing: %s") % current_file)
+        self.file_label.setText(safe_tr("Processing: %s", current_file))
         if total > 0:
             percentage = int((value / total) * 100)
             self.progress_bar.setValue(percentage)
-            self.status_label.setText(tr("%d of %d files completed.") % (value, total))
+            self.status_label.setText(safe_tr("%d of %d files completed.", value, total))
         else:
             self.progress_bar.setRange(0, 0)  # Indeterminate
 
@@ -220,28 +220,26 @@ class FileOpProgressDialog(QDialog):
         speed_bps: float,
         eta_seconds: float
     ) -> None:
-        self.file_label.setText(tr("Processing: %s") % current_file)
+        self.file_label.setText(safe_tr("Processing: %s", current_file))
         if bytes_total > 0:
             percentage = min(100, int((bytes_done / bytes_total) * 100))
             self.progress_bar.setValue(percentage)
             self.status_label.setText(
-                tr("%d of %d files completed (%s of %s)") % (
-                    files_done, files_total, self._format_size(bytes_done), self._format_size(bytes_total)
-                )
+                safe_tr("%d of %d files completed (%s of %s)", files_done, files_total, self._format_size(bytes_done), self._format_size(bytes_total))
             )
         else:
             self.progress_bar.setValue(0)
-            self.status_label.setText(tr("%d of %d files completed.") % (files_done, files_total))
+            self.status_label.setText(safe_tr("%d of %d files completed.", files_done, files_total))
 
         # Format speed
         if speed_bps > 0:
-            self.speed_label.setText(tr("Speed: %s/s") % self._format_size(speed_bps))
+            self.speed_label.setText(safe_tr("Speed: %s/s", self._format_size(speed_bps)))
         else:
             self.speed_label.setText(tr("Speed: --"))
 
         # Format ETA
         if eta_seconds > 0:
-            self.eta_label.setText(tr("ETA: %s") % self._format_time(eta_seconds))
+            self.eta_label.setText(safe_tr("ETA: %s", self._format_time(eta_seconds)))
         else:
             self.eta_label.setText(tr("ETA: --"))
 
@@ -318,8 +316,8 @@ class DirConflictDialog(QDialog):
 
         msg = (
             tr("<b>The destination directory already exists.</b><br><br>")
-            + tr("<b>Source:</b> %s<br>") % self._src
-            + tr("<b>Destination:</b> %s<br><br>") % self._dest
+            + safe_tr("<b>Source:</b> %s<br>", self._src)
+            + safe_tr("<b>Destination:</b> %s<br><br>", self._dest)
             + tr("How do you want to handle this?")
         )
         label = QLabel(msg, self)
@@ -448,10 +446,10 @@ class OverwriteDialog(QDialog):
 
         return (
             tr("<b>File already exists at the destination.</b><br><br>")
-            + tr("<b>Source:</b> %s<br>") % self._src
-            + tr("<b>Source info:</b> %s<br><br>") % src_info
-            + tr("<b>Destination:</b> %s<br>") % self._dest
-            + tr("<b>Destination info:</b> %s<br><br>") % dest_info
+            + safe_tr("<b>Source:</b> %s<br>", self._src)
+            + safe_tr("<b>Source info:</b> %s<br><br>", src_info)
+            + safe_tr("<b>Destination:</b> %s<br>", self._dest)
+            + safe_tr("<b>Destination info:</b> %s<br><br>", dest_info)
             + tr("Would you like to overwrite it?")
         )
 

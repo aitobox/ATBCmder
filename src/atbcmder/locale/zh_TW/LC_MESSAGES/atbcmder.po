@@ -14440,3 +14440,75 @@ msgstr "不設密碼匯出憑證需要明確確認。"
 #: src/atbcmder/core/commands
 msgid "State parameter did not match."
 msgstr "state 參數不相符。"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization; item preserved at %s"
+msgstr "%s 在同步期間發生變更；該項目已保留於 %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s; item preserved at %s"
+msgstr "%s；該項目已保留於 %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s is outside its synchronization root"
+msgstr "%s 超出其同步根目錄的範圍"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s: entry changed while it was being compared"
+msgstr "%s：此項目在比較期間發生變更"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced after comparison"
+msgstr "%s 在比較後已被取代"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced before staging"
+msgstr "%s 在暫存前已被取代"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Invalid path component in %s"
+msgstr "%s 中含有無效的路徑元件"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during cleanup"
+msgstr "%s 在清理期間發生變更"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed type during synchronization"
+msgstr "%s 在同步期間變更了類型"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed after comparison"
+msgstr "%s 在比較後發生變更"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization"
+msgstr "%s 在同步期間發生變更"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared after comparison"
+msgstr "%s 在比較後消失了"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared during synchronization"
+msgstr "%s 在同步期間消失了"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s has no captured source snapshot"
+msgstr "%s 沒有已擷取的來源快照"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s appeared after comparison and was not reviewed"
+msgstr "%s 在比較後才出現，尚未經過檢閱"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[File '%s' exceeds maximum diff size limit]"
+msgstr "[檔案「%s」超出差異比較的大小上限]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[Truncated: Exceeded %d lines limit]"
+msgstr "[已截斷：超出 %d 行上限]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Styles: %s"
+msgstr "樣式：%s"

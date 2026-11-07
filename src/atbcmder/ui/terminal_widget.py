@@ -27,7 +27,7 @@ from PySide6.QtGui import QFont, QTextCharFormat, QColor, QKeyEvent
 from PySide6.QtWidgets import (QPlainTextEdit, QWidget, QVBoxLayout,
                                 QHBoxLayout, QPushButton, QLabel)
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 
 # ANSI escape code regex (basic)
@@ -134,7 +134,7 @@ class TerminalWidget(QWidget):
             self._display.append_output(bytes(data))
 
     def _on_finished(self, exit_code: int, exit_status: int) -> None:
-        self._display.appendPlainText(tr("\n[Process exited with code %d]") % exit_code)
+        self._display.appendPlainText(safe_tr("\n[Process exited with code %d]", exit_code))
         self._process = None
 
     def send_input(self, text: str) -> None:

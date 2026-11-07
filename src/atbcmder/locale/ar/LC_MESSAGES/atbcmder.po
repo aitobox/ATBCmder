@@ -11871,3 +11871,75 @@ msgstr "يتطلب تصدير بيانات الاعتماد بدون كلمة م
 #: src/atbcmder/core/commands
 msgid "State parameter did not match."
 msgstr "معلمة الحالة (state) غير مطابقة."
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization; item preserved at %s"
+msgstr "تغيّر %s أثناء المزامنة؛ تم الاحتفاظ بالعنصر في %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s; item preserved at %s"
+msgstr "%s؛ تم الاحتفاظ بالعنصر في %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s is outside its synchronization root"
+msgstr "%s خارج جذر المزامنة الخاص به"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s: entry changed while it was being compared"
+msgstr "%s: تغيّر الإدخال أثناء المقارنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced after comparison"
+msgstr "تم استبدال %s بعد المقارنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s was replaced before staging"
+msgstr "تم استبدال %s قبل التجهيز"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Invalid path component in %s"
+msgstr "مكوّن مسار غير صالح في %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during cleanup"
+msgstr "تغيّر %s أثناء التنظيف"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed type during synchronization"
+msgstr "تغيّر نوع %s أثناء المزامنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed after comparison"
+msgstr "تغيّر %s بعد المقارنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s changed during synchronization"
+msgstr "تغيّر %s أثناء المزامنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared after comparison"
+msgstr "اختفى %s بعد المقارنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s disappeared during synchronization"
+msgstr "اختفى %s أثناء المزامنة"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s has no captured source snapshot"
+msgstr "لا توجد لقطة مصدر ملتقطة لـ %s"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "%s appeared after comparison and was not reviewed"
+msgstr "ظهر %s بعد المقارنة ولم تتم مراجعته"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[File '%s' exceeds maximum diff size limit]"
+msgstr "[الملف '%s' يتجاوز الحد الأقصى لحجم المقارنة]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "[Truncated: Exceeded %d lines limit]"
+msgstr "[مقتطع: تم تجاوز حد %d سطر]"
+
+#: src/atbcmder/ui/sync_dirs_dlg.py src/atbcmder/core/differ.py src/atbcmder/ui/universal_viewer/font_panel.py
+msgid "Styles: %s"
+msgstr "الأنماط: %s"

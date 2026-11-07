@@ -14,7 +14,7 @@ import subprocess
 import time
 from PySide6.QtCore import QThread, Signal
 
-from .i18n import tr
+from .i18n import safe_tr, tr
 
 
 class BaseSearchWorker(QThread):
@@ -92,7 +92,7 @@ class DeepScanWorker(BaseSearchWorker):
         now = datetime.datetime.now()
 
         if not os.path.isdir(self.start_dir):
-            self.progress.emit(tr("Directory not found: %s") % self.start_dir)
+            self.progress.emit(safe_tr("Directory not found: %s", self.start_dir))
             self.finished_search.emit(0, False)
             return
 
@@ -102,7 +102,7 @@ class DeepScanWorker(BaseSearchWorker):
             if self.is_regex:
                 regex, err = compile_search_regex(self.pattern)
                 if err:
-                    self.progress.emit(tr("Invalid regular expression: %s") % err)
+                    self.progress.emit(safe_tr("Invalid regular expression: %s", err))
                     self.finished_search.emit(0, False)
                     return
             else:
@@ -120,7 +120,7 @@ class DeepScanWorker(BaseSearchWorker):
                 
             now_time = time.time()
             if now_time - last_progress_time >= 0.15:
-                self.progress.emit(tr("Scanning: %s") % root)
+                self.progress.emit(safe_tr("Scanning: %s", root))
                 last_progress_time = now_time
             
             # If content_text is empty, match both files and directories
@@ -228,7 +228,7 @@ class SpotlightSearchWorker(BaseSearchWorker):
             return
 
         if not os.path.isdir(self.start_dir):
-            self.progress.emit(tr("Directory not found: %s") % self.start_dir)
+            self.progress.emit(safe_tr("Directory not found: %s", self.start_dir))
             self.finished_search.emit(0, False)
             return
 
@@ -238,7 +238,7 @@ class SpotlightSearchWorker(BaseSearchWorker):
         if self.is_regex:
             regex, err = compile_search_regex(self.pattern)
             if err:
-                self.progress.emit(tr("Invalid regular expression: %s") % err)
+                self.progress.emit(safe_tr("Invalid regular expression: %s", err))
                 self.finished_search.emit(0, False)
                 return
 

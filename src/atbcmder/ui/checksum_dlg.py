@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QFileDialog, QDialogButtonBox
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 # Checksum-file extension -> algorithm name ("crc32" is handled via zlib, not hashlib).
 _EXT_ALGORITHMS = {
@@ -254,7 +254,7 @@ class ChecksumDialog(QDialog):
         self.worker.start()
 
     def _on_progress(self, filename: str, idx: int, total: int) -> None:
-        self.status_label.setText(tr("Hashing: %s") % filename)
+        self.status_label.setText(safe_tr("Hashing: %s", filename))
         if total > 0:
             self.progress_bar.setValue(int((idx / total) * 100))
 
@@ -280,7 +280,7 @@ class ChecksumDialog(QDialog):
     def _on_save(self) -> None:
         algo = self.algo_combo.currentText().lower()
         filepath, _ = QFileDialog.getSaveFileName(
-            self, tr("Save Checksums"), "", tr("Checksum Files (*.%s)") % algo
+            self, tr("Save Checksums"), "", safe_tr("Checksum Files (*.%s)", algo)
         )
         if filepath:
             try:
@@ -308,7 +308,7 @@ class ChecksumDialog(QDialog):
             return
 
         if not entries:
-            self.status_label.setText(tr("Verification complete: %d passed, %d failed.") % (0, 0))
+            self.status_label.setText(safe_tr("Verification complete: %d passed, %d failed.", 0, 0))
             return
 
         self.start_btn.setEnabled(False)
@@ -330,7 +330,7 @@ class ChecksumDialog(QDialog):
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
         self.status_label.setText(
-            tr("Verification complete: %d passed, %d failed.") % (passed, failed)
+            safe_tr("Verification complete: %d passed, %d failed.", passed, failed)
         )
 
     def done(self, result: int) -> None:

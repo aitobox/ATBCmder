@@ -23,7 +23,7 @@ try:
 except ImportError:
     HAS_KEYRING = False
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 logger = logging.getLogger(__name__)
 
@@ -320,7 +320,7 @@ class CloudAuthManager:
                 self._save_all_tokens(tokens)
             except Exception as ex:
                 raise RuntimeError(
-                    tr("Failed to save cloud token to keyring: %s") % ex
+                    safe_tr("Failed to save cloud token to keyring: %s", ex)
                 ) from ex
 
     def load_tokens(self, provider: str, account_id: str) -> Optional[str]:
@@ -496,8 +496,7 @@ class CloudAuthManager:
 
         if is_placeholder_credential(client_id):
             raise ValueError(
-                tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID in settings or environment.")
-                % provider
+                safe_tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID in settings or environment.", provider)
             )
 
         if provider == "gdrive":
@@ -549,8 +548,7 @@ class CloudAuthManager:
 
         if is_placeholder_credential(client_id):
             raise ValueError(
-                tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID.")
-                % provider
+                safe_tr("OAuth Client ID is not configured for %s. Please provide a valid Client ID.", provider)
             )
 
         if provider == "gdrive":

@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QPushButton, QLabel, QLineEdit, QMessageBox, QCheckBox
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from .highlighter import CodeHighlighter
 
 
@@ -26,7 +26,7 @@ class ViewerDialog(QMainWindow):
         warnings.warn("ViewerDialog is deprecated, use UniversalViewerDialog", DeprecationWarning, stacklevel=2)
         super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
-        self.setWindowTitle(tr("View - %s") % os.path.basename(filepath))
+        self.setWindowTitle(safe_tr("View - %s", os.path.basename(filepath)))
         self.resize(700, 500)
 
         central = QWidget(self)
@@ -86,7 +86,7 @@ class ViewerDialog(QMainWindow):
             super().keyPressEvent(event)
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("View - %s") % os.path.basename(self.filepath))
+        self.setWindowTitle(safe_tr("View - %s", os.path.basename(self.filepath)))
         self.search_input.setPlaceholderText(tr("Find text..."))
         self.find_btn.setText(tr("Find Next"))
         self.hex_toggle.setText(tr("Hex View"))
@@ -117,7 +117,7 @@ class ViewerDialog(QMainWindow):
                 content = raw.decode(codec, errors="replace")
                 self.text_edit.setPlainText(content)
         except OSError as e:
-            QMessageBox.critical(self, tr("Error"), tr("Could not load file:\n%s") % str(e))
+            QMessageBox.critical(self, tr("Error"), safe_tr("Could not load file:\n%s", str(e)))
             self.close()
 
     def _find_text(self) -> None:
@@ -134,7 +134,7 @@ class ViewerDialog(QMainWindow):
             self.text_edit.setTextCursor(cursor)
             found = self.text_edit.find(text)
             if not found:
-                QMessageBox.information(self, tr("Search"), tr("Text '%s' not found.") % text)
+                QMessageBox.information(self, tr("Search"), safe_tr("Text '%s' not found.", text))
 
     def closeEvent(self, event) -> None:
         super().closeEvent(event)

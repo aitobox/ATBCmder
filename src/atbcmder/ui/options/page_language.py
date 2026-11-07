@@ -9,6 +9,7 @@ from PySide6.QtCore import Qt
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import (list_available_languages, tr, detect_system_language,
                                   get_language_display_name)
+from atbcmder.core.i18n import safe_tr
 
 
 class LanguageComboBox(QComboBox):
@@ -118,10 +119,10 @@ class LanguagePage(BaseOptionsPage):
             display_sys_lang = get_language_display_name(sys_lang)
             if sys_lang in avail or lang_base in avail:
                 self._lang_hint.setStyleSheet("color: #2196F3; font-weight: bold;")
-                self._lang_hint.setText(tr("Detected system language: %s") % display_sys_lang)
+                self._lang_hint.setText(safe_tr("Detected system language: %s", display_sys_lang))
             else:
                 self._lang_hint.setStyleSheet("color: #FF9800; font-weight: bold;")
-                self._lang_hint.setText(tr("Your system language (%s) is not supported — displaying in English") % display_sys_lang)
+                self._lang_hint.setText(safe_tr("Your system language (%s) is not supported — displaying in English", display_sys_lang))
             self._lang_hint.show()
         else:
             self._lang_hint.hide()

@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 
 import importlib
 
-from atbcmder.core.i18n import on_language_changed, tr
+from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
 from .base_panel import BaseViewerPanel
@@ -281,9 +281,9 @@ class UniversalViewerDialog(QMainWindow):
         if self.navigator.total_files > 1:
             idx = self.navigator.current_index + 1
             total = self.navigator.total_files
-            self.setWindowTitle(tr("View - %s (%d/%d)") % (filename, idx, total))
+            self.setWindowTitle(safe_tr("View - %s (%d/%d)", filename, idx, total))
         else:
-            self.setWindowTitle(tr("View - %s") % filename)
+            self.setWindowTitle(safe_tr("View - %s", filename))
 
     def _update_nav_actions(self) -> None:
         """Enable or disable previous/next file buttons based on navigator boundaries."""

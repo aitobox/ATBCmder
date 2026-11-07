@@ -266,10 +266,10 @@ class TextPanel(BaseViewerPanel):
         self.nav_layout.setContentsMargins(6, 4, 6, 4)
         self.nav_layout.setSpacing(8)
 
-        self.prev_btn = QPushButton(self.tr("⏪ Prev 1MB"), self.nav_widget)
+        self.prev_btn = QPushButton(tr("⏪ Prev 1MB"), self.nav_widget)
         self.slider = QSlider(Qt.Orientation.Horizontal, self.nav_widget)
-        self.next_btn = QPushButton(self.tr("Next 1MB ⏩"), self.nav_widget)
-        self.offset_label = QLabel(self.tr("Offset: 0"), self.nav_widget)
+        self.next_btn = QPushButton(tr("Next 1MB ⏩"), self.nav_widget)
+        self.offset_label = QLabel(tr("Offset: 0"), self.nav_widget)
 
         self.nav_layout.addWidget(self.prev_btn)
         self.nav_layout.addWidget(self.slider)
@@ -350,7 +350,7 @@ class TextPanel(BaseViewerPanel):
         try:
             self._file_size = os.path.getsize(filepath)
         except OSError as exc:
-            self.code_viewer.setPlainText(self.tr("[Error reading file: %s]") % str(exc))
+            self.code_viewer.setPlainText(safe_tr("[Error reading file: %s]", str(exc)))
             self.status_bar.update_file_info(0)
             return
 
@@ -507,8 +507,8 @@ class TextPanel(BaseViewerPanel):
 
         line, ok = QInputDialog.getInt(
             self,
-            self.tr("Go to Line"),
-            self.tr("Enter line number (1-%d):") % total_lines,
+            tr("Go to Line"),
+            safe_tr("Enter line number (1-%d):", total_lines),
             current_line,
             1,
             total_lines,
@@ -544,8 +544,8 @@ class TextPanel(BaseViewerPanel):
 
     def retranslate_ui(self) -> None:
         """Re-apply localized strings to child widgets."""
-        self.prev_btn.setText(self.tr("⏪ Prev 1MB"))
-        self.next_btn.setText(self.tr("Next 1MB ⏩"))
+        self.prev_btn.setText(tr("⏪ Prev 1MB"))
+        self.next_btn.setText(tr("Next 1MB ⏩"))
         self._update_nav_state()
 
         self.search_bar.retranslate_ui()
@@ -638,8 +638,7 @@ class TextPanel(BaseViewerPanel):
                 mb_loaded = (self._current_offset + self._loaded_bytes) / (1024 * 1024)
                 mb_total = self._file_size / (1024 * 1024)
                 self.status_bar.show_message(
-                    self.tr("No match in loaded segment (%.1f/%.1f MB). Searching deeper...")
-                    % (mb_loaded, mb_total),
+                    safe_tr("No match in loaded segment (%.1f/%.1f MB). Searching deeper...", mb_loaded, mb_total),
                     3000,
                 )
                 if self._loaded_bytes < self.max_stream_limit:
@@ -813,7 +812,7 @@ class TextPanel(BaseViewerPanel):
         self._stream_eof = False
 
         mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
-        self.overlay_label.setText(self.tr("⏳ Loading... (%0.1f MB)") % mb_total)
+        self.overlay_label.setText(safe_tr("⏳ Loading... (%0.1f MB)", mb_total))
         self.overlay_label.resize(self.code_viewer.size())
         self.overlay_label.show()
 
@@ -904,7 +903,7 @@ class TextPanel(BaseViewerPanel):
             return
         if self._loaded_bytes >= self.max_stream_limit:
             self.status_bar.show_message(
-                self.tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
+                tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
             )
             return
 
@@ -923,7 +922,7 @@ class TextPanel(BaseViewerPanel):
             return
         if self._loaded_bytes >= self.max_stream_limit:
             self.status_bar.show_message(
-                self.tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
+                tr("⚠️ Stream limit (50MB) reached. Use slider to navigate further."), 4000
             )
             return
 
@@ -1001,7 +1000,7 @@ class TextPanel(BaseViewerPanel):
         """Handle file loading error from worker."""
         self.overlay_label.hide()
         self._is_streaming = False
-        self.code_viewer.setPlainText(self.tr("[Error reading file: %s]") % error_msg)
+        self.code_viewer.setPlainText(safe_tr("[Error reading file: %s]", error_msg))
 
 
 # ---------------------------------------------------------------------------

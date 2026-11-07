@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QLineEdit
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 
 class PropertiesDialog(QDialog):
@@ -26,7 +26,7 @@ class PropertiesDialog(QDialog):
     def __init__(self, filepath: str, parent=None) -> None:
         super().__init__(parent)
         self.filepath = filepath
-        self.setWindowTitle(tr("Properties - %s") % os.path.basename(filepath))
+        self.setWindowTitle(safe_tr("Properties - %s", os.path.basename(filepath)))
         self.resize(450, 440)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
 
@@ -66,7 +66,7 @@ class PropertiesDialog(QDialog):
 
             mode = self.st.st_mode
         except OSError as e:
-            QMessageBox.critical(self, tr("Error"), tr("Could not read properties:\n%s") % str(e))
+            QMessageBox.critical(self, tr("Error"), safe_tr("Could not read properties:\n%s", str(e)))
             self.reject()
             return
 
@@ -242,7 +242,7 @@ class PropertiesDialog(QDialog):
             QMessageBox.critical(self, tr("Error Applying Permissions"), str(e))
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Properties - %s") % os.path.basename(self.filepath))
+        self.setWindowTitle(safe_tr("Properties - %s", os.path.basename(self.filepath)))
         self.meta_group.setTitle(tr("Metadata"))
         self.lbl_full_path.setText(tr("Full Path:"))
         self.lbl_size.setText(tr("Size:"))

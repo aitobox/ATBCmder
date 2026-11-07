@@ -34,7 +34,7 @@ from atbcmder.vfs.cloud_auth import (
     get_client_credentials,
     is_placeholder_credential,
 )
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 
 # Export formats for Google Cloud Docs
@@ -167,9 +167,7 @@ class GDriveVFS(BaseNetworkVFS):
             auth = CloudAuthManager()
             token = auth.load_tokens("gdrive", self._url.user)
             if not token:
-                self.last_error = tr(
-                    "No authorization token found for %s. Please authenticate in Network Connection Manager."
-                ) % (self._url.user or "account")
+                self.last_error = safe_tr("No authorization token found for %s. Please authenticate in Network Connection Manager.", self._url.user or "account")
                 return False
 
             try:
@@ -215,8 +213,8 @@ class GDriveVFS(BaseNetworkVFS):
                         err_msg = str(probe_ex)
                         if "invalid_grant" in err_msg or "Token has been expired" in err_msg or "401" in err_msg:
                             raise VFSAuthExpiredError(
-                                tr("Google Drive token has expired or been revoked for %s. "
-                                   "Please re-authorize in Network Connection Manager.") % self._url.user
+                                safe_tr("Google Drive token has expired or been revoked for %s. "
+                                   "Please re-authorize in Network Connection Manager.", self._url.user)
                             )
                         last_probe_err = probe_ex
                         if attempt < self.MAX_RETRIES - 1:
@@ -329,7 +327,7 @@ class GDriveVFS(BaseNetworkVFS):
             norm = self._normalize_path(path)
             folder_id = self._resolve_id(norm)
             if not folder_id:
-                self.last_error = tr("Directory not found: %s") % norm
+                self.last_error = safe_tr("Directory not found: %s", norm)
                 return []
 
             try:
@@ -452,7 +450,7 @@ class GDriveVFS(BaseNetworkVFS):
 
             file_id = self._resolve_id(remote_path)
             if not file_id:
-                self.last_error = tr("File not found on Google Drive: %s") % remote_path
+                self.last_error = safe_tr("File not found on Google Drive: %s", remote_path)
                 return False
 
             meta = self._meta_cache.get(file_id, {})
@@ -505,7 +503,7 @@ class GDriveVFS(BaseNetworkVFS):
 
             parent_id = self._resolve_id(parent_dir)
             if not parent_id:
-                self.last_error = tr("Target directory does not exist: %s") % parent_dir
+                self.last_error = safe_tr("Target directory does not exist: %s", parent_dir)
                 return False
 
             try:

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QSpinBox
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 
 class SplitWorker(QThread):
@@ -66,7 +66,7 @@ class SplitWorker(QThread):
                 self.finished_split.emit(False, tr("Cancelled."))
             else:
                 self.finished_split.emit(
-                    True, tr("Successfully split into %d parts.") % (part_num - 1)
+                    True, safe_tr("Successfully split into %d parts.", part_num - 1)
                 )
         except Exception as e:
             self.finished_split.emit(False, str(e))
@@ -124,7 +124,7 @@ class CombineWorker(QThread):
                 if same or os.path.abspath(part_path) == dest_abs:
                     self.finished_combine.emit(
                         False,
-                        tr("The output file must not be one of the split parts: %s") % part_path,
+                        safe_tr("The output file must not be one of the split parts: %s", part_path),
                     )
                     return
 
@@ -349,7 +349,7 @@ class SplitLinkDialog(QDialog):
             answer = QMessageBox.question(
                 self,
                 tr("Overwrite File"),
-                tr("'%s' already exists. Overwrite it?") % output_dest,
+                safe_tr("'%s' already exists. Overwrite it?", output_dest),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
             )

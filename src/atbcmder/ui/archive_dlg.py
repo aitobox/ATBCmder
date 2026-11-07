@@ -786,7 +786,7 @@ class ArchiveDialog(QDialog):
             self.preview_list.addItem(name)
 
     def _on_preview_failed(self, error: str) -> None:
-        self.preview_list.addItem(tr("Cannot preview: %s") % error)
+        self.preview_list.addItem(safe_tr("Cannot preview: %s", error))
 
     def _browse_dest(self) -> None:
         path = QFileDialog.getExistingDirectory(self, tr("Select Destination Directory"), self.dest_input.text())

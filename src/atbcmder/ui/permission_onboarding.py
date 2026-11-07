@@ -499,7 +499,7 @@ class PermissionOnboardingDialog(QDialog):
         else:
             # Re-enable button so user can try again
             if self.btn_target:
-                self.btn_target.setText(tr("Grant Access to Folder (%s)") % target)
+                self.btn_target.setText(safe_tr("Grant Access to Folder (%s)", target))
                 self.btn_target.setEnabled(True)
             QMessageBox.warning(self, tr("Access Denied"), tr("Permission was not granted."))
 

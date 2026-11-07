@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QLineEdit, QLabel, QPushButton, QWidget
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 
 
 class PlaylistPopup(QDialog):
@@ -32,7 +32,7 @@ class PlaylistPopup(QDialog):
 
         # Header
         header_row = QHBoxLayout()
-        self.lbl_title = QLabel(tr("Playlist (%d videos)") % len(self.video_files), self)
+        self.lbl_title = QLabel(safe_tr("Playlist (%d videos)", len(self.video_files)), self)
         self.lbl_title.setStyleSheet("font-weight: bold; color: #0F172A; font-size: 13px;")
         self.btn_close = QPushButton("✕", self)
         self.btn_close.setToolTip(tr("Close"))
@@ -59,7 +59,7 @@ class PlaylistPopup(QDialog):
 
     def retranslate_ui(self) -> None:
         """Update translated UI strings."""
-        self.lbl_title.setText(tr("Playlist (%d videos)") % len(self.video_files))
+        self.lbl_title.setText(safe_tr("Playlist (%d videos)", len(self.video_files)))
         self.btn_close.setToolTip(tr("Close"))
         self.search_input.setPlaceholderText(tr("Filter videos..."))
 

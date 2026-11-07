@@ -26,7 +26,7 @@ from PySide6.QtWidgets import QApplication
 from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_name, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
-from .i18n import tr
+from .i18n import safe_tr, tr
 from .theme_manager import ThemeManager
 from .io_worker_pool import get_io_pool, do_isdir
 from atbcmder.utils.path_utils import expand_path
@@ -571,7 +571,7 @@ class DirectoryLoader(QThread):
 
         if scheme and get_driver(scheme) is None:
             self._has_error = True
-            self.error.emit(tr("DirectoryLoader: no driver registered for scheme '%s'") % scheme, vfs_uri)
+            self.error.emit(safe_tr("DirectoryLoader: no driver registered for scheme '%s'", scheme), vfs_uri)
             return []
 
         driver = VFSSessionCache.get_or_connect(vfs_uri)
@@ -580,11 +580,11 @@ class DirectoryLoader(QThread):
             err = getattr(VFSSessionCache, "last_error", "")
             if scheme == "smb" and (not url_obj or url_obj.path in ("/", "//", "")):
                 host_str = url_obj.host if url_obj else "host"
-                msg = tr("SMB connection requires a share name in path (e.g. smb://%s/ShareName)") % host_str
+                msg = safe_tr("SMB connection requires a share name in path (e.g. smb://%s/ShareName)", host_str)
             elif err:
-                msg = f"{tr('Could not connect to network server \'%s\'. Check host, credentials, or path.') % vfs_uri} ({err})"
+                msg = f"{safe_tr('Could not connect to network server \'%s\'. Check host, credentials, or path.', vfs_uri)} ({err})"
             else:
-                msg = tr("Could not connect to network server '%s'. Check host, credentials, or path.") % vfs_uri
+                msg = safe_tr("Could not connect to network server '%s'. Check host, credentials, or path.", vfs_uri)
             self.error.emit(msg, vfs_uri)
             return []
 
@@ -595,12 +595,12 @@ class DirectoryLoader(QThread):
             remote_entries = driver.listdir(remote_path)
             if not remote_entries and getattr(driver, "last_error", None):
                 self._has_error = True
-                self.error.emit(tr("Could not load directory: %s") % driver.last_error, vfs_uri)
+                self.error.emit(safe_tr("Could not load directory: %s", driver.last_error), vfs_uri)
                 return []
         except Exception as exc:
             self._has_error = True
             logger.error("DirectoryLoader: listdir(%r) failed: %s", remote_path, exc)
-            self.error.emit(tr("Could not load directory: %s") % str(exc), vfs_uri)
+            self.error.emit(safe_tr("Could not load directory: %s", str(exc)), vfs_uri)
             return []
 
         entries: list[FileEntry] = []
@@ -669,7 +669,7 @@ class DirectoryLoader(QThread):
         archive_path, internal_path = split_archive_vfs_path(self._path)
 
         if not archive_path:
-            self.error.emit(tr("Invalid VFS path: %s") % self._path, self._path)
+            self.error.emit(safe_tr("Invalid VFS path: %s", self._path), self._path)
             return
 
         try:
@@ -1637,7 +1637,7 @@ class FileSystemModel(QAbstractTableModel):
         if not is_dir:
             self._is_loading_flag = False
             self._rollback_navigation(path)
-            self.load_error.emit(tr("Not a directory: %s") % path)
+            self.load_error.emit(safe_tr("Not a directory: %s", path))
             return
 
         if explicit_flat_view is not None:
@@ -1915,7 +1915,7 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         if self._active_row >= 0:
             self.cursor_restored.emit(self._active_row)
-        self.status_changed.emit(tr("%d search result(s)") % len(entries))
+        self.status_changed.emit(safe_tr("%d search result(s)", len(entries)))
 
     def toggle_selection(self, row: int) -> None:
         if 0 <= row < len(self._entries):
@@ -2361,8 +2361,7 @@ class FileSystemModel(QAbstractTableModel):
             self._flat_capped = True
             from .i18n import tr
             self.status_changed.emit(
-                tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings")
-                % cap
+                safe_tr("Flat view truncated at %d files - narrow scope or raise soft_cap in settings", cap)
             )
             if is_thread_running(self._loader):
                 self._loader.cancel()
@@ -2384,7 +2383,7 @@ class FileSystemModel(QAbstractTableModel):
     def _on_progress(self, ndirs: int, nfiles: int, current: str) -> None:
         from .i18n import tr
         self.status_changed.emit(
-            tr("Scanning... %d dirs, %d files") % (ndirs, nfiles)
+            safe_tr("Scanning... %d dirs, %d files", ndirs, nfiles)
         )
 
     def _on_loaded(self, entries: list[FileEntry], path: str, token: int = -1) -> None:
@@ -2463,7 +2462,7 @@ class FileSystemModel(QAbstractTableModel):
         self._update_watcher_path()
         from .i18n import tr
         self.status_changed.emit(
-            tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
+            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
         )
         # Start background color tag scan for the newly loaded directory (macOS only)
         self._start_tag_loader()
@@ -2627,7 +2626,7 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         from .i18n import tr
         self.status_changed.emit(
-            tr("%d items in %s") % (len(self._entries), os.path.basename(self._path) or self._path)
+            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
         )
         # Refresh color tag cache after directory content changes
         self._start_tag_loader()
@@ -2943,11 +2942,15 @@ class FileSystemModel(QAbstractTableModel):
                     sel_size += s
                     
         if sel_count > 0:
-            from .i18n import tr as _tr
-            msg = str(_tr("%d selected")) % sel_count + (f" ({_format_size(sel_size)})" if sel_size > 0 else "") + _tr(" / %d items") % tot_count
+            from .i18n import safe_tr
+            msg = (
+                safe_tr("%d selected", sel_count)
+                + (f" ({_format_size(sel_size)})" if sel_size > 0 else "")
+                + safe_tr(" / %d items", tot_count)
+            )
         else:
-            from .i18n import tr as _tr
-            msg = str(_tr("%d items in %s")) % (tot_count, os.path.basename(self._path) or self._path)
+            from .i18n import safe_tr
+            msg = safe_tr("%d items in %s", tot_count, os.path.basename(self._path) or self._path)
             
         self.status_changed.emit(msg)
 

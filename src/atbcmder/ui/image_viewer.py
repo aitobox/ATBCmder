@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QPushButton, QMessageBox, QSizePolicy,
 )
 
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from ..core.thumbnail_manager import SUPPORTED_EXTENSIONS
 
 
@@ -58,7 +58,7 @@ class ImageViewerDialog(QMainWindow):
     ) -> None:
         super().__init__(parent, Qt.WindowType.Window)
         self.filepath = filepath
-        self.setWindowTitle(tr("Image View — %s") % os.path.basename(filepath))
+        self.setWindowTitle(safe_tr("Image View — %s", os.path.basename(filepath)))
         self.resize(900, 700)
 
         # Build the list of image files to navigate
@@ -235,7 +235,7 @@ class ImageViewerDialog(QMainWindow):
             return
         path = self._image_list[self._current_idx]
         self.filepath = path
-        self.setWindowTitle(tr("Image View — %s") % os.path.basename(path))
+        self.setWindowTitle(safe_tr("Image View — %s", os.path.basename(path)))
 
         if hasattr(self, '_movie') and self._movie:
             self._movie.stop()
@@ -258,7 +258,7 @@ class ImageViewerDialog(QMainWindow):
             img = reader.read()
             if img.isNull():
                 self._pixmap = QPixmap()
-                self.image_label.setText(tr("Cannot load image:\n%s") % path)
+                self.image_label.setText(safe_tr("Cannot load image:\n%s", path))
                 self.image_label.setPixmap(QPixmap())
             else:
                 self._pixmap = QPixmap.fromImage(img)
@@ -480,7 +480,7 @@ class ImageViewerDialog(QMainWindow):
         return super().eventFilter(obj, event)
 
     def retranslate_ui(self) -> None:
-        self.setWindowTitle(tr("Image View — %s") % os.path.basename(self.filepath))
+        self.setWindowTitle(safe_tr("Image View — %s", os.path.basename(self.filepath)))
         self.prev_btn.setText("◀ " + tr("Prev"))
         self.next_btn.setText(tr("Next") + " ▶")
         self.zoom_out_btn.setText(tr("Zoom Out"))

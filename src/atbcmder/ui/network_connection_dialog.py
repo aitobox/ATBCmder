@@ -22,7 +22,7 @@ from ..vfs.cloud_auth import (
     is_placeholder_credential,
 )
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 
 
 _SCHEME_DEFAULTS: dict[str, int] = {
@@ -163,7 +163,7 @@ class ConnectionTestWorker(QThread):
 
         driver = create_driver(url_obj, **kwargs)
         if not driver:
-            self.finished_test.emit(False, tr("No driver found for scheme: %s") % url_obj.scheme)
+            self.finished_test.emit(False, safe_tr("No driver found for scheme: %s", url_obj.scheme))
             return
 
         try:
@@ -578,7 +578,7 @@ class NetworkConnectionForm(QWidget):
         auth = CloudAuthManager()
         token = auth.load_tokens(scheme, user) if user else None
         if token:
-            self.oauth_status_label.setText(tr("✓ Authorized (%s)") % user)
+            self.oauth_status_label.setText(safe_tr("✓ Authorized (%s)", user))
             self.oauth_btn.setText(tr("Re-authorize..."))
         else:
             self.oauth_status_label.setText(tr("Not Authorized"))
@@ -642,7 +642,7 @@ class NetworkConnectionForm(QWidget):
             except Exception:
                 pass
             self.changed.emit()
-            QMessageBox.information(self, tr("Authorization Successful"), tr("Successfully authorized account: %s") % account)
+            QMessageBox.information(self, tr("Authorization Successful"), safe_tr("Successfully authorized account: %s", account))
         else:
             self._update_oauth_status(scheme)
             QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
@@ -872,7 +872,7 @@ class NetworkConnectionDialog(QDialog):
                 return False
             auth = CloudAuthManager()
             if not auth.load_tokens(cfg.scheme, cfg.user):
-                QMessageBox.warning(self, tr("Not Authorized"), tr("No authorization token found for %s. Please click 'Log in with Browser...'.") % cfg.user)
+                QMessageBox.warning(self, tr("Not Authorized"), safe_tr("No authorization token found for %s. Please click 'Log in with Browser...'.", cfg.user))
                 return False
             return True
 
@@ -919,7 +919,7 @@ class NetworkConnectionDialog(QDialog):
         if success:
             QMessageBox.information(self, tr("Test"), message)
         else:
-            QMessageBox.critical(self, tr("Test"), tr("Connection failed: %s") % message)
+            QMessageBox.critical(self, tr("Test"), safe_tr("Connection failed: %s", message))
 
     def do_save_connection(self):
         cfg = self.build_config()
@@ -935,7 +935,7 @@ class NetworkConnectionDialog(QDialog):
         except CredentialStoreError as e:
             QMessageBox.warning(self, tr("Keychain Error"), str(e))
             return
-        QMessageBox.information(self, tr("Saved"), tr("Connection '%s' saved.") % cfg.label)
+        QMessageBox.information(self, tr("Saved"), safe_tr("Connection '%s' saved.", cfg.label))
 
     def do_connect(self):
         cfg = self.build_config()

@@ -206,7 +206,7 @@ class VFSDownloadWorker(QThread):
                     self.finished_signal.emit(True, "")
                 else:
                     self.success = False
-                    self.error_msg = getattr(self.driver, "last_error", "") or (tr("Failed to download remote file: %s") % self.remote_path)
+                    self.error_msg = getattr(self.driver, "last_error", "") or (safe_tr("Failed to download remote file: %s", self.remote_path))
                     self.finished_signal.emit(False, self.error_msg)
                 return
 
@@ -305,7 +305,7 @@ class VFSUploadWorker(QThread):
                     self.finished_signal.emit(True, "")
                 else:
                     self.success = False
-                    self.error_msg = getattr(self.driver, "last_error", "") or (tr("Failed to upload file to remote server: %s") % self.remote_path)
+                    self.error_msg = getattr(self.driver, "last_error", "") or (safe_tr("Failed to upload file to remote server: %s", self.remote_path))
                     self.finished_signal.emit(False, self.error_msg)
                 return
 
@@ -810,9 +810,9 @@ class TrashUnavailableDialog(QDialog):
         layout = QVBoxLayout(self)
         name = os.path.basename(path)
         lbl = QLabel(
-            tr("The volume does not have a Trash (recycle bin).\n\n"
+            safe_tr("The volume does not have a Trash (recycle bin).\n\n"
                "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
-               "Do you want to permanently delete this item?") % name
+               "Do you want to permanently delete this item?", name)
         )
         lbl.setWordWrap(True)
         layout.addWidget(lbl)
@@ -3112,7 +3112,7 @@ class MainWindow(QMainWindow):
             work_dir = self.active_panel.current_model().current_path if self.active_panel and self.active_panel.current_model() else ""
             self._launch_external(command, work_dir, use_work_dir=False)
         except Exception as e:
-            QMessageBox.critical(self, tr("Error"), tr("Failed to launch application:\n%s") % str(e))
+            QMessageBox.critical(self, tr("Error"), safe_tr("Failed to launch application:\n%s", str(e)))
 
     def _open_with_other(self, selected_paths: list[str]) -> None:
         """Prompt user to select an application and launch it with selected paths."""
@@ -3680,8 +3680,7 @@ class MainWindow(QMainWindow):
                     QMessageBox.warning(
                         self,
                         tr("Launch Failed"),
-                        tr("Failed to launch %s. The application may have been moved or deleted.")
-                        % (action.label or cmd),
+                        safe_tr("Failed to launch %s. The application may have been moved or deleted.", action.label or cmd),
                     )
                     if temp_cleanup:
                         temp_cleanup()
@@ -3695,8 +3694,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(
                 self,
                 tr("Launch Failed"),
-                tr("Failed to launch %s. The application may have been moved or deleted.")
-                % (action.label or cmd),
+                safe_tr("Failed to launch %s. The application may have been moved or deleted.", action.label or cmd),
             )
             if temp_cleanup:
                 temp_cleanup()
@@ -3796,8 +3794,7 @@ class MainWindow(QMainWindow):
                     QMessageBox.warning(
                         self,
                         tr("Launch Failed"),
-                        tr("Failed to launch %s. The application may have been moved or deleted.")
-                        % final_name,
+                        safe_tr("Failed to launch %s. The application may have been moved or deleted.", final_name),
                     )
                 return True
 
@@ -3829,8 +3826,7 @@ class MainWindow(QMainWindow):
                     QMessageBox.warning(
                         self,
                         tr("Launch Failed"),
-                        tr("Failed to launch %s. The application may have been moved or deleted.")
-                        % final_name,
+                        safe_tr("Failed to launch %s. The application may have been moved or deleted.", final_name),
                     )
             elif dlg.choice == ExternalAppChoice.OPEN_TEXT:
                 self._open_text_fallback(local_filepath, mode)
@@ -3870,7 +3866,7 @@ class MainWindow(QMainWindow):
         url_obj = parse_vfs_url(vfs_path)
         parent_widget = self if isinstance(self, QWidget) else None
         if not url_obj:
-            QMessageBox.critical(parent_widget, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            QMessageBox.critical(parent_widget, tr("Error"), safe_tr("Invalid VFS path: %s", vfs_path))
             return None
 
         driver = None
@@ -3932,7 +3928,7 @@ class MainWindow(QMainWindow):
         url_obj = parse_vfs_url(vfs_path)
         parent_widget = self if isinstance(self, QWidget) else None
         if not url_obj:
-            QMessageBox.critical(parent_widget, tr("Error"), tr("Invalid VFS path: %s") % vfs_path)
+            QMessageBox.critical(parent_widget, tr("Error"), safe_tr("Invalid VFS path: %s", vfs_path))
             return False
 
         driver = None
@@ -4079,7 +4075,7 @@ class MainWindow(QMainWindow):
                 respect_status_filter=False,
             )
             if not success:
-                self.statusBar().showMessage(tr("Could not open file with default application: %s") % filepath, 4000)
+                self.statusBar().showMessage(safe_tr("Could not open file with default application: %s", filepath), 4000)
             return
 
         if is_image_file(filepath):
@@ -4757,10 +4753,10 @@ class MainWindow(QMainWindow):
 
         detail = "\n".join(results[:20])
         if len(results) > 20:
-            detail += "\n" + tr("… and %d more") % (len(results) - 20)
+            detail += "\n" + safe_tr("… and %d more", len(results) - 20)
 
         QMessageBox.information(
-            self, tr("Spotlight Search – %d result(s)") % len(results),
+            self, safe_tr("Spotlight Search – %d result(s)", len(results)),
             detail
         )
 
@@ -4794,7 +4790,7 @@ class MainWindow(QMainWindow):
                         with open(filepath, "w", encoding="utf-8") as f:
                             f.write("")
                     except OSError as e:
-                        QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                        QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
                         return
                     model.refresh()
                 self._open_editor(filepath)
@@ -5158,7 +5154,7 @@ class MainWindow(QMainWindow):
             if hasattr(worker, "finished"):
                 worker.finished.connect(_on_rename_after_copy)
 
-        self._start_copy_move_worker(worker, tr("%s Progress") % op_name)
+        self._start_copy_move_worker(worker, safe_tr("%s Progress", op_name))
 
     def cmd_OperationsPanel(self) -> None:
         """Show the background operations queue viewer dialog (alias for cmd_OperationsViewer)."""
@@ -5176,7 +5172,7 @@ class MainWindow(QMainWindow):
             if self._cfg.get("operations", "confirm_delete", default=True):
                 msg = QMessageBox(self)
                 msg.setWindowTitle(tr("Confirm Delete"))
-                msg.setText(tr("Are you sure you want to delete %d item(s)?") % len(local_paths))
+                msg.setText(safe_tr("Are you sure you want to delete %d item(s)?", len(local_paths)))
                 msg.setIcon(QMessageBox.Icon.Question)
                 msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
                 msg.setDefaultButton(QMessageBox.StandardButton.Yes)
@@ -5419,7 +5415,7 @@ class MainWindow(QMainWindow):
 
         new_name, ok = QInputDialog.getText(
             self, tr("Rename File"),
-            tr("Rename '%s' to:") % entry.name,
+            safe_tr("Rename '%s' to:", entry.name),
             QLineEdit.EchoMode.Normal,
             entry.name
         )
@@ -5614,11 +5610,9 @@ class MainWindow(QMainWindow):
 
         from ..core.file_ops import _format_size
         if total_size >= 0:
-            msg = tr("Files: %d, Dirs: %d, Size: %s (%d bytes)") % (
-                total_files, total_dirs, _format_size(total_size), total_size
-            )
+            msg = safe_tr("Files: %d, Dirs: %d, Size: %s (%d bytes)", total_files, total_dirs, _format_size(total_size), total_size)
         else:
-            msg = tr("Files: %d, Dirs: %d, Size: ??? (???)") % (total_files, total_dirs)
+            msg = safe_tr("Files: %d, Dirs: %d, Size: ??? (???)", total_files, total_dirs)
         self.active_panel.show_status_message(msg, 5000)
         QMessageBox.information(self, tr("Occupied Space"), msg)
 
@@ -5628,7 +5622,7 @@ class MainWindow(QMainWindow):
             return
         res = QMessageBox.question(
             self, tr("Confirm Wipe"),
-            tr("Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data cannot be recovered.") % len(sources),
+            safe_tr("Are you sure you want to PERMANENTLY WIPE (secure delete) %d item(s)? Data cannot be recovered.", len(sources)),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
@@ -5965,7 +5959,7 @@ class MainWindow(QMainWindow):
                     with open(filepath, "w", encoding="utf-8") as f:
                         f.write("")
                 except OSError as e:
-                    QMessageBox.critical(self, tr("Error"), tr("Could not create file: %s") % str(e))
+                    QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", str(e)))
                     return
                 model.refresh()
                 model.request_focus(filename)
@@ -5990,7 +5984,7 @@ class MainWindow(QMainWindow):
                 if line.startswith(entry.name + " ") or line.startswith('"' + entry.name + '" '):
                     existing = line.split(" ", 1)[-1].strip('"')
                     break
-        new_comment, ok = QInputDialog.getText(self, tr("Edit Comment"), tr("Comment for %s:") % entry.name, text=existing)
+        new_comment, ok = QInputDialog.getText(self, tr("Edit Comment"), safe_tr("Comment for %s:", entry.name), text=existing)
         if not ok:
             return
         lines = []
@@ -6212,21 +6206,21 @@ class MainWindow(QMainWindow):
                     [LogCategory.PACK_UNPACK],
                     LogStatus.SUCCESS,
                 )
-                QMessageBox.information(self, tr("Test Archive"), tr("Archive test passed for:\n%s") % entry.name)
+                QMessageBox.information(self, tr("Test Archive"), safe_tr("Archive test passed for:\n%s", entry.name))
             else:
                 log_operation(
                     f"Test file integrity {entry.path}",
                     [LogCategory.PACK_UNPACK],
                     LogStatus.ERROR,
                 )
-                QMessageBox.warning(self, tr("Test Archive"), tr("Archive test FAILED for:\n%s") % entry.name)
+                QMessageBox.warning(self, tr("Test Archive"), safe_tr("Archive test FAILED for:\n%s", entry.name))
         except Exception as e:
             log_operation(
                 f"Test file integrity {entry.path}: {e}",
                 [LogCategory.PACK_UNPACK],
                 LogStatus.ERROR,
             )
-            QMessageBox.warning(self, tr("Test Archive"), tr("Cannot test archive:\n%s\n\n%s") % (entry.name, str(e)))
+            QMessageBox.warning(self, tr("Test Archive"), safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, str(e)))
 
     def _get_panel_selected_files(self, panel: FilePanel | None) -> list[str]:
         """Get list of selected non-directory file paths in panel."""
@@ -6322,13 +6316,13 @@ class MainWindow(QMainWindow):
         if not os.path.isfile(left_path):
             QMessageBox.warning(
                 self, tr("Compare Contents"),
-                tr("File not found: %s") % left_path)
+                safe_tr("File not found: %s", left_path))
             return
 
         if not os.path.isfile(right_path):
             QMessageBox.warning(
                 self, tr("Compare Contents"),
-                tr("File not found: %s") % right_path)
+                safe_tr("File not found: %s", right_path))
             return
 
         dlg = DiffViewerDialog(left_path, right_path, self)
@@ -6512,7 +6506,7 @@ class MainWindow(QMainWindow):
             ans = QMessageBox.question(
                 self,
                 tr("Save Favorite Tabs"),
-                tr("A tab set named \"%s\" already exists. Overwrite?") % name,
+                safe_tr("A tab set named \"%s\" already exists. Overwrite?", name),
             )
             if ans != QMessageBox.StandardButton.Yes:
                 return
@@ -6586,7 +6580,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(
                 self,
                 tr("Load Favorite Tabs"),
-                tr("%d path(s) no longer exist and were skipped:\n%s") % (len(missing_paths), paths_text),
+                safe_tr("%d path(s) no longer exist and were skipped:\n%s", len(missing_paths), paths_text),
             )
 
         from atbcmder.core.fav_tab_config import FavTabConfig
@@ -6929,7 +6923,7 @@ class MainWindow(QMainWindow):
             answer = QMessageBox.question(
                 self,
                 tr("Log File"),
-                tr("Do you really want to delete log file (%s)?") % str(log_path),
+                safe_tr("Do you really want to delete log file (%s)?", str(log_path)),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
             )
@@ -7184,7 +7178,7 @@ class MainWindow(QMainWindow):
             home_dir = real_home()
             if cur_panel and cur_panel.current_model():
                 cur_panel.current_model().navigate_to(home_dir)
-            self.statusBar().showMessage(tr("Disconnected from %s") % cur_path, 4000)
+            self.statusBar().showMessage(safe_tr("Disconnected from %s", cur_path), 4000)
             return
 
         active_sessions = list(VFSSessionCache.iter_session_items())
@@ -7211,7 +7205,7 @@ class MainWindow(QMainWindow):
             for p in (self.left_panel, self.right_panel):
                 if p and p.current_model() and item in p.current_model().current_path:
                     p.current_model().navigate_to(real_home())
-            self.statusBar().showMessage(tr("Disconnected from %s") % item, 4000)
+            self.statusBar().showMessage(safe_tr("Disconnected from %s", item), 4000)
 
 
     def cmd_AddPlugin(self) -> None:
@@ -8489,7 +8483,7 @@ class MainWindow(QMainWindow):
             return True
         elif action_id == "selection.all_visible":
             model.select_all()
-            message = tr("Selected %d visible items") % len(model.selected_entries())
+            message = safe_tr("Selected %d visible items", len(model.selected_entries()))
         elif action_id == "selection.clear":
             model.deselect_all()
             message = tr("Selection cleared")
@@ -8536,7 +8530,7 @@ class MainWindow(QMainWindow):
                 )
                 entries = [entry for entry in model.entries if entry.name != ".."]
                 model.set_semantic_results(entries, canonical, group_by)
-                panel.path_edit.setText(tr("Semantic: %s") % canonical.lstrip("/"))
+                panel.path_edit.setText(safe_tr("Semantic: %s", canonical.lstrip("/")))
                 message = tr("Grouping applied")
         elif action_id == "stats.calculate":
             lowered = canonical.casefold()
@@ -8546,14 +8540,14 @@ class MainWindow(QMainWindow):
             sizes = [entry.size for entry in entries if not entry.is_dir and entry.size >= 0]
             if "average size" in lowered:
                 value = sum(sizes) // len(sizes) if sizes else 0
-                message = tr("Average size: %d bytes") % value
+                message = safe_tr("Average size: %d bytes", value)
             elif "minimum and maximum size" in lowered:
                 minimum, maximum = (min(sizes), max(sizes)) if sizes else (0, 0)
-                message = tr("Size range: %d to %d bytes") % (minimum, maximum)
+                message = safe_tr("Size range: %d to %d bytes", minimum, maximum)
             elif "total size" in lowered:
-                message = tr("Total size: %d bytes") % sum(sizes)
+                message = safe_tr("Total size: %d bytes", sum(sizes))
             else:
-                message = tr("%d items") % len(entries)
+                message = safe_tr("%d items", len(entries))
         else:
             return False
 
@@ -8623,7 +8617,7 @@ class MainWindow(QMainWindow):
             panel.path_edit.setText(model.current_path)
             panel.path_edit.setToolTip(result.query)
             self._finish_semantic_input(
-                tr("%s %d matching items") % (action_text, matched_count)
+                safe_tr("%s %d matching items", action_text, matched_count)
             )
             return
 
@@ -8647,7 +8641,7 @@ class MainWindow(QMainWindow):
                 )
         view = None
         if panel.current_model() is model:
-            panel.path_edit.setText(tr("Semantic: %s") % result.intent.original_text)
+            panel.path_edit.setText(safe_tr("Semantic: %s", result.intent.original_text))
             panel.path_edit.setToolTip(result.query)
             view = panel.current_view()
             path_column = COL_IDX.get("path")
@@ -8798,7 +8792,7 @@ class MainWindow(QMainWindow):
                 self._semantic_candidate = None
                 self._return_focus_to_panel()
             else:
-                self._show_panel_message(tr("cd: directory not found: %s") % dest, 3000)
+                self._show_panel_message(safe_tr("cd: directory not found: %s", dest), 3000)
             return
 
         # Resolve working directory for terminal (supports local and VFS)
@@ -9161,8 +9155,8 @@ class MainWindow(QMainWindow):
             msg.setWindowTitle(tr("Confirm Exit"))
             msg.setIcon(QMessageBox.Icon.Question)
             msg.setText(
-                tr("There are %d file operation(s) still in progress.\n\n"
-                   "Are you sure you want to interrupt and exit?") % count
+                safe_tr("There are %d file operation(s) still in progress.\n\n"
+                   "Are you sure you want to interrupt and exit?", count)
             )
             msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             msg.setDefaultButton(QMessageBox.StandardButton.No)

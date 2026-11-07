@@ -9,7 +9,7 @@ from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
@@ -559,7 +559,7 @@ class NetworkTransferWorker(BaseTransferWorker):
 
     def _report_unsafe_name(self, parent: str, name: str) -> None:
         """Record a remote entry skipped because its name would escape the destination."""
-        self._errors.append(tr("Skipped unsafe remote name: %s") % f"{parent.rstrip('/')}/{name!r}")
+        self._errors.append(safe_tr("Skipped unsafe remote name: %s", f"{parent.rstrip('/')}/{name!r}"))
 
     @staticmethod
     def _discard_temp(path: str) -> None:

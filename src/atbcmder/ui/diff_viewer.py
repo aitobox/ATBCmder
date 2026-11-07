@@ -726,7 +726,7 @@ class DiffViewerDialog(QDialog):
             self._editor_right.setReadOnly(True)
             parts.append(os.path.basename(self._right_path))
 
-        msg = tr("Warning: %s exceeded line/size limit. Read-only protection enabled.") % ", ".join(parts)
+        msg = safe_tr("Warning: %s exceeded line/size limit. Read-only protection enabled.", ", ".join(parts))
         self._status.showMessage(msg, 10000)
 
     def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
@@ -809,10 +809,7 @@ class DiffViewerDialog(QDialog):
 
             self._lbl_hunk.setText(self._hunk_label_text())
             self._status.showMessage(
-                tr("Left: %d lines  |  Right: %d lines  |  %d differences") % (
-                    self._result.total_left_lines,
-                    self._result.total_right_lines,
-                    n))
+                safe_tr("Left: %d lines  |  Right: %d lines  |  %d differences", self._result.total_left_lines, self._result.total_right_lines, n))
 
             self._editor_left.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
             self._editor_right.apply_hunks(self._result.hunks, active_idx=self._current_hunk_idx)
@@ -918,7 +915,7 @@ class DiffViewerDialog(QDialog):
         left_disp = f"{left_name} *" if left_mod else left_name
         right_disp = f"{right_name} *" if right_mod else right_name
 
-        self.setWindowTitle(tr("Compare — %s ↔ %s") % (left_disp, right_disp))
+        self.setWindowTitle(safe_tr("Compare — %s ↔ %s", left_disp, right_disp))
         self._lbl_left.setText(f"{self._left_path} *" if left_mod else self._left_path)
         self._lbl_right.setText(f"{self._right_path} *" if right_mod else self._right_path)
         self._update_save_buttons()
@@ -1023,12 +1020,12 @@ class DiffViewerDialog(QDialog):
             atomic_write_text(path, content, encoding)
             editor.set_modified(False)
             self._update_title_and_labels()
-            self._status.showMessage(tr("Saved %s") % os.path.basename(path), 3000)
+            self._status.showMessage(safe_tr("Saved %s", os.path.basename(path)), 3000)
             return True
         except Exception as exc:
             QMessageBox.critical(
                 self, tr("Save Error"),
-                tr("Failed to save file '%s':\n%s") % (path, str(exc)))
+                safe_tr("Failed to save file '%s':\n%s", path, str(exc)))
             return False
 
     def _save_active_or_all(self) -> None:
@@ -1063,7 +1060,7 @@ class DiffViewerDialog(QDialog):
             reply = QMessageBox.question(
                 self,
                 tr("Unsaved Changes"),
-                tr("Save changes to %s before closing?") % file_str,
+                safe_tr("Save changes to %s before closing?", file_str),
                 QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Discard | QMessageBox.StandardButton.Cancel,
                 QMessageBox.StandardButton.Save,
             )

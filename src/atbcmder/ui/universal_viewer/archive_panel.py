@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.archive_drivers import decode_tar_filename, decode_zip_filename
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
@@ -182,7 +182,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
 
         size_text = item.text(1)
         if size_text and size_text != "-":
-            action_copy_size = QAction(tr("Copy Size (%s)") % size_text, menu)
+            action_copy_size = QAction(safe_tr("Copy Size (%s)", size_text), menu)
             action_copy_size.triggered.connect(lambda: self._copy_to_clipboard(size_text))
             menu.addAction(action_copy_size)
 
@@ -224,7 +224,7 @@ class ArchiveInspectorPanel(BaseViewerPanel):
             self._populate_tree(file_size, ext)
         except Exception as e:
             _log.warning("Failed to inspect archive %s: %s", filepath, e)
-            self._show_error(tr("Could not read archive: %s") % str(e))
+            self._show_error(safe_tr("Could not read archive: %s", str(e)))
 
     def _load_zip(self, filepath: str) -> None:
         with zipfile.ZipFile(filepath, "r") as zf:
@@ -374,19 +374,12 @@ class ArchiveInspectorPanel(BaseViewerPanel):
         # Summary statistics
         if total_uncompressed > 0 and archive_file_size > 0:
             saved_pct = max(0.0, min(100.0, (1.0 - (archive_file_size / total_uncompressed)) * 100.0))
-            ratio_text = tr("Saved %0.1f%%") % saved_pct
+            ratio_text = safe_tr("Saved %0.1f%%", saved_pct)
         else:
             ratio_text = "-"
 
         self.summary_stats_label.setText(
-            tr("%d files, %d folders | Total: %s | Packed: %s | %s")
-            % (
-                total_files,
-                total_dirs,
-                _format_size(total_uncompressed),
-                _format_size(archive_file_size),
-                ratio_text,
-            )
+            safe_tr("%d files, %d folders | Total: %s | Packed: %s | %s", total_files, total_dirs, _format_size(total_uncompressed), _format_size(archive_file_size), ratio_text)
         )
 
     def _apply_filter(self) -> None:

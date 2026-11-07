@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.file_ops import _format_size
-from ...core.i18n import tr
+from ...core.i18n import safe_tr, tr
 
 STANDARD_ENCODINGS: list[str] = [
     "UTF-8",
@@ -286,9 +286,9 @@ class EditorStatusBar(QWidget):
         self._total_lines = max(0, total_lines)
 
         if self._total_lines > 0:
-            self.pos_label.setText(tr("Ln %d/%d, Col %d") % (self._current_line, self._total_lines, self._current_col))
+            self.pos_label.setText(safe_tr("Ln %d/%d, Col %d", self._current_line, self._total_lines, self._current_col))
         else:
-            self.pos_label.setText(tr("Ln %d, Col %d") % (self._current_line, self._current_col))
+            self.pos_label.setText(safe_tr("Ln %d, Col %d", self._current_line, self._current_col))
 
     def update_selection(self, char_count: int, byte_count: int = 0) -> None:
         """Update selection statistics (character count and byte size)."""
@@ -298,10 +298,10 @@ class EditorStatusBar(QWidget):
         if self._char_count > 0 or self._byte_count > 0:
             if self._byte_count > 0:
                 self.sel_label.setText(
-                    tr("Sel: %d chars (%s)") % (self._char_count, _format_size(self._byte_count))
+                    safe_tr("Sel: %d chars (%s)", self._char_count, _format_size(self._byte_count))
                 )
             else:
-                self.sel_label.setText(tr("Sel: %d chars") % self._char_count)
+                self.sel_label.setText(safe_tr("Sel: %d chars", self._char_count))
             self.sel_label.show()
         else:
             self.sel_label.setText("")

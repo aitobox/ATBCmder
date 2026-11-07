@@ -660,16 +660,27 @@ class Config:
         zip_path: str | Path,
         include_credentials: bool = False,
         credential_password: str | None = None,
+        allow_plaintext_credentials: bool = False,
     ) -> None:
-        """Export all XML configuration files (and optionally Keychain credentials) to a ZIP archive."""
+        """Export all XML configuration files (and optionally Keychain credentials) to a ZIP archive.
+
+        Exporting credentials without *credential_password* requires
+        *allow_plaintext_credentials* (the user's explicit consent).
+        """
+        # Collect credentials before creating the archive so a refused or
+        # failed credential export does not leave a partial ZIP behind.
+        cred_payload: dict[str, Any] | None = None
+        if include_credentials:
+            from atbcmder.core.credential_backup import export_credentials
+            cred_payload = export_credentials(
+                credential_password, allow_plaintext=allow_plaintext_credentials
+            )
         with self._lock:
             self.save()
             with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
                 for xml_file in _CONFIG_DIR.glob("*.xml"):
                     zf.write(xml_file, xml_file.name)
-                if include_credentials:
-                    from atbcmder.core.credential_backup import export_credentials
-                    cred_payload = export_credentials(credential_password)
+                if cred_payload is not None:
                     zf.writestr("credentials.json", json.dumps(cred_payload, indent=2))
 
     def inspect_zip_archive(self, zip_path: str | Path) -> dict[str, Any]:

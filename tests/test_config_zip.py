@@ -108,7 +108,7 @@ def test_zip_export_import_credentials_unencrypted(tmp_path: Path, monkeypatch: 
 
     cfg = Config()
     zip_path = tmp_path / "backup_with_creds.zip"
-    cfg.export_all_to_zip(zip_path, include_credentials=True, credential_password=None)
+    cfg.export_all_to_zip(zip_path, include_credentials=True, credential_password=None, allow_plaintext_credentials=True)
 
     # 1. Inspect archive
     info = cfg.inspect_zip_archive(zip_path)
@@ -215,7 +215,7 @@ def test_zip_import_credentials_incremental_merge(tmp_path: Path, monkeypatch: p
 
     cfg = Config()
     zip_path = tmp_path / "merge_backup.zip"
-    cfg.export_all_to_zip(zip_path, include_credentials=True)
+    cfg.export_all_to_zip(zip_path, include_credentials=True, allow_plaintext_credentials=True)
 
     # Now simulate local machine having ServerA (older) and LocalOnlyServer (unique)
     fake_keyring["ATBCmder_VFS:VFS_Passwords_JSON"] = json.dumps({

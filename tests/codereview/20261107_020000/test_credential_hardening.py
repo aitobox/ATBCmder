@@ -148,7 +148,7 @@ def fake_keyring(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> _FakeKeyrin
 
 def _xml_keys(path: Path) -> dict[str, str]:
     root = ET.parse(path).getroot()
-    return {el.tag: (el.text or "") for el in root.iter() if el.tag.endswith("_api_key")}
+    return {el.tag: el.get("Value", "") for el in root.iter() if el.tag.endswith("_api_key")}
 
 
 def test_save_moves_keys_to_keyring(fake_keyring: _FakeKeyring, tmp_path: Path) -> None:
@@ -166,9 +166,9 @@ def test_save_moves_keys_to_keyring(fake_keyring: _FakeKeyring, tmp_path: Path) 
 
 def test_legacy_plaintext_keys_migrate(fake_keyring: _FakeKeyring, tmp_path: Path) -> None:
     (tmp_path / "atbllm.xml").write_text(
-        "<?xml version='1.0' encoding='utf-8'?><config><llm>"
-        "<provider>groq</provider><groq_api_key>gsk-legacy</groq_api_key>"
-        "</llm></config>",
+        "<?xml version='1.0' encoding='utf-8'?><CONFIG>"
+        "<provider Value=\"groq\" /><groq_api_key Value=\"gsk-legacy\" />"
+        "</CONFIG>",
         encoding="utf-8",
     )
     fake_keyring.store[(llm_mod.KEYRING_SERVICE, llm_mod.KEYRING_USER)] = json.dumps({"openai_api_key": "sk-old"})

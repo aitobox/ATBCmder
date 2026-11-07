@@ -1,10 +1,11 @@
 """
 LLM / AI API configuration management singleton.
-Stores and retrieves LLM API settings from atbllm.xml.
+Stores LLM API settings in atbllm.xml; API keys live in the OS keyring.
 """
 from __future__ import annotations
 
 import importlib.resources
+import json
 import logging
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -39,9 +40,59 @@ DEFAULT_LLM_CONFIG: dict[str, Any] = {
     "custom_base_url": "",
 }
 
+# API keys are kept out of atbllm.xml (and therefore out of config backups)
+# and persisted as one JSON blob in the OS keyring.
+SECRET_KEYS: tuple[str, ...] = tuple(k for k in DEFAULT_LLM_CONFIG if k.endswith("_api_key"))
+KEYRING_SERVICE = "ATBCmder_LLM"
+KEYRING_USER = "LLM_API_Keys_JSON"
+
+
+def _keyring() -> Any:
+    """Return the keyring module, or ``None`` when it is not installed."""
+    try:
+        import keyring
+    except ImportError:
+        return None
+    return keyring
+
+
+def _load_secrets() -> dict[str, str] | None:
+    """Read the stored API keys; ``None`` means the keyring could not be read."""
+    kr = _keyring()
+    if kr is None:
+        return None
+    try:
+        raw = kr.get_password(KEYRING_SERVICE, KEYRING_USER)
+        loaded = json.loads(raw) if raw else {}
+        if not isinstance(loaded, dict):
+            raise ValueError("LLM key blob is not a JSON object")
+    except Exception as e:
+        logging.error("Failed to read LLM API keys from keyring: %s", e)
+        return None
+    return {k: v for k, v in loaded.items() if k in SECRET_KEYS and isinstance(v, str) and v}
+
+
+def _store_secrets(secrets: dict[str, str]) -> bool:
+    """Persist *secrets* to the keyring; return ``False`` if that failed."""
+    kr = _keyring()
+    if kr is None:
+        return False
+    try:
+        if secrets:
+            kr.set_password(KEYRING_SERVICE, KEYRING_USER, json.dumps(secrets, sort_keys=True))
+        else:
+            try:
+                kr.delete_password(KEYRING_SERVICE, KEYRING_USER)
+            except Exception:
+                pass  # nothing stored yet
+    except Exception as e:
+        logging.warning("Failed to store LLM API keys in keyring: %s", e)
+        return False
+    return True
+
 
 class LlmConfig:
-    """Singleton managing <config_dir>/atbllm.xml."""
+    """Singleton managing <config_dir>/atbllm.xml (API keys in the keyring)."""
 
     _instance: LlmConfig | None = None
 
@@ -49,6 +100,7 @@ class LlmConfig:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
             cls._instance._data = {}
+            cls._instance._stored_secrets = None
             cls._instance._load()
         return cls._instance
 
@@ -91,13 +143,60 @@ class LlmConfig:
             except Exception as e:
                 logging.debug("No default_llm.xml resource loaded: %s", e)
 
+        self._load_secret_keys()
+
+    def _current_secrets(self) -> dict[str, str]:
+        return {k: v for k in SECRET_KEYS if isinstance(v := self._data.get(k), str) and v}
+
+    def _load_secret_keys(self) -> None:
+        """Merge keyring API keys into memory and migrate plaintext keys out of the XML."""
+        plaintext = self._current_secrets()  # legacy / hand-edited keys from atbllm.xml
+        stored = _load_secrets()
+        self._stored_secrets = stored
+        if stored is None:
+            return  # keyring unreadable: keep whatever the XML had, never overwrite the blob
+        for k, v in stored.items():
+            if not plaintext.get(k):
+                self._data[k] = v
+        if plaintext and self._get_file_path().exists():
+            # The XML copy is the only one we can be sure the user meant; save()
+            # moves it into the keyring and rewrites the XML without it.
+            self.save()
+
     def load(self) -> None:
         self._load()
 
     def save(self) -> None:
         path = self._get_file_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        Config.write_xml(path, self._data, with_meta=False, app_version=get_current_version())
+        data = _deep_copy(self._data)
+        if self._persist_secret_keys():
+            for k in SECRET_KEYS:
+                if k in data:
+                    data[k] = ""
+        Config.write_xml(path, data, with_meta=False, app_version=get_current_version())
+
+    def _persist_secret_keys(self) -> bool:
+        """Sync API keys to the keyring; return ``True`` if the XML may omit them."""
+        if self._stored_secrets is None:
+            # The earlier read failed, so an empty in-memory key does not mean
+            # "cleared". Retry and keep stored keys the user has not replaced.
+            stored = _load_secrets()
+            if stored is None:
+                # Still unreadable: only keys typed in this session are known;
+                # keep them in the XML rather than lose them.
+                return not self._current_secrets()
+            for k, v in stored.items():
+                if not self._data.get(k):
+                    self._data[k] = v
+            self._stored_secrets = stored
+        secrets = self._current_secrets()
+        if secrets == self._stored_secrets:
+            return True
+        if not _store_secrets(secrets):
+            return False
+        self._stored_secrets = secrets
+        return True
 
     def get(self, *args: Any, default: Any = None) -> Any:
         if not args:

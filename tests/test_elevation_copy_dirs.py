@@ -31,9 +31,12 @@ def test_copy_directory_into_existing_dir(tmp_path):
     (src / "sub" / "a.txt").write_text("a")
     dest = tmp_path / "dest"
     dest.mkdir()
-    res = _PassthroughElevator().copy(str(src), str(dest))
+    res = _PassthroughElevator().copy(str(src), str(dest / "srcdir"))
     assert res.success, res.message
     assert (dest / "srcdir" / "sub" / "a.txt").read_text() == "a"
+    # dst is the exact target: an existing directory there is a conflict.
+    res = _PassthroughElevator().copy(str(src), str(dest / "srcdir"))
+    assert res.conflict
 
 
 def test_copy_directory_to_new_path(tmp_path):

@@ -1,0 +1,190 @@
+"""
+Mark-by-extension and panel view-mode commands.
+
+Split out of ``main_window.py`` (issue #130).
+"""
+from __future__ import annotations
+
+from PySide6.QtWidgets import QInputDialog
+
+from ..core.i18n import tr
+
+
+class ViewModesMixin:
+    """Mark-by-extension and panel view-mode commands. Mixed into ``MainWindow``."""
+
+    # ------------------------------------------------------------------
+    # Advanced Selection / Mark Wildcard Commands
+    # ------------------------------------------------------------------
+
+    def cmd_MarkPlus(self) -> None:
+        pattern, ok = QInputDialog.getText(self, tr("Select Group"), tr("Enter wildcard pattern (e.g. *.txt):"))
+        if ok and pattern:
+            self.active_panel.current_model().select_by_pattern(pattern, select=True)
+
+    def cmd_MarkMinus(self) -> None:
+        pattern, ok = QInputDialog.getText(self, tr("Deselect Group"), tr("Enter wildcard pattern (e.g. *.txt):"))
+        if ok and pattern:
+            self.active_panel.current_model().select_by_pattern(pattern, select=False)
+
+    def cmd_MarkCurrentExtension(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and entry.ext:
+                model.select_by_pattern(f"*.{entry.ext}", select=True)
+
+    def cmd_UnmarkCurrentExtension(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry and entry.ext:
+                model.select_by_pattern(f"*.{entry.ext}", select=False)
+
+    # ------------------------------------------------------------------
+    # View Layout Option triggers
+    # ------------------------------------------------------------------
+
+
+    def cmd_BriefView(self, checked: bool = True) -> None:
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            tab.set_view_mode("brief" if checked else "columns")
+        self._update_view_actions_state()
+
+    def cmd_ColumnsView(self, checked: bool = True) -> None:
+        """Full column view — show all columns (opposite of BriefView)."""
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            tab.set_view_mode("columns")
+        self._update_view_actions_state()
+
+    def cmd_ThumbnailsView(self, checked: bool = True) -> None:
+        """Toggle thumbnail (icon grid) view for the active tab only."""
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            if tab.is_thumbnail_view():
+                tab.set_view_mode("columns")
+            else:
+                tab.set_view_mode("thumbnail")
+        self._update_view_actions_state()
+
+    def cmd_FlatView(self, checked: bool = True) -> None:
+        """Toggle flat view mode for the active tab only."""
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            tab.set_flat_view(not tab.is_flat_view())
+        self._update_view_actions_state()
+
+    def cmd_TreeView(self, checked: bool = True) -> None:
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            tab.set_tree_mode("tree_only" if checked else "none")
+        self._update_view_actions_state()
+
+    def cmd_TreeViewSplit(self, checked: bool = True) -> None:
+        tab = self.active_panel.current_tab() if self.active_panel else None
+        if tab:
+            tab.set_tree_mode("split" if checked else "none")
+        self._update_view_actions_state()
+
+    def cmd_TreeViewBoth(self, checked: bool = True) -> None:
+        left_tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
+        right_tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
+        target_mode = "split" if checked else "none"
+        if left_tab:
+            left_tab.set_tree_mode(target_mode)
+        if right_tab:
+            right_tab.set_tree_mode(target_mode)
+        self._update_view_actions_state()
+
+
+    def cmd_QuickSearch(self) -> None:
+        self.command_executed.emit("cm_QuickSearch")
+        if self.active_panel:
+            self.active_panel.show_quick_search()
+
+    def cmd_SemanticFilter(self) -> None:
+        self.show_semantic_filter()
+
+    def cmd_QuickFilter(self) -> None:
+        self.command_executed.emit("cm_QuickFilter")
+        if self.active_panel:
+            self.active_panel.show_quick_filter()
+
+    def cmd_ShowQuickFilter(self) -> None:
+        if self.active_panel:
+            self.active_panel.toggle_quick_filter()
+
+    def cmd_LeftBriefView(self, checked: bool = True) -> None:
+        tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
+        if tab:
+            tab.set_view_mode("brief" if checked else "columns")
+        self._update_view_actions_state()
+
+    def cmd_LeftColumnsView(self) -> None:
+        tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
+        if tab:
+            tab.set_view_mode("columns")
+        self._update_view_actions_state()
+
+    def cmd_LeftFlatView(self, checked: bool = True) -> None:
+        tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
+        if tab:
+            tab.set_flat_view(not tab.is_flat_view())
+        self._update_view_actions_state()
+
+    def cmd_LeftThumbView(self, checked: bool = True) -> None:
+        """Toggle thumbnail view for the left panel only."""
+        tab = self.left_panel.current_tab() if hasattr(self, 'left_panel') else None
+        if tab:
+            if tab.is_thumbnail_view():
+                tab.set_view_mode("columns")
+            else:
+                tab.set_view_mode("thumbnail")
+        self._update_view_actions_state()
+
+    def cmd_RightBriefView(self, checked: bool = True) -> None:
+        tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
+        if tab:
+            tab.set_view_mode("brief" if checked else "columns")
+        self._update_view_actions_state()
+
+    def cmd_RightColumnsView(self) -> None:
+        tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
+        if tab:
+            tab.set_view_mode("columns")
+        self._update_view_actions_state()
+
+    def cmd_RightFlatView(self, checked: bool = True) -> None:
+        tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
+        if tab:
+            tab.set_flat_view(not tab.is_flat_view())
+        self._update_view_actions_state()
+
+    def cmd_RightThumbView(self, checked: bool = True) -> None:
+        """Toggle thumbnail view for the right panel only."""
+        tab = self.right_panel.current_tab() if hasattr(self, 'right_panel') else None
+        if tab:
+            if tab.is_thumbnail_view():
+                tab.set_view_mode("columns")
+            else:
+                tab.set_view_mode("thumbnail")
+        self._update_view_actions_state()
+
+    def cmd_FlatViewSel(self) -> None:
+        pass

@@ -21,7 +21,8 @@ SRC = Path(__file__).resolve().parents[3] / "src" / "atbcmder"
 # --- menu cm_* names vs registry ---------------------------------------------
 
 def _menu_command_ids() -> set[str]:
-    text = (SRC / "ui" / "main_window.py").read_text(encoding="utf-8")
+    # ``_init_menu`` moved to the ``MenusMixin`` module in the issue #130 split.
+    text = (SRC / "ui" / "main_window_menus.py").read_text(encoding="utf-8")
     return set(re.findall(r'add_act\("(cm_\w+)"', text))
 
 

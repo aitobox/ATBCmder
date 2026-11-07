@@ -1,0 +1,436 @@
+"""
+Panel navigation, sorting, marking and tab commands.
+
+Split out of ``main_window.py`` (issue #130).
+"""
+from __future__ import annotations
+
+import os
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMessageBox, QInputDialog
+
+from ..core.i18n import tr
+from ..utils.path_utils import expand_path, real_home
+from .image_viewer import is_image_file
+from .main_window_support import _sort_model_once
+
+
+class PanelCommandsMixin:
+    """Panel navigation, sorting, marking and tab commands. Mixed into ``MainWindow``."""
+
+    def _get_panel_file_list(self) -> list[str] | None:
+        """Return a sorted list of file paths in the active panel for viewer navigation."""
+        if not self.active_panel:
+            return None
+        model = self.active_panel.current_model()
+        if not model or not hasattr(model, "entries"):
+            return None
+        return [e.path for e in model.entries if not e.is_dir and getattr(e, "name", "") != ".."]
+
+    def _build_image_list(self, filepath: str) -> tuple[list[str], int]:
+        """Build a list of image files for next/prev navigation.
+
+        In flat view, the list is built from the model's displayed entries
+        (which may span many subdirectories).  Otherwise it falls back to
+        scanning the file's parent directory on disk.
+        """
+        model = self.active_panel.current_model() if self.active_panel else None
+        if model and getattr(model, "_flat_view", False):
+            image_list = [e.path for e in model.entries
+                          if not e.is_dir and is_image_file(e.path)]
+            if not image_list:
+                return [filepath], 0
+            try:
+                idx = image_list.index(filepath)
+            except ValueError:
+                idx = 0
+            return image_list, idx
+        # Non-flat: scan the parent directory on disk.
+        d = os.path.dirname(filepath)
+        try:
+            names = sorted(os.listdir(d))
+        except OSError:
+            return [filepath], 0
+        image_list = [os.path.join(d, n) for n in names
+                      if os.path.isfile(os.path.join(d, n)) and is_image_file(os.path.join(d, n))]
+        if not image_list:
+            return [filepath], 0
+        try:
+            idx = image_list.index(filepath)
+        except ValueError:
+            idx = 0
+        return image_list, idx
+
+    def cmd_TargetOpenDrives(self) -> None:
+        target = self.right_panel if self.active_panel == self.left_panel else self.left_panel
+        if target:
+            target.drive_combo.showPopup()
+
+    def cmd_ChangeDir(self, target_path: str) -> None:
+        path = expand_path(target_path)
+        if not os.path.isabs(path) and self.active_panel and self.active_panel.current_model():
+            path = os.path.abspath(os.path.join(self.active_panel.current_model().current_path, path))
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.current_model().navigate_to(path)
+
+    def cmd_ChangeDirToHome(self) -> None:
+        self.cmd_ChangeDir(real_home())
+
+    def cmd_ChangeDirToParent(self) -> None:
+        if self.active_panel and self.active_panel.current_model():
+            self.active_panel.current_model().navigate_parent()
+
+    def cmd_ChangeDirToRoot(self) -> None:
+        self.cmd_ChangeDir("/")
+
+    def cmd_Open(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        tab = self.active_panel.current_tab()
+        if not model or not view or not tab:
+            return
+        row = view.currentIndex().row()
+        if row < 0 and model.rowCount() > 0:
+            row = 0
+            view.setCurrentIndex(model.index(0, 0))
+        if row >= 0:
+            entry = model.entry_at(row)
+            if entry:
+                tab._on_activated_entry(entry)
+
+    def cmd_GoToFirstEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model and model.rowCount() > 0:
+            view.setCurrentIndex(model.index(0, 0))
+
+    def cmd_GoToLastEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model and model.rowCount() > 0:
+            view.setCurrentIndex(model.index(model.rowCount() - 1, 0))
+
+    def cmd_GoToFirstFile(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            for row in range(model.rowCount()):
+                entry = model.entry_at(row)
+                if entry and not entry.is_dir:
+                    view.setCurrentIndex(model.index(row, 0))
+                    break
+
+    def cmd_GoToLastFile(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            for row in reversed(range(model.rowCount())):
+                entry = model.entry_at(row)
+                if entry and not entry.is_dir:
+                    view.setCurrentIndex(model.index(row, 0))
+                    break
+
+    def cmd_GoToNextEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model:
+            row = view.currentIndex().row()
+            if row < model.rowCount() - 1:
+                view.setCurrentIndex(model.index(row + 1, 0))
+
+    def cmd_GoToPrevEntry(self) -> None:
+        view = self.active_panel.current_view()
+        model = self.active_panel.current_model()
+        if view and model:
+            row = view.currentIndex().row()
+            if row > 0:
+                view.setCurrentIndex(model.index(row - 1, 0))
+
+    def cmd_FocusCmdLine(self) -> None:
+        self.cmd_edit.setFocus()
+
+    def cmd_FocusSwap(self) -> None:
+        self.toggle_panel_focus()
+
+    def cmd_FocusTreeView(self) -> None:
+        pass  # Stub: Tree view is not implemented yet
+
+    def cmd_Exchange(self) -> None:
+        if not self.left_panel or not self.right_panel:
+            return
+        left_m = self.left_panel.current_model()
+        right_m = self.right_panel.current_model()
+        if not left_m or not right_m:
+            return
+        left_path = left_m.current_path
+        right_path = right_m.current_path
+        left_m.navigate_to(right_path)
+        right_m.navigate_to(left_path)
+
+    def cmd_EditPath(self) -> None:
+        if self.active_panel and hasattr(self.active_panel, "path_edit"):
+            self.active_panel.path_edit.setFocus()
+            self.active_panel.path_edit.selectAll()
+
+    def _apply_panel_sort(self, panel, col_index: int, order: Qt.SortOrder | None = None) -> None:
+        if not panel:
+            return
+        model = panel.current_model()
+        if not model:
+            return
+        if order is None:
+            order = Qt.SortOrder.AscendingOrder
+            if model._sort_col == col_index:
+                order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+        tab = panel.current_tab()
+        view = tab.table_view if tab and getattr(tab, "table_view", None) else None
+        _sort_model_once(view, model, col_index, order)
+
+    def _sort_active_panel(self, col_index: int) -> None:
+        self._apply_panel_sort(self.active_panel, col_index)
+
+    def cmd_SortByName(self) -> None: self._sort_active_panel(0)
+    def cmd_SortByExt(self) -> None: self._sort_active_panel(1)
+    def cmd_SortBySize(self) -> None: self._sort_active_panel(2)
+    def cmd_SortByDate(self) -> None: self._sort_active_panel(3)
+    def cmd_SortByAttr(self) -> None: self._sort_active_panel(4)
+    def cmd_ReverseOrder(self) -> None:
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            self._apply_panel_sort(panel, model._sort_col, order)
+
+    def cmd_SetSortMode(self) -> None: pass
+    def cmd_UniversalSingleDirectSort(self) -> None: pass
+
+    # Panel-specific sorting commands
+    def cmd_LeftSortByName(self) -> None:
+        self._apply_panel_sort(self.left_panel, 0, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByExt(self) -> None:
+        self._apply_panel_sort(self.left_panel, 1, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortBySize(self) -> None:
+        self._apply_panel_sort(self.left_panel, 2, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByDate(self) -> None:
+        self._apply_panel_sort(self.left_panel, 3, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftSortByAttr(self) -> None:
+        self._apply_panel_sort(self.left_panel, 4, Qt.SortOrder.AscendingOrder)
+    def cmd_LeftReverseOrder(self) -> None:
+        panel = self.left_panel
+        model = panel.current_model() if panel else None
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            self._apply_panel_sort(panel, model._sort_col, order)
+
+    def cmd_RightSortByName(self) -> None:
+        self._apply_panel_sort(self.right_panel, 0, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByExt(self) -> None:
+        self._apply_panel_sort(self.right_panel, 1, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortBySize(self) -> None:
+        self._apply_panel_sort(self.right_panel, 2, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByDate(self) -> None:
+        self._apply_panel_sort(self.right_panel, 3, Qt.SortOrder.AscendingOrder)
+    def cmd_RightSortByAttr(self) -> None:
+        self._apply_panel_sort(self.right_panel, 4, Qt.SortOrder.AscendingOrder)
+    def cmd_RightReverseOrder(self) -> None:
+        panel = self.right_panel
+        model = panel.current_model() if panel else None
+        if model:
+            order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
+            self._apply_panel_sort(panel, model._sort_col, order)
+
+    def cmd_MarkInvert(self) -> None:
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.invert_selection()
+
+    def cmd_MarkMarkAll(self) -> None:
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.select_all()
+
+    def cmd_MarkUnmarkAll(self) -> None:
+        m = self.active_panel.current_model() if self.active_panel else None
+        if m: m.deselect_all()
+
+    def cmd_MarkCurrentName(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.select_by_pattern(entry.name)
+
+    def cmd_MarkCurrentNameExt(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.select_by_pattern(f"*{entry.ext}")
+
+    def cmd_MarkCurrentPath(self) -> None:
+        pass # Stub: current path selection is folder selection
+
+    def cmd_UnmarkCurrentName(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.deselect_by_pattern(entry.name)
+
+    def cmd_UnmarkCurrentNameExt(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry:
+                    model.deselect_by_pattern(f"*{entry.ext}")
+
+    def cmd_UnmarkCurrentPath(self) -> None:
+        pass
+
+    def cmd_CloseAllTabs(self) -> None:
+        panel = self.active_panel
+        if len(panel.tabs) <= 1:
+            return
+        if self._cfg.get("tabs", "confirm_close_all", default=True):
+            res = QMessageBox.question(
+                self,
+                tr("Close All Tabs"),
+                tr("Do you really want to close all tabs?"),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if res != QMessageBox.StandardButton.Yes:
+                return
+        while len(panel.tabs) > 1:
+            closed = panel.close_tab(1)
+            if not closed:
+                break
+
+    def cmd_CloseDuplicateTabs(self) -> None:
+        panel = self.active_panel
+        paths = set()
+        to_close = []
+        for i, tab in enumerate(panel.tabs):
+            if tab.model.current_path in paths:
+                to_close.append(i)
+            else:
+                paths.add(tab.model.current_path)
+        for index in reversed(to_close):
+            panel.close_tab(index)
+
+    def cmd_NextTab(self) -> None:
+        panel = self.active_panel
+        idx = (panel.tab_widget.currentIndex() + 1) % panel.tab_widget.count()
+        panel.tab_widget.setCurrentIndex(idx)
+
+    def cmd_PrevTab(self) -> None:
+        panel = self.active_panel
+        idx = (panel.tab_widget.currentIndex() - 1) % panel.tab_widget.count()
+        panel.tab_widget.setCurrentIndex(idx)
+
+    def cmd_ActivateTabByIndex(self, index: int) -> None:
+        panel = self.active_panel
+        if 0 <= index < panel.tab_widget.count():
+            panel.tab_widget.setCurrentIndex(index)
+
+    def cmd_MoveTabLeft(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx > 0:
+            tab = panel.tabs.pop(idx)
+            panel.tabs.insert(idx - 1, tab)
+            text = panel.tab_widget.tabText(idx)
+            widget = panel.tab_widget.widget(idx)
+            panel.tab_widget.removeTab(idx)
+            panel.tab_widget.insertTab(idx - 1, widget, text)
+            panel.tab_widget.setCurrentIndex(idx - 1)
+
+    def cmd_MoveTabRight(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx >= 0 and idx < panel.tab_widget.count() - 1:
+            tab = panel.tabs.pop(idx)
+            panel.tabs.insert(idx + 1, tab)
+            text = panel.tab_widget.tabText(idx)
+            widget = panel.tab_widget.widget(idx)
+            panel.tab_widget.removeTab(idx)
+            panel.tab_widget.insertTab(idx + 1, widget, text)
+            panel.tab_widget.setCurrentIndex(idx + 1)
+
+    def cmd_RenameTab(self) -> None:
+        panel = self.active_panel
+        idx = panel.tab_widget.currentIndex()
+        if idx >= 0:
+            new_name, ok = QInputDialog.getText(self, tr("Rename Tab"), tr("Enter new tab name:"))
+            if ok and new_name:
+                panel.tab_widget.setTabText(idx, new_name)
+                if 0 <= idx < len(panel.tabs):
+                    tab = panel.tabs[idx]
+                    tab.custom_title = new_name
+                    model = panel.current_model()
+                    tab.custom_title_path = model.current_path if model else None
+
+    def cmd_OpenDirInNewTab(self) -> None:
+        model = self.active_panel.current_model()
+        view = self.active_panel.current_view()
+        if model and view:
+            row = view.currentIndex().row()
+            if row >= 0:
+                entry = model.entry_at(row)
+                if entry and entry.is_dir:
+                    reuse = self._cfg.get("tabs", "reuse_tab_when_possible", default=True)
+                    self.active_panel.add_tab(entry.path, reuse_existing=reuse)
+
+    def cmd_CopyAllTabsToOpposite(self) -> None:
+        source = self.active_panel
+        dest = self._opposite_panel()
+        if source and dest:
+            for tab in source.tabs:
+                dest.add_tab(tab.model.current_path)
+
+    def cmd_SetTabOptionNormal(self) -> None:
+        """Unlock current tab — normal navigation mode."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "normal"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
+
+    def cmd_SetTabOptionLock(self) -> None:
+        """Lock current tab — allow navigation but path cannot be changed."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
+
+    def cmd_SetTabOptionLockWithSubdirs(self) -> None:
+        """Lock tab with subdirs — allow subdir navigation, no path change above lock."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked_with_subdirs"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()
+
+    def cmd_SetTabOptionLockNoNavigation(self) -> None:
+        """Fully lock tab — no navigation at all."""
+        panel = self.active_panel
+        tab = panel.current_tab()
+        if tab:
+            tab.lock_mode = "locked_no_nav"
+            if hasattr(panel, "update_tab_titles"):
+                panel.update_tab_titles()

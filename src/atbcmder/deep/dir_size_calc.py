@@ -15,7 +15,6 @@ from dataclasses import dataclass
 from PySide6.QtCore import QObject, QThread, Signal
 
 from atbcmder.core.file_ops import calc_dir_stats
-from atbcmder.utils.qt_utils import is_thread_running
 
 
 @dataclass
@@ -34,6 +33,9 @@ class _Worker(QThread):
 
     # generation, row, path, files, dirs, size (object avoids int32 overflow)
     result = Signal(int, int, str, int, int, object)
+    # Emitted last from run(), always after ``result``; carries the worker so
+    # the calculator can retire exactly this one (issue #158).
+    done = Signal(object)
 
     def __init__(self, job: DirSizeJob, generation: int) -> None:
         super().__init__()
@@ -44,14 +46,18 @@ class _Worker(QThread):
 
     def run(self) -> None:
         try:
-            files, dirs, size = calc_dir_stats(
-                self._job.path, cancel_check=self.isInterruptionRequested
-            )
-        except Exception:
-            files, dirs, size = 0, 0, 0  # best-effort
-        if self.isInterruptionRequested():
-            return
-        self.result.emit(self._generation, self._job.row, self._job.path, files, dirs, size)
+            try:
+                files, dirs, size = calc_dir_stats(
+                    self._job.path, cancel_check=self.isInterruptionRequested
+                )
+            except Exception:
+                files, dirs, size = 0, 0, 0  # best-effort
+            if not self.isInterruptionRequested():
+                self.result.emit(
+                    self._generation, self._job.row, self._job.path, files, dirs, size
+                )
+        finally:
+            self.done.emit(self)
 
     def _release(self) -> None:
         _LIVE_WORKERS.discard(self)
@@ -119,7 +125,9 @@ class DirSizeCalculator(QObject):
             worker = _Worker(job, self._generation)
             self._workers.add(worker)
             worker.result.connect(self._on_result)
-            worker.finished.connect(self._on_finished)
+            # Not ``finished`` + polling thread state: that also dropped
+            # workers whose queued ``result`` had not been delivered yet.
+            worker.done.connect(self._on_worker_done)
             worker.start()
 
     def _on_result(self, generation: int, row: int, path: str,
@@ -128,8 +136,10 @@ class DirSizeCalculator(QObject):
             return
         self.dir_completed.emit(row, path, files, dirs, size)
 
-    def _on_finished(self) -> None:
-        self._workers = {w for w in self._workers if is_thread_running(w)}
+    def _on_worker_done(self, worker: _Worker) -> None:
+        if worker not in self._workers:
+            return  # dropped by cancel(); its run must not complete a newer one
+        self._workers.discard(worker)
         if self._cancelled:
             return
         self._schedule()

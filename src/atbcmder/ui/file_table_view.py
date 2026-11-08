@@ -43,6 +43,10 @@ class FileTableView(QTableView):
         """Run the history command matching a detected trackpad swipe."""
         window = self.window()
         if hasattr(window, "execute_command"):
+            # History commands act on the active panel; focusing this view first
+            # makes the panel under the cursor active (same as clicking it).
+            if not self.hasFocus():
+                self.setFocus(Qt.FocusReason.MouseFocusReason)
             window.execute_command("cm_ViewHistoryPrev" if direction == BACK else "cm_ViewHistoryNext")
 
     def focusNextPrevChild(self, next: bool) -> bool:

@@ -142,9 +142,12 @@ def test_file_table_view_dispatches_history_commands(app, monkeypatch):
                 executed.append(cmd)
 
         monkeypatch.setattr(view, "window", lambda: Win())
+        focused: list[bool] = []
+        monkeypatch.setattr(view, "setFocus", lambda *a: focused.append(True))
         _swipe(view._trackpad_filter, -40, 5)
         _swipe(view._trackpad_filter, 40, 5)
         assert executed == ["cm_ViewHistoryPrev", "cm_ViewHistoryNext"]
+        assert focused  # swiped panel becomes the active one before the command runs
 
         cfg.set("view", "trackpad_swipe_navigation", False)
         _swipe(view._trackpad_filter, -40, 5)

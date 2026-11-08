@@ -15072,3 +15072,11 @@ msgstr "Máscara: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "Só são mostrados os ficheiros que correspondem a esta máscara. Use Mostrar > Mostrar todos os ficheiros para ver tudo."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "Ativar a pesquisa por abreviaturas de pinyin chinês (p. ex. «gz» para «工作»/«工资»)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "Encontra nomes chineses pelas iniciais ou pelo pinyin completo a partir de qualquer carácter chinês; p. ex. «gz» encontra «2024工作总结.docx»"

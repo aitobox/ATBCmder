@@ -609,6 +609,7 @@
     <diacritics Value="true"/>
     <trigger_mode Value="letter_explicit"/>
     <filter_only Value="false"/>
+    <pinyin_search Value="true"/>
   </quick_search>
   <quick_filter>
     <auto_hide Value="true"/>

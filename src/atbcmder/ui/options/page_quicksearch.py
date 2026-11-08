@@ -62,7 +62,9 @@ class QuickSearchPage(BaseOptionsPage):
         self._autohide_check = QCheckBox(self._options_group)
         self._save_session_check = QCheckBox(self._options_group)
         self._filter_only_check = QCheckBox(self._options_group)
+        self._pinyin_check = QCheckBox(self._options_group)
         options_layout.addWidget(self._filter_only_check)
+        options_layout.addWidget(self._pinyin_check)
         options_layout.addWidget(self._autohide_check)
         options_layout.addWidget(self._save_session_check)
         layout.addWidget(self._options_group)
@@ -80,6 +82,7 @@ class QuickSearchPage(BaseOptionsPage):
             self._autohide_check,
             self._save_session_check,
             self._filter_only_check,
+            self._pinyin_check,
         ):
             button.toggled.connect(self.mark_dirty)
 
@@ -103,6 +106,10 @@ class QuickSearchPage(BaseOptionsPage):
         self._filter_only_check.setToolTip(
             tr("Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches")
         )
+        self._pinyin_check.setText(tr("Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"))
+        self._pinyin_check.setToolTip(
+            tr("Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'")
+        )
 
     def load_settings(self) -> None:
         cfg = Config()
@@ -125,6 +132,7 @@ class QuickSearchPage(BaseOptionsPage):
         self._autohide_check.setChecked(cfg.get("quick_filter", "auto_hide", default=True))
         self._save_session_check.setChecked(cfg.get("quick_filter", "save_session", default=False))
         self._filter_only_check.setChecked(bool(cfg.get("quick_search", "filter_only", default=False)))
+        self._pinyin_check.setChecked(bool(cfg.get("quick_search", "pinyin_search", default=True)))
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -141,6 +149,7 @@ class QuickSearchPage(BaseOptionsPage):
         cfg.set("quick_search", "case_sensitive", self._case_sensitive_radio.isChecked())
         cfg.set("quick_search", "items", items)
         cfg.set("quick_search", "filter_only", self._filter_only_check.isChecked())
+        cfg.set("quick_search", "pinyin_search", self._pinyin_check.isChecked())
         cfg.set("quick_filter", "auto_hide", self._autohide_check.isChecked())
         cfg.set("quick_filter", "save_session", self._save_session_check.isChecked())
         cfg.save()

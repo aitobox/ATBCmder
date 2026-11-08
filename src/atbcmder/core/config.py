@@ -263,6 +263,7 @@ _DEFAULTS: dict[str, Any] = {
         "items": "files_and_directories",
         "diacritics": True,
         "filter_only": False,
+        "pinyin_search": True,
     },
     "quick_filter": {
         "auto_hide": True,

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import fnmatch
+from functools import lru_cache
 import re
 import unicodedata
 
@@ -16,6 +17,7 @@ class QuickSearchOptions:
     case_sensitive: bool = False
     items: str = "files_and_directories"
     diacritics: bool = True
+    pinyin_search: bool = True
 
     @classmethod
     def from_config(cls, config: Config | None = None) -> QuickSearchOptions:
@@ -26,6 +28,7 @@ class QuickSearchOptions:
             case_sensitive=cfg.get("quick_search", "case_sensitive", default=False),
             items=cfg.get("quick_search", "items", default="files_and_directories"),
             diacritics=cfg.get("quick_search", "diacritics", default=True),
+            pinyin_search=bool(cfg.get("quick_search", "pinyin_search", default=True)),
         )
 
 
@@ -76,6 +79,47 @@ def prepare_filter_patterns(text: str, options: QuickSearchOptions, filter_mode:
     ]
 
 
+@lru_cache(maxsize=16384)
+def pinyin_candidates(name: str) -> tuple[str, ...]:
+    """Return pinyin match candidates for *name*, or ``()`` when it has no CJK text.
+
+    The result holds the whole-name initials and full-syllable strings plus
+    their suffixes starting at every Chinese character, so a prefix mask such
+    as ``gz*`` matches ``2024工作总结`` or ``部门工资条`` at a syllable boundary.
+    Non-CJK text (digits, punctuation, extensions) is carried through as-is.
+    """
+    if name.isascii():
+        return ()
+    try:
+        from pypinyin import Style, lazy_pinyin
+    except ImportError:
+        return ()
+
+    full = lazy_pinyin(name)
+    initials = lazy_pinyin(name, style=Style.FIRST_LETTER)
+    if len(full) != len(initials):
+        return ("".join(initials), "".join(full))
+
+    # Align tokens with the source text: a token equal to the source slice is
+    # passthrough text; anything else stands for one Chinese character.
+    cjk_starts: list[int] = []
+    pos = 0
+    for index, token in enumerate(full):
+        if name.startswith(token, pos):
+            pos += len(token)
+        else:
+            cjk_starts.append(index)
+            pos += 1
+
+    candidates: list[str] = ["".join(initials), "".join(full)]
+    for index in cjk_starts:
+        if index == 0:
+            continue
+        candidates.append("".join(initials[index:]))
+        candidates.append("".join(full[index:]))
+    return tuple(dict.fromkeys(candidates))
+
+
 def matches_prepared_patterns(
     name: str,
     patterns: list[str],
@@ -88,10 +132,13 @@ def matches_prepared_patterns(
         return True
 
     candidates = [name]
-    if pinyin_initials:
-        candidates.append(pinyin_initials)
-    if pinyin_full:
-        candidates.append(pinyin_full)
+    if options.pinyin_search:
+        extra = pinyin_candidates(name)
+        if extra:
+            candidates.extend(extra)
+        else:
+            # Fallback for callers supplying their own transliteration.
+            candidates.extend(c for c in (pinyin_initials, pinyin_full) if c)
 
     normalised_candidates = [_normalise(candidate, options) for candidate in candidates]
     for pattern in patterns:

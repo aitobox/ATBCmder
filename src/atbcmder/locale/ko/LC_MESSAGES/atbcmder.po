@@ -14583,3 +14583,11 @@ msgstr "마스크: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "이 마스크와 일치하는 파일만 표시됩니다. 모두 보려면 표시 > 모든 파일 표시를 선택하세요."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "중국어 병음 약어 검색 사용 (예: 'gz'로 '工作'/'工资' 찾기)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "어느 한자 위치에서든 병음 머리글자나 전체 병음으로 중국어 이름을 찾습니다. 예: 'gz'로 '2024工作总结.docx' 찾기"

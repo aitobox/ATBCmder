@@ -15005,3 +15005,11 @@ msgstr "Maszk: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "Csak a maszknak megfelelő fájlok látszanak. A Megjelenítés > Összes fájl megjelenítése paranccsal mindent újra láthat."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "Kínai pinjin rövidítéses keresés engedélyezése (pl. „gz” a „工作”/„工资” szavakhoz)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "Kínai nevek egyeztetése a pinjin kezdőbetűk vagy a teljes pinjin alapján bármely kínai írásjegytől kezdve, pl. a „gz” megtalálja a „2024工作总结.docx” fájlt"

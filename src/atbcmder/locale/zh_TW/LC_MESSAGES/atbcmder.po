@@ -14632,3 +14632,11 @@ msgstr "遮罩：%s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "目前僅顯示符合此遮罩的檔案。選擇「顯示 > 顯示所有檔案」即可檢視全部。"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "啟用中文拼音縮寫檢索（如輸入 gz 比對「工作」「工資」）"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "從任意漢字處依拼音首字母或全拼比對中文名稱，例如輸入 gz 即可找到「2024工作总结.docx」"

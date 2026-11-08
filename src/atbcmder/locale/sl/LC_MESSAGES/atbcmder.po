@@ -14853,3 +14853,15 @@ msgstr "»%s« ni mogoče zamenjati: obstoječe datoteke ni bilo mogoče odstran
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Nova kopija je bila naložena kot »%s«, vendar je ni bilo mogoče preimenovati v »%s«"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Potreben je dostop"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Izberite, da ATBCmderju omogočite dostop do tega pogona v oblaku."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Dostop do %s ni bil odobren."

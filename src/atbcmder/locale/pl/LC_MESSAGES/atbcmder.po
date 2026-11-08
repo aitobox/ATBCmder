@@ -14932,3 +14932,15 @@ msgstr "Nie można zastąpić „%s”: nie udało się usunąć istniejącego p
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Nowa kopia została przesłana jako „%s”, ale nie udało się zmienić jej nazwy na „%s”"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Wymagany dostęp"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Wybierz, aby przyznać ATBCmder dostęp do tego dysku w chmurze."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Nie przyznano dostępu do %s."

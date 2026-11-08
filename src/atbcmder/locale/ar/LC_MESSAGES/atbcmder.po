@@ -11975,3 +11975,15 @@ msgstr "تعذّر استبدال '%s': لم يمكن حذف الملف المو
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "رُفعت النسخة الجديدة باسم '%s' لكن تعذّرت إعادة تسميتها إلى '%s'"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "يلزم منح الإذن"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "اختر هذا العنصر لمنح ATBCmder إذن الوصول إلى محرك السحابة هذا."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "لم يُمنح إذن الوصول إلى %s."

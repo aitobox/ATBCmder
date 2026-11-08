@@ -209,14 +209,14 @@ class TransferQueue(QThread):
                 # event loop needed in this queue thread).
                 result = {"success": True, "message": ""}
 
-                def _on_finished(success: bool, message: str, _r=result) -> None:
+                def _on_finished(success: bool, message: str, _r: dict[str, object] = result) -> None:
                     _r["success"] = success
                     _r["message"] = message
 
                 worker.finished.connect(_on_finished, Qt.ConnectionType.DirectConnection)
 
                 if hasattr(worker, "conflict_detected"):
-                    def _on_conflict(s: str, d: str, w=worker, t=task) -> None:
+                    def _on_conflict(s: str, d: str, w: QObject = worker, t: TransferTask = task) -> None:
                         if self._has_listener("conflict_detected"):
                             self.conflict_detected.emit(t, s, d)
                         else:
@@ -226,7 +226,7 @@ class TransferQueue(QThread):
                     worker.conflict_detected.connect(_on_conflict, Qt.ConnectionType.DirectConnection)
 
                 if hasattr(worker, "dir_conflict_detected"):
-                    def _on_dir_conflict(s: str, d: str, w=worker, t=task) -> None:
+                    def _on_dir_conflict(s: str, d: str, w: QObject = worker, t: TransferTask = task) -> None:
                         # Forward to the UI; with no listener answer immediately so
                         # a ConflictMode.ASK worker never blocks the queue forever.
                         if self._has_listener("dir_conflict_detected"):

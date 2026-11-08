@@ -15,8 +15,8 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-from PySide6.QtCore import Qt, Signal, QPoint, QRect, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop
-from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent
+from PySide6.QtCore import Qt, Signal, QPoint, QRect, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
+from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent, QMoveEvent, QResizeEvent
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.config import Config
+from ..core.copy_options import CopyOptions
 from ..core.theme_manager import ThemeManager
 from ..core import i18n
 from ..core.vfs_temp import vfs_temp_dir
@@ -215,7 +216,7 @@ class VFSConnectWorker(QThread):
     """
     finished_signal = Signal(object, str)  # (driver or None, error message)
 
-    def __init__(self, vfs_uri: str, parent=None) -> None:
+    def __init__(self, vfs_uri: str, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self.vfs_uri = vfs_uri
         self.driver: BaseNetworkVFS | None = None
@@ -242,7 +243,7 @@ class VFSDownloadWorker(QThread):
     finished_signal = Signal(bool, str)
     progress_signal = Signal(str, int, int)
 
-    def __init__(self, driver: BaseNetworkVFS | None, remote_path: str, local_path: str, parent=None,
+    def __init__(self, driver: BaseNetworkVFS | None, remote_path: str, local_path: str, parent: QObject | None = None,
                  vfs_uri: str = "", connect_error: str = "") -> None:
         super().__init__(parent)
         self.driver = driver
@@ -351,7 +352,7 @@ class VFSUploadWorker(QThread):
     finished_signal = Signal(bool, str)
     progress_signal = Signal(str, int, int)
 
-    def __init__(self, driver: BaseNetworkVFS | None, local_path: str, remote_path: str, parent=None, vfs_uri: str = "") -> None:
+    def __init__(self, driver: BaseNetworkVFS | None, local_path: str, remote_path: str, parent: QObject | None = None, vfs_uri: str = "") -> None:
         super().__init__(parent)
         self.driver = driver
         self.local_path = local_path
@@ -1043,11 +1044,11 @@ class MainWindow(
         self.tray_menu.aboutToHide.connect(self._on_tray_menu_hidden)
         self.tray_icon.activated.connect(self._on_tray_icon_activated)
 
-    def moveEvent(self, event) -> None:
+    def moveEvent(self, event: QMoveEvent) -> None:
         super().moveEvent(event)
         self._update_tracked_geometry()
 
-    def resizeEvent(self, event) -> None:
+    def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
         self._update_tracked_geometry()
         if getattr(self, "_init_complete", False):
@@ -1136,8 +1137,10 @@ class MainWindow(
             except Exception:
                 self.command_registry.execute(cmd)
                 self.command_executed.emit(cmd)
+        else:
+            logger.warning("Unknown command: %s", cmd)
 
-    def cmd_SelectOrDeselectFile(self, event=None) -> None:
+    def cmd_SelectOrDeselectFile(self, event: QKeyEvent | str | None = None) -> None:
         if self.active_panel:
             view = self.active_panel.current_view()
             if view:
@@ -1263,7 +1266,7 @@ class MainWindow(
         if not hasattr(self, '_cmd_actions'):
             return
 
-        def set_checked(cmd_id: str, checked: bool):
+        def set_checked(cmd_id: str, checked: bool) -> None:
             for act in self._cmd_actions.get(cmd_id, []):
                 if act.isCheckable():
                     was_blocked = act.blockSignals(True)
@@ -1495,7 +1498,7 @@ class MainWindow(
 
         return action
 
-    def show_context_menu(self, pos, panel=None, background: bool = False, exec_menu: bool = True) -> QMenu | None:
+    def show_context_menu(self, pos: QPoint, panel: FilePanel | None = None, background: bool = False, exec_menu: bool = True) -> QMenu | None:
         if not panel:
             panel = self.active_panel
         if not panel:
@@ -2230,7 +2233,7 @@ class MainWindow(
             # Foreground execution (Start button).
             self._execute_copy_move(sources, dest_path, move, opts)
 
-    def _start_copy_move_worker(self, worker, title: str) -> None:
+    def _start_copy_move_worker(self, worker: QThread, title: str) -> None:
         self._op_dialog = FileOpProgressDialog(title, self)
         self._op_dialog.enable_detailed_metrics(True)
         self._op_worker = worker
@@ -2278,7 +2281,7 @@ class MainWindow(
         sources: list[str],
         dest_dir: str,
         move: bool,
-        opts=None,
+        opts: CopyOptions | None = None,
         rename_to: str = "",
     ) -> None:
         op_name = tr("Move") if move else tr("Copy")

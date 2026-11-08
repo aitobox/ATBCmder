@@ -6,6 +6,7 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 import os
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QThread
 from shiboken6 import isValid as shiboken_is_valid
@@ -25,6 +26,11 @@ from ..utils.qt_utils import delete_thread_when_finished
 from .dialogs import DirConflictDialog, OverwriteDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
 from .main_window_support import TrashUnavailableDialog, _safe_delete_later
+
+if TYPE_CHECKING:
+    # Annotations only: tests patch ``main_window.FileOpProgressDialog``.
+    from ..core.copy_options import CopyOptions
+    from .dialogs import FileOpProgressDialog
 
 
 class FileOperationsMixin:
@@ -97,7 +103,7 @@ class FileOperationsMixin:
         sources: list[str],
         dest: str,
         move: bool,
-        opts,
+        opts: CopyOptions,
         queue_index: int,
     ) -> None:
         """Add a copy/move task to the background transfer queue."""
@@ -111,7 +117,7 @@ class FileOperationsMixin:
         )
         get_queue_manager().enqueue(task, queue_index)
 
-    def _on_background_requested(self, dialog, worker, title: str) -> None:
+    def _on_background_requested(self, dialog: FileOpProgressDialog, worker: QThread, title: str) -> None:
         """Hide the progress dialog but keep the worker running in background.
 
         Add a small progress indicator button to the toolbar rightmost position
@@ -134,7 +140,7 @@ class FileOperationsMixin:
         # Create a background progress indicator in the toolbar
         self._add_background_indicator(worker, dialog, title)
 
-    def _add_background_indicator(self, worker, dialog, title: str) -> None:
+    def _add_background_indicator(self, worker: QThread, dialog: FileOpProgressDialog, title: str) -> None:
         """Add a small progress button to the right panel's drive bar for a backgrounded operation."""
         container = QWidget(self.right_panel)
         container_layout = QHBoxLayout(container)
@@ -333,7 +339,7 @@ class FileOperationsMixin:
                     for model in panel.all_models():
                         model.refresh()
 
-    def _on_queue_task_finished(self, task, success: bool, message: str) -> None:
+    def _on_queue_task_finished(self, task: TransferTask | None, success: bool, message: str) -> None:
         if task and getattr(task, "move", False):
             sources = getattr(task, "sources", [])
             for panel in (self.left_panel, self.right_panel):
@@ -357,7 +363,7 @@ class FileOperationsMixin:
         if worker:
             worker.resolve_conflict(choice)
 
-    def _on_queue_conflict_detected(self, task, src: str, dest: str) -> None:
+    def _on_queue_conflict_detected(self, task: TransferTask, src: str, dest: str) -> None:
         dlg = OverwriteDialog(src, dest, self)
         dlg.exec()
         choice = dlg.resolution
@@ -365,7 +371,7 @@ class FileOperationsMixin:
         if worker and hasattr(worker, "resolve_conflict"):
             worker.resolve_conflict(choice)
 
-    def _on_queue_dir_conflict_detected(self, task, src: str, dest: str) -> None:
+    def _on_queue_dir_conflict_detected(self, task: TransferTask, src: str, dest: str) -> None:
         """Answer a directory conflict raised by a background queue task."""
         dlg = DirConflictDialog(src, dest, self)
         try:

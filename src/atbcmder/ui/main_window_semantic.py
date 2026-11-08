@@ -6,6 +6,7 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 import os
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QMessageBox, QDialog
@@ -17,8 +18,6 @@ from ..core.semantic_filter import RuleBasedSemanticParser, SemanticSearchResult
 from .file_panel import FilePanel
 from .semantic_help_dialog import SemanticHelpDialog
 from .main_window_support import _safe_delete_later, _sort_model_once
-
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     # Annotations only: tests patch ``main_window.SemanticSearchWorker``, so it is

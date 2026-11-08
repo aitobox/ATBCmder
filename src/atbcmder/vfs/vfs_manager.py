@@ -16,10 +16,9 @@ import fsspec
 from fsspec.implementations.local import LocalFileSystem
 from fsspec.implementations.zip import ZipFileSystem
 
+# Imported for its side effect: registers the custom 7z fsspec backend.
+import atbcmder.vfs.sevenzip_fs  # noqa: F401
 from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
-
-# Import to register custom backends
-import atbcmder.vfs.sevenzip_fs
 
 
 _ATB_SFTP_CLASS_PATH = "atbcmder.vfs.sftp_fsspec.ATBSFTPFileSystem"

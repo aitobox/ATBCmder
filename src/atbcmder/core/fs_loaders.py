@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from collections.abc import Callable
 
 from PySide6.QtCore import QObject, QThread, Signal
 
@@ -584,7 +585,7 @@ def _attr_key(is_dir: bool, size: int, mtime: float) -> tuple[int, float]:
 
 
 def scan_attr_snapshot(path: str, show_hidden: bool,
-                       should_stop=lambda: False) -> dict[str, tuple[int, float]] | None:
+                       should_stop: Callable[[], bool] = lambda: False) -> dict[str, tuple[int, float]] | None:
     """Scan *path* into ``{name: _attr_key(...)}`` mirroring ``FileEntry(entry)``.
 
     Uses the same ``is_dir(follow_symlinks=True)`` / ``stat(follow_symlinks=False)``

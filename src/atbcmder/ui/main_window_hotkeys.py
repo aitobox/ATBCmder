@@ -12,6 +12,7 @@ import logging
 import functools
 import os
 import sys
+from collections.abc import Callable, Iterator
 
 from PySide6.QtCore import Signal, QObject
 
@@ -178,7 +179,7 @@ class _CarbonGlobalHotkeyListener:
     """
     _next_id: int = 1
 
-    def __init__(self, hotkey_str: str, callback) -> None:
+    def __init__(self, hotkey_str: str, callback: Callable[[], None] | None) -> None:
         self.hotkey_str = hotkey_str
         self._callback = callback
         self._carbon = None
@@ -189,7 +190,7 @@ class _CarbonGlobalHotkeyListener:
         self._hotkey_id = _CarbonGlobalHotkeyListener._next_id
         _CarbonGlobalHotkeyListener._next_id += 1
 
-    def _on_carbon_event(self, _next_handler, _event, _user_data) -> int:
+    def _on_carbon_event(self, _next_handler: object, _event: object, _user_data: object) -> int:
         try:
             if self._callback is not None:
                 self._callback()
@@ -333,7 +334,7 @@ def _load_pynput_hotkeys() -> type | None:
                 cached_ctx = main_ctx
 
             @contextmanager
-            def _safe_keycode_context():
+            def _safe_keycode_context() -> Iterator[object]:
                 yield cached_ctx
 
             _pud.keycode_context = _safe_keycode_context
@@ -349,7 +350,7 @@ def _load_pynput_hotkeys() -> type | None:
         canonical() keeps '˙', which fails to match hotkeys parsed as '<alt>+h'.
         We map key.vk back to the base ASCII character on Darwin to ensure robust matching.
         """
-        def canonical(self, key):
+        def canonical(self, key: object) -> object:
             if isinstance(key, KeyCode):
                 if sys.platform == "darwin" and key.vk is not None and key.vk in _DARWIN_VK_TO_CHAR:
                     return KeyCode.from_char(_DARWIN_VK_TO_CHAR[key.vk])
@@ -364,7 +365,7 @@ class GlobalHotkeyWorker(QObject):
     """Background worker to listen for a global hotkey to toggle the main window."""
     hotkey_triggered = Signal()
 
-    def __init__(self, hotkey_str: str, parent=None):
+    def __init__(self, hotkey_str: str, parent: QObject | None = None) -> None:
         super().__init__(parent)
         self.hotkey_str = hotkey_str
         self._listener = None

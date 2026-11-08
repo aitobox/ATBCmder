@@ -8,9 +8,10 @@ from __future__ import annotations
 import logging
 import os
 import weakref
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QUrl
-from PySide6.QtWidgets import QMessageBox, QInputDialog, QApplication
+from PySide6.QtWidgets import QMessageBox, QInputDialog, QApplication, QWidget
 
 from ..core.i18n import tr, safe_tr
 from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
@@ -19,8 +20,6 @@ from .main_window_support import _MACOS_AVAILABLE, _safe_delete_later
 
 if _MACOS_AVAILABLE:  # defined only when the macOS integration imported
     from .main_window_support import _spotlight_search
-
-from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .main_window import EditorWindow
@@ -69,7 +68,7 @@ class OpenFilesMixin:
                     respect_status_filter=False,
                 )
 
-    def _show_viewer(self, viewer) -> None:
+    def _show_viewer(self, viewer: QWidget) -> None:
         """Own a newly created, disposable viewer until its accepted close."""
         reclaimer = get_memory_reclaim_coordinator(QApplication.instance())
         # Removing Python tracking alone leaves a parent-owned Qt window alive,

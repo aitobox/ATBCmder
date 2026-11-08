@@ -511,9 +511,6 @@ class FileTableView(QTableView):
         self._header_mouse_pressed = False
         if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
             self._persist_timer.stop()
-        if hasattr(self, "_quick_view_container") and self._quick_view_container:
-            if hasattr(self._quick_view_container, "cleanup"):
-                self._quick_view_container.cleanup()
         super().closeEvent(event)
 
     @staticmethod

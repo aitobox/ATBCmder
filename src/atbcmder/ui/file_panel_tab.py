@@ -6,6 +6,8 @@ Split out of ``file_panel.py`` (issue #130).
 from __future__ import annotations
 
 import os
+from typing import TYPE_CHECKING
+
 from PySide6.QtCore import Qt, Signal, QItemSelectionModel
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLineEdit, QAbstractItemView, QStackedWidget, QSplitter, QApplication
@@ -15,6 +17,11 @@ from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.session_manager import TabState
 from ..utils.path_utils import real_home
 from .file_table_view import FileTableView
+
+if TYPE_CHECKING:
+    from ..core.vfs_table_model import VfsTableModel
+    from .thumbnail_view import ThumbnailView
+    from .tree_view import DirTreeView
 
 
 class FilePanelTab(QWidget):
@@ -85,7 +92,7 @@ class FilePanelTab(QWidget):
         else:
             self.model.navigate_to(initial_path, push_history=False)
 
-    def _wire_view_signals(self, v) -> None:
+    def _wire_view_signals(self, v: FileTableView | ThumbnailView) -> None:
         v.activated_entry.connect(self._on_activated_entry)
         v.space_pressed.connect(self.model.toggle_selection)
         v.files_dropped.connect(self.files_dropped.emit)
@@ -97,7 +104,7 @@ class FilePanelTab(QWidget):
             v.quick_search_triggered.connect(self.quick_search_triggered.emit)
 
     @property
-    def vfs_model(self):
+    def vfs_model(self) -> VfsTableModel:
         if self._vfs_model is None:
             from atbcmder.core.vfs_table_model import VfsTableModel
             self._vfs_model = VfsTableModel(parent=self)
@@ -106,11 +113,11 @@ class FilePanelTab(QWidget):
         return self._vfs_model
 
     @vfs_model.setter
-    def vfs_model(self, model) -> None:
+    def vfs_model(self, model: VfsTableModel | None) -> None:
         self._vfs_model = model
 
     @property
-    def tree_view(self):
+    def tree_view(self) -> DirTreeView:
         if self._tree_view is None:
             from .tree_view import DirTreeView
             fs_root = os.path.abspath(os.sep)
@@ -135,7 +142,7 @@ class FilePanelTab(QWidget):
         self._thumb_idx = val
 
     @property
-    def thumb_view(self):
+    def thumb_view(self) -> ThumbnailView:
         if self._thumb_view is None:
             from .thumbnail_view import ThumbnailView
             self._thumb_view = ThumbnailView(self.model, self)

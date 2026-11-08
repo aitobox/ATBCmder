@@ -71,6 +71,10 @@ EOF
 INFO_PLIST="$APP_BUNDLE/Contents/Info.plist"
 if [ -f "$PROJECT_ROOT/resource/AppIcon.icns" ]; then
     cp -f "$PROJECT_ROOT/resource/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+    if ! cmp -s "$PROJECT_ROOT/resource/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"; then
+        echo "❌ Error: bundled Contents/Resources/AppIcon.icns does not match resource/AppIcon.icns." >&2
+        exit 1
+    fi
 fi
 plutil -replace CFBundleIconFile -string "AppIcon.icns" "$INFO_PLIST"
 plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$INFO_PLIST"

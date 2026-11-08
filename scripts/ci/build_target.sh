@@ -76,11 +76,11 @@ if [ -n "$URLLIB_PARSE" ] && [ -f "$URLLIB_PARSE" ]; then
     fi
 fi
 
-# Ensure icons
-LOGO_PATH="resource/images/IconComposer-iOS-Default-1024x1024@1x.png"
-if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
-    echo "🎨 Building application icon..."
-    ./scripts/build_icons.sh
+# The committed AppIcon.icns is the single source of truth (#184): never
+# regenerate it from the PNG artwork, which is a different design.
+if [ ! -f "$ICON_PATH" ]; then
+    echo "❌ Error: $ICON_PATH not found. Restore it from git; do not regenerate it." >&2
+    exit 1
 fi
 
 OUTPUT_DIR="$PROJECT_ROOT/build/${TARGET_ARCH}_${TYPE}"
@@ -197,6 +197,10 @@ find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 rm -f "$APP_BUNDLE/Contents/MacOS"/libtesseract* "$APP_BUNDLE/Contents/MacOS"/libx265* "$APP_BUNDLE/Contents/MacOS"/libaom* "$APP_BUNDLE/Contents/MacOS"/libSvtAv1Enc* "$APP_BUNDLE/Contents/MacOS"/librav1e* "$APP_BUNDLE/Contents/MacOS"/libleptonica* 2>/dev/null || true
 mkdir -p "$APP_BUNDLE/Contents/Resources"
 cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+if ! cmp -s "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"; then
+    echo "❌ Error: bundled Contents/Resources/AppIcon.icns does not match $ICON_PATH." >&2
+    exit 1
+fi
 plutil -replace CFBundleIconFile -string "AppIcon.icns" "$APP_BUNDLE/Contents/Info.plist"
 
 # Inject native ATBLicenseKit dylib into Contents/Frameworks

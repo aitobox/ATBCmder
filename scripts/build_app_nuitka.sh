@@ -15,11 +15,11 @@ OUTPUT_DIR="$PROJECT_ROOT/build"
 
 echo "Building $APP_NAME using Nuitka..."
 
-# Ensure icon exists and is up to date
-LOGO_PATH="resource/images/IconComposer-iOS-Default-1024x1024@1x.png"
-if [ ! -f "$ICON_PATH" ] || [ "$LOGO_PATH" -nt "$ICON_PATH" ]; then
-    echo "Icon not found or outdated! Generating icon first..."
-    ./scripts/build_icons.sh
+# The committed AppIcon.icns is the single source of truth (#184): never
+# regenerate it from the PNG artwork, which is a different design.
+if [ ! -f "$ICON_PATH" ]; then
+    echo "❌ Error: $ICON_PATH not found. Restore it from git; do not regenerate it." >&2
+    exit 1
 fi
 
 mkdir -p "$OUTPUT_DIR"
@@ -123,6 +123,10 @@ fi
 APP_BUNDLE="$OUTPUT_DIR/${APP_NAME}.app"
 mkdir -p "$APP_BUNDLE/Contents/Resources"
 cp -f "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+if ! cmp -s "$PROJECT_ROOT/$ICON_PATH" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"; then
+    echo "❌ Error: bundled Contents/Resources/AppIcon.icns does not match $ICON_PATH." >&2
+    exit 1
+fi
 /usr/bin/plutil -replace CFBundleIconFile -string "AppIcon.icns" "$APP_BUNDLE/Contents/Info.plist"
 /usr/bin/plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$APP_BUNDLE/Contents/Info.plist"
 /usr/bin/plutil -replace LSMinimumSystemVersion -string "$MACOSX_DEPLOYMENT_TARGET" "$APP_BUNDLE/Contents/Info.plist"

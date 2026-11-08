@@ -394,7 +394,13 @@ def get_app_icon_path() -> Path | None:
         if c.exists():
             return c
 
-    # Fallbacks
+    # Inside a packaged .app bundle, never substitute PNG artwork (a different
+    # design) for the official icon; returning None lets the caller defer to
+    # the bundle's native CFBundleIconFile (#184).
+    if (Path(sys.executable).parent.parent / "Info.plist").exists():
+        return None
+
+    # Fallbacks (source / standalone runs only)
     fallback_pngs = [
         Path(sys.executable).parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",
         Path(__file__).parent.parent.parent.parent / "resource" / "images" / "IconComposer-iOS-Default-1024x1024@1x.png",

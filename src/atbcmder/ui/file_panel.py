@@ -1759,8 +1759,14 @@ class FilePanel(QWidget):
         win = self.window()
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_QuickSearch")
-        self._remember_background_filter()
-        self.quick_search_overlay.show_for_mode("search", text)
+        mode = self._initial_quick_mode()
+        if mode == "search":
+            self._remember_background_filter()
+        self.quick_search_overlay.show_for_mode(mode, text)
+
+    def _initial_quick_mode(self) -> str:
+        """Return the overlay mode quick search opens in ("filter" if only matches should show)."""
+        return "filter" if self._cfg.get("quick_search", "filter_only", default=False) else "search"
 
     def _on_quick_search_text_changed_overlay(self, text: str) -> None:
         options = self.quick_search_overlay.current_options()
@@ -1949,8 +1955,10 @@ class FilePanel(QWidget):
         win = self.window()
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_QuickSearch")
-        self._remember_background_filter()
-        self.quick_search_overlay.show_for_mode("search")
+        mode = self._initial_quick_mode()
+        if mode == "search":
+            self._remember_background_filter()
+        self.quick_search_overlay.show_for_mode(mode)
 
     def show_quick_filter(self) -> None:
         win = self.window()

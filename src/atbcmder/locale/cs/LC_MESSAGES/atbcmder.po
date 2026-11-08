@@ -14858,3 +14858,11 @@ msgstr "Stiskněte šipku nahoru a pak Return pro spuštění příkazu."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Otevírat nové karty vedle aktuální karty"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Zobrazit jen odpovídající soubory/složky (režim filtru)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Rychlé hledání skryje neodpovídající položky, takže Vybrat vše, Kopírovat, Přesunout a Zabalit pracují jen se shodami"

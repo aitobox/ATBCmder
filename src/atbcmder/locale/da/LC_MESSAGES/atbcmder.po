@@ -14833,3 +14833,11 @@ msgstr "Tryk på pil op og derefter Retur for at køre kommandoen."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Åbn nye faneblade ved siden af det aktuelle"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Vis kun matchende filer/mapper (filtertilstand)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Hurtigsøgning skjuler elementer, der ikke matcher, så Markér alt, Kopiér, Flyt og Pak kun virker på resultaterne"

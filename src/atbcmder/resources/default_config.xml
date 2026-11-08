@@ -311,6 +311,7 @@
     <items Value="files_and_directories"/>
     <diacritics Value="true"/>
     <trigger_mode Value="letter_explicit"/>
+    <filter_only Value="false"/>
   </Item>
   <Item Key="quick_filter">
     <auto_hide Value="true"/>

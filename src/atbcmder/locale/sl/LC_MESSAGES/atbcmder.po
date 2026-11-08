@@ -14893,3 +14893,11 @@ msgstr "Pritisnite puščico gor in nato Return, da zaženete ukaz."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Odpri nove zavihke ob trenutnem zavihku"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Prikaži samo ujemajoče se datoteke/mape (način filtra)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Hitro iskanje skrije neujemajoče se elemente, zato Izberi vse, Kopiraj, Premakni in Zapakiraj delujejo le na zadetkih"

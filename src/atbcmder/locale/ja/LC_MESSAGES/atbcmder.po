@@ -14547,3 +14547,11 @@ msgstr "上矢印キーを押してから Return キーで実行します。"
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "新しいタブを現在のタブの隣に開く"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "一致するファイル/フォルダーのみ表示 (フィルターモード)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "クイック検索で一致しない項目を非表示にし、すべて選択・コピー・移動・圧縮を一致した項目だけに適用します"

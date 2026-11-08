@@ -14879,3 +14879,11 @@ msgstr "Притисните стрелицу нагоре, па Return да и�
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Отварај нове картице поред тренутне"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Прикажи само одговарајуће датотеке/фасцикле (режим филтера)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Брза претрага сакрива ставке које се не поклапају, па Изабери све, Копирај, Премести и Запакуј делују само на поготке"

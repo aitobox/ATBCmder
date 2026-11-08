@@ -14707,3 +14707,11 @@ msgstr "请按上方向键，再按回车键执行该命令。"
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "在当前标签旁打开新标签"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "仅显示符合搜索条件的文件/文件夹（过滤模式）"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "快速搜索时隐藏不匹配的项目，全选、复制、移动和压缩只作用于匹配结果"

@@ -14972,3 +14972,11 @@ msgstr "Naciśnij strzałkę w górę, a potem Return, aby wykonać polecenie."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Otwieraj nowe karty obok bieżącej"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Pokazuj tylko pasujące pliki/foldery (tryb filtra)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Szybkie wyszukiwanie ukrywa niepasujące elementy, dzięki czemu Zaznacz wszystko, Kopiuj, Przenieś i Spakuj dotyczą tylko trafień"

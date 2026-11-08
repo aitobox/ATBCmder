@@ -14871,3 +14871,11 @@ msgstr "Pritisnite strelicu nagore, pa Return da izvršite naredbu."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Otvaraj nove kartice pored trenutne"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Prikaži samo odgovarajuće datoteke/fascikle (režim filtera)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Brza pretraga sakriva stavke koje se ne poklapaju, pa Izaberi sve, Kopiraj, Premesti i Zapakuj deluju samo na pogotke"

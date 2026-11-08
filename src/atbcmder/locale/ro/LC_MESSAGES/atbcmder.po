@@ -14969,3 +14969,11 @@ msgstr "Apăsați săgeata sus, apoi Return, pentru a rula comanda."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Deschide filele noi lângă fila curentă"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Afișează doar fișierele/dosarele potrivite (mod filtru)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Căutarea rapidă ascunde elementele care nu se potrivesc, astfel încât Selectează tot, Copiază, Mută și Arhivează acționează doar asupra potrivirilor"

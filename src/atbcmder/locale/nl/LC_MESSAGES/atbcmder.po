@@ -14996,3 +14996,11 @@ msgstr "Druk op pijl-omhoog en dan op Return om de opdracht uit te voeren."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Nieuwe tabbladen naast het huidige tabblad openen"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Alleen overeenkomende bestanden/mappen tonen (filtermodus)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Snel zoeken verbergt niet-overeenkomende items, zodat Alles selecteren, Kopiëren, Verplaatsen en Inpakken alleen op de treffers werken"

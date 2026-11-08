@@ -15122,3 +15122,11 @@ msgstr "Pfeil nach oben und dann Return drücken, um den Befehl auszuführen."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Neue Tabs neben dem aktuellen Tab öffnen"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Nur passende Dateien/Ordner anzeigen (Filtermodus)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Die Schnellsuche blendet nicht passende Einträge aus, sodass Alles auswählen, Kopieren, Verschieben und Packen nur die Treffer betreffen"

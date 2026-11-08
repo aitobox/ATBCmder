@@ -1830,13 +1830,7 @@ class FilePanel(QWidget):
             entry = model.entry_at(row)
             if not entry or not item_type_matches(entry.is_dir, options.items):
                 continue
-            if matches_name(
-                entry.name,
-                text,
-                options,
-                pinyin_initials=entry.pinyin_initials,
-                pinyin_full=entry.pinyin_full,
-            ):
+            if matches_name(entry.name, text, options):
                 idx = model.index(row, 0)
                 # Drive the selection model directly with Current|NoUpdate so
                 # the visual cursor moves without emitting selectionChanged.

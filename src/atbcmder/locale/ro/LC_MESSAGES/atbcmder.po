@@ -15017,3 +15017,11 @@ msgstr "Mască: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "Sunt afișate doar fișierele care se potrivesc acestei măști. Alegeți Arată > Afișează toate fișierele pentru a vedea tot."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "Activează căutarea după abrevieri pinyin chinezești (de ex. „gz” pentru „工作”/„工资”)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "Potrivește numele chinezești după inițialele sau pinyinul complet de la orice caracter chinezesc, de ex. „gz” găsește „2024工作总结.docx”"

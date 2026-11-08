@@ -14941,3 +14941,11 @@ msgstr "Maska: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "Prikazane so samo datoteke, ki ustrezajo tej maski. Za prikaz vsega izberite Pokaži > Pokaži vse datoteke."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "Omogoči iskanje po okrajšavah kitajskega pinjina (npr. »gz« za »工作«/»工资«)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "Ujema kitajska imena po začetnicah ali celotnem pinjinu od katerega koli kitajskega znaka, npr. »gz« najde »2024工作总结.docx«"

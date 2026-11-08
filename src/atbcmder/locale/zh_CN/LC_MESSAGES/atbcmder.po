@@ -14755,3 +14755,11 @@ msgstr "掩码：%s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "当前仅显示与此掩码匹配的文件。选择“显示 > 显示所有文件”即可查看全部。"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "启用中文拼音缩写检索（如输入 gz 匹配“工作”“工资”）"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "从任意汉字处按拼音首字母或全拼匹配中文名称，例如输入 gz 即可找到“2024工作总结.docx”"

@@ -1628,13 +1628,7 @@ class FileSystemModel(QAbstractTableModel):
                 e for e in source
                 if e.name == ".." or (
                     item_type_matches(e.is_dir, options.items)
-                    and matches_prepared_patterns(
-                        e.name,
-                        patterns,
-                        options,
-                        pinyin_initials=e.pinyin_initials,
-                        pinyin_full=e.pinyin_full,
-                    )
+                    and matches_prepared_patterns(e.name, patterns, options)
                 )
             ]
         

@@ -12063,3 +12063,11 @@ msgstr "القناع: %s"
 #: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
 msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
 msgstr "لا تظهر إلا الملفات المطابقة لهذا القناع. استخدم «عرض > إظهار كل الملفات» لرؤية كل شيء."
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Enable Chinese Pinyin abbreviation search (e.g. 'gz' for '工作'/'工资')"
+msgstr "تفعيل البحث باختصارات البينيين الصينية (مثل 'gz' لـ '工作'/'工资')"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
+msgstr "مطابقة الأسماء الصينية بالأحرف الأولى من البينيين أو بالبينيين الكامل بدءًا من أي حرف صيني، فمثلًا 'gz' يعثر على '2024工作总结.docx'"

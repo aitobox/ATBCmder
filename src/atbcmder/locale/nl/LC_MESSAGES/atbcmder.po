@@ -14956,3 +14956,15 @@ msgstr "‘%s’ kan niet worden vervangen: het bestaande bestand kon niet worde
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "De nieuwe kopie is geüpload als ‘%s’, maar kon niet worden hernoemd naar ‘%s’"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Toegang vereist"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Selecteer om ATBCmder toegang te geven tot deze cloudschijf."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Toegang tot %s is niet verleend."

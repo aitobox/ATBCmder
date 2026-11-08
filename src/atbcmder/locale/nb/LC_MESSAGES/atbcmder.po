@@ -14794,3 +14794,15 @@ msgstr "«%s» kan ikke erstattes: den eksisterende filen kunne ikke fjernes"
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Den nye kopien ble lastet opp som «%s», men kunne ikke gis nytt navn til «%s»"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Tilgang kreves"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Velg for å gi ATBCmder tilgang til denne skystasjonen."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Tilgang til %s ble ikke gitt."

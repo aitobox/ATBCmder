@@ -14495,3 +14495,15 @@ msgstr "\"%s\"을(를) 바꿀 수 없습니다: 기존 파일을 삭제하지 �
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "새 사본이 \"%s\"(으)로 업로드되었지만 이름을 \"%s\"(으)로 바꾸지 못했습니다"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "접근 권한 필요"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "선택하면 ATBCmder에 이 클라우드 드라이브에 대한 접근 권한을 부여합니다."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "%s에 대한 접근 권한이 부여되지 않았습니다."

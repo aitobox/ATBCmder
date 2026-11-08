@@ -19,6 +19,8 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QFileIconProvider
 
 from ..core.i18n import tr
+from ..platform.macos_sandbox import is_dir_readable, is_sandboxed
+from .path_utils import expand_user
 
 
 _ICON_PROVIDER: Optional[QFileIconProvider] = None
@@ -32,6 +34,7 @@ class VolumeInfo:
     detail_name: str
     fstype: str
     device: str = ""
+    accessible: bool = True
 
 
 def format_fs_type(fstype: str) -> str:
@@ -215,6 +218,32 @@ def _detect_cloud_provider(name: str, path: str) -> str:
     return "cloud"
 
 
+# Cloud sync clients whose FileProvider domains live under ~/Library/CloudStorage.
+# Used to show identifiable placeholders when that folder is not yet readable
+# inside the App Sandbox (issue #187).
+_CLOUD_APPS: tuple[tuple[str, str, str], ...] = (
+    ("onedrive", "OneDrive.app", "OneDrive"),
+    ("dropbox", "Dropbox.app", "Dropbox"),
+    ("gdrive", "Google Drive.app", "Google Drive"),
+    ("box", "Box.app", "Box"),
+)
+_APPLICATION_DIRS: tuple[str, ...] = ("/Applications", "~/Applications")
+
+
+def _installed_cloud_apps() -> list[tuple[str, str]]:
+    """Return ``(provider, label)`` for cloud sync apps installed on this Mac."""
+    found: list[tuple[str, str]] = []
+    for provider, bundle, label in _CLOUD_APPS:
+        for app_dir in _APPLICATION_DIRS:
+            try:
+                if os.path.isdir(os.path.join(expand_user(app_dir), bundle)):
+                    found.append((provider, label))
+                    break
+            except OSError:
+                continue
+    return found
+
+
 def get_cloud_drives() -> list[VolumeInfo]:
     """
     Detect locally synced cloud storage drives across macOS, Windows, and Linux.
@@ -230,10 +259,27 @@ def get_cloud_drives() -> list[VolumeInfo]:
     - Linux:
       - ~/Dropbox, ~/Nextcloud, ~/ownCloud
 
+    ``~`` always resolves to the real user home, even inside the macOS App
+    Sandbox. Entries the sandbox cannot read yet are returned with
+    ``accessible=False`` so the UI can offer to grant access; when
+    ``~/Library/CloudStorage`` itself is unreadable, installed cloud apps are
+    reported as placeholders pointing at that folder.
+
     Returns a list of VolumeInfo with fstype="Cloud" and deduplicated by real path.
     """
     results: list[VolumeInfo] = []
     seen_realpaths: set[str] = set()
+
+    def _make_info(path: str, short_name: str, provider: str, accessible: bool) -> VolumeInfo:
+        detail_name = f"{short_name} ({path}) · {tr('Cloud')}"
+        return VolumeInfo(
+            mountpoint=path,
+            short_name=short_name,
+            detail_name=detail_name,
+            fstype="Cloud",
+            device=provider,
+            accessible=accessible,
+        )
 
     def _add_drive(path: str, default_name: str = "") -> None:
         try:
@@ -251,31 +297,24 @@ def get_cloud_drives() -> list[VolumeInfo]:
                 short_name = default_name or tr("Cloud Drive")
 
             provider = _detect_cloud_provider(short_name, path)
-            fs_label = tr("Cloud")
-            detail_name = f"{short_name} ({path}) · {fs_label}"
-
-            results.append(
-                VolumeInfo(
-                    mountpoint=path,
-                    short_name=short_name,
-                    detail_name=detail_name,
-                    fstype="Cloud",
-                    device=provider,
-                )
-            )
+            results.append(_make_info(path, short_name, provider, is_dir_readable(path)))
         except OSError:
             pass
+
+    cs_dir = ""
+    cs_readable = True
 
     # 1. macOS specific locations
     if sys.platform == "darwin":
         # iCloud Drive live sync directory
-        icloud_path = os.path.expanduser("~/Library/Mobile Documents/com~apple~CloudDocs")
+        icloud_path = expand_user("~/Library/Mobile Documents/com~apple~CloudDocs")
         if os.path.isdir(icloud_path):
             _add_drive(icloud_path, tr("iCloud Drive"))
 
         # macOS FileProvider CloudStorage directory (macOS 12+)
-        cs_dir = os.path.expanduser("~/Library/CloudStorage")
-        if os.path.isdir(cs_dir):
+        cs_dir = expand_user("~/Library/CloudStorage")
+        cs_readable = is_dir_readable(cs_dir)
+        if cs_readable:
             try:
                 for entry in sorted(os.listdir(cs_dir)):
                     if entry.startswith("."):
@@ -286,7 +325,7 @@ def get_cloud_drives() -> list[VolumeInfo]:
                     if os.path.isdir(entry_path):
                         _add_drive(entry_path, entry)
             except OSError:
-                pass
+                cs_readable = False
 
     # 2. Windows specific locations
     elif sys.platform == "win32":
@@ -305,9 +344,16 @@ def get_cloud_drives() -> list[VolumeInfo]:
         ("iCloudDrive", tr("iCloud Drive")),
     ]
     for folder_name, label in home_sync_names:
-        p = os.path.expanduser(f"~/{folder_name}")
+        p = expand_user(f"~/{folder_name}")
         if os.path.isdir(p):
             _add_drive(p, label)
 
-    return results
+    # 4. Sandbox placeholders: CloudStorage exists but cannot be listed yet.
+    if sys.platform == "darwin" and cs_dir and not cs_readable and is_sandboxed():
+        known = {d.device for d in results}
+        for provider, label in _installed_cloud_apps():
+            if provider not in known:
+                known.add(provider)
+                results.append(_make_info(cs_dir, label, provider, False))
 
+    return results

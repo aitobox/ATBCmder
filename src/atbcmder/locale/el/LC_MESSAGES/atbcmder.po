@@ -15031,3 +15031,15 @@ msgstr "Δεν είναι δυνατή η αντικατάσταση του «%s
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Το νέο αντίγραφο ανέβηκε ως «%s», αλλά δεν ήταν δυνατή η μετονομασία του σε «%s»"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Απαιτείται πρόσβαση"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Επιλέξτε για να παραχωρήσετε στο ATBCmder πρόσβαση σε αυτόν τον δίσκο cloud."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Δεν παραχωρήθηκε πρόσβαση στο %s."

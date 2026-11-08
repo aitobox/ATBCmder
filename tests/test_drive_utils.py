@@ -229,3 +229,231 @@ def test_file_panel_refresh_includes_cloud_drives(qtbot, tmp_path):
 
 
 
+
+
+# ---------------------------------------------------------------------------
+# Issue #187: cloud drive detection inside the macOS App Sandbox
+# ---------------------------------------------------------------------------
+
+def _sandbox_env(monkeypatch, tmp_path):
+    """Simulate a sandbox: $HOME is the container, real home is elsewhere."""
+    import atbcmder.utils.drive_utils as du
+
+    real = tmp_path / "real_home"
+    container = tmp_path / "container" / "Library" / "Containers" / "app" / "Data"
+    real.mkdir()
+    container.mkdir(parents=True)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.example.app")
+    monkeypatch.setenv("HOME", str(container))
+
+    def _fake_expand_user(p: str) -> str:
+        if p == "~":
+            return str(real)
+        if p.startswith("~/"):
+            return os.path.join(str(real), p[2:])
+        return p
+
+    monkeypatch.setattr(du, "expand_user", _fake_expand_user)
+    monkeypatch.setattr(du, "get_native_volume_name", lambda p: os.path.basename(p))
+    return du, real, container
+
+
+def test_get_cloud_drives_sandbox_resolves_real_home(tmp_path, monkeypatch):
+    du, real, container = _sandbox_env(monkeypatch, tmp_path)
+    cs = real / "Library" / "CloudStorage"
+    (cs / "OneDrive-Personal").mkdir(parents=True)
+    # A decoy in the container must be ignored
+    (container / "Library" / "CloudStorage" / "Decoy").mkdir(parents=True)
+    monkeypatch.setattr(du, "_installed_cloud_apps", lambda: [])
+
+    drives = du.get_cloud_drives()
+    mounts = [d.mountpoint for d in drives]
+    assert str(cs / "OneDrive-Personal") in mounts
+    assert not any("Decoy" in m for m in mounts)
+    od = next(d for d in drives if d.mountpoint.endswith("OneDrive-Personal"))
+    assert od.accessible is True
+    assert od.device == "onedrive"
+
+
+def test_get_cloud_drives_unreadable_cloudstorage_adds_placeholders(tmp_path, monkeypatch):
+    du, real, _ = _sandbox_env(monkeypatch, tmp_path)
+    cs = real / "Library" / "CloudStorage"
+    cs.mkdir(parents=True)
+    monkeypatch.setattr(du, "is_dir_readable", lambda p: os.path.abspath(p) != str(cs))
+    monkeypatch.setattr(
+        du, "_installed_cloud_apps", lambda: [("onedrive", "OneDrive"), ("dropbox", "Dropbox")]
+    )
+
+    drives = du.get_cloud_drives()
+    placeholders = [d for d in drives if not d.accessible]
+    assert {d.device for d in placeholders} == {"onedrive", "dropbox"}
+    assert all(d.mountpoint == str(cs) for d in placeholders)
+    assert all(d.fstype == "Cloud" for d in placeholders)
+
+
+def test_get_cloud_drives_readable_cloudstorage_no_placeholders(tmp_path, monkeypatch):
+    du, real, _ = _sandbox_env(monkeypatch, tmp_path)
+    (real / "Library" / "CloudStorage" / "Dropbox").mkdir(parents=True)
+    monkeypatch.setattr(du, "_installed_cloud_apps", lambda: [("onedrive", "OneDrive")])
+
+    drives = du.get_cloud_drives()
+    assert all(d.accessible for d in drives)
+    assert [d.device for d in drives] == ["dropbox"]
+
+
+def test_get_cloud_drives_placeholder_skipped_when_provider_found(tmp_path, monkeypatch):
+    du, real, _ = _sandbox_env(monkeypatch, tmp_path)
+    cs = real / "Library" / "CloudStorage"
+    cs.mkdir(parents=True)
+    (real / "Dropbox").mkdir()  # readable legacy home sync folder
+    monkeypatch.setattr(du, "is_dir_readable", lambda p: os.path.abspath(p) != str(cs))
+    monkeypatch.setattr(
+        du, "_installed_cloud_apps", lambda: [("onedrive", "OneDrive"), ("dropbox", "Dropbox")]
+    )
+
+    drives = du.get_cloud_drives()
+    assert sorted(d.device for d in drives) == ["dropbox", "onedrive"]
+    assert next(d for d in drives if d.device == "dropbox").accessible is True
+
+
+def test_installed_cloud_apps_probe(tmp_path, monkeypatch):
+    import atbcmder.utils.drive_utils as du
+
+    apps = tmp_path / "Applications"
+    (apps / "OneDrive.app").mkdir(parents=True)
+    (apps / "Google Drive.app").mkdir()
+    monkeypatch.setattr(du, "_APPLICATION_DIRS", (str(apps),))
+    found = du._installed_cloud_apps()
+    assert ("onedrive", "OneDrive") in found
+    assert ("gdrive", "Google Drive") in found
+    assert all(p != "dropbox" for p, _ in found)
+
+
+class _FakeDialog:
+    """Stand-in for PermissionOnboardingDialog that records its target."""
+
+    instances: list["_FakeDialog"] = []
+    on_exec = None
+
+    def __init__(self, parent=None, target_path=None):
+        self.target_path = target_path
+        _FakeDialog.instances.append(self)
+
+    def exec(self) -> int:
+        if _FakeDialog.on_exec:
+            _FakeDialog.on_exec()
+        return 0
+
+
+def _panel_with_locked_cloud(qtbot, tmp_path, monkeypatch, grant: bool):
+    import atbcmder.platform.macos_sandbox as ms
+    import atbcmder.ui.permission_onboarding as po
+
+    start = tmp_path / "start"
+    start.mkdir()
+    cloud = tmp_path / "CloudStorage"
+    cloud.mkdir()
+    state = {"granted": False}
+
+    panel = FilePanel(str(start))
+    qtbot.addWidget(panel)
+
+    monkeypatch.setattr(ms, "is_sandboxed", lambda: True)
+    monkeypatch.setattr(ms, "has_full_disk_access", lambda: False)
+    monkeypatch.setattr(
+        ms, "is_dir_readable",
+        lambda p: state["granted"] or os.path.abspath(p) != str(cloud),
+    )
+    _FakeDialog.instances = []
+    _FakeDialog.on_exec = (lambda: state.update(granted=True)) if grant else None
+    monkeypatch.setattr(po, "PermissionOnboardingDialog", _FakeDialog)
+
+    refreshed = []
+    orig_refresh = panel._refresh_drive_list
+
+    def _refresh() -> None:
+        refreshed.append(True)
+        orig_refresh()
+        _add_cloud_item(panel, cloud)
+
+    monkeypatch.setattr(panel, "_refresh_drive_list", _refresh)
+    panel.drive_combo.blockSignals(True)
+    _add_cloud_item(panel, cloud)
+    panel.drive_combo.blockSignals(False)
+    return panel, cloud, start, refreshed
+
+
+def _add_cloud_item(panel, cloud) -> None:
+    from atbcmder.ui.file_panel import _CLOUD_ITEM_ROLE
+
+    panel.drive_combo.addItem("☁️ OneDrive", str(cloud))
+    panel.drive_combo.setItemData(panel.drive_combo.count() - 1, True, _CLOUD_ITEM_ROLE)
+
+
+def test_drive_select_unreadable_cloud_grant_navigates(qtbot, tmp_path, monkeypatch):
+    panel, cloud, _, refreshed = _panel_with_locked_cloud(qtbot, tmp_path, monkeypatch, grant=True)
+    navigated = []
+    monkeypatch.setattr(panel.current_model(), "navigate_to", lambda p: navigated.append(p))
+
+    panel._on_drive_combo_changed(panel.drive_combo.count() - 1)
+
+    assert [d.target_path for d in _FakeDialog.instances] == [str(cloud)]
+    assert refreshed
+    assert navigated == [str(cloud)]
+
+
+def test_drive_select_unreadable_cloud_cancel_stays(qtbot, tmp_path, monkeypatch):
+    panel, cloud, start, refreshed = _panel_with_locked_cloud(qtbot, tmp_path, monkeypatch, grant=False)
+    navigated = []
+    monkeypatch.setattr(panel.current_model(), "navigate_to", lambda p: navigated.append(p))
+
+    panel._on_drive_combo_changed(panel.drive_combo.count() - 1)
+
+    assert len(_FakeDialog.instances) == 1
+    assert navigated == []
+    assert not refreshed
+    assert panel.drive_combo.currentData() != str(cloud)
+
+
+def test_drive_select_readable_path_skips_dialog(qtbot, tmp_path, monkeypatch):
+    panel, _, start, _ = _panel_with_locked_cloud(qtbot, tmp_path, monkeypatch, grant=False)
+    navigated = []
+    monkeypatch.setattr(panel.current_model(), "navigate_to", lambda p: navigated.append(p))
+    panel.drive_combo.blockSignals(True)
+    panel.drive_combo.addItem("Start", str(start))
+    panel.drive_combo.blockSignals(False)
+
+    panel._on_drive_combo_changed(panel.drive_combo.count() - 1)
+
+    assert _FakeDialog.instances == []
+    assert navigated == [str(start)]
+
+
+def test_drive_select_unreadable_non_cloud_skips_dialog(qtbot, tmp_path, monkeypatch):
+    panel, cloud, _, _ = _panel_with_locked_cloud(qtbot, tmp_path, monkeypatch, grant=False)
+    navigated = []
+    monkeypatch.setattr(panel.current_model(), "navigate_to", lambda p: navigated.append(p))
+    panel.drive_combo.blockSignals(True)
+    panel.drive_combo.addItem("Plain volume", str(cloud))  # unreadable, not a cloud item
+    panel.drive_combo.blockSignals(False)
+
+    panel._on_drive_combo_changed(panel.drive_combo.count() - 1)
+
+    assert _FakeDialog.instances == []
+    assert navigated == [str(cloud)]
+
+
+def test_file_panel_marks_inaccessible_cloud_items(qtbot, tmp_path, monkeypatch):
+    import atbcmder.ui.file_panel as fp
+    from atbcmder.utils.drive_utils import VolumeInfo
+
+    locked = VolumeInfo(str(tmp_path), "OneDrive", "OneDrive", "Cloud", "onedrive", accessible=False)
+    monkeypatch.setattr(fp, "get_cloud_drives", lambda: [locked])
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    combo = panel.drive_combo
+    idx = next(i for i in range(combo.count()) if combo.itemText(i) == "☁️ OneDrive")
+    assert combo.itemData(idx, fp._CLOUD_ITEM_ROLE) is True
+    assert combo.itemData(idx, Qt.ItemDataRole.ToolTipRole)
+    assert "Access required" in combo.itemData(idx, Qt.ItemDataRole.UserRole + 2)

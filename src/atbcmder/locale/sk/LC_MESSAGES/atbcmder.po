@@ -14859,3 +14859,15 @@ msgstr "„%s“ nemožno nahradiť: existujúci súbor sa nepodarilo odstráni�
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Nová kópia bola nahraná ako „%s“, ale nepodarilo sa ju premenovať na „%s“"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Vyžaduje sa prístup"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Vyberte, ak chcete aplikácii ATBCmder udeliť prístup k tomuto cloudovému disku."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Prístup k %s nebol udelený."

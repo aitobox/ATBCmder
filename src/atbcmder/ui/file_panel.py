@@ -50,6 +50,9 @@ from .file_table_view import FileTableView  # noqa: F401
 from .file_panel_tab import FilePanelTab  # noqa: F401
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
 
+# Drive combo item flag marking cloud-drive entries (issue #187).
+_CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
+
 
 class FilePanel(QWidget):
     """
@@ -554,12 +557,23 @@ class FilePanel(QWidget):
                 c_icon = get_drive_icon(cloud.mountpoint)
                 short_text = f"☁️ {cloud.short_name}"
                 detail_text = f"☁️ {cloud.detail_name}"
+                if not cloud.accessible:
+                    detail_text = f"{detail_text} — {tr('Access required')}"
                 self.drive_combo.addItem(c_icon, short_text, cloud.mountpoint)
                 self.drive_combo.setItemData(
                     self.drive_combo.count() - 1,
                     detail_text,
                     Qt.ItemDataRole.UserRole + 2,
                 )
+                self.drive_combo.setItemData(
+                    self.drive_combo.count() - 1, True, _CLOUD_ITEM_ROLE
+                )
+                if not cloud.accessible:
+                    self.drive_combo.setItemData(
+                        self.drive_combo.count() - 1,
+                        tr("Select to grant ATBCmder access to this cloud drive."),
+                        Qt.ItemDataRole.ToolTipRole,
+                    )
         except Exception:
             pass
 
@@ -594,12 +608,51 @@ class FilePanel(QWidget):
                     self._sync_drive_combo_to_path(current_path)
                     return
                 path = target_uri or path
+            elif self.drive_combo.itemData(index, _CLOUD_ITEM_ROLE) and not self._ensure_drive_access(str(path)):
+                current_path = getattr(self.current_model(), "current_path", "")
+                self._sync_drive_combo_to_path(current_path)
+                return
             self.current_model().navigate_to(path)
             # Restore focus to view so keyboard navigation works in panel
             view = self.current_view()
             if view:
                 from PySide6.QtCore import QTimer
                 QTimer.singleShot(50, view.setFocus)
+
+    def _ensure_drive_access(self, path: str) -> bool:
+        """Make sure a local drive/cloud folder is readable before navigating.
+
+        Inside the macOS App Sandbox, cloud drives under ``~/Library/CloudStorage``
+        are unreadable until the user grants access (issue #187). In that case
+        the permission onboarding dialog is shown for *path*; once access is
+        granted the drive list is refreshed so real cloud entries replace any
+        placeholders. Returns ``False`` when access is still missing.
+        """
+        from ..platform.macos_sandbox import (
+            get_bookmark_manager,
+            has_full_disk_access,
+            is_dir_readable,
+            is_sandboxed,
+        )
+
+        if not is_sandboxed() or is_dir_readable(path):
+            return True
+        # Full Disk Access and a bookmark already cover the path: there is
+        # nothing left to grant, so let normal navigation report the error.
+        if has_full_disk_access() and get_bookmark_manager().has_access_to(path):
+            return True
+
+        from .permission_onboarding import PermissionOnboardingDialog
+
+        dlg = PermissionOnboardingDialog(self, target_path=path)
+        dlg.exec()
+        if not is_dir_readable(path):
+            self.show_status_message(
+                safe_tr("Access to %s was not granted.", path), timeout_ms=5000
+            )
+            return False
+        self._refresh_drive_list()
+        return True
 
     def _on_btn_up_clicked(self) -> None:
         window = self.window()

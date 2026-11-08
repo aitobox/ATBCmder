@@ -14946,3 +14946,15 @@ msgstr "Невозможно заменить «%s»: не удалось уда
 #: src/atbcmder/vfs/network_transfer.py
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr "Новая копия загружена как «%s», но переименовать её в «%s» не удалось"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access required"
+msgstr "Требуется доступ"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Select to grant ATBCmder access to this cloud drive."
+msgstr "Выберите, чтобы предоставить ATBCmder доступ к этому облачному диску."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Access to %s was not granted."
+msgstr "Доступ к %s не предоставлен."

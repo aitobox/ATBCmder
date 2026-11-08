@@ -64,6 +64,8 @@ def test_complemented_default_shortcuts():
     # Check cm_CountDirContent
     info = reg.get_info("cm_CountDirContent")
     assert info is not None
+    # Main-keyboard Return (⌥⇧↩) is primary; keypad Enter (⌥⇧⌅) stays as alternate
+    assert info.default_shortcuts[0] == "Alt+Shift+Return"
     assert "Alt+Shift+Enter" in info.default_shortcuts
 
     # Check cm_ShowTabsList

@@ -15052,3 +15052,15 @@ msgstr "Zoeken op Chinese pinyin-afkortingen inschakelen (bijv. 'gz' voor '工�
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Chinese namen vinden via pinyin-beginletters of volledige pinyin vanaf elk Chinees teken, bijv. 'gz' vindt '2024工作总结.docx'"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigatie met trackpad"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Veeg met twee vingers naar links/rechts om terug/vooruit te gaan in de mapgeschiedenis"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Gelijk aan Option+Links / Option+Rechts. Verticaal scrollen wordt niet beïnvloed."

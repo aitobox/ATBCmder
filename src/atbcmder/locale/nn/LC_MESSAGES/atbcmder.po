@@ -14886,3 +14886,15 @@ msgstr "Slå på søk med kinesiske pinyin-forkortingar (t.d. «gz» for «工�
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Finn kinesiske namn med pinyin-forbokstavar eller full pinyin frå kva kinesisk teikn som helst, t.d. finn «gz» «2024工作总结.docx»"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigering med styreflate"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Sveip til venstre/høgre med to fingrar for å gå tilbake/fram i mappehistorikken"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Svarar til Option+Venstre / Option+Høgre. Loddrett rulling vert ikkje påverka."

@@ -15042,3 +15042,15 @@ msgstr "Включить поиск по сокращениям китайско
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Сопоставлять китайские имена по начальным буквам или полному пиньиню, начиная с любого иероглифа: например, «gz» найдёт «2024工作总结.docx»"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Навигация трекпадом"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Проведите двумя пальцами влево/вправо, чтобы перейти назад/вперёд по истории папок"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "То же, что Option+Влево / Option+Вправо. Вертикальная прокрутка не затрагивается."

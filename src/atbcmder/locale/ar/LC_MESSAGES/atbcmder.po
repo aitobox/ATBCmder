@@ -12071,3 +12071,15 @@ msgstr "تفعيل البحث باختصارات البينيين الصينية
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "مطابقة الأسماء الصينية بالأحرف الأولى من البينيين أو بالبينيين الكامل بدءًا من أي حرف صيني، فمثلًا 'gz' يعثر على '2024工作总结.docx'"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "التنقل بلوحة اللمس"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "اسحب بإصبعين يسارًا/يمينًا للرجوع/التقدم في سجل المجلدات"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "يعادل Option+يسار / Option+يمين. لا يتأثر التمرير العمودي."

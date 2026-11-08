@@ -14927,3 +14927,15 @@ msgstr "Omogući pretragu po skraćenicama kineskog pinjina (npr. „gz“ za �
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Pronalazi kineska imena po početnim slovima ili celom pinjinu od bilo kog kineskog znaka, npr. „gz“ pronalazi „2024工作总结.docx“"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigacija dodirnom tablom"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Prevucite sa dva prsta ulevo/udesno za nazad/napred kroz istoriju fascikli"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Isto kao Option+Levo / Option+Desno. Uspravno pomeranje nije zahvaćeno."

@@ -14955,3 +14955,15 @@ msgstr "Povoliť hľadanie podľa skratiek čínskeho pchin-jinu (napr. „gz“
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Vyhľadáva čínske názvy podľa začiatočných písmen alebo celého pchin-jinu od ľubovoľného čínskeho znaku, napr. „gz“ nájde „2024工作总结.docx“"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigácia touchpadom"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Potiahnutím dvoma prstami doľava/doprava prejdete v histórii priečinkov späť/dopredu"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Zodpovedá Option+Vľavo / Option+Vpravo. Zvislé posúvanie nie je ovplyvnené."

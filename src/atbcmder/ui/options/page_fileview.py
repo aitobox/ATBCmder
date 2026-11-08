@@ -130,6 +130,18 @@ class FileViewPage(BaseOptionsPage):
             self._color_tag_group.setVisible(False)
 
         layout.addWidget(self._color_tag_group)
+
+        # Trackpad navigation group (issue #185)
+        self._nav_group = QGroupBox()
+        nav_form = QFormLayout(self._nav_group)
+        self._trackpad_swipe_check = QCheckBox()
+        self._trackpad_swipe_check.toggled.connect(self.mark_dirty)
+        nav_form.addRow(self._trackpad_swipe_check)
+        self._trackpad_swipe_hint = QLabel()
+        self._trackpad_swipe_hint.setWordWrap(True)
+        nav_form.addRow(self._trackpad_swipe_hint)
+        layout.addWidget(self._nav_group)
+
         layout.addStretch()
 
         self.retranslate_ui()
@@ -174,6 +186,12 @@ class FileViewPage(BaseOptionsPage):
         self._color_tag_interval_label.setText(tr("Live-sync interval:"))
         self._color_tag_interval_spin.setSpecialValueText(tr("Disabled"))
 
+        self._nav_group.setTitle(tr("Trackpad Navigation"))
+        self._trackpad_swipe_check.setText(tr("Swipe left/right with two fingers to go back/forward in folder history"))
+        self._trackpad_swipe_hint.setText(tr(
+            "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+        ))
+
     def _on_color_tag_toggled(self, checked: bool) -> None:
         """Enable/disable the sync interval spinbox based on the feature toggle."""
         self._color_tag_interval_label.setEnabled(checked)
@@ -214,6 +232,9 @@ class FileViewPage(BaseOptionsPage):
         interval_s = float(cfg.get("view", "color_tag_sync_interval_ms", default=30000)) / 1000.0
         self._color_tag_interval_spin.setValue(interval_s)
         self._on_color_tag_toggled(color_tag_enabled)
+        self._trackpad_swipe_check.setChecked(
+            bool(cfg.get("view", "trackpad_swipe_navigation", default=False))
+        )
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -233,6 +254,7 @@ class FileViewPage(BaseOptionsPage):
         cfg.set("view", "auto_fit_padding", float(self._padding_spin.value()))
         # Color tags
         cfg.set("view", "show_color_tags", self._color_tag_check.isChecked())
+        cfg.set("view", "trackpad_swipe_navigation", self._trackpad_swipe_check.isChecked())
         interval_ms = int(self._color_tag_interval_spin.value() * 1000)
         cfg.set("view", "color_tag_sync_interval_ms", interval_ms)
         cfg.save()

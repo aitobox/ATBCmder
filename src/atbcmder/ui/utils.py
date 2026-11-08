@@ -372,6 +372,8 @@ def invalidate_icon_cache() -> None:
     _render_svg_icon.cache_clear()
     from .icons import clear_symbol_icon_cache
     clear_symbol_icon_cache()
+    from ..core.fs_icons import clear_category_icon_cache
+    clear_category_icon_cache()
 
 
 

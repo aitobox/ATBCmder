@@ -206,7 +206,7 @@ def test_path_icons_do_not_evict_extension_icons(qapp, tmp_path):
         p = tmp_path / f"noext_{i}"
         p.touch()
         fs_model_mod._icon_for_entry(FileEntry(filepath=str(p)))
-    assert fs_model_mod._type_icon_cache.get("txt") is icon
+    assert fs_model_mod._category_icon_cache.get("document") is icon
     assert len(fs_model_mod._path_icon_cache) <= fs_model_mod._PATH_ICON_CACHE_MAX
 
 

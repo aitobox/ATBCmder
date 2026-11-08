@@ -36,6 +36,7 @@ from atbcmder.core.upgrade_manager import (
     sanitize_dmg_filename,
 )
 from atbcmder.core.version_manager import get_current_version
+from atbcmder.utils.qt_utils import delete_thread_when_finished
 
 
 class CheckUpdateDialog(QDialog):
@@ -81,6 +82,7 @@ class CheckUpdateDialog(QDialog):
 
         self.worker: FetchWorker | None = None
         self.latest_info: VersionInfo | None = None
+        self._closed = False
 
         self.retranslate_ui()
 
@@ -115,6 +117,8 @@ class CheckUpdateDialog(QDialog):
 
     def start_check(self) -> None:
         """Kick off the background version check."""
+        if self._closed:
+            return  # Dismissed before the delayed check fired.
         url: str = Config().get("upgrade", "check_url", default="")
         if not url:
             self.show_error(tr("Update URL not configured."))
@@ -132,6 +136,8 @@ class CheckUpdateDialog(QDialog):
             info: :class:`VersionInfo` from the remote check, or ``None``
                   when no parseable DMG was found on the releases page.
         """
+        if self._closed:
+            return
         current = get_current_version()
         
         if info and compare_versions(info.version, current) > 0:
@@ -144,8 +150,33 @@ class CheckUpdateDialog(QDialog):
 
     def show_error(self, msg: str) -> None:
         """Display *msg* in the status label (does not close the dialog)."""
+        if self._closed:
+            return
         self._status = ("error", msg)
         self._render_status()
+
+    def reject(self) -> None:
+        """Close via Cancel, ``Esc`` or the window button and retire the check thread."""
+        self._release_worker()
+        super().reject()
+
+    def done(self, result: int) -> None:
+        self._closed = True
+        super().done(result)
+
+    def _release_worker(self) -> None:
+        """Detach the fetch thread so a late result cannot touch this dialog."""
+        self._closed = True
+        worker, self.worker = self.worker, None
+        if worker is None:
+            return
+        for sig, slot in ((worker.result_ready, self.on_result), (worker.error, self.show_error)):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+        # The HTTP request cannot be interrupted; delete the thread once it ends.
+        delete_thread_when_finished(worker)
 
     def start_download(self) -> None:
         """Accept this dialog and open the download progress dialog."""
@@ -201,6 +232,7 @@ class DownloadProgressDialog(QDialog):
         self.worker: DownloadWorker | None = None
         self.install_worker: InstallWorker | None = None
         self._installing = False
+        self._closed = False
         self.dest_path: str = ""
 
         self.retranslate_ui()
@@ -221,6 +253,8 @@ class DownloadProgressDialog(QDialog):
 
     def _start_download_worker(self) -> None:
         """Resolve destination path, create and start :class:`DownloadWorker`."""
+        if self._closed:
+            return  # Cancelled before the delayed start fired.
         dest_dir: str = Config().get("upgrade", "download_dir", default="")
         if not dest_dir:
             dest_dir = tempfile.gettempdir()
@@ -273,8 +307,6 @@ class DownloadProgressDialog(QDialog):
         """Cancel the in-progress download and close the dialog."""
         if self._installing:
             return  # Installation cannot be interrupted safely.
-        if self.worker is not None:
-            self.worker.cancel()
         self.reject()
 
     def on_finished(self, path: str) -> None:
@@ -283,6 +315,8 @@ class DownloadProgressDialog(QDialog):
         Args:
             path: Absolute path to the downloaded DMG file.
         """
+        if self._closed:
+            return  # The user cancelled while the download was finishing.
         reply = QMessageBox.question(
             self,
             tr("Download Complete"),
@@ -344,10 +378,30 @@ class DownloadProgressDialog(QDialog):
             self.install_worker.wait(5000)
 
     def reject(self) -> None:
-        """Ignore close requests while the installation is running."""
+        """Cancel the download on Cancel, ``Esc`` or window close; never interrupt installation."""
         if self._installing:
             return
+        self._release_worker()
         super().reject()
+
+    def done(self, result: int) -> None:
+        self._closed = True
+        super().done(result)
+
+    def _release_worker(self) -> None:
+        """Cancel and detach the download thread so late signals cannot reach this dialog."""
+        self._closed = True
+        worker, self.worker = self.worker, None
+        if worker is None:
+            return
+        worker.cancel()
+        for sig, slot in ((worker.progress, self.on_progress), (worker.finished, self.on_finished),
+                          (worker.error, self.on_error)):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+        delete_thread_when_finished(worker)
 
     def on_error(self, msg: str) -> None:
         """Show an error message box and close the dialog.
@@ -355,5 +409,7 @@ class DownloadProgressDialog(QDialog):
         Args:
             msg: Human-readable error description from :class:`DownloadWorker`.
         """
+        if self._closed:
+            return
         QMessageBox.critical(self, tr("Download Error"), msg)
         self.reject()

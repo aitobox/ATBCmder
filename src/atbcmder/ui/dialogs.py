@@ -182,6 +182,8 @@ class FileOpProgressDialog(QDialog):
 
         # Hide metrics and pause button by default
         self._is_paused = False
+        self._cancel_pending = False
+        self._closing_programmatically = False
         self.enable_detailed_metrics(False)
 
     def retranslate_ui(self) -> None:
@@ -276,10 +278,33 @@ class FileOpProgressDialog(QDialog):
             self.pause_requested.emit()
 
     def _on_cancel(self) -> None:
+        self._cancel_pending = True
         self.cancel_requested.emit()
         self.cancel_btn.setEnabled(False)
         self.pause_btn.setEnabled(False)
         self.status_label.setText(tr("Cancelling... Please wait."))
+
+    def close(self) -> bool:
+        """Close the dialog on behalf of its owner without requesting cancellation."""
+        self._closing_programmatically = True
+        try:
+            return super().close()
+        finally:
+            self._closing_programmatically = False
+
+    def reject(self) -> None:
+        """Treat ``Esc`` / the window close button like the Cancel button.
+
+        The first request cancels the operation and keeps the dialog visible
+        while it winds down; a second request hides the dialog.
+        """
+        if self._closing_programmatically:
+            super().reject()
+            return
+        if not self._cancel_pending:
+            self._on_cancel()
+            return
+        super().reject()
 
 
 

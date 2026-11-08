@@ -179,7 +179,7 @@ def test_tree_model_fetch_more_is_asynchronous_for_slow_dirs(qtbot, tmp_path, mo
     assert not model._pending_fetches
 
 
-def test_tree_model_index_from_path_fills_synchronously_during_pending_fetch(qtbot, tmp_path, monkeypatch):
+def test_tree_model_index_from_path_waits_for_pending_fetch(qtbot, tmp_path, monkeypatch):
     (tmp_path / "sub" / "deep").mkdir(parents=True)
     model = DirTreeModel(str(tmp_path))
     sub_idx = model.index(0, 0)
@@ -191,11 +191,15 @@ def test_tree_model_index_from_path_fills_synchronously_during_pending_fetch(qtb
     model.fetchMore(sub_idx)
     monkeypatch.setattr(tree_model_mod, "_scan_entries", real)
 
-    idx = model.index_from_path(str(tmp_path / "sub" / "deep"))
+    target = str(tmp_path / "sub" / "deep")
+    # Issue #163: path sync never scans on the GUI thread; it resumes via path_ready.
+    assert not model.index_from_path(target).isValid()
+    with qtbot.waitSignal(model.path_ready, timeout=3000) as blocker:
+        gate.set()
+    assert blocker.args == [target]
+    idx = model.index_from_path(target)
     assert idx.isValid() and model.data(idx) == "deep"
-    gate.set()
-    qtbot.waitUntil(lambda: not model._pending_fetches, timeout=3000)
-    assert model.rowCount(sub_idx) == 1  # late async result must not duplicate rows
+    assert model.rowCount(sub_idx) == 1  # no duplicated rows
 
 
 # ---------------------------------------------------------------------------

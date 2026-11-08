@@ -4,8 +4,8 @@ Provides version parsing and comparison utilities, as well as data structures
 for application updates.
 """
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
 
 #: Anchored installer filename pattern (basename only, no path separators).
 _DMG_NAME_RE = re.compile(r"ATBCmder[-_]?(\d+\.\d+\.\d+)[A-Za-z0-9._-]*\.dmg", re.IGNORECASE)

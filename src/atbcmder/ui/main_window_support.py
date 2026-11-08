@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import os
 
-from PySide6.QtCore import Qt, Signal, QEvent
+from PySide6.QtCore import Qt, Signal, QEvent, QAbstractItemModel
 from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
     QVBoxLayout,
@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QDialog,
     QCheckBox,
     QDialogButtonBox,
+    QAbstractItemView,
 )
 
 from ..core.i18n import tr, safe_tr
@@ -35,7 +36,7 @@ class SemanticCommandEdit(QLineEdit):
     completion_moved = Signal(int)
     keyboard_exit_requested = Signal()
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         # Will be set by MainWindow so we know whether we're in semantic mode
         self._semantic_mode_getter = lambda: False
@@ -84,29 +85,47 @@ class TrashUnavailableDialog(QDialog):
     def __init__(self, path: str, error_message: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.setWindowTitle(tr("Trash Unavailable"))
         self.resolution = "skip"
         self.apply_to_all = False
+        self._name = os.path.basename(path)
+        self._error_message = error_message.strip()
 
         layout = QVBoxLayout(self)
-        name = os.path.basename(path)
-        lbl = QLabel(
-            safe_tr("The volume does not have a Trash (recycle bin).\n\n"
-               "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
-               "Do you want to permanently delete this item?", name)
-        )
-        lbl.setWordWrap(True)
-        layout.addWidget(lbl)
+        self.lbl_message = QLabel(self)
+        self.lbl_message.setWordWrap(True)
+        layout.addWidget(self.lbl_message)
 
-        self.checkbox_apply_all = QCheckBox(tr("Do the same for all remaining items"), self)
+        # The OS error text is shown verbatim (it is already localized by the
+        # system, or is a raw diagnostic), so it is not passed through tr().
+        self.lbl_detail = QLabel(self._error_message, self)
+        self.lbl_detail.setWordWrap(True)
+        self.lbl_detail.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.lbl_detail.setEnabled(False)  # muted secondary text
+        self.lbl_detail.setVisible(bool(self._error_message))
+        layout.addWidget(self.lbl_detail)
+
+        self.checkbox_apply_all = QCheckBox(self)
         layout.addWidget(self.checkbox_apply_all)
 
         btn_box = QDialogButtonBox(self)
-        self.btn_delete = btn_box.addButton(tr("Delete"), QDialogButtonBox.ButtonRole.AcceptRole)
-        self.btn_cancel = btn_box.addButton(tr("Cancel"), QDialogButtonBox.ButtonRole.RejectRole)
+        self.btn_delete = btn_box.addButton("", QDialogButtonBox.ButtonRole.AcceptRole)
+        self.btn_cancel = btn_box.addButton("", QDialogButtonBox.ButtonRole.RejectRole)
         btn_box.accepted.connect(self._on_accept)
         btn_box.rejected.connect(self.reject)
         layout.addWidget(btn_box)
+
+        self.retranslate_ui()
+
+    def retranslate_ui(self) -> None:
+        self.setWindowTitle(tr("Trash Unavailable"))
+        self.lbl_message.setText(
+            safe_tr("The volume does not have a Trash (recycle bin).\n\n"
+               "\"%s\" will be permanently deleted and cannot be recovered.\n\n"
+               "Do you want to permanently delete this item?", self._name)
+        )
+        self.checkbox_apply_all.setText(tr("Do the same for all remaining items"))
+        self.btn_delete.setText(tr("Delete"))
+        self.btn_cancel.setText(tr("Cancel"))
 
     def _on_accept(self) -> None:
         self.resolution = "delete"
@@ -149,7 +168,7 @@ def _connect_worker_completion(worker: Any, slot: Any) -> None:
         worker.finished.connect(slot)
 
 
-def _sort_model_once(view, model, column: int, order: Qt.SortOrder) -> None:
+def _sort_model_once(view: QAbstractItemView | None, model: QAbstractItemModel, column: int, order: Qt.SortOrder) -> None:
     """Update the header indicator and sort *model* exactly once.
 
     A sorting-enabled view already calls ``model.sort`` when its indicator

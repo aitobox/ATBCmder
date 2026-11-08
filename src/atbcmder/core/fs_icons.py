@@ -6,14 +6,19 @@ these names (the cache dicts are the same objects, so clearing works either way)
 from __future__ import annotations
 
 from collections import OrderedDict
+from typing import TYPE_CHECKING
 
 from PySide6.QtGui import QIcon
 
 from .fs_entry import FileEntry
 
+if TYPE_CHECKING:
+    from PySide6.QtWidgets import QFileIconProvider
+
+    from .thumbnail_manager import ThumbnailManager
 
 
-_shared_icon_provider = None
+_shared_icon_provider: QFileIconProvider | None = None
 # Two separate LRUs so per-path lookups (extension-less files) can never evict
 # the small, hot set of type icons (folder / extension / default file).
 _ICON_CACHE_MAX = 512        # type icons; also kept as the historical name
@@ -42,7 +47,7 @@ def _icon_cache_clear() -> None:
     _path_icon_cache.clear()
 
 
-def _get_icon_provider():
+def _get_icon_provider() -> QFileIconProvider:
     global _shared_icon_provider
     if _shared_icon_provider is None:
         from PySide6.QtWidgets import QFileIconProvider
@@ -91,12 +96,12 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
 
 
 # Module-level thumbnail manager singleton (lazy)
-_thumb_mgr_singleton = None
+_thumb_mgr_singleton: ThumbnailManager | None = None
 
 _THUMBNAIL_ICON_SIZE = 96
 
 
-def _get_thumb_mgr():
+def _get_thumb_mgr() -> ThumbnailManager:
     """Return the shared ThumbnailManager (memory cache shared by all panels)."""
     global _thumb_mgr_singleton
     if _thumb_mgr_singleton is None:

@@ -4,11 +4,12 @@ Custom dialogs for options, operations, progress tracking, and information.
 from __future__ import annotations
 
 import os
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QProgressBar, QGroupBox, QCheckBox, QComboBox, QFontDialog,
-    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout, QTextBrowser
+    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout, QTextBrowser, QWidget
 )
 
 from ..core.config import Config
@@ -23,7 +24,7 @@ from .utils import get_app_icon
 
 
 class AboutDialog(QDialog):
-    def __init__(self, parent=None) -> None:
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("About ATBCmder"))
         self.setMinimumSize(380, 240)
@@ -134,7 +135,7 @@ class FileOpProgressDialog(QDialog):
     resume_requested = Signal()
     background_requested = Signal()
 
-    def __init__(self, title: str, parent=None) -> None:
+    def __init__(self, title: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._title = title
         self.setWindowTitle(title)
@@ -308,7 +309,7 @@ class FileOpProgressDialog(QDialog):
 
 
 
-def __getattr__(name: str):
+def __getattr__(name: str) -> type:
     """Re-export ``OptionsDialog`` lazily; importing it pulls in every options page."""
     if name == "OptionsDialog":
         from atbcmder.ui.options.options_dialog import OptionsDialog
@@ -324,7 +325,7 @@ class DirConflictDialog(QDialog):
     'merge', 'merge_all', 'skip', 'skip_all', 'cancel'.
     """
 
-    def __init__(self, src: str, dest: str, parent=None) -> None:
+    def __init__(self, src: str, dest: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._src = src
         self._dest = dest
@@ -397,7 +398,7 @@ class OverwriteDialog(QDialog):
     Dialog displaying options for handling file overwrite conflicts.
     Shows size and date comparison between source and destination.
     """
-    def __init__(self, src: str, dest: str, parent=None) -> None:
+    def __init__(self, src: str, dest: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._src = src
         self._dest = dest
@@ -522,7 +523,7 @@ class ReleaseNotesDialog(QDialog):
     """Dialog displaying release notes on fresh install, upgrade, or via Help menu."""
     def __init__(
         self,
-        parent=None,
+        parent: QWidget | None = None,
         from_version: str | None = None,
         target_version: str | None = None,
         version: str | None = None,

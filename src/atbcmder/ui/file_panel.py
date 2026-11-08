@@ -8,7 +8,7 @@ from typing import Any
 from pathlib import Path
 from PySide6.QtCore import Qt, Signal, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize
 from PySide6.QtGui import (
-    QKeyEvent, QKeySequence, QAction,
+    QCloseEvent, QKeyEvent, QKeySequence, QAction,
     QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
     QPen, QBrush, QIcon
 )
@@ -372,6 +372,14 @@ class FilePanel(QWidget):
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._update_header_compactness()
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        # The panel owns the lazily created Quick View container, so release its
+        # viewer resources here (the table view never had this attribute).
+        if self._quick_view_container is not None:
+            if hasattr(self._quick_view_container, "cleanup"):
+                self._quick_view_container.cleanup()
+        super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
         if not hasattr(self, "_navigation_menu"):

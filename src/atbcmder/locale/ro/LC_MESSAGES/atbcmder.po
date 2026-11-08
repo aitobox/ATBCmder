@@ -14957,3 +14957,11 @@ msgstr "Blocată, dar cu schimbarea dosarului permisă"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Această filă este blocată; schimbarea dosarului este dezactivată."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Comanda a fost scrisă în terminal. Apăsați Return pentru a o rula."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Apăsați săgeata sus, apoi Return, pentru a rula comanda."

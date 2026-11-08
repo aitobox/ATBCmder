@@ -14821,3 +14821,11 @@ msgstr "Låst, men mappeskift tilladt"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Fanen er låst; mappeskift er slået fra."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Kommandoen er skrevet i terminalen. Tryk på Retur for at køre den."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Tryk på pil op og derefter Retur for at køre kommandoen."

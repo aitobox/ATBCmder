@@ -14881,3 +14881,11 @@ msgstr "Zaklenjen, vendar je menjava mape dovoljena"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Zavihek je zaklenjen; menjava mape ni dovoljena."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Ukaz je vpisan v terminal. Pritisnite Return, da ga zaženete."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Pritisnite puščico gor in nato Return, da zaženete ukaz."

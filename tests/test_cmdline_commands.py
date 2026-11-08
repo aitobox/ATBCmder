@@ -273,3 +273,57 @@ def test_terminal_launch_failure_shows_message(window):
     assert mock_msg.called
     assert "terminal" in mock_msg.call_args[0][0].lower() or "终端" in mock_msg.call_args[0][0]
 
+
+
+# ---------------------------------------------------------------------------
+# Issue #183: sandboxed builds pre-fill the terminal instead of running
+# ---------------------------------------------------------------------------
+
+def test_sandboxed_shell_command_is_prefilled_not_run(window, temp_dir):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term, \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch.object(window, "_show_panel_message") as mock_msg:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window._execute_cmd()
+    assert mock_term.call_args.kwargs["auto_execute"] is False
+    shown = [c.args[0] for c in mock_msg.call_args_list]
+    assert any("Press Return" in m for m in shown)
+    assert window.cmd_edit.text() == ""
+
+
+def test_unsandboxed_shell_command_runs_immediately(window, temp_dir):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term, \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch.object(window, "_show_panel_message") as mock_msg:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window._execute_cmd()
+    assert mock_term.call_args.kwargs["auto_execute"] is True
+    assert not any("Press Return" in c.args[0] for c in mock_msg.call_args_list)
+
+
+def test_terminal_auto_execute_config_override(window, temp_dir):
+    original = window._cfg.get("tools", "terminal_auto_execute", default="auto")
+    window._cfg.set("tools", "terminal_auto_execute", False)
+    try:
+        with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term, \
+             patch("atbcmder.platform.terminal.is_sandboxed", return_value=False):
+            window._semantic_input_active = False
+            window.cmd_edit.setText("make test")
+            window._execute_cmd()
+        assert mock_term.call_args.kwargs["auto_execute"] is False
+    finally:
+        window._cfg.set("tools", "terminal_auto_execute", original)
+
+
+def test_prefill_message_keeps_vfs_hint(window, temp_dir):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal.resolve_terminal_cwd", return_value=("/tmp", "VFS-HINT")), \
+         patch.object(window, "_show_panel_message") as mock_msg:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls")
+        window._execute_cmd()
+    last = mock_msg.call_args_list[-1].args[0]
+    assert last.startswith("VFS-HINT ") and "Press Return" in last

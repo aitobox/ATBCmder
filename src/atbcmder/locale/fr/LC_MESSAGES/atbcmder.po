@@ -15106,3 +15106,11 @@ msgstr "Verrouillé, mais changement de dossier autorisé"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Cet onglet est verrouillé ; impossible de changer de dossier."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Commande saisie dans le Terminal. Appuyez sur Retour pour l'exécuter."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Appuyez sur Flèche haut, puis sur Retour, pour exécuter la commande."

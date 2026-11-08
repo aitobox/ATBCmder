@@ -14572,3 +14572,11 @@ msgstr "鎖定此分頁(可變更資料夾)"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "此分頁已鎖定，無法切換資料夾。"
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "指令已填入終端機，請按 Return 鍵確認執行。"
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "請按向上鍵，再按 Return 鍵執行該指令。"

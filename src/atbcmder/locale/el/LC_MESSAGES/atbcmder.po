@@ -15059,3 +15059,11 @@ msgstr "Κλειδωμένη, αλλά επιτρέπεται η αλλαγή φ
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Η καρτέλα είναι κλειδωμένη· η αλλαγή φακέλου δεν επιτρέπεται."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Η εντολή γράφτηκε στο τερματικό. Πατήστε Return για να εκτελεστεί."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Πατήστε το πάνω βέλος και μετά Return για να εκτελέσετε την εντολή."

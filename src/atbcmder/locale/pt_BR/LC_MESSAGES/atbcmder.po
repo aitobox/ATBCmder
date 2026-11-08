@@ -15000,3 +15000,11 @@ msgstr "Bloqueada, mas permite trocar de pasta"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Esta aba está bloqueada; não é possível trocar de pasta."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Comando digitado no Terminal. Pressione Return para executá-lo."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Pressione a seta para cima e depois Return para executar o comando."

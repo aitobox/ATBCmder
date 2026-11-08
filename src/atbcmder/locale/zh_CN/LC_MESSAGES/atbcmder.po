@@ -14695,3 +14695,11 @@ msgstr "锁定此标签(可更改文件夹)"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "此标签已锁定，无法切换文件夹。"
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "命令已填入终端，请按回车键确认执行。"
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "请按上方向键，再按回车键执行该命令。"

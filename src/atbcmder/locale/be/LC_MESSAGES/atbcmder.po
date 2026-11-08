@@ -14901,3 +14901,11 @@ msgstr "Заблакіравана, але змена каталога дазв�
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Укладка заблакіравана: змяняць каталог нельга."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Каманда ўстаўлена ў тэрмінал. Націсніце Return, каб выканаць яе."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Націсніце стрэлку ўверх, потым Return, каб выканаць каманду."

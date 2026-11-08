@@ -14818,3 +14818,11 @@ msgstr "Låst, men mappebyte er tillate"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Fana er låst; mappebyte er slått av."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Kommandoen er skriven inn i terminalen. Trykk Retur for å køyre han."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Trykk pil opp og deretter Retur for å køyre kommandoen."

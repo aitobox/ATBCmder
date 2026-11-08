@@ -5,6 +5,8 @@ AppleScript permission fallback (Issue #3), and cd command parsing (Issue #2).
 """
 
 import os
+import shlex
+import shutil
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -258,3 +260,169 @@ def test_open_terminal_and_run_spaces_in_work_dir():
         script_arg = args[-1]
         assert f"cd {shlex.quote(work_dir)}" in script_arg
 
+
+
+# ---------------------------------------------------------------------------
+# Issue #183: pre-fill command without auto-executing (sandboxed builds)
+# ---------------------------------------------------------------------------
+
+from atbcmder.platform.terminal import resolve_terminal_auto_execute
+from atbcmder.platform.terminal_prefill import (
+    COMMAND_FILE,
+    build_prefill_launcher,
+    parse_auto_execute,
+)
+
+
+@pytest.mark.parametrize(
+    "value, sandboxed, expected",
+    [
+        (None, False, True),
+        (None, True, False),
+        ("auto", True, False),
+        ("", False, True),
+        ("garbage", True, False),
+        (True, True, True),
+        (False, False, False),
+        ("true", True, True),
+        ("No", False, False),
+        ("0", False, False),
+        (1, True, True),
+    ],
+)
+def test_parse_auto_execute(value, sandboxed, expected):
+    assert parse_auto_execute(value, sandboxed) is expected
+
+
+def test_resolve_terminal_auto_execute_follows_sandbox():
+    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=True):
+        assert resolve_terminal_auto_execute("auto") is False
+        assert resolve_terminal_auto_execute("true") is True
+    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=False):
+        assert resolve_terminal_auto_execute(None) is True
+
+
+def test_build_prefill_launcher_contents(tmp_path):
+    work_dir = str(tmp_path / "dir with 'quote' 中文")
+    command = """echo "$HOME" 'x' \\t 中文"""
+    launcher = build_prefill_launcher(command, work_dir, "HINT")
+    tmp_dir = os.path.dirname(launcher)
+    try:
+        assert os.access(launcher, os.X_OK)
+        # Command is stored verbatim, never re-quoted, without a trailing newline.
+        with open(os.path.join(tmp_dir, COMMAND_FILE), encoding="utf-8") as fh:
+            assert fh.read() == command
+        script = open(launcher, encoding="utf-8").read()
+        assert shlex.quote(work_dir) in script
+        assert command not in script
+        zshrc = open(os.path.join(tmp_dir, ".zshrc"), encoding="utf-8").read()
+        assert "print -rz --" in zshrc
+        assert 'source "${ZDOTDIR:-$HOME}/.zshrc"' in zshrc
+        zshenv = open(os.path.join(tmp_dir, ".zshenv"), encoding="utf-8").read()
+        assert ".zshenv" in zshenv and "ZDOTDIR=" in zshenv
+        bashrc = open(os.path.join(tmp_dir, "bashrc"), encoding="utf-8").read()
+        assert "read -r -e -i" in bashrc and "history -s" in bashrc
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def test_prefill_macos_sandbox_uses_open_not_osascript():
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", return_value="/tmp/x/launch.sh") as mock_build, \
+         patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls -la", "/tmp/a b", "", auto_execute=False) is True
+    mock_build.assert_called_once()
+    assert mock_build.call_args[0][:2] == ("ls -la", "/tmp/a b")
+    args = mock_popen.call_args[0][0]
+    assert args == ["/usr/bin/open", "-a", "Terminal", "/tmp/x/launch.sh"]
+    assert all("osascript" not in str(c) for c in mock_popen.call_args_list)
+
+
+def test_prefill_macos_custom_app():
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", return_value="/tmp/x/launch.sh"), \
+         patch("subprocess.Popen") as mock_popen:
+        open_terminal_and_run("ls", "/tmp", "iTerm", auto_execute=False)
+    assert mock_popen.call_args[0][0][:3] == ["/usr/bin/open", "-a", "iTerm"]
+
+
+def test_prefill_linux_route():
+    with patch("sys.platform", "linux"), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", return_value="/tmp/x/launch.sh"), \
+         patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls", "/home/u", "xterm", auto_execute=False) is True
+    assert mock_popen.call_args[0][0] == ["xterm", "-e", "bash", "/tmp/x/launch.sh"]
+
+
+def test_prefill_windows_never_runs_command():
+    with patch("sys.platform", "win32"), patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("del *.*", "C:\\test", "", auto_execute=False) is True
+    args = mock_popen.call_args[0][0]
+    assert args == ["cmd.exe", "/K"]
+    assert "del" not in " ".join(args)
+
+
+def test_prefill_launcher_failure_returns_false():
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", side_effect=OSError("disk full")), \
+         patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls", "/tmp", "", auto_execute=False) is False
+    mock_popen.assert_not_called()
+
+
+@pytest.mark.skipif(
+    sys.platform == "win32" or not os.path.exists("/bin/zsh") or not os.path.exists("/bin/bash"),
+    reason="requires a POSIX pty with zsh",
+)
+def test_prefill_zsh_waits_for_return(tmp_path):
+    """Drive the real launcher in a pty: nothing runs until Return is pressed."""
+    import pty
+    import select
+    import time
+
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / ".zshrc").write_text("PS1='> '\nexport ATB_USER_RC=1\n")
+    work_dir = tmp_path / "work 目录 'q'"
+    work_dir.mkdir()
+    command = """printf '%s|%s' "$PWD" "$ATB_USER_RC" > 'out 文件.txt'"""
+    launcher = build_prefill_launcher(command, str(work_dir), "HINT")
+    env = {k: v for k, v in os.environ.items() if k != "ZDOTDIR"}
+    env.update(HOME=str(home), SHELL="/bin/zsh", TERM="xterm")
+
+    pid, fd = pty.fork()
+    if pid == 0:  # pragma: no cover - child process
+        os.execve("/bin/bash", ["/bin/bash", launcher], env)
+
+    def pump(seconds: float) -> None:
+        end = time.time() + seconds
+        while time.time() < end:
+            ready, _, _ = select.select([fd], [], [], 0.1)
+            if ready:
+                try:
+                    os.read(fd, 4096)
+                except OSError:
+                    return
+
+    out = work_dir / "out 文件.txt"
+    try:
+        pump(2.0)
+        assert not out.exists(), "command must not run before Return"
+        os.write(fd, b"\r")
+        deadline = time.time() + 5
+        while not out.exists() and time.time() < deadline:
+            pump(0.2)
+        assert out.read_text(encoding="utf-8") == f"{work_dir}|1"
+        assert not os.path.exists(os.path.dirname(launcher)), "temp files must be cleaned up"
+    finally:
+        try:
+            os.write(fd, b"exit\r")
+            pump(0.3)
+        except OSError:
+            pass
+        try:
+            os.kill(pid, 9)
+        except OSError:
+            pass
+        os.waitpid(pid, 0)
+        os.close(fd)

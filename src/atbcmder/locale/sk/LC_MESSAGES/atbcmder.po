@@ -14887,3 +14887,11 @@ msgstr "Zamknutá, ale so zmenou priečinka"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Táto karta je zamknutá; zmena priečinka nie je povolená."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Príkaz je vložený v termináli. Spustite ho klávesom Return."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Stlačte šípku nahor a potom Return na spustenie príkazu."

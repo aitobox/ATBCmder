@@ -14867,3 +14867,11 @@ msgstr "Закључана, али је промена фасцикле дозв
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Картица је закључана; промена фасцикле није дозвољена."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Наредба је уписана у терминал. Притисните Return да је извршите."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Притисните стрелицу нагоре, па Return да извршите наредбу."

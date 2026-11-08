@@ -14968,3 +14968,11 @@ msgstr "Заключен, но смяната на папката е разре�
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Разделът е заключен; смяната на папката е забранена."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Командата е въведена в терминала. Натиснете Return, за да я изпълните."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Натиснете стрелка нагоре, след това Return, за да изпълните командата."

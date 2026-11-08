@@ -14875,3 +14875,7 @@ msgstr "Наредба је уписана у терминал. Притисни
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Притисните стрелицу нагоре, па Return да извршите наредбу."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Отварај нове картице поред тренутне"

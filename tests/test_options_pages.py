@@ -367,6 +367,19 @@ class TestTabsPage:
         assert Config().get("tabs", "always_visible") is False
         Config().set("tabs", "always_visible", True)
 
+    def test_open_near_current_check(self, qtbot):
+        from atbcmder.ui.options.page_tabs import TabsPage
+        from atbcmder.core.config import Config
+        Config().set("tabs", "open_new_near_current", True)
+        page = TabsPage()
+        qtbot.addWidget(page)
+        assert page._open_near_current_check.isChecked() is True
+        assert page._open_near_current_check.text() != ""
+        page._open_near_current_check.setChecked(False)
+        page.save_settings()
+        assert Config().get("tabs", "open_new_near_current") is False
+        Config().set("tabs", "open_new_near_current", True)
+
     def test_limit_spin(self, qtbot):
         from atbcmder.ui.options.page_tabs import TabsPage
         from atbcmder.core.config import Config

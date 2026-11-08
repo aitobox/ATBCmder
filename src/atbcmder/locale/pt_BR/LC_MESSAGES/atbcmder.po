@@ -15008,3 +15008,7 @@ msgstr "Comando digitado no Terminal. Pressione Return para executá-lo."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Pressione a seta para cima e depois Return para executar o comando."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Abrir novas abas ao lado da aba atual"

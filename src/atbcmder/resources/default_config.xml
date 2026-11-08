@@ -366,6 +366,7 @@
     <activate_panel_on_click Value="true"/>
     <close_on_doubleclick Value="true"/>
     <reuse_tab_when_possible Value="true"/>
+    <open_new_near_current Value="true"/>
     <show_asterisk_for_locked Value="true"/>
     <limit Value="32"/>
     <position Value="top"/>

@@ -14895,3 +14895,7 @@ msgstr "Príkaz je vložený v termináli. Spustite ho klávesom Return."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Stlačte šípku nahor a potom Return na spustenie príkazu."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Otvárať nové karty vedľa aktuálnej karty"

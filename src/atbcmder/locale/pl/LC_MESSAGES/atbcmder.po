@@ -14968,3 +14968,7 @@ msgstr "Polecenie wpisano w terminalu. Naciśnij Return, aby je wykonać."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Naciśnij strzałkę w górę, a potem Return, aby wykonać polecenie."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Otwieraj nowe karty obok bieżącej"

@@ -25,6 +25,7 @@ def setup_tabs_test(monkeypatch):
     cfg.set("tabs", "confirm_close_locked", True)
     cfg.set("tabs", "confirm_close_all", True)
     cfg.set("tabs", "close_on_doubleclick", False)
+    cfg.set("tabs", "open_new_near_current", True)
 
 
 def test_tab_bar_always_visible(qtbot, tmp_path):
@@ -227,3 +228,118 @@ def test_double_click_close_tab(qtbot, tmp_path):
 
     panel.tab_bar.mouseDoubleClickEvent(event)
     assert len(panel.tabs) == 1
+
+
+def _make_dirs(tmp_path, names):
+    paths = []
+    for name in names:
+        d = tmp_path / name
+        d.mkdir()
+        paths.append(str(d))
+    return paths
+
+
+def _tab_paths(panel):
+    return [os.path.basename(t.initial_path) for t in panel.tabs]
+
+
+def _assert_synced(panel):
+    assert panel.tab_widget.count() == len(panel.tabs)
+    for i, tab in enumerate(panel.tabs):
+        assert panel.tab_widget.widget(i) is tab
+
+
+def test_open_new_near_current_default_true():
+    from atbcmder.core.config import _DEFAULTS as DEFAULTS
+    assert DEFAULTS["tabs"]["open_new_near_current"] is True
+
+
+def test_new_tab_inserted_after_active_tab(qtbot, tmp_path):
+    """Issue #177: new tabs open right after the active tab."""
+    Config().set("tabs", "open_new_near_current", True)
+    a, b, c, new = _make_dirs(tmp_path, ["a", "b", "c", "new"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    panel.add_tab(b)
+    panel.add_tab(c)
+    assert _tab_paths(panel) == ["a", "b", "c"]
+
+    panel.tab_widget.setCurrentIndex(0)
+    panel.add_tab(new)
+
+    assert _tab_paths(panel) == ["a", "new", "b", "c"]
+    assert panel.tab_widget.currentIndex() == 1
+    assert panel.current_tab() is panel.tabs[1]
+    _assert_synced(panel)
+
+
+def test_new_tab_appended_when_option_disabled(qtbot, tmp_path):
+    Config().set("tabs", "open_new_near_current", False)
+    a, b, c, new = _make_dirs(tmp_path, ["a", "b", "c", "new"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    panel.add_tab(b)
+    panel.add_tab(c)
+
+    panel.tab_widget.setCurrentIndex(0)
+    panel.add_tab(new)
+
+    assert _tab_paths(panel) == ["a", "b", "c", "new"]
+    assert panel.tab_widget.currentIndex() == 3
+    _assert_synced(panel)
+
+
+def test_new_tab_after_last_active_tab_appends(qtbot, tmp_path):
+    Config().set("tabs", "open_new_near_current", True)
+    a, b, new = _make_dirs(tmp_path, ["a", "b", "new"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    panel.add_tab(b)
+    panel.add_tab(new)
+    assert _tab_paths(panel) == ["a", "b", "new"]
+    _assert_synced(panel)
+
+
+def test_explicit_index_overrides_near_current(qtbot, tmp_path):
+    Config().set("tabs", "open_new_near_current", True)
+    a, b, c, new = _make_dirs(tmp_path, ["a", "b", "c", "new"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    panel.add_tab(b)
+    panel.add_tab(c)
+    panel.tab_widget.setCurrentIndex(2)
+    panel.add_tab(new, index=0)
+    assert _tab_paths(panel) == ["new", "a", "b", "c"]
+    _assert_synced(panel)
+
+
+def test_restore_state_preserves_order_with_near_current(qtbot, tmp_path):
+    """Bulk restore must not reverse the saved tab order."""
+    from atbcmder.core.session_manager import PanelState, TabState
+    Config().set("tabs", "open_new_near_current", True)
+    a, b, c, d = _make_dirs(tmp_path, ["a", "b", "c", "d"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    state = PanelState(
+        tabs=[TabState(path=p, view_mode="full", sort_col=0, sort_order="asc") for p in (a, b, c, d)],
+        active_tab=1,
+    )
+    panel.restore_state(state)
+    assert len(panel.tabs) == 4
+    assert _tab_paths(panel) == ["a", "b", "c", "d"]
+    assert panel.tab_widget.currentIndex() == 1
+    _assert_synced(panel)
+
+
+def test_search_results_tab_opens_near_current(qtbot, tmp_path):
+    Config().set("tabs", "open_new_near_current", True)
+    a, b = _make_dirs(tmp_path, ["a", "b"])
+    panel = FilePanel(a)
+    qtbot.addWidget(panel)
+    panel.add_tab(b)
+    panel.tab_widget.setCurrentIndex(0)
+    panel.add_search_results_tab([], title="Search Results")
+    assert len(panel.tabs) == 3
+    assert panel.tabs[1].initial_path.startswith("search://")
+    assert panel.tab_widget.currentIndex() == 1
+    _assert_synced(panel)

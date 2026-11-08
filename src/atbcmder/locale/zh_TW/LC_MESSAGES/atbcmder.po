@@ -14580,3 +14580,7 @@ msgstr "指令已填入終端機，請按 Return 鍵確認執行。"
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "請按向上鍵，再按 Return 鍵執行該指令。"
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "在目前分頁旁開啟新分頁"

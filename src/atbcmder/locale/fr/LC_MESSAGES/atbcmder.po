@@ -15114,3 +15114,7 @@ msgstr "Commande saisie dans le Terminal. Appuyez sur Retour pour l'exécuter."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Appuyez sur Flèche haut, puis sur Retour, pour exécuter la commande."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Ouvrir les nouveaux onglets à côté de l'onglet actuel"

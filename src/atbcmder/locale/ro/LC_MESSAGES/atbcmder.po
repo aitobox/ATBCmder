@@ -14965,3 +14965,7 @@ msgstr "Comanda a fost scrisă în terminal. Apăsați Return pentru a o rula."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Apăsați săgeata sus, apoi Return, pentru a rula comanda."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Deschide filele noi lângă fila curentă"

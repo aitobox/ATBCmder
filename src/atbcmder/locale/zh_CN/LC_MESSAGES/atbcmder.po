@@ -14703,3 +14703,7 @@ msgstr "命令已填入终端，请按回车键确认执行。"
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "请按上方向键，再按回车键执行该命令。"
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "在当前标签旁打开新标签"

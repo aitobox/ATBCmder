@@ -1341,7 +1341,9 @@ class FilePanel(QWidget):
 
         title = self._get_tab_title(path, tab=tab)
         icon = self._get_tab_icon(path, tab=tab)
-        if index is not None and 0 <= index < len(self.tabs):
+        if index is None:
+            index = self._new_tab_index()
+        if 0 <= index < len(self.tabs):
             self.tabs.insert(index, tab)
             self.tab_widget.insertTab(index, tab, icon, title)
         else:
@@ -1352,6 +1354,13 @@ class FilePanel(QWidget):
             self.tab_widget.setTabToolTip(idx, self._get_tab_tooltip(path, tab))
         self.tab_widget.setCurrentWidget(tab)
         self._update_tab_bar_visibility()
+
+    def _new_tab_index(self) -> int:
+        """Index for a newly opened tab: right after the active one (DC ``tb_open_new_near_current``)."""
+        current = self.tab_widget.currentIndex()
+        if current >= 0 and self._cfg.get("tabs", "open_new_near_current", default=True):
+            return current + 1
+        return len(self.tabs)
 
     def _on_locked_navigation(self, tab: FilePanelTab, target: str) -> None:
         """A "Lock this tab" tab refused *target*: open it in a tab right after the locked one."""
@@ -1408,10 +1417,11 @@ class FilePanel(QWidget):
         if path_col is not None and hasattr(tab.table_view, "setColumnHidden"):
             tab.table_view.setColumnHidden(path_col, False)
 
-        self.tabs.append(tab)
         tab_title = tr("Search Results") if title == "Search Results" else title
         icon = self._get_tab_icon(f"search://{title}", tab=tab)
-        self.tab_widget.addTab(tab, icon, tab_title)
+        index = self._new_tab_index()
+        self.tabs.insert(index, tab)
+        self.tab_widget.insertTab(index, tab, icon, tab_title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
             self.tab_widget.setTabToolTip(idx, safe_tr("%d files", len(filepaths)))

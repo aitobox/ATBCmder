@@ -14826,3 +14826,7 @@ msgstr "Kommandoen er skriven inn i terminalen. Trykk Retur for å køyre han."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Trykk pil opp og deretter Retur for å køyre kommandoen."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Opna nye faner ved sida av gjeldande fane"

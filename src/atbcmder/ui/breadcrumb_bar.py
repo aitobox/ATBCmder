@@ -673,7 +673,8 @@ class BreadcrumbFolderMenu(QFrame):
 
     def _folder_icon(self) -> QIcon:
         if self._cached_folder_icon is None:
-            self._cached_folder_icon = self._icon_provider.icon(QFileIconProvider.IconType.Folder)
+            from ..core.fs_icons import system_icon
+            self._cached_folder_icon = system_icon(True)
         return self._cached_folder_icon
 
     def _fill_column(self, list_widget: QListWidget, entries: list[tuple[str, bool]] | None) -> None:
@@ -942,6 +943,8 @@ class EllipsisButton(QToolButton):
         icon_provider = QFileIconProvider()
         for full_path, name in self.collapsed_segments:
             icon = icon_provider.icon(QFileInfo(full_path))
+            if icon.isNull():
+                icon = QApplication.style().standardIcon(QStyle.StandardPixmap.SP_DirIcon)
             action = menu.addAction(icon, name)
             action.setToolTip(full_path)
             action.triggered.connect(lambda checked=False, p=full_path: self.path_selected.emit(p))

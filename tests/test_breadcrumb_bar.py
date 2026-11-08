@@ -576,3 +576,18 @@ def test_cascade_menu_bottom_boundary_occlusion(qtbot, tmp_path):
 
 
 
+
+
+def test_system_icon_falls_back_when_provider_returns_null(qtbot, monkeypatch):
+    """macOS 12 x86: QFileIconProvider may yield null icons; callers must not."""
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QFileIconProvider
+    from atbcmder.core import fs_icons
+
+    class NullProvider(QFileIconProvider):
+        def icon(self, *args):
+            return QIcon()
+
+    monkeypatch.setattr(fs_icons, "_shared_icon_provider", NullProvider())
+    assert not fs_icons.system_icon(True).isNull()
+    assert not fs_icons.system_icon(False).isNull()

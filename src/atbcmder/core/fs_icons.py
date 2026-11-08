@@ -112,9 +112,23 @@ def _category_icon(category: str) -> QIcon:
         icon = lucide_icon(_CATEGORY_TO_ICON_NAME.get(category, "document-preview"),
                            _CATEGORY_ICON_SIZE)
         if icon is None or icon.isNull():
-            from PySide6.QtWidgets import QFileIconProvider
-            icon = _get_icon_provider().icon(QFileIconProvider.IconType.File)
+            icon = system_icon(False)
         _category_icon_cache[category] = icon
+    return icon
+
+
+def system_icon(is_dir: bool) -> QIcon:
+    """Return the system folder/file icon, never null.
+
+    ``QFileIconProvider`` can return a null icon (e.g. some macOS 12 x86 Qt
+    builds / platform themes); fall back to the current style's standard icon.
+    """
+    from PySide6.QtWidgets import QApplication, QFileIconProvider, QStyle
+    kind = QFileIconProvider.IconType.Folder if is_dir else QFileIconProvider.IconType.File
+    icon = _get_icon_provider().icon(kind)
+    if icon.isNull():
+        pixmap = QStyle.StandardPixmap.SP_DirIcon if is_dir else QStyle.StandardPixmap.SP_FileIcon
+        icon = QApplication.style().standardIcon(pixmap)
     return icon
 
 
@@ -136,8 +150,7 @@ def _icon_for_entry(entry: FileEntry) -> QIcon:
     if entry.is_dir:
         cached = _lru_get(_type_icon_cache, "__folder__")
         if cached is None:
-            from PySide6.QtWidgets import QFileIconProvider
-            cached = _get_icon_provider().icon(QFileIconProvider.IconType.Folder)
+            cached = system_icon(True)
             _lru_set(_type_icon_cache, "__folder__", cached, _ICON_CACHE_MAX)
         return cached
 

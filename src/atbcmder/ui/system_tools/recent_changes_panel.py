@@ -74,8 +74,8 @@ class RecentResultsModel(QAbstractTableModel):
                 return tr("Some items could not be read. Folder sizes are lower bounds.")
             return entry.path
         if role == Qt.ItemDataRole.DecorationRole and col == 0:
-            kind = QFileIconProvider.IconType.Folder if entry.is_dir else QFileIconProvider.IconType.File
-            return self._icons.icon(kind)
+            from ...core.fs_icons import system_icon
+            return system_icon(entry.is_dir)
         if role == Qt.ItemDataRole.TextAlignmentRole and col == 2:
             return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         if role == Qt.ItemDataRole.DisplayRole:

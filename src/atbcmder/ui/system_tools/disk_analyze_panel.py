@@ -233,12 +233,8 @@ class DiskTreeModel(QAbstractItemModel):
 
         elif role == Qt.ItemDataRole.DecorationRole and col == 0:
             try:
-                icon_type = (
-                    QFileIconProvider.IconType.File
-                    if node.is_file
-                    else QFileIconProvider.IconType.Folder
-                )
-                return self._icon_provider.icon(icon_type)
+                from ...core.fs_icons import system_icon
+                return system_icon(not node.is_file)
             except Exception:
                 return None
 

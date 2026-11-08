@@ -265,8 +265,21 @@ class ZipDriver(ArchiveDriver):
                     member.name, target,
                 )
                 return
+            if os.path.normpath(dest_path) == os.path.normpath(dest):
+                raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member.name)
             os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-            if os.path.lexists(dest_path):
+            if os.path.isdir(dest_path) and not os.path.islink(dest_path):
+                # Directories are merged, never prompted for, so a link must not
+                # destroy user data: replace only an empty directory.
+                try:
+                    os.rmdir(dest_path)
+                except OSError:
+                    logger.warning(
+                        "Skipped symlink %r: a non-empty folder already exists at %r",
+                        member.name, dest_path,
+                    )
+                    return
+            elif os.path.lexists(dest_path):
                 os.remove(dest_path)
             os.symlink(target, dest_path)
             return
@@ -444,17 +457,71 @@ class SevenZipDriver(ArchiveDriver):
         if not inside:
             raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), member_name)
 
+    def _read_symlink_targets(self) -> dict[str, str | None]:
+        """Map every archive symlink entry to its target (None if unreadable).
+
+        Reads link contents into memory so nothing touches the disk before the
+        destination checks in :meth:`extract_members` have run.
+        """
+        if not hasattr(self.arc, "list"):
+            return {}
+        names = [i.filename.rstrip("/") for i in self.arc.list() if getattr(i, "is_symlink", False)]
+        if not names:
+            return {}
+        raw: dict[str, bytes] = {}
+        self._prepare_read()
+        try:
+            try:
+                from py7zr.io import BytesIOFactory
+            except ImportError:  # py7zr < 1.0 exposes read() instead of factories
+                for name, bio in (self.arc.read(targets=names) or {}).items():
+                    raw[name.rstrip("/")] = bio.read()
+            else:
+                import pathlib
+                import tempfile
+                base = pathlib.Path(tempfile.gettempdir()).absolute()
+                factory = BytesIOFactory(64 * 1024)
+                self.arc.extract(path=base, targets=names, factory=factory)
+                for key, product in factory.products.items():
+                    product.seek(0)
+                    rel = pathlib.PurePosixPath(key).relative_to(base.as_posix()).as_posix()
+                    raw[rel] = product.read()
+        except Exception as exc:  # treat unreadable links as unsafe below
+            logger.warning("Could not read symlink targets from %r: %s", self.path, exc)
+        return {
+            name: raw[name].decode("utf-8", errors="replace") if name in raw else None
+            for name in names
+        }
+
     def extract_member(self, member: ArchiveMember, dest: str) -> None:
         self.extract_members([member], dest)
 
     def extract_members(self, members: list[ArchiveMember], dest: str) -> None:
         import shutil
         import tempfile
+        dest_root = os.path.realpath(dest)
+        links = self._read_symlink_targets()
         normal: list[ArchiveMember] = []
         renamed: list[ArchiveMember] = []
         for m in members:
             self._validate_member_dest(m.name, dest)
             self._validate_member_dest(str(m.original_obj), dest)
+            for name in (m.name, str(m.original_obj)):
+                parts = name.strip("/").split("/")
+                if any("/".join(parts[:i]) in links for i in range(1, len(parts))):
+                    # The parent folder is an archive symlink: realpath cannot
+                    # see it yet, so the write could land anywhere.
+                    raise PermissionError(errno.EACCES, os.strerror(errno.EACCES), name)
+            link_name = str(m.original_obj).rstrip("/")
+            if link_name in links:
+                target = links[link_name]
+                link_dir = os.path.dirname(os.path.join(dest_root, m.name.replace("/", os.path.sep)))
+                if target is None or not _link_target_inside(dest_root, link_dir, target):
+                    logger.warning(
+                        "Skipped symlink %r -> %r: target is outside the extraction folder",
+                        m.name, target,
+                    )
+                    continue
             (normal if m.name == str(m.original_obj) else renamed).append(m)
         if normal:
             self._prepare_read()

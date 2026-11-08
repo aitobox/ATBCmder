@@ -8,6 +8,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QInputDialog
 
 from ..core.i18n import tr
+from ..core.quick_search import parse_file_masks
 
 
 class ViewModesMixin:
@@ -125,6 +126,34 @@ class ViewModesMixin:
         self.command_executed.emit("cm_QuickFilter")
         if self.active_panel:
             self.active_panel.show_quick_filter()
+
+    def cmd_SrcAllFiles(self) -> None:
+        """Show > Show All Files: drop the custom mask and quick filter."""
+        if self.active_panel:
+            self.active_panel.show_all_files()
+
+    def cmd_SrcUserDef(self) -> None:
+        """Show > Show Custom Files...: show only files matching a user mask."""
+        panel = self.active_panel
+        model = panel.current_model() if panel else None
+        if model is None:
+            return
+        if not hasattr(model, "set_file_mask"):
+            panel.show_status_message(tr("Custom file masks are not available in this location"))
+            return
+        current = model.file_mask or self._cfg.get("view", "custom_file_mask", default="") or "*.*"
+        text, ok = QInputDialog.getText(
+            self,
+            tr("Show Custom Files"),
+            tr("Show only files matching these masks, separated by ; or , (e.g. *.exe, *.xls, *.doc):"),
+            text=current,
+        )
+        if not ok:
+            return
+        mask = text.strip()
+        if parse_file_masks(mask):
+            self._cfg.set("view", "custom_file_mask", mask)
+        panel.set_file_mask(mask)
 
     def cmd_ShowQuickFilter(self) -> None:
         if self.active_panel:

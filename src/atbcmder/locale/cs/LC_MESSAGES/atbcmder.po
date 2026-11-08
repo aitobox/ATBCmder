@@ -14866,3 +14866,43 @@ msgstr "Zobrazit jen odpovídající soubory/složky (režim filtru)"
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
 msgstr "Rychlé hledání skryje neodpovídající položky, takže Vybrat vše, Kopírovat, Přesunout a Zabalit pracují jen se shodami"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &All Files"
+msgstr "Zobrazit &všechny soubory"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Clear the file mask and quick filter so every file is listed again"
+msgstr "Zrušit masku i rychlý filtr a znovu zobrazit všechny soubory"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &Custom Files..."
+msgstr "Zobrazit &vlastní výběr souborů..."
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching masks such as *.exe, *.xls, *.doc"
+msgstr "Zobrazit jen soubory odpovídající maskám, např. *.exe, *.xls, *.doc"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show All Files"
+msgstr "Zobrazit všechny soubory"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show Custom Files"
+msgstr "Zobrazit vlastní výběr souborů"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching these masks, separated by ; or , (e.g. *.exe, *.xls, *.doc):"
+msgstr "Zobrazit jen soubory odpovídající těmto maskám oddělených ; nebo , (např. *.exe, *.xls, *.doc):"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Custom file masks are not available in this location"
+msgstr "Masky souborů nejsou v tomto umístění k dispozici"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Mask: %s"
+msgstr "Maska: %s"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
+msgstr "Zobrazeny jsou jen soubory odpovídající této masce. Vše uvidíte přes Zobrazit > Zobrazit všechny soubory."

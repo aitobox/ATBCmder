@@ -15079,3 +15079,43 @@ msgstr "Εμφάνιση μόνο των αρχείων/φακέλων που τ
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
 msgstr "Η γρήγορη αναζήτηση κρύβει τα στοιχεία που δεν ταιριάζουν, ώστε η Επιλογή όλων, η Αντιγραφή, η Μετακίνηση και η Συμπίεση να αφορούν μόνο τα αποτελέσματα"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &All Files"
+msgstr "Εμφάνιση &όλων των αρχείων"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Clear the file mask and quick filter so every file is listed again"
+msgstr "Κατάργηση της μάσκας και του γρήγορου φίλτρου ώστε να εμφανίζονται ξανά όλα τα αρχεία"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &Custom Files..."
+msgstr "Εμφάνιση &επιλεγμένων αρχείων..."
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching masks such as *.exe, *.xls, *.doc"
+msgstr "Εμφάνιση μόνο των αρχείων που ταιριάζουν σε μάσκες όπως *.exe, *.xls, *.doc"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show All Files"
+msgstr "Εμφάνιση όλων των αρχείων"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show Custom Files"
+msgstr "Εμφάνιση επιλεγμένων αρχείων"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching these masks, separated by ; or , (e.g. *.exe, *.xls, *.doc):"
+msgstr "Εμφάνιση μόνο των αρχείων που ταιριάζουν σε αυτές τις μάσκες, χωρισμένες με ; ή , (π.χ. *.exe, *.xls, *.doc):"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Custom file masks are not available in this location"
+msgstr "Οι μάσκες αρχείων δεν είναι διαθέσιμες σε αυτή τη θέση"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Mask: %s"
+msgstr "Μάσκα: %s"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
+msgstr "Εμφανίζονται μόνο τα αρχεία που ταιριάζουν σε αυτή τη μάσκα. Επιλέξτε Εμφάνιση > Εμφάνιση όλων των αρχείων για να δείτε τα πάντα."

@@ -465,6 +465,20 @@ class MenusMixin:
         show_menu.addAction(act_show_fkeys)
         add_act("cm_VisKeyButtons", act_show_fkeys)
 
+        show_menu.addSeparator()
+        act_all_files = QAction(tr("Show &All Files"), self)
+        act_all_files.setToolTip(tr("Clear the file mask and quick filter so every file is listed again"))
+        act_all_files.triggered.connect(self.cmd_SrcAllFiles)
+        show_menu.addAction(act_all_files)
+        add_act("cm_SrcAllFiles", act_all_files)
+
+        act_custom_files = QAction(tr("Show &Custom Files..."), self)
+        act_custom_files.setToolTip(tr("Show only files matching masks such as *.exe, *.xls, *.doc"))
+        act_custom_files.triggered.connect(self.cmd_SrcUserDef)
+        show_menu.addAction(act_custom_files)
+        add_act("cm_SrcUserDef", act_custom_files)
+        show_menu.addSeparator()
+
         act_refresh = QAction(tr("&Refresh"), self)
         act_refresh.triggered.connect(self.cmd_Refresh)
         show_menu.addAction(act_refresh)

@@ -1423,6 +1423,8 @@ class MainWindow(
         # Retranslate status bars
         self.left_panel.current_model().update_status()
         self.right_panel.current_model().update_status()
+        for panel in (self.left_panel, self.right_panel):
+            panel.update_mask_status()
 
         # Retranslate license badge
         if hasattr(self, '_license_svc') and self._license_svc:

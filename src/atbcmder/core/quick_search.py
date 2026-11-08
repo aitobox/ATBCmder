@@ -127,3 +127,27 @@ def item_type_matches(is_dir: bool, items: str) -> bool:
     if items == "directories":
         return is_dir
     return True
+
+
+_MATCH_ALL_MASKS = frozenset({"*", "*.*"})
+
+
+def parse_file_masks(text: str) -> list[str]:
+    """Split a user mask list (``*.exe, *.xls;*.doc``) into casefolded globs.
+
+    ``*`` and ``*.*`` mean "all files" (DOS/Total Commander convention), so a
+    list made only of them, or of nothing, yields ``[]`` (no mask).
+    """
+    masks = [part.strip().casefold() for part in re.split(r"[;,]", text or "")]
+    masks = [mask for mask in masks if mask]
+    if all(mask in _MATCH_ALL_MASKS for mask in masks):
+        return []
+    return masks
+
+
+def matches_file_masks(name: str, masks: list[str]) -> bool:
+    """Case-insensitive exact glob match of *name* against parsed *masks*."""
+    if not masks:
+        return True
+    folded = name.casefold()
+    return any(mask in _MATCH_ALL_MASKS or fnmatch.fnmatchcase(folded, mask) for mask in masks)

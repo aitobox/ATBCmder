@@ -119,6 +119,7 @@ _DEFAULTS: dict[str, Any] = {
     },
     "view": {
         "show_hidden": False,
+        "custom_file_mask": "",  # last Show > Show Custom Files mask (Issue #181)
         "sort_column": "name",
         "sort_reverse": False,
         "show_icons": True,

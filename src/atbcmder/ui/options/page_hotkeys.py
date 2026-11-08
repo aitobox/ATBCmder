@@ -350,6 +350,8 @@ def _cmd_desc(cmd: str) -> str:
         "cm_Printer": tr("Print File"),
         "cm_Properties": tr("Show File Properties"),
         "cm_QuickFilter": tr("Quick Filter"),
+        "cm_SrcAllFiles": tr("Show All Files"),
+        "cm_SrcUserDef": tr("Show Custom Files"),
         "cm_QuickFilter_checkAll": tr("Quick Filter: Check All"),
         "cm_QuickFilter_uncheckAll": tr("Quick Filter: Uncheck All"),
         "cm_QuickOptions": tr("Quick Options Menu"),

@@ -268,3 +268,28 @@ def test_search_and_semantic_filter_shortcuts():
     finally:
         HotkeyManager._reset_instance()
 
+
+
+def test_count_dir_content_return_and_keypad_enter():
+    """Option+Shift+Return (main keyboard) and keypad Enter both trigger cm_CountDirContent (#179)."""
+    HotkeyManager._reset_instance()
+    try:
+        mgr = HotkeyManager()
+        mods = Qt.KeyboardModifier.AltModifier | Qt.KeyboardModifier.ShiftModifier
+
+        event_return = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Return, mods)
+        assert mgr.resolve_key("FilePanel", event_return) == "cm_CountDirContent"
+
+        event_enter = QKeyEvent(
+            QEvent.Type.KeyPress,
+            Qt.Key.Key_Enter,
+            mods | Qt.KeyboardModifier.KeypadModifier,
+        )
+        assert mgr.resolve_key("FilePanel", event_enter) == "cm_CountDirContent"
+
+        # Return must be listed first so menus display ⌥⇧↩ rather than ⌥⇧⌅
+        defaults = HotkeyManager.get_default_bindings()["FilePanel"]
+        keys = [k for k, v in defaults.items() if v == "cm_CountDirContent"]
+        assert keys[0] == "Alt+Shift+Return"
+    finally:
+        HotkeyManager._reset_instance()

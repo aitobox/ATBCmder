@@ -33,7 +33,7 @@ _COMMANDS = [
     ("cm_CopyFullFilePathToClip", "Copy full file path to clipboard", [], "Main", ""),
     ("cm_CopyFullNamesToClip", "Copy full names to clipboard", ['Ctrl+Shift+C'], "Main", ""),
     ("cm_CopyNamesToClip", "Copy filenames to clipboard", ['Ctrl+Shift+X'], "Main", ""),
-    ("cm_CountDirContent", "Calculate space occupied by directories", ['Alt+Shift+Enter'], "FilePanel", ""),
+    ("cm_CountDirContent", "Calculate space occupied by directories", ['Alt+Shift+Return', 'Alt+Shift+Enter'], "FilePanel", ""),
     ("cm_Open", "Open file/folder", ['Enter'], "Main", "document-open"),
     ("cm_Search", "Search files", ['Ctrl+F', 'Meta+F'] if sys.platform == 'darwin' else ['Ctrl+F'], "Main", "edit-find"),
     ("cm_OpenAssoc", "Open with associated program", [], "Main", ""),

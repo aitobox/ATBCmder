@@ -109,10 +109,12 @@ def test_menu_shortcuts_filepanel_context(qapp, monkeypatch):
         wipe_act = window._cmd_actions["cm_Wipe"][0]
         assert wipe_act.shortcut().toString() == QKeySequence("Alt+Delete").toString()
 
-        # Check cm_CountDirContent (FilePanel context, default: Alt+Shift+Enter)
+        # Check cm_CountDirContent (FilePanel context, primary: Alt+Shift+Return, alt: keypad Enter)
         assert "cm_CountDirContent" in window._cmd_actions
         count_act = window._cmd_actions["cm_CountDirContent"][0]
-        assert count_act.shortcut().toString() == QKeySequence("Alt+Shift+Enter").toString()
+        assert count_act.shortcut().toString() == QKeySequence("Alt+Shift+Return").toString()
+        count_keys = [k.toString() for k in count_act.shortcuts()]
+        assert QKeySequence("Alt+Shift+Enter").toString() in count_keys
 
         # Check cm_MarkInvert (FilePanel context, default: Num*)
         assert "cm_MarkInvert" in window._cmd_actions

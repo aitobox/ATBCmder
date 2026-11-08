@@ -404,7 +404,7 @@
       <Item Value="cm_ViewHistoryNext" Key="Alt+Right"/>
       <Item Value="cm_OperationsViewer" Key="Alt+V"/>
       <Item Value="cm_Properties" Key="Alt+Return"/>
-      <Item Value="cm_CountDirContent" Key="Alt+Shift+Enter"/>
+      <Item Value="cm_CountDirContent" Key="Alt+Shift+Return"/>
       <Item Value="cm_CompareContents" Key="Shift+F3"/>
       <Item Value="cm_EditNew" Key="Shift+F4"/>
       <Item Value="cm_CopySamePanel" Key="Shift+F5"/>

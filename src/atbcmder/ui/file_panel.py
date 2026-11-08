@@ -28,7 +28,7 @@ from ..core.hotkeys import HotkeyManager
 from ..core.i18n import safe_tr, tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from ..core.session_manager import TabState, PanelState
-from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL, LOCK_PATH_RESETS
+from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL, LOCK_PATH_RESETS, same_path
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import (
@@ -1375,7 +1375,7 @@ class FilePanel(QWidget):
 
     def _get_tab_tooltip(self, path: str, tab: FilePanelTab | None) -> str:
         """Tooltip shows the lock path first for locked tabs (DC: ``'* ' + LockPath``)."""
-        if tab is not None and tab.is_locked and tab.base_path and tab.base_path != path:
+        if tab is not None and tab.is_locked and tab.base_path and not same_path(tab.base_path, path):
             return f"* {tab.base_path}\n{path}"
         if tab is not None and tab.is_locked:
             return f"* {path}"

@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -211,12 +212,16 @@ def _open_terminal_prefilled(command: str, work_dir: str, terminal_app: str) -> 
 
     hint = tr("Press Up Arrow, then Return, to run the command.")
     launcher = build_prefill_launcher(command, work_dir, hint)
-    if sys.platform == "darwin":
-        # /usr/bin/open needs no AppleEvents, so it is safe inside the App Sandbox.
-        subprocess.Popen(["/usr/bin/open", "-a", app or "Terminal", launcher])
-    else:
-        term = app or os.environ.get("TERMINAL") or "x-terminal-emulator"
-        subprocess.Popen([term, "-e", "bash", launcher], cwd=work_dir or None)
+    try:
+        if sys.platform == "darwin":
+            # /usr/bin/open needs no AppleEvents, so it is safe inside the App Sandbox.
+            subprocess.Popen(["/usr/bin/open", "-a", app or "Terminal", launcher])
+        else:
+            term = app or os.environ.get("TERMINAL") or "x-terminal-emulator"
+            subprocess.Popen([term, "-e", "bash", launcher], cwd=work_dir or None)
+    except OSError:
+        shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
+        raise
     return True
 
 

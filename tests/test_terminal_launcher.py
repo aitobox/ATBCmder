@@ -426,3 +426,15 @@ def test_prefill_zsh_waits_for_return(tmp_path):
             pass
         os.waitpid(pid, 0)
         os.close(fd)
+
+
+def test_prefill_cleans_temp_dir_when_launch_fails(tmp_path):
+    launcher_dir = tmp_path / "prefill"
+    launcher_dir.mkdir()
+    launcher = launcher_dir / "launch.sh"
+    launcher.write_text("")
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", return_value=str(launcher)), \
+         patch("subprocess.Popen", side_effect=FileNotFoundError("open")):
+        assert open_terminal_and_run("ls", "/tmp", "", auto_execute=False) is False
+    assert not launcher_dir.exists()

@@ -22,8 +22,8 @@
 - Source / standalone runs keep the PNG fallback (dev convenience) when icns is absent.
 
 ## Task List
-- [ ] Task 1: Regression tests (build scripts never auto-regenerate icns; bundle mode skips PNG fallback)
-- [ ] Task 2: Remove `-nt` auto-regeneration from 4 build scripts, add missing-icns guard
-- [ ] Task 3: Add post-copy `cmp` integrity gate in all 5 packaging scripts
-- [ ] Task 4: Bundle-aware `get_app_icon_path()` fallback
-- [ ] Task 5: Full test suite + grill audit
+- [x] Task 1: Regression tests (build scripts never auto-regenerate icns; bundle mode skips PNG fallback)
+- [x] Task 2: Remove `-nt` auto-regeneration from 4 build scripts, add missing-icns guard
+- [x] Task 3: Add post-copy `cmp` integrity gate in all 5 packaging scripts
+- [x] Task 4: Bundle-aware `get_app_icon_path()` fallback
+- [x] Task 5: Full test suite + grill audit

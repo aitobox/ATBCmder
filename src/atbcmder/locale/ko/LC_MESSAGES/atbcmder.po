@@ -14523,3 +14523,11 @@ msgstr "잠금 (폴더 이동 허용)"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "이 탭은 잠겨 있어 폴더를 이동할 수 없습니다."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "터미널에 명령을 입력해 두었습니다. Return 키를 눌러 실행하세요."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "위쪽 화살표를 누른 다음 Return 키를 눌러 명령을 실행하세요."

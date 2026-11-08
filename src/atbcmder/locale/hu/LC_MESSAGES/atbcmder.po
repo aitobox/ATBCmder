@@ -14945,3 +14945,11 @@ msgstr "Zárolt, de a mappaváltás engedélyezett"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "A fül zárolva van; a mappaváltás le van tiltva."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "A parancs bekerült a terminálba. Futtatásához nyomja meg a Return billentyűt."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Nyomja meg a fel nyilat, majd a Return billentyűt a parancs futtatásához."

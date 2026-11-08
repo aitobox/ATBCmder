@@ -14984,3 +14984,11 @@ msgstr "Vergrendeld, maar van map wisselen toegestaan"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Dit tabblad is vergrendeld; van map wisselen is uitgeschakeld."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Opdracht staat klaar in Terminal. Druk op Return om hem uit te voeren."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Druk op pijl-omhoog en dan op Return om de opdracht uit te voeren."

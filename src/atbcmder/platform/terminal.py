@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,7 @@ from typing import Optional
 
 from ..core.i18n import safe_tr, tr
 from ..platform.macos_sandbox import is_sandboxed
+from ..platform.terminal_prefill import build_prefill_launcher, parse_auto_execute
 from ..utils.path_utils import expand_user, real_home
 from ..vfs.base_network import parse_vfs_url
 
@@ -140,10 +142,20 @@ def _looks_like_cd_only(cmd: str) -> tuple[bool, str]:
     return True, path_part
 
 
+def resolve_terminal_auto_execute(value: object = None) -> bool:
+    """Resolve the ``tools/terminal_auto_execute`` setting.
+
+    Unset / ``"auto"`` means: run immediately, except in sandboxed App Store
+    builds, where the command is only pre-filled for review (issue #183).
+    """
+    return parse_auto_execute(value, is_sandboxed())
+
+
 def open_terminal_and_run(
     command: str,
     work_dir: str = "",
     terminal_app: str = "",
+    auto_execute: bool = True,
 ) -> bool:
     """Launch an external terminal window, change to work_dir, and execute command.
 
@@ -153,6 +165,8 @@ def open_terminal_and_run(
         command: The shell command string to execute.
         work_dir: The directory to cd into before executing command.
         terminal_app: Optional custom terminal app name or path.
+        auto_execute: When False, the command is placed on the shell prompt
+            line without being run; the user presses Return to execute it.
 
     Returns:
         bool: True if terminal launch was successfully initiated.
@@ -162,6 +176,13 @@ def open_terminal_and_run(
         return False
 
     cwd = work_dir.strip() if work_dir else ""
+
+    if not auto_execute:
+        try:
+            return _open_terminal_prefilled(cmd, cwd, terminal_app)
+        except Exception as e:
+            logger.error("Failed to pre-fill terminal with command '%s': %s", cmd, e)
+            return False
 
     try:
         if sys.platform == "darwin":
@@ -173,6 +194,35 @@ def open_terminal_and_run(
     except Exception as e:
         logger.error("Failed to launch terminal with command '%s': %s", cmd, e)
         return False
+
+
+def _open_terminal_prefilled(command: str, work_dir: str, terminal_app: str) -> bool:
+    """Open a terminal at work_dir with command typed on the prompt, not executed."""
+    app = terminal_app.strip()
+    if sys.platform == "win32":
+        # cmd.exe cannot pre-fill its input line: open it at work_dir only,
+        # so nothing runs without the user typing it.
+        logger.info("Pre-fill is not supported by cmd.exe; opening terminal at %s", work_dir)
+        subprocess.Popen(
+            [app or "cmd.exe", "/K"],
+            cwd=work_dir or None,
+            creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0),
+        )
+        return True
+
+    hint = tr("Press Up Arrow, then Return, to run the command.")
+    launcher = build_prefill_launcher(command, work_dir, hint)
+    try:
+        if sys.platform == "darwin":
+            # /usr/bin/open needs no AppleEvents, so it is safe inside the App Sandbox.
+            subprocess.Popen(["/usr/bin/open", "-a", app or "Terminal", launcher])
+        else:
+            term = app or os.environ.get("TERMINAL") or "x-terminal-emulator"
+            subprocess.Popen([term, "-e", "bash", launcher], cwd=work_dir or None)
+    except OSError:
+        shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
+        raise
+    return True
 
 
 def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool:

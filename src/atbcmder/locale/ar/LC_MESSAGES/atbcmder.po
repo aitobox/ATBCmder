@@ -12003,3 +12003,11 @@ msgstr "مقفل، مع السماح بتغيير المجلد"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "هذا اللسان مقفل؛ تغيير المجلد غير مسموح."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "تمت كتابة الأمر في الطرفية. اضغط Return لتنفيذه."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "اضغط السهم لأعلى ثم Return لتنفيذ الأمر."

@@ -14871,3 +14871,11 @@ msgstr "Заблоковано, але зміна теки дозволена"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Вкладку заблоковано: змінювати теку не можна."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Команду вставлено в термінал. Натисніть Return, щоб виконати її."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Натисніть стрілку вгору, потім Return, щоб виконати команду."

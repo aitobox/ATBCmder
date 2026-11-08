@@ -15110,3 +15110,11 @@ msgstr "Gesperrt, Verzeichniswechsel erlaubt"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Dieser Tab ist gesperrt; Verzeichniswechsel sind nicht möglich."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Befehl im Terminal eingetragen. Zum Ausführen Return drücken."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Pfeil nach oben und dann Return drücken, um den Befehl auszuführen."

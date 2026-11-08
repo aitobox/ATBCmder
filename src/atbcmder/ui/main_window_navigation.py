@@ -483,7 +483,12 @@ class NavigationMixin:
 
         # Issue #2: Pure `cd <path>` (no compound operators) navigates the panel
         # instead of opening a terminal.  This mirrors how Double Commander handles it.
-        from ..platform.terminal import _looks_like_cd_only, open_terminal_and_run, resolve_terminal_cwd
+        from ..platform.terminal import (
+            _looks_like_cd_only,
+            open_terminal_and_run,
+            resolve_terminal_auto_execute,
+            resolve_terminal_cwd,
+        )
         is_cd_only, cd_target = _looks_like_cd_only(cmd)
         if is_cd_only:
             dest = expand_path(cd_target) if cd_target else real_home()
@@ -517,9 +522,19 @@ class NavigationMixin:
 
         try:
             terminal_tool = self._cfg.get("tools", "terminal", default="")
-            ok = open_terminal_and_run(cmd, cwd, terminal_tool)
+            # Issue #183: sandboxed builds only pre-fill the command for review.
+            auto_execute = resolve_terminal_auto_execute(
+                self._cfg.get("tools", "terminal_auto_execute", default="auto")
+            )
+            ok = open_terminal_and_run(cmd, cwd, terminal_tool, auto_execute=auto_execute)
             if not ok:
                 self._show_panel_message(tr("Failed to launch terminal"), 4000)
+            elif not auto_execute:
+                prefill_msg = tr("Command placed in Terminal. Press Return to run it.")
+                # Keep any VFS working-directory hint visible alongside it.
+                self._show_panel_message(
+                    f"{hint_msg} {prefill_msg}" if hint_msg else prefill_msg, 5000
+                )
             self.cmd_edit.clear()
             # Issue #5: return keyboard focus to the active file panel immediately
             self._return_focus_to_panel()

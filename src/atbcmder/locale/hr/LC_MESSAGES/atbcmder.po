@@ -14881,3 +14881,11 @@ msgstr "Zaključana, ali je promjena mape dopuštena"
 #: src/atbcmder/ui/file_panel.py
 msgid "This tab is locked; directory changes are disabled."
 msgstr "Kartica je zaključana; promjena mape nije dopuštena."
+
+#: src/atbcmder/ui/main_window_navigation.py
+msgid "Command placed in Terminal. Press Return to run it."
+msgstr "Naredba je upisana u terminal. Pritisnite Return za izvršavanje."
+
+#: src/atbcmder/platform/terminal.py
+msgid "Press Up Arrow, then Return, to run the command."
+msgstr "Pritisnite strelicu gore, zatim Return za izvršavanje naredbe."

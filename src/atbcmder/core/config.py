@@ -189,6 +189,8 @@ _DEFAULTS: dict[str, Any] = {
         "differ_params": "",
         "differ_run_in_terminal": False,
         "terminal": "",
+        # "auto": pre-fill (do not run) in sandboxed builds, run elsewhere; or true/false.
+        "terminal_auto_execute": "auto",
     },
     "language": {
         "po_file": "auto",

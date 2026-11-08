@@ -45,13 +45,13 @@ from ..utils.path_utils import real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils.drive_utils import get_volume_info, get_drive_icon, get_cloud_drives
 
-# Drive combo item flag marking cloud-drive entries (issue #187).
-_CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
-
 # Moved to submodules in issue #130; re-exported so existing imports keep working.
 from .file_table_view import FileTableView  # noqa: F401
 from .file_panel_tab import FilePanelTab  # noqa: F401
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
+
+# Drive combo item flag marking cloud-drive entries (issue #187).
+_CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
 
 
 class FilePanel(QWidget):

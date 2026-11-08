@@ -28,10 +28,17 @@ Add Total Commander-style view filters to the **Show** menu:
 - **Cancel / invalid input**: cancelling the dialog changes nothing; whitespace-only input clears.
 
 ## Task list
-- [ ] Task 1: Mask parsing/matching helpers in `core/quick_search.py`
-- [ ] Task 2: `FileSystemModel.set_file_mask()` + mask layer in `_apply_filter()` (keeps selection/cursor)
-- [ ] Task 3: Panel API `set_file_mask()` / `show_all_files()` + `Mask:` status indicator
-- [ ] Task 4: Commands `cm_SrcAllFiles` (Ctrl+F10) / `cm_SrcUserDef` (Ctrl+F11): registry, handlers, Show menu, hotkey names, test config
-- [ ] Task 5: i18n for menu items, dialog, indicator in .pot + all locales (.mo recompiled)
-- [ ] Task 6: Tests (`tests/test_show_custom_files.py`) + full suite pass
-- [ ] Task 7: grill-me audit
+- [x] Task 1: Mask parsing/matching helpers in `core/quick_search.py`
+- [x] Task 2: `FileSystemModel.set_file_mask()` + mask layer in `_apply_filter()` (keeps selection/cursor)
+- [x] Task 3: Panel API `set_file_mask()` / `show_all_files()` + `Mask:` status indicator
+- [x] Task 4: Commands `cm_SrcAllFiles` (Ctrl+F10) / `cm_SrcUserDef` (Ctrl+F11): registry, handlers, Show menu, hotkey names, test config
+- [x] Task 5: i18n for menu items, dialog, indicator in .pot + all locales (.mo recompiled)
+- [x] Task 6: Tests (`tests/test_show_custom_files.py`) + full suite pass
+- [x] Task 7: grill-me audit
+
+## Audit notes
+- Full suite: 3980 passed, 4 skipped. New tests: `tests/test_show_custom_files.py` (19).
+- Search-result tabs drop the mask (as they already drop the quick filter), so a later quick
+  filter cannot silently re-apply a hidden mask.
+- Not persisted across sessions (per-tab runtime state); only the last-used mask text is saved.
+- VFS (fsspec) tabs without mask support show a status message instead of failing.

@@ -14830,3 +14830,11 @@ msgstr "Trykk pil opp og deretter Retur for å køyre kommandoen."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Opna nye faner ved sida av gjeldande fane"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Vis berre samsvarande filer/mapper (filtermodus)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Snøggsøk gøymer element som ikkje samsvarar, slik at Merk alt, Kopier, Flytt og Pakk berre gjeld treffa"

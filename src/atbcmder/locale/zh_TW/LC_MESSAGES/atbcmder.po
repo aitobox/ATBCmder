@@ -14584,3 +14584,11 @@ msgstr "請按向上鍵，再按 Return 鍵執行該指令。"
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "在目前分頁旁開啟新分頁"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "僅顯示符合搜尋條件的檔案/資料夾（篩選模式）"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "快速搜尋時隱藏不符合的項目，全選、複製、移動與壓縮只套用於符合的結果"

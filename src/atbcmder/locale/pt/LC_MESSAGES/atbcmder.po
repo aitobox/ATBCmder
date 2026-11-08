@@ -15024,3 +15024,11 @@ msgstr "Prima a seta para cima e depois Return para executar o comando."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Abrir novos separadores junto ao atual"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Mostrar apenas ficheiros/pastas correspondentes (modo de filtro)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "A pesquisa rápida oculta os itens que não correspondem, para que Selecionar tudo, Copiar, Mover e Comprimir atuem apenas sobre as correspondências"

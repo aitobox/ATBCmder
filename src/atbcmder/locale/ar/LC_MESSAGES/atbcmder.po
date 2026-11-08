@@ -12015,3 +12015,11 @@ msgstr "اضغط السهم لأعلى ثم Return لتنفيذ الأمر."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "فتح علامات التبويب الجديدة بجوار علامة التبويب الحالية"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "إظهار الملفات/المجلدات المطابقة فقط (وضع التصفية)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "يُخفي البحث السريع العناصر غير المطابقة، فتقتصر أوامر تحديد الكل والنسخ والنقل والضغط على النتائج المطابقة"

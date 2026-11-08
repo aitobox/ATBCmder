@@ -14957,3 +14957,11 @@ msgstr "Nyomja meg a fel nyilat, majd a Return billentyűt a parancs futtatásá
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Új lapok megnyitása az aktuális lap mellett"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Csak az egyező fájlok/mappák megjelenítése (szűrő mód)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "A gyorskeresés elrejti a nem egyező elemeket, így az Összes kijelölése, a Másolás, az Áthelyezés és a Tömörítés csak a találatokra vonatkozik"

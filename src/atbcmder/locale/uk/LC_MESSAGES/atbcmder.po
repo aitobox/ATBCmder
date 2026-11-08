@@ -14883,3 +14883,11 @@ msgstr "Натисніть стрілку вгору, потім Return, щоб 
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Відкривати нові вкладки поруч із поточною"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Показувати лише відповідні файли/теки (режим фільтра)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Швидкий пошук приховує невідповідні елементи, тож «Виділити все», копіювання, переміщення й пакування стосуються лише знайденого"

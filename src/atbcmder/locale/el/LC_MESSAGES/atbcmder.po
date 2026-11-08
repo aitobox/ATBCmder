@@ -15071,3 +15071,11 @@ msgstr "Πατήστε το πάνω βέλος και μετά Return για ν
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Άνοιγμα νέων καρτελών δίπλα στην τρέχουσα"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Εμφάνιση μόνο των αρχείων/φακέλων που ταιριάζουν (λειτουργία φίλτρου)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Η γρήγορη αναζήτηση κρύβει τα στοιχεία που δεν ταιριάζουν, ώστε η Επιλογή όλων, η Αντιγραφή, η Μετακίνηση και η Συμπίεση να αφορούν μόνο τα αποτελέσματα"

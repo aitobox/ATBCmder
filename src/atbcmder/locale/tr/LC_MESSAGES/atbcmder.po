@@ -14890,3 +14890,11 @@ msgstr "Komutu çalıştırmak için Yukarı Ok'a, ardından Return tuşuna bas�
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Yeni sekmeleri geçerli sekmenin yanında aç"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Yalnızca eşleşen dosyaları/klasörleri göster (filtre modu)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "Hızlı arama eşleşmeyen öğeleri gizler; böylece Tümünü seç, Kopyala, Taşı ve Paketle yalnızca eşleşenlere uygulanır"

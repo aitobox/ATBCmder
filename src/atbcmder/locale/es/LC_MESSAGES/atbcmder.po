@@ -15068,3 +15068,11 @@ msgstr "Pulse la flecha arriba y luego Intro para ejecutar la orden."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Abrir las pestañas nuevas junto a la actual"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Mostrar solo los archivos/carpetas coincidentes (modo filtro)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "La búsqueda rápida oculta los elementos que no coinciden, de modo que Seleccionar todo, Copiar, Mover y Comprimir solo actúan sobre las coincidencias"

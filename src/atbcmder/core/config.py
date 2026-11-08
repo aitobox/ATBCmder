@@ -261,6 +261,7 @@ _DEFAULTS: dict[str, Any] = {
         "case_sensitive": False,
         "items": "files_and_directories",
         "diacritics": True,
+        "filter_only": False,
     },
     "quick_filter": {
         "auto_hide": True,

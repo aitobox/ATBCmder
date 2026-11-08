@@ -15118,3 +15118,11 @@ msgstr "Appuyez sur Flèche haut, puis sur Retour, pour exécuter la commande."
 #: src/atbcmder/ui/options/page_tabs.py
 msgid "Open new tabs next to the current tab"
 msgstr "Ouvrir les nouveaux onglets à côté de l'onglet actuel"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Only show matching files/directories (Filter mode)"
+msgstr "Afficher uniquement les fichiers/dossiers correspondants (mode filtre)"
+
+#: src/atbcmder/ui/options/page_quicksearch.py
+msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
+msgstr "La recherche rapide masque les éléments non correspondants : Tout sélectionner, Copier, Déplacer et Compresser ne portent alors que sur les résultats"

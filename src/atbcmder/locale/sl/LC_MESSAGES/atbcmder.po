@@ -14865,3 +14865,19 @@ msgstr "Izberite, da ATBCmderju omogočite dostop do tega pogona v oblaku."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Dostop do %s ni bil odobren."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Odkleni zavihek"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Zakleni ta zavihek"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Zaklenjen, vendar je menjava mape dovoljena"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Zavihek je zaklenjen; menjava mape ni dovoljena."

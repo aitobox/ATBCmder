@@ -14984,3 +14984,19 @@ msgstr "Selecione para permitir que o ATBCmder acesse esta unidade na nuvem."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "O acesso a %s não foi concedido."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Desbloquear aba"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Bloquear esta aba"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Bloqueada, mas permite trocar de pasta"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Esta aba está bloqueada; não é possível trocar de pasta."

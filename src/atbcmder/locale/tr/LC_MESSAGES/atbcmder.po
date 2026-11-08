@@ -14862,3 +14862,19 @@ msgstr "ATBCmder'a bu bulut sürücüsüne erişim izni vermek için seçin."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "%s için erişim izni verilmedi."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Sekmenin kilidini aç"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Bu sekmeyi kilitle"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Kilitli, ancak klasör değiştirilebilir"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Bu sekme kilitli; klasör değiştirilemez."

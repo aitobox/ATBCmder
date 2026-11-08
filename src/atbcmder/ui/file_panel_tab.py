@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.session_manager import TabState
+from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NO_NAVIGATION, LOCK_NORMAL, LOCK_PATH_RESETS, same_path
 from ..utils.path_utils import real_home
 from .file_table_view import FileTableView
 
@@ -36,13 +37,19 @@ class FilePanelTab(QWidget):
     quick_search_triggered = Signal(str)
     loading_changed = Signal(bool)
     model_error = Signal(str)
+    # A strict-locked tab refused to change directory; the panel opens the target elsewhere.
+    locked_navigation_requested = Signal(str)
+    # A "no navigation" locked tab refused a directory change.
+    locked_navigation_refused = Signal(str)
 
     def __init__(self, initial_path: str, parent: QWidget | None = None, side: str = "left", tab_state: TabState | None = None) -> None:
         super().__init__(parent)
         self.initial_path = initial_path
-        self.lock_mode = "normal"
+        self._lock_mode = LOCK_NORMAL
+        self.base_path = ""  # canonical path captured when the tab was locked (DC ``LockPath``)
         self.tree_mode = "none"
         self.model = FileSystemModel(self)
+        self.model.navigation_guard = self._navigation_guard
         self._vfs_model = None
         self._tree_view = None
         self._thumb_view = None
@@ -91,6 +98,48 @@ class FilePanelTab(QWidget):
             self.model.navigate_to(initial_path, push_history=False, flat_view=fv)
         else:
             self.model.navigate_to(initial_path, push_history=False)
+
+    @property
+    def lock_mode(self) -> str:
+        return self._lock_mode
+
+    @lock_mode.setter
+    def lock_mode(self, mode: str) -> None:
+        """Apply a lock state; locking captures the current path as ``base_path``."""
+        self._lock_mode = mode or LOCK_NORMAL
+        if self._lock_mode == LOCK_NORMAL:
+            self.base_path = ""
+        else:
+            model = getattr(self, "model", None)
+            self.base_path = (model.current_path if model is not None else "") or self.initial_path
+
+    @property
+    def is_locked(self) -> bool:
+        return self._lock_mode != LOCK_NORMAL
+
+    def _navigation_guard(self, target: str) -> bool:
+        """Veto directory changes according to the lock state (DC ``FileViewBeforeChangePath``)."""
+        mode = self._lock_mode
+        if mode in (LOCK_NORMAL, LOCK_PATH_RESETS):
+            return True
+        if not self.model.current_path or not self.base_path or same_path(target, self.base_path):
+            return True  # initial load / session restore / revert to the lock path
+        if mode == LOCK_DIRS_IN_NEW_TAB:
+            self.locked_navigation_requested.emit(target)
+            return False
+        if mode == LOCK_NO_NAVIGATION:
+            self.locked_navigation_refused.emit(target)
+            return False
+        return True
+
+    def reset_to_base(self) -> bool:
+        """Jump back to ``base_path`` for "Locked, but directory changes allowed" tabs."""
+        if self._lock_mode != LOCK_PATH_RESETS or not self.base_path:
+            return False
+        if same_path(self.model.current_path, self.base_path):
+            return False
+        self.model.navigate_to(self.base_path)
+        return True
 
     def _wire_view_signals(self, v: FileTableView | ThumbnailView) -> None:
         v.activated_entry.connect(self._on_activated_entry)
@@ -265,9 +314,14 @@ class FilePanelTab(QWidget):
             sort_order=sort_order,
             flat_view=flat_view,
             tree_mode=tree_mode,
+            lock_mode=self._lock_mode,
+            base_path=self.base_path,
         )
 
     def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
+        lock_mode = getattr(state, "lock_mode", LOCK_NORMAL) or LOCK_NORMAL
+        self._lock_mode = lock_mode
+        self.base_path = (getattr(state, "base_path", "") or state.path) if lock_mode != LOCK_NORMAL else ""
         if state.view_mode == "brief":
             self.set_view_mode("brief")
         elif state.view_mode == "thumbnail":

@@ -14679,3 +14679,19 @@ msgstr "选择此项即可授权 ATBCmder 访问该云盘。"
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "未获得 %s 的访问权限。"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "解锁此标签"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "锁定此标签"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "锁定此标签(可更改文件夹)"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "此标签已锁定，无法切换文件夹。"

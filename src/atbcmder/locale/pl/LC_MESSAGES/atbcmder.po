@@ -14944,3 +14944,19 @@ msgstr "Wybierz, aby przyznać ATBCmder dostęp do tego dysku w chmurze."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Nie przyznano dostępu do %s."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Odblokuj kartę"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Zablokuj tę kartę"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Zablokowana, ale ze zmianą folderu"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Ta karta jest zablokowana; zmiana folderu jest wyłączona."

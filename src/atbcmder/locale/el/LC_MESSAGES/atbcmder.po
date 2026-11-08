@@ -15043,3 +15043,19 @@ msgstr "Επιλέξτε για να παραχωρήσετε στο ATBCmder π
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Δεν παραχωρήθηκε πρόσβαση στο %s."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Ξεκλείδωμα καρτέλας"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Κλείδωμα αυτής της καρτέλας"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Κλειδωμένη, αλλά επιτρέπεται η αλλαγή φακέλου"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Η καρτέλα είναι κλειδωμένη· η αλλαγή φακέλου δεν επιτρέπεται."

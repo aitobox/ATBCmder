@@ -14941,3 +14941,19 @@ msgstr "Selectați pentru a acorda ATBCmder acces la această unitate cloud."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Accesul la %s nu a fost acordat."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Deblochează fila"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Blochează această filă"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Blocată, dar cu schimbarea dosarului permisă"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Această filă este blocată; schimbarea dosarului este dezactivată."

@@ -14968,3 +14968,19 @@ msgstr "Selecteer om ATBCmder toegang te geven tot deze cloudschijf."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Toegang tot %s is niet verleend."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Tabblad ontgrendelen"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Dit tabblad vergrendelen"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Vergrendeld, maar van map wisselen toegestaan"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Dit tabblad is vergrendeld; van map wisselen is uitgeschakeld."

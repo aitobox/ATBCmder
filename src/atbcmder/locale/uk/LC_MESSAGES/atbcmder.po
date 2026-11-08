@@ -14855,3 +14855,19 @@ msgstr "Виберіть, щоб надати ATBCmder доступ до цьо�
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Доступ до %s не надано."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Розблокувати вкладку"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Заблокувати цю вкладку"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Заблоковано, але зміна теки дозволена"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Вкладку заблоковано: змінювати теку не можна."

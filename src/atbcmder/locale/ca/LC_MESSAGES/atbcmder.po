@@ -14970,3 +14970,19 @@ msgstr "Seleccioneu-lo per donar a ATBCmder accés a aquesta unitat al núvol."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "No s'ha concedit l'accés a %s."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Desbloca la pestanya"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Bloca aquesta pestanya"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Blocada, però es permet canviar de carpeta"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Aquesta pestanya està blocada; no es pot canviar de carpeta."

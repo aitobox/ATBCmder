@@ -114,6 +114,9 @@ class FileSystemModel(QAbstractTableModel):
         self._history: list[str] = []
         self._history_pos: int = -1
         self._nav_history = NavigationHistory(max_size=20)
+        # Consulted before every directory change (DC ``OnBeforeChangePath``);
+        # returning False vetoes the change (used by locked tabs, issue #180).
+        self.navigation_guard: Callable[[str], bool] | None = None
         # Last committed navigation state while a navigation is in flight (issue #114).
         self._nav_rollback: dict | None = None
         self.last_failed_path: str = ""
@@ -837,12 +840,15 @@ class FileSystemModel(QAbstractTableModel):
         self._pending_focus_name = name
 
     def navigate_to(self, path: str, push_history: bool = True, flat_view: bool | None = None,
-                    _history_snapshot: tuple | None = None) -> None:
+                    _history_snapshot: tuple | None = None, bypass_guard: bool = False) -> None:
         """Change the directory. Does nothing if already there.
 
         The change is committed only once the listing loads; if the target turns
         out not to be a directory or cannot be read, the model rolls back to the
         last directory that was displayed successfully (issue #114).
+
+        ``navigation_guard`` may veto the change (locked tabs, issue #180) unless
+        *bypass_guard* is set (error fallbacks for vanished directories).
         """
         if self.is_semantic_results:
             self.exit_semantic_results()
@@ -853,6 +859,13 @@ class FileSystemModel(QAbstractTableModel):
             path = os.path.normpath(expand_path(path))
 
         if self._path == path and flat_view is None:
+            return
+
+        guard = self.navigation_guard
+        if guard is not None and not bypass_guard and self._path != path and not guard(path):
+            if _history_snapshot is not None:
+                # history_back/forward already moved the cursor: undo that.
+                self._nav_history.restore(_history_snapshot)
             return
 
         self._begin_navigation(_history_snapshot)

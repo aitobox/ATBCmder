@@ -9,6 +9,7 @@ from typing import Optional
 import xml.etree.ElementTree as ET
 
 from atbcmder.core.config import config_directory
+from atbcmder.core.tab_lock import LOCK_MODES
 from atbcmder.core.version_manager import get_current_version
 from atbcmder.utils.path_utils import real_home
 
@@ -23,6 +24,8 @@ class TabState:
     sort_order: str
     flat_view: bool = False
     tree_mode: str = "none"
+    lock_mode: str = "normal"
+    base_path: str = ""
 
 
 @dataclass
@@ -70,6 +73,9 @@ class SessionManager:
                 ET.SubElement(tab_elem, "sort_order").text = tab.sort_order
                 ET.SubElement(tab_elem, "flat_view").text = str(tab.flat_view).lower()
                 ET.SubElement(tab_elem, "tree_mode").text = tab.tree_mode
+                if tab.lock_mode != "normal":
+                    ET.SubElement(tab_elem, "lock_mode").text = tab.lock_mode
+                    ET.SubElement(tab_elem, "base_path").text = tab.base_path
 
         ET.indent(root, space="  ")
         temp_path = cls.SESSION_FILE.with_suffix(".tmp")
@@ -127,7 +133,21 @@ class SessionManager:
                         flat_view = True
                         view_mode = "normal"
                     tree_mode = tab_elem.findtext("tree_mode", "none")
-                    tabs.append(TabState(path, view_mode, sort_col, sort_order, flat_view, tree_mode))
+                    lock_mode = tab_elem.findtext("lock_mode", "normal") or "normal"
+                    if lock_mode not in LOCK_MODES:
+                        lock_mode = "normal"
+                    base_path = tab_elem.findtext("base_path", "") or ""
+                    if lock_mode != "normal":
+                        # A locked tab reopens on its lock path (DC restores ``LockPath``);
+                        # if that vanished, re-lock on the restored path instead.
+                        if base_path and (base_path.startswith("vfs://") or os.path.exists(base_path)):
+                            path = base_path
+                        else:
+                            base_path = path
+                    else:
+                        base_path = ""
+                    tabs.append(TabState(path, view_mode, sort_col, sort_order, flat_view, tree_mode,
+                                         lock_mode, base_path))
 
                 if not tabs:
                     tabs.append(TabState(real_home(), "normal", 0, "asc"))

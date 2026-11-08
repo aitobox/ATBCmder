@@ -14830,3 +14830,19 @@ msgstr "Vyberte, chcete-li aplikaci ATBCmder udělit přístup k tomuto cloudov�
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Přístup k %s nebyl udělen."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Odemknout kartu"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Zamknout tuto kartu"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Zamčená, ale se změnou složky"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Tato karta je zamčená; změna složky není povolena."

@@ -28,6 +28,7 @@ from ..core.hotkeys import HotkeyManager
 from ..core.i18n import safe_tr, tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from ..core.session_manager import TabState, PanelState
+from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL, LOCK_PATH_RESETS
 from .thumbnail_view import ThumbnailView
 from .tree_view import DirTreeView
 from .delegates import (
@@ -666,8 +667,17 @@ class FilePanel(QWidget):
             self.current_model().navigate_to(real_home())
 
     def _on_btn_root_clicked(self) -> None:
-        if self.current_model():
-            self.current_model().navigate_to("/")
+        self.change_dir_to_root()
+
+    def change_dir_to_root(self) -> None:
+        """Go to the root, or back to the lock path for path-resetting locked tabs (DC cm_ChangeDirToRoot)."""
+        tab = self.current_tab()
+        if tab is None:
+            return
+        if tab.lock_mode == LOCK_PATH_RESETS and tab.base_path:
+            tab.reset_to_base()
+            return
+        tab.model.navigate_to("/")
 
     def _on_btn_equal_clicked(self) -> None:
         self.equal_clicked.emit()
@@ -939,6 +949,30 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_CloseDuplicateTabs"):
             act_close_dup = menu.addAction(tr("Close Duplicate Tabs"))
             act_close_dup.triggered.connect(lambda: (self.activate(), self.window().cmd_CloseDuplicateTabs()))
+
+        menu.addSeparator()
+
+        # Tab lock options (DC/TC tab menu: mutually exclusive lock states)
+        from PySide6.QtGui import QActionGroup
+        lock_group = QActionGroup(menu)
+        lock_group.setExclusive(True)
+        current_lock = self.tabs[tab_idx].lock_mode if has_tab else LOCK_NORMAL
+        for label, mode, cmd_id in (
+            (tr("Unlock tab"), LOCK_NORMAL, "cm_SetTabOptionNormal"),
+            (tr("Lock this tab"), LOCK_DIRS_IN_NEW_TAB, "cm_SetTabOptionLock"),
+            (tr("Locked, but directory changes allowed"), LOCK_PATH_RESETS, "cm_SetTabOptionLockWithSubdirs"),
+        ):
+            act_lock = menu.addAction(label)
+            act_lock.setCheckable(True)
+            act_lock.setChecked(current_lock == mode)
+            lock_group.addAction(act_lock)
+            if has_tab:
+                act_lock.triggered.connect(
+                    lambda checked=False, m=mode, i=tab_idx: (self.activate(), self.set_tab_lock_mode(i, m))
+                )
+            else:
+                act_lock.setEnabled(False)
+            _apply_shortcut(act_lock, cmd_id)
 
         menu.addSeparator()
 
@@ -1267,7 +1301,8 @@ class FilePanel(QWidget):
 
         return title
 
-    def add_tab(self, path: str, tab_state: TabState | None = None, reuse_existing: bool = False) -> None:
+    def add_tab(self, path: str, tab_state: TabState | None = None, reuse_existing: bool = False,
+                index: int | None = None) -> None:
         # Check if an existing unlocked tab can be reused
         if (
             reuse_existing
@@ -1301,16 +1336,55 @@ class FilePanel(QWidget):
         tab.model.load_error.connect(lambda msg, t=tab: self._on_tab_load_error(t, msg))
         tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
         tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
-        
-        self.tabs.append(tab)
+        tab.locked_navigation_requested.connect(lambda target, t=tab: self._on_locked_navigation(t, target))
+        tab.locked_navigation_refused.connect(lambda target, t=tab: self._on_locked_navigation_refused(t, target))
+
         title = self._get_tab_title(path, tab=tab)
         icon = self._get_tab_icon(path, tab=tab)
-        self.tab_widget.addTab(tab, icon, title)
+        if index is not None and 0 <= index < len(self.tabs):
+            self.tabs.insert(index, tab)
+            self.tab_widget.insertTab(index, tab, icon, title)
+        else:
+            self.tabs.append(tab)
+            self.tab_widget.addTab(tab, icon, title)
         idx = self.tab_widget.indexOf(tab)
         if idx >= 0:
-            self.tab_widget.setTabToolTip(idx, path)
+            self.tab_widget.setTabToolTip(idx, self._get_tab_tooltip(path, tab))
         self.tab_widget.setCurrentWidget(tab)
         self._update_tab_bar_visibility()
+
+    def _on_locked_navigation(self, tab: FilePanelTab, target: str) -> None:
+        """A "Lock this tab" tab refused *target*: open it in a tab right after the locked one."""
+        if tab not in self.tabs:
+            return
+        self.add_tab(target, reuse_existing=True, index=self.tabs.index(tab) + 1)
+
+    def _on_locked_navigation_refused(self, tab: FilePanelTab, target: str) -> None:
+        if tab is self.current_tab():
+            self.show_status_message(tr("This tab is locked; directory changes are disabled."), timeout_ms=4000)
+
+    def set_tab_lock_mode(self, index: int, mode: str) -> None:
+        """Apply *mode* to the tab at *index* and refresh its title, icon and tooltip."""
+        if not (0 <= index < len(self.tabs)):
+            return
+        tab = self.tabs[index]
+        tab.lock_mode = mode
+        self.update_tab_titles()
+        path = tab.model.current_path or tab.initial_path
+        self.tab_widget.setTabToolTip(index, self._get_tab_tooltip(path, tab))
+
+    def _get_tab_tooltip(self, path: str, tab: FilePanelTab | None) -> str:
+        """Tooltip shows the lock path first for locked tabs (DC: ``'* ' + LockPath``)."""
+        if tab is not None and tab.is_locked and tab.base_path and tab.base_path != path:
+            return f"* {tab.base_path}\n{path}"
+        if tab is not None and tab.is_locked:
+            return f"* {path}"
+        return path
+
+    def revert_tab_to_base(self, tab: FilePanelTab | None = None) -> bool:
+        """Reset a "Locked, but directory changes allowed" tab to its lock path."""
+        tab = tab or self.current_tab()
+        return bool(tab and tab.reset_to_base())
 
     def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
         """Create a new tab and populate it with search results."""
@@ -1487,6 +1561,7 @@ class FilePanel(QWidget):
     def _on_tab_changed(self, index: int) -> None:
         tab = self.current_tab()
         if tab:
+            tab.reset_to_base()  # DC nbPageChanged: tlsPathResets returns to LockPath
             self._attach_navigation_row(tab)
             self.path_edit.setText(tab.model.current_path)
             self.breadcrumb_bar.set_path(tab.model.current_path)
@@ -1520,7 +1595,7 @@ class FilePanel(QWidget):
             idx = self.tabs.index(sender)
             self.tab_widget.setTabText(idx, self._get_tab_title(path, tab=sender))
             self.tab_widget.setTabIcon(idx, self._get_tab_icon(path, tab=sender))
-            self.tab_widget.setTabToolTip(idx, path)
+            self.tab_widget.setTabToolTip(idx, self._get_tab_tooltip(path, sender))
             if sender == self.current_tab():
                 self.path_edit.setText(path)
                 self.breadcrumb_bar.set_path(path)
@@ -1654,7 +1729,7 @@ class FilePanel(QWidget):
                     from ..core.config import _default_panel_path
                     fallback = _default_panel_path()
                     if fallback != path:
-                        model.navigate_to(fallback)
+                        model.navigate_to(fallback, bypass_guard=True)
                     return
 
         # Non-sandbox error: show non-blocking status message on panel status bar
@@ -1668,7 +1743,7 @@ class FilePanel(QWidget):
             prev_path = prev_history.current if (prev_history and hasattr(prev_history, "current") and prev_history.current != model.current_path) else None
             fallback = prev_path or _default_panel_path()
             if model.current_path != fallback:
-                model.navigate_to(fallback, push_history=False)
+                model.navigate_to(fallback, push_history=False, bypass_guard=True)
 
     def _on_quick_search_triggered(self, text: str) -> None:
         win = self.window()

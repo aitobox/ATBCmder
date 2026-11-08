@@ -14929,3 +14929,19 @@ msgstr "Válassza ki, hogy az ATBCmder hozzáférést kapjon ehhez a felhőmegha
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "A(z) %s elérése nem lett engedélyezve."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Fül feloldása"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Fül zárolása"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Zárolt, de a mappaváltás engedélyezett"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "A fül zárolva van; a mappaváltás le van tiltva."

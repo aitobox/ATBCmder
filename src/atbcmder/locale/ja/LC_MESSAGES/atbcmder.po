@@ -14519,3 +14519,19 @@ msgstr "選択すると、ATBCmder にこのクラウドドライブへのアク
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "%s へのアクセスは許可されませんでした。"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "タブのロックを解除"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "このタブをロック"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "ロック (フォルダー移動は可能)"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "このタブはロックされているため、フォルダーを移動できません。"

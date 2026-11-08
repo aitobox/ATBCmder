@@ -15094,3 +15094,19 @@ msgstr "Auswählen, um ATBCmder Zugriff auf dieses Cloud-Laufwerk zu gewähren."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Der Zugriff auf %s wurde nicht gewährt."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Tab entsperren"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Diesen Tab sperren"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Gesperrt, Verzeichniswechsel erlaubt"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Dieser Tab ist gesperrt; Verzeichniswechsel sind nicht möglich."

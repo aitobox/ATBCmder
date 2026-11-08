@@ -202,7 +202,8 @@ class TestDownloadProgressDialog:
 
     def test_cancel_calls_worker_cancel(self, qapp) -> None:
         """cancel_download() calls worker.cancel() before rejecting."""
-        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"):
+        with patch("atbcmder.ui.upgrade_dialog.DownloadWorker"), \
+             patch("atbcmder.ui.upgrade_dialog.delete_thread_when_finished"):
             from atbcmder.ui.upgrade_dialog import DownloadProgressDialog
             info = _make_version_info()
             dlg = DownloadProgressDialog(info)

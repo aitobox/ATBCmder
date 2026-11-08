@@ -142,6 +142,7 @@ def test_download_vfs_temp_runs_in_background_worker_with_cancel_support(monkeyp
         def __init__(self, title, parent=None):
             dialog_shown["called"] = True
             self.cancel_requested = MagicMock()
+            self.rejected = MagicMock()
             self.update_progress = MagicMock()
             self.update_detailed_progress = MagicMock()
 

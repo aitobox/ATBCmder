@@ -24,6 +24,7 @@ class DirTreeView(QTreeView):
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
 
         self.tree_model = DirTreeModel(root_path=root_path, show_files=False, parent=self)
+        self.tree_model.path_ready.connect(self.sync_to_path)
         self.setModel(self.tree_model)
         self.clicked.connect(self._on_clicked)
 
@@ -58,6 +59,7 @@ class DirTreeView(QTreeView):
         root = self.tree_model.root_entry.path
         old_model = self.tree_model
         self.tree_model = DirTreeModel(root_path=root, show_files=checked, parent=self)
+        self.tree_model.path_ready.connect(self.sync_to_path)
         self.setModel(self.tree_model)
         if old_model is not None:
             old_model.deleteLater()

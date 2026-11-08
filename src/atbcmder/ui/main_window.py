@@ -156,6 +156,57 @@ def _vfs_connect_error() -> str:
     return err if isinstance(err, str) else ""
 
 
+def _run_vfs_transfer(worker: QThread, dlg: FileOpProgressDialog, parent_widget: QWidget | None) -> bool:
+    """Run a VFS transfer *worker* behind *dlg* without ever hanging the GUI thread.
+
+    The local event loop only runs while the worker is still busy, and it is
+    left as soon as the worker reports back or the user cancels (Cancel button,
+    ``Esc`` or closing the dialog).  A worker stalled in network I/O after a
+    cancel is not waited for on the GUI thread: it is marked cancelled and
+    retired once its thread ends.  Returns ``True`` when the worker finished.
+    """
+    loop = QEventLoop(parent_widget)
+    done = {"finished": False}
+
+    def _on_done(*_args: object) -> None:
+        done["finished"] = True
+        loop.quit()
+
+    def _on_user_cancel() -> None:
+        worker.cancel()
+        loop.quit()
+
+    worker.progress_signal.connect(dlg.update_progress)
+    worker.finished_signal.connect(_on_done)
+    dlg.cancel_requested.connect(_on_user_cancel)
+    dlg.rejected.connect(_on_user_cancel)
+
+    dlg.show()
+    finished = False
+    try:
+        worker.start()
+        if not done["finished"] and not worker.isFinished():
+            loop.exec()
+    finally:
+        # Disconnect first so closing the dialog cannot be mistaken for a cancel.
+        for sig, slot in ((dlg.cancel_requested, _on_user_cancel), (dlg.rejected, _on_user_cancel)):
+            try:
+                sig.disconnect(slot)
+            except (RuntimeError, TypeError):
+                pass
+        dlg.close()
+        _safe_delete_later(dlg)
+        # finished_signal is the last thing run() does, so the thread exits promptly.
+        if done["finished"] or worker.isFinished():
+            finished = worker.wait(5000)
+        if finished:
+            _safe_delete_later(worker)
+        else:
+            worker.cancel()
+            delete_thread_when_finished(worker)
+    return finished
+
+
 class VFSConnectWorker(QThread):
     """Background thread that establishes (or reuses) a network VFS session.
 
@@ -1808,24 +1859,10 @@ class MainWindow(
             tmp.close()
 
             dlg = FileOpProgressDialog(tr("Downloading Remote File"), parent_widget)
-            worker = VFSDownloadWorker(driver, remote_subpath, tmp_path, parent_widget, vfs_uri=vfs_path,
+            # Parentless: a cancelled transfer stalled in I/O may outlive this window.
+            worker = VFSDownloadWorker(driver, remote_subpath, tmp_path, None, vfs_uri=vfs_path,
                                        connect_error=connect_error)
-            loop = QEventLoop(parent_widget)
-
-            worker.progress_signal.connect(dlg.update_progress)
-            dlg.cancel_requested.connect(worker.cancel)
-            worker.finished_signal.connect(lambda ok, err: loop.quit())
-
-            dlg.show()
-            try:
-                worker.start()
-                if worker.isRunning():
-                    loop.exec()
-                worker.wait()
-            finally:
-                dlg.close()
-                _safe_delete_later(dlg)
-                _safe_delete_later(worker)
+            _run_vfs_transfer(worker, dlg, parent_widget)
 
             if worker.cancelled:
                 if os.path.exists(tmp_path):
@@ -1863,23 +1900,9 @@ class MainWindow(
         remote_subpath = url_obj.path or "/"
         try:
             dlg = FileOpProgressDialog(tr("Uploading Remote File"), parent_widget)
-            worker = VFSUploadWorker(driver, local_path, remote_subpath, parent_widget, vfs_uri=vfs_path)
-            loop = QEventLoop(parent_widget)
-
-            worker.progress_signal.connect(dlg.update_progress)
-            dlg.cancel_requested.connect(worker.cancel)
-            worker.finished_signal.connect(lambda ok, err: loop.quit())
-
-            dlg.show()
-            try:
-                worker.start()
-                if worker.isRunning():
-                    loop.exec()
-                worker.wait()
-            finally:
-                dlg.close()
-                _safe_delete_later(dlg)
-                _safe_delete_later(worker)
+            # Parentless: a cancelled transfer stalled in I/O may outlive this window.
+            worker = VFSUploadWorker(driver, local_path, remote_subpath, None, vfs_uri=vfs_path)
+            _run_vfs_transfer(worker, dlg, parent_widget)
 
             if worker.cancelled:
                 return False
@@ -1952,6 +1975,12 @@ class MainWindow(
         driver, error, cancelled = self._connect_vfs_in_background(vfs_path)
         if cancelled:
             return
+        if driver is None:
+            # Every network scheme has a native driver; retrying through the
+            # fsspec fallback would only block on a second connect timeout.
+            QMessageBox.critical(self if isinstance(self, QWidget) else None, tr("Download Error"),
+                                 error or tr("Could not connect to network share."))
+            return
 
         # --- Fast path: driver exposes a real local mount path ---------------
         if driver is not None:
@@ -1978,9 +2007,7 @@ class MainWindow(
                     return
 
         # --- Slow path: download to temp file first --------------------------
-        # When the native connect failed, the download falls back to fsspec
-        # (without reconnecting) and reports the connection error if that fails too.
-        tmp_path = self._download_vfs_temp(vfs_path, driver, connect_error=error if driver is None else "")
+        tmp_path = self._download_vfs_temp(vfs_path, driver)
         if not tmp_path:
             return
 

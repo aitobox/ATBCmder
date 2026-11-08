@@ -4,7 +4,7 @@ import os
 import logging
 import typing
 from datetime import datetime
-from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, QObject, QFileInfo
+from PySide6.QtCore import QAbstractItemModel, QModelIndex, Qt, QObject, QFileInfo, Signal
 from PySide6.QtGui import QIcon
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import QFileIconProvider
@@ -59,6 +59,10 @@ class TreeNode:
         return self.row_index
 
 class DirTreeModel(QAbstractItemModel):
+    # Emitted with the last path requested via index_from_path() once a
+    # background scan it was waiting for has completed; re-query to continue.
+    path_ready = Signal(str)
+
     def __init__(self, root_path: str = "/", show_files: bool = False, parent: QObject | None = None):
         super().__init__(parent)
         self.show_files = show_files
@@ -68,6 +72,8 @@ class DirTreeModel(QAbstractItemModel):
         self._icon_cache: dict[str, QIcon] = {}
         # In-flight background scans (kept alive until they report back).
         self._pending_fetches: set[BackgroundCall] = set()
+        # Path whose resolution is waiting for an in-flight scan.
+        self._pending_sync_path: str | None = None
         self.root_entry = FileEntry(filepath=root_path, display_name=os.path.basename(root_path) or "/")
         self.root_node = TreeNode(self.root_entry)
         
@@ -112,8 +118,15 @@ class DirTreeModel(QAbstractItemModel):
         return QModelIndex()
 
     def index_from_path(self, path: str) -> QModelIndex:
-        import os
+        """Return the index for *path*, expanding segments without blocking the GUI.
+
+        Unscanned segments are fetched with :meth:`fetchMore` (short synchronous
+        grace period, then background).  When a segment is still loading, an
+        invalid index is returned and :attr:`path_ready` is emitted with *path*
+        once the scan completes, so the caller can retry.
+        """
         from pathlib import Path
+        self._pending_sync_path = None  # a newer request supersedes older ones
         target = os.path.normpath(path)
         root = os.path.normpath(self.root_node.entry.path)
         if target == root:
@@ -131,9 +144,12 @@ class DirTreeModel(QAbstractItemModel):
         current_node = self.root_node
         
         for part in parts:
-            # Path sync needs the children now; scan synchronously.  A
-            # background fetch still in flight for this node is then ignored.
-            self._fetch_sync(current_idx, current_node)
+            if not current_node.fetched:
+                self.fetchMore(current_idx)
+                if not current_node.fetched:
+                    # Still scanning (slow or network mount): resume on completion.
+                    self._pending_sync_path = path
+                    return QModelIndex()
             found = False
             for row, child in enumerate(current_node.children):
                 if child.entry.name == part:
@@ -244,19 +260,17 @@ class DirTreeModel(QAbstractItemModel):
             parent_node.loading = True
             self._pending_fetches.add(call)
 
-    def _fetch_sync(self, parent: QModelIndex, node: TreeNode) -> None:
-        if not node.fetched:
-            self._insert_children(parent, node, _scan_entries(node.entry.path, self.show_files))
-
     def _on_fetch_finished(self, call: BackgroundCall, node: TreeNode, entries: object) -> None:
         self._pending_fetches.discard(call)
         if not shiboken_is_valid(self):
             return  # model was replaced (e.g. "show files" toggled) mid-scan
         node.loading = False
-        if node.fetched:
-            return  # already filled synchronously (index_from_path)
-        parent = QModelIndex() if node is self.root_node else self.createIndex(node.row(), 0, node)
-        self._insert_children(parent, node, entries if isinstance(entries, list) else [])
+        if not node.fetched:
+            parent = QModelIndex() if node is self.root_node else self.createIndex(node.row(), 0, node)
+            self._insert_children(parent, node, entries if isinstance(entries, list) else [])
+        pending, self._pending_sync_path = self._pending_sync_path, None
+        if pending is not None:
+            self.path_ready.emit(pending)
 
     def _insert_children(self, parent: QModelIndex, node: TreeNode, entries: list[FileEntry]) -> None:
         """Insert scanned *entries* under *node*, sorted by the current sort settings."""
@@ -268,6 +282,11 @@ class DirTreeModel(QAbstractItemModel):
             self.endInsertRows()
         node.fetched = True
         node.loading = False
+        if not entries and parent.isValid():
+            # No rows were inserted, so views would keep showing an expand
+            # arrow; a layout change makes them re-query hasChildren().
+            self.layoutAboutToBeChanged.emit()
+            self.layoutChanged.emit()
 
     def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
         self.sort_column = column

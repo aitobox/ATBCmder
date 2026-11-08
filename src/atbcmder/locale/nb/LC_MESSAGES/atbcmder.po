@@ -14842,3 +14842,43 @@ msgstr "Vis bare samsvarende filer/mapper (filtermodus)"
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
 msgstr "Hurtigsøk skjuler elementer som ikke samsvarer, slik at Merk alt, Kopier, Flytt og Pakk bare gjelder treffene"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &All Files"
+msgstr "Vis &alle filer"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Clear the file mask and quick filter so every file is listed again"
+msgstr "Fjern filmasken og hurtigfilteret slik at alle filer vises igjen"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &Custom Files..."
+msgstr "Vis &utvalgte filer..."
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching masks such as *.exe, *.xls, *.doc"
+msgstr "Vis bare filer som samsvarer med masker som *.exe, *.xls, *.doc"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show All Files"
+msgstr "Vis alle filer"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show Custom Files"
+msgstr "Vis utvalgte filer"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching these masks, separated by ; or , (e.g. *.exe, *.xls, *.doc):"
+msgstr "Vis bare filer som samsvarer med disse maskene, skilt med ; eller , (f.eks. *.exe, *.xls, *.doc):"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Custom file masks are not available in this location"
+msgstr "Filmasker er ikke tilgjengelige på denne plasseringen"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Mask: %s"
+msgstr "Maske: %s"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
+msgstr "Bare filer som samsvarer med denne masken, vises. Bruk Vis > Vis alle filer for å se alt."

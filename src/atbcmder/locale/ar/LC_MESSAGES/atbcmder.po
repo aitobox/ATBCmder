@@ -12023,3 +12023,43 @@ msgstr "إظهار الملفات/المجلدات المطابقة فقط (وض
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Quick search hides non-matching items, so Select All, Copy, Move and Pack act only on the matches"
 msgstr "يُخفي البحث السريع العناصر غير المطابقة، فتقتصر أوامر تحديد الكل والنسخ والنقل والضغط على النتائج المطابقة"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &All Files"
+msgstr "إظهار &كل الملفات"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Clear the file mask and quick filter so every file is listed again"
+msgstr "مسح قناع الملفات والتصفية السريعة لإظهار جميع الملفات من جديد"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show &Custom Files..."
+msgstr "إظهار ملفات &مخصصة..."
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching masks such as *.exe, *.xls, *.doc"
+msgstr "إظهار الملفات المطابقة لأقنعة مثل ‎*.exe و‎*.xls و‎*.doc فقط"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show All Files"
+msgstr "إظهار كل الملفات"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show Custom Files"
+msgstr "إظهار ملفات مخصصة"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Show only files matching these masks, separated by ; or , (e.g. *.exe, *.xls, *.doc):"
+msgstr "إظهار الملفات المطابقة لهذه الأقنعة فقط، مفصولة بـ ; أو , (مثل ‎*.exe, *.xls, *.doc):"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Custom file masks are not available in this location"
+msgstr "أقنعة الملفات المخصصة غير متاحة في هذا الموقع"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Mask: %s"
+msgstr "القناع: %s"
+
+#: src/atbcmder/ui/main_window_menus.py src/atbcmder/ui/main_window_view_modes.py src/atbcmder/ui/file_panel.py
+msgid "Only files matching this mask are shown. Use Show > Show All Files to see everything."
+msgstr "لا تظهر إلا الملفات المطابقة لهذا القناع. استخدم «عرض > إظهار كل الملفات» لرؤية كل شيء."

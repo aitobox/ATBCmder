@@ -104,6 +104,12 @@ class FilePanel(QWidget):
         self.quick_status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.quick_status_label.setStyleSheet("QLabel { padding: 2px 5px; }")
         self.quick_status_label.hide()
+        # Show > Show Custom Files mask indicator (Issue #181).
+        self.mask_status_label = QLabel(self)
+        self.mask_status_label.setObjectName("MaskStatusLabel")
+        self.mask_status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        self.mask_status_label.setStyleSheet("QLabel { padding: 2px 5px; }")
+        self.mask_status_label.hide()
 
         # Dedicated right-side label for temporary notification messages.
         # Lives independently of status_label so the left-side model info
@@ -123,6 +129,7 @@ class FilePanel(QWidget):
         status_layout.setContentsMargins(0, 0, 0, 0)
         status_layout.setSpacing(0)
         status_layout.addWidget(self.status_label, 1)
+        status_layout.addWidget(self.mask_status_label)
         status_layout.addWidget(self.quick_status_label)
         status_layout.addWidget(self.status_notify_label)
         
@@ -1428,6 +1435,7 @@ class FilePanel(QWidget):
         self.tab_widget.setCurrentWidget(tab)
         self._update_tab_bar_visibility()
         tab.model.set_search_results(filepaths, search_name=title)
+        self.update_mask_status()
 
     def _on_tab_status_changed(self, tab: FilePanelTab, msg: str) -> None:
         if tab == self.current_tab():
@@ -1578,6 +1586,7 @@ class FilePanel(QWidget):
             self.path_changed.emit(tab.model.current_path)
             self._update_drive_info(tab.model.current_path)
             tab.model._emit_selection_changed()
+            self.update_mask_status()
             if self.quick_search_overlay.mode == "filter":
                 tab.model.set_filter(
                     self.quick_search_overlay.edit.text(),
@@ -1965,6 +1974,34 @@ class FilePanel(QWidget):
         if hasattr(win, "command_executed"):
             win.command_executed.emit("cm_QuickFilter")
         self.quick_search_overlay.show_for_mode("filter")
+
+    def set_file_mask(self, mask: str) -> None:
+        """Show only files matching *mask* in the current tab ("" = all files)."""
+        model = self.current_model()
+        if model is not None and hasattr(model, "set_file_mask"):
+            model.set_file_mask(mask)
+        self.update_mask_status()
+
+    def show_all_files(self) -> None:
+        """Drop the custom file mask and any quick filter on the current tab."""
+        model = self.current_model()
+        if model is not None and hasattr(model, "set_file_mask"):
+            model.set_file_mask("")
+        if self.quick_search_overlay.isVisible() or getattr(model, "_filter_text", ""):
+            self._background_filter = None
+            self._cancel_quick_search()
+        self.update_mask_status()
+
+    def update_mask_status(self) -> None:
+        """Refresh the "Mask: ..." indicator for the current tab."""
+        model = self.current_model()
+        mask = getattr(model, "file_mask", "") if model is not None else ""
+        if mask:
+            self.mask_status_label.setText(safe_tr("Mask: %s", mask))
+            self.mask_status_label.setToolTip(
+                tr("Only files matching this mask are shown. Use Show > Show All Files to see everything.")
+            )
+        self.mask_status_label.setVisible(bool(mask))
 
     def toggle_quick_filter(self) -> None:
         if self.quick_search_overlay.isVisible():

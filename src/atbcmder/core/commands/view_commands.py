@@ -20,6 +20,8 @@ _COMMANDS = [
     ("cm_HorizontalFilePanels", "Horizontal file panels", ['Ctrl+Shift+H'], "Main", ""),
     ("cm_SemanticFilter", "Semantic Filter", ['Alt+F7'], "Main", "system-search"),
     ("cm_QuickFilter", "Quick filter", [], "Main", ""),
+    ("cm_SrcAllFiles", "Show all files", ['Ctrl+F10'], "Main", ""),
+    ("cm_SrcUserDef", "Show custom files (by mask)", ['Ctrl+F11'], "Main", ""),
     ("cm_QuickSearch", "Quick search", ['Ctrl+S'], "Main", ""),
     ("cm_FileNameColor", "Set filename color", [], "Main", ""),
     ("cm_ArchiveView", "View as archive", [], "Main", ""),

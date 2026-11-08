@@ -21,7 +21,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication
 
 from .config import Config
-from .quick_search import QuickSearchOptions, item_type_matches, matches_name, prepare_filter_patterns, matches_prepared_patterns
+from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, matches_name, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
 from .i18n import safe_tr, tr
 from .theme_manager import ThemeManager
@@ -92,6 +92,9 @@ class FileSystemModel(QAbstractTableModel):
         self._entries: list[FileEntry] = []
         self._filter_text: str = ""
         self._filter_options: QuickSearchOptions | None = None
+        # Show > Show Custom Files mask (Issue #181), applied before the quick filter.
+        self._file_mask: str = ""
+        self._file_masks: list[str] = []
         self._selected: set[int] = set()   # row indices
         self._hidden_selected: list[FileEntry] = []  # selected but filtered out
         # Full paths to re-select after a reload that discards the listing
@@ -1249,6 +1252,8 @@ class FileSystemModel(QAbstractTableModel):
         self._hidden_selected = []
         self._active_row = 0 if entries else -1
         self._filter_text = ""
+        self._file_mask = ""  # search hits are listed unmasked, like the quick filter
+        self._file_masks = []
         self._pending_entries = []
         self._pending_nav_token = None
         self.endResetModel()
@@ -1530,67 +1535,97 @@ class FileSystemModel(QAbstractTableModel):
                 bottom_right = self.index(len(self._entries) - 1, 0)
                 self.dataChanged.emit(top_left, bottom_right, [Qt.ItemDataRole.DecorationRole])
 
+    @property
+    def file_mask(self) -> str:
+        """Active Show Custom Files mask text, or "" when all files are shown."""
+        return self._file_mask
+
+    def set_file_mask(self, mask: str) -> None:
+        """Show only files matching *mask* (``*.exe, *.xls``); "" shows all files.
+
+        Directories and ``..`` stay visible so navigation keeps working, and the
+        mask survives directory changes because every load runs _apply_filter.
+        """
+        masks = parse_file_masks(mask)
+        text = mask.strip() if masks else ""
+        if text == self._file_mask:
+            return
+        self._file_mask = text
+        self._file_masks = masks
+        self._reapply_filters(jump_to_first_match=False)
+
     def set_filter(self, filter_text: str, options: QuickSearchOptions | None = None) -> None:
         new_options = options or QuickSearchOptions.from_config(self._cfg)
         if self._filter_text != filter_text or getattr(self, "_filter_options", None) != new_options:
-            active_name = self.active_entry_name()
-            # Selection survives filtering by identity: visible rows are
-            # remapped, hidden ones are parked and restored when shown again.
-            keep_ids = {id(e) for e in self._all_entries}
-            selected_objs = [self._entries[r] for r in self._selected if 0 <= r < len(self._entries)]
-            selected_objs += [e for e in self._hidden_selected if id(e) in keep_ids]
-
             self._filter_text = filter_text
             self._filter_options = new_options
-            # Views skip column auto-fit for filter resets (one per keystroke).
-            self._filter_reset_in_progress = True
-            self.beginResetModel()
-            self._apply_filter(emit_reset=False)
-            self._sort_entries()
+            self._reapply_filters(jump_to_first_match=bool(filter_text))
 
-            new_active_row = -1
-            if self._filter_text:
-                # When filter text is non-empty, automatically switch focus to the first matching file/directory
-                first_match_row = 0
-                if len(self._entries) > 1 and self._entries[0].name == "..":
-                    first_match_row = 1
-                elif len(self._entries) == 0:
-                    first_match_row = -1
-                new_active_row = first_match_row
-            else:
-                # When filter is cleared, restore focus to previous active entry if still present
-                if active_name:
-                    for i, entry in enumerate(self._entries):
-                        if entry.name == active_name:
-                            new_active_row = i
-                            break
-                if new_active_row < 0:
-                    new_active_row = 0 if len(self._entries) > 0 else -1
+    def _reapply_filters(self, jump_to_first_match: bool) -> None:
+        """Re-run the mask/quick filters, keeping selection and cursor by identity."""
+        active_name = self.active_entry_name()
+        # Selection survives filtering by identity: visible rows are
+        # remapped, hidden ones are parked and restored when shown again.
+        keep_ids = {id(e) for e in self._all_entries}
+        selected_objs = [self._entries[r] for r in self._selected if 0 <= r < len(self._entries)]
+        selected_objs += [e for e in self._hidden_selected if id(e) in keep_ids]
 
-            new_row = {id(e): i for i, e in enumerate(self._entries)}
-            self._selected = {new_row[id(e)] for e in selected_objs if id(e) in new_row}
-            self._hidden_selected = [e for e in selected_objs if id(e) not in new_row]
+        # Views skip column auto-fit for filter resets (one per keystroke).
+        self._filter_reset_in_progress = True
+        self.beginResetModel()
+        self._apply_filter(emit_reset=False)
+        self._sort_entries()
 
-            try:
-                self.endResetModel()
-            finally:
-                self._filter_reset_in_progress = False
+        new_active_row = -1
+        if jump_to_first_match:
+            # When filter text is non-empty, automatically switch focus to the first matching file/directory
+            first_match_row = 0
+            if len(self._entries) > 1 and self._entries[0].name == "..":
+                first_match_row = 1
+            elif len(self._entries) == 0:
+                first_match_row = -1
+            new_active_row = first_match_row
+        else:
+            # When filter is cleared, restore focus to previous active entry if still present
+            if active_name:
+                for i, entry in enumerate(self._entries):
+                    if entry.name == active_name:
+                        new_active_row = i
+                        break
+            if new_active_row < 0:
+                new_active_row = 0 if len(self._entries) > 0 else -1
 
-            self._active_row = new_active_row
-            if self._active_row >= 0:
-                self.cursor_restored.emit(self._active_row)
-            self._emit_selection_changed()
+        new_row = {id(e): i for i, e in enumerate(self._entries)}
+        self._selected = {new_row[id(e)] for e in selected_objs if id(e) in new_row}
+        self._hidden_selected = [e for e in selected_objs if id(e) not in new_row]
+
+        try:
+            self.endResetModel()
+        finally:
+            self._filter_reset_in_progress = False
+
+        self._active_row = new_active_row
+        if self._active_row >= 0:
+            self.cursor_restored.emit(self._active_row)
+        self._emit_selection_changed()
 
     def _apply_filter(self, emit_reset: bool = True) -> None:
+        source = self._all_entries
+        masks = getattr(self, "_file_masks", None)
+        if masks:
+            source = [
+                e for e in source
+                if e.is_dir or e.name == ".." or matches_file_masks(e.name, masks)
+            ]
         if not self._filter_text:
-            self._entries = list(self._all_entries)
+            self._entries = list(source)
         else:
             options = self._filter_options
             if options is None:
                 options = QuickSearchOptions.from_config(self._cfg)
             patterns = prepare_filter_patterns(self._filter_text, options, filter_mode=True)
             self._entries = [
-                e for e in self._all_entries
+                e for e in source
                 if e.name == ".." or (
                     item_type_matches(e.is_dir, options.items)
                     and matches_prepared_patterns(

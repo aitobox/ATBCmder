@@ -340,6 +340,8 @@
       <Item Value="cm_Delete" Key="F8"/>
       <Item Value="cm_Delete" Key="Delete"/>
       <Item Value="cm_ShowHiddenFiles" Key="Ctrl+H"/>
+      <Item Value="cm_SrcAllFiles" Key="Ctrl+F10"/>
+      <Item Value="cm_SrcUserDef" Key="Ctrl+F11"/>
       <Item Value="cm_DirHistory" Key="Alt+Down"/>
       <Item Value="cm_DirHotList" Key="Ctrl+D"/>
       <Item Value="cm_Drives" Key="Alt+D"/>

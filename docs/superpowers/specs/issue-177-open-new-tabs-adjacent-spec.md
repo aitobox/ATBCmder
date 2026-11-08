@@ -17,8 +17,8 @@ Double Commander's `TFileViewNotebook.NewEmptyPage` inserts at `PageIndex + 1` w
    for every locale via `scripts/update_issue177_i18n.py`.
 
 ## Task list
-- [ ] Task 1: Config default + XML defaults
-- [ ] Task 2: Tests for insertion position, option off, sync, session order
-- [ ] Task 3: Implement `_new_tab_index` in `add_tab` / `add_search_results_tab`
-- [ ] Task 4: Options page checkbox + i18n for all locales
-- [ ] Task 5: Full test suite + grill-me audit
+- [x] Task 1: Config default + XML defaults
+- [x] Task 2: Tests for insertion position, option off, sync, session order
+- [x] Task 3: Implement `_new_tab_index` in `add_tab` / `add_search_results_tab`
+- [x] Task 4: Options page checkbox + i18n for all locales
+- [x] Task 5: Full test suite + grill-me audit

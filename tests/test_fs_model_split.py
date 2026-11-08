@@ -19,7 +19,7 @@ from atbcmder.core import fs_entry, fs_icons, fs_loaders, fs_model
         (fs_loaders, ["AttrPollWorker", "ColorTagLoader", "DirectoryLoader", "IsDirChecker",
                       "_attr_key", "scan_attr_snapshot", "split_archive_vfs_path"]),
         (fs_icons, ["_icon_cache_clear", "_icon_for_entry", "_thumbnail_for_entry",
-                    "_get_thumb_mgr", "_type_icon_cache", "_path_icon_cache",
+                    "_get_thumb_mgr", "_type_icon_cache", "_path_icon_cache", "_category_icon_cache",
                     "_PATH_ICON_CACHE_MAX", "_THUMBNAIL_ICON_SIZE"]),
     ],
 )

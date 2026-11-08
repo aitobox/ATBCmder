@@ -27,6 +27,52 @@ _type_icon_cache: "OrderedDict[str, QIcon]" = OrderedDict()
 _path_icon_cache: "OrderedDict[str, QIcon]" = OrderedDict()
 
 
+# ---------------------------------------------------------------------------
+# Semantic file-type categories (issue #166)
+# ---------------------------------------------------------------------------
+# Static extension -> category map.  Lookup is a pure in-memory dict hit: no
+# disk I/O and no LaunchServices query (querying ``QFileIconProvider`` with a
+# non-existent ``dummy.<ext>`` always yields the blank document icon on macOS).
+_CATEGORY_EXTENSIONS: dict[str, tuple[str, ...]] = {
+    "archive": ("zip", "7z", "rar", "tar", "gz", "tgz", "bz2", "tbz2", "xz", "txz",
+                "zst", "iso", "dmg", "pkg", "deb", "rpm", "apk", "jar", "whl"),
+    "audio": ("mp3", "wav", "flac", "aac", "ogg", "m4a", "wma", "opus", "ape",
+              "aiff", "alac", "mid", "midi"),
+    # ``ts`` is intentionally mapped to code (TypeScript) rather than video.
+    "video": ("mp4", "mkv", "avi", "mov", "wmv", "flv", "webm", "m4v", "m2ts",
+              "mts", "rmvb", "3gp", "vob"),
+    "image": ("png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "ico", "tiff",
+              "tif", "heic", "raw", "psd", "ai"),
+    "code": ("py", "c", "cpp", "h", "hpp", "pas", "rs", "go", "java", "js", "ts",
+             "jsx", "tsx", "html", "css", "scss", "less", "json", "yaml", "yml",
+             "toml", "xml", "sql", "sh", "bash", "zsh", "fish", "diff", "patch"),
+    "document": ("txt", "md", "markdown", "rst", "log", "pdf", "doc", "docx",
+                 "rtf", "tex"),
+    "spreadsheet": ("xls", "xlsx", "csv", "tsv", "ods"),
+    "presentation": ("ppt", "pptx", "key", "odp"),
+    "executable": ("exe", "app", "bin", "dll", "so", "dylib", "bat", "cmd"),
+}
+_EXT_TO_CATEGORY: dict[str, str] = {
+    ext: category for category, exts in _CATEGORY_EXTENSIONS.items() for ext in exts
+}
+# Category -> Lucide SVG asset name (``resources/icons/lucide/<name>.svg``).
+_CATEGORY_TO_ICON_NAME: dict[str, str] = {
+    "archive": "package-x-generic",
+    "audio": "panel-audio",
+    "video": "panel-video",
+    "image": "panel-image",
+    "code": "panel-code",
+    "document": "document-edit",
+    "spreadsheet": "panel-spreadsheet",
+    "presentation": "panel-presentation",
+    "executable": "utilities-terminal",
+    "default": "document-preview",
+}
+_CATEGORY_ICON_SIZE = 16
+# One shared QIcon per category for the whole application (~10 instances).
+_category_icon_cache: dict[str, QIcon] = {}
+
+
 def _lru_get(cache: "OrderedDict[str, QIcon]", key: str) -> "QIcon | None":
     val = cache.get(key)
     if val is not None:
@@ -42,9 +88,34 @@ def _lru_set(cache: "OrderedDict[str, QIcon]", key: str, icon: "QIcon", cap: int
 
 
 def _icon_cache_clear() -> None:
-    """Clear both icon caches (e.g. after a theme switch)."""
+    """Clear all icon caches (e.g. after a theme switch)."""
     _type_icon_cache.clear()
     _path_icon_cache.clear()
+    _category_icon_cache.clear()
+
+
+def clear_category_icon_cache() -> None:
+    """Drop the tinted category icons so the next paint re-renders them for the current theme."""
+    _category_icon_cache.clear()
+
+
+def _category_for_ext(ext: str) -> str:
+    """Return the semantic category for a file extension (``"default"`` if unknown)."""
+    return _EXT_TO_CATEGORY.get(ext.lower(), "default")
+
+
+def _category_icon(category: str) -> QIcon:
+    """Return the shared Lucide icon for *category*, rendering it once per theme."""
+    icon = _category_icon_cache.get(category)
+    if icon is None:
+        from ..ui.utils import lucide_icon
+        icon = lucide_icon(_CATEGORY_TO_ICON_NAME.get(category, "document-preview"),
+                           _CATEGORY_ICON_SIZE)
+        if icon is None or icon.isNull():
+            from PySide6.QtWidgets import QFileIconProvider
+            icon = _get_icon_provider().icon(QFileIconProvider.IconType.File)
+        _category_icon_cache[category] = icon
+    return icon
 
 
 def _get_icon_provider() -> QFileIconProvider:
@@ -56,43 +127,35 @@ def _get_icon_provider() -> QFileIconProvider:
 
 
 def _icon_for_entry(entry: FileEntry) -> QIcon:
-    """Return a system icon for the entry; type icons and path icons are cached separately."""
-    provider = _get_icon_provider()
-    from PySide6.QtCore import QFileInfo
-    from PySide6.QtWidgets import QFileIconProvider
+    """Return the icon for a file-panel row.
 
+    Directories keep the system folder icon; files with an extension get a
+    shared semantic Lucide icon; extension-less local files use a cached
+    per-path system lookup; anything else gets the shared default icon.
+    """
     if entry.is_dir:
         cached = _lru_get(_type_icon_cache, "__folder__")
         if cached is None:
-            cached = provider.icon(QFileIconProvider.IconType.Folder)
+            from PySide6.QtWidgets import QFileIconProvider
+            cached = _get_icon_provider().icon(QFileIconProvider.IconType.Folder)
             _lru_set(_type_icon_cache, "__folder__", cached, _ICON_CACHE_MAX)
         return cached
 
     ext = entry.ext
     if ext:
-        # Cached by extension to avoid LaunchServices syscalls.  A null result
-        # is cached too, so unknown extensions don't re-query on every paint.
-        cached = _lru_get(_type_icon_cache, ext)
-        if cached is None:
-            cached = provider.icon(QFileInfo(f"dummy.{ext}"))
-            _lru_set(_type_icon_cache, ext, cached, _ICON_CACHE_MAX)
-        if not cached.isNull():
-            return cached
+        return _category_icon(_category_for_ext(ext))
 
     if not entry.path.startswith("vfs://"):
         cached = _lru_get(_path_icon_cache, entry.path)
         if cached is not None:
             return cached
-        ic = provider.icon(QFileInfo(entry.path))
+        from PySide6.QtCore import QFileInfo
+        ic = _get_icon_provider().icon(QFileInfo(entry.path))
         if not ic.isNull():
             _lru_set(_path_icon_cache, entry.path, ic, _PATH_ICON_CACHE_MAX)
             return ic
 
-    cached = _lru_get(_type_icon_cache, "__default_file__")
-    if cached is None:
-        cached = provider.icon(QFileIconProvider.IconType.File)
-        _lru_set(_type_icon_cache, "__default_file__", cached, _ICON_CACHE_MAX)
-    return cached
+    return _category_icon("default")
 
 
 # Module-level thumbnail manager singleton (lazy)

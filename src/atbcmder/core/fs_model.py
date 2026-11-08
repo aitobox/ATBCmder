@@ -41,8 +41,8 @@ from .fs_entry import (  # noqa: F401
 from .fs_icons import (  # noqa: F401
     _ICON_CACHE_MAX, _PATH_ICON_CACHE_MAX, _THUMBNAIL_ICON_SIZE,
     _get_icon_provider, _get_thumb_mgr, _icon_cache_clear, _icon_for_entry,
-    _lru_get, _lru_set, _path_icon_cache, _thumbnail_for_entry,
-    _type_icon_cache,
+    _category_icon_cache, _lru_get, _lru_set, _path_icon_cache,
+    _thumbnail_for_entry, _type_icon_cache,
 )
 from .fs_loaders import (  # noqa: F401
     AttrPollWorker, ColorTagLoader, DirectoryLoader, IsDirChecker,

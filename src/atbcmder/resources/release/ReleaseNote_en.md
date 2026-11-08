@@ -1,7 +1,15 @@
-CurrentVersion: 2.5.0
+CurrentVersion: 2.6.0
 
 Release Note:
 ===========
+
+## 2.6.0 (2026-11-08)
+
+- Semantic Lucide File-Type Icons & Shared Singleton Cache: Introduced a comprehensive and refined Lucide icon system covering code, documents, media, data, configurations, and archives (Fixes #166, #176); implemented an efficient shared singleton icon cache that significantly slashes memory and CPU usage during rapid scrolling and large directory browsing, ensuring 60fps responsiveness across massive folders
+- Major Modular Architecture Split & Modernization: Completely restructured large monolithic components into clean, testable submodules: decomposed `fs_model.py` into `fs_entry`, `fs_loaders`, and `fs_icons`, extracted table view, tab, and tab bar from `file_panel.py`, separated `main_window.py` into cohesive mixins, and split the directory sync dialog (Refs #130, Fixes #165, #175); dramatically improved testability and eliminated circular imports
+- Comprehensive File Operations & Data Loss Safeguards: Hardened `CopyMoveWorker`, `StreamCopyWorker`, `ProcessIOEngine`, `NetworkTransferWorker`, and `elevated_helper` with atomic overwrite, safe symlink movement, target overlap validation, and collision protection (Fixes #109-#112, #122, #157, #159-#161, #170, #171); protected text editor saves via temporary file replacement, validated 7z/ZIP symlinks before extraction to prevent path traversal, and eliminated directory-overwrite crashes (Fixes #164, #174)
+- Fully Asynchronous Non-Blocking UI & Performance Tuning: Accelerated application startup by lazy-loading heavy dependencies and deferring non-critical initialization (Fixes #107); moved breadcrumb menus, directory tree expansion, VFS mounting, and thumbnail generation entirely off the GUI thread to eliminate UI freezes (Fixes #124, #126, #127, #150, #151); made `DirSizeCalculator` cancelable with accurate event firing (Fixes #158, #168), and enabled instant Esc cancellation for transfer queues and dialogs (Fixes #163, #173)
+- Model Correctness, Selection Preservation & Security Hardening: Preserved cursor identity and item selection across sorting, quick filtering, and flat view toggling, resolving soft-cap and navigation failure history desyncs (Fixes #113, #114, #128, #162, #172); hardened credential storage against blank wipes, guarded against PBKDF2 DoS, mitigated OAuth callback XSS (Fixes #119-#121, #148), enforced strict `known_hosts` key verification in SFTP (Fixes #117, #138), and escaped file association arguments to thwart shell command injection (Fixes #115, #136)
 
 ## 2.5.0 (2026-11-05)
 

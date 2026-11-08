@@ -1,7 +1,15 @@
-CurrentVersion: 2.5.0
+CurrentVersion: 2.6.0
 
 Release Note:
 ===========
+
+## 2.6.0 (2026-11-08)
+
+- Icônes sémantiques Lucide et cache partagé singleton : Intégration d'un ensemble complet d'icônes Lucide couvrant le code, les documents, les médias, les données, les configurations et les archives (Fixes #166, #176) ; mise en œuvre d'un cache singleton hautement performant réduisant drastiquement l'empreinte mémoire et CPU lors du défilement rapide dans les dossiers volumineux
+- Refonte modulaire majeure et modernisation de l'architecture : Décomposition complète des modules monolithiques : scission de `fs_model.py` en `fs_entry`, `fs_loaders` et `fs_icons`, séparation de `file_panel.py` en vue tableau, onglets et barre d'onglets, restructuration de `main_window.py` en mixins modulaires et découpage du dialogue de synchronisation (Refs #130, Fixes #165, #175) ; améliore nettement la testabilité et supprime les imports circulaires
+- Renforcement des opérations sur les fichiers et prévention des pertes de données : Sécurisation critique de `CopyMoveWorker`, `StreamCopyWorker`, `ProcessIOEngine`, `NetworkTransferWorker` et du helper privilégié (`elevated_helper`) avec écrasement atomique, déplacement sécurisé des liens symboliques, validation des chemins superposés et gestion robuste des conflits (Fixes #109-#112, #122, #157, #159-#161, #170, #171) ; sauvegarde atomique via fichier temporaire dans l'éditeur, validation des liens 7z/ZIP avant extraction pour prévenir toute fuite de chemin ou crash par écrasement de répertoire (Fixes #164, #174)
+- Interface entièrement asynchrone et optimisation des performances : Chargement différé des dépendances lourdes pour une accélération majeure du démarrage (Fixes #107) ; déport hors du thread GUI du fil d'Ariane, de l'arborescence, du montage VFS et des miniatures afin d'éliminer tout gel de l'interface (Fixes #124, #126, #127, #150, #151) ; annulation en temps réel du calcul de taille (`DirSizeCalculator`) (Fixes #158, #168) et interruption immédiate par Échap des files de transfert et fenêtres de progression (Fixes #163, #173)
+- Cohérence du modèle, persistance de la sélection et sécurité réseau : Conservation rigoureuse de la position du curseur et des sélections lors du tri, du filtrage rapide et du mode plat grâce à l'ancrage par identité d'entité (Fixes #113, #114, #128, #162, #172) ; protection du trousseau contre les écrasements accidentels, mitigation du DoS PBKDF2 et du XSS sur callback OAuth (Fixes #119-#121, #148), vérification stricte de `known_hosts` en SFTP (Fixes #117, #138) et échappement sécurisé des paramètres shell pour les associations de fichiers (Fixes #115, #136)
 
 ## 2.5.0 (2026-11-05)
 

@@ -1,7 +1,15 @@
-CurrentVersion: 2.5.0
+CurrentVersion: 2.6.0
 
 Release Note:
 ===========
+
+## 2.6.0 (2026-11-08)
+
+- Semantische Lucide-Dateitypsymbole & geteilter Singleton-Cache: Einführung eines modernen Lucide-Symbolsatzes für Code, Dokumente, Medien, Konfigurations- und Archivdateien (Fixes #166, #176); ein hocheffizienter Singleton-Cache senkt Speicher- und CPU-Last beim schnellen Scrollen und in riesigen Verzeichnissen drastisch und sorgt für eine flüssige Darstellung
+- Tiefgreifende Modularisierung der Kernarchitektur: Vollständige Entflechtung monolithischer Module: Aufteilung von `fs_model.py` in `fs_entry`, `fs_loaders` und `fs_icons`, Zerlegung von `file_panel.py` in Tabellenansicht, Tabs und Tableiste, Umstrukturierung von `main_window.py` in modulare Mixins sowie Entkopplung des Verzeichnissynchronisations-Dialogs (Refs #130, Fixes #165, #175); beseitigt zirkuläre Importe und verbessert die Testbarkeit nachhaltig
+- Umfassender Schutz für Dateioperationen und Datenintegrität: Härtung von `CopyMoveWorker`, `StreamCopyWorker`, `ProcessIOEngine`, `NetworkTransferWorker` und `elevated_helper` durch atomares Überschreiben, Datenverlustschutz beim Verschieben von Symlinks, Pfadüberschneidungsprüfungen und Ordnerkonfliktschutz (Fixes #109-#112, #122, #157, #159-#161, #170, #171); sicheres Speichern im Texteditor über temporäre Dateien, Validierung von 7z/ZIP-Symlinks gegen Pfadüberläufe und Vermeidung von Abstürzen durch Überschreiben von Ordnern (Fixes #164, #174)
+- Vollständig asynchrone UI-Reaktionsfähigkeit & Leistungsoptimierung: Deutlich reduzierter Startaufwand durch verzögertes Laden schwerer Abhängigkeiten (Fixes #107); Breadcrumbs, Verzeichnisbaum-Ladevorgänge, VFS-Mounts und Thumbnail-Generierung wurden vollständig aus dem GUI-Thread ausgelagert (Fixes #124, #126, #127, #150, #151); `DirSizeCalculator` unterstützt jetzt sauberen Abbruch (Fixes #158, #168), und Übertragungswarteschlangen können per Esc sofort abgebrochen werden (Fixes #163, #173)
+- Modellkonsistenz, Beibehaltung der Auswahl & Sicherheitsmaßnahmen: Zuverlässige Erhaltung von Cursorposition und Mehrfachauswahl über Sortierung, Schnellfilter und Flachansicht hinweg anhand fester Objektidentitäten (Fixes #113, #114, #128, #162, #172); Härtung des Anmeldeinformationsspeichers, Schutz vor PBKDF2-DoS und OAuth-Callback-XSS (Fixes #119-#121, #148), strikte Prüfung von `known_hosts` bei SFTP-Verbindungen (Fixes #117, #138) sowie sicheres Shell-Escaping für Dateiverknüpfungen (Fixes #115, #136)
 
 ## 2.5.0 (2026-11-05)
 

@@ -1,7 +1,15 @@
-CurrentVersion: 2.5.0
+CurrentVersion: 2.6.0
 
 Release Note:
 ===========
+
+## 2.6.0 (2026-11-08)
+
+- Iconos semánticos de tipos de archivo Lucide y caché singleton compartida: Incorporación de un nuevo y pulido sistema de iconos Lucide que abarca código fuente, documentos, multimedia, datos, configuraciones y archivos comprimidos (Fixes #166, #176); implementación de una caché singleton altamente eficiente que reduce de forma drástica el consumo de CPU y memoria durante desplazamientos rápidos y en carpetas con decenas de miles de elementos
+- Modularización profunda del núcleo y modernización arquitectónica: Descomposición integral de módulos monolíticos: división de `fs_model.py` en `fs_entry`, `fs_loaders` y `fs_icons`, separación de `file_panel.py` en vista de tabla, pestañas y barra de pestañas, reestructuración de `main_window.py` en mixins modulares y partición del diálogo de sincronización de directorios (Refs #130, Fixes #165, #175); suprime importaciones circulares y eleva drásticamente la cobertura de pruebas
+- Fortalecimiento exhaustivo de operaciones de archivos y prevención de pérdida de datos: Protección integral en `CopyMoveWorker`, `StreamCopyWorker`, `ProcessIOEngine`, `NetworkTransferWorker` y el proceso asistente de privilegios (`elevated_helper`) mediante sobreescritura atómica, movimiento seguro de enlaces simbólicos, comprobación de solapamiento de rutas y control de conflictos de carpetas (Fixes #109-#112, #122, #157, #159-#161, #170, #171); guardado atómico mediante archivo temporal en el editor de texto y validación de enlaces 7z/ZIP antes de descomprimir para evitar escapes de ruta y caídas por sobreescritura de carpetas (Fixes #164, #174)
+- Interfaz completamente asíncrona y optimización de rendimiento en escenarios exigentes: Aceleración del arranque del sistema gracias a la carga diferida de dependencias pesadas (Fixes #107); traslado fuera del hilo principal de la ruta de navegación, expansión del árbol, montaje de VFS y generación de miniaturas, erradicando congelaciones de la interfaz (Fixes #124, #126, #127, #150, #151); cancelación inmediata del cálculo de tamaños (`DirSizeCalculator`) (Fixes #158, #168) e interrupción instantánea con la tecla Esc en colas de transferencia y ventanas de progreso (Fixes #163, #173)
+- Fidelidad del modelo, conservación de selecciones y seguridad de red y credenciales: Preservación fiel del cursor y elementos seleccionados durante ordenación, filtrado rápido y vista plana gracias al anclaje por identidad de entidad (Fixes #113, #114, #128, #162, #172); blindaje del almacén de credenciales contra sobreescrituras en blanco, mitigación de DoS en PBKDF2 y XSS en respuestas OAuth (Fixes #119-#121, #148), comprobación estricta de claves públicas `known_hosts` en SFTP (Fixes #117, #138) y escape riguroso de comandos en asociaciones de archivos (Fixes #115, #136)
 
 ## 2.5.0 (2026-11-05)
 

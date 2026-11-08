@@ -16958,3 +16958,19 @@ msgstr ""
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr ""
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr ""

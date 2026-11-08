@@ -15016,3 +15016,19 @@ msgstr "Seleziona per consentire ad ATBCmder di accedere a questa unità cloud."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "L'accesso a %s non è stato concesso."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Sblocca scheda"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Blocca questa scheda"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Bloccata, ma con cambio cartella consentito"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Questa scheda è bloccata; non è possibile cambiare cartella."

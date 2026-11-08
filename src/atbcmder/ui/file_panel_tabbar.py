@@ -56,7 +56,15 @@ class ATBTabBar(QTabBar):
                 panel.close_tab(tab_idx)
                 event.accept()
                 return
+        reclick = (
+            panel is not None
+            and event.button() == Qt.MouseButton.LeftButton
+            and self.tabAt(event.position().toPoint() if hasattr(event, "position") else event.pos()) == self.currentIndex()
+        )
         super().mousePressEvent(event)
+        if reclick:
+            # Re-clicking the active "Locked, but directory changes allowed" tab returns to its lock path.
+            panel.revert_tab_to_base()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         panel = self._get_panel()

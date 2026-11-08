@@ -14851,3 +14851,19 @@ msgstr "Изаберите да бисте програму ATBCmder дозво�
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Приступ за %s није одобрен."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Откључај картицу"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Закључај ову картицу"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Закључана, али је промена фасцикле дозвољена"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Картица је закључана; промена фасцикле није дозвољена."

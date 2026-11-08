@@ -14556,3 +14556,19 @@ msgstr "選擇此項即可授權 ATBCmder 存取此雲端硬碟。"
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "未獲得 %s 的存取權限。"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "解除鎖定此分頁"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "鎖定此分頁"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "鎖定此分頁(可變更資料夾)"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "此分頁已鎖定，無法切換資料夾。"

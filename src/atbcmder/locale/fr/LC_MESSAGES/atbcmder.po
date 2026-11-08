@@ -15090,3 +15090,19 @@ msgstr "Sélectionnez pour autoriser ATBCmder à accéder à ce lecteur cloud."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "L'accès à %s n'a pas été accordé."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Déverrouiller l'onglet"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Verrouiller cet onglet"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Verrouillé, mais changement de dossier autorisé"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Cet onglet est verrouillé ; impossible de changer de dossier."

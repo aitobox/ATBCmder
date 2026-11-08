@@ -82,7 +82,11 @@ class PanelCommandsMixin:
             self.active_panel.current_model().navigate_parent()
 
     def cmd_ChangeDirToRoot(self) -> None:
-        self.cmd_ChangeDir("/")
+        panel = self.active_panel
+        if panel and hasattr(panel, "change_dir_to_root"):
+            panel.change_dir_to_root()
+        else:
+            self.cmd_ChangeDir("/")
 
     def cmd_Open(self) -> None:
         model = self.active_panel.current_model()
@@ -399,38 +403,27 @@ class PanelCommandsMixin:
             for tab in source.tabs:
                 dest.add_tab(tab.model.current_path)
 
+    def _set_current_tab_lock_mode(self, mode: str) -> None:
+        panel = self.active_panel
+        if panel is None or panel.current_tab() is None:
+            return
+        if hasattr(panel, "set_tab_lock_mode"):
+            panel.set_tab_lock_mode(panel.tab_widget.currentIndex(), mode)
+        else:
+            panel.current_tab().lock_mode = mode
+
     def cmd_SetTabOptionNormal(self) -> None:
         """Unlock current tab — normal navigation mode."""
-        panel = self.active_panel
-        tab = panel.current_tab()
-        if tab:
-            tab.lock_mode = "normal"
-            if hasattr(panel, "update_tab_titles"):
-                panel.update_tab_titles()
+        self._set_current_tab_lock_mode("normal")
 
     def cmd_SetTabOptionLock(self) -> None:
-        """Lock current tab — allow navigation but path cannot be changed."""
-        panel = self.active_panel
-        tab = panel.current_tab()
-        if tab:
-            tab.lock_mode = "locked"
-            if hasattr(panel, "update_tab_titles"):
-                panel.update_tab_titles()
+        """Lock current tab — directory changes open in a new adjacent tab."""
+        self._set_current_tab_lock_mode("locked")
 
     def cmd_SetTabOptionLockWithSubdirs(self) -> None:
-        """Lock tab with subdirs — allow subdir navigation, no path change above lock."""
-        panel = self.active_panel
-        tab = panel.current_tab()
-        if tab:
-            tab.lock_mode = "locked_with_subdirs"
-            if hasattr(panel, "update_tab_titles"):
-                panel.update_tab_titles()
+        """Lock current tab, allowing directory changes; the tab resets to its lock path."""
+        self._set_current_tab_lock_mode("locked_with_subdirs")
 
     def cmd_SetTabOptionLockNoNavigation(self) -> None:
-        """Fully lock tab — no navigation at all."""
-        panel = self.active_panel
-        tab = panel.current_tab()
-        if tab:
-            tab.lock_mode = "locked_no_nav"
-            if hasattr(panel, "update_tab_titles"):
-                panel.update_tab_titles()
+        """Fully lock current tab — directory changes are refused."""
+        self._set_current_tab_lock_mode("locked_no_nav")

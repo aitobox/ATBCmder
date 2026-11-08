@@ -14802,3 +14802,19 @@ msgstr "Vel for å gje ATBCmder tilgang til denne skystasjonen."
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Tilgang til %s vart ikkje gjeven."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Lås opp fana"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Lås denne fana"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Låst, men mappebyte er tillate"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Fana er låst; mappebyte er slått av."

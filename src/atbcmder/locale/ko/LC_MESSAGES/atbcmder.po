@@ -14507,3 +14507,19 @@ msgstr "선택하면 ATBCmder에 이 클라우드 드라이브에 대한 접근 
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "%s에 대한 접근 권한이 부여되지 않았습니다."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "탭 잠금 해제"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "이 탭 잠그기"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "잠금 (폴더 이동 허용)"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "이 탭은 잠겨 있어 폴더를 이동할 수 없습니다."

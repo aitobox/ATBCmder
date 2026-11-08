@@ -14952,3 +14952,19 @@ msgstr "Изберете, за да дадете на ATBCmder достъп до
 #: src/atbcmder/ui/file_panel.py
 msgid "Access to %s was not granted."
 msgstr "Достъпът до %s не беше разрешен."
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Unlock tab"
+msgstr "Отключване на раздела"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Lock this tab"
+msgstr "Заключване на този раздел"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "Locked, but directory changes allowed"
+msgstr "Заключен, но смяната на папката е разрешена"
+
+#: src/atbcmder/ui/file_panel.py
+msgid "This tab is locked; directory changes are disabled."
+msgstr "Разделът е заключен; смяната на папката е забранена."

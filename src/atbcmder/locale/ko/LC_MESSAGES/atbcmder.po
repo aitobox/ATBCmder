@@ -14591,3 +14591,15 @@ msgstr "중국어 병음 약어 검색 사용 (예: 'gz'로 '工作'/'工资' �
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "어느 한자 위치에서든 병음 머리글자나 전체 병음으로 중국어 이름을 찾습니다. 예: 'gz'로 '2024工作总结.docx' 찾기"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "트랙패드 탐색"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "두 손가락으로 왼쪽/오른쪽으로 쓸어 폴더 기록에서 뒤로/앞으로 이동"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Option+왼쪽 / Option+오른쪽과 같습니다. 세로 스크롤에는 영향을 주지 않습니다."

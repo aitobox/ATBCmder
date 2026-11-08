@@ -23,6 +23,7 @@ from .delegates import (
     safe_hide_tooltip,
 )
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
+from .trackpad_navigation import BACK, TrackpadNavigationFilter
 from ..core.theme_manager import ThemeManager
 
 
@@ -37,6 +38,16 @@ class FileTableView(QTableView):
     drop_requested = Signal(list, str, Qt.DropAction)
     quick_search_triggered = Signal(str)
     active_item_changed = Signal(str)
+
+    def _on_trackpad_navigate(self, direction: str) -> None:
+        """Run the history command matching a detected trackpad swipe."""
+        window = self.window()
+        if hasattr(window, "execute_command"):
+            # History commands act on the active panel; focusing this view first
+            # makes the panel under the cursor active (same as clicking it).
+            if not self.hasFocus():
+                self.setFocus(Qt.FocusReason.MouseFocusReason)
+            window.execute_command("cm_ViewHistoryPrev" if direction == BACK else "cm_ViewHistoryNext")
 
     def focusNextPrevChild(self, next: bool) -> bool:
         """Prevent Qt from swallowing Tab for widget focus navigation."""
@@ -138,6 +149,15 @@ class FileTableView(QTableView):
 
         self._is_background_click = False
         self._anchor_row = -1
+
+        # Two-finger horizontal trackpad swipe -> directory history (issue #185).
+        # The option is read per event so toggling it applies without a restart.
+        self._trackpad_filter = TrackpadNavigationFilter(
+            self._on_trackpad_navigate,
+            lambda: bool(self._cfg.get("view", "trackpad_swipe_navigation", default=False)),
+            self,
+        )
+        self.viewport().installEventFilter(self._trackpad_filter)
         self._rubber_band: QRubberBand | None = None
         self._rubberband_active = False
         self._rubberband_origin = QPoint()

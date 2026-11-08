@@ -14640,3 +14640,15 @@ msgstr "啟用中文拼音縮寫檢索（如輸入 gz 比對「工作」「工�
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "從任意漢字處依拼音首字母或全拼比對中文名稱，例如輸入 gz 即可找到「2024工作总结.docx」"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "觸控式軌跡板導覽"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "雙指向左/右滑動，在檔案夾歷程中返回/前進"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "等同於 Option+← / Option+→，不影響上下捲動。"

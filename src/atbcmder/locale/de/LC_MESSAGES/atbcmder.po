@@ -15178,3 +15178,15 @@ msgstr "Suche nach chinesischen Pinyin-Abkürzungen aktivieren (z. B. „gz“ f
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Chinesische Namen über Pinyin-Anfangsbuchstaben oder vollständiges Pinyin ab jedem chinesischen Zeichen finden, z. B. findet „gz“ „2024工作总结.docx“"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Trackpad-Navigation"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Mit zwei Fingern nach links/rechts wischen, um im Ordnerverlauf zurück/vorwärts zu gehen"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Entspricht Wahltaste+Links / Wahltaste+Rechts. Vertikales Scrollen bleibt unverändert."

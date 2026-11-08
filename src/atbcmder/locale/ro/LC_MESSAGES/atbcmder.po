@@ -15025,3 +15025,15 @@ msgstr "Activează căutarea după abrevieri pinyin chinezești (de ex. „gz”
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Potrivește numele chinezești după inițialele sau pinyinul complet de la orice caracter chinezesc, de ex. „gz” găsește „2024工作总结.docx”"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigare cu trackpadul"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Glisați cu două degete la stânga/dreapta pentru a merge înapoi/înainte în istoricul dosarelor"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Echivalent cu Option+Stânga / Option+Dreapta. Derularea verticală nu este afectată."

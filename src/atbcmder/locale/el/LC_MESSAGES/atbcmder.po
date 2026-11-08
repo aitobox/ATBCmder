@@ -15127,3 +15127,15 @@ msgstr "Ενεργοποίηση αναζήτησης με συντομογρα�
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Αντιστοίχιση κινεζικών ονομάτων με τα αρχικά ή το πλήρες πινγίν από οποιονδήποτε κινεζικό χαρακτήρα, π.χ. το «gz» βρίσκει το «2024工作总结.docx»"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Πλοήγηση με επιφάνεια αφής"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Σαρώστε με δύο δάχτυλα αριστερά/δεξιά για μετάβαση πίσω/μπροστά στο ιστορικό φακέλων"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Ισοδυναμεί με Option+Αριστερά / Option+Δεξιά. Η κατακόρυφη κύλιση δεν επηρεάζεται."

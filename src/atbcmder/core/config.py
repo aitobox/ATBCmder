@@ -141,6 +141,7 @@ _DEFAULTS: dict[str, Any] = {
         "datetime_format_sync": "%Y.%m.%d %H:%M:%S",
         "show_color_tags": False,
         "color_tag_sync_interval_ms": 30000,
+        "trackpad_swipe_navigation": False,
     },
     "operations": {
         "confirm_delete": True,

@@ -14935,3 +14935,15 @@ msgstr "Омогући претрагу по скраћеницама кинес
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Проналази кинеска имена по почетним словима или целом пинјину од било ког кинеског знака, нпр. „gz“ проналази „2024工作总结.docx“"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Навигација додирном таблом"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Превуците са два прста улево/удесно за назад/напред кроз историју фасцикли"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Исто као Option+Лево / Option+Десно. Усправно померање није захваћено."

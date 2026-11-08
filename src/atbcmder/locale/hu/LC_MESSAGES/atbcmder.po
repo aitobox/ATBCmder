@@ -15013,3 +15013,15 @@ msgstr "Kínai pinjin rövidítéses keresés engedélyezése (pl. „gz” a �
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Kínai nevek egyeztetése a pinjin kezdőbetűk vagy a teljes pinjin alapján bármely kínai írásjegytől kezdve, pl. a „gz” megtalálja a „2024工作总结.docx” fájlt"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navigálás érintőpaddal"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Két ujjal balra/jobbra húzva vissza-/előrelép a mappaelőzményekben"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Megfelel az Option+Bal / Option+Jobb billentyűknek. A függőleges görgetést nem érinti."

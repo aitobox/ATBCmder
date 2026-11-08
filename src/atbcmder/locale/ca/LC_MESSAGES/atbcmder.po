@@ -15054,3 +15054,15 @@ msgstr "Activa la cerca per abreviatures de pinyin xinès (p. ex. «gz» per a �
 #: src/atbcmder/ui/options/page_quicksearch.py
 msgid "Match Chinese names by pinyin initials or full pinyin starting at any Chinese character, e.g. 'gz' finds '2024工作总结.docx'"
 msgstr "Fa coincidir noms xinesos per les inicials o el pinyin complet a partir de qualsevol caràcter xinès; p. ex. «gz» troba «2024工作总结.docx»"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Trackpad Navigation"
+msgstr "Navegació amb el ratolí tàctil"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Swipe left/right with two fingers to go back/forward in folder history"
+msgstr "Llisqueu amb dos dits a l'esquerra/dreta per anar enrere/endavant a l'historial de carpetes"
+
+#: src/atbcmder/ui/options/page_fileview.py
+msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
+msgstr "Equival a Option+Esquerra / Option+Dreta. El desplaçament vertical no es veu afectat."

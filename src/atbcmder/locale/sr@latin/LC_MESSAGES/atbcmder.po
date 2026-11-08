@@ -14867,3 +14867,7 @@ msgstr "Naredba je upisana u terminal. Pritisnite Return da je izvršite."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Pritisnite strelicu nagore, pa Return da izvršite naredbu."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Otvaraj nove kartice pored trenutne"

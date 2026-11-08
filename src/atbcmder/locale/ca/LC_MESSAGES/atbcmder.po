@@ -14994,3 +14994,7 @@ msgstr "L'ordre s'ha escrit al terminal. Premeu Retorn per executar-la."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Premeu la fletxa amunt i després Retorn per executar l'ordre."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Obre les pestanyes noves al costat de l'actual"

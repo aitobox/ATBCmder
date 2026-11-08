@@ -15067,3 +15067,7 @@ msgstr "Η εντολή γράφτηκε στο τερματικό. Πατήστ
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Πατήστε το πάνω βέλος και μετά Return για να εκτελέσετε την εντολή."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Άνοιγμα νέων καρτελών δίπλα στην τρέχουσα"

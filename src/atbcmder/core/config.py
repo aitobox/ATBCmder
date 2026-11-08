@@ -316,6 +316,7 @@ _DEFAULTS: dict[str, Any] = {
         "activate_panel_on_click": True,
         "close_on_doubleclick": True,
         "reuse_tab_when_possible": True,
+        "open_new_near_current": True,
         "show_asterisk_for_locked": True,
         "limit": 32,
         "position": "top",

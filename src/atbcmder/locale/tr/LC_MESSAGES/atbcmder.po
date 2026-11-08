@@ -14886,3 +14886,7 @@ msgstr "Komut Terminal'e yazıldı. Çalıştırmak için Return tuşuna basın.
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Komutu çalıştırmak için Yukarı Ok'a, ardından Return tuşuna basın."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Yeni sekmeleri geçerli sekmenin yanında aç"

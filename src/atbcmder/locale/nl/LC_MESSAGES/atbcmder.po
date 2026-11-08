@@ -14992,3 +14992,7 @@ msgstr "Opdracht staat klaar in Terminal. Druk op Return om hem uit te voeren."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Druk op pijl-omhoog en dan op Return om de opdracht uit te voeren."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Nieuwe tabbladen naast het huidige tabblad openen"

@@ -14976,3 +14976,7 @@ msgstr "Командата е въведена в терминала. Натис
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Натиснете стрелка нагоре, след това Return, за да изпълните командата."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Отваряне на новите раздели до текущия"

@@ -14909,3 +14909,7 @@ msgstr "Каманда ўстаўлена ў тэрмінал. Націсніц�
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Націсніце стрэлку ўверх, потым Return, каб выканаць каманду."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Адкрываць новыя ўкладкі побач з бягучай"

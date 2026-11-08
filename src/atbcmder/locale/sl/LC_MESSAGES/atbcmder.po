@@ -14889,3 +14889,7 @@ msgstr "Ukaz je vpisan v terminal. Pritisnite Return, da ga zaženete."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Pritisnite puščico gor in nato Return, da zaženete ukaz."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Odpri nove zavihke ob trenutnem zavihku"

@@ -14953,3 +14953,7 @@ msgstr "A parancs bekerült a terminálba. Futtatásához nyomja meg a Return bi
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Nyomja meg a fel nyilat, majd a Return billentyűt a parancs futtatásához."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Új lapok megnyitása az aktuális lap mellett"

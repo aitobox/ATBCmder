@@ -50,6 +50,10 @@ class TabsPage(BaseOptionsPage):
         self._reuse_check.toggled.connect(self.mark_dirty)
         behavior_form.addRow(self._reuse_check)
 
+        self._open_near_current_check = QCheckBox()
+        self._open_near_current_check.toggled.connect(self.mark_dirty)
+        behavior_form.addRow(self._open_near_current_check)
+
         self._asterisk_check = QCheckBox()
         self._asterisk_check.toggled.connect(self.mark_dirty)
         behavior_form.addRow(self._asterisk_check)
@@ -89,6 +93,7 @@ class TabsPage(BaseOptionsPage):
         self._activate_on_click_check.setText(tr("Activate panel on tab click"))
         self._close_on_dblclick_check.setText(tr("Close tab on double-click"))
         self._reuse_check.setText(tr("Reuse existing tab when possible"))
+        self._open_near_current_check.setText(tr("Open new tabs next to the current tab"))
         self._asterisk_check.setText(tr("Show asterisk (*) for locked tabs"))
 
         self._appear_group.setTitle(tr("Tab Appearance"))
@@ -132,6 +137,7 @@ class TabsPage(BaseOptionsPage):
         self._activate_on_click_check.setChecked(cfg.get("tabs", "activate_panel_on_click", default=True))
         self._close_on_dblclick_check.setChecked(cfg.get("tabs", "close_on_doubleclick", default=True))
         self._reuse_check.setChecked(cfg.get("tabs", "reuse_tab_when_possible", default=True))
+        self._open_near_current_check.setChecked(cfg.get("tabs", "open_new_near_current", default=True))
         self._asterisk_check.setChecked(cfg.get("tabs", "show_asterisk_for_locked", default=True))
         self._limit_spin.setValue(cfg.get("tabs", "limit", default=32))
 
@@ -155,6 +161,7 @@ class TabsPage(BaseOptionsPage):
         cfg.set("tabs", "activate_panel_on_click", self._activate_on_click_check.isChecked())
         cfg.set("tabs", "close_on_doubleclick", self._close_on_dblclick_check.isChecked())
         cfg.set("tabs", "reuse_tab_when_possible", self._reuse_check.isChecked())
+        cfg.set("tabs", "open_new_near_current", self._open_near_current_check.isChecked())
         cfg.set("tabs", "show_asterisk_for_locked", self._asterisk_check.isChecked())
         cfg.set("tabs", "limit", self._limit_spin.value())
         cfg.set("tabs", "position", self._position_combo.currentData())

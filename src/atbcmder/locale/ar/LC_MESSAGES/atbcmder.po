@@ -12011,3 +12011,7 @@ msgstr "تمت كتابة الأمر في الطرفية. اضغط Return لتن
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "اضغط السهم لأعلى ثم Return لتنفيذ الأمر."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "فتح علامات التبويب الجديدة بجوار علامة التبويب الحالية"

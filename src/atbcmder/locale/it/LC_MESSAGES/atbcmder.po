@@ -15040,3 +15040,7 @@ msgstr "Comando inserito nel Terminale. Premi Invio per eseguirlo."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Premi Freccia su e poi Invio per eseguire il comando."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Apri le nuove schede accanto a quella corrente"

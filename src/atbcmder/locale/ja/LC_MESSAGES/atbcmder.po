@@ -14543,3 +14543,7 @@ msgstr "コマンドをターミナルに入力しました。Return キーで�
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "上矢印キーを押してから Return キーで実行します。"
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "新しいタブを現在のタブの隣に開く"

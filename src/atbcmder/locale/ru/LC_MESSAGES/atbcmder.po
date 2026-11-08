@@ -14982,3 +14982,7 @@ msgstr "Команда вставлена в терминал. Нажмите Re
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Нажмите стрелку вверх, затем Return, чтобы выполнить команду."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Открывать новые вкладки рядом с текущей"

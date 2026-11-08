@@ -15064,3 +15064,7 @@ msgstr "Orden escrita en el terminal. Pulse Intro para ejecutarla."
 #: src/atbcmder/platform/terminal.py
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr "Pulse la flecha arriba y luego Intro para ejecutar la orden."
+
+#: src/atbcmder/ui/options/page_tabs.py
+msgid "Open new tabs next to the current tab"
+msgstr "Abrir las pestañas nuevas junto a la actual"

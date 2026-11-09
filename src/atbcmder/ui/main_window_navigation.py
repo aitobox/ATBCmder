@@ -10,7 +10,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
 
 from ..core.theme_manager import ThemeManager
@@ -402,6 +402,15 @@ class NavigationMixin:
             getattr(self, method_name)(*args)
 
     def _execute_cmd(self) -> None:
+        if getattr(self, "_executing_cmd", False):
+            return
+        self._executing_cmd = True
+        try:
+            self._do_execute_cmd()
+        finally:
+            self._executing_cmd = False
+
+    def _do_execute_cmd(self) -> None:
         if self._semantic_input_active and self._semantic_completion.candidates:
             candidate = self._semantic_completion.current_candidate()
             if candidate is not None:
@@ -475,7 +484,7 @@ class NavigationMixin:
                 try:
                     reg.execute(cmd)
                     self.cmd_edit.clear()
-                    self._return_focus_to_panel()
+                    QTimer.singleShot(0, self._return_focus_to_panel)
                     return
                 except Exception as e:
                     QMessageBox.critical(self, tr("Error Running Command"), str(e))
@@ -507,7 +516,7 @@ class NavigationMixin:
                 self.cmd_edit.clear()
                 self._semantic_completion.hide()
                 self._semantic_candidate = None
-                self._return_focus_to_panel()
+                QTimer.singleShot(0, self._return_focus_to_panel)
             else:
                 self._show_panel_message(safe_tr("cd: directory not found: %s", dest), 3000)
             return
@@ -536,8 +545,10 @@ class NavigationMixin:
                     f"{hint_msg} {prefill_msg}" if hint_msg else prefill_msg, 5000
                 )
             self.cmd_edit.clear()
-            # Issue #5: return keyboard focus to the active file panel immediately
-            self._return_focus_to_panel()
+            # Issue #5: return keyboard focus to the active file panel immediately.
+            # Defer slightly so the Return keypress event completes and is consumed
+            # on cmd_edit before focus transfers to the panel.
+            QTimer.singleShot(0, self._return_focus_to_panel)
         except Exception as e:
             QMessageBox.critical(self, tr("Error Running Command"), str(e))
 

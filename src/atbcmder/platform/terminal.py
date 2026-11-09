@@ -145,10 +145,10 @@ def _looks_like_cd_only(cmd: str) -> tuple[bool, str]:
 def resolve_terminal_auto_execute(value: object = None) -> bool:
     """Resolve the ``tools/terminal_auto_execute`` setting.
 
-    Unset / ``"auto"`` means: run immediately, except in sandboxed App Store
-    builds, where the command is only pre-filled for review (issue #183).
+    Unset / ``"auto"`` means: pre-fill on macOS and sandboxed builds (issue #183),
+    auto-execute immediately on non-sandboxed Linux/Windows.
     """
-    return parse_auto_execute(value, is_sandboxed())
+    return parse_auto_execute(value, is_sandboxed(), sys.platform)
 
 
 def open_terminal_and_run(
@@ -270,7 +270,7 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
         try:
             proc = subprocess.Popen(applescript, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
-                res = proc.communicate(timeout=1.5) if hasattr(proc, "communicate") else None
+                res = proc.communicate(timeout=3) if hasattr(proc, "communicate") else None
                 stderr = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else b""
                 if proc.returncode == 0 or not isinstance(proc.returncode, int):
                     return True
@@ -280,20 +280,35 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
                     stderr.decode(errors="replace").strip() if isinstance(stderr, bytes) else str(stderr),
                 )
             except subprocess.TimeoutExpired:
-                if hasattr(proc, "kill"):
-                    proc.kill()
-                logger.warning("iTerm AppleScript timed out, falling back to temp-script method.")
+                # The AppleEvent may still be delivered: never open a second terminal.
+                logger.warning("iTerm AppleScript is still running; not starting a fallback terminal.")
+                return True
         except Exception as e:
             logger.warning("iTerm AppleScript failed (%s), falling back to temp-script method.", e)
         return _open_terminal_macos_tempscript(command, work_dir, app or "iTerm")
 
-    # Terminal.app — primary attempt via AppleScript (fast, no new tab)
+    # Terminal.app — primary attempt via AppleScript.
+    # A cold-started Terminal opens its default window by itself, so a bare
+    # `do script` would add a second shell: reuse that startup window instead.
     applescript = [
         "/usr/bin/osascript",
         "-e", "on run argv",
+        "-e", 'set wasRunning to application "Terminal" is running',
         "-e", 'tell application "Terminal"',
         "-e", "activate",
+        "-e", "if wasRunning then",
         "-e", "do script (item 1 of argv)",
+        "-e", "else",
+        "-e", "repeat 50 times",
+        "-e", "if (count of windows) > 0 then exit repeat",
+        "-e", "delay 0.1",
+        "-e", "end repeat",
+        "-e", "if (count of windows) > 0 then",
+        "-e", "do script (item 1 of argv) in window 1",
+        "-e", "else",
+        "-e", "do script (item 1 of argv)",
+        "-e", "end if",
+        "-e", "end if",
         "-e", "end tell",
         "-e", "end run",
         "--",
@@ -302,7 +317,7 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
     try:
         proc = subprocess.Popen(applescript, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            res = proc.communicate(timeout=1.5) if hasattr(proc, "communicate") else None
+            res = proc.communicate(timeout=3) if hasattr(proc, "communicate") else None
             stderr = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else b""
             if proc.returncode == 0 or not isinstance(proc.returncode, int):
                 return True
@@ -312,11 +327,11 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
                 stderr.decode(errors="replace").strip() if isinstance(stderr, bytes) else str(stderr),
             )
         except subprocess.TimeoutExpired:
-            if hasattr(proc, "kill"):
-                proc.kill()
-            logger.warning(
-                "Terminal.app AppleScript timed out, falling back to temp-script method."
-            )
+            # Still waiting (e.g. on the Automation permission prompt): the
+            # AppleEvent may yet be delivered, so a fallback would open a second
+            # terminal. Leave osascript running and report success.
+            logger.warning("Terminal.app AppleScript is still running; not starting a fallback terminal.")
+            return True
     except Exception as e:
         logger.warning(
             "Terminal.app AppleScript failed (%s), falling back to temp-script method.", e

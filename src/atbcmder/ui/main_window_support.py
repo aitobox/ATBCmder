@@ -71,6 +71,10 @@ class SemanticCommandEdit(QLineEdit):
             self.completion_moved.emit(-1 if event.key() == Qt.Key.Key_Up else 1)
             event.accept()
             return
+        if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            super().keyPressEvent(event)
+            event.accept()
+            return
         super().keyPressEvent(event)
 
 # macOS-specific integrations (gracefully skipped on other platforms)

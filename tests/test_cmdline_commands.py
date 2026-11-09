@@ -292,15 +292,29 @@ def test_sandboxed_shell_command_is_prefilled_not_run(window, temp_dir):
     assert window.cmd_edit.text() == ""
 
 
-def test_unsandboxed_shell_command_runs_immediately(window, temp_dir):
+def test_unsandboxed_shell_command_runs_immediately_on_linux(window, temp_dir):
     with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term, \
          patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("sys.platform", "linux"), \
          patch.object(window, "_show_panel_message") as mock_msg:
         window._semantic_input_active = False
         window.cmd_edit.setText("ls -la")
         window._execute_cmd()
     assert mock_term.call_args.kwargs["auto_execute"] is True
     assert not any("Press Return" in c.args[0] for c in mock_msg.call_args_list)
+
+
+def test_unsandboxed_shell_command_prefills_on_macos(window, temp_dir):
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term, \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("sys.platform", "darwin"), \
+         patch.object(window, "_show_panel_message") as mock_msg:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window._execute_cmd()
+    assert mock_term.call_args.kwargs["auto_execute"] is False
+    shown = [c.args[0] for c in mock_msg.call_args_list]
+    assert any("Press Return" in m for m in shown)
 
 
 def test_terminal_auto_execute_config_override(window, temp_dir):
@@ -327,3 +341,42 @@ def test_prefill_message_keeps_vfs_hint(window, temp_dir):
         window._execute_cmd()
     last = mock_msg.call_args_list[-1].args[0]
     assert last.startswith("VFS-HINT ") and "Press Return" in last
+
+
+def test_cmd_edit_return_event_is_accepted_and_does_not_trigger_cm_open(window, qtbot):
+    """Pressing Return/Enter in cmd_edit must be accepted and never bubble to cm_Open."""
+    from PySide6.QtGui import QKeyEvent
+    from PySide6.QtCore import Qt, QEvent
+    from PySide6.QtWidgets import QApplication
+
+    executed = []
+    orig_exec = window.execute_command
+
+    def track_exec(cmd, *a, **k):
+        executed.append(cmd)
+        return orig_exec(cmd, *a, **k)
+
+    window.execute_command = track_exec
+
+    with patch("atbcmder.platform.terminal.open_terminal_and_run", return_value=True) as mock_term:
+        window._semantic_input_active = False
+        window.cmd_edit.setText("ls -la")
+        window.cmd_edit.setFocus()
+
+        # Simulate Return key press
+        ev = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier)
+        QApplication.sendEvent(window.cmd_edit, ev)
+
+        assert ev.isAccepted() is True
+        assert mock_term.call_count == 1
+        assert "cm_Open" not in executed
+
+        # Simulate Enter key press
+        window.cmd_edit.setText("git status")
+        ev2 = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Enter, Qt.KeyboardModifier.NoModifier)
+        QApplication.sendEvent(window.cmd_edit, ev2)
+
+        assert ev2.isAccepted() is True
+        assert mock_term.call_count == 2
+        assert "cm_Open" not in executed
+

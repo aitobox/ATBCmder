@@ -32,11 +32,13 @@ _TRUE_VALUES = {"1", "true", "yes", "on"}
 _FALSE_VALUES = {"0", "false", "no", "off"}
 
 
-def parse_auto_execute(value: object, sandboxed: bool) -> bool:
+def parse_auto_execute(value: object, sandboxed: bool, platform: str = "") -> bool:
     """Resolve the ``tools/terminal_auto_execute`` setting.
 
     Booleans and common true/false strings are honoured; anything else
-    (``None``, ``""``, ``"auto"``) means: auto-execute unless sandboxed.
+    (``None``, ``""``, ``"auto"``) defaults to False on macOS (darwin) or
+    when sandboxed (pre-filling the command for review before running),
+    and True on non-sandboxed Linux/Windows.
     """
     if isinstance(value, bool):
         return value
@@ -48,7 +50,11 @@ def parse_auto_execute(value: object, sandboxed: bool) -> bool:
             return True
         if text in _FALSE_VALUES:
             return False
-    return not sandboxed
+    import sys
+    plat = platform or sys.platform
+    if sandboxed or plat == "darwin":
+        return False
+    return True
 
 
 def _zshenv(tmp_q: str) -> str:
@@ -59,6 +65,11 @@ def _zshenv(tmp_q: str) -> str:
         '[[ -f "${ZDOTDIR:-$HOME}/.zshenv" ]] && source "${ZDOTDIR:-$HOME}/.zshenv"',
         "__atb_zdotdir_set=${+ZDOTDIR}",
         "__atb_zdotdir=${ZDOTDIR-}",
+        # macOS /etc/zshrc_Apple_Terminal binds per-session history to ${ZDOTDIR:-$HOME}/.zsh_sessions.
+        # Disable it during /etc/zshrc so it never binds to our temp ZDOTDIR (which is deleted at startup).
+        "__atb_ssd_set=${+SHELL_SESSIONS_DISABLE}",
+        "__atb_ssd=${SHELL_SESSIONS_DISABLE-}",
+        "export SHELL_SESSIONS_DISABLE=1",
         # Keep our directory so zsh reads the .zshrc below.
         f"ZDOTDIR={tmp_q}",
         "",
@@ -71,7 +82,17 @@ def _zshrc(tmp_q: str) -> str:
         "# ATBCmder pre-fill bootstrap: restore ZDOTDIR, load the user's .zshrc, pre-fill.",
         "if (( __atb_zdotdir_set )); then ZDOTDIR=$__atb_zdotdir; else unset ZDOTDIR; fi",
         "unset __atb_zdotdir __atb_zdotdir_set",
+        # Restore user's real HISTFILE (in case /etc/zshrc set it to temp ZDOTDIR)
+        '[[ -n "$HISTFILE" && "$HISTFILE" == *atbcmder-prefill* ]] && HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"',
+        # Restore user's SHELL_SESSIONS_DISABLE setting
+        "if (( __atb_ssd_set )); then SHELL_SESSIONS_DISABLE=$__atb_ssd; else unset SHELL_SESSIONS_DISABLE; fi",
+        "unset __atb_ssd __atb_ssd_set",
         '[[ -f "${ZDOTDIR:-$HOME}/.zshrc" ]] && source "${ZDOTDIR:-$HOME}/.zshrc"',
+        # If running in Apple Terminal and session resume is not disabled, initialize it now
+        # against the user's real home directory so .historynew and session state live there.
+        'if [[ -z ${SHELL_SESSIONS_DISABLE-} && ${TERM_PROGRAM-} == "Apple_Terminal" && -r "/etc/zshrc_Apple_Terminal" ]]; then',
+        '  source "/etc/zshrc_Apple_Terminal"',
+        "fi",
         f"print -rz -- \"$(<{tmp_q}/{cmd_q})\"",
         f"command rm -rf -- {tmp_q}",
         "",

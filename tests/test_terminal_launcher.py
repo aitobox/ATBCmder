@@ -229,19 +229,35 @@ def test_open_terminal_macos_applescript_nonzero_exit_fallback():
         assert mock_temp.called
 
 
-def test_open_terminal_macos_applescript_timeout_fallback():
-    """When osascript hangs or times out, kill proc and fall back to tempscript."""
+def test_open_terminal_macos_applescript_timeout_does_not_open_second_terminal():
+    """A slow osascript (cold start / Automation prompt) may still deliver its
+    AppleEvent, so a timeout must NOT fall back to a second terminal window."""
     import subprocess
     mock_proc = MagicMock()
     mock_proc.communicate.side_effect = subprocess.TimeoutExpired(cmd="osascript", timeout=1.5)
 
     with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
          patch("subprocess.Popen", return_value=mock_proc), \
          patch("atbcmder.platform.terminal._open_terminal_macos_tempscript", return_value=True) as mock_temp:
         result = open_terminal_and_run("git status", "/tmp", "Terminal")
         assert result is True
-        assert mock_proc.kill.called
-        assert mock_temp.called
+        assert not mock_proc.kill.called
+        assert not mock_temp.called
+
+
+def test_terminal_applescript_reuses_startup_window_on_cold_start():
+    """Launching Terminal opens a default window; the command must run in it
+    instead of in an extra `do script` window (two shells)."""
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("subprocess.Popen") as mock_popen:
+        mock_popen.return_value.returncode = 0
+        mock_popen.return_value.communicate.return_value = (b"", b"")
+        open_terminal_and_run("echo hi", "/tmp", "")
+        script = " ".join(mock_popen.call_args[0][0])
+        assert 'application "Terminal" is running' in script
+        assert "in window 1" in script
 
 
 def test_open_terminal_and_run_spaces_in_work_dir():
@@ -275,31 +291,41 @@ from atbcmder.platform.terminal_prefill import (
 
 
 @pytest.mark.parametrize(
-    "value, sandboxed, expected",
+    "value, sandboxed, platform, expected",
     [
-        (None, False, True),
-        (None, True, False),
-        ("auto", True, False),
-        ("", False, True),
-        ("garbage", True, False),
-        (True, True, True),
-        (False, False, False),
-        ("true", True, True),
-        ("No", False, False),
-        ("0", False, False),
-        (1, True, True),
+        (None, False, "linux", True),
+        (None, False, "darwin", False),
+        (None, True, "linux", False),
+        (None, True, "darwin", False),
+        ("auto", True, "linux", False),
+        ("auto", False, "darwin", False),
+        ("auto", False, "linux", True),
+        ("", False, "linux", True),
+        ("", False, "darwin", False),
+        ("garbage", True, "linux", False),
+        ("garbage", False, "darwin", False),
+        (True, True, "darwin", True),
+        (False, False, "linux", False),
+        ("true", True, "darwin", True),
+        ("No", False, "linux", False),
+        ("0", False, "darwin", False),
+        (1, True, "darwin", True),
     ],
 )
-def test_parse_auto_execute(value, sandboxed, expected):
-    assert parse_auto_execute(value, sandboxed) is expected
+def test_parse_auto_execute(value, sandboxed, platform, expected):
+    assert parse_auto_execute(value, sandboxed, platform) is expected
 
 
 def test_resolve_terminal_auto_execute_follows_sandbox():
     with patch("atbcmder.platform.terminal.is_sandboxed", return_value=True):
         assert resolve_terminal_auto_execute("auto") is False
         assert resolve_terminal_auto_execute("true") is True
-    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=False):
+    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("sys.platform", "linux"):
         assert resolve_terminal_auto_execute(None) is True
+    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("sys.platform", "darwin"):
+        assert resolve_terminal_auto_execute(None) is False
 
 
 def test_build_prefill_launcher_contents(tmp_path):
@@ -318,8 +344,10 @@ def test_build_prefill_launcher_contents(tmp_path):
         zshrc = open(os.path.join(tmp_dir, ".zshrc"), encoding="utf-8").read()
         assert "print -rz --" in zshrc
         assert 'source "${ZDOTDIR:-$HOME}/.zshrc"' in zshrc
+        assert "zshrc_Apple_Terminal" in zshrc
         zshenv = open(os.path.join(tmp_dir, ".zshenv"), encoding="utf-8").read()
         assert ".zshenv" in zshenv and "ZDOTDIR=" in zshenv
+        assert "SHELL_SESSIONS_DISABLE=1" in zshenv
         bashrc = open(os.path.join(tmp_dir, "bashrc"), encoding="utf-8").read()
         assert "read -r -e -i" in bashrc and "history -s" in bashrc
     finally:
@@ -388,11 +416,19 @@ def test_prefill_zsh_waits_for_return(tmp_path):
     command = """printf '%s|%s' "$PWD" "$ATB_USER_RC" > 'out 文件.txt'"""
     launcher = build_prefill_launcher(command, str(work_dir), "HINT")
     env = {k: v for k, v in os.environ.items() if k != "ZDOTDIR"}
-    env.update(HOME=str(home), SHELL="/bin/zsh", TERM="xterm")
+    env.update(
+        HOME=str(home),
+        SHELL="/bin/zsh",
+        TERM="xterm",
+        TERM_PROGRAM="Apple_Terminal",
+        TERM_SESSION_ID="TEST-APPLE-TERM",
+    )
 
     pid, fd = pty.fork()
     if pid == 0:  # pragma: no cover - child process
         os.execve("/bin/bash", ["/bin/bash", launcher], env)
+
+    captured = bytearray()
 
     def pump(seconds: float) -> None:
         end = time.time() + seconds
@@ -400,7 +436,9 @@ def test_prefill_zsh_waits_for_return(tmp_path):
             ready, _, _ = select.select([fd], [], [], 0.1)
             if ready:
                 try:
-                    os.read(fd, 4096)
+                    data = os.read(fd, 4096)
+                    if data:
+                        captured.extend(data)
                 except OSError:
                     return
 
@@ -408,6 +446,8 @@ def test_prefill_zsh_waits_for_return(tmp_path):
     try:
         pump(2.0)
         assert not out.exists(), "command must not run before Return"
+        # Must not have Apple Terminal historynew touch errors
+        assert "historynew: No such file or directory" not in captured.decode("utf-8", errors="replace")
         os.write(fd, b"\r")
         deadline = time.time() + 5
         while not out.exists() and time.time() < deadline:

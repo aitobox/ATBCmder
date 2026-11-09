@@ -53,7 +53,7 @@ Orthodox file managers use a **Source ➔ Target** directional model. When you i
 ATBCmder features a dedicated vertical quick-action toolbar embedded directly on the central divider separating the two panels:
 
 ![Middle Toolbar](images/middle_toolbar.png)  
-*The central Middle Toolbar provides instant mouse access to View (F3), Edit (F4), Copy (F5), Move (F6), New Folder (F7), Delete (F8), and Panel Swap.*
+*Figure 3.1: The central Middle Toolbar provides instant mouse access to View (F3), Edit (F4), Copy (F5), Move (F6), New Folder (F7), Delete (F8), and Panel Swap.*
 
 ---
 
@@ -496,6 +496,9 @@ Inspect and modify POSIX file attributes using the comprehensive **Properties Di
 ### 7.3 Occupied Space Calculation (`cm_CountDirContent` / `cm_CalculateSpace` / `Space`)
 
 By default, file managers show directory sizes as `<DIR>` or `--` because calculating recursive folder sizes across millions of files would degrade filesystem performance. ATBCmder gives you instant, on-demand calculation:
+
+![Calculate Directory Sizes](images/calculate_directory_sizes.png)  
+*Figure 3.2: Asynchronous directory space calculation replacing <DIR> with exact recursive byte footprints.*
 
 - **Single Folder Size (`Space` / `Insert` / `cm_SelectOrDeselectFile`)**: Press `Space` while resting on any folder. ATBCmder calculates the folder's total recursive bytes in the background and replaces `<DIR>` with the exact size (e.g., `14.2 GB`).
 - **All Folders in Active Panel (`Alt+Shift+Enter` / `⌥⇧⏎` / `cm_CountDirContent`)**:

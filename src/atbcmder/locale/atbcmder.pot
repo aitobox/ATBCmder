@@ -17062,3 +17062,15 @@ msgstr ""
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr ""
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr ""

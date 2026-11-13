@@ -455,7 +455,6 @@ class OverwriteDialog(QDialog):
 
     def _build_msg_text(self) -> str:
         """Build the comparison message with size and date info."""
-        import os
         import time as _time
 
         def _file_info(path: str) -> str:

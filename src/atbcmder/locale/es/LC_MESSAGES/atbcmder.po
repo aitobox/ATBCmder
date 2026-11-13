@@ -15144,3 +15144,15 @@ msgstr "Desliza dos dedos a la izquierda/derecha para retroceder/avanzar en el h
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Equivale a Opción+Izquierda / Opción+Derecha. El desplazamiento vertical no se ve afectado."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Desinstalación completada parcialmente"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 se ha movido a la Papelera, pero no se han podido eliminar sus archivos residuales. Haga clic en «Eliminar solo archivos residuales» para volver a intentarlo."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 se ha movido a la Papelera, pero no se han podido eliminar sus archivos residuales. Vuelva a analizar para eliminarlos."

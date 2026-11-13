@@ -15198,3 +15198,15 @@ msgstr "Mit zwei Fingern nach links/rechts wischen, um im Ordnerverlauf zurück/
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Entspricht Wahltaste+Links / Wahltaste+Rechts. Vertikales Scrollen bleibt unverändert."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Deinstallation teilweise abgeschlossen"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 wurde in den Papierkorb verschoben, aber die Restdateien konnten nicht entfernt werden. Klicken Sie auf „Nur Restdateien löschen“, um es erneut zu versuchen."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 wurde in den Papierkorb verschoben, aber die Restdateien konnten nicht entfernt werden. Scannen Sie erneut, um sie zu entfernen."

@@ -2459,9 +2459,6 @@ class MainWindow(
         self.left_panel.current_model().refresh()
         self.right_panel.current_model().refresh()
 
-    def cmd_ToggleBetweenPanels(self) -> None:
-        self.toggle_panel_focus()
-
     def cmd_CopyNoAsk(self) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
@@ -2812,9 +2809,6 @@ class MainWindow(
             dlg = PropertiesDialog(entry.path, self)
             if dlg.exec() == QDialog.DialogCode.Accepted:
                 model.refresh()
-
-    def cmd_SetFileProperties(self) -> None:
-        self.cmd_Properties()
 
     def cmd_ChecksumCalc(self) -> None:
         sources = self._get_selected_or_current_paths()

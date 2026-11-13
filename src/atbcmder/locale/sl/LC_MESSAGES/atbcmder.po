@@ -14969,3 +14969,15 @@ msgstr "Z dvema prstoma podrsajte levo/desno za premik nazaj/naprej po zgodovini
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Enako kot Option+Levo / Option+Desno. Navpično drsenje ostane nespremenjeno."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Odstranitev je delno dokončana"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 je bil premaknjen v Koš, vendar preostalih datotek ni bilo mogoče odstraniti. Kliknite »Izbriši samo ostanke« za ponoven poskus."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 je bil premaknjen v Koš, vendar preostalih datotek ni bilo mogoče odstraniti. Znova preglejte, da jih odstranite."

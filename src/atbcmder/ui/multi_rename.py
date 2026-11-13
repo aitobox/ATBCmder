@@ -228,37 +228,35 @@ class MultiRenameDialog(QDialog):
                 "[s]": mtime.strftime("%S"),
             }
             
-            # Helper to parse range tag e.g. [N1-5], [N2-]
-            def parse_slice(template: str, text: str) -> str:
-                # Find occurrences of [N...] or [E...]
-                prefix = "N" if text == orig_name else "E"
-                # Regex match e.g. [N1-5]
-                pattern = rf"\[{prefix}(\d+)?(?:-(\d+)?)?\]"
-                
+            # Expand range tags e.g. [N1-5], [N2-], [E1-2] in a single pass, so text
+            # inserted from the original name is never re-parsed as a tag.
+            tag_sources = {"N": orig_name, "E": orig_ext}
+
+            def parse_slice(template: str, sources: dict[str, str]) -> str:
+                prefixes = "".join(sources)
+                pattern = rf"\[([{prefixes}])(\d+)?(?:-(\d+)?)?\]"
+
                 def repl(match):
-                    start_str, end_str = match.groups()
+                    prefix, start_str, end_str = match.groups()
+                    text = sources[prefix]
                     start = int(start_str) - 1 if start_str else 0
                     end = int(end_str) if end_str else len(text)
                     return text[start:end]
-                    
+
                 return re.sub(pattern, repl, template)
-            
+
             # Build filename template
             new_name = name_template
-            # Range slices
-            new_name = parse_slice(new_name, orig_name)
-            # Custom tags
-            new_name = new_name.replace("[N]", orig_name)
-            new_name = new_name.replace("[E]", orig_ext)
+            # Name/extension tags and range slices
+            new_name = parse_slice(new_name, tag_sources)
+            # Counter and date tags
             new_name = new_name.replace("[C]", counter_str)
             for tag, val in date_tags.items():
                 new_name = new_name.replace(tag, val)
                 
             # Build extension template
             new_ext = ext_template
-            new_ext = parse_slice(new_ext, orig_ext)
-            new_ext = new_ext.replace("[E]", orig_ext)
-            new_ext = new_ext.replace("[N]", orig_name)
+            new_ext = parse_slice(new_ext, tag_sources)
             new_ext = new_ext.replace("[C]", counter_str)
             for tag, val in date_tags.items():
                 new_ext = new_ext.replace(tag, val)

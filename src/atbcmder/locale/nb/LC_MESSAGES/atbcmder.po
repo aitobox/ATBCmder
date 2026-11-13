@@ -14910,3 +14910,15 @@ msgstr "Sveip til venstre/høyre med to fingre for å gå tilbake/fram i mappehi
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Tilsvarer Option+Venstre / Option+Høyre. Loddrett rulling påvirkes ikke."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Avinstallering delvis fullført"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 ble flyttet til papirkurven, men gjenværende filer kunne ikke fjernes. Klikk på «Slett kun rester» for å prøve igjen."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 ble flyttet til papirkurven, men gjenværende filer kunne ikke fjernes. Skann på nytt for å fjerne dem."

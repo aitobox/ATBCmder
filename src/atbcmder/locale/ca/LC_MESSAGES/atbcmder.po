@@ -15074,3 +15074,15 @@ msgstr "Llisqueu amb dos dits a l'esquerra/dreta per anar enrere/endavant a l'hi
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Equival a Option+Esquerra / Option+Dreta. El desplaçament vertical no es veu afectat."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Desinstal·lació completada parcialment"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 s'ha mogut a la Paperera, però no s'han pogut eliminar els fitxers residuals. Feu clic a «Suprimeix només les restes» per tornar-ho a provar."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 s'ha mogut a la Paperera, però no s'han pogut eliminar els fitxers residuals. Torneu a analitzar per eliminar-los."

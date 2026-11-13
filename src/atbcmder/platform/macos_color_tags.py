@@ -58,13 +58,13 @@ TAG_COLOR_CANONICAL: dict[str, str] = {
     "イエロー": "Yellow", "黄": "Yellow", "グリーン": "Green", "緑": "Green",
     "ブルー": "Blue", "青": "Blue", "パープル": "Purple", "紫": "Purple", "グレー": "Gray", "灰": "Gray",
     # French
-    "rouge": "Red", "orange": "Orange", "jaune": "Yellow",
+    "rouge": "Red", "jaune": "Yellow",  # "orange" is shared with English
     "vert": "Green", "bleu": "Blue", "violet": "Purple", "gris": "Gray",
     # German
     "rot": "Red", "gelb": "Yellow", "grün": "Green", "blau": "Blue", "lila": "Purple", "grau": "Gray",
     # Spanish
     "rojo": "Red", "naranja": "Orange", "amarillo": "Yellow",
-    "verde": "Green", "azul": "Blue", "morado": "Purple", "gris": "Gray",
+    "verde": "Green", "azul": "Blue", "morado": "Purple",  # "gris" is shared with French
     # Italian
     "rosso": "Red", "arancione": "Orange", "giallo": "Yellow",
     "blu": "Blue", "viola": "Purple", "grigio": "Gray",

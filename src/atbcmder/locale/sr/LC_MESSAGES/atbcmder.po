@@ -14955,3 +14955,15 @@ msgstr "Превуците са два прста улево/удесно за �
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Исто као Option+Лево / Option+Десно. Усправно померање није захваћено."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Деинсталација је делимично довршена"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 је премештен у Отпад, али преостале датотеке није било могуће уклонити. Кликните на „Избриши само остатке” да бисте покушали поново."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 је премештен у Отпад, али преостале датотеке није било могуће уклонити. Поново скенирајте да бисте их уклонили."

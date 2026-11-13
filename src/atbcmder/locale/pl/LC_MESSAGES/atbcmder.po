@@ -15048,3 +15048,15 @@ msgstr "Przesuń dwoma palcami w lewo/prawo, aby przejść wstecz/dalej w histor
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Odpowiada Option+Lewo / Option+Prawo. Przewijanie w pionie działa bez zmian."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Dezinstalacja ukończona częściowo"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 przeniesiono do Kosza, ale nie udało się usunąć pozostałych plików. Kliknij „Usuń tylko pozostałości”, aby spróbować ponownie."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 przeniesiono do Kosza, ale nie udało się usunąć pozostałych plików. Przeskanuj ponownie, aby je usunąć."

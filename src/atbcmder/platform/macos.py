@@ -8,6 +8,7 @@ Provides helper functions for:
 """
 from __future__ import annotations
 
+import errno
 import os
 import subprocess
 import sys
@@ -130,52 +131,73 @@ def spotlight_search(query: str) -> list[str]:
 
 
 def send_to_trash(filepath: str) -> None:
-    """Move the given file or directory to the macOS Trash.
+    """Move the given file, directory or symlink to the macOS Trash.
 
     Tries the ``send2trash`` library first. If it is not installed, falls
-    back to the ``trash`` CLI utility, and finally to moving the item to
-    ``~/.Trash/`` directly via ``mv``.
+    back to Finder via ``osascript``, and finally to renaming the item into
+    ``~/.Trash/`` when that directory is on the same volume.
+
+    Symlinks are never followed: the link itself is trashed, its target is
+    left untouched, and dangling links are accepted.
 
     Args:
-        filepath: Path to the file or directory to trash.
+        filepath: Path to the file, directory or symlink to trash.
 
     Raises:
-        OSError: If all methods fail to move the item to the Trash.
         FileNotFoundError: If *filepath* does not exist.
+        OSError: If all methods fail. ``errno`` is ``EXDEV`` when the item is
+            on a different volume than ``~/.Trash`` and ``ENOTSUP`` when no
+            fallback exists on this platform.
     """
-    path = Path(filepath)
-    if not path.exists():
+    # Path() drops a trailing slash, which would otherwise follow a symlink.
+    filepath = str(Path(filepath))
+    if not os.path.lexists(filepath):
         raise FileNotFoundError(f"No such file or directory: '{filepath}'")
 
     # Preferred: send2trash library (cross-platform, native Trash support)
     try:
         import send2trash  # type: ignore[import]
-        send2trash.send2trash(str(path))
+        send2trash.send2trash(filepath)
         return
     except ImportError:
         pass
 
-    # Fallback: use osascript on macOS to move to Trash
-    if sys.platform == "darwin":
-        posix_path = path.resolve().as_posix()
-        result = subprocess.run(
-            [
-                "osascript", "-e",
-                f'tell application "Finder" to delete POSIX file "{posix_path}"',
-            ],
-            capture_output=True,
-        )
-        if result.returncode == 0:
-            return
+    if sys.platform != "darwin":
+        raise OSError(errno.ENOTSUP, os.strerror(errno.ENOTSUP), filepath)
 
-    # Last resort: move to ~/.Trash/
+    # Normalise the parent directory only, so a symlink leaf is not followed.
+    abs_path = os.path.abspath(filepath)
+    target = os.path.join(
+        os.path.realpath(os.path.dirname(abs_path)), os.path.basename(abs_path)
+    )
+
+    # Fallback: Finder via osascript.  The path is passed as an argument, never
+    # interpolated into the script source.
+    result = subprocess.run(
+        [
+            "/usr/bin/osascript",
+            "-e", "on run argv",
+            "-e", "set f to POSIX file (item 1 of argv)",
+            "-e", 'tell application "Finder" to delete f',
+            "-e", "end run",
+            target,
+        ],
+        capture_output=True,
+    )
+    if result.returncode == 0:
+        return
+
+    # Last resort: rename into ~/.Trash/, which only works on the same volume.
     from ..utils.path_utils import real_home  # noqa: PLC0415
     trash_dir = Path(real_home()) / ".Trash"
     trash_dir.mkdir(exist_ok=True)
+    if os.lstat(target).st_dev != os.stat(trash_dir).st_dev:
+        raise OSError(errno.EXDEV, os.strerror(errno.EXDEV), filepath)
+    path = Path(target)
     dest = trash_dir / path.name
     # Avoid name collisions
     counter = 1
-    while dest.exists():
+    while os.path.lexists(dest):
         dest = trash_dir / f"{path.stem}_{counter}{path.suffix}"
         counter += 1
     path.rename(dest)

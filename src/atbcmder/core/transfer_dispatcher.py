@@ -112,7 +112,7 @@ class ProcessTransferWorker(QThread):
         # Ensure PYTHONPATH includes project src directory regardless of cwd
         src_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
         existing_pythonpath = env.get("PYTHONPATH", "")
-        env["PYTHONPATH"] = f"{src_dir}:{existing_pythonpath}" if existing_pythonpath else src_dir
+        env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{existing_pythonpath}" if existing_pythonpath else src_dir
         env["PYTHONIOENCODING"] = "utf-8"
 
         if self._cancelled:

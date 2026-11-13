@@ -1729,7 +1729,7 @@ class MainWindow(
     def _open_new_vfs_editor(self, vfs_path: str, filename: str) -> EditorWindow:
         """Create a new temporary file for a new VFS entry and open non-modal editor."""
         ext = Path(filename).suffix
-        tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+        tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir())
         tmp_path = tmp.name
         tmp.close()
 

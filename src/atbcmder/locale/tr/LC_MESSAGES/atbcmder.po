@@ -3789,6 +3789,10 @@ msgstr "Seçilen Dosya Listesini Sil"
 msgid "Deleted %d item(s)"
 msgstr "%d öğe silindi"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d öğe silindi, %d öğe atlandı"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Bulunacak dosyaları açıklayın..."

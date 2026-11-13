@@ -3801,6 +3801,10 @@ msgstr "DeleteSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "%d elem törölve"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d elem törölve, %d kihagyva"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Írja le a keresendő fájlokat..."

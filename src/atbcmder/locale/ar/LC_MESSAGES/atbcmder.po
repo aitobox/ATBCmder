@@ -3080,6 +3080,10 @@ msgstr "حذف قائمة الملفات المحددة"
 msgid "Deleted %d item(s)"
 msgstr "تم حذف %d عنصر (عناصر)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "تم حذف %d عنصر (عناصر)، وتخطي %d"
+
 msgid "Describe files to find..."
 msgstr "وصف الملفات للعثور على..."
 

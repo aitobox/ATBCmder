@@ -3816,6 +3816,10 @@ msgstr "DeleteSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "S-au șters %d articol(e)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "S-au șters %d element(e), %d omise"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Descrieți fișierele pentru a găsi..."

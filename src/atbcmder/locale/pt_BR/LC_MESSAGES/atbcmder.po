@@ -3829,6 +3829,10 @@ msgstr "Excluir lista de arquivos selecionados"
 msgid "Deleted %d item(s)"
 msgstr "%d item(s) excluído(s)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d item(ns) excluído(s), %d ignorado(s)"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Descreva os arquivos a serem encontrados..."

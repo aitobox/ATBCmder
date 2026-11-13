@@ -4,9 +4,11 @@ Uses background threads and reports progress.
 """
 from __future__ import annotations
 
+import errno
 import logging
 import os
 import posixpath
+import re
 import shutil
 import stat
 import time
@@ -992,6 +994,54 @@ class CopyMoveWorker(BaseTransferWorker):
             self.finished.emit(True, safe_tr("%s %d item(s)", op, self._files_copied))
 
 
+class TrashUnavailableError(OSError):
+    """Raised when no trash backend is available for a delete-to-trash request."""
+
+
+# errno values meaning "this volume cannot hold a trash" (e.g. SMB shares,
+# or a ~/.Trash rename that would cross volumes).
+_NO_TRASH_ERRNOS = frozenset(
+    code
+    for code in (
+        getattr(errno, "ENOTSUP", None),
+        getattr(errno, "EOPNOTSUPP", None),
+        getattr(errno, "EXDEV", None),
+        getattr(errno, "ENOSYS", None),
+    )
+    if code is not None
+)
+
+# Narrow phrases from macOS failure reasons ("The volume doesn't have a Trash.",
+# "该宗卷没有废纸篓。").  Matched only after path-derived text is removed.
+_NO_TRASH_PHRASES = (
+    "no trash",
+    "doesn't have a trash",
+    "does not have a trash",
+    "doesn't support",
+    "does not support",
+    "not supported",
+    "isn't supported",
+    "没有废纸篓",
+    "没有回收站",
+    "不支持",
+)
+
+# Quoted names inside messages.  A straight or curly single quote only opens a
+# quote when it is not inside a word, so "doesn't" is left intact.
+_QUOTED_RE = re.compile(r"""“[^”]*”|"[^"]*"|「[^」]*」|(?<!\w)‘[^’]*’|(?<!\w)'[^']*'(?!\w)""")
+
+
+def _message_says_no_trash(message: str, path: str = "") -> bool:
+    """Return True if an errno-less error *message* says the volume has no trash."""
+    text = message
+    basename = os.path.basename(path.rstrip(os.sep)) if path else ""
+    for fragment in (path, basename):
+        if fragment:
+            text = text.replace(fragment, " ")
+    text = _QUOTED_RE.sub(" ", text).replace("’", "'")
+    return any(phrase in text.lower() for phrase in _NO_TRASH_PHRASES)
+
+
 class DeleteWorker(QThread):
     """Background worker for delete operations."""
 
@@ -1048,24 +1098,34 @@ class DeleteWorker(QThread):
         return result
 
     @staticmethod
-    def _is_trash_unavailable_error(exc: Exception) -> bool:
-        """Return True if the exception indicates the volume has no trash."""
-        msg = str(exc).lower()
-        keywords = (
-            "trash",
-            "volume",
-            "support",
-            "no trash",
-            "operation not supported",
-            "废纸篓",
-            "宗卷",
-            "回收站",
-        )
-        return any(kw in msg for kw in keywords)
+    def _is_trash_unavailable_error(exc: Exception, path: str = "") -> bool:
+        """Return True if *exc* means the volume holding *path* has no usable trash.
+
+        Classification relies on the exception type and errno.  Only errors
+        without an errno (the macOS NSFileManager backend of ``send2trash``
+        raises ``OSError(failure_reason)``) fall back to the message, and then
+        only after the path, its basename and every quoted name have been
+        removed, so text that comes from the file path can never match.
+        """
+        if isinstance(exc, TrashUnavailableError):
+            return True
+        try:
+            from send2trash.exceptions import TrashPermissionError
+        except ImportError:
+            TrashPermissionError = None  # type: ignore[assignment,misc]
+        if TrashPermissionError is not None and isinstance(exc, TrashPermissionError):
+            return True
+        if isinstance(exc, PermissionError):
+            return False
+        if isinstance(exc, OSError) and exc.errno is not None:
+            return exc.errno in _NO_TRASH_ERRNOS
+        return _message_says_no_trash(str(exc), path)
 
     def run(self) -> None:
         total = len(self._paths)
         errors: list[str] = []
+        deleted = 0
+        skipped = 0
 
         # Use the centralized macOS trash helper when available; otherwise fall
         # back to inline send2trash import or direct unlink/rmtree.
@@ -1106,16 +1166,17 @@ class DeleteWorker(QThread):
                         except ImportError:
                             # No trash backend at all: treat as "trash unavailable"
                             # so the user is asked before any permanent delete.
-                            trash_error = RuntimeError("Trash backend unavailable")
+                            trash_error = TrashUnavailableError("Trash backend unavailable")
                         except Exception as te:
                             trash_error = te
 
                     if trash_ok:
+                        deleted += 1
                         self._log_result(path, is_directory, LogStatus.SUCCESS)
                         continue
 
                     # Trash failed — check if it is a "no trash on volume" error.
-                    if trash_error is not None and self._is_trash_unavailable_error(trash_error):
+                    if trash_error is not None and self._is_trash_unavailable_error(trash_error, path):
                         if self._no_trash_apply_all and self._no_trash_all_resolution:
                             resolution = self._no_trash_all_resolution
                         else:
@@ -1123,6 +1184,7 @@ class DeleteWorker(QThread):
                             self.trash_unavailable.emit(path, str(trash_error))
                             resolution = self._wait_for_no_trash_resolution()
                         if self._cancelled or resolution != "delete":
+                            skipped += 1
                             self._log_result(path, is_directory, LogStatus.INFORMATION
                                              if not self._cancelled else LogStatus.ERROR,
                                              "Skipped — no trash on volume")
@@ -1137,6 +1199,7 @@ class DeleteWorker(QThread):
                     shutil.rmtree(path)
                 else:
                     os.unlink(path)
+                deleted += 1
                 self._log_result(path, is_directory, LogStatus.SUCCESS)
             except Exception as e:
                 errors.append(f"{name}: {e}")
@@ -1144,8 +1207,10 @@ class DeleteWorker(QThread):
 
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))
+        elif skipped:
+            self.finished.emit(True, safe_tr("Deleted %d item(s), skipped %d", deleted, skipped))
         else:
-            self.finished.emit(True, safe_tr("Deleted %d item(s)", total))
+            self.finished.emit(True, safe_tr("Deleted %d item(s)", deleted))
 
 
     @staticmethod

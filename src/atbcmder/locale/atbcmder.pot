@@ -4321,6 +4321,10 @@ msgstr ""
 msgid "Deleted %d item(s)"
 msgstr ""
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:8124
 msgid "Describe files to find..."
 msgstr ""

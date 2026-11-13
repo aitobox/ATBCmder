@@ -11815,6 +11815,10 @@ msgstr "全部跳过"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "跳过 / 冲突: %d 项 (将不会同步)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "已跳过特殊文件“%s”：不是普通文件"
+
 msgid "Slide %d / %d"
 msgstr "幻灯片 %d / %d"
 

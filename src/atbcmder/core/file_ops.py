@@ -454,6 +454,16 @@ class CopyMoveWorker(BaseTransferWorker):
         except OSError:
             pass
 
+        # Opening a FIFO blocks until a writer appears and device nodes may never
+        # end: only regular files are copied, special files are reported and skipped.
+        try:
+            if not stat.S_ISREG(os.stat(src).st_mode):
+                self._errors.append(safe_tr("Skipped special file '%s': not a regular file", src))
+                return False
+        except OSError as exc:
+            self._errors.append(safe_tr("Failed to copy '%s': %s", src, exc))
+            return False
+
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         bytes_this_file = 0
 
@@ -1305,7 +1315,9 @@ def wipe_path(path: str, passes: int = 3, cancelled: Callable[[], bool] | None =
         os.rmdir(path)
         return
 
-    if not os.path.islink(path):
+    # FIFOs, sockets and device nodes have no data of their own to overwrite, and
+    # opening a FIFO blocks until a writer appears: unlink them without opening.
+    if stat.S_ISREG(os.lstat(path).st_mode):
         size = os.path.getsize(path)
         if size > 0:
             with open(path, "r+b") as f:

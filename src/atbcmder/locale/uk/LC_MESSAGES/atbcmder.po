@@ -11906,6 +11906,10 @@ msgstr "Пропустити все"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Пропущено/Конфлікти: %d елементів (не буде синхронізовано)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Пропущено спеціальний файл «%s»: це не звичайний файл"
+
 msgid "Slide %d / %d"
 msgstr "Слайд %d / %d"
 

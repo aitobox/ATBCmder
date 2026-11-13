@@ -11864,6 +11864,10 @@ msgstr "Hopp over alle"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Hoppet over / konflikter: %d elementer (vil ikke bli synkronisert)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Hoppet over spesialfilen «%s»: ikke en vanlig fil"
+
 msgid "Slide %d / %d"
 msgstr "Lysbilde %d / %d"
 

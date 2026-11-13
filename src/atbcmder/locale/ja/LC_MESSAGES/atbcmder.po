@@ -11640,6 +11640,10 @@ msgstr "すべてスキップ"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "スキップ / 競合: %d 件 (同期されません)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "特殊ファイル「%s」をスキップしました: 通常のファイルではありません"
+
 msgid "Slide %d / %d"
 msgstr "スライド %d / %d"
 

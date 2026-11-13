@@ -11863,6 +11863,10 @@ msgstr ""
 "Springet over/konflikter: %d elementer (vil ikke blive synkronis"
 "eret)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Sprang specialfilen '%s' over: ikke en almindelig fil"
+
 msgid "Slide %d / %d"
 msgstr "Slide %d / %d"
 

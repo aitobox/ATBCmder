@@ -188,6 +188,8 @@ def main() -> None:
 
             if engine.cancelled:
                 send_event("finished", success=False, message="Cancelled")
+            elif success_all and engine.errors:
+                send_event("finished", success=False, message="\n".join(engine.errors))
             elif success_all:
                 send_event("finished", success=True, message="Completed successfully")
     except Exception as e:

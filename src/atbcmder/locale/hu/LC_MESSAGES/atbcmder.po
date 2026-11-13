@@ -11966,6 +11966,10 @@ msgstr "Mindent kihagy"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Kihagyva / Ütközések: %d elem (nem lesz szinkronizálva)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Különleges fájl kihagyva: „%s” – nem szabályos fájl"
+
 msgid "Slide %d / %d"
 msgstr "%d / %d dia"
 

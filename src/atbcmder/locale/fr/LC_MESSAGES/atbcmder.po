@@ -12096,6 +12096,10 @@ msgstr "Tout ignorer"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Ignorés / Conflits : %d éléments (ne seront pas synchronisés)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Fichier spécial « %s » ignoré : ce n'est pas un fichier ordinaire"
+
 msgid "Slide %d / %d"
 msgstr "Diapositive %d / %d"
 

@@ -14934,3 +14934,15 @@ msgstr "Přejetím dvěma prsty doleva/doprava přejdete v historii složek zpě
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Odpovídá Option+Vlevo / Option+Vpravo. Svislé posouvání není ovlivněno."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Odinstalace dokončena jen částečně"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 byla přesunuta do Koše, ale zbylé soubory se nepodařilo odstranit. Klepnutím na „Smazat pouze zbytky“ to zkuste znovu."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 byla přesunuta do Koše, ale zbylé soubory se nepodařilo odstranit. Proveďte nové skenování a odstraňte je."

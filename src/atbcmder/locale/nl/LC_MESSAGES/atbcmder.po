@@ -15072,3 +15072,15 @@ msgstr "Veeg met twee vingers naar links/rechts om terug/vooruit te gaan in de m
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Gelijk aan Option+Links / Option+Rechts. Verticaal scrollen wordt niet beïnvloed."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Verwijdering gedeeltelijk voltooid"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 is naar de Prullenmand verplaatst, maar de achtergebleven bestanden konden niet worden verwijderd. Klik op ‘Alleen restanten verwijderen’ om het opnieuw te proberen."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 is naar de Prullenmand verplaatst, maar de achtergebleven bestanden konden niet worden verwijderd. Scan opnieuw om ze te verwijderen."

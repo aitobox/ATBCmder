@@ -117,7 +117,6 @@ _LUCIDE_MAP: dict[str, str] = {
     "document-edit":           "document-edit",
     "document-properties":     "document-properties",
     # Aliases for legacy callers
-    "edit-rename":             "edit-rename",
     "system-search":           "edit-find",
     "folder-target-equal":     "folder-target-equal",
     "open-with":               "preferences-system",

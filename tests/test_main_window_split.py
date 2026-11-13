@@ -85,11 +85,11 @@ def test_patched_names_still_live_in_main_window() -> None:
         assert name in vars(main_window), name
 
 
-def test_duplicate_definitions_keep_their_winner() -> None:
-    """``cmd_SetFileProperties`` / ``cmd_ToggleBetweenPanels`` are defined twice; the later one must still win."""
+def test_formerly_duplicated_commands_defined_once() -> None:
+    """``cmd_SetFileProperties`` / ``cmd_ToggleBetweenPanels`` were defined twice (#201); exactly one remains."""
     mw = main_window.MainWindow
     assert mw.cmd_SetFileProperties is vars(mw)["cmd_SetFileProperties"]
     assert mw.cmd_ToggleBetweenPanels is vars(mw)["cmd_ToggleBetweenPanels"]
     src = inspect.getsource(mw)
-    assert src.count("def cmd_SetFileProperties") == 2
-    assert src.count("def cmd_ToggleBetweenPanels") == 2
+    assert src.count("def cmd_SetFileProperties") == 1
+    assert src.count("def cmd_ToggleBetweenPanels") == 1

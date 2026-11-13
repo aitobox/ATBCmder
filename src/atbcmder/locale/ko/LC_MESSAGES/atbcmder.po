@@ -14611,3 +14611,15 @@ msgstr "두 손가락으로 왼쪽/오른쪽으로 쓸어 폴더 기록에서 �
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Option+왼쪽 / Option+오른쪽과 같습니다. 세로 스크롤에는 영향을 주지 않습니다."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "제거가 일부만 완료됨"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1을(를) 휴지통으로 옮겼지만 잔여 파일을 삭제하지 못했습니다. ‘잔여 파일만 삭제’를 클릭하여 다시 시도하세요."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1을(를) 휴지통으로 옮겼지만 잔여 파일을 삭제하지 못했습니다. 다시 스캔한 후 삭제하세요."

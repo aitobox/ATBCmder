@@ -15088,3 +15088,15 @@ msgstr "Deslize dois dedos para a esquerda/direita para voltar/avançar no hist�
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Equivale a Option+Esquerda / Option+Direita. A rolagem vertical não é afetada."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Desinstalação concluída parcialmente"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 foi movido para a Lixeira, mas não foi possível remover os arquivos residuais. Clique em “Excluir apenas restos” para tentar novamente."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 foi movido para a Lixeira, mas não foi possível remover os arquivos residuais. Verifique novamente para removê-los."

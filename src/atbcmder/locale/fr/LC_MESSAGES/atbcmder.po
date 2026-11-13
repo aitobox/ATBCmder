@@ -15194,3 +15194,15 @@ msgstr "Balayer à deux doigts vers la gauche/droite pour reculer/avancer dans l
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Équivaut à Option+Gauche / Option+Droite. Le défilement vertical n'est pas affecté."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Désinstallation partiellement terminée"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 a été placé dans la Corbeille, mais ses fichiers résiduels n'ont pas pu être supprimés. Cliquez sur « Supprimer uniquement les résidus » pour réessayer."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 a été placé dans la Corbeille, mais ses fichiers résiduels n'ont pas pu être supprimés. Relancez l'analyse pour les supprimer."

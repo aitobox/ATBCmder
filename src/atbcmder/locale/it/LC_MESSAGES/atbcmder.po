@@ -15120,3 +15120,15 @@ msgstr "Scorri con due dita a sinistra/destra per tornare indietro/andare avanti
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Equivale a Opzione+Sinistra / Opzione+Destra. Lo scorrimento verticale non viene influenzato."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Disinstallazione completata parzialmente"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 è stato spostato nel Cestino, ma non è stato possibile rimuovere i file residui. Fai clic su «Elimina solo i resti» per riprovare."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 è stato spostato nel Cestino, ma non è stato possibile rimuovere i file residui. Esegui una nuova scansione per rimuoverli."

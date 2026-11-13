@@ -14623,3 +14623,15 @@ msgstr "2本指で左右にスワイプしてフォルダー履歴を戻る/進�
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Option+← / Option+→ と同じ動作です。縦スクロールには影響しません。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "アンインストールは一部のみ完了しました"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 はゴミ箱に移動しましたが、残余ファイルを削除できませんでした。「残余ファイルのみ削除」をクリックして再試行してください。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 はゴミ箱に移動しましたが、残余ファイルを削除できませんでした。再スキャンしてから削除してください。"

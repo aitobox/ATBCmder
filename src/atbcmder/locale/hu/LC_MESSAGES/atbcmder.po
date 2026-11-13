@@ -15033,3 +15033,15 @@ msgstr "Két ujjal balra/jobbra húzva vissza-/előrelép a mappaelőzményekben
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Megfelel az Option+Bal / Option+Jobb billentyűknek. A függőleges görgetést nem érinti."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Az eltávolítás részben befejeződött"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "A(z) %1 a Kukába került, de a maradványfájlokat nem sikerült eltávolítani. Kattintson a „Csak a maradványok törlése” gombra az újrapróbáláshoz."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "A(z) %1 a Kukába került, de a maradványfájlokat nem sikerült eltávolítani. Végezzen új vizsgálatot az eltávolításukhoz."

@@ -14966,3 +14966,15 @@ msgstr "Klasör geçmişinde geri/ileri gitmek için iki parmakla sola/sağa kay
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Option+Sol / Option+Sağ ile aynıdır. Dikey kaydırma etkilenmez."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Kaldırma Kısmen Tamamlandı"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 Çöp Sepeti'ne taşındı, ancak artık dosyaları kaldırılamadı. Yeniden denemek için “Yalnızca Kalıntıları Sil” düğmesine tıklayın."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 Çöp Sepeti'ne taşındı, ancak artık dosyaları kaldırılamadı. Bunları kaldırmak için yeniden tarayın."

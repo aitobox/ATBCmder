@@ -14783,3 +14783,15 @@ msgstr "双指向左/右轻扫，在文件夹历史中后退/前进"
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "等同于 Option+← / Option+→，不影响上下滚动。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "卸载仅部分完成"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 已移到废纸篓，但其残留文件未能删除。请点按“仅删除残留文件”重试。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 已移到废纸篓，但其残留文件未能删除。请重新扫描后再删除。"

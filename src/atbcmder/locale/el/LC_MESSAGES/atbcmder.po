@@ -15147,3 +15147,15 @@ msgstr "Σαρώστε με δύο δάχτυλα αριστερά/δεξιά γ
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Ισοδυναμεί με Option+Αριστερά / Option+Δεξιά. Η κατακόρυφη κύλιση δεν επηρεάζεται."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Η απεγκατάσταση ολοκληρώθηκε εν μέρει"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "Το %1 μετακινήθηκε στον Κάδο, αλλά τα υπολειπόμενα αρχεία του δεν ήταν δυνατό να αφαιρεθούν. Κάντε κλικ στο «Διαγραφή μόνο υπολειμμάτων» για να δοκιμάσετε ξανά."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "Το %1 μετακινήθηκε στον Κάδο, αλλά τα υπολειπόμενα αρχεία του δεν ήταν δυνατό να αφαιρεθούν. Σαρώστε ξανά για να τα αφαιρέσετε."

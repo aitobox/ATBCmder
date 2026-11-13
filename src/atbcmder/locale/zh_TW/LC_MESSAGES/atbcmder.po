@@ -14660,3 +14660,15 @@ msgstr "雙指向左/右滑動，在檔案夾歷程中返回/前進"
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "等同於 Option+← / Option+→，不影響上下捲動。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "解除安裝僅部分完成"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 已移至垃圾桶，但其殘留檔案未能刪除。請按一下「僅刪除殘留檔案」重試。"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 已移至垃圾桶，但其殘留檔案未能刪除。請重新掃描後再刪除。"

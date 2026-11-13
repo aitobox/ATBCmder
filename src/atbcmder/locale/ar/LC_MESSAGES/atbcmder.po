@@ -12091,3 +12091,15 @@ msgstr "اسحب بإصبعين يسارًا/يمينًا للرجوع/التق�
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "يعادل Option+يسار / Option+يمين. لا يتأثر التمرير العمودي."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "اكتملت إزالة التثبيت جزئيًا"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "نُقل %1 إلى سلة المهملات، لكن تعذّرت إزالة ملفاته المتبقية. انقر على \"Delete Remnants Only\" للمحاولة مجددًا."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "نُقل %1 إلى سلة المهملات، لكن تعذّرت إزالة ملفاته المتبقية. أعد الفحص لإزالتها."

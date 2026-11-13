@@ -15045,3 +15045,15 @@ msgstr "Glisați cu două degete la stânga/dreapta pentru a merge înapoi/înai
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Echivalent cu Option+Stânga / Option+Dreapta. Derularea verticală nu este afectată."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Dezinstalare finalizată parțial"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 a fost mutat în Coș, dar fișierele reziduale nu au putut fi eliminate. Faceți clic pe „Ștergeți numai resturile” pentru a încerca din nou."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 a fost mutat în Coș, dar fișierele reziduale nu au putut fi eliminate. Scanați din nou pentru a le elimina."

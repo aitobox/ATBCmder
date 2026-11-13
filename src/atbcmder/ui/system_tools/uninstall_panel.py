@@ -125,6 +125,10 @@ class UninstallPanel(QDialog):
         self._selected_app: Optional[AppInfo] = None
         self._is_uninstalling: bool = False
         self._is_remnants_only: bool = False
+        # True while the app bundle is already in the Trash and remnant cleanup is pending,
+        # so a cleanup failure is reported as partial success rather than a failed uninstall.
+        self._app_trashed: bool = False
+        self._starting_remnant_cleanup: bool = False
         self._bridge_connected: bool = False
 
         self._init_ui()
@@ -692,6 +696,7 @@ class UninstallPanel(QDialog):
 
         self._is_uninstalling = True
         self._is_remnants_only = remnants_only
+        self._app_trashed = False
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
         self.refresh_button.setEnabled(False)
@@ -717,10 +722,16 @@ class UninstallPanel(QDialog):
                 # Now clean any associated remnants via bridge
                 remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
                 if remnants_count > 0:
-                    ok = bridge.run_uninstall_execute(target, remnants_only=True, preview=self._current_preview)
+                    self._app_trashed = True
+                    self._starting_remnant_cleanup = True
+                    try:
+                        ok = bridge.run_uninstall_execute(target, remnants_only=True, preview=self._current_preview)
+                    finally:
+                        self._starting_remnant_cleanup = False
                     if ok:
                         return
-                    self._on_uninstall_completed(app.name, app.size_bytes, success=False)
+                    # The bridge never ran, so the reviewed plan is still usable for a retry.
+                    self._on_app_trashed_remnants_failed(app.name, app.size_bytes, plan_consumed=False)
                     return
                 # If no remnants or bridge call not needed, finish immediately
                 self._on_uninstall_completed(app.name, app.size_bytes, success=True)
@@ -744,32 +755,51 @@ class UninstallPanel(QDialog):
                 ).replace("%3", str(total))
             )
 
+    def _on_app_trashed_remnants_failed(self, app_name: str, freed_bytes: int, plan_consumed: bool) -> None:
+        """Report partial success: the app is in the Trash but its remnants were not removed."""
+        if not self._app_trashed:
+            return
+        self._app_trashed = False
+        self._is_uninstalling = False
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(100)
+        self.refresh_button.setEnabled(True)
+        self.delete_button.setEnabled(False)
+        self._record_audit(app_name, freed_bytes, success=False)
+        self._is_remnants_only = False
+
+        preview = self._current_preview
+        if plan_consumed and preview:
+            # The bridge received the single-use plan; a retry needs a fresh scan.
+            preview.plan_id = ""
+        can_retry = bool(preview and preview.plan_id and any(r.selected for r in preview.remnants))
+        self.remnants_only_button.setEnabled(can_retry)
+        if can_retry:
+            msg = tr(
+                "%1 was moved to the Trash, but its leftover files could not be removed. "
+                "Click \"Delete Remnants Only\" to try again."
+            ).replace("%1", app_name)
+        else:
+            msg = tr(
+                "%1 was moved to the Trash, but its leftover files could not be removed. "
+                "Scan again to remove them."
+            ).replace("%1", app_name)
+        self.step_label.setText(msg)
+        QMessageBox.warning(self, tr("Uninstall Partially Completed"), msg)
+
     def _on_uninstall_completed(self, app_name: str, freed_bytes: int, success: bool) -> None:
+        if not success and self._app_trashed:
+            self._on_app_trashed_remnants_failed(app_name, freed_bytes, plan_consumed=True)
+            return
+        self._app_trashed = False
         self._is_uninstalling = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.refresh_button.setEnabled(True)
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
+        self._record_audit(app_name, freed_bytes, success)
 
-        # Record operation in audit log
-        try:
-            from atbcmder.core.atbsys.audit import log_uninstall_operation
-            app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
-            bundle_id = app_info.bundle_id if app_info else ""
-            app_path = app_info.path if app_info else ""
-            remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
-            log_uninstall_operation(
-                app_name=app_name,
-                bundle_id=bundle_id,
-                app_path=app_path,
-                remnants_count=remnants_count,
-                freed_bytes=freed_bytes,
-                remnants_only=self._is_remnants_only,
-                success=success,
-            )
-        except Exception as exc:
-            logger.error("Failed to log uninstall operation: %s", exc)
 
         if success:
             freed_str = format_bytes(freed_bytes)
@@ -819,7 +849,33 @@ class UninstallPanel(QDialog):
                 tr("Uninstallation of '%1' could not be completed.").replace("%1", app_name),
             )
 
+    def _record_audit(self, app_name: str, freed_bytes: int, success: bool) -> None:
+        """Record the uninstall operation in the audit log."""
+        try:
+            from atbcmder.core.atbsys.audit import log_uninstall_operation
+            app_info = self._selected_app or (self._current_preview.app if self._current_preview else None)
+            bundle_id = app_info.bundle_id if app_info else ""
+            app_path = app_info.path if app_info else ""
+            remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
+            log_uninstall_operation(
+                app_name=app_name,
+                bundle_id=bundle_id,
+                app_path=app_path,
+                remnants_count=remnants_count,
+                freed_bytes=freed_bytes,
+                remnants_only=self._is_remnants_only,
+                success=success,
+            )
+        except Exception as exc:
+            logger.error("Failed to log uninstall operation: %s", exc)
+
     def _on_bridge_error(self, message: str) -> None:
+        if self._app_trashed and self._is_uninstalling and not self._starting_remnant_cleanup:
+            # Remnant cleanup failed after it started; the app itself is already in the Trash.
+            logger.warning("Remnant cleanup failed after moving the app to the Trash: %s", message)
+            app_name = self._current_preview.app.name if self._current_preview else ""
+            self._on_app_trashed_remnants_failed(app_name, 0, plan_consumed=True)
+            return
         self._is_uninstalling = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)

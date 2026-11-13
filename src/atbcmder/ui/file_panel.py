@@ -1030,7 +1030,6 @@ class FilePanel(QWidget):
         model = self.current_model()
         if not model:
             return
-        from PySide6.QtWidgets import QInputDialog, QMessageBox
         from atbcmder.core.file_ops import make_directory
         name, ok = QInputDialog.getText(self, tr("Create Directory"), tr("Enter folder name:"))
         if ok and name:
@@ -1057,7 +1056,6 @@ class FilePanel(QWidget):
         model = self.current_model()
         if not model:
             return
-        from PySide6.QtWidgets import QInputDialog, QMessageBox
         name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
         if ok and name:
             filename = name.strip()

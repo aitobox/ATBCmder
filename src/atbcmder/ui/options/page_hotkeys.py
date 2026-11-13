@@ -61,7 +61,6 @@ def _cmd_desc(cmd: str) -> str:
         "cm_LoadNamesFromFile": tr("Load Names From File"),
         "cm_MakeDir": tr("Make Directory"),
         "cm_MarkCurrentExtension": tr("Mark Current Extension"),
-        "cm_MarkUnmarkAll": tr("Mark Unmark All"),
         "cm_NewSearch": tr("New Search"),
         "cm_NewSearchClearFilters": tr("New Search Clear Filters"),
         "cm_NextDifference": tr("Next Difference"),

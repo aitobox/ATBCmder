@@ -253,8 +253,6 @@ class ATBCmderLogHandler(logging.Handler):
 def setup_app_logging() -> None:
     """Initialize root logging and global exception hook for ATBCmder."""
     import logging
-    import sys
-    import traceback
 
     root_logger = logging.getLogger()
     for h in list(root_logger.handlers):

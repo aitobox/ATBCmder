@@ -277,26 +277,6 @@ class EditorReplaceBar(QWidget):
         self.clear()
 
     def retranslate_ui(self) -> None:
-        """Update localized UI text and tooltips."""
-        self.search_input.setPlaceholderText(tr("Find..."))
-        self.prev_button.setText(tr("◀ Prev"))
-        self.prev_button.setToolTip(tr("Previous match (Shift+F3)"))
-        self.next_button.setText(tr("Next ▶"))
-        self.next_button.setToolTip(tr("Next match (F3)"))
-        self.case_checkbox.setText(tr("Match Case"))
-        self.case_checkbox.setToolTip(tr("Case sensitive search"))
-        self.whole_word_checkbox.setText(tr("Whole Word"))
-        self.whole_word_checkbox.setToolTip(tr("Match whole words only"))
-        self.regex_checkbox.setText(tr("Regex"))
-        self.regex_checkbox.setToolTip(tr("Use regular expressions"))
-        self.close_button.setToolTip(tr("Close (Esc)"))
-        self.replace_input.setPlaceholderText(tr("Replace with..."))
-        self.replace_btn.setText(tr("Replace"))
-        self.replace_btn.setToolTip(tr("Replace current match"))
-        self.replace_all_btn.setText(tr("Replace All"))
-        self.replace_all_btn.setToolTip(tr("Replace all matches"))
-
-    def retranslate_ui(self) -> None:
         """Re-apply localized strings and tooltips."""
         self.search_input.setPlaceholderText(tr("Find..."))
         self.prev_button.setText(tr("◀ Prev"))

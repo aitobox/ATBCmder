@@ -43,9 +43,9 @@ class SourceASTPlugin:
                         yield doc
         except SyntaxError as e:
             import logging
-            logging.warning(f"SyntaxError in {path}: {e}")
+            logging.warning(f"SyntaxError in {filepath}: {e}")
             return
         except Exception as e:
             import logging
-            logging.warning(f"Exception parsing {path}: {e}")
+            logging.warning(f"Exception parsing {filepath}: {e}")
             return

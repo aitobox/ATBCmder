@@ -15056,3 +15056,15 @@ msgstr "Плъзнете с два пръста наляво/надясно, з�
 #: src/atbcmder/ui/options/page_fileview.py
 msgid "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
 msgstr "Същото като Option+Наляво / Option+Надясно. Вертикалното превъртане не се засяга."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "Uninstall Partially Completed"
+msgstr "Деинсталирането е частично завършено"
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Click \"Delete Remnants Only\" to try again."
+msgstr "%1 беше преместено в Кошчето, но остатъчните му файлове не можаха да бъдат премахнати. Щракнете върху „Изтриване само на остатъците“, за да опитате отново."
+
+#: src/atbcmder/ui/system_tools/uninstall_panel.py
+msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
+msgstr "%1 беше преместено в Кошчето, но остатъчните му файлове не можаха да бъдат премахнати. Сканирайте отново, за да ги премахнете."

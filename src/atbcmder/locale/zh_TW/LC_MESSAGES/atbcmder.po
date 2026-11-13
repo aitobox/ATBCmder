@@ -3705,6 +3705,10 @@ msgstr "刪除选中檔案列表"
 msgid "Deleted %d item(s)"
 msgstr "已刪除 %d 項"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "已刪除 %d 項，略過 %d 項"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "描述您要尋找的檔案..."

@@ -3840,6 +3840,10 @@ msgstr "Eliminar lista de archivos seleccionados"
 msgid "Deleted %d item(s)"
 msgstr "%d elementos eliminados"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d elemento(s) eliminado(s), %d omitido(s)"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Describa los archivos a buscar..."

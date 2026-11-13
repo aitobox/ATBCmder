@@ -3719,6 +3719,10 @@ msgstr "删除选中文件列表"
 msgid "Deleted %d item(s)"
 msgstr "已删除 %d 项"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "已删除 %d 项，跳过 %d 项"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "描述你要寻找的文件..."

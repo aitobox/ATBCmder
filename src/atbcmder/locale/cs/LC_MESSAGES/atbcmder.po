@@ -3768,6 +3768,10 @@ msgstr "SmazatSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "Smazáno %d položek"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "Smazáno položek: %d, přeskočeno: %d"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Popište soubory, které chcete najít..."

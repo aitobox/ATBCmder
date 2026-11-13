@@ -3702,6 +3702,10 @@ msgstr "選択したファイルリストの削除"
 msgid "Deleted %d item(s)"
 msgstr "%d 個のアイテムを削除しました"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d 個の項目を削除し、%d 個をスキップしました"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "探したいファイルの特徴を入力..."

@@ -3854,6 +3854,10 @@ msgstr "DeleteSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "Διαγράφηκαν %d στοιχεία"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "Διαγράφηκαν %d στοιχεία, παραλείφθηκαν %d"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Περιγράψτε τα αρχεία για να βρείτε..."

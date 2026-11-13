@@ -3806,6 +3806,10 @@ msgstr "DeleteSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "Izbrisan %d predmet(ov)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "Izbrisanih elementov: %d, preskočenih: %d"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Opišite datoteke za iskanje ..."

@@ -3812,6 +3812,10 @@ msgstr "Suprimeix la llista de fitxers seleccionats"
 msgid "Deleted %d item(s)"
 msgstr "S'han suprimit %d element(s)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "S'han suprimit %d element(s) i se n'han omès %d"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Descriu els fitxers per trobar..."

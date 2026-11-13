@@ -3704,6 +3704,10 @@ msgstr "선택한파일목록삭제"
 msgid "Deleted %d item(s)"
 msgstr "%d개 항목을 삭제했습니다."
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d개 항목을 삭제하고 %d개를 건너뛰었습니다."
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "찾을 파일의 내용을 설명하세요..."

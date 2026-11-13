@@ -3826,6 +3826,10 @@ msgstr "VerwijderSelectedFilesList"
 msgid "Deleted %d item(s)"
 msgstr "%d artikel(en) verwijderd"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "%d item(s) verwijderd, %d overgeslagen"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Beschrijf bestanden om te vinden..."

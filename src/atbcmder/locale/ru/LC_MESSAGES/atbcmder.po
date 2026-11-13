@@ -3817,6 +3817,10 @@ msgstr "Удалить выбранный список файлов"
 msgid "Deleted %d item(s)"
 msgstr "Удален %d элемент(ов)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Deleted %d item(s), skipped %d"
+msgstr "Удалено элементов: %d, пропущено: %d"
+
 #: src/atbcmder/ui/main_window.py:5247
 msgid "Describe files to find..."
 msgstr "Опишите искомые файлы..."

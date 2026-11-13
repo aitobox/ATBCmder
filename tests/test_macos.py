@@ -215,17 +215,15 @@ class TestSendToTrash:
         assert not f.exists()
 
     def test_fallback_when_send2trash_missing(self, tmp_path):
-        """When send2trash is not importable, fallback renames file to ~/.Trash.
-
-        We mock builtins.__import__ to raise ImportError for send2trash,
-        patch sys.platform to 'linux' to skip the osascript fallback, and
-        patch Path.rename to capture the final rename call.
-        """
+        """When send2trash and Finder both fail, the item is renamed into
+        ``~/.Trash`` on the same volume (macOS only, see #199)."""
         f = tmp_path / "fallback_trash.txt"
         f.write_text("garbage")
-        assert f.exists()
+        home = tmp_path / "home"
+        home.mkdir()
 
         import builtins
+        from types import SimpleNamespace
         real_import = builtins.__import__
 
         def _mock_import(name, *args, **kwargs):
@@ -233,23 +231,16 @@ class TestSendToTrash:
                 raise ImportError("Mocked: send2trash not installed")
             return real_import(name, *args, **kwargs)
 
-        captured_rename = []
-
-        def _mock_rename(self, target):
-            captured_rename.append((str(self), str(target)))
-
+        from atbcmder.platform import macos as macos_mod
         with patch("builtins.__import__", side_effect=_mock_import), \
-             patch("atbcmder.platform.macos.sys") as mock_sys, \
-             patch("pathlib.Path.rename", _mock_rename):
-            mock_sys.platform = "linux"
-            from atbcmder.platform.macos import send_to_trash
-            send_to_trash(str(f))
+             patch.object(macos_mod.sys, "platform", "darwin"), \
+             patch.object(macos_mod.subprocess, "run",
+                          return_value=SimpleNamespace(returncode=1)), \
+             patch("atbcmder.utils.path_utils.real_home", return_value=str(home)):
+            macos_mod.send_to_trash(str(f))
 
-        # rename was called (mv to ~/.Trash fallback)
-        assert len(captured_rename) == 1
-        src, dst = captured_rename[0]
-        assert src == str(f)
-        assert ".Trash" in dst
+        assert not f.exists()
+        assert (home / ".Trash" / "fallback_trash.txt").read_text() == "garbage"
 
     def test_send2trash_called_with_correct_path(self, tmp_path):
         """send2trash receives the exact path string passed in."""

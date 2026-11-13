@@ -31,5 +31,5 @@ Parent epic: #197 (step 4 of 11). Blocks #205 (ruff CI gate) — not implemented
 - [x] Task 2: Uninstall partial-success reporting + tests + translations
 - [x] Task 3: `parse_slice` explicit prefix + tests
 - [x] Task 4: Remove duplicate definitions/keys/imports; ruff F811,F601 clean
-- [ ] Task 5: Full test suite, no new failures
-- [ ] Task 6: Self-audit (grill) and review
+- [x] Task 5: Full test suite, no new failures
+- [x] Task 6: Self-audit (grill) and review

@@ -173,19 +173,23 @@ def send_to_trash(filepath: str) -> None:
 
     # Fallback: Finder via osascript.  The path is passed as an argument, never
     # interpolated into the script source.
-    result = subprocess.run(
-        [
-            "/usr/bin/osascript",
-            "-e", "on run argv",
-            "-e", "set f to POSIX file (item 1 of argv)",
-            "-e", 'tell application "Finder" to delete f',
-            "-e", "end run",
-            target,
-        ],
-        capture_output=True,
-    )
-    if result.returncode == 0:
-        return
+    try:
+        result = subprocess.run(
+            [
+                "/usr/bin/osascript",
+                "-e", "on run argv",
+                "-e", "set f to POSIX file (item 1 of argv)",
+                "-e", 'tell application "Finder" to delete f',
+                "-e", "end run",
+                target,
+            ],
+            capture_output=True,
+            timeout=30,
+        )
+        if result.returncode == 0:
+            return
+    except (OSError, subprocess.TimeoutExpired):
+        pass  # Finder unavailable or unresponsive: try the rename fallback.
 
     # Last resort: rename into ~/.Trash/, which only works on the same volume.
     from ..utils.path_utils import real_home  # noqa: PLC0415

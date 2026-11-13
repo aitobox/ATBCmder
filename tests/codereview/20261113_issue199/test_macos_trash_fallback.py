@@ -173,3 +173,20 @@ def test_trailing_slash_on_symlink_does_not_follow(tmp_path, no_send2trash):
          patch.object(macos.subprocess, "run", run):
         macos.send_to_trash(str(link) + "/")
     assert _osascript_target(run).endswith(os.sep + "dirlink")
+
+
+@pytest.mark.parametrize(
+    "exc", [macos.subprocess.TimeoutExpired("osascript", 30), FileNotFoundError("osascript")]
+)
+def test_osascript_hang_or_missing_falls_back_to_rename(tmp_path, no_send2trash, exc):
+    f = tmp_path / "f.txt"
+    f.write_text("data")
+    home = tmp_path / "home"
+    home.mkdir()
+    run = MagicMock(side_effect=exc)
+    with patch.object(macos.sys, "platform", "darwin"), \
+         patch.object(macos.subprocess, "run", run), \
+         patch("atbcmder.utils.path_utils.real_home", return_value=str(home)):
+        macos.send_to_trash(str(f))
+    assert run.call_args.kwargs["timeout"] > 0
+    assert (home / ".Trash" / "f.txt").read_text() == "data"

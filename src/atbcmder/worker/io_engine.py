@@ -35,6 +35,8 @@ class ProcessIOEngine:
         self.always_skip_dir = False
         self.bytes_copied = 0
         self.total_bytes = 0
+        # Per-item problems that were skipped without aborting the whole transfer.
+        self.errors: list[str] = []
         # (st_dev, st_ino) of directories on the current recursion path; a followed
         # link that resolves to one of them is a cycle.
         self._link_stack: set[tuple[int, int]] = set()
@@ -435,11 +437,17 @@ class ProcessIOEngine:
             return self.copy_file(src, final_dest, options, is_move=is_move)
 
     def copy_file(self, src: str, dest: str, options: CopyOptions, is_move: bool = False) -> tuple[bool, str]:
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
         try:
-            file_size = os.path.getsize(src)
+            src_st = os.stat(src)
         except OSError as e:
             return False, f"Failed to stat source file: {e}"
+        # Opening a FIFO blocks until a writer appears and device nodes may never
+        # end: special files are recorded and skipped, the transfer carries on.
+        if not stat.S_ISREG(src_st.st_mode):
+            self.errors.append(safe_tr("Skipped special file '%s': not a regular file", src))
+            return True, "Skipped"
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        file_size = src_st.st_size
 
         # Guard against truncating if src and dest are the exact same file
         try:
@@ -552,7 +560,6 @@ class ProcessIOEngine:
 
             if options.drop_readonly:
                 try:
-                    import stat
                     mode = os.stat(dest).st_mode
                     os.chmod(dest, mode | stat.S_IWUSR)
                 except OSError:

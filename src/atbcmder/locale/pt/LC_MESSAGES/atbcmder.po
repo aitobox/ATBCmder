@@ -12018,6 +12018,10 @@ msgstr "Pular tudo"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Ignorados/Conflitos: %d itens (não serão sincronizados)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Ficheiro especial «%s» ignorado: não é um ficheiro normal"
+
 msgid "Slide %d / %d"
 msgstr "Diapositivo %d / %d"
 

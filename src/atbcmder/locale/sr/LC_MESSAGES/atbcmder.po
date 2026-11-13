@@ -11910,6 +11910,10 @@ msgstr "Прескочи све"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Skipped / Conflicts: %d items (will not be synchronized)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Прескочена посебна датотека „%s”: није обична датотека"
+
 msgid "Slide %d / %d"
 msgstr "Slide %d / %d"
 

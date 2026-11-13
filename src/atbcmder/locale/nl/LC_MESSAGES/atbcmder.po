@@ -11990,6 +11990,10 @@ msgstr "Alles overslaan"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Overgeslagen / Conflicten: %d items (wordt niet gesynchroniseerd)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Speciaal bestand '%s' overgeslagen: geen gewoon bestand"
+
 msgid "Slide %d / %d"
 msgstr "Schuif %d / %d"
 

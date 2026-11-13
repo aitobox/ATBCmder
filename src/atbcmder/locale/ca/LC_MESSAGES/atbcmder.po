@@ -11992,6 +11992,10 @@ msgstr "Omet-ho tot"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Omès/Conflictes: %d elements (no es sincronitzaran)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "S'ha omès el fitxer especial «%s»: no és un fitxer normal"
+
 msgid "Slide %d / %d"
 msgstr "Diapositiva %d/%d"
 

@@ -13672,6 +13672,10 @@ msgstr ""
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr ""
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr ""
+
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:724
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:758
 msgid "Slide %d / %d"

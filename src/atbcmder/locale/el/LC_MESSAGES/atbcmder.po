@@ -12060,6 +12060,10 @@ msgstr "Παράλειψη όλων"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Παράλειψη / Διένεξη: %d στοιχεία (δεν θα συγχρονιστούν)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Παραλείφθηκε το ειδικό αρχείο «%s»: δεν είναι κανονικό αρχείο"
+
 msgid "Slide %d / %d"
 msgstr "Διαφάνεια %d / %d"
 

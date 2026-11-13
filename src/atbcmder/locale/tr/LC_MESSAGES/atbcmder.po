@@ -11918,6 +11918,10 @@ msgstr "Tümünü Atla"
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr "Atlandı / Çakışmalar: %d öğe (senkronize edilmeyecek)"
 
+#: src/atbcmder/core/file_ops.py
+msgid "Skipped special file '%s': not a regular file"
+msgstr "Özel dosya '%s' atlandı: normal bir dosya değil"
+
 msgid "Slide %d / %d"
 msgstr "%d / %d kaydır"
 

@@ -33,6 +33,34 @@ if TYPE_CHECKING:
     from .dialogs import FileOpProgressDialog
 
 
+def _parent_dir(path: str) -> str:
+    """Normalised parent directory of a local or ``vfs://`` path."""
+    if "://" in path:
+        return path.rstrip("/").rpartition("/")[0]
+    return os.path.dirname(os.path.normpath(path))
+
+
+def _model_shows_any(model: object, sources: list[str] | None) -> bool:
+    """True if *model*'s listing can contain any of *sources* (issue #230).
+
+    Compares parent directories instead of string prefixes, so ``/`` does not
+    match every path and ``/foo`` does not match ``/foobar``. A flat view also
+    lists descendants, so it matches anything inside its tree.
+    """
+    if not sources:
+        return False
+    panel_path = getattr(model, "current_path", "") or ""
+    if not panel_path or panel_path.startswith("search://"):
+        return False
+    is_url = "://" in panel_path
+    norm = panel_path.rstrip("/") if is_url else os.path.normpath(panel_path)
+    if getattr(model, "flat_view", False) is True:
+        sep = "/" if is_url else os.sep
+        root = norm if norm.endswith(sep) else norm + sep
+        return any(s.startswith(root) for s in sources)
+    return any(_parent_dir(s) == norm for s in sources)
+
+
 class FileOperationsMixin:
     """Copy/move/delete orchestration, background operation indicators and conflict prompts. Mixed into ``MainWindow``."""
 
@@ -321,8 +349,7 @@ class FileOperationsMixin:
                     for tab in getattr(panel, 'tabs', []):
                         model = getattr(tab, 'model', None)
                         if model:
-                            panel_path = model.current_path.rstrip("/\\")
-                            has_sources = any(s.startswith(panel_path) for s in sources) if sources else False
+                            has_sources = _model_shows_any(model, sources)
                             if has_sources or (panel == self.active_panel and tab == panel.current_tab()):
                                 model.deselect_all()
 
@@ -347,8 +374,7 @@ class FileOperationsMixin:
                     for tab in getattr(panel, 'tabs', []):
                         model = getattr(tab, 'model', None)
                         if model:
-                            panel_path = model.current_path.rstrip("/\\")
-                            if any(s.startswith(panel_path) for s in sources):
+                            if _model_shows_any(model, sources):
                                 model.deselect_all()
         for panel in (self.left_panel, self.right_panel):
             if panel:

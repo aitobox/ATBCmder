@@ -755,10 +755,11 @@ class FileSystemModel(QAbstractTableModel):
                     return False
                 new_name = str(value).strip()
                 if new_name and new_name != entry.name:
-                    import os
                     from .file_ops import rename_file
-                    parent_path = os.path.dirname(entry.path) if self.is_semantic_results else self._path
-                    new_path = os.path.join(parent_path, new_name)
+                    from atbcmder.vfs.vfs_manager import sibling_path
+                    # The entry's own directory, not the panel path: in flat,
+                    # search and semantic views they differ (issue #230).
+                    new_path = sibling_path(entry.path, new_name)
                     res = rename_file(entry.path, new_path)
                     if res.success:
                         entry.name = new_name
@@ -853,6 +854,7 @@ class FileSystemModel(QAbstractTableModel):
         if self.is_semantic_results:
             self.exit_semantic_results()
         if path.startswith("search://"):
+            self._pending_focus_name = ""
             return
         is_vfs = path.startswith("vfs://")
         if not is_vfs:
@@ -863,6 +865,9 @@ class FileSystemModel(QAbstractTableModel):
 
         guard = self.navigation_guard
         if guard is not None and not bypass_guard and self._path != path and not guard(path):
+            # A focus request belongs to this navigation only; left set, it
+            # would hijack the cursor of the next unrelated load (issue #230).
+            self._pending_focus_name = ""
             if _history_snapshot is not None:
                 # history_back/forward already moved the cursor: undo that.
                 self._nav_history.restore(_history_snapshot)
@@ -1129,8 +1134,26 @@ class FileSystemModel(QAbstractTableModel):
             search_title = self._path[len("search://"):] if self._path.startswith("search://") else "Search Results"
             self.set_search_results(refreshed, search_name=search_title)
             return
+        if self._defer_to_pending_navigation():
+            return
         self._is_navigation = False
         self._load_directory()
+
+    def _defer_to_pending_navigation(self) -> bool:
+        """Let an in-flight navigation absorb a refresh request (issue #230).
+
+        A refresh must never cancel a navigation load and replace it with a
+        "watcher refresh" of the new directory: that skipped the navigation
+        commit and carried the old directory's cursor over. Instead, while the
+        is-dir check is pending the navigation will load anyway; while its
+        listing loads, restart it so the result is still fresh.
+        """
+        if self._pending_nav_token is not None:
+            return True
+        if self._is_navigation and is_thread_running(self._loader):
+            self._load_directory()
+            return True
+        return False
 
     def set_semantic_results(
         self,
@@ -1750,6 +1773,8 @@ class FileSystemModel(QAbstractTableModel):
 
     def _do_refresh(self) -> None:
         """Actually reload, called by the debounce timer (watcher-triggered)."""
+        if self._defer_to_pending_navigation():
+            return
         self._is_navigation = False
         self._load_directory()
 

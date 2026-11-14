@@ -986,6 +986,24 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         return f"vfs://{scheme}://{target}/{name.lstrip('/')}"
 
 
+def sibling_path(path: str, new_name: str) -> str:
+    """Return *path* with its last component replaced by *new_name*.
+
+    Works for local paths and every ``vfs://`` form (plain, network and
+    chained ``inner::target`` URIs), so a rename never moves the entry out of
+    its own directory (issue #230).
+    """
+    if not path.startswith("vfs://"):
+        return os.path.join(os.path.dirname(path.rstrip("/\\") or path), new_name)
+    suffix = ""
+    head = path
+    if "::" in path[6:]:
+        head, target = path.rsplit("::", 1)
+        suffix = f"::{target}"
+    parent, _sep, _old = head.rstrip("/").rpartition("/")
+    return f"{parent}/{new_name.lstrip('/')}{suffix}"
+
+
 def _credentials_match(
     saved_scheme: str,
     saved_host: str | None,

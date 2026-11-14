@@ -14930,3 +14930,7 @@ msgstr "기존 항목 '%s'은(는) '%s'(으)로 보존되었습니다"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "교체된 항목 '%s'을(를) 삭제할 수 없어 '%s'(으)로 보존했습니다"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "검색 결과에는 복사할 수 없습니다. 대상으로 실제 폴더를 선택하세요."

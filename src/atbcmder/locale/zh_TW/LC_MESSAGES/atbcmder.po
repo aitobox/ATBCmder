@@ -14790,3 +14790,7 @@ msgstr "現有項目「%s」已保留為「%s」"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "被取代的項目「%s」無法刪除，已保留為「%s」"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "無法複製到搜尋結果中。請選擇一個真實的資料夾作為目標。"

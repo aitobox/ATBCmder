@@ -12489,3 +12489,7 @@ msgstr "تم الاحتفاظ بالعنصر الموجود '%s' باسم '%s'"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "تعذّرت إزالة العنصر المستبدل '%s' وتم الاحتفاظ به باسم '%s'"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "لا يمكن النسخ إلى نتائج البحث. اختر مجلدًا حقيقيًا كوجهة."

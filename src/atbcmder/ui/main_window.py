@@ -2458,6 +2458,10 @@ class MainWindow(
     def cmd_CopyNoAsk(self) -> None:
         sources = self._get_selected_or_current_paths()
         dest = self._opposite_panel().current_model().current_path
+        if dest.startswith("search://"):
+            # A search tab is a virtual listing, not a directory (issue #230).
+            QMessageBox.warning(self, tr("Copy"), tr("Cannot copy into search results. Choose a real folder as the target."))
+            return
         if sources and dest:
             is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
             if is_vfs:

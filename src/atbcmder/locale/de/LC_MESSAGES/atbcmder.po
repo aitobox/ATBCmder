@@ -15520,3 +15520,7 @@ msgstr "Das vorhandene Element „%s“ wurde als „%s“ behalten"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "Das ersetzte Element „%s“ konnte nicht entfernt werden und wurde als „%s“ behalten"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "In Suchergebnisse kann nicht kopiert werden. Wählen Sie einen echten Ordner als Ziel."

@@ -15389,3 +15389,7 @@ msgstr "Наяўны элемент «%s» захаваны як «%s»"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "Заменены элемент «%s» не ўдалося выдаліць, ён захаваны як «%s»"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "Нельга капіяваць у вынікі пошуку. Выберыце сапраўдную папку прызначэння."

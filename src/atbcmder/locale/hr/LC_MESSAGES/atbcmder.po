@@ -15367,3 +15367,7 @@ msgstr "Postojeća stavka „%s” zadržana je kao „%s”"
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "Zamijenjenu stavku „%s” nije moguće ukloniti, zadržana je kao „%s”"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "Nije moguće kopirati u rezultate pretraživanja. Odaberite stvarnu mapu kao odredište."

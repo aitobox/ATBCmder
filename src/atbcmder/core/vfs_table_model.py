@@ -217,7 +217,20 @@ class VfsTableModel(QAbstractTableModel):
         self._sort_col = column
         self._sort_order = order
         self.layoutAboutToBeChanged.emit()
+        # Remap persistent indexes (current index, selection) by entry so they
+        # keep pointing at the same files after the reorder (issue #230).
+        old_persistent = self.persistentIndexList()
+        tracked = [
+            (self._entries[idx.row()], idx.column()) if 0 <= idx.row() < len(self._entries) else None
+            for idx in old_persistent
+        ]
         self._sort_entries()
+        row_of = {id(entry): row for row, entry in enumerate(self._entries)}
+        new_persistent = [
+            self.index(row_of[id(t[0])], t[1]) if t is not None and id(t[0]) in row_of else QModelIndex()
+            for t in tracked
+        ]
+        self.changePersistentIndexList(old_persistent, new_persistent)
         self.layoutChanged.emit()
 
     def _sort_entries(self) -> None:

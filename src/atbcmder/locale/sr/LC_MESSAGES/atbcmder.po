@@ -15356,3 +15356,7 @@ msgstr "Постојећа ставка „%s” задржана је као �
 #: src/atbcmder/vfs/network_transfer.py:1014
 msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr "Замењена ставка „%s” није могла бити уклоњена, задржана је као „%s”"
+
+#: src/atbcmder/ui/main_window.py:2463
+msgid "Cannot copy into search results. Choose a real folder as the target."
+msgstr "Није могуће копирати у резултате претраге. Изаберите стварну фасциклу као одредиште."

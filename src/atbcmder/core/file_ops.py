@@ -22,7 +22,7 @@ from PySide6.QtCore import Signal, QThread, QMutex, QWaitCondition
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config, rename_answer_target
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.vfs.session_cache import VFSSessionCache
@@ -319,12 +319,20 @@ class CopyMoveWorker(BaseTransferWorker):
             return False, dest
         elif res == "skip":
             return False, dest
-        elif res in ("rename_copied", "auto_rename"):
+        elif res == "rename_copied":
             dest = auto_rename_target(dest)
             return True, dest
-        elif isinstance(res, str) and res.startswith("rename:"):
-            dest = res[7:]
+        elif res == "auto_rename":
+            # Double Commander's "Auto-rename target": move the existing file aside.
+            try:
+                os.rename(dest, auto_rename_target(dest))
+            except OSError as exc:
+                self._errors.append(safe_tr("Cannot rename existing target '%s': %s", dest, exc))
+                return False, dest
             return True, dest
+        elif isinstance(res, str) and res.startswith("rename:"):
+            # The dialog sends a bare file name; it belongs in the target's folder.
+            return True, rename_answer_target(dest, res)
 
         return False, dest
 

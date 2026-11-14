@@ -15347,3 +15347,7 @@ msgstr "Het script is geannuleerd."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Het script is gestopt na %s seconden te hebben gedraaid."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "naam wijzigen mislukt"

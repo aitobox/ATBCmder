@@ -106,11 +106,11 @@ msgstr ""
 msgid "%d cells (%d code, %d markdown)"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:715
+#: src/atbcmder/core/stream_copy_worker.py:793
 msgid "%d file(s) could not be copied."
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:705
+#: src/atbcmder/core/stream_copy_worker.py:783
 msgid "%d file(s) could not be moved and remain in the source folder."
 msgstr ""
 
@@ -204,7 +204,7 @@ msgstr ""
 msgid "%s $"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1003
+#: src/atbcmder/core/file_ops.py:1011
 msgid "%s %d item(s)"
 msgstr ""
 
@@ -666,11 +666,11 @@ msgstr ""
 msgid "... (%d more items)"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:870
+#: src/atbcmder/core/file_ops.py:878
 msgid "... and %d more"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:999
+#: src/atbcmder/core/file_ops.py:1007
 msgid "... and %d more errors"
 msgstr ""
 
@@ -1248,7 +1248,7 @@ msgstr ""
 msgid "Allow Script Command?"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1431
+#: src/atbcmder/core/file_ops.py:1439
 msgid "Already exists: %s"
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgstr ""
 msgid "Auto-rename"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:414
+#: src/atbcmder/core/stream_copy_worker.py:489
 msgid "Auto-rename existing file failed: "
 msgstr ""
 
@@ -2098,7 +2098,7 @@ msgstr ""
 msgid "Calculate statistics"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:531
+#: src/atbcmder/core/stream_copy_worker.py:609
 msgid "Calculating files..."
 msgstr ""
 
@@ -2213,26 +2213,26 @@ msgstr ""
 msgid "Cannot access this item"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:678
-#: src/atbcmder/core/file_ops.py:932
-#: src/atbcmder/worker/io_engine.py:323
+#: src/atbcmder/core/file_ops.py:686
+#: src/atbcmder/core/file_ops.py:940
+#: src/atbcmder/worker/io_engine.py:331
 msgid "Cannot copy directory '%s' into itself or a subdirectory of itself"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:433
-#: src/atbcmder/vfs/network_transfer.py:757
-#: src/atbcmder/core/stream_copy_worker.py:212
+#: src/atbcmder/vfs/network_transfer.py:544
+#: src/atbcmder/vfs/network_transfer.py:875
+#: src/atbcmder/core/stream_copy_worker.py:260
 #: src/atbcmder/core/file_ops.py:256
-#: src/atbcmder/core/file_ops.py:451
+#: src/atbcmder/core/file_ops.py:459
 msgid "Cannot copy file '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:556
+#: src/atbcmder/core/stream_copy_worker.py:634
 msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:713
-#: src/atbcmder/core/file_ops.py:720
+#: src/atbcmder/core/file_ops.py:721
+#: src/atbcmder/core/file_ops.py:728
 msgid "Cannot create directory '%s': %s"
 msgstr ""
 
@@ -2254,16 +2254,16 @@ msgstr ""
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:755
+#: src/atbcmder/vfs/network_transfer.py:873
 msgid "Cannot move '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:554
+#: src/atbcmder/core/stream_copy_worker.py:632
 msgid "Cannot move folder \"%s\" into itself."
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:437
-#: src/atbcmder/worker/io_engine.py:303
+#: src/atbcmder/vfs/network_transfer.py:548
+#: src/atbcmder/worker/io_engine.py:311
 msgid "Cannot overwrite directory '%s' with non-directory '%s'"
 msgstr ""
 
@@ -2276,9 +2276,9 @@ msgstr ""
 msgid "Cannot preview: %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:627
-#: src/atbcmder/core/file_ops.py:692
-#: src/atbcmder/worker/io_engine.py:296
+#: src/atbcmder/core/file_ops.py:635
+#: src/atbcmder/core/file_ops.py:700
+#: src/atbcmder/worker/io_engine.py:304
 msgid "Cannot read directory '%s': %s"
 msgstr ""
 
@@ -2291,7 +2291,11 @@ msgstr ""
 msgid "Cannot remove root directory"
 msgstr ""
 
+#: src/atbcmder/vfs/network_transfer.py:310
+#: src/atbcmder/vfs/network_transfer.py:313
 #: src/atbcmder/core/file_ops.py:289
+#: src/atbcmder/core/file_ops.py:330
+#: src/atbcmder/worker/io_engine.py:177
 msgid "Cannot rename existing target '%s': %s"
 msgstr ""
 
@@ -2299,13 +2303,13 @@ msgstr ""
 msgid "Cannot rename root directory"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:627
+#: src/atbcmder/vfs/network_transfer.py:742
 msgid "Cannot replace '%s': the existing file could not be removed"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:379
-#: src/atbcmder/core/file_ops.py:601
-#: src/atbcmder/worker/io_engine.py:271
+#: src/atbcmder/vfs/network_transfer.py:489
+#: src/atbcmder/core/file_ops.py:609
+#: src/atbcmder/worker/io_engine.py:279
 msgid "Cannot replace directory '%s' with a symbolic link"
 msgstr ""
 
@@ -3529,7 +3533,7 @@ msgstr ""
 msgid "Convert Case:"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1002
+#: src/atbcmder/core/file_ops.py:1010
 msgid "Copied"
 msgstr ""
 
@@ -4538,12 +4542,12 @@ msgstr ""
 msgid "DeleteSelectedFilesList"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1262
-#: src/atbcmder/core/file_ops.py:1856
+#: src/atbcmder/core/file_ops.py:1270
+#: src/atbcmder/core/file_ops.py:1864
 msgid "Deleted %d item(s)"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1260
+#: src/atbcmder/core/file_ops.py:1268
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
@@ -5627,11 +5631,11 @@ msgstr ""
 msgid "Error checking for updates:"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:695
+#: src/atbcmder/core/stream_copy_worker.py:773
 msgid "Error copying file: "
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:332
+#: src/atbcmder/core/stream_copy_worker.py:391
 msgid "Error deleting file: "
 msgstr ""
 
@@ -6063,30 +6067,30 @@ msgstr ""
 msgid "Failed to capture snapshot"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:245
+#: src/atbcmder/vfs/network_transfer.py:353
 msgid "Failed to connect to destination VFS"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:352
-#: src/atbcmder/core/file_ops.py:463
-#: src/atbcmder/core/file_ops.py:670
-#: src/atbcmder/core/file_ops.py:791
+#: src/atbcmder/vfs/network_transfer.py:460
+#: src/atbcmder/core/file_ops.py:471
+#: src/atbcmder/core/file_ops.py:678
+#: src/atbcmder/core/file_ops.py:799
 msgid "Failed to copy '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:555
+#: src/atbcmder/core/file_ops.py:563
 msgid "Failed to copy attributes for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:563
+#: src/atbcmder/core/file_ops.py:571
 msgid "Failed to copy ownership for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1844
+#: src/atbcmder/core/file_ops.py:1852
 msgid "Failed to delete %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:187
+#: src/atbcmder/core/stream_copy_worker.py:235
 msgid "Failed to download file:"
 msgstr ""
 
@@ -6095,12 +6099,12 @@ msgid "Failed to download remote file."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:303
-#: src/atbcmder/vfs/network_transfer.py:571
-#: src/atbcmder/vfs/network_transfer.py:891
+#: src/atbcmder/vfs/network_transfer.py:686
+#: src/atbcmder/vfs/network_transfer.py:1014
 msgid "Failed to download remote file: %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:571
+#: src/atbcmder/core/file_ops.py:579
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
@@ -6150,11 +6154,11 @@ msgstr ""
 msgid "Failed to parse subtitle"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:735
+#: src/atbcmder/core/file_ops.py:743
 msgid "Failed to process '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:617
+#: src/atbcmder/core/file_ops.py:625
 msgid "Failed to process symlink '%s': %s"
 msgstr ""
 
@@ -6166,10 +6170,10 @@ msgstr ""
 msgid "Failed to read archive: %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:646
-#: src/atbcmder/core/file_ops.py:667
-#: src/atbcmder/core/file_ops.py:787
-#: src/atbcmder/core/file_ops.py:789
+#: src/atbcmder/core/file_ops.py:654
+#: src/atbcmder/core/file_ops.py:675
+#: src/atbcmder/core/file_ops.py:795
+#: src/atbcmder/core/file_ops.py:797
 msgid "Failed to remove source file '%s': %s"
 msgstr ""
 
@@ -6192,11 +6196,11 @@ msgstr ""
 msgid "Failed to save the password to the system keychain: %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:541
+#: src/atbcmder/core/file_ops.py:549
 msgid "Failed to set properties for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:547
+#: src/atbcmder/core/file_ops.py:555
 msgid "Failed to set time for '%s': %s"
 msgstr ""
 
@@ -6205,12 +6209,12 @@ msgid "Failed to start uninstallation."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:405
-#: src/atbcmder/vfs/network_transfer.py:745
-#: src/atbcmder/vfs/network_transfer.py:889
+#: src/atbcmder/vfs/network_transfer.py:863
+#: src/atbcmder/vfs/network_transfer.py:1012
 msgid "Failed to upload file to remote server: %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:154
+#: src/atbcmder/core/stream_copy_worker.py:202
 msgid "Failed to upload file:"
 msgstr ""
 
@@ -6342,8 +6346,8 @@ msgid "File Views"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:893
-#: src/atbcmder/core/file_ops.py:1478
-#: src/atbcmder/core/file_ops.py:1531
+#: src/atbcmder/core/file_ops.py:1486
+#: src/atbcmder/core/file_ops.py:1539
 msgid "File already exists: %s"
 msgstr ""
 
@@ -7881,7 +7885,7 @@ msgstr ""
 msgid "Installing the update failed: %s"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:902
+#: src/atbcmder/core/file_ops.py:910
 msgid "Insufficient space: need %d bytes, have %d bytes"
 msgstr ""
 
@@ -9047,7 +9051,7 @@ msgstr ""
 msgid "Move/Rename files (F6 / Fn+F6 on macOS)"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1002
+#: src/atbcmder/core/file_ops.py:1010
 msgid "Moved"
 msgstr ""
 
@@ -10171,12 +10175,12 @@ msgstr ""
 msgid "Operation Failed"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:609
-#: src/atbcmder/core/stream_copy_worker.py:610
-#: src/atbcmder/core/stream_copy_worker.py:611
-#: src/atbcmder/core/stream_copy_worker.py:711
-#: src/atbcmder/core/stream_copy_worker.py:712
-#: src/atbcmder/core/stream_copy_worker.py:713
+#: src/atbcmder/core/stream_copy_worker.py:687
+#: src/atbcmder/core/stream_copy_worker.py:688
+#: src/atbcmder/core/stream_copy_worker.py:689
+#: src/atbcmder/core/stream_copy_worker.py:789
+#: src/atbcmder/core/stream_copy_worker.py:790
+#: src/atbcmder/core/stream_copy_worker.py:791
 msgid "Operation cancelled"
 msgstr ""
 
@@ -14091,12 +14095,12 @@ msgstr ""
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:460
-#: src/atbcmder/worker/io_engine.py:447
+#: src/atbcmder/core/file_ops.py:468
+#: src/atbcmder/worker/io_engine.py:455
 msgid "Skipped special file '%s': not a regular file"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:575
+#: src/atbcmder/vfs/network_transfer.py:690
 msgid "Skipped unsafe remote name: %s"
 msgstr ""
 
@@ -14700,8 +14704,8 @@ msgstr ""
 msgid "Symbolic Link"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:630
-#: src/atbcmder/worker/io_engine.py:299
+#: src/atbcmder/core/file_ops.py:638
+#: src/atbcmder/worker/io_engine.py:307
 msgid "Symbolic link cycle detected, skipping '%s'"
 msgstr ""
 
@@ -15114,7 +15118,7 @@ msgid "Text Watermark"
 msgstr ""
 
 #: src/atbcmder/ui/paste_rename_dialog.py:72
-#: src/atbcmder/core/file_ops.py:579
+#: src/atbcmder/core/file_ops.py:587
 msgid "That name is already in use. Choose another name."
 msgstr ""
 
@@ -15208,7 +15212,7 @@ msgid ""
 "irectory may contain the other."
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:633
+#: src/atbcmder/vfs/network_transfer.py:748
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr ""
 
@@ -15693,8 +15697,8 @@ msgstr ""
 msgid "Transfer Right"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:719
-#: src/atbcmder/core/stream_copy_worker.py:720
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:798
 msgid "Transfer completed successfully"
 msgstr ""
 
@@ -16246,7 +16250,7 @@ msgstr ""
 msgid "Verification complete: %d passed, %d failed."
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:872
+#: src/atbcmder/core/file_ops.py:880
 msgid "Verified %d file pair(s)"
 msgstr ""
 
@@ -16280,7 +16284,7 @@ msgstr ""
 msgid "Verify checksum"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:868
+#: src/atbcmder/core/file_ops.py:876
 msgid "Verify failed: "
 msgstr ""
 
@@ -16655,7 +16659,7 @@ msgstr ""
 msgid "Wipe Progress"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:1334
+#: src/atbcmder/core/file_ops.py:1342
 msgid "Wiped %d item(s)"
 msgstr ""
 
@@ -16914,7 +16918,7 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:186
+#: src/atbcmder/core/stream_copy_worker.py:234
 msgid "download failed"
 msgstr ""
 
@@ -17016,19 +17020,23 @@ msgstr ""
 msgid "password (not stored unless 'Remember' is checked)"
 msgstr ""
 
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_packer.py:102
 msgid "tar path:"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:863
+#: src/atbcmder/core/file_ops.py:871
 msgid "unreadable destination"
 msgstr ""
 
-#: src/atbcmder/core/file_ops.py:861
+#: src/atbcmder/core/file_ops.py:869
 msgid "unreadable source"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:153
+#: src/atbcmder/core/stream_copy_worker.py:201
 msgid "upload failed"
 msgstr ""
 

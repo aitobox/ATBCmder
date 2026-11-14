@@ -1,5 +1,6 @@
 import logging
 import os
+import posixpath
 import shutil
 import time
 import tempfile
@@ -7,7 +8,14 @@ import uuid
 from PySide6.QtCore import Signal
 
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
+from atbcmder.core.copy_options import (
+    RENAME_ANSWER_PREFIX,
+    ConflictMode,
+    CopyOptions,
+    auto_rename_target,
+    from_config,
+    rename_answer_name,
+)
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.i18n import safe_tr, tr
@@ -193,11 +201,38 @@ class NetworkTransferWorker(BaseTransferWorker):
             self._errors.append(f"VFS stat error {path}: {e}")
         return total_files, total_bytes
 
-    def _handle_conflict(self, src: str, dest: str) -> str:
+    def _handle_conflict(
+        self,
+        src: str,
+        dest: str,
+        *,
+        src_vfs: BaseNetworkVFS | None = None,
+        dest_vfs: BaseNetworkVFS | None = None,
+    ) -> tuple[str, str]:
+        """Decide what to do with an existing target.
+
+        ``src_vfs``/``dest_vfs`` are the VFS that ``src``/``dest`` live on, or
+        ``None`` for a local path. Returns ``(action, path)`` where ``action`` is
+        ``cancel``, ``skip``, ``overwrite`` (replace ``dest``) or ``new`` (write
+        to ``path``, which is free: the copy was renamed or the old target was
+        moved aside). Any answer that is not understood means skip.
+        """
         if self._always_overwrite:
-            return "overwrite"
+            return "overwrite", dest
         if self._always_skip:
-            return "skip"
+            return "skip", dest
+
+        mode = self._options.conflict_file
+        if mode == ConflictMode.OVERWRITE:
+            return "overwrite", dest
+        if mode == ConflictMode.SKIP:
+            return "skip", dest
+        if mode == ConflictMode.OVERWRITE_OLDER:
+            return ("overwrite" if self._source_is_newer(src, src_vfs, dest, dest_vfs) else "skip"), dest
+        if mode == ConflictMode.RENAME_COPIED:
+            return "new", self._free_name(dest, dest_vfs)
+        if mode == ConflictMode.AUTO_RENAME_TARGET:
+            return self._move_target_aside(dest, dest_vfs)
 
         self._mutex.lock()
         self._resolution = None
@@ -213,17 +248,90 @@ class NetworkTransferWorker(BaseTransferWorker):
             self._mutex.unlock()
 
         if self._cancelled or self._resolution == "cancel":
-            return "cancel"
+            return "cancel", dest
 
         resolution = self._resolution
         if resolution == "overwrite_all":
             self._always_overwrite = True
-            return "overwrite"
-        elif resolution == "skip_all":
+            return "overwrite", dest
+        if resolution == "overwrite":
+            return "overwrite", dest
+        if resolution == "skip_all":
             self._always_skip = True
-            return "skip"
-        
-        return resolution
+            return "skip", dest
+        if resolution == "rename_copied":
+            return "new", self._free_name(dest, dest_vfs)
+        if resolution == "auto_rename":
+            return self._move_target_aside(dest, dest_vfs)
+        if isinstance(resolution, str) and resolution.startswith(RENAME_ANSWER_PREFIX):
+            name = rename_answer_name(resolution)
+            if name is None:
+                return "new", self._free_name(dest, dest_vfs)
+            if dest_vfs is None:
+                candidate = os.path.join(os.path.dirname(dest), name)
+            else:
+                candidate = posixpath.join(posixpath.dirname(dest), name)
+            if self._path_exists(candidate, dest_vfs):
+                candidate = self._free_name(candidate, dest_vfs)
+            return "new", candidate
+        return "skip", dest
+
+    def _path_exists(self, path: str, vfs: BaseNetworkVFS | None) -> bool:
+        if vfs is None:
+            return os.path.lexists(path)
+        return self._vfs_exists(vfs, path)
+
+    def _free_name(self, path: str, vfs: BaseNetworkVFS | None) -> str:
+        """Next free ``name (N).ext`` beside ``path``."""
+        if vfs is None:
+            return auto_rename_target(path)
+        parent = posixpath.dirname(path)
+        base, ext = posixpath.splitext(posixpath.basename(path))
+        idx = 1
+        while True:
+            candidate = posixpath.join(parent, f"{base} ({idx}){ext}")
+            if not self._vfs_exists(vfs, candidate):
+                return candidate
+            idx += 1
+
+    def _move_target_aside(self, dest: str, vfs: BaseNetworkVFS | None) -> tuple[str, str]:
+        """Rename the existing target so the copy can take its name.
+
+        On failure the target is left untouched and the file is skipped.
+        """
+        aside = self._free_name(dest, vfs)
+        try:
+            if vfs is None:
+                os.rename(dest, aside)
+                moved = True
+            else:
+                moved = bool(vfs.rename(dest, aside))
+        except Exception as exc:
+            self._errors.append(safe_tr("Cannot rename existing target '%s': %s", dest, exc))
+            return "skip", dest
+        if not moved:
+            self._errors.append(safe_tr("Cannot rename existing target '%s': %s", dest, tr("rename failed")))
+            return "skip", dest
+        return "new", dest
+
+    def _source_is_newer(
+        self, src: str, src_vfs: BaseNetworkVFS | None, dest: str, dest_vfs: BaseNetworkVFS | None,
+    ) -> bool:
+        """True when the source is newer than the target, or the dates cannot be compared."""
+        def _mtime(path: str, vfs: BaseNetworkVFS | None) -> float | None:
+            try:
+                if vfs is None:
+                    return os.path.getmtime(path)
+                entry = vfs.stat(path)
+                return entry.mtime if entry and entry.mtime else None
+            except Exception:
+                return None
+
+        src_mtime = _mtime(src, src_vfs)
+        dest_mtime = _mtime(dest, dest_vfs)
+        if src_mtime is None or dest_mtime is None:
+            return True
+        return src_mtime > dest_mtime
 
     def run(self) -> None:
         self._paused = False
@@ -363,7 +471,7 @@ class NetworkTransferWorker(BaseTransferWorker):
 
         if os.path.islink(src):
             if os.path.exists(dest) or os.path.islink(dest):
-                res = self._handle_conflict(src, dest)
+                res, new_dest = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -374,15 +482,18 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError:
                         pass
                     return
+                if res == "new":
+                    dest = new_dest
                 # overwrite: never delete a real directory to make room for a link.
-                if os.path.isdir(dest) and not os.path.islink(dest):
+                elif os.path.isdir(dest) and not os.path.islink(dest):
                     self._errors.append(safe_tr("Cannot replace directory '%s' with a symbolic link", dest))
                     return
-                try:
-                    os.unlink(dest)
-                except OSError as e:
-                    self._errors.append(f"{dest}: {e}")
-                    return
+                else:
+                    try:
+                        os.unlink(dest)
+                    except OSError as e:
+                        self._errors.append(f"{dest}: {e}")
+                        return
 
             try:
                 link_target = os.readlink(src)
@@ -437,7 +548,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                         safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
                     )
                     return
-                res = self._handle_conflict(src, dest)
+                res, new_dest = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -446,6 +557,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += f
                     self._bytes_copied += b
                     return
+                dest = new_dest
                 # overwrite: os.rename() and the staged chunked copy below both
                 # replace the destination atomically, so it is not deleted up front.
 
@@ -510,7 +622,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._errors.append(f"Failed to rmdir: {src_path}")
         else:
             if os.path.exists(dest):
-                res = self._handle_conflict(src_path, dest)
+                res, new_dest = self._handle_conflict(src_path, dest, src_vfs=vfs)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -518,14 +630,17 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
                     return
-                # overwrite: files are replaced atomically after a successful
-                # download (see below); only a directory target is removed up front.
-                try:
-                    if os.path.isdir(dest) and not os.path.islink(dest):
-                        shutil.rmtree(dest)
-                except OSError as e:
-                    self._errors.append(f"Failed to overwrite {dest}: {e}")
-                    return
+                if res == "new":
+                    dest = new_dest
+                else:
+                    # overwrite: files are replaced atomically after a successful
+                    # download (see below); only a directory target is removed up front.
+                    try:
+                        if os.path.isdir(dest) and not os.path.islink(dest):
+                            shutil.rmtree(dest)
+                    except OSError as e:
+                        self._errors.append(f"Failed to overwrite {dest}: {e}")
+                        return
 
             initial_bytes = self._bytes_copied
 
@@ -696,7 +811,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._errors.append(f"Failed to rmdir local {src}: {e}")
         elif os.path.isfile(src):
             if self._vfs_exists(vfs, dest_path):
-                res = self._handle_conflict(src, dest_path)
+                res, new_dest = self._handle_conflict(src, dest_path, dest_vfs=vfs)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -707,13 +822,16 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError:
                         pass
                     return
-                # overwrite: a remote directory is removed; a remote file is only
-                # replaced once the new upload is complete (see _upload_replacing).
-                stat_info = vfs.stat(dest_path)
-                if stat_info and stat_info.is_dir:
-                    self._remove_vfs_recursive(vfs, dest_path)
+                if res == "new":
+                    dest_path = new_dest
                 else:
-                    replace_existing = True
+                    # overwrite: a remote directory is removed; a remote file is only
+                    # replaced once the new upload is complete (see _upload_replacing).
+                    stat_info = vfs.stat(dest_path)
+                    if stat_info and stat_info.is_dir:
+                        self._remove_vfs_recursive(vfs, dest_path)
+                    else:
+                        replace_existing = True
 
             initial_bytes = self._bytes_copied
             src_size = 0
@@ -759,7 +877,7 @@ class NetworkTransferWorker(BaseTransferWorker):
 
         if src_vfs is dest_vfs and self._move:
             if self._vfs_exists(dest_vfs, dest_path):
-                res = self._handle_conflict(src_path, dest_path)
+                res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=src_vfs, dest_vfs=dest_vfs)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -768,7 +886,9 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += f
                     self._bytes_copied += b
                     return
-                if res == "overwrite":
+                if res == "new":
+                    dest_path = new_dest
+                elif res == "overwrite":
                     stat_info = dest_vfs.stat(dest_path)
                     if stat_info and stat_info.is_dir:
                         self._remove_vfs_recursive(dest_vfs, dest_path)
@@ -817,7 +937,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._errors.append(f"Failed to rmdir source VFS path: {src_path}")
         else:
             if self._vfs_exists(dest_vfs, dest_path):
-                res = self._handle_conflict(src_path, dest_path)
+                res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=src_vfs, dest_vfs=dest_vfs)
                 if res == "cancel":
                     self.cancel()
                     return
@@ -825,13 +945,16 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._files_copied += 1
                     self._bytes_copied += max(0, stat_info.size)
                     return
-                # overwrite: a remote directory is removed; a remote file is only
-                # replaced once the new upload is complete (see _upload_replacing).
-                dst_stat = dest_vfs.stat(dest_path)
-                if dst_stat and dst_stat.is_dir:
-                    self._remove_vfs_recursive(dest_vfs, dest_path)
+                if res == "new":
+                    dest_path = new_dest
                 else:
-                    replace_existing = True
+                    # overwrite: a remote directory is removed; a remote file is only
+                    # replaced once the new upload is complete (see _upload_replacing).
+                    dst_stat = dest_vfs.stat(dest_path)
+                    if dst_stat and dst_stat.is_dir:
+                        self._remove_vfs_recursive(dest_vfs, dest_path)
+                    else:
+                        replace_existing = True
 
             # Download to temp, upload to dest
             self._emit_detailed_progress(src_path)

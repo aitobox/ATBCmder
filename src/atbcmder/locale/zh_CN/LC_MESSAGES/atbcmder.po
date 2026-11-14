@@ -14871,3 +14871,7 @@ msgstr "脚本已取消。"
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "脚本已运行 %s 秒，已被强制停止。"
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "重命名失败"

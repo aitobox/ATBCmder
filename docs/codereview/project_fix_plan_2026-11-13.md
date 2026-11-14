@@ -89,7 +89,9 @@ in the user-level `~/.claude/settings.json`, which is outside this repository. T
 still returns HTTP 404 (the first launch of all four audits failed with `model_not_found`),
 so each audit was relaunched with an explicit per-call `model: opus` override. To make the
 fix permanent, remove that key or point it at an available model.
-The lead re-read the code for every **high** item and the representative medium ones.
+"Confirmed (lead)" marks items whose code the lead re-read after the audits. The other
+Confirmed and Plausible labels come from the sub-agents' own reading. Among the high-severity
+items, 19, 23, 35 and 49 were not re-read by the lead, so re-check them before fixing.
 "Verified" items were reproduced by running code. Confidence uses the labels defined above.
 The **Issue** column lists the follow-up issue that owns each item.
 

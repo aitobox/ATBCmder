@@ -1052,6 +1052,42 @@ def _message_says_no_trash(message: str, path: str = "") -> bool:
     return any(phrase in text.lower() for phrase in _NO_TRASH_PHRASES)
 
 
+def remove_tree_cancellable(path: str, cancelled: Callable[[], bool]) -> None:
+    """Permanently remove the directory tree at *path*, checking *cancelled* per entry.
+
+    Never follows symlinks or Windows junctions: files, symlinks (including
+    symlinks to directories) and junctions are removed as entries, real
+    directories are removed once empty, and *path* itself goes last.
+    ``cancelled()`` is checked before every removal; when it returns True an
+    ``InterruptedError`` is raised and every entry not yet removed is left
+    intact.  The first OS error propagates, as with ``shutil.rmtree``.
+    Iterative, so arbitrarily deep trees cannot exhaust the recursion limit.
+    """
+    def _check() -> None:
+        if cancelled():
+            raise InterruptedError("Cancelled")
+
+    stack: list[tuple[str, bool]] = [(path, False)]
+    while stack:
+        current, emptied = stack.pop()
+        if emptied:
+            _check()
+            os.rmdir(current)
+            continue
+        stack.append((current, True))
+        with os.scandir(current) as it:
+            entries = list(it)
+        for entry in entries:
+            if os.path.isjunction(entry.path):
+                _check()
+                os.rmdir(entry.path)  # removes the junction only, not its target
+            elif entry.is_dir(follow_symlinks=False):
+                stack.append((entry.path, False))
+            else:
+                _check()
+                os.unlink(entry.path)
+
+
 class DeleteWorker(QThread):
     """Background worker for delete operations."""
 
@@ -1206,11 +1242,15 @@ class DeleteWorker(QThread):
 
                 # --- permanent delete ---
                 if os.path.isdir(path) and not os.path.islink(path):
-                    shutil.rmtree(path)
+                    remove_tree_cancellable(path, lambda: self._cancelled)
                 else:
                     os.unlink(path)
                 deleted += 1
                 self._log_result(path, is_directory, LogStatus.SUCCESS)
+            except InterruptedError:
+                self._log_result(path, is_directory, LogStatus.ERROR, "Cancelled")
+                self.finished.emit(False, "Cancelled")
+                return
             except Exception as e:
                 errors.append(f"{name}: {e}")
                 self._log_result(path, is_directory, LogStatus.ERROR, str(e))

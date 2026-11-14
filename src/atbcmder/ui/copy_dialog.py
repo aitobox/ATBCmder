@@ -69,7 +69,6 @@ class CopyDialog(QDialog):
         layout.setSpacing(8)
 
         # --- Section 1: Header & Destination ---
-        op_name = tr("Move") if self._move else tr("Copy")
         count = len(self._sources)
         if count == 1:
             name = os.path.basename(self._sources[0])
@@ -361,7 +360,6 @@ class CopyDialog(QDialog):
         return self._result
 
     def retranslate_ui(self) -> None:
-        op_name = tr("Move") if self._move else tr("Copy")
         count = len(self._sources)
         if count == 1:
             name = os.path.basename(self._sources[0])

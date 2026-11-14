@@ -17,7 +17,6 @@ The ``scheme`` after ``vfs://`` identifies which driver handles the URL.
 from __future__ import annotations
 
 import os
-import stat
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field

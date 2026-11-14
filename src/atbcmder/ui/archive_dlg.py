@@ -297,12 +297,6 @@ class PackWorker(QThread):
 
                 current_archive = final_archive
 
-                def on_chunk(chunk_len: int) -> None:
-                    nonlocal processed_work, last_time
-                    if use_bytes:
-                        processed_work += chunk_len
-                        last_time = self._emit_progress_throttled(display_name, processed_work, total_work, last_time)
-
                 try:
                     driver_cls = get_driver(final_archive)
                     driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
@@ -314,6 +308,13 @@ class PackWorker(QThread):
                             current = processed_work if use_bytes else processed_work
                             last_time = self._emit_progress_throttled(display_name, current, total_work, last_time)
                             file_start = processed_work
+
+                            def on_chunk(chunk_len: int, name: str = display_name) -> None:
+                                nonlocal processed_work, last_time
+                                if use_bytes:
+                                    processed_work += chunk_len
+                                    last_time = self._emit_progress_throttled(name, processed_work, total_work, last_time)
+
                             try:
                                 driver.add_file(full_path, rel_path, progress_callback=on_chunk)
                             except (FileNotFoundError, PermissionError) as e:
@@ -899,7 +900,7 @@ class ArchiveDialog(QDialog):
         btn_overwrite_all = msg.addButton(tr("Overwrite All"), QMessageBox.ButtonRole.AcceptRole)
         btn_skip_all = msg.addButton(tr("Skip All"), QMessageBox.ButtonRole.RejectRole)
         btn_auto_rename = msg.addButton(tr("Auto Rename"), QMessageBox.ButtonRole.AcceptRole)
-        btn_cancel = msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+        msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
         msg.setDefaultButton(btn_skip)
         
         msg.exec()

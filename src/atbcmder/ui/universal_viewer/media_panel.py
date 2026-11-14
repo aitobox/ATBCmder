@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime
 import os
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import Qt, QUrl, QTimer, QPoint, QEvent, Signal
 from PySide6.QtGui import (
@@ -388,7 +388,6 @@ class MediaPanel(BaseViewerPanel):
 
     def _load_subtitles(self) -> None:
         self.subtitle_paths = find_subtitles_for_video(self.filepath)
-        track_names = [os.path.basename(p) for p in self.subtitle_paths]
 
         if self.subtitle_paths:
             # Auto-select first matching subtitle

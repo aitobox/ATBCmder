@@ -32,7 +32,6 @@ class ScriptManager:
     @property
     def scripts_dir(self) -> Path:
         """Return the scripts directory."""
-        cfg = Config()
         scripts_dir = Path.home() / ".config" / "atbcmder" / "scripts"
         scripts_dir.mkdir(parents=True, exist_ok=True)
         return scripts_dir

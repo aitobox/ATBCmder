@@ -6,7 +6,7 @@ actual content as thumbnails; non-image files show the system file icon.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal, QModelIndex, QSize, QMimeData, QUrl, QPoint, QRect, QTimer
+from PySide6.QtCore import Qt, Signal, QEvent, QModelIndex, QSize, QMimeData, QUrl, QPoint, QRect, QTimer
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QWheelEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )

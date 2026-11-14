@@ -5,6 +5,8 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+from typing import Any
+
 from shiboken6 import isValid as shiboken_is_valid
 
 from ..core.i18n import tr

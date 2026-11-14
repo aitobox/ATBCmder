@@ -9,6 +9,7 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 import os
+from typing import Any
 
 from PySide6.QtCore import Qt, Signal, QEvent, QAbstractItemModel
 from PySide6.QtGui import QKeyEvent

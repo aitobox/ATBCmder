@@ -63,6 +63,17 @@ def _detect_webengine_available() -> bool:
 
 WEBENGINE_AVAILABLE = _detect_webengine_available()
 
+if WEBENGINE_AVAILABLE:
+    # The probe above imports these only locally; bind them at module level so
+    # the WebEngine-backed classes below can reference them.
+    from PySide6.QtWebEngineWidgets import QWebEngineView
+    from PySide6.QtWebEngineCore import (
+        QWebEngineUrlSchemeHandler,
+        QWebEngineUrlRequestJob,
+        QWebEngineProfile,
+        QWebEnginePage,
+    )
+
 
 # ---------------------------------------------------------------------------
 # Dataclasses

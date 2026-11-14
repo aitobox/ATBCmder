@@ -28,7 +28,6 @@ def parse_timestamp_ms(time_str: str) -> Optional[int]:
         if len(parts) == 3:
             h = int(parts[0])
             m = int(parts[1])
-            s, ms = (float(parts[2]), int(round((float(parts[2]) % 1) * 1000)))
             return int(h * 3600000 + m * 60000 + float(parts[2]) * 1000)
         elif len(parts) == 2:
             m = int(parts[0])

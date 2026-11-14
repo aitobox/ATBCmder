@@ -63,7 +63,6 @@ class SambaMounter(BaseNetworkVFS):
         if self.is_connected:
             return True
 
-        path_parts = [p for p in self._url.path.split('/') if p]
         share = urllib.parse.quote(self._share) if self._share else ""
         if not share:
             from atbcmder.core.i18n import tr

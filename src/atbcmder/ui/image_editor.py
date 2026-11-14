@@ -1475,7 +1475,6 @@ class ImageEditorDialog(QMainWindow):
         self._btn_apply_resize.setIconSize(ICON_SZ)
         self._btn_apply_resize.clicked.connect(self._apply_resize)
         resize_group_layout.addWidget(self._btn_apply_resize)
-        btn_apply_resize = self._btn_apply_resize
 
         layout.addWidget(resize_group)
 

@@ -580,12 +580,12 @@ class StreamCopyWorker(BaseTransferWorker):
                     if not should_copy or self._cancelled:
                         continue
 
-                    def on_progress(chunk_len: int) -> None:
+                    def on_progress(chunk_len: int, name: str = item_name) -> None:
                         self._check_paused()
                         if self._cancelled:
                             raise CancelledError()
                         self._bytes_copied += chunk_len
-                        self._emit_detailed_progress(item_name)
+                        self._emit_detailed_progress(name)
 
                     self._emit_detailed_progress(item_name)
                     try:

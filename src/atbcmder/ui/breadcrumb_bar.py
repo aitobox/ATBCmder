@@ -1076,13 +1076,6 @@ class MacBreadcrumbBar(QWidget):
         from .typography import font_for
         self.setFont(font_for("control", Config().get("ui", "font_size", default=14)))
         self.setMinimumHeight(self.fontMetrics().height() + 16)
-        is_dark = False
-        try:
-            from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
-
         self.setStyleSheet("""
             MacBreadcrumbBar {
                 background: transparent;

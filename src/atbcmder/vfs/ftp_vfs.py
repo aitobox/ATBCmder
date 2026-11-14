@@ -8,7 +8,6 @@ import datetime
 import ftplib
 import logging
 import os
-import stat
 import time
 from typing import Optional, Callable, Any, TypeVar, cast
 
@@ -390,8 +389,6 @@ class FTPVFS(BaseNetworkVFS):
         for enc in enc_list:
             try:
                 self._set_encoding(enc)
-                transferred = 0
-
                 class _ProgressReader:
                     def __init__(self, stream, total, cb):
                         self._stream = stream

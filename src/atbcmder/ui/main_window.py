@@ -2500,7 +2500,6 @@ class MainWindow(
             return
 
         left_p = getattr(self, "left_panel", None)
-        right_p = getattr(self, "right_panel", None)
 
         active_selected = self._get_panel_selected_files(active)
         opp_selected = self._get_panel_selected_files(opp)

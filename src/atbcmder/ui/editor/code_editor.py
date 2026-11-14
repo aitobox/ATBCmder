@@ -185,7 +185,6 @@ class CodeEditorWidget(CodeViewerWidget):
             if prev_block.isValid() and prev_block.blockNumber() >= start_block.blockNumber():
                 end_block = prev_block
 
-        start_block_num = start_block.blockNumber()
         end_block_num = end_block.blockNumber()
 
         indent_str = " " * indent_step

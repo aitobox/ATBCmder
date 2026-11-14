@@ -49,7 +49,7 @@ dependencies = [
 epub = ["ebooklib>=0.20", "PySide6-WebEngine"]
 lua = ["lupa>=2.0"]
 pdf-search = ["pypdf>=3.0.0"]
-test = ["pytest>=7.4.0", "pytest-qt>=4.4.0"]
+test = ["pytest>=7.4.0", "pytest-qt>=4.4.0", "ruff==0.17.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -75,4 +75,10 @@ filterwarnings = [
     "ignore::DeprecationWarning",
 ]
 
+[tool.ruff]
+target-version = "py312"
+src = ["src"]
 
+[tool.ruff.lint]
+# CI gate (issue #205): pyflakes real errors, syntax errors, late-binding closures.
+select = ["F", "E9", "B023"]

@@ -1593,8 +1593,7 @@ msgstr ""
 "rd, läuft sie in einer sicheren Sandbox.\n\n💡 Um den vollen Funk"
 "tionsumfang freizuschalten und wiederholte Dialoge zu vermeiden,"
 " aktivieren Sie bitte beide Berechtigungen nacheinander:\n1. Fes"
-"tplattenvollzugriff (FDA) — entsperrt geschützte Benutzerdaten.\"
-"n2. Externe Festplatten (/Volumes) — schaltet alle Laufwerke und"
+"tplattenvollzugriff (FDA) — entsperrt geschützte Benutzerdaten.\n2. Externe Festplatten (/Volumes) — schaltet alle Laufwerke und"
 " Ordner dauerhaft an der App Sandbox vorbei frei.\n\nAuch wenn d"
 "iese doppelte Autorisierung umständlich wirkt, ist sie zwingend "
 "erforderlich, um den strengen Apple App Store-Richtlinien zu ent"
@@ -4467,7 +4466,7 @@ msgstr "voraussichtliche Ankunftszeit: --"
 
 #: src/atbcmder/ui/dialogs.py:88 src/atbcmder/ui/dialogs.py:121
 msgid "ETA: N/A"
-msgstr "ETA: N/A"
+msgstr "Restzeit: k. A."
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:124
 #: src/atbcmder/ui/universal_viewer/image_panel.py:215
@@ -5170,7 +5169,7 @@ msgstr "F6 Bewegen"
 
 #: src/atbcmder/ui/main_window.py:2096
 msgid "F7 Mkdir"
-msgstr "F7 Mkdir"
+msgstr "F7 Neuer Ordner"
 
 #: src/atbcmder/ui/main_window.py:2097
 msgid "F8 Delete"
@@ -6061,7 +6060,7 @@ msgid "GPU: %s (%.0f%%)"
 msgstr "GPU: %s (%.0f%%)"
 
 msgid "GPU: N/A"
-msgstr "GPU: N/A"
+msgstr "GPU: k. A."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:220
 msgid "GUI Settings"
@@ -6403,7 +6402,7 @@ msgstr "Hashing abgeschlossen."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr "Hashing: %s"
+msgstr "Prüfsumme wird berechnet: %s"
 
 msgid "Heal"
 msgstr "Retuschieren"
@@ -7221,7 +7220,7 @@ msgstr "Sperrverhältnis"
 #: src/atbcmder/ui/options/page_log.py:145
 #: src/atbcmder/ui/options/page_log.py:30
 msgid "Log"
-msgstr "Log"
+msgstr "Protokoll"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:255
 msgid "Log Command Line Parameters"
@@ -7361,7 +7360,7 @@ msgstr "Netzlaufwerk verbinden"
 
 #: src/atbcmder/ui/main_window.py:1311
 msgid "Mark"
-msgstr "Mark"
+msgstr "Markieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:62
 msgid "Mark Current Extension"
@@ -7653,7 +7652,7 @@ msgid "Mosaic"
 msgstr "Mosaik"
 
 msgid "Mount Point"
-msgstr "Mount Point"
+msgstr "Einhängepunkt"
 
 msgid "Mounted Volume"
 msgstr "Eingebundenes Volume"
@@ -7844,7 +7843,7 @@ msgstr "Nein, keine"
 #: src/atbcmder/ui/quick_view_panel.py:235
 #: src/atbcmder/ui/quick_view_panel.py:236
 msgid "N/A"
-msgstr "N/A"
+msgstr "k. A."
 
 #: src/atbcmder/ui/main_window.py:2041 src/atbcmder/core/fs_model.py:69
 #: src/atbcmder/core/tree_model.py:137
@@ -8408,7 +8407,7 @@ msgid "Off"
 msgstr "Aus"
 
 msgid "Offset: %.1f MB / %.1f MB"
-msgstr "Offset: %.1f MB / %.1f MB"
+msgstr "Position: %.1f MB / %.1f MB"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:169
 msgid "Offset: 0"
@@ -8574,8 +8573,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:390
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read (then click Subm"
 "it at the bottom);\nIn the Settings tab, add redirect URI: http:"
 "//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
@@ -8591,8 +8589,7 @@ msgstr ""
 
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"\\nIn the Permissions tab, check: files.metadata.read, files.con"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
 "tent.read, files.content.write, account_info.read;\nIn the Setti"
 "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
 "y the generated App Key and App Secret."
@@ -9130,7 +9127,7 @@ msgid "Path relative to:"
 msgstr "Pfad relativ zu:"
 
 msgid "Path to private key (~/.ssh/id_rsa, optional)"
-msgstr "Path to private key (~/.ssh/id_rsa, optional)"
+msgstr "Pfad zum privaten Schlüssel (~/.ssh/id_rsa, optional)"
 
 #: src/atbcmder/ui/options/page_hotlist.py:71
 msgid "Path:"
@@ -12852,7 +12849,7 @@ msgstr "Tag erweitern"
 #: src/atbcmder/ui/universal_viewer/dialog.py:99
 #: src/atbcmder/ui/universal_viewer/dialog.py:165
 msgid "Tail (F5)"
-msgstr "Tail (F5)"
+msgstr "Dateiende verfolgen (F5)"
 
 #: src/atbcmder/ui/universal_viewer/status_bar.py:252
 msgid "Tail mode active (auto-refresh)"
@@ -13110,8 +13107,7 @@ msgid ""
 "el to skip credentials and restore only XML settings):"
 msgstr ""
 "Diese Sicherung enthält verschlüsselte Schlüsselbund-Anmeldedate"
-"n.\nPasswort zur Entschlüsselung und Wiederherstellung eingeben\"
-"n(oder Abbrechen wählen, um nur XML-Einstellungen wiederherzuste"
+"n.\nPasswort zur Entschlüsselung und Wiederherstellung eingeben\n(oder Abbrechen wählen, um nur XML-Einstellungen wiederherzuste"
 "llen):"
 
 msgid "Thumbnail View"
@@ -13140,7 +13136,7 @@ msgid "Tiled Anti-Copy"
 msgstr "Kopierschutz-Kachelung"
 
 msgid "Timeout:"
-msgstr "Timeout:"
+msgstr "Zeitlimit:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:198
 msgid "Timeouts"
@@ -13352,7 +13348,7 @@ msgstr "Tools"
 
 #: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Tooltip"
-msgstr "Tooltip"
+msgstr "Kurzinfo"
 
 #: src/atbcmder/ui/options/page_toolbar.py:302
 msgid "Tooltip:"
@@ -13361,7 +13357,7 @@ msgstr "Kurzinfo:"
 #: src/atbcmder/ui/options/page_fileview.py:122
 #: src/atbcmder/ui/options/page_fileview.py:125
 msgid "Top"
-msgstr "Top"
+msgstr "Oben"
 
 msgid "Top Left"
 msgstr "Oben links"
@@ -14653,7 +14649,7 @@ msgstr "⏮ Zuerst"
 
 #: src/atbcmder/ui/universal_viewer/text_panel.py:632
 msgid "⏳ Loading... (%0.1f MB)"
-msgstr "⏳ Loading... (%0.1f MB)"
+msgstr "⏳ Wird geladen … (%0.1f MB)"
 
 msgid "⏳..."
 msgstr "⏳..."
@@ -14757,15 +14753,6 @@ msgstr "🔗 Verbinden"
 #: src/atbcmder/ui/connection_manager_dialog.py:288
 msgid "🗑 Delete"
 msgstr "🗑 Löschen"
-
-# 
-msgid ""
-msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <de@li.org>\nLanguage: de\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Running Applications"
@@ -15210,3 +15197,259 @@ msgstr "%1 wurde in den Papierkorb verschoben, aber die Restdateien konnten nich
 #: src/atbcmder/ui/system_tools/uninstall_panel.py
 msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
 msgstr "%1 wurde in den Papierkorb verschoben, aber die Restdateien konnten nicht entfernt werden. Scannen Sie erneut, um sie zu entfernen."
+
+#: src/atbcmder/core/fs_model.py:2410
+msgid " / %d items"
+msgstr " / %d Elemente"
+
+#: src/atbcmder/core/fs_model.py:2408
+msgid "%d selected"
+msgstr "%d ausgewählt"
+
+#: src/atbcmder/ui/split_link_dlg.py:352
+msgid "'%s' already exists. Overwrite it?"
+msgstr "„%s“ ist bereits vorhanden. Überschreiben?"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:262
+msgid "Cleaned"
+msgstr "Bereinigt"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:45
+#: src/atbcmder/ui/system_tools/application_clean_view.py:173
+msgid "Cleanup failed"
+msgstr "Bereinigung fehlgeschlagen"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:785
+msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
+msgstr ""
+"Bereinigung unvollständig (%1 fehlgeschlagen). Bitte vor einem n"
+"euen Versuch erneut scannen."
+
+#: src/atbcmder/ui/editor/window.py:422
+#: src/atbcmder/ui/editor/window.py:1390
+msgid "Decrease font size (Ctrl+-)"
+msgstr "Schrift verkleinern (Ctrl+-)"
+
+#: src/atbcmder/ui/editor/window.py:422
+#: src/atbcmder/ui/editor/window.py:1390
+msgid "Decrease font size (⌘-)"
+msgstr "Schrift verkleinern (⌘-)"
+
+#: src/atbcmder/ui/main_window.py:1862
+msgid "Downloading Remote File"
+msgstr "Remote-Datei wird heruntergeladen"
+
+#: src/atbcmder/ui/network_connection_dialog.py:372
+#: src/atbcmder/ui/network_connection_dialog.py:433
+msgid "Encoding:"
+msgstr "Kodierung:"
+
+#: src/atbcmder/ui/editor/window.py:376
+#: src/atbcmder/ui/editor/window.py:1359
+msgid "Find (Ctrl+F)"
+msgstr "Suchen (Ctrl+F)"
+
+#: src/atbcmder/ui/editor/window.py:376
+#: src/atbcmder/ui/editor/window.py:1359
+msgid "Find (⌘F)"
+msgstr "Suchen (⌘F)"
+
+#: src/atbcmder/ui/editor/window.py:384
+#: src/atbcmder/ui/editor/window.py:1366
+msgid "Find and replace text (Ctrl+H)"
+msgstr "Text suchen und ersetzen (Ctrl+H)"
+
+#: src/atbcmder/ui/editor/window.py:384
+#: src/atbcmder/ui/editor/window.py:1366
+msgid "Find and replace text (⌥⌘F)"
+msgstr "Text suchen und ersetzen (⌥⌘F)"
+
+#: src/atbcmder/ui/editor/window.py:377
+#: src/atbcmder/ui/editor/window.py:1360
+msgid "Find text (Ctrl+F)"
+msgstr "Text suchen (Ctrl+F)"
+
+#: src/atbcmder/ui/editor/window.py:377
+#: src/atbcmder/ui/editor/window.py:1360
+msgid "Find text (⌘F)"
+msgstr "Text suchen (⌘F)"
+
+#: src/atbcmder/ui/editor/window.py:415
+#: src/atbcmder/ui/editor/window.py:1384
+msgid "Increase font size (Ctrl++)"
+msgstr "Schrift vergrößern (Ctrl++)"
+
+#: src/atbcmder/ui/editor/window.py:415
+#: src/atbcmder/ui/editor/window.py:1384
+msgid "Increase font size (⌘+)"
+msgstr "Schrift vergrößern (⌘+)"
+
+#: src/atbcmder/ui/split_link_dlg.py:351
+msgid "Overwrite File"
+msgstr "Datei überschreiben"
+
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1353
+msgid "Redo (Ctrl+Y)"
+msgstr "Wiederholen (Ctrl+Y)"
+
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1353
+msgid "Redo (⇧⌘Z)"
+msgstr "Wiederholen (⇧⌘Z)"
+
+#: src/atbcmder/ui/editor/window.py:367
+#: src/atbcmder/ui/editor/window.py:1354
+msgid "Redo last edit (Ctrl+Y)"
+msgstr "Letzte Änderung wiederholen (Ctrl+Y)"
+
+#: src/atbcmder/ui/editor/window.py:367
+#: src/atbcmder/ui/editor/window.py:1354
+msgid "Redo last edit (⇧⌘Z)"
+msgstr "Letzte Änderung wiederholen (⇧⌘Z)"
+
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1341
+msgid "Reload (Ctrl+R)"
+msgstr "Neu laden (Ctrl+R)"
+
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1341
+msgid "Reload (⌘R)"
+msgstr "Neu laden (⌘R)"
+
+#: src/atbcmder/ui/editor/window.py:350
+#: src/atbcmder/ui/editor/window.py:1342
+msgid "Reload / revert from disk (Ctrl+R)"
+msgstr "Neu laden / von Datenträger wiederherstellen (Ctrl+R)"
+
+#: src/atbcmder/ui/editor/window.py:350
+#: src/atbcmder/ui/editor/window.py:1342
+msgid "Reload / revert from disk (⌘R)"
+msgstr "Neu laden / von Datenträger wiederherstellen (⌘R)"
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1365
+msgid "Replace (Ctrl+H)"
+msgstr "Ersetzen (Ctrl+H)"
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1365
+msgid "Replace (⌥⌘F)"
+msgstr "Ersetzen (⌥⌘F)"
+
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1395
+msgid "Reset Zoom (Ctrl+0)"
+msgstr "Zoom zurücksetzen (Ctrl+0)"
+
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1395
+msgid "Reset Zoom (⌘0)"
+msgstr "Zoom zurücksetzen (⌘0)"
+
+#: src/atbcmder/ui/editor/window.py:429
+#: src/atbcmder/ui/editor/window.py:1396
+msgid "Reset font size to default (Ctrl+0)"
+msgstr "Schriftgröße auf Standard zurücksetzen (Ctrl+0)"
+
+#: src/atbcmder/ui/editor/window.py:429
+#: src/atbcmder/ui/editor/window.py:1396
+msgid "Reset font size to default (⌘0)"
+msgstr "Schriftgröße auf Standard zurücksetzen (⌘0)"
+
+#: src/atbcmder/ui/editor/window.py:335
+#: src/atbcmder/ui/editor/window.py:1329
+msgid "Save (Ctrl+S)"
+msgstr "Speichern (Ctrl+S)"
+
+#: src/atbcmder/ui/editor/window.py:335
+#: src/atbcmder/ui/editor/window.py:1329
+msgid "Save (⌘S)"
+msgstr "Speichern (⌘S)"
+
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1335
+msgid "Save As (Ctrl+Shift+S)"
+msgstr "Speichern unter (Ctrl+Shift+S)"
+
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1335
+msgid "Save As (⇧⌘S)"
+msgstr "Speichern unter (⇧⌘S)"
+
+#: src/atbcmder/ui/editor/window.py:336
+#: src/atbcmder/ui/editor/window.py:1330
+msgid "Save file (Ctrl+S)"
+msgstr "Datei speichern (Ctrl+S)"
+
+#: src/atbcmder/ui/editor/window.py:336
+#: src/atbcmder/ui/editor/window.py:1330
+msgid "Save file (⌘S)"
+msgstr "Datei speichern (⌘S)"
+
+#: src/atbcmder/ui/editor/window.py:343
+#: src/atbcmder/ui/editor/window.py:1336
+msgid "Save file as (Ctrl+Shift+S)"
+msgstr "Datei speichern unter (Ctrl+Shift+S)"
+
+#: src/atbcmder/ui/editor/window.py:343
+#: src/atbcmder/ui/editor/window.py:1336
+msgid "Save file as (⇧⌘S)"
+msgstr "Datei speichern unter (⇧⌘S)"
+
+#: cmd:cm_SrcAllFiles:0
+msgid "Show all files"
+msgstr "Alle Dateien anzeigen"
+
+#: cmd:cm_SrcUserDef:0
+msgid "Show custom files (by mask)"
+msgstr "Benutzerdefinierte Dateien anzeigen (nach Maske)"
+
+#: src/atbcmder/ui/split_link_dlg.py:127
+msgid "The output file must not be one of the split parts: %s"
+msgstr "Die Ausgabedatei darf keiner der geteilten Teile sein: %s"
+
+#: src/atbcmder/ui/editor/window.py:359
+#: src/atbcmder/ui/editor/window.py:1347
+msgid "Undo (Ctrl+Z)"
+msgstr "Rückgängig (Ctrl+Z)"
+
+#: src/atbcmder/ui/editor/window.py:359
+#: src/atbcmder/ui/editor/window.py:1347
+msgid "Undo (⌘Z)"
+msgstr "Rückgängig (⌘Z)"
+
+#: src/atbcmder/ui/editor/window.py:360
+#: src/atbcmder/ui/editor/window.py:1348
+msgid "Undo last edit (Ctrl+Z)"
+msgstr "Letzte Änderung rückgängig machen (Ctrl+Z)"
+
+#: src/atbcmder/ui/editor/window.py:360
+#: src/atbcmder/ui/editor/window.py:1348
+msgid "Undo last edit (⌘Z)"
+msgstr "Letzte Änderung rückgängig machen (⌘Z)"
+
+#: src/atbcmder/ui/main_window.py:1903
+msgid "Uploading Remote File"
+msgstr "Remote-Datei wird hochgeladen"
+
+#: src/atbcmder/ui/editor/window.py:414
+#: src/atbcmder/ui/editor/window.py:1383
+msgid "Zoom In (Ctrl++)"
+msgstr "Vergrößern (Ctrl++)"
+
+#: src/atbcmder/ui/editor/window.py:414
+#: src/atbcmder/ui/editor/window.py:1383
+msgid "Zoom In (⌘+)"
+msgstr "Vergrößern (⌘+)"
+
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1389
+msgid "Zoom Out (Ctrl+-)"
+msgstr "Verkleinern (Ctrl+-)"
+
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1389
+msgid "Zoom Out (⌘-)"
+msgstr "Verkleinern (⌘-)"

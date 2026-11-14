@@ -8350,8 +8350,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:390
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read (then click Subm"
 "it at the bottom);\nIn the Settings tab, add redirect URI: http:"
 "//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
@@ -8366,8 +8365,7 @@ msgstr ""
 
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"\\nIn the Permissions tab, check: files.metadata.read, files.con"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
 "tent.read, files.content.write, account_info.read;\nIn the Setti"
 "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
 "y the generated App Key and App Secret."
@@ -14795,3 +14793,57 @@ msgstr "%1 已移到废纸篓，但其残留文件未能删除。请点按“仅
 #: src/atbcmder/ui/system_tools/uninstall_panel.py
 msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
 msgstr "%1 已移到废纸篓，但其残留文件未能删除。请重新扫描后再删除。"
+
+#: src/atbcmder/core/fs_model.py:2410
+msgid " / %d items"
+msgstr " / 共 %d 项"
+
+#: src/atbcmder/core/fs_model.py:2408
+msgid "%d selected"
+msgstr "已选 %d 项"
+
+#: src/atbcmder/ui/split_link_dlg.py:352
+msgid "'%s' already exists. Overwrite it?"
+msgstr "“%s”已存在，要覆盖吗？"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:262
+msgid "Cleaned"
+msgstr "已清理"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:45
+#: src/atbcmder/ui/system_tools/application_clean_view.py:173
+msgid "Cleanup failed"
+msgstr "清理失败"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:785
+msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
+msgstr "清理未完成（%1 项失败）。请重新扫描后再试。"
+
+#: src/atbcmder/ui/main_window.py:1862
+msgid "Downloading Remote File"
+msgstr "正在下载远程文件"
+
+#: src/atbcmder/ui/network_connection_dialog.py:372
+#: src/atbcmder/ui/network_connection_dialog.py:433
+msgid "Encoding:"
+msgstr "编码："
+
+#: src/atbcmder/ui/split_link_dlg.py:351
+msgid "Overwrite File"
+msgstr "覆盖文件"
+
+#: cmd:cm_SrcAllFiles:0
+msgid "Show all files"
+msgstr "显示所有文件"
+
+#: cmd:cm_SrcUserDef:0
+msgid "Show custom files (by mask)"
+msgstr "显示自定义文件（按掩码）"
+
+#: src/atbcmder/ui/split_link_dlg.py:127
+msgid "The output file must not be one of the split parts: %s"
+msgstr "输出文件不能是拆分片段之一：%s"
+
+#: src/atbcmder/ui/main_window.py:1903
+msgid "Uploading Remote File"
+msgstr "正在上传远程文件"

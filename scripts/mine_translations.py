@@ -254,8 +254,19 @@ def _wrap_row(prefix: str, value: str) -> str:
     text = f'{prefix} "{body}"'
     if len(text) <= 76:
         return text
-    # Split the escaped body into chunks for readability.
-    chunks = [body[i : i + 64] for i in range(0, len(body), 64)]
+    # Split into chunks for readability. Chunk on the escaped form of each
+    # character so an escape sequence (``\n``, ``\"``) is never cut in two,
+    # which GNU gettext rejects as "end-of-line within string".
+    chunks: list[str] = []
+    current = ""
+    for ch in value:
+        piece = _po_escape(ch)
+        if current and len(current) + len(piece) > 64:
+            chunks.append(current)
+            current = ""
+        current += piece
+    if current:
+        chunks.append(current)
     out = [f'{prefix} ""']
     for piece in chunks:
         out.append(f'"{piece}"')

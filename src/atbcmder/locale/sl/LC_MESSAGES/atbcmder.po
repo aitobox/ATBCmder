@@ -8459,8 +8459,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:390
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read (then click Subm"
 "it at the bottom);\nIn the Settings tab, add redirect URI: http:"
 "//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
@@ -8476,15 +8475,13 @@ msgstr ""
 
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"\\nIn the Permissions tab, check: files.metadata.read, files.con"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
 "tent.read, files.content.write, account_info.read;\nIn the Setti"
 "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
 "y the generated App Key and App Secret."
 msgstr ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"\\nIn the Permissions tab, check: files.metadata.read, files.con"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
 "tent.read, files.content.write, account_info.read;\nIn the Setti"
 "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
 "y the generated App Key and App Secret."
@@ -14528,16 +14525,6 @@ msgstr "🔗 Povežite se"
 msgid "🗑 Delete"
 msgstr "🗑 Izbriši"
 
-# 
-msgid ""
-msgstr ""
-"Project-Id-Version: atbcmder 1.0\nReport-Msgid-Bugs-To: \nPO-Rev"
-"ision-Date: \nLast-Translator: ATBCmder Team\nLanguage-Team: atb"
-"cmder <sl@li.org>\nLanguage: sl\nMIME-Version: 1.0\nContent-Type"
-": text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPl"
-"ural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%"
-"100==3 || n%100==4 ? 2 : 3);\n"
-
 # #: src/atbcmder/ui/system_tools/system_status_panel.py
 msgid "Running Applications"
 msgstr "Zagnani programi"
@@ -14981,3 +14968,338 @@ msgstr "%1 je bil premaknjen v Koš, vendar preostalih datotek ni bilo mogoče o
 #: src/atbcmder/ui/system_tools/uninstall_panel.py
 msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
 msgstr "%1 je bil premaknjen v Koš, vendar preostalih datotek ni bilo mogoče odstraniti. Znova preglejte, da jih odstranite."
+
+#: src/atbcmder/core/fs_model.py:2410
+msgid " / %d items"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:377
+#: src/atbcmder/ui/network_connection_dialog.py:435
+msgid " s"
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:2408
+msgid "%d selected"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:352
+msgid "'%s' already exists. Overwrite it?"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:355
+#: src/atbcmder/ui/network_connection_dialog.py:423
+msgid "Advanced Settings"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:371
+#: src/atbcmder/ui/network_connection_dialog.py:432
+msgid "Character encoding used for filenames on the remote server"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:262
+msgid "Cleaned"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:45
+#: src/atbcmder/ui/system_tools/application_clean_view.py:173
+msgid "Cleanup failed"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:785
+msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:367
+#: src/atbcmder/ui/network_connection_dialog.py:430
+msgid "Data Mode:"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:422
+#: src/atbcmder/ui/editor/window.py:1390
+msgid "Decrease font size (Ctrl+-)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:422
+#: src/atbcmder/ui/editor/window.py:1390
+msgid "Decrease font size (⌘-)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1862
+msgid "Downloading Remote File"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:372
+#: src/atbcmder/ui/network_connection_dialog.py:433
+msgid "Encoding:"
+msgstr ""
+
+#: src/atbcmder/ui/network_password_dialog.py:96
+#: src/atbcmder/ui/network_password_dialog.py:194
+msgid "Enter authentication password for %s"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:376
+#: src/atbcmder/ui/editor/window.py:1359
+msgid "Find (Ctrl+F)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:376
+#: src/atbcmder/ui/editor/window.py:1359
+msgid "Find (⌘F)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:384
+#: src/atbcmder/ui/editor/window.py:1366
+msgid "Find and replace text (Ctrl+H)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:384
+#: src/atbcmder/ui/editor/window.py:1366
+msgid "Find and replace text (⌥⌘F)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:377
+#: src/atbcmder/ui/editor/window.py:1360
+msgid "Find text (Ctrl+F)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:377
+#: src/atbcmder/ui/editor/window.py:1360
+msgid "Find text (⌘F)"
+msgstr ""
+
+#: src/atbcmder/ui/network_password_dialog.py:172
+#: src/atbcmder/ui/network_password_dialog.py:203
+msgid "Hide password"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:415
+#: src/atbcmder/ui/editor/window.py:1384
+msgid "Increase font size (Ctrl++)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:415
+#: src/atbcmder/ui/editor/window.py:1384
+msgid "Increase font size (⌘+)"
+msgstr ""
+
+#: src/atbcmder/ui/network_password_dialog.py:61
+#: src/atbcmder/ui/network_password_dialog.py:191
+msgid "Network Authentication"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:378
+#: src/atbcmder/ui/network_connection_dialog.py:436
+msgid "Network socket timeout in seconds"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:351
+msgid "Overwrite File"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:364
+#: src/atbcmder/ui/network_connection_dialog.py:428
+msgid "Passive mode (PASV)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1353
+msgid "Redo (Ctrl+Y)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:366
+#: src/atbcmder/ui/editor/window.py:1353
+msgid "Redo (⇧⌘Z)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:367
+#: src/atbcmder/ui/editor/window.py:1354
+msgid "Redo last edit (Ctrl+Y)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:367
+#: src/atbcmder/ui/editor/window.py:1354
+msgid "Redo last edit (⇧⌘Z)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1341
+msgid "Reload (Ctrl+R)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:349
+#: src/atbcmder/ui/editor/window.py:1341
+msgid "Reload (⌘R)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:350
+#: src/atbcmder/ui/editor/window.py:1342
+msgid "Reload / revert from disk (Ctrl+R)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:350
+#: src/atbcmder/ui/editor/window.py:1342
+msgid "Reload / revert from disk (⌘R)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1365
+msgid "Replace (Ctrl+H)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:383
+#: src/atbcmder/ui/editor/window.py:1365
+msgid "Replace (⌥⌘F)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1395
+msgid "Reset Zoom (Ctrl+0)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:428
+#: src/atbcmder/ui/editor/window.py:1395
+msgid "Reset Zoom (⌘0)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:429
+#: src/atbcmder/ui/editor/window.py:1396
+msgid "Reset font size to default (Ctrl+0)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:429
+#: src/atbcmder/ui/editor/window.py:1396
+msgid "Reset font size to default (⌘0)"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:362
+#: src/atbcmder/ui/network_connection_dialog.py:426
+msgid "SSL/TLS:"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:335
+#: src/atbcmder/ui/editor/window.py:1329
+msgid "Save (Ctrl+S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:335
+#: src/atbcmder/ui/editor/window.py:1329
+msgid "Save (⌘S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1335
+msgid "Save As (Ctrl+Shift+S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:342
+#: src/atbcmder/ui/editor/window.py:1335
+msgid "Save As (⇧⌘S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:336
+#: src/atbcmder/ui/editor/window.py:1330
+msgid "Save file (Ctrl+S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:336
+#: src/atbcmder/ui/editor/window.py:1330
+msgid "Save file (⌘S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:343
+#: src/atbcmder/ui/editor/window.py:1336
+msgid "Save file as (Ctrl+Shift+S)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:343
+#: src/atbcmder/ui/editor/window.py:1336
+msgid "Save file as (⇧⌘S)"
+msgstr ""
+
+#: cmd:cm_SrcAllFiles:0
+msgid "Show all files"
+msgstr ""
+
+#: cmd:cm_SrcUserDef:0
+msgid "Show custom files (by mask)"
+msgstr ""
+
+#: src/atbcmder/ui/network_password_dialog.py:130
+#: src/atbcmder/ui/network_password_dialog.py:175
+#: src/atbcmder/ui/network_password_dialog.py:203
+msgid "Show password"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:127
+msgid "The output file must not be one of the split parts: %s"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:379
+#: src/atbcmder/ui/network_connection_dialog.py:437
+msgid "Timeout:"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:359
+#: src/atbcmder/ui/editor/window.py:1347
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:359
+#: src/atbcmder/ui/editor/window.py:1347
+msgid "Undo (⌘Z)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:360
+#: src/atbcmder/ui/editor/window.py:1348
+msgid "Undo last edit (Ctrl+Z)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:360
+#: src/atbcmder/ui/editor/window.py:1348
+msgid "Undo last edit (⌘Z)"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1903
+msgid "Uploading Remote File"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:366
+#: src/atbcmder/ui/network_connection_dialog.py:429
+msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:361
+#: src/atbcmder/ui/network_connection_dialog.py:425
+msgid "Validate server SSL/TLS certificates against trusted authorities"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:359
+#: src/atbcmder/ui/network_connection_dialog.py:424
+msgid "Verify SSL certificate"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:414
+#: src/atbcmder/ui/editor/window.py:1383
+msgid "Zoom In (Ctrl++)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:414
+#: src/atbcmder/ui/editor/window.py:1383
+msgid "Zoom In (⌘+)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1389
+msgid "Zoom Out (Ctrl+-)"
+msgstr ""
+
+#: src/atbcmder/ui/editor/window.py:421
+#: src/atbcmder/ui/editor/window.py:1389
+msgid "Zoom Out (⌘-)"
+msgstr ""
+
+#: src/atbcmder/ui/network_password_dialog.py:125
+#: src/atbcmder/ui/network_password_dialog.py:198
+msgid "password"
+msgstr ""

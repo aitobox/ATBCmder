@@ -538,7 +538,7 @@ class FileSystemModel(QAbstractTableModel):
             try:
                 tag_loader.blockSignals(True)
             except Exception:
-                pass
+                pass  # loader may already be deleted during shutdown
             safe_qthread_cleanup(tag_loader, wait_ms=200)
 
         try:
@@ -547,7 +547,7 @@ class FileSystemModel(QAbstractTableModel):
             if dirs:
                 self._watcher.removePaths(dirs)
         except (TypeError, RuntimeError, AttributeError, Exception):
-            pass
+            pass  # watcher may already be deleted during shutdown
 
         if self._loader is not None:
             loader = self._loader
@@ -556,7 +556,7 @@ class FileSystemModel(QAbstractTableModel):
                 loader.blockSignals(True)
                 loader.cancel()
             except Exception:
-                pass
+                pass  # loader may already be deleted during shutdown
             safe_qthread_cleanup(loader, wait_ms=200)
 
         for loader in list(self._orphaned_loaders):
@@ -564,7 +564,7 @@ class FileSystemModel(QAbstractTableModel):
                 loader.blockSignals(True)
                 loader.cancel()
             except Exception:
-                pass
+                pass  # loader may already be deleted during shutdown
             safe_qthread_cleanup(loader, wait_ms=200)
         self._orphaned_loaders.clear()
 
@@ -572,7 +572,7 @@ class FileSystemModel(QAbstractTableModel):
             try:
                 checker.blockSignals(True)
             except Exception:
-                pass
+                pass  # checker may already be deleted during shutdown
             safe_qthread_cleanup(checker, wait_ms=100)
         self._isdir_checkers.clear()
 
@@ -594,7 +594,7 @@ class FileSystemModel(QAbstractTableModel):
         try:
             self.shutdown()
         except (RuntimeError, ReferenceError, TypeError, Exception):
-            pass
+            pass  # never raise from a destructor
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         if parent.isValid():

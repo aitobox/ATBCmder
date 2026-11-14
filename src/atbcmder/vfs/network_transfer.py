@@ -1,3 +1,4 @@
+import logging
 import os
 import shutil
 import time
@@ -14,6 +15,8 @@ from atbcmder.vfs.session_cache import VFSSessionCache
 from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
 from atbcmder.vfs.remote_names import is_safe_remote_name, safe_local_child
+
+logger = logging.getLogger(__name__)
 
 
 class NetworkTransferWorker(BaseTransferWorker):
@@ -638,7 +641,7 @@ class NetworkTransferWorker(BaseTransferWorker):
             if vfs.stat(path):
                 vfs.remove(path)
         except Exception:
-            pass
+            logger.debug("Could not remove partial remote file %s", path, exc_info=True)
 
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
         return vfs.stat(path) is not None

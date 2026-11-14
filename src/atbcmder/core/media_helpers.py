@@ -1,6 +1,7 @@
 """Media playback helper modules: subtitle parsing (SRT/VTT), directory playlists, and playback position history."""
 from __future__ import annotations
 
+import logging
 import bisect
 from dataclasses import dataclass
 import hashlib
@@ -10,6 +11,8 @@ import re
 from typing import Optional, Set
 
 from .config import Config
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(slots=True)
@@ -269,7 +272,7 @@ class PlaybackHistoryManager:
             with open(self.history_file, "w", encoding="utf-8") as f:
                 json.dump(self._history, f, indent=2, ensure_ascii=False)
         except Exception:
-            pass
+            logger.debug("Could not save media history to %s", self.history_file, exc_info=True)
 
     def _key_for_file(self, filepath: str) -> str:
         norm_path = os.path.abspath(filepath)

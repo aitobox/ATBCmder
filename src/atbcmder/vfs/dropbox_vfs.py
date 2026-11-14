@@ -77,7 +77,7 @@ class DropboxVFS(BaseNetworkVFS):
                             sec = saved_sec.strip()
                             break
             except Exception:
-                pass
+                logger.debug("Could not look up saved Dropbox connection", exc_info=True)
 
         if not cid or is_placeholder_credential(cid):
             cid, sec = get_client_credentials("dropbox", cid, sec)
@@ -234,7 +234,7 @@ class DropboxVFS(BaseNetworkVFS):
                     try:
                         self._update_storage_quota()
                     except Exception:
-                        pass
+                        logger.debug("Dropbox storage quota refresh failed", exc_info=True)
 
                 res = self._retry(lambda: self._client.files_list_folder(dbx_path))
                 while True:
@@ -293,7 +293,7 @@ class DropboxVFS(BaseNetworkVFS):
                     try:
                         mtime = client_modified.timestamp()
                     except Exception:
-                        pass
+                        pass  # mtime is optional metadata
 
                 return RemoteEntry(
                     name=meta.name,

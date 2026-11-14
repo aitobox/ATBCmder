@@ -253,7 +253,7 @@ class SFTPVFS(BaseNetworkVFS):
             try:
                 self._ssh.load_system_host_keys()
             except Exception:
-                pass
+                logger.debug("Could not load system SSH host keys", exc_info=True)
             # Also load the user known_hosts file (may differ from system-wide one)
             kh = _known_hosts_path()
             if os.path.isfile(kh):
@@ -416,7 +416,7 @@ class SFTPVFS(BaseNetworkVFS):
             try:
                 self._sftp.remove(remote_path)
             except Exception:
-                pass
+                logger.debug("Could not remove partial remote file %s", remote_path, exc_info=True)
             return False
 
     @_handle_sftp_errors

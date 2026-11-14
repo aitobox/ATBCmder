@@ -55,7 +55,7 @@ class SambaMounter(BaseNetworkVFS):
                             if os.path.exists(rest) and os.path.ismount(rest):
                                 return rest
         except Exception:
-            pass
+            logger.debug("Could not check existing SMB mounts", exc_info=True)
         return None
 
     def connect(self) -> bool:
@@ -146,7 +146,7 @@ class SambaMounter(BaseNetworkVFS):
                             try:
                                 subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
                             except Exception:
-                                pass
+                                pass  # force unmount is a best-effort fallback
                         if os.path.ismount(self.local_mount_path):
                             return
                 except Exception:
@@ -154,7 +154,7 @@ class SambaMounter(BaseNetworkVFS):
                         try:
                             subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
                         except Exception:
-                            pass
+                            pass  # force unmount is a best-effort fallback
                     if os.path.ismount(self.local_mount_path):
                         return
             self._connected = False
@@ -169,7 +169,7 @@ class SambaMounter(BaseNetworkVFS):
                     # umount left behind hidden/lock files inside it.
                     shutil.rmtree(self.local_mount_path, ignore_errors=True)
                 except Exception:
-                    pass
+                    pass  # rmtree(ignore_errors=True) should not raise; never fail unmount cleanup
             self.local_mount_path = None
 
 

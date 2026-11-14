@@ -135,7 +135,7 @@ class DirectoryLoader(QThread):
         try:
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
         except Exception:
-            pass
+            pass  # sorting is cosmetic; keep the unsorted listing
 
         if not self._flat_view:
             parent = os.path.dirname(self._path)
@@ -144,7 +144,7 @@ class DirectoryLoader(QThread):
                     fe = FileEntry(filepath=parent, display_name="..")
                     entries.insert(0, fe)
                 except Exception:
-                    pass
+                    pass  # the '..' entry is optional; skip it on failure
 
         if not self._cancelled:
             self.loaded.emit(entries, self._path)
@@ -275,7 +275,7 @@ class DirectoryLoader(QThread):
                 try:
                     fs.invalidate_cache(clean_path)
                 except Exception:
-                    pass
+                    pass  # cache invalidation is best-effort
                 raw_details = fs.ls(clean_path, detail=True)
             except Exception as inner_ex:
                 # Connection might be stale/dropped. Clear from cache and retry once.

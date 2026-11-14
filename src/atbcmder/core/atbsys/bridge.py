@@ -1119,19 +1119,19 @@ class AtbSysBridge(QObject):
         try:
             proc.readyReadStandardOutput.disconnect()
         except Exception:
-            pass
+            pass  # signal may already be disconnected
         try:
             proc.readyReadStandardError.disconnect()
         except Exception:
-            pass
+            pass  # signal may already be disconnected
         try:
             proc.finished.disconnect()
         except Exception:
-            pass
+            pass  # signal may already be disconnected
         try:
             proc.errorOccurred.disconnect()
         except Exception:
-            pass
+            pass  # signal may already be disconnected
 
         if proc.state() == QProcess.ProcessState.NotRunning:
             proc.deleteLater()

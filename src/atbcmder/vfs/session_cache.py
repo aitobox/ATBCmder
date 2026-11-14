@@ -1,9 +1,12 @@
 # atbcmder/vfs/session_cache.py
 from __future__ import annotations
+import logging
 import threading
 from typing import Optional
 from atbcmder.vfs.base_network import BaseNetworkVFS, parse_vfs_url
 from atbcmder.vfs.registry import create_driver
+
+logger = logging.getLogger(__name__)
 
 
 class _VFSSessionCache:
@@ -165,7 +168,7 @@ class _VFSSessionCache:
                         url_obj.private_key = conn.private_key
                     break
         except Exception:
-            pass
+            logger.debug("Could not look up saved connection credentials", exc_info=True)
 
         with self._lock:
             if key in self._sessions:
@@ -182,7 +185,7 @@ class _VFSSessionCache:
                 from atbcmder.vfs.sftp_vfs import get_ui_host_key_callback
                 kwargs["host_key_callback"] = get_ui_host_key_callback()
             except Exception:
-                pass
+                logger.debug("SFTP host key callback unavailable; using driver default policy", exc_info=True)
             if url_obj.private_key:
                 kwargs["private_key"] = url_obj.private_key
             if matched_conn and getattr(matched_conn, "timeout", 0):
@@ -248,7 +251,7 @@ class _VFSSessionCache:
                 try:
                     driver_to_close.close()
                 except Exception:
-                    pass
+                    pass  # driver may already be closed
             return active_driver
 
         if driver:
@@ -256,7 +259,7 @@ class _VFSSessionCache:
             try:
                 driver.close()
             except Exception:
-                pass
+                pass  # driver may already be closed
         return None
 
     def disconnect(self, uri: str, _from_manager: bool = False) -> None:
@@ -275,7 +278,7 @@ class _VFSSessionCache:
             try:
                 driver.close()
             except Exception:
-                pass
+                pass  # driver may already be closed
 
         if _from_manager:
             return
@@ -287,7 +290,7 @@ class _VFSSessionCache:
             vm.remove_from_cache(uri, _from_session=True)
             vm.close_archives_backed_by(uri)
         except Exception:
-            pass
+            pass  # VFSManager cache eviction is best-effort
 
     def close_all(self) -> None:
         with self._lock:
@@ -302,7 +305,7 @@ class _VFSSessionCache:
             from atbcmder.vfs.vfs_manager import VFSManager
             VFSManager.get_instance().clear_cache()
         except Exception:
-            pass
+            pass  # VFSManager cache clear is best-effort
 
 
 VFSSessionCache = _VFSSessionCache()

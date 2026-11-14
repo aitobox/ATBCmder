@@ -141,12 +141,12 @@ class SevenZipFileSystem(AbstractFileSystem):
         try:
             self.sz.close()
         except Exception:
-            pass
+            pass  # archive may already be closed
         try:
             if hasattr(self, "f") and hasattr(self.f, "close"):
                 self.f.close()
         except Exception:
-            pass
+            pass  # stream may already be closed
         super().close()
 
 fsspec.register_implementation("7zip", SevenZipFileSystem)

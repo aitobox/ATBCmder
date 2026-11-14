@@ -5,6 +5,7 @@ Supports chunked reading/writing for large files across local and network VFS im
 
 from __future__ import annotations
 
+import logging
 import errno
 import os
 import posixpath
@@ -21,6 +22,8 @@ from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
 from atbcmder.core.i18n import safe_tr, tr
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from fsspec.spec import AbstractFileSystem
@@ -354,7 +357,7 @@ class StreamCopyWorker(BaseTransferWorker):
             if dst_fs.exists(dst_path):
                 dst_fs.rm(dst_path)
         except Exception:
-            pass
+            logger.debug("Could not remove partial destination %s", dst_path, exc_info=True)
 
     def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
         dir_name = posixpath.dirname(path)
@@ -385,7 +388,7 @@ class StreamCopyWorker(BaseTransferWorker):
                     try:
                         fs.invalidate_cache(parent)
                     except Exception:
-                        pass
+                        pass  # cache invalidation is best-effort
                 try:
                     entries = fs.ls(parent, detail=False)
                     self._dir_ls_cache[parent] = {e.strip("/") for e in entries}
@@ -510,7 +513,7 @@ class StreamCopyWorker(BaseTransferWorker):
                                 t_bytes += src_fs.size(f_path)
                                 t_files += 1
             except Exception:
-                pass
+                logger.debug("Could not size source %s; progress total is approximate", src_url, exc_info=True)
 
         return t_bytes, t_files
 

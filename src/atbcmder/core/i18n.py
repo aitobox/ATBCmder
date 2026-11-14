@@ -165,7 +165,7 @@ def retranslate_standard_buttons_in_widget(
         if not isValid(widget):
             return
     except Exception:
-        pass
+        pass  # widget validity check is best-effort
 
     boxes: list[QWidget] = []
     if isinstance(widget, (QDialogButtonBox, QMessageBox)):
@@ -510,7 +510,7 @@ def detect_system_language() -> str:
                             return "zh_TW"
                         return lang
         except Exception:
-            pass
+            pass  # 'defaults' unavailable (non-macOS); fall back to env locale
 
     try:
         lang_code, _ = _locale.getlocale()
@@ -600,7 +600,7 @@ def get_language_native_name(lang_code: str) -> str:
         if native and native.lower() != clean.lower():
             return native.strip()
     except Exception:
-        pass
+        pass  # native language name is optional; caller falls back
 
     # Try matching base language (e.g. en from en_AU)
     base = lang_code.split("_")[0].split("@")[0]

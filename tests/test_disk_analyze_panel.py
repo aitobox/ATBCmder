@@ -131,6 +131,9 @@ def test_disk_analyze_panel_actions_and_signals(qapp):
          patch("os.path.exists", return_value=True), \
          patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
         panel.btn_move_trash.click()
+        # Trashing runs on a DeleteWorker (issue #202); wait for it inside the patch.
+        assert panel._trash_worker.wait(5000)
+        qapp.processEvents()
         mock_trash.assert_called_once_with("/tmp/target.log")
 
 
@@ -285,6 +288,9 @@ def test_disk_analyze_panel_action_buttons_with_real_paths(qapp, tmp_path):
     with patch("PySide6.QtWidgets.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes), \
          patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
         panel._on_move_to_trash()
+        # Trashing runs on a DeleteWorker (issue #202); wait for it inside the patch.
+        assert panel._trash_worker.wait(5000)
+        qapp.processEvents()
         mock_trash.assert_called_once_with(str(test_file))
 
     panel.close()

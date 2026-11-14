@@ -19,6 +19,7 @@ from PySide6.QtCore import (
     QPersistentModelIndex,
     QRect,
     Qt,
+    QThread,
     Signal,
 )
 from PySide6.QtGui import QColor, QFont, QIcon
@@ -292,6 +293,8 @@ class DiskAnalyzePanel(QDialog):
         self.target_path = os.path.abspath(expand_user(target_path)) if target_path else os.getcwd()
         self._current_tree: AnalyzeTree | None = None
         self._bridge_connected = False
+        self._trash_worker: Optional[QThread] = None
+        self._trash_dialog: Optional[QDialog] = None
 
         self._init_ui()
         self._connect_bridge_signals()
@@ -446,6 +449,19 @@ class DiskAnalyzePanel(QDialog):
 
     def _cleanup_on_close(self) -> None:
         """Safely disconnect bridge signals and release tree hierarchy."""
+        worker = self._trash_worker
+        if worker is not None:
+            # Stop a running trash operation; the worker deletes itself once stopped.
+            self._trash_worker = None
+            for sig in (worker.finished, worker.trash_unavailable, worker.progress):
+                try:
+                    sig.disconnect()
+                except (RuntimeError, TypeError):
+                    pass
+            worker.cancel()
+            if self._trash_dialog is not None:
+                self._trash_dialog.close()
+                self._trash_dialog = None
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
@@ -805,21 +821,65 @@ class DiskAnalyzePanel(QDialog):
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
-        if ans == QMessageBox.StandardButton.Yes:
-            try:
-                from atbcmder.platform.macos import send_to_trash
-                send_to_trash(target)
-                self.status_label.setText(tr("Moved to Trash: %1").replace("%1", item_name))
-                # Refresh current view
-                if self.target_path and os.path.exists(self.target_path):
-                    self.start_analyze(self.target_path)
-            except Exception as exc:
-                logger.error("Failed to move %s to trash: %s", target, exc)
-                QMessageBox.warning(
-                    self,
-                    tr("Trash Error"),
-                    tr("Failed to move to Trash: %1").replace("%1", str(exc)),
-                )
+        if ans != QMessageBox.StandardButton.Yes:
+            return
+        self._start_trash_worker(target)
+
+    def _start_trash_worker(self, target: str) -> None:
+        """Trash *target* on a ``DeleteWorker`` behind the standard progress dialog."""
+        from atbcmder.core.file_ops import DeleteWorker
+        from atbcmder.ui.dialogs import FileOpProgressDialog
+        from atbcmder.utils.qt_utils import delete_thread_when_finished
+
+        if self._trash_worker is not None:
+            return  # a trash operation is already running
+
+        dialog = FileOpProgressDialog(tr("Move to Trash"), self)
+        worker = DeleteWorker([target], use_trash=True)
+        worker.progress.connect(dialog.update_progress)
+        worker.trash_unavailable.connect(self._on_trash_unavailable)
+        item_name = os.path.basename(target)
+        worker.finished.connect(lambda ok, msg: self._on_trash_finished(ok, msg, item_name))
+        dialog.cancel_requested.connect(worker.cancel)
+        self._trash_worker = worker
+        self._trash_dialog = dialog
+        worker.start()
+        # Keeps a reference and deletes the thread only once it has really stopped.
+        delete_thread_when_finished(worker)
+        dialog.open()
+
+    def _on_trash_unavailable(self, path: str, error_message: str) -> None:
+        """Ask whether to permanently delete an item whose volume has no trash."""
+        from atbcmder.ui.main_window_support import TrashUnavailableDialog
+
+        dlg = TrashUnavailableDialog(path, error_message, self)
+        dlg.exec()
+        worker = self._trash_worker
+        if worker is not None:
+            worker.resolve_no_trash(dlg.resolution, dlg.apply_to_all)
+        dlg.deleteLater()
+
+    def _on_trash_finished(self, success: bool, message: str, item_name: str) -> None:
+        """Close the progress dialog, report the result and refresh the view."""
+        self._trash_worker = None
+        dialog, self._trash_dialog = self._trash_dialog, None
+        if dialog is not None:
+            dialog.close()
+            dialog.deleteLater()
+
+        if success:
+            self.status_label.setText(tr("Moved to Trash: %1").replace("%1", item_name))
+        elif message != "Cancelled":
+            logger.error("Failed to move %s to trash: %s", item_name, message)
+            QMessageBox.warning(
+                self,
+                tr("Trash Error"),
+                tr("Failed to move to Trash: %1").replace("%1", message),
+            )
+        # Refresh even after failure or cancel: a permanent-delete fallback may
+        # have removed part of the tree.
+        if self.target_path and os.path.exists(self.target_path):
+            self.start_analyze(self.target_path)
 
     def _on_open_in_panel(self) -> None:
         """Emit open_in_panel_requested signal for navigation."""

@@ -3,8 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox,
                                 QVBoxLayout, QGroupBox, QTabWidget,
-                                QTableWidget, QTableWidgetItem,
-                                QPushButton, QHBoxLayout, QHeaderView,
+                                QTableWidget, QPushButton, QHBoxLayout, QHeaderView,
                                 QLabel, QWidget)
 
 from atbcmder.ui.options.base_page import BaseOptionsPage

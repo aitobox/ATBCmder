@@ -5,12 +5,18 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QLabel, QToolButton
 
 from ..core.i18n import tr
 from ..core.fs_model import FileSystemModel
 from .main_window_support import AUDIO_EXTS, _safe_delete_later
+
+if TYPE_CHECKING:
+    # QtMultimedia is optional; it is imported lazily at runtime.
+    from PySide6.QtMultimedia import QMediaPlayer
 
 
 class AudioMixin:

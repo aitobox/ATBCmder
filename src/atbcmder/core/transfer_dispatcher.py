@@ -92,7 +92,7 @@ class ProcessTransferWorker(QThread):
                 try:
                     proc.wait(timeout=2)
                 except Exception:
-                    pass
+                    pass  # worker may already have exited
         # Close pipes to avoid ResourceWarning
         for pipe in (proc.stdin, proc.stdout, proc.stderr):
             if pipe is not None:
@@ -252,7 +252,7 @@ class ProcessTransferWorker(QThread):
                 proc.stdin.write(serialize_ipc_message(IPCMessageType.COMMAND, payload))
                 proc.stdin.flush()
             except Exception:
-                pass
+                pass  # worker pipe may be closed; the process is being torn down
 
     def pause(self) -> None:
         if self.process and self.process.poll() is None:
@@ -261,7 +261,7 @@ class ProcessTransferWorker(QThread):
                 self.process.stdin.write(msg)
                 self.process.stdin.flush()
             except Exception:
-                pass
+                pass  # worker pipe may be closed; nothing left to pause
 
     def resume(self) -> None:
         if self.process and self.process.poll() is None:
@@ -270,7 +270,7 @@ class ProcessTransferWorker(QThread):
                 self.process.stdin.write(msg)
                 self.process.stdin.flush()
             except Exception:
-                pass
+                pass  # worker pipe may be closed; nothing left to resume
 
     def resolve_conflict(self, resolution: str) -> None:
         self._send_command({"cmd": "resolve_conflict", "resolution": resolution})

@@ -19,8 +19,7 @@ except Exception:
     pass
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QDialog, QWidget
-from PySide6.QtGui import QFont
+from PySide6.QtWidgets import QApplication, QDialog
 
 from .core import i18n
 from .core.config import Config, config_file_path, ensure_config_directory

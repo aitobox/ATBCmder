@@ -116,7 +116,7 @@ def get_client_credentials(
             if cfg_cid and not is_placeholder_credential(cfg_cid):
                 return cfg_cid, cfg_sec
         except Exception:
-            pass
+            logger.debug("Could not read Google Drive client ID from config", exc_info=True)
 
         return DEFAULT_GDRIVE_CLIENT_ID, DEFAULT_GDRIVE_CLIENT_SECRET
 
@@ -134,7 +134,7 @@ def get_client_credentials(
             if cfg_cid and not is_placeholder_credential(cfg_cid):
                 return cfg_cid, cfg_sec
         except Exception:
-            pass
+            logger.debug("Could not read Dropbox app key from config", exc_info=True)
 
         return DEFAULT_DROPBOX_APP_KEY, DEFAULT_DROPBOX_APP_SECRET
 
@@ -293,7 +293,7 @@ class CloudAuthManager:
                 try:
                     keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
                 except Exception:
-                    pass
+                    pass  # no stored token to delete
             else:
                 keyring.set_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY, json.dumps(to_persist))
 
@@ -355,7 +355,7 @@ class CloudAuthManager:
                     try:
                         keyring.delete_password(KEYRING_SERVICE, legacy_key)
                     except Exception:
-                        pass
+                        pass  # legacy key may not exist
                     return old_token
                 else:
                     # Cache empty string in memory so we do not repeatedly probe the keychain
@@ -394,7 +394,7 @@ class CloudAuthManager:
             try:
                 keyring.delete_password(KEYRING_SERVICE, legacy_key)
             except Exception:
-                pass
+                pass  # legacy key may not exist
 
     # --- Ephemeral Loopback Server -------------------------------------------
 
@@ -468,7 +468,7 @@ class CloudAuthManager:
             try:
                 server.server_close()
             except Exception:
-                pass
+                pass  # server socket may already be closed
 
         if "code" in result_box or "error" in result_box:
             return result_box

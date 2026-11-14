@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import (
     QWidget, QBoxLayout, QHBoxLayout, QToolButton, QFrame, QSizePolicy, QApplication
 )
-from PySide6.QtCore import Qt, Signal, QSize, QRect
+from PySide6.QtCore import Qt, Signal, QSize
 from PySide6.QtGui import QMouseEvent, QPainter, QColor
 
 from atbcmder.core.i18n import tr, on_language_changed

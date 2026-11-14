@@ -15,7 +15,7 @@ import sys
 from typing import Optional
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
@@ -24,13 +24,10 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
     QLabel,
-    QLineEdit,
     QListWidget,
-    QListWidgetItem,
     QMessageBox,
     QProgressBar,
     QPushButton,
-    QSplitter,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -503,7 +500,7 @@ class CleanPanel(QDialog):
             )
             btn_settings = box.addButton(tr("Open System Settings"), QMessageBox.ButtonRole.AcceptRole)
             btn_scan_anyway = box.addButton(tr("Scan Anyway"), QMessageBox.ButtonRole.RejectRole)
-            btn_cancel = box.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
+            box.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
             box.setDefaultButton(btn_settings)
             box.exec()
 

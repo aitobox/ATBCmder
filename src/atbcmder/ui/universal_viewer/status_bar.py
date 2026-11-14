@@ -10,7 +10,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
-    QWidget, QHBoxLayout, QLabel, QPushButton, QMenu, QSizePolicy
+    QWidget, QHBoxLayout, QLabel, QPushButton, QMenu
 )
 
 from ...core.file_ops import _format_size

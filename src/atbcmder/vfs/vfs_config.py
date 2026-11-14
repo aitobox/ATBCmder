@@ -10,6 +10,8 @@ from typing import Any
 from atbcmder.core.config import Config, Singleton, _CONFIG_DIR, xml_to_dict
 from atbcmder.core.version_manager import get_current_version
 
+logger = logging.getLogger(__name__)
+
 _VFS_CONFIG_FILE = _CONFIG_DIR / "atbvfs.xml"
 
 
@@ -79,7 +81,7 @@ class VFSConfig(metaclass=Singleton):
                         main_cfg.save()
                         self.save()
                 except Exception:
-                    pass
+                    logger.debug("Legacy VFS connection data is not valid JSON; ignoring", exc_info=True)
 
         self._normalize_connections()
 

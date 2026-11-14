@@ -1,6 +1,5 @@
 """Archive drivers with shared filename decoding and safe member extraction."""
 
-import calendar
 import datetime
 import errno
 import logging
@@ -553,7 +552,7 @@ class SevenZipDriver(ArchiveDriver):
 
 def is_7z_supported() -> bool:
     try:
-        import py7zr
+        import py7zr  # noqa: F401 - availability probe
         return True
     except ImportError:
         return False

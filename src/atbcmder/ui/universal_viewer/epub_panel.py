@@ -20,7 +20,7 @@ from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
     QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox,
-    QGridLayout, QTextBrowser
+    QTextBrowser
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
 from .base_panel import BaseViewerPanel
@@ -62,6 +62,17 @@ def _detect_webengine_available() -> bool:
         return False
 
 WEBENGINE_AVAILABLE = _detect_webengine_available()
+
+if WEBENGINE_AVAILABLE:
+    # The probe above imports these only locally; bind them at module level so
+    # the WebEngine-backed classes below can reference them.
+    from PySide6.QtWebEngineWidgets import QWebEngineView
+    from PySide6.QtWebEngineCore import (
+        QWebEngineUrlSchemeHandler,
+        QWebEngineUrlRequestJob,
+        QWebEngineProfile,
+        QWebEnginePage,
+    )
 
 
 # ---------------------------------------------------------------------------

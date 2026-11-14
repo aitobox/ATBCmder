@@ -50,7 +50,6 @@ class AppCommandsMixin:
     def cmd_HelpIndex(self) -> None:
         """Show help index dialog."""
         from PySide6.QtWidgets import QDialog, QDialogButtonBox, QVBoxLayout, QTextBrowser
-        from PySide6.QtCore import Qt
         dlg = QDialog(self)
         dlg.setWindowTitle(tr("Help — ATBCmder"))
         dlg.resize(700, 500)

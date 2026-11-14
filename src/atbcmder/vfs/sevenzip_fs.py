@@ -1,6 +1,4 @@
-import io
-import os
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
 
 import fsspec
 from fsspec.spec import AbstractFileSystem
@@ -143,12 +141,12 @@ class SevenZipFileSystem(AbstractFileSystem):
         try:
             self.sz.close()
         except Exception:
-            pass
+            pass  # archive may already be closed
         try:
             if hasattr(self, "f") and hasattr(self.f, "close"):
                 self.f.close()
         except Exception:
-            pass
+            pass  # stream may already be closed
         super().close()
 
 fsspec.register_implementation("7zip", SevenZipFileSystem)

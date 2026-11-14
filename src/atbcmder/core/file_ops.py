@@ -14,12 +14,11 @@ import stat
 import time
 import uuid
 from dataclasses import replace
-from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 logger = logging.getLogger(__name__)
 
-from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
+from PySide6.QtCore import Signal, QThread, QMutex, QWaitCondition
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
@@ -1580,7 +1579,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                 if hasattr(driver, "local_mount_path") and getattr(driver, "local_mount_path", None):
                     return get_disk_usage(driver.local_mount_path)
         except Exception:
-            pass
+            logger.debug("VFS driver disk usage unavailable for %s", path, exc_info=True)
         return 0, 0, 0
 
     import platform
@@ -1603,7 +1602,7 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                     used = max(0, total - free)
                     return total, used, free
         except Exception:
-            pass
+            logger.debug("Foundation volume capacity lookup failed for %s", path, exc_info=True)
 
         # --- Fallback: statfs64 via ctypes ---
         try:
@@ -1643,14 +1642,14 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                 used = max(0, total - (s.f_bfree * bsize))
                 return total, used, free
         except Exception:
-            pass
+            pass  # statfs fallback unavailable; try shutil.disk_usage next
 
     import shutil
     try:
         du = shutil.disk_usage(path)
         return du.total, du.used, du.free
     except Exception:
-        pass
+        logger.debug("shutil.disk_usage failed for %s", path, exc_info=True)
 
     try:
         st = os.statvfs(path)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 import os
 from PySide6.QtCore import QUrl, Signal, Qt, QModelIndex
-from PySide6.QtGui import QFont, QIcon, QCloseEvent, QPixmap, QKeySequence, QShortcut
+from PySide6.QtGui import QFont, QCloseEvent, QPixmap, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QPushButton, 
     QWidget, QListWidgetItem, QLabel, QSlider, QAbstractItemView

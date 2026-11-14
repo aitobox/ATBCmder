@@ -10,7 +10,7 @@ import os
 import stat
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal, QEvent
+from PySide6.QtCore import QThread, Signal, QEvent
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QLabel,
     QGroupBox, QFormLayout, QCheckBox, QFrame, QStyle, QApplication
@@ -18,7 +18,6 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
-from .universal_viewer.dialog import UniversalViewerDialog
 from .universal_viewer.text_panel import TextPanel
 from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.pdf_panel import PdfPanel

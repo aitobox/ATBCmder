@@ -4,6 +4,7 @@ VFSManager: Singleton management and caching of fsspec filesystems.
 
 from __future__ import annotations
 
+import logging
 import io
 import os
 import posixpath
@@ -19,6 +20,8 @@ from fsspec.implementations.zip import ZipFileSystem
 # Imported for its side effect: registers the custom 7z fsspec backend.
 import atbcmder.vfs.sevenzip_fs  # noqa: F401
 from atbcmder.vfs.zip_fs import parse_panel_zip_path, prepare_zip_filesystem
+
+logger = logging.getLogger(__name__)
 
 
 _ATB_SFTP_CLASS_PATH = "atbcmder.vfs.sftp_fsspec.ATBSFTPFileSystem"
@@ -122,7 +125,7 @@ try:
                 try:
                     self.ftp.set_pasv(bool(self._custom_passive))
                 except Exception:
-                    pass
+                    logger.debug("Could not set FTP passive mode", exc_info=True)
 
     FTPFileSystem._connect = _patched_ftp_connect
 
@@ -349,14 +352,14 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
             try:
                 self.driver.invalidate_cache(path)
             except Exception:
-                pass
+                pass  # cache invalidation is best-effort
 
     def close(self) -> None:
         if hasattr(self.driver, "close"):
             try:
                 self.driver.close()
             except Exception:
-                pass
+                pass  # driver may already be closed
 
     def ls(self, path: str, detail: bool = True, **kwargs: Any) -> list[Any]:
         entries = self.driver.listdir(path)
@@ -819,7 +822,7 @@ class VFSManager:
                     try:
                         fs.ftp.set_pasv(bool(custom_passive))
                     except Exception:
-                        pass
+                        logger.debug("Could not set FTP passive mode", exc_info=True)
         if isinstance(fs, ZipFileSystem):
             try:
                 prepare_zip_filesystem(fs)
@@ -846,7 +849,7 @@ class VFSManager:
                     try:
                         fs.close()
                     except Exception:
-                        pass
+                        pass  # filesystem may already be closed
             self._fs_cache.clear()
 
     def remove_from_cache(self, path_or_url: str, _from_session: bool = False) -> None:
@@ -867,7 +870,7 @@ class VFSManager:
                 try:
                     fs.close()
                 except Exception:
-                    pass
+                    pass  # filesystem may already be closed
 
         if _from_session:
             return
@@ -878,7 +881,7 @@ class VFSManager:
         try:
             VFSSessionCache.disconnect(vfs_uri, _from_manager=True)
         except Exception:
-            pass
+            pass  # session may already be disconnected
 
     def close_archives_backed_by(self, path_or_url: str) -> None:
         """
@@ -914,7 +917,7 @@ class VFSManager:
                     try:
                         fs.close()
                     except Exception:
-                        pass
+                        pass  # filesystem may already be closed
 
 
 def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:
@@ -1022,7 +1025,7 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
                 if pwd:
                     return pwd
     except Exception:
-        pass
+        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return ""
 
 
@@ -1073,7 +1076,7 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
                 if pkey:
                     return pkey
     except Exception:
-        pass
+        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return ""
 
 
@@ -1099,7 +1102,7 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
                 opts["encoding"] = getattr(conn, "encoding", "utf-8")
                 break
     except Exception:
-        pass
+        logger.debug("Could not look up saved connection for %s://%s", scheme, host, exc_info=True)
     return opts
 
 

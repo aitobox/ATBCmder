@@ -12,8 +12,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
-    QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem,
+    QToolButton, QFrame, QSizePolicy, QMenu,
+    QFileIconProvider, QListWidget, QListWidgetItem,
     QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout,
     QScrollArea
 )
@@ -1076,13 +1076,6 @@ class MacBreadcrumbBar(QWidget):
         from .typography import font_for
         self.setFont(font_for("control", Config().get("ui", "font_size", default=14)))
         self.setMinimumHeight(self.fontMetrics().height() + 16)
-        is_dark = False
-        try:
-            from ..core.theme_manager import ThemeManager
-            is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
-
         self.setStyleSheet("""
             MacBreadcrumbBar {
                 background: transparent;

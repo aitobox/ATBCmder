@@ -4,7 +4,6 @@ Generic macOS-style EmptyStateWidget for empty lists, search results, and queues
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QIcon, QPalette, QColor
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QSizePolicy
 from .icons import get_symbol_icon
 

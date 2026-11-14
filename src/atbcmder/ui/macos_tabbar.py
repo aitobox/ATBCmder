@@ -1,7 +1,7 @@
 """Custom macOS Finder / Chrome style TabBar widget."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QRect, QSize, Signal, QPoint, QEvent
+from PySide6.QtCore import Qt, QRect, QSize, QEvent
 from PySide6.QtGui import QPainter, QPainterPath, QColor, QFontMetrics, QMouseEvent, QPen, QBrush, QPaintEvent
 from PySide6.QtWidgets import QTabBar, QWidget
 

@@ -5,10 +5,10 @@ from typing import Optional
 import sys
 
 from PySide6.QtCore import Qt, QTimer, QPoint, Signal, QRectF
-from PySide6.QtGui import QPainter, QFont, QColor, QBrush, QPen, QAction, QIcon
+from PySide6.QtGui import QPainter, QFont, QColor, QBrush, QPen
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QSlider,
-    QMenu, QToolTip, QFrame, QSizePolicy, QStyle
+    QMenu, QToolTip, QFrame
 )
 
 from atbcmder.core.i18n import tr

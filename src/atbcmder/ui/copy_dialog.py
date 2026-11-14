@@ -16,11 +16,11 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QGroupBox, QCheckBox, QComboBox, QFormLayout, QFileDialog,
-    QToolButton, QMenu, QWidget, QSizePolicy,
+    QToolButton, QMenu, QWidget,
 )
 
 from atbcmder.core.copy_options import (
@@ -69,7 +69,6 @@ class CopyDialog(QDialog):
         layout.setSpacing(8)
 
         # --- Section 1: Header & Destination ---
-        op_name = tr("Move") if self._move else tr("Copy")
         count = len(self._sources)
         if count == 1:
             name = os.path.basename(self._sources[0])
@@ -361,7 +360,6 @@ class CopyDialog(QDialog):
         return self._result
 
     def retranslate_ui(self) -> None:
-        op_name = tr("Move") if self._move else tr("Copy")
         count = len(self._sources)
         if count == 1:
             name = os.path.basename(self._sources[0])

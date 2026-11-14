@@ -21,7 +21,7 @@ from PySide6.QtGui import (
     QPen,
     QResizeEvent,
 )
-from PySide6.QtWidgets import QToolTip, QWidget
+from PySide6.QtWidgets import QWidget
 
 from atbcmder.core.i18n import tr
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes

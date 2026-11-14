@@ -10,13 +10,10 @@ from __future__ import annotations
 from typing import Optional
 
 from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QFont, QColor
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
-    QDialog, QHBoxLayout, QVBoxLayout, QFormLayout,
-    QLabel, QLineEdit, QComboBox, QCheckBox,
-    QPushButton, QListWidget, QListWidgetItem, QMessageBox,
-    QSplitter, QWidget, QFrame, QDialogButtonBox, QToolBar,
-    QSizePolicy, QAbstractItemView,
+    QDialog, QHBoxLayout, QVBoxLayout, QLabel, QPushButton, QListWidget, QListWidgetItem, QMessageBox,
+    QSplitter, QWidget, QAbstractItemView,
 )
 
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
@@ -24,9 +21,8 @@ from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
 from ..vfs.cloud_auth import CloudAuthManager
 from .network_connection_dialog import (
-    CloudOAuthWorker,
     NetworkConnectionForm,
-    _SCHEME_DEFAULTS,
+    _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
     _SCHEME_ICONS,
 )
 from ..core.i18n import safe_tr, tr

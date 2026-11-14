@@ -18,7 +18,6 @@ Read-only: tag writing is not implemented here. See issue #23 (backlog).
 from __future__ import annotations
 
 import sys
-from typing import Sequence
 
 # ---------------------------------------------------------------------------
 # Canonical Finder color tag definitions

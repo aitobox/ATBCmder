@@ -157,7 +157,7 @@ class VfsTableModel(QAbstractTableModel):
             try:
                 self._fs.invalidate_cache(self._current_path)
             except Exception:
-                pass
+                pass  # cache invalidation is best-effort
         self._start_fetch(self._current_path)
 
     def _start_fetch(self, path: str) -> None:

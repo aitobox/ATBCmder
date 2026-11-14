@@ -9,7 +9,6 @@ import functools
 import logging
 import os
 import stat
-import sys
 from typing import Any, Callable, Optional
 
 # Fix PySide6 shibokensupport bug in Python 3.12 when inspecting six.moves importers
@@ -18,7 +17,7 @@ try:
     if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
         six._SixMetaPathImporter._path = ""
 except Exception:
-    pass
+    pass  # six compatibility shim is optional
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
@@ -130,7 +129,7 @@ class WebDAVVFS(BaseNetworkVFS):
             try:
                 self._client.session.close()
             except Exception:
-                pass
+                pass  # session may already be closed
         self._client = None
         self._connected = False
 
@@ -255,7 +254,7 @@ class WebDAVVFS(BaseNetworkVFS):
                         try:
                             resp.close()
                         except Exception:
-                            pass
+                            pass  # response may already be closed
 
             self._client.download_sync(target, local_path)
             if progress_callback and os.path.exists(local_path):
@@ -337,7 +336,7 @@ class WebDAVVFS(BaseNetworkVFS):
                         try:
                             resp.close()
                         except Exception:
-                            pass
+                            pass  # response may already be closed
 
             self._client.upload_sync(target, local_path)
             if progress_callback and os.path.exists(local_path):
@@ -350,7 +349,7 @@ class WebDAVVFS(BaseNetworkVFS):
             try:
                 self.remove(remote_path)
             except Exception:
-                pass
+                logger.debug("Could not remove partial remote file %s", remote_path, exc_info=True)
             return False
 
 

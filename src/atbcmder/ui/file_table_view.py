@@ -1102,7 +1102,6 @@ class FileTableView(QTableView):
                 except (AttributeError, TypeError):
                     pass
 
-                move = (action == Qt.DropAction.MoveAction)
                 self.drop_requested.emit(paths, dest_dir, action)
                 event.acceptProposedAction()
                 return

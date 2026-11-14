@@ -12,7 +12,7 @@ powered by NSWorkspace.sharedWorkspace().runningApplications().
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import logging
 import os
 import signal
@@ -34,7 +34,6 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QDialog,
-    QFrame,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -45,7 +44,6 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
-    QScrollArea,
     QSizePolicy,
     QStyle,
     QTableWidget,
@@ -58,12 +56,7 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.platform.macos_sandbox import is_sandboxed
 from atbcmder.core.atbsys.schemas import (
-    BatteryInfo,
-    CpuInfo,
     DiskInfo,
-    GpuInfo,
-    MemInfo,
-    NetworkInfo,
     ProcessInfo,
     StatusSnapshot,
     format_bytes,

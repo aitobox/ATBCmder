@@ -16,8 +16,6 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
-    QPushButton,
-    QSpinBox,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
@@ -435,7 +433,6 @@ class DocumentPanel(BaseViewerPanel):
     def _load_docx(self, filepath: str) -> None:
         try:
             import docx
-            from docx.opc.exceptions import PackageNotFoundError
 
             doc = docx.Document(filepath)
             pages: list[str] = []

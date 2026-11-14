@@ -8,7 +8,7 @@ def get_apps_for_file(filepath: str) -> list[tuple[str, str]]:
         return []
 
     try:
-        import objc
+        import objc  # noqa: F401 - availability probe
         from Foundation import NSURL
         from CoreServices import LSCopyApplicationURLsForURL, kLSRolesAll
     except ImportError:

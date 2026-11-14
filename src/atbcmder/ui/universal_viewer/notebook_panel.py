@@ -8,7 +8,6 @@ import os
 import re
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QFrame,

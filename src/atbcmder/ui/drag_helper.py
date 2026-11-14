@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import uuid
 from PySide6.QtCore import QPoint, Qt, QUrl, QMimeData
-from PySide6.QtGui import QColor, QDrag, QFont, QPainter, QPainterPath, QPixmap
+from PySide6.QtGui import QColor, QDrag, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import QAbstractItemView, QMessageBox, QStyle, QWidget
 
 from atbcmder.core.config import Config

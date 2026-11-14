@@ -17,10 +17,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Any
 
-from PySide6.QtCore import Qt, QObject, QThreadPool, QRunnable, Signal, QSize
+from PySide6.QtCore import Qt, QObject, QThreadPool, QRunnable, Signal
 from PySide6.QtGui import QIcon, QPixmap, QImage
 
-from atbcmder.core.config import Config
 
 
 

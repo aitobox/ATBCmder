@@ -11,7 +11,6 @@ from enum import Enum
 from pathlib import Path
 from typing import Iterable
 
-from atbcmder.core import config as config_module
 from atbcmder.core.config import Config
 from atbcmder.utils.path_utils import expand_path as _expand_path_base, _PERCENT_VAR_RE
 

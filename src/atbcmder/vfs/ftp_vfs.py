@@ -8,8 +8,6 @@ import datetime
 import ftplib
 import logging
 import os
-import stat
-import time
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
@@ -73,7 +71,7 @@ class FTPVFS(BaseNetworkVFS):
                 try:
                     self._ftp.file = self._ftp.sock.makefile("r", encoding=encoding)
                 except Exception:
-                    pass
+                    pass  # control socket may not be open yet; next connect re-creates it
 
     def _ensure_connected(self) -> bool:
         if self._ftp is not None and self._connected:
@@ -127,7 +125,7 @@ class FTPVFS(BaseNetworkVFS):
                 try:
                     self._ftp.close()
                 except Exception:
-                    pass
+                    pass  # connection may already be closed
         self._ftp = None
         self._connected = False
 
@@ -390,8 +388,6 @@ class FTPVFS(BaseNetworkVFS):
         for enc in enc_list:
             try:
                 self._set_encoding(enc)
-                transferred = 0
-
                 class _ProgressReader:
                     def __init__(self, stream, total, cb):
                         self._stream = stream

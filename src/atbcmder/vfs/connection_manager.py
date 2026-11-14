@@ -11,7 +11,6 @@ import json
 import logging
 import threading
 from dataclasses import dataclass, field, asdict
-from pathlib import Path
 from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
@@ -298,7 +297,7 @@ class ConnectionManager:
                         if self._passwords_cache is not None:
                             self._passwords_cache[label] = ""
                 except Exception:
-                    pass
+                    logger.debug("Could not read legacy keyring password for %s", label, exc_info=True)
                 
         entry = pwds.get(label, "")
         if isinstance(entry, dict):
@@ -379,7 +378,7 @@ class ConnectionManager:
                 if _keyring().get_password(KEYRING_SERVICE, label):
                     _keyring().delete_password(KEYRING_SERVICE, label)
             except Exception:
-                pass
+                pass  # no stored password to delete
 
     # --- query ---------------------------------------------------------------
 

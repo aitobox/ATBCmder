@@ -200,7 +200,6 @@ def _drag_view_class() -> type:
         def drawRect_(self, rect: object) -> None:
             b = self.bounds()
             W = b.size.width
-            H = b.size.height
 
             # Background card
             NSColor.colorWithCalibratedRed_green_blue_alpha_(

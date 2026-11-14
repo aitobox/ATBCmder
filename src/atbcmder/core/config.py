@@ -17,7 +17,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
-from xml.dom import minidom
 import zipfile
 from .version_manager import get_current_version
 from .toolbar_appearance import normalize_visual_config
@@ -86,7 +85,7 @@ def _default_panel_path() -> str:
             if real and is_dir_readable(real):
                 return real
         except Exception:
-            pass
+            logger.debug("Real home lookup failed; falling back to container home", exc_info=True)
         container = os.path.expanduser("~")
         if os.path.isdir(container):
             return container
@@ -709,7 +708,7 @@ class Config:
                     payload = json.loads(zf.read("credentials.json").decode("utf-8"))
                     is_enc = bool(payload.get("encrypted", False))
                 except Exception:
-                    pass
+                    logger.debug("Could not inspect credentials.json in backup archive", exc_info=True)
             return {
                 "xml_files": xmls,
                 "has_credentials": has_creds,

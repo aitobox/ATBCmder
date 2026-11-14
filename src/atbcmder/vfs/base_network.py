@@ -16,13 +16,11 @@ The ``scheme`` after ``vfs://`` identifies which driver handles the URL.
 
 from __future__ import annotations
 
-import os
-import stat
 import time
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Any, Callable, Generator, Optional
-from urllib.parse import urlparse, parse_qs, unquote
+from dataclasses import dataclass
+from typing import Any, Callable, Optional
+from urllib.parse import urlparse, unquote
 
 
 # ---------------------------------------------------------------------------

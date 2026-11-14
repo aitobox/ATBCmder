@@ -13,11 +13,9 @@ History is persisted in the app config.
 from __future__ import annotations
 
 import os
-import re
 import shlex
 from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Callable, Literal, Optional
+from typing import Callable, Optional
 
 from atbcmder.utils.path_utils import expand_path
 

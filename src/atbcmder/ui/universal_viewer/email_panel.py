@@ -6,10 +6,9 @@ from email.header import decode_header, make_header
 import html
 import logging
 import os
-import re
 from typing import Optional
 
-from PySide6.QtCore import QUrl, Qt
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QFont, QImage, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QFileDialog,

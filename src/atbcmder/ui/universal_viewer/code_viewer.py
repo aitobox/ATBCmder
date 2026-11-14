@@ -4,16 +4,17 @@ current line highlighting, word wrap toggle, font zoom, and goto-line navigation
 """
 from __future__ import annotations
 
+from typing import Any
+
 from PySide6.QtCore import Qt, QRect, QSize
 from PySide6.QtGui import (
     QColor, QFont, QFontDatabase, QPainter, QPaintEvent,
-    QResizeEvent, QWheelEvent, QKeyEvent, QMouseEvent, QTextFormat, QTextCursor
+    QResizeEvent, QWheelEvent, QKeyEvent, QMouseEvent, QTextFormat
 )
 from PySide6.QtWidgets import (
     QWidget, QPlainTextEdit, QTextEdit
 )
 
-from ...core.i18n import tr
 
 
 class LineNumberArea(QWidget):

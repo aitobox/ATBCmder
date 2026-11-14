@@ -5,7 +5,6 @@ Google Drive VFS driver backed by google-api-python-client.
 from __future__ import annotations
 
 import contextlib
-import io
 import logging
 import os
 import posixpath
@@ -106,7 +105,7 @@ class GDriveVFS(BaseNetworkVFS):
                             sec = saved_sec.strip()
                             break
             except Exception:
-                pass
+                logger.debug("Could not look up saved Google Drive connection", exc_info=True)
 
         if not cid or is_placeholder_credential(cid):
             cid, sec = get_client_credentials("gdrive", cid, sec)
@@ -336,7 +335,7 @@ class GDriveVFS(BaseNetworkVFS):
                         q_resp = self._service.about().get(fields="storageQuota").execute()
                         self._update_storage_quota_from_dict(q_resp.get("storageQuota", {}))
                     except Exception:
-                        pass
+                        logger.debug("Google Drive storage quota refresh failed", exc_info=True)
 
                 entries: list[RemoteEntry] = []
                 name_counts: dict[str, int] = {}

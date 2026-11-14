@@ -6,11 +6,11 @@ from __future__ import annotations
 
 import os
 import tempfile
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QRadioButton, QComboBox, QProgressBar, QGroupBox,
-    QMessageBox, QFileDialog, QButtonGroup, QFormLayout, QDialogButtonBox,
+    QMessageBox, QFileDialog, QFormLayout, QDialogButtonBox,
     QSpinBox
 )
 

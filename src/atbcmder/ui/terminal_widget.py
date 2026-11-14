@@ -18,12 +18,10 @@ from __future__ import annotations
 import os
 import re
 import sys
-import signal
-import subprocess
 from typing import Optional
 
-from PySide6.QtCore import QProcess, Signal, QTimer, QByteArray
-from PySide6.QtGui import QFont, QTextCharFormat, QColor, QKeyEvent
+from PySide6.QtCore import QProcess, QByteArray
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (QPlainTextEdit, QWidget, QVBoxLayout,
                                 QHBoxLayout, QPushButton, QLabel)
 

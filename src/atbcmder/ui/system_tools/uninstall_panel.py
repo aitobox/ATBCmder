@@ -39,7 +39,7 @@ from atbcmder.core.i18n import tr
 from atbcmder.platform.macos import open_full_disk_access_settings, send_to_trash
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
-from atbcmder.core.atbsys.schemas import AppInfo, AppRemnant, UninstallPreview, format_bytes
+from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
 
 logger = logging.getLogger(__name__)

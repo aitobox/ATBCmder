@@ -10,7 +10,6 @@ import os
 import random
 import time
 from dataclasses import dataclass
-from typing import Optional
 
 from PySide6.QtCore import QObject, Signal
 

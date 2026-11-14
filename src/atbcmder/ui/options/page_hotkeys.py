@@ -1,11 +1,9 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QTableWidget,
-    QTableWidgetItem, QPushButton, QDialog, QFormLayout, QKeySequenceEdit,
-    QLabel, QHeaderView, QDialogButtonBox, QLineEdit, QMessageBox
+    QTableWidgetItem, QPushButton, QDialog, QFormLayout, QLabel, QHeaderView, QDialogButtonBox, QLineEdit, QMessageBox
 )
 from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
-from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.shortcut_formatter import format_dual_shortcut
 

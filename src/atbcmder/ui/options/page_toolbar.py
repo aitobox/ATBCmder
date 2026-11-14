@@ -3,7 +3,7 @@ from PySide6.QtWidgets import (
     QSlider, QCheckBox, QTreeWidget, QTreeWidgetItem, QAbstractItemView,
     QLineEdit, QRadioButton, QPushButton, QComboBox, QDialog,
     QListWidget, QListWidgetItem, QToolButton, QCompleter, QDialogButtonBox,
-    QFormLayout, QSplitter, QSizePolicy
+    QFormLayout, QSplitter
 )
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QIcon

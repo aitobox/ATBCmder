@@ -10,14 +10,13 @@ persistence upon completion.
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QTimer, Signal
 from PySide6.QtWidgets import QMainWindow, QPushButton, QToolBar, QWidget
 
 from atbcmder.core.cmd_registry import get_registry
 from atbcmder.core.config import Config
-from atbcmder.core.i18n import tr
 from atbcmder.ui.tutorial.tutorial_overlay import TutorialOverlay
 from atbcmder.ui.tutorial.tutorial_steps import TutorialStep, get_tutorial_steps
 

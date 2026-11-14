@@ -14723,3 +14723,27 @@ msgstr "輸出檔案不能是分割片段之一：%s"
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
 msgstr "正在上傳遠端檔案"
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "指令碼要求執行以下命令：\n\n%s\n\n是否允許執行？"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "允許指令碼執行命令？"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Lua 指令碼無法使用：未安裝「lupa」套件。"
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "指令碼執行失敗：%s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "指令碼已取消。"
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "指令碼已執行 %s 秒，已被強制停止。"

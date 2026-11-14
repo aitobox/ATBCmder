@@ -4,11 +4,14 @@ Script manager — discover, list, and manage user Lua scripts.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from atbcmder.core.config import config_directory
 
+logger = logging.getLogger(__name__)
 
 @dataclass
 class ScriptInfo:
@@ -30,8 +33,11 @@ class ScriptManager:
     @property
     def scripts_dir(self) -> Path:
         """Return the scripts directory."""
-        scripts_dir = Path.home() / ".config" / "atbcmder" / "scripts"
-        scripts_dir.mkdir(parents=True, exist_ok=True)
+        scripts_dir = config_directory() / "scripts"
+        try:
+            scripts_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            logger.warning("Could not create scripts directory %s: %s", scripts_dir, exc)
         return scripts_dir
 
     def scan(self) -> list[ScriptInfo]:

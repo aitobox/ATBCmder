@@ -15453,3 +15453,27 @@ msgstr "Verkleinern (Ctrl+-)"
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
 msgstr "Verkleinern (⌘-)"
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Ein Skript möchte diesen Befehl ausführen:\n\n%s\n\nAusführung erlauben?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Skriptbefehl zulassen?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Lua-Skripte sind nicht verfügbar: Das Paket 'lupa' ist nicht installiert."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "Das Skript ist fehlgeschlagen: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "Das Skript wurde abgebrochen."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "Das Skript wurde nach %s Sekunden Laufzeit angehalten."

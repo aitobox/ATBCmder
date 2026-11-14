@@ -4,11 +4,18 @@ ATBCmder API exposed to Lua scripts.
 All methods are stubs that return sensible defaults. When wired into the
 real application, these will delegate to the active panels, file ops,
 and UI.
+
+``RunCommand`` and ``ExecuteOnTerminal`` run arbitrary shell commands, so they
+require an explicit ``confirm_command`` callback that returns ``True``; without
+one (or if it raises) the command is refused and ``-1`` is returned.
 """
 
 from __future__ import annotations
 
-from typing import Any
+import logging
+from typing import Any, Callable, Optional
+
+logger = logging.getLogger(__name__)
 
 
 def _as_list(value: Any) -> list[Any]:
@@ -32,7 +39,8 @@ def _as_list(value: Any) -> list[Any]:
 class DCApi:
     """DC API functions exposed to Lua scripts."""
 
-    def __init__(self) -> None:
+    def __init__(self, confirm_command: Optional[Callable[[str], bool]] = None) -> None:
+        self._confirm_command = confirm_command
         self._current_path: str = "/"
         self._selected_files: list[str] = []
         self._messages: list[str] = []    # captured messages for testing
@@ -116,20 +124,37 @@ class DCApi:
 
     # --- system ---
 
-    @staticmethod
-    def run_command(command: str) -> int:
-        """Run an external command. Returns exit code."""
+    def set_command_confirmer(self, confirm_command: Optional[Callable[[str], bool]]) -> None:
+        """Install the callback that must approve RunCommand/ExecuteOnTerminal."""
+        self._confirm_command = confirm_command
+
+    def _command_allowed(self, command: str) -> bool:
+        """Ask the confirmation callback; deny when absent or failing."""
+        if self._confirm_command is None:
+            logger.warning("Lua script command refused (no confirmation handler): %s", command)
+            return False
+        try:
+            return bool(self._confirm_command(str(command)))
+        except Exception:
+            logger.exception("Command confirmation failed; refusing: %s", command)
+            return False
+
+    def run_command(self, command: str) -> int:
+        """Run an external command after user confirmation. Returns exit code, -1 if refused."""
         import subprocess
+        if not self._command_allowed(command):
+            return -1
         try:
             result = subprocess.run(command, shell=True, capture_output=True)
             return result.returncode
         except Exception:
             return -1
 
-    @staticmethod
-    def execute_on_terminal(command: str) -> int:
-        """Execute a command in a new terminal window."""
+    def execute_on_terminal(self, command: str) -> int:
+        """Execute a command in a new terminal window after user confirmation."""
         import subprocess, sys
+        if not self._command_allowed(command):
+            return -1
         if sys.platform == "darwin":
             try:
                 from atbcmder.platform.terminal import open_terminal_and_run

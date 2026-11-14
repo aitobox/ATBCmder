@@ -15291,3 +15291,27 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Скрипт хоче виконати цю команду:\n\n%s\n\nДозволити виконання?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Дозволити команду скрипта?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Сценарії Lua недоступні: пакет 'lupa' не встановлено."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "Помилка скрипта: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "Скрипт скасовано."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "Скрипт зупинено після %s с роботи."

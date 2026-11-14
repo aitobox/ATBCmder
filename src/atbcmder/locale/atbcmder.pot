@@ -845,6 +845,15 @@ msgid ""
 "e again before retrying."
 msgstr ""
 
+#: src/atbcmder/scripting/script_runner.py:29
+msgid ""
+"A script wants to run this command:\n"
+"\n"
+"%s\n"
+"\n"
+"Allow it to run?"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_navigation.py:160
 msgid "A tab set named \"%s\" already exists. Overwrite?"
 msgstr ""
@@ -1233,6 +1242,10 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:7
 #: cmd:cm_AllFileOperations:0
 msgid "AllFileOperations"
+msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
 msgstr ""
 
 #: src/atbcmder/core/file_ops.py:1431
@@ -8518,6 +8531,10 @@ msgstr ""
 msgid "Loop: Single Track (L)"
 msgstr ""
 
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:726
 #: src/atbcmder/ui/universal_viewer/image_panel.py:403
 msgid "MB"
@@ -15211,6 +15228,18 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:584
 msgid "The scan could not finish. Update the system tools and try again."
+msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
 msgstr ""
 
 #: src/atbcmder/ui/drag_helper.py:194

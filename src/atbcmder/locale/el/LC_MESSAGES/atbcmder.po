@@ -15477,3 +15477,27 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Ένα σενάριο θέλει να εκτελέσει αυτήν την εντολή:\n\n%s\n\nΝα επιτραπεί η εκτέλεση;"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Να επιτραπεί η εντολή σεναρίου;"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Τα σενάρια Lua δεν είναι διαθέσιμα: το πακέτο 'lupa' δεν είναι εγκατεστημένο."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "Το σενάριο απέτυχε: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "Το σενάριο ακυρώθηκε."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "Το σενάριο διακόπηκε μετά από %s δευτερόλεπτα εκτέλεσης."

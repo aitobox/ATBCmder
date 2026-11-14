@@ -14796,54 +14796,54 @@ msgstr "%1 已移到废纸篓，但其残留文件未能删除。请重新扫描
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / 共 %d 项"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "已选 %d 项"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "“%s”已存在，要覆盖吗？"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "已清理"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "清理失败"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
-msgstr ""
+msgstr "清理未完成（%1 项失败）。请重新扫描后再试。"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "正在下载远程文件"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "编码："
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "覆盖文件"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "显示所有文件"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "显示自定义文件（按掩码）"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "输出文件不能是拆分片段之一：%s"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "正在上传远程文件"

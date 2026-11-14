@@ -15362,3 +15362,46 @@ msgstr "Замінений елемент «%s» не вдалося видал�
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Неможливо копіювати в результати пошуку. Виберіть справжню теку призначення."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [лише читання: байти, які не вдається декодувати]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"«%(name)s» містить байти, які не вдається декодувати як %(encodi"
+"ng)s. Під час збереження їх буде замінено на «�», і файл буде по"
+"шкоджено.\n\nСкористайтеся командою «Повторно відкрити з кодуван"
+"ням», щоб відкрити його у правильному кодуванні."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"Розмір «%(name)s» — %(size).1f МБ. Відкриття в редакторі може тр"
+"ивати довго й потребувати багато пам’яті.\n\nУсе одно відкрити?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"«%s» містить байти, які не вдається декодувати як %s. Збереження"
+" заблоковано, щоб запобігти втраті даних."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Великий файл"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Увага: «%s» містить байти, які не вдається декодувати. Увімкнено"
+" захист від запису."

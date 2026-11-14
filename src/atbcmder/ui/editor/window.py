@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
 
 from ...core.i18n import on_language_changed, safe_tr, tr
 from ...utils.encoding_utils import (
+    ENCODING_CODEC_MAP,  # noqa: F401  re-exported for callers of the editor module
     detect_text_encoding,
     format_display_encoding,
     resolve_codec_name,
@@ -55,22 +56,8 @@ from .status_bar import EditorStatusBar
 
 _log = logging.getLogger(__name__)
 
-# Mapping from UI display encoding names to Python codec names
-ENCODING_CODEC_MAP: dict[str, str] = {
-    "UTF-8": "utf-8",
-    "UTF-8 with BOM": "utf-8-sig",
-    "GB18030": "gb18030",
-    "GBK": "gbk",
-    "Big5": "big5",
-    "Shift-JIS": "shift_jis",
-    "EUC-JP": "euc_jp",
-    "EUC-KR": "euc_kr",
-    "Windows-1252": "cp1252",
-    "ISO-8859-1": "latin1",
-    "ASCII": "ascii",
-    "UTF-16 LE": "utf-16-le",
-    "UTF-16 BE": "utf-16-be",
-}
+# Files larger than this prompt before being loaded on the GUI thread
+MAX_EDIT_FILE_SIZE = 32 * 1024 * 1024
 
 
 class EditorWindow(QMainWindow):
@@ -87,6 +74,10 @@ class EditorWindow(QMainWindow):
         self._is_loading: bool = False
         self._current_encoding: str = "UTF-8"
         self._eol_format: str = "LF"
+        # True when the file had bytes the chosen codec could not decode; the buffer is
+        # then read-only and saving is refused, so the replacement characters never
+        # overwrite the original bytes.
+        self._lossy_decode: bool = False
 
         # Search state
         self._search_matches: list[tuple[int, int]] = []
@@ -479,9 +470,17 @@ class EditorWindow(QMainWindow):
                 self.status_bar.update_encoding(self._current_encoding)
                 self.status_bar.update_eol_format(self._eol_format)
                 self.status_bar.update_file_size(0)
+                self._set_lossy(False)
                 self._set_dirty(False)
                 self._update_title()
                 return True
+
+            try:
+                size = os.path.getsize(abs_path)
+            except OSError:
+                size = 0
+            if size > MAX_EDIT_FILE_SIZE and not self._confirm_large_file(abs_path, size):
+                return False
 
             try:
                 with open(abs_path, "rb") as fh:
@@ -500,16 +499,27 @@ class EditorWindow(QMainWindow):
 
             if encoding and encoding != "Auto-detect":
                 enc_name = format_display_encoding(encoding, preserve_bom=True)
-                codec_name = ENCODING_CODEC_MAP.get(encoding, resolve_codec_name(encoding))
+                codec_name = resolve_codec_name(encoding)
             else:
                 codec_name, enc_name = detect_text_encoding(raw)
 
-            # Decode text
+            # Decode the whole file strictly; detection only samples the head
+            lossy = False
             try:
+                content = raw.decode(codec_name)
+            except UnicodeDecodeError:
                 content = raw.decode(codec_name, errors="replace")
-            except (UnicodeDecodeError, LookupError):
-                content = raw.decode("utf-8", errors="replace")
-                enc_name = "UTF-8"
+                lossy = True
+            except LookupError as exc:
+                QMessageBox.critical(
+                    self,
+                    tr("Encoding Error"),
+                    safe_tr(
+                        "Unsupported encoding '%(encoding)s': %(error)s",
+                        {"encoding": enc_name, "error": str(exc)},
+                    ),
+                )
+                return False
 
             # Detect EOL format
             eol = "LF"
@@ -529,6 +539,7 @@ class EditorWindow(QMainWindow):
             self.status_bar.update_encoding(enc_name)
             self.status_bar.update_eol_format(eol)
             self.status_bar.update_file_size(len(raw))
+            self._set_lossy(lossy)
             self._set_dirty(False)
             self._update_title()
             return True
@@ -544,6 +555,19 @@ class EditorWindow(QMainWindow):
         Returns:
             True if saved successfully, False otherwise.
         """
+        if self._lossy_decode:
+            QMessageBox.warning(
+                self,
+                tr("Save Blocked"),
+                safe_tr(
+                    "'%(name)s' contains bytes that cannot be decoded as %(encoding)s, so saving would "
+                    "replace them with '\ufffd' and damage the file.\n\n"
+                    "Use Reopen with Encoding to open it with the correct encoding.",
+                    {"name": os.path.basename(self.filepath), "encoding": self._current_encoding},
+                ),
+            )
+            return False
+
         target_path = os.path.abspath(filepath) if filepath else self.filepath
         if not target_path:
             return self.save_file_as()
@@ -562,7 +586,7 @@ class EditorWindow(QMainWindow):
 
         # 2. Encode to target character set
         cur_enc = self.encoding
-        codec_name = ENCODING_CODEC_MAP.get(cur_enc, cur_enc.lower())
+        codec_name = resolve_codec_name(cur_enc)
         try:
             raw_data = encoded_text.encode(codec_name)
         except UnicodeEncodeError as exc:
@@ -683,6 +707,7 @@ class EditorWindow(QMainWindow):
         Returns:
             True if reloaded, False if cancelled or failed.
         """
+        previous = self._current_encoding
         if self._is_dirty:
             res = QMessageBox.question(
                 self,
@@ -692,9 +717,35 @@ class EditorWindow(QMainWindow):
                 QMessageBox.StandardButton.No,
             )
             if res != QMessageBox.StandardButton.Yes:
+                self.status_bar.update_encoding(previous)
                 return False
 
-        return self.load_file(self.filepath, encoding=encoding)
+        if self.load_file(self.filepath, encoding=encoding):
+            return True
+        # The buffer still holds the old text, so keep saving it with the old encoding
+        self._current_encoding = previous
+        self.status_bar.update_encoding(previous)
+        return False
+
+    def _confirm_large_file(self, path: str, size: int) -> bool:
+        """Ask before loading a file above MAX_EDIT_FILE_SIZE on the GUI thread."""
+        res = QMessageBox.question(
+            self,
+            tr("Large File"),
+            safe_tr(
+                "'%(name)s' is %(size).1f MB. Opening it in the editor may take a long time "
+                "and use a lot of memory.\n\nOpen it anyway?",
+                {"name": os.path.basename(path), "size": size / (1024 * 1024)},
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        return res == QMessageBox.StandardButton.Yes
+
+    def _set_lossy(self, lossy: bool) -> None:
+        """Lock the buffer read-only while it holds a lossy decode of the file."""
+        self._lossy_decode = lossy
+        self.code_editor.setReadOnly(lossy)
 
     # ------------------------------------------------------------------
     # Search, Replace & Navigation
@@ -1157,7 +1208,10 @@ class EditorWindow(QMainWindow):
         """Update window title based on file basename and dirty state."""
         base = os.path.basename(self.filepath) if self.filepath else tr("Untitled")
         star = "*" if self._is_dirty else ""
-        self.setWindowTitle(safe_tr("Edit - %s%s", base, star))
+        title = safe_tr("Edit - %s%s", base, star)
+        if self._lossy_decode:
+            title = safe_tr("%s [read-only: undecodable bytes]", title)
+        self.setWindowTitle(title)
 
     def _on_text_changed(self) -> None:
         """Handle text modifications in the editor buffer."""
@@ -1195,11 +1249,17 @@ class EditorWindow(QMainWindow):
 
     def _on_save_encoding_selected(self, encoding_name: str) -> None:
         """Handle user selection of save encoding from status bar menu."""
+        changed = encoding_name != self._current_encoding
         self._current_encoding = encoding_name
+        if changed and not self._is_loading:
+            self._set_dirty(True)
 
     def _on_eol_format_selected(self, eol_code: str) -> None:
         """Handle user selection of EOL format from status bar menu."""
+        changed = eol_code != self._eol_format
         self._eol_format = eol_code
+        if changed and not self._is_loading:
+            self._set_dirty(True)
 
     def _show_about_dialog(self) -> None:
         """Show about editor dialog information."""

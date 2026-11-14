@@ -12493,3 +12493,45 @@ msgstr "تعذّرت إزالة العنصر المستبدل '%s' وتم الا
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "لا يمكن النسخ إلى نتائج البحث. اختر مجلدًا حقيقيًا كوجهة."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [للقراءة فقط: بايتات يتعذّر فك ترميزها]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"يحتوي \"%(name)s\" على بايتات يتعذّر فك ترميزها بترميز %(encodin"
+"g)s، وسيؤدي الحفظ إلى استبدالها بالرمز \"�\" وإتلاف الملف.\n\nاس"
+"تخدم \"إعادة فتح مع الترميز\" لفتحه بالترميز الصحيح."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"حجم \"%(name)s\" هو %(size).1f ميغابايت. قد يستغرق فتحه في المحر"
+"ر وقتًا طويلًا ويستهلك ذاكرة كبيرة.\n\nهل تريد فتحه على أي حال؟"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"يحتوي \"%s\" على بايتات يتعذّر فك ترميزها بترميز %s. تم منع الحف"
+"ظ لتجنّب فقدان البيانات."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "ملف كبير"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"تحذير: يحتوي \"%s\" على بايتات يتعذّر فك ترميزها. تم تفعيل الحما"
+"ية للقراءة فقط."

@@ -15393,3 +15393,46 @@ msgstr "Заменены элемент «%s» не ўдалося выдалі�
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Нельга капіяваць у вынікі пошуку. Выберыце сапраўдную папку прызначэння."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [толькі чытанне: байты, якія не дэкадуюцца]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"«%(name)s» змяшчае байты, якія нельга дэкадаваць як %(encoding)s"
+". Пры захаванні яны заменяцца на «�», і файл будзе пашкоджаны.\n"
+"\nСкарыстайцеся камандай «Паўторна адкрыць з кадзіроўкай», каб а"
+"дкрыць яго ў правільнай кадзіроўцы."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"Памер «%(name)s» — %(size).1f МБ. Адкрыццё ў рэдактары можа заня"
+"ць шмат часу і памяці.\n\nУсё роўна адкрыць?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"«%s» змяшчае байты, якія нельга дэкадаваць як %s. Захаванне забл"
+"акавана, каб не страціць даныя."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Вялікі файл"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Увага: «%s» змяшчае байты, якія не дэкадуюцца. Уключана абарона "
+"ад запісу."

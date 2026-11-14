@@ -15548,3 +15548,47 @@ msgstr "Το στοιχείο «%s» που αντικαταστάθηκε δε�
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Δεν είναι δυνατή η αντιγραφή στα αποτελέσματα αναζήτησης. Επιλέξτε έναν πραγματικό φάκελο ως προορισμό."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [μόνο για ανάγνωση: μη αποκωδικοποιήσιμα byte]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"Το «%(name)s» περιέχει byte που δεν αποκωδικοποιούνται ως %(enco"
+"ding)s. Η αποθήκευση θα τα αντικαθιστούσε με «�» και θα κατέστρε"
+"φε το αρχείο.\n\nΧρησιμοποιήστε το «Ανοίξτε ξανά με Κωδικοποίηση"
+"» για να το ανοίξετε με τη σωστή κωδικοποίηση."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"Το «%(name)s» έχει μέγεθος %(size).1f MB. Το άνοιγμα στον επεξερ"
+"γαστή μπορεί να διαρκέσει πολύ και να καταναλώσει πολλή μνήμη.\n"
+"\nΝα ανοίξει παρ' όλα αυτά;"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"Το «%s» περιέχει byte που δεν αποκωδικοποιούνται ως %s. Η αποθήκ"
+"ευση αποκλείστηκε για να αποφευχθεί απώλεια δεδομένων."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Μεγάλο αρχείο"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Προειδοποίηση: το «%s» περιέχει μη αποκωδικοποιήσιμα byte. Ενεργ"
+"οποιήθηκε η προστασία μόνο για ανάγνωση."

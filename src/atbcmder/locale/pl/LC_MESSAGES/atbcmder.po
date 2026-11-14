@@ -15372,3 +15372,46 @@ msgstr "Nie można usunąć zastąpionego elementu „%s”; zachowano go jako �
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Nie można kopiować do wyników wyszukiwania. Wybierz prawdziwy folder docelowy."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [tylko do odczytu: bajty niemożliwe do zdekodowania]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"„%(name)s” zawiera bajty, których nie da się zdekodować jako %(e"
+"ncoding)s. Zapis zastąpiłby je znakiem „�” i uszkodził plik.\n\n"
+"Użyj polecenia „Otwórz ponownie z kodowaniem”, aby otworzyć go z"
+" właściwym kodowaniem."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"„%(name)s” ma %(size).1f MB. Otwarcie w edytorze może długo potr"
+"wać i zająć dużo pamięci.\n\nOtworzyć mimo to?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"„%s” zawiera bajty, których nie da się zdekodować jako %s. Zapis"
+" został zablokowany, aby zapobiec utracie danych."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Duży plik"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Ostrzeżenie: „%s” zawiera bajty niemożliwe do zdekodowania. Włąc"
+"zono ochronę tylko do odczytu."

@@ -15378,3 +15378,46 @@ msgstr "Nahradenú položku „%s“ sa nepodarilo odstrániť, bola ponechaná 
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Do výsledkov hľadania nemožno kopírovať. Ako cieľ zvoľte skutočný priečinok."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [len na čítanie: nedekódovateľné bajty]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"„%(name)s“ obsahuje bajty, ktoré nemožno dekódovať ako %(encodin"
+"g)s. Uložením by sa nahradili znakom „�“ a súbor by sa poškodil."
+"\n\nPoužite „Znova otvorte pomocou kódovania“ a otvorte ho so sp"
+"rávnym kódovaním."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"„%(name)s“ má %(size).1f MB. Otvorenie v editore môže trvať dlho"
+" a spotrebovať veľa pamäte.\n\nNapriek tomu otvoriť?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"„%s“ obsahuje bajty, ktoré nemožno dekódovať ako %s. Ukladanie j"
+"e zablokované, aby nedošlo k strate údajov."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Veľký súbor"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Upozornenie: „%s“ obsahuje nedekódovateľné bajty. Ochrana len na"
+" čítanie je zapnutá."

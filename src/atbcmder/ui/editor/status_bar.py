@@ -265,8 +265,11 @@ class EditorStatusBar(QWidget):
         return self._is_dirty
 
     def _on_reload_encoding_triggered(self, encoding_name: str) -> None:
-        """Handle encoding selection from Reopen submenu."""
-        self.update_encoding(encoding_name)
+        """Handle encoding selection from Reopen submenu.
+
+        The label is not switched here: the window applies the encoding only after the
+        reload succeeds and restores the previous one when it is cancelled or fails.
+        """
         self.reload_encoding_changed.emit(encoding_name)
 
     def _on_save_encoding_triggered(self, encoding_name: str) -> None:

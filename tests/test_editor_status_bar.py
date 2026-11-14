@@ -117,8 +117,9 @@ def test_editor_status_bar_encoding_menus_and_signals(qtbot):
         gb18030_reload.trigger()
 
     assert blocker.args == ["GB18030"]
-    assert bar.encoding_btn.text() == "GB18030 ▾"
-    assert bar.current_encoding == "GB18030"
+    # The label only changes once the window has reloaded successfully (#232)
+    assert bar.encoding_btn.text() == "UTF-8 ▾"
+    assert bar.current_encoding == "UTF-8"
 
     # Verify save encoding submenu and signal
     save_menu = bar.save_encoding_menu

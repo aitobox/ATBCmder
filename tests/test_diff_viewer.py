@@ -239,7 +239,7 @@ class TestDiffEditingAndCopying:
         # Save right
         dlg._save_file("right")
         assert dlg._editor_right.is_modified() is False
-        assert f_right.read_text() == "line1\nmodified line\nline3"
+        assert f_right.read_text() == "line1\nmodified line\nline3\n"
 
         dlg.close()
 
@@ -262,7 +262,7 @@ class TestDiffEditingAndCopying:
         # Save left
         dlg._save_file("left")
         assert dlg._editor_left.is_modified() is False
-        assert f_left.read_text() == "aaa\nXXX\nccc"
+        assert f_left.read_text() == "aaa\nXXX\nccc\n"
 
         dlg.close()
 
@@ -401,10 +401,11 @@ class TestDiffViewerSafetyAndUX:
         f_left.write_text("line1\nline2\n")
         f_right.write_text("line1\nline2\n")
 
-        with patch("atbcmder.core.differ.TextDiffer.read_file_safe") as mock_read:
+        from atbcmder.core.differ import TextFileContent
+        with patch("atbcmder.core.differ.TextDiffer.read_file_info") as mock_read:
             mock_read.side_effect = [
-                (["line1", "[Truncated]"], "utf-8", "\n", False, True),
-                (["line1", "line2"], "utf-8", "\n", False, False),
+                TextFileContent(["line1", "[Truncated]"], "utf-8", "\n", False, True),
+                TextFileContent(["line1", "line2"], "utf-8", "\n", False, False),
             ]
             dlg = DiffViewerDialog(str(f_left), str(f_right))
             assert dlg._left_truncated is True

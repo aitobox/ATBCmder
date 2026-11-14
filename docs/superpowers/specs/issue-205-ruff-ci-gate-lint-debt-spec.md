@@ -29,10 +29,22 @@ CI runs pytest only; `pyproject.toml` has no ruff config. Baseline (ruff 0.17.2,
   `ruff check src`. No new user-visible text → no i18n changes.
 
 ## Task list
-- [ ] Task 1: Add `[tool.ruff]` config and CI ruff step
-- [ ] Task 2: Fix F821 (imports / TYPE_CHECKING) and F811
-- [ ] Task 3: Fix B023 closures and F841 unused variables
-- [ ] Task 4: Remove unused imports, keep re-exports with `# noqa: F401`
-- [ ] Task 5: Triage `try/except/pass` in core/ and vfs/ (debug log or justification)
-- [ ] Task 6: Regression test asserting `ruff check src` is clean + full pytest pass
-- [ ] Task 7: grill-me audit
+- [x] Task 1: Add `[tool.ruff]` config and CI ruff step
+- [x] Task 2: Fix F821 (imports / TYPE_CHECKING) and F811
+- [x] Task 3: Fix B023 closures and F841 unused variables
+- [x] Task 4: Remove unused imports, keep re-exports with `# noqa: F401`
+- [x] Task 5: Triage `try/except/pass` in core/ and vfs/ (debug log or justification)
+- [x] Task 6: Regression test asserting `ruff check src` is clean + full pytest pass
+- [x] Task 7: grill-me audit
+
+## Outcome notes
+- F821 uncovered a real runtime bug: `epub_panel.py` raised `NameError` at import
+  whenever Qt WebEngine was enabled (`ATBCMDER_ENABLE_WEBENGINE=1`), because the
+  WebEngine classes were bound only inside the availability probe. Fixed and covered
+  by `tests/codereview/20261113_issue205/test_epub_webengine_import.py`.
+- B023 in `ui/archive_dlg.py`: the callback is now defined per file inside the loop
+  (a default argument at the old location would have captured a stale/undefined name).
+- F401: 9 intentional imports kept with `# noqa: F401` (command registration side
+  effect, optional-dependency probes, names patched/imported by tests).
+- S110 (core/vfs, 81 sites): 28 now `logger.debug(..., exc_info=True)`; 53 keep
+  `pass` with a one-line justification comment.

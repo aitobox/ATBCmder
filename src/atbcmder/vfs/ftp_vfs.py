@@ -91,11 +91,8 @@ class FTPVFS(BaseNetworkVFS):
     def connect(self) -> bool:
         try:
             if self._tls:
-                import ssl
-                ctx = None
-                if not self._verify_ssl:
-                    ctx = ssl._create_unverified_context()
-                self._ftp = ftplib.FTP_TLS(context=ctx) if ctx else ftplib.FTP_TLS()
+                from atbcmder.vfs.ftps_fsspec import ftps_ssl_context
+                self._ftp = ftplib.FTP_TLS(context=ftps_ssl_context(self._verify_ssl))
             else:
                 self._ftp = ftplib.FTP()
             self._ftp.connect(self._url.host, self._port, timeout=self.CONNECT_TIMEOUT)

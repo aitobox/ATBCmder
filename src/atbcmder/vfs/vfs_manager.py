@@ -799,7 +799,7 @@ class VFSManager:
 
         custom_encoding = fs_kwargs.pop("encoding", None) if scheme == "ftp" else None
         custom_passive = fs_kwargs.pop("passive_mode", None) if scheme == "ftp" else None
-        fs_kwargs.pop("verify_ssl", None)
+        verify_ssl = fs_kwargs.pop("verify_ssl", True)
 
         if scheme == "sftp":
             ensure_paramiko_patched()
@@ -808,6 +808,11 @@ class VFSManager:
             from atbcmder.vfs import sftp_fsspec
             host = fs_kwargs.pop("host")
             fs = sftp_fsspec.ATBSFTPFileSystem(host, **fs_kwargs)
+        elif scheme == "ftp" and fs_kwargs.get("tls"):
+            # fsspec's own FTPS skips certificate checks; use the hardened one.
+            from atbcmder.vfs.ftps_fsspec import ATBFTPSFileSystem
+            fs_kwargs.pop("tls", None)
+            fs = ATBFTPSFileSystem(verify_ssl=bool(verify_ssl), **fs_kwargs)
         else:
             # Create fsspec filesystem instance
             fs = fsspec.filesystem(scheme, **fs_kwargs)
@@ -981,21 +986,50 @@ def join_vfs_uri(base_vfs_uri: str, name: str) -> str:
         return f"vfs://{scheme}://{target}/{name.lstrip('/')}"
 
 
+def _credentials_match(
+    saved_scheme: str,
+    saved_host: str | None,
+    saved_user: str | None,
+    saved_port: int | None,
+    scheme: str,
+    host: str,
+    user: str,
+    port: int | None,
+) -> bool:
+    """True only on an exact scheme, host, port and user match.
+
+    Ports fall back to the scheme default, so ``ftp://h`` and ``ftp://h:21``
+    are the same server.  An empty user matches only an empty saved user, so a
+    URL without a user never receives another account's password.
+    """
+    if (saved_scheme or "").lower() != (scheme or "").lower():
+        return False
+    if (saved_host or "").lower() != (host or "").lower():
+        return False
+    if (saved_user or "") != (user or ""):
+        return False
+    saved = saved_port or DEFAULT_PORTS.get((saved_scheme or "").lower())
+    wanted = port or DEFAULT_PORTS.get((scheme or "").lower())
+    return saved == wanted
+
+
+def _session_key_matches(key: str, scheme: str, host: str, user: str, port: int | None) -> bool:
+    """Match a session-cache key (``scheme://user@host:port/...``) exactly."""
+    parsed = urllib.parse.urlparse(key)
+    try:
+        key_port = parsed.port
+    except ValueError:
+        return False
+    return _credentials_match(
+        parsed.scheme, parsed.hostname, parsed.username,
+        key_port, scheme, host, user, port,
+    )
+
+
 def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> str:
     """Look up session password or saved connection password for network VFS."""
     def matches(key: str) -> bool:
-        parsed = urllib.parse.urlparse(key)
-        if parsed.scheme.lower() != scheme.lower():
-            return False
-        if host and (parsed.hostname or "").lower() != host.lower():
-            return False
-        if user and (parsed.username or "") != user:
-            return False
-        key_port = parsed.port or DEFAULT_PORTS.get(parsed.scheme.lower())
-        req_port = port or DEFAULT_PORTS.get(scheme.lower())
-        if req_port is not None and key_port is not None and key_port != req_port:
-            return False
-        return True
+        return _session_key_matches(key, scheme, host, user, port)
 
     try:
         from atbcmder.vfs.session_cache import VFSSessionCache
@@ -1019,8 +1053,7 @@ def _resolve_password(scheme: str, host: str, user: str, port: int | None) -> st
         # 3. Look in ConnectionManager saved connections
         cm = ConnectionManager()
         for conn in cm.list_connections():
-            conn_host = (conn.host or "").lower()
-            if conn.scheme.lower() == scheme.lower() and (not host or conn_host == host.lower()) and (not user or conn.user == user):
+            if _credentials_match(conn.scheme, conn.host, conn.user, conn.port, scheme, host, user, port):
                 pwd = cm.get_password(conn.label)
                 if pwd:
                     return pwd
@@ -1035,18 +1068,7 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
         return ""
 
     def matches(key: str) -> bool:
-        parsed = urllib.parse.urlparse(key)
-        if parsed.scheme.lower() != scheme.lower():
-            return False
-        if host and (parsed.hostname or "").lower() != host.lower():
-            return False
-        if user and (parsed.username or "") != user:
-            return False
-        key_port = parsed.port or DEFAULT_PORTS.get(parsed.scheme.lower())
-        req_port = port or DEFAULT_PORTS.get(scheme.lower())
-        if req_port is not None and key_port is not None and key_port != req_port:
-            return False
-        return True
+        return _session_key_matches(key, scheme, host, user, port)
 
     try:
         from atbcmder.vfs.session_cache import VFSSessionCache
@@ -1070,8 +1092,7 @@ def _resolve_private_key(scheme: str, host: str, user: str, port: int | None) ->
         # 3. Look in ConnectionManager saved connections
         cm = ConnectionManager()
         for conn in cm.list_connections():
-            conn_host = (conn.host or "").lower()
-            if conn.scheme.lower() == scheme.lower() and (not host or conn_host == host.lower()) and (not user or conn.user == user):
+            if _credentials_match(conn.scheme, conn.host, conn.user, conn.port, scheme, host, user, port):
                 pkey = getattr(conn, "private_key", "")
                 if pkey:
                     return pkey
@@ -1086,16 +1107,8 @@ def _resolve_connection_options(scheme: str, host: str, user: str, port: int | N
     try:
         from atbcmder.vfs.connection_manager import ConnectionManager
         cm = ConnectionManager()
-        req_port = port or DEFAULT_PORTS.get(scheme.lower())
         for conn in cm.list_connections():
-            conn_host = (conn.host or "").lower()
-            conn_port = conn.port or DEFAULT_PORTS.get(conn.scheme.lower())
-            if (
-                conn.scheme.lower() == scheme.lower()
-                and (not host or conn_host == host.lower())
-                and (not user or conn.user == user)
-                and (req_port is None or conn_port is None or conn_port == req_port)
-            ):
+            if _credentials_match(conn.scheme, conn.host, conn.user, conn.port, scheme, host, user, port):
                 opts["verify_ssl"] = getattr(conn, "verify_ssl", True)
                 opts["passive_mode"] = getattr(conn, "passive_mode", True)
                 opts["timeout"] = getattr(conn, "timeout", 30)

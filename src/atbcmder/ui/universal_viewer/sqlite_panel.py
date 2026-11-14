@@ -4,10 +4,11 @@ from __future__ import annotations
 import logging
 import os
 import sqlite3
+import threading
 import urllib.request
 from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal
 from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -44,6 +45,87 @@ def _format_cell_value(val: Any) -> str:
     return str(val)
 
 
+ROW_COUNT_UNKNOWN = -1  # count failed (e.g. a broken view)
+ROW_COUNT_PENDING = -2  # still being counted in the background
+
+
+def _open_read_only(filepath: str) -> sqlite3.Connection:
+    """Open *filepath* read-only (no lock contention with writers)."""
+    abs_path = os.path.abspath(filepath)
+    uri_path = f"file:{urllib.request.pathname2url(abs_path)}?mode=ro"
+    return sqlite3.connect(uri_path, uri=True, check_same_thread=False)
+
+
+class _RowCountSignals(QObject):
+    counted = Signal(int, str, int)  # (generation, object name, row count)
+
+
+class _RowCountRunnable(QRunnable):
+    """Count rows of each table/view on a pool thread using its own connection.
+
+    ``count(*)`` scans the whole table, so large databases would freeze the
+    viewer if this ran during ``load()``.  :meth:`cancel` stops between
+    objects and interrupts a running count.
+    """
+
+    def __init__(self, filepath: str, names: Sequence[str], generation: int) -> None:
+        super().__init__()
+        self.setAutoDelete(True)  # the pool owns it; cancel() only touches Python state
+        self.signals = _RowCountSignals()
+        self._filepath = filepath
+        self._names = list(names)
+        self._generation = generation
+        self._cancelled = False
+        self._lock = threading.Lock()
+        self._conn: Optional[sqlite3.Connection] = None
+
+    def cancel(self) -> None:
+        with self._lock:
+            self._cancelled = True
+            if self._conn is not None:
+                self._conn.interrupt()
+
+    def run(self) -> None:
+        with self._lock:
+            if self._cancelled:
+                return
+            try:
+                self._conn = _open_read_only(self._filepath)
+            except sqlite3.Error as exc:
+                _log.debug("Row count connection failed for %s: %s", self._filepath, exc)
+                self._conn = None
+        conn = self._conn
+        try:
+            for name in self._names:
+                if self._cancelled:
+                    return
+                count = ROW_COUNT_UNKNOWN
+                if conn is not None:
+                    try:
+                        escaped_name = name.replace('"', '""')
+                        row = conn.execute(f'SELECT count(*) FROM "{escaped_name}"').fetchone()
+                        count = int(row[0]) if row else ROW_COUNT_UNKNOWN
+                    except sqlite3.Error:
+                        count = ROW_COUNT_UNKNOWN
+                if self._cancelled:
+                    return
+                self.signals.counted.emit(self._generation, name, count)
+        finally:
+            with self._lock:
+                self._conn = None
+            if conn is not None:
+                try:
+                    conn.close()
+                except sqlite3.Error:
+                    pass
+
+
+def _object_item_text(obj_type: str, name: str, count: int) -> str:
+    type_tag = "[T]" if obj_type == "table" else "[V]"
+    count_str = f" ({count:,})" if count >= 0 else ""
+    return f"{type_tag} {name}{count_str}"
+
+
 class SqlitePanel(BaseViewerPanel):
     """Panel providing structured schema and data view for SQLite database files."""
 
@@ -57,6 +139,8 @@ class SqlitePanel(BaseViewerPanel):
         self._active_cursor: Optional[sqlite3.Cursor] = None
         self._current_table: Optional[str] = None
         self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
+        self._count_generation = 0
+        self._count_job: Optional[_RowCountRunnable] = None
 
         self._setup_ui()
         self._connect_signals()
@@ -353,9 +437,7 @@ class SqlitePanel(BaseViewerPanel):
 
         try:
             # Open read-only to avoid lock contention
-            abs_path = os.path.abspath(filepath)
-            uri_path = f"file:{urllib.request.pathname2url(abs_path)}?mode=ro"
-            self._conn = sqlite3.connect(uri_path, uri=True, check_same_thread=False)
+            self._conn = _open_read_only(filepath)
 
             cur = self._conn.cursor()
             cur.execute(
@@ -365,18 +447,9 @@ class SqlitePanel(BaseViewerPanel):
             )
             rows = cur.fetchall()
 
+            # Row counts are filled in by a background worker (see _start_row_counts).
             for obj_type, name, sql in rows:
-                row_count = 0
-                try:
-                    escaped_name = name.replace('"', '""')
-                    cnt_cur = self._conn.cursor()
-                    cnt_cur.execute(f'SELECT count(*) FROM "{escaped_name}"')
-                    row_count = cnt_cur.fetchone()[0]
-                    cnt_cur.close()
-                except Exception:
-                    row_count = -1
-
-                self._all_objects.append((obj_type, name, row_count, sql or ""))
+                self._all_objects.append((obj_type, name, ROW_COUNT_PENDING, sql or ""))
 
             cur.close()
 
@@ -389,6 +462,7 @@ class SqlitePanel(BaseViewerPanel):
             self._populate_table_list()
             if self.table_list.count() > 0:
                 self.table_list.setCurrentRow(0)
+            self._start_row_counts(filepath)
 
         except (sqlite3.DatabaseError, sqlite3.OperationalError, Exception) as e:
             _log.warning("Failed to read SQLite database %s: %s", filepath, e)
@@ -404,12 +478,50 @@ class SqlitePanel(BaseViewerPanel):
             if filter_text and filter_text not in name.lower():
                 continue
 
-            type_tag = "[T]" if obj_type == "table" else "[V]"
-            count_str = f" ({count:,})" if count >= 0 else ""
-            item_text = f"{type_tag} {name}{count_str}"
-            item = QListWidgetItem(item_text)
+            item = QListWidgetItem(_object_item_text(obj_type, name, count))
             item.setData(Qt.ItemDataRole.UserRole, name)
             self.table_list.addItem(item)
+
+    def _start_row_counts(self, filepath: str) -> None:
+        self._cancel_row_counts()
+        names = [name for _, name, _, _ in self._all_objects]
+        if not names:
+            return
+        job = _RowCountRunnable(filepath, names, self._count_generation)
+        job.signals.counted.connect(self._on_row_counted, Qt.ConnectionType.QueuedConnection)
+        self._count_job = job
+        QThreadPool.globalInstance().start(job)
+
+    def _cancel_row_counts(self) -> None:
+        """Stop the running count job; its late results are ignored via the generation."""
+        self._count_generation += 1
+        job = self._count_job
+        self._count_job = None
+        if job is not None:
+            job.cancel()
+
+    def _on_row_counted(self, generation: int, name: str, count: int) -> None:
+        if generation != self._count_generation:
+            return
+        for idx, (obj_type, obj_name, _, ddl) in enumerate(self._all_objects):
+            if obj_name == name:
+                self._all_objects[idx] = (obj_type, obj_name, count, ddl)
+                break
+        else:
+            return
+        for idx in range(self.table_list.count()):
+            item = self.table_list.item(idx)
+            if item.data(Qt.ItemDataRole.UserRole) == name:
+                item.setText(_object_item_text(obj_type, name, count))
+                break
+        if self._current_table == name:
+            self._set_row_count_label(count)
+
+    def _set_row_count_label(self, row_count: int) -> None:
+        if row_count >= 0:
+            self.row_count_label.setText(safe_tr("%d rows", row_count))
+        else:
+            self.row_count_label.setText("")
 
     def _apply_table_filter(self) -> None:
         current_name = self._current_table
@@ -444,10 +556,7 @@ class SqlitePanel(BaseViewerPanel):
         ddl = obj_meta[3] if obj_meta else ""
 
         self.table_title_label.setText(f"{table_name} ({obj_type.upper()})")
-        if row_count >= 0:
-            self.row_count_label.setText(safe_tr("%d rows", row_count))
-        else:
-            self.row_count_label.setText("")
+        self._set_row_count_label(row_count)
 
         self.ddl_edit.setPlainText(ddl)
 
@@ -531,6 +640,7 @@ class SqlitePanel(BaseViewerPanel):
 
     def _release_data_source(self) -> None:
         """Release readers before their connection without resetting user filters."""
+        self._cancel_row_counts()
         self._set_model(None)
         self._close_active_cursor()
         connection = self._conn

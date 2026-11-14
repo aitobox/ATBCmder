@@ -144,6 +144,9 @@ a {
 class MarkdownPanel(BaseViewerPanel):
     """Rich viewer for Markdown files supporting styled HTML preview, raw source, and outline tree sidebar."""
 
+    # Conversion and layout run on the GUI thread; larger files open in TextPanel.
+    MAX_RENDER_SIZE: int = 5 * 1024 * 1024
+
     SUPPORTED_EXTENSIONS = frozenset({".md", ".markdown"})
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:

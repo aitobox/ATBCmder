@@ -387,9 +387,28 @@ class UniversalViewerDialog(QMainWindow):
 
         return TextPanel
 
+    def _panel_class_for_file(self, filepath: str) -> type[BaseViewerPanel]:
+        """Panel class for *filepath*, honouring a panel's ``MAX_RENDER_SIZE`` cap.
+
+        Panels that render whole files on the GUI thread declare a size cap;
+        larger files fall back to TextPanel, which loads in chunks.
+        """
+        return self._apply_size_cap(self._panel_class_for_ext(Path(filepath).suffix), filepath)
+
+    @staticmethod
+    def _apply_size_cap(cls: type[BaseViewerPanel], filepath: str) -> type[BaseViewerPanel]:
+        limit = getattr(cls, "MAX_RENDER_SIZE", None)
+        if limit is not None:
+            try:
+                if os.path.getsize(filepath) > limit:
+                    return TextPanel
+            except OSError:
+                pass  # missing/unreadable: let the panel report it
+        return cls
+
     def _detect_panel(self, ext: str) -> BaseViewerPanel:
         """Instantiate appropriate viewer panel for the given extension."""
-        cls = self._panel_class_for_ext(ext)
+        cls = self._apply_size_cap(self._panel_class_for_ext(ext), self.filepath)
         panel = cls(self)
         panel.request_next_file.connect(self.navigate_next_file)
         return panel
@@ -436,8 +455,7 @@ class UniversalViewerDialog(QMainWindow):
         self._update_title()
         self._update_nav_actions()
 
-        ext = Path(self.filepath).suffix.lower()
-        needed_cls = self._panel_class_for_ext(ext)
+        needed_cls = self._panel_class_for_file(self.filepath)
         current = self.stack.currentWidget()
 
         if isinstance(current, needed_cls):

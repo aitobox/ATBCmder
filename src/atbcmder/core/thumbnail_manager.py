@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import threading
 import time
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -33,7 +34,94 @@ CACHE_VERSION = 1
 DEFAULT_SIZE = 128
 DEFAULT_MEMORY_CACHE_SIZE = 512  # pixmaps kept in memory (~18 MB at 96 px); 150 thrashed on scroll
 NEGATIVE_CACHE_SIZE = 4096  # failed decodes remembered (keyed with mtime)
+DISK_CACHE_MAX_BYTES = 256 * 1024 * 1024  # LRU-pruned above this total size
+DISK_CACHE_MAX_AGE_SECONDS = 60 * 24 * 3600  # unused for 60 days -> pruned
+PRUNE_EVERY_WRITES = 500  # re-run pruning after this many newly generated thumbnails
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff", ".svg", ".heic", ".psd"}
+
+
+# ---------------------------------------------------------------------------
+# Disk cache pruning
+# ---------------------------------------------------------------------------
+
+_prune_lock = threading.Lock()
+
+
+def prune_disk_cache(
+    cache_dir: Path,
+    max_bytes: int = DISK_CACHE_MAX_BYTES,
+    max_age_seconds: float = DISK_CACHE_MAX_AGE_SECONDS,
+    now: Optional[float] = None,
+) -> int:
+    """Bound the on-disk thumbnail cache; return the number of files removed.
+
+    File mtime is the last-use time (cache hits refresh it), so files unused
+    for longer than *max_age_seconds* go first, then the least recently used
+    ones until the total size is within *max_bytes*.  Best effort: files that
+    vanish or cannot be removed are skipped.  Overlapping calls are no-ops.
+    """
+    if not _prune_lock.acquire(blocking=False):
+        return 0
+    try:
+        now = time.time() if now is None else now
+        entries: list[tuple[float, int, Path]] = []
+        try:
+            with os.scandir(cache_dir) as it:
+                for de in it:
+                    if not de.name.endswith(".png") or not de.is_file(follow_symlinks=False):
+                        continue
+                    try:
+                        st = de.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    entries.append((st.st_mtime, st.st_size, Path(de.path)))
+        except OSError as exc:
+            logging.debug("Thumbnail cache scan failed for %s: %s", cache_dir, exc)
+            return 0
+
+        entries.sort(key=lambda e: e[0])  # oldest use first
+        total = sum(size for _, size, _ in entries)
+        removed = 0
+        for mtime, size, path in entries:
+            if now - mtime <= max_age_seconds and total <= max_bytes:
+                break
+            try:
+                path.unlink()
+            except FileNotFoundError:
+                pass
+            except OSError as exc:
+                logging.debug("Thumbnail cache prune could not remove %s: %s", path, exc)
+                continue
+            total -= size
+            removed += 1
+        return removed
+    finally:
+        _prune_lock.release()
+
+
+class _PruneRunnable(QRunnable):
+    """Run :func:`prune_disk_cache` on a pool thread."""
+
+    def __init__(self, cache_dir: Path, max_bytes: int, max_age_seconds: float) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self._cache_dir = cache_dir
+        self._max_bytes = max_bytes
+        self._max_age_seconds = max_age_seconds
+
+    def run(self) -> None:
+        try:
+            prune_disk_cache(self._cache_dir, self._max_bytes, self._max_age_seconds)
+        except Exception as exc:  # noqa: BLE001 - pruning must never kill the pool
+            logging.debug("Thumbnail cache prune failed: %s", exc)
+
+
+def _touch(path: Path) -> None:
+    """Mark a disk cache entry as recently used (best effort)."""
+    try:
+        os.utime(path)
+    except OSError:
+        pass
 
 
 # ---------------------------------------------------------------------------
@@ -71,6 +159,7 @@ class _ThumbnailRunnable(QRunnable):
         self._size = size
         self._disk_path = disk_path
         self._cancelled = False
+        self.wrote_disk_cache = False  # set when a new PNG was written
 
     def cancel(self) -> None:
         self._cancelled = True
@@ -84,11 +173,12 @@ class _ThumbnailRunnable(QRunnable):
                 cached = QImage(str(self._disk_path))
                 if not cached.isNull():
                     qimage = cached
+                    _touch(self._disk_path)
             if qimage is None and not self._cancelled:
                 qimage = ThumbnailManager._generate_image(self._filepath, self._size)
                 if qimage is not None and not qimage.isNull():
                     try:
-                        qimage.save(str(self._disk_path))
+                        self.wrote_disk_cache = bool(qimage.save(str(self._disk_path)))
                     except Exception as exc:  # noqa: BLE001 - disk cache is best effort
                         logging.debug("Thumbnail disk cache write failed for %s: %s", self._filepath, exc)
         except Exception as exc:  # noqa: BLE001 - a bad file must never kill the pool
@@ -117,6 +207,11 @@ class ThumbnailManager(QObject):
         self._in_flight: dict[str, _ThumbnailRunnable] = {}
         # Negative cache: cache keys (path+mtime+size) whose decode failed.
         self._failed: OrderedDict[str, None] = OrderedDict()
+        # Disk cache bounds; pruning always runs on the pool, never the caller.
+        self._disk_max_bytes: int = DISK_CACHE_MAX_BYTES
+        self._disk_max_age: float = DISK_CACHE_MAX_AGE_SECONDS
+        self._writes_since_prune = 0
+        self.schedule_disk_prune()
 
     @property
     def _cache_order(self) -> list[str]:
@@ -133,6 +228,21 @@ class ThumbnailManager(QObject):
         """Set the max number of pixmaps to cache in memory."""
         self._max_memory = size
         self._evict()
+
+    def set_disk_cache_limits(self, max_bytes: int, max_age_seconds: float) -> None:
+        """Set the disk cache size/age caps used by later prunes."""
+        self._disk_max_bytes = max_bytes
+        self._disk_max_age = max_age_seconds
+
+    def schedule_disk_prune(self) -> None:
+        """Queue a disk cache prune on the thumbnail thread pool."""
+        self._writes_since_prune = 0
+        self._thread_pool.start(_PruneRunnable(self._cache_dir, self._disk_max_bytes, self._disk_max_age))
+
+    def _note_disk_write(self) -> None:
+        self._writes_since_prune += 1
+        if self._writes_since_prune >= PRUNE_EVERY_WRITES:
+            self.schedule_disk_prune()
 
     # --- main API ---
 
@@ -158,6 +268,7 @@ class ThumbnailManager(QObject):
         if disk_path.exists():
             pixmap = QPixmap(str(disk_path))
             if not pixmap.isNull():
+                _touch(disk_path)
                 self._store(cache_key, pixmap)
                 return pixmap
 
@@ -166,7 +277,8 @@ class ThumbnailManager(QObject):
         if qimage is not None and not qimage.isNull():
             pixmap = QPixmap.fromImage(qimage)
             # Save to disk
-            pixmap.save(str(disk_path))
+            if pixmap.save(str(disk_path)):
+                self._note_disk_write()
             self._store(cache_key, pixmap)
             return pixmap
 
@@ -245,6 +357,8 @@ class ThumbnailManager(QObject):
         def _on_done(path: str, qimage: Any) -> None:
             if self._in_flight.get(key) is runnable:
                 self._in_flight.pop(key, None)
+            if runnable.wrote_disk_cache:
+                self._note_disk_write()
             pixmap: Optional[QPixmap] = None
             if isinstance(qimage, QImage) and not qimage.isNull():
                 pixmap = QPixmap.fromImage(qimage)

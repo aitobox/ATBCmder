@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from scripts.mine_translations import PoEntry, parse_po
-from scripts.sync_catalogs import add_missing_entries, repair_split_escapes
+from scripts.sync_catalogs import add_missing_entries, drop_duplicate_headers, repair_split_escapes
 
 BROKEN = (
     'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\n'
@@ -59,3 +59,14 @@ def test_add_missing_entries_fills_empty_existing_translation(tmp_path: Path) ->
     assert parsed["Top"].msgstr == "Oben"
     assert parsed["Log"].msgstr == "Protokoll"  # identical to msgid counts as untranslated
     assert parsed["Save"].msgstr == "Speichern"  # a real translation is never overwritten
+
+
+def test_drop_duplicate_headers_keeps_first_header_only(tmp_path: Path) -> None:
+    text = BROKEN + '\n# \nmsgid ""\nmsgstr ""\n"Language: xx\\n"\n\nmsgid ""\n"multi-line id"\nmsgstr "kept"\n'
+    out = drop_duplicate_headers(text)
+    assert out.count('msgid ""\nmsgstr ""') == 1
+    assert '"Language: xx\\n"' not in out
+    parsed = _parse(tmp_path, out)
+    assert parsed["multi-line id"].msgstr == "kept"
+    assert parsed["Kept"].msgstr == "Behalten"
+    assert drop_duplicate_headers(out) == out

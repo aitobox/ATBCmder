@@ -780,8 +780,7 @@ msgid ""
 "e sandbox guidelines while giving you full access. Thank you so "
 "much for your patience, dear user!"
 msgstr ""
-"ATBCmder 需要您的許可才能存取以下位置：\n%s\n\n💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\"
-"n1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes)」：一勞永"
+"ATBCmder 需要您的許可才能存取以下位置：\n%s\n\n💡 若要獲得完整的軟體功能並避免頻繁彈窗，請依序授權兩個開關：\n1.「完全磁碟存取權限 (FDA)」：解鎖系統保護的資料與隱私目錄。\n2.「外部磁碟存取權限 (/Volumes)」：一勞永"
 "逸解除 App Store 沙盒對全盤各目錄的存取限制。\n\n雖然我知道這個‘雙重授權’流程看起來稍微有點蠢，但為了完全符合蘋"
 "果 App Store 極其嚴苛的審核規範、同時又能為您提供自由存取檔案的完整體驗，實在麻煩用戶大大了 (つд⊂)！"
 
@@ -8289,8 +8288,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:390
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"nIn the Permissions tab, check: files.metadata.read, files.conte"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\nIn the Permissions tab, check: files.metadata.read, files.conte"
 "nt.read, files.content.write, account_info.read (then click Subm"
 "it at the bottom);\nIn the Settings tab, add redirect URI: http:"
 "//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
@@ -8305,8 +8303,7 @@ msgstr ""
 
 msgid ""
 "Open [Dropbox App Console](https://www.dropbox.com/developers/ap"
-"ps);\nCreate an app with Scoped access and Full Dropbox access;\"
-"\\nIn the Permissions tab, check: files.metadata.read, files.con"
+"ps);\nCreate an app with Scoped access and Full Dropbox access;\\\nIn the Permissions tab, check: files.metadata.read, files.con"
 "tent.read, files.content.write, account_info.read;\nIn the Setti"
 "ngs tab, add redirect URI: http://127.0.0.1:53682/callback;\nCop"
 "y the generated App Key and App Secret."
@@ -14672,3 +14669,57 @@ msgstr "%1 已移至垃圾桶，但其殘留檔案未能刪除。請按一下「
 #: src/atbcmder/ui/system_tools/uninstall_panel.py
 msgid "%1 was moved to the Trash, but its leftover files could not be removed. Scan again to remove them."
 msgstr "%1 已移至垃圾桶，但其殘留檔案未能刪除。請重新掃描後再刪除。"
+
+#: src/atbcmder/core/fs_model.py:2410
+msgid " / %d items"
+msgstr ""
+
+#: src/atbcmder/core/fs_model.py:2408
+msgid "%d selected"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:352
+msgid "'%s' already exists. Overwrite it?"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:262
+msgid "Cleaned"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:45
+#: src/atbcmder/ui/system_tools/application_clean_view.py:173
+msgid "Cleanup failed"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:785
+msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1862
+msgid "Downloading Remote File"
+msgstr ""
+
+#: src/atbcmder/ui/network_connection_dialog.py:372
+#: src/atbcmder/ui/network_connection_dialog.py:433
+msgid "Encoding:"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:351
+msgid "Overwrite File"
+msgstr ""
+
+#: cmd:cm_SrcAllFiles:0
+msgid "Show all files"
+msgstr ""
+
+#: cmd:cm_SrcUserDef:0
+msgid "Show custom files (by mask)"
+msgstr ""
+
+#: src/atbcmder/ui/split_link_dlg.py:127
+msgid "The output file must not be one of the split parts: %s"
+msgstr ""
+
+#: src/atbcmder/ui/main_window.py:1903
+msgid "Uploading Remote File"
+msgstr ""

@@ -7,6 +7,7 @@ Unlike ``msgmerge`` this never removes or rewrites an existing translation:
 * ``repair_split_escapes`` fixes continuation lines where an older writer cut
   an escape sequence (``\\n``, ``\\"``) in two. GNU gettext rejects such files
   with "end-of-line within string"; the decoded values are unchanged.
+* ``drop_duplicate_headers`` removes header copies appended after the first.
 * ``add_missing_entries`` appends template msgids that a catalog lacks, and
   fills an entry only when it is untranslated (empty, or identical to the
   msgid) and a translation is supplied.
@@ -61,6 +62,25 @@ def repair_split_escapes(text: str) -> str:
         out.append(line)
         i += 1
     return "\n".join(out)
+
+
+def drop_duplicate_headers(text: str) -> str:
+    """Remove every header entry (``msgid ""``) after the first one.
+
+    Readers, including :func:`parse_po` and ``msgfmt``, use the first header;
+    GNU gettext rejects the later copies as duplicate message definitions.
+    """
+    blocks = text.split("\n\n")
+    seen = False
+    kept: list[str] = []
+    for block in blocks:
+        body = [ln for ln in block.split("\n") if ln and not ln.startswith("#")]
+        is_header = len(body) >= 2 and body[0] == 'msgid ""' and body[1].startswith("msgstr ")
+        if is_header and seen:
+            continue
+        seen = seen or is_header
+        kept.append(block)
+    return "\n\n".join(kept)
 
 
 def _singular_entries(lines: list[str]) -> dict[str, tuple[int, int, str]]:
@@ -140,7 +160,7 @@ def parse_po_text(text: str) -> dict[str, PoEntry]:
 def sync_catalog(po_path: Path, template: dict[str, PoEntry],
                  translations: dict[str, str] | None = None) -> int:
     """Repair, merge and recompile one catalog. Returns entries added or filled."""
-    text = repair_split_escapes(po_path.read_text(encoding="utf-8"))
+    text = drop_duplicate_headers(repair_split_escapes(po_path.read_text(encoding="utf-8")))
     text, changed = add_missing_entries(text, template, translations or {})
     po_path.write_text(text, encoding="utf-8")
     compile_po_to_mo(po_path, po_path.with_suffix(".mo"))

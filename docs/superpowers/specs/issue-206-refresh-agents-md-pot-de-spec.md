@@ -34,10 +34,10 @@ Parent epic: #197 (Step 9 of 11). Scope is limited to this issue's acceptance cr
 5. Guard tests in `tests/codereview/20261113_issue206/`.
 
 ## Task checklist
-- [ ] Task 1: Fix `_wrap_row` escape splitting (+ test)
-- [ ] Task 2: `scripts/sync_catalogs.py` repair + merge helpers (+ tests)
-- [ ] Task 3: Regenerate `.pot`, repair and merge all `.po`, recompile `.mo`; verify no translation lost
-- [ ] Task 4: Review identical `de` entries; add de / zh_CN / zh_TW translations
-- [ ] Task 5: Refresh `AGENTS.md` Port Status and test notes
-- [ ] Task 6: Catalog integrity tests (GNU-parsable, template ⊆ catalogs, source ⊆ template)
-- [ ] Task 7: Full test suite + ruff; grill-me audit
+- [x] Task 1: Fix `_wrap_row` escape splitting (+ test)
+- [x] Task 2: `scripts/sync_catalogs.py` repair + merge helpers (+ tests)
+- [x] Task 3: Regenerate `.pot`, repair and merge all `.po`, recompile `.mo`; verify no translation lost
+- [x] Task 4: Review identical `de` entries; add de / zh_CN / zh_TW translations
+- [x] Task 5: Refresh `AGENTS.md` Port Status and test notes
+- [x] Task 6: Catalog integrity tests (GNU-parsable, template ⊆ catalogs, source ⊆ template)
+- [x] Task 7: Full test suite + ruff; grill-me audit

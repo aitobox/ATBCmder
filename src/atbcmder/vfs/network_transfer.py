@@ -290,7 +290,7 @@ class NetworkTransferWorker(BaseTransferWorker):
         idx = 1
         while True:
             candidate = posixpath.join(parent, f"{base} ({idx}){ext}")
-            if not self._vfs_exists(vfs, candidate):
+            if not self._vfs_exists(vfs, candidate) or idx > 99999:
                 return candidate
             idx += 1
 

@@ -61,12 +61,12 @@ def get_ui_host_key_callback() -> HostKeyCallback:
 
         if _ui_host_key_bridge is None:
             class _HostKeyBridge(QObject):
-                confirm_signal = Signal(str, str, str)
+                # Carries a per-call request dict so concurrent prompts from
+                # several worker threads never read each other's answer.
+                confirm_signal = Signal(object)
 
                 def __init__(self) -> None:
                     super().__init__()
-                    self.decision = False
-                    self._event = threading.Event()
                     self.moveToThread(app.thread())
                     self.confirm_signal.connect(
                         self._on_confirm_main,
@@ -91,17 +91,27 @@ def get_ui_host_key_callback() -> HostKeyCallback:
                     )
                     return ret == QMessageBox.StandardButton.Yes
 
-                def _on_confirm_main(self, hostname: str, fingerprint: str, key_type: str) -> None:
-                    self.decision = self._PromptDialog(hostname, fingerprint, key_type)
-                    self._event.set()
+                def _on_confirm_main(self, request: dict[str, Any]) -> None:
+                    try:
+                        request["decision"] = self._PromptDialog(
+                            request["hostname"], request["fingerprint"], request["key_type"]
+                        )
+                    finally:
+                        request["event"].set()
 
                 def ask(self, hostname: str, fingerprint: str, key_type: str) -> bool:
                     if QThread.currentThread() == app.thread():
                         return self._PromptDialog(hostname, fingerprint, key_type)
-                    self._event.clear()
-                    self.confirm_signal.emit(hostname, fingerprint, key_type)
-                    self._event.wait(timeout=300)
-                    return self.decision
+                    request: dict[str, Any] = {
+                        "hostname": hostname,
+                        "fingerprint": fingerprint,
+                        "key_type": key_type,
+                        "decision": False,
+                        "event": threading.Event(),
+                    }
+                    self.confirm_signal.emit(request)
+                    request["event"].wait(timeout=300)
+                    return bool(request["decision"])
 
             _ui_host_key_bridge = _HostKeyBridge()
 
@@ -167,9 +177,12 @@ class _ATBHostKeyPolicy:
             os.makedirs(os.path.dirname(known_hosts), mode=0o700, exist_ok=True)
             # Check if the key is already in the file (race-condition guard)
             existing_keys: set[str] = set()
+            needs_newline = False
             if os.path.isfile(known_hosts):
                 with open(known_hosts, "r", encoding="utf-8", errors="replace") as fh:
-                    existing_keys = {line.strip() for line in fh}
+                    content = fh.read()
+                existing_keys = {line.strip() for line in content.splitlines()}
+                needs_newline = bool(content) and not content.endswith("\n")
 
             # Build the known_hosts line: "<hostname> <key-type> <base64-key>"
             import base64 as _b64
@@ -177,7 +190,8 @@ class _ATBHostKeyPolicy:
             new_line = f"{hostname} {key_type} {key_b64}"
             if new_line not in existing_keys:
                 with open(known_hosts, "a", encoding="utf-8") as fh:
-                    fh.write(new_line + "\n")
+                    # Never glue the new entry onto an unterminated last line.
+                    fh.write(("\n" if needs_newline else "") + new_line + "\n")
             logger.info("Saved host key for %s to %s", hostname, known_hosts)
         except OSError as exc:
             # Persistence failure is non-fatal: key accepted for this session only.

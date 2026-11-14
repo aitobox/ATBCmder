@@ -838,8 +838,7 @@ class DiskAnalyzePanel(QDialog):
         worker = DeleteWorker([target], use_trash=True)
         worker.progress.connect(dialog.update_progress)
         worker.trash_unavailable.connect(self._on_trash_unavailable)
-        item_name = os.path.basename(target)
-        worker.finished.connect(lambda ok, msg: self._on_trash_finished(ok, msg, item_name))
+        worker.finished.connect(lambda ok, msg: self._on_trash_finished(ok, msg, target))
         dialog.cancel_requested.connect(worker.cancel)
         self._trash_worker = worker
         self._trash_dialog = dialog
@@ -859,16 +858,20 @@ class DiskAnalyzePanel(QDialog):
             worker.resolve_no_trash(dlg.resolution, dlg.apply_to_all)
         dlg.deleteLater()
 
-    def _on_trash_finished(self, success: bool, message: str, item_name: str) -> None:
+    def _on_trash_finished(self, success: bool, message: str, target: str) -> None:
         """Close the progress dialog, report the result and refresh the view."""
+        item_name = os.path.basename(target)
         self._trash_worker = None
         dialog, self._trash_dialog = self._trash_dialog, None
         if dialog is not None:
             dialog.close()
             dialog.deleteLater()
 
-        if success:
+        if success and not os.path.lexists(target):
             self.status_label.setText(tr("Moved to Trash: %1").replace("%1", item_name))
+        elif success:
+            # e.g. no trash on the volume and the user chose to skip it
+            self.status_label.setText(message)
         elif message != "Cancelled":
             logger.error("Failed to move %s to trash: %s", item_name, message)
             QMessageBox.warning(

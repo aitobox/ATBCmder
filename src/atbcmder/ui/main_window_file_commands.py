@@ -771,7 +771,7 @@ class FileCommandsMixin:
             return
         try:
             driver_cls = None
-            from ..core.archive_drivers import get_driver, ZipDriver, TarDriver, SevenZipDriver
+            from ..core.archive_drivers import get_driver
             driver_cls = get_driver(entry.path)
             driver = driver_cls(entry.path, "r")
             ok = driver.test_integrity()

@@ -5,7 +5,6 @@ Google Drive VFS driver backed by google-api-python-client.
 from __future__ import annotations
 
 import contextlib
-import io
 import logging
 import os
 import posixpath

@@ -6,9 +6,8 @@ from typing import Callable, Optional
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTabWidget, QWidget, QFormLayout,
-    QLineEdit, QTextEdit
+    QLineEdit
 )
-from PySide6.QtCore import Qt
 
 from atbcmder.core.i18n import safe_tr, tr
 

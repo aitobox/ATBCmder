@@ -5,7 +5,7 @@ import hashlib
 import os
 import sys
 import time
-from typing import Optional, Dict, Any
+from typing import Optional
 
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
@@ -13,8 +13,8 @@ from PySide6.QtWidgets import (
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
     QGraphicsEffect, QButtonGroup, QFrame
 )
-from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObject, QSize, QModelIndex
-from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QTransform, QKeySequence
+from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObject, QModelIndex
+from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QKeySequence
 
 from .base_panel import BaseViewerPanel
 from .pdf_password_dialog import PdfPasswordDialog

@@ -1,5 +1,4 @@
 """Platform-specific integrations for ATBCmder."""
-import sys
 
 from atbcmder.platform.macos_color_tags import (  # noqa: F401
     MACOS_FINDER_TAG_ORDER,

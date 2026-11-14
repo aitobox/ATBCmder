@@ -8,11 +8,9 @@ import os
 import sys
 import stat
 import datetime
-from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QCheckBox, QGroupBox, QFormLayout, QDialogButtonBox, QMessageBox,
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QCheckBox, QGroupBox, QFormLayout, QDialogButtonBox, QMessageBox,
     QLineEdit
 )
 

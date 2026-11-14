@@ -9,7 +9,6 @@ Commander flags: ``-c``, ``-l``, ``-r``, ``--config``, ``--log``,
 from __future__ import annotations
 
 import argparse
-import sys
 from dataclasses import dataclass, field
 from typing import Optional
 

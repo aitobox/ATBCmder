@@ -12,7 +12,6 @@ try:
     import objc
     from AppKit import (
         NSApplication,
-        NSImage,
         NSObject,
         NSPasteboard,
         NSURL,

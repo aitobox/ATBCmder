@@ -18,7 +18,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea,
-    QPushButton, QMessageBox, QSizePolicy,
+    QPushButton, QSizePolicy,
 )
 
 from ..core.i18n import safe_tr, tr

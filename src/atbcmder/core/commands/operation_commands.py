@@ -4,7 +4,6 @@ File operation tool commands — split, combine, sync, checksum, multi-rename.
 
 from __future__ import annotations
 
-import sys
 
 from atbcmder.core.cmd_registry import CommandRegistry
 

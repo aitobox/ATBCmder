@@ -10,8 +10,8 @@ import logging
 import sys
 from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, Signal
-from PySide6.QtGui import QCloseEvent, QColor, QFont, QHideEvent, QKeyEvent, QMouseEvent, QShowEvent
+from PySide6.QtCore import QEvent, QObject, Qt, Signal
+from PySide6.QtGui import QCloseEvent, QColor, QHideEvent, QKeyEvent, QMouseEvent, QShowEvent
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -29,7 +29,6 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
-from atbcmder.utils.qt_utils import clear_layout
 
 logger = logging.getLogger(__name__)
 

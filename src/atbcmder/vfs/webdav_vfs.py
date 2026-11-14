@@ -9,7 +9,6 @@ import functools
 import logging
 import os
 import stat
-import sys
 from typing import Any, Callable, Optional
 
 # Fix PySide6 shibokensupport bug in Python 3.12 when inspecting six.moves importers

@@ -16,11 +16,11 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QGroupBox, QCheckBox, QComboBox, QFormLayout, QFileDialog,
-    QToolButton, QMenu, QWidget, QSizePolicy,
+    QToolButton, QMenu, QWidget,
 )
 
 from atbcmder.core.copy_options import (

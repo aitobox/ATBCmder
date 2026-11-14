@@ -7,7 +7,6 @@ If lupa is not installed, ``is_available()`` returns ``False`` and
 
 from __future__ import annotations
 
-import time
 import threading
 from typing import Any, Optional
 

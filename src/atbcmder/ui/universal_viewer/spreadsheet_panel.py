@@ -2,21 +2,19 @@
 from __future__ import annotations
 
 import csv
-import io
 import os
 import re
 import zipfile
-from typing import Any, Callable, Generator, Iterator, Optional, Sequence
+from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal
-from PySide6.QtGui import QClipboard, QKeySequence, QShortcut
+from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
     QHBoxLayout,
     QHeaderView,
     QLabel,
-    QPushButton,
     QTabBar,
     QTableView,
     QVBoxLayout,

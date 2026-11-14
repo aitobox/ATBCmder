@@ -8,15 +8,12 @@ import os
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QProgressBar, QGroupBox, QCheckBox, QComboBox, QFontDialog,
-    QTabWidget, QDialogButtonBox, QSpinBox, QFormLayout, QTextBrowser, QWidget
+    QProgressBar, QTextBrowser, QWidget
 )
 
-from ..core.config import Config
 from ..core.i18n import tr, safe_tr
 from .. import __version__
 from ..core.version_manager import (
-    get_release_notes,
     get_all_release_notes,
     get_incremental_release_notes,
 )

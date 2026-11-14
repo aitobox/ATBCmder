@@ -15,7 +15,6 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QWidget
 
-from ...core.i18n import tr
 from ..universal_viewer.code_viewer import CodeViewerWidget
 from ..universal_viewer.highlighter_pygments import PygmentsHighlighter
 

@@ -10,7 +10,6 @@ Supported methods:
 
 from __future__ import annotations
 
-import json
 import os
 import platform
 import re
@@ -21,8 +20,7 @@ import tempfile
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Callable, Optional
+from typing import Optional
 
 from atbcmder.core import elevated_helper
 from atbcmder.platform.macos_sandbox import is_sandboxed

@@ -8,7 +8,7 @@ through to CopyMoveWorker. Persisted to/from the Config XML operations block.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 
 class ConflictMode:

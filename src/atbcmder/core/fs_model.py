@@ -8,24 +8,21 @@ import sys
 import functools
 import logging
 import os
-import time
 import weakref
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable
 
 from PySide6.QtCore import (
     Qt, QAbstractTableModel, QModelIndex, QFileSystemWatcher,
-    Signal, QObject, QMutex, QMutexLocker, QTimer
+    Signal, QObject, QTimer
 )
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QApplication
 
 from .config import Config
-from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, matches_name, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
+from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
 from .i18n import safe_tr, tr
 from .theme_manager import ThemeManager
-from .io_worker_pool import get_io_pool
 from atbcmder.utils.path_utils import expand_path
 from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
 

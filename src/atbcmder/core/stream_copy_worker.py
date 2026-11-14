@@ -19,7 +19,7 @@ from fsspec.implementations.zip import ZipFileSystem
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, auto_rename_target, from_config
+from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
 from atbcmder.core.i18n import safe_tr, tr
 
 if TYPE_CHECKING:

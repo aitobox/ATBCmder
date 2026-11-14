@@ -3,7 +3,7 @@ import shutil
 import time
 import tempfile
 import uuid
-from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
+from PySide6.QtCore import Signal
 
 from atbcmder.core.config import Config
 from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config

@@ -8,7 +8,7 @@ and keyboard shortcuts (Enter/F3 for Next, Shift+Enter/Shift+F3 for Prev, Esc to
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal, QObject, QEvent
-from PySide6.QtGui import QKeyEvent, QKeySequence, QShortcut
+from PySide6.QtGui import QKeyEvent
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QLineEdit, QLabel, QPushButton,
     QCheckBox, QToolButton, QSizePolicy

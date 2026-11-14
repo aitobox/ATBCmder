@@ -15,15 +15,14 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-from PySide6.QtCore import Qt, Signal, QPoint, QRect, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject
+from PySide6.QtCore import Qt, Signal, QPoint, QRect, QSize, QProcess, QTimer, QEvent, QThread, QEventLoop, QObject  # noqa: F401 - re-exported; tests patch main_window.QProcess
 from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent, QMoveEvent, QResizeEvent
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
     QWidget, QLabel, QMessageBox, QDialog,
     QMenu, QApplication, QFileDialog, QToolBar,
-    QToolButton, QWidgetAction, QSizePolicy, QStatusBar,
-    QDialogButtonBox, QSystemTrayIcon, QLayout,
+    QToolButton, QWidgetAction, QSizePolicy, QDialogButtonBox, QSystemTrayIcon, QLayout,
 )
 
 from ..core.config import Config
@@ -40,7 +39,6 @@ from ..core.file_ops import (
     DeleteWorker, VFSDeleteWorker, WipeWorker, rename_file
 )
 from ..core.stream_copy_worker import StreamCopyWorker
-from ..core.commands import CommandRegistry
 from ..core.cmd_registry import get_registry
 from ..core.hotkeys import HotkeyManager
 from ..core.toolbar_manager import ToolbarManager, ToolbarItem
@@ -54,7 +52,6 @@ from ..core.semantic_filter import (
     RuleBasedSemanticParser,
     SemanticSearchWorker,
     configured_ai_providers,
-    looks_like_semantic_filter,
 )
 from ..core.semantic_templates import CompletionCandidate, SemanticTemplateCatalog
 from ..core.semantic_history import SemanticCommandHistory
@@ -65,7 +62,6 @@ from ..utils.path_utils import real_home
 from ..utils.qt_utils import delete_thread_when_finished
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
-from typing import TYPE_CHECKING
 
 from .utils import get_action_icon, get_app_icon, get_tray_icon, generate_fallback_icon
 from .dialogs import FileOpProgressDialog
@@ -827,7 +823,7 @@ class MainWindow(
         self._license_badge.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self._license_badge.clicked.connect(self._open_paywall_dialog)
 
-        from ..core.license_service import get_license_service, LicenseState
+        from ..core.license_service import get_license_service
         self._license_svc = get_license_service()
         self._license_svc.state_changed.connect(self._update_license_badge)
         self._update_license_badge(self._license_svc.check())
@@ -899,7 +895,7 @@ class MainWindow(
 
         # Initialize Command Registry and bind commands to existing stubs
         from atbcmder.core.cmd_registry import get_registry
-        import atbcmder.core.commands  # Ensure all stubs are registered
+        import atbcmder.core.commands  # noqa: F401 - Ensure all stubs are registered
         self.command_registry = get_registry()
 
         for attr_name in dir(self):

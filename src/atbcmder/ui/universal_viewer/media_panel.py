@@ -7,12 +7,11 @@ from typing import Any, Optional
 
 from PySide6.QtCore import Qt, QUrl, QTimer, QPoint, QEvent, Signal
 from PySide6.QtGui import (
-    QPixmap, QImage, QFont, QKeyEvent, QMouseEvent, QWheelEvent,
+    QPixmap, QFont, QKeyEvent, QMouseEvent, QWheelEvent,
     QGuiApplication
 )
 from PySide6.QtWidgets import (
-    QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QSlider,
-    QWidget, QStackedWidget, QFileDialog, QApplication, QMainWindow
+    QVBoxLayout, QLabel, QWidget, QStackedWidget, QFileDialog, QMainWindow
 )
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PySide6.QtMultimediaWidgets import QVideoWidget

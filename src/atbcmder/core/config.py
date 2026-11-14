@@ -17,7 +17,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
-from xml.dom import minidom
 import zipfile
 from .version_manager import get_current_version
 from .toolbar_appearance import normalize_visual_config

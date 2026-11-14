@@ -11,7 +11,6 @@ import json
 import logging
 import threading
 from dataclasses import dataclass, field, asdict
-from pathlib import Path
 from typing import Any, Optional
 
 logger = logging.getLogger(__name__)

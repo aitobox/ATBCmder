@@ -1,7 +1,6 @@
 """DataPanel — Hierarchical structured data viewer for JSON, TOML, YAML, XML, and Plist files."""
 from __future__ import annotations
 
-import html
 import json
 import logging
 import os
@@ -10,7 +9,7 @@ import sys
 from typing import Any, Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QClipboard, QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,

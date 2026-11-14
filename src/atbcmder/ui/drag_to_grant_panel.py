@@ -19,11 +19,9 @@ dismissed       — user closed the panel without granting.
 """
 from __future__ import annotations
 
-import sys
 
 from PySide6.QtCore import QObject, QTimer, Signal
 
-from ..core.i18n import tr
 from ..platform.macos_drag_grant import get_app_bundle_path, is_drag_grant_available
 
 

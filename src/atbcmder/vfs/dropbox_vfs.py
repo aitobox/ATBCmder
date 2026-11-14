@@ -23,7 +23,7 @@ try:
         CommitInfo,
         UploadSessionCursor,
     )
-    from dropbox.exceptions import RateLimitError, ApiError
+    from dropbox.exceptions import RateLimitError, ApiError  # noqa: F401 - availability probe
     HAS_DROPBOX = True
 except ImportError:
     HAS_DROPBOX = False

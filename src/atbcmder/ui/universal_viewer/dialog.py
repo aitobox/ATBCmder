@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QStackedWidget,
     QTextEdit,
-    QToolBar,
     QVBoxLayout,
     QWidget,
 )

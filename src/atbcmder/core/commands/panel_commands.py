@@ -4,7 +4,6 @@ Panel navigation commands.
 
 from __future__ import annotations
 
-import sys
 
 from atbcmder.core.cmd_registry import CommandRegistry
 

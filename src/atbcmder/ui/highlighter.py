@@ -4,8 +4,7 @@ Implements QSyntaxHighlighter with rules for Python, JSON, XML, YAML, and Pascal
 """
 from __future__ import annotations
 
-import re
-from PySide6.QtCore import Qt, QRegularExpression
+from PySide6.QtCore import QRegularExpression
 from PySide6.QtGui import QSyntaxHighlighter, QTextCharFormat, QColor, QFont
 
 

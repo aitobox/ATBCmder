@@ -7,7 +7,6 @@ import logging
 import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
-from xml.dom import minidom
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +92,7 @@ class HotkeyManager:
     @classmethod
     def get_default_bindings(cls) -> dict[str, dict[str, str]]:
         """Return the built-in default bindings from CommandRegistry grouped by context."""
-        import atbcmder.core.commands
+        import atbcmder.core.commands  # noqa: F401 - registers built-in commands
         from .cmd_registry import get_registry
         reg = get_registry()
         defaults: dict[str, dict[str, str]] = {}

@@ -5,32 +5,26 @@ from __future__ import annotations
 
 import os
 from typing import Any
-from pathlib import Path
-from PySide6.QtCore import Qt, Signal, QEvent, QObject, QMimeData, QUrl, QItemSelectionModel, QTimer, QPoint, QSize
+from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QSize
 from PySide6.QtGui import (
     QCloseEvent, QKeyEvent, QKeySequence, QAction,
-    QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
-    QPen, QBrush, QIcon
+    QDragEnterEvent, QDragMoveEvent, QDropEvent,
+    QIcon
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QTabWidget,
     QLabel, QMenu, QMessageBox,
     QInputDialog, QAbstractItemView, QToolButton,
-    QStackedWidget, QApplication, QSizePolicy, QProgressBar,
-    QFrame
+    QStackedWidget, QApplication, QSizePolicy, QProgressBar
 )
 
 from ..core.config import Config
 from ..core.fs_model import FileSystemModel, FileEntry
-from ..core.vfs_table_model import VfsTableModel
-from ..core.file_ops import rename_file
 from ..core.hotkeys import HotkeyManager
 from ..core.i18n import safe_tr, tr
 from ..core.quick_search import QuickSearchOptions, item_type_matches, matches_name
 from ..core.session_manager import TabState, PanelState
 from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL, LOCK_PATH_RESETS, same_path
-from .thumbnail_view import ThumbnailView
-from .tree_view import DirTreeView
 from .delegates import (
     RenameDelegate,
     MacFileItemDelegate,
@@ -39,7 +33,6 @@ from .delegates import (
 from .quick_search_overlay import QuickSearchOverlay
 from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
-from .macos_tabbar import MacNativeTabBar
 from .icons import get_symbol_icon
 from ..core.theme_manager import ThemeManager
 from ..utils.path_utils import real_home

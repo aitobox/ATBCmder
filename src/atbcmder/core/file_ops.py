@@ -14,12 +14,11 @@ import stat
 import time
 import uuid
 from dataclasses import replace
-from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 logger = logging.getLogger(__name__)
 
-from PySide6.QtCore import QObject, Signal, QThread, QMutex, QWaitCondition
+from PySide6.QtCore import Signal, QThread, QMutex, QWaitCondition
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config

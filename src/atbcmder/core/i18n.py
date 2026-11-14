@@ -14,7 +14,6 @@ from __future__ import annotations
 import gettext as _gettext
 import inspect
 import locale as _locale
-import os
 import sys
 import types
 import weakref

@@ -459,7 +459,6 @@ class DirectoryLoader(QThread):
             return
 
         from atbcmder.core.archive_drivers import get_driver
-        import os
 
         archive_path, internal_path = split_archive_vfs_path(self._path)
 

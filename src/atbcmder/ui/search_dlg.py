@@ -5,17 +5,13 @@ Allows finding files by pattern, size, date, content search, and feeds results b
 from __future__ import annotations
 
 import os
-import re
-import fnmatch
-import datetime
 import time
-from PySide6.QtCore import Qt, QThread, Signal, QObject, QCoreApplication
+from PySide6.QtCore import Qt, Signal, QCoreApplication
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QCheckBox, QListWidget, QProgressBar, QGroupBox,
-    QFormLayout, QFileDialog, QSpinBox, QComboBox, QMessageBox,
-    QSplitter, QListWidgetItem, QWidget
+    QFormLayout, QFileDialog, QSpinBox, QSplitter, QListWidgetItem, QWidget
 )
 
 from ..core.i18n import ntr, safe_tr, tr

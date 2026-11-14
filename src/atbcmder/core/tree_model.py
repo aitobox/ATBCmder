@@ -11,7 +11,6 @@ from PySide6.QtWidgets import QFileIconProvider
 from atbcmder.core.background_call import BackgroundCall
 from atbcmder.core.i18n import tr
 from .fs_model import FileEntry
-from atbcmder.core.archive_drivers import get_driver
 
 # Max time fetchMore() waits synchronously before finishing the scan in the
 # background (keeps local expansion instant, network mounts non-blocking).

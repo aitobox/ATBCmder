@@ -6,9 +6,9 @@ actual content as thumbnails; non-image files show the system file icon.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal, QEvent, QModelIndex, QSize, QMimeData, QUrl, QPoint, QRect, QTimer
+from PySide6.QtCore import Qt, Signal, QEvent, QModelIndex, QSize, QPoint, QRect, QTimer
 from PySide6.QtGui import (
-    QKeyEvent, QMouseEvent, QWheelEvent, QDrag, QDragEnterEvent, QDragMoveEvent, QDropEvent,
+    QKeyEvent, QMouseEvent, QWheelEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
 from PySide6.QtWidgets import (
     QListView,
@@ -21,8 +21,7 @@ from PySide6.QtWidgets import (
 
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
-from ..core.i18n import tr
-from .delegates import RenameDelegate, ThumbnailItemDelegate, safe_hide_tooltip
+from .delegates import ThumbnailItemDelegate, safe_hide_tooltip
 
 
 class ThumbnailView(QListView):

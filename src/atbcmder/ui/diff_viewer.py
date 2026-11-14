@@ -8,15 +8,14 @@ and saving changes.
 from __future__ import annotations
 
 import os
-from pathlib import Path
 
-from PySide6.QtCore import QPoint, QRect, QSize, Qt, QEvent, QTimer, Signal
+from PySide6.QtCore import QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QCloseEvent, QColor, QFont, QPainter, QPaintEvent, QPalette, QResizeEvent,
     QTextCharFormat, QTextCursor, QTextFormat, QKeySequence, QShortcut,
 )
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QDialog, QFrame, QHBoxLayout, QLabel,
+    QCheckBox, QDialog, QLabel,
     QMessageBox, QPlainTextEdit, QPushButton, QSizePolicy, QSplitter, QStatusBar,
     QTextEdit, QToolBar, QVBoxLayout, QWidget,
 )

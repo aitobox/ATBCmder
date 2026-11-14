@@ -1,7 +1,6 @@
 """Base class for all options pages — provides load/save helpers."""
 from __future__ import annotations
 
-from typing import Any
 from PySide6.QtWidgets import QWidget
 
 from atbcmder.core.config import Config

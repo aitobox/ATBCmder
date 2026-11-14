@@ -12,8 +12,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QLabel, QFrame, QSizePolicy, QMenu,
-    QFileIconProvider, QWidgetAction, QListWidget, QListWidgetItem,
+    QToolButton, QFrame, QSizePolicy, QMenu,
+    QFileIconProvider, QListWidget, QListWidgetItem,
     QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout,
     QScrollArea
 )

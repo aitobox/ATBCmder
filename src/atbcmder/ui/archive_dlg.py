@@ -5,10 +5,8 @@ Supports packaging selected files to ZIP/TAR formats and extracting them in back
 from __future__ import annotations
 
 import os
-import zipfile
-import tarfile
 import time
-from PySide6.QtCore import Qt, QThread, Signal, QMutex, QWaitCondition
+from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QComboBox, QProgressBar, QGroupBox, QMessageBox,

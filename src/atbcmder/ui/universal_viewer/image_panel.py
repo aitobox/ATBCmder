@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from typing import Any, Dict
 
-from PySide6.QtCore import Qt, QSize, QTimer, QRectF
+from PySide6.QtCore import Qt, QTimer, QRectF
 from PySide6.QtGui import (
     QPixmap, QImageReader, QWheelEvent, QMovie,
     QPainter, QBrush, QColor, QResizeEvent

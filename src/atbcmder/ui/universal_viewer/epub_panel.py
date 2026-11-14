@@ -20,7 +20,7 @@ from PySide6.QtCore import Qt, QUrl, QBuffer, QIODevice, QByteArray
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QTreeView,
     QPushButton, QLineEdit, QLabel, QMessageBox, QSlider, QSpinBox,
-    QGridLayout, QTextBrowser
+    QTextBrowser
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
 from .base_panel import BaseViewerPanel

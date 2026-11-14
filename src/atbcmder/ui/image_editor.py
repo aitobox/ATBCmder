@@ -14,17 +14,16 @@ from enum import Enum
 import numpy as np
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
 from PySide6.QtGui import (
-    QPixmap, QImageReader, QPainter, QBrush, QColor, QIcon, QImage,
-    QTransform, QPainterPath, QPen, QPolygonF, QFont, QKeySequence, QShortcut,
+    QPixmap, QImageReader, QPainter, QColor, QIcon, QImage,
+    QTransform, QPainterPath, QPen, QFont, QKeySequence, QShortcut,
     QCloseEvent, QImageWriter
 )
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QApplication,
     QGraphicsView, QGraphicsScene, QGraphicsItem, QGraphicsPixmapItem, QGraphicsTextItem,
     QGraphicsLineItem, QGraphicsRectItem, QGraphicsPathItem,
-    QStackedWidget, QPushButton, QLabel, QFrame, QSizePolicy, QMessageBox,
-    QSlider, QColorDialog, QListWidget, QListWidgetItem, QGroupBox, QSplitter,
-    QLineEdit, QComboBox
+    QStackedWidget, QPushButton, QLabel, QMessageBox,
+    QSlider, QColorDialog, QListWidget, QListWidgetItem, QGroupBox, QLineEdit, QComboBox
 )
 
 from ..core.i18n import tr, safe_tr, on_language_changed

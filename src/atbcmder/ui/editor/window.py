@@ -20,7 +20,6 @@ import sys
 import tempfile
 from typing import Any, Optional
 
-import chardet
 from PySide6.QtCore import QEventLoop, QSize, Qt, Signal
 from PySide6.QtGui import (
     QAction,
@@ -36,9 +35,7 @@ from PySide6.QtWidgets import (
     QInputDialog,
     QMainWindow,
     QMessageBox,
-    QPlainTextEdit,
     QTextEdit,
-    QToolBar,
     QVBoxLayout,
     QWidget,
 )

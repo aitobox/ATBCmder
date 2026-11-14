@@ -4,12 +4,10 @@ Navigation history — per-tab back/forward directory history with selection mem
 
 from __future__ import annotations
 
-from collections import deque
 from typing import Optional, Set
 
 from PySide6.QtCore import QObject, Signal
 
-from atbcmder.core.config import Config
 
 
 class NavigationHistory(QObject):

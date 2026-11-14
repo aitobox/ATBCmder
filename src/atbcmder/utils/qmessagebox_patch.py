@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QProxyStyle,
-    QPushButton,
     QStyle,
 )
 from PySide6.QtCore import Qt, QTimer

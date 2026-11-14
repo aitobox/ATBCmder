@@ -1,5 +1,4 @@
 from dataclasses import dataclass, asdict, fields
-from typing import Any
 from atbcmder.core.fav_tab_config import FavTabConfig
 
 @dataclass

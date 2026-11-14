@@ -10,7 +10,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field, asdict
 import threading
-from typing import Any, Literal, Optional
+from typing import Any, Optional
 
 from atbcmder.core.config import Config
 

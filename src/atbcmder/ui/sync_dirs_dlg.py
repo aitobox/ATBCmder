@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QMessageBox, QHeaderView, QDialogButtonBox, QFileDialog, QMenu, QComboBox,
     QSizePolicy
 )
-from PySide6.QtGui import QAction, QColor, QFont, QGuiApplication, QKeySequence
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QKeySequence
 
 from ..core.config import Config
 from ..core.i18n import tr, safe_tr

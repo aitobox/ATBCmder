@@ -12,9 +12,8 @@ import re
 from pathlib import Path
 from typing import Any, Optional
 
-import chardet
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor, QTextFormat
+from PySide6.QtGui import QColor, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
     QHBoxLayout, QInputDialog, QLabel, QPushButton, QSlider,
     QTextEdit, QVBoxLayout, QWidget

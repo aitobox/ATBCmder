@@ -11,11 +11,11 @@ from typing import Optional
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QTabWidget, QListWidget,
-    QListWidgetItem, QPushButton, QLabel, QWidget,
+    QListWidgetItem, QPushButton, QWidget,
 )
 
 from atbcmder.core.transfer_queue import (
-    TransferQueueManager, get_queue_manager,
+    get_queue_manager,
     STATUS_QUEUED, STATUS_RUNNING, STATUS_COMPLETED, STATUS_FAILED,
     STATUS_CANCELLED, TransferTask,
 )

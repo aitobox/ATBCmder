@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, QSize, QTimer
 from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor
 
-from atbcmder.core.i18n import tr
 
 try:
     from PySide6.QtPdf import QPdfDocument

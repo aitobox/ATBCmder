@@ -219,7 +219,7 @@ class OpenFilesMixin:
         is found or the user declines.
         """
         import os
-        from atbcmder.core.file_associations import AssociationManager, substitute_tokens
+        from atbcmder.core.file_associations import AssociationManager
         from atbcmder.core.external_app_finder import (
             ExternalAppInfo,
             find_external_app,

@@ -8,7 +8,6 @@ import datetime
 import ftplib
 import logging
 import os
-import time
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry

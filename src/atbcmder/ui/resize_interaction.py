@@ -1,7 +1,7 @@
 """Reliable resize cursors and hit targets for top-level windows and headers."""
 from __future__ import annotations
 
-from PySide6.QtCore import QChildEvent, QEvent, QObject, QPoint, QRect, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QHeaderView, QMainWindow, QWidget
 

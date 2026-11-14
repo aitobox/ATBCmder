@@ -14,7 +14,7 @@ from PySide6.QtGui import (
 )
 
 try:
-    import pygments
+    import pygments  # noqa: F401 - availability probe
     from pygments.lexers import get_lexer_by_name, get_lexer_for_filename
     from pygments.styles import get_style_by_name
     from pygments.util import ClassNotFound

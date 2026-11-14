@@ -12446,3 +12446,7 @@ msgstr "أُلغي السكربت."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "أُوقف السكربت بعد تشغيله لمدة %s ثانية."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "فشلت إعادة التسمية"

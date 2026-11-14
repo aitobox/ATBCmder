@@ -15339,3 +15339,7 @@ msgstr "Скрипт отменён."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Скрипт остановлен после %s с работы."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "не удалось переименовать"

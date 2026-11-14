@@ -15268,3 +15268,7 @@ msgstr "Skriptet ble avbrutt."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Skriptet ble stoppet etter å ha kjørt i %s sekunder."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "kunne ikke gi nytt navn"

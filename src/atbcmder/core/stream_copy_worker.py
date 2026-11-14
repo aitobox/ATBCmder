@@ -20,7 +20,7 @@ from fsspec.implementations.zip import ZipFileSystem
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.config import Config
-from atbcmder.core.copy_options import CopyOptions, ConflictMode, from_config
+from atbcmder.core.copy_options import RENAME_ANSWER_PREFIX, CopyOptions, ConflictMode, from_config, rename_answer_name
 from atbcmder.core.i18n import safe_tr, tr
 
 logger = logging.getLogger(__name__)
@@ -67,6 +67,54 @@ def _replace_staged(write_path: str, dst_path: str) -> None:
     except OSError:
         pass
     os.replace(write_path, dst_path)
+
+
+def _remote_exists(fs: AbstractFileSystem, path: str) -> bool:
+    """Whether a remote path exists; an unanswerable check counts as "exists"."""
+    try:
+        return bool(fs.exists(path))
+    except Exception:
+        return True
+
+
+def _remote_staging_path(dst_path: str) -> str:
+    """Sibling temporary path on the remote side of a staged overwrite."""
+    return posixpath.join(
+        posixpath.dirname(dst_path),
+        f".{posixpath.basename(dst_path)}.{uuid.uuid4().hex[:8]}.atbtmp",
+    )
+
+
+def _remove_remote_quietly(fs: AbstractFileSystem, path: str) -> None:
+    try:
+        if fs.exists(path):
+            fs.rm(path)
+    except Exception:
+        logger.debug("Could not remove remote temp file %s", path, exc_info=True)
+
+
+def _replace_staged_remote(fs: AbstractFileSystem, staged: str, dst_path: str) -> None:
+    """Swap a fully written remote temp file in place of an existing target.
+
+    Many remote backends refuse to rename onto an existing file, so the original
+    is moved to a backup name first and restored if the final rename fails.
+    """
+    backup = _remote_staging_path(dst_path)
+    fs.mv(dst_path, backup)
+    try:
+        fs.mv(staged, dst_path)
+    except BaseException:
+        try:
+            fs.mv(backup, dst_path)
+        except Exception:
+            logger.error("Could not restore %s from backup %s", dst_path, backup, exc_info=True)
+        raise
+    _remove_remote_quietly(fs, backup)
+    if hasattr(fs, "invalidate_cache"):
+        try:
+            fs.invalidate_cache(posixpath.dirname(dst_path))
+        except Exception:
+            pass  # cache invalidation is best-effort
 
 
 def _is_zip_to_local(src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem) -> bool:
@@ -211,9 +259,15 @@ def stream_copy_file(
     if is_same_file:
         raise OSError(safe_tr("Cannot copy file '%s' onto itself", src_path))
 
-    # Local destinations are written to a sibling temp file and atomically
-    # swapped in, so a mid-copy failure never destroys an existing target.
-    write_path = _staging_path(dst_path) if is_dst_local else dst_path
+    # Destinations are written to a sibling temp file and swapped in, so a
+    # mid-copy failure never destroys an existing target. A new remote target
+    # is written in place; the worker removes it if the copy fails.
+    if is_dst_local:
+        write_path = _staging_path(dst_path)
+    elif _remote_exists(dst_fs, dst_path):
+        write_path = _remote_staging_path(dst_path)
+    else:
+        write_path = dst_path
     try:
         with src_fs.open(src_path, "rb") as sf, dst_fs.open(write_path, "wb") as df:
             while True:
@@ -223,14 +277,19 @@ def stream_copy_file(
                 df.write(chunk)
                 if progress_callback:
                     progress_callback(len(chunk))
-        if write_path != dst_path:
+        if is_dst_local:
             _replace_staged(write_path, dst_path)
+        elif write_path != dst_path:
+            _replace_staged_remote(dst_fs, write_path, dst_path)
     except BaseException:
         if write_path != dst_path:
-            try:
-                os.unlink(write_path)
-            except OSError:
-                pass
+            if is_dst_local:
+                try:
+                    os.unlink(write_path)
+                except OSError:
+                    pass
+            else:
+                _remove_remote_quietly(dst_fs, write_path)
         raise
 
 
@@ -370,6 +429,16 @@ class StreamCopyWorker(BaseTransferWorker):
             new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
         return new_path
 
+    def _rename_answer_vfs_path(self, dst_fs: AbstractFileSystem, target_path: str, answer: str) -> str:
+        """Target for a ``rename:<name>`` answer: the new name in the target's folder, never an existing file."""
+        name = rename_answer_name(answer)
+        if name is None:
+            return self._auto_rename_vfs_path(dst_fs, target_path)
+        candidate = posixpath.join(posixpath.dirname(target_path), name)
+        if dst_fs.exists(candidate):
+            return self._auto_rename_vfs_path(dst_fs, candidate)
+        return candidate
+
     def _should_copy_file(
         self,
         src_path: str,
@@ -391,10 +460,16 @@ class StreamCopyWorker(BaseTransferWorker):
                         pass  # cache invalidation is best-effort
                 try:
                     entries = fs.ls(parent, detail=False)
-                    self._dir_ls_cache[parent] = {e.strip("/") for e in entries}
                 except Exception:
-                    self._dir_ls_cache[parent] = set()
-                    
+                    # A failed listing says nothing about the target: ask directly,
+                    # and assume it exists if even that fails (never "absent").
+                    logger.debug("Listing %s failed; checking %s directly", parent, path, exc_info=True)
+                    try:
+                        return bool(fs.exists(path))
+                    except Exception:
+                        return True
+                self._dir_ls_cache[parent] = {e.strip("/") for e in entries}
+
             return target_norm in self._dir_ls_cache[parent]
 
         if not _safe_exists(dst_fs, target_path):
@@ -480,10 +555,13 @@ class StreamCopyWorker(BaseTransferWorker):
             return True, self._auto_rename_vfs_path(dst_fs, target_path)
         elif res == "auto_rename":
             return self._rename_existing_target(dst_fs, target_path)
+        elif isinstance(res, str) and res.startswith(RENAME_ANSWER_PREFIX):
+            return True, self._rename_answer_vfs_path(dst_fs, target_path, res)
         elif res == "overwrite":
             return True, target_path
 
-        return True, target_path
+        # Unknown answer: never overwrite by default.
+        return False, target_path
 
     def _calculate_totals(self) -> tuple[int, int]:
         """Calculate total byte count and file count across all source files and directories."""

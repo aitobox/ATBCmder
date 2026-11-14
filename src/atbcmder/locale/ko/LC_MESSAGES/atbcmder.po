@@ -14887,3 +14887,7 @@ msgstr "스크립트가 취소되었습니다."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "스크립트가 %s초 동안 실행된 후 중지되었습니다."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "이름을 바꾸지 못했습니다"

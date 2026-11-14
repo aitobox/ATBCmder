@@ -14902,3 +14902,7 @@ msgstr "スクリプトはキャンセルされました。"
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "スクリプトは %s 秒間実行された後に停止されました。"
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "名前を変更できませんでした"

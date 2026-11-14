@@ -152,3 +152,33 @@ def auto_rename_target(dest_path: str) -> str:
         if idx > 99999:
             # Safety valve — should never hit in practice.
             return os.path.join(d, f"{base} ({idx}){ext}")
+
+
+RENAME_ANSWER_PREFIX = "rename:"
+
+
+def rename_answer_name(answer: str) -> str | None:
+    """Return the new file name carried by a ``rename:<name>`` conflict answer.
+
+    The overwrite dialog sends a bare file name (Double Commander's
+    ``fsourRenameSource``), which every engine joins onto the target's folder.
+    Path components are stripped so the answer can never point outside that
+    folder. Returns ``None`` when the answer is not a usable rename.
+    """
+    if not isinstance(answer, str) or not answer.startswith(RENAME_ANSWER_PREFIX):
+        return None
+    name = answer[len(RENAME_ANSWER_PREFIX):].replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].strip()
+    if name in ("", ".", ".."):
+        return None
+    return name
+
+
+def rename_answer_target(dest_path: str, answer: str) -> str:
+    """Local target for a ``rename:<name>`` answer that never replaces an existing file."""
+    name = rename_answer_name(answer)
+    if name is None:
+        return auto_rename_target(dest_path)
+    candidate = os.path.join(os.path.dirname(dest_path), name)
+    if os.path.exists(candidate) or os.path.islink(candidate):
+        return auto_rename_target(candidate)
+    return candidate

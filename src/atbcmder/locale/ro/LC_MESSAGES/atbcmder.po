@@ -15403,3 +15403,7 @@ msgstr "Scriptul a fost anulat."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Scriptul a fost oprit după %s secunde de rulare."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "redenumirea a eșuat"

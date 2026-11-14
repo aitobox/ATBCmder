@@ -15331,3 +15331,7 @@ msgstr "Skript bol zrušený."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Skript bol zastavený po %s s behu."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "premenovanie zlyhalo"

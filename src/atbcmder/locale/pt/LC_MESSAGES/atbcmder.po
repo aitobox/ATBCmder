@@ -15377,3 +15377,7 @@ msgstr "O script foi cancelado."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "O script foi interrompido após %s segundos de execução."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "falha ao mudar o nome"

@@ -165,6 +165,19 @@ class ProcessIOEngine:
         except OSError:
             pass
 
+    def _rename_existing_target(self, dest: str) -> tuple[bool, str]:
+        """Move the existing target aside so the copy can take its name.
+
+        If the target cannot be renamed it is left untouched and the file is skipped.
+        """
+        from atbcmder.core.copy_options import auto_rename_target
+        try:
+            os.rename(dest, auto_rename_target(dest))
+        except OSError as exc:
+            self.errors.append(safe_tr("Cannot rename existing target '%s': %s", dest, exc))
+            return False, dest
+        return True, dest
+
     def _should_copy_file(self, src: str, dest: str, options: CopyOptions) -> tuple[bool, str]:
         if not os.path.exists(dest) and not os.path.islink(dest):
             return True, dest
@@ -200,12 +213,7 @@ class ProcessIOEngine:
             from atbcmder.core.copy_options import auto_rename_target
             return True, auto_rename_target(dest)
         elif c_file == ConflictMode.AUTO_RENAME_TARGET:
-            from atbcmder.core.copy_options import auto_rename_target
-            try:
-                os.rename(dest, auto_rename_target(dest))
-            except OSError:
-                pass
-            return True, dest
+            return self._rename_existing_target(dest)
 
         if self.on_conflict:
             self.resolution = None
@@ -228,14 +236,14 @@ class ProcessIOEngine:
                 from atbcmder.core.copy_options import auto_rename_target
                 return True, auto_rename_target(dest)
             elif res == "auto_rename":
-                from atbcmder.core.copy_options import auto_rename_target
-                try:
-                    os.rename(dest, auto_rename_target(dest))
-                except OSError:
-                    pass
-                return True, dest
+                return self._rename_existing_target(dest)
+            elif isinstance(res, str) and res.startswith("rename:"):
+                from atbcmder.core.copy_options import rename_answer_target
+                return True, rename_answer_target(dest, res)
             elif res == "overwrite":
                 return True, dest
+            # Unknown answer: never overwrite by default.
+            return False, dest
 
         return True, dest
 

@@ -15305,3 +15305,7 @@ msgstr "Skripta je otkazana."
 #: src/atbcmder/scripting/script_runner.py:110
 msgid "The script was stopped after running for %s seconds."
 msgstr "Skripta je zaustavljena nakon %s s rada."
+
+#: src/atbcmder/vfs/network_transfer.py:313
+msgid "rename failed"
+msgstr "preimenovanje nije uspelo"

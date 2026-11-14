@@ -21,7 +21,6 @@ except Exception:
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
-from atbcmder.core.i18n import tr
 
 logger = logging.getLogger(__name__)
 
@@ -358,10 +357,9 @@ class WebDAVVFS(BaseNetworkVFS):
         if not self._client:
             return False
         target = self._normalize_target_path(path)
-        # Check if directory is empty to avoid accidental recursive deletion
-        entries = self.listdir(path)
-        if entries:
-            self.last_error = tr("Directory not empty")
+        # DELETE on a collection is recursive: refuse unless the listing
+        # succeeded and is empty (a failed listing returns [] too).
+        if not self._require_empty_dir(path):
             return False
         self._client.clean(target)
         return True

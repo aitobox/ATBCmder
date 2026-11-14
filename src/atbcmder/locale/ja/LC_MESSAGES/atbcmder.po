@@ -14906,3 +14906,42 @@ msgstr "スクリプトは %s 秒間実行された後に停止されました�
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "名前を変更できませんでした"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "リモートフォルダー「%s」の一覧を取得できません: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "ディレクトリではない「%s」を上書きできません: 「%s」はディレクトリです"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "「%s」を置き換えられません: 既存の項目を退避できませんでした"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "ディレクトリが空ではありません: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "特殊ファイルをスキップしました: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "フォルダーへのシンボリックリンクをスキップしました: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "シンボリックリンクをスキップしました: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "既存の項目「%s」は「%s」として保持されました"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "置き換えられた項目「%s」を削除できなかったため、「%s」として保持しました"

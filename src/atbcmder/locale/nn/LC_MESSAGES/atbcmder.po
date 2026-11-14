@@ -15269,3 +15269,42 @@ msgstr "Skriptet vart stoppa etter å ha køyrt i %s sekund."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "klarte ikkje å gje nytt namn"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Kan ikkje liste ekstern mappe «%s»: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "Kan ikkje overskrive «%s», som ikkje er ei mappe, med mappa «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "Kan ikkje erstatte «%s»: det eksisterande elementet kunne ikkje flyttast til sides"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "Mappa er ikkje tom: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Hoppa over spesialfil: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Hoppa over symbolsk lenkje til ei mappe: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Hoppa over symbolsk lenkje: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "Det eksisterande elementet «%s» vart halde på som «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Det erstatta elementet «%s» kunne ikkje fjernast og vart halde på som «%s»"

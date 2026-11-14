@@ -22,6 +22,8 @@ from dataclasses import dataclass
 from typing import Any, Callable, Optional
 from urllib.parse import urlparse, unquote
 
+from atbcmder.core.i18n import safe_tr
+
 
 # ---------------------------------------------------------------------------
 # URL parsing
@@ -217,21 +219,46 @@ class BaseNetworkVFS(ABC):
         """Remove a remote file."""
         ...
 
+    def _require_empty_dir(self, path: str) -> bool:
+        """True when *path* is a directory whose listing succeeded and is empty.
+
+        Backends whose delete call is recursive use this before ``rmdir`` so a
+        failed listing is never mistaken for an empty directory.
+        """
+        st = self.stat(path)
+        if not st or not st.is_dir or st.is_link:
+            self.last_error = safe_tr("Not a directory: %s", path)
+            return False
+        self.last_error = ""
+        entries = self.listdir(path)
+        if self.last_error:
+            return False
+        if any(entry.name not in (".", "..") for entry in entries):
+            self.last_error = safe_tr("Directory not empty: %s", path)
+            return False
+        return True
+
     def rmtree(self, path: str) -> bool:
-        """Recursively remove a remote directory or file."""
+        """Recursively remove a remote directory or file.
+
+        A symbolic link is removed itself; its target is never listed.
+        """
         if self._url.scheme in ("gdrive", "dropbox"):
             return self.remove(path)
         st = self.stat(path)
         if not st:
             return False
-        if not st.is_dir:
+        if not st.is_dir or st.is_link:
             return self.remove(path)
+        self.last_error = ""
         entries = self.listdir(path)
+        if self.last_error:
+            return False
         for entry in entries:
             if entry.name in (".", ".."):
                 continue
             child_path = entry.path or f"{path.rstrip('/')}/{entry.name}"
-            if entry.is_dir:
+            if entry.is_dir and not entry.is_link:
                 if not self.rmtree(child_path):
                     return False
             else:

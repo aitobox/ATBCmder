@@ -281,7 +281,7 @@ def test_stat(mock_ssh_client):
     attr.st_size = 200
     attr.st_mtime = 1600000000
 
-    mock_sftp.stat.return_value = attr
+    mock_sftp.lstat.return_value = attr
 
     url = parse_vfs_url("vfs://sftp://user@host/")
     vfs = SFTPVFS(url)
@@ -289,7 +289,9 @@ def test_stat(mock_ssh_client):
 
     entry = vfs.stat("/remote/test.txt")
 
-    mock_sftp.stat.assert_called_once_with("/remote/test.txt")
+    # stat() uses lstat so links are never followed (#227); a regular file needs no second call.
+    mock_sftp.lstat.assert_called_once_with("/remote/test.txt")
+    mock_sftp.stat.assert_not_called()
     assert entry.name == "test.txt"
     assert entry.path == "/remote/test.txt"
     assert entry.size == 200
@@ -362,7 +364,7 @@ def test_error_handling(mock_ssh_client):
     mock_sftp.listdir_attr.side_effect = paramiko.SSHException("Error")
     assert vfs.listdir("/remote") == []
 
-    mock_sftp.stat.side_effect = OSError("Error")
+    mock_sftp.lstat.side_effect = OSError("Error")
     assert vfs.stat("/remote/test.txt") is None
 
 

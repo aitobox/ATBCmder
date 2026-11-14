@@ -150,8 +150,9 @@ def test_scan_and_remove_skip_escaping_names() -> None:
     worker = _worker("/x")
     files, _ = worker._scan_vfs_recursive(vfs, "/share")
     assert files == 1
-    worker._remove_vfs_recursive(vfs, "/share")
-    assert vfs.removed == ["/share/ok.txt", "/share"]
+    # The escaping names are left alone, so the folder is not empty and is kept (#227).
+    assert worker._remove_vfs_recursive(vfs, "/share") is False
+    assert vfs.removed == ["/share/ok.txt"]
 
 
 # --------------------------------------------------------------------------- Google Drive

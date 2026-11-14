@@ -599,6 +599,9 @@ class GDriveVFS(BaseNetworkVFS):
                 return False
 
     def rmdir(self, path: str) -> bool:
+        """Remove an empty directory; the API delete is recursive, so check first."""
+        if not self._require_empty_dir(path):
+            return False
         return self.remove(path)
 
     def rename(self, old_path: str, new_path: str) -> bool:

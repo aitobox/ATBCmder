@@ -362,10 +362,26 @@ class SFTPVFS(BaseNetworkVFS):
             return None
         path = posixpath.normpath(path)
         try:
-            attr = self._sftp.stat(path)
+            # lstat: a symbolic link is reported as a link (never as its target),
+            # so recursive transfers and deletes cannot follow it.
+            attr = self._sftp.lstat(path)
             # paramiko stat does not set filename, so we set it manually
             attr.filename = posixpath.basename(path) or "/"
-            return self._attr_to_entry(attr, posixpath.dirname(path))
+            entry = self._attr_to_entry(attr, posixpath.dirname(path))
+            if entry.is_link:
+                # Keep is_dir/size of the target so navigating into a linked
+                # folder still works; a dangling link stays a non-directory.
+                try:
+                    target = self._sftp.stat(path)
+                except (IOError, OSError, paramiko.SSHException):
+                    target = None
+                if target is not None and target.st_mode is not None:
+                    entry.is_dir = stat.S_ISDIR(target.st_mode)
+                    if entry.is_dir:
+                        entry.size = -1
+                    elif target.st_size is not None:
+                        entry.size = target.st_size
+            return entry
         except (IOError, OSError, paramiko.SSHException) as e:
             logger.error("SFTP stat error for %s: %s", path, e)
             self.last_error = str(e)

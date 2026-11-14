@@ -15401,3 +15401,42 @@ msgstr "Lo script è stato interrotto dopo %s secondi di esecuzione."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "ridenominazione non riuscita"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Impossibile elencare la cartella remota «%s»: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "Impossibile sovrascrivere «%s», che non è una cartella, con la cartella «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "Impossibile sostituire «%s»: non è stato possibile mettere da parte l'elemento esistente"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "La cartella non è vuota: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "File speciale saltato: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Collegamento simbolico a una cartella saltato: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Collegamento simbolico saltato: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "L'elemento esistente «%s» è stato conservato come «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Impossibile rimuovere l'elemento sostituito «%s», conservato come «%s»"

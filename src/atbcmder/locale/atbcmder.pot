@@ -2220,7 +2220,7 @@ msgid "Cannot copy directory '%s' into itself or a subdirectory of itself"
 msgstr ""
 
 #: src/atbcmder/vfs/network_transfer.py:544
-#: src/atbcmder/vfs/network_transfer.py:875
+#: src/atbcmder/vfs/network_transfer.py:946
 #: src/atbcmder/core/stream_copy_worker.py:260
 #: src/atbcmder/core/file_ops.py:256
 #: src/atbcmder/core/file_ops.py:459
@@ -2240,6 +2240,11 @@ msgstr ""
 msgid "Cannot encode the image as %s."
 msgstr ""
 
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr ""
+
 #: src/atbcmder/ui/image_viewer.py:261
 msgid ""
 "Cannot load image:\n"
@@ -2254,7 +2259,7 @@ msgstr ""
 msgid "Cannot modify right file: read-only protection active"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:873
+#: src/atbcmder/vfs/network_transfer.py:944
 msgid "Cannot move '%s' onto itself"
 msgstr ""
 
@@ -2263,6 +2268,7 @@ msgid "Cannot move folder \"%s\" into itself."
 msgstr ""
 
 #: src/atbcmder/vfs/network_transfer.py:548
+#: src/atbcmder/vfs/network_transfer.py:710
 #: src/atbcmder/worker/io_engine.py:311
 msgid "Cannot overwrite directory '%s' with non-directory '%s'"
 msgstr ""
@@ -2270,6 +2276,12 @@ msgstr ""
 #: src/atbcmder/core/file_ops.py:195
 #: src/atbcmder/worker/io_engine.py:88
 msgid "Cannot overwrite directory '%s': it overlaps the source '%s'"
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:788
@@ -2299,12 +2311,16 @@ msgstr ""
 msgid "Cannot rename existing target '%s': %s"
 msgstr ""
 
-#: src/atbcmder/vfs/dropbox_vfs.py:479
+#: src/atbcmder/vfs/dropbox_vfs.py:482
 msgid "Cannot rename root directory"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:742
+#: src/atbcmder/vfs/network_transfer.py:780
 msgid "Cannot replace '%s': the existing file could not be removed"
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
 msgstr ""
 
 #: src/atbcmder/vfs/network_transfer.py:489
@@ -4756,8 +4772,8 @@ msgstr ""
 msgid "Directory hotlist configuration"
 msgstr ""
 
-#: src/atbcmder/vfs/webdav_vfs.py:364
-msgid "Directory not empty"
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:580
@@ -6099,8 +6115,8 @@ msgid "Failed to download remote file."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:303
-#: src/atbcmder/vfs/network_transfer.py:686
-#: src/atbcmder/vfs/network_transfer.py:1014
+#: src/atbcmder/vfs/network_transfer.py:697
+#: src/atbcmder/vfs/network_transfer.py:1136
 msgid "Failed to download remote file: %s"
 msgstr ""
 
@@ -6209,8 +6225,8 @@ msgid "Failed to start uninstallation."
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:405
-#: src/atbcmder/vfs/network_transfer.py:863
-#: src/atbcmder/vfs/network_transfer.py:1012
+#: src/atbcmder/vfs/network_transfer.py:933
+#: src/atbcmder/vfs/network_transfer.py:1146
 msgid "Failed to upload file to remote server: %s"
 msgstr ""
 
@@ -9690,6 +9706,7 @@ msgstr ""
 msgid "Not Available"
 msgstr ""
 
+#: src/atbcmder/vfs/base_network.py:230
 #: src/atbcmder/core/fs_model.py:982
 msgid "Not a directory: %s"
 msgstr ""
@@ -14100,7 +14117,19 @@ msgstr ""
 msgid "Skipped special file '%s': not a regular file"
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:690
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:702
 msgid "Skipped unsafe remote name: %s"
 msgstr ""
 
@@ -15202,6 +15231,10 @@ msgid ""
 "The encryption passwords you entered do not match. Please re-enter them."
 msgstr ""
 
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:679
 msgid "The item changed since it was selected. Search again and retry."
 msgstr ""
@@ -15212,7 +15245,7 @@ msgid ""
 "irectory may contain the other."
 msgstr ""
 
-#: src/atbcmder/vfs/network_transfer.py:748
+#: src/atbcmder/vfs/network_transfer.py:786
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr ""
 
@@ -15228,6 +15261,10 @@ msgstr ""
 msgid ""
 "The paths or comparison settings changed. Compare again before s"
 "ynchronizing."
+msgstr ""
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:584

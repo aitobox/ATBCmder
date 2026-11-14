@@ -15331,3 +15331,42 @@ msgstr "Skript je bil ustavljen po %s s delovanja."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "preimenovanje ni uspelo"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Oddaljene mape »%s« ni mogoče izpisati: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "»%s«, ki ni mapa, ni mogoče prepisati z mapo »%s«"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "»%s« ni mogoče zamenjati: obstoječega elementa ni bilo mogoče umakniti"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "Mapa ni prazna: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Posebna datoteka je preskočena: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Simbolna povezava do mape je preskočena: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Simbolna povezava je preskočena: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "Obstoječi element »%s« je ohranjen kot »%s«"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Zamenjanega elementa »%s« ni bilo mogoče odstraniti, ohranjen je kot »%s«"

@@ -14891,3 +14891,42 @@ msgstr "스크립트가 %s초 동안 실행된 후 중지되었습니다."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "이름을 바꾸지 못했습니다"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "원격 폴더 '%s'의 목록을 가져올 수 없습니다: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "디렉터리가 아닌 '%s'을(를) 덮어쓸 수 없습니다: '%s'은(는) 디렉터리입니다"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "'%s'을(를) 바꿀 수 없습니다: 기존 항목을 옆으로 옮길 수 없습니다"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "디렉터리가 비어 있지 않습니다: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "특수 파일을 건너뛰었습니다: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "폴더를 가리키는 심볼릭 링크를 건너뛰었습니다: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "심볼릭 링크를 건너뛰었습니다: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "기존 항목 '%s'은(는) '%s'(으)로 보존되었습니다"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "교체된 항목 '%s'을(를) 삭제할 수 없어 '%s'(으)로 보존했습니다"

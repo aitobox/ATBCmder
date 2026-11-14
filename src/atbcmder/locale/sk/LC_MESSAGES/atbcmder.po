@@ -15335,3 +15335,42 @@ msgstr "Skript bol zastavený po %s s behu."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "premenovanie zlyhalo"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Nie je možné vypísať vzdialený priečinok „%s“: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "Nie je možné prepísať „%s“, ktoré nie je priečinkom, priečinkom „%s“"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "Nie je možné nahradiť „%s“: existujúcu položku sa nepodarilo odsunúť nabok"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "Priečinok nie je prázdny: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Špeciálny súbor preskočený: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Symbolický odkaz na priečinok preskočený: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Symbolický odkaz preskočený: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "Existujúca položka „%s“ bola ponechaná ako „%s“"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Nahradenú položku „%s“ sa nepodarilo odstrániť, bola ponechaná ako „%s“"

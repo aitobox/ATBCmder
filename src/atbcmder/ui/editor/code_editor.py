@@ -29,6 +29,9 @@ class CodeEditorWidget(CodeViewerWidget):
 
     def __init__(self, parent: Optional[QWidget] = None, tab_size: int = DEFAULT_TAB_SIZE) -> None:
         super().__init__(parent)
+        # The viewer splits very long lines for display; an editable buffer must hold the
+        # file verbatim, or saving would insert line breaks into it (#232).
+        self._max_text_width = 0
         self.setReadOnly(False)
         self.setTextInteractionFlags(Qt.TextInteractionFlag.TextEditorInteraction)
         self.setCursorWidth(1)

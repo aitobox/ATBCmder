@@ -15518,3 +15518,47 @@ msgstr "L’élément remplacé « %s » n’a pas pu être supprimé et a été
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Impossible de copier dans les résultats de recherche. Choisissez un vrai dossier comme destination."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [lecture seule : octets indécodables]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"« %(name)s » contient des octets impossibles à décoder en %(enco"
+"ding)s ; l'enregistrer les remplacerait par « � » et endommagera"
+"it le fichier.\n\nUtilisez « Rouvrir avec l'encodage » pour l'ou"
+"vrir avec le bon encodage."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"« %(name)s » pèse %(size).1f Mo. L'ouvrir dans l'éditeur peut êt"
+"re long et consommer beaucoup de mémoire.\n\nL'ouvrir quand même"
+" ?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"« %s » contient des octets impossibles à décoder en %s. L'enregi"
+"strement est bloqué pour éviter toute perte de données."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Fichier volumineux"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Avertissement : « %s » contient des octets indécodables. Protect"
+"ion en lecture seule activée."

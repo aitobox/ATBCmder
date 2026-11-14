@@ -371,11 +371,15 @@ class DiffViewerDialog(QDialog):
         self._left_newline = "\n"
         self._left_truncated = False
         self._left_binary = False
+        self._left_final_newline = False
+        self._left_lossy = False
 
         self._right_encoding = "utf-8"
         self._right_newline = "\n"
         self._right_truncated = False
         self._right_binary = False
+        self._right_final_newline = False
+        self._right_lossy = False
 
         # Guard flags
         self._syncing_vscroll = False
@@ -718,15 +722,25 @@ class DiffViewerDialog(QDialog):
     def _handle_truncated_warning(self) -> None:
         """Lock truncated files to read-only to prevent destructive overwriting of remainder."""
         parts = []
-        if self._left_truncated:
-            self._editor_left.setReadOnly(True)
-            parts.append(os.path.basename(self._left_path))
-        if self._right_truncated:
-            self._editor_right.setReadOnly(True)
-            parts.append(os.path.basename(self._right_path))
+        lossy_parts = []
+        for truncated, lossy, editor, path in (
+            (self._left_truncated, self._left_lossy, self._editor_left, self._left_path),
+            (self._right_truncated, self._right_lossy, self._editor_right, self._right_path),
+        ):
+            if not truncated:
+                continue
+            editor.setReadOnly(True)
+            (lossy_parts if lossy else parts).append(os.path.basename(path))
 
-        msg = safe_tr("Warning: %s exceeded line/size limit. Read-only protection enabled.", ", ".join(parts))
-        self._status.showMessage(msg, 10000)
+        messages = []
+        if parts:
+            messages.append(
+                safe_tr("Warning: %s exceeded line/size limit. Read-only protection enabled.", ", ".join(parts)))
+        if lossy_parts:
+            messages.append(safe_tr(
+                "Warning: %s contains bytes that cannot be decoded. Read-only protection enabled.",
+                ", ".join(lossy_parts)))
+        self._status.showMessage(" ".join(messages), 10000)
 
     def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
         """Run the diff and update the display."""
@@ -749,21 +763,18 @@ class DiffViewerDialog(QDialog):
         )
 
         if initial:
-            (
-                left_lines,
-                self._left_encoding,
-                self._left_newline,
-                self._left_binary,
-                self._left_truncated,
-            ) = differ.read_file_safe(self._left_path)
-
-            (
-                right_lines,
-                self._right_encoding,
-                self._right_newline,
-                self._right_binary,
-                self._right_truncated,
-            ) = differ.read_file_safe(self._right_path)
+            left = differ.read_file_info(self._left_path)
+            right = differ.read_file_info(self._right_path)
+            left_lines, right_lines = left.lines, right.lines
+            self._left_encoding, self._left_newline = left.encoding, left.newline
+            self._left_binary, self._left_final_newline = left.is_binary, left.final_newline
+            self._left_lossy = left.lossy
+            # A lossy decode gets the same read-only protection as a truncated load
+            self._left_truncated = left.is_truncated or left.lossy
+            self._right_encoding, self._right_newline = right.encoding, right.newline
+            self._right_binary, self._right_final_newline = right.is_binary, right.final_newline
+            self._right_lossy = right.lossy
+            self._right_truncated = right.is_truncated or right.lossy
 
             if self._left_binary or self._right_binary:
                 self._handle_binary_compare()
@@ -990,6 +1001,8 @@ class DiffViewerDialog(QDialog):
             is_bin = self._left_binary
             encoding = self._left_encoding
             newline = self._left_newline
+            final_newline = self._left_final_newline
+            is_lossy = self._left_lossy
         else:
             path = self._right_path
             editor = self._editor_right
@@ -997,9 +1010,18 @@ class DiffViewerDialog(QDialog):
             is_bin = self._right_binary
             encoding = self._right_encoding
             newline = self._right_newline
+            final_newline = self._right_final_newline
+            is_lossy = self._right_lossy
 
         if is_bin:
             QMessageBox.warning(self, tr("Save Blocked"), tr("Cannot save binary file."))
+            return False
+
+        if is_lossy:
+            QMessageBox.warning(
+                self, tr("Save Blocked"),
+                safe_tr("'%s' contains bytes that cannot be decoded as %s. "
+                        "Saving is blocked to prevent data loss.", os.path.basename(path), encoding))
             return False
 
         if is_trunc:
@@ -1011,9 +1033,11 @@ class DiffViewerDialog(QDialog):
         if not editor.is_modified():
             return True
 
-        content = editor.toPlainText()
-        if newline == "\r\n":
-            content = content.replace("\r\n", "\n").replace("\n", "\r\n")
+        content = editor.toPlainText().replace("\r\n", "\n").replace("\r", "\n")
+        if final_newline and content:
+            content += "\n"
+        if newline != "\n":
+            content = content.replace("\n", newline)
 
         try:
             atomic_write_text(path, content, encoding)

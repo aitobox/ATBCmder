@@ -15371,3 +15371,46 @@ msgstr "Zamijenjenu stavku „%s” nije moguće ukloniti, zadržana je kao „%
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Nije moguće kopirati u rezultate pretraživanja. Odaberite stvarnu mapu kao odredište."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [samo za čitanje: bajtovi koji se ne mogu dekodirati]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"„%(name)s” sadrži bajtove koji se ne mogu dekodirati kao %(encod"
+"ing)s. Spremanje bi ih zamijenilo znakom „�” i oštetilo datoteku"
+".\n\nUpotrijebite „Ponovno otvori s kodiranjem” da biste je otvo"
+"rili s ispravnim kodiranjem."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"„%(name)s” ima %(size).1f MB. Otvaranje u uređivaču može dugo tr"
+"ajati i zauzeti mnogo memorije.\n\nIpak otvoriti?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"„%s” sadrži bajtove koji se ne mogu dekodirati kao %s. Spremanje"
+" je blokirano kako bi se spriječio gubitak podataka."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Velika datoteka"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Upozorenje: „%s” sadrži bajtove koji se ne mogu dekodirati. Uklj"
+"učena je zaštita samo za čitanje."

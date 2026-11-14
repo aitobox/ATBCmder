@@ -14949,3 +14949,40 @@ msgstr "置き換えられた項目「%s」を削除できなかったため、�
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "検索結果にはコピーできません。コピー先には実在するフォルダーを選んでください。"
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [読み取り専用: デコードできないバイトあり]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"「%(name)s」には %(encoding)s でデコードできないバイトが含まれています。保存するとそれらが「�」に置き換わ"
+"り、ファイルが壊れます。\n\n「文字コードを指定して再度開く」で正しい文字コードを指定して開き直してください。"
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"「%(name)s」のサイズは %(size).1f MB です。エディターで開くと時間がかかり、大量のメモリを使用する可能性が"
+"あります。\n\nそれでも開きますか?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr "「%s」には %s でデコードできないバイトが含まれています。データ損失を防ぐため、保存はブロックされました。"
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "大きなファイル"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr "警告: 「%s」にデコードできないバイトが含まれています。読み取り専用保護を有効にしました。"

@@ -19,6 +19,7 @@ import filecmp
 import hashlib
 import logging
 import os
+import re
 
 from atbcmder.core.i18n import safe_tr
 
@@ -156,6 +157,35 @@ def compute_inline_diff(left_str: str, right_str: str) -> tuple[list[tuple[int, 
     return left_ranges, right_ranges
 
 
+_LINE_BREAK_RE = re.compile(r"\r\n|\r|\n")
+
+
+def _predominant_newline(text: str, default: str) -> str:
+    """Return the most frequent line ending in *text* ('\r\n', '\n' or '\r')."""
+    crlf = text.count("\r\n")
+    lf = text.count("\n") - crlf
+    cr = text.count("\r") - crlf
+    if crlf == lf == cr == 0:
+        return default
+    best = max(crlf, lf, cr)
+    if crlf == best:
+        return "\r\n"
+    return "\n" if lf == best else "\r"
+
+
+@dataclass
+class TextFileContent:
+    """Decoded text file plus what is needed to save it back faithfully."""
+
+    lines: list[str]
+    encoding: str
+    newline: str
+    is_binary: bool = False
+    is_truncated: bool = False
+    final_newline: bool = False
+    lossy: bool = False
+
+
 class TextDiffer:
     """Text file comparison using ``difflib``."""
 
@@ -168,39 +198,54 @@ class TextDiffer:
 
         Returns (lines, encoding, newline, is_binary, is_truncated).
         """
+        info = cls.read_file_info(path, encoding)
+        return info.lines, info.encoding, info.newline, info.is_binary, info.is_truncated
+
+    @classmethod
+    def read_file_info(cls, path: str, encoding: str | None = None) -> TextFileContent:
+        """Read a text file and describe how to write it back without loss.
+
+        The whole file is decoded strictly. When that fails the lines are decoded with
+        replacement characters for display only and ``lossy`` is set, so callers must
+        not save them over the original. The newline is the predominant style across the
+        whole file and ``final_newline`` records whether the last line was terminated.
+        """
         is_binary, detected_enc, newline = detect_file_attributes(path)
         if encoding is None:
             encoding = detected_enc
-        if is_binary:
-            return [], encoding, newline, True, False
-
-        if not os.path.exists(path):
-            return [], encoding, newline, False, False
+        info = TextFileContent([], encoding, newline, is_binary)
+        if is_binary or not os.path.exists(path):
+            return info
 
         try:
             size = os.path.getsize(path)
             if size > cls.MAX_DIFF_FILE_SIZE:
-                return (
-                    [safe_tr("[File '%s' exceeds maximum diff size limit]", os.path.basename(path))],
-                    encoding,
-                    newline,
-                    False,
-                    True,
-                )
+                info.lines = [safe_tr("[File '%s' exceeds maximum diff size limit]", os.path.basename(path))]
+                info.is_truncated = True
+                return info
 
-            lines = []
-            is_truncated = False
-            with open(path, "r", encoding=encoding, errors="replace") as f:
-                for idx, line in enumerate(f):
-                    if idx >= cls.MAX_DIFF_LINES:
-                        lines.append(safe_tr("[Truncated: Exceeded %d lines limit]", cls.MAX_DIFF_LINES))
-                        is_truncated = True
-                        break
-                    lines.append(line.rstrip("\r\n"))
-            return lines, encoding, newline, False, is_truncated
-        except Exception as exc:
+            with open(path, "rb") as f:
+                raw = f.read()
+            try:
+                text = raw.decode(encoding)
+            except UnicodeDecodeError:
+                text = raw.decode(encoding, errors="replace")
+                info.lossy = True
+        except (OSError, LookupError) as exc:
             logger.warning("Failed to read lines from %s: %s", path, exc)
-            return [], encoding, newline, False, False
+            return info
+
+        info.newline = _predominant_newline(text, newline)
+        info.final_newline = text.endswith(("\n", "\r"))
+        lines = _LINE_BREAK_RE.split(text) if text else []
+        if info.final_newline:
+            lines.pop()
+        if len(lines) > cls.MAX_DIFF_LINES:
+            lines = lines[: cls.MAX_DIFF_LINES]
+            lines.append(safe_tr("[Truncated: Exceeded %d lines limit]", cls.MAX_DIFF_LINES))
+            info.is_truncated = True
+        info.lines = lines
+        return info
 
     def __init__(self, ignore_whitespace: bool = False, ignore_case: bool = False,
                  ignore_blank: bool = False) -> None:

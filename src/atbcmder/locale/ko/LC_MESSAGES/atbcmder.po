@@ -14934,3 +14934,40 @@ msgstr "교체된 항목 '%s'을(를) 삭제할 수 없어 '%s'(으)로 보존�
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "검색 결과에는 복사할 수 없습니다. 대상으로 실제 폴더를 선택하세요."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [읽기 전용: 디코딩할 수 없는 바이트 포함]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"'%(name)s'에 %(encoding)s(으)로 디코딩할 수 없는 바이트가 있습니다. 저장하면 이 바이트가 '�"
+"'(으)로 바뀌어 파일이 손상됩니다.\n\n'인코딩을 지정하여 다시 열기'을(를) 사용해 올바른 인코딩으로 여세요."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"'%(name)s'의 크기는 %(size).1f MB입니다. 편집기에서 열면 오래 걸리고 메모리를 많이 사용할 수 "
+"있습니다.\n\n그래도 여시겠습니까?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr "'%s'에 %s(으)로 디코딩할 수 없는 바이트가 있습니다. 데이터 손실을 막기 위해 저장이 차단되었습니다."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "큰 파일"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr "경고: '%s'에 디코딩할 수 없는 바이트가 있습니다. 읽기 전용 보호를 켰습니다."

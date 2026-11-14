@@ -15312,3 +15312,47 @@ msgstr "Det erstattede element '%s' kunne ikke fjernes og blev bevaret som '%s'"
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Kan ikke kopiere til søgeresultater. Vælg en rigtig mappe som mål."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [skrivebeskyttet: bytes, der ikke kan afkodes]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"'%(name)s' indeholder bytes, der ikke kan afkodes som %(encoding"
+")s. Gemmes filen, erstattes de med '�', og filen bliver beskadig"
+"et.\n\nBrug 'Genåbn med kodning' for at åbne den med den rigtige"
+" kodning."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"'%(name)s' fylder %(size).1f MB. Det kan tage lang tid og bruge "
+"meget hukommelse at åbne den i editoren.\n\nVil du åbne den alli"
+"gevel?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"'%s' indeholder bytes, der ikke kan afkodes som %s. Gemning er b"
+"lokeret for at undgå datatab."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Stor fil"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Advarsel: '%s' indeholder bytes, der ikke kan afkodes. Skrivebes"
+"kyttelse er slået til."

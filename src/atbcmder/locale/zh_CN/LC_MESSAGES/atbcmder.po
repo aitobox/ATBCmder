@@ -14918,3 +14918,38 @@ msgstr "被替换的项目“%s”无法删除，已保留为“%s”"
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "无法复制到搜索结果中。请选择一个真实的文件夹作为目标。"
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [只读：含无法解码的字节]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"“%(name)s”中有无法按 %(encoding)s 解码的字节，保存会把它们替换成“�”，从而损坏文件。\n\n请使用“以"
+"指定编码重新打开”，以正确的编码打开它。"
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr "“%(name)s”大小为 %(size).1f MB。在编辑器中打开可能耗时很久，并占用大量内存。\n\n仍要打开吗？"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr "“%s”中有无法按 %s 解码的字节。为防止数据丢失，已禁止保存。"
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "文件过大"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr "警告：“%s”中有无法解码的字节，已启用只读保护。"

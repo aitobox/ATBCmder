@@ -15435,3 +15435,48 @@ msgstr "A lecserélt „%s” elemet nem sikerült eltávolítani, „%s” név
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "A keresési találatok közé nem lehet másolni. Válasszon valódi mappát célként."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [csak olvasható: nem dekódolható bájtok]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"A(z) „%(name)s” olyan bájtokat tartalmaz, amelyek nem dekódolhat"
+"ók %(encoding)s kódolással. Mentéskor ezek „�” karakterre cserél"
+"ődnének, és a fájl megsérülne.\n\nA(z) „Nyissa meg újra a kódolá"
+"ssal” paranccsal nyissa meg a helyes kódolással."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"A(z) „%(name)s” mérete %(size).1f MB. A szerkesztőben való megny"
+"itás sokáig tarthat, és sok memóriát használhat.\n\nMégis megnyi"
+"tja?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"A(z) „%s” olyan bájtokat tartalmaz, amelyek nem dekódolhatók %s "
+"kódolással. Az adatvesztés elkerülése érdekében a mentés le van "
+"tiltva."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Nagy fájl"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Figyelem: a(z) „%s” nem dekódolható bájtokat tartalmaz. Az írásv"
+"édelem bekapcsolva."

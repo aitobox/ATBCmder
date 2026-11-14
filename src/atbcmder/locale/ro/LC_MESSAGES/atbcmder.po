@@ -15450,3 +15450,46 @@ msgstr "Elementul înlocuit „%s” nu a putut fi eliminat și a fost păstrat 
 #: src/atbcmder/ui/main_window.py:2463
 msgid "Cannot copy into search results. Choose a real folder as the target."
 msgstr "Nu se poate copia în rezultatele căutării. Alegeți un dosar real ca destinație."
+
+#: src/atbcmder/ui/editor/window.py:1213
+msgid "%s [read-only: undecodable bytes]"
+msgstr "%s [doar citire: octeți care nu pot fi decodați]"
+
+#: src/atbcmder/ui/editor/window.py:562
+msgid ""
+"'%(name)s' contains bytes that cannot be decoded as %(encoding)s"
+", so saving would replace them with '�' and damage the file.\n\n"
+"Use Reopen with Encoding to open it with the correct encoding."
+msgstr ""
+"„%(name)s” conține octeți care nu pot fi decodați ca %(encoding)"
+"s. La salvare ar fi înlocuiți cu „�”, iar fișierul s-ar deterior"
+"a.\n\nFolosiți „Redeschideți cu codificare” pentru a-l deschide "
+"cu codificarea corectă."
+
+#: src/atbcmder/ui/editor/window.py:735
+msgid ""
+"'%(name)s' is %(size).1f MB. Opening it in the editor may take a"
+" long time and use a lot of memory.\n\nOpen it anyway?"
+msgstr ""
+"„%(name)s” are %(size).1f MB. Deschiderea în editor poate dura m"
+"ult și poate folosi multă memorie.\n\nÎl deschideți totuși?"
+
+#: src/atbcmder/ui/diff_viewer.py:1023
+msgid ""
+"'%s' contains bytes that cannot be decoded as %s. Saving is bloc"
+"ked to prevent data loss."
+msgstr ""
+"„%s” conține octeți care nu pot fi decodați ca %s. Salvarea este"
+" blocată pentru a preveni pierderea datelor."
+
+#: src/atbcmder/ui/editor/window.py:734
+msgid "Large File"
+msgstr "Fișier mare"
+
+#: src/atbcmder/ui/diff_viewer.py:740
+msgid ""
+"Warning: %s contains bytes that cannot be decoded. Read-only pro"
+"tection enabled."
+msgstr ""
+"Atenție: „%s” conține octeți care nu pot fi decodați. Protecția "
+"doar-citire este activată."

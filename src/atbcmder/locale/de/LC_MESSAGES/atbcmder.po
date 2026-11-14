@@ -405,7 +405,7 @@ msgstr "&Miniaturansicht"
 
 #: src/atbcmder/ui/main_window.py:1971
 msgid "&Tools"
-msgstr "&Werkzeuge"
+msgstr "&Tools"
 
 #: src/atbcmder/ui/editor/window.py:199
 #: src/atbcmder/ui/editor/window.py:1057
@@ -13344,7 +13344,7 @@ msgstr "ToolbarRestoreDefault"
 #: src/atbcmder/ui/options/page_viewer.py:16
 #: src/atbcmder/ui/options/page_editor.py:17
 msgid "Tools"
-msgstr "Werkzeuge"
+msgstr "Tools"
 
 #: src/atbcmder/ui/options/page_toolbar.py:206
 msgid "Tooltip"

@@ -107,10 +107,9 @@ for _mac, _pc, _de in [
         DE[_src] = _de.format(_keys)
 
 # Identical de entries that were genuinely untranslated English. The other identical
-# entries are command identifiers, units, product names or words German shares with English.
+# entries are command identifiers, units, product names or words German shares with English
+# ("Tools" / "&Tools" stay as upstream Double Commander German has them; see test_tools_menu_i18n).
 DE.update({
-    "&Tools": "&Werkzeuge",
-    "Tools": "Werkzeuge",
     "Log": "Protokoll",
     "Mark": "Markieren",
     "Top": "Oben",

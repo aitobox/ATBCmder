@@ -28,13 +28,16 @@ PYTHONPATH=src conda run -n ATBCmder python -m atbcmder.main
 ## How to Test
 
 ```bash
-# Run all tests:
-PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/
+# Run all tests (Qt needs the offscreen platform when no display is attached):
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/ -q
 
 # Single file:
 PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 
-# All 33 test files pass (1 pre-existing failure: test_tab_panel_focus_navigation)
+# Lint gate used by CI:
+conda run -n ATBCmder ruff check src
+
+# ~440 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
 ```
 
 ## Project Structure
@@ -71,24 +74,37 @@ ATBCmder/
 
 ## Port Status (Gap Analysis Summary)
 
-**40 functional domains evaluated, in 3 categories:**
+_Last verified against the source tree on 2026-11-13 (issue #206). The `## Status` lines in
+`docs/tasks/*.md` predate most of this work and are not authoritative; check the code first._
 
-### ✅ Fully Ported (27)
-File panel, tabs, fs model, file ops (copy/move/delete/rename), directory watcher, config, hotkeys, archive VFS (read), archive pack/unpack, search dialog, sync directories, file split/combine, checksum, multi-rename, file viewer, file editor, properties dialog, logging, drag & drop, clipboard, sorting, filtering, panel/tab/keyboard/sorting/layout/history commands.
+### ✅ Ported
+- **Core panels**: file panel, tabs, fs model, file ops (copy/move/delete/rename, trash),
+  directory watcher, config, sorting, filtering, drag & drop, clipboard, properties, logging.
+- **Former task files now implemented**: 01 network VFS (`vfs/`: FTP, SFTP, Samba, WebDAV,
+  Google Drive, Dropbox, connection manager), 02 elevation (`core/elevation.py`,
+  `core/elevated_helper.py`), 03 file diff (`core/differ.py`, `ui/diff_viewer.py`),
+  06 DSX search plugins (`plugins/dsx/`), 07 hotkey editor (`ui/options/page_hotkeys.py`),
+  08 toolbar editor (`ui/options/page_toolbar.py`), 09 i18n (`core/i18n.py`, 31 catalogs in
+  `locale/`), 10 thumbnails (`core/thumbnail_manager.py`, `ui/thumbnail_view.py`),
+  11 file associations (`core/file_associations.py`), 13 compare by content
+  (`cm_CompareContents`), 14 terminal (`ui/terminal_widget.py`), 16 tree view (`ui/tree_view.py`),
+  17 directory history (`core/navigation_history.py`), 19 embedded command line (`MainWindow.cmd_edit`),
+  20 help (`core/commands/help_commands.py`), 21 CLI arguments (`core/cli.py`).
+- **Also ported**: archive VFS and pack/unpack, search, sync dirs, split/combine, checksum,
+  multi-rename, viewer/editor. **ATBCmder-only**: image editor, system tools (clean,
+  uninstall, disk analyze, status), semantic filter, licensing.
 
-### 🔴 High Priority — Not Implemented (4)
-| Task | File | Description |
-|------|------|-------------|
-| 01 | `tasks/01_network_vfs.md` | FTP/SFTP/Samba/WebDAV VFS |
-| 02 | `tasks/02_elevation.md` | sudo/pkexec/UAC privileged ops |
-| 03 | `tasks/03_file_diff.md` | Built-in side-by-side file diff |
-| 04 | `tasks/04_complete_command_system.md` | All ~230 cm_* commands |
+### 🟡 Partial
+| Task | Gap |
+|------|-----|
+| 04 command system | 579 `cm_*` commands registered, 286 bound to handlers, 293 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
+| 05 Lua scripting | Engine exists in `scripting/`; no UI entry point (`cm_ScriptManager` is a stub) and the sandbox/timeout need hardening (#207). |
+| 15 custom columns | `core/column_manager.py` exists; user-configurable column visibility and order is epic #214. |
+| 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |
+| 22–30 menu/command groups | Mixed; many listed commands are among the stubs above. Per-command tables are in each task file. |
 
-### 🟡 Medium Priority — Not Implemented (9)
-05-Lua scripting, 06-DSX search plugins, 07-hotkey editor, 08-toolbar editor, 09-i18n, 10-thumbnails, 11-file associations, 12-disk benchmark, 13-compare by content.
-
-### 🟢 Low Priority — Not Implemented (8)
-14-terminal emulator, 15-custom columns, 16-tree view, 17-focus history, 18-path autocomplete, 19-embedded command line, 20-help system, 21-CLI arguments.
+### 🔴 Not Implemented
+- 12 disk benchmark (`cm_DiskBenchmark` is a stub).
 
 ## Task Implementation Pattern
 
@@ -155,5 +171,5 @@ This is a port, not a redesign. When implementing a Pascal feature:
 2. Match the behavior, not the implementation language.
 3. Use idiomatic Python + Qt patterns, not transliterated Pascal.
 4. Add tests alongside implementation.
-5. **i18n is Mandatory**: For all new features, wrap 100% of UI control text (buttons, menus, tooltips, dialogs) in `tr()`/`safe_tr()` and provide vivid, accurate, and idiomatic translations (所有控件文字均须实现形象准确的地道翻译，严禁生硬机翻或中英混杂). Always implement `retranslate_ui`.
+5. **i18n is Mandatory**: For all new features, wrap 100% of UI control text (buttons, menus, tooltips, dialogs) in `tr()`/`safe_tr()` and provide vivid, accurate, and idiomatic translations (所有控件文字均须实现形象准确的地道翻译，严禁生硬机翻或中英混杂). Always implement `retranslate_ui`. After adding strings, run `PYTHONPATH=src:. conda run -n ATBCmder python -m scripts.sync_catalogs` to regenerate `atbcmder.pot` and add the new msgids to every catalog (it never drops existing translations).
 6. **Be Comprehensive, Not Lazy**: Anticipate problems before the user finds them. Handle name conflicts, missing permissions, and empty states proactively. Don't wait for explicit instructions to write robust code.

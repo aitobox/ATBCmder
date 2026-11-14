@@ -15447,3 +15447,27 @@ msgstr ""
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Un script veut exécuter cette commande :\n\n%s\n\nAutoriser son exécution ?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Autoriser la commande du script ?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Les scripts Lua sont indisponibles : le paquet « lupa » n'est pas installé."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "Le script a échoué : %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "Le script a été annulé."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "Le script a été arrêté après %s secondes d'exécution."

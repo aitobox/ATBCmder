@@ -15407,3 +15407,27 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Un script vol executar aquesta ordre:\n\n%s\n\nVoleu permetre-ho?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Voleu permetre l'ordre de l'script?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Els scripts Lua no estan disponibles: el paquet 'lupa' no està instal·lat."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "L'script ha fallat: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "S'ha cancel·lat l'script."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "S'ha aturat l'script després d'executar-se durant %s segons."

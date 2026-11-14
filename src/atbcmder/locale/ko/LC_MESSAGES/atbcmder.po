@@ -14863,3 +14863,27 @@ msgstr ""
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "스크립트가 다음 명령을 실행하려고 합니다:\n\n%s\n\n실행을 허용하시겠습니까?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "스크립트 명령을 허용하시겠습니까?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Lua 스크립트를 사용할 수 없습니다: 'lupa' 패키지가 설치되어 있지 않습니다."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "스크립트 실행 실패: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "스크립트가 취소되었습니다."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "스크립트가 %s초 동안 실행된 후 중지되었습니다."

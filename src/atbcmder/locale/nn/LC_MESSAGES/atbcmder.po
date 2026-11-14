@@ -15241,3 +15241,27 @@ msgstr ""
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
 msgstr ""
+
+#: src/atbcmder/scripting/script_runner.py:29
+msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
+msgstr "Eit skript vil køyre denne kommandoen:\n\n%s\n\nVil du tillate det?"
+
+#: src/atbcmder/scripting/script_runner.py:28
+msgid "Allow Script Command?"
+msgstr "Tillate skriptkommando?"
+
+#: src/atbcmder/scripting/script_runner.py:115
+msgid "Lua scripting is unavailable: the 'lupa' package is not installed."
+msgstr "Lua-skripting er ikkje tilgjengeleg: pakken «lupa» er ikkje installert."
+
+#: src/atbcmder/scripting/script_runner.py:117
+msgid "The script failed: %s"
+msgstr "Skriptet mislukkast: %s"
+
+#: src/atbcmder/scripting/script_runner.py:113
+msgid "The script was cancelled."
+msgstr "Skriptet vart avbrote."
+
+#: src/atbcmder/scripting/script_runner.py:110
+msgid "The script was stopped after running for %s seconds."
+msgstr "Skriptet vart stoppa etter å ha køyrt i %s sekund."

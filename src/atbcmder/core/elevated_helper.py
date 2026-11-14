@@ -98,10 +98,12 @@ def _prepare_target(src: str, target: str, overwrite: bool) -> bool:
 
     Raises :class:`_Conflict` unless *overwrite*.  When overwriting, a directory
     onto a directory is merged (returns True) and a regular file onto a regular
-    file is replaced in place; a type mismatch, a symlink source or a symlink
-    target is removed first, so a failed transfer never destroys a same-type
-    destination up front.  Callers must have ruled out ``src``/``target``
-    identity and overlap.
+    file is replaced in place; a symlink source, a symlink target or a directory
+    onto a non-directory removes the target first, so a failed transfer never
+    destroys a same-type destination up front.  A non-directory onto a real
+    directory is refused (``EISDIR``): the directory is never removed to make
+    room for a file.  Callers must have ruled out ``src``/``target`` identity
+    and overlap.
     """
     if not os.path.lexists(target):
         return False
@@ -109,6 +111,8 @@ def _prepare_target(src: str, target: str, overwrite: bool) -> bool:
         raise _Conflict(target)
     if _is_real_dir(src) and _is_real_dir(target):
         return True
+    if _is_real_dir(target):
+        raise OSError(errno.EISDIR, "Cannot overwrite a directory with a non-directory", target)
     if (not os.path.islink(src) and not _is_real_dir(src)
             and not os.path.islink(target) and not _is_real_dir(target)):
         return False

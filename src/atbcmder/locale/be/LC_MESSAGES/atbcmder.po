@@ -15350,3 +15350,42 @@ msgstr "Скрыпт спынены пасля %s с працы."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "не ўдалося перайменаваць"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Не ўдаецца атрымаць спіс аддаленай папкі «%s»: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "Немагчыма перазапісаць «%s», які не з'яўляецца папкай, папкай «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "Немагчыма замяніць «%s»: не ўдалося адкласці наяўны элемент"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "Папка не пустая: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Прапушчаны спецыяльны файл: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Прапушчана сімвальная спасылка на папку: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Прапушчана сімвальная спасылка: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "Наяўны элемент «%s» захаваны як «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Заменены элемент «%s» не ўдалося выдаліць, ён захаваны як «%s»"

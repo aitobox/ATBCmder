@@ -15435,3 +15435,42 @@ msgstr "S'ha aturat l'script després d'executar-se durant %s segons."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "no s'ha pogut canviar el nom"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "No es pot llistar la carpeta remota «%s»: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "No es pot sobreescriure «%s», que no és una carpeta, amb la carpeta «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "No es pot substituir «%s»: no s'ha pogut apartar l'element existent"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "La carpeta no és buida: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "S'ha omès el fitxer especial: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "S'ha omès l'enllaç simbòlic a una carpeta: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "S'ha omès l'enllaç simbòlic: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "L'element existent «%s» s'ha conservat com a «%s»"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "L'element substituït «%s» no s'ha pogut eliminar i s'ha conservat com a «%s»"

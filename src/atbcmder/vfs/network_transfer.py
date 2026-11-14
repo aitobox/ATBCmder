@@ -20,7 +20,7 @@ from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.vfs.session_cache import VFSSessionCache
-from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS
+from atbcmder.vfs.base_network import parse_vfs_url, BaseNetworkVFS, RemoteEntry
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
 from atbcmder.vfs.remote_names import is_safe_remote_name, safe_local_child
 
@@ -181,13 +181,13 @@ class NetworkTransferWorker(BaseTransferWorker):
             stat_info = vfs.stat(path)
             if not stat_info:
                 return 0, 0
-            if stat_info.is_dir:
+            if stat_info.is_dir and not stat_info.is_link:
                 entries = vfs.listdir(path)
                 for entry in entries:
                     if not is_safe_remote_name(entry.name):
                         continue
                     child_path = path.rstrip('/') + '/' + entry.name
-                    if entry.is_dir:
+                    if entry.is_dir and not entry.is_link:
                         f, b = self._scan_vfs_recursive(vfs, child_path)
                         total_files += f
                         total_bytes += b
@@ -591,103 +591,141 @@ class NetworkTransferWorker(BaseTransferWorker):
         dest = os.path.join(dest_dir, name)
         self._copy_or_move_vfs_to_local_recursive(vfs, src_path, dest, self._move)
 
-    def _copy_or_move_vfs_to_local_recursive(self, vfs: BaseNetworkVFS, src_path: str, dest: str, is_move: bool):
+    def _copy_or_move_vfs_to_local_recursive(
+        self, vfs: BaseNetworkVFS, src_path: str, dest: str, is_move: bool
+    ) -> bool:
+        """Copy or move one remote entry; True only when it transferred completely."""
         if self._check_pause_and_cancel():
-            return
+            return False
 
         stat_info = vfs.stat(src_path)
         if not stat_info:
             self._errors.append(f"Cannot stat VFS path: {src_path}")
-            return
+            return False
+
+        if stat_info.is_dir and stat_info.is_link:
+            self._report_dir_link(src_path)
+            return False
 
         if stat_info.is_dir:
             try:
                 os.makedirs(dest, exist_ok=True)
             except OSError as e:
                 self._errors.append(f"Failed to create directory {dest}: {e}")
-                return
-                
-            entries = vfs.listdir(src_path)
+                return False
+
+            entries = self._list_vfs_dir(vfs, src_path)
+            if entries is None:
+                return False
+            complete = True
             for entry in entries:
                 if entry.name in ('.', '..'):
                     continue
                 child_dest = safe_local_child(dest, entry.name)
                 if child_dest is None:
                     self._report_unsafe_name(src_path, entry.name)
+                    complete = False
                     continue
                 child_src = src_path.rstrip('/') + '/' + entry.name
-                self._copy_or_move_vfs_to_local_recursive(vfs, child_src, child_dest, is_move)
-            if is_move and not self._cancelled:
-                if not vfs.rmdir(src_path):
-                    self._errors.append(f"Failed to rmdir: {src_path}")
-        else:
-            if os.path.exists(dest):
-                res, new_dest = self._handle_conflict(src_path, dest, src_vfs=vfs)
-                if res == "cancel":
-                    self.cancel()
-                    return
-                if res == "skip":
-                    self._files_copied += 1
-                    self._bytes_copied += max(0, stat_info.size)
-                    return
-                if res == "new":
-                    dest = new_dest
-                else:
-                    # overwrite: files are replaced atomically after a successful
-                    # download (see below); only a directory target is removed up front.
-                    try:
-                        if os.path.isdir(dest) and not os.path.islink(dest):
-                            shutil.rmtree(dest)
-                    except OSError as e:
-                        self._errors.append(f"Failed to overwrite {dest}: {e}")
-                        return
+                if not self._copy_or_move_vfs_to_local_recursive(vfs, child_src, child_dest, is_move):
+                    complete = False
+            if self._cancelled:
+                return False
+            # A move removes the source folder only when every child arrived.
+            if is_move and complete and not vfs.rmdir(src_path):
+                self._errors.append(f"Failed to rmdir: {src_path}")
+                return False
+            return complete
 
-            initial_bytes = self._bytes_copied
-
-            def _dl_cb(transferred: int, total: int) -> None:
-                if self._check_pause_and_cancel():
-                    raise VFSTransferCancelledError("Transfer cancelled")
-                self._bytes_copied = initial_bytes + transferred
-                self._emit_detailed_progress(src_path)
-
-            self._emit_detailed_progress(src_path)
-            # Download to a sibling temp file so an existing destination survives failure.
-            final_dest = dest
-            dest = os.path.join(
-                os.path.dirname(final_dest) or ".",
-                f".{os.path.basename(final_dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
-            )
-            try:
-                success = vfs.download(src_path, dest, progress_callback=_dl_cb)
-            except VFSTransferCancelledError:
-                success = False
-            except TypeError:
-                success = vfs.download(src_path, dest)
-            except Exception:
-                self._discard_temp(dest)
-                raise
-            if success and not self._cancelled:
-                try:
-                    os.replace(dest, final_dest)
-                except OSError as e:
-                    self._errors.append(f"Failed to overwrite {final_dest}: {e}")
-                    success = False
-            self._discard_temp(dest)
-            dest = final_dest
-            if success and not self._cancelled:
-
+        if os.path.exists(dest):
+            if os.path.isdir(dest) and not os.path.islink(dest):
+                self._report_type_mismatch(dest, src_path)
+                return False
+            res, new_dest = self._handle_conflict(src_path, dest, src_vfs=vfs)
+            if res == "cancel":
+                self.cancel()
+                return False
+            if res == "skip":
                 self._files_copied += 1
-                self._bytes_copied = initial_bytes + max(0, stat_info.size)
-                self._emit_detailed_progress(src_path)
-                if is_move:
-                    if not vfs.remove(src_path):
-                        self._errors.append(f"Failed to remove source: {src_path}")
-            elif not success and not self._cancelled:
-                self._errors.append(safe_tr("Failed to download remote file: %s", src_path))
+                self._bytes_copied += max(0, stat_info.size)
+                return False
+            if res == "new":
+                dest = new_dest
+            # overwrite: the file is replaced atomically after a successful download.
+
+        initial_bytes = self._bytes_copied
+
+        def _dl_cb(transferred: int, total: int) -> None:
+            if self._check_pause_and_cancel():
+                raise VFSTransferCancelledError("Transfer cancelled")
+            self._bytes_copied = initial_bytes + transferred
+            self._emit_detailed_progress(src_path)
+
+        self._emit_detailed_progress(src_path)
+        # Download to a sibling temp file so an existing destination survives failure.
+        final_dest = dest
+        dest = os.path.join(
+            os.path.dirname(final_dest) or ".",
+            f".{os.path.basename(final_dest)}.{uuid.uuid4().hex[:8]}.atbtmp",
+        )
+        try:
+            success = vfs.download(src_path, dest, progress_callback=_dl_cb)
+        except VFSTransferCancelledError:
+            success = False
+        except TypeError:
+            success = vfs.download(src_path, dest)
+        except Exception:
+            self._discard_temp(dest)
+            raise
+        if success and not self._cancelled:
+            try:
+                os.replace(dest, final_dest)
+            except OSError as e:
+                self._errors.append(f"Failed to overwrite {final_dest}: {e}")
+                success = False
+        self._discard_temp(dest)
+        if success and not self._cancelled:
+            self._files_copied += 1
+            self._bytes_copied = initial_bytes + max(0, stat_info.size)
+            self._emit_detailed_progress(src_path)
+            # A remote link is downloaded as its content; remove() drops the link itself.
+            if is_move and not vfs.remove(src_path):
+                self._errors.append(f"Failed to remove source: {src_path}")
+                return False
+            return True
+        if not success and not self._cancelled:
+            self._errors.append(safe_tr("Failed to download remote file: %s", src_path))
+        return False
 
     def _report_unsafe_name(self, parent: str, name: str) -> None:
         """Record a remote entry skipped because its name would escape the destination."""
         self._errors.append(safe_tr("Skipped unsafe remote name: %s", f"{parent.rstrip('/')}/{name!r}"))
+
+    def _report_dir_link(self, path: str) -> None:
+        """Record a symbolic link to a folder that was skipped instead of followed."""
+        self._errors.append(safe_tr("Skipped symbolic link to a folder: %s", path))
+
+    def _report_type_mismatch(self, dest: str, src: str) -> None:
+        """Record a non-directory that would have replaced an existing directory."""
+        self._errors.append(safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src))
+
+    def _list_vfs_dir(self, vfs: BaseNetworkVFS, path: str) -> list[RemoteEntry] | None:
+        """List a remote folder, or record an error and return None when listing failed.
+
+        Backends return ``[]`` on failure and set ``last_error``; a failed listing
+        must never look like an empty folder that is then removed.
+        """
+        vfs.last_error = ""
+        try:
+            entries = vfs.listdir(path)
+        except Exception as e:
+            self._errors.append(safe_tr("Cannot list remote folder '%s': %s", path, e))
+            return None
+        error = getattr(vfs, "last_error", "")
+        if error:
+            self._errors.append(safe_tr("Cannot list remote folder '%s': %s", path, error))
+            return None
+        return entries
 
     @staticmethod
     def _discard_temp(path: str) -> None:
@@ -766,101 +804,134 @@ class NetworkTransferWorker(BaseTransferWorker):
         dest_path = dest_dir.rstrip('/') + '/' + name
         self._copy_or_move_local_to_vfs_recursive(src, vfs, dest_path, self._move)
 
-    def _remove_vfs_recursive(self, vfs: BaseNetworkVFS, path: str):
+    def _remove_vfs_recursive(self, vfs: BaseNetworkVFS, path: str) -> bool:
+        """Remove a remote entry; a symbolic link is removed itself, never its target."""
         stat_info = vfs.stat(path)
         if not stat_info:
-            return
-        if stat_info.is_dir:
-            entries = vfs.listdir(path)
+            return False
+        if stat_info.is_dir and not stat_info.is_link:
+            entries = self._list_vfs_dir(vfs, path)
+            if entries is None:
+                return False
+            ok = True
             for entry in entries:
+                if entry.name in ('.', '..'):
+                    continue
                 if not is_safe_remote_name(entry.name):
+                    ok = False
                     continue
                 child_path = path.rstrip('/') + '/' + entry.name
-                self._remove_vfs_recursive(vfs, child_path)
-            vfs.rmdir(path)
-        else:
-            vfs.remove(path)
+                if not self._remove_vfs_recursive(vfs, child_path):
+                    ok = False
+            return ok and bool(vfs.rmdir(path))
+        return bool(vfs.remove(path))
 
-    def _copy_or_move_local_to_vfs_recursive(self, src: str, vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
+    def _copy_or_move_local_to_vfs_recursive(
+        self, src: str, vfs: BaseNetworkVFS, dest_path: str, is_move: bool
+    ) -> bool:
+        """Copy or move one local entry; True only when it transferred completely."""
         if self._check_pause_and_cancel():
-            return
+            return False
         replace_existing = False
 
-        if os.path.isdir(src):
-            if not self._vfs_exists(vfs, dest_path):
+        if os.path.islink(src):
+            # Remote servers cannot store links: a link to a file is uploaded as its
+            # content (a move unlinks only the link); anything else is never followed.
+            if os.path.isdir(src) or not os.path.isfile(src):
+                self._errors.append(safe_tr("Skipped symbolic link: %s", src))
+                return False
+        elif os.path.isdir(src):
+            dest_stat = vfs.stat(dest_path)
+            if dest_stat is None:
                 if not vfs.mkdir(dest_path):
                     self._errors.append(f"Failed to create VFS directory: {dest_path}")
-                    return
-                
+                    return False
+            elif not dest_stat.is_dir:
+                self._errors.append(
+                    safe_tr("Cannot overwrite non-directory '%s' with directory '%s'", dest_path, src)
+                )
+                return False
+
             try:
                 entries = list(os.scandir(src))
             except OSError as e:
                 self._errors.append(f"{src}: {e}")
-                return
-                
+                return False
+
+            complete = True
             for entry in entries:
                 if self._check_pause_and_cancel():
-                    return
-                child_src = entry.path
+                    return False
                 child_dest = dest_path.rstrip('/') + '/' + entry.name
-                self._copy_or_move_local_to_vfs_recursive(child_src, vfs, child_dest, is_move)
-            if is_move and not self._cancelled:
+                if not self._copy_or_move_local_to_vfs_recursive(entry.path, vfs, child_dest, is_move):
+                    complete = False
+            if self._cancelled:
+                return False
+            # A move removes the source folder only when every child arrived.
+            if is_move and complete:
                 try:
                     os.rmdir(src)
                 except OSError as e:
                     self._errors.append(f"Failed to rmdir local {src}: {e}")
-        elif os.path.isfile(src):
-            if self._vfs_exists(vfs, dest_path):
-                res, new_dest = self._handle_conflict(src, dest_path, dest_vfs=vfs)
-                if res == "cancel":
-                    self.cancel()
-                    return
-                if res == "skip":
-                    self._files_copied += 1
-                    try:
-                        self._bytes_copied += os.path.getsize(src)
-                    except OSError:
-                        pass
-                    return
-                if res == "new":
-                    dest_path = new_dest
-                else:
-                    # overwrite: a remote directory is removed; a remote file is only
-                    # replaced once the new upload is complete (see _upload_replacing).
-                    stat_info = vfs.stat(dest_path)
-                    if stat_info and stat_info.is_dir:
-                        self._remove_vfs_recursive(vfs, dest_path)
-                    else:
-                        replace_existing = True
+                    return False
+            return complete
+        elif not os.path.isfile(src):
+            self._errors.append(safe_tr("Skipped special file: %s", src))
+            return False
 
-            initial_bytes = self._bytes_copied
-            src_size = 0
-            try:
-                src_size = os.path.getsize(src)
-            except OSError:
-                pass
-
-            def _ul_cb(transferred: int, total: int) -> None:
-                if self._check_pause_and_cancel():
-                    raise VFSTransferCancelledError("Transfer cancelled")
-                self._bytes_copied = initial_bytes + transferred
-                self._emit_detailed_progress(src)
-
-            self._emit_detailed_progress(src)
-            success, upload_error = self._upload_replacing(vfs, src, dest_path, _ul_cb, replace_existing)
-            if success and not self._cancelled:
-
+        dest_stat = vfs.stat(dest_path)
+        if dest_stat is not None:
+            if dest_stat.is_dir and not dest_stat.is_link:
+                self._report_type_mismatch(dest_path, src)
+                return False
+            res, new_dest = self._handle_conflict(src, dest_path, dest_vfs=vfs)
+            if res == "cancel":
+                self.cancel()
+                return False
+            if res == "skip":
                 self._files_copied += 1
-                self._bytes_copied = initial_bytes + src_size
-                self._emit_detailed_progress(src)
+                try:
+                    self._bytes_copied += os.path.getsize(src)
+                except OSError:
+                    pass
+                return False
+            if res == "new":
+                dest_path = new_dest
+            else:
+                # overwrite: the remote file (or link) is only replaced once the
+                # new upload is complete (see _upload_replacing).
+                replace_existing = True
 
-                if is_move:
-                    try:
-                        os.unlink(src)
-                    except OSError as e:
-                        self._errors.append(f"Failed to unlink {src}: {e}")
-            elif not success and not self._cancelled:
-                self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
+        initial_bytes = self._bytes_copied
+        src_size = 0
+        try:
+            src_size = os.path.getsize(src)
+        except OSError:
+            pass
+
+        def _ul_cb(transferred: int, total: int) -> None:
+            if self._check_pause_and_cancel():
+                raise VFSTransferCancelledError("Transfer cancelled")
+            self._bytes_copied = initial_bytes + transferred
+            self._emit_detailed_progress(src)
+
+        self._emit_detailed_progress(src)
+        success, upload_error = self._upload_replacing(vfs, src, dest_path, _ul_cb, replace_existing)
+        if success and not self._cancelled:
+            self._files_copied += 1
+            self._bytes_copied = initial_bytes + src_size
+            self._emit_detailed_progress(src)
+
+            if is_move:
+                try:
+                    os.unlink(src)
+                except OSError as e:
+                    self._errors.append(f"Failed to unlink {src}: {e}")
+                    return False
+            return True
+        if not success and not self._cancelled:
+            self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
+        return False
 
     def _transfer_vfs_to_vfs(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_dir: str):
         name = src_path.rstrip('/').split('/')[-1]
@@ -876,147 +947,217 @@ class NetworkTransferWorker(BaseTransferWorker):
             return
 
         if src_vfs is dest_vfs and self._move:
-            if self._vfs_exists(dest_vfs, dest_path):
-                res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=src_vfs, dest_vfs=dest_vfs)
-                if res == "cancel":
-                    self.cancel()
-                    return
-                if res == "skip":
-                    f, b = self._scan_vfs_recursive(src_vfs, src_path)
-                    self._files_copied += f
-                    self._bytes_copied += b
-                    return
-                if res == "new":
-                    dest_path = new_dest
-                elif res == "overwrite":
-                    stat_info = dest_vfs.stat(dest_path)
-                    if stat_info and stat_info.is_dir:
-                        self._remove_vfs_recursive(dest_vfs, dest_path)
-                    else:
-                        dest_vfs.remove(dest_path)
-
-            self._emit_detailed_progress(src_path)
-            success = src_vfs.rename(src_path, dest_path)
-            if success and not self._cancelled:
-                f, b = self._scan_vfs_recursive(src_vfs, dest_path)
-                self._files_copied += f
-                self._bytes_copied += b
-                self._emit_detailed_progress(src_path)
-            elif not success:
-                self._errors.append(f"Failed to rename {src_path} to {dest_path}")
+            self._move_within_vfs(src_vfs, src_path, dest_path)
         else:
             self._copy_or_move_vfs_to_vfs_recursive(src_vfs, src_path, dest_vfs, dest_path, self._move)
 
-    def _copy_or_move_vfs_to_vfs_recursive(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_path: str, is_move: bool):
-        if self._check_pause_and_cancel():
+    def _move_within_vfs(self, vfs: BaseNetworkVFS, src_path: str, dest_path: str) -> None:
+        """Move by server-side rename; an overwritten target is deleted only afterwards."""
+        aside: str | None = None
+        dst_stat = vfs.stat(dest_path)
+        if dst_stat is not None:
+            src_stat = vfs.stat(src_path)
+            if src_stat is None:
+                self._errors.append(f"Cannot stat source VFS path: {src_path}")
+                return
+            src_is_dir = src_stat.is_dir and not src_stat.is_link
+            dst_is_dir = dst_stat.is_dir and not dst_stat.is_link
+            if dst_is_dir and not src_is_dir:
+                self._report_type_mismatch(dest_path, src_path)
+                return
+            if src_is_dir and not dst_is_dir:
+                self._errors.append(
+                    safe_tr("Cannot overwrite non-directory '%s' with directory '%s'", dest_path, src_path)
+                )
+                return
+            res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=vfs, dest_vfs=vfs)
+            if res == "cancel":
+                self.cancel()
+                return
+            if res == "skip":
+                f, b = self._scan_vfs_recursive(vfs, src_path)
+                self._files_copied += f
+                self._bytes_copied += b
+                return
+            if res == "new":
+                dest_path = new_dest
+            else:
+                # overwrite: park the target under a hidden name until the rename succeeded.
+                parent, _, base = dest_path.rstrip('/').rpartition('/')
+                aside = f"{parent}/.{base}.{uuid.uuid4().hex[:8]}.atbold"
+                try:
+                    parked = bool(vfs.rename(dest_path, aside))
+                except Exception:
+                    parked = False
+                if not parked:
+                    self._errors.append(
+                        safe_tr("Cannot replace '%s': the existing item could not be moved aside", dest_path)
+                    )
+                    return
+
+        self._emit_detailed_progress(src_path)
+        try:
+            success = bool(vfs.rename(src_path, dest_path))
+        except Exception:
+            success = False
+        if not success:
+            self._errors.append(f"Failed to rename {src_path} to {dest_path}")
+            if aside is not None:
+                try:
+                    restored = bool(vfs.rename(aside, dest_path))
+                except Exception:
+                    restored = False
+                if not restored:
+                    self._errors.append(safe_tr("The existing item '%s' was kept as '%s'", dest_path, aside))
             return
+        if aside is not None and not self._remove_vfs_recursive(vfs, aside):
+            self._errors.append(safe_tr("The replaced item '%s' could not be removed and was kept as '%s'", dest_path, aside))
+        if not self._cancelled:
+            f, b = self._scan_vfs_recursive(vfs, dest_path)
+            self._files_copied += f
+            self._bytes_copied += b
+            self._emit_detailed_progress(src_path)
+
+    def _copy_or_move_vfs_to_vfs_recursive(
+        self,
+        src_vfs: BaseNetworkVFS,
+        src_path: str,
+        dest_vfs: BaseNetworkVFS,
+        dest_path: str,
+        is_move: bool,
+    ) -> bool:
+        """Copy or move one remote entry to another VFS; True only when complete."""
+        if self._check_pause_and_cancel():
+            return False
         replace_existing = False
 
         stat_info = src_vfs.stat(src_path)
         if not stat_info:
             self._errors.append(f"Cannot stat source VFS path: {src_path}")
-            return
+            return False
+
+        if stat_info.is_dir and stat_info.is_link:
+            self._report_dir_link(src_path)
+            return False
 
         if stat_info.is_dir:
-            if not self._vfs_exists(dest_vfs, dest_path):
+            dest_stat = dest_vfs.stat(dest_path)
+            if dest_stat is None:
                 if not dest_vfs.mkdir(dest_path):
                     self._errors.append(f"Failed to create VFS directory: {dest_path}")
-                    return
-            entries = src_vfs.listdir(src_path)
+                    return False
+            elif not dest_stat.is_dir:
+                self._errors.append(
+                    safe_tr("Cannot overwrite non-directory '%s' with directory '%s'", dest_path, src_path)
+                )
+                return False
+            entries = self._list_vfs_dir(src_vfs, src_path)
+            if entries is None:
+                return False
+            complete = True
             for entry in entries:
                 if entry.name in ('.', '..'):
                     continue
                 if not is_safe_remote_name(entry.name):
                     self._report_unsafe_name(src_path, entry.name)
+                    complete = False
                     continue
                 child_src = src_path.rstrip('/') + '/' + entry.name
                 child_dest = dest_path.rstrip('/') + '/' + entry.name
-                self._copy_or_move_vfs_to_vfs_recursive(src_vfs, child_src, dest_vfs, child_dest, is_move)
-            if is_move and not self._cancelled:
-                if not src_vfs.rmdir(src_path):
-                    self._errors.append(f"Failed to rmdir source VFS path: {src_path}")
-        else:
-            if self._vfs_exists(dest_vfs, dest_path):
-                res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=src_vfs, dest_vfs=dest_vfs)
-                if res == "cancel":
-                    self.cancel()
-                    return
-                if res == "skip":
-                    self._files_copied += 1
-                    self._bytes_copied += max(0, stat_info.size)
-                    return
-                if res == "new":
-                    dest_path = new_dest
-                else:
-                    # overwrite: a remote directory is removed; a remote file is only
-                    # replaced once the new upload is complete (see _upload_replacing).
-                    dst_stat = dest_vfs.stat(dest_path)
-                    if dst_stat and dst_stat.is_dir:
-                        self._remove_vfs_recursive(dest_vfs, dest_path)
-                    else:
-                        replace_existing = True
+                if not self._copy_or_move_vfs_to_vfs_recursive(src_vfs, child_src, dest_vfs, child_dest, is_move):
+                    complete = False
+            if self._cancelled:
+                return False
+            # A move removes the source folder only when every child arrived.
+            if is_move and complete and not src_vfs.rmdir(src_path):
+                self._errors.append(f"Failed to rmdir source VFS path: {src_path}")
+                return False
+            return complete
 
-            # Download to temp, upload to dest
+        dst_stat = dest_vfs.stat(dest_path)
+        if dst_stat is not None:
+            if dst_stat.is_dir and not dst_stat.is_link:
+                self._report_type_mismatch(dest_path, src_path)
+                return False
+            res, new_dest = self._handle_conflict(src_path, dest_path, src_vfs=src_vfs, dest_vfs=dest_vfs)
+            if res == "cancel":
+                self.cancel()
+                return False
+            if res == "skip":
+                self._files_copied += 1
+                self._bytes_copied += max(0, stat_info.size)
+                return False
+            if res == "new":
+                dest_path = new_dest
+            else:
+                # overwrite: the remote file (or link) is only replaced once the
+                # new upload is complete (see _upload_replacing).
+                replace_existing = True
+
+        # Download to temp, upload to dest
+        self._emit_detailed_progress(src_path)
+        tmp_dir = Config().get("network", "temp_dir", default=None)
+        if not tmp_dir:
+            tmp_dir = tempfile.gettempdir()
+        try:
+            os.makedirs(tmp_dir, exist_ok=True)
+        except OSError as e:
+            self._errors.append(f"Failed to create temp dir {tmp_dir}: {e}")
+            return False
+
+        with tempfile.NamedTemporaryFile(delete=False, dir=tmp_dir) as tmp_file:
+            tmp_path = tmp_file.name
+
+        initial_bytes = self._bytes_copied
+        file_size = max(0, stat_info.size)
+
+        def _dl_cb(transferred: int, total: int) -> None:
+            if self._check_pause_and_cancel():
+                raise VFSTransferCancelledError("Transfer cancelled")
+            self._bytes_copied = initial_bytes + (transferred // 2)
             self._emit_detailed_progress(src_path)
-            tmp_dir = Config().get("network", "temp_dir", default=None)
-            if not tmp_dir:
-                tmp_dir = tempfile.gettempdir()
+
+        def _ul_cb(transferred: int, total: int) -> None:
+            if self._check_pause_and_cancel():
+                raise VFSTransferCancelledError("Transfer cancelled")
+            self._bytes_copied = initial_bytes + (file_size // 2) + (transferred // 2)
+            self._emit_detailed_progress(src_path)
+
+        try:
             try:
-                os.makedirs(tmp_dir, exist_ok=True)
-            except OSError as e:
-                self._errors.append(f"Failed to create temp dir {tmp_dir}: {e}")
-                return
-                
-            with tempfile.NamedTemporaryFile(delete=False, dir=tmp_dir) as tmp_file:
-                tmp_path = tmp_file.name
-            
-            initial_bytes = self._bytes_copied
-            file_size = max(0, stat_info.size)
+                dl_ok = src_vfs.download(src_path, tmp_path, progress_callback=_dl_cb)
+            except VFSTransferCancelledError:
+                dl_ok = False
+            except TypeError:
+                dl_ok = src_vfs.download(src_path, tmp_path)
 
-            def _dl_cb(transferred: int, total: int) -> None:
-                if self._check_pause_and_cancel():
-                    raise VFSTransferCancelledError("Transfer cancelled")
-                self._bytes_copied = initial_bytes + (transferred // 2)
-                self._emit_detailed_progress(src_path)
-
-            def _ul_cb(transferred: int, total: int) -> None:
-                if self._check_pause_and_cancel():
-                    raise VFSTransferCancelledError("Transfer cancelled")
-                self._bytes_copied = initial_bytes + (file_size // 2) + (transferred // 2)
-                self._emit_detailed_progress(src_path)
-
-            try:
-                try:
-                    dl_ok = src_vfs.download(src_path, tmp_path, progress_callback=_dl_cb)
-                except VFSTransferCancelledError:
-                    dl_ok = False
-                except TypeError:
-                    dl_ok = src_vfs.download(src_path, tmp_path)
-
-                if dl_ok:
-                    if self._check_pause_and_cancel():
-                        return
-                    ul_ok, upload_error = self._upload_replacing(
-                        dest_vfs, tmp_path, dest_path, _ul_cb, replace_existing
-                    )
-
-                    if ul_ok:
-                        if not self._cancelled:
-                            self._files_copied += 1
-                            self._bytes_copied = initial_bytes + file_size
-                            self._emit_detailed_progress(src_path)
-                            if is_move:
-                                if not src_vfs.remove(src_path):
-                                    self._errors.append(f"Failed to remove source: {src_path}")
-                    elif not self._cancelled:
-                        self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
-                elif not self._cancelled:
+            if not dl_ok:
+                if not self._cancelled:
                     self._errors.append(safe_tr("Failed to download remote file: %s", src_path))
-
-
-            finally:
-                if os.path.exists(tmp_path):
-                    try:
-                        os.unlink(tmp_path)
-                    except OSError:
-                        pass
+                return False
+            if self._check_pause_and_cancel():
+                return False
+            ul_ok, upload_error = self._upload_replacing(
+                dest_vfs, tmp_path, dest_path, _ul_cb, replace_existing
+            )
+            if not ul_ok:
+                if not self._cancelled:
+                    self._errors.append(
+                        upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path)
+                    )
+                return False
+            if self._cancelled:
+                return False
+            self._files_copied += 1
+            self._bytes_copied = initial_bytes + file_size
+            self._emit_detailed_progress(src_path)
+            if is_move and not src_vfs.remove(src_path):
+                self._errors.append(f"Failed to remove source: {src_path}")
+                return False
+            return True
+        finally:
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass

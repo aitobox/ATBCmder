@@ -15392,3 +15392,42 @@ msgstr "A szkript leállítva %s másodperc futás után."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "az átnevezés sikertelen"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "A(z) „%s” távoli mappa nem listázható: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "A(z) „%s” nem mappa, ezért nem írható felül a(z) „%s” mappával"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "A(z) „%s” nem cserélhető le: a meglévő elemet nem sikerült félretenni"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "A mappa nem üres: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Speciális fájl kihagyva: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Mappára mutató szimbolikus hivatkozás kihagyva: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Szimbolikus hivatkozás kihagyva: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "A meglévő „%s” elem „%s” néven megmaradt"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "A lecserélt „%s” elemet nem sikerült eltávolítani, „%s” néven megmaradt"

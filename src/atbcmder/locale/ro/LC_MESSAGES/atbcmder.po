@@ -15407,3 +15407,42 @@ msgstr "Scriptul a fost oprit după %s secunde de rulare."
 #: src/atbcmder/vfs/network_transfer.py:313
 msgid "rename failed"
 msgstr "redenumirea a eșuat"
+
+#: src/atbcmder/vfs/network_transfer.py:722
+#: src/atbcmder/vfs/network_transfer.py:726
+msgid "Cannot list remote folder '%s': %s"
+msgstr "Nu se poate lista dosarul la distanță „%s”: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:851
+#: src/atbcmder/vfs/network_transfer.py:970
+#: src/atbcmder/vfs/network_transfer.py:1051
+msgid "Cannot overwrite non-directory '%s' with directory '%s'"
+msgstr "Nu se poate suprascrie „%s”, care nu este dosar, cu dosarul „%s”"
+
+#: src/atbcmder/vfs/network_transfer.py:994
+msgid "Cannot replace '%s': the existing item could not be moved aside"
+msgstr "Nu se poate înlocui „%s”: elementul existent nu a putut fi mutat deoparte"
+
+#: src/atbcmder/vfs/base_network.py:237
+msgid "Directory not empty: %s"
+msgstr "Dosarul nu este gol: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:879
+msgid "Skipped special file: %s"
+msgstr "Fișier special omis: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:706
+msgid "Skipped symbolic link to a folder: %s"
+msgstr "Legătură simbolică spre un dosar omisă: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:841
+msgid "Skipped symbolic link: %s"
+msgstr "Legătură simbolică omisă: %s"
+
+#: src/atbcmder/vfs/network_transfer.py:1011
+msgid "The existing item '%s' was kept as '%s'"
+msgstr "Elementul existent „%s” a fost păstrat ca „%s”"
+
+#: src/atbcmder/vfs/network_transfer.py:1014
+msgid "The replaced item '%s' could not be removed and was kept as '%s'"
+msgstr "Elementul înlocuit „%s” nu a putut fi eliminat și a fost păstrat ca „%s”"

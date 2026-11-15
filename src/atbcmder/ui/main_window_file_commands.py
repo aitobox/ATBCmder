@@ -229,33 +229,91 @@ class FileCommandsMixin:
             if row >= 0:
                 selected = [row]
 
-        total_files = 0
-        total_dirs = 0
-        total_size = 0
+        prev = getattr(self, "_active_space_calc", None)
+        if prev is not None:
+            prev.cancel()
+            pending = getattr(prev, "space_paths", set())
+            for i, e in enumerate(model.entries):
+                if e.size == -2 and e.path in pending:
+                    e.size = -1
+                    model._emit_row_changed(i)
+            _safe_delete_later(prev)
+        self._active_space_calc = None
+
+        totals = {"files": 0, "dirs": 0, "size": 0}
+        jobs = []
+        from ..deep.dir_size_calc import DirSizeCalculator, DirSizeJob
 
         for row in selected:
             entry = model.entry_at(row)
-            if not entry:
+            if not entry or entry.name == "..":
                 continue
-            model.calculate_dir_size(row)
-
-            if entry.is_dir and entry.name != "..":
-                from ..core.file_ops import calc_dir_stats
-                files, dirs, size = calc_dir_stats(entry.path)
-                total_files += files
-                total_dirs += dirs
-                total_size += size
+            if entry.is_dir:
+                entry.size = -2  # sentinel: "calculating"
+                model._emit_row_changed(row)
+                jobs.append(DirSizeJob(row=row, path=entry.path))
             else:
-                total_files += 1
-                total_size += max(entry.size, 0)
+                totals["files"] += 1
+                totals["size"] += max(entry.size, 0)
 
-        from ..core.file_ops import _format_size
-        if total_size >= 0:
-            msg = safe_tr("Files: %d, Dirs: %d, Size: %s (%d bytes)", total_files, total_dirs, _format_size(total_size), total_size)
-        else:
-            msg = safe_tr("Files: %d, Dirs: %d, Size: ??? (???)", total_files, total_dirs)
-        self.active_panel.show_status_message(msg, 5000)
-        QMessageBox.information(self, tr("Occupied Space"), msg)
+        def _show_summary() -> None:
+            from ..core.file_ops import _format_size
+            msg = safe_tr(
+                "Files: %d, Dirs: %d, Size: %s (%d bytes)",
+                totals["files"], totals["dirs"], _format_size(totals["size"]), totals["size"],
+            )
+            self.active_panel.show_status_message(msg, 5000)
+            QMessageBox.information(self, tr("Occupied Space"), msg)
+
+        if not jobs:
+            _show_summary()
+            return
+
+        # One cancellable background pass (issue #231): each folder is walked
+        # once, and its size lands in the panel as well as in the summary.
+        calc = DirSizeCalculator(max_workers=4, parent=self)
+        current_path = model.current_path
+
+        def _on_dir_done(row: int, path: str, files: int, dirs: int, size) -> None:
+            totals["files"] += files
+            totals["dirs"] += dirs
+            totals["size"] += size
+            if model.current_path != current_path:
+                return
+            e = model.entry_at(row)
+            if e is None or e.path != path:
+                row = next((i for i, c in enumerate(model.entries) if c.path == path), -1)
+                e = model.entry_at(row) if row >= 0 else None
+            if e is not None:
+                e.size = size
+                model._emit_row_changed(row)
+
+        def _finish() -> None:
+            try:
+                model.path_changed.disconnect(_on_path_changed)
+            except (RuntimeError, TypeError):
+                pass
+            if self._active_space_calc is calc:
+                self._active_space_calc = None
+            _safe_delete_later(calc)
+
+        def _on_all_done() -> None:
+            _finish()
+            _show_summary()
+
+        def _on_path_changed(new_path: str) -> None:
+            if new_path != current_path and not calc.is_cancelled:
+                calc.cancel()
+                _finish()
+                self._show_panel_message(tr("Calculation cancelled"), 2000)
+
+        calc.dir_completed.connect(_on_dir_done)
+        calc.all_completed.connect(_on_all_done)
+        model.path_changed.connect(_on_path_changed)
+        calc.add_jobs(jobs)
+        calc.space_paths = {j.path for j in jobs}
+        self._active_space_calc = calc
+        calc.start()
 
     # ------------------------------------------------------------------
     # Selection Utilities & Clipboard Copies

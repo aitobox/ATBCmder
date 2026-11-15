@@ -81,6 +81,10 @@ class FavoriteTabsManager:
         new_sets.extend(sets_map.values())
         self._save_sets(new_sets)
 
+    def save_sets(self, sets: list[FavoriteTabSet]) -> None:
+        """Replace all stored sets with ``sets``, keeping their order."""
+        self._save_sets(sets)
+
     def _save_sets(self, sets: list[FavoriteTabSet]) -> None:
         data = []
         for s in sets:

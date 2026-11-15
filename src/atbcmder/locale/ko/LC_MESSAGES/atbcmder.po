@@ -14988,3 +14988,23 @@ msgstr "검색을 중지하는 중..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "중지하는 중..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "압축 파일은 내장 엔진이 처리하므로 외부 프로그램은 사용되지 않습니다."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "아직 지원되지 않음: 내장 엔진은 압축 파일 헤더를 암호화할 수 없습니다."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "아직 지원되지 않음: 암호는 압축 대화 상자에서 한 번만 입력합니다."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "이 옵션들은 아직 지원되지 않으며 아무 효과가 없습니다."

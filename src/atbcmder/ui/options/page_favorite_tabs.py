@@ -10,6 +10,10 @@ from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet
 
+# Top-level items hold the staged set and the name it had on disk (None if new).
+_SET_ROLE = Qt.ItemDataRole.UserRole
+_ORIGINAL_NAME_ROLE = Qt.ItemDataRole.UserRole + 1
+
 class FavoriteTabsPage(BaseOptionsPage):
     """Configuration page for managing Favorite Tab sets."""
 
@@ -19,6 +23,7 @@ class FavoriteTabsPage(BaseOptionsPage):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._manager = FavoriteTabsManager()
+        self._loading = False
         self._build_ui()
         self.load_settings()
 
@@ -29,6 +34,10 @@ class FavoriteTabsPage(BaseOptionsPage):
         self._tree.setHeaderHidden(True)
         self._tree.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self._tree.itemSelectionChanged.connect(self._update_buttons)
+        tree_model = self._tree.model()
+        tree_model.rowsInserted.connect(self._on_rows_changed)
+        tree_model.rowsRemoved.connect(self._on_rows_changed)
+        tree_model.rowsMoved.connect(self._on_rows_changed)
         layout.addWidget(self._tree, stretch=7)
 
         btn_layout = QVBoxLayout()
@@ -66,44 +75,99 @@ class FavoriteTabsPage(BaseOptionsPage):
                     child.setText(0, safe_tr("%s: %s (%s)", prefix, tab.path, tab.lock_mode))
 
     def load_settings(self) -> None:
-        self._tree.clear()
-        for fav_set in self._manager.list_sets():
-            self._add_set_to_tree(fav_set)
+        self._loading = True
+        try:
+            self._tree.clear()
+            for fav_set in self._manager.list_sets():
+                self._add_set_to_tree(fav_set, original_name=fav_set.name)
+        finally:
+            self._loading = False
         self.mark_clean()
         self._update_buttons()
 
     def save_settings(self) -> None:
+        """Write the staged sets (order, renames, deletions, additions) to disk."""
         if not self.is_dirty():
             return
-        
-        # Save order from tree
-        ordered_names = []
+
+        sets: list[FavoriteTabSet] = []
+        renamed: dict[str, str] = {}
         for i in range(self._tree.topLevelItemCount()):
             item = self._tree.topLevelItem(i)
-            ordered_names.append(item.text(0))
-            
-        self._manager.reorder_sets(ordered_names)
-        self.mark_clean()
+            fav: FavoriteTabSet = item.data(0, _SET_ROLE)
+            name = item.text(0)
+            sets.append(FavoriteTabSet(name=name, left_tabs=fav.left_tabs, right_tabs=fav.right_tabs))
+            original = item.data(0, _ORIGINAL_NAME_ROLE)
+            if original:
+                renamed[original] = name
+        self._manager.save_sets(sets)
 
-    def _add_set_to_tree(self, fav_set: FavoriteTabSet) -> None:
-        top = QTreeWidgetItem(self._tree, [fav_set.name])
-        top.setFlags(top.flags() | Qt.ItemFlag.ItemIsDragEnabled | Qt.ItemFlag.ItemIsDropEnabled)
-        
+        # Issue #6: keep last_loaded pointing at the same set (or clear it).
+        from atbcmder.core.fav_tab_config import FavTabConfig
+        cfg = FavTabConfig()
+        last = cfg.get_last_loaded()
+        if last:
+            new_last = renamed.get(last, "")
+            if new_last != last:
+                cfg.set_last_loaded(new_last)
+                cfg.save()
+        self.load_settings()
+
+    def _staged_names(self, exclude: QTreeWidgetItem | None = None) -> set[str]:
+        return {
+            self._tree.topLevelItem(i).text(0)
+            for i in range(self._tree.topLevelItemCount())
+            if self._tree.topLevelItem(i) is not exclude
+        }
+
+    def _main_window(self) -> QWidget | None:
+        """The main window that hosts the options dialog, if any."""
+        win = self.window()
+        for candidate in (win, win.parentWidget() if win is not None else None):
+            if candidate is not None and hasattr(candidate, "_capture_favorite_tabs"):
+                return candidate
+        return None
+
+    def _on_rows_changed(self, *args) -> None:
+        if not self._loading:
+            self.mark_dirty()
+
+    def _add_set_to_tree(self, fav_set: FavoriteTabSet, original_name: str | None = None,
+                         index: int | None = None) -> QTreeWidgetItem:
+        top = QTreeWidgetItem([fav_set.name])
+        top.setData(0, _SET_ROLE, fav_set)
+        top.setData(0, _ORIGINAL_NAME_ROLE, original_name)
+        # Sets can be dragged between other sets, but never dropped *into* one
+        # (that would make it a child and drop it on save).
+        top.setFlags((top.flags() | Qt.ItemFlag.ItemIsDragEnabled) & ~Qt.ItemFlag.ItemIsDropEnabled)
+        if index is None:
+            self._tree.addTopLevelItem(top)
+        else:
+            self._tree.insertTopLevelItem(index, top)
+
         for tab in fav_set.left_tabs:
             child = QTreeWidgetItem(top, [safe_tr("%s: %s (%s)", tr("Left"), tab.path, tab.lock_mode)])
             child.setData(0, Qt.ItemDataRole.UserRole, ("left", tab))
             child.setFlags(child.flags() & ~Qt.ItemFlag.ItemIsDragEnabled & ~Qt.ItemFlag.ItemIsDropEnabled)
-            
+
         for tab in fav_set.right_tabs:
             child = QTreeWidgetItem(top, [safe_tr("%s: %s (%s)", tr("Right"), tab.path, tab.lock_mode)])
             child.setData(0, Qt.ItemDataRole.UserRole, ("right", tab))
             child.setFlags(child.flags() & ~Qt.ItemFlag.ItemIsDragEnabled & ~Qt.ItemFlag.ItemIsDropEnabled)
+        return top
 
     def _update_buttons(self) -> None:
         selected = self._tree.selectedItems()
         has_sel = len(selected) > 0 and selected[0].parent() is None
         self._btn_rename.setEnabled(has_sel)
         self._btn_delete.setEnabled(has_sel)
+        self._btn_add.setEnabled(self._main_window() is not None)
+
+    def showEvent(self, event) -> None:
+        # The page is built before it is reparented into the dialog, so the
+        # main window only becomes reachable once it is shown.
+        super().showEvent(event)
+        self._update_buttons()
 
     def _on_rename(self) -> None:
         selected = self._tree.selectedItems()
@@ -113,45 +177,59 @@ class FavoriteTabsPage(BaseOptionsPage):
         item = selected[0]
         old_name = item.text(0)
         new_name, ok = QInputDialog.getText(self, tr("Rename"), tr("New name:"), text=old_name)
-        if ok and new_name and new_name != old_name:
-            new_name = new_name.strip()
-            if not new_name:
-                return
-            if self._manager.rename_set(old_name, new_name):
-                item.setText(0, new_name)
-                # Issue #6: keep last_loaded in sync
-                from atbcmder.core.fav_tab_config import FavTabConfig
-                cfg = FavTabConfig()
-                if cfg.get_last_loaded() == old_name:
-                    cfg.set_last_loaded(new_name)
-                    cfg.save()
-                self.mark_dirty()
-            else:
-                QMessageBox.warning(self, tr("Error"), tr("Name already exists or invalid."))
+        if not ok:
+            return
+        new_name = new_name.strip()
+        if not new_name or new_name == old_name:
+            return
+        if new_name in self._staged_names(exclude=item):
+            QMessageBox.warning(self, tr("Error"), tr("Name already exists or invalid."))
+            return
+        item.setText(0, new_name)
+        self.mark_dirty()
 
     def _on_add(self) -> None:
-        # Ask main window to do the save logic, then reload our tree
-        if self.window() and hasattr(self.window(), "cmd_SaveFavoriteTabs"):
-            self.window().cmd_SaveFavoriteTabs()
-            self.load_settings()
+        """Stage a new set captured from both panels' current tabs."""
+        main_window = self._main_window()
+        if main_window is None:
+            return
+        name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
+        if not ok:
+            return
+        name = name.strip()
+        if not name:
+            return
+
+        fav = main_window._capture_favorite_tabs(name)
+        existing = next((self._tree.topLevelItem(i) for i in range(self._tree.topLevelItemCount())
+                         if self._tree.topLevelItem(i).text(0) == name), None)
+        if existing is not None:
+            ans = QMessageBox.question(
+                self,
+                tr("Save Favorite Tabs"),
+                safe_tr("A tab set named \"%s\" already exists. Overwrite?", name),
+            )
+            if ans != QMessageBox.StandardButton.Yes:
+                return
+            index = self._tree.indexOfTopLevelItem(existing)
+            original = existing.data(0, _ORIGINAL_NAME_ROLE)
+            self._tree.takeTopLevelItem(index)
+            item = self._add_set_to_tree(fav, original_name=original, index=index)
+        else:
+            item = self._add_set_to_tree(fav)
+        self._tree.setCurrentItem(item)
+        self.mark_dirty()
 
     def _on_delete(self) -> None:
         selected = self._tree.selectedItems()
         if not selected or selected[0].parent() is not None:
             return
-            
+
         item = selected[0]
         name = item.text(0)
         ans = QMessageBox.question(self, tr("Confirm"), safe_tr("Delete favorite tab set '%s'?", name))
         if ans == QMessageBox.StandardButton.Yes:
-            self._manager.remove_set(name)
             self._tree.takeTopLevelItem(self._tree.indexOfTopLevelItem(item))
-            # Issue #6: clear last_loaded if we just deleted the active set
-            from atbcmder.core.fav_tab_config import FavTabConfig
-            cfg = FavTabConfig()
-            if cfg.get_last_loaded() == name:
-                cfg.set_last_loaded("")
-                cfg.save()
             self.mark_dirty()
 
     def _on_sort(self) -> None:

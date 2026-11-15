@@ -14846,3 +14846,23 @@ msgstr "正在停止搜尋…"
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "正在停止…"
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "壓縮檔由內建引擎處理，不會呼叫外部程式。"
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "暫不可用：內建引擎無法加密壓縮檔標頭。"
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "暫不可用：密碼只需在封裝對話方塊中輸入一次。"
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "這些選項尚未支援，設定後不會生效。"

@@ -15425,3 +15425,23 @@ msgstr "Arama durduruluyor..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Durduruluyor..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Arşivler yerleşik motor tarafından işlenir, bu nedenle harici programlar kullanılmaz."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Henüz kullanılamıyor: yerleşik motor arşiv başlığını şifreleyemez."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Henüz kullanılamıyor: parola, paketleme penceresinde yalnızca bir kez girilir."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Bu seçenekler henüz desteklenmiyor ve hiçbir etkisi yok."

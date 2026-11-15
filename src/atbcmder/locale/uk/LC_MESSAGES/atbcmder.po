@@ -15422,3 +15422,23 @@ msgstr "Зупинення пошуку..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Зупинення..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Архіви обробляє вбудований рушій, тому зовнішні програми не використовуються."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Поки що недоступно: вбудований рушій не вміє шифрувати заголовок архіву."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Поки що недоступно: пароль вводиться один раз у вікні пакування."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Ці параметри поки що не підтримуються й ні на що не впливають."

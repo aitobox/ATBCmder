@@ -15434,3 +15434,23 @@ msgstr "Ustavljanje iskanja..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Ustavljanje..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Arhive obdeluje vgrajeni pogon, zato se zunanji programi ne uporabljajo."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Še ni na voljo: vgrajeni pogon ne more šifrirati glave arhiva."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Še ni na voljo: geslo se vnese samo enkrat v pogovornem oknu pakiranja."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Te možnosti še niso podprte in nimajo nobenega učinka."

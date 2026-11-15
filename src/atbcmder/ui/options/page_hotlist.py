@@ -118,6 +118,10 @@ class DirectoryHotlistPage(BaseOptionsPage):
 
         layout.addWidget(self._group)
         layout.addStretch()
+
+        # None of the "Other options" are read by the hotlist popup yet;
+        # keep them visible but disabled so they do not look broken.
+        self._group.setEnabled(False)
         
         self._enable_editing(False)
         self.retranslate_ui()
@@ -138,6 +142,7 @@ class DirectoryHotlistPage(BaseOptionsPage):
         self.lbl_insert.setText(tr("Where to add new entries:"))
         self.lbl_filename.setText(tr("Filename style:"))
         self.lbl_relative.setText(tr("Path relative to:"))
+        self._group.setToolTip(tr("These options are not supported yet and have no effect."))
 
         self._insert_combo.setItemText(0, tr("Smart"))
         self._insert_combo.setItemText(1, tr("Top"))

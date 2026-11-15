@@ -15395,3 +15395,23 @@ msgstr "Zastavuji hledání..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Zastavuji..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Archivy zpracovává vestavěný modul, externí programy se proto nepoužívají."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Zatím nedostupné: vestavěný modul neumí šifrovat hlavičku archivu."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Zatím nedostupné: heslo se zadává jen jednou v dialogu balení."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Tyto volby zatím nejsou podporovány a nemají žádný účinek."

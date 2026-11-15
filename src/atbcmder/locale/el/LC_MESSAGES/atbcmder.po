@@ -15609,3 +15609,23 @@ msgstr "Διακοπή αναζήτησης..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Διακοπή..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Τα αρχεία συμπίεσης διαχειρίζεται η ενσωματωμένη μηχανή, οπότε δεν χρησιμοποιούνται εξωτερικά προγράμματα."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Δεν είναι ακόμη διαθέσιμο: η ενσωματωμένη μηχανή δεν μπορεί να κρυπτογραφήσει την κεφαλίδα του αρχείου."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Δεν είναι ακόμη διαθέσιμο: ο κωδικός πρόσβασης εισάγεται μία φορά στο παράθυρο συμπίεσης."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Αυτές οι επιλογές δεν υποστηρίζονται ακόμη και δεν έχουν καμία επίδραση."

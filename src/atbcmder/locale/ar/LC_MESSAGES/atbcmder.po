@@ -12552,3 +12552,23 @@ msgstr "جارٍ إيقاف البحث..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "جارٍ الإيقاف..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "تتم معالجة الأرشيفات بواسطة المحرك المدمج، لذا لا تُستخدم البرامج الخارجية."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "غير متاح بعد: لا يستطيع المحرك المدمج تشفير ترويسة الأرشيف."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "غير متاح بعد: تُدخل كلمة المرور مرة واحدة في نافذة الضغط."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "هذه الخيارات غير مدعومة بعد وليس لها أي تأثير."

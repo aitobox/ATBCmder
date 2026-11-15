@@ -15510,3 +15510,23 @@ msgstr "Se oprește căutarea..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Se oprește..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Arhivele sunt gestionate de motorul integrat, deci programele externe nu sunt folosite."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Încă indisponibil: motorul integrat nu poate cripta antetul arhivei."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Încă indisponibil: parola se introduce o singură dată în fereastra de arhivare."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Aceste opțiuni nu sunt încă acceptate și nu au niciun efect."

@@ -15565,3 +15565,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "El llavero del sistema no está disponible, por lo que sus claves de API se guardaron sin cifrar en atbllm.xml.\n\nSe excluyen de las exportaciones de configuración, a menos que elija incluir las credenciales."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Columnas"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Arrastre las columnas para cambiar su orden; desmarque una columna para ocultarla. La columna Nombre siempre va primero."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Arrastre para reordenar"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Restablecer valores predeterminados"

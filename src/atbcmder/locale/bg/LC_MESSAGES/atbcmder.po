@@ -15556,3 +15556,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Системният ключодържател не е достъпен, затова API ключовете ви са запазени нешифровани в atbllm.xml.\n\nТе се изключват от експорта на конфигурацията, освен ако не изберете да включите идентификационните данни."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Колони"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Плъзнете колоните, за да промените реда им; махнете отметката, за да скриете колона. Колоната „Име“ винаги е първа."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Плъзнете за пренареждане"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Възстанови по подразбиране"

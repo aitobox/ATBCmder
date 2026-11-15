@@ -15466,3 +15466,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Sustavni privjesak ključeva nije dostupan, pa su vaši API ključevi spremljeni nešifrirani u atbllm.xml.\n\nIzostavljaju se iz izvoza konfiguracije, osim ako ne odaberete uključiti vjerodajnice."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Stupci"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Povucite stupce kako biste promijenili njihov redoslijed; odznačite stupac kako biste ga sakrili. Stupac Naziv uvijek je prvi."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Povucite za promjenu redoslijeda"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Vrati zadano"

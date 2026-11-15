@@ -31,18 +31,20 @@
     <show_icons Value="true"/>
     <icon_size Value="16"/>
     <date_format Value="%Y-%m-%d %H:%M"/>
-    <columns_left>
-      <Item Value="name"/>
+    <panel_column_order>
+      <Item Value="ext"/>
       <Item Value="size"/>
       <Item Value="modified"/>
       <Item Value="permissions"/>
-    </columns_left>
-    <columns_right>
-      <Item Value="name"/>
-      <Item Value="size"/>
-      <Item Value="modified"/>
-      <Item Value="permissions"/>
-    </columns_right>
+      <Item Value="owner"/>
+    </panel_column_order>
+    <panel_column_visible>
+      <ext Value="true"/>
+      <size Value="true"/>
+      <modified Value="true"/>
+      <permissions Value="true"/>
+      <owner Value="true"/>
+    </panel_column_visible>
     <column_widths_left>
       <name Value="506"/>
       <ext Value="60"/>

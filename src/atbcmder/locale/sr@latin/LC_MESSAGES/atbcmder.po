@@ -15447,3 +15447,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Sistemski privezak ključeva nije dostupan, pa su vaši API ključevi sačuvani nešifrovani u atbllm.xml.\n\nIzostavljaju se iz izvoza podešavanja, osim ako ne izaberete da uključite akreditive."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Kolone"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Prevucite kolone da biste promenili njihov redosled; poništite izbor kolone da biste je sakrili. Kolona „Naziv“ je uvek prva."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Prevucite za promenu redosleda"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Vrati podrazumevano"

@@ -15467,3 +15467,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Systemowy pęk kluczy jest niedostępny, więc klucze API zapisano bez szyfrowania w pliku atbllm.xml.\n\nSą one pomijane przy eksporcie konfiguracji, chyba że zdecydujesz się dołączyć dane uwierzytelniające."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Kolumny"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Przeciągnij kolumny, aby zmienić ich kolejność; odznacz kolumnę, aby ją ukryć. Kolumna Nazwa jest zawsze pierwsza."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Przeciągnij, aby zmienić kolejność"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Przywróć domyślne"

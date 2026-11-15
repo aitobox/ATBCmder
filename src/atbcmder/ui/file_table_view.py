@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 from ..core.config import Config
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
 from ..core.hotkeys import HotkeyManager
+from ..core.panel_columns import CONFIGURABLE_COLUMNS, load_column_config
 from .delegates import (
     RenameDelegate,
     MacFileItemDelegate,
@@ -64,6 +65,7 @@ class FileTableView(QTableView):
         self._init_done = False
         self._header_mouse_pressed = False
         self._simulating_user_drag = False
+        self._moving_sections = False
 
         # Configure visual behavior
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
@@ -115,6 +117,7 @@ class FileTableView(QTableView):
                     model.color_tag_column_visibility_changed.connect(
                         self._on_color_tag_column_visibility
                     )
+            self.apply_column_config()
             self._apply_column_widths()
         finally:
             self._auto_fitting = False
@@ -179,6 +182,7 @@ class FileTableView(QTableView):
         # Detect manual user drags to auto-disable auto-fit and persist widths.
         header.installEventFilter(self)
         header.sectionResized.connect(self._on_section_resized)
+        header.sectionMoved.connect(self._on_section_moved)
         self._init_done = True
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
@@ -286,16 +290,53 @@ class FileTableView(QTableView):
 
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled
-        # Hide/show columns 1..5 (ext, size, modified, permissions, owner).
-        # Column 6 (path) is managed exclusively by flat-view toggling.
-        # Column 7 (color_tag) is managed exclusively by color tag visibility.
-        path_col = COL_IDX.get("path")
-        color_tag_col = COL_IDX.get("color_tag")
-        for col in range(1, self.model().columnCount()):
-            if col in (path_col, color_tag_col):
-                continue
-            self.setColumnHidden(col, enabled)
+        # Brief view hides the secondary columns (ext, size, modified,
+        # permissions, owner); leaving it restores the user's column layout.
+        # Path is managed exclusively by flat-view toggling and color_tag by
+        # color tag visibility.
+        if enabled:
+            for key in CONFIGURABLE_COLUMNS:
+                self.setColumnHidden(COL_IDX[key], True)
+        else:
+            self.apply_column_config()
         self._apply_column_widths()
+
+    def apply_column_config(self) -> None:
+        """Apply the configured secondary column order and visibility (issue #237).
+
+        Only the header's visual order changes; model column indices stay fixed.
+        Name is pinned at visual index 0 and always visible.  Brief view takes
+        precedence: the layout is applied when brief view is turned off.
+        """
+        if self._brief_view:
+            return
+        order, visible = load_column_config(self._cfg)
+        header = self.horizontalHeader()
+        name_col = COL_IDX["name"]
+        self._moving_sections = True
+        try:
+            for target, logical in enumerate([name_col] + [COL_IDX[k] for k in order]):
+                current = header.visualIndex(logical)
+                if current != target:
+                    header.moveSection(current, target)
+        finally:
+            self._moving_sections = False
+        self.setColumnHidden(name_col, False)
+        for key in order:
+            self.setColumnHidden(COL_IDX[key], not visible[key])
+
+    def _on_section_moved(self, logical: int, old_visual: int, new_visual: int) -> None:
+        """Keep the Name column pinned first when the user drags header sections."""
+        if self._moving_sections:
+            return
+        header = self.horizontalHeader()
+        name_visual = header.visualIndex(COL_IDX["name"])
+        if name_visual != 0:
+            self._moving_sections = True
+            try:
+                header.moveSection(name_visual, 0)
+            finally:
+                self._moving_sections = False
 
     # ------------------------------------------------------------------
     # Column width: auto-fit vs fixed
@@ -491,10 +532,14 @@ class FileTableView(QTableView):
         # user drags and must not disable auto-fit, so ignore them.
         header = self.horizontalHeader()
         if header.stretchLastSection():
+            # The stretched section is the last *visible* one in visual order
+            # (columns can be reordered, so logical order is not enough).
             last_logical = -1
-            for c in range(self.model().columnCount()):
+            for visual in range(header.count() - 1, -1, -1):
+                c = header.logicalIndex(visual)
                 if not self.isColumnHidden(c):
                     last_logical = c
+                    break
             if logical == last_logical:
                 return
         # Only treat as a user drag if the mouse was actually pressed on the header

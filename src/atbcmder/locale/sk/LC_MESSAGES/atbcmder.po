@@ -15473,3 +15473,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Systémová kľúčenka nie je dostupná, preto boli vaše kľúče API uložené nešifrované v atbllm.xml.\n\nPri exporte konfigurácie sa vynechajú, pokiaľ nezvolíte zahrnutie prihlasovacích údajov."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Stĺpce"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Presunutím zmeníte poradie stĺpcov; zrušením začiarknutia stĺpec skryjete. Stĺpec Názov je vždy prvý."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Presunutím zmeníte poradie"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Obnoviť predvolené"

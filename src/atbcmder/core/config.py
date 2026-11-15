@@ -124,8 +124,11 @@ _DEFAULTS: dict[str, Any] = {
         "show_icons": True,
         "icon_size": 16,
         "date_format": "%Y-%m-%d %H:%M",
-        "columns_left": ["name", "size", "modified", "permissions"],
-        "columns_right": ["name", "size", "modified", "permissions"],
+        # Secondary panel columns (Name is always first and visible), issue #237.
+        "panel_column_order": ["ext", "size", "modified", "permissions", "owner"],
+        "panel_column_visible": {
+            "ext": True, "size": True, "modified": True, "permissions": True, "owner": True,
+        },
         "column_widths_left": {},
         "column_widths_right": {},
         "auto_fit_mode": "average",
@@ -593,6 +596,14 @@ class Config:
                         view_data["auto_fit_mode"] = "fixed"
                     del view_data["auto_fit_columns"]
                     needs_save = True
+
+                # Migration: drop the never-read columns_left/columns_right stubs
+                # (superseded by panel_column_order/panel_column_visible, #237).
+                if isinstance(view_data, dict):
+                    for legacy_key in ("columns_left", "columns_right"):
+                        if legacy_key in view_data:
+                            del view_data[legacy_key]
+                            needs_save = True
 
                 # Migration: attr_poll_interval <= 1 -> 30
                 auto_refresh = self._data.get("auto_refresh", {})

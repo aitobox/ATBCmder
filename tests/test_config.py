@@ -75,8 +75,8 @@ def test_config_update() -> None:
 
 
 def test_list_tags_discovery():
-    assert "columns_left" in _LIST_TAGS
-    assert "columns_right" in _LIST_TAGS
+    assert "panel_column_order" in _LIST_TAGS
+    assert "panel_column_visible" not in _LIST_TAGS
     assert "left_tabs" in _LIST_TAGS
     assert "right_tabs" in _LIST_TAGS
 
@@ -104,7 +104,7 @@ def test_xml_to_dict_heuristics():
     assert isinstance(res, dict)
 
     # 4. Known list tags should be parsed as empty lists if they have no children
-    xml_str = '<columns_left/>'
+    xml_str = '<panel_column_order/>'
     elem = ET.fromstring(xml_str)
     res = xml_to_dict(elem)
     assert res == []
@@ -218,7 +218,7 @@ def test_import_invalid_file_raises(tmp_path):
 def test_export_import_roundtrip_preserves_lists(tmp_path):
     cfg = Config()
     cfg.set("panels", "left_tabs", ["a", "b", "c"])
-    cfg.set("view", "columns_left", ["name", "size", "ext"])
+    cfg.set("view", "panel_column_order", ["size", "ext", "owner"])
     export_path = tmp_path / "backup.xml"
     cfg.export_to(export_path)
 
@@ -226,7 +226,7 @@ def test_export_import_roundtrip_preserves_lists(tmp_path):
     cfg2 = Config()
     cfg2.import_from(export_path)
     assert cfg2.get("panels", "left_tabs") == ["a", "b", "c"]
-    assert cfg2.get("view", "columns_left") == ["name", "size", "ext"]
+    assert cfg2.get("view", "panel_column_order") == ["size", "ext", "owner"]
 
 def test_auto_refresh_defaults():
     from atbcmder.core.config import Config

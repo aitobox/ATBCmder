@@ -15038,3 +15038,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "システムのキーチェーンを利用できないため、API キーは atbllm.xml に暗号化されずに保存されました。\n\n設定をエクスポートする際は、資格情報を含めることを選択しない限り、これらのキーは除外されます。"
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "列"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "列をドラッグして並び順を変更し、チェックを外すと列を非表示にできます。「名前」列は常に先頭に表示されます。"
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "ドラッグして並べ替え"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "既定値に戻す"

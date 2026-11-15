@@ -15532,3 +15532,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "A rendszer kulcskarikája nem érhető el, ezért az API-kulcsok titkosítatlanul kerültek az atbllm.xml fájlba.\n\nA beállítások exportálásakor kimaradnak, hacsak nem választja a hitelesítő adatok belefoglalását."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Oszlopok"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Húzza az oszlopokat a sorrendjük módosításához; törölje a jelölést egy oszlop elrejtéséhez. A Név oszlop mindig az első."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Húzza az átrendezéshez"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Alapértékek visszaállítása"

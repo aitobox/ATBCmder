@@ -15539,3 +15539,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Il portachiavi di sistema non è disponibile, quindi le chiavi API sono state salvate in chiaro in atbllm.xml.\n\nVengono escluse dalle esportazioni della configurazione, a meno che tu non scelga di includere le credenziali."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Colonne"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Trascina le colonne per cambiarne l'ordine; deseleziona una colonna per nasconderla. La colonna Nome è sempre la prima."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Trascina per riordinare"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Ripristina predefiniti"

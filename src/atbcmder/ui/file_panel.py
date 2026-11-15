@@ -1574,6 +1574,7 @@ class FilePanel(QWidget):
             model = getattr(other, "model", None)
             if model is not None:
                 model.set_results_visible(other is shown)
+        if tab:
             tab.reset_to_base()  # DC nbPageChanged: tlsPathResets returns to LockPath
             self._attach_navigation_row(tab)
             self.path_edit.setText(tab.model.current_path)

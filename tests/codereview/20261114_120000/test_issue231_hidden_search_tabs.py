@@ -33,3 +33,14 @@ def test_hidden_results_tab_defers_refresh_until_shown(qtbot, tmp_path, monkeypa
 
     panel.tab_widget.setCurrentWidget(results_tab)
     assert results_model.rowCount() == 2  # stale tab refreshed once it is shown
+
+
+def test_tab_switch_runs_panel_update_once(qtbot, tmp_path) -> None:
+    panel = FilePanel(str(tmp_path), side="left")
+    qtbot.addWidget(panel)
+    panel.add_search_results_tab([])
+    panel.add_search_results_tab([])
+    emitted: list[str] = []
+    panel.path_changed.connect(emitted.append)
+    panel.tab_widget.setCurrentIndex(0)
+    assert len(emitted) == 1

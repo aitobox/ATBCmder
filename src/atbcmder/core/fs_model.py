@@ -2413,7 +2413,9 @@ class FileSystemModel(QAbstractTableModel):
 
     def cancel_dir_size_jobs(self) -> None:
         """Stop pending Space-key folder sizing; placeholders revert to <DIR>."""
-        if self._dir_size_calc is not None and self._dir_size_pending:
+        if not self._dir_size_pending:
+            return
+        if self._dir_size_calc is not None:
             self._dir_size_calc.cancel()
         for entry in self._entries:
             if entry.size == -2 and entry.path in self._dir_size_pending:

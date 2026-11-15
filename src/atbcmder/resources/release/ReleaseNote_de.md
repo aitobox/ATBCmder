@@ -1,7 +1,15 @@
-CurrentVersion: 2.7.0
+CurrentVersion: 2.8.0
 
 Release Note:
 ===========
+
+## 2.8.0 (2026-11-15)
+
+- Anpassbare Spaltensichtbarkeit und -reihenfolge im Dateipanel: In den Einstellungen unter „Dateiansichten (File Views)“ lassen sich nun Sichtbarkeit und Reihenfolge einzelner Spalten (Größe, Geändert, Attribute, Erweiterung usw.) flexibel festlegen, um das Layout optimal an Arbeitsabläufe und Bildschirmgrößen anzupassen (Fixes #237, #246)
+- Umfassende Schutzmaßnahmen für Transfers, Löschvorgänge und Spezialdateien: Transfer-Engines beachten nun konsequent Umbenennen-Antworten und Konfliktrichtlinien (Fixes #226, #236); Netzwerk-VFS-Transfers und -Löschungen folgen niemals Symlinks in Löschvorgänge (Fixes #227, #238); Stream-Kopie und Verzeichnissynchronisation melden unlesbare Teilbäume zuverlässig und blockieren nicht mehr bei FIFOs oder Spezialdateien (Fixes #200, #228, #242); permanentes Löschen von Verzeichnissen ist jetzt abbrechbar und die Papierkorb-Aktion der Speicheranalyse läuft im Hintergrund (Fixes #202, #221); der macOS-Papierkorb-Fallback verhindert AppleScript-Injection sowie das Löschen von Symlink-Zielen und klassifiziert Fehler sowie übersprungene Elemente präzise (Fixes #198, #199, #209, #210)
+- Worker-Lebenszyklus, Panel-Interaktion und Speichersicherheit: Fehler behoben, bei dem Such- und Größenberechnungs-Worker nicht abbrechbar waren und das Ersetzen laufender QThreads zum Absturz führte (Fixes #231, #243); direktes Umbenennen in Flach- und Suchansichten aktiviert und verhindert, dass Hintergrundaktualisierungen den Navigationsfokus stehlen (Fixes #230, #240); Speicherpfade in Texteditor und Diff-Viewer gegen Dateibeschädigungen gehärtet (Fixes #232, #241); Anwendung direkt geöffneter Optionen und Vormerken von Favoriten-Tab-Änderungen korrigiert (Fixes #233, #244)
+- Lua-Sandbox-Härtung, FTPS-Zertifikatsprüfung & Leistungsoptimierung: Lua-Skripting-Engine mit echtem Ausführungs-Timeout und Sandbox-Isolation ausgestattet (Fixes #207, #225); strikte FTPS-Zertifikatsprüfung und exakte Anmeldedaten-Zuordnung im VFS aktiviert (Fixes #229, #239); Bereinigung des Thumbnail-Festplattencaches, verzögerte SQLite-Zeilenzählung und Markdown-Vorschau-Größenlimit eingeführt (Fixes #204, #222) sowie Verbesserungen bei SMB-Unmount, CSV-Erkennung, JPEG-Qualität und `textutil`-Timeout umgesetzt (Fixes #234, #245)
+- Tiefgreifendes Code-Audit, CI-Lint-Gate & Dokumentations-Synchronisierung: Tiefgehendes manuelles Audit der Kernmodule abgeschlossen (Fixes #208, #235) und Detailfehler behoben (Fixes #201, #203); `ruff`-Lint-Gate in die CI integriert und bestehende Lint-Altlasten bereinigt (Fixes #205, #223); `atbcmder.pot`-Übersetzungsvorlagen aktualisiert, deutsche Übersetzungen überprüft (Fixes #206, #224) sowie alle Benutzerhandbücher und Tastenkürzel für 2.5–2.7 synchronisiert
 
 ## 2.7.0 (2026-11-09)
 

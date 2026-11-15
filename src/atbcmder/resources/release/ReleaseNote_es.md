@@ -1,7 +1,15 @@
-CurrentVersion: 2.7.0
+CurrentVersion: 2.8.0
 
 Release Note:
 ===========
+
+## 2.8.0 (2026-11-15)
+
+- Visibilidad y orden personalizables de columnas en el panel de archivos: La configuración de «Vistas de archivos (File Views)» permite ahora mostrar, ocultar y reordenar columnas (Tamaño, Modificado, Atributos, Extensión, etc.) para adaptar la interfaz a cada flujo de trabajo y tamaño de pantalla (Fixes #237, #246)
+- Protecciones exhaustivas en transferencias, borrados y archivos especiales: Los motores de transferencia respetan estrictamente las respuestas de «Renombrar» y las políticas de conflicto (Fixes #226, #236); las transferencias y borrados en VFS de red nunca siguen enlaces simbólicos hacia eliminaciones (Fixes #227, #238); la copia en flujo y sincronización informan sobre subárboles ilegibles y manejan FIFOs y archivos especiales sin bloqueos (Fixes #200, #228, #242); el borrado permanente de directorios ahora es cancelable y la papelera de Análisis de Disco pasa a segundo plano (Fixes #202, #221); la alternativa de papelera en macOS bloquea inyecciones AppleScript, protege destinos de enlaces y clasifica con precisión errores y elementos omitidos (Fixes #198, #199, #209, #210)
+- Ciclo de vida de workers, interacción del panel e integridad al guardar: Corregidos los workers de búsqueda y cálculo de tamaño que no podían cancelarse y los cierres inesperados al reemplazar QThreads en ejecución (Fixes #231, #243); habilitado el renombrado en el sitio en vista plana y resultados de búsqueda evitando que las actualizaciones en segundo plano roben el foco de navegación (Fixes #230, #240); blindaje al guardar en el editor de texto y visor de diferencias para evitar corrupción de archivos (Fixes #232, #241); corrección al aplicar opciones desde comandos directos y al preparar ediciones de Pestañas Favoritas (Fixes #233, #244)
+- Endurecimiento del sandbox Lua, verificación FTPS y optimización de rendimiento: Incorporación de tiempo límite real y aislamiento sandbox al motor de scripts Lua (Fixes #207, #225); verificación estricta de certificados FTPS y coincidencia exacta de credenciales guardadas en VFS (Fixes #229, #239); depuración de caché en disco de miniaturas, conteo diferido de filas SQLite y límite de tamaño en vista previa Markdown (Fixes #204, #222), junto con mejoras de desmontaje SMB, detección CSV, calidad JPEG y tiempo de espera de `textutil` (Fixes #234, #245)
+- Auditoría manual profunda, control Lint en CI y sincronización documental: Completada la auditoría manual de los módulos centrales (Fixes #208, #235) y corregidos casos límite de precisión (Fixes #201, #203); integración de `ruff` en CI eliminando deuda técnica de lint (Fixes #205, #223); actualización de plantillas `atbcmder.pot`, revisión de traducciones al alemán (Fixes #206, #224) y sincronización completa de guías de usuario y atajos 2.5–2.7
 
 ## 2.7.0 (2026-11-09)
 

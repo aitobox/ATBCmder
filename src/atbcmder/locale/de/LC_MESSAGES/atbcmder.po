@@ -15584,3 +15584,23 @@ msgstr "Suche wird angehalten..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Wird angehalten..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Archive werden von der integrierten Engine verarbeitet, externe Programme werden daher nicht verwendet."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Noch nicht verfügbar: Die integrierte Engine kann den Archiv-Header nicht verschlüsseln."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Noch nicht verfügbar: Das Passwort wird im Packdialog nur einmal eingegeben."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Diese Optionen werden noch nicht unterstützt und haben keine Wirkung."

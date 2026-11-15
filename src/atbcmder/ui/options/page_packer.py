@@ -91,6 +91,13 @@ class PackerPage(BaseOptionsPage):
         layout.addWidget(self._comp_group)
         layout.addStretch()
 
+        # Archives are packed and unpacked by the built-in engine
+        # (core/archive_drivers.py), so these settings have no effect yet.
+        # Keep them visible but disabled instead of pretending they work.
+        self._prog_group.setEnabled(False)
+        self._encrypt_check.setEnabled(False)
+        self._repeat_pw_check.setEnabled(False)
+
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
@@ -110,6 +117,14 @@ class PackerPage(BaseOptionsPage):
         self._encrypt_check.setText(tr("Encrypt archive header"))
         self._repeat_pw_check.setText(tr("Repeat password when packing"))
         self._overwrite_check.setText(tr("Overwrite on extract by default"))
+
+        builtin_tip = tr("Archives are handled by the built-in engine, so external programs are not used.")
+        self._prog_group.setToolTip(builtin_tip)
+        for w in (self._sevenzip_edit, self._tar_edit, self._gzip_edit,
+                  self._bzip2_edit, self._xz_edit, self._zip_edit):
+            w.setToolTip(builtin_tip)
+        self._encrypt_check.setToolTip(tr("Not available yet: the built-in engine cannot encrypt archive headers."))
+        self._repeat_pw_check.setToolTip(tr("Not available yet: the password is entered once in the pack dialog."))
 
     def _make_browse_edit(self) -> _BrowseWrapper:
         """Create a QLineEdit with a browse button."""

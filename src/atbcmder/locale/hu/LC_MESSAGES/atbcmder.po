@@ -15497,3 +15497,23 @@ msgstr "Keresés leállítása..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Leállítás..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Az archívumokat a beépített motor kezeli, ezért külső programok nincsenek használatban."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Még nem érhető el: a beépített motor nem tudja titkosítani az archívum fejlécét."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Még nem érhető el: a jelszót a tömörítési párbeszédablakban csak egyszer kell megadni."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Ezek a beállítások még nem támogatottak, és nincs hatásuk."

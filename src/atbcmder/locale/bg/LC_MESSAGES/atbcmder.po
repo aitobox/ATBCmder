@@ -15521,3 +15521,23 @@ msgstr "Търсенето се спира..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Спиране..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Архивите се обработват от вградения механизъм, затова външни програми не се използват."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Все още не е налично: вграденият механизъм не може да шифрова заглавката на архива."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Все още не е налично: паролата се въвежда веднъж в прозореца за архивиране."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Тези настройки все още не се поддържат и нямат ефект."

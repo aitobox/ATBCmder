@@ -15538,3 +15538,23 @@ msgstr "S'està aturant la cerca..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "S'està aturant..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Els arxius els gestiona el motor integrat, de manera que no s'utilitzen programes externs."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Encara no disponible: el motor integrat no pot xifrar la capçalera de l'arxiu."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Encara no disponible: la contrasenya s'introdueix una sola vegada al diàleg d'empaquetat."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Aquestes opcions encara no són compatibles i no tenen cap efecte."

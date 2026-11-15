@@ -15504,3 +15504,23 @@ msgstr "Interruzione della ricerca..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Interruzione in corso..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Gli archivi sono gestiti dal motore integrato, quindi i programmi esterni non vengono usati."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Non ancora disponibile: il motore integrato non può cifrare l'intestazione dell'archivio."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Non ancora disponibile: la password si inserisce una sola volta nella finestra di compressione."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Queste opzioni non sono ancora supportate e non hanno alcun effetto."

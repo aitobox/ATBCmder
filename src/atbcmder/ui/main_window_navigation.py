@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import subprocess
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
@@ -17,6 +18,9 @@ from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, write_log
 from ..utils.path_utils import expand_path, expand_user, real_home
+
+if TYPE_CHECKING:
+    from ..core.favorite_tabs import FavoriteTabSet
 
 
 class NavigationMixin:
@@ -80,13 +84,7 @@ class NavigationMixin:
 
     def cmd_WorkWithDirectoryHotlist(self) -> None:
         """Open options dialog on Directory Hotlist page for managing hotlist."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        try:
-            dlg._switch_to_page("Directory Hotlist")
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("Directory Hotlist")
 
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""
@@ -139,6 +137,16 @@ class NavigationMixin:
         self._search_dialogs.clear()
         self._show_panel_message(tr("All search dialogs closed"), 3000)
 
+    def _capture_favorite_tabs(self, name: str) -> FavoriteTabSet:
+        """Build a favorite tab set from both panels' current tabs."""
+        from atbcmder.core.favorite_tabs import FavoriteTabSet, FavoriteTabEntry
+
+        def entries(panel) -> list[FavoriteTabEntry]:
+            return [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal"))
+                    for t in panel.tabs]
+
+        return FavoriteTabSet(name=name, left_tabs=entries(self.left_panel), right_tabs=entries(self.right_panel))
+
     def cmd_SaveFavoriteTabs(self) -> None:
         """Save both panels' tabs as a named favorite tabs set."""
         self.command_executed.emit("cm_SaveFavoriteTabs")
@@ -149,7 +157,7 @@ class NavigationMixin:
         if not name:
             return
 
-        from atbcmder.core.favorite_tabs import FavoriteTabsManager, FavoriteTabSet, FavoriteTabEntry
+        from atbcmder.core.favorite_tabs import FavoriteTabsManager
         manager = FavoriteTabsManager()
 
         # Issue #3: confirm before overwriting an existing set
@@ -162,10 +170,7 @@ class NavigationMixin:
             if ans != QMessageBox.StandardButton.Yes:
                 return
 
-        left_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.left_panel.tabs]
-        right_tabs = [FavoriteTabEntry(path=t.model.current_path, lock_mode=getattr(t, "lock_mode", "normal")) for t in self.right_panel.tabs]
-
-        fav = FavoriteTabSet(name=name, left_tabs=left_tabs, right_tabs=right_tabs)
+        fav = self._capture_favorite_tabs(name)
         manager.add_set(fav)
         from atbcmder.core.fav_tab_config import FavTabConfig
         fav_cfg = FavTabConfig()

@@ -15003,3 +15003,23 @@ msgstr "検索を停止しています..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "停止しています..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "アーカイブは内蔵エンジンで処理されるため、外部プログラムは使用されません。"
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "未対応：内蔵エンジンはアーカイブヘッダーを暗号化できません。"
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "未対応：パスワードは圧縮ダイアログで一度だけ入力します。"
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "これらのオプションはまだサポートされておらず、効果はありません。"

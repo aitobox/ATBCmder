@@ -27,20 +27,11 @@ class ConfigCommandsMixin:
 
     def cmd_ConfigHotKeys(self) -> None:
         """Open options dialog on Hot Keys page."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        dlg._switch_to_page("Hotkeys")
-        dlg.exec()
+        self.cmd_Options("Hotkeys")
 
     def cmd_ConfigPlugins(self) -> None:
         """Open options dialog on Plugins page."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        try:
-            dlg._switch_to_page("Plugins")
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("Plugins")
 
     def cmd_ConfigToolbars(self) -> None:
         """Open options dialog on Toolbar page."""
@@ -51,23 +42,11 @@ class ConfigCommandsMixin:
 
     def cmd_ConfigFavoriteTabs(self) -> None:
         """Manage favorite tabs sets — open Preferences to Favorite Tabs page."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        try:
-            dlg._switch_to_page("Favorite Tabs")
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("Favorite Tabs")
 
     def cmd_ConfigFolderTabs(self) -> None:
         """Configure folder tab options."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        try:
-            dlg._switch_to_page("Folder Tabs")
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("Folder Tabs")
 
     def cmd_ConfigSearches(self) -> None:
         """Configure saved searches."""
@@ -75,13 +54,7 @@ class ConfigCommandsMixin:
 
     def cmd_ConfigArchivers(self) -> None:
         """Configure archiver settings."""
-        from .options.options_dialog import OptionsDialog
-        dlg = OptionsDialog(self)
-        try:
-            dlg._switch_to_page("Packer")
-        except Exception:
-            pass
-        dlg.exec()
+        self.cmd_Options("Packer")
 
     def _collect_session_state(self) -> SessionState:
         if (self.isHidden() or self.isMinimized()) and self._last_normal_geometry and not self._last_normal_geometry.isEmpty():

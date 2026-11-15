@@ -15454,3 +15454,23 @@ msgstr "Zoekopdracht wordt gestopt..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Bezig met stoppen..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Archieven worden door de ingebouwde engine verwerkt, dus externe programma's worden niet gebruikt."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Nog niet beschikbaar: de ingebouwde engine kan de archiefheader niet versleutelen."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Nog niet beschikbaar: het wachtwoord wordt één keer ingevoerd in het inpakvenster."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Deze opties worden nog niet ondersteund en hebben geen effect."

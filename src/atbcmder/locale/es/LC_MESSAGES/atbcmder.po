@@ -15530,3 +15530,23 @@ msgstr "Deteniendo la búsqueda..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Deteniendo..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Los archivos los gestiona el motor integrado, por lo que no se usan programas externos."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Aún no disponible: el motor integrado no puede cifrar la cabecera del archivo."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Aún no disponible: la contraseña se introduce una sola vez en el diálogo de empaquetado."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Estas opciones aún no son compatibles y no tienen ningún efecto."

@@ -15431,3 +15431,23 @@ msgstr "Zaustavljanje pretrage..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Zaustavljanje..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Arhive obrađuje ugrađeni pogon pa se vanjski programi ne koriste."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Još nije dostupno: ugrađeni pogon ne može šifrirati zaglavlje arhive."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Još nije dostupno: lozinka se upisuje samo jednom u dijalogu pakiranja."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Ove opcije još nisu podržane i nemaju nikakav učinak."

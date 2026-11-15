@@ -15375,3 +15375,23 @@ msgstr "Stopper søket..."
 #: src/atbcmder/ui/archive_dlg.py:1032
 msgid "Stopping..."
 msgstr "Stopper..."
+
+#: src/atbcmder/ui/options/page_packer.py:121
+msgid ""
+"Archives are handled by the built-in engine, so external program"
+"s are not used."
+msgstr "Arkiver håndteres av den innebygde motoren, så eksterne programmer brukes ikke."
+
+#: src/atbcmder/ui/options/page_packer.py:126
+msgid ""
+"Not available yet: the built-in engine cannot encrypt archive he"
+"aders."
+msgstr "Ikke tilgjengelig ennå: den innebygde motoren kan ikke kryptere arkivhodet."
+
+#: src/atbcmder/ui/options/page_packer.py:127
+msgid "Not available yet: the password is entered once in the pack dialog."
+msgstr "Ikke tilgjengelig ennå: passordet skrives inn én gang i pakkedialogen."
+
+#: src/atbcmder/ui/options/page_hotlist.py:145
+msgid "These options are not supported yet and have no effect."
+msgstr "Disse innstillingene støttes ikke ennå og har ingen virkning."

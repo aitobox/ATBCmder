@@ -14986,3 +14986,12 @@ msgid ""
 "Warning: %s contains bytes that cannot be decoded. Read-only pro"
 "tection enabled."
 msgstr "警告: 「%s」にデコードできないバイトが含まれています。読み取り専用保護を有効にしました。"
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "フォルダー「%s」を読み取れません: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "「%s」をスキップしました: 通常のファイルではありません。"

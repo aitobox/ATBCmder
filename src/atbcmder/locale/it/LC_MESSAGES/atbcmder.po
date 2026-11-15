@@ -15487,3 +15487,12 @@ msgid ""
 msgstr ""
 "Attenzione: «%s» contiene byte non decodificabili. Protezione di"
 " sola lettura attivata."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Impossibile leggere la cartella «%s»: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "«%s» saltato: non è un file normale."

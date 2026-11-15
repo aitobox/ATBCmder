@@ -15562,3 +15562,12 @@ msgid ""
 msgstr ""
 "Avertissement : « %s » contient des octets indécodables. Protect"
 "ion en lecture seule activée."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Impossible de lire le dossier « %s » : %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "« %s » ignoré : ce n'est pas un fichier ordinaire."

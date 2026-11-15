@@ -15429,3 +15429,12 @@ msgid ""
 msgstr ""
 "Внимание: «%s» содержит недекодируемые байты. Включена защита от"
 " записи."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Не удаётся прочитать папку «%s»: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Пропущено «%s»: это не обычный файл."

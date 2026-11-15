@@ -15403,3 +15403,12 @@ msgid ""
 msgstr ""
 "Упозорење: „%s“ садржи бајтове који се не могу декодирати. Укључ"
 "ена је заштита само за читање."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Није могуће прочитати фасциклу „%s”: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Прескочено „%s”: није обична датотека."

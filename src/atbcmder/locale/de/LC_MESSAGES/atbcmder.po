@@ -15567,3 +15567,12 @@ msgid ""
 msgstr ""
 "Warnung: „%s“ enthält nicht decodierbare Bytes. Schreibschutz ak"
 "tiviert."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Ordner „%s“ kann nicht gelesen werden: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "„%s“ übersprungen: keine reguläre Datei."

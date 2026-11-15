@@ -15355,3 +15355,12 @@ msgid ""
 msgstr ""
 "Åtvaring: «%s» inneheld byte som ikkje kan dekodast. Skrivevern "
 "er slått på."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Kan ikkje lese mappa «%s»: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Hoppa over «%s»: ikkje ei vanleg fil."

@@ -32,6 +32,56 @@ class CancelledError(Exception):
     pass
 
 
+def _walk_reporting(
+    fs: AbstractFileSystem,
+    root: str,
+    on_error: Callable[[str, Exception], None],
+):
+    """Walk ``root`` top-down like ``fs.walk`` but report every unlistable directory.
+
+    fsspec's ``walk`` drops unreadable subdirectories silently: ``on_error`` is not forwarded to
+    its recursive calls, so a callable only sees a failure on the root. Yields
+    ``(dir_path, subdir_names, files)`` where ``files`` maps entry names to their info dicts.
+    """
+    path = fs._strip_protocol(root).rstrip("/") or fs._strip_protocol(root)
+    try:
+        listing = fs.ls(path, detail=True)
+    except Exception as exc:  # noqa: BLE001 - backends raise arbitrary types; all mean "not listed"
+        on_error(path, exc)
+        return
+    sub_dirs: dict[str, str] = {}
+    files: dict[str, dict] = {}
+    for info in listing:
+        pathname = str(info.get("name", "")).rstrip("/")
+        if not pathname or pathname == path:
+            continue
+        name = pathname.rsplit("/", 1)[-1]
+        if info.get("type") == "directory":
+            sub_dirs[name] = pathname
+        else:
+            files[name] = info
+    yield path, list(sub_dirs), files
+    for full in sub_dirs.values():
+        yield from _walk_reporting(fs, full, on_error)
+
+
+def _copyable_file_info(fs: AbstractFileSystem, path: str, info: dict) -> bool:
+    """True when ``path`` can be streamed: a regular file, or a link that resolves to one.
+
+    FIFOs, sockets, devices, dangling links and links to directories report a type other than
+    ``"file"``; opening a FIFO blocks forever, so such entries must never reach ``open()``.
+    """
+    if info.get("type") == "file" and not info.get("islink"):
+        return True
+    if info.get("islink") or info.get("type") == "link":
+        try:
+            target = fs.info(path)  # follows the link
+        except Exception:  # noqa: BLE001 - a dangling link is just "not copyable"
+            return False
+        return target.get("type") == "file"
+    return False
+
+
 def _is_local_fs(fs: Any) -> bool:
     """Check if filesystem represents a local OS filesystem."""
     proto = getattr(fs, "protocol", None)
@@ -710,7 +760,15 @@ class StreamCopyWorker(BaseTransferWorker):
                     moved_files: list[str] = []
                     walked_dirs: list[str] = []
 
-                    for root, dirs, files in src_fs.walk(clean_src):
+                    def on_walk_error(dir_path: str, exc: Exception) -> None:
+                        nonlocal _copy_errors
+                        _copy_errors += 1
+                        self._copy_errors += 1
+                        self.operation_failed.emit(
+                            safe_tr('Cannot read folder "%s": %s', dir_path, str(exc))
+                        )
+
+                    for root, dirs, files in _walk_reporting(src_fs, clean_src, on_walk_error):
                         if self._cancelled:
                             break
                         walked_dirs.append(root)
@@ -724,13 +782,21 @@ class StreamCopyWorker(BaseTransferWorker):
                         for d in dirs:
                             self._safe_makedirs(dst_fs, posixpath.join(curr_dst_dir, d.lstrip("/")))
 
-                        for f in files:
+                        for f, f_info in files.items():
                             if self._cancelled:
                                 break
 
                             s_file = posixpath.join(root, f.lstrip("/"))
                             d_file = posixpath.join(curr_dst_dir, f.lstrip("/"))
                             display_name = posixpath.join(item_name, posixpath.relpath(s_file, clean_src))
+
+                            if not _copyable_file_info(src_fs, s_file, f_info):
+                                _copy_errors += 1
+                                self._copy_errors += 1
+                                self.operation_failed.emit(
+                                    safe_tr('Skipped "%s": not a regular file.', display_name)
+                                )
+                                continue
 
                             should_copy, final_d_file = self._should_copy_file(
                                 s_file, dst_fs, d_file, src_fs=src_fs,
@@ -782,6 +848,11 @@ class StreamCopyWorker(BaseTransferWorker):
                                 self.operation_failed.emit(
                                     safe_tr("%d file(s) could not be moved and remain in the source folder.", _copy_errors)
                                 )
+                elif src_fs.exists(clean_src):
+                    # A FIFO, socket, device or dangling link selected directly: opening it could
+                    # block forever, so report and skip it instead.
+                    self._copy_errors += 1
+                    self.operation_failed.emit(safe_tr('Skipped "%s": not a regular file.', item_name))
                 else:
                     raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), clean_src)
 

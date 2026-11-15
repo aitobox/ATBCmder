@@ -14829,3 +14829,12 @@ msgid ""
 "Warning: %s contains bytes that cannot be decoded. Read-only pro"
 "tection enabled."
 msgstr "警告：「%s」中有無法解碼的位元組，已啟用唯讀保護。"
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "無法讀取資料夾「%s」：%s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "已略過「%s」：不是一般檔案。"

@@ -15644,3 +15644,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Η κλειδοθήκη του συστήματος δεν είναι διαθέσιμη, οπότε τα κλειδιά API αποθηκεύτηκαν χωρίς κρυπτογράφηση στο atbllm.xml.\n\nΠαραλείπονται από τις εξαγωγές ρυθμίσεων, εκτός αν επιλέξετε να συμπεριληφθούν τα διαπιστευτήρια."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Στήλες"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Σύρετε τις στήλες για να αλλάξετε τη σειρά τους· αποεπιλέξτε μια στήλη για να την αποκρύψετε. Η στήλη «Όνομα» είναι πάντα πρώτη."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Σύρετε για αναδιάταξη"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Επαναφορά προεπιλογών"

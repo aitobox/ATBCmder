@@ -15545,3 +15545,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Portchei-ul sistemului nu este disponibil, așa că cheile API au fost salvate necriptat în atbllm.xml.\n\nAcestea sunt excluse din exporturile de configurare, cu excepția cazului în care alegeți să includeți datele de autentificare."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Coloane"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Trageți coloanele pentru a le schimba ordinea; debifați o coloană pentru a o ascunde. Coloana Nume este întotdeauna prima."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Trageți pentru a reordona"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Restabilește valorile implicite"

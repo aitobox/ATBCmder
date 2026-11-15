@@ -15489,3 +15489,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "De sleutelhanger van het systeem is niet beschikbaar, dus je API-sleutels zijn onversleuteld opgeslagen in atbllm.xml.\n\nZe worden weggelaten bij het exporteren van de configuratie, tenzij je ervoor kiest inloggegevens op te nemen."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Kolommen"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Sleep kolommen om de volgorde te wijzigen; vink een kolom uit om deze te verbergen. De kolom Naam staat altijd vooraan."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Slepen om te herschikken"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"

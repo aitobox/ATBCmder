@@ -15573,3 +15573,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "El clauer del sistema no està disponible, de manera que les claus d'API s'han desat sense xifrar a atbllm.xml.\n\nS'exclouen de les exportacions de la configuració, tret que trieu incloure-hi les credencials."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Columnes"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Arrossegueu les columnes per canviar-ne l'ordre; desmarqueu una columna per amagar-la. La columna Nom sempre va primer."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Arrossegueu per reordenar"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Restableix els valors per defecte"

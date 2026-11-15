@@ -14881,3 +14881,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "系統鑰匙圈無法使用，API 金鑰已以明文形式儲存在 atbllm.xml 中。\n\n匯出設定時，除非您選擇包含憑證，否則不會匯出這些金鑰。"
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "欄位"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "拖曳欄位可調整顯示順序；取消勾選即可隱藏該欄位。「名稱」欄位永遠位於最前。"
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "拖曳以調整順序"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "還原預設值"

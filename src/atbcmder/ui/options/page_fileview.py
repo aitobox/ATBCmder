@@ -1,13 +1,31 @@
-"""File view advanced options page — sorting, case sensitivity, date format."""
+"""File view advanced options page — columns, sorting, case sensitivity, date format."""
 from __future__ import annotations
 
 import sys
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QFormLayout, QCheckBox, QComboBox, QLineEdit,
-                                QVBoxLayout, QGroupBox, QLabel, QDoubleSpinBox)
+                                QVBoxLayout, QGroupBox, QLabel, QDoubleSpinBox,
+                                QAbstractItemView, QHBoxLayout, QListWidget,
+                                QListWidgetItem, QPushButton)
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import tr
+from atbcmder.core.panel_columns import (
+    DEFAULT_ORDER, DEFAULT_VISIBLE, ORDER_KEY, VISIBLE_KEY,
+    load_column_config, normalize_order, normalize_visible,
+)
+
+# Header captions of the configurable columns; the same msgids as the
+# file panel header (core/fs_entry.COLUMNS) so both read identically.
+_COLUMN_CAPTIONS = {
+    "ext": "Ext",
+    "size": "Size",
+    "modified": "Modified",
+    "permissions": "Permissions",
+    "owner": "Owner",
+}
+_DRAG_HANDLE = "\u283f"  # ⠿
 
 
 class FileViewPage(BaseOptionsPage):
@@ -23,6 +41,27 @@ class FileViewPage(BaseOptionsPage):
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
+
+        # Columns group (issue #237): drag to reorder, check to show.
+        self._columns_group = QGroupBox()
+        columns_layout = QVBoxLayout(self._columns_group)
+        self._columns_hint = QLabel()
+        self._columns_hint.setWordWrap(True)
+        columns_layout.addWidget(self._columns_hint)
+        self._columns_list = QListWidget()
+        self._columns_list.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        self._columns_list.setDefaultDropAction(Qt.DropAction.MoveAction)
+        self._columns_list.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self._columns_list.itemChanged.connect(self.mark_dirty)
+        self._columns_list.model().rowsMoved.connect(self.mark_dirty)
+        columns_layout.addWidget(self._columns_list)
+        reset_row = QHBoxLayout()
+        reset_row.addStretch()
+        self._columns_reset_btn = QPushButton()
+        self._columns_reset_btn.clicked.connect(self._reset_columns)
+        reset_row.addWidget(self._columns_reset_btn)
+        columns_layout.addLayout(reset_row)
+        layout.addWidget(self._columns_group)
 
         # Sorting group
         self._sort_group = QGroupBox()
@@ -147,6 +186,13 @@ class FileViewPage(BaseOptionsPage):
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
+        self._columns_group.setTitle(tr("Columns"))
+        self._columns_hint.setText(tr(
+            "Drag columns to change their order; uncheck a column to hide it. "
+            "The Name column always comes first."
+        ))
+        self._columns_reset_btn.setText(tr("Reset to Defaults"))
+        self._retranslate_column_items()
         self._sort_group.setTitle(tr("Sorting"))
         self._case_check.setText(tr("Case sensitive sorting"))
         self._natural_check.setText(tr("Natural (numeric) sorting"))
@@ -192,6 +238,56 @@ class FileViewPage(BaseOptionsPage):
             "Equivalent to Option+Left / Option+Right. Vertical scrolling is not affected."
         ))
 
+    # ------------------------------------------------------------------
+    # Columns list
+    # ------------------------------------------------------------------
+
+    def _populate_columns(self, order: list[str], visible: dict[str, bool]) -> None:
+        """Rebuild the columns list from a normalized order and visibility map."""
+        self._columns_list.blockSignals(True)
+        try:
+            self._columns_list.clear()
+            for key in order:
+                item = QListWidgetItem()
+                item.setData(Qt.ItemDataRole.UserRole, key)
+                item.setFlags(
+                    Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
+                    | Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsDragEnabled
+                )
+                item.setCheckState(
+                    Qt.CheckState.Checked if visible.get(key, True) else Qt.CheckState.Unchecked
+                )
+                self._columns_list.addItem(item)
+            self._retranslate_column_items()
+        finally:
+            self._columns_list.blockSignals(False)
+
+    def _retranslate_column_items(self) -> None:
+        self._columns_list.blockSignals(True)
+        try:
+            for row in range(self._columns_list.count()):
+                item = self._columns_list.item(row)
+                key = item.data(Qt.ItemDataRole.UserRole)
+                item.setText(f"{_DRAG_HANDLE}  {tr(_COLUMN_CAPTIONS[key])}")
+                item.setToolTip(tr("Drag to reorder"))
+        finally:
+            self._columns_list.blockSignals(False)
+
+    def _columns_state(self) -> tuple[list[str], dict[str, bool]]:
+        """Return the (order, visibility) currently shown in the list."""
+        keys: list[str] = []
+        visible: dict[str, bool] = {}
+        for row in range(self._columns_list.count()):
+            item = self._columns_list.item(row)
+            key = item.data(Qt.ItemDataRole.UserRole)
+            keys.append(key)
+            visible[key] = item.checkState() == Qt.CheckState.Checked
+        return normalize_order(keys), normalize_visible(visible)
+
+    def _reset_columns(self) -> None:
+        self._populate_columns(list(DEFAULT_ORDER), dict(DEFAULT_VISIBLE))
+        self.mark_dirty()
+
     def _on_color_tag_toggled(self, checked: bool) -> None:
         """Enable/disable the sync interval spinbox based on the feature toggle."""
         self._color_tag_interval_label.setEnabled(checked)
@@ -204,6 +300,7 @@ class FileViewPage(BaseOptionsPage):
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
+        self._populate_columns(*load_column_config(cfg))
         self._case_check.setChecked(cfg.get("view", "sort_case_sensitive", default=False))
         self._natural_check.setChecked(cfg.get("view", "sort_natural", default=False))
         self._special_check.setChecked(cfg.get("view", "sort_special", default=False))
@@ -240,6 +337,9 @@ class FileViewPage(BaseOptionsPage):
     def save_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
+        order, visible = self._columns_state()
+        cfg.set("view", ORDER_KEY, order)
+        cfg.set("view", VISIBLE_KEY, visible)
         cfg.set("view", "sort_case_sensitive", self._case_check.isChecked())
         cfg.set("view", "sort_natural", self._natural_check.isChecked())
         cfg.set("view", "sort_special", self._special_check.isChecked())

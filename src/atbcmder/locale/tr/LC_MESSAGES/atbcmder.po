@@ -15460,3 +15460,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Sistem anahtar zinciri kullanılamadığından API anahtarlarınız atbllm.xml dosyasına şifrelenmeden kaydedildi.\n\nKimlik bilgilerini dahil etmeyi seçmediğiniz sürece yapılandırma dışa aktarımlarına eklenmezler."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Sıralarını değiştirmek için sütunları sürükleyin; bir sütunu gizlemek için işaretini kaldırın. Ad sütunu her zaman en baştadır."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Yeniden sıralamak için sürükleyin"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Varsayılanlara sıfırla"

@@ -15457,3 +15457,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Системна в'язка ключів недоступна, тому ключі API збережено в atbllm.xml у незашифрованому вигляді.\n\nВони не потраплять до експорту конфігурації, якщо ви не вирішите додати облікові дані."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Стовпці"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Перетягуйте стовпці, щоб змінити їхній порядок; зніміть позначку, щоб приховати стовпець. Стовпець «Ім'я» завжди перший."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Перетягніть, щоб змінити порядок"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Скинути до типових"

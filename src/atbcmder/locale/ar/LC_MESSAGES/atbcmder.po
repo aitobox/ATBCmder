@@ -12587,3 +12587,17 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "سلسلة مفاتيح النظام غير متاحة، لذا حُفظت مفاتيح API دون تشفير في atbllm.xml.\n\nلن تُضمَّن في عمليات تصدير الإعدادات ما لم تختر تضمين بيانات الاعتماد."
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "اسحب الأعمدة لتغيير ترتيبها، وأزل التحديد عن عمود لإخفائه. يأتي عمود الاسم أولاً دائماً."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "اسحب لإعادة الترتيب"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "استعادة الإعدادات الافتراضية"

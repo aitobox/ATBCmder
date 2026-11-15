@@ -128,6 +128,8 @@ class FileCommandsMixin:
                         show_tags = self._cfg.get("view", "show_color_tags", default=False)
                         if not show_tags:
                             tab.table_view.setColumnHidden(color_tag_col, True)
+                    # Column order/visibility from Options -> File Views (#237).
+                    tab.table_view.apply_column_config()
 
             panel.quick_search_overlay.load_options()
             if hasattr(panel, "apply_tab_settings"):

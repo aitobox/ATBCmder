@@ -15407,3 +15407,21 @@ msgid ""
 "unencrypted in atbllm.xml.\n\nThey are left out of configuration"
 " exports unless you choose to include credentials."
 msgstr "Nøkkelringen til systemet er ikkje tilgjengeleg, så API-nøklane dine vart lagra ukrypterte i atbllm.xml.\n\nDei vert utelatne ved eksport av konfigurasjonen, med mindre du vel å ta med innloggingsinformasjon."
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
+msgstr "Kolonnar"
+
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr "Dra kolonnane for å endre rekkjefølgja; fjern avmerkinga for å gøyme ein kolonne. Namn-kolonnen kjem alltid først."
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr "Dra for å endre rekkjefølgje"
+
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr "Tilbakestill til standard"

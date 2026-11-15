@@ -845,7 +845,7 @@ msgid ""
 "Use a different label."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:590
+#: src/atbcmder/ui/main_window_file_commands.py:592
 #: src/atbcmder/ui/file_panel.py:1064
 #: src/atbcmder/ui/file_panel.py:1079
 msgid "A directory with that name already exists."
@@ -1496,13 +1496,13 @@ msgstr ""
 msgid "Archive file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:849
+#: src/atbcmder/ui/main_window_file_commands.py:851
 msgid ""
 "Archive test FAILED for:\n"
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:842
+#: src/atbcmder/ui/main_window_file_commands.py:844
 msgid ""
 "Archive test passed for:\n"
 "%s"
@@ -1760,11 +1760,11 @@ msgstr ""
 msgid "Average"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:167
+#: src/atbcmder/ui/options/page_fileview.py:213
 msgid "Average mode"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:178
+#: src/atbcmder/ui/options/page_fileview.py:224
 msgid "Average mode padding factor:"
 msgstr ""
 
@@ -1924,8 +1924,8 @@ msgstr ""
 msgid "Both"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:162
-#: src/atbcmder/ui/options/page_fileview.py:165
+#: src/atbcmder/ui/options/page_fileview.py:208
+#: src/atbcmder/ui/options/page_fileview.py:211
 #: src/atbcmder/ui/options/page_hotlist.py:102
 #: src/atbcmder/ui/options/page_hotlist.py:149
 #: src/atbcmder/ui/options/page_tabs.py:110
@@ -2149,8 +2149,8 @@ msgstr ""
 msgid "Calculating..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:308
-#: src/atbcmder/ui/main_window_file_commands.py:771
+#: src/atbcmder/ui/main_window_file_commands.py:310
+#: src/atbcmder/ui/main_window_file_commands.py:773
 msgid "Calculation cancelled"
 msgstr ""
 
@@ -2383,7 +2383,7 @@ msgstr ""
 msgid "Cannot save binary file."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:856
+#: src/atbcmder/ui/main_window_file_commands.py:858
 msgid ""
 "Cannot test archive:\n"
 "%s\n"
@@ -2432,7 +2432,7 @@ msgstr ""
 msgid "Case sensitive search"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:151
+#: src/atbcmder/ui/options/page_fileview.py:197
 msgid "Case sensitive sorting"
 msgstr ""
 
@@ -2895,7 +2895,7 @@ msgstr ""
 msgid "Collapse All"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:184
+#: src/atbcmder/ui/options/page_fileview.py:230
 msgid "Color Tags (macOS)"
 msgstr ""
 
@@ -2916,12 +2916,16 @@ msgstr ""
 msgid "Colors configuration"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:176
+#: src/atbcmder/ui/options/page_fileview.py:222
 msgid "Column Widths"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:177
+#: src/atbcmder/ui/options/page_fileview.py:223
 msgid "Column auto-fit mode:"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:189
+msgid "Columns"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:128
@@ -3005,7 +3009,7 @@ msgstr ""
 msgid "Commands"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:623
+#: src/atbcmder/ui/main_window_file_commands.py:625
 msgid "Comment for %s:"
 msgstr ""
 
@@ -3609,8 +3613,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2463
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_menus.py:62
-#: src/atbcmder/ui/main_window_file_commands.py:406
-#: src/atbcmder/ui/main_window_file_commands.py:410
+#: src/atbcmder/ui/main_window_file_commands.py:408
+#: src/atbcmder/ui/main_window_file_commands.py:412
 msgid "Copy"
 msgstr ""
 
@@ -3998,13 +4002,13 @@ msgid "Could not copy the update into %s."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:91
-#: src/atbcmder/ui/main_window_file_commands.py:598
+#: src/atbcmder/ui/main_window_file_commands.py:600
 #: src/atbcmder/ui/file_panel.py:1070
 #: src/atbcmder/ui/file_panel.py:1087
 msgid "Could not create file: %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:215
+#: src/atbcmder/ui/main_window_file_commands.py:217
 msgid ""
 "Could not create link for %s:\n"
 "%s"
@@ -4412,7 +4416,7 @@ msgstr ""
 msgid "Date Modified"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:171
+#: src/atbcmder/ui/options/page_fileview.py:217
 msgid "Date/Time Format"
 msgstr ""
 
@@ -4888,8 +4892,8 @@ msgstr ""
 msgid "Disable auto-refresh"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:124
-#: src/atbcmder/ui/options/page_fileview.py:187
+#: src/atbcmder/ui/options/page_fileview.py:163
+#: src/atbcmder/ui/options/page_fileview.py:233
 msgid "Disabled"
 msgstr ""
 
@@ -5172,6 +5176,16 @@ msgstr ""
 msgid "Drag anywhere to authorize"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_fileview.py:190
+msgid ""
+"Drag columns to change their order; uncheck a column to hide it."
+" The Name column always comes first."
+msgstr ""
+
+#: src/atbcmder/ui/options/page_fileview.py:272
+msgid "Drag to reorder"
+msgstr ""
+
 #: src/atbcmder/platform/macos_native_drag_panel.py:234
 msgid ""
 "Drag “ATBCmder” into the list\n"
@@ -5310,7 +5324,7 @@ msgstr ""
 msgid "Edit - %s%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:623
+#: src/atbcmder/ui/main_window_file_commands.py:625
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Edit Comment"
 msgstr ""
@@ -5558,7 +5572,7 @@ msgstr ""
 msgid "Enter authentication password for %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:575
+#: src/atbcmder/ui/main_window_file_commands.py:577
 #: src/atbcmder/ui/file_panel.py:1052
 msgid "Enter filename:"
 msgstr ""
@@ -5640,7 +5654,7 @@ msgid ""
 "Shortcut: Ctrl+="
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:191
+#: src/atbcmder/ui/options/page_fileview.py:237
 msgid ""
 "Equivalent to Option+Left / Option+Right. Vertical scrolling is "
 "not affected."
@@ -5654,8 +5668,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_menus.py:919
 #: src/atbcmder/ui/main_window_file_commands.py:45
 #: src/atbcmder/ui/main_window_file_commands.py:75
-#: src/atbcmder/ui/main_window_file_commands.py:590
-#: src/atbcmder/ui/main_window_file_commands.py:598
+#: src/atbcmder/ui/main_window_file_commands.py:592
+#: src/atbcmder/ui/main_window_file_commands.py:600
 #: src/atbcmder/ui/properties_dlg.py:67
 #: src/atbcmder/ui/image_editor.py:1335
 #: src/atbcmder/ui/network_connection_dialog.py:880
@@ -5679,7 +5693,7 @@ msgstr ""
 msgid "Error Applying Permissions"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:215
+#: src/atbcmder/ui/main_window_file_commands.py:217
 msgid "Error Creating %s"
 msgstr ""
 
@@ -5712,7 +5726,7 @@ msgstr ""
 msgid "Error loading directory: %s"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:738
+#: src/atbcmder/ui/universal_viewer/document_panel.py:737
 msgid "Error loading file: %s"
 msgstr ""
 
@@ -6410,7 +6424,7 @@ msgstr ""
 msgid "File Viewing/Editing"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:16
+#: src/atbcmder/ui/options/page_fileview.py:34
 msgid "File Views"
 msgstr ""
 
@@ -6552,7 +6566,7 @@ msgstr ""
 msgid "Files are identical"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:158
+#: src/atbcmder/ui/options/page_fileview.py:204
 msgid "Files first"
 msgstr ""
 
@@ -6566,15 +6580,15 @@ msgstr ""
 msgid "Files larger than %1: %2"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:261
+#: src/atbcmder/ui/main_window_file_commands.py:263
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:753
+#: src/atbcmder/ui/main_window_file_commands.py:755
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:761
+#: src/atbcmder/ui/main_window_file_commands.py:763
 msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr ""
 
@@ -6873,7 +6887,7 @@ msgstr ""
 msgid "Fit width"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:166
+#: src/atbcmder/ui/options/page_fileview.py:212
 msgid "Fixed"
 msgstr ""
 
@@ -6957,7 +6971,7 @@ msgstr ""
 msgid "Folder Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:154
+#: src/atbcmder/ui/options/page_fileview.py:200
 msgid "Folder sort mode:"
 msgstr ""
 
@@ -6969,7 +6983,7 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:157
+#: src/atbcmder/ui/options/page_fileview.py:203
 #: src/atbcmder/core/commands/dummy_i18n.py:363
 #: cmd:cm_SortFolderFirst:0
 msgid "Folders first"
@@ -7051,7 +7065,7 @@ msgstr ""
 msgid "Force quit '%1'?"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:174
+#: src/atbcmder/ui/options/page_fileview.py:220
 msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
@@ -7190,7 +7204,7 @@ msgstr ""
 
 #: src/atbcmder/ui/search_dlg.py:78
 #: src/atbcmder/ui/search_dlg.py:556
-#: src/atbcmder/ui/options/page_fileview.py:17
+#: src/atbcmder/ui/options/page_fileview.py:35
 #: src/atbcmder/ui/options/page_auto_refresh.py:10
 #: src/atbcmder/ui/options/page_language.py:43
 #: src/atbcmder/ui/options/base_page.py:13
@@ -7517,7 +7531,7 @@ msgstr ""
 msgid "H:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:192
+#: src/atbcmder/ui/main_window_file_commands.py:194
 msgid "Hard Link"
 msgstr ""
 
@@ -8370,11 +8384,11 @@ msgstr ""
 msgid "Line number (1-%d):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:190
+#: src/atbcmder/ui/main_window_file_commands.py:192
 msgid "Link Error"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:190
+#: src/atbcmder/ui/main_window_file_commands.py:192
 msgid "Links cannot be created on virtual/network filesystems."
 msgstr ""
 
@@ -8387,7 +8401,7 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:186
+#: src/atbcmder/ui/options/page_fileview.py:232
 msgid "Live-sync interval:"
 msgstr ""
 
@@ -8424,7 +8438,7 @@ msgstr ""
 msgid "Load Selection from Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:344
+#: src/atbcmder/ui/main_window_file_commands.py:346
 #: src/atbcmder/ui/options/page_hotkeys.py:250
 msgid "Load Selection from File"
 msgstr ""
@@ -8572,7 +8586,7 @@ msgstr ""
 msgid "LoggingSetup"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:172
+#: src/atbcmder/ui/options/page_fileview.py:218
 msgid "Long datetime format:"
 msgstr ""
 
@@ -8856,7 +8870,7 @@ msgstr ""
 msgid "Maximum results:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:168
+#: src/atbcmder/ui/options/page_fileview.py:214
 msgid "Maximum width"
 msgstr ""
 
@@ -8933,7 +8947,7 @@ msgstr ""
 msgid "Minimum file size"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:159
+#: src/atbcmder/ui/options/page_fileview.py:205
 msgid "Mixed"
 msgstr ""
 
@@ -9221,7 +9235,7 @@ msgstr ""
 msgid "Name:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:152
+#: src/atbcmder/ui/options/page_fileview.py:198
 msgid "Natural (numeric) sorting"
 msgstr ""
 
@@ -9323,7 +9337,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_file_ops.py:79
 #: src/atbcmder/ui/main_window.py:1597
 #: src/atbcmder/ui/main_window.py:1690
-#: src/atbcmder/ui/main_window_file_commands.py:575
+#: src/atbcmder/ui/main_window_file_commands.py:577
 #: src/atbcmder/ui/file_panel.py:1052
 #: src/atbcmder/ui/file_panel.py:1122
 #: src/atbcmder/ui/file_panel.py:1145
@@ -9358,7 +9372,7 @@ msgstr ""
 msgid "New filename:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:155
+#: src/atbcmder/ui/options/page_fileview.py:201
 msgid "New files position:"
 msgstr ""
 
@@ -9417,7 +9431,7 @@ msgstr ""
 msgid "Next File (N)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:762
+#: src/atbcmder/ui/universal_viewer/document_panel.py:761
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:283
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1072
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:111
@@ -9613,7 +9627,7 @@ msgid ""
 msgstr ""
 
 #: src/atbcmder/ui/multi_rename.py:133
-#: src/atbcmder/ui/options/page_fileview.py:163
+#: src/atbcmder/ui/options/page_fileview.py:209
 msgid "No change"
 msgstr ""
 
@@ -9632,7 +9646,7 @@ msgstr ""
 msgid "No differences found"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:703
+#: src/atbcmder/ui/main_window_file_commands.py:705
 msgid "No directories to calculate"
 msgstr ""
 
@@ -9841,7 +9855,7 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:266
+#: src/atbcmder/ui/main_window_file_commands.py:268
 msgid "Occupied Space"
 msgstr ""
 
@@ -10565,7 +10579,7 @@ msgstr ""
 msgid "Page Count:"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:763
+#: src/atbcmder/ui/universal_viewer/document_panel.py:762
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1078
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:112
 msgid "Page Number"
@@ -10993,7 +11007,7 @@ msgstr ""
 msgid "Previous File (P)"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:761
+#: src/atbcmder/ui/universal_viewer/document_panel.py:760
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:257
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1070
 #: src/atbcmder/ui/universal_viewer/pagination_capsule.py:110
@@ -11827,6 +11841,10 @@ msgstr ""
 msgid "Reset font size to default (⌘0)"
 msgstr ""
 
+#: src/atbcmder/ui/options/page_fileview.py:194
+msgid "Reset to Defaults"
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:1387
 #: src/atbcmder/ui/image_editor.py:2344
 msgid "Resize Image"
@@ -12291,7 +12309,7 @@ msgstr ""
 msgid "Save Selection State"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:336
+#: src/atbcmder/ui/main_window_file_commands.py:338
 #: src/atbcmder/ui/options/page_hotkeys.py:379
 msgid "Save Selection to File"
 msgstr ""
@@ -13824,7 +13842,7 @@ msgstr ""
 msgid "Show log window"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:185
+#: src/atbcmder/ui/options/page_fileview.py:231
 msgid "Show macOS Finder color tags in file panel"
 msgstr ""
 
@@ -14062,7 +14080,7 @@ msgstr ""
 msgid "ShowVerticalTabs"
 msgstr ""
 
-#: src/atbcmder/ui/universal_viewer/document_panel.py:716
+#: src/atbcmder/ui/universal_viewer/document_panel.py:715
 msgid "Showing extracted text preview for legacy format (%s)."
 msgstr ""
 
@@ -14371,11 +14389,11 @@ msgstr ""
 msgid "SortByByDefault"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:160
+#: src/atbcmder/ui/options/page_fileview.py:206
 msgid "Sorted"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:150
+#: src/atbcmder/ui/options/page_fileview.py:196
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Sorting"
 msgstr ""
@@ -14409,7 +14427,7 @@ msgstr ""
 msgid "Source:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:153
+#: src/atbcmder/ui/options/page_fileview.py:199
 msgid "Special sorting"
 msgstr ""
 
@@ -14760,7 +14778,7 @@ msgstr ""
 msgid "Swap focus between panels (alias)"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:190
+#: src/atbcmder/ui/options/page_fileview.py:236
 msgid ""
 "Swipe left/right with two fingers to go back/forward in folder history"
 msgstr ""
@@ -14809,7 +14827,7 @@ msgstr ""
 msgid "Switch to Text Mode (1)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:192
+#: src/atbcmder/ui/main_window_file_commands.py:194
 msgid "Symbolic Link"
 msgstr ""
 
@@ -14834,7 +14852,7 @@ msgstr ""
 msgid "Sync Paths"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:173
+#: src/atbcmder/ui/options/page_fileview.py:219
 msgid "Sync dirs format:"
 msgstr ""
 
@@ -15155,9 +15173,9 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:842
-#: src/atbcmder/ui/main_window_file_commands.py:849
-#: src/atbcmder/ui/main_window_file_commands.py:856
+#: src/atbcmder/ui/main_window_file_commands.py:844
+#: src/atbcmder/ui/main_window_file_commands.py:851
+#: src/atbcmder/ui/main_window_file_commands.py:858
 #: src/atbcmder/ui/options/page_hotkeys.py:89
 msgid "Test Archive"
 msgstr ""
@@ -15212,8 +15230,8 @@ msgstr ""
 msgid "Text Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:336
-#: src/atbcmder/ui/main_window_file_commands.py:344
+#: src/atbcmder/ui/main_window_file_commands.py:338
+#: src/atbcmder/ui/main_window_file_commands.py:346
 msgid "Text Files (*.txt)"
 msgstr ""
 
@@ -15755,8 +15773,8 @@ msgstr ""
 msgid "Tooltip:"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:161
-#: src/atbcmder/ui/options/page_fileview.py:164
+#: src/atbcmder/ui/options/page_fileview.py:207
+#: src/atbcmder/ui/options/page_fileview.py:210
 #: src/atbcmder/ui/options/page_hotlist.py:101
 #: src/atbcmder/ui/options/page_hotlist.py:148
 #: src/atbcmder/ui/options/page_tabs.py:109
@@ -15815,7 +15833,7 @@ msgstr ""
 msgid "Touch-up / Healing"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:189
+#: src/atbcmder/ui/options/page_fileview.py:235
 msgid "Trackpad Navigation"
 msgstr ""
 
@@ -16251,7 +16269,7 @@ msgid ""
 "to apply the changes."
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:156
+#: src/atbcmder/ui/options/page_fileview.py:202
 msgid "Updated files position:"
 msgstr ""
 
@@ -16752,7 +16770,7 @@ msgstr ""
 msgid "When size, date or attributes change"
 msgstr ""
 
-#: src/atbcmder/ui/options/page_fileview.py:179
+#: src/atbcmder/ui/options/page_fileview.py:225
 msgid ""
 "When unchecked, column widths are fixed. Drag column borders in "
 "the file panel to set fixed widths; they are saved automatically"

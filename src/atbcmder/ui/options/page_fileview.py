@@ -261,6 +261,9 @@ class FileViewPage(BaseOptionsPage):
             self._retranslate_column_items()
         finally:
             self._columns_list.blockSignals(False)
+        # Fit the list to its rows so the group does not leave dead space.
+        rows_h = sum(self._columns_list.sizeHintForRow(r) for r in range(self._columns_list.count()))
+        self._columns_list.setFixedHeight(rows_h + 2 * self._columns_list.frameWidth() + 4)
 
     def _retranslate_column_items(self) -> None:
         self._columns_list.blockSignals(True)

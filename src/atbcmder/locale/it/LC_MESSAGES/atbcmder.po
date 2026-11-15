@@ -15524,3 +15524,18 @@ msgstr "Non ancora disponibile: la password si inserisce una sola volta nella fi
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Queste opzioni non sono ancora supportate e non hanno alcun effetto."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Chiavi API non crittografate"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Conversione del documento…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Il portachiavi di sistema non è disponibile, quindi le chiavi API sono state salvate in chiaro in atbllm.xml.\n\nVengono escluse dalle esportazioni della configurazione, a meno che tu non scelga di includere le credenziali."

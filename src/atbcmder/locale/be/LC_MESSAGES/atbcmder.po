@@ -15473,3 +15473,18 @@ msgstr "Пакуль недаступна: пароль уводзіцца ад�
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Гэтыя параметры пакуль не падтрымліваюцца і ні на што не ўплываюць."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Ключы API не зашыфраваныя"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Пераўтварэнне дакумента…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Сістэмная звязка ключоў недаступная, таму ключы API захаваныя ў atbllm.xml у незашыфраваным выглядзе.\n\nЯны не трапяць у экспарт канфігурацыі, калі вы не вырашыце ўключыць уліковыя даныя."

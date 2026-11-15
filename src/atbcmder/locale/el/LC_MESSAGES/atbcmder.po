@@ -15629,3 +15629,18 @@ msgstr "Δεν είναι ακόμη διαθέσιμο: ο κωδικός πρ�
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Αυτές οι επιλογές δεν υποστηρίζονται ακόμη και δεν έχουν καμία επίδραση."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Τα κλειδιά API δεν είναι κρυπτογραφημένα"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Μετατροπή εγγράφου…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Η κλειδοθήκη του συστήματος δεν είναι διαθέσιμη, οπότε τα κλειδιά API αποθηκεύτηκαν χωρίς κρυπτογράφηση στο atbllm.xml.\n\nΠαραλείπονται από τις εξαγωγές ρυθμίσεων, εκτός αν επιλέξετε να συμπεριληφθούν τα διαπιστευτήρια."

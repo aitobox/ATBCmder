@@ -15466,3 +15466,18 @@ msgstr "Пока недоступно: пароль вводится один р
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Эти параметры пока не поддерживаются и ни на что не влияют."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Ключи API не зашифрованы"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Преобразование документа…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Системная связка ключей недоступна, поэтому ключи API сохранены в atbllm.xml в незашифрованном виде.\n\nОни не попадут в экспорт конфигурации, если вы не решите включить учётные данные."

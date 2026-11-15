@@ -15474,3 +15474,18 @@ msgstr "Nog niet beschikbaar: het wachtwoord wordt één keer ingevoerd in het i
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Deze opties worden nog niet ondersteund en hebben geen effect."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API-sleutels niet versleuteld"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Document converteren…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "De sleutelhanger van het systeem is niet beschikbaar, dus je API-sleutels zijn onversleuteld opgeslagen in atbllm.xml.\n\nZe worden weggelaten bij het exporteren van de configuratie, tenzij je ervoor kiest inloggegevens op te nemen."

@@ -15458,3 +15458,18 @@ msgstr "Zatiaľ nedostupné: heslo sa zadáva iba raz v dialógu balenia."
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Tieto voľby zatiaľ nie sú podporované a nemajú žiadny účinok."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Kľúče API nie sú šifrované"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Konvertuje sa dokument…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Systémová kľúčenka nie je dostupná, preto boli vaše kľúče API uložené nešifrované v atbllm.xml.\n\nPri exporte konfigurácie sa vynechajú, pokiaľ nezvolíte zahrnutie prihlasovacích údajov."

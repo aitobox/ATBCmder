@@ -12572,3 +12572,18 @@ msgstr "غير متاح بعد: تُدخل كلمة المرور مرة واحد
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "هذه الخيارات غير مدعومة بعد وليس لها أي تأثير."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "مفاتيح API غير مشفرة"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "جارٍ تحويل المستند…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "سلسلة مفاتيح النظام غير متاحة، لذا حُفظت مفاتيح API دون تشفير في atbllm.xml.\n\nلن تُضمَّن في عمليات تصدير الإعدادات ما لم تختر تضمين بيانات الاعتماد."

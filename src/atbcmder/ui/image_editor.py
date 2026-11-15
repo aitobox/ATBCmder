@@ -7,6 +7,7 @@ with a canvas that supports zooming, panning, and transparency rendering.
 
 from __future__ import annotations
 
+import logging
 import math
 import os
 import datetime
@@ -27,7 +28,11 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import tr, safe_tr, on_language_changed
+from ..core.jpeg_metadata import transplant_metadata
 from ..utils.atomic_write import atomic_write_bytes
+
+_log = logging.getLogger(__name__)
+_JPEG_SAVE_QUALITY = 95
 
 
 class CheckerboardScene(QGraphicsScene):
@@ -1980,7 +1985,9 @@ class ImageEditorDialog(QMainWindow):
         data = QByteArray()
         buffer = QBuffer(data)
         buffer.open(QIODevice.OpenModeFlag.WriteOnly)
-        encoded = image.save(buffer, fmt.upper())
+        # Qt's default JPEG quality (75) visibly degrades photos on overwrite.
+        quality = _JPEG_SAVE_QUALITY if fmt == "jpg" else -1
+        encoded = image.save(buffer, fmt.upper(), quality)
         buffer.close()
         if not encoded or data.isEmpty():
             QMessageBox.critical(
@@ -1988,8 +1995,11 @@ class ImageEditorDialog(QMainWindow):
                 safe_tr("Cannot encode the image as %s.", fmt.upper()),
             )
             return False
+        payload = bytes(data)
+        if fmt == "jpg":
+            payload = self._with_source_jpeg_metadata(payload)
         try:
-            atomic_write_bytes(path, bytes(data))
+            atomic_write_bytes(path, payload)
         except OSError as exc:
             QMessageBox.critical(
                 self, tr("Save Error"),
@@ -1997,6 +2007,19 @@ class ImageEditorDialog(QMainWindow):
             )
             return False
         return True
+
+    def _with_source_jpeg_metadata(self, encoded: bytes) -> bytes:
+        """Copy EXIF/GPS and ICC metadata of the opened JPEG into *encoded*."""
+        source = getattr(self, "filepath", "")
+        if not source or os.path.splitext(source)[1].lower() not in (".jpg", ".jpeg"):
+            return encoded
+        try:
+            with open(source, "rb") as f:
+                original = f.read()
+        except OSError as exc:
+            _log.warning("Cannot read metadata from %s: %s", source, exc)
+            return encoded
+        return transplant_metadata(original, encoded)
 
     def _create_status_bar(self) -> QWidget:
         bar = QWidget(self)

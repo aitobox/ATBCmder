@@ -15550,3 +15550,18 @@ msgstr "Aún no disponible: la contraseña se introduce una sola vez en el diál
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Estas opciones aún no son compatibles y no tienen ningún efecto."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Claves de API sin cifrar"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Convirtiendo documento…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "El llavero del sistema no está disponible, por lo que sus claves de API se guardaron sin cifrar en atbllm.xml.\n\nSe excluyen de las exportaciones de configuración, a menos que elija incluir las credenciales."

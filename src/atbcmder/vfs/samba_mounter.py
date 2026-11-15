@@ -164,12 +164,16 @@ class SambaMounter(BaseNetworkVFS):
     def _cleanup_temp_dir(self) -> None:
         if self.local_mount_path and not self._is_external_mount:
             if not os.path.ismount(self.local_mount_path):
+                # Never recurse: ismount() reports False for a share whose
+                # server is unreachable, and rmtree would then delete files on
+                # the still-mounted share. rmdir refuses non-empty directories
+                # and busy mount points, so it only removes our empty temp dir.
                 try:
-                    # Issue 5: use rmtree to fully remove the temp dir even if
-                    # umount left behind hidden/lock files inside it.
-                    shutil.rmtree(self.local_mount_path, ignore_errors=True)
-                except Exception:
-                    pass  # rmtree(ignore_errors=True) should not raise; never fail unmount cleanup
+                    os.rmdir(self.local_mount_path)
+                except OSError as exc:
+                    logger.warning(
+                        "Left SMB mount dir %s in place: %s", self.local_mount_path, exc
+                    )
             self.local_mount_path = None
 
 

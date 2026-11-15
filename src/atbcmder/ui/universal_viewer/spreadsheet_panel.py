@@ -1,6 +1,7 @@
 """SpreadsheetPanel — High-performance spreadsheet viewer for CSV, TSV, XLSX, and XLS."""
 from __future__ import annotations
 
+import codecs
 import csv
 import os
 import re
@@ -36,6 +37,25 @@ def _col_idx_to_letter(col_idx: int) -> str:
         col_idx, remainder = divmod(col_idx - 1, 26)
         result.append(chr(65 + remainder))
     return "".join(reversed(result))
+
+
+_SNIFF_BYTES = 16384
+_SNIFF_ENCODINGS = ("utf-8-sig", "utf-8", "gb18030", "latin1")
+
+
+def sniff_encoding(sample: bytes, truncated: bool) -> str:
+    """Guess the text encoding of *sample*, the first bytes of a file.
+
+    When *truncated* is set the sample may end inside a multibyte character,
+    so an incomplete trailing sequence is not treated as a decoding error.
+    """
+    for enc in _SNIFF_ENCODINGS:
+        try:
+            codecs.getincrementaldecoder(enc)().decode(sample, final=not truncated)
+        except UnicodeDecodeError:
+            continue
+        return enc
+    return "latin1"
 
 
 class VirtualSpreadsheetModel(QAbstractTableModel):
@@ -336,18 +356,11 @@ class SpreadsheetPanel(BaseViewerPanel):
             return
 
         # Sniff encoding
-        encoding = "utf-8"
-        raw_head = b""
         with open(filepath, "rb") as f:
-            raw_head = f.read(16384)
-
-        for enc in ("utf-8-sig", "utf-8", "gb18030", "latin1"):
-            try:
-                raw_head.decode(enc)
-                encoding = enc
-                break
-            except UnicodeDecodeError:
-                continue
+            raw_head = f.read(_SNIFF_BYTES + 1)
+        truncated = len(raw_head) > _SNIFF_BYTES
+        raw_head = raw_head[:_SNIFF_BYTES]
+        encoding = sniff_encoding(raw_head, truncated)
 
         # Sniff delimiter
         delimiter = "\t" if is_tsv else ","

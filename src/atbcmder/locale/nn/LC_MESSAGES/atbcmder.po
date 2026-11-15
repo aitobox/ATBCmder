@@ -15392,3 +15392,18 @@ msgstr "Ikkje tilgjengeleg enno: passordet vert skrive inn éin gong i pakkedial
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Desse innstillingane er ikkje støtta enno og har ingen verknad."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API-nøklar er ikkje krypterte"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Konverterer dokument …"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Nøkkelringen til systemet er ikkje tilgjengeleg, så API-nøklane dine vart lagra ukrypterte i atbllm.xml.\n\nDei vert utelatne ved eksport av konfigurasjonen, med mindre du vel å ta med innloggingsinformasjon."

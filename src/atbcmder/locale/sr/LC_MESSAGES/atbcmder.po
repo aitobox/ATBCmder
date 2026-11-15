@@ -15440,3 +15440,18 @@ msgstr "Још није доступно: лозинка се уноси сам�
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Ове опције још нису подржане и немају никакав ефекат."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API кључеви нису шифровани"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Претварање документа…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Системски привезак кључева није доступан, па су ваши API кључеви сачувани нешифровани у atbllm.xml.\n\nИзостављају се из извоза подешавања, осим ако не изаберете да укључите акредитиве."

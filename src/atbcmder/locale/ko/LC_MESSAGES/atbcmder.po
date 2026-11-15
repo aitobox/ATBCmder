@@ -15008,3 +15008,18 @@ msgstr "아직 지원되지 않음: 암호는 압축 대화 상자에서 한 번
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "이 옵션들은 아직 지원되지 않으며 아무 효과가 없습니다."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API 키가 암호화되지 않음"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "문서 변환 중…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "시스템 키체인을 사용할 수 없어 API 키가 atbllm.xml에 암호화되지 않은 상태로 저장되었습니다.\n\n자격 증명 포함을 선택하지 않으면 설정 내보내기에서 이 키는 제외됩니다."

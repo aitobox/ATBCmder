@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QPushButton,
     QSpinBox,
     QVBoxLayout,
@@ -98,6 +99,7 @@ class SemanticFilterPage(BaseOptionsPage):
         self._test_workers: set[_ProviderTestWorker] = set()
         self._active_provider = "gemini"
         self._loading = False
+        self._plaintext_warned = False
         self._build_ui()
         self.load_settings()
 
@@ -367,3 +369,19 @@ class SemanticFilterPage(BaseOptionsPage):
         self._cfg.save()
         llm_cfg.save()
         self.mark_clean()
+        self._warn_if_keys_unencrypted(llm_cfg)
+
+    def _warn_if_keys_unencrypted(self, llm_cfg: LlmConfig) -> None:
+        """Tell the user (once per page) that API keys were saved without the keyring."""
+        if not llm_cfg.keys_stored_in_plaintext or self._plaintext_warned:
+            return
+        self._plaintext_warned = True
+        QMessageBox.warning(
+            self,
+            tr("API Keys Not Encrypted"),
+            tr(
+                "The system keychain is unavailable, so your API keys were saved "
+                "unencrypted in atbllm.xml.\n\nThey are left out of configuration "
+                "exports unless you choose to include credentials."
+            ),
+        )

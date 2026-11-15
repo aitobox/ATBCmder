@@ -103,6 +103,7 @@ class LlmConfig:
             cls._instance = super().__new__(cls)
             cls._instance._data = {}
             cls._instance._stored_secrets = None
+            cls._instance._keys_in_plaintext = False
             cls._instance._load()
         return cls._instance
 
@@ -173,10 +174,18 @@ class LlmConfig:
         path.parent.mkdir(parents=True, exist_ok=True)
         data = _deep_copy(self._data)
         if self._persist_secret_keys():
+            self._keys_in_plaintext = False
             for k in SECRET_KEYS:
                 if k in data:
                     data[k] = ""
+        else:
+            self._keys_in_plaintext = bool(self._current_secrets())
         Config.write_xml(path, data, with_meta=False, app_version=get_current_version())
+
+    @property
+    def keys_stored_in_plaintext(self) -> bool:
+        """``True`` if the last :meth:`save` had to leave API keys unencrypted in the XML."""
+        return self._keys_in_plaintext
 
     def _persist_secret_keys(self) -> bool:
         """Sync API keys to the keyring; return ``True`` if the XML may omit them."""
@@ -242,3 +251,21 @@ class LlmConfig:
 
     def update(self, overrides: dict[str, Any]) -> None:
         _deep_merge(self._data, overrides)
+
+
+def redacted_llm_xml(path: Path) -> bytes | None:
+    """Return *path* (an ``atbllm.xml``) with every API key emptied.
+
+    Returns ``None`` when the file holds no API key, so callers can copy it
+    unchanged. Raises :class:`ET.ParseError` for a malformed file; callers
+    must then leave it out rather than copy keys they could not remove.
+    """
+    root = ET.parse(path).getroot()
+    found = False
+    for elem in root.iter():
+        if elem.tag in SECRET_KEYS and (elem.text or "").strip():
+            elem.text = ""
+            found = True
+    if not found:
+        return None
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"

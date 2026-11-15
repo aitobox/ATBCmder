@@ -14990,3 +14990,18 @@ msgstr "暂不可用：密码只需在打包对话框中输入一次。"
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "这些选项尚未支持，设置后不会生效。"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API 密钥未加密"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "正在转换文档…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "系统钥匙串不可用，API 密钥已以明文形式保存在 atbllm.xml 中。\n\n导出配置时，除非您选择包含凭据，否则不会导出这些密钥。"

@@ -15604,3 +15604,18 @@ msgstr "Noch nicht verfügbar: Das Passwort wird im Packdialog nur einmal eingeg
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Diese Optionen werden noch nicht unterstützt und haben keine Wirkung."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API-Schlüssel nicht verschlüsselt"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Dokument wird konvertiert…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Der Systemschlüsselbund ist nicht verfügbar, daher wurden Ihre API-Schlüssel unverschlüsselt in atbllm.xml gespeichert.\n\nBeim Exportieren der Konfiguration werden sie ausgelassen, sofern Sie nicht festlegen, dass Zugangsdaten einbezogen werden."

@@ -15445,3 +15445,18 @@ msgstr "Henüz kullanılamıyor: parola, paketleme penceresinde yalnızca bir ke
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Bu seçenekler henüz desteklenmiyor ve hiçbir etkisi yok."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API anahtarları şifrelenmedi"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Belge dönüştürülüyor…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Sistem anahtar zinciri kullanılamadığından API anahtarlarınız atbllm.xml dosyasına şifrelenmeden kaydedildi.\n\nKimlik bilgilerini dahil etmeyi seçmediğiniz sürece yapılandırma dışa aktarımlarına eklenmezler."

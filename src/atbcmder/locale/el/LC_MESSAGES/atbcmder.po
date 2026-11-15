@@ -15592,3 +15592,12 @@ msgid ""
 msgstr ""
 "Προειδοποίηση: το «%s» περιέχει μη αποκωδικοποιήσιμα byte. Ενεργ"
 "οποιήθηκε η προστασία μόνο για ανάγνωση."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Δεν είναι δυνατή η ανάγνωση του φακέλου «%s»: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Παραλείφθηκε το «%s»: δεν είναι κανονικό αρχείο."

@@ -14971,3 +14971,12 @@ msgid ""
 "Warning: %s contains bytes that cannot be decoded. Read-only pro"
 "tection enabled."
 msgstr "경고: '%s'에 디코딩할 수 없는 바이트가 있습니다. 읽기 전용 보호를 켰습니다."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "\"%s\" 폴더를 읽을 수 없습니다: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "\"%s\"을(를) 건너뛰었습니다: 일반 파일이 아닙니다."

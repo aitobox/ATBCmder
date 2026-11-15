@@ -65,6 +65,11 @@ def main() -> None:
 
             except Exception:
                 pass
+        else:
+            # stdin hit EOF: the GUI is gone (it never closes our stdin mid-transfer), so nobody
+            # can answer a pending conflict prompt. Cancel instead of waiting forever.
+            if state["engine"]:
+                state["engine"].cancelled = True
 
     # Read the first command synchronously to get 'start' parameters
     first_line = sys.stdin.readline().strip()

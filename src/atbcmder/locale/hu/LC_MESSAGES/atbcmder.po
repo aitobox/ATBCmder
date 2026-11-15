@@ -15480,3 +15480,12 @@ msgid ""
 msgstr ""
 "Figyelem: a(z) „%s” nem dekódolható bájtokat tartalmaz. Az írásv"
 "édelem bekapcsolva."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "A(z) „%s” mappa nem olvasható: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "„%s” kihagyva: nem normál fájl."

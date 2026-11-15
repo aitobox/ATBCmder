@@ -93,7 +93,7 @@ msgid ""
 "emoved. Scan again to remove them."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:2233
+#: src/atbcmder/ui/sync_dirs_workers.py:2246
 msgid "%d %s occurred."
 msgstr ""
 
@@ -106,11 +106,11 @@ msgstr ""
 msgid "%d cells (%d code, %d markdown)"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:793
+#: src/atbcmder/core/stream_copy_worker.py:864
 msgid "%d file(s) could not be copied."
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:783
+#: src/atbcmder/core/stream_copy_worker.py:849
 msgid "%d file(s) could not be moved and remain in the source folder."
 msgstr ""
 
@@ -228,7 +228,7 @@ msgstr ""
 msgid "%s [read-only: undecodable bytes]"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1837
+#: src/atbcmder/ui/sync_dirs_workers.py:1850
 msgid "%s appeared after comparison and was not reviewed"
 msgstr ""
 
@@ -236,62 +236,62 @@ msgstr ""
 msgid "%s bytes (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:885
-#: src/atbcmder/ui/sync_dirs_workers.py:950
-#: src/atbcmder/ui/sync_dirs_workers.py:1032
+#: src/atbcmder/ui/sync_dirs_workers.py:898
+#: src/atbcmder/ui/sync_dirs_workers.py:963
+#: src/atbcmder/ui/sync_dirs_workers.py:1045
 msgid "%s changed after comparison"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:839
+#: src/atbcmder/ui/sync_dirs_workers.py:852
 msgid "%s changed during cleanup"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:915
-#: src/atbcmder/ui/sync_dirs_workers.py:977
-#: src/atbcmder/ui/sync_dirs_workers.py:1053
-#: src/atbcmder/ui/sync_dirs_workers.py:1164
-#: src/atbcmder/ui/sync_dirs_workers.py:1277
+#: src/atbcmder/ui/sync_dirs_workers.py:928
+#: src/atbcmder/ui/sync_dirs_workers.py:990
+#: src/atbcmder/ui/sync_dirs_workers.py:1066
+#: src/atbcmder/ui/sync_dirs_workers.py:1177
+#: src/atbcmder/ui/sync_dirs_workers.py:1290
 msgid "%s changed during synchronization"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:910
-#: src/atbcmder/ui/sync_dirs_workers.py:972
+#: src/atbcmder/ui/sync_dirs_workers.py:923
+#: src/atbcmder/ui/sync_dirs_workers.py:985
 msgid "%s changed during synchronization; item preserved at %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:881
-#: src/atbcmder/ui/sync_dirs_workers.py:946
+#: src/atbcmder/ui/sync_dirs_workers.py:894
+#: src/atbcmder/ui/sync_dirs_workers.py:959
 msgid "%s changed type during synchronization"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1029
+#: src/atbcmder/ui/sync_dirs_workers.py:1042
 msgid "%s disappeared after comparison"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1465
+#: src/atbcmder/ui/sync_dirs_workers.py:1478
 msgid "%s disappeared during synchronization"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1451
+#: src/atbcmder/ui/sync_dirs_workers.py:1464
 msgid "%s has no captured source snapshot"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:672
-#: src/atbcmder/ui/sync_dirs_workers.py:721
-#: src/atbcmder/ui/sync_dirs_workers.py:799
-#: src/atbcmder/ui/sync_dirs_workers.py:1397
-#: src/atbcmder/ui/sync_dirs_workers.py:1775
+#: src/atbcmder/ui/sync_dirs_workers.py:685
+#: src/atbcmder/ui/sync_dirs_workers.py:734
+#: src/atbcmder/ui/sync_dirs_workers.py:812
+#: src/atbcmder/ui/sync_dirs_workers.py:1410
+#: src/atbcmder/ui/sync_dirs_workers.py:1788
 msgid "%s is outside its synchronization root"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:687
-#: src/atbcmder/ui/sync_dirs_workers.py:733
-#: src/atbcmder/ui/sync_dirs_workers.py:1404
-#: src/atbcmder/ui/sync_dirs_workers.py:1781
+#: src/atbcmder/ui/sync_dirs_workers.py:700
+#: src/atbcmder/ui/sync_dirs_workers.py:746
+#: src/atbcmder/ui/sync_dirs_workers.py:1417
+#: src/atbcmder/ui/sync_dirs_workers.py:1794
 msgid "%s was replaced after comparison"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:784
+#: src/atbcmder/ui/sync_dirs_workers.py:797
 msgid "%s was replaced before staging"
 msgstr ""
 
@@ -301,11 +301,11 @@ msgstr ""
 msgid "%s: %s (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:111
+#: src/atbcmder/ui/sync_dirs_workers.py:119
 msgid "%s: entry changed while it was being compared"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:923
+#: src/atbcmder/ui/sync_dirs_workers.py:936
 msgid "%s; item preserved at %s"
 msgstr ""
 
@@ -856,16 +856,16 @@ msgstr ""
 msgid "A dual-pane file manager for macOS."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:767
-#: src/atbcmder/ui/sync_dirs_workers.py:810
-#: src/atbcmder/ui/sync_dirs_workers.py:1302
-#: src/atbcmder/ui/sync_dirs_workers.py:1774
-#: src/atbcmder/ui/sync_dirs_workers.py:1801
-#: src/atbcmder/ui/sync_dirs_workers.py:2192
+#: src/atbcmder/ui/sync_dirs_workers.py:780
+#: src/atbcmder/ui/sync_dirs_workers.py:823
+#: src/atbcmder/ui/sync_dirs_workers.py:1315
+#: src/atbcmder/ui/sync_dirs_workers.py:1787
+#: src/atbcmder/ui/sync_dirs_workers.py:1814
+#: src/atbcmder/ui/sync_dirs_workers.py:2205
 msgid "A path changed since comparison. Compare again before synchronizing."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:2225
+#: src/atbcmder/ui/sync_dirs_workers.py:2238
 msgid ""
 "A path changed since comparison. Synchronization stopped; compar"
 "e again before retrying."
@@ -1719,7 +1719,7 @@ msgstr ""
 msgid "Auto-rename"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:489
+#: src/atbcmder/core/stream_copy_worker.py:539
 msgid "Auto-rename existing file failed: "
 msgstr ""
 
@@ -2124,7 +2124,7 @@ msgstr ""
 msgid "Calculate statistics"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:609
+#: src/atbcmder/core/stream_copy_worker.py:659
 msgid "Calculating files..."
 msgstr ""
 
@@ -2218,7 +2218,7 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:369
 #: src/atbcmder/ui/archive_dlg.py:511
 #: src/atbcmder/ui/archive_dlg.py:954
-#: src/atbcmder/ui/sync_dirs_workers.py:2221
+#: src/atbcmder/ui/sync_dirs_workers.py:2234
 #: src/atbcmder/ui/sync_dirs_dlg.py:592
 #: src/atbcmder/ui/split_link_dlg.py:66
 #: src/atbcmder/ui/split_link_dlg.py:175
@@ -2247,13 +2247,13 @@ msgstr ""
 
 #: src/atbcmder/vfs/network_transfer.py:544
 #: src/atbcmder/vfs/network_transfer.py:946
-#: src/atbcmder/core/stream_copy_worker.py:260
+#: src/atbcmder/core/stream_copy_worker.py:310
 #: src/atbcmder/core/file_ops.py:256
 #: src/atbcmder/core/file_ops.py:459
 msgid "Cannot copy file '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:634
+#: src/atbcmder/core/stream_copy_worker.py:684
 msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
@@ -2293,7 +2293,7 @@ msgstr ""
 msgid "Cannot move '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:632
+#: src/atbcmder/core/stream_copy_worker.py:682
 msgid "Cannot move folder \"%s\" into itself."
 msgstr ""
 
@@ -2322,6 +2322,10 @@ msgstr ""
 #: src/atbcmder/core/file_ops.py:700
 #: src/atbcmder/worker/io_engine.py:304
 msgid "Cannot read directory '%s': %s"
+msgstr ""
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
 msgstr ""
 
 #: src/atbcmder/core/file_ops.py:202
@@ -3097,11 +3101,11 @@ msgstr ""
 msgid "CompareFiles"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:440
+#: src/atbcmder/ui/sync_dirs_workers.py:453
 msgid "Comparing file content: %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:215
+#: src/atbcmder/ui/sync_dirs_workers.py:223
 msgid "Comparing: %s (%d items)"
 msgstr ""
 
@@ -3452,7 +3456,7 @@ msgstr ""
 msgid "Conflict (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:532
+#: src/atbcmder/ui/sync_dirs_workers.py:545
 msgid "Conflict (same time, different content)"
 msgstr ""
 
@@ -4015,7 +4019,7 @@ msgstr ""
 msgid "Could not open file with default application: %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1641
+#: src/atbcmder/ui/sync_dirs_workers.py:1654
 msgid "Could not open source file for synchronization."
 msgstr ""
 
@@ -4472,11 +4476,11 @@ msgstr ""
 msgid "Delete Connection"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:392
+#: src/atbcmder/ui/sync_dirs_workers.py:400
 msgid "Delete Directory"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:366
+#: src/atbcmder/ui/sync_dirs_workers.py:374
 msgid "Delete Empty Directory"
 msgstr ""
 
@@ -4694,7 +4698,7 @@ msgstr ""
 msgid "Difference %d of %d"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:513
+#: src/atbcmder/ui/sync_dirs_workers.py:526
 msgid "Different (date ignored)"
 msgstr ""
 
@@ -4703,11 +4707,11 @@ msgstr ""
 msgid "Digits:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:278
-#: src/atbcmder/ui/sync_dirs_workers.py:1148
-#: src/atbcmder/ui/sync_dirs_workers.py:1189
-#: src/atbcmder/ui/sync_dirs_workers.py:1264
-#: src/atbcmder/ui/sync_dirs_workers.py:1313
+#: src/atbcmder/ui/sync_dirs_workers.py:286
+#: src/atbcmder/ui/sync_dirs_workers.py:1161
+#: src/atbcmder/ui/sync_dirs_workers.py:1202
+#: src/atbcmder/ui/sync_dirs_workers.py:1277
+#: src/atbcmder/ui/sync_dirs_workers.py:1326
 msgid "Dir/File Conflict"
 msgstr ""
 
@@ -5437,8 +5441,8 @@ msgstr ""
 msgid "Email file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:302
-#: src/atbcmder/ui/sync_dirs_workers.py:366
+#: src/atbcmder/ui/sync_dirs_workers.py:310
+#: src/atbcmder/ui/sync_dirs_workers.py:374
 msgid "Empty Directory"
 msgstr ""
 
@@ -5606,7 +5610,7 @@ msgstr ""
 msgid "Enter wildcard pattern (e.g. *.txt):"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:493
+#: src/atbcmder/ui/sync_dirs_workers.py:506
 #: src/atbcmder/ui/sync_dirs_dlg.py:708
 msgid "Equal"
 msgstr ""
@@ -5679,11 +5683,11 @@ msgstr ""
 msgid "Error checking for updates:"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:773
+#: src/atbcmder/core/stream_copy_worker.py:839
 msgid "Error copying file: "
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:391
+#: src/atbcmder/core/stream_copy_worker.py:441
 msgid "Error deleting file: "
 msgstr ""
 
@@ -6138,7 +6142,7 @@ msgstr ""
 msgid "Failed to delete %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:235
+#: src/atbcmder/core/stream_copy_worker.py:285
 msgid "Failed to download file:"
 msgstr ""
 
@@ -6262,7 +6266,7 @@ msgstr ""
 msgid "Failed to upload file to remote server: %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:202
+#: src/atbcmder/core/stream_copy_worker.py:252
 msgid "Failed to upload file:"
 msgstr ""
 
@@ -8001,8 +8005,8 @@ msgstr ""
 msgid "Invalid VFS path: %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:692
-#: src/atbcmder/ui/sync_dirs_workers.py:738
+#: src/atbcmder/ui/sync_dirs_workers.py:705
+#: src/atbcmder/ui/sync_dirs_workers.py:751
 msgid "Invalid path component in %s"
 msgstr ""
 
@@ -8234,7 +8238,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:550
+#: src/atbcmder/ui/sync_dirs_workers.py:563
 msgid "Left is newer"
 msgstr ""
 
@@ -8242,7 +8246,7 @@ msgstr ""
 msgid "Left margin:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:417
+#: src/atbcmder/ui/sync_dirs_workers.py:425
 #: src/atbcmder/ui/sync_dirs_dlg.py:826
 msgid "Left missing"
 msgstr ""
@@ -9298,8 +9302,8 @@ msgstr ""
 msgid "New Bookmark"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:327
-#: src/atbcmder/ui/sync_dirs_workers.py:392
+#: src/atbcmder/ui/sync_dirs_workers.py:335
+#: src/atbcmder/ui/sync_dirs_workers.py:400
 msgid "New Directory"
 msgstr ""
 
@@ -9860,7 +9864,7 @@ msgid ""
 "es to see everything."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1545
+#: src/atbcmder/ui/sync_dirs_workers.py:1558
 msgid "Only regular files and symbolic links can be synchronized."
 msgstr ""
 
@@ -10228,12 +10232,12 @@ msgstr ""
 msgid "Operation Failed"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:687
-#: src/atbcmder/core/stream_copy_worker.py:688
-#: src/atbcmder/core/stream_copy_worker.py:689
-#: src/atbcmder/core/stream_copy_worker.py:789
-#: src/atbcmder/core/stream_copy_worker.py:790
-#: src/atbcmder/core/stream_copy_worker.py:791
+#: src/atbcmder/core/stream_copy_worker.py:737
+#: src/atbcmder/core/stream_copy_worker.py:738
+#: src/atbcmder/core/stream_copy_worker.py:739
+#: src/atbcmder/core/stream_copy_worker.py:860
+#: src/atbcmder/core/stream_copy_worker.py:861
+#: src/atbcmder/core/stream_copy_worker.py:862
 msgid "Operation cancelled"
 msgstr ""
 
@@ -11004,12 +11008,12 @@ msgstr ""
 msgid "Previous in History"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:935
-#: src/atbcmder/ui/sync_dirs_workers.py:983
+#: src/atbcmder/ui/sync_dirs_workers.py:948
 #: src/atbcmder/ui/sync_dirs_workers.py:996
-#: src/atbcmder/ui/sync_dirs_workers.py:1116
-#: src/atbcmder/ui/sync_dirs_workers.py:1365
-#: src/atbcmder/ui/sync_dirs_workers.py:1745
+#: src/atbcmder/ui/sync_dirs_workers.py:1009
+#: src/atbcmder/ui/sync_dirs_workers.py:1129
+#: src/atbcmder/ui/sync_dirs_workers.py:1378
+#: src/atbcmder/ui/sync_dirs_workers.py:1758
 msgid "Previous item preserved at: %s"
 msgstr ""
 
@@ -11970,12 +11974,12 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:589
+#: src/atbcmder/ui/sync_dirs_workers.py:602
 #: src/atbcmder/ui/sync_dirs_dlg.py:841
 msgid "Right is newer"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:571
+#: src/atbcmder/ui/sync_dirs_workers.py:584
 #: src/atbcmder/ui/sync_dirs_dlg.py:840
 msgid "Right is newer (skipped in asymmetric)"
 msgstr ""
@@ -11984,7 +11988,7 @@ msgstr ""
 msgid "Right margin:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:346
+#: src/atbcmder/ui/sync_dirs_workers.py:354
 msgid "Right missing"
 msgstr ""
 
@@ -12123,7 +12127,7 @@ msgstr ""
 msgid "Safe file operations (new folder, copy, move)"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:869
+#: src/atbcmder/ui/sync_dirs_workers.py:882
 msgid ""
 "Safe synchronization deletion is unavailable because this platfo"
 "rm does not support secure directory-relative operations. The it"
@@ -14146,6 +14150,11 @@ msgstr ""
 msgid "Skip All"
 msgstr ""
 
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:238
 msgid "Skipped / Conflicts: %d items (will not be synchronized)"
 msgstr ""
@@ -14367,7 +14376,7 @@ msgstr ""
 msgid "Source code"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1691
+#: src/atbcmder/ui/sync_dirs_workers.py:1704
 msgid "Source file changed while it was being copied."
 msgstr ""
 
@@ -14868,7 +14877,7 @@ msgstr ""
 msgid "Synchronize with External Tool"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:2230
+#: src/atbcmder/ui/sync_dirs_workers.py:2243
 msgid "Synchronized %d %s successfully."
 msgstr ""
 
@@ -15772,8 +15781,8 @@ msgstr ""
 msgid "Transfer Right"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:797
-#: src/atbcmder/core/stream_copy_worker.py:798
+#: src/atbcmder/core/stream_copy_worker.py:868
+#: src/atbcmder/core/stream_copy_worker.py:869
 msgid "Transfer completed successfully"
 msgstr ""
 
@@ -15901,7 +15910,7 @@ msgid ""
 " bar."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:1965
+#: src/atbcmder/ui/sync_dirs_workers.py:1978
 msgid "Type conflicts require explicit confirmation before synchronization."
 msgstr ""
 
@@ -17000,7 +17009,7 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:234
+#: src/atbcmder/core/stream_copy_worker.py:284
 msgid "download failed"
 msgstr ""
 
@@ -17027,7 +17036,7 @@ msgid ""
 "  pip install ebooklib PySide6-WebEngine"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:2232
+#: src/atbcmder/ui/sync_dirs_workers.py:2245
 msgid "error"
 msgid_plural "errors"
 msgstr[0] ""
@@ -17053,7 +17062,7 @@ msgstr ""
 msgid "iCloud Drive"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:2229
+#: src/atbcmder/ui/sync_dirs_workers.py:2242
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:216
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:219
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:222
@@ -17118,7 +17127,7 @@ msgstr ""
 msgid "unreadable source"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:201
+#: src/atbcmder/core/stream_copy_worker.py:251
 msgid "upload failed"
 msgstr ""
 

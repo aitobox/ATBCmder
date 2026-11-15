@@ -15356,3 +15356,12 @@ msgid ""
 msgstr ""
 "Advarsel: '%s' indeholder bytes, der ikke kan afkodes. Skrivebes"
 "kyttelse er slået til."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Kan ikke læse mappen \"%s\": %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Sprang \"%s\" over: ikke en almindelig fil."

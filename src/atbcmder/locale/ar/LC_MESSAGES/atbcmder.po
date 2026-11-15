@@ -12535,3 +12535,12 @@ msgid ""
 msgstr ""
 "تحذير: يحتوي \"%s\" على بايتات يتعذّر فك ترميزها. تم تفعيل الحما"
 "ية للقراءة فقط."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "تعذّرت قراءة المجلد \"%s\": %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "تم تخطي \"%s\": ليس ملفًا عاديًا."

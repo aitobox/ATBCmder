@@ -15467,3 +15467,12 @@ msgid ""
 msgstr ""
 "Aviso: «%s» contém bytes não descodificáveis. Proteção só de lei"
 "tura ativada."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Não é possível ler a pasta \"%s\": %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "\"%s\" ignorado: não é um ficheiro normal."

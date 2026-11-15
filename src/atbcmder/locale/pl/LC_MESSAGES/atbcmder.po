@@ -15415,3 +15415,12 @@ msgid ""
 msgstr ""
 "Ostrzeżenie: „%s” zawiera bajty niemożliwe do zdekodowania. Włąc"
 "zono ochronę tylko do odczytu."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Nie można odczytać folderu „%s”: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Pominięto „%s”: to nie jest zwykły plik."

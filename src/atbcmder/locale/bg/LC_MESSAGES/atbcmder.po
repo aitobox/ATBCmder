@@ -15504,3 +15504,12 @@ msgid ""
 msgstr ""
 "Внимание: „%s“ съдържа недекодируеми байтове. Защитата само за ч"
 "етене е включена."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Папката „%s“ не може да бъде прочетена: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Пропуснато „%s“: не е обикновен файл."

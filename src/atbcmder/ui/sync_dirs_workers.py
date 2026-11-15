@@ -426,12 +426,25 @@ class SyncCompareWorker(QThread):
                         )
                     )
 
+    @staticmethod
+    def _is_regular_file(path: str) -> bool:
+        """True only for a regular file (links followed); False for FIFOs, sockets, devices, errors."""
+        try:
+            return stat.S_ISREG(os.stat(path).st_mode)
+        except OSError:
+            return False
+
     def _files_equal_by_content(self, left_path: str, right_path: str) -> bool:
         """Compare bytes in cancellable chunks without filecmp's stat cache."""
         left_is_link = os.path.islink(left_path)
         right_is_link = os.path.islink(right_path)
         if left_is_link or right_is_link:
             return left_is_link and right_is_link and os.readlink(left_path) == os.readlink(right_path)
+
+        if not (self._is_regular_file(left_path) and self._is_regular_file(right_path)):
+            # FIFOs, sockets and devices have no comparable content, and open() on a FIFO
+            # blocks the compare thread forever.
+            return False
 
         chunk_size = 1024 * 1024
         with open(left_path, "rb") as left_file, open(right_path, "rb") as right_file:
@@ -472,7 +485,7 @@ class SyncCompareWorker(QThread):
                 equal = left_is_link and right_is_link and os.readlink(l_path) == os.readlink(r_path)
             except OSError as exc:
                 self._record_scan_error(l_path, exc)
-        elif self.by_content:
+        elif self.by_content and self._is_regular_file(l_path) and self._is_regular_file(r_path):
             try:
                 equal = self._files_equal_by_content(l_path, r_path)
             except OSError as exc:

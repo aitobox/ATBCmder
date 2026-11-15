@@ -15421,3 +15421,12 @@ msgid ""
 msgstr ""
 "Upozornenie: „%s“ obsahuje nedekódovateľné bajty. Ochrana len na"
 " čítanie je zapnutá."
+
+#: src/atbcmder/core/stream_copy_worker.py:768
+msgid "Cannot read folder \"%s\": %s"
+msgstr "Priečinok „%s“ nie je možné prečítať: %s"
+
+#: src/atbcmder/core/stream_copy_worker.py:797
+#: src/atbcmder/core/stream_copy_worker.py:855
+msgid "Skipped \"%s\": not a regular file."
+msgstr "Preskočené „%s“: nie je to bežný súbor."

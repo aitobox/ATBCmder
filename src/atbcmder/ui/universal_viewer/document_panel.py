@@ -239,7 +239,7 @@ class DocumentPanel(BaseViewerPanel):
         self._is_jumping: bool = False
         self._textutil_generation: int = 0
         # Keep the signal objects of running conversions alive until they report.
-        self._textutil_jobs: set[QObject] = set()
+        self._textutil_jobs: dict[int, QObject] = {}
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -658,7 +658,7 @@ class DocumentPanel(BaseViewerPanel):
             job.signals.finished.connect(
                 self._on_textutil_finished, Qt.ConnectionType.QueuedConnection
             )
-            self._textutil_jobs.add(job.signals)
+            self._textutil_jobs[self._textutil_generation] = job.signals
             self.browser.setPlainText(tr("Converting document…"))
             QThreadPool.globalInstance().start(job)
             return
@@ -667,8 +667,7 @@ class DocumentPanel(BaseViewerPanel):
     def _on_textutil_finished(
         self, generation: int, filepath: str, ext: str, html_text: object
     ) -> None:
-        sender = self.sender()
-        self._textutil_jobs.discard(sender)  # type: ignore[arg-type]
+        self._textutil_jobs.pop(generation, None)
         if generation != self._textutil_generation or filepath != self.filepath:
             return  # another file was loaded (or the panel cleaned up) meanwhile
         if isinstance(html_text, str) and html_text.strip():

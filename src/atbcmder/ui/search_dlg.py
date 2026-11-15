@@ -22,7 +22,7 @@ from ..core.search_backends import (
     SpotlightSearchWorker,
     compile_search_regex,
 )
-from ..utils.qt_utils import delete_thread_when_finished, is_thread_running
+from ..utils.qt_utils import retire_cancelled_thread
 
 # How long Stop may block the GUI thread before the worker is left to finish
 # on its own (issue #231). Most workers stop well within this.
@@ -383,26 +383,19 @@ class SearchDialog(QDialog):
         """Cancel the current worker and stop referencing it.
 
         A worker that does not stop within ``_STOP_WAIT_MS`` keeps running in
-        the background: it is anchored until its native ``finished()`` (so it is
-        never destroyed while running) and Start stays disabled until then.
+        the background, anchored until its native ``finished()`` so it is never
+        destroyed while running; Start stays disabled until then.
         """
         worker = self.worker
         if worker is None:
             return
+        self.worker = None
         self._detach_worker(worker)
         worker.cancel()
-        if is_thread_running(worker) and not worker.wait(_STOP_WAIT_MS):
+        if retire_cancelled_thread(worker, _STOP_WAIT_MS, self._on_stopped_worker_finished):
             self._stopping_worker = worker
-            worker.finished.connect(self._on_stopped_worker_finished)
-            delete_thread_when_finished(worker)
-            if is_thread_running(worker):
-                self.search_btn.setEnabled(False)
-                self.deep_scan_btn.setEnabled(False)
-            else:
-                self._stopping_worker = None
-        else:
-            delete_thread_when_finished(worker)
-        self.worker = None
+            self.search_btn.setEnabled(False)
+            self.deep_scan_btn.setEnabled(False)
 
     def _on_stopped_worker_finished(self) -> None:
         if self._stopping_worker is None:

@@ -386,7 +386,8 @@ class TestArchiveDialogEdgeCases:
 
         dlg.reject()
         mock_worker.cancel.assert_called_once()
-        mock_worker.wait.assert_called_once_with(1000)
+        # Issue #231: the dialog lets go of the worker instead of blocking on it.
+        assert dlg.worker is None
 
     def test_background_completion_is_silent(self, qtbot, tmp_path):
         dlg = ArchiveDialog(["/tmp/a.txt"], str(tmp_path))

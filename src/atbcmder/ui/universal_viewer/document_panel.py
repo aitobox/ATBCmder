@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import bisect
 import html
+import logging
 import os
 import re
 import subprocess
@@ -11,7 +12,7 @@ import sys
 import zipfile
 from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -27,6 +28,8 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+
+_log = logging.getLogger(__name__)
 
 _DOC_CSS = """
 <style>
@@ -179,6 +182,48 @@ def _extract_printable_text(raw_bytes: bytes) -> str:
     return "<br/>".join(lines)
 
 
+TEXTUTIL_TIMEOUT_SECONDS = 30
+
+
+def _run_textutil(filepath: str, timeout: float = TEXTUTIL_TIMEOUT_SECONDS) -> str | None:
+    """Convert *filepath* to HTML with macOS ``textutil``; ``None`` on failure or timeout."""
+    cmd = ["/usr/bin/textutil", "-convert", "html", "-stdout", filepath]
+    try:
+        res = subprocess.run(
+            cmd, capture_output=True, text=True, check=False,
+            timeout=timeout, stdin=subprocess.DEVNULL,
+        )
+    except subprocess.TimeoutExpired:
+        _log.warning("textutil timed out after %ss on %s", timeout, filepath)
+        return None
+    except (OSError, ValueError) as exc:
+        _log.debug("textutil failed on %s: %s", filepath, exc)
+        return None
+    if res.returncode != 0 or not res.stdout.strip():
+        return None
+    return res.stdout
+
+
+class _TextutilSignals(QObject):
+    finished = Signal(int, str, str, object)  # (generation, filepath, ext, html or None)
+
+
+class _TextutilRunnable(QRunnable):
+    """Run ``textutil`` on a pool thread and report the HTML back to the panel."""
+
+    def __init__(self, filepath: str, ext: str, generation: int) -> None:
+        super().__init__()
+        self.setAutoDelete(True)
+        self.signals = _TextutilSignals()
+        self._filepath = filepath
+        self._ext = ext
+        self._generation = generation
+
+    def run(self) -> None:
+        html_text = _run_textutil(self._filepath)
+        self.signals.finished.emit(self._generation, self._filepath, self._ext, html_text)
+
+
 class DocumentPanel(BaseViewerPanel):
     """Rich document viewing panel for Word (.docx, .doc), RTF, and ODT."""
 
@@ -192,6 +237,9 @@ class DocumentPanel(BaseViewerPanel):
         self._total_pages: int = 1
         self._page_start_blocks: list[int] = []
         self._is_jumping: bool = False
+        self._textutil_generation: int = 0
+        # Keep the signal objects of running conversions alive until they report.
+        self._textutil_jobs: dict[int, QObject] = {}
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -358,6 +406,7 @@ class DocumentPanel(BaseViewerPanel):
         """Load and display document content."""
         self.filepath = filepath
         self._is_loaded = True
+        self._textutil_generation += 1  # drop any conversion still running
         self.error_banner.hide()
         self.browser.clear()
 
@@ -600,41 +649,63 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages([], 0)
 
     def _load_legacy_doc(self, filepath: str, ext: str) -> None:
-        # On macOS, textutil is a built-in tool that natively converts doc, rtf, odt to HTML
+        # On macOS, textutil natively converts doc, rtf and odt to HTML. It can
+        # take a long time (or hang) on large or damaged files, so it runs on a
+        # pool thread with a timeout instead of blocking the GUI.
         if sys.platform == "darwin":
-            try:
-                cmd = ["/usr/bin/textutil", "-convert", "html", "-stdout", filepath]
-                res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-                if res.returncode == 0 and res.stdout.strip():
-                    body_match = re.search(r"<body[^>]*>(.*?)</body>", res.stdout, re.DOTALL | re.IGNORECASE)
-                    body_html = body_match.group(1) if body_match else res.stdout
-                    p_tags = re.findall(
-                        r"<p[^>]*>.*?</p>|<div[^>]*>.*?</div>|<table[^>]*>.*?</table>",
-                        body_html,
-                        re.DOTALL | re.IGNORECASE,
-                    )
-                    if not p_tags:
-                        p_tags = [body_html]
-                    pages: list[str] = []
-                    curr_page: list[str] = []
-                    curr_chars = 0
-                    total_words = 0
-                    for p in p_tags:
-                        plain = re.sub(r"<[^>]+>", "", p)
-                        total_words += len(re.findall(r"\b\w+\b", plain))
-                        curr_page.append(p)
-                        curr_chars += len(plain)
-                        if curr_chars >= 2000:
-                            pages.append("".join(curr_page))
-                            curr_page = []
-                            curr_chars = 0
-                    if curr_page:
-                        pages.append("".join(curr_page))
-                    self._render_pages(pages or [body_html], total_words)
-                    return
-            except Exception:
-                pass
+            self._textutil_generation += 1
+            job = _TextutilRunnable(filepath, ext, self._textutil_generation)
+            job.signals.finished.connect(
+                self._on_textutil_finished, Qt.ConnectionType.QueuedConnection
+            )
+            self._textutil_jobs[self._textutil_generation] = job.signals
+            self.browser.setPlainText(tr("Converting document…"))
+            QThreadPool.globalInstance().start(job)
+            return
+        self._load_legacy_fallback(filepath, ext)
 
+    def _on_textutil_finished(
+        self, generation: int, filepath: str, ext: str, html_text: object
+    ) -> None:
+        self._textutil_jobs.pop(generation, None)
+        if generation != self._textutil_generation or filepath != self.filepath:
+            return  # another file was loaded (or the panel cleaned up) meanwhile
+        if isinstance(html_text, str) and html_text.strip():
+            try:
+                self._render_textutil_html(html_text)
+                return
+            except Exception as exc:  # malformed HTML must not break the viewer
+                _log.debug("Rendering textutil output failed: %s", exc)
+        self._load_legacy_fallback(filepath, ext)
+
+    def _render_textutil_html(self, html_text: str) -> None:
+        body_match = re.search(r"<body[^>]*>(.*?)</body>", html_text, re.DOTALL | re.IGNORECASE)
+        body_html = body_match.group(1) if body_match else html_text
+        p_tags = re.findall(
+            r"<p[^>]*>.*?</p>|<div[^>]*>.*?</div>|<table[^>]*>.*?</table>",
+            body_html,
+            re.DOTALL | re.IGNORECASE,
+        )
+        if not p_tags:
+            p_tags = [body_html]
+        pages: list[str] = []
+        curr_page: list[str] = []
+        curr_chars = 0
+        total_words = 0
+        for p in p_tags:
+            plain = re.sub(r"<[^>]+>", "", p)
+            total_words += len(re.findall(r"\b\w+\b", plain))
+            curr_page.append(p)
+            curr_chars += len(plain)
+            if curr_chars >= 2000:
+                pages.append("".join(curr_page))
+                curr_page = []
+                curr_chars = 0
+        if curr_page:
+            pages.append("".join(curr_page))
+        self._render_pages(pages or [body_html], total_words)
+
+    def _load_legacy_fallback(self, filepath: str, ext: str) -> None:
         # Fallback text extraction
         try:
             with open(filepath, "rb") as f:
@@ -668,6 +739,7 @@ class DocumentPanel(BaseViewerPanel):
             self._render_pages([], 0)
 
     def cleanup(self) -> None:
+        self._textutil_generation += 1
         self.browser.clear()
         self._current_page = 1
         self._total_pages = 1

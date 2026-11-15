@@ -685,6 +685,18 @@ class Config:
             self.save()
             with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
                 for xml_file in _CONFIG_DIR.glob("*.xml"):
+                    if xml_file.name == "atbllm.xml" and not include_credentials:
+                        # API keys land here in plaintext when the keyring is
+                        # unavailable; they must not leave without consent.
+                        from atbcmder.core.llm_config import redacted_llm_xml
+                        try:
+                            redacted = redacted_llm_xml(xml_file)
+                        except (ET.ParseError, OSError) as exc:
+                            logging.warning("Leaving %s out of the export: %s", xml_file.name, exc)
+                            continue
+                        if redacted is not None:
+                            zf.writestr(xml_file.name, redacted)
+                            continue
                     zf.write(xml_file, xml_file.name)
                 if cred_payload is not None:
                     zf.writestr("credentials.json", json.dumps(cred_payload, indent=2))

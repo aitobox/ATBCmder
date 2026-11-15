@@ -15530,3 +15530,18 @@ msgstr "Încă indisponibil: parola se introduce o singură dată în fereastra 
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Aceste opțiuni nu sunt încă acceptate și nu au niciun efect."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Cheile API nu sunt criptate"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Se convertește documentul…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Portchei-ul sistemului nu este disponibil, așa că cheile API au fost salvate necriptat în atbllm.xml.\n\nAcestea sunt excluse din exporturile de configurare, cu excepția cazului în care alegeți să includeți datele de autentificare."

@@ -15023,3 +15023,18 @@ msgstr "未対応：パスワードは圧縮ダイアログで一度だけ入力
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "これらのオプションはまだサポートされておらず、効果はありません。"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API キーが暗号化されていません"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "ドキュメントを変換中…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "システムのキーチェーンを利用できないため、API キーは atbllm.xml に暗号化されずに保存されました。\n\n設定をエクスポートする際は、資格情報を含めることを選択しない限り、これらのキーは除外されます。"

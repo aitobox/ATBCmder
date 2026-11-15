@@ -15558,3 +15558,18 @@ msgstr "Encara no disponible: la contrasenya s'introdueix una sola vegada al di�
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Aquestes opcions encara no són compatibles i no tenen cap efecte."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Les claus d'API no estan xifrades"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "S'està convertint el document…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "El clauer del sistema no està disponible, de manera que les claus d'API s'han desat sense xifrar a atbllm.xml.\n\nS'exclouen de les exportacions de la configuració, tret que trieu incloure-hi les credencials."

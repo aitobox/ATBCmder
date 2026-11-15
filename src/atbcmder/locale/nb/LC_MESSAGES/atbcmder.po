@@ -15395,3 +15395,18 @@ msgstr "Ikke tilgjengelig ennå: passordet skrives inn én gang i pakkedialogen.
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Disse innstillingene støttes ikke ennå og har ingen virkning."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API-nøkler er ikke kryptert"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Konverterer dokument …"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Systemets nøkkelring er ikke tilgjengelig, så API-nøklene dine ble lagret ukryptert i atbllm.xml.\n\nDe utelates ved eksport av konfigurasjonen, med mindre du velger å ta med påloggingsinformasjon."

@@ -15454,3 +15454,18 @@ msgstr "Še ni na voljo: geslo se vnese samo enkrat v pogovornem oknu pakiranja.
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Te možnosti še niso podprte in nimajo nobenega učinka."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Ključi API niso šifrirani"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Pretvarjanje dokumenta …"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Sistemska veriga ključev ni na voljo, zato so bili vaši ključi API shranjeni nešifrirani v atbllm.xml.\n\nPri izvozu nastavitev so izpuščeni, razen če se odločite vključiti poverilnice."

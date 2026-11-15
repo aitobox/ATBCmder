@@ -15452,3 +15452,18 @@ msgstr "Jeszcze niedostępne: hasło wpisuje się raz w oknie pakowania."
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Te opcje nie są jeszcze obsługiwane i nie mają żadnego wpływu."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Klucze API nie są zaszyfrowane"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Konwertowanie dokumentu…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "Systemowy pęk kluczy jest niedostępny, więc klucze API zapisano bez szyfrowania w pliku atbllm.xml.\n\nSą one pomijane przy eksporcie konfiguracji, chyba że zdecydujesz się dołączyć dane uwierzytelniające."

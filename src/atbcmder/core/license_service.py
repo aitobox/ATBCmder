@@ -202,7 +202,13 @@ class LicenseService(QObject):
             except Exception as e:
                 logger.error("Error invoking atb_check_license: %s", e)
 
-        # 3. Fallback: Active trial with 90 days
+        # 3. Fallback. A packaged build without a working licence library must
+        # not hand out a fresh 90-day trial on every launch; report UNKNOWN.
+        if getattr(sys, "frozen", False):
+            self._current_state = LicenseState.UNKNOWN
+            self._days_remaining = 0
+            return self._current_state
+        # Development runs keep the trial so the app stays usable from source.
         self._current_state = LicenseState.TRIAL_ACTIVE
         self._days_remaining = 90
         return self._current_state

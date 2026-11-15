@@ -15517,3 +15517,18 @@ msgstr "Még nem érhető el: a jelszót a tömörítési párbeszédablakban cs
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "Ezek a beállítások még nem támogatottak, és nincs hatásuk."
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "Az API-kulcsok nincsenek titkosítva"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "Dokumentum konvertálása…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "A rendszer kulcskarikája nem érhető el, ezért az API-kulcsok titkosítatlanul kerültek az atbllm.xml fájlba.\n\nA beállítások exportálásakor kimaradnak, hacsak nem választja a hitelesítő adatok belefoglalását."

@@ -14866,3 +14866,18 @@ msgstr "暫不可用：密碼只需在封裝對話方塊中輸入一次。"
 #: src/atbcmder/ui/options/page_hotlist.py:145
 msgid "These options are not supported yet and have no effect."
 msgstr "這些選項尚未支援，設定後不會生效。"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:381
+msgid "API Keys Not Encrypted"
+msgstr "API 金鑰未加密"
+
+#: src/atbcmder/ui/universal_viewer/document_panel.py:662
+msgid "Converting document…"
+msgstr "正在轉換文件…"
+
+#: src/atbcmder/ui/options/page_semantic_filter.py:382
+msgid ""
+"The system keychain is unavailable, so your API keys were saved "
+"unencrypted in atbllm.xml.\n\nThey are left out of configuration"
+" exports unless you choose to include credentials."
+msgstr "系統鑰匙圈無法使用，API 金鑰已以明文形式儲存在 atbllm.xml 中。\n\n匯出設定時，除非您選擇包含憑證，否則不會匯出這些金鑰。"

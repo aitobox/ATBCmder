@@ -15464,3 +15464,11 @@ msgstr "Não é possível ler a pasta \"%s\": %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "\"%s\" ignorado: não é um arquivo comum."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "Parando a pesquisa..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "Parando..."

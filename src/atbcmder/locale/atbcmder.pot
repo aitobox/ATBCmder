@@ -26,7 +26,7 @@ msgstr ""
 msgid " (%d cores)"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:2435
+#: src/atbcmder/core/fs_model.py:2488
 msgid " / %d items"
 msgstr ""
 
@@ -106,11 +106,11 @@ msgstr ""
 msgid "%d cells (%d code, %d markdown)"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:864
+#: src/atbcmder/core/stream_copy_worker.py:870
 msgid "%d file(s) could not be copied."
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:849
+#: src/atbcmder/core/stream_copy_worker.py:855
 msgid "%d file(s) could not be moved and remain in the source folder."
 msgstr ""
 
@@ -135,8 +135,8 @@ msgstr ""
 msgid "%d items"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1911
-#: src/atbcmder/core/fs_model.py:2439
+#: src/atbcmder/core/fs_model.py:1932
+#: src/atbcmder/core/fs_model.py:2492
 msgid "%d items in %s"
 msgstr ""
 
@@ -183,11 +183,11 @@ msgstr ""
 msgid "%d rows, %d columns"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1285
+#: src/atbcmder/core/fs_model.py:1306
 msgid "%d search result(s)"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:2433
+#: src/atbcmder/core/fs_model.py:2486
 msgid "%d selected"
 msgstr ""
 
@@ -301,7 +301,7 @@ msgstr ""
 msgid "%s: %s (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:119
+#: src/atbcmder/ui/sync_dirs_workers.py:111
 msgid "%s: entry changed while it was being compared"
 msgstr ""
 
@@ -357,8 +357,8 @@ msgstr ""
 msgid "&Copy All Tabs to Opposite Panel"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:171
-#: src/atbcmder/ui/search_dlg.py:527
+#: src/atbcmder/ui/search_dlg.py:181
+#: src/atbcmder/ui/search_dlg.py:570
 msgid "&Deep Scan"
 msgstr ""
 
@@ -399,8 +399,8 @@ msgid "&Flat view"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1532
-#: src/atbcmder/ui/search_dlg.py:182
-#: src/atbcmder/ui/search_dlg.py:530
+#: src/atbcmder/ui/search_dlg.py:192
+#: src/atbcmder/ui/search_dlg.py:573
 msgid "&Go to File"
 msgstr ""
 
@@ -554,16 +554,16 @@ msgstr ""
 msgid "&Show"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:165
-#: src/atbcmder/ui/search_dlg.py:284
-#: src/atbcmder/ui/search_dlg.py:307
-#: src/atbcmder/ui/search_dlg.py:413
-#: src/atbcmder/ui/search_dlg.py:526
+#: src/atbcmder/ui/search_dlg.py:175
+#: src/atbcmder/ui/search_dlg.py:296
+#: src/atbcmder/ui/search_dlg.py:319
+#: src/atbcmder/ui/search_dlg.py:456
+#: src/atbcmder/ui/search_dlg.py:569
 msgid "&Start Search"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:319
-#: src/atbcmder/ui/search_dlg.py:526
+#: src/atbcmder/ui/search_dlg.py:331
+#: src/atbcmder/ui/search_dlg.py:569
 msgid "&Stop Search"
 msgstr ""
 
@@ -704,7 +704,7 @@ msgstr ""
 msgid "... and %d more errors."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:427
+#: src/atbcmder/ui/search_dlg.py:470
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr ""
 
@@ -845,7 +845,7 @@ msgid ""
 "Use a different label."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:532
+#: src/atbcmder/ui/main_window_file_commands.py:590
 #: src/atbcmder/ui/file_panel.py:1064
 #: src/atbcmder/ui/file_panel.py:1079
 msgid "A directory with that name already exists."
@@ -1230,8 +1230,8 @@ msgstr ""
 msgid "Advanced Features & Help"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:101
-#: src/atbcmder/ui/search_dlg.py:516
+#: src/atbcmder/ui/search_dlg.py:111
+#: src/atbcmder/ui/search_dlg.py:559
 msgid "Advanced Filters"
 msgstr ""
 
@@ -1244,7 +1244,7 @@ msgstr ""
 msgid "Advanced features (archives, search, sync, network)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:382
+#: src/atbcmder/ui/archive_dlg.py:397
 msgid "All %d archive operations failed."
 msgstr ""
 
@@ -1254,7 +1254,7 @@ msgstr ""
 
 #: src/atbcmder/ui/external_app_dialog.py:75
 #: src/atbcmder/ui/main_window_menus.py:928
-#: src/atbcmder/ui/archive_dlg.py:770
+#: src/atbcmder/ui/archive_dlg.py:789
 #: src/atbcmder/ui/split_link_dlg.py:289
 #: src/atbcmder/ui/options/page_file_associations.py:151
 #: src/atbcmder/ui/editor/window.py:694
@@ -1477,13 +1477,13 @@ msgstr ""
 msgid "Archive"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:653
-#: src/atbcmder/ui/archive_dlg.py:1010
+#: src/atbcmder/ui/archive_dlg.py:672
+#: src/atbcmder/ui/archive_dlg.py:1075
 msgid "Archive Format:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:581
-#: src/atbcmder/ui/archive_dlg.py:998
+#: src/atbcmder/ui/archive_dlg.py:600
+#: src/atbcmder/ui/archive_dlg.py:1063
 msgid "Archive Parameters"
 msgstr ""
 
@@ -1491,20 +1491,20 @@ msgstr ""
 msgid "Archive file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:791
+#: src/atbcmder/ui/main_window_file_commands.py:849
 msgid ""
 "Archive test FAILED for:\n"
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:784
+#: src/atbcmder/ui/main_window_file_commands.py:842
 msgid ""
 "Archive test passed for:\n"
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:594
-#: src/atbcmder/ui/archive_dlg.py:1001
+#: src/atbcmder/ui/archive_dlg.py:613
+#: src/atbcmder/ui/archive_dlg.py:1066
 msgid "Archive to extract:"
 msgstr ""
 
@@ -1512,7 +1512,7 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:758
+#: src/atbcmder/ui/archive_dlg.py:777
 msgid ""
 "Archives (*.zip *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 *.tar.xz *.txz *.7z)"
 msgstr ""
@@ -1695,7 +1695,7 @@ msgstr ""
 msgid "Auto Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:900
+#: src/atbcmder/ui/archive_dlg.py:932
 msgid "Auto Rename"
 msgstr ""
 
@@ -1719,7 +1719,7 @@ msgstr ""
 msgid "Auto-rename"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:539
+#: src/atbcmder/core/stream_copy_worker.py:545
 msgid "Auto-rename existing file failed: "
 msgstr ""
 
@@ -1776,8 +1776,8 @@ msgstr ""
 
 #: src/atbcmder/ui/audio_player_dialog.py:134
 #: src/atbcmder/ui/audio_player_dialog.py:339
-#: src/atbcmder/ui/archive_dlg.py:714
-#: src/atbcmder/ui/archive_dlg.py:1031
+#: src/atbcmder/ui/archive_dlg.py:733
+#: src/atbcmder/ui/archive_dlg.py:1096
 #: src/atbcmder/ui/dialogs.py:170
 #: src/atbcmder/ui/system_tools/system_status_panel.py:633
 msgid "Background"
@@ -1814,7 +1814,7 @@ msgstr ""
 msgid "BackupRestore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2636
+#: src/atbcmder/ui/main_window.py:2650
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr ""
 
@@ -1994,7 +1994,7 @@ msgstr ""
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2975
+#: src/atbcmder/ui/main_window.py:2985
 msgid "Building Flat View..."
 msgstr ""
 
@@ -2124,7 +2124,7 @@ msgstr ""
 msgid "Calculate statistics"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:659
+#: src/atbcmder/core/stream_copy_worker.py:665
 msgid "Calculating files..."
 msgstr ""
 
@@ -2138,7 +2138,8 @@ msgstr ""
 msgid "Calculating..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:713
+#: src/atbcmder/ui/main_window_file_commands.py:308
+#: src/atbcmder/ui/main_window_file_commands.py:771
 msgid "Calculation cancelled"
 msgstr ""
 
@@ -2151,7 +2152,7 @@ msgstr ""
 #: src/atbcmder/ui/paste_rename_dialog.py:68
 #: src/atbcmder/ui/network_password_dialog.py:149
 #: src/atbcmder/ui/network_password_dialog.py:200
-#: src/atbcmder/ui/archive_dlg.py:901
+#: src/atbcmder/ui/archive_dlg.py:933
 #: src/atbcmder/ui/main_window_support.py:133
 #: src/atbcmder/ui/copy_dialog.py:123
 #: src/atbcmder/ui/copy_dialog.py:377
@@ -2213,11 +2214,11 @@ msgid "CancelFileSearch"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_archive.py:62
-#: src/atbcmder/ui/archive_dlg.py:167
-#: src/atbcmder/ui/archive_dlg.py:224
-#: src/atbcmder/ui/archive_dlg.py:369
-#: src/atbcmder/ui/archive_dlg.py:511
-#: src/atbcmder/ui/archive_dlg.py:954
+#: src/atbcmder/ui/archive_dlg.py:182
+#: src/atbcmder/ui/archive_dlg.py:239
+#: src/atbcmder/ui/archive_dlg.py:384
+#: src/atbcmder/ui/archive_dlg.py:526
+#: src/atbcmder/ui/archive_dlg.py:986
 #: src/atbcmder/ui/sync_dirs_workers.py:2234
 #: src/atbcmder/ui/sync_dirs_dlg.py:592
 #: src/atbcmder/ui/split_link_dlg.py:66
@@ -2247,13 +2248,13 @@ msgstr ""
 
 #: src/atbcmder/vfs/network_transfer.py:544
 #: src/atbcmder/vfs/network_transfer.py:946
-#: src/atbcmder/core/stream_copy_worker.py:310
+#: src/atbcmder/core/stream_copy_worker.py:316
 #: src/atbcmder/core/file_ops.py:256
 #: src/atbcmder/core/file_ops.py:459
 msgid "Cannot copy file '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:684
+#: src/atbcmder/core/stream_copy_worker.py:690
 msgid "Cannot copy folder \"%s\" into itself."
 msgstr ""
 
@@ -2293,7 +2294,7 @@ msgstr ""
 msgid "Cannot move '%s' onto itself"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:682
+#: src/atbcmder/core/stream_copy_worker.py:688
 msgid "Cannot move folder \"%s\" into itself."
 msgstr ""
 
@@ -2314,7 +2315,7 @@ msgstr ""
 msgid "Cannot overwrite non-directory '%s' with directory '%s'"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:788
+#: src/atbcmder/ui/archive_dlg.py:818
 msgid "Cannot preview: %s"
 msgstr ""
 
@@ -2324,7 +2325,7 @@ msgstr ""
 msgid "Cannot read directory '%s': %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:768
+#: src/atbcmder/core/stream_copy_worker.py:774
 msgid "Cannot read folder \"%s\": %s"
 msgstr ""
 
@@ -2371,7 +2372,7 @@ msgstr ""
 msgid "Cannot save binary file."
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:798
+#: src/atbcmder/ui/main_window_file_commands.py:856
 msgid ""
 "Cannot test archive:\n"
 "%s\n"
@@ -2408,8 +2409,8 @@ msgstr ""
 msgid "Case Sensitive Sorting"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:109
-#: src/atbcmder/ui/search_dlg.py:518
+#: src/atbcmder/ui/search_dlg.py:119
+#: src/atbcmder/ui/search_dlg.py:561
 msgid "Case sensitive content search"
 msgstr ""
 
@@ -2993,7 +2994,7 @@ msgstr ""
 msgid "Commands"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:565
+#: src/atbcmder/ui/main_window_file_commands.py:623
 msgid "Comment for %s:"
 msgstr ""
 
@@ -3105,7 +3106,7 @@ msgstr ""
 msgid "Comparing file content: %s"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:223
+#: src/atbcmder/ui/sync_dirs_workers.py:215
 msgid "Comparing: %s (%d items)"
 msgstr ""
 
@@ -3126,7 +3127,7 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:379
+#: src/atbcmder/ui/archive_dlg.py:394
 msgid "Completed %d archives, %d failed."
 msgstr ""
 
@@ -3157,8 +3158,8 @@ msgstr ""
 msgid "Compression"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:675
-#: src/atbcmder/ui/archive_dlg.py:1012
+#: src/atbcmder/ui/archive_dlg.py:694
+#: src/atbcmder/ui/archive_dlg.py:1077
 msgid "Compression Level:"
 msgstr ""
 
@@ -3181,11 +3182,11 @@ msgstr ""
 msgid "Configuration / options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2747
+#: src/atbcmder/ui/main_window.py:2761
 msgid "Configuration and credentials successfully exported to %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2749
+#: src/atbcmder/ui/main_window.py:2763
 msgid "Configuration exported to %s"
 msgstr ""
 
@@ -3346,7 +3347,7 @@ msgstr ""
 msgid "Configure Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3011
+#: src/atbcmder/ui/main_window.py:3021
 msgid "Configure Toolbar..."
 msgstr ""
 
@@ -3398,7 +3399,7 @@ msgstr ""
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3040
+#: src/atbcmder/ui/main_window.py:3050
 msgid "Confirm Exit"
 msgstr ""
 
@@ -3593,8 +3594,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:2463
 #: src/atbcmder/ui/paste_rename_dialog.py:67
 #: src/atbcmder/ui/main_window_menus.py:62
-#: src/atbcmder/ui/main_window_file_commands.py:348
-#: src/atbcmder/ui/main_window_file_commands.py:352
+#: src/atbcmder/ui/main_window_file_commands.py:406
+#: src/atbcmder/ui/main_window_file_commands.py:410
 msgid "Copy"
 msgstr ""
 
@@ -3982,7 +3983,7 @@ msgid "Could not copy the update into %s."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:91
-#: src/atbcmder/ui/main_window_file_commands.py:540
+#: src/atbcmder/ui/main_window_file_commands.py:598
 #: src/atbcmder/ui/file_panel.py:1070
 #: src/atbcmder/ui/file_panel.py:1087
 msgid "Could not create file: %s"
@@ -4166,8 +4167,8 @@ msgstr ""
 msgid "Create and edit new file"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:642
-#: src/atbcmder/ui/archive_dlg.py:1008
+#: src/atbcmder/ui/archive_dlg.py:661
+#: src/atbcmder/ui/archive_dlg.py:1073
 msgid "Create archive file:"
 msgstr ""
 
@@ -4194,8 +4195,8 @@ msgstr ""
 msgid "Create one or multiple nested directories at the current path."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:684
-#: src/atbcmder/ui/archive_dlg.py:1027
+#: src/atbcmder/ui/archive_dlg.py:703
+#: src/atbcmder/ui/archive_dlg.py:1092
 msgid "Create separate archive for each selected file/folder"
 msgstr ""
 
@@ -4476,11 +4477,11 @@ msgstr ""
 msgid "Delete Connection"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:400
+#: src/atbcmder/ui/sync_dirs_workers.py:392
 msgid "Delete Directory"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:374
+#: src/atbcmder/ui/sync_dirs_workers.py:366
 msgid "Delete Empty Directory"
 msgstr ""
 
@@ -4602,7 +4603,7 @@ msgstr ""
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2940
+#: src/atbcmder/ui/main_window.py:2950
 msgid "Describe files to find..."
 msgstr ""
 
@@ -4707,7 +4708,7 @@ msgstr ""
 msgid "Digits:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:286
+#: src/atbcmder/ui/sync_dirs_workers.py:278
 #: src/atbcmder/ui/sync_dirs_workers.py:1161
 #: src/atbcmder/ui/sync_dirs_workers.py:1202
 #: src/atbcmder/ui/sync_dirs_workers.py:1277
@@ -4815,10 +4816,10 @@ msgstr ""
 msgid "Directory not found"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:287
+#: src/atbcmder/ui/search_dlg.py:299
 #: src/atbcmder/vfs/gdrive_vfs.py:329
 #: src/atbcmder/core/search_backends.py:95
-#: src/atbcmder/core/search_backends.py:231
+#: src/atbcmder/core/search_backends.py:235
 msgid "Directory not found: %s"
 msgstr ""
 
@@ -4934,8 +4935,8 @@ msgstr ""
 msgid "Disconnect from WebDAV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2687
-#: src/atbcmder/ui/main_window.py:2714
+#: src/atbcmder/ui/main_window.py:2701
+#: src/atbcmder/ui/main_window.py:2728
 msgid "Disconnected from %s"
 msgstr ""
 
@@ -5285,8 +5286,8 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:178
-#: src/atbcmder/ui/search_dlg.py:529
+#: src/atbcmder/ui/search_dlg.py:188
+#: src/atbcmder/ui/search_dlg.py:572
 msgid "Edit (F4)"
 msgstr ""
 
@@ -5294,7 +5295,7 @@ msgstr ""
 msgid "Edit - %s%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:565
+#: src/atbcmder/ui/main_window_file_commands.py:623
 #: src/atbcmder/ui/options/page_hotkeys.py:36
 msgid "Edit Comment"
 msgstr ""
@@ -5441,8 +5442,8 @@ msgstr ""
 msgid "Email file is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:310
-#: src/atbcmder/ui/sync_dirs_workers.py:374
+#: src/atbcmder/ui/sync_dirs_workers.py:302
+#: src/atbcmder/ui/sync_dirs_workers.py:366
 msgid "Empty Directory"
 msgstr ""
 
@@ -5542,7 +5543,7 @@ msgstr ""
 msgid "Enter authentication password for %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:517
+#: src/atbcmder/ui/main_window_file_commands.py:575
 #: src/atbcmder/ui/file_panel.py:1052
 msgid "Enter filename:"
 msgstr ""
@@ -5637,8 +5638,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_menus.py:919
 #: src/atbcmder/ui/main_window_file_commands.py:45
 #: src/atbcmder/ui/main_window_file_commands.py:75
-#: src/atbcmder/ui/main_window_file_commands.py:532
-#: src/atbcmder/ui/main_window_file_commands.py:540
+#: src/atbcmder/ui/main_window_file_commands.py:590
+#: src/atbcmder/ui/main_window_file_commands.py:598
 #: src/atbcmder/ui/properties_dlg.py:67
 #: src/atbcmder/ui/image_editor.py:1330
 #: src/atbcmder/ui/network_connection_dialog.py:880
@@ -5647,7 +5648,7 @@ msgstr ""
 #: src/atbcmder/ui/file_panel.py:1070
 #: src/atbcmder/ui/file_panel.py:1079
 #: src/atbcmder/ui/file_panel.py:1087
-#: src/atbcmder/core/fs_model.py:771
+#: src/atbcmder/core/fs_model.py:779
 #: src/atbcmder/ui/options/page_favorite_tabs.py:130
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1071
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:712
@@ -5683,15 +5684,15 @@ msgstr ""
 msgid "Error checking for updates:"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:839
+#: src/atbcmder/core/stream_copy_worker.py:845
 msgid "Error copying file: "
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:441
+#: src/atbcmder/core/stream_copy_worker.py:447
 msgid "Error deleting file: "
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1746
+#: src/atbcmder/ui/file_panel.py:1750
 msgid "Error loading directory: %s"
 msgstr ""
 
@@ -5920,7 +5921,7 @@ msgstr ""
 msgid "Export Comparison to CSV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2741
+#: src/atbcmder/ui/main_window.py:2755
 #: src/atbcmder/ui/export_config_dialog.py:109
 #: src/atbcmder/ui/export_config_dialog.py:129
 #: src/atbcmder/ui/options/page_hotkeys.py:191
@@ -6004,13 +6005,13 @@ msgstr ""
 msgid "External command line execution"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2871
+#: src/atbcmder/ui/main_window.py:2881
 msgid "Extract"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:130
-#: src/atbcmder/ui/archive_dlg.py:573
-#: src/atbcmder/ui/archive_dlg.py:997
+#: src/atbcmder/ui/archive_dlg.py:588
+#: src/atbcmder/ui/archive_dlg.py:1062
 msgid "Extract Files"
 msgstr ""
 
@@ -6032,8 +6033,8 @@ msgstr ""
 msgid "Extract here..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:603
-#: src/atbcmder/ui/archive_dlg.py:1003
+#: src/atbcmder/ui/archive_dlg.py:622
+#: src/atbcmder/ui/archive_dlg.py:1068
 msgid "Extract to directory:"
 msgstr ""
 
@@ -6046,11 +6047,11 @@ msgstr ""
 msgid "Extracted Presentation Text"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:836
+#: src/atbcmder/ui/archive_dlg.py:868
 msgid "Extracting archive..."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:518
+#: src/atbcmder/ui/archive_dlg.py:533
 msgid "Extraction completed successfully."
 msgstr ""
 
@@ -6102,7 +6103,7 @@ msgstr ""
 msgid "FAILED"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1777
+#: src/atbcmder/ui/file_panel.py:1781
 msgid "FILTER"
 msgstr ""
 
@@ -6110,7 +6111,7 @@ msgstr ""
 msgid "FOR AUDIT ONLY / 仅供审核使用"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:955
+#: src/atbcmder/ui/archive_dlg.py:987
 #: src/atbcmder/ui/split_link_dlg.py:386
 msgid "Failed"
 msgstr ""
@@ -6142,7 +6143,7 @@ msgstr ""
 msgid "Failed to delete %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:285
+#: src/atbcmder/core/stream_copy_worker.py:291
 msgid "Failed to download file:"
 msgstr ""
 
@@ -6160,7 +6161,7 @@ msgstr ""
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2742
+#: src/atbcmder/ui/main_window.py:2756
 msgid "Failed to export configuration: %s"
 msgstr ""
 
@@ -6266,7 +6267,7 @@ msgstr ""
 msgid "Failed to upload file to remote server: %s"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:252
+#: src/atbcmder/core/stream_copy_worker.py:258
 msgid "Failed to upload file:"
 msgstr ""
 
@@ -6278,8 +6279,8 @@ msgstr ""
 msgid "Failed: %s"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:662
-#: src/atbcmder/ui/archive_dlg.py:1017
+#: src/atbcmder/ui/archive_dlg.py:681
+#: src/atbcmder/ui/archive_dlg.py:1082
 msgid "Fast"
 msgstr ""
 
@@ -6294,8 +6295,8 @@ msgstr ""
 msgid "Favorites configuration"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:186
-#: src/atbcmder/ui/search_dlg.py:531
+#: src/atbcmder/ui/search_dlg.py:196
+#: src/atbcmder/ui/search_dlg.py:574
 msgid "Feed to &listbox"
 msgstr ""
 
@@ -6325,7 +6326,7 @@ msgstr ""
 msgid "File Attributes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:892
+#: src/atbcmder/ui/archive_dlg.py:924
 msgid "File Conflict"
 msgstr ""
 
@@ -6397,7 +6398,7 @@ msgstr ""
 msgid "File Views"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:893
+#: src/atbcmder/ui/archive_dlg.py:925
 #: src/atbcmder/core/file_ops.py:1486
 #: src/atbcmder/core/file_ops.py:1539
 msgid "File already exists: %s"
@@ -6437,8 +6438,8 @@ msgstr ""
 msgid "File is empty or missing."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:95
-#: src/atbcmder/ui/search_dlg.py:515
+#: src/atbcmder/ui/search_dlg.py:105
+#: src/atbcmder/ui/search_dlg.py:558
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "File names pattern:"
 msgstr ""
@@ -6469,8 +6470,8 @@ msgstr ""
 msgid "File size and viewing progress"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:132
-#: src/atbcmder/ui/search_dlg.py:522
+#: src/atbcmder/ui/search_dlg.py:142
+#: src/atbcmder/ui/search_dlg.py:565
 msgid "File size:"
 msgstr ""
 
@@ -6549,19 +6550,15 @@ msgstr ""
 msgid "Files larger than %1: %2"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:254
+#: src/atbcmder/ui/main_window_file_commands.py:261
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:256
-msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr ""
-
-#: src/atbcmder/ui/main_window_file_commands.py:695
+#: src/atbcmder/ui/main_window_file_commands.py:753
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:703
+#: src/atbcmder/ui/main_window_file_commands.py:761
 msgid "Files: %s, Dirs: %s, Size: ??? (???)"
 msgstr ""
 
@@ -6718,8 +6715,8 @@ msgstr ""
 msgid "Find Duplicate Files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:40
-#: src/atbcmder/ui/search_dlg.py:510
+#: src/atbcmder/ui/search_dlg.py:46
+#: src/atbcmder/ui/search_dlg.py:553
 #: src/atbcmder/ui/options/page_hotkeys.py:612
 msgid "Find Files"
 msgstr ""
@@ -6771,8 +6768,8 @@ msgstr ""
 msgid "Find text (⌘F)"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:108
-#: src/atbcmder/ui/search_dlg.py:517
+#: src/atbcmder/ui/search_dlg.py:118
+#: src/atbcmder/ui/search_dlg.py:560
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Find text inside files..."
 msgstr ""
@@ -6890,8 +6887,8 @@ msgstr ""
 msgid "Flat view (selected directories)"
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1792
-#: src/atbcmder/core/fs_model.py:1905
+#: src/atbcmder/core/fs_model.py:1813
+#: src/atbcmder/core/fs_model.py:1926
 msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap in settings"
 msgstr ""
@@ -7049,8 +7046,8 @@ msgstr ""
 msgid "Forward 10s (Right Arrow)"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:352
-#: src/atbcmder/ui/search_dlg.py:403
+#: src/atbcmder/ui/search_dlg.py:364
+#: src/atbcmder/ui/search_dlg.py:446
 msgid "Found %d item(s)..."
 msgstr ""
 
@@ -7175,8 +7172,8 @@ msgstr ""
 msgid "GUISettings"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:68
-#: src/atbcmder/ui/search_dlg.py:511
+#: src/atbcmder/ui/search_dlg.py:78
+#: src/atbcmder/ui/search_dlg.py:554
 #: src/atbcmder/ui/options/page_fileview.py:17
 #: src/atbcmder/ui/options/page_auto_refresh.py:10
 #: src/atbcmder/ui/options/page_language.py:43
@@ -8010,9 +8007,9 @@ msgstr ""
 msgid "Invalid path component in %s"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:310
+#: src/atbcmder/ui/search_dlg.py:322
 #: src/atbcmder/core/search_backends.py:105
-#: src/atbcmder/core/search_backends.py:241
+#: src/atbcmder/core/search_backends.py:245
 msgid "Invalid regular expression: %s"
 msgstr ""
 
@@ -8246,7 +8243,7 @@ msgstr ""
 msgid "Left margin:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:425
+#: src/atbcmder/ui/sync_dirs_workers.py:417
 #: src/atbcmder/ui/sync_dirs_dlg.py:826
 msgid "Left missing"
 msgstr ""
@@ -8411,7 +8408,7 @@ msgstr ""
 msgid "Load Selection from Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:286
+#: src/atbcmder/ui/main_window_file_commands.py:344
 #: src/atbcmder/ui/options/page_hotkeys.py:250
 msgid "Load Selection from File"
 msgstr ""
@@ -8487,7 +8484,7 @@ msgstr ""
 msgid "Log Command Line Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2633
+#: src/atbcmder/ui/main_window.py:2647
 #: src/atbcmder/ui/main_window_app_commands.py:178
 #: src/atbcmder/ui/main_window_app_commands.py:188
 #: src/atbcmder/ui/main_window_app_commands.py:190
@@ -8503,7 +8500,7 @@ msgstr ""
 msgid "Log file cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2633
+#: src/atbcmder/ui/main_window.py:2647
 #: src/atbcmder/ui/options/page_log.py:234
 msgid "Log file does not exist yet."
 msgstr ""
@@ -8726,7 +8723,7 @@ msgstr ""
 msgid "MarkUnMarkAll"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1985
+#: src/atbcmder/ui/file_panel.py:1989
 msgid "Mask: %s"
 msgstr ""
 
@@ -8790,8 +8787,8 @@ msgstr ""
 msgid "Matched modification time"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:127
-#: src/atbcmder/ui/search_dlg.py:521
+#: src/atbcmder/ui/search_dlg.py:137
+#: src/atbcmder/ui/search_dlg.py:564
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Max size (0=unlimited):"
 msgstr ""
@@ -8822,8 +8819,8 @@ msgstr ""
 msgid "Maximize window"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:663
-#: src/atbcmder/ui/archive_dlg.py:1018
+#: src/atbcmder/ui/archive_dlg.py:682
+#: src/atbcmder/ui/archive_dlg.py:1083
 msgid "Maximum"
 msgstr ""
 
@@ -8897,8 +8894,8 @@ msgstr ""
 msgid "Middle Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:126
-#: src/atbcmder/ui/search_dlg.py:520
+#: src/atbcmder/ui/search_dlg.py:136
+#: src/atbcmder/ui/search_dlg.py:563
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Min size:"
 msgstr ""
@@ -8951,8 +8948,8 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:139
-#: src/atbcmder/ui/search_dlg.py:523
+#: src/atbcmder/ui/search_dlg.py:149
+#: src/atbcmder/ui/search_dlg.py:566
 msgid "Modified within last:"
 msgstr ""
 
@@ -9131,7 +9128,7 @@ msgstr ""
 msgid "Multi-&Rename Tool"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2792
+#: src/atbcmder/ui/main_window.py:2802
 msgid "Multi-Rename"
 msgstr ""
 
@@ -9265,8 +9262,8 @@ msgstr ""
 msgid "Network Browser"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2694
-#: src/atbcmder/ui/main_window.py:2703
+#: src/atbcmder/ui/main_window.py:2708
+#: src/atbcmder/ui/main_window.py:2717
 msgid "Network Disconnect"
 msgstr ""
 
@@ -9302,15 +9299,15 @@ msgstr ""
 msgid "New Bookmark"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:335
-#: src/atbcmder/ui/sync_dirs_workers.py:400
+#: src/atbcmder/ui/sync_dirs_workers.py:327
+#: src/atbcmder/ui/sync_dirs_workers.py:392
 msgid "New Directory"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:79
 #: src/atbcmder/ui/main_window.py:1597
 #: src/atbcmder/ui/main_window.py:1690
-#: src/atbcmder/ui/main_window_file_commands.py:517
+#: src/atbcmder/ui/main_window_file_commands.py:575
 #: src/atbcmder/ui/file_panel.py:1052
 #: src/atbcmder/ui/file_panel.py:1122
 #: src/atbcmder/ui/file_panel.py:1145
@@ -9555,7 +9552,7 @@ msgstr ""
 msgid "No VFS plugins available"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2695
+#: src/atbcmder/ui/main_window.py:2709
 msgid "No active network connections found."
 msgstr ""
 
@@ -9619,7 +9616,7 @@ msgstr ""
 msgid "No differences found"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:645
+#: src/atbcmder/ui/main_window_file_commands.py:703
 msgid "No directories to calculate"
 msgstr ""
 
@@ -9696,7 +9693,7 @@ msgstr ""
 msgid "No special cleanup recommendations for this directory."
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:684
+#: src/atbcmder/core/fs_model.py:692
 msgid "No tag"
 msgstr ""
 
@@ -9730,8 +9727,8 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:660
-#: src/atbcmder/ui/archive_dlg.py:1015
+#: src/atbcmder/ui/archive_dlg.py:679
+#: src/atbcmder/ui/archive_dlg.py:1080
 msgid "Normal (Deflated)"
 msgstr ""
 
@@ -9747,7 +9744,7 @@ msgid "Not Available"
 msgstr ""
 
 #: src/atbcmder/vfs/base_network.py:230
-#: src/atbcmder/core/fs_model.py:987
+#: src/atbcmder/core/fs_model.py:996
 msgid "Not a directory: %s"
 msgstr ""
 
@@ -9819,7 +9816,7 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:258
+#: src/atbcmder/ui/main_window_file_commands.py:266
 msgid "Occupied Space"
 msgstr ""
 
@@ -9858,7 +9855,7 @@ msgid ""
 "Existing target items will be replaced. Do you want to continue?"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1987
+#: src/atbcmder/ui/file_panel.py:1991
 msgid ""
 "Only files matching this mask are shown. Use Show > Show All Fil"
 "es to see everything."
@@ -10003,7 +10000,7 @@ msgstr ""
 msgid "Open Terminal Window"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2636
+#: src/atbcmder/ui/main_window.py:2650
 msgid "Open Toolbar File"
 msgstr ""
 
@@ -10232,16 +10229,16 @@ msgstr ""
 msgid "Operation Failed"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:737
-#: src/atbcmder/core/stream_copy_worker.py:738
-#: src/atbcmder/core/stream_copy_worker.py:739
-#: src/atbcmder/core/stream_copy_worker.py:860
-#: src/atbcmder/core/stream_copy_worker.py:861
-#: src/atbcmder/core/stream_copy_worker.py:862
+#: src/atbcmder/core/stream_copy_worker.py:743
+#: src/atbcmder/core/stream_copy_worker.py:744
+#: src/atbcmder/core/stream_copy_worker.py:745
+#: src/atbcmder/core/stream_copy_worker.py:866
+#: src/atbcmder/core/stream_copy_worker.py:867
+#: src/atbcmder/core/stream_copy_worker.py:868
 msgid "Operation cancelled"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:956
+#: src/atbcmder/ui/archive_dlg.py:988
 #: src/atbcmder/ui/split_link_dlg.py:387
 msgid "Operation failed."
 msgstr ""
@@ -10255,9 +10252,10 @@ msgid "Operation status"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_archive.py:62
-#: src/atbcmder/ui/archive_dlg.py:385
-#: src/atbcmder/ui/archive_dlg.py:954
-#: src/atbcmder/ui/archive_dlg.py:973
+#: src/atbcmder/ui/archive_dlg.py:400
+#: src/atbcmder/ui/archive_dlg.py:986
+#: src/atbcmder/ui/archive_dlg.py:1018
+#: src/atbcmder/ui/archive_dlg.py:1034
 #: src/atbcmder/ui/split_link_dlg.py:385
 #: src/atbcmder/ui/split_link_dlg.py:401
 msgid "Operation stopped by user."
@@ -10290,9 +10288,9 @@ msgstr ""
 msgid "OperationsPanel"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:612
-#: src/atbcmder/ui/archive_dlg.py:680
-#: src/atbcmder/ui/archive_dlg.py:1025
+#: src/atbcmder/ui/archive_dlg.py:631
+#: src/atbcmder/ui/archive_dlg.py:699
+#: src/atbcmder/ui/archive_dlg.py:1090
 msgid "Optional (ZIP only)"
 msgstr ""
 
@@ -10408,7 +10406,7 @@ msgstr ""
 msgid "Overlapping Directories"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:896
+#: src/atbcmder/ui/archive_dlg.py:928
 #: src/atbcmder/ui/copy_dialog.py:145
 #: src/atbcmder/ui/copy_dialog.py:153
 #: src/atbcmder/ui/dialogs.py:417
@@ -10429,7 +10427,7 @@ msgstr ""
 msgid "Overwrite"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:898
+#: src/atbcmder/ui/archive_dlg.py:930
 #: src/atbcmder/ui/dialogs.py:419
 #: src/atbcmder/ui/dialogs.py:482
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:105
@@ -10482,13 +10480,13 @@ msgstr ""
 msgid "PID"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2871
+#: src/atbcmder/ui/main_window.py:2881
 msgid "Pack"
 msgstr ""
 
 #: src/atbcmder/ui/tooltip_registry.py:124
-#: src/atbcmder/ui/archive_dlg.py:573
-#: src/atbcmder/ui/archive_dlg.py:997
+#: src/atbcmder/ui/archive_dlg.py:588
+#: src/atbcmder/ui/archive_dlg.py:1062
 msgid "Pack Files"
 msgstr ""
 
@@ -10529,7 +10527,7 @@ msgstr ""
 msgid "Packer configuration"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:849
+#: src/atbcmder/ui/archive_dlg.py:881
 msgid "Packing files..."
 msgstr ""
 
@@ -10584,9 +10582,9 @@ msgstr ""
 #: src/atbcmder/ui/export_config_dialog.py:116
 #: src/atbcmder/ui/network_password_dialog.py:135
 #: src/atbcmder/ui/network_password_dialog.py:197
-#: src/atbcmder/ui/archive_dlg.py:613
-#: src/atbcmder/ui/archive_dlg.py:681
-#: src/atbcmder/ui/archive_dlg.py:1023
+#: src/atbcmder/ui/archive_dlg.py:632
+#: src/atbcmder/ui/archive_dlg.py:700
+#: src/atbcmder/ui/archive_dlg.py:1088
 #: src/atbcmder/ui/network_connection_dialog.py:335
 #: src/atbcmder/ui/network_connection_dialog.py:418
 msgid "Password:"
@@ -10812,7 +10810,7 @@ msgstr ""
 msgid "Please select an item to move to Trash."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2792
+#: src/atbcmder/ui/main_window.py:2802
 msgid "Please select files to rename first."
 msgstr ""
 
@@ -10946,8 +10944,8 @@ msgstr ""
 msgid "Preview (⌘⇧V)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:607
-#: src/atbcmder/ui/archive_dlg.py:1005
+#: src/atbcmder/ui/archive_dlg.py:626
+#: src/atbcmder/ui/archive_dlg.py:1070
 msgid "Preview Contents:"
 msgstr ""
 
@@ -11069,7 +11067,7 @@ msgstr ""
 msgid "Process Name"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:921
+#: src/atbcmder/ui/archive_dlg.py:953
 #: src/atbcmder/ui/dialogs.py:205
 #: src/atbcmder/ui/dialogs.py:223
 msgid "Processing: %s"
@@ -11358,11 +11356,11 @@ msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:210
 #: src/atbcmder/ui/checksum_dlg.py:350
-#: src/atbcmder/ui/archive_dlg.py:371
-#: src/atbcmder/ui/archive_dlg.py:699
-#: src/atbcmder/ui/archive_dlg.py:1028
-#: src/atbcmder/ui/search_dlg.py:158
-#: src/atbcmder/ui/search_dlg.py:525
+#: src/atbcmder/ui/archive_dlg.py:386
+#: src/atbcmder/ui/archive_dlg.py:718
+#: src/atbcmder/ui/archive_dlg.py:1093
+#: src/atbcmder/ui/search_dlg.py:168
+#: src/atbcmder/ui/search_dlg.py:568
 #: src/atbcmder/ui/sync_dirs_dlg.py:1417
 #: src/atbcmder/ui/split_link_dlg.py:262
 #: src/atbcmder/ui/split_link_dlg.py:437
@@ -11514,8 +11512,8 @@ msgstr ""
 msgid "Regex"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:87
-#: src/atbcmder/ui/search_dlg.py:513
+#: src/atbcmder/ui/search_dlg.py:97
+#: src/atbcmder/ui/search_dlg.py:556
 msgid "Regular Expression"
 msgstr ""
 
@@ -11988,7 +11986,7 @@ msgstr ""
 msgid "Right margin:"
 msgstr ""
 
-#: src/atbcmder/ui/sync_dirs_workers.py:354
+#: src/atbcmder/ui/sync_dirs_workers.py:346
 msgid "Right missing"
 msgstr ""
 
@@ -12075,7 +12073,7 @@ msgstr ""
 msgid "SAMPLE / 示例水印"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel.py:1779
+#: src/atbcmder/ui/file_panel.py:1783
 msgid "SEARCH"
 msgstr ""
 
@@ -12172,7 +12170,7 @@ msgstr ""
 msgid "Save All Tabs"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:770
+#: src/atbcmder/ui/archive_dlg.py:789
 msgid "Save Archive"
 msgstr ""
 
@@ -12266,7 +12264,7 @@ msgstr ""
 msgid "Save Selection State"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:278
+#: src/atbcmder/ui/main_window_file_commands.py:336
 #: src/atbcmder/ui/options/page_hotkeys.py:379
 msgid "Save Selection to File"
 msgstr ""
@@ -12512,7 +12510,7 @@ msgstr ""
 msgid "Scanning..."
 msgstr ""
 
-#: src/atbcmder/core/fs_model.py:1815
+#: src/atbcmder/core/fs_model.py:1836
 msgid "Scanning... %d dirs, %d files"
 msgstr ""
 
@@ -12613,7 +12611,7 @@ msgstr ""
 msgid "Search files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:431
+#: src/atbcmder/ui/search_dlg.py:474
 msgid "Search finished. %d %s found."
 msgstr ""
 
@@ -12626,8 +12624,8 @@ msgstr ""
 msgid "Search for files"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:114
-#: src/atbcmder/ui/search_dlg.py:519
+#: src/atbcmder/ui/search_dlg.py:124
+#: src/atbcmder/ui/search_dlg.py:562
 msgid "Search for text:"
 msgstr ""
 
@@ -12647,8 +12645,8 @@ msgstr ""
 msgid "Search in Previous Item"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:82
-#: src/atbcmder/ui/search_dlg.py:514
+#: src/atbcmder/ui/search_dlg.py:92
+#: src/atbcmder/ui/search_dlg.py:557
 msgid "Search in directory:"
 msgstr ""
 
@@ -12661,7 +12659,7 @@ msgstr ""
 msgid "Search results"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:423
+#: src/atbcmder/ui/search_dlg.py:466
 msgid "Search stopped. %d %s found."
 msgstr ""
 
@@ -12694,7 +12692,7 @@ msgstr ""
 msgid "SearchInPrev"
 msgstr ""
 
-#: src/atbcmder/core/search_backends.py:260
+#: src/atbcmder/core/search_backends.py:264
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:569
 msgid "Searching Spotlight..."
 msgstr ""
@@ -12703,7 +12701,7 @@ msgstr ""
 msgid "Searching remnant files for %1..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2995
+#: src/atbcmder/ui/main_window.py:3005
 msgid "Searching with Spotlight..."
 msgstr ""
 
@@ -12802,7 +12800,7 @@ msgstr ""
 msgid "Select Application"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:758
+#: src/atbcmder/ui/archive_dlg.py:777
 msgid "Select Archive"
 msgstr ""
 
@@ -12843,8 +12841,8 @@ msgid ""
 "d jump directly to recent folders."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:764
-#: src/atbcmder/ui/archive_dlg.py:791
+#: src/atbcmder/ui/archive_dlg.py:783
+#: src/atbcmder/ui/archive_dlg.py:821
 msgid "Select Destination Directory"
 msgstr ""
 
@@ -12956,7 +12954,7 @@ msgstr ""
 msgid "Select SSH Private Key"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:263
+#: src/atbcmder/ui/search_dlg.py:273
 msgid "Select Search Start Directory"
 msgstr ""
 
@@ -13065,7 +13063,7 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2704
+#: src/atbcmder/ui/main_window.py:2718
 msgid "Select network connection to disconnect:"
 msgstr ""
 
@@ -13143,7 +13141,7 @@ msgstr ""
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2944
+#: src/atbcmder/ui/main_window.py:2954
 #: src/atbcmder/ui/options/page_semantic_filter.py:185
 #: src/atbcmder/ui/options/page_semantic_filter.py:92
 #: src/atbcmder/ui/options/page_hotkeys.py:389
@@ -13160,11 +13158,11 @@ msgstr ""
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2933
+#: src/atbcmder/ui/main_window.py:2943
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2953
+#: src/atbcmder/ui/main_window.py:2963
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
@@ -13652,7 +13650,7 @@ msgstr ""
 msgid "Show System Information"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3004
+#: src/atbcmder/ui/main_window.py:3014
 #: src/atbcmder/ui/main_window_menus.py:446
 msgid "Show System Status in Toolbar"
 msgstr ""
@@ -13893,7 +13891,7 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3014
+#: src/atbcmder/ui/main_window.py:3024
 #: src/atbcmder/ui/main_window_menus.py:440
 msgid "Show/Hide &Toolbar"
 msgstr ""
@@ -14114,7 +14112,7 @@ msgstr ""
 msgid "Size: %s bytes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:897
+#: src/atbcmder/ui/archive_dlg.py:929
 #: src/atbcmder/ui/copy_dialog.py:145
 #: src/atbcmder/ui/copy_dialog.py:153
 #: src/atbcmder/ui/copy_dialog.py:159
@@ -14141,7 +14139,7 @@ msgstr ""
 msgid "Skip / Do Nothing (--)"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:899
+#: src/atbcmder/ui/archive_dlg.py:931
 #: src/atbcmder/ui/dialogs.py:352
 #: src/atbcmder/ui/dialogs.py:389
 #: src/atbcmder/ui/dialogs.py:421
@@ -14150,8 +14148,8 @@ msgstr ""
 msgid "Skip All"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:797
-#: src/atbcmder/core/stream_copy_worker.py:855
+#: src/atbcmder/core/stream_copy_worker.py:803
+#: src/atbcmder/core/stream_copy_worker.py:861
 msgid "Skipped \"%s\": not a regular file."
 msgstr ""
 
@@ -14466,8 +14464,8 @@ msgstr ""
 msgid "Spreadsheets"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:706
-#: src/atbcmder/ui/archive_dlg.py:1029
+#: src/atbcmder/ui/archive_dlg.py:725
+#: src/atbcmder/ui/archive_dlg.py:1094
 #: src/atbcmder/ui/copy_dialog.py:127
 #: src/atbcmder/ui/copy_dialog.py:378
 #: src/atbcmder/ui/split_link_dlg.py:269
@@ -14546,8 +14544,8 @@ msgstr ""
 #: src/atbcmder/ui/terminal_widget.py:164
 #: src/atbcmder/ui/checksum_dlg.py:219
 #: src/atbcmder/ui/checksum_dlg.py:354
-#: src/atbcmder/ui/archive_dlg.py:709
-#: src/atbcmder/ui/archive_dlg.py:1030
+#: src/atbcmder/ui/archive_dlg.py:728
+#: src/atbcmder/ui/archive_dlg.py:1095
 #: src/atbcmder/ui/sync_dirs_dlg.py:293
 #: src/atbcmder/ui/sync_dirs_dlg.py:1564
 #: src/atbcmder/ui/split_link_dlg.py:271
@@ -14572,13 +14570,21 @@ msgstr ""
 msgid "Stopping search before moving to Trash..."
 msgstr ""
 
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr ""
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/system_status_panel.py:855
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1393
 msgid "Storage Volumes"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:661
-#: src/atbcmder/ui/archive_dlg.py:1016
+#: src/atbcmder/ui/archive_dlg.py:680
+#: src/atbcmder/ui/archive_dlg.py:1081
 msgid "Store"
 msgstr ""
 
@@ -14650,7 +14656,7 @@ msgid "Subtitles Off"
 msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:289
-#: src/atbcmder/ui/archive_dlg.py:946
+#: src/atbcmder/ui/archive_dlg.py:978
 #: src/atbcmder/ui/multi_rename.py:452
 #: src/atbcmder/ui/split_link_dlg.py:382
 msgid "Success"
@@ -14664,12 +14670,12 @@ msgstr ""
 msgid "Successfully combined parts."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:373
+#: src/atbcmder/ui/archive_dlg.py:388
 msgid "Successfully created %d archives."
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:232
-#: src/atbcmder/ui/archive_dlg.py:376
+#: src/atbcmder/ui/archive_dlg.py:247
+#: src/atbcmder/ui/archive_dlg.py:391
 msgid "Successfully created archive: %s"
 msgstr ""
 
@@ -15122,9 +15128,9 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:784
-#: src/atbcmder/ui/main_window_file_commands.py:791
-#: src/atbcmder/ui/main_window_file_commands.py:798
+#: src/atbcmder/ui/main_window_file_commands.py:842
+#: src/atbcmder/ui/main_window_file_commands.py:849
+#: src/atbcmder/ui/main_window_file_commands.py:856
 #: src/atbcmder/ui/options/page_hotkeys.py:89
 msgid "Test Archive"
 msgstr ""
@@ -15179,8 +15185,8 @@ msgstr ""
 msgid "Text Files"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_file_commands.py:278
-#: src/atbcmder/ui/main_window_file_commands.py:286
+#: src/atbcmder/ui/main_window_file_commands.py:336
+#: src/atbcmder/ui/main_window_file_commands.py:344
 msgid "Text Files (*.txt)"
 msgstr ""
 
@@ -15390,7 +15396,7 @@ msgid ""
 "Do you want to permanently delete this item?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3043
+#: src/atbcmder/ui/main_window.py:3053
 msgid ""
 "There are %d file operation(s) still in progress.\n"
 "\n"
@@ -15781,8 +15787,8 @@ msgstr ""
 msgid "Transfer Right"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:868
-#: src/atbcmder/core/stream_copy_worker.py:869
+#: src/atbcmder/core/stream_copy_worker.py:874
+#: src/atbcmder/core/stream_copy_worker.py:875
 msgid "Transfer completed successfully"
 msgstr ""
 
@@ -16397,8 +16403,8 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:174
-#: src/atbcmder/ui/search_dlg.py:528
+#: src/atbcmder/ui/search_dlg.py:184
+#: src/atbcmder/ui/search_dlg.py:571
 msgid "View (F3)"
 msgstr ""
 
@@ -16656,7 +16662,7 @@ msgstr ""
 msgid "Welcome! Here are the latest features and improvements:"
 msgstr ""
 
-#: src/atbcmder/ui/archive_dlg.py:894
+#: src/atbcmder/ui/archive_dlg.py:926
 msgid "What would you like to do?"
 msgstr ""
 
@@ -17004,12 +17010,12 @@ msgstr ""
 msgid "cd: directory not found: %s"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:138
-#: src/atbcmder/ui/search_dlg.py:524
+#: src/atbcmder/ui/search_dlg.py:148
+#: src/atbcmder/ui/search_dlg.py:567
 msgid "days"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:284
+#: src/atbcmder/core/stream_copy_worker.py:290
 msgid "download failed"
 msgstr ""
 
@@ -17017,11 +17023,11 @@ msgstr ""
 msgid "e.g. *.ext"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:240
+#: src/atbcmder/ui/search_dlg.py:250
 msgid "e.g. ^test_.*\\.py$, \\d+ (regular expression)"
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:242
+#: src/atbcmder/ui/search_dlg.py:252
 msgid "e.g. txt, test, *.py (wildcards & substrings)"
 msgstr ""
 
@@ -17042,7 +17048,7 @@ msgid_plural "errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atbcmder/ui/search_dlg.py:420
+#: src/atbcmder/ui/search_dlg.py:463
 msgid "file"
 msgid_plural "files"
 msgstr[0] ""
@@ -17127,7 +17133,7 @@ msgstr ""
 msgid "unreadable source"
 msgstr ""
 
-#: src/atbcmder/core/stream_copy_worker.py:251
+#: src/atbcmder/core/stream_copy_worker.py:257
 msgid "upload failed"
 msgstr ""
 
@@ -17253,7 +17259,7 @@ msgstr ""
 msgid "⚠️ Stream limit (50MB) reached. Use slider to navigate further."
 msgstr ""
 
-#: src/atbcmder/ui/search_dlg.py:254
+#: src/atbcmder/ui/search_dlg.py:264
 msgid "⚡️ Spotlight searching..."
 msgstr ""
 

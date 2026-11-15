@@ -14980,3 +14980,11 @@ msgstr "\"%s\" 폴더를 읽을 수 없습니다: %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "\"%s\"을(를) 건너뛰었습니다: 일반 파일이 아닙니다."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "검색을 중지하는 중..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "중지하는 중..."

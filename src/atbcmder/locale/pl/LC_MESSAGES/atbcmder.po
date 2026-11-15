@@ -15424,3 +15424,11 @@ msgstr "Nie można odczytać folderu „%s”: %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "Pominięto „%s”: to nie jest zwykły plik."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "Zatrzymywanie wyszukiwania..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "Zatrzymywanie..."

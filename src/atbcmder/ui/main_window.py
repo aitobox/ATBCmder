@@ -2607,6 +2607,11 @@ class MainWindow(
         if path.startswith("search://"):
             from ..core.config import _default_panel_path
             path = _default_panel_path()
+        dlg = self._new_search_dialog(path)
+        dlg.show()
+
+    def _new_search_dialog(self, path: str):
+        """Create a search dialog wired to the panels and tracked for shutdown."""
         dlg = SearchDialog(path, self)
         dlg.go_to_file_requested.connect(self._navigate_to_file)
         dlg.view_file_requested.connect(self._on_search_view_file)
@@ -2614,7 +2619,16 @@ class MainWindow(
         dlg.feed_to_listbox_requested.connect(self._on_search_feed_to_listbox)
         dlg.destroyed.connect(lambda: self._search_dialogs.remove(dlg) if dlg in self._search_dialogs else None)
         self._search_dialogs.append(dlg)
-        dlg.show()
+        return dlg
+
+    def _close_search_dialogs(self) -> None:
+        """Close every search dialog so its worker is cancelled before quitting."""
+        for dlg in list(self._search_dialogs):
+            try:
+                dlg.close()
+            except RuntimeError:
+                pass  # already deleted
+        self._search_dialogs.clear()
     def cmd_OperationsViewer(self) -> None:
         """Show background file operations queue viewer dialog."""
         dlg = QueueViewerDialog(self)
@@ -2761,11 +2775,7 @@ class MainWindow(
         if path.startswith("search://"):
             from ..core.config import _default_panel_path
             path = _default_panel_path()
-        dlg = SearchDialog(path, self)
-        dlg.go_to_file_requested.connect(self._navigate_to_file)
-        dlg.view_file_requested.connect(self._on_search_view_file)
-        dlg.edit_file_requested.connect(self._on_search_edit_file)
-        dlg.feed_to_listbox_requested.connect(self._on_search_feed_to_listbox)
+        dlg = self._new_search_dialog(path)
         dlg.exec()
 
     def _on_search_view_file(self, filepath: str) -> None:
@@ -3111,6 +3121,8 @@ class MainWindow(
             if worker.isRunning():
                 worker.requestInterruption()
                 worker.wait(3000)
+
+        self._close_search_dialogs()
 
         self._window_edge_resize.dispose()
 

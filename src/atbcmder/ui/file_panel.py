@@ -1569,6 +1569,11 @@ class FilePanel(QWidget):
 
     def _on_tab_changed(self, index: int) -> None:
         tab = self.current_tab()
+        shown = self.tab_widget.currentWidget()
+        for other in self.tabs:  # hidden results tabs defer refreshes (issue #231)
+            model = getattr(other, "model", None)
+            if model is not None:
+                model.set_results_visible(other is shown)
         if tab:
             tab.reset_to_base()  # DC nbPageChanged: tlsPathResets returns to LockPath
             self._attach_navigation_row(tab)

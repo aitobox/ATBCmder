@@ -15496,3 +15496,11 @@ msgstr "Impossibile leggere la cartella «%s»: %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "«%s» saltato: non è un file normale."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "Interruzione della ricerca..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "Interruzione in corso..."

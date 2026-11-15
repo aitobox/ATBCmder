@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import time
+import warnings
 from PySide6.QtCore import Qt, Signal, QCoreApplication
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
@@ -21,6 +22,11 @@ from ..core.search_backends import (
     SpotlightSearchWorker,
     compile_search_regex,
 )
+from ..utils.qt_utils import retire_cancelled_thread
+
+# How long Stop may block the GUI thread before the worker is left to finish
+# on its own (issue #231). Most workers stop well within this.
+_STOP_WAIT_MS = 250
 
 
 class SearchDialog(QDialog):
@@ -41,6 +47,10 @@ class SearchDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.initial_path = initial_path
         self.worker: BaseSearchWorker | None = None
+        # A cancelled worker that has not finished yet; Start stays disabled
+        # until its native finished() so two scans never overlap (issue #231).
+        self._stopping_worker: BaseSearchWorker | None = None
+        self._stopped_status: str = ""
         self._is_searching: bool = False
         self._found_filepaths: list[str] = []
         self._last_status_update: float = 0.0
@@ -248,6 +258,8 @@ class SearchDialog(QDialog):
             self._start_default_search()
 
     def _start_default_search(self) -> None:
+        if self._stopping_worker is not None:
+            return  # the previous scan is still winding down
         import sys
         if sys.platform == "darwin":
             self._start_search(SpotlightSearchWorker)
@@ -272,6 +284,8 @@ class SearchDialog(QDialog):
         
     def _start_search(self, worker_cls: type[BaseSearchWorker]) -> None:
         self._stop_search()
+        if self._stopping_worker is not None:
+            return  # the previous scan is still winding down
 
         start_dir = self.path_input.text().strip()
         if not start_dir or not os.path.isdir(start_dir):
@@ -353,30 +367,61 @@ class SearchDialog(QDialog):
         else:
             self.status_label.setText(msg)
 
-    def _stop_search(self) -> None:
-        if not self._is_searching:
-            if self.worker and self.worker.isRunning():
-                self.worker.cancel()
-                self.worker.wait(500)
-            return
+    def _detach_worker(self, worker: BaseSearchWorker) -> None:
+        """Disconnect *worker* from this dialog's slots (safe to call twice)."""
+        for signal, slot in (
+            (worker.batch_found, self._on_batch_found),
+            (worker.progress, self._on_progress),
+            (worker.finished_search, self._on_finished),
+        ):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                try:
+                    signal.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
 
+    def _retire_worker(self) -> None:
+        """Cancel the current worker and stop referencing it.
+
+        A worker that does not stop within ``_STOP_WAIT_MS`` keeps running in
+        the background, anchored until its native ``finished()`` so it is never
+        destroyed while running; Start stays disabled until then.
+        """
+        worker = self.worker
+        if worker is None:
+            return
+        self.worker = None
+        self._detach_worker(worker)
+        worker.cancel()
+        if retire_cancelled_thread(worker, _STOP_WAIT_MS, self._on_stopped_worker_finished):
+            self._stopping_worker = worker
+            self.search_btn.setEnabled(False)
+            self.deep_scan_btn.setEnabled(False)
+
+    def _on_stopped_worker_finished(self) -> None:
+        if self._stopping_worker is None:
+            return
+        self._stopping_worker = None
+        self.search_btn.setEnabled(True)
+        self.deep_scan_btn.setEnabled(True)
+        if self._stopped_status:
+            self.status_label.setText(self._stopped_status)
+
+    def _stop_search(self) -> None:
+        was_searching = self._is_searching
         self._is_searching = False
-        if self.worker:
-            try:
-                self.worker.batch_found.disconnect(self._on_batch_found)
-            except (RuntimeError, TypeError):
-                pass
-            try:
-                self.worker.progress.disconnect(self._on_progress)
-            except (RuntimeError, TypeError):
-                pass
-            try:
-                self.worker.finished_search.disconnect(self._on_finished)
-            except (RuntimeError, TypeError):
-                pass
-            self.worker.cancel()
-            self.worker.wait(1000)
+        self._retire_worker()
+        if not was_searching:
+            return
         self._on_finished(len(self._found_filepaths), cancelled=True)
+        if self._stopping_worker is not None:
+            # _on_finished re-enabled the buttons; keep them off until the
+            # cancelled worker has really exited.
+            self.search_btn.setEnabled(False)
+            self.deep_scan_btn.setEnabled(False)
+            self._stopped_status = self.status_label.text()
+            self.status_label.setText(tr("Stopping search..."))
 
     def _on_batch_found(self, filepaths: list[str]) -> None:
         if not filepaths:

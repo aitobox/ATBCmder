@@ -131,6 +131,13 @@ class FileSystemModel(QAbstractTableModel):
         self._thumb_repaint_timer.setInterval(50)
         self._thumb_repaint_timer.timeout.connect(self._emit_thumbnail_repaint)
         self._calc_in_progress = False  # suppress watcher refreshes during dir-size calc
+        # Space-key folder sizing runs off the GUI thread (issue #231).
+        self._dir_size_calc = None  # DirSizeCalculator, created on first use
+        self._dir_size_pending: set[str] = set()
+        # A results tab hidden behind another tab is not re-checked on every
+        # refresh; it is marked stale and refreshed when shown (issue #231).
+        self._results_visible = True
+        self._results_refresh_pending = False
         self._file_op_in_progress = False  # suppress watcher refreshes during file ops
         self._muted_paths: set[str] = set()  # paths muted from dir_watcher events
         self._is_navigation = True        # True for navigate_to, False for watcher refresh
@@ -517,6 +524,7 @@ class FileSystemModel(QAbstractTableModel):
     def shutdown(self) -> None:
         """Cancel and wait for all background loaders to prevent QThread destroyed while running."""
         self._nav_token += 1
+        self.cancel_dir_size_jobs()
         try:
             self._attr_poll_timer.stop()
             self._retire_attr_poll_worker()
@@ -875,6 +883,7 @@ class FileSystemModel(QAbstractTableModel):
 
         self._begin_navigation(_history_snapshot)
         self._retire_attr_poll_worker()
+        self.cancel_dir_size_jobs()
         if self._thumb_mgr is not None:
             self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
         self._nav_token += 1
@@ -1123,7 +1132,19 @@ class FileSystemModel(QAbstractTableModel):
         self.navigate_to(nxt, push_history=False, _history_snapshot=snap)
         return True
 
+    def set_results_visible(self, visible: bool) -> None:
+        """Tell a search/semantic results model whether its tab is on screen."""
+        self._results_visible = visible
+        if visible and self._results_refresh_pending:
+            self._results_refresh_pending = False
+            self.refresh()
+
     def refresh(self) -> None:
+        if (self.is_semantic_results or self.is_search_results) and not self._results_visible:
+            # Checking every result with os.path.exists would block the GUI
+            # thread for a tab nobody is looking at.
+            self._results_refresh_pending = True
+            return
         if self.is_semantic_results:
             refreshed = [FileEntry(filepath=entry.path) for entry in self._all_entries
                          if os.path.exists(entry.path)]
@@ -2369,15 +2390,49 @@ class FileSystemModel(QAbstractTableModel):
             self._nav_history.save_cursor(path, entry_name)
 
     def calculate_dir_size(self, row: int) -> None:
-        if 0 <= row < len(self._entries):
-            entry = self._entries[row]
-            if entry.is_dir and entry.name != "..":
-                from .file_ops import calc_dir_size
-                size = calc_dir_size(entry.path)
-                entry.size = size
-                self._emit_row_changed(row)
-                if row in self._selected:
-                    self._emit_selection_changed()
+        """Size the folder at *row* in the background (Space key).
+
+        The row shows the "calculating" placeholder until the cancellable
+        ``DirSizeCalculator`` reports back; navigating away cancels it.
+        """
+        if not 0 <= row < len(self._entries):
+            return
+        entry = self._entries[row]
+        if not entry.is_dir or entry.name == ".." or entry.path in self._dir_size_pending:
+            return
+        from ..deep.dir_size_calc import DirSizeCalculator, DirSizeJob
+
+        if self._dir_size_calc is None:
+            self._dir_size_calc = DirSizeCalculator(max_workers=2, parent=self)
+            self._dir_size_calc.dir_completed.connect(self._on_dir_size_completed)
+        self._dir_size_pending.add(entry.path)
+        entry.size = -2  # sentinel: "calculating"
+        self._emit_row_changed(row)
+        self._dir_size_calc.add_jobs([DirSizeJob(row=row, path=entry.path)])
+        self._dir_size_calc.start()
+
+    def cancel_dir_size_jobs(self) -> None:
+        """Stop pending Space-key folder sizing; placeholders revert to <DIR>."""
+        if not self._dir_size_pending:
+            return
+        if self._dir_size_calc is not None:
+            self._dir_size_calc.cancel()
+        for entry in self._entries:
+            if entry.size == -2 and entry.path in self._dir_size_pending:
+                entry.size = -1
+        self._dir_size_pending.clear()
+
+    def _on_dir_size_completed(self, row: int, path: str, files: int, dirs: int, size) -> None:
+        self._dir_size_pending.discard(path)
+        if not (0 <= row < len(self._entries) and self._entries[row].path == path):
+            # The listing was reloaded or re-sorted while the job ran.
+            row = next((i for i, e in enumerate(self._entries) if e.path == path), -1)
+            if row < 0:
+                return
+        self._entries[row].size = size
+        self._emit_row_changed(row)
+        if row in self._selected:
+            self._emit_selection_changed()
 
     def save_selection(self) -> None:
         self._saved_selection = {self._entries[i].name for i in self._selected if i < len(self._entries)}

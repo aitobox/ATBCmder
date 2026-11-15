@@ -15530,3 +15530,11 @@ msgstr "No es pot llegir la carpeta «%s»: %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "S'ha omès «%s»: no és un fitxer normal."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "S'està aturant la cerca..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "S'està aturant..."

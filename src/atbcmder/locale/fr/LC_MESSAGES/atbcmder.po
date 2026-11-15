@@ -15571,3 +15571,11 @@ msgstr "Impossible de lire le dossier « %s » : %s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "« %s » ignoré : ce n'est pas un fichier ordinaire."
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "Arrêt de la recherche..."
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "Arrêt en cours..."

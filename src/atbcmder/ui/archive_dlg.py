@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import time
+import warnings
 from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -16,6 +17,20 @@ from PySide6.QtWidgets import (
 from ..core.i18n import tr, safe_tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
+from atbcmder.utils.qt_utils import retire_cancelled_thread
+
+# How long Stop/Close may block the GUI thread before a cancelled worker is
+# left to finish on its own (issue #231).
+_STOP_WAIT_MS = 250
+
+
+def _disconnect_quietly(signal, slot) -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        try:
+            signal.disconnect(slot)
+        except (RuntimeError, TypeError):
+            pass
 
 
 # Compression-level combo labels (user-visible). Order matches self.level_combo indices.
@@ -573,6 +588,10 @@ class ArchiveDialog(QDialog):
         self.setWindowTitle(tr("Extract Files") if extract_mode else tr("Pack Files"))
         self.resize(500, 280)
         self.worker = None
+        self.preview_worker: PreviewWorker | None = None
+        # A cancelled worker that is still running; Start stays disabled until
+        # its native finished() so two jobs never overlap (issue #231).
+        self._stopping_worker = None
         self._is_backgrounded: bool = False
 
         layout = QVBoxLayout(self)
@@ -772,7 +791,18 @@ class ArchiveDialog(QDialog):
                 self.archive_input.setText(filename)
                 self._single_archive_path = filename
 
+    def _retire_preview_worker(self) -> None:
+        worker = self.preview_worker
+        if worker is None:
+            return
+        self.preview_worker = None
+        _disconnect_quietly(worker.preview_loaded, self._on_preview_loaded)
+        _disconnect_quietly(worker.preview_failed, self._on_preview_failed)
+        # Listing members cannot be interrupted; keep the thread alive until it ends.
+        retire_cancelled_thread(worker, 0)
+
     def _load_preview(self, archive_path: str) -> None:
+        self._retire_preview_worker()
         self.preview_list.clear()
         if not archive_path or not os.path.exists(archive_path): return
         self.preview_worker = PreviewWorker(archive_path)
@@ -817,6 +847,8 @@ class ArchiveDialog(QDialog):
             self.password_input.setEnabled(fmt == "ZIP")
 
     def _on_start(self) -> None:
+        if self._stopping_worker is not None:
+            return  # the stopped job is still winding down
         self._is_backgrounded = False
         self.start_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
@@ -957,12 +989,38 @@ class ArchiveDialog(QDialog):
             else:
                 self.status_lbl.setText(message)
 
+    def _retire_worker(self) -> bool:
+        """Cancel the job worker and drop it; True if it is still running."""
+        worker = self.worker
+        if worker is None or not (hasattr(worker, "isRunning") and worker.isRunning()):
+            return False
+        self.worker = None
+        for signal_name, slot in (
+            ("conflict_detected", self._on_conflict_detected),
+            ("progress", self._on_progress),
+            ("finished_pack", self._on_worker_finished),
+            ("finished_extract", self._on_worker_finished),
+        ):
+            signal = getattr(worker, signal_name, None)
+            if signal is not None:
+                _disconnect_quietly(signal, slot)
+        worker.cancel()
+        if retire_cancelled_thread(worker, _STOP_WAIT_MS, self._on_stopped_worker_finished):
+            self._stopping_worker = worker
+            return True
+        return False
+
+    def _on_stopped_worker_finished(self) -> None:
+        if self._stopping_worker is None:
+            return
+        self._stopping_worker = None
+        self.start_btn.setEnabled(True)
+        self.status_lbl.setText(tr("Operation stopped by user."))
+
     def _on_stop(self) -> None:
         self._is_backgrounded = False
-        if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
-            self.worker.cancel()
-            self.worker.wait(1000)
-        self.start_btn.setEnabled(True)
+        still_running = self._retire_worker()
+        self.start_btn.setEnabled(not still_running)
         self.stop_btn.setEnabled(False)
         self.bg_btn.setVisible(False)
         self.btn_box.setEnabled(True)
@@ -970,14 +1028,21 @@ class ArchiveDialog(QDialog):
         # Restore config UI so user can tweak settings and retry.
         self.io_group.setVisible(True)
         self.adjustSize()
-        self.status_lbl.setText(tr("Operation stopped by user."))
+        if still_running:
+            self.status_lbl.setText(tr("Stopping..."))
+        else:
+            self.status_lbl.setText(tr("Operation stopped by user."))
 
     def reject(self) -> None:
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
             self._is_backgrounded = False
-            self.worker.cancel()
-            self.worker.wait(1000)
+            self._retire_worker()
+        self._retire_preview_worker()
         super().reject()
+
+    def done(self, result: int) -> None:
+        self._retire_preview_worker()
+        super().done(result)
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -989,8 +1054,8 @@ class ArchiveDialog(QDialog):
     def closeEvent(self, event) -> None:
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
             self._is_backgrounded = False
-            self.worker.cancel()
-            self.worker.wait(1000)
+            self._retire_worker()
+        self._retire_preview_worker()
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

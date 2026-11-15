@@ -14962,3 +14962,11 @@ msgstr "无法读取文件夹“%s”：%s"
 #: src/atbcmder/core/stream_copy_worker.py:855
 msgid "Skipped \"%s\": not a regular file."
 msgstr "已跳过“%s”：不是普通文件。"
+
+#: src/atbcmder/ui/search_dlg.py:422
+msgid "Stopping search..."
+msgstr "正在停止搜索…"
+
+#: src/atbcmder/ui/archive_dlg.py:1032
+msgid "Stopping..."
+msgstr "正在停止…"

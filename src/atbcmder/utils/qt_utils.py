@@ -5,6 +5,8 @@ Qt / PySide6 utility functions.
 from __future__ import annotations
 
 import sys
+from collections.abc import Callable
+
 from PySide6.QtCore import SIGNAL, SLOT, QObject, QThread
 from PySide6.QtWidgets import QLayout
 
@@ -81,6 +83,36 @@ def delete_thread_when_finished(thread: QThread | None) -> None:
         thread.deleteLater()
     except RuntimeError:
         pass
+
+
+def retire_cancelled_thread(
+    thread: QThread | None,
+    wait_ms: int,
+    on_finished: Callable[[], None] | None = None,
+) -> bool:
+    """Let go of an already-cancelled worker without destroying it while it runs.
+
+    Waits up to ``wait_ms`` for the worker to stop. If it is still running, it is
+    anchored by :func:`delete_thread_when_finished` and ``on_finished`` (a bound
+    method of a GUI-thread QObject, so it is delivered queued) is connected to the
+    worker's native ``finished()``. Returns ``True`` when the worker is still
+    running, so the caller can keep "Start" disabled until ``on_finished`` fires.
+    Objects that are not QThreads (``None``, test doubles) are ignored.
+    """
+    if not isinstance(thread, QThread) or sys.is_finalizing() or shiboken6 is None:
+        return False
+    try:
+        if not shiboken6.isValid(thread):
+            return False
+        if thread.isRunning() and not thread.wait(wait_ms):
+            if on_finished is not None:
+                QThread.finished.__get__(thread, QThread).connect(on_finished)
+            delete_thread_when_finished(thread)
+            return thread.isRunning()
+        delete_thread_when_finished(thread)
+    except RuntimeError:
+        pass
+    return False
 
 
 def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:

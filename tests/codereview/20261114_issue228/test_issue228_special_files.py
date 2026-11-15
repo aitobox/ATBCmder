@@ -223,3 +223,14 @@ def test_copy_with_unreadable_subdir_reports_failure(tmp_path: Path) -> None:
     assert finished and finished[-1][0] is False
     assert (dest / "src" / "a.txt").read_text() == "hello"
     assert any("locked" in f for f in failures)
+
+
+def test_untyped_backend_entries_are_still_copied() -> None:
+    from atbcmder.core.stream_copy_worker import _copyable_file_info
+
+    class _Fs:
+        def isfile(self, path: str) -> bool:
+            return path == "/f"
+
+    assert _copyable_file_info(_Fs(), "/f", {"name": "/f"}) is True
+    assert _copyable_file_info(_Fs(), "/x", {"name": "/x"}) is False

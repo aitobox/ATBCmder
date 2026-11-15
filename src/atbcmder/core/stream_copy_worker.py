@@ -12,7 +12,7 @@ import posixpath
 import tempfile
 import time
 import uuid
-from typing import Any, Callable, Optional, TYPE_CHECKING
+from typing import Any, Callable, Iterator, Optional, TYPE_CHECKING
 
 from PySide6.QtCore import QObject, Signal
 from fsspec.implementations.zip import ZipFileSystem
@@ -36,7 +36,7 @@ def _walk_reporting(
     fs: AbstractFileSystem,
     root: str,
     on_error: Callable[[str, Exception], None],
-):
+) -> Iterator[tuple[str, list[str], dict[str, dict]]]:
     """Walk ``root`` top-down like ``fs.walk`` but report every unlistable directory.
 
     fsspec's ``walk`` drops unreadable subdirectories silently: ``on_error`` is not forwarded to
@@ -73,6 +73,12 @@ def _copyable_file_info(fs: AbstractFileSystem, path: str, info: dict) -> bool:
     """
     if info.get("type") == "file" and not info.get("islink"):
         return True
+    if "type" not in info:
+        # Backend that does not report entry types: ask it directly rather than refuse the file.
+        try:
+            return bool(fs.isfile(path))
+        except Exception:  # noqa: BLE001
+            return False
     if info.get("islink") or info.get("type") == "link":
         try:
             target = fs.info(path)  # follows the link

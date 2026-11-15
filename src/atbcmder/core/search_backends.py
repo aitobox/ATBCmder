@@ -173,6 +173,8 @@ class DeepScanWorker(BaseSearchWorker):
                                 bytes_read = 0
                                 max_bytes = 50 * 1024 * 1024  # Scan up to 50MB
                                 while bytes_read < max_bytes:
+                                    if self._cancelled:
+                                        break
                                     chunk = f.read(chunk_size)
                                     if not chunk:
                                         break
@@ -185,6 +187,8 @@ class DeepScanWorker(BaseSearchWorker):
                                     carry = text[-overlap_size:] if overlap_size > 0 else ""
                         except OSError:
                             pass
+                        if self._cancelled:
+                            break
                         if not found_content:
                             continue
                             

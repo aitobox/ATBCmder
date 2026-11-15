@@ -36,8 +36,10 @@ def test_start_waits_for_cancelled_worker_to_finish(qtbot, tmp_path) -> None:
 
     # Enter / Deep Scan must not start a second scan over the running one.
     dlg._start_search(_StubbornWorker)
+    dlg._start_default_search()
     assert dlg.worker is None
     assert _StubbornWorker.started_count == 1
+    assert dlg.status_label.text() == "Stopping search..."
 
     _StubbornWorker.release.set()
     qtbot.waitUntil(lambda: dlg.search_btn.isEnabled(), timeout=3000)

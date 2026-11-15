@@ -258,6 +258,8 @@ class SearchDialog(QDialog):
             self._start_default_search()
 
     def _start_default_search(self) -> None:
+        if self._stopping_worker is not None:
+            return  # the previous scan is still winding down
         import sys
         if sys.platform == "darwin":
             self._start_search(SpotlightSearchWorker)

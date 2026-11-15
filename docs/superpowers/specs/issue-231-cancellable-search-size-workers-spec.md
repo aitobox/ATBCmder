@@ -40,11 +40,11 @@
 - Folder unreadable: `calc_dir_stats` is best effort (0), same as before.
 
 ## Task checklist
-- [ ] Content scan checks cancellation inside the chunk loop (+ test cancelling mid-file)
-- [ ] Search dialog: non-blocking stop, Start gated on old worker's `finished`, worker retained
-- [ ] Archive dialog: same gate; preview worker stopped/retained
-- [ ] Space / Calculate Space use `DirSizeCalculator` (single pass, cancellable)
-- [ ] Quit closes search dialogs; `cm_Search` dialogs tracked
-- [ ] Hidden search tabs not re-checked after operations
-- [ ] i18n strings via `tr()` + `sync_catalogs` + translations
-- [ ] Full test suite + ruff clean
+- [x] Content scan checks cancellation inside the chunk loop (+ test cancelling mid-file)
+- [x] Search dialog: non-blocking stop, Start gated on old worker's `finished`, worker retained
+- [x] Archive dialog: same gate; preview worker stopped/retained
+- [x] Space / Calculate Space use `DirSizeCalculator` (single pass, cancellable)
+- [x] Quit closes search dialogs; `cm_Search` dialogs tracked
+- [x] Hidden search tabs not re-checked after operations
+- [x] i18n strings via `tr()` + `sync_catalogs` + translations
+- [x] Full test suite + ruff clean

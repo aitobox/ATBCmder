@@ -15059,3 +15059,57 @@ msgstr "不支持的路径协议：%s"
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr "已打开终端并复制命令，请按 ⌘V 粘贴后按回车键执行。"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "另有 %1 保留"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr "估算大小（部分扫描或存在无权限子目录）"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "无法确认是否占用"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "包含数据库"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "包含符号链接"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "正被进程占用"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "已保留：%1（不参与清理）"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "无写入权限"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "可清理：%1\n已保留：%2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr "扫描完成（%1 项未能完整核验），请选择要清理的项目。"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr "扫描受限未能完全完成，请选择当前可清理的项目。"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "含保留项"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "文件数量过多"

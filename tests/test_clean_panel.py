@@ -1060,3 +1060,34 @@ def test_clean_panel_all_new_reason_codes():
     assert reason_text("unmapped_future_code") == tr("Protected data")
 
 
+def test_clean_panel_kept_size_messages_translated_in_all_catalogs():
+    """Verify all 14 new kept-size and reason strings are translated in all 31 .mo catalogs."""
+    import gettext
+    from pathlib import Path
+
+    messages = (
+        "Contains database",
+        "In use by a process",
+        "Cannot verify if in use",
+        "Contains symbolic link",
+        "Too many files",
+        "No write permission",
+        "Kept",
+        "+%1 kept",
+        "Some items kept",
+        "Approximate size (partial scan or unreadable subfolders)",
+        "Reclaimable: %1\nKept: %2",
+        "Kept: %1 (not included in cleanup)",
+        "Scan completed (%1 item(s) could not be fully verified). Select items to clean.",
+        "Scan incomplete (limit reached). Select available items to clean.",
+    )
+    root = Path(__file__).resolve().parents[1]
+    catalogs = sorted((root / "src/atbcmder/locale").glob("*/LC_MESSAGES/atbcmder.mo"))
+    assert len(catalogs) == 31
+    for path in catalogs:
+        with path.open("rb") as stream:
+            catalog = gettext.GNUTranslations(stream)
+        for message in messages:
+            assert catalog.gettext(message) != message, f"{path.parents[1].name}: {message}"
+
+

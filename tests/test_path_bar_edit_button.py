@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import os
+import sys
 import time
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QMetaMethod
 from PySide6.QtGui import QColor, QFocusEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QToolButton, QVBoxLayout, QWidget
@@ -113,6 +114,14 @@ def test_breadcrumb_focus_out_preserves_popup_and_window_switch_cancels_on_widge
     bar._line_edit.focusOutEvent(QFocusEvent(QFocusEvent.Type.FocusOut, Qt.FocusReason.MouseFocusReason))
     qtbot.waitUntil(lambda: not bar.is_editing)
     assert bar.consume_buddy_cancel() is False
+    assert host.focusWidget() is other
+
+    bar.enable_edit_mode()
+    assert bar.is_editing is True
+    other.setFocus()
+    bar._line_edit.focusOutEvent(QFocusEvent(QFocusEvent.Type.FocusOut, Qt.FocusReason.OtherFocusReason))
+    qtbot.waitUntil(lambda: not bar.is_editing)
+    assert host.focusWidget() is other
 
 
 def test_breadcrumb_escape_cancels_and_emits_escape_signal(qtbot):
@@ -288,6 +297,7 @@ def test_stale_async_classification_ignored_after_escape_or_tab_switch(qtbot, tm
     panel.add_tab(str(other))
     panel.tab_widget.setCurrentIndex(0)
     panel.show()
+    panel.activateWindow()
     qtbot.waitUntil(lambda: not panel.current_model().is_loading)
 
     def slow_classify(path):
@@ -306,6 +316,67 @@ def test_stale_async_classification_ignored_after_escape_or_tab_switch(qtbot, tm
     assert panel.breadcrumb_bar.has_input_error is False
     assert panel.breadcrumb_bar.is_editing is False
     assert panel.current_model().current_path == str(other)
+
+    # Pressing Escape while slow_classify is in flight must discard stale error
+    panel.start_edit_path()
+    panel.breadcrumb_bar._line_edit.setText(str(tmp_path / "slow-escape"))
+    QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Return)
+    QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Escape)
+    qtbot.wait(350)
+    assert panel.breadcrumb_bar.has_input_error is False
+    assert panel.breadcrumb_bar.is_editing is False
+    assert panel.current_model().current_path == str(other)
+
+    # Focus-out cancellation while slow_classify is in flight must discard stale error and not steal focus
+    outside = QPushButton("Outside", panel)
+    panel.layout().addWidget(outside)
+    outside.show()
+    QApplication.processEvents()
+    panel.start_edit_path()
+    panel.breadcrumb_bar._line_edit.setText(str(tmp_path / "slow-focusout"))
+    QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Return)
+    outside.setFocus()
+    if panel.breadcrumb_bar.is_editing:
+        panel.breadcrumb_bar._line_edit.focusOutEvent(
+            QFocusEvent(QFocusEvent.Type.FocusOut, Qt.FocusReason.MouseFocusReason)
+        )
+    QApplication.processEvents()
+    assert panel.breadcrumb_bar.is_editing is False
+    assert panel.window().focusWidget() is outside
+    qtbot.wait(350)
+    assert panel.breadcrumb_bar.has_input_error is False
+    assert panel.breadcrumb_bar.is_editing is False
+    assert panel.window().focusWidget() is outside
+
+
+def test_background_call_connected_before_start_no_toctou_race(qtbot, tmp_path, monkeypatch):
+    import atbcmder.ui.file_panel as fp_mod
+    from atbcmder.core.background_call import BackgroundCall
+
+    target = tmp_path / "async_target"
+    target.mkdir()
+    panel = FilePanel(str(tmp_path))
+    qtbot.addWidget(panel)
+    panel.show()
+    qtbot.waitUntil(lambda: not panel.current_model().is_loading)
+
+    connected_before_start = []
+
+    class SpyBackgroundCall(BackgroundCall):
+        def start(self, grace_ms: int = 150):
+            sig = QMetaMethod.fromSignal(self.finished)
+            connected_before_start.append(self.isSignalConnected(sig))
+            return super().start(grace_ms=0)
+
+    monkeypatch.setattr(fp_mod, "BackgroundCall", SpyBackgroundCall)
+
+    panel.start_edit_path()
+    panel.breadcrumb_bar._line_edit.setText(str(target))
+    QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Return)
+
+    qtbot.waitUntil(lambda: panel.current_model().current_path == str(target) and not panel.current_model().is_loading)
+    assert connected_before_start == [True]
+    assert panel.breadcrumb_bar.is_editing is False
 
 
 def test_submit_vfs_failure_keeps_edit_open_with_error(qtbot, tmp_path):
@@ -384,6 +455,28 @@ def test_cm_edit_path_command_registration_tooltip_and_mainwindow_dispatch(qtbot
     win.close()
 
 
+def test_double_click_inactive_panel_breadcrumb_keeps_edit_mode_in_mainwindow(qtbot, monkeypatch):
+    monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
+    win = MainWindow()
+    qtbot.addWidget(win)
+    win.show()
+    win.activateWindow()
+    qtbot.waitUntil(
+        lambda: not win.left_panel.current_model().is_loading
+        and not win.right_panel.current_model().is_loading
+    )
+
+    win._set_active_panel(win.left_panel)
+    assert win.active_panel is win.left_panel
+
+    win.right_panel.breadcrumb_bar._container.double_clicked.emit()
+    QApplication.processEvents()
+    assert win.active_panel is win.right_panel
+    assert win.right_panel.breadcrumb_bar.is_editing is True
+    assert win.focusWidget() is win.right_panel.breadcrumb_bar._line_edit
+    win.close()
+
+
 def test_btn_edit_path_i18n_retranslate_zh_cn(qtbot, tmp_path):
     try:
         set_language("zh_CN")
@@ -394,6 +487,8 @@ def test_btn_edit_path_i18n_retranslate_zh_cn(qtbot, tmp_path):
         assert panel.btn_edit_path.accessibleName() == "输入完整路径并跳转"
         assert "输入完整路径并跳转" in panel.btn_edit_path.toolTip()
         assert "快捷键" in panel.btn_edit_path.toolTip()
+        if sys.platform == "darwin":
+            assert "⇧⌘G" in panel.btn_edit_path.toolTip()
 
         panel.start_edit_path()
         panel.breadcrumb_bar._line_edit.setText(str(tmp_path / "missing_zh"))

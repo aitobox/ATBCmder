@@ -1010,6 +1010,7 @@ class MacBreadcrumbBar(QWidget):
     path_selected = Signal(str)
     path_submitted = Signal(str)
     edit_cancelled_by_escape = Signal()
+    edit_cancelled_by_focus_out = Signal()
     open_in_new_tab_requested = Signal(str)
 
     def __init__(self, initial_path: str = "/", parent: QWidget | None = None) -> None:
@@ -1044,7 +1045,7 @@ class MacBreadcrumbBar(QWidget):
         # 2. Line edit for text mode
         self._line_edit = BreadcrumbLineEdit(self)
         self._line_edit.returnPressed.connect(self._on_line_edit_return)
-        self._line_edit.editing_cancelled.connect(self.disable_edit_mode)
+        self._line_edit.editing_cancelled.connect(self._on_line_edit_focus_cancelled)
         self._line_edit.escape_pressed.connect(self._on_line_edit_escape)
         self._line_edit.buddy_focus_out.connect(self._on_buddy_focus_out)
         self._line_edit.textEdited.connect(self._on_line_edit_text_edited)
@@ -1386,6 +1387,10 @@ class MacBreadcrumbBar(QWidget):
     def _on_line_edit_escape(self) -> None:
         self.disable_edit_mode()
         self.edit_cancelled_by_escape.emit()
+
+    def _on_line_edit_focus_cancelled(self) -> None:
+        self.disable_edit_mode()
+        self.edit_cancelled_by_focus_out.emit()
 
     def _on_line_edit_return(self) -> None:
         self.path_submitted.emit(self._line_edit.text())

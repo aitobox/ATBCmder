@@ -95,6 +95,7 @@ class FilePanel(QWidget):
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
         self.breadcrumb_bar.path_submitted.connect(self._on_breadcrumb_path_submitted)
         self.breadcrumb_bar.edit_cancelled_by_escape.connect(self._on_breadcrumb_edit_cancelled_by_escape)
+        self.breadcrumb_bar.edit_cancelled_by_focus_out.connect(self._on_breadcrumb_edit_cancelled_by_focus_out)
         self.breadcrumb_bar.open_in_new_tab_requested.connect(self.add_tab)
         
         self.tab_widget = QTabWidget(self)
@@ -721,6 +722,8 @@ class FilePanel(QWidget):
 
     def start_edit_path(self) -> None:
         """Switch this panel's breadcrumb bar into inline text-input mode."""
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
         self.focused.emit(self)
         self.breadcrumb_bar.enable_edit_mode()
 
@@ -747,6 +750,10 @@ class FilePanel(QWidget):
         view = self.current_view()
         if view is not None:
             view.setFocus()
+
+    def _on_breadcrumb_edit_cancelled_by_focus_out(self) -> None:
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
 
     def _show_path_input_error(self, message: str) -> None:
         self._pending_path_submit_tab = None
@@ -796,7 +803,11 @@ class FilePanel(QWidget):
         kind: str,
         target: str,
     ) -> None:
-        if token != self._path_submit_token or tab is not self.current_tab():
+        if (
+            token != self._path_submit_token
+            or tab is not self.current_tab()
+            or not self.breadcrumb_bar.is_editing
+        ):
             return
         model = tab.model
         if kind in ("dir", "permission"):
@@ -845,17 +856,16 @@ class FilePanel(QWidget):
         token = self._path_submit_token
         call = BackgroundCall(lambda p=target: _classify_local_path(p), parent=self)
         self._path_classify_calls.append(call)
-        done, result = call.start(grace_ms=150)
-        if done:
-            self._retire_path_classify_call(call)
-            kind, resolved = result if isinstance(result, tuple) and len(result) == 2 else ("missing", target)
-            self._handle_classified_local_path(token, tab, kind, resolved)
-            return
         call.finished.connect(
             lambda res, t=token, tb=tab, c=call, p=target: self._on_path_classify_finished(
                 c, t, tb, res, p
             )
         )
+        done, result = call.start(grace_ms=150)
+        if done:
+            self._retire_path_classify_call(call)
+            kind, resolved = result if isinstance(result, tuple) and len(result) == 2 else ("missing", target)
+            self._handle_classified_local_path(token, tab, kind, resolved)
 
     def _show_bookmarks_menu(self) -> Any:
         win = self.window()

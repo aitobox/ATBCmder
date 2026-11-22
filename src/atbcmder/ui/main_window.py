@@ -20,7 +20,7 @@ from PySide6.QtGui import QIcon, QAction, QCloseEvent, QKeySequence, QKeyEvent, 
 from shiboken6 import isValid as shiboken_is_valid
 from PySide6.QtWidgets import (
     QMainWindow, QSplitter, QVBoxLayout, QHBoxLayout, QBoxLayout,
-    QWidget, QLabel, QMessageBox, QDialog,
+    QWidget, QLabel, QLineEdit, QMessageBox, QDialog,
     QMenu, QApplication, QFileDialog, QToolBar,
     QToolButton, QWidgetAction, QSizePolicy, QDialogButtonBox, QSystemTrayIcon, QLayout,
 )
@@ -1189,7 +1189,7 @@ class MainWindow(
             return
         super().keyPressEvent(event)
 
-    def _set_active_panel(self, panel: FilePanel) -> None:
+    def _set_active_panel(self, panel: FilePanel, *, focus_view: bool = True) -> None:
         if self._last_active_panel != panel:
             # Symmetric Flip for Quick View
             if panel.is_quick_view_active():
@@ -1224,7 +1224,8 @@ class MainWindow(
                         new_m.set_active_panel(True)
                     new_v = self._last_active_panel.current_view()
                     if new_v:
-                        new_v.setFocus()
+                        if focus_view:
+                            new_v.setFocus()
                         if hasattr(new_v, "viewport"):
                             new_v.viewport().update()
                 except (RuntimeError, AttributeError):
@@ -1309,7 +1310,9 @@ class MainWindow(
                         or p._quick_view_container.isAncestorOf(now)
                     ):
                         break
-                self._set_active_panel(p)
+                editing_path = hasattr(p, "breadcrumb_bar") and getattr(p.breadcrumb_bar, "is_editing", False)
+                preserve_input_focus = isinstance(now, QLineEdit) or editing_path
+                self._set_active_panel(p, focus_view=not preserve_input_focus)
                 break
             p = p.parentWidget()
 

@@ -14912,7 +14912,7 @@ msgstr "輸入完整路徑並跳轉"
 msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
-msgstr "輸入完整路徑並跳轉。\n\n快捷鍵：Ctrl+Shift+G\n貼上或輸入完整路徑後按 Enter 即可跳轉。"
+msgstr "輸入完整路徑並跳轉。\n\n快捷鍵: Ctrl+Shift+G\n貼上或輸入完整路徑後按 Enter 即可跳轉。"
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"

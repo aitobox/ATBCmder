@@ -393,4 +393,42 @@ def test_status_bar_widget_dimensions_and_no_truncation(qapp):
     assert net_r <= c_w - 6, f"net_label overflows container: {net_r} > {c_w - 6}"
 
 
+def test_status_popup_sandbox_scope_label_and_processes(qapp, monkeypatch):
+    """Verify StatusPopup shows scope hint in sandbox mode and updates processes/i18n."""
+    monkeypatch.setattr(
+        "atbcmder.ui.system_tools.status_popup.is_sandboxed",
+        lambda: True,
+    )
+    popup = StatusPopup()
+    try:
+        assert not popup.proc_scope_label.isHidden()
+        assert "Current user processes" in popup.proc_scope_label.text()
+
+        snap = StatusSnapshot(
+            top_processes=[
+                ProcessInfo(pid=77, name="python3", cpu_pct=18.5, mem_mb=256.0),
+            ]
+        )
+        popup.update_status(snap)
+        assert popup.proc_table.rowCount() == 1
+        assert "python3" in popup.proc_table.item(0, 1).text()
+
+        popup.retranslate_ui()
+        assert popup.proc_scope_label.text().strip() != ""
+        assert "Current user processes" in popup.proc_scope_label.text()
+    finally:
+        popup.close()
+
+
+def test_status_popup_non_sandbox_hides_scope_label(qapp, monkeypatch):
+    """Verify StatusPopup hides proc_scope_label when not running in sandbox."""
+    monkeypatch.setattr(
+        "atbcmder.ui.system_tools.status_popup.is_sandboxed",
+        lambda: False,
+    )
+    popup = StatusPopup()
+    try:
+        assert popup.proc_scope_label.isHidden() is True
+    finally:
+        popup.close()
 

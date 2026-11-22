@@ -116,15 +116,20 @@ def test_tooltip_dynamic_fallback():
         test_cmd_id,
         description="Custom Test Command Description",
         category="Test",
-        default_shortcuts=["Ctrl+K"],
+        default_shortcuts=["Ctrl+Alt+K"],
         hotkey_context="Main",
     )
-
-    data = get_tooltip_data(test_cmd_id)
-    assert data is not None, "Dynamic fallback should generate TooltipData"
-    assert data.title == "Custom Test Command Description"
-    assert data.description == "Custom Test Command Description"
-    assert data.shortcut == "⌘K"
+    try:
+        HotkeyManager._reset_instance()
+        data = get_tooltip_data(test_cmd_id)
+        assert data is not None, "Dynamic fallback should generate TooltipData"
+        assert data.title == "Custom Test Command Description"
+        assert data.description == "Custom Test Command Description"
+        assert data.shortcut == "⌥⌘K"
+    finally:
+        reg._commands.pop(test_cmd_id, None)
+        reg._shortcut_map.pop("ctrl+alt+k", None)
+        HotkeyManager._reset_instance()
 
 
 def test_format_badge_shortcut():

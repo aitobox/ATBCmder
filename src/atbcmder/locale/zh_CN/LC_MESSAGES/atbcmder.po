@@ -15123,3 +15123,31 @@ msgstr "当前用户进程"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "当前用户进程（App Sandbox）"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Lock / Unlock Current Tab"
+msgstr "锁定/解锁当前标签"
+
+#: cmd:cm_ToggleLockTab:0
+msgid "Lock / Unlock Tab"
+msgstr "锁定/解锁标签"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:409
+msgid "Lock Tab (Directory Changes Allowed)"
+msgstr "锁定此标签(可更改文件夹)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:408
+msgid "Lock Tab (No Navigation)"
+msgstr "锁定此标签(禁止切换文件夹)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:407
+msgid "Lock This Tab"
+msgstr "锁定此标签"
+
+#: cmd:cm_SetTabOptionLockNoNavigation:0
+msgid "Lock tab (no navigation)"
+msgstr "锁定此标签(禁止切换文件夹)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:410
+msgid "Unlock Tab"
+msgstr "解锁此标签"

@@ -15740,3 +15740,31 @@ msgstr "Processus de l'utilisateur actuel"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Processus de l'utilisateur actuel (App Sandbox)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Lock / Unlock Current Tab"
+msgstr "Verrouiller / déverrouiller l'onglet actuel"
+
+#: cmd:cm_ToggleLockTab:0
+msgid "Lock / Unlock Tab"
+msgstr "Verrouiller / déverrouiller l'onglet"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:409
+msgid "Lock Tab (Directory Changes Allowed)"
+msgstr "Verrouiller l'onglet (changement de dossier autorisé)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:408
+msgid "Lock Tab (No Navigation)"
+msgstr "Verrouiller l'onglet (navigation interdite)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:407
+msgid "Lock This Tab"
+msgstr "Verrouiller cet onglet"
+
+#: cmd:cm_SetTabOptionLockNoNavigation:0
+msgid "Lock tab (no navigation)"
+msgstr "Verrouiller l'onglet (navigation interdite)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:410
+msgid "Unlock Tab"
+msgstr "Déverrouiller l'onglet"

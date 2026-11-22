@@ -1066,16 +1066,21 @@ class FilePanel(QWidget):
         _hk_mgr = HotkeyManager()
         _reg = get_registry()
 
-        def _apply_shortcut(action: "QAction", cmd_id: str) -> None:
-            """Apply the current hotkey for cmd_id to action (display-only, WidgetShortcut)."""
+        def _apply_shortcut(action: "QAction", cmd_id: str) -> bool:
+            """Apply the current hotkey for cmd_id to action (display-only, visible in context menu)."""
             info = _reg.get_info(cmd_id)
             ctx = info.hotkey_context if info else "Main"
             keys = _hk_mgr.keys_for_command(cmd_id, ctx)
-            if not keys:
+            if not keys and ctx != "Main":
                 keys = _hk_mgr.keys_for_command(cmd_id, "Main")
+            if not keys and ctx != "FilePanel":
+                keys = _hk_mgr.keys_for_command(cmd_id, "FilePanel")
             if keys:
                 action.setShortcut(QKeySequence(keys[0]))
                 action.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
+                action.setShortcutVisibleInContextMenu(True)
+                return True
+            return False
 
         menu = QMenu(self)
 
@@ -1094,12 +1099,14 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_OpenDirInNewTab"):
             act_open_dir = menu.addAction(tr("Open Current Directory in New Tab"))
             act_open_dir.triggered.connect(lambda: (self.activate(), self.window().cmd_OpenDirInNewTab()))
+            _apply_shortcut(act_open_dir, "cm_OpenDirInNewTab")
 
         act_rename = menu.addAction(tr("Rename Tab"))
         if has_tab and hasattr(self.window(), "cmd_RenameTab"):
             act_rename.triggered.connect(lambda: (self.activate(), self.tab_widget.setCurrentIndex(tab_idx), self.window().cmd_RenameTab()))
         else:
             act_rename.setEnabled(False)
+        _apply_shortcut(act_rename, "cm_RenameTab")
 
         menu.addSeparator()
 
@@ -1134,6 +1141,7 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_CloseDuplicateTabs"):
             act_close_dup = menu.addAction(tr("Close Duplicate Tabs"))
             act_close_dup.triggered.connect(lambda: (self.activate(), self.window().cmd_CloseDuplicateTabs()))
+            _apply_shortcut(act_close_dup, "cm_CloseDuplicateTabs")
 
         menu.addSeparator()
 
@@ -1157,7 +1165,14 @@ class FilePanel(QWidget):
                 )
             else:
                 act_lock.setEnabled(False)
-            _apply_shortcut(act_lock, cmd_id)
+            applied = _apply_shortcut(act_lock, cmd_id)
+            if not applied and has_tab:
+                is_next_toggle_target = (
+                    (current_lock == LOCK_NORMAL and mode == LOCK_DIRS_IN_NEW_TAB)
+                    or (current_lock != LOCK_NORMAL and mode == LOCK_NORMAL)
+                )
+                if is_next_toggle_target:
+                    _apply_shortcut(act_lock, "cm_ToggleLockTab")
 
         menu.addSeparator()
 
@@ -1165,10 +1180,12 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_SaveTabs"):
             act_save = menu.addAction(tr("Save Tabs to File"))
             act_save.triggered.connect(lambda: (self.activate(), self.window().cmd_SaveTabs()))
+            _apply_shortcut(act_save, "cm_SaveTabs")
 
         if hasattr(self.window(), "cmd_LoadTabs"):
             act_load = menu.addAction(tr("Load Tabs from File"))
             act_load.triggered.connect(lambda: (self.activate(), self.window().cmd_LoadTabs()))
+            _apply_shortcut(act_load, "cm_LoadTabs")
 
         menu.addSeparator()
 
@@ -1192,10 +1209,12 @@ class FilePanel(QWidget):
         if hasattr(self.window(), "cmd_ConfigFolderTabs"):
             act_conf_tabs = menu.addAction(tr("Configuration of folder tabs"))
             act_conf_tabs.triggered.connect(self.window().cmd_ConfigFolderTabs)
+            _apply_shortcut(act_conf_tabs, "cm_ConfigFolderTabs")
 
         if hasattr(self.window(), "cmd_ConfigFavoriteTabs"):
             act_conf_fav = menu.addAction(tr("Configuration of Favorite Tabs"))
             act_conf_fav.triggered.connect(self.window().cmd_ConfigFavoriteTabs)
+            _apply_shortcut(act_conf_fav, "cm_ConfigFavoriteTabs")
 
         menu.exec(self.tab_widget.tabBar().mapToGlobal(pos))
 

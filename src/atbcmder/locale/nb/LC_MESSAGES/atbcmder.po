@@ -15534,3 +15534,31 @@ msgstr "Gjeldende brukers prosesser"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Gjeldende brukers prosesser (App Sandbox)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Lock / Unlock Current Tab"
+msgstr ""
+
+#: cmd:cm_ToggleLockTab:0
+msgid "Lock / Unlock Tab"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:409
+msgid "Lock Tab (Directory Changes Allowed)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:408
+msgid "Lock Tab (No Navigation)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:407
+msgid "Lock This Tab"
+msgstr ""
+
+#: cmd:cm_SetTabOptionLockNoNavigation:0
+msgid "Lock tab (no navigation)"
+msgstr ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:410
+msgid "Unlock Tab"
+msgstr ""

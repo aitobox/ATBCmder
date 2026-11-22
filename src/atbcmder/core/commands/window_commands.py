@@ -49,6 +49,11 @@ _COMMANDS = [
     ("cm_OpenDirInNewTab", "Open Current Directory in New Tab", [], "Main", ""),
     ("cm_CloseDuplicateTabs", "Close Duplicate Tabs", [], "Main", ""),
     ("cm_CopyAllTabsToOpposite", "Copy All Tabs to Opposite Panel", [], "Main", ""),
+    ("cm_ToggleLockTab", "Lock / Unlock Tab", ['Ctrl+K'], "Main", ""),
+    ("cm_SetTabOptionNormal", "Unlock tab", [], "Main", ""),
+    ("cm_SetTabOptionLock", "Lock this tab", [], "Main", ""),
+    ("cm_SetTabOptionLockWithSubdirs", "Locked, but directory changes allowed", [], "Main", ""),
+    ("cm_SetTabOptionLockNoNavigation", "Lock tab (no navigation)", [], "Main", ""),
 ]
 
 

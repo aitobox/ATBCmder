@@ -431,3 +431,16 @@ class PanelCommandsMixin:
     def cmd_SetTabOptionLockNoNavigation(self) -> None:
         """Fully lock current tab — directory changes are refused."""
         self._set_current_tab_lock_mode("locked_no_nav")
+
+    def cmd_ToggleLockTab(self) -> None:
+        """Toggle lock state of current tab: unlocked -> locked, any locked mode -> normal."""
+        from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL
+
+        panel = self.active_panel
+        if panel is None:
+            return
+        tab = panel.current_tab()
+        if tab is None:
+            return
+        target_mode = LOCK_DIRS_IN_NEW_TAB if tab.lock_mode == LOCK_NORMAL else LOCK_NORMAL
+        self._set_current_tab_lock_mode(target_mode)

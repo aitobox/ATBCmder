@@ -15743,3 +15743,31 @@ msgstr "Prozesse des aktuellen Benutzers"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Prozesse des aktuellen Benutzers (App Sandbox)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Lock / Unlock Current Tab"
+msgstr "Aktuellen Tab sperren / entsperren"
+
+#: cmd:cm_ToggleLockTab:0
+msgid "Lock / Unlock Tab"
+msgstr "Tab sperren / entsperren"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:409
+msgid "Lock Tab (Directory Changes Allowed)"
+msgstr "Tab sperren (Verzeichniswechsel erlaubt)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:408
+msgid "Lock Tab (No Navigation)"
+msgstr "Tab sperren (keine Navigation)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:407
+msgid "Lock This Tab"
+msgstr "Diesen Tab sperren"
+
+#: cmd:cm_SetTabOptionLockNoNavigation:0
+msgid "Lock tab (no navigation)"
+msgstr "Tab sperren (keine Navigation)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:410
+msgid "Unlock Tab"
+msgstr "Tab entsperren"

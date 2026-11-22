@@ -15141,3 +15141,31 @@ msgstr "현재 사용자 프로세스"
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "현재 사용자 프로세스 (App Sandbox)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:479
+msgid "Lock / Unlock Current Tab"
+msgstr "현재 탭 잠금 / 잠금 해제"
+
+#: cmd:cm_ToggleLockTab:0
+msgid "Lock / Unlock Tab"
+msgstr "탭 잠금 / 잠금 해제"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:409
+msgid "Lock Tab (Directory Changes Allowed)"
+msgstr "탭 잠금 (폴더 이동 허용)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:408
+msgid "Lock Tab (No Navigation)"
+msgstr "탭 잠금 (이동 불가)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:407
+msgid "Lock This Tab"
+msgstr "이 탭 잠그기"
+
+#: cmd:cm_SetTabOptionLockNoNavigation:0
+msgid "Lock tab (no navigation)"
+msgstr "탭 잠금 (이동 불가)"
+
+#: src/atbcmder/ui/options/page_hotkeys.py:410
+msgid "Unlock Tab"
+msgstr "탭 잠금 해제"

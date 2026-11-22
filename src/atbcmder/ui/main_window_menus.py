@@ -589,6 +589,20 @@ class MenusMixin:
         add_act("cm_CloseDuplicateTabs", act_close_dup)
         tabs_menu.addSeparator()
 
+        self.act_toggle_lock_tab = QAction(tr("Lock this tab"), self)
+        self.act_toggle_lock_tab.triggered.connect(self.cmd_ToggleLockTab)
+        tabs_menu.addAction(self.act_toggle_lock_tab)
+        add_act("cm_ToggleLockTab", self.act_toggle_lock_tab)
+
+        self.act_lock_tab_subdirs = QAction(tr("Locked, but directory changes allowed"), self)
+        self.act_lock_tab_subdirs.setCheckable(True)
+        self.act_lock_tab_subdirs.triggered.connect(self.cmd_SetTabOptionLockWithSubdirs)
+        tabs_menu.addAction(self.act_lock_tab_subdirs)
+        add_act("cm_SetTabOptionLockWithSubdirs", self.act_lock_tab_subdirs)
+
+        tabs_menu.aboutToShow.connect(self._update_tabs_menu_state)
+        tabs_menu.addSeparator()
+
         act_next_tab = QAction(tr("Switch to Nex&t Tab"), self)
         act_next_tab.triggered.connect(self.cmd_NextTab)
         tabs_menu.addAction(act_next_tab)
@@ -829,6 +843,27 @@ class MenusMixin:
 
     def _on_hotkeys_changed(self) -> None:
         self._sync_menu_shortcuts()
+
+    def _update_tabs_menu_state(self) -> None:
+        """Refresh tab lock action labels and checked state before showing the Tabs menu."""
+        from ..core.tab_lock import LOCK_NORMAL, LOCK_PATH_RESETS
+
+        act_toggle = getattr(self, "act_toggle_lock_tab", None)
+        act_subdirs = getattr(self, "act_lock_tab_subdirs", None)
+        if act_toggle is None or act_subdirs is None:
+            return
+        panel = getattr(self, "active_panel", None)
+        tab = panel.current_tab() if panel is not None else None
+        if tab is None:
+            act_toggle.setEnabled(False)
+            act_subdirs.setEnabled(False)
+            act_subdirs.setChecked(False)
+            return
+        is_locked = tab.lock_mode != LOCK_NORMAL
+        act_toggle.setEnabled(True)
+        act_toggle.setText(tr("Unlock tab") if is_locked else tr("Lock this tab"))
+        act_subdirs.setEnabled(True)
+        act_subdirs.setChecked(tab.lock_mode == LOCK_PATH_RESETS)
 
     def _sync_menu_shortcuts(self) -> None:
         from atbcmder.core.hotkeys import HotkeyManager

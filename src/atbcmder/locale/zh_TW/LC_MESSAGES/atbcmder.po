@@ -14935,3 +14935,13 @@ msgstr "不支援的路徑協定：%s"
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr "已開啟終端機並複製指令，請按 ⌘V 貼上後按 Return 鍵執行。"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "目前使用者程序"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "目前使用者程序（App Sandbox）"

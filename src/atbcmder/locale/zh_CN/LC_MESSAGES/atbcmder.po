@@ -15059,3 +15059,13 @@ msgstr "不支持的路径协议：%s"
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr "已打开终端并复制命令，请按 ⌘V 粘贴后按回车键执行。"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "当前用户进程"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "当前用户进程（App Sandbox）"

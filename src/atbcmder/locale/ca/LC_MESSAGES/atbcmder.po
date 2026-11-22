@@ -15629,3 +15629,13 @@ msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 "S'ha obert el terminal i s'ha copiat l'ordre. Premeu ⌘V i despré"
 "s Retorn per executar-la."
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "Processos de l'usuari actual"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "Processos de l'usuari actual (App Sandbox)"

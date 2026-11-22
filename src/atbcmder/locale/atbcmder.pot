@@ -22,7 +22,7 @@ msgid ""
 "[Process exited with code %d]"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:289
+#: src/atbcmder/ui/system_tools/status_popup.py:298
 msgid " (%d cores)"
 msgstr ""
 
@@ -60,8 +60,8 @@ msgstr ""
 msgid "%.2f MB (%s bytes)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:759
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1095
+#: src/atbcmder/ui/system_tools/system_status_panel.py:774
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1117
 msgid "%1 Cores"
 msgstr ""
 
@@ -1061,7 +1061,7 @@ msgstr ""
 msgid "Access to %s was not granted."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:634
+#: src/atbcmder/ui/system_tools/system_status_panel.py:645
 msgid "Accessory"
 msgstr ""
 
@@ -1114,7 +1114,7 @@ msgstr ""
 msgid "Activate panel on tab click"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:632
+#: src/atbcmder/ui/system_tools/system_status_panel.py:643
 msgid "Active"
 msgstr ""
 
@@ -1129,8 +1129,8 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:402
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1387
+#: src/atbcmder/ui/system_tools/system_status_panel.py:378
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1409
 msgid "Activity Monitor"
 msgstr ""
 
@@ -1567,7 +1567,7 @@ msgstr ""
 msgid "Are you sure you want to delete the selected associations?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1034
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1056
 msgid "Are you sure you want to force kill process '%1' (PID: %2)?"
 msgstr ""
 
@@ -1586,7 +1586,7 @@ msgstr ""
 msgid "Are you sure you want to restore factory default file associations?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1036
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1058
 msgid "Are you sure you want to terminate process '%1' (PID: %2)?"
 msgstr ""
 
@@ -1790,7 +1790,7 @@ msgstr ""
 #: src/atbcmder/ui/archive_dlg.py:733
 #: src/atbcmder/ui/archive_dlg.py:1096
 #: src/atbcmder/ui/dialogs.py:170
-#: src/atbcmder/ui/system_tools/system_status_panel.py:633
+#: src/atbcmder/ui/system_tools/system_status_panel.py:644
 msgid "Background"
 msgstr ""
 
@@ -1840,20 +1840,20 @@ msgid ""
 "lacements, and regex patterns."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:314
+#: src/atbcmder/ui/system_tools/status_popup.py:323
 msgid "Battery"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:902
+#: src/atbcmder/ui/system_tools/system_status_panel.py:917
 msgid "Battery:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:315
+#: src/atbcmder/ui/system_tools/status_popup.py:324
 msgid "Battery: %d%% (%s)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:182
-#: src/atbcmder/ui/system_tools/status_popup.py:317
+#: src/atbcmder/ui/system_tools/status_popup.py:183
+#: src/atbcmder/ui/system_tools/status_popup.py:326
 msgid "Battery: N/A"
 msgstr ""
 
@@ -1956,7 +1956,7 @@ msgstr ""
 msgid "Brief view"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:671
+#: src/atbcmder/ui/system_tools/system_status_panel.py:670
 msgid "Bring to Front"
 msgstr ""
 
@@ -2009,8 +2009,8 @@ msgstr ""
 msgid "Building Flat View..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:493
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1414
+#: src/atbcmder/ui/system_tools/system_status_panel.py:477
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1440
 msgid "Bundle ID"
 msgstr ""
 
@@ -2057,18 +2057,18 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:169
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:299
-#: src/atbcmder/ui/system_tools/status_popup.py:288
+#: src/atbcmder/ui/system_tools/status_popup.py:297
 msgid "CPU"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:961
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1424
-#: src/atbcmder/ui/system_tools/status_popup.py:216
-#: src/atbcmder/ui/system_tools/status_popup.py:424
+#: src/atbcmder/ui/system_tools/system_status_panel.py:981
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1452
+#: src/atbcmder/ui/system_tools/status_popup.py:225
+#: src/atbcmder/ui/system_tools/status_popup.py:434
 msgid "CPU %"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:148
+#: src/atbcmder/ui/system_tools/status_popup.py:149
 msgid "CPU: -"
 msgstr ""
 
@@ -2520,7 +2520,7 @@ msgstr ""
 msgid "Character encoding used for filenames on the remote server"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:314
+#: src/atbcmder/ui/system_tools/status_popup.py:323
 msgid "Charging"
 msgstr ""
 
@@ -2764,8 +2764,8 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:432
 #: src/atbcmder/ui/system_tools/clean_panel.py:346
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:354
-#: src/atbcmder/ui/system_tools/system_status_panel.py:413
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1390
+#: src/atbcmder/ui/system_tools/system_status_panel.py:389
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1412
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:741
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:178
 #: src/atbcmder/ui/universal_viewer/playlist_popup.py:38
@@ -4110,11 +4110,11 @@ msgstr ""
 msgid "Could not scan applications."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1066
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1088
 msgid "Could not terminate process '%1' (PID: %2): Permission denied."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1072
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1094
 msgid "Could not terminate process '%1': %2"
 msgstr ""
 
@@ -4246,7 +4246,7 @@ msgstr ""
 msgid "Credential Encryption (Optional)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1116
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1138
 msgid "Critical"
 msgstr ""
 
@@ -4291,6 +4291,16 @@ msgstr ""
 #: src/atbcmder/ui/dialogs.py:92
 #: src/atbcmder/ui/dialogs.py:98
 msgid "Current license status"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
 msgstr ""
 
 #: src/atbcmder/ui/upgrade_dialog.py:102
@@ -4701,7 +4711,7 @@ msgstr ""
 msgid "Detected system language: %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:754
+#: src/atbcmder/ui/system_tools/system_status_panel.py:769
 msgid "Detecting..."
 msgstr ""
 
@@ -5139,7 +5149,7 @@ msgstr ""
 msgid "Download Files"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:907
+#: src/atbcmder/ui/system_tools/system_status_panel.py:922
 msgid "Download Rate:"
 msgstr ""
 
@@ -5700,7 +5710,7 @@ msgstr ""
 #: src/atbcmder/ui/file_panel.py:1272
 #: src/atbcmder/core/fs_model.py:779
 #: src/atbcmder/ui/options/page_favorite_tabs.py:186
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1071
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1093
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:712
 #: src/atbcmder/ui/universal_viewer/email_panel.py:345
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:490
@@ -6265,7 +6275,7 @@ msgstr ""
 msgid "Failed to process symlink '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:720
+#: src/atbcmder/ui/system_tools/system_status_panel.py:735
 msgid "Failed to quit '%1': %2"
 msgstr ""
 
@@ -6702,8 +6712,8 @@ msgstr ""
 #: src/atbcmder/ui/sync_dirs_dlg.py:172
 #: src/atbcmder/ui/sync_dirs_dlg.py:1528
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:149
-#: src/atbcmder/ui/system_tools/system_status_panel.py:474
-#: src/atbcmder/ui/system_tools/system_status_panel.py:944
+#: src/atbcmder/ui/system_tools/system_status_panel.py:458
+#: src/atbcmder/ui/system_tools/system_status_panel.py:959
 msgid "Filter:"
 msgstr ""
 
@@ -7068,20 +7078,20 @@ msgstr ""
 msgid "For the following paths and their subdirectories:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1032
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1054
 msgid "Force Kill Process"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:996
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1018
 msgid "Force Kill Process (SIGKILL)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:669
-#: src/atbcmder/ui/system_tools/system_status_panel.py:689
+#: src/atbcmder/ui/system_tools/system_status_panel.py:668
+#: src/atbcmder/ui/system_tools/system_status_panel.py:704
 msgid "Force Quit %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:691
+#: src/atbcmder/ui/system_tools/system_status_panel.py:706
 msgid "Force quit '%1'?"
 msgstr ""
 
@@ -7101,8 +7111,8 @@ msgstr ""
 msgid "Found %d item(s)..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:867
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1400
+#: src/atbcmder/ui/system_tools/system_status_panel.py:882
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1422
 msgid "Free"
 msgstr ""
 
@@ -7111,7 +7121,7 @@ msgstr ""
 msgid "Free Drag"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:828
+#: src/atbcmder/ui/system_tools/system_status_panel.py:843
 msgid "Free:"
 msgstr ""
 
@@ -7196,20 +7206,20 @@ msgstr ""
 msgid "GLYPH OVERVIEW"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:307
+#: src/atbcmder/ui/system_tools/status_popup.py:316
 msgid "GPU"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:919
+#: src/atbcmder/ui/system_tools/system_status_panel.py:934
 msgid "GPU:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:308
+#: src/atbcmder/ui/system_tools/status_popup.py:317
 msgid "GPU: %s (%.0f%%)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:181
-#: src/atbcmder/ui/system_tools/status_popup.py:310
+#: src/atbcmder/ui/system_tools/status_popup.py:182
+#: src/atbcmder/ui/system_tools/status_popup.py:319
 msgid "GPU: N/A"
 msgstr ""
 
@@ -8002,7 +8012,7 @@ msgstr ""
 msgid "Interactive tutorial"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:896
+#: src/atbcmder/ui/system_tools/system_status_panel.py:911
 msgid "Interface:"
 msgstr ""
 
@@ -8244,8 +8254,8 @@ msgstr ""
 msgid "Launch Failed"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:492
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1413
+#: src/atbcmder/ui/system_tools/system_status_panel.py:476
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1439
 msgid "Launch Time"
 msgstr ""
 
@@ -8900,18 +8910,18 @@ msgstr ""
 msgid "Maybe Later"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:165
-#: src/atbcmder/ui/system_tools/status_popup.py:300
+#: src/atbcmder/ui/system_tools/status_popup.py:166
+#: src/atbcmder/ui/system_tools/status_popup.py:309
 msgid "Memory"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:962
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1425
+#: src/atbcmder/ui/system_tools/system_status_panel.py:982
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1453
 msgid "Memory (MB)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:787
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1392
+#: src/atbcmder/ui/system_tools/system_status_panel.py:802
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1414
 msgid "Memory (RAM)"
 msgstr ""
 
@@ -9023,8 +9033,8 @@ msgstr ""
 msgid "Mosaic"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:864
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1397
+#: src/atbcmder/ui/system_tools/system_status_panel.py:879
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1419
 msgid "Mount Point"
 msgstr ""
 
@@ -9232,10 +9242,10 @@ msgstr ""
 #: src/atbcmder/ui/options/page_plugins.py:89
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:121
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:534
-#: src/atbcmder/ui/system_tools/system_status_panel.py:489
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1410
-#: src/atbcmder/ui/system_tools/status_popup.py:215
-#: src/atbcmder/ui/system_tools/status_popup.py:423
+#: src/atbcmder/ui/system_tools/system_status_panel.py:473
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1436
+#: src/atbcmder/ui/system_tools/status_popup.py:224
+#: src/atbcmder/ui/system_tools/status_popup.py:433
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:54
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:133
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:402
@@ -9290,8 +9300,8 @@ msgstr ""
 msgid "Navigation History"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:886
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1394
+#: src/atbcmder/ui/system_tools/system_status_panel.py:901
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1416
 msgid "Network & Hardware"
 msgstr ""
 
@@ -9299,7 +9309,7 @@ msgstr ""
 msgid "Network &Disconnect"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:323
+#: src/atbcmder/ui/system_tools/status_popup.py:332
 msgid "Network (%s): ↓%s/s ↑%s/s"
 msgstr ""
 
@@ -9340,7 +9350,7 @@ msgstr ""
 msgid "Network socket timeout in seconds"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:189
+#: src/atbcmder/ui/system_tools/status_popup.py:190
 msgid "Network: -"
 msgstr ""
 
@@ -9762,7 +9772,7 @@ msgstr ""
 msgid "NoFilter"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:299
+#: src/atbcmder/ui/system_tools/status_popup.py:308
 msgid "Nominal"
 msgstr ""
 
@@ -9770,10 +9780,10 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:804
-#: src/atbcmder/ui/system_tools/system_status_panel.py:839
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1122
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1158
+#: src/atbcmder/ui/system_tools/system_status_panel.py:819
+#: src/atbcmder/ui/system_tools/system_status_panel.py:854
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1144
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1180
 msgid "Normal"
 msgstr ""
 
@@ -9998,8 +10008,8 @@ msgstr ""
 msgid "Open Full Disk Access Settings…"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:232
-#: src/atbcmder/ui/system_tools/status_popup.py:427
+#: src/atbcmder/ui/system_tools/status_popup.py:241
+#: src/atbcmder/ui/system_tools/status_popup.py:437
 msgid "Open Full System Monitor →"
 msgstr ""
 
@@ -10176,8 +10186,8 @@ msgstr ""
 msgid "Open in right panel"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:403
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1388
+#: src/atbcmder/ui/system_tools/system_status_panel.py:379
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1410
 msgid "Open macOS Activity Monitor for system process management"
 msgstr ""
 
@@ -10530,12 +10540,12 @@ msgstr ""
 msgid "PDF"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:490
-#: src/atbcmder/ui/system_tools/system_status_panel.py:959
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1411
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1422
-#: src/atbcmder/ui/system_tools/status_popup.py:214
-#: src/atbcmder/ui/system_tools/status_popup.py:422
+#: src/atbcmder/ui/system_tools/system_status_panel.py:474
+#: src/atbcmder/ui/system_tools/system_status_panel.py:979
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1437
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1450
+#: src/atbcmder/ui/system_tools/status_popup.py:223
+#: src/atbcmder/ui/system_tools/status_popup.py:432
 msgid "PID"
 msgstr ""
 
@@ -10772,7 +10782,7 @@ msgid ""
 "Perform comprehensive content inspection and indexing across subdirectories."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1065
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1087
 msgid "Permission Denied"
 msgstr ""
 
@@ -10967,7 +10977,7 @@ msgstr ""
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:800
+#: src/atbcmder/ui/system_tools/system_status_panel.py:815
 msgid "Pressure:"
 msgstr ""
 
@@ -11125,8 +11135,8 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:960
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1423
+#: src/atbcmder/ui/system_tools/system_status_panel.py:980
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1451
 msgid "Process Name"
 msgstr ""
 
@@ -11136,8 +11146,8 @@ msgstr ""
 msgid "Processing: %s"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:746
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1391
+#: src/atbcmder/ui/system_tools/system_status_panel.py:761
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1413
 msgid "Processor (CPU)"
 msgstr ""
 
@@ -11335,19 +11345,19 @@ msgstr ""
 msgid "QuickSearch uncheckAll"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:668
-#: src/atbcmder/ui/system_tools/system_status_panel.py:689
+#: src/atbcmder/ui/system_tools/system_status_panel.py:667
+#: src/atbcmder/ui/system_tools/system_status_panel.py:704
 msgid "Quit %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:693
+#: src/atbcmder/ui/system_tools/system_status_panel.py:708
 msgid "Quit application '%1'?"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:192
 #: src/atbcmder/ui/system_tools/status_bar_widget.py:300
-#: src/atbcmder/ui/system_tools/status_popup.py:217
-#: src/atbcmder/ui/system_tools/status_popup.py:425
+#: src/atbcmder/ui/system_tools/status_popup.py:226
+#: src/atbcmder/ui/system_tools/status_popup.py:435
 msgid "RAM"
 msgstr ""
 
@@ -11502,8 +11512,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1659
 #: src/atbcmder/ui/file_panel.py:1321
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:338
-#: src/atbcmder/ui/system_tools/system_status_panel.py:408
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1389
+#: src/atbcmder/ui/system_tools/system_status_panel.py:384
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1411
 msgid "Refresh"
 msgstr ""
 
@@ -11982,7 +11992,7 @@ msgstr ""
 #: src/atbcmder/ui/breadcrumb_bar.py:277
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:415
 #: src/atbcmder/ui/system_tools/clean_panel.py:326
-#: src/atbcmder/ui/system_tools/system_status_panel.py:672
+#: src/atbcmder/ui/system_tools/system_status_panel.py:671
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:742
 msgid "Reveal in Finder"
 msgstr ""
@@ -12126,8 +12136,10 @@ msgstr ""
 msgid "Run a complete comparison before synchronizing."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:466
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1406
+#: src/atbcmder/ui/system_tools/system_status_panel.py:434
+#: src/atbcmder/ui/system_tools/system_status_panel.py:450
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1429
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1432
 msgid "Running Applications"
 msgstr ""
 
@@ -12654,13 +12666,13 @@ msgstr ""
 msgid "Search bookmarks..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:948
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1420
+#: src/atbcmder/ui/system_tools/system_status_panel.py:963
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1446
 msgid "Search by name or PID..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:478
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1407
+#: src/atbcmder/ui/system_tools/system_status_panel.py:462
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1433
 msgid "Search by name, PID, or bundle ID…"
 msgstr ""
 
@@ -13277,7 +13289,7 @@ msgstr ""
 msgid "Sepia Theme"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:924
+#: src/atbcmder/ui/system_tools/system_status_panel.py:939
 msgid "Session Transfer:"
 msgstr ""
 
@@ -14593,8 +14605,8 @@ msgstr ""
 #: src/atbcmder/ui/main_window_network.py:25
 #: src/atbcmder/ui/sync_dirs_dlg.py:251
 #: src/atbcmder/ui/sync_dirs_dlg.py:1554
-#: src/atbcmder/ui/system_tools/system_status_panel.py:491
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1412
+#: src/atbcmder/ui/system_tools/system_status_panel.py:475
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1438
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:54
 #: src/atbcmder/ui/system_tools/application_clean_view.py:235
 msgid "Status"
@@ -14647,8 +14659,8 @@ msgstr ""
 msgid "Stopping..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:855
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1393
+#: src/atbcmder/ui/system_tools/system_status_panel.py:870
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1415
 msgid "Storage Volumes"
 msgstr ""
 
@@ -14770,7 +14782,7 @@ msgstr ""
 msgid "Swap &Panels"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:838
+#: src/atbcmder/ui/system_tools/system_status_panel.py:853
 msgid "Swap / Pressure:"
 msgstr ""
 
@@ -14989,12 +15001,12 @@ msgstr ""
 msgid "System Language"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:392
+#: src/atbcmder/ui/system_tools/system_status_panel.py:368
 msgid "System Monitor"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/status_popup.py:120
-#: src/atbcmder/ui/system_tools/status_popup.py:419
+#: src/atbcmder/ui/system_tools/status_popup.py:121
+#: src/atbcmder/ui/system_tools/status_popup.py:428
 msgid "System Overview"
 msgstr ""
 
@@ -15012,8 +15024,8 @@ msgid ""
 "Full Disk Access takes effect only after restarting the app."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:348
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1385
+#: src/atbcmder/ui/system_tools/system_status_panel.py:327
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1407
 msgid "System Status"
 msgstr ""
 
@@ -15192,11 +15204,11 @@ msgstr ""
 msgid "Terminal:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1032
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1054
 msgid "Terminate Process"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:994
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1016
 msgid "Terminate Process (SIGTERM)"
 msgstr ""
 
@@ -15820,15 +15832,17 @@ msgstr ""
 msgid "Top Left"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:936
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1419
-#: src/atbcmder/ui/system_tools/status_popup.py:206
-#: src/atbcmder/ui/system_tools/status_popup.py:420
+#: src/atbcmder/ui/system_tools/system_status_panel.py:433
+#: src/atbcmder/ui/system_tools/system_status_panel.py:951
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1428
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1445
+#: src/atbcmder/ui/system_tools/status_popup.py:209
+#: src/atbcmder/ui/system_tools/status_popup.py:429
 msgid "Top Processes"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:865
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1398
+#: src/atbcmder/ui/system_tools/system_status_panel.py:880
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1420
 msgid "Total"
 msgstr ""
 
@@ -15858,7 +15872,7 @@ msgstr ""
 msgid "Total size: %d bytes"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:833
+#: src/atbcmder/ui/system_tools/system_status_panel.py:848
 msgid "Total:"
 msgstr ""
 
@@ -16141,18 +16155,18 @@ msgid "Universal File Viewer"
 msgstr ""
 
 #: src/atbcmder/ui/options/base_page.py:12
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1089
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1105
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1106
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1113
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1142
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1143
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1152
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1158
-#: src/atbcmder/ui/system_tools/status_popup.py:291
-#: src/atbcmder/ui/system_tools/status_popup.py:301
-#: src/atbcmder/ui/system_tools/status_popup.py:308
-#: src/atbcmder/ui/system_tools/status_popup.py:323
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1111
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1127
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1128
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1135
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1164
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1165
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1174
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1180
+#: src/atbcmder/ui/system_tools/status_popup.py:300
+#: src/atbcmder/ui/system_tools/status_popup.py:310
+#: src/atbcmder/ui/system_tools/status_popup.py:317
+#: src/atbcmder/ui/system_tools/status_popup.py:332
 #: src/atbcmder/ui/system_tools/application_clean_view.py:218
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:36
 msgid "Unknown"
@@ -16328,7 +16342,7 @@ msgstr ""
 msgid "Upload Files"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:913
+#: src/atbcmder/ui/system_tools/system_status_panel.py:928
 msgid "Upload Rate:"
 msgstr ""
 
@@ -16341,8 +16355,8 @@ msgstr ""
 msgid "Uploading Remote File"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:868
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1401
+#: src/atbcmder/ui/system_tools/system_status_panel.py:883
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1423
 msgid "Usage"
 msgstr ""
 
@@ -16375,12 +16389,12 @@ msgstr ""
 msgid "Use regular expressions"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:866
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1399
+#: src/atbcmder/ui/system_tools/system_status_panel.py:881
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1421
 msgid "Used"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:823
+#: src/atbcmder/ui/system_tools/system_status_panel.py:838
 msgid "Used:"
 msgstr ""
 
@@ -16591,7 +16605,7 @@ msgstr ""
 msgid "View file (F3 / Fn+F3 on macOS)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:991
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1013
 msgid "View in Activity Monitor…"
 msgstr ""
 
@@ -16710,8 +16724,8 @@ msgid "Waiting for browser authorization..."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:68
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1119
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1158
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1141
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1180
 #: src/atbcmder/ui/system_tools/application_clean_view.py:288
 msgid "Warning"
 msgstr ""

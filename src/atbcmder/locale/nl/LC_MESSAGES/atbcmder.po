@@ -15545,3 +15545,13 @@ msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 "Terminal geopend en opdracht gekopieerd. Druk op ⌘V en daarna op"
 " Return om hem uit te voeren."
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "Processen van huidige gebruiker"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "Processen van huidige gebruiker (App Sandbox)"

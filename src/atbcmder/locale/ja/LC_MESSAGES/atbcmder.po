@@ -15092,3 +15092,13 @@ msgstr ""
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr "ターミナルを開き、コマンドをコピーしました。⌘V で貼り付けて Return キーで実行してください。"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "現在のユーザーのプロセス"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "現在のユーザーのプロセス (App Sandbox)"

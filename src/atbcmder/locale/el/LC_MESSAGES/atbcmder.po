@@ -15700,3 +15700,13 @@ msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 "Το τερματικό άνοιξε και η εντολή αντιγράφηκε. Πατήστε ⌘V και μετ"
 "ά Return για εκτέλεση."
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "Διαδικασίες τρέχοντος χρήστη"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:968
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+msgid "Current user processes (App Sandbox)"
+msgstr "Διαδικασίες τρέχοντος χρήστη (App Sandbox)"

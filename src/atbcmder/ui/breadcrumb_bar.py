@@ -12,7 +12,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QStackedWidget, QLineEdit,
-    QToolButton, QFrame, QSizePolicy, QMenu,
+    QToolButton, QAbstractButton, QFrame, QSizePolicy, QMenu,
     QFileIconProvider, QListWidget, QListWidgetItem,
     QStyledItemDelegate, QStyleOptionViewItem, QStyle, QApplication, QVBoxLayout,
     QScrollArea
@@ -131,16 +131,37 @@ def _reveal_in_finder(path: str) -> None:
 class BreadcrumbLineEdit(QLineEdit):
     """Line edit for direct path input inside MacBreadcrumbBar."""
     editing_cancelled = Signal()
+    escape_pressed = Signal()
+    buddy_focus_out = Signal()
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._toggle_buddy: QWidget | None = None
+
+    def set_toggle_buddy(self, widget: QWidget | None) -> None:
+        """Associate the header toggle button so clicking it doesn't cancel-and-reopen."""
+        self._toggle_buddy = widget
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         if event.key() == Qt.Key.Key_Escape:
-            self.editing_cancelled.emit()
+            self.escape_pressed.emit()
             event.accept()
             return
         super().keyPressEvent(event)
 
     def focusOutEvent(self, event) -> None:
         super().focusOutEvent(event)
+        if event.reason() in (
+            Qt.FocusReason.PopupFocusReason,
+            Qt.FocusReason.ActiveWindowFocusReason,
+        ):
+            return
+        buddy = self._toggle_buddy
+        if buddy is not None and (
+            QApplication.focusWidget() is buddy
+            or (hasattr(buddy, "isDown") and buddy.isDown())
+        ):
+            self.buddy_focus_out.emit()
         self.editing_cancelled.emit()
 
 
@@ -983,10 +1004,12 @@ class BreadcrumbContainerWidget(QWidget):
 class MacBreadcrumbBar(QWidget):
     """
     Finder-style interactive breadcrumb path bar for ATBCmder.
-    Emits `path_selected` when a segment is clicked, a subdirectory is selected from chevron menu,
-    or a new path is entered in edit mode.
+    Emits `path_selected` when a segment is clicked or a subdirectory is selected from chevron menu,
+    `path_submitted` when a path is submitted in edit mode, and `edit_cancelled_by_escape` on Escape.
     """
     path_selected = Signal(str)
+    path_submitted = Signal(str)
+    edit_cancelled_by_escape = Signal()
     open_in_new_tab_requested = Signal(str)
 
     def __init__(self, initial_path: str = "/", parent: QWidget | None = None) -> None:
@@ -995,6 +1018,9 @@ class MacBreadcrumbBar(QWidget):
         self._current_path = initial_path
         self._segments: list[tuple[str, str]] = []
         self._last_rendered_config: tuple | None = None
+        self._has_input_error: bool = False
+        self._toggle_buddy: QWidget | None = None
+        self._buddy_cancelled: bool = False
 
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
@@ -1017,17 +1043,11 @@ class MacBreadcrumbBar(QWidget):
 
         # 2. Line edit for text mode
         self._line_edit = BreadcrumbLineEdit(self)
-        self._line_edit.setStyleSheet("""
-            QLineEdit {
-                border: 1px solid #3498DB;
-                border-radius: 4px;
-                padding: 2px 6px;
-                font-size: 12px;
-                background: palette(base);
-            }
-        """)
         self._line_edit.returnPressed.connect(self._on_line_edit_return)
         self._line_edit.editing_cancelled.connect(self.disable_edit_mode)
+        self._line_edit.escape_pressed.connect(self._on_line_edit_escape)
+        self._line_edit.buddy_focus_out.connect(self._on_buddy_focus_out)
+        self._line_edit.textEdited.connect(self._on_line_edit_text_edited)
 
         self._stack.addWidget(self._container)
         self._stack.addWidget(self._line_edit)
@@ -1043,9 +1063,7 @@ class MacBreadcrumbBar(QWidget):
         self.drive_buttons: list[DriveButton] = [self.drive_btn]
 
         self._update_style()
-        from ..core.theme_manager import ThemeManager
-        if ThemeManager.instance().get_theme() == "stylish":
-            self._line_edit.setStyleSheet("")
+        self._apply_line_edit_style()
         self.set_path(initial_path)
 
     def minimumSizeHint(self) -> QSize:
@@ -1060,6 +1078,7 @@ class MacBreadcrumbBar(QWidget):
 
     def _on_theme_changed(self, theme: str) -> None:
         self._update_style()
+        self._apply_line_edit_style()
         self._last_rendered_config = None
         w = self._container.width() or self.width() or 800
         self._relayout_for_width(w)
@@ -1091,10 +1110,18 @@ class MacBreadcrumbBar(QWidget):
     def current_path(self) -> str:
         return self._current_path
 
+    @property
+    def is_editing(self) -> bool:
+        return self._stack.currentWidget() == self._line_edit
+
+    @property
+    def has_input_error(self) -> bool:
+        return self._has_input_error
+
     def segment_count(self) -> int:
         return len(self._segments)
 
-    def set_path(self, path: str) -> None:
+    def set_path(self, path: str, *, preserve_edit_mode: bool = False) -> None:
         self._current_path = path or "/"
         self.setAccessibleName(self._current_path)
         self.setAccessibleDescription(self._current_path)
@@ -1106,7 +1133,7 @@ class MacBreadcrumbBar(QWidget):
         if w <= 10:
             w = 800
         self._relayout_for_width(w)
-        if self._stack.currentWidget() == self._line_edit:
+        if not preserve_edit_mode and self._stack.currentWidget() == self._line_edit:
             self.disable_edit_mode()
 
     def _rebuild_segments(self) -> None:
@@ -1259,20 +1286,109 @@ class MacBreadcrumbBar(QWidget):
 
         self._segment_layout.addStretch()
 
+    def set_toggle_buddy(self, widget: QWidget | None) -> None:
+        """Bind an external button that toggles edit mode so focus-out doesn't reopen it."""
+        if isinstance(self._toggle_buddy, QAbstractButton):
+            try:
+                self._toggle_buddy.released.disconnect(self._schedule_clear_buddy_cancel)
+            except (RuntimeError, TypeError):
+                pass
+        self._toggle_buddy = widget
+        self._line_edit.set_toggle_buddy(widget)
+        if isinstance(widget, QAbstractButton):
+            widget.released.connect(self._schedule_clear_buddy_cancel)
+
+    def _on_buddy_focus_out(self) -> None:
+        self._buddy_cancelled = True
+
+    def _schedule_clear_buddy_cancel(self) -> None:
+        QTimer.singleShot(0, self._clear_buddy_cancel)
+
+    def _clear_buddy_cancel(self) -> None:
+        self._buddy_cancelled = False
+
+    def consume_buddy_cancel(self) -> bool:
+        """Return True if edit mode was just cancelled by clicking the toggle buddy."""
+        cancelled = self._buddy_cancelled
+        self._buddy_cancelled = False
+        return cancelled
+
+    def _apply_line_edit_style(self) -> None:
+        from ..core.theme_manager import ThemeManager
+
+        manager = ThemeManager.instance()
+        theme = manager.get_theme()
+        if self._has_input_error:
+            error_color = "#FF453A" if manager.is_dark() else "#FF3B30"
+            if theme == "stylish":
+                t = manager.tokens()
+                self._line_edit.setStyleSheet(f"""
+                    QLineEdit, QLineEdit:focus {{
+                        background: {t.surface};
+                        color: {t.text};
+                        border: 2px solid {error_color};
+                        border-radius: 6px;
+                        padding: 3px 7px;
+                    }}
+                """)
+            else:
+                self._line_edit.setStyleSheet(f"""
+                    QLineEdit, QLineEdit:focus {{
+                        border: 2px solid {error_color};
+                        border-radius: 4px;
+                        padding: 2px 6px;
+                        font-size: 12px;
+                        background: palette(base);
+                    }}
+                """)
+            return
+
+        if theme == "stylish":
+            self._line_edit.setStyleSheet("")
+        else:
+            self._line_edit.setStyleSheet("""
+                QLineEdit {
+                    border: 1px solid #3498DB;
+                    border-radius: 4px;
+                    padding: 2px 6px;
+                    font-size: 12px;
+                    background: palette(base);
+                }
+            """)
+
+    def set_input_error(self, has_error: bool, message: str = "") -> None:
+        """Show or clear Option A inline error styling while preserving input text."""
+        self._has_input_error = bool(has_error)
+        self._line_edit.setProperty("pathError", self._has_input_error)
+        self._apply_line_edit_style()
+        self._line_edit.setToolTip(message if self._has_input_error else "")
+        if self._has_input_error:
+            self._stack.setCurrentWidget(self._line_edit)
+            self._line_edit.setFocus()
+
     def enable_edit_mode(self) -> None:
+        self.set_input_error(False)
         self._line_edit.setText(self._current_path)
         self._stack.setCurrentWidget(self._line_edit)
         self._line_edit.selectAll()
         self._line_edit.setFocus()
 
     def disable_edit_mode(self) -> None:
+        self.set_input_error(False)
         self._stack.setCurrentWidget(self._container)
+        w = self._container.width() or self.width() or 800
+        self._relayout_for_width(w)
+
+    def _on_line_edit_text_edited(self, _text: str) -> None:
+        if self._has_input_error:
+            self.set_input_error(False)
+
+    def _on_line_edit_escape(self) -> None:
+        self.disable_edit_mode()
+        self.edit_cancelled_by_escape.emit()
 
     def _on_line_edit_return(self) -> None:
-        new_path = self._line_edit.text().strip()
-        self.disable_edit_mode()
-        if new_path:
-            self.path_selected.emit(new_path)
+        self.path_submitted.emit(self._line_edit.text())
 
     def create_drive_button(self, drive_name: str = "", path: str = "") -> DriveButton:
         btn = DriveButton(drive_name, path, parent=self)

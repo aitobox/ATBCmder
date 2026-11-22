@@ -72,6 +72,12 @@ def _build_definitions() -> dict[str, TooltipData]:
             doc_url=f"{base_url}/docs",
         ),
         # Main Toolbar
+        "cm_EditPath": TooltipData(
+            title=tr("Enter Full Path and Go"),
+            description=tr("Switch the path bar to text input mode so you can type or paste a full path and press Enter to jump."),
+            shortcut="⌘⇧G",
+            doc_url=f"{base_url}/docs/features#navigation",
+        ),
         "cm_ChangeDirToParent": TooltipData(
             title=tr("Parent Directory"),
             description=tr("Navigate up one level in the folder hierarchy."),

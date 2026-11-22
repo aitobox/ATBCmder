@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QStackedWidget, QApplication, QSizePolicy, QProgressBar
 )
 
+from ..core.background_call import BackgroundCall
 from ..core.config import Config
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
@@ -35,7 +36,7 @@ from .breadcrumb_bar import MacBreadcrumbBar
 from .storage_meter import MacStorageMeter
 from .icons import get_symbol_icon
 from ..core.theme_manager import ThemeManager
-from ..utils.path_utils import real_home
+from ..utils.path_utils import normalize_entered_path, real_home
 from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils.drive_utils import get_volume_info, get_drive_icon, get_cloud_drives
 
@@ -46,6 +47,21 @@ from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  #
 
 # Drive combo item flag marking cloud-drive entries (issue #187).
 _CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
+
+
+def _classify_local_path(target: str) -> tuple[str, str]:
+    """Classify a local filesystem path off the GUI thread."""
+    try:
+        if os.path.isdir(target):
+            return ("dir", target)
+        if os.path.isfile(target):
+            return ("file", target)
+        os.stat(target)
+    except PermissionError:
+        return ("permission", target)
+    except OSError:
+        return ("missing", target)
+    return ("missing", target)
 
 
 class FilePanel(QWidget):
@@ -67,6 +83,9 @@ class FilePanel(QWidget):
         self._side = side
         self.tabs: list[FilePanelTab] = []
         self._background_filter: tuple[str, QuickSearchOptions] | None = None
+        self._path_submit_token: int = 0
+        self._pending_path_submit_tab: FilePanelTab | None = None
+        self._path_classify_calls: list[BackgroundCall] = []
         
         # Setup widgets
         self.path_edit = QLineEdit(self)
@@ -74,6 +93,9 @@ class FilePanel(QWidget):
         
         self.breadcrumb_bar = MacBreadcrumbBar(initial_path, self)
         self.breadcrumb_bar.path_selected.connect(self._on_breadcrumb_path_selected)
+        self.breadcrumb_bar.path_submitted.connect(self._on_breadcrumb_path_submitted)
+        self.breadcrumb_bar.edit_cancelled_by_escape.connect(self._on_breadcrumb_edit_cancelled_by_escape)
+        self.breadcrumb_bar.edit_cancelled_by_focus_out.connect(self._on_breadcrumb_edit_cancelled_by_focus_out)
         self.breadcrumb_bar.open_in_new_tab_requested.connect(self.add_tab)
         
         self.tab_widget = QTabWidget(self)
@@ -157,6 +179,17 @@ class FilePanel(QWidget):
 
         
         # Shortcut action buttons
+        self.btn_edit_path = QToolButton(self)
+        self.btn_edit_path.setObjectName("BtnEditPath")
+        self.btn_edit_path.setIcon(get_symbol_icon("edit_path", size=32))
+        self.btn_edit_path.setIconSize(QSize(18, 18))
+        self.btn_edit_path.setFixedSize(28, 28)
+        self.btn_edit_path.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type a full path and press Enter to jump.")))
+        self.btn_edit_path.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.btn_edit_path.clicked.connect(self.toggle_edit_path)
+        self.drive_layout.addWidget(self.btn_edit_path)
+        self.breadcrumb_bar.set_toggle_buddy(self.btn_edit_path)
+
         self.btn_up = QToolButton(self)
         self.btn_up.setIcon(get_symbol_icon("up", size=32))
         self.btn_up.setIconSize(QSize(18, 18))
@@ -211,7 +244,7 @@ class FilePanel(QWidget):
         self.btn_equal.clicked.connect(self._on_btn_equal_clicked)
         self.drive_layout.addWidget(self.btn_equal)
 
-        for btn in (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
+        for btn in (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
             btn.setAutoRaise(True)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -308,7 +341,7 @@ class FilePanel(QWidget):
             self.btn_navigation.setMenu(self._navigation_menu)
             self._header_theme = None
         self.btn_navigation.setIcon(get_action_icon(None, "more", size=18))
-        buttons = (self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
+        buttons = (self.btn_edit_path, self.btn_up, self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal)
         if theme == "stylish":
             self.tab_bar.setElideMode(Qt.TextElideMode.ElideRight)
             self.drive_container.hide()
@@ -367,6 +400,8 @@ class FilePanel(QWidget):
         compact = self.width() < 560
         self.drive_combo.setMinimumWidth(80 if compact else 100)
         self.drive_combo.setMaximumWidth(120 if compact else 180)
+        for button in (self.btn_edit_path, self.btn_up):
+            button.show()
         for button in (self.btn_home, self.btn_root, self.btn_hotlist, self.btn_history, self.btn_equal):
             button.setVisible(not compact)
         self.btn_navigation.setVisible(compact)
@@ -392,10 +427,12 @@ class FilePanel(QWidget):
         self.btn_navigation.setToolTip(tr("Navigation"))
         self._navigation_menu.clear()
         from .tooltip_registry import get_tooltip_data
-        commands = ((self.btn_up, "cm_ChangeDirToParent"), (self.btn_home, "cm_ChangeDirToHome"),
+        commands = ((self.btn_edit_path, "cm_EditPath"),
+                    (self.btn_up, "cm_ChangeDirToParent"), (self.btn_home, "cm_ChangeDirToHome"),
                     (self.btn_root, "cm_ChangeDirToRoot"), (self.btn_hotlist, "cm_DirHotList"),
                     (self.btn_history, "cm_DirHistory"), (self.btn_equal, "cm_TargetEqualSource"))
-        fallback = (tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
+        fallback = (tr("Enter Full Path and Go"),
+                    tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
                     tr("Directory Hotlist"), tr("Directory History List"), tr("Target Equal Source"))
         for (button, command), label in zip(commands, fallback):
             data = get_tooltip_data(command)
@@ -404,6 +441,7 @@ class FilePanel(QWidget):
                 button.setAccessibleDescription(data.description)
             action = self._navigation_menu.addAction(button.icon(), button.accessibleName())
             action.triggered.connect(button.click)
+        self.btn_edit_path.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type a full path and press Enter to jump.")))
         self.btn_up.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)\nOr double-click '..' at the top of the file list.")))
         self.btn_home.setToolTip(tr("Go to Home Directory."))
         self.btn_root.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Root Directory.\n\nShortcut: Ctrl+\\")))
@@ -681,6 +719,153 @@ class FilePanel(QWidget):
 
     def _on_btn_equal_clicked(self) -> None:
         self.equal_clicked.emit()
+
+    def start_edit_path(self) -> None:
+        """Switch this panel's breadcrumb bar into inline text-input mode."""
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
+        self.focused.emit(self)
+        self.breadcrumb_bar.enable_edit_mode()
+
+    def cancel_edit_path(self, *, restore_focus: bool = False) -> None:
+        """Cancel inline path editing and discard any pending path validation."""
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
+        self.breadcrumb_bar.disable_edit_mode()
+        if restore_focus:
+            view = self.current_view()
+            if view is not None:
+                view.setFocus()
+
+    def toggle_edit_path(self) -> None:
+        """Toggle inline path edit mode from the path bar button."""
+        if self.breadcrumb_bar.consume_buddy_cancel() or self.breadcrumb_bar.is_editing:
+            self.cancel_edit_path(restore_focus=True)
+            return
+        self.start_edit_path()
+
+    def _on_breadcrumb_edit_cancelled_by_escape(self) -> None:
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
+        view = self.current_view()
+        if view is not None:
+            view.setFocus()
+
+    def _on_breadcrumb_edit_cancelled_by_focus_out(self) -> None:
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
+
+    def _show_path_input_error(self, message: str) -> None:
+        self._pending_path_submit_tab = None
+        self.breadcrumb_bar.set_input_error(True, message)
+        self.show_status_message(message, timeout_ms=5000)
+
+    def _retire_path_classify_call(self, call: BackgroundCall) -> None:
+        try:
+            self._path_classify_calls.remove(call)
+        except ValueError:
+            pass
+        call.deleteLater()
+
+    def _on_path_classify_finished(
+        self,
+        call: BackgroundCall,
+        token: int,
+        tab: FilePanelTab,
+        result: object,
+        fallback_target: str,
+    ) -> None:
+        self._retire_path_classify_call(call)
+        kind, resolved = result if isinstance(result, tuple) and len(result) == 2 else ("missing", fallback_target)
+        self._handle_classified_local_path(token, tab, kind, resolved)
+
+    def _focus_file_in_current_dir(self, model: FileSystemModel, filename: str) -> None:
+        idx = model.index_of_name(filename)
+        if idx < 0:
+            return
+        view = self.current_view()
+        model.set_active_row(idx)
+        if view is not None:
+            model_idx = model.index(idx, 0)
+            view.setCurrentIndex(model_idx)
+            selection_model = view.selectionModel()
+            if selection_model is not None:
+                selection_model.setCurrentIndex(
+                    model_idx,
+                    QItemSelectionModel.SelectionFlag.Current | QItemSelectionModel.SelectionFlag.NoUpdate,
+                )
+            view.scrollTo(model_idx, QAbstractItemView.ScrollHint.EnsureVisible)
+
+    def _handle_classified_local_path(
+        self,
+        token: int,
+        tab: FilePanelTab,
+        kind: str,
+        target: str,
+    ) -> None:
+        if (
+            token != self._path_submit_token
+            or tab is not self.current_tab()
+            or not self.breadcrumb_bar.is_editing
+        ):
+            return
+        model = tab.model
+        if kind in ("dir", "permission"):
+            if kind == "dir" and same_path(target, model.current_path):
+                self.cancel_edit_path(restore_focus=True)
+                return
+            self._pending_path_submit_tab = tab
+            model.navigate_to(target)
+            return
+        if kind == "file":
+            parent_dir = os.path.dirname(target)
+            filename = os.path.basename(target)
+            if same_path(parent_dir, model.current_path):
+                self._focus_file_in_current_dir(model, filename)
+                self.cancel_edit_path(restore_focus=True)
+                return
+            self._pending_path_submit_tab = tab
+            model.request_focus(filename)
+            model.navigate_to(parent_dir)
+            return
+        self._show_path_input_error(safe_tr("Path does not exist: %s", target))
+
+    def _on_breadcrumb_path_submitted(self, raw_text: str) -> None:
+        tab = self.current_tab()
+        model = tab.model if tab is not None else None
+        if tab is None or model is None:
+            self.cancel_edit_path(restore_focus=True)
+            return
+        target = normalize_entered_path(raw_text, base_dir=model.current_path)
+        if not target:
+            self.cancel_edit_path(restore_focus=True)
+            return
+        if target.startswith("search://"):
+            self._show_path_input_error(safe_tr("Unsupported path scheme: %s", target))
+            return
+        if target.startswith("vfs://"):
+            if same_path(target, model.current_path):
+                self.cancel_edit_path(restore_focus=True)
+                return
+            self._path_submit_token += 1
+            self._pending_path_submit_tab = tab
+            model.navigate_to(target)
+            return
+
+        self._path_submit_token += 1
+        token = self._path_submit_token
+        call = BackgroundCall(lambda p=target: _classify_local_path(p), parent=self)
+        self._path_classify_calls.append(call)
+        call.finished.connect(
+            lambda res, t=token, tb=tab, c=call, p=target: self._on_path_classify_finished(
+                c, t, tb, res, p
+            )
+        )
+        done, result = call.start(grace_ms=150)
+        if done:
+            self._retire_path_classify_call(call)
+            kind, resolved = result if isinstance(result, tuple) and len(result) == 2 else ("missing", target)
+            self._handle_classified_local_path(token, tab, kind, resolved)
 
     def _show_bookmarks_menu(self) -> Any:
         win = self.window()
@@ -1364,10 +1549,18 @@ class FilePanel(QWidget):
         """A "Lock this tab" tab refused *target*: open it in a tab right after the locked one."""
         if tab not in self.tabs:
             return
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
+        if self.breadcrumb_bar.is_editing:
+            self.cancel_edit_path(restore_focus=True)
         self.add_tab(target, reuse_existing=True, index=self.tabs.index(tab) + 1)
 
     def _on_locked_navigation_refused(self, tab: FilePanelTab, target: str) -> None:
         if tab is self.current_tab():
+            self._path_submit_token += 1
+            self._pending_path_submit_tab = None
+            if self.breadcrumb_bar.is_editing:
+                self.cancel_edit_path(restore_focus=True)
             self.show_status_message(tr("This tab is locked; directory changes are disabled."), timeout_ms=4000)
 
     def set_tab_lock_mode(self, index: int, mode: str) -> None:
@@ -1449,6 +1642,13 @@ class FilePanel(QWidget):
                 self.loading_bar.hide()
                 if hasattr(tab, "model") and hasattr(tab.model, "current_path"):
                     self._update_drive_info(tab.model.current_path)
+                if self._pending_path_submit_tab is tab and getattr(tab.model, "_nav_rollback", None) is None:
+                    self._pending_path_submit_tab = None
+                    if self.breadcrumb_bar.is_editing:
+                        self.breadcrumb_bar.set_path(tab.model.current_path)
+                        view = self.current_view()
+                        if view is not None:
+                            view.setFocus()
 
     def _on_model_error(self, error_msg: str) -> None:
         import logging
@@ -1568,6 +1768,8 @@ class FilePanel(QWidget):
             self.tab_widget.setCurrentIndex(state.active_tab)
 
     def _on_tab_changed(self, index: int) -> None:
+        self._path_submit_token += 1
+        self._pending_path_submit_tab = None
         tab = self.current_tab()
         shown = self.tab_widget.currentWidget()
         for other in self.tabs:  # hidden results tabs defer refreshes (issue #231)
@@ -1613,7 +1815,8 @@ class FilePanel(QWidget):
             self.tab_widget.setTabToolTip(idx, self._get_tab_tooltip(path, sender))
             if sender == self.current_tab():
                 self.path_edit.setText(path)
-                self.breadcrumb_bar.set_path(path)
+                preserve_edit = self._pending_path_submit_tab is sender
+                self.breadcrumb_bar.set_path(path, preserve_edit_mode=preserve_edit)
                 self.path_changed.emit(path)
                 self._update_drive_info(path)
 
@@ -1642,6 +1845,8 @@ class FilePanel(QWidget):
             self.storage_meter.show()
 
         # Refresh drive bar icons for theme color compatibility
+        if hasattr(self, "btn_edit_path"):
+            self.btn_edit_path.setIcon(get_symbol_icon("edit_path", size=32))
         if hasattr(self, "btn_up"):
             self.btn_up.setIcon(get_symbol_icon("up", size=32))
             self.btn_home.setIcon(get_symbol_icon("home", size=32))
@@ -1681,6 +1886,11 @@ class FilePanel(QWidget):
         launches do not require re-authorization.
         """
         from ..platform.macos_sandbox import is_sandboxed, get_bookmark_manager, is_dir_readable
+
+        pending_submit_edit = (
+            self._pending_path_submit_tab is self.current_tab()
+            and self.breadcrumb_bar.is_editing
+        )
 
         # Broad pattern match for sandbox permission errors.
         _PERMISSION_MARKERS = (
@@ -1739,6 +1949,14 @@ class FilePanel(QWidget):
 
                     # User cancelled or did not grant access. If the model already
                     # rolled back to a readable directory, stay there.
+                    if pending_submit_edit:
+                        self._show_path_input_error(msg)
+                        if model.current_path == path:
+                            from ..core.config import _default_panel_path
+                            fallback = _default_panel_path()
+                            if fallback != path:
+                                model.navigate_to(fallback, bypass_guard=True)
+                        return
                     if model.current_path != path:
                         return
                     from ..core.config import _default_panel_path
@@ -1748,7 +1966,12 @@ class FilePanel(QWidget):
                     return
 
         # Non-sandbox error: show non-blocking status message on panel status bar
-        self.show_status_message(safe_tr("Error loading directory: %s", msg), timeout_ms=5000)
+        err_msg = safe_tr("Error loading directory: %s", msg)
+        self.show_status_message(err_msg, timeout_ms=5000)
+        if pending_submit_edit:
+            self._pending_path_submit_tab = None
+            self.breadcrumb_bar.set_input_error(True, err_msg)
+            return
 
         # Fallback panel path if the current path is a broken VFS URL and has no entries to display
         model = self.current_model()

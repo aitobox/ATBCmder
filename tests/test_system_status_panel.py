@@ -606,11 +606,16 @@ def test_sandbox_apps_section_has_context_menu_handler(qapp, monkeypatch):
 def test_sandbox_proc_context_menu_gui_vs_cli_and_empty_bundle(qapp, monkeypatch):
     """Verify sandbox Top Processes context menu distinguishes GUI apps from CLI/helper PIDs without SIGTERM/SIGKILL."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge
-    from atbcmder.ui.system_tools.system_status_panel import RunningAppInfo, SystemStatusPanel
+    from atbcmder.ui.system_tools.system_status_panel import (
+        RunningAppInfo,
+        RunningAppsWorker,
+        SystemStatusPanel,
+    )
 
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
     monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
     monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+    monkeypatch.setattr(RunningAppsWorker, "start", lambda self: None)
 
     panel = SystemStatusPanel()
 
@@ -772,11 +777,16 @@ def test_running_apps_table_uses_item_icon_and_bounded_cache(qapp, monkeypatch, 
     from PySide6.QtGui import QPixmap
     from PySide6.QtWidgets import QStyle
     from atbcmder.core.atbsys.bridge import AtbSysBridge
-    from atbcmder.ui.system_tools.system_status_panel import RunningAppInfo, SystemStatusPanel
+    from atbcmder.ui.system_tools.system_status_panel import (
+        RunningAppInfo,
+        RunningAppsWorker,
+        SystemStatusPanel,
+    )
 
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
     monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
     monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+    monkeypatch.setattr(RunningAppsWorker, "start", lambda self: None)
 
     panel = SystemStatusPanel()
     temp_app = tmp_path / "Sample.app"
@@ -822,4 +832,108 @@ def test_running_apps_table_uses_item_icon_and_bounded_cache(qapp, monkeypatch, 
         )
 
     assert len(panel._app_icon_cache) <= 512
+    panel.close()
+
+
+def test_kill_process_blocked_in_sandbox(qapp, monkeypatch):
+    """_kill_process must return immediately in sandbox mode without prompting or calling os.kill."""
+    from PySide6.QtWidgets import QMessageBox
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppsWorker, SystemStatusPanel
+
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+    monkeypatch.setattr(RunningAppsWorker, "start", lambda self: None)
+
+    panel = SystemStatusPanel()
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes) as mock_q, \
+         patch("os.kill") as mock_kill:
+        panel._kill_process(12345, "dummy", force=False)
+        panel._kill_process(12345, "dummy", force=True)
+
+    mock_q.assert_not_called()
+    mock_kill.assert_not_called()
+    panel.close()
+
+
+def test_quit_and_bring_to_front_guard_pid_reuse(qapp, monkeypatch):
+    """_quit_app and _bring_app_to_front must verify bundleIdentifier when set to prevent PID reuse targeting."""
+    import sys
+    import types
+    from PySide6.QtWidgets import QMessageBox
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.ui.system_tools.system_status_panel import (
+        RunningAppInfo,
+        RunningAppsWorker,
+        SystemStatusPanel,
+    )
+
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+    monkeypatch.setattr(RunningAppsWorker, "start", lambda self: None)
+
+    class _FakeNSApp:
+        def __init__(self, pid: int, bundle_id: str) -> None:
+            self._pid = pid
+            self._bundle_id = bundle_id
+            self.terminated = False
+            self.force_terminated = False
+            self.activated = False
+
+        def processIdentifier(self) -> int:
+            return self._pid
+
+        def bundleIdentifier(self) -> str:
+            return self._bundle_id
+
+        def terminate(self) -> None:
+            self.terminated = True
+
+        def forceTerminate(self) -> None:
+            self.force_terminated = True
+
+        def activateWithOptions_(self, _opts: int) -> None:
+            self.activated = True
+
+    reused_app = _FakeNSApp(pid=501, bundle_id="com.other.Unintended")
+    matching_app = _FakeNSApp(pid=502, bundle_id="com.apple.Safari")
+    cli_pid_app = _FakeNSApp(pid=503, bundle_id="com.example.Tool")
+
+    class _FakeNSWorkspace:
+        @classmethod
+        def sharedWorkspace(cls):
+            return cls()
+
+        def runningApplications(self):
+            return [reused_app, matching_app, cli_pid_app]
+
+    fake_appkit = types.ModuleType("AppKit")
+    fake_appkit.NSWorkspace = _FakeNSWorkspace
+    monkeypatch.setitem(sys.modules, "AppKit", fake_appkit)
+
+    panel = SystemStatusPanel()
+    with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
+        # PID matches reused_app (501), but bundle_id differs -> must NOT terminate or activate
+        stale_info = RunningAppInfo(name="Finder", pid=501, bundle_id="com.apple.finder")
+        panel._quit_app(stale_info, force=False)
+        panel._bring_app_to_front(stale_info)
+        assert reused_app.terminated is False
+        assert reused_app.activated is False
+
+        # Matching PID and bundle_id -> must terminate and activate
+        valid_info = RunningAppInfo(name="Safari", pid=502, bundle_id="com.apple.Safari")
+        panel._quit_app(valid_info, force=True)
+        panel._bring_app_to_front(valid_info)
+        assert matching_app.force_terminated is True
+        assert matching_app.activated is True
+
+        # Empty app_info.bundle_id -> falls back to PID match
+        empty_bundle_info = RunningAppInfo(name="Tool", pid=503, bundle_id="")
+        panel._quit_app(empty_bundle_info, force=False)
+        panel._bring_app_to_front(empty_bundle_info)
+        assert cli_pid_app.terminated is True
+        assert cli_pid_app.activated is True
+
     panel.close()

@@ -4,9 +4,10 @@ Provides real-time visualization of CPU load & history sparkline, Memory distrib
 pressure, mounted storage volumes, network interfaces & throughput, and a searchable/sortable
 top process monitor.
 
-In the macOS App Store sandbox environment, the bottom section automatically switches from
-the POSIX-based "Top Processes" monitor to a sandbox-compliant "Running Applications" view
-powered by NSWorkspace.sharedWorkspace().runningApplications().
+In the macOS App Store sandbox environment, the bottom section presents a dual-tab
+``QTabWidget`` hosting "Top Processes" as the default tab alongside a filtered,
+non-blocking "Running Applications" view powered by
+``NSWorkspace.sharedWorkspace().runningApplications()``.
 """
 
 from __future__ import annotations
@@ -699,6 +700,19 @@ class SystemStatusPanel(QDialog):
         finally:
             menu.deleteLater()
 
+    @staticmethod
+    def _find_running_ns_app(app_info: "RunningAppInfo") -> Optional[Any]:
+        """Locate the NSRunningApplication matching PID and bundleIdentifier (guards PID reuse)."""
+        from AppKit import NSWorkspace  # type: ignore[import]
+
+        workspace = NSWorkspace.sharedWorkspace()
+        for app in workspace.runningApplications() or []:
+            if int(app.processIdentifier()) == app_info.pid and (
+                not app_info.bundle_id or str(app.bundleIdentifier() or "") == app_info.bundle_id
+            ):
+                return app
+        return None
+
     def _quit_app(self, app_info: "RunningAppInfo", force: bool = False) -> None:
         """Quit or force-quit an application using NSRunningApplication (no POSIX signals)."""
         title = tr("Force Quit %1").replace("%1", app_info.name) if force else tr("Quit %1").replace("%1", app_info.name)
@@ -718,15 +732,12 @@ class SystemStatusPanel(QDialog):
             return
 
         try:
-            from AppKit import NSWorkspace  # type: ignore[import]
-            workspace = NSWorkspace.sharedWorkspace()
-            for app in workspace.runningApplications():
-                if int(app.processIdentifier()) == app_info.pid:
-                    if force:
-                        app.forceTerminate()
-                    else:
-                        app.terminate()
-                    break
+            app = self._find_running_ns_app(app_info)
+            if app is not None:
+                if force:
+                    app.forceTerminate()
+                else:
+                    app.terminate()
         except Exception as exc:  # noqa: BLE001
             logger.warning("Failed to quit app '%s': %s", app_info.name, exc)
             QMessageBox.warning(
@@ -738,12 +749,9 @@ class SystemStatusPanel(QDialog):
     def _bring_app_to_front(self, app_info: "RunningAppInfo") -> None:
         """Activate an application and bring its windows to the front."""
         try:
-            from AppKit import NSWorkspace  # type: ignore[import]
-            workspace = NSWorkspace.sharedWorkspace()
-            for app in workspace.runningApplications():
-                if int(app.processIdentifier()) == app_info.pid:
-                    app.activateWithOptions_(0)
-                    break
+            app = self._find_running_ns_app(app_info)
+            if app is not None:
+                app.activateWithOptions_(0)
         except Exception as exc:  # noqa: BLE001
             logger.warning("Failed to bring '%s' to front: %s", app_info.name, exc)
 
@@ -1051,6 +1059,8 @@ class SystemStatusPanel(QDialog):
 
     def _kill_process(self, pid: int, name: str, force: bool = False) -> None:
         """Send SIGTERM or SIGKILL to a process (non-sandbox only)."""
+        if is_sandboxed():
+            return
         title = tr("Force Kill Process") if force else tr("Terminate Process")
         prompt = (
             tr("Are you sure you want to force kill process '%1' (PID: %2)?").replace("%1", name).replace("%2", str(pid))

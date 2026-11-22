@@ -1,12 +1,15 @@
 package status
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"math"
+	"os"
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -45,33 +48,144 @@ func (c *collector) cpuInfo(ctx context.Context) (CPUInfo, []ProcessInfo) {
 	return info, procs
 }
 
+const topProcessSelectionLimit = 15
+
+func isSandboxedProcessEnv() bool {
+	return runtime.GOOS == "darwin" && (os.Getenv("APP_SANDBOX_CONTAINER_ID") != "" || strings.Contains(os.Getenv("HOME"), "/Library/Containers/"))
+}
+
+func computeProcessCPUPct(prev, curr rawProcSample, okPrev bool, elapsedNS int64, tickToNS float64, maxPct float64) float64 {
+	if !okPrev || elapsedNS < 50_000_000 || tickToNS <= 0 || maxPct <= 0 {
+		return 0.0
+	}
+	if curr.pid != prev.pid || curr.startSec != prev.startSec || curr.startUsec != prev.startUsec {
+		return 0.0
+	}
+	if curr.totalTicks < prev.totalTicks {
+		return 0.0
+	}
+	deltaNS := float64(curr.totalTicks-prev.totalTicks) * tickToNS
+	pct := (deltaNS / float64(elapsedNS)) * 100.0
+	if math.IsNaN(pct) || math.IsInf(pct, 0) || pct <= 0 {
+		return 0.0
+	}
+	if pct > maxPct {
+		pct = maxPct
+	}
+	return math.Round(pct*10) / 10
+}
+
+func compareByCPU(a, b ProcessInfo) int {
+	if c := cmp.Compare(b.CPUPct, a.CPUPct); c != 0 {
+		return c
+	}
+	if c := cmp.Compare(b.MemMB, a.MemMB); c != 0 {
+		return c
+	}
+	return cmp.Compare(a.PID, b.PID)
+}
+
+func compareByMem(a, b ProcessInfo) int {
+	if c := cmp.Compare(b.MemMB, a.MemMB); c != 0 {
+		return c
+	}
+	if c := cmp.Compare(b.CPUPct, a.CPUPct); c != 0 {
+		return c
+	}
+	return cmp.Compare(a.PID, b.PID)
+}
+
+func selectTopProcesses(all []ProcessInfo, cpuLimit, memLimit int) []ProcessInfo {
+	if len(all) == 0 || (cpuLimit <= 0 && memLimit <= 0) {
+		return make([]ProcessInfo, 0)
+	}
+	byCPU := slices.Clone(all)
+	slices.SortFunc(byCPU, compareByCPU)
+
+	byMem := slices.Clone(all)
+	slices.SortFunc(byMem, compareByMem)
+
+	limitCap := 0
+	if cpuLimit > 0 {
+		limitCap += cpuLimit
+	}
+	if memLimit > 0 {
+		limitCap += memLimit
+	}
+	if limitCap > len(all) {
+		limitCap = len(all)
+	}
+
+	seen := make(map[int]struct{}, limitCap)
+	merged := make([]ProcessInfo, 0, limitCap)
+	addTop := func(sorted []ProcessInfo, limit int) {
+		if limit <= 0 {
+			return
+		}
+		if limit > len(sorted) {
+			limit = len(sorted)
+		}
+		for _, p := range sorted[:limit] {
+			if _, exists := seen[p.PID]; exists {
+				continue
+			}
+			seen[p.PID] = struct{}{}
+			merged = append(merged, p)
+		}
+	}
+	addTop(byCPU, cpuLimit)
+	addTop(byMem, memLimit)
+	slices.SortFunc(merged, compareByCPU)
+	return merged
+}
+
 func (c *collector) processes(ctx context.Context) ([]ProcessInfo, float64, bool) {
-	procs := make([]ProcessInfo, 0, 10)
+	if isSandboxedProcessEnv() && c.nativeProcesses != nil {
+		procs, total, ok := c.nativeProcesses(ctx)
+		if procs == nil {
+			procs = make([]ProcessInfo, 0)
+		}
+		return procs, total, ok
+	}
+
 	out, err := c.probe(ctx, "/bin/ps", "-arcwwwxo", "pid,%cpu,rss,comm")
-	if err != nil {
-		return procs, 0, false
+	if err == nil {
+		allProcs := make([]ProcessInfo, 0, 64)
+		totalCPU := 0.0
+		valid := false
+		for _, line := range strings.Split(string(out), "\n") {
+			fields := strings.Fields(line)
+			if len(fields) < 4 {
+				continue
+			}
+			pid, err1 := strconv.Atoi(fields[0])
+			cpu, err2 := strconv.ParseFloat(fields[1], 64)
+			rss, err3 := strconv.ParseInt(fields[2], 10, 64)
+			if err1 != nil || err2 != nil || err3 != nil || pid <= 0 || cpu < 0 || rss < 0 || math.IsNaN(cpu) || math.IsInf(cpu, 0) {
+				continue
+			}
+			valid = true
+			totalCPU += cpu
+			allProcs = append(allProcs, ProcessInfo{
+				PID:    pid,
+				Name:   filepath.Base(strings.Join(fields[3:], " ")),
+				CPUPct: math.Round(cpu*10) / 10,
+				MemMB:  math.Round(float64(rss)/1024*10) / 10,
+			})
+		}
+		if valid {
+			return selectTopProcesses(allProcs, topProcessSelectionLimit, topProcessSelectionLimit), totalCPU, true
+		}
 	}
-	totalCPU := 0.0
-	valid := false
-	for _, line := range strings.Split(string(out), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 4 {
-			continue
+
+	if ctx.Err() == nil && c.nativeProcesses != nil {
+		procs, total, ok := c.nativeProcesses(ctx)
+		if procs == nil {
+			procs = make([]ProcessInfo, 0)
 		}
-		pid, err1 := strconv.Atoi(fields[0])
-		cpu, err2 := strconv.ParseFloat(fields[1], 64)
-		rss, err3 := strconv.ParseInt(fields[2], 10, 64)
-		if err1 != nil || err2 != nil || err3 != nil || pid <= 0 || cpu < 0 || rss < 0 || math.IsNaN(cpu) || math.IsInf(cpu, 0) {
-			continue
-		}
-		valid = true
-		totalCPU += cpu
-		if len(procs) < 10 {
-			procs = append(procs, ProcessInfo{PID: pid, Name: filepath.Base(strings.Join(fields[3:], " ")),
-				CPUPct: math.Round(cpu*10) / 10, MemMB: math.Round(float64(rss)/1024*10) / 10})
-		}
+		return procs, total, ok
 	}
-	return procs, totalCPU, valid
+	return make([]ProcessInfo, 0), 0, false
 }
 
 func (c *collector) memoryInfo(ctx context.Context) MemoryInfo {

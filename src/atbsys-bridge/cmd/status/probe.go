@@ -53,22 +53,47 @@ type networkSample struct {
 	at      time.Time
 }
 
+type rawProcSample struct {
+	pid        int
+	startSec   uint64
+	startUsec  uint64
+	totalTicks uint64
+}
+
+type processTracker struct {
+	sync.Mutex
+	samples   map[int]rawProcSample
+	cachedCPU map[int]float64
+	lastAt    time.Time
+}
+
 type collector struct {
-	run           probeRunner
-	cpuModel      cachedString
-	memoryTotal   cachedString
-	gpuModel      cachedString
-	batteryHealth cachedString
-	networkMu     sync.Mutex
-	previous      map[string]networkSample
-	lastInterface string
+	run             probeRunner
+	nativeProcesses func(context.Context) ([]ProcessInfo, float64, bool)
+	cpuModel        cachedString
+	memoryTotal     cachedString
+	gpuModel        cachedString
+	batteryHealth   cachedString
+	networkMu       sync.Mutex
+	previous        map[string]networkSample
+	lastInterface   string
+	procs           processTracker
 }
 
 func newCollector(run probeRunner) *collector {
-	if run == nil {
-		run = runSystemProbe
+	c := &collector{
+		run:      run,
+		previous: make(map[string]networkSample),
+		procs: processTracker{
+			samples:   make(map[int]rawProcSample),
+			cachedCPU: make(map[int]float64),
+		},
 	}
-	return &collector{run: run, previous: make(map[string]networkSample)}
+	if c.run == nil {
+		c.run = runSystemProbe
+		c.nativeProcesses = c.collectNativeProcesses
+	}
+	return c
 }
 
 func (c *collector) probe(ctx context.Context, path string, args ...string) ([]byte, error) {

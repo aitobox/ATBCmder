@@ -672,3 +672,154 @@ def test_sandbox_proc_context_menu_gui_vs_cli_and_empty_bundle(qapp, monkeypatch
     assert evicted_texts == ["View in Activity Monitor…"]
 
     panel.close()
+
+
+def test_running_apps_worker_filters_prohibited_and_skips_tiff(monkeypatch):
+    """RunningAppsWorker._fetch_apps should filter Prohibited apps, skip icon/TIFF, and use autorelease_pool."""
+    import contextlib
+    import sys
+    import types
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppsWorker
+
+    class _FakeURL:
+        def __init__(self, path: str) -> None:
+            self._path = path
+
+        def path(self) -> str:
+            return self._path
+
+    class _FakeApp:
+        def __init__(self, name: str, pid: int, bundle_id: str, policy: int, bundle_path: str, active: bool = False) -> None:
+            self._name = name
+            self._pid = pid
+            self._bundle_id = bundle_id
+            self._policy = policy
+            self._bundle_path = bundle_path
+            self._active = active
+
+        def activationPolicy(self) -> int:
+            return self._policy
+
+        def isActive(self) -> bool:
+            return self._active
+
+        def localizedName(self) -> str:
+            return self._name
+
+        def bundleIdentifier(self) -> str:
+            return self._bundle_id
+
+        def processIdentifier(self) -> int:
+            return self._pid
+
+        def bundleURL(self) -> _FakeURL:
+            return _FakeURL(self._bundle_path)
+
+        def launchDate(self):
+            return None
+
+        def icon(self):
+            raise AssertionError("TIFF/icon must not be called in worker")
+
+    stubs = [
+        _FakeApp("Safari", 101, "com.apple.Safari", 0, "/Applications/Safari.app", active=True),
+        _FakeApp("SpotlightHelper", 102, "com.apple.Spotlight", 1, "/System/Library/CoreServices/Spotlight.app"),
+        _FakeApp("WidgetExtension", 103, "com.apple.widget", 2, "/System/Applications/Widget.appex"),
+    ]
+
+    class _FakeNSWorkspace:
+        @classmethod
+        def sharedWorkspace(cls):
+            return cls()
+
+        def runningApplications(self):
+            return stubs
+
+    fake_appkit = types.ModuleType("AppKit")
+    fake_appkit.NSWorkspace = _FakeNSWorkspace
+    fake_appkit.NSApplicationActivationPolicyRegular = 0
+    fake_appkit.NSApplicationActivationPolicyAccessory = 1
+    fake_appkit.NSApplicationActivationPolicyProhibited = 2
+
+    pool_events: list[str] = []
+    fake_objc = types.ModuleType("objc")
+
+    @contextlib.contextmanager
+    def _fake_autorelease_pool():
+        pool_events.append("enter")
+        try:
+            yield
+        finally:
+            pool_events.append("exit")
+
+    fake_objc.autorelease_pool = _fake_autorelease_pool
+
+    monkeypatch.setitem(sys.modules, "AppKit", fake_appkit)
+    monkeypatch.setitem(sys.modules, "objc", fake_objc)
+    monkeypatch.setattr(sys, "platform", "darwin")
+
+    apps = RunningAppsWorker()._fetch_apps()
+
+    assert [a.name for a in apps] == ["Safari", "SpotlightHelper"]
+    assert all(a.icon_pixmap is None for a in apps)
+    assert apps[0].bundle_path == "/Applications/Safari.app"
+    assert apps[1].bundle_path == "/System/Library/CoreServices/Spotlight.app"
+    assert pool_events == ["enter", "exit"]
+
+
+def test_running_apps_table_uses_item_icon_and_bounded_cache(qapp, monkeypatch, tmp_path):
+    """apps_table should render icons via QTableWidgetItem.setIcon and bound _app_icon_cache to 512 entries."""
+    from PySide6.QtGui import QPixmap
+    from PySide6.QtWidgets import QStyle
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppInfo, SystemStatusPanel
+
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    panel = SystemStatusPanel()
+    temp_app = tmp_path / "Sample.app"
+    temp_app.mkdir()
+
+    explicit_pm = QPixmap(16, 16)
+    explicit_pm.fill(Qt.GlobalColor.blue)
+
+    rows = [
+        RunningAppInfo(name="Explicit", pid=101, bundle_id="com.test.explicit", icon_pixmap=explicit_pm, bundle_path=""),
+        RunningAppInfo(name="MissingBundle", pid=102, bundle_id="com.test.missing", bundle_path=""),
+        RunningAppInfo(name="TempApp", pid=103, bundle_id="com.test.temp", bundle_path=str(temp_app)),
+    ]
+
+    orig_icon = panel._icon_provider.icon
+    icon_calls: list[str] = []
+
+    def tracked_icon(file_info):
+        icon_calls.append(file_info.filePath())
+        res = orig_icon(file_info)
+        if res.isNull():
+            return panel.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+        return res
+
+    monkeypatch.setattr(panel._icon_provider, "icon", tracked_icon)
+
+    panel.slot_apps_updated(rows)
+    panel.slot_apps_updated(rows)
+    qapp.processEvents()
+
+    assert panel.apps_table.rowCount() == 3
+    for r in range(3):
+        assert panel.apps_table.cellWidget(r, 0) is None
+        item = panel.apps_table.item(r, 0)
+        assert item is not None
+        assert item.icon().isNull() is False
+
+    assert icon_calls == [str(temp_app)]
+
+    for i in range(520):
+        panel._resolve_app_icon(
+            RunningAppInfo(name=f"App{i}", pid=1000 + i, bundle_path=str(tmp_path / f"App{i}.app"))
+        )
+
+    assert len(panel._app_icon_cache) <= 512
+    panel.close()

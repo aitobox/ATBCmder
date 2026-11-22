@@ -12,6 +12,7 @@ powered by NSWorkspace.sharedWorkspace().runningApplications().
 from __future__ import annotations
 
 from collections import deque
+import contextlib
 from dataclasses import dataclass
 import logging
 import os
@@ -20,20 +21,20 @@ import subprocess
 import sys
 from typing import Any, Optional
 
-from PySide6.QtCore import QPoint, QPointF, QRect, Qt, QThread, Signal
+from PySide6.QtCore import QFileInfo, QPoint, QPointF, QRect, QSize, Qt, QThread, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
     QFont,
-    QImage,
+    QIcon,
     QLinearGradient,
     QPainter,
     QPainterPath,
     QPen,
-    QPixmap,
 )
 from PySide6.QtWidgets import (
     QDialog,
+    QFileIconProvider,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -117,7 +118,7 @@ class RunningAppsWorker(QThread):
                 if not self._stop_flag and not self.isInterruptionRequested():
                     self.apps_updated.emit(apps)
             except Exception as exc:  # noqa: BLE001
-                logger.debug("RunningAppsWorker poll error: %s", exc)
+                logger.warning("RunningAppsWorker poll error: %s", exc)
                 self.apps_updated.emit([])
             # Sleep in 100 ms slices so stop() is responsive
             for _ in range(30):
@@ -126,7 +127,7 @@ class RunningAppsWorker(QThread):
                 self.msleep(100)
 
     def _fetch_apps(self) -> list[RunningAppInfo]:
-        """Query NSWorkspace for running applications and return RunningAppInfo list."""
+        """Query NSWorkspace for running Regular/Accessory apps and return metadata-only RunningAppInfo list."""
         if sys.platform != "darwin":
             return []
         try:
@@ -137,101 +138,78 @@ class RunningAppsWorker(QThread):
             return []
 
         try:
-            workspace = NSWorkspace.sharedWorkspace()
-            running_apps = workspace.runningApplications()
-        except Exception as exc:  # noqa: BLE001
-            logger.debug("NSWorkspace query failed: %s", exc)
-            return []
+            import objc  # type: ignore[import]
+
+            pool_ctx = objc.autorelease_pool()
+        except ImportError:
+            pool_ctx = contextlib.nullcontext()
 
         result: list[RunningAppInfo] = []
-        for app in running_apps:
-            if self._stop_flag or self.isInterruptionRequested():
-                break
+        with pool_ctx:
             try:
-                name: str = str(app.localizedName() or "") or str(app.bundleIdentifier() or "Unknown")
-                pid: int = int(app.processIdentifier())
-                bundle_id: str = str(app.bundleIdentifier() or "")
-                bundle_path: str = ""
-                try:
-                    url = app.bundleURL()
-                    if url:
-                        p = url.path()
-                        if p:
-                            bundle_path = str(p)
-                except Exception:  # noqa: BLE001
-                    pass
+                workspace = NSWorkspace.sharedWorkspace()
+                running_apps = workspace.runningApplications()
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("NSWorkspace query failed: %s", exc)
+                return []
 
-                # Activation policy → status string
+            for app in running_apps or []:
+                if self._stop_flag or self.isInterruptionRequested():
+                    break
                 try:
+                    # Drop NSApplicationActivationPolicyProhibited (Widget/XPC extensions)
                     policy = app.activationPolicy()
+                    if policy not in (
+                        NSApplicationActivationPolicyRegular,
+                        NSApplicationActivationPolicyAccessory,
+                    ):
+                        continue
+
                     if policy == NSApplicationActivationPolicyRegular:
                         status = "Active" if app.isActive() else "Background"
-                    elif policy == NSApplicationActivationPolicyAccessory:
-                        status = "Accessory"
                     else:
-                        status = "Background"
-                except Exception:  # noqa: BLE001
-                    status = "Background"
+                        status = "Accessory"
 
-                # Launch date
-                launch_date = ""
-                try:
-                    ld = app.launchDate()
-                    if ld:
-                        launch_date = str(ld.descriptionWithLocale_(None) or "")
-                        # Truncate to date+time only (first 19 chars of ISO-like repr)
-                        if len(launch_date) > 19:
-                            launch_date = launch_date[:19]
-                except Exception:  # noqa: BLE001
-                    pass
+                    name: str = str(app.localizedName() or "") or str(app.bundleIdentifier() or "Unknown")
+                    pid: int = int(app.processIdentifier())
+                    bundle_id: str = str(app.bundleIdentifier() or "")
+                    bundle_path: str = ""
+                    try:
+                        url = app.bundleURL()
+                        if url:
+                            p = url.path()
+                            if p:
+                                bundle_path = str(p)
+                    except Exception:  # noqa: BLE001
+                        pass
 
-                # App icon → QPixmap
-                icon_pixmap: Optional[Any] = self._extract_icon_pixmap(app)
+                    # Launch date
+                    launch_date = ""
+                    try:
+                        ld = app.launchDate()
+                        if ld:
+                            launch_date = str(ld.descriptionWithLocale_(None) or "")
+                            # Truncate to date+time only (first 19 chars of ISO-like repr)
+                            if len(launch_date) > 19:
+                                launch_date = launch_date[:19]
+                    except Exception:  # noqa: BLE001
+                        pass
 
-                result.append(RunningAppInfo(
-                    name=name,
-                    pid=pid,
-                    bundle_id=bundle_id,
-                    status=status,
-                    icon_pixmap=icon_pixmap,
-                    launch_date=launch_date,
-                    bundle_path=bundle_path,
-                ))
-            except Exception as exc:  # noqa: BLE001
-                logger.debug("Error reading app info: %s", exc)
+                    result.append(RunningAppInfo(
+                        name=name,
+                        pid=pid,
+                        bundle_id=bundle_id,
+                        status=status,
+                        icon_pixmap=None,
+                        launch_date=launch_date,
+                        bundle_path=bundle_path,
+                    ))
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("Error reading app info: %s", exc)
 
         # Sort: Active first, then alphabetically
         result.sort(key=lambda a: (0 if a.status == "Active" else 1, a.name.lower()))
         return result
-
-    def _extract_icon_pixmap(self, app: Any) -> Optional[Any]:
-        """Extract a 24×24 QPixmap from an NSRunningApplication's icon."""
-        try:
-            ns_image = app.icon()
-            if ns_image is None:
-                return None
-
-            # Resize NSImage to 24×24 for consistent table display
-            from AppKit import NSSize  # type: ignore[import]
-            ns_image.setSize_(NSSize(24, 24))
-
-            # Convert NSImage → TIFF bytes → QImage → QPixmap
-            tiff_data = ns_image.TIFFRepresentation()
-            if not tiff_data:
-                return None
-
-            raw_bytes = bytes(tiff_data)
-            qimage = QImage.fromData(raw_bytes)
-            if qimage.isNull():
-                return None
-
-            return QPixmap.fromImage(qimage).scaled(
-                24, 24,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-        except Exception:  # noqa: BLE001
-            return None
 
 
 class NumericTableWidgetItem(QTableWidgetItem):
@@ -514,9 +492,37 @@ class SystemStatusPanel(QDialog):
         self.apps_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.apps_table.customContextMenuRequested.connect(self._show_apps_context_menu)
         self.apps_table.verticalHeader().setDefaultSectionSize(28)
+        self.apps_table.setIconSize(QSize(20, 20))
+
+        self._icon_provider = QFileIconProvider()
+        self._app_icon_cache: dict[str, QIcon] = {}
 
         layout.addWidget(self.apps_table)
         return box
+
+    def _resolve_app_icon(self, app_info: RunningAppInfo) -> QIcon:
+        """Resolve an app icon on the GUI thread using bounded QFileIconProvider caching."""
+        if app_info.icon_pixmap is not None and not (
+            hasattr(app_info.icon_pixmap, "isNull") and app_info.icon_pixmap.isNull()
+        ):
+            return QIcon(app_info.icon_pixmap)
+
+        bundle_path = app_info.bundle_path
+        if bundle_path:
+            cached = self._app_icon_cache.get(bundle_path)
+            if cached is not None:
+                return cached
+
+            icon = self._icon_provider.icon(QFileInfo(bundle_path))
+            if icon.isNull():
+                icon = self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+
+            if len(self._app_icon_cache) >= 512:
+                self._app_icon_cache.pop(next(iter(self._app_icon_cache)))
+            self._app_icon_cache[bundle_path] = icon
+            return icon
+
+        return self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
 
     def slot_apps_updated(self, apps: list) -> None:
         """Receive updated running applications list from RunningAppsWorker."""
@@ -550,18 +556,14 @@ class SystemStatusPanel(QDialog):
                 for _ in range(current_count - target_count):
                     self.apps_table.removeRow(self.apps_table.rowCount() - 1)
 
-            # Default fallback icon
-            fallback_pixmap = self.style().standardIcon(
-                QStyle.StandardPixmap.SP_FileIcon
-            ).pixmap(24, 24)
-
             for row, app_info in enumerate(apps):
-                # Col 0: Icon
-                icon_label = QLabel()
-                icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                pm = app_info.icon_pixmap if app_info.icon_pixmap is not None else fallback_pixmap
-                icon_label.setPixmap(pm)
-                self.apps_table.setCellWidget(row, 0, icon_label)
+                # Col 0: Icon (reused non-editable QTableWidgetItem)
+                icon_item = self.apps_table.item(row, 0)
+                if icon_item is None:
+                    icon_item = QTableWidgetItem()
+                    icon_item.setFlags(icon_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                    self.apps_table.setItem(row, 0, icon_item)
+                icon_item.setIcon(self._resolve_app_icon(app_info))
 
                 # Col 1: Name — store RunningAppInfo in UserRole for context menu
                 name_item = self.apps_table.item(row, 1)

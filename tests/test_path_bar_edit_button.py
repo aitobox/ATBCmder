@@ -7,13 +7,16 @@ import time
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFocusEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QPushButton, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QPushButton, QToolButton, QVBoxLayout, QWidget
 
+from atbcmder.core.cmd_registry import get_registry
 from atbcmder.core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NO_NAVIGATION
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar
 from atbcmder.ui.file_panel import FilePanel
 from atbcmder.ui.icons import clear_symbol_icon_cache, get_symbol_icon
+from atbcmder.ui.main_window import MainWindow
+from atbcmder.ui.tooltip_registry import get_tooltip_data
 from atbcmder.utils.path_utils import normalize_entered_path, real_home
 
 
@@ -340,3 +343,41 @@ def test_submit_path_on_locked_tabs_exits_edit_mode_cleanly(qtbot, tmp_path):
     panel.breadcrumb_bar._line_edit.setText(str(target))
     QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Return)
     qtbot.waitUntil(lambda: not panel.breadcrumb_bar.is_editing)
+
+
+def test_cm_edit_path_command_registration_tooltip_and_mainwindow_dispatch(qtbot, monkeypatch, tmp_path):
+    monkeypatch.setattr(MainWindow, "check_first_run_tutorial", lambda self: None)
+    win = MainWindow()
+    qtbot.addWidget(win)
+    win.show()
+    qtbot.waitUntil(
+        lambda: not win.left_panel.current_model().is_loading
+        and not win.right_panel.current_model().is_loading
+    )
+
+    info = get_registry().get_info("cm_EditPath")
+    assert info is not None
+    assert "Ctrl+Shift+G" in info.default_shortcuts
+    assert info.status == "implemented"
+
+    tip = get_tooltip_data("cm_EditPath")
+    assert tip is not None
+    assert tip.title == "Enter Full Path and Go"
+    assert tip.shortcut == "⌘⇧G"
+    assert "cm_EditPath" in win._cmd_actions
+
+    # Left panel active
+    win._set_active_panel(win.left_panel)
+    win.execute_command("cm_EditPath")
+    assert win.left_panel.breadcrumb_bar.is_editing is True
+    assert win.right_panel.breadcrumb_bar.is_editing is False
+    assert win.left_panel.path_edit.focusPolicy() != Qt.FocusPolicy.NoFocus
+
+    # Cancel left, switch active to right panel
+    win.left_panel.cancel_edit_path()
+    win._set_active_panel(win.right_panel)
+    win.execute_command("cm_EditPath")
+    assert win.right_panel.breadcrumb_bar.is_editing is True
+    assert win.left_panel.breadcrumb_bar.is_editing is False
+    QApplication.processEvents()
+    win.close()

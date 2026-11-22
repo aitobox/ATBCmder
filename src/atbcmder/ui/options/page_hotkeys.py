@@ -173,6 +173,7 @@ def _cmd_desc(cmd: str) -> str:
         "cm_EditCut": tr("Cut Selection"),
         "cm_EditNew": tr("Create and Edit New File"),
         "cm_EditPaste": tr("Paste from Clipboard"),
+        "cm_EditPath": tr("Enter Full Path and Go"),
         "cm_EditPlainText": tr("Edit as Plain Text"),
         "cm_EditRedo": tr("Redo Last Action"),
         "cm_EditScript": tr("Edit Script"),

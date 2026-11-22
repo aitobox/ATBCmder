@@ -308,6 +308,11 @@ class MenusMixin:
         commands_menu.addAction(act_quick_search)
         add_act("cm_QuickSearch", act_quick_search)
 
+        act_edit_path = QAction(tr("Enter Full Path and Go"), self)
+        act_edit_path.triggered.connect(lambda: self.execute_command("cm_EditPath"))
+        commands_menu.addAction(act_edit_path)
+        add_act("cm_EditPath", act_edit_path)
+
         act_parent = QAction(tr("Go to Parent Directory"), self)
         act_parent.triggered.connect(lambda: self.execute_command("cm_ChangeDirToParent"))
         commands_menu.addAction(act_parent)

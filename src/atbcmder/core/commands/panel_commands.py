@@ -24,6 +24,7 @@ _COMMANDS = [
     ("cm_GoToNextDrive", "Go to next drive", [], "Main", ""),
     ("cm_GoToPrevDrive", "Go to previous drive", [], "Main", ""),
     ("cm_ChangeDirToHome", "Change to home directory", ['Ctrl+Shift+Home'], "FilePanel", ""),
+    ("cm_EditPath", "Enter full path and go", ['Ctrl+Shift+G'], "Main", ""),
     ("cm_ChangeDirToParent", "Change to parent", ['Ctrl+PgUp', 'Cmd+Up', 'Backspace'], "Main", ""),
     ("cm_ChangeDirToRoot", "Change to root", ['Ctrl+\\'], "Main", ""),
     ("cm_DirHistory", "Show directory history", ['Alt+Down', 'Ctrl+Down'], "Main", ""),

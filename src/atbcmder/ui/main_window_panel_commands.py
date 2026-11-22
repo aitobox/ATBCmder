@@ -173,7 +173,11 @@ class PanelCommandsMixin:
         right_m.navigate_to(left_path)
 
     def cmd_EditPath(self) -> None:
-        if self.active_panel and hasattr(self.active_panel, "path_edit"):
+        if not self.active_panel:
+            return
+        if hasattr(self.active_panel, "start_edit_path"):
+            self.active_panel.start_edit_path()
+        elif hasattr(self.active_panel, "path_edit"):
             self.active_panel.path_edit.setFocus()
             self.active_panel.path_edit.selectAll()
 

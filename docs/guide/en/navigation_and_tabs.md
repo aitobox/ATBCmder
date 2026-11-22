@@ -250,6 +250,7 @@ For MacBook laptop users and Apple Magic Trackpad setups, ATBCmder natively reco
 - **Swipe Right**: Navigates **Forward** in folder history (`cm_ViewHistoryNext`).
 
 The gesture engine is engineered for seamless macOS ergonomics:
+
 - **Intelligent Debounce & Horizontal Dominance**: Distinguishes intentional horizontal history gestures from vertical list scrolling, completely ignoring momentum drift.
 - **Automatic Panel Focus**: Swiping over the inactive panel immediately shifts keyboard and operational focus to that panel before executing the history step, ensuring the intended side is navigated.
 - **Configurable Toggle**: Swipe navigation can be enabled or disabled in **Preferences** (`Cmd+,`) → **File Views** (`view.trackpad_swipe_navigation`, default: off).

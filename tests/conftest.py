@@ -518,13 +518,23 @@ def _cleanup_main_windows(_mock_qmessagebox):
             for sig in [
                 bridge.status_updated,
                 bridge.analyze_ready,
+                bridge.recent_items,
+                bridge.recent_removed,
+                bridge.recent_progress,
+                bridge.recent_finished,
+                bridge.recent_error,
+                bridge.clean_scan_ready,
                 bridge.clean_scan_completed,
                 bridge.clean_progress,
+                bridge.clean_result_ready,
                 bridge.clean_completed,
                 bridge.uninstall_apps_loaded,
                 bridge.uninstall_preview_ready,
                 bridge.uninstall_progress,
                 bridge.uninstall_completed,
+                bridge.error_occurred,
+                bridge.bridge_unavailable,
+                bridge.bridge_built,
             ]:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")

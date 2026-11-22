@@ -14,6 +14,8 @@ import logging
 import os
 from pathlib import Path
 from typing import Optional
+import warnings
+import weakref
 
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, QProcessEnvironment, QTimer, Signal
 
@@ -468,10 +470,28 @@ class AtbSysBridge(QObject):
         self._recent_paths.clear()
         proc = QProcess(self)
         self._recent_process = proc
-        proc.readyReadStandardOutput.connect(lambda: self._read_recent_stdout(proc))
-        proc.readyReadStandardError.connect(lambda: self._read_recent_stderr(proc))
-        proc.finished.connect(lambda code, status: self._recent_process_finished(proc, code, status))
-        proc.errorOccurred.connect(lambda error: self._recent_process_error(proc, error))
+        self_ref = weakref.ref(self)
+        proc_ref = weakref.ref(proc)
+        proc.readyReadStandardOutput.connect(
+            lambda: (b := self_ref()) is not None and (p := proc_ref()) is not None and b._read_recent_stdout(p)
+        )
+        proc.readyReadStandardError.connect(
+            lambda: (b := self_ref()) is not None and (p := proc_ref()) is not None and b._read_recent_stderr(p)
+        )
+        proc.finished.connect(
+            lambda code, status: (
+                (b := self_ref()) is not None
+                and (p := proc_ref()) is not None
+                and b._recent_process_finished(p, code, status)
+            )
+        )
+        proc.errorOccurred.connect(
+            lambda error: (
+                (b := self_ref()) is not None
+                and (p := proc_ref()) is not None
+                and b._recent_process_error(p, error)
+            )
+        )
         proc.start(str(binary), args)
         return True
 
@@ -489,10 +509,18 @@ class AtbSysBridge(QObject):
             self._stop_process(proc)
             return
         proc.terminate()
+        self_ref = weakref.ref(self)
+        proc_ref = weakref.ref(proc)
 
         def kill_if_needed() -> None:
-            if self._recent_process is proc and proc.state() != QProcess.ProcessState.NotRunning:
-                proc.kill()
+            bridge = self_ref()
+            target = proc_ref()
+            if bridge is not None and target is not None and bridge._recent_process is target:
+                try:
+                    if target.state() != QProcess.ProcessState.NotRunning:
+                        target.kill()
+                except (RuntimeError, ReferenceError):
+                    pass
 
         QTimer.singleShot(1000, self, kill_if_needed)
 
@@ -531,7 +559,12 @@ class AtbSysBridge(QObject):
         if b"\n" in self._recent_buffer:
             if not self._recent_drain_scheduled:
                 self._recent_drain_scheduled = True
-                QTimer.singleShot(0, self, lambda: self._drain_recent_data(generation))
+                self_ref = weakref.ref(self)
+                QTimer.singleShot(
+                    0,
+                    self,
+                    lambda: (b := self_ref()) is not None and b._drain_recent_data(generation),
+                )
         elif self._recent_exit is not None:
             self._finish_recent()
 
@@ -619,7 +652,7 @@ class AtbSysBridge(QObject):
         self._recent_generation += 1
         self._recent_paths.clear()
         if proc is not None:
-            proc.deleteLater()
+            self._stop_process(proc)
         self.recent_finished.emit(summary)
 
     # -------------------------------------------------------------------------
@@ -1116,31 +1149,32 @@ class AtbSysBridge(QObject):
         if proc is None:
             return
 
-        try:
-            proc.readyReadStandardOutput.disconnect()
-        except Exception:
-            pass  # signal may already be disconnected
-        try:
-            proc.readyReadStandardError.disconnect()
-        except Exception:
-            pass  # signal may already be disconnected
-        try:
-            proc.finished.disconnect()
-        except Exception:
-            pass  # signal may already be disconnected
-        try:
-            proc.errorOccurred.disconnect()
-        except Exception:
-            pass  # signal may already be disconnected
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            for sig in (
+                proc.readyReadStandardOutput,
+                proc.readyReadStandardError,
+                proc.finished,
+                proc.errorOccurred,
+            ):
+                try:
+                    sig.disconnect()
+                except Exception:
+                    pass  # signal may already be disconnected
 
         if proc.state() == QProcess.ProcessState.NotRunning:
             proc.deleteLater()
             return
 
-        def _kill_if_running():
+        proc_ref = weakref.ref(proc)
+
+        def _kill_if_running() -> None:
+            target = proc_ref()
+            if target is None:
+                return
             try:
-                if proc.state() != QProcess.ProcessState.NotRunning:
-                    proc.kill()
+                if target.state() != QProcess.ProcessState.NotRunning:
+                    target.kill()
             except (RuntimeError, ReferenceError):
                 pass
 

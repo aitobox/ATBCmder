@@ -517,3 +517,43 @@ def test_recent_minimum_size_real_bridge(qapp, qtbot, tmp_path, recent_binary):
         assert completed[0].files == 1 and completed[0].folders == 1
     finally:
         bridge.stop_all()
+
+
+def test_recent_deferred_delete_after_bridge_scope_exit(qapp):
+    import gc
+    import weakref
+    from unittest.mock import patch
+    from PySide6.QtCore import QEventLoop, QTimer
+    from atbcmder.core.atbsys.recent import RecentQuery, RecentSummary
+
+    completed = []
+
+    def run_in_local_scope() -> tuple[weakref.ref[AtbSysBridge], weakref.ref[QProcess]]:
+        bridge = AtbSysBridge(binary_path=Path(sys.executable))
+        bridge.recent_finished.connect(completed.append)
+        query = RecentQuery(
+            os.path.abspath(os.sep),
+            datetime(2020, 1, 1, tzinfo=timezone.utc),
+            datetime.now(timezone.utc),
+        )
+        with patch.object(QProcess, "start", return_value=None):
+            assert bridge.run_recent(query)
+        proc = bridge._recent_process
+        assert proc is not None
+        loop = QEventLoop()
+
+        def finish_on_quit() -> None:
+            loop.quit()
+            bridge._recent_summary = RecentSummary()
+            bridge._recent_process_finished(proc, 0, QProcess.ExitStatus.NormalExit)
+
+        QTimer.singleShot(0, finish_on_quit)
+        loop.exec()
+        return weakref.ref(bridge), weakref.ref(proc)
+
+    bridge_ref, proc_ref = run_in_local_scope()
+    gc.collect()
+    qapp.processEvents()
+    assert len(completed) == 1
+    assert bridge_ref() is None
+    assert proc_ref() is None

@@ -2994,7 +2994,7 @@ msgstr ""
 msgid "Command history entries:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:547
+#: src/atbcmder/ui/main_window_navigation.py:554
 msgid "Command placed in Terminal. Press Return to run it."
 msgstr ""
 
@@ -5722,7 +5722,7 @@ msgid "Error Reading File"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_navigation.py:495
-#: src/atbcmder/ui/main_window_navigation.py:558
+#: src/atbcmder/ui/main_window_navigation.py:565
 msgid "Error Running Command"
 msgstr ""
 
@@ -6232,7 +6232,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:545
+#: src/atbcmder/ui/main_window_navigation.py:546
 msgid "Failed to launch terminal"
 msgstr ""
 
@@ -10963,7 +10963,7 @@ msgstr ""
 msgid "Press '/' to activate command mode."
 msgstr ""
 
-#: src/atbcmder/platform/terminal.py:213
+#: src/atbcmder/platform/terminal.py:305
 msgid "Press Up Arrow, then Return, to run the command."
 msgstr ""
 
@@ -15183,6 +15183,10 @@ msgstr ""
 msgid "Terminal configuration"
 msgstr ""
 
+#: src/atbcmder/ui/main_window_navigation.py:548
+msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
+msgstr ""
+
 #: src/atbcmder/ui/terminal_widget.py:82
 #: src/atbcmder/ui/terminal_widget.py:163
 msgid "Terminal:"
@@ -17098,7 +17102,7 @@ msgstr ""
 msgid "bzip2 path:"
 msgstr ""
 
-#: src/atbcmder/ui/main_window_navigation.py:526
+#: src/atbcmder/ui/main_window_navigation.py:527
 msgid "cd: directory not found: %s"
 msgstr ""
 

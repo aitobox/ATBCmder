@@ -20,14 +20,36 @@ from atbcmder.ui.system_tools.uninstall_panel import UninstallPanel
 
 
 def test_terminal_bypasses_applescript_in_sandbox():
-    """Verify terminal launcher uses temp script directly under sandbox, avoiding AppleScript."""
-    with patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
-         patch("atbcmder.platform.terminal._open_terminal_macos_tempscript", return_value=True) as mock_temp, \
+    """Verify terminal launcher uses clipboard + directory open under sandbox, avoiding AppleScript and .sh scripts."""
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal._open_terminal_macos_sandbox_clipboard", return_value=True) as mock_sandbox, \
+         patch("atbcmder.platform.terminal._open_terminal_macos_tempscript") as mock_temp, \
          patch("subprocess.Popen") as mock_popen:
         ok = _open_terminal_macos("ls -la", "/tmp", "")
         assert ok is True
-        mock_temp.assert_called_once_with("ls -la", "/tmp", "Terminal")
+        mock_sandbox.assert_called_once_with("ls -la", "/tmp", "Terminal")
+        mock_temp.assert_not_called()
         mock_popen.assert_not_called()
+
+
+def test_sandbox_prefill_uses_directory_not_script(tmp_path):
+    """Verify sandboxed pre-fill opens the resolved directory directly instead of passing a .sh script."""
+    from atbcmder.platform.terminal import open_terminal_and_run
+
+    mock_proc = MagicMock()
+    mock_proc.returncode = 0
+    mock_proc.communicate.return_value = (b"", b"")
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=True) as mock_copy, \
+         patch("atbcmder.platform.terminal.build_prefill_launcher") as mock_build, \
+         patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+        ok = open_terminal_and_run("ls -la", str(tmp_path), "", auto_execute=False)
+    assert ok is True
+    mock_build.assert_not_called()
+    mock_copy.assert_called_once_with("ls -la")
+    assert mock_popen.call_args[0][0] == ["/usr/bin/open", "-a", "Terminal", str(tmp_path)]
 
 
 def test_elevation_disabled_in_sandbox():

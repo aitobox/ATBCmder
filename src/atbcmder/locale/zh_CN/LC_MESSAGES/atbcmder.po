@@ -15055,3 +15055,7 @@ msgstr "将路径栏切换为文本输入模式，支持输入或粘贴完整路
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
 msgstr "不支持的路径协议：%s"
+
+#: src/atbcmder/ui/main_window_navigation.py:548
+msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
+msgstr "已打开终端并复制命令，请按 ⌘V 粘贴后按回车键执行。"

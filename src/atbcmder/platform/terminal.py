@@ -151,6 +151,95 @@ def resolve_terminal_auto_execute(value: object = None) -> bool:
     return parse_auto_execute(value, is_sandboxed(), sys.platform)
 
 
+def uses_sandbox_terminal_clipboard() -> bool:
+    """Return True when macOS App Sandbox requires directory-open + clipboard handoff."""
+    return sys.platform == "darwin" and is_sandboxed()
+
+
+def _copy_text_to_clipboard(text: str) -> bool:
+    """Copy command text verbatim to the system clipboard."""
+    try:
+        from PySide6.QtCore import QThread
+        from PySide6.QtWidgets import QApplication
+
+        app = QApplication.instance()
+        if app is not None and QThread.currentThread() == app.thread():
+            clipboard = app.clipboard()
+            if clipboard is not None:
+                clipboard.setText(text)
+                return True
+    except Exception as exc:
+        logger.debug("Qt clipboard unavailable (%s); trying platform fallback.", exc)
+
+    if sys.platform == "darwin":
+        try:
+            proc = subprocess.run(
+                ["/usr/bin/pbcopy"],
+                input=text.encode("utf-8"),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=3,
+                check=False,
+            )
+            if proc.returncode == 0:
+                return True
+            stderr_raw = getattr(proc, "stderr", b"")
+            stderr = (
+                stderr_raw.decode(errors="replace").strip()
+                if isinstance(stderr_raw, bytes)
+                else str(stderr_raw or "")
+            )
+            logger.warning("pbcopy exited with code %s (%s).", proc.returncode, stderr)
+            return False
+        except Exception as exc:
+            logger.error("Failed to copy terminal command via pbcopy: %s", exc)
+            return False
+
+    return False
+
+
+def _run_macos_open(args: list[str], timeout: float = 5.0) -> bool:
+    """Run ``/usr/bin/open`` and verify it did not fail immediately."""
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        res = proc.communicate(timeout=timeout) if hasattr(proc, "communicate") else None
+        stderr = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else b""
+        if proc.returncode == 0 or not isinstance(proc.returncode, int):
+            return True
+        logger.warning(
+            "macOS open %r exited with code %s (%s).",
+            args,
+            proc.returncode,
+            stderr.decode(errors="replace").strip() if isinstance(stderr, bytes) else str(stderr),
+        )
+        return False
+    except subprocess.TimeoutExpired:
+        logger.warning("macOS open timed out for %r; assuming launch in progress.", args)
+        return True
+
+
+def _open_terminal_macos_sandbox_clipboard(
+    command: str,
+    work_dir: str,
+    terminal_app: str,
+) -> bool:
+    """Copy command to clipboard and open terminal at work_dir (App Sandbox safe)."""
+    if not _copy_text_to_clipboard(command):
+        logger.error("Aborting sandboxed terminal launch because clipboard copy failed.")
+        return False
+
+    app = terminal_app.strip() or "Terminal"
+    target_dir = work_dir.strip() if work_dir else ""
+    if not target_dir or not os.path.isdir(target_dir):
+        fallback_home = real_home()
+        target_dir = fallback_home if fallback_home and os.path.isdir(fallback_home) else ""
+
+    open_args = ["/usr/bin/open", "-a", app]
+    if target_dir:
+        open_args.append(target_dir)
+    return _run_macos_open(open_args)
+
+
 def open_terminal_and_run(
     command: str,
     work_dir: str = "",
@@ -199,6 +288,9 @@ def open_terminal_and_run(
 def _open_terminal_prefilled(command: str, work_dir: str, terminal_app: str) -> bool:
     """Open a terminal at work_dir with command typed on the prompt, not executed."""
     app = terminal_app.strip()
+    if uses_sandbox_terminal_clipboard():
+        return _open_terminal_macos_sandbox_clipboard(command, work_dir, app)
+
     if sys.platform == "win32":
         # cmd.exe cannot pre-fill its input line: open it at work_dir only,
         # so nothing runs without the user typing it.
@@ -214,8 +306,10 @@ def _open_terminal_prefilled(command: str, work_dir: str, terminal_app: str) -> 
     launcher = build_prefill_launcher(command, work_dir, hint)
     try:
         if sys.platform == "darwin":
-            # /usr/bin/open needs no AppleEvents, so it is safe inside the App Sandbox.
-            subprocess.Popen(["/usr/bin/open", "-a", app or "Terminal", launcher])
+            # /usr/bin/open needs no AppleEvents; verify exit status so failures clean up.
+            if not _run_macos_open(["/usr/bin/open", "-a", app or "Terminal", launcher]):
+                shutil.rmtree(os.path.dirname(launcher), ignore_errors=True)
+                return False
         else:
             term = app or os.environ.get("TERMINAL") or "x-terminal-emulator"
             subprocess.Popen([term, "-e", "bash", launcher], cwd=work_dir or None)
@@ -234,11 +328,12 @@ def _open_terminal_macos(command: str, work_dir: str, terminal_app: str) -> bool
     """
     app = terminal_app.strip()
 
-    # Under macOS App Sandbox, cross-process AppleEvents (osascript) targeting
-    # other applications trigger kernel deny(1) appleevent-destination logs.
-    # Directly use the sandboxed temp-script approach via /usr/bin/open.
+    # Under macOS App Sandbox, neither cross-process AppleEvents (osascript) nor
+    # temp .sh scripts work: LaunchServices rejects .sh with kLSAppDoesNotClaimTypeErr
+    # (-10820) and sandboxed files inherit com.apple.quarantine. Copy the command
+    # to the clipboard and open the resolved directory directly instead.
     if is_sandboxed():
-        return _open_terminal_macos_tempscript(command, work_dir, app or "Terminal")
+        return _open_terminal_macos_sandbox_clipboard(command, work_dir, app or "Terminal")
 
     script_to_run = f"cd {shlex.quote(work_dir)} && {command}" if work_dir else command
     app_lower = app.lower() if app else ""
@@ -348,6 +443,7 @@ def _open_terminal_macos_tempscript(command: str, work_dir: str, app_name: str) 
     This method never requires macOS Automation permission, making it a safe
     fallback when the AppleScript approach is denied.
     """
+    script_path = ""
     try:
         fd, script_path = tempfile.mkstemp(prefix="atbcmder-", suffix=".sh")
         lines = [
@@ -368,9 +464,19 @@ def _open_terminal_macos_tempscript(command: str, work_dir: str, app_name: str) 
         os.chmod(script_path, 0o755)
 
         # open -a Terminal <script> works without Automation permission
-        subprocess.Popen(["/usr/bin/open", "-a", app_name, script_path])
+        if not _run_macos_open(["/usr/bin/open", "-a", app_name, script_path]):
+            try:
+                os.unlink(script_path)
+            except OSError:
+                pass
+            return False
         return True
     except Exception as e:
+        if script_path:
+            try:
+                os.unlink(script_path)
+            except OSError:
+                pass
         logger.error("Temp-script terminal fallback failed: %s", e)
         return False
 

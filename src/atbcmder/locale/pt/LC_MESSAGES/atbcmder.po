@@ -15569,3 +15569,9 @@ msgstr ""
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
 msgstr ""
+
+#: src/atbcmder/ui/main_window_navigation.py:548
+msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
+msgstr ""
+"Terminal aberto e comando copiado. Prima ⌘V e depois Return para"
+" o executar."

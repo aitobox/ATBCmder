@@ -502,6 +502,7 @@ class NavigationMixin:
             open_terminal_and_run,
             resolve_terminal_auto_execute,
             resolve_terminal_cwd,
+            uses_sandbox_terminal_clipboard,
         )
         is_cd_only, cd_target = _looks_like_cd_only(cmd)
         if is_cd_only:
@@ -543,6 +544,12 @@ class NavigationMixin:
             ok = open_terminal_and_run(cmd, cwd, terminal_tool, auto_execute=auto_execute)
             if not ok:
                 self._show_panel_message(tr("Failed to launch terminal"), 4000)
+            elif uses_sandbox_terminal_clipboard():
+                clipboard_msg = tr("Terminal opened and command copied. Press ⌘V, then Return to run it.")
+                # Keep any VFS working-directory hint visible alongside it.
+                self._show_panel_message(
+                    f"{hint_msg} {clipboard_msg}" if hint_msg else clipboard_msg, 5000
+                )
             elif not auto_execute:
                 prefill_msg = tr("Command placed in Terminal. Press Return to run it.")
                 # Keep any VFS working-directory hint visible alongside it.

@@ -355,7 +355,9 @@ def test_build_prefill_launcher_contents(tmp_path):
 
 
 def test_prefill_macos_sandbox_uses_open_not_osascript():
+    """On non-sandboxed macOS, pre-fill launches launcher script via /usr/bin/open without osascript."""
     with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
          patch("atbcmder.platform.terminal.build_prefill_launcher", return_value="/tmp/x/launch.sh") as mock_build, \
          patch("subprocess.Popen") as mock_popen:
         assert open_terminal_and_run("ls -la", "/tmp/a b", "", auto_execute=False) is True
@@ -368,6 +370,7 @@ def test_prefill_macos_sandbox_uses_open_not_osascript():
 
 def test_prefill_macos_custom_app():
     with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
          patch("atbcmder.platform.terminal.build_prefill_launcher", return_value="/tmp/x/launch.sh"), \
          patch("subprocess.Popen") as mock_popen:
         open_terminal_and_run("ls", "/tmp", "iTerm", auto_execute=False)
@@ -392,6 +395,7 @@ def test_prefill_windows_never_runs_command():
 
 def test_prefill_launcher_failure_returns_false():
     with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
          patch("atbcmder.platform.terminal.build_prefill_launcher", side_effect=OSError("disk full")), \
          patch("subprocess.Popen") as mock_popen:
         assert open_terminal_and_run("ls", "/tmp", "", auto_execute=False) is False
@@ -474,7 +478,143 @@ def test_prefill_cleans_temp_dir_when_launch_fails(tmp_path):
     launcher = launcher_dir / "launch.sh"
     launcher.write_text("")
     with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
          patch("atbcmder.platform.terminal.build_prefill_launcher", return_value=str(launcher)), \
          patch("subprocess.Popen", side_effect=FileNotFoundError("open")):
         assert open_terminal_and_run("ls", "/tmp", "", auto_execute=False) is False
     assert not launcher_dir.exists()
+
+
+def test_sandbox_macos_prefill_copies_clipboard_and_opens_directory(tmp_path):
+    mock_proc = MagicMock()
+    mock_proc.returncode = 0
+    mock_proc.communicate.return_value = (b"", b"")
+    cmd = "echo '$HOME' 中文"
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=True) as mock_copy, \
+         patch("atbcmder.platform.terminal.build_prefill_launcher") as mock_build, \
+         patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+        ok = open_terminal_and_run(cmd, str(tmp_path), "", auto_execute=False)
+    assert ok is True
+    mock_copy.assert_called_once_with(cmd)
+    mock_build.assert_not_called()
+    assert mock_popen.call_args[0][0] == ["/usr/bin/open", "-a", "Terminal", str(tmp_path)]
+    assert all("osascript" not in str(c) for c in mock_popen.call_args_list)
+
+
+def test_sandbox_macos_custom_terminal_app(tmp_path):
+    mock_proc = MagicMock()
+    mock_proc.returncode = 0
+    mock_proc.communicate.return_value = (b"", b"")
+    for app_name in ("iTerm", "Ghostty"):
+        with patch("sys.platform", "darwin"), \
+             patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+             patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=True), \
+             patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+            assert open_terminal_and_run("git status", str(tmp_path), app_name, auto_execute=False) is True
+        assert mock_popen.call_args[0][0] == ["/usr/bin/open", "-a", app_name, str(tmp_path)]
+
+
+def test_sandbox_macos_empty_or_missing_work_dir_falls_back_to_real_home(tmp_path):
+    home_dir = tmp_path / "real_home"
+    home_dir.mkdir()
+    missing_dir = str(tmp_path / "does_not_exist")
+    mock_proc = MagicMock()
+    mock_proc.returncode = 0
+    mock_proc.communicate.return_value = (b"", b"")
+    for bad_cwd in ("", "   ", missing_dir):
+        with patch("sys.platform", "darwin"), \
+             patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+             patch("atbcmder.platform.terminal.real_home", return_value=str(home_dir)), \
+             patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=True), \
+             patch("subprocess.Popen", return_value=mock_proc) as mock_popen:
+            assert open_terminal_and_run("ls", bad_cwd, "", auto_execute=False) is True
+        args = mock_popen.call_args[0][0]
+        assert args == ["/usr/bin/open", "-a", "Terminal", str(home_dir)]
+        assert "" not in args
+
+
+def test_sandbox_macos_clipboard_failure_aborts_launch(tmp_path):
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=False), \
+         patch("subprocess.Popen") as mock_popen:
+        assert open_terminal_and_run("ls", str(tmp_path), "", auto_execute=False) is False
+    mock_popen.assert_not_called()
+
+
+def test_sandbox_macos_open_nonzero_exit_returns_false(tmp_path):
+    mock_proc = MagicMock()
+    mock_proc.returncode = 1
+    mock_proc.communicate.return_value = (b"", b"kLSAppDoesNotClaimTypeErr (-10820)")
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=True), \
+         patch("atbcmder.platform.terminal._copy_text_to_clipboard", return_value=True), \
+         patch("subprocess.Popen", return_value=mock_proc):
+        assert open_terminal_and_run("ls", str(tmp_path), "", auto_execute=False) is False
+
+
+def test_prefill_cleans_temp_dir_when_open_exits_nonzero(tmp_path):
+    from atbcmder.platform.terminal import _open_terminal_prefilled
+
+    launcher_dir = tmp_path / "prefill"
+    launcher_dir.mkdir()
+    launcher = launcher_dir / "launch.sh"
+    launcher.write_text("")
+    mock_proc = MagicMock()
+    mock_proc.returncode = 1
+    mock_proc.communicate.return_value = (b"", b"open failed")
+    with patch("sys.platform", "darwin"), \
+         patch("atbcmder.platform.terminal.is_sandboxed", return_value=False), \
+         patch("atbcmder.platform.terminal.build_prefill_launcher", return_value=str(launcher)), \
+         patch("subprocess.Popen", return_value=mock_proc):
+        assert _open_terminal_prefilled("ls", str(tmp_path), "") is False
+    assert not launcher_dir.exists()
+
+
+def test_tempscript_cleans_script_when_open_exits_nonzero(tmp_path):
+    script_path = str(tmp_path / "atbcmder-fail.sh")
+    real_fd = os.open(script_path, os.O_WRONLY | os.O_CREAT, 0o600)
+    mock_proc = MagicMock()
+    mock_proc.returncode = 1
+    mock_proc.communicate.return_value = (b"", b"open failed")
+    with patch("tempfile.mkstemp", return_value=(real_fd, script_path)), \
+         patch("subprocess.Popen", return_value=mock_proc):
+        assert _open_terminal_macos_tempscript("ls", str(tmp_path), "Terminal") is False
+    assert not os.path.exists(script_path)
+
+
+def test_copy_text_to_clipboard_pbcopy_fallback():
+    from atbcmder.platform.terminal import _copy_text_to_clipboard
+
+    ok_proc = MagicMock(returncode=0, stderr=b"")
+    fail_proc = MagicMock(returncode=1, stderr=b"pasteboard unavailable")
+    with patch("sys.platform", "darwin"), \
+         patch("PySide6.QtWidgets.QApplication.instance", return_value=None), \
+         patch("subprocess.run", return_value=ok_proc) as mock_run:
+        assert _copy_text_to_clipboard("ls -la 中文") is True
+        assert mock_run.call_args[0][0] == ["/usr/bin/pbcopy"]
+        assert mock_run.call_args.kwargs["input"] == "ls -la 中文".encode("utf-8")
+
+    with patch("sys.platform", "darwin"), \
+         patch("PySide6.QtWidgets.QApplication.instance", return_value=None), \
+         patch("subprocess.run", return_value=fail_proc):
+        assert _copy_text_to_clipboard("ls -la") is False
+
+
+def test_copy_text_to_clipboard_worker_thread_uses_pbcopy():
+    from atbcmder.platform.terminal import _copy_text_to_clipboard
+
+    fake_app = MagicMock()
+    fake_app.thread.return_value = object()
+    worker_thread = object()
+    ok_proc = MagicMock(returncode=0, stderr=b"")
+    with patch("sys.platform", "darwin"), \
+         patch("PySide6.QtWidgets.QApplication.instance", return_value=fake_app), \
+         patch("PySide6.QtCore.QThread.currentThread", return_value=worker_thread), \
+         patch("subprocess.run", return_value=ok_proc) as mock_run:
+        assert _copy_text_to_clipboard("pwd") is True
+    fake_app.clipboard.assert_not_called()
+    assert mock_run.call_args[0][0] == ["/usr/bin/pbcopy"]
+    assert mock_run.call_args.kwargs["input"] == b"pwd"

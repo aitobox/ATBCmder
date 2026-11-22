@@ -14989,3 +14989,13 @@ msgstr "含保留項目"
 #: src/atbcmder/ui/system_tools/application_clean_view.py:37
 msgid "Too many files"
 msgstr "檔案數量過多"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "目前使用者程序"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
+msgid "Current user processes (App Sandbox)"
+msgstr "目前使用者程序（App Sandbox）"

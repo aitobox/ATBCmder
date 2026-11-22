@@ -15758,3 +15758,13 @@ msgstr "Κάποια στοιχεία διατηρήθηκαν"
 #: src/atbcmder/ui/system_tools/application_clean_view.py:37
 msgid "Too many files"
 msgstr "Πάρα πολλά αρχεία"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "Διαδικασίες τρέχοντος χρήστη"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
+msgid "Current user processes (App Sandbox)"
+msgstr "Διαδικασίες τρέχοντος χρήστη (App Sandbox)"

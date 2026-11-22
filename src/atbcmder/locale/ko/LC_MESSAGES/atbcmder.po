@@ -15131,3 +15131,13 @@ msgstr "유지된 항목 있음"
 #: src/atbcmder/ui/system_tools/application_clean_view.py:37
 msgid "Too many files"
 msgstr "파일이 너무 많음"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "현재 사용자 프로세스"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
+msgid "Current user processes (App Sandbox)"
+msgstr "현재 사용자 프로세스 (App Sandbox)"

@@ -15524,3 +15524,13 @@ msgstr "Noen elementer beholdt"
 #: src/atbcmder/ui/system_tools/application_clean_view.py:37
 msgid "Too many files"
 msgstr "For mange filer"
+
+#: src/atbcmder/ui/system_tools/status_popup.py:215
+#: src/atbcmder/ui/system_tools/status_popup.py:430
+msgid "Current user processes"
+msgstr "Gjeldende brukers prosesser"
+
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
+msgid "Current user processes (App Sandbox)"
+msgstr "Gjeldende brukers prosesser (App Sandbox)"

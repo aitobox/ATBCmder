@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import DiskInfo, ProcessInfo, StatusSnapshot
+from atbcmder.platform.macos_sandbox import is_sandboxed
 
 logger = logging.getLogger(__name__)
 
@@ -203,11 +204,19 @@ class StatusPopup(QWidget):
         card_layout.addWidget(sep2)
 
         # 6. Top Processes Section
+        proc_header_row = QHBoxLayout()
+        proc_header_row.setContentsMargins(0, 0, 0, 0)
         self.proc_title_label = QLabel(tr("Top Processes"))
         proc_font = self.proc_title_label.font()
         proc_font.setBold(True)
         self.proc_title_label.setFont(proc_font)
-        card_layout.addWidget(self.proc_title_label)
+        proc_header_row.addWidget(self.proc_title_label)
+        proc_header_row.addStretch()
+        self.proc_scope_label = QLabel(tr("Current user processes"))
+        self.proc_scope_label.setStyleSheet("color: gray; font-size: 11px;")
+        self.proc_scope_label.setVisible(is_sandboxed())
+        proc_header_row.addWidget(self.proc_scope_label)
+        card_layout.addLayout(proc_header_row)
 
         self.proc_table = QTableWidget(0, 4)
         self.proc_table.setHorizontalHeaderLabels([
@@ -418,6 +427,7 @@ class StatusPopup(QWidget):
         """Update translated text when application locale changes."""
         self.header_title.setText(tr("System Overview"))
         self.proc_title_label.setText(tr("Top Processes"))
+        self.proc_scope_label.setText(tr("Current user processes"))
         self.proc_table.setHorizontalHeaderLabels([
             tr("PID"),
             tr("Name"),

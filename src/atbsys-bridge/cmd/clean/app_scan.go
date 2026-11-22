@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -27,9 +28,10 @@ type CleanItem struct {
 	CategoryID  string           `json:"category_id"`
 	Kind        string           `json:"kind"`
 	Path        string           `json:"path"`
-	SizeBytes   int64            `json:"size_bytes"`
-	SizeKnown   bool             `json:"size_known"`
-	Items       int              `json:"items"`
+	SizeBytes       int64            `json:"size_bytes"`
+	SizeKnown       bool             `json:"size_known"`
+	SizeApproximate bool             `json:"size_approximate,omitempty"`
+	Items           int              `json:"items"`
 	Eligibility string           `json:"eligibility"`
 	ReasonCode  string           `json:"reason_code"`
 	Risk        string           `json:"risk"`
@@ -269,7 +271,7 @@ func scanCleanableWithProbe(homeDir string, read processReader, handles handleRe
 		if candidate.issue != "" {
 			item.ReasonCode = candidate.issue
 			result.Items = append(result.Items, item)
-			if candidate.issue != "protected" {
+			if candidate.issue == "unavailable" || candidate.issue == "scan_incomplete" {
 				result.ScanStatus = "partial"
 			}
 			continue
@@ -300,9 +302,10 @@ func scanCleanableWithProbe(homeDir string, read processReader, handles handleRe
 		}
 		if err := check(); err != nil {
 			item.ReasonCode = cleanupReason(err)
-			if item.ReasonCode == "scan_incomplete" || item.ReasonCode == "unavailable" {
+			if item.ReasonCode == "scan_incomplete" || item.ReasonCode == "too_many_files" || item.ReasonCode == "unavailable" {
 				result.ScanStatus = "partial"
 			}
+			measureKeptItem(ctx, &item, snapshot)
 			result.Items = append(result.Items, item)
 			continue
 		}
@@ -321,6 +324,11 @@ func scanCleanableWithProbe(homeDir string, read processReader, handles handleRe
 		}
 		if !measureOK || snapshot.Validate() != nil {
 			item.ReasonCode = "changed"
+			item.Allocations = map[string]int64{}
+			measureKeptItem(ctx, &item, snapshot)
+			if item.SizeKnown {
+				item.SizeApproximate = true
+			}
 			result.Items = append(result.Items, item)
 			continue
 		}
@@ -331,6 +339,7 @@ func scanCleanableWithProbe(homeDir string, read processReader, handles handleRe
 		encoded, _ := json.Marshal(snapshot)
 		if len(plan.Candidates) >= 512 || len(encoded) > 24<<20-planBytes {
 			item.Eligibility, item.Selected, item.ReasonCode = "kept", false, "scan_incomplete"
+			item.Allocations = map[string]int64{}
 			result.ScanStatus = "partial"
 			result.Items = append(result.Items, item)
 			continue
@@ -381,6 +390,95 @@ func scanCleanableWithProbe(homeDir string, read processReader, handles handleRe
 	}
 	return result, nil
 }
+var (
+	keptMeasureMaxNodes = 200_000
+	keptMeasureTimeout  = 1500 * time.Millisecond
+)
+
+func measureKeptItem(ctx context.Context, item *CleanItem, snapshot *safety.Snapshot) {
+	item.Allocations = map[string]int64{}
+	if snapshot != nil {
+		counter := diskusage.NewCounter()
+		var total int64
+		approximate := false
+		for _, node := range snapshot.Nodes {
+			if os.FileMode(node.Mode).IsDir() {
+				continue
+			}
+			info, err := os.Lstat(node.Path)
+			if err != nil {
+				approximate = true
+				continue
+			}
+			total += counter.Measure(node.Path, info)
+		}
+		item.SizeBytes = total
+		item.Items = len(snapshot.Nodes)
+		item.SizeKnown = true
+		item.SizeApproximate = approximate
+		return
+	}
+	if ctx.Err() != nil {
+		return
+	}
+	if err := safety.ValidateNoLinks(item.Path); err != nil {
+		return
+	}
+	info, err := os.Lstat(item.Path)
+	if err != nil || info.Mode()&os.ModeSymlink != 0 {
+		return
+	}
+	if !info.IsDir() {
+		item.SizeBytes = diskusage.AllocatedBytes(info)
+		item.Items = 1
+		item.SizeKnown = true
+		item.SizeApproximate = false
+		return
+	}
+	walkCtx, cancel := context.WithTimeout(ctx, keptMeasureTimeout)
+	defer cancel()
+	counter := diskusage.NewCounter()
+	var total int64
+	visited := 0
+	approximate := false
+	rootFailed := false
+	_ = filepath.WalkDir(item.Path, func(cur string, d fs.DirEntry, walkErr error) error {
+		if walkCtx.Err() != nil || visited >= keptMeasureMaxNodes {
+			approximate = true
+			return fs.SkipAll
+		}
+		if walkErr != nil {
+			if cur == item.Path {
+				rootFailed = true
+				return fs.SkipAll
+			}
+			approximate = true
+			return nil
+		}
+		if d.Type()&os.ModeSymlink != 0 {
+			return nil
+		}
+		visited++
+		if d.IsDir() {
+			return nil
+		}
+		entryInfo, err := d.Info()
+		if err != nil {
+			approximate = true
+			return nil
+		}
+		total += counter.Measure(cur, entryInfo)
+		return nil
+	})
+	if rootFailed {
+		return
+	}
+	item.SizeBytes = total
+	item.Items = visited
+	item.SizeKnown = true
+	item.SizeApproximate = approximate
+}
+
 func cleanupReason(err error) string {
 	text := err.Error()
 	switch {
@@ -388,13 +486,25 @@ func cleanupReason(err error) string {
 		return "app_running"
 	case text == "app_unknown":
 		return "app_unknown"
-	case errors.Is(err, context.DeadlineExceeded) || strings.Contains(text, "traversal limit"):
+	case errors.Is(err, context.DeadlineExceeded):
 		return "scan_incomplete"
+	case strings.Contains(text, "traversal limit"):
+		return "too_many_files"
 	case strings.Contains(text, "whitelist"):
 		return "whitelisted"
 	case strings.Contains(text, "changed"):
 		return "changed"
-	case strings.Contains(text, "permission") || strings.Contains(text, "unwritable") || strings.Contains(text, "unavailable") || strings.Contains(text, "cannot inspect"):
+	case strings.Contains(text, "database family") || strings.Contains(text, "SQLite family"):
+		return "contains_database"
+	case strings.Contains(text, "open-handle state is active"):
+		return "in_use"
+	case strings.Contains(text, "open-handle state is unknown") || strings.Contains(text, "open-handle probe unavailable"):
+		return "handle_unknown"
+	case strings.Contains(text, "symbolic link"):
+		return "contains_symlink"
+	case strings.Contains(text, "unwritable"):
+		return "unwritable"
+	case strings.Contains(text, "permission") || strings.Contains(text, "unavailable") || strings.Contains(text, "cannot inspect") || strings.Contains(text, "cannot be inspected"):
 		return "unavailable"
 	default:
 		return "protected"

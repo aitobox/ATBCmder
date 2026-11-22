@@ -15512,12 +15512,70 @@ msgstr ""
 "Терминал је отворен и наредба је копирана. Притисните ⌘V, па Ret"
 "urn да је извршите."
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "+%1 задржано"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr "Приближна величина (делимичан преглед или нечитљиве подфасцикле)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "Није могуће проверити да ли се користи"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "Садржи базу података"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "Садржи симболичку везу"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "Користи га процес"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "Задржано: %1 (није укључено у чишћење)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "Нема дозволе за писање"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "За чишћење: %1\nЗадржано: %2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr ""
+"Преглед завршен (%1 ставка/е није било могуће у потпуности прове"
+"рити). Изаберите ставке за чишћење."
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr ""
+"Преглед непотпун (достигнуто ограничење). Изаберите доступне ста"
+"вке за чишћење."
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "Неке ставке су задржане"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "Превише датотека"
+
 #: src/atbcmder/ui/system_tools/status_popup.py:215
 #: src/atbcmder/ui/system_tools/status_popup.py:430
 msgid "Current user processes"
 msgstr "Процеси тренутног корисника"
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:968
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Процеси тренутног корисника (App Sandbox)"

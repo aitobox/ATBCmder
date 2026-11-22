@@ -14936,12 +14936,66 @@ msgstr "不支援的路徑協定：%s"
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr "已開啟終端機並複製指令，請按 ⌘V 貼上後按 Return 鍵執行。"
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "另有 %1 保留"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr "估算大小（部分掃描或存在無權限子資料夾）"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "無法確認是否佔用"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "包含資料庫"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "包含符號連結"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "正被程序佔用"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "已保留：%1（不參與清理）"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "無寫入權限"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "可清理：%1\n已保留：%2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr "掃描完成（%1 項未能完整驗證），請選擇要清理的項目。"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr "掃描受限未能完全完成，請選擇目前可清理的項目。"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "含保留項目"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "檔案數量過多"
+
 #: src/atbcmder/ui/system_tools/status_popup.py:215
 #: src/atbcmder/ui/system_tools/status_popup.py:430
 msgid "Current user processes"
 msgstr "目前使用者程序"
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:968
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "目前使用者程序（App Sandbox）"

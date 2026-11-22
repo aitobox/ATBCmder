@@ -15630,12 +15630,70 @@ msgstr ""
 "S'ha obert el terminal i s'ha copiat l'ordre. Premeu ⌘V i despré"
 "s Retorn per executar-la."
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "+%1 conservats"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr "Mida aproximada (escaneig parcial o subcarpetes il·legibles)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "No es pot verificar si està en ús"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "Conté una base de dades"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "Conté un enllaç simbòlic"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "En ús per un procés"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "Conservat: %1 (exclòs de la neteja)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "Sense permís d’escriptura"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "Recuperable: %1\nConservat: %2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr ""
+"Escaneig completat (%1 element(s) no s’han pogut verificar del t"
+"ot). Seleccioneu els elements per netejar."
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr ""
+"Escaneig incomplet (límit assolit). Seleccioneu els elements dis"
+"ponibles per netejar."
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "Alguns elements conservats"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "Massa fitxers"
+
 #: src/atbcmder/ui/system_tools/status_popup.py:215
 #: src/atbcmder/ui/system_tools/status_popup.py:430
 msgid "Current user processes"
 msgstr "Processos de l'usuari actual"
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:968
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Processos de l'usuari actual (App Sandbox)"

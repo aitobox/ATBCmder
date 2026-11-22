@@ -15613,12 +15613,70 @@ msgstr ""
 "Терминалът е отворен и командата е копирана. Натиснете ⌘V, след "
 "това Return, за да я изпълните."
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "+%1 запазени"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr "Приблизителен размер (частично сканиране или нечетими подпапки)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "Не може да се провери дали се използва"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "Съдържа база данни"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "Съдържа символна връзка"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "Използва се от процес"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "Запазено: %1 (не се почиства)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "Няма права за запис"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "За почистване: %1\nЗапазено: %2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr ""
+"Сканирането завърши (%1 елемент(а) не можаха да бъдат напълно пр"
+"оверени). Изберете елементи за почистване."
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr ""
+"Сканирането е непълно (достигнат лимит). Изберете наличните елем"
+"енти за почистване."
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "Има запазени елементи"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "Твърде много файлове"
+
 #: src/atbcmder/ui/system_tools/status_popup.py:215
 #: src/atbcmder/ui/system_tools/status_popup.py:430
 msgid "Current user processes"
 msgstr "Процеси на текущия потребител"
 
-#: src/atbcmder/ui/system_tools/system_status_panel.py:968
-#: src/atbcmder/ui/system_tools/system_status_panel.py:1448
+#: src/atbcmder/ui/system_tools/system_status_panel.py:976
+#: src/atbcmder/ui/system_tools/system_status_panel.py:1458
 msgid "Current user processes (App Sandbox)"
 msgstr "Процеси на текущия потребител (App Sandbox)"

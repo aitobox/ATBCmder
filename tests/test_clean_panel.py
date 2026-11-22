@@ -852,3 +852,242 @@ def test_clean_panel_sandbox_known_sizes_and_running_states(qapp, tmp_path, monk
     panel.close()
 
 
+def test_clean_panel_option1_mixed_and_pure_kept_groups(qapp, tmp_path):
+    """Verify Display Option 1 group sizes, greyed rows, approximate prefix, and tooltips."""
+    from atbcmder.core.atbsys.schemas import CleanItem, CleanScanResult
+    from atbcmder.core.i18n import tr
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+    view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
+
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="m" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=100,
+        items=[
+            CleanItem(
+                id="wc-ready", app_id="com.tencent.xinWeChat", app_name="WeChat",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "wc/cache"),
+                size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe",
+            ),
+            CleanItem(
+                id="wc-kept", app_id="com.tencent.xinWeChat", app_name="WeChat",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "wc/wmpf"),
+                size_bytes=2048, size_known=True, eligibility="kept", reason_code="contains_database",
+                selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="gem-kept", app_id="com.google.Gemini", app_name="Gemini",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "gem/cache"),
+                size_bytes=4096, size_known=True, eligibility="kept", reason_code="app_running",
+                selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="mix-kept-1", app_id="org.mixed.kept", app_name="MixedKept",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "mix/db"),
+                size_bytes=1024, size_known=True, eligibility="kept", reason_code="contains_database",
+                selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="mix-kept-2", app_id="org.mixed.kept", app_name="MixedKept",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "mix/unk"),
+                size_bytes=0, size_known=False, eligibility="kept", reason_code="unavailable",
+                selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="approx-kept", app_id="org.approx.edge", app_name="EdgeApprox",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "edge/cache"),
+                size_bytes=8192, size_known=True, size_approximate=True, eligibility="kept",
+                reason_code="too_many_files", selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="unk-kept", app_id="org.unk", app_name="AllUnknown",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "unk/cache"),
+                size_bytes=0, size_known=False, eligibility="kept", reason_code="contains_symlink",
+                selected=False, risk="safe",
+            ),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    assert view.selected_bytes() == 100
+    assert "100 B" in panel.total_size_label.text()
+
+    rows = {view.model.item(r, 0).text(): r for r in range(view.model.rowCount())}
+
+    # Mixed group: WeChat shows reclaimable 100 B + kept 2.0 KB in Status
+    wc_row = rows["WeChat"]
+    assert view.model.item(wc_row, 1).text() == "100 B"
+    assert view.model.item(wc_row, 2).text() == tr("+%1 kept").replace("%1", "2.0 KB")
+    assert tr("Reclaimable: %1\nKept: %2").replace("%1", "100 B").replace("%2", "2.0 KB") in view.model.item(wc_row, 1).toolTip()
+
+    # Pure kept known group: Gemini shows 4.0 KB, greyed, Application is running
+    gem_row = rows["Gemini"]
+    assert view.model.item(gem_row, 0).isCheckable() is False
+    assert view.model.item(gem_row, 1).text() == "4.0 KB"
+    assert view.model.item(gem_row, 2).text() == tr("Application is running")
+    assert view.model.item(gem_row, 0).foreground() == view.palette().placeholderText()
+    assert tr("Kept: %1 (not included in cleanup)").replace("%1", "4.0 KB") in view.model.item(gem_row, 1).toolTip()
+
+    # Pure kept mixed reasons + unknown sibling: MixedKept shows >= 1.0 KB and "Kept"
+    mix_row = rows["MixedKept"]
+    assert view.model.item(mix_row, 1).text() == "≥ 1.0 KB"
+    assert view.model.item(mix_row, 2).text() == tr("Kept")
+
+    # Approximate leaf: EdgeApprox leaf has >= prefix and tooltip
+    edge_root = view.model.item(rows["EdgeApprox"], 0)
+    edge_sub = edge_root.child(0, 0)
+    assert edge_sub.child(0, 1).text() == "≥ 8.0 KB"
+    assert tr("Approximate size (partial scan or unreadable subfolders)") in edge_sub.child(0, 1).toolTip()
+
+    # All unknown group: AllUnknown shows Unknown
+    unk_row = rows["AllUnknown"]
+    assert view.model.item(unk_row, 1).text() == tr("Unknown")
+    assert view.model.item(unk_row, 2).text() == tr("Contains symbolic link")
+
+    panel.close()
+
+
+def test_clean_panel_default_size_descending_and_tiered_sort(qapp, tmp_path):
+    """Verify default sort is Size descending with cleanable > kept > Unknown tiers."""
+    from atbcmder.core.atbsys.schemas import CleanItem, CleanScanResult
+    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    view = panel.application_view
+    header = view.tree.header()
+    assert header.sortIndicatorSection() == 1
+    assert header.sortIndicatorOrder() == Qt.SortOrder.DescendingOrder
+
+    view.set_grouping(ApplicationCleanView.GROUP_BY_APPLICATION)
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="s" * 48,
+        scan_status="complete",
+        categories=[],
+        total_bytes=11264,
+        items=[
+            CleanItem(
+                id="huge-kept", app_id="app.hugekept", app_name="HugeKept",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "huge"),
+                size_bytes=100 * 1024 * 1024, size_known=True, eligibility="kept",
+                reason_code="app_running", selected=False, risk="safe",
+            ),
+            CleanItem(
+                id="small-ready", app_id="app.small", app_name="SmallReady",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "small"),
+                size_bytes=1024, size_known=True, eligibility="ready", selected=True, risk="safe",
+            ),
+            CleanItem(
+                id="large-ready", app_id="app.large", app_name="LargeReady",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "large"),
+                size_bytes=10 * 1024, size_known=True, eligibility="ready", selected=True, risk="safe",
+            ),
+            CleanItem(
+                id="unk-kept", app_id="app.unk", app_name="UnknownKept",
+                category_id="user_caches", kind="cache", path=str(tmp_path / "unk"),
+                size_bytes=0, size_known=False, eligibility="kept",
+                reason_code="unavailable", selected=False, risk="safe",
+            ),
+        ],
+    )
+    panel.load_scan_result(scan)
+
+    proxy_order = [view.proxy.index(r, 0).data(Qt.ItemDataRole.DisplayRole) for r in range(view.proxy.rowCount())]
+    assert proxy_order == ["LargeReady", "SmallReady", "HugeKept", "UnknownKept"]
+
+    # User-selected sort column is preserved across grouping switches
+    view.tree.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+    view.set_grouping(ApplicationCleanView.GROUP_BY_CATEGORY)
+    assert header.sortIndicatorSection() == 0
+    assert header.sortIndicatorOrder() == Qt.SortOrder.AscendingOrder
+
+    panel.close()
+
+
+def test_clean_panel_partial_scan_status_and_retranslate(qapp, tmp_path):
+    """Verify itemized partial scan status label and retranslate_ui preservation after cleanup."""
+    from atbcmder.core.atbsys.schemas import CleanItem, CleanResult, CleanScanResult
+    from atbcmder.core.i18n import tr
+
+    panel = CleanPanel(whitelist_file=tmp_path / "whitelist")
+    scan = CleanScanResult(
+        type="clean_scan",
+        protocol_version=2,
+        plan_id="q" * 48,
+        scan_status="partial",
+        categories=[],
+        total_bytes=100,
+        items=[
+            CleanItem(id="r1", app_id="app.r", app_name="Ready", category_id="user_caches", kind="cache", path=str(tmp_path / "r"), size_bytes=100, size_known=True, eligibility="ready", selected=True, risk="safe"),
+            CleanItem(id="p1", app_id="app.p1", app_name="TooMany", category_id="user_caches", kind="cache", path=str(tmp_path / "p1"), size_bytes=500, size_known=True, size_approximate=True, eligibility="kept", reason_code="too_many_files", selected=False, risk="safe"),
+            CleanItem(id="p2", app_id="app.p2", app_name="Unavail", category_id="user_caches", kind="cache", path=str(tmp_path / "p2"), size_bytes=0, size_known=False, eligibility="kept", reason_code="unavailable", selected=False, risk="safe"),
+        ],
+    )
+    panel._on_full_scan_completed(scan)
+    expected = tr("Scan completed (%1 item(s) could not be fully verified). Select items to clean.").replace("%1", "2")
+    assert panel.step_label.text() == expected
+
+    panel.retranslate_ui()
+    assert panel.step_label.text() == expected
+
+    panel._on_clean_completed(100, CleanResult(type="clean_done", freed_bytes=100, completed_paths=[str(tmp_path / "r")], status="complete"))
+    assert panel.step_label.text() == tr("Cleanup complete!")
+    panel.retranslate_ui()
+    assert panel.step_label.text() == tr("Cleanup complete!")
+
+    panel.close()
+
+
+def test_clean_panel_all_new_reason_codes():
+    """Verify every refined reason_code maps to its distinct translated label."""
+    from atbcmder.core.i18n import tr
+    from atbcmder.ui.system_tools.application_clean_view import reason_text
+
+    assert reason_text("contains_database") == tr("Contains database")
+    assert reason_text("in_use") == tr("In use by a process")
+    assert reason_text("handle_unknown") == tr("Cannot verify if in use")
+    assert reason_text("contains_symlink") == tr("Contains symbolic link")
+    assert reason_text("too_many_files") == tr("Too many files")
+    assert reason_text("unwritable") == tr("No write permission")
+    assert reason_text("protected") == tr("Protected data")
+    assert reason_text("unmapped_future_code") == tr("Protected data")
+
+
+def test_clean_panel_kept_size_messages_translated_in_all_catalogs():
+    """Verify all 14 new kept-size and reason strings are translated in all 31 .mo catalogs."""
+    import gettext
+    from pathlib import Path
+
+    messages = (
+        "Contains database",
+        "In use by a process",
+        "Cannot verify if in use",
+        "Contains symbolic link",
+        "Too many files",
+        "No write permission",
+        "Kept",
+        "+%1 kept",
+        "Some items kept",
+        "Approximate size (partial scan or unreadable subfolders)",
+        "Reclaimable: %1\nKept: %2",
+        "Kept: %1 (not included in cleanup)",
+        "Scan completed (%1 item(s) could not be fully verified). Select items to clean.",
+        "Scan incomplete (limit reached). Select available items to clean.",
+    )
+    root = Path(__file__).resolve().parents[1]
+    catalogs = sorted((root / "src/atbcmder/locale").glob("*/LC_MESSAGES/atbcmder.mo"))
+    assert len(catalogs) == 31
+    for path in catalogs:
+        with path.open("rb") as stream:
+            catalog = gettext.GNUTranslations(stream)
+        for message in messages:
+            assert catalog.gettext(message) != message, f"{path.parents[1].name}: {message}"
+
+

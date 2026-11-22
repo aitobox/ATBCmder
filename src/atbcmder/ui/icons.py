@@ -222,6 +222,22 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawEllipse(QPointF(c, s * 0.62), s * 0.06, s * 0.06)
         painter.drawLine(QPointF(c, s * 0.62), QPointF(c, s * 0.74))
 
+    elif name in ("edit_path", "pencil"):
+        pen.setWidthF(max(1.8, s * 0.085))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        # Angled pencil body + nib pointing down-left, plus short path baseline
+        pencil = QPainterPath()
+        pencil.moveTo(s * 0.64, s * 0.16)
+        pencil.lineTo(s * 0.84, s * 0.36)
+        pencil.lineTo(s * 0.36, s * 0.84)
+        pencil.lineTo(s * 0.14, s * 0.86)
+        pencil.lineTo(s * 0.16, s * 0.64)
+        pencil.closeSubpath()
+        painter.drawPath(pencil)
+        painter.drawLine(QPointF(s * 0.54, s * 0.26), QPointF(s * 0.74, s * 0.46))
+        painter.drawLine(QPointF(s * 0.48, s * 0.84), QPointF(s * 0.86, s * 0.84))
+
     elif name == "empty_box":
         pen.setWidthF(max(1.6, s * 0.075))
         painter.setPen(pen)

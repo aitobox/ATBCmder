@@ -183,3 +183,37 @@ def expand_path(path: str) -> str:
     path = os.path.expandvars(path)
 
     return path
+
+
+def normalize_entered_path(raw: str, base_dir: str = "") -> str:
+    """Clean a user-entered or pasted path for panel navigation.
+
+    Strips outer whitespace and at most one matching outer pair of quotes
+    (``"..."`` or ``'...'``), preserves ``vfs://`` / ``search://`` URIs,
+    expands variables and ``~`` via :func:`expand_path`, and resolves relative
+    local paths against *base_dir* before normalizing separators.
+    """
+    if not raw:
+        return ""
+    cleaned = raw.strip()
+    if not cleaned:
+        return ""
+
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+        cleaned = cleaned[1:-1].strip()
+        if not cleaned:
+            return ""
+
+    if cleaned.startswith(("vfs://", "search://")):
+        return cleaned
+
+    expanded = expand_path(cleaned)
+    if expanded.startswith(('"', "'")):
+        return expanded
+
+    has_drive_prefix = len(expanded) >= 2 and expanded[1] == ":" and expanded[0].isalpha()
+    is_local_abs = expanded.startswith(("/", "\\")) or has_drive_prefix or os.path.isabs(expanded)
+    if base_dir and not base_dir.startswith(("vfs://", "search://")) and not is_local_abs:
+        expanded = os.path.join(base_dir, expanded)
+
+    return os.path.normpath(expanded)

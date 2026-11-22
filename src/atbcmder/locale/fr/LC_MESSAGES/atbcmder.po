@@ -15670,3 +15670,63 @@ msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
 msgstr ""
 "Terminal ouvert et commande copiée. Appuyez sur ⌘V puis sur Reto"
 "ur pour l'exécuter."
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr "+%1 conservés"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
+msgstr ""
+"Taille approximative (analyse partielle ou sous-dossiers illisib"
+"les)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr "Impossible de vérifier l’utilisation"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr "Contient une base de données"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
+msgstr "Contient un lien symbolique"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
+msgstr "Utilisé par un processus"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
+msgstr "Conservé : %1 (exclu du nettoyage)"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
+msgstr "Aucune permission d’écriture"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid "Reclaimable: %1\nKept: %2"
+msgstr "Récupérable : %1\nConservé : %2"
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr ""
+"Analyse terminée (%1 élément(s) n’ont pas pu être entièrement vé"
+"rifiés). Sélectionnez les éléments à nettoyer."
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr ""
+"Analyse incomplète (limite atteinte). Sélectionnez les éléments "
+"disponibles à nettoyer."
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
+msgstr "Certains éléments conservés"
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr "Trop de fichiers"

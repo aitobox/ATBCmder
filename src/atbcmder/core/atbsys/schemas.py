@@ -539,6 +539,7 @@ class CleanItem:
     path: str = ""
     size_bytes: int = 0
     size_known: bool = False
+    size_approximate: bool = False
     items: int = 0
     eligibility: str = "kept"
     reason_code: str = ""
@@ -556,7 +557,7 @@ class CleanItem:
             app_name=_safe_str(d.get("app_name")), rule_id=_safe_str(d.get("rule_id")),
             category_id=_safe_str(d.get("category_id")), kind=_safe_str(d.get("kind"), "cache"),
             path=_safe_str(d.get("path")), size_bytes=max(0, _safe_int(d.get("size_bytes"))),
-            size_known=_safe_bool(d.get("size_known")), items=max(0, _safe_int(d.get("items"))),
+            size_known=_safe_bool(d.get("size_known")), size_approximate=_safe_bool(d.get("size_approximate"), False), items=max(0, _safe_int(d.get("items"))),
             eligibility=eligible, reason_code=_safe_str(d.get("reason_code")),
             risk=_safe_str(d.get("risk"), "safe"),
             selected=eligible == "ready" and _safe_bool(d.get("selected")),

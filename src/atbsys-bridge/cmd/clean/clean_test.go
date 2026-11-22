@@ -2,10 +2,13 @@ package clean
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestScanCleanableWithHome(t *testing.T) {
@@ -409,6 +412,305 @@ func TestPerAppUnreadableBundleDoesNotHideOtherIdleApps(t *testing.T) {
 	state := env.ownerState(context.Background(), application{"com.tinyspeck.slackmacgap", "Slack", []string{"Slack"}})
 	if state != "idle" {
 		t.Fatalf("expected idle, got %s", state)
+	}
+}
+
+func idleProcessReader(context.Context) ([]byte, error) {
+	return []byte("1 /sbin/launchd\n"), nil
+}
+
+func TestKeptItemSizesAndReasons(t *testing.T) {
+	t.Run("contains_database_measures_size_and_stays_kept", func(t *testing.T) {
+		home, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		cache := filepath.Join(home, "Library", "Caches", "org.atbtest.db")
+		if err := os.MkdirAll(cache, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(cache, "payload.bin"), []byte(strings.Repeat("A", 512)), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(cache, "Cache.db"), []byte("SQLite format 3\x00"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		res, err := scanCleanableWithProbe(home, idleProcessReader, func(string, bool) string { return "idle" })
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(res.Items) != 1 {
+			t.Fatalf("expected 1 item, got %d: %+v", len(res.Items), res.Items)
+		}
+		item := res.Items[0]
+		if item.Eligibility != "kept" || item.Selected || item.ReasonCode != "contains_database" {
+			t.Fatalf("unexpected item state: %+v", item)
+		}
+		if !item.SizeKnown || item.SizeBytes <= 0 || item.SizeApproximate {
+			t.Fatalf("expected exact known size > 0, got %+v", item)
+		}
+		if len(item.Allocations) != 0 {
+			t.Fatalf("expected kept item Allocations empty, got %+v", item.Allocations)
+		}
+		if res.TotalBytes != 0 {
+			t.Fatalf("expected TotalBytes=0 when all items kept, got %d", res.TotalBytes)
+		}
+		plan, err := loadPlan(home, home, res.PlanID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if plan.Candidates[cache] != nil {
+			t.Fatalf("kept item entered plan.Candidates")
+		}
+	})
+
+	t.Run("handle_states_map_to_in_use_and_handle_unknown_with_size", func(t *testing.T) {
+		for state, wantReason := range map[string]string{
+			"active":  "in_use",
+			"unknown": "handle_unknown",
+		} {
+			t.Run(state, func(t *testing.T) {
+				home, err := filepath.EvalSymlinks(t.TempDir())
+				if err != nil {
+					t.Fatal(err)
+				}
+				cache := filepath.Join(home, "Library", "Caches", "org.atbtest.handle")
+				if err := os.MkdirAll(cache, 0755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(cache, "data.bin"), []byte("handle payload"), 0644); err != nil {
+					t.Fatal(err)
+				}
+				res, err := scanCleanableWithProbe(home, idleProcessReader, func(string, bool) string { return state })
+				if err != nil {
+					t.Fatal(err)
+				}
+				if len(res.Items) != 1 {
+					t.Fatalf("expected 1 item, got %d", len(res.Items))
+				}
+				item := res.Items[0]
+				if item.Eligibility != "kept" || item.ReasonCode != wantReason || !item.SizeKnown || item.SizeBytes <= 0 || item.SizeApproximate {
+					t.Fatalf("unexpected item for %s: %+v", state, item)
+				}
+			})
+		}
+	})
+
+	t.Run("inner_symlink_measures_dir_without_following_target", func(t *testing.T) {
+		home, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		bigTarget := filepath.Join(home, "big_outside.bin")
+		if err := os.WriteFile(bigTarget, make([]byte, 256*1024), 0644); err != nil {
+			t.Fatal(err)
+		}
+		cache := filepath.Join(home, "Library", "Caches", "org.atbtest.symlink")
+		if err := os.MkdirAll(cache, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(cache, "small.dat"), []byte("12345"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(bigTarget, filepath.Join(cache, "link_out")); err != nil {
+			t.Fatal(err)
+		}
+		res, err := scanCleanableWithProbe(home, idleProcessReader, func(string, bool) string { return "idle" })
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(res.Items) != 1 {
+			t.Fatalf("expected 1 item, got %d", len(res.Items))
+		}
+		item := res.Items[0]
+		if item.Eligibility != "kept" || item.ReasonCode != "contains_symlink" {
+			t.Fatalf("expected kept/contains_symlink, got %+v", item)
+		}
+		if !item.SizeKnown || item.SizeBytes <= 0 || item.SizeBytes >= 256*1024 {
+			t.Fatalf("expected known size excluding external symlink target, got %+v", item)
+		}
+	})
+
+	t.Run("unwritable_subdir_is_not_partial_and_measures_size", func(t *testing.T) {
+		home, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		cache := filepath.Join(home, "Library", "Caches", "org.atbtest.unwritable")
+		sub := filepath.Join(cache, "ro")
+		if err := os.MkdirAll(sub, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(sub, "data.bin"), []byte("readonly"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(sub, 0555); err != nil {
+			t.Skip("chmod 0555 not supported")
+		}
+		t.Cleanup(func() { _ = os.Chmod(sub, 0755) })
+
+		res, err := scanCleanableWithProbe(home, idleProcessReader, func(string, bool) string { return "idle" })
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(res.Items) != 1 {
+			t.Fatalf("expected 1 item, got %d", len(res.Items))
+		}
+		item := res.Items[0]
+		if item.ReasonCode != "unwritable" || !item.SizeKnown || item.SizeBytes <= 0 || item.SizeApproximate {
+			t.Fatalf("expected unwritable with exact size, got %+v", item)
+		}
+		if res.ScanStatus != "complete" {
+			t.Fatalf("expected ScanStatus complete for unwritable subdir, got %s", res.ScanStatus)
+		}
+	})
+
+	t.Run("app_running_with_unreadable_child_sets_size_approximate", func(t *testing.T) {
+		home, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		appContents := filepath.Join(home, "Applications", "TestRunner.app", "Contents")
+		if err := os.MkdirAll(appContents, 0755); err != nil {
+			t.Fatal(err)
+		}
+		plist := `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>org.atbtest.runner</string><key>CFBundleName</key><string>TestRunner</string></dict></plist>`
+		if err := os.WriteFile(filepath.Join(appContents, "Info.plist"), []byte(plist), 0644); err != nil {
+			t.Fatal(err)
+		}
+		cache := filepath.Join(home, "Library", "Caches", "org.atbtest.runner")
+		blocked := filepath.Join(cache, "locked")
+		if err := os.MkdirAll(blocked, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(cache, "visible.dat"), []byte("visible"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(blocked, "secret.dat"), []byte("secret"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(blocked, 0000); err != nil {
+			t.Skip("chmod 0000 not supported")
+		}
+		t.Cleanup(func() { _ = os.Chmod(blocked, 0755) })
+		t.Setenv("ATBSYS_RUNNING_APPS", "org.atbtest.runner,TestRunner")
+
+		res, err := scanCleanableWithProbe(home, nil, func(string, bool) string { return "idle" })
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(res.Items) != 1 {
+			t.Fatalf("expected 1 item, got %d", len(res.Items))
+		}
+		item := res.Items[0]
+		if item.ReasonCode != "app_running" || !item.SizeKnown || !item.SizeApproximate || item.SizeBytes <= 0 {
+			t.Fatalf("expected app_running with approximate size > 0, got %+v", item)
+		}
+	})
+
+	t.Run("measure_kept_item_truncation_marks_approximate", func(t *testing.T) {
+		home, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		cache := filepath.Join(home, "Library", "Caches", "org.atbtest.big")
+		if err := os.MkdirAll(cache, 0755); err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 6; i++ {
+			if err := os.WriteFile(filepath.Join(cache, fmt.Sprintf("f%d.bin", i)), []byte("payload"), 0644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		prevMax := keptMeasureMaxNodes
+		prevTimeout := keptMeasureTimeout
+		keptMeasureMaxNodes = 3
+		keptMeasureTimeout = time.Second
+		t.Cleanup(func() {
+			keptMeasureMaxNodes = prevMax
+			keptMeasureTimeout = prevTimeout
+		})
+		item := CleanItem{Path: cache, Allocations: map[string]int64{}}
+		measureKeptItem(context.Background(), &item, nil)
+		if !item.SizeKnown || !item.SizeApproximate || item.SizeBytes <= 0 {
+			t.Fatalf("expected truncated measure to set SizeKnown & SizeApproximate, got %+v", item)
+		}
+	})
+}
+
+func TestCleanupReasonMappings(t *testing.T) {
+	cases := []struct {
+		err  error
+		want string
+	}{
+		{errors.New("app_running"), "app_running"},
+		{errors.New("app_unknown"), "app_unknown"},
+		{context.DeadlineExceeded, "scan_incomplete"},
+		{errors.New("snapshot traversal limit exceeded"), "too_many_files"},
+		{errors.New("target intersects a whitelist exclusion"), "whitelisted"},
+		{errors.New("reviewed target changed; rescan required"), "changed"},
+		{errors.New("database family retained; idle ownership cannot be established"), "contains_database"},
+		{errors.New("SQLite family is protected"), "contains_database"},
+		{errors.New("open-handle state is active; keeping target"), "in_use"},
+		{errors.New("open-handle state is unknown; keeping target"), "handle_unknown"},
+		{errors.New("open-handle probe unavailable"), "handle_unknown"},
+		{errors.New("symbolic link refused: /tmp/x"), "contains_symlink"},
+		{errors.New("unwritable directory: /tmp/x"), "unwritable"},
+		{errors.New("cache entry cannot be inspected: permission denied"), "unavailable"},
+		{errors.New("permission denied"), "unavailable"},
+		{errors.New("offline media and model storage is protected"), "protected"},
+	}
+	for _, tc := range cases {
+		if got := cleanupReason(tc.err); got != tc.want {
+			t.Errorf("cleanupReason(%q) = %q, want %q", tc.err, got, tc.want)
+		}
+	}
+}
+
+func TestApplicationCandidatesSkipsWildcardSymlinkButFlagsFixedLeafSymlink(t *testing.T) {
+	tempHome, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	edgeDefaultCache := filepath.Join(tempHome, "Library", "Application Support", "Microsoft Edge", "Default", "Cache")
+	if err := os.MkdirAll(edgeDefaultCache, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(edgeDefaultCache, "entry"), []byte("ok"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	singletonLock := filepath.Join(tempHome, "Library", "Application Support", "Microsoft Edge", "SingletonLock")
+	if err := os.Symlink("/nonexistent-lock-target", singletonLock); err != nil {
+		t.Fatal(err)
+	}
+
+	codeParent := filepath.Join(tempHome, "Library", "Application Support", "Code")
+	if err := os.MkdirAll(codeParent, 0755); err != nil {
+		t.Fatal(err)
+	}
+	codeCacheSymlink := filepath.Join(codeParent, "Cache")
+	if err := os.Symlink("/tmp", codeCacheSymlink); err != nil {
+		t.Fatal(err)
+	}
+
+	candidates := applicationCandidates(tempHome)
+	var sawEdgeCache, sawCodeSymlink bool
+	for _, c := range candidates {
+		if c.Path == singletonLock {
+			t.Fatalf("wildcard symlink %s should be skipped silently, got %+v", singletonLock, c)
+		}
+		if c.Path == edgeDefaultCache && c.Issue == "" {
+			sawEdgeCache = true
+		}
+		if c.Path == codeCacheSymlink && c.Issue == "contains_symlink" {
+			sawCodeSymlink = true
+		}
+	}
+	if !sawEdgeCache {
+		t.Errorf("expected to discover %s", edgeDefaultCache)
+	}
+	if !sawCodeSymlink {
+		t.Errorf("expected fixed leaf symlink %s to report contains_symlink", codeCacheSymlink)
 	}
 }
 

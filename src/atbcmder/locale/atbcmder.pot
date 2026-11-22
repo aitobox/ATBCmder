@@ -680,6 +680,10 @@ msgstr ""
 msgid "(unknown)"
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:302
+msgid "+%1 kept"
+msgstr ""
+
 #: src/atbcmder/ui/options/page_toolbar.py:391
 msgid "--- Separator ---"
 msgstr ""
@@ -1015,7 +1019,7 @@ msgid "ATBSys bridge executable is unavailable."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:714
-#: src/atbcmder/ui/system_tools/clean_panel.py:871
+#: src/atbcmder/ui/system_tools/clean_panel.py:896
 msgid "ATBSys bridge is unavailable."
 msgstr ""
 
@@ -1380,7 +1384,7 @@ msgid ""
 "nts in Library."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:235
+#: src/atbcmder/ui/system_tools/clean_panel.py:236
 msgid ""
 "App Sandbox Notice: In the App Store edition, Full Disk Access i"
 "s required to discover and clean user caches, logs, and trash."
@@ -1424,11 +1428,11 @@ msgid "Application and user temporary cache files"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:28
-#: src/atbcmder/ui/system_tools/application_clean_view.py:38
+#: src/atbcmder/ui/system_tools/application_clean_view.py:55
 msgid "Application is running"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:28
+#: src/atbcmder/ui/system_tools/application_clean_view.py:29
 msgid "Application state is unknown"
 msgstr ""
 
@@ -1436,7 +1440,7 @@ msgstr ""
 msgid "Application:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:235
+#: src/atbcmder/ui/system_tools/application_clean_view.py:372
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Applications"
 msgstr ""
@@ -1476,6 +1480,10 @@ msgstr ""
 #: src/atbcmder/core/commands/dummy_i18n.py:8
 #: cmd:cm_ApplyFileAttr:0
 msgid "ApplyFileAttr"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:453
+msgid "Approximate size (partial scan or unreadable subfolders)"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_app_commands.py:84
@@ -1576,7 +1584,7 @@ msgstr ""
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:698
+#: src/atbcmder/ui/system_tools/clean_panel.py:715
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\n"
 "This action cannot be undone."
@@ -1938,7 +1946,7 @@ msgid "Bottom Right"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:717
-#: src/atbcmder/ui/system_tools/clean_panel.py:872
+#: src/atbcmder/ui/system_tools/clean_panel.py:897
 msgid "Bridge Unavailable"
 msgstr ""
 
@@ -2178,7 +2186,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:798
 #: src/atbcmder/ui/network_connection_dialog.py:819
 #: src/atbcmder/ui/options/page_file_associations.py:134
-#: src/atbcmder/ui/system_tools/clean_panel.py:503
+#: src/atbcmder/ui/system_tools/clean_panel.py:504
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:740
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:72
 #: src/atbcmder/core/commands/dummy_i18n.py:421
@@ -2247,7 +2255,7 @@ msgid "Cancelling... Please wait."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:581
-#: src/atbcmder/ui/system_tools/application_clean_view.py:29
+#: src/atbcmder/ui/system_tools/application_clean_view.py:31
 msgid "Cannot access this item"
 msgstr ""
 
@@ -2395,6 +2403,10 @@ msgstr ""
 msgid "Cannot upload to root as a file"
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:35
+msgid "Cannot verify if in use"
+msgstr ""
+
 #: src/atbcmder/ui/storage_meter.py:78
 msgid "Capacity unavailable"
 msgstr ""
@@ -2436,11 +2448,11 @@ msgstr ""
 msgid "Case sensitive sorting"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:265
-#: src/atbcmder/ui/system_tools/clean_panel.py:749
+#: src/atbcmder/ui/system_tools/clean_panel.py:266
+#: src/atbcmder/ui/system_tools/clean_panel.py:768
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:290
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:557
-#: src/atbcmder/ui/system_tools/application_clean_view.py:235
+#: src/atbcmder/ui/system_tools/application_clean_view.py:372
 msgid "Category"
 msgstr ""
 
@@ -2622,7 +2634,7 @@ msgstr ""
 msgid "Classic"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:340
+#: src/atbcmder/ui/system_tools/clean_panel.py:341
 msgid "Clean Selected"
 msgstr ""
 
@@ -2634,36 +2646,38 @@ msgstr ""
 msgid "Clean system files"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:262
+#: src/atbcmder/ui/system_tools/application_clean_view.py:350
+#: src/atbcmder/ui/system_tools/application_clean_view.py:401
 msgid "Cleaned"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:842
+#: src/atbcmder/ui/system_tools/clean_panel.py:865
 msgid "Cleaned: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:742
+#: src/atbcmder/ui/system_tools/clean_panel.py:761
 msgid "Cleaning item %1 of %2..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:816
+#: src/atbcmder/ui/system_tools/clean_panel.py:839
 msgid "Cleanup complete!"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:735
+#: src/atbcmder/ui/system_tools/clean_panel.py:754
 msgid "Cleanup could not be started."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:45
-#: src/atbcmder/ui/system_tools/application_clean_view.py:173
+#: src/atbcmder/ui/system_tools/application_clean_view.py:62
+#: src/atbcmder/ui/system_tools/application_clean_view.py:215
+#: src/atbcmder/ui/system_tools/application_clean_view.py:342
 msgid "Cleanup failed"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:785
+#: src/atbcmder/ui/system_tools/clean_panel.py:807
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:790
+#: src/atbcmder/ui/system_tools/clean_panel.py:812
 #: src/atbcmder/core/atbsys/bridge.py:846
 msgid "Cleanup was incomplete. Scan again before retrying."
 msgstr ""
@@ -2762,7 +2776,7 @@ msgstr ""
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:295
 #: src/atbcmder/ui/sync_dirs_dlg.py:1568
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:432
-#: src/atbcmder/ui/system_tools/clean_panel.py:346
+#: src/atbcmder/ui/system_tools/clean_panel.py:347
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:354
 #: src/atbcmder/ui/system_tools/system_status_panel.py:413
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1390
@@ -3405,7 +3419,7 @@ msgstr ""
 msgid "Confirm Application Uninstallation"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:704
+#: src/atbcmder/ui/system_tools/clean_panel.py:721
 msgid "Confirm Cleanup"
 msgstr ""
 
@@ -3579,6 +3593,14 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:127
 #: src/atbcmder/ui/network_connection_dialog.py:172
 msgid "Connection successful ✓"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:33
+msgid "Contains database"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:36
+msgid "Contains symbolic link"
 msgstr ""
 
 #: src/atbcmder/ui/quick_view_panel.py:240
@@ -4629,8 +4651,8 @@ msgstr ""
 #: src/atbcmder/ui/semantic_help_dialog.py:45
 #: src/atbcmder/ui/main_window_network.py:25
 #: src/atbcmder/ui/options/page_hotkeys.py:602
-#: src/atbcmder/ui/system_tools/clean_panel.py:269
-#: src/atbcmder/ui/system_tools/clean_panel.py:749
+#: src/atbcmder/ui/system_tools/clean_panel.py:270
+#: src/atbcmder/ui/system_tools/clean_panel.py:768
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:171
 msgid "Description"
 msgstr ""
@@ -5778,7 +5800,7 @@ msgstr ""
 msgid "Error:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:859
+#: src/atbcmder/ui/system_tools/clean_panel.py:883
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:886
 msgid "Error: %1"
 msgstr ""
@@ -5813,7 +5835,7 @@ msgstr ""
 msgid "Exclude empty directories"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:29
+#: src/atbcmder/ui/system_tools/application_clean_view.py:30
 msgid "Excluded by whitelist"
 msgstr ""
 
@@ -7115,11 +7137,11 @@ msgstr ""
 msgid "Free:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:743
+#: src/atbcmder/ui/system_tools/clean_panel.py:762
 msgid "Freed: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:725
+#: src/atbcmder/ui/system_tools/clean_panel.py:743
 msgid "Freed: 0 B"
 msgstr ""
 
@@ -7148,11 +7170,11 @@ msgstr ""
 msgid "Full Disk Access Granted ✓"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:492
+#: src/atbcmder/ui/system_tools/clean_panel.py:493
 msgid "Full Disk Access Required"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:493
+#: src/atbcmder/ui/system_tools/clean_panel.py:494
 msgid "Full Disk Access is Required for System Cleaner"
 msgstr ""
 
@@ -7476,7 +7498,7 @@ msgstr ""
 msgid "Grant Access"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:244
+#: src/atbcmder/ui/system_tools/clean_panel.py:245
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:189
 msgid "Grant Access in Settings…"
 msgstr ""
@@ -7523,13 +7545,13 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:73
-#: src/atbcmder/ui/system_tools/application_clean_view.py:359
+#: src/atbcmder/ui/system_tools/application_clean_view.py:114
+#: src/atbcmder/ui/system_tools/application_clean_view.py:517
 msgid "Group by application"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:72
-#: src/atbcmder/ui/system_tools/application_clean_view.py:358
+#: src/atbcmder/ui/system_tools/application_clean_view.py:113
+#: src/atbcmder/ui/system_tools/application_clean_view.py:516
 msgid "Group by category"
 msgstr ""
 
@@ -7849,12 +7871,16 @@ msgid ""
 " the selected file. Continue?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:495
+#: src/atbcmder/ui/system_tools/clean_panel.py:496
 msgid ""
 "In the Mac App Store edition, macOS App Sandbox prevents scannin"
 "g user caches, logs, and trash without Full Disk Access.\n"
 "\n"
 "Would you like to open System Settings to grant access now?"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:34
+msgid "In use by a process"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_log.py:148
@@ -8083,8 +8109,8 @@ msgstr ""
 msgid "Invoke Editor"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:267
-#: src/atbcmder/ui/system_tools/clean_panel.py:749
+#: src/atbcmder/ui/system_tools/clean_panel.py:268
+#: src/atbcmder/ui/system_tools/clean_panel.py:768
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
 msgstr ""
@@ -8126,7 +8152,13 @@ msgid "Keep saving setting modifications for next session"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:587
+#: src/atbcmder/ui/system_tools/application_clean_view.py:318
+#: src/atbcmder/ui/system_tools/application_clean_view.py:330
 msgid "Kept"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:323
+msgid "Kept: %1 (not included in cleanup)"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/data_panel.py:111
@@ -9651,7 +9683,7 @@ msgstr ""
 msgid "No change"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:559
+#: src/atbcmder/ui/system_tools/clean_panel.py:576
 msgid ""
 "No cleanable files found. In the App Store edition, Full Disk Ac"
 "cess is required to scan system caches."
@@ -9686,7 +9718,7 @@ msgstr ""
 msgid "No files are marked for copying or deletion."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:683
+#: src/atbcmder/ui/system_tools/clean_panel.py:700
 msgid "No files or categories selected to clean."
 msgstr ""
 
@@ -9755,6 +9787,10 @@ msgstr ""
 #: src/atbcmder/ui/audio_player_dialog.py:344
 #: src/atbcmder/ui/audio_player_dialog.py:345
 msgid "No track selected"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:32
+msgid "No write permission"
 msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:207
@@ -9836,7 +9872,7 @@ msgid "Nothing to Synchronize"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:802
-#: src/atbcmder/ui/system_tools/clean_panel.py:683
+#: src/atbcmder/ui/system_tools/clean_panel.py:700
 msgid "Notice"
 msgstr ""
 
@@ -10032,7 +10068,7 @@ msgstr ""
 msgid "Open Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:501
+#: src/atbcmder/ui/system_tools/clean_panel.py:502
 msgid "Open System Settings"
 msgstr ""
 
@@ -10129,7 +10165,7 @@ msgid "Open file/folder"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:423
-#: src/atbcmder/ui/system_tools/clean_panel.py:331
+#: src/atbcmder/ui/system_tools/clean_panel.py:332
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:743
 msgid "Open in ATBCmder Panel"
 msgstr ""
@@ -10675,7 +10711,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:557
 #: src/atbcmder/ui/system_tools/treemap_widget.py:330
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:54
-#: src/atbcmder/ui/system_tools/application_clean_view.py:235
+#: src/atbcmder/ui/system_tools/application_clean_view.py:372
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Path"
 msgstr ""
@@ -10777,7 +10813,7 @@ msgid "Permission Denied"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:580
-#: src/atbcmder/ui/system_tools/application_clean_view.py:40
+#: src/atbcmder/ui/system_tools/application_clean_view.py:57
 msgid "Permission denied"
 msgstr ""
 
@@ -11183,8 +11219,8 @@ msgstr ""
 msgid "Proportional"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:31
-#: src/atbcmder/ui/system_tools/application_clean_view.py:44
+#: src/atbcmder/ui/system_tools/application_clean_view.py:40
+#: src/atbcmder/ui/system_tools/application_clean_view.py:61
 msgid "Protected data"
 msgstr ""
 
@@ -11376,7 +11412,7 @@ msgstr ""
 msgid "Re-authorize..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:248
+#: src/atbcmder/ui/system_tools/clean_panel.py:249
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:193
 msgid "Re-check"
 msgstr ""
@@ -11408,11 +11444,11 @@ msgstr ""
 #: src/atbcmder/ui/diff_viewer.py:532
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:353
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:320
-#: src/atbcmder/ui/system_tools/application_clean_view.py:288
+#: src/atbcmder/ui/system_tools/application_clean_view.py:435
 msgid "Ready"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:294
+#: src/atbcmder/ui/system_tools/clean_panel.py:295
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:568
 msgid "Ready to scan"
 msgstr ""
@@ -11440,6 +11476,12 @@ msgstr ""
 
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:715
 msgid "Recent Changes"
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:303
+msgid ""
+"Reclaimable: %1\n"
+"Kept: %2"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:836
@@ -11981,7 +12023,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window.py:1631
 #: src/atbcmder/ui/breadcrumb_bar.py:277
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:415
-#: src/atbcmder/ui/system_tools/clean_panel.py:326
+#: src/atbcmder/ui/system_tools/clean_panel.py:327
 #: src/atbcmder/ui/system_tools/system_status_panel.py:672
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:742
 msgid "Reveal in Finder"
@@ -12063,8 +12105,8 @@ msgstr ""
 msgid "Right:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:266
-#: src/atbcmder/ui/system_tools/clean_panel.py:749
+#: src/atbcmder/ui/system_tools/clean_panel.py:267
+#: src/atbcmder/ui/system_tools/clean_panel.py:768
 msgid "Risk"
 msgstr ""
 
@@ -12503,18 +12545,18 @@ msgstr ""
 msgid "Scale:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:502
+#: src/atbcmder/ui/system_tools/clean_panel.py:503
 msgid "Scan Anyway"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:336
+#: src/atbcmder/ui/system_tools/clean_panel.py:337
 msgid "Scan System"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:681
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:686
-#: src/atbcmder/ui/system_tools/application_clean_view.py:30
-#: src/atbcmder/ui/system_tools/application_clean_view.py:42
+#: src/atbcmder/ui/system_tools/application_clean_view.py:39
+#: src/atbcmder/ui/system_tools/application_clean_view.py:59
 #: src/atbcmder/core/atbsys/bridge.py:711
 #: src/atbcmder/core/atbsys/bridge.py:935
 msgid "Scan again before continuing."
@@ -12533,12 +12575,18 @@ msgstr ""
 msgid "Scan complete"
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/clean_panel.py:544
+msgid ""
+"Scan completed (%1 item(s) could not be fully verified). Select "
+"items to clean."
+msgstr ""
+
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:405
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:533
 msgid "Scan completed insights will appear here..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:563
+#: src/atbcmder/ui/system_tools/clean_panel.py:580
 msgid "Scan completed. Select categories to clean."
 msgstr ""
 
@@ -12546,18 +12594,21 @@ msgstr ""
 msgid "Scan completed. Select items to clean."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:531
+#: src/atbcmder/ui/system_tools/clean_panel.py:533
 msgid "Scan could not be started."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:537
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:98
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:99
-#: src/atbcmder/ui/system_tools/application_clean_view.py:30
+#: src/atbcmder/ui/system_tools/application_clean_view.py:38
 msgid "Scan incomplete"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:212
+#: src/atbcmder/ui/system_tools/clean_panel.py:547
+msgid "Scan incomplete (limit reached). Select available items to clean."
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/clean_panel.py:213
 msgid ""
 "Scan your system to identify reclaimable space from temporary ca"
 "ches, logs, and development artifacts."
@@ -12571,7 +12622,7 @@ msgstr ""
 msgid "Scanning installed applications..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:518
+#: src/atbcmder/ui/system_tools/clean_panel.py:520
 msgid "Scanning system for cleanable files..."
 msgstr ""
 
@@ -12737,8 +12788,8 @@ msgstr ""
 msgid "Search text in PDF..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:77
-#: src/atbcmder/ui/system_tools/application_clean_view.py:364
+#: src/atbcmder/ui/system_tools/application_clean_view.py:118
+#: src/atbcmder/ui/system_tools/application_clean_view.py:522
 #: src/atbcmder/ui/universal_viewer/search_bar.py:44
 #: src/atbcmder/ui/universal_viewer/search_bar.py:171
 msgid "Search..."
@@ -14138,14 +14189,14 @@ msgstr ""
 #: src/atbcmder/core/vfs_table_model.py:303
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:121
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:534
-#: src/atbcmder/ui/system_tools/clean_panel.py:268
-#: src/atbcmder/ui/system_tools/clean_panel.py:749
+#: src/atbcmder/ui/system_tools/clean_panel.py:269
+#: src/atbcmder/ui/system_tools/clean_panel.py:768
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:218
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:291
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:556
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:557
 #: src/atbcmder/ui/system_tools/treemap_widget.py:328
-#: src/atbcmder/ui/system_tools/application_clean_view.py:235
+#: src/atbcmder/ui/system_tools/application_clean_view.py:372
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:134
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:403
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
@@ -14289,6 +14340,10 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:74
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:572
 msgid "Some items could not be read. Folder sizes are lower bounds."
+msgstr ""
+
+#: src/atbcmder/ui/system_tools/application_clean_view.py:305
+msgid "Some items kept"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:444
@@ -14578,7 +14633,7 @@ msgstr ""
 msgid "Start/shutdown"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:724
+#: src/atbcmder/ui/system_tools/clean_panel.py:742
 msgid "Starting cleanup..."
 msgstr ""
 
@@ -14596,7 +14651,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/system_status_panel.py:491
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1412
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:54
-#: src/atbcmder/ui/system_tools/application_clean_view.py:235
+#: src/atbcmder/ui/system_tools/application_clean_view.py:372
 msgid "Status"
 msgstr ""
 
@@ -14981,7 +15036,7 @@ msgstr ""
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:454
 #: src/atbcmder/ui/system_tools/clean_panel.py:162
-#: src/atbcmder/ui/system_tools/clean_panel.py:747
+#: src/atbcmder/ui/system_tools/clean_panel.py:766
 msgid "System Cleaner"
 msgstr ""
 
@@ -15038,7 +15093,7 @@ msgid "System Tools & Maintenance"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:22
-#: src/atbcmder/ui/system_tools/application_clean_view.py:212
+#: src/atbcmder/ui/system_tools/application_clean_view.py:254
 msgid "System and other items"
 msgstr ""
 
@@ -15769,6 +15824,10 @@ msgstr ""
 msgid "ToggleShowHide"
 msgstr ""
 
+#: src/atbcmder/ui/system_tools/application_clean_view.py:37
+msgid "Too many files"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:385
 #: cmd:cm_ToolBar:0
 msgid "ToolBar"
@@ -15836,17 +15895,17 @@ msgstr ""
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:791
-#: src/atbcmder/ui/system_tools/clean_panel.py:817
+#: src/atbcmder/ui/system_tools/clean_panel.py:813
+#: src/atbcmder/ui/system_tools/clean_panel.py:840
 msgid "Total Freed: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:637
 #: src/atbcmder/ui/system_tools/clean_panel.py:654
+#: src/atbcmder/ui/system_tools/clean_panel.py:671
 msgid "Total Reclaimable: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:316
+#: src/atbcmder/ui/system_tools/clean_panel.py:317
 msgid "Total Reclaimable: 0 B"
 msgstr ""
 
@@ -16091,7 +16150,7 @@ msgstr ""
 msgid "Unencrypted Credentials Warning"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/application_clean_view.py:214
+#: src/atbcmder/ui/system_tools/application_clean_view.py:256
 msgid "Unidentified caches"
 msgstr ""
 
@@ -16153,7 +16212,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/status_popup.py:301
 #: src/atbcmder/ui/system_tools/status_popup.py:308
 #: src/atbcmder/ui/system_tools/status_popup.py:323
-#: src/atbcmder/ui/system_tools/application_clean_view.py:218
+#: src/atbcmder/ui/system_tools/application_clean_view.py:46
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:36
 msgid "Unknown"
 msgstr ""
@@ -16712,7 +16771,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/clean_panel.py:68
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1119
 #: src/atbcmder/ui/system_tools/system_status_panel.py:1158
-#: src/atbcmder/ui/system_tools/application_clean_view.py:288
+#: src/atbcmder/ui/system_tools/application_clean_view.py:435
 msgid "Warning"
 msgstr ""
 
@@ -16819,7 +16878,7 @@ msgstr ""
 msgid "Where to add new entries:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:322
+#: src/atbcmder/ui/system_tools/clean_panel.py:323
 msgid "Whitelist..."
 msgstr ""
 

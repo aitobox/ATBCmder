@@ -175,6 +175,7 @@ class CleanPanel(QDialog):
         self._bridge_connected = False
         self._is_cleaning = False
         self._is_scanning = False
+        self._step_state = "ready"
 
         self._init_ui()
         self._connect_bridge()
@@ -515,6 +516,7 @@ class CleanPanel(QDialog):
         self._full_scan = None
         self._categories = []
         self.application_view.clear()
+        self._step_state = "scanning"
         self.step_label.setText(tr("Scanning system for cleanable files..."))
         self.freed_label.setText("")
         self.progress_bar.setRange(0, 0)  # Indeterminate animation
@@ -530,11 +532,26 @@ class CleanPanel(QDialog):
             self.scan_button.setEnabled(True)
             self.step_label.setText(tr("Scan could not be started."))
 
+    def _format_scan_step_label(self, scan: CleanScanResult) -> str:
+        if scan.scan_status == "complete":
+            return tr("Scan completed. Select items to clean.")
+        incomplete_count = sum(
+            1
+            for item in scan.items
+            if item.reason_code in ("scan_incomplete", "too_many_files", "unavailable")
+        )
+        if incomplete_count > 0:
+            return tr(
+                "Scan completed (%1 item(s) could not be fully verified). Select items to clean."
+            ).replace("%1", str(incomplete_count))
+        return tr("Scan incomplete (limit reached). Select available items to clean.")
+
     def _on_full_scan_completed(self, scan: CleanScanResult) -> None:
         self._on_scan_completed(scan.categories)
         if scan.protocol_version >= 2:
             self.load_scan_result(scan)
-            self.step_label.setText(tr("Scan incomplete") if scan.scan_status != "complete" else tr("Scan completed. Select items to clean."))
+            self._step_state = "scanned"
+            self.step_label.setText(self._format_scan_step_label(scan))
 
     def load_scan_result(self, scan: CleanScanResult) -> None:
         """Use the full reviewed result; grouping never changes execution scope."""
@@ -721,6 +738,7 @@ class CleanPanel(QDialog):
 
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
+        self._step_state = "cleaning"
         self.step_label.setText(tr("Starting cleanup..."))
         self.freed_label.setText(tr("Freed: 0 B"))
 
@@ -728,6 +746,7 @@ class CleanPanel(QDialog):
         success = bridge.run_clean_execute(paths)
         if not success:
             self._is_cleaning = False
+            self._step_state = "error"
             self.scan_button.setEnabled(True)
             self.whitelist_button.setEnabled(True)
             self.category_table.setEnabled(True)
@@ -749,6 +768,8 @@ class CleanPanel(QDialog):
         self.category_table.setHorizontalHeaderLabels([tr("Category"), tr("Risk"), tr("Items"), tr("Size"), tr("Description")])
         self.application_view.retranslate_ui()
         if self._full_scan is not None:
+            if self._step_state == "scanned" and not self._is_cleaning:
+                self.step_label.setText(self._format_scan_step_label(self._full_scan))
             self._update_total_size()
             return
         if not self._is_cleaning:
@@ -772,6 +793,7 @@ class CleanPanel(QDialog):
             self._on_clean_completed(result.freed_bytes, result=result)
             return
         self._is_cleaning = False
+        self._step_state = "clean_partial"
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
         self.category_table.setEnabled(True)
@@ -808,6 +830,7 @@ class CleanPanel(QDialog):
 
     def _on_clean_completed(self, freed_bytes: int, result: CleanResult | None = None) -> None:
         self._is_cleaning = False
+        self._step_state = "clean_complete"
         self.progress_bar.setValue(100)
         self.scan_button.setEnabled(True)
         self.whitelist_button.setEnabled(True)
@@ -846,6 +869,7 @@ class CleanPanel(QDialog):
         was_cleaning = self._is_cleaning
         self._is_scanning = False
         self._is_cleaning = False
+        self._step_state = "error"
         if not was_cleaning:
             self._full_scan = None
             self._categories = []
@@ -862,6 +886,7 @@ class CleanPanel(QDialog):
     def _on_bridge_unavailable(self, msg: str) -> None:
         self._is_scanning = False
         self._is_cleaning = False
+        self._step_state = "unavailable"
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.scan_button.setEnabled(True)

@@ -8,6 +8,7 @@ from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
     BridgeVersion,
     CleanCategory,
+    CleanItem,
     CleanProgress,
     CleanResult,
     CleanScanResult,
@@ -360,3 +361,23 @@ def test_round_trip_serialization():
     assert snap2.ts == snap.ts
     assert snap2.cpu.usage == snap.cpu.usage
     assert snap2.battery.pct == 95
+
+
+def test_clean_item_size_approximate_default_and_round_trip():
+    """Verify CleanItem defaults size_approximate to False and round-trips True."""
+    default_item = CleanItem.from_json({"id": "c1", "path": "/tmp/c1", "size_known": True, "size_bytes": 10})
+    assert default_item.size_approximate is False
+    assert default_item.to_dict()["size_approximate"] is False
+
+    approx_item = CleanItem.from_json({
+        "id": "c2",
+        "path": "/tmp/c2",
+        "size_known": True,
+        "size_approximate": True,
+        "size_bytes": 2048,
+        "eligibility": "kept",
+        "reason_code": "too_many_files",
+    })
+    assert approx_item.size_approximate is True
+    assert approx_item.to_dict()["size_approximate"] is True
+    assert CleanItem.from_json(approx_item.to_dict()).size_approximate is True

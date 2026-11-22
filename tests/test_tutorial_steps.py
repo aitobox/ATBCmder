@@ -92,9 +92,11 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert mac_steps["tab_switch"].shortcut_hint == "⌃Tab"
         assert mac_steps["tab_new"].shortcut_hint == "⌘T"
         assert mac_steps["tab_close"].shortcut_hint == "⌘W"
+        assert mac_steps["tab_lock"].shortcut_hint == "⌘K"
         assert mac_steps["nav_hotlist"].shortcut_hint == "⌘D"
         assert mac_steps["tab_favorite"].shortcut_hint == "⌘⇧D"
         assert mac_steps["nav_parent"].shortcut_hint == "⌘↑"
+        assert mac_steps["nav_edit_path"].shortcut_hint == "⌘⇧G"
         assert mac_steps["nav_drive"].shortcut_hint == "⌥F1"
         assert mac_steps["nav_history_prev"].shortcut_hint == "⌘["
         assert mac_steps["nav_history_list"].shortcut_hint == "⌥↓"
@@ -116,25 +118,45 @@ def test_macos_and_crossplatform_shortcut_hints():
         assert linux_steps["view_columns"].shortcut_hint == "Ctrl+F2"
         assert linux_steps["view_tree"].shortcut_hint == "Ctrl+Shift+F8"
         assert linux_steps["tab_switch"].shortcut_hint == "Ctrl+Tab"
+        assert linux_steps["tab_lock"].shortcut_hint == "Ctrl+K"
         assert linux_steps["nav_hotlist"].shortcut_hint == "Ctrl+D"
         assert linux_steps["tab_favorite"].shortcut_hint == "Ctrl+Shift+D"
         assert linux_steps["nav_parent"].shortcut_hint == "Backspace"
+        assert linux_steps["nav_edit_path"].shortcut_hint == "Ctrl+Shift+G"
         assert linux_steps["nav_quick_search"].shortcut_hint == "Ctrl+S"
         assert linux_steps["system_status"].shortcut_hint == "Ctrl+Shift+M"
 
 
 def test_nav_hotlist_step_position_before_favorite_tabs():
-    """Verify that nav_hotlist is inserted as the 10th item (index 9) directly before tab_favorite."""
+    """Verify that nav_hotlist is positioned directly after tab_lock and before tab_favorite."""
     steps = get_tutorial_steps()
     step_ids = [s.id for s in steps]
+    lock_idx = step_ids.index("tab_lock")
     hotlist_idx = step_ids.index("nav_hotlist")
     favorite_idx = step_ids.index("tab_favorite")
 
-    assert hotlist_idx == 9, f"nav_hotlist should be 10th item (index 9), got {hotlist_idx}"
-    assert favorite_idx == 10, f"tab_favorite should be 11th item (index 10), got {favorite_idx}"
+    assert lock_idx == 9
+    assert hotlist_idx == 10, f"nav_hotlist should be 11th item (index 10), got {hotlist_idx}"
+    assert favorite_idx == 11, f"tab_favorite should be 12th item (index 11), got {favorite_idx}"
     assert hotlist_idx + 1 == favorite_idx, "nav_hotlist must precede tab_favorite immediately"
     assert steps[hotlist_idx].expected_command == "cm_DirHotList"
     assert steps[hotlist_idx].target_name == "active_panel.btn_hotlist"
+
+
+def test_nav_edit_path_step_properties():
+    """Verify that nav_edit_path follows nav_parent in ch_navigation."""
+    steps = get_tutorial_steps()
+    step_ids = [s.id for s in steps]
+    parent_idx = step_ids.index("nav_parent")
+    edit_idx = step_ids.index("nav_edit_path")
+
+    assert edit_idx == parent_idx + 1, "nav_edit_path must directly follow nav_parent"
+    step = steps[edit_idx]
+    assert step.chapter == "ch_navigation"
+    assert step.mode == "interactive"
+    assert step.expected_command == "cm_EditPath"
+    assert step.target_name == "active_panel.btn_edit_path"
+    assert step.placement == "bottom"
 
 
 def test_nav_quick_search_step_properties():
@@ -162,7 +184,7 @@ def test_system_tools_chapter_and_steps():
     steps = get_tutorial_steps()
     step_dict = {s.id: s for s in steps}
 
-    for sid in ("system_status", "disk_analyzer", "system_cleaner", "app_uninstaller"):
+    for sid in ("system_status", "disk_analyzer", "recent_changes", "system_cleaner", "app_uninstaller"):
         assert sid in step_dict, f"Missing system tool step: {sid}"
         step = step_dict[sid]
         assert step.chapter == "ch_system_tools"
@@ -172,6 +194,7 @@ def test_system_tools_chapter_and_steps():
     # Specific targets
     assert step_dict["system_status"].target_name == "status_bar_widget"
     assert step_dict["disk_analyzer"].target_name == "menu_tools"
+    assert step_dict["recent_changes"].target_name == "menu_tools"
     assert step_dict["system_cleaner"].target_name == "menu_tools"
     assert step_dict["app_uninstaller"].target_name == "menu_tools"
 
@@ -218,7 +241,7 @@ def test_tab_management_steps_targets():
     steps = get_tutorial_steps()
     step_dict = {s.id: s for s in steps}
 
-    tab_bar_steps = ["tab_new", "tab_switch", "tab_close"]
+    tab_bar_steps = ["tab_new", "tab_switch", "tab_close", "tab_lock"]
     for sid in tab_bar_steps:
         assert sid in step_dict, f"Missing tab step: {sid}"
         step = step_dict[sid]

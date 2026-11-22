@@ -150,6 +150,14 @@ class NavigationMixin:
     def cmd_SaveFavoriteTabs(self) -> None:
         """Save both panels' tabs as a named favorite tabs set."""
         self.command_executed.emit("cm_SaveFavoriteTabs")
+        engine = getattr(self, "_tutorial_engine", None)
+        if (
+            engine is not None
+            and getattr(engine, "is_running", False)
+            and getattr(engine, "current_step", None) is not None
+            and engine.current_step.id == "tab_favorite"
+        ):
+            return
         name, ok = QInputDialog.getText(self, tr("Save Favorite Tabs"), tr("Enter name for tab set:"))
         if not ok:
             return

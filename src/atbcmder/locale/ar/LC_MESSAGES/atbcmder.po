@@ -12731,3 +12731,71 @@ msgstr ""
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
 msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:289
+msgid ""
+"Click the pencil icon next to the path bar, select Commands → En"
+"ter Full Path and Go, or press %s to paste or type a full direct"
+"ory or file path and press Enter to jump directly."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:538
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropb"
+"ox), and Custom Columns & Finder Color Tags (Configuration → Pre"
+"ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
+"aitobox.com</a> for guides."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:530
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), Remote & Cloud Drives (Network → Man"
+"age Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox)"
+", and Custom Columns & Finder Color Tags (Configuration → Prefer"
+"ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
+"obox.com</a> for guides."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:211
+msgid "Lock & Protect Tabs"
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:486
+msgid ""
+"Quickly track down recently created or modified files and folder"
+"s across your disk by time range (1 hour to 30 days) and file si"
+"ze via Tools → View Recently Modified Files/Folders..."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:485
+msgid "Recently Modified Files"
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:304
+msgid ""
+"Select Commands → History Back from the menu bar, click the back"
+" arrow on the toolbar, or press %s to return to previously visit"
+"ed directories (macOS trackpad two-finger horizontal swipe is al"
+"so supported in Options → File Views)."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:212
+msgid ""
+"Select Tabs → Lock this tab from the menu bar, right-click any t"
+"ab header, or press %s to lock or unlock a tab (marked with *). "
+"Navigating inside a locked tab automatically opens a new adjacen"
+"t tab."
+msgstr ""
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:334
+msgid ""
+"Type letters or Chinese Pinyin initials directly in the panel, s"
+"elect Commands → Quick Search, or press %s to locate matching fi"
+"les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
+"s Esc to dismiss."
+msgstr ""

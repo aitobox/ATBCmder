@@ -68,21 +68,24 @@ def test_tutorial_steps_chinese_generation():
     assert "移动 / 重命名" in step_titles
     assert "删除文件" in step_titles
     assert "打开新标签页" in step_titles
+    assert "锁定与保护标签页" in step_titles
+    assert "输入完整路径并跳转" in step_titles
     assert "通用文件查看器" in step_titles
     assert "内置文本编辑器" in step_titles
     assert "系统状态监控" in step_titles
     assert "磁盘空间分析器" in step_titles
+    assert "最近修改的文件" in step_titles
     assert "系统清理" in step_titles
     assert "应用程序卸载" in step_titles
     assert "路径收藏夹" in step_titles
     assert "快捷过滤与快速定位" in step_titles
     assert "恭喜！" in step_titles
 
-    # Verify all 29 steps have Chinese characters in their title and description
+    # Verify all 32 steps have Chinese characters in their title and description
     def has_chinese(text: str) -> bool:
         return any("\u4e00" <= c <= "\u9fff" for c in text)
 
-    assert len(steps) == 29
+    assert len(steps) == 32
     for s in steps:
         assert has_chinese(s.title), f"Step {s.id} title missing Chinese: {s.title}"
         assert has_chinese(s.description), f"Step {s.id} desc missing Chinese: {s.description}"
@@ -91,18 +94,22 @@ def test_tutorial_steps_chinese_generation():
     step_dict = {s.id: s for s in steps}
     assert "新建目录" in step_dict["file_ops_mkdir"].description and "F7" in step_dict["file_ops_mkdir"].description
     assert "新建标签页" in step_dict["tab_new"].description
+    assert "锁定此标签" in step_dict["tab_lock"].description and ("⌘K" in step_dict["tab_lock"].description or "Ctrl+K" in step_dict["tab_lock"].description)
     assert "路径收藏夹" in step_dict["nav_hotlist"].description and ("⌘D" in step_dict["nav_hotlist"].description or "Ctrl+D" in step_dict["nav_hotlist"].description)
     assert "常用标签组" in step_dict["tab_favorite"].description and ("⌘⇧D" in step_dict["tab_favorite"].description or "Ctrl+Shift+D" in step_dict["tab_favorite"].description)
     assert "返回上级目录" in step_dict["nav_parent"].description
-    assert "返回历史" in step_dict["nav_history_prev"].description
-    assert "快速搜索" in step_dict["nav_quick_search"].description and ("⌘S" in step_dict["nav_quick_search"].description or "Ctrl+S" in step_dict["nav_quick_search"].description)
+    assert "输入完整路径并跳转" in step_dict["nav_edit_path"].description and ("⌘⇧G" in step_dict["nav_edit_path"].description or "Ctrl+Shift+G" in step_dict["nav_edit_path"].description)
+    assert "返回历史" in step_dict["nav_history_prev"].description and "触控板" in step_dict["nav_history_prev"].description
+    assert "快速搜索" in step_dict["nav_quick_search"].description and "拼音" in step_dict["nav_quick_search"].description and ("⌘S" in step_dict["nav_quick_search"].description or "Ctrl+S" in step_dict["nav_quick_search"].description)
     assert "缩略图视图" in step_dict["view_thumbnails"].description
     assert "显示 → 详细信息" in step_dict["view_columns"].description and ("⌘F2" in step_dict["view_columns"].description or "Ctrl+F2" in step_dict["view_columns"].description)
     assert "显示 → 完整" not in step_dict["view_columns"].description
     assert "主工具栏胶囊控件" in step_dict["system_status"].description and ("⌘⇧M" in step_dict["system_status"].description or "Ctrl+Shift+M" in step_dict["system_status"].description)
     assert "磁盘空间分析器" in step_dict["disk_analyzer"].description
+    assert "查看最近修改的文件/文件夹" in step_dict["recent_changes"].description
     assert "系统清理" in step_dict["system_cleaner"].description
     assert "卸载 App" in step_dict["app_uninstaller"].description
+    assert "Google Drive" in step_dict["advanced_portal"].description
 
     # Toast and command descriptions
     assert tr("Please follow the tutorial step before using this shortcut.") == "请先完成当前教程步骤，再使用此快捷键。"

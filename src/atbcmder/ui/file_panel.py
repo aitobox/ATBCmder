@@ -726,6 +726,9 @@ class FilePanel(QWidget):
         self._pending_path_submit_tab = None
         self.focused.emit(self)
         self.breadcrumb_bar.enable_edit_mode()
+        win = self.window()
+        if hasattr(win, "command_executed"):
+            win.command_executed.emit("cm_EditPath")
 
     def cancel_edit_path(self, *, restore_focus: bool = False) -> None:
         """Cancel inline path editing and discard any pending path validation."""
@@ -1582,7 +1585,7 @@ class FilePanel(QWidget):
                 self.cancel_edit_path(restore_focus=True)
             self.show_status_message(tr("This tab is locked; directory changes are disabled."), timeout_ms=4000)
 
-    def set_tab_lock_mode(self, index: int, mode: str) -> None:
+    def set_tab_lock_mode(self, index: int, mode: str, *, emit_command: bool = True) -> None:
         """Apply *mode* to the tab at *index* and refresh its title, icon and tooltip."""
         if not (0 <= index < len(self.tabs)):
             return
@@ -1591,6 +1594,10 @@ class FilePanel(QWidget):
         self.update_tab_titles()
         path = tab.model.current_path or tab.initial_path
         self.tab_widget.setTabToolTip(index, self._get_tab_tooltip(path, tab))
+        if emit_command:
+            win = self.window()
+            if hasattr(win, "command_executed"):
+                win.command_executed.emit("cm_ToggleLockTab")
 
     def _get_tab_tooltip(self, path: str, tab: FilePanelTab | None) -> str:
         """Tooltip shows the lock path first for locked tabs (DC: ``'* ' + LockPath``)."""

@@ -51,6 +51,7 @@ class TutorialEngine(QObject):
         self._advance_pending: bool = False
         self.advance_delay_ms: int = 400
         self._drive_combo_hooked: tuple[object, object] | None = None
+        self._pre_tutorial_tab_lock: tuple[object, object, str] | None = None
 
         # Create managed spotlight overlay
         self.overlay: TutorialOverlay = TutorialOverlay(self._main_window)
@@ -154,33 +155,75 @@ class TutorialEngine(QObject):
                 pass
             self._drive_combo_hooked = None
 
+    def _restore_pre_tutorial_tab_lock(self) -> None:
+        """Restore a tab temporarily locked during the tab_lock step back to its prior mode."""
+        if self._pre_tutorial_tab_lock is None:
+            return
+        panel, tab_obj, orig_mode = self._pre_tutorial_tab_lock
+        self._pre_tutorial_tab_lock = None
+        try:
+            tabs = getattr(panel, "tabs", None)
+            if tabs and tab_obj in tabs and getattr(tab_obj, "lock_mode", None) != orig_mode:
+                idx = tabs.index(tab_obj)
+                if hasattr(panel, "set_tab_lock_mode"):
+                    try:
+                        panel.set_tab_lock_mode(idx, orig_mode, emit_command=False)
+                    except TypeError:
+                        panel.set_tab_lock_mode(idx, orig_mode)
+                else:
+                    tab_obj.lock_mode = orig_mode
+        except Exception:
+            pass
+
+    def _dismiss_transient_panel_states(self) -> None:
+        """Close transient popups/overlays/edit inputs and restore temporary tutorial tab locks."""
+        self._restore_pre_tutorial_tab_lock()
+        active = self._get_active_panel()
+        if not active:
+            return
+        if hasattr(active, "_hotlist_popup") and active._hotlist_popup:
+            try:
+                active._hotlist_popup.close()
+            except Exception:
+                pass
+            active._hotlist_popup = None
+        if hasattr(active, "_history_menu") and active._history_menu:
+            try:
+                active._history_menu.close()
+            except Exception:
+                pass
+            active._history_menu = None
+        if hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
+            try:
+                active._cancel_quick_search()
+            except Exception:
+                pass
+        bread = getattr(active, "breadcrumb_bar", None)
+        if bread is not None and getattr(bread, "is_editing", False) is True:
+            try:
+                if hasattr(active, "cancel_edit_path"):
+                    active.cancel_edit_path(restore_focus=True)
+                else:
+                    bread.disable_edit_mode()
+            except Exception:
+                pass
+
     def _show_step(self, index: int) -> None:
         """Render the step at the given index in the overlay and callout card."""
         if not (0 <= index < len(self._steps)):
             return
 
         self._unhook_drive_combo()
-        active = self._get_active_panel()
-        if active and hasattr(active, "_hotlist_popup") and active._hotlist_popup:
-            try:
-                active._hotlist_popup.close()
-            except Exception:
-                pass
-            active._hotlist_popup = None
-        if active and hasattr(active, "_history_menu") and active._history_menu:
-            try:
-                active._history_menu.close()
-            except Exception:
-                pass
-            active._history_menu = None
-        if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
-            try:
-                active._cancel_quick_search()
-            except Exception:
-                pass
+        self._dismiss_transient_panel_states()
 
         step = self._steps[index]
         self.current_index = index
+
+        if step.id == "tab_lock":
+            active = self._get_active_panel()
+            tab = active.current_tab() if active and hasattr(active, "current_tab") else None
+            if tab is not None and getattr(tab, "lock_mode", None) == "normal":
+                self._pre_tutorial_tab_lock = (active, tab, "normal")
 
         # If entering nav_drive step, hook active panel's drive_combo index change
         if step.id == "nav_drive":
@@ -274,24 +317,7 @@ class TutorialEngine(QObject):
             except Exception:
                 pass
             self._cmd_registry_connected = False
-        active = self._get_active_panel()
-        if active and hasattr(active, "_hotlist_popup") and active._hotlist_popup:
-            try:
-                active._hotlist_popup.close()
-            except Exception:
-                pass
-            active._hotlist_popup = None
-        if active and hasattr(active, "_history_menu") and active._history_menu:
-            try:
-                active._history_menu.close()
-            except Exception:
-                pass
-            active._history_menu = None
-        if active and hasattr(active, "quick_search_overlay") and active.quick_search_overlay.isVisible():
-            try:
-                active._cancel_quick_search()
-            except Exception:
-                pass
+        self._dismiss_transient_panel_states()
         try:
             self._main_window.removeEventFilter(self)
         except Exception:
@@ -346,11 +372,22 @@ class TutorialEngine(QObject):
         expected = step.expected_command.strip()
         actual = cmd_name.strip()
 
-        # Check match, including drive selector and quick search aliases
+        # Check match, including drive selector, quick search, and tab lock aliases
         matches = (
             expected == actual
             or (expected == "cm_LeftOpenDrives" and actual in ("cm_LeftOpenDrives", "cm_RightOpenDrives", "cm_Drives"))
             or (expected == "cm_QuickSearch" and actual in ("cm_QuickSearch", "cm_QuickFilter"))
+            or (
+                expected == "cm_ToggleLockTab"
+                and actual
+                in (
+                    "cm_ToggleLockTab",
+                    "cm_SetTabOptionLock",
+                    "cm_SetTabOptionLockWithSubdirs",
+                    "cm_SetTabOptionLockNoNavigation",
+                    "cm_SetTabOptionNormal",
+                )
+            )
         )
 
         if matches:
@@ -480,8 +517,8 @@ class TutorialEngine(QObject):
                         bar = tab_w.tabBar()
                         if bar is not None and isinstance(bar, QWidget):
                             return bar
-                # Fallback for btn_history: if btn_history is missing on mock panel, fall back to breadcrumb_bar
-                if child_name == "btn_history":
+                # Fallback for btn_history / btn_edit_path on mock panels lacking the button
+                if child_name in ("btn_history", "btn_edit_path"):
                     bread = getattr(active, "breadcrumb_bar", None)
                     if bread is not None and isinstance(bread, QWidget):
                         return bread

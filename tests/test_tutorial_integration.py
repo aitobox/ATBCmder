@@ -312,3 +312,77 @@ def test_nav_history_list_emits_command_and_advances_tutorial(main_win, qtbot):
 
     engine.stop()
 
+
+def test_tab_lock_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify tab_lock step advances on cm_ToggleLockTab and restores normal tab lock afterwards."""
+    from atbcmder.core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NORMAL
+
+    win = main_win
+    win.show()
+    active_panel = win.active_panel
+    assert active_panel.current_tab().lock_mode == LOCK_NORMAL
+
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    lock_idx = next(i for i, s in enumerate(engine._steps) if s.id == "tab_lock")
+    engine.start(lock_idx)
+    assert engine.current_step.id == "tab_lock"
+
+    win.cmd_ToggleLockTab()
+    assert active_panel.current_tab().lock_mode == LOCK_DIRS_IN_NEW_TAB
+    qtbot.waitUntil(lambda: engine.current_index == lock_idx + 1, timeout=6000)
+    assert engine.current_step.id == "nav_hotlist"
+    assert active_panel.current_tab().lock_mode == LOCK_NORMAL
+    engine.stop()
+
+
+def test_nav_edit_path_emits_command_and_advances_tutorial(main_win, qtbot):
+    """Verify clicking btn_edit_path advances nav_edit_path and dismisses inline edit on transition."""
+    win = main_win
+    win.show()
+    active_panel = win.active_panel
+    assert hasattr(active_panel, "btn_edit_path")
+
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    edit_idx = next(i for i, s in enumerate(engine._steps) if s.id == "nav_edit_path")
+    engine.start(edit_idx)
+    assert engine.current_step.id == "nav_edit_path"
+
+    rect = engine.resolve_target_rect(engine.current_step)
+    assert rect is not None and rect.isValid() and not rect.isEmpty()
+
+    active_panel.btn_edit_path.click()
+    assert active_panel.breadcrumb_bar.is_editing is True
+    qtbot.waitUntil(lambda: engine.current_index == edit_idx + 1, timeout=6000)
+    assert engine.current_step.id == "nav_history_prev"
+    assert active_panel.breadcrumb_bar.is_editing is False
+    engine.stop()
+
+
+def test_tab_favorite_suppresses_modal_and_disk_analyze_shortcut_free(main_win, qtbot, monkeypatch):
+    """Verify tab_favorite does not block on QInputDialog and act_disk_analyze has no Ctrl+Shift+D."""
+    from PySide6.QtWidgets import QInputDialog
+
+    win = main_win
+    win.show()
+
+    for act in win.tools_menu.actions():
+        if "Disk Usage" in act.text() or "磁盘空间" in act.text():
+            assert act.shortcut().isEmpty()
+
+    called = []
+    monkeypatch.setattr(QInputDialog, "getText", lambda *a, **kw: (called.append(True), ("", False))[1])
+
+    win.cmd_Tutorial()
+    engine = win._tutorial_engine
+    fav_idx = next(i for i, s in enumerate(engine._steps) if s.id == "tab_favorite")
+    engine.start(fav_idx)
+    assert engine.current_step.id == "tab_favorite"
+
+    win.cmd_SaveFavoriteTabs()
+    assert called == []
+    qtbot.waitUntil(lambda: engine.current_index == fav_idx + 1, timeout=6000)
+    assert engine.current_step.id == "nav_drive"
+    engine.stop()
+

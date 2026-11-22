@@ -15169,3 +15169,91 @@ msgstr "탭 잠금 (이동 불가)"
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
 msgstr "탭 잠금 해제"
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:289
+msgid ""
+"Click the pencil icon next to the path bar, select Commands → En"
+"ter Full Path and Go, or press %s to paste or type a full direct"
+"ory or file path and press Enter to jump directly."
+msgstr ""
+"경로 막대 옆의 연필 아이콘을 클릭하거나 명령 → 전체 경로 입력 후 이동을 선택하거나 %s 키를 눌러 전체 폴더 "
+"또는 파일 경로를 붙여넣고 Enter 키로 바로 이동하세요."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:538
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or Alt+F7), Folder Sync (Co"
+"mmands → Synchronize dirs...), Remote & Cloud Drives (Network → "
+"Manage Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropb"
+"ox), and Custom Columns & Finder Color Tags (Configuration → Pre"
+"ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
+"aitobox.com</a> for guides."
+msgstr ""
+"더 많은 고급 기능 살펴보기: 파일 압축(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 A"
+"lt+F7), 폴더 동기화(명령 → 디렉터리 동기화...), 원격 및 클라우드 드라이브(네트워크 → 연결 관리..."
+"에서 FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox 지원), 사용자 지정 열 및 Find"
+"er 색상 태그(설정 → 환경설정...). 자세한 안내는 <a href=\"https://cmder.aitobox."
+"com\">cmder.aitobox.com</a>을 방문하세요."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:530
+msgid ""
+"Explore more features: File Archiving (File → Pack Files...), Fu"
+"ll-Text Search (Commands → Search... or ⌥F7), Folder Sync (Comma"
+"nds → Synchronize dirs...), Remote & Cloud Drives (Network → Man"
+"age Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox)"
+", and Custom Columns & Finder Color Tags (Configuration → Prefer"
+"ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
+"obox.com</a> for guides."
+msgstr ""
+"더 많은 고급 기능 살펴보기: 파일 압축(파일 → 파일 압축...), 전체 텍스트 검색(명령 → 검색... 또는 ⌥"
+"F7), 폴더 동기화(명령 → 디렉터리 동기화...), 원격 및 클라우드 드라이브(네트워크 → 연결 관리...에서 "
+"FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox 지원), 사용자 지정 열 및 Finder "
+"색상 태그(설정 → 환경설정...). 자세한 안내는 <a href=\"https://cmder.aitobox.com"
+"\">cmder.aitobox.com</a>을 방문하세요."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:211
+msgid "Lock & Protect Tabs"
+msgstr "탭 잠금 및 보호"
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:486
+msgid ""
+"Quickly track down recently created or modified files and folder"
+"s across your disk by time range (1 hour to 30 days) and file si"
+"ze via Tools → View Recently Modified Files/Folders..."
+msgstr ""
+"도구 → 최근 수정된 파일/폴더 보기를 통해 시간 범위(1시간~30일)와 파일 크기별로 디스크에서 최근 생성되거나 "
+"변경된 파일을 빠르게 찾을 수 있습니다."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:485
+msgid "Recently Modified Files"
+msgstr "최근 수정된 파일"
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:304
+msgid ""
+"Select Commands → History Back from the menu bar, click the back"
+" arrow on the toolbar, or press %s to return to previously visit"
+"ed directories (macOS trackpad two-finger horizontal swipe is al"
+"so supported in Options → File Views)."
+msgstr ""
+"메뉴 막대에서 명령 → 이전 기록을 선택하거나, 도구 모음의 뒤로 화살표를 클릭하거나, %s 키를 눌러 이전 디렉터"
+"리로 돌아갑니다(옵션 → 파일 보기에서 macOS 트랙패드 두 손가락 가로 스와이프도 지원됩니다)."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:212
+msgid ""
+"Select Tabs → Lock this tab from the menu bar, right-click any t"
+"ab header, or press %s to lock or unlock a tab (marked with *). "
+"Navigating inside a locked tab automatically opens a new adjacen"
+"t tab."
+msgstr ""
+"메뉴 막대에서 탭 → 이 탭 잠금을 선택하거나, 탭 머리글을 마우스 오른쪽 버튼으로 클릭하거나, %s 키를 눌러 탭"
+"(* 표시)을 잠그거나 해제하세요. 잠긴 탭에서 이동하면 오른쪽 바로 옆에 새 탭이 자동으로 열립니다."
+
+#: src/atbcmder/ui/tutorial/tutorial_steps.py:334
+msgid ""
+"Type letters or Chinese Pinyin initials directly in the panel, s"
+"elect Commands → Quick Search, or press %s to locate matching fi"
+"les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
+"s Esc to dismiss."
+msgstr ""
+"패널에서 문자나 중국어 병음 초성을 바로 입력하거나, 명령 → 빠른 검색을 선택하거나, %s 키를 눌러 일치하는 파"
+"일을 찾습니다(⌘F11 / Ctrl+F11로 확장자 마스크 필터링 가능). 닫으려면 Esc 키를 누르세요."

@@ -584,22 +584,25 @@ def test_tutorial_engine_menu_tools_steps_resolution(qtbot):
     assert rect_24 is not None
     assert rect_24 == status_bar.geometry()
 
-    # Steps 25, 26, 27: disk_analyzer, system_cleaner, app_uninstaller
+    # Steps for Tools menu: disk_analyzer, recent_changes, system_cleaner, app_uninstaller
     step_25 = step_dict["disk_analyzer"]
+    step_recent = step_dict["recent_changes"]
     step_26 = step_dict["system_cleaner"]
     step_27 = step_dict["app_uninstaller"]
 
     rect_25 = engine.resolve_target_rect(step_25)
+    rect_recent = engine.resolve_target_rect(step_recent)
     rect_26 = engine.resolve_target_rect(step_26)
     rect_27 = engine.resolve_target_rect(step_27)
 
-    # All three must resolve to valid, non-empty rectangles
+    # All four must resolve to valid, non-empty rectangles
     assert rect_25 is not None and rect_25.isValid() and not rect_25.isEmpty()
+    assert rect_recent is not None and rect_recent.isValid() and not rect_recent.isEmpty()
     assert rect_26 is not None and rect_26.isValid() and not rect_26.isEmpty()
     assert rect_27 is not None and rect_27.isValid() and not rect_27.isEmpty()
 
-    # All three must highlight the SAME Tools menu bar item
-    assert rect_25 == rect_26 == rect_27
+    # All four must highlight the SAME Tools menu bar item
+    assert rect_25 == rect_recent == rect_26 == rect_27
 
     # Must NOT point to status_bar_widget
     assert rect_25 != rect_24
@@ -644,6 +647,121 @@ def test_tutorial_engine_file_ops_uniform_card_height(qtbot):
 
     # With card_anchor_rect pointing to fkeys_widget, all 4 steps should also have identical Y pos
     assert len(set(card_ys)) == 1
+
+
+def test_tutorial_engine_btn_edit_path_target_and_fallback(qtbot):
+    """Verify active_panel.btn_edit_path resolves directly and falls back to breadcrumb_bar."""
+    win = QMainWindow()
+    win.resize(800, 600)
+    qtbot.addWidget(win)
+
+    panel = QWidget(win)
+    panel.setGeometry(0, 0, 400, 400)
+    bread = QWidget(panel)
+    bread.setGeometry(20, 10, 200, 28)
+    panel.breadcrumb_bar = bread
+    win.active_panel = panel
+    win.show()
+
+    engine = TutorialEngine(win)
+    step = TutorialStep("nav_edit_path", "ch_navigation", "Edit", "Desc", "active_panel.btn_edit_path", "interactive")
+
+    # Missing btn_edit_path -> falls back to breadcrumb_bar
+    assert engine.resolve_target_rect(step) == QRect(20, 10, 200, 28)
+
+    # With btn_edit_path present -> resolves to btn_edit_path
+    btn = QPushButton(panel)
+    btn.setGeometry(230, 10, 28, 28)
+    panel.btn_edit_path = btn
+    assert engine.resolve_target_rect(step) == QRect(230, 10, 28, 28)
+
+
+def test_tutorial_engine_tab_lock_aliases(qtbot):
+    """Verify cm_ToggleLockTab step accepts explicit lock/unlock commands too."""
+    win = QMainWindow()
+    qtbot.addWidget(win)
+    engine = TutorialEngine(win)
+    engine.advance_delay_ms = 0
+
+    for cmd in (
+        "cm_ToggleLockTab",
+        "cm_SetTabOptionLock",
+        "cm_SetTabOptionLockWithSubdirs",
+        "cm_SetTabOptionLockNoNavigation",
+        "cm_SetTabOptionNormal",
+    ):
+        engine._steps = [
+            TutorialStep("tab_lock", "ch_tabs", "Lock", "Desc", "window_center", "interactive", expected_command="cm_ToggleLockTab"),
+            TutorialStep("next", "ch_tabs", "Next", "Desc", "window_center", "observe"),
+        ]
+        engine.start(0)
+        engine.handle_command_executed(cmd)
+        assert engine.current_index == 1, f"Command {cmd} failed to advance tab_lock step"
+
+
+def test_tutorial_engine_dismisses_edit_mode_and_restores_tab_lock(qtbot):
+    """Verify step transition / stop closes inline path edit and restores temporary tab lock."""
+    from types import SimpleNamespace
+
+    win = QMainWindow()
+    qtbot.addWidget(win)
+
+    cancel_calls = []
+
+    class MockBread(QWidget):
+        def __init__(self, parent):
+            super().__init__(parent)
+            self.is_editing = False
+
+        def disable_edit_mode(self):
+            self.is_editing = False
+
+    class MockPanel(QWidget):
+        def __init__(self, parent):
+            super().__init__(parent)
+            self.breadcrumb_bar = MockBread(self)
+            self.tabs = [SimpleNamespace(lock_mode="normal")]
+
+        def current_tab(self):
+            return self.tabs[0]
+
+        def set_tab_lock_mode(self, idx, mode, *, emit_command=True):
+            self.tabs[idx].lock_mode = mode
+            self.last_emit_flag = emit_command
+
+        def cancel_edit_path(self, *, restore_focus=False):
+            cancel_calls.append(restore_focus)
+            self.breadcrumb_bar.is_editing = False
+
+    panel = MockPanel(win)
+    win.active_panel = panel
+    win.show()
+
+    engine = TutorialEngine(win)
+    engine._steps = [
+        TutorialStep("tab_lock", "ch_tabs", "Lock", "Desc", "window_center", "interactive", expected_command="cm_ToggleLockTab"),
+        TutorialStep("nav_edit_path", "ch_navigation", "Edit", "Desc", "window_center", "interactive", expected_command="cm_EditPath"),
+        TutorialStep("after", "ch_navigation", "After", "Desc", "window_center", "observe"),
+    ]
+
+    # Case 1: tab was normal before tab_lock -> locking it restores to normal on next step
+    engine.start(0)
+    panel.set_tab_lock_mode(0, "locked")
+    engine.next_step()
+    assert panel.tabs[0].lock_mode == "normal"
+    assert panel.last_emit_flag is False
+
+    # Case 2: inline edit mode active during nav_edit_path -> dismissed on next step
+    panel.breadcrumb_bar.is_editing = True
+    engine.next_step()
+    assert panel.breadcrumb_bar.is_editing is False
+    assert cancel_calls == [True]
+
+    # Case 3: tab already locked before tab_lock -> must NOT be unlocked on stop()
+    panel.tabs[0].lock_mode = "locked_with_subdirs"
+    engine.start(0)
+    engine.stop()
+    assert panel.tabs[0].lock_mode == "locked_with_subdirs"
 
 
 

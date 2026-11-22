@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSizePolicy,
     QStyle,
+    QTabWidget,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -346,18 +347,15 @@ class SystemStatusPanel(QDialog):
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.setWindowTitle(tr("System Status"))
-        if is_sandboxed():
-            self.resize(1020, 620)
-            self.setMinimumSize(840, 500)
-        else:
-            self.resize(1020, 780)
-            self.setMinimumSize(880, 640)
+        self.resize(1020, 780)
+        self.setMinimumSize(880, 640)
 
         self._total_rx_bytes: int = 0
         self._total_tx_bytes: int = 0
         self._last_rx_bps: int = 0
         self._last_tx_bps: int = 0
         self._apps_worker: Optional[RunningAppsWorker] = None  # initialized below if sandboxed
+        self._running_apps_by_pid: dict[int, RunningAppInfo] = {}
 
         self._build_ui()
 
@@ -445,10 +443,18 @@ class SystemStatusPanel(QDialog):
 
         main_layout.addLayout(mid_grid)
 
-        # Bottom section: Searchable Top Processes Table OR Running Applications (sandbox)
+        # Bottom section: Dual-tab Top Processes + Running Applications in sandbox,
+        # or Top Processes card alone outside sandbox.
         if is_sandboxed():
+            self.bottom_tabs = QTabWidget()
+            self.bottom_tabs.setObjectName("statusBottomTabs")
+            self.proc_section = self._create_processes_card()
+            self.proc_section.setFlat(True)
             self.apps_section = self._create_running_apps_card()
-            main_layout.addWidget(self.apps_section, 1)
+            self.apps_section.setFlat(True)
+            self.bottom_tabs.addTab(self.proc_section, tr("Top Processes"))
+            self.bottom_tabs.addTab(self.apps_section, tr("Running Applications"))
+            main_layout.addWidget(self.bottom_tabs, 1)
         else:
             self.proc_section = self._create_processes_card()
             main_layout.addWidget(self.proc_section, 1)
@@ -514,6 +520,9 @@ class SystemStatusPanel(QDialog):
 
     def slot_apps_updated(self, apps: list) -> None:
         """Receive updated running applications list from RunningAppsWorker."""
+        self._running_apps_by_pid = {
+            a.pid: a for a in (apps or []) if isinstance(a, RunningAppInfo) and a.pid > 0
+        }
         self._populate_running_apps_table(apps)
 
     def _populate_running_apps_table(self, apps: list) -> None:
@@ -651,6 +660,22 @@ class SystemStatusPanel(QDialog):
             matches = keyword in name_txt or keyword in pid_txt or keyword in bid_txt
             self.apps_table.setRowHidden(row, not matches)
 
+    def _append_app_actions(self, menu: QMenu, app_info: RunningAppInfo) -> None:
+        """Append sandbox-compliant NSRunningApplication actions for a GUI app."""
+        act_quit = menu.addAction(tr("Quit %1").replace("%1", app_info.name))
+        act_force = menu.addAction(tr("Force Quit %1").replace("%1", app_info.name))
+        menu.addSeparator()
+        act_front = menu.addAction(tr("Bring to Front"))
+        act_finder = menu.addAction(tr("Reveal in Finder"))
+
+        act_quit.triggered.connect(lambda: self._quit_app(app_info, force=False))
+        act_force.triggered.connect(lambda: self._quit_app(app_info, force=True))
+        act_front.triggered.connect(lambda: self._bring_app_to_front(app_info))
+        act_finder.triggered.connect(lambda: self._reveal_app_in_finder(app_info))
+
+        if not app_info.bundle_path:
+            act_finder.setEnabled(False)
+
     def _show_apps_context_menu(self, pos: QPoint) -> None:
         """Show context menu for the running apps table."""
         item = self.apps_table.itemAt(pos)
@@ -665,19 +690,7 @@ class SystemStatusPanel(QDialog):
             return
 
         menu = QMenu(self)
-        act_quit = menu.addAction(tr("Quit %1").replace("%1", app_info.name))
-        act_force = menu.addAction(tr("Force Quit %1").replace("%1", app_info.name))
-        menu.addSeparator()
-        act_front = menu.addAction(tr("Bring to Front"))
-        act_finder = menu.addAction(tr("Reveal in Finder"))
-
-        act_quit.triggered.connect(lambda: self._quit_app(app_info, force=False))
-        act_force.triggered.connect(lambda: self._quit_app(app_info, force=True))
-        act_front.triggered.connect(lambda: self._bring_app_to_front(app_info))
-        act_finder.triggered.connect(lambda: self._reveal_app_in_finder(app_info))
-
-        if not app_info.bundle_path:
-            act_finder.setEnabled(False)
+        self._append_app_actions(menu, app_info)
 
         try:
             menu.exec(self.apps_table.viewport().mapToGlobal(pos))
@@ -950,6 +963,11 @@ class SystemStatusPanel(QDialog):
         self.proc_search_input.textChanged.connect(self._on_search_text_changed)
         search_layout.addWidget(self.proc_search_input)
 
+        self.proc_scope_label = QLabel(tr("Current user processes (App Sandbox)"))
+        self.proc_scope_label.setStyleSheet("color: gray; font-size: 11px;")
+        self.proc_scope_label.setVisible(is_sandboxed())
+        search_layout.addWidget(self.proc_scope_label)
+
         layout.addLayout(search_layout)
 
         # Processes table
@@ -977,17 +995,19 @@ class SystemStatusPanel(QDialog):
         return box
 
     def _create_process_context_menu(self, pid: int, name: str) -> QMenu:
-        """Create right-click context menu for terminating or force-killing a process.
+        """Create right-click context menu for a Top Processes row.
 
-        In the Mac App Store sandbox the app cannot send signals to processes
-        owned by other users, and the menu labels "Force Kill (SIGKILL)" are
-        likely to trigger Guideline 2.4.5(v) again (requesting admin access).
-        When sandboxed, we therefore replace the kill actions with a read-only
-        "View in Activity Monitor" shortcut.
+        In the Mac App Store sandbox, POSIX signal actions (SIGTERM/SIGKILL) are
+        omitted for Guideline 2.4.5(v) compliance. When the PID corresponds to a
+        known GUI app, compliant NSRunningApplication actions are added alongside
+        "View in Activity Monitor…"; otherwise only "View in Activity Monitor…"
+        is offered.
         """
-        from atbcmder.platform.macos_sandbox import is_sandboxed
         menu = QMenu(self)
         if is_sandboxed():
+            if (app_info := self._running_apps_by_pid.get(pid)) is not None:
+                self._append_app_actions(menu, app_info)
+                menu.addSeparator()
             act_am = menu.addAction(tr("View in Activity Monitor…"))
             act_am.triggered.connect(self._open_activity_monitor)
         else:
@@ -1265,7 +1285,7 @@ class SystemStatusPanel(QDialog):
 
     def _update_processes(self, procs: list[ProcessInfo]) -> None:
         """Populate top processes table with sorting, selection, and filtering preservation."""
-        if is_sandboxed():
+        if not hasattr(self, "proc_table"):
             return
 
         selected_pid: Optional[str] = None
@@ -1401,7 +1421,11 @@ class SystemStatusPanel(QDialog):
             tr("Usage"),
         ])
 
-        # Sandbox mode: running apps card
+        # Sandbox mode: bottom tabs and running apps card
+        if hasattr(self, "bottom_tabs"):
+            self.bottom_tabs.setTabText(0, tr("Top Processes"))
+            self.bottom_tabs.setTabText(1, tr("Running Applications"))
+
         if hasattr(self, "apps_section"):
             self.apps_section.setTitle(tr("Running Applications"))
             self.apps_search_input.setPlaceholderText(tr("Search by name, PID, or bundle ID…"))
@@ -1414,10 +1438,12 @@ class SystemStatusPanel(QDialog):
                 tr("Bundle ID"),
             ])
 
-        # Non-sandbox mode: top processes card
+        # Top processes card (available in both sandbox and non-sandbox modes)
         if hasattr(self, "proc_section"):
             self.proc_section.setTitle(tr("Top Processes"))
             self.proc_search_input.setPlaceholderText(tr("Search by name or PID..."))
+            if hasattr(self, "proc_scope_label"):
+                self.proc_scope_label.setText(tr("Current user processes (App Sandbox)"))
             self.proc_table.setHorizontalHeaderLabels([
                 tr("PID"),
                 tr("Process Name"),

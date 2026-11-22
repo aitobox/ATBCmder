@@ -365,14 +365,24 @@ def test_kill_process_actions(qapp):
 
 
 def test_system_status_panel_sandboxed_mode(qapp):
-    """Verify that under macOS App Sandbox, the running apps card is shown instead of proc_section."""
+    """Verify that under macOS App Sandbox, bottom_tabs hosts Top Processes (default) and Running Applications."""
     with patch("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", return_value=True):
         panel = SystemStatusPanel()
-        # New architecture: apps_section replaces proc_section in sandbox mode
+        assert hasattr(panel, "bottom_tabs"), "bottom_tabs should exist in sandbox mode"
+        assert panel.bottom_tabs.count() == 2
+        assert panel.bottom_tabs.currentIndex() == 0
+        assert hasattr(panel, "proc_section"), "proc_section should exist in sandbox mode"
         assert hasattr(panel, "apps_section"), "apps_section should exist in sandbox mode"
-        assert not hasattr(panel, "proc_section"), "proc_section should not exist in sandbox mode"
+        assert not panel.proc_scope_label.isHidden()
         assert hasattr(panel, "btn_activity_monitor")
         assert panel.btn_activity_monitor is not None
+
+        panel.update_status(
+            StatusSnapshot(
+                top_processes=[ProcessInfo(pid=42, name="node", cpu_pct=12.0, mem_mb=200.0)]
+            )
+        )
+        assert panel.proc_table.rowCount() == 1
 
         # Clicking activity monitor invokes _open_activity_monitor
         with patch.object(panel, "_open_activity_monitor") as mock_open:
@@ -392,7 +402,7 @@ def test_system_status_panel_sandboxed_mode(qapp):
 
 
 def test_sandbox_mode_shows_running_apps_card(qapp, monkeypatch):
-    """In sandbox mode, apps_section groupbox should exist and proc_section should not."""
+    """In sandbox mode, bottom_tabs hosts both proc_section and apps_section with live Top Processes."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
     monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
@@ -400,8 +410,18 @@ def test_sandbox_mode_shows_running_apps_card(qapp, monkeypatch):
 
     from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
     panel = SystemStatusPanel()
+    assert hasattr(panel, "bottom_tabs"), "bottom_tabs should exist in sandbox mode"
+    assert panel.bottom_tabs.count() == 2
+    assert panel.bottom_tabs.currentIndex() == 0
+    assert hasattr(panel, "proc_section"), "proc_section GroupBox should exist in sandbox mode"
     assert hasattr(panel, "apps_section"), "apps_section GroupBox should exist in sandbox mode"
-    assert not hasattr(panel, "proc_section"), "proc_section should not exist in sandbox mode"
+    assert not panel.proc_scope_label.isHidden()
+    panel.update_status(
+        StatusSnapshot(
+            top_processes=[ProcessInfo(pid=42, name="node", cpu_pct=12.0, mem_mb=200.0)]
+        )
+    )
+    assert panel.proc_table.rowCount() == 1
     panel.close()
 
 
@@ -421,7 +441,7 @@ def test_sandbox_mode_running_apps_card_has_table(qapp, monkeypatch):
 
 
 def test_non_sandbox_mode_unchanged(qapp, monkeypatch):
-    """Non-sandbox mode should still show proc_section and NOT have apps_section."""
+    """Non-sandbox mode should still show proc_section directly without apps_section or bottom_tabs."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
     monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: False)
@@ -431,6 +451,8 @@ def test_non_sandbox_mode_unchanged(qapp, monkeypatch):
     panel = SystemStatusPanel()
     assert hasattr(panel, "proc_section"), "proc_section should exist in non-sandbox mode"
     assert not hasattr(panel, "apps_section"), "apps_section should not exist in non-sandbox mode"
+    assert not hasattr(panel, "bottom_tabs"), "bottom_tabs should not exist in non-sandbox mode"
+    assert panel.proc_scope_label.isHidden() is True
     panel.close()
 
 
@@ -523,7 +545,7 @@ def test_running_apps_search_filter(qapp, monkeypatch):
 
 
 def test_running_apps_retranslate_ui(qapp, monkeypatch):
-    """retranslate_ui() should update apps_section title and column headers in sandbox mode."""
+    """retranslate_ui() should update bottom_tabs, proc_scope_label, apps_section, and headers in sandbox mode."""
     from atbcmder.core.atbsys.bridge import AtbSysBridge
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
     monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
@@ -531,12 +553,18 @@ def test_running_apps_retranslate_ui(qapp, monkeypatch):
 
     from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
     panel = SystemStatusPanel()
+    panel.bottom_tabs.setTabText(0, "__OLD_TAB_0__")
+    panel.bottom_tabs.setTabText(1, "__OLD_TAB_1__")
+    panel.proc_scope_label.setText("__OLD_SCOPE__")
     panel.retranslate_ui()
     qapp.processEvents()
 
-    # GroupBox title should be translated
+    # GroupBox title, tab texts, and scope label should be updated and non-empty
     title = panel.apps_section.title()
     assert len(title) > 0, "apps_section title should not be empty after retranslate_ui"
+    assert panel.bottom_tabs.tabText(0) not in ("", "__OLD_TAB_0__")
+    assert panel.bottom_tabs.tabText(1) not in ("", "__OLD_TAB_1__")
+    assert panel.proc_scope_label.text() not in ("", "__OLD_SCOPE__")
     panel.close()
 
 
@@ -572,4 +600,75 @@ def test_sandbox_apps_section_has_context_menu_handler(qapp, monkeypatch):
     from atbcmder.ui.system_tools.system_status_panel import SystemStatusPanel
     panel = SystemStatusPanel()
     assert panel.apps_table.contextMenuPolicy() == Qt.ContextMenuPolicy.CustomContextMenu
+    panel.close()
+
+
+def test_sandbox_proc_context_menu_gui_vs_cli_and_empty_bundle(qapp, monkeypatch):
+    """Verify sandbox Top Processes context menu distinguishes GUI apps from CLI/helper PIDs without SIGTERM/SIGKILL."""
+    from atbcmder.core.atbsys.bridge import AtbSysBridge
+    from atbcmder.ui.system_tools.system_status_panel import RunningAppInfo, SystemStatusPanel
+
+    monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
+    monkeypatch.setattr("atbcmder.platform.macos_sandbox.is_sandboxed", lambda: True)
+    monkeypatch.setattr("atbcmder.ui.system_tools.system_status_panel.is_sandboxed", lambda: True)
+
+    panel = SystemStatusPanel()
+
+    # CLI / helper process (PID absent from _running_apps_by_pid)
+    cli_menu = panel._create_process_context_menu(999, "python3")
+    cli_texts = [a.text() for a in cli_menu.actions() if not a.isSeparator()]
+    assert "View in Activity Monitor…" in cli_texts
+    assert not any("SIGTERM" in t or "SIGKILL" in t for t in cli_texts)
+
+    # Populate GUI running apps cache
+    textedit_app = RunningAppInfo(name="TextEdit", pid=500, bundle_id="com.apple.TextEdit", bundle_path="")
+    finder_app = RunningAppInfo(
+        name="Finder",
+        pid=501,
+        bundle_id="com.apple.finder",
+        bundle_path="/System/Library/CoreServices/Finder.app",
+    )
+    panel.slot_apps_updated([textedit_app, finder_app])
+
+    # GUI app with valid bundle_path
+    finder_menu = panel._create_process_context_menu(501, "Finder")
+    finder_actions = {a.text(): a for a in finder_menu.actions() if not a.isSeparator()}
+    assert "Quit Finder" in finder_actions
+    assert "Force Quit Finder" in finder_actions
+    assert "Bring to Front" in finder_actions
+    assert "Reveal in Finder" in finder_actions
+    assert finder_actions["Reveal in Finder"].isEnabled() is True
+    assert "View in Activity Monitor…" in finder_actions
+    assert not any("SIGTERM" in t or "SIGKILL" in t for t in finder_actions)
+
+    with patch.object(panel, "_quit_app") as mock_quit, \
+         patch.object(panel, "_bring_app_to_front") as mock_front, \
+         patch.object(panel, "_reveal_app_in_finder") as mock_reveal, \
+         patch.object(panel, "_open_activity_monitor") as mock_am, \
+         patch("os.kill") as mock_kill:
+        finder_actions["Quit Finder"].trigger()
+        mock_quit.assert_called_once_with(finder_app, force=False)
+        mock_quit.reset_mock()
+        finder_actions["Force Quit Finder"].trigger()
+        mock_quit.assert_called_once_with(finder_app, force=True)
+        finder_actions["Bring to Front"].trigger()
+        mock_front.assert_called_once_with(finder_app)
+        finder_actions["Reveal in Finder"].trigger()
+        mock_reveal.assert_called_once_with(finder_app)
+        finder_actions["View in Activity Monitor…"].trigger()
+        mock_am.assert_called_once()
+        mock_kill.assert_not_called()
+
+    # GUI app with empty bundle_path disables Reveal in Finder
+    textedit_menu = panel._create_process_context_menu(500, "TextEdit")
+    textedit_actions = {a.text(): a for a in textedit_menu.actions() if not a.isSeparator()}
+    assert "Reveal in Finder" in textedit_actions
+    assert textedit_actions["Reveal in Finder"].isEnabled() is False
+
+    # Stale PIDs are evicted on subsequent slot_apps_updated
+    panel.slot_apps_updated([])
+    evicted_menu = panel._create_process_context_menu(501, "Finder")
+    evicted_texts = [a.text() for a in evicted_menu.actions() if not a.isSeparator()]
+    assert evicted_texts == ["View in Activity Monitor…"]
+
     panel.close()

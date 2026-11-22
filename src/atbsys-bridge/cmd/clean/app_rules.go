@@ -239,8 +239,8 @@ func applicationCandidates(home string) []ruleCandidate {
 	for _, rule := range scopedApplicationRules(home) {
 		parts := strings.Split(filepath.Clean(rule.Pattern), string(filepath.Separator))
 		count := 0
-		var walk func(string, int)
-		walk = func(base string, index int) {
+		var walk func(string, int, bool)
+		walk = func(base string, index int, viaWildcard bool) {
 			if count >= 4096 {
 				return
 			}
@@ -249,18 +249,21 @@ func applicationCandidates(home string) []ruleCandidate {
 				return
 			}
 			if err != nil {
-				if index < len(parts) && hasWildcard(parts[index:]) {
+				if index < len(parts) && (viaWildcard || hasWildcard(parts[index:])) {
 					return
 				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})
 				return
 			}
 			if info.Mode()&os.ModeSymlink != 0 {
-				result = append(result, ruleCandidate{base, rule, "protected"})
+				if index < len(parts) && viaWildcard {
+					return
+				}
+				result = append(result, ruleCandidate{base, rule, "contains_symlink"})
 				return
 			}
 			if info.IsDir() && info.Mode().Perm()&0500 != 0500 {
-				if index < len(parts) && hasWildcard(parts[index:]) {
+				if index < len(parts) && (viaWildcard || hasWildcard(parts[index:])) {
 					return
 				}
 				result = append(result, ruleCandidate{base, rule, "unavailable"})
@@ -276,7 +279,7 @@ func applicationCandidates(home string) []ruleCandidate {
 			}
 			component := parts[index]
 			if !strings.ContainsAny(component, "*?[") {
-				walk(filepath.Join(base, component), index+1)
+				walk(filepath.Join(base, component), index+1, false)
 				return
 			}
 			entries, err := os.ReadDir(base)
@@ -293,14 +296,14 @@ func applicationCandidates(home string) []ruleCandidate {
 						continue
 					}
 				}
-				walk(filepath.Join(base, entry.Name()), index+1)
+				walk(filepath.Join(base, entry.Name()), index+1, true)
 				if count >= 4096 {
 					result = append(result, ruleCandidate{base, rule, "scan_incomplete"})
 					return
 				}
 			}
 		}
-		walk(home, 0)
+		walk(home, 0, false)
 	}
 	return result
 }

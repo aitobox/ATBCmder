@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 from PySide6.QtCore import QPoint, QPointF, Qt
-from PySide6.QtGui import QWheelEvent
+from PySide6.QtGui import QNativeGestureEvent, QPointingDevice, QWheelEvent
 from PySide6.QtWidgets import QApplication
 
 from atbcmder.core.config import Config, _DEFAULTS
@@ -152,6 +152,102 @@ def test_file_table_view_dispatches_history_commands(app, monkeypatch):
         cfg.set("view", "trackpad_swipe_navigation", False)
         _swipe(view._trackpad_filter, -40, 5)
         assert executed == ["cm_ViewHistoryPrev", "cm_ViewHistoryNext"]
+    finally:
+        cfg.set("view", "trackpad_swipe_navigation", old)
+
+
+def _native_swipe(dx: float, dy: float = 0.0, timestamp: int = 0) -> QNativeGestureEvent:
+    dev = QPointingDevice.primaryPointingDevice()
+    ev = QNativeGestureEvent(
+        Qt.NativeGestureType.SwipeNativeGesture,
+        dev,
+        2,
+        QPointF(10, 10),
+        QPointF(10, 10),
+        QPointF(10, 10),
+        0.0,
+        QPointF(dx, dy),
+    )
+    if timestamp:
+        ev.setTimestamp(timestamp)
+    return ev
+
+
+def test_native_gesture_swipe_left_goes_back(app):
+    r = Recorder()
+    f = r.make()
+    ev = _native_swipe(1.0, 0.0)
+    assert f.handle_native_gesture(ev) is True
+    assert r.calls == [BACK]
+
+
+def test_native_gesture_swipe_right_goes_forward(app):
+    r = Recorder()
+    f = r.make()
+    ev = _native_swipe(-1.0, 0.0)
+    assert f.handle_native_gesture(ev) is True
+    assert r.calls == [FORWARD]
+
+
+def test_native_gesture_disabled_does_nothing(app):
+    r = Recorder(enabled=False)
+    f = r.make()
+    ev = _native_swipe(1.0, 0.0)
+    assert f.handle_native_gesture(ev) is False
+    assert r.calls == []
+
+
+def test_native_gesture_debounce(app):
+    r = Recorder()
+    f = r.make()
+    assert f.handle_native_gesture(_native_swipe(1.0, 0.0, timestamp=1000)) is True
+    # Immediate subsequent event within 300ms is consumed without second trigger
+    assert f.handle_native_gesture(_native_swipe(1.0, 0.0, timestamp=1100)) is True
+    assert r.calls == [BACK]
+    # After 300ms, next gesture triggers
+    assert f.handle_native_gesture(_native_swipe(-1.0, 0.0, timestamp=1500)) is True
+    assert r.calls == [BACK, FORWARD]
+
+
+def test_tuned_sensitivity_and_wrist_angle(app):
+    # 80px triggers
+    r = Recorder()
+    _swipe(r.make(), -20, 4)  # 80 px
+    assert r.calls == [BACK]
+
+    # 50px slow does not trigger
+    r = Recorder()
+    _swipe(r.make(), 10, 5, dt=100)  # 50 px
+    assert r.calls == []
+
+    # Wrist angle swipe (dx=80, dy=60, ratio ~1.33 >= DOMINANCE_RATIO 1.2) triggers
+    r = Recorder()
+    _swipe(r.make(), 20, 4, step_dy=15)  # dx 80, dy 60
+    assert r.calls == [FORWARD]
+
+
+def test_thumbnail_view_dispatches_history_commands(app, monkeypatch):
+    from atbcmder.core.fs_model import FileSystemModel
+    from atbcmder.ui.thumbnail_view import ThumbnailView
+
+    cfg = Config()
+    old = cfg.get("view", "trackpad_swipe_navigation", default=False)
+    cfg.set("view", "trackpad_swipe_navigation", True)
+    try:
+        view = ThumbnailView(FileSystemModel())
+        executed: list[str] = []
+
+        class Win:
+            def execute_command(self, cmd, event=None):
+                executed.append(cmd)
+
+        monkeypatch.setattr(view, "window", lambda: Win())
+        focused: list[bool] = []
+        monkeypatch.setattr(view, "setFocus", lambda *a: focused.append(True))
+        _swipe(view._trackpad_filter, -40, 5)
+        _swipe(view._trackpad_filter, 40, 5)
+        assert executed == ["cm_ViewHistoryPrev", "cm_ViewHistoryNext"]
+        assert focused
     finally:
         cfg.set("view", "trackpad_swipe_navigation", old)
 

@@ -11,16 +11,17 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from PySide6.QtCore import QEvent, QObject, Qt
-from PySide6.QtGui import QWheelEvent
+from PySide6.QtGui import QNativeGestureEvent, QWheelEvent
 
 # Accumulated horizontal travel (px) that triggers navigation on its own.
-DISTANCE_THRESHOLD_PX = 120.0
+# Tuned for responsive swipe navigation without accidental triggers.
+DISTANCE_THRESHOLD_PX = 80.0
 # Fast flicks trigger earlier: average speed (px/ms) over the gesture so far ...
-VELOCITY_THRESHOLD_PX_PER_MS = 1.5
+VELOCITY_THRESHOLD_PX_PER_MS = 0.8
 # ... provided at least this much horizontal travel has happened (filters jitter).
-VELOCITY_MIN_DISTANCE_PX = 40.0
-# Horizontal must dominate vertical by this factor over the whole gesture.
-DOMINANCE_RATIO = 1.5
+VELOCITY_MIN_DISTANCE_PX = 30.0
+# Horizontal must dominate vertical by this factor over the whole gesture (accommodates natural wrist arcs).
+DOMINANCE_RATIO = 1.2
 
 BACK = "back"
 FORWARD = "forward"
@@ -38,6 +39,7 @@ class TrackpadNavigationFilter(QObject):
         super().__init__(parent)
         self._on_navigate = on_navigate
         self._is_enabled = is_enabled
+        self._last_native_ms: int = 0
         self._reset()
 
     def _reset(self) -> None:
@@ -48,9 +50,47 @@ class TrackpadNavigationFilter(QObject):
         self._start_ms: int | None = None
 
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:  # noqa: N802 (Qt API)
-        if event.type() == QEvent.Type.Wheel:
+        etype = event.type()
+        if etype == QEvent.Type.Wheel:
             return self.handle_wheel(event)  # type: ignore[arg-type]
+        if etype == QEvent.Type.NativeGesture:
+            return self.handle_native_gesture(event)  # type: ignore[arg-type]
         return False
+
+    def handle_native_gesture(self, event: QNativeGestureEvent) -> bool:
+        """Process one native gesture event (e.g. macOS SwipeNativeGesture)."""
+        if not self._is_enabled():
+            return False
+
+        if event.gestureType() != Qt.NativeGestureType.SwipeNativeGesture:
+            return False
+
+        now_ms = event.timestamp()
+        if self._last_native_ms and now_ms and (now_ms - self._last_native_ms) < 300:
+            return True
+        self._last_native_ms = now_ms
+
+        dx = 0.0
+        if hasattr(event, "delta"):
+            try:
+                pt = event.delta()
+                if hasattr(pt, "x"):
+                    dx = float(pt.x())
+            except Exception:
+                pass
+        if dx == 0.0 and hasattr(event, "value"):
+            try:
+                dx = float(event.value())
+            except Exception:
+                pass
+
+        if dx == 0.0:
+            return False
+
+        # In macOS AppKit NSEventTypeSwipe: deltaX > 0 is Swipe Left (Back), deltaX < 0 is Swipe Right (Forward).
+        direction = BACK if dx > 0 else FORWARD
+        self._on_navigate(direction)
+        return True
 
     def handle_wheel(self, event: QWheelEvent) -> bool:
         """Process one wheel event. Returns True when the event is consumed."""

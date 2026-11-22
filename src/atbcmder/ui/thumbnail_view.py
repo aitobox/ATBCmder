@@ -21,7 +21,9 @@ from PySide6.QtWidgets import (
 
 from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
+from ..core.config import Config
 from .delegates import ThumbnailItemDelegate, safe_hide_tooltip
+from .trackpad_navigation import BACK, TrackpadNavigationFilter
 
 
 class ThumbnailView(QListView):
@@ -40,6 +42,14 @@ class ThumbnailView(QListView):
     MIN_THUMB_SIZE = 48
     MAX_THUMB_SIZE = 256
     DEFAULT_THUMB_SIZE = 96
+
+    def _on_trackpad_navigate(self, direction: str) -> None:
+        """Run the history command matching a detected trackpad swipe."""
+        window = self.window()
+        if hasattr(window, "execute_command"):
+            if not self.hasFocus():
+                self.setFocus(Qt.FocusReason.MouseFocusReason)
+            window.execute_command("cm_ViewHistoryPrev" if direction == BACK else "cm_ViewHistoryNext")
 
     def focusNextPrevChild(self, next: bool) -> bool:
         """Prevent Qt from swallowing Tab for widget focus navigation."""
@@ -96,6 +106,16 @@ class ThumbnailView(QListView):
         self.selectionModel().currentChanged.connect(self._on_current_changed)
         self.verticalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
         self.horizontalScrollBar().valueChanged.connect(lambda *_: safe_hide_tooltip())
+
+        # Two-finger horizontal trackpad swipe -> directory history (issue #185).
+        self._cfg = Config()
+        self._trackpad_filter = TrackpadNavigationFilter(
+            self._on_trackpad_navigate,
+            lambda: bool(self._cfg.get("view", "trackpad_swipe_navigation", default=False)),
+            self,
+        )
+        self.viewport().installEventFilter(self._trackpad_filter)
+        self.installEventFilter(self._trackpad_filter)
 
     def _apply_sizes(self, thumb_size: int) -> None:
         self._current_thumb_size = max(self.MIN_THUMB_SIZE, min(self.MAX_THUMB_SIZE, thumb_size))

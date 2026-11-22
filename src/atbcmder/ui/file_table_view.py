@@ -161,6 +161,7 @@ class FileTableView(QTableView):
             self,
         )
         self.viewport().installEventFilter(self._trackpad_filter)
+        self.installEventFilter(self._trackpad_filter)
         self._rubber_band: QRubberBand | None = None
         self._rubberband_active = False
         self._rubberband_origin = QPoint()

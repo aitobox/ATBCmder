@@ -673,7 +673,6 @@ class MenusMixin:
         add_act("cm_SystemStatus", act_system_status)
 
         act_disk_analyze = QAction(tr("Disk Usage Analyzer..."), self)
-        act_disk_analyze.setShortcut(QKeySequence("Ctrl+Shift+D"))
         act_disk_analyze.triggered.connect(self.cmd_DiskUsageAnalyzer)
         self.tools_menu.addAction(act_disk_analyze)
         add_act("cm_DiskUsageAnalyzer", act_disk_analyze)

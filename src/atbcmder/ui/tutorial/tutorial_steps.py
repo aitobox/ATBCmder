@@ -206,6 +206,22 @@ def get_tutorial_steps() -> list[TutorialStep]:
             placement="bottom",
         ),
         TutorialStep(
+            id="tab_lock",
+            chapter="ch_tabs",
+            title=tr("Lock & Protect Tabs"),
+            description=safe_tr(
+                "Select Tabs → Lock this tab from the menu bar, right-click any tab header, "
+                "or press %s to lock or unlock a tab (marked with *). Navigating inside a locked tab "
+                "automatically opens a new adjacent tab.",
+                "⌘K" if is_mac else "Ctrl+K",
+            ),
+            target_name="active_panel.tab_bar",
+            mode="interactive",
+            shortcut_hint="⌘K" if is_mac else "Ctrl+K",
+            expected_command="cm_ToggleLockTab",
+            placement="bottom",
+        ),
+        TutorialStep(
             id="nav_hotlist",
             chapter="ch_tabs",
             title=tr("Directory Bookmarks (Hotlist)"),
@@ -267,12 +283,27 @@ def get_tutorial_steps() -> list[TutorialStep]:
             placement="bottom",
         ),
         TutorialStep(
+            id="nav_edit_path",
+            chapter="ch_navigation",
+            title=tr("Enter Full Path and Go"),
+            description=safe_tr(
+                "Click the pencil icon next to the path bar, select Commands → Enter Full Path and Go, "
+                "or press %s to paste or type a full directory or file path and press Enter to jump directly.",
+                "⌘⇧G" if is_mac else "Ctrl+Shift+G",
+            ),
+            target_name="active_panel.btn_edit_path",
+            mode="interactive",
+            shortcut_hint="⌘⇧G" if is_mac else "Ctrl+Shift+G",
+            expected_command="cm_EditPath",
+            placement="bottom",
+        ),
+        TutorialStep(
             id="nav_history_prev",
             chapter="ch_navigation",
             title=tr("History Back Navigation"),
             description=safe_tr(
                 "Select Commands → History Back from the menu bar, click the back arrow on the toolbar, "
-                "or press %s to return to previously visited directories.",
+                "or press %s to return to previously visited directories (macOS trackpad two-finger horizontal swipe is also supported in Options → File Views).",
                 "⌘[" if is_mac else "Alt+Left",
             ),
             target_name="toolbar_history",
@@ -301,8 +332,8 @@ def get_tutorial_steps() -> list[TutorialStep]:
             chapter="ch_navigation",
             title=tr("Quick Search & Filter"),
             description=safe_tr(
-                "Type any matching letters directly in the panel, select Commands → Quick Search from the menu bar, "
-                "or press %s to instantly jump focus to the first matching file. Press Esc to close the search bar.",
+                "Type letters or Chinese Pinyin initials directly in the panel, select Commands → Quick Search, "
+                "or press %s to locate matching files (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Press Esc to dismiss.",
                 "⌘S" if is_mac else "Ctrl+S",
             ),
             target_name="active_panel",
@@ -449,6 +480,20 @@ def get_tutorial_steps() -> list[TutorialStep]:
             placement="bottom",
         ),
         TutorialStep(
+            id="recent_changes",
+            chapter="ch_system_tools",
+            title=tr("Recently Modified Files"),
+            description=tr(
+                "Quickly track down recently created or modified files and folders across your disk "
+                "by time range (1 hour to 30 days) and file size via Tools → View Recently Modified Files/Folders..."
+            ),
+            target_name="menu_tools",
+            mode="observe",
+            shortcut_hint=None,
+            expected_command=None,
+            placement="bottom",
+        ),
+        TutorialStep(
             id="system_cleaner",
             chapter="ch_system_tools",
             title=tr("System Cleaner"),
@@ -485,14 +530,16 @@ def get_tutorial_steps() -> list[TutorialStep]:
                 tr(
                     "Explore more features: File Archiving (File → Pack Files...), "
                     "Full-Text Search (Commands → Search... or ⌥F7), Folder Sync (Commands → Synchronize dirs...), "
-                    "and Remote Network Connections (Network → Quick Connect...). "
+                    "Remote & Cloud Drives (Network → Manage Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), "
+                    "and Custom Columns & Finder Color Tags (Configuration → Preferences...). "
                     'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
                 )
                 if is_mac
                 else tr(
                     "Explore more features: File Archiving (File → Pack Files...), "
                     "Full-Text Search (Commands → Search... or Alt+F7), Folder Sync (Commands → Synchronize dirs...), "
-                    "and Remote Network Connections (Network → Quick Connect...). "
+                    "Remote & Cloud Drives (Network → Manage Connections... for FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), "
+                    "and Custom Columns & Finder Color Tags (Configuration → Preferences...). "
                     'Visit <a href="https://cmder.aitobox.com">cmder.aitobox.com</a> for guides.'
                 )
             ),

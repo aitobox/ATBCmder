@@ -15023,3 +15023,35 @@ msgstr "拖动以调整顺序"
 #: src/atbcmder/ui/options/page_fileview.py:194
 msgid "Reset to Defaults"
 msgstr "恢复默认"
+
+#: src/atbcmder/ui/tooltip_registry.py:76
+#: src/atbcmder/ui/main_window_menus.py:311
+#: src/atbcmder/ui/file_panel.py:433
+#: src/atbcmder/ui/options/page_hotkeys.py:176
+msgid "Enter Full Path and Go"
+msgstr "输入完整路径并跳转"
+
+#: src/atbcmder/ui/file_panel.py:186
+#: src/atbcmder/ui/file_panel.py:443
+msgid ""
+"Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
+" a full path and press Enter to jump."
+msgstr "输入完整路径并跳转。\n\n快捷键：Ctrl+Shift+G\n粘贴或输入完整路径后按回车即可跳转。"
+
+#: cmd:cm_EditPath:0
+msgid "Enter full path and go"
+msgstr "输入完整路径并跳转"
+
+#: src/atbcmder/ui/file_panel.py:820
+msgid "Path does not exist: %s"
+msgstr "路径不存在：%s"
+
+#: src/atbcmder/ui/tooltip_registry.py:77
+msgid ""
+"Switch the path bar to text input mode so you can type or paste "
+"a full path and press Enter to jump."
+msgstr "将路径栏切换为文本输入模式，支持输入或粘贴完整路径并按回车快速跳转。"
+
+#: src/atbcmder/ui/file_panel.py:833
+msgid "Unsupported path scheme: %s"
+msgstr "不支持的路径协议：%s"

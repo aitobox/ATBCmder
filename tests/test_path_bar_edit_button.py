@@ -10,6 +10,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QPushButton, QToolButton, QVBoxLayout, QWidget
 
 from atbcmder.core.cmd_registry import get_registry
+from atbcmder.core.i18n import set_language
 from atbcmder.core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NO_NAVIGATION
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.ui.breadcrumb_bar import MacBreadcrumbBar
@@ -381,3 +382,23 @@ def test_cm_edit_path_command_registration_tooltip_and_mainwindow_dispatch(qtbot
     assert win.left_panel.breadcrumb_bar.is_editing is False
     QApplication.processEvents()
     win.close()
+
+
+def test_btn_edit_path_i18n_retranslate_zh_cn(qtbot, tmp_path):
+    try:
+        set_language("zh_CN")
+        panel = FilePanel(str(tmp_path))
+        qtbot.addWidget(panel)
+        panel.retranslate_ui()
+
+        assert panel.btn_edit_path.accessibleName() == "输入完整路径并跳转"
+        assert "输入完整路径并跳转" in panel.btn_edit_path.toolTip()
+        assert "快捷键" in panel.btn_edit_path.toolTip()
+
+        panel.start_edit_path()
+        panel.breadcrumb_bar._line_edit.setText(str(tmp_path / "missing_zh"))
+        QTest.keyClick(panel.breadcrumb_bar._line_edit, Qt.Key.Key_Return)
+        qtbot.waitUntil(lambda: panel.breadcrumb_bar.has_input_error)
+        assert "路径不存在：" in panel.status_notify_label.text()
+    finally:
+        set_language("en")

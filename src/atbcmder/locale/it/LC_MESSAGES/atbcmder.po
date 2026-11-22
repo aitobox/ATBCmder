@@ -15557,3 +15557,35 @@ msgstr "Trascina per riordinare"
 #: src/atbcmder/ui/options/page_fileview.py:194
 msgid "Reset to Defaults"
 msgstr "Ripristina predefiniti"
+
+#: src/atbcmder/ui/tooltip_registry.py:76
+#: src/atbcmder/ui/main_window_menus.py:311
+#: src/atbcmder/ui/file_panel.py:433
+#: src/atbcmder/ui/options/page_hotkeys.py:176
+msgid "Enter Full Path and Go"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:186
+#: src/atbcmder/ui/file_panel.py:443
+msgid ""
+"Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
+" a full path and press Enter to jump."
+msgstr ""
+
+#: cmd:cm_EditPath:0
+msgid "Enter full path and go"
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:820
+msgid "Path does not exist: %s"
+msgstr ""
+
+#: src/atbcmder/ui/tooltip_registry.py:77
+msgid ""
+"Switch the path bar to text input mode so you can type or paste "
+"a full path and press Enter to jump."
+msgstr ""
+
+#: src/atbcmder/ui/file_panel.py:833
+msgid "Unsupported path scheme: %s"
+msgstr ""

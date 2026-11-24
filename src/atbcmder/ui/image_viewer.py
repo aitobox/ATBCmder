@@ -9,6 +9,7 @@ Arrow keys navigate between sibling image files in the same directory.
 from __future__ import annotations
 
 import os
+import stat
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QSize, QEvent, QTimer, Signal
@@ -21,7 +22,7 @@ from PySide6.QtWidgets import (
     QPushButton, QSizePolicy,
 )
 
-from ..core.i18n import safe_tr, tr
+from ..core.i18n import on_language_changed, safe_tr, tr
 from ..core.thumbnail_manager import SUPPORTED_EXTENSIONS
 
 
@@ -63,8 +64,8 @@ class ImageViewerDialog(QMainWindow):
 
         # Build the list of image files to navigate
         if file_list:
-            self._image_list = file_list
-            self._current_idx = current_index
+            self._image_list = list(file_list)
+            self._current_idx = max(0, min(current_index, len(self._image_list) - 1))
         else:
             self._image_list = []
             self._current_idx = 0
@@ -91,6 +92,8 @@ class ImageViewerDialog(QMainWindow):
         self._zoom = 1.0
         self._pixmap = QPixmap()
         self._auto_fit = True  # default: auto-fit on load and resize
+        self._load_error = False
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
         # Window-level ESC shortcut for uniform exit behavior
         self._esc_shortcut = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
@@ -229,12 +232,25 @@ class ImageViewerDialog(QMainWindow):
 
     # -- image loading --------------------------------------------------------
 
+    def _show_load_error(self, path: str) -> None:
+        self._pixmap = QPixmap()
+        self._load_error = True
+        self.image_label.clear()
+        self.image_label.setScaledContents(False)
+        self.image_label.setMinimumSize(1, 1)
+        self.image_label.setMaximumSize(16777215, 16777215)
+        self.image_label.setWordWrap(True)
+        self.image_label.setText(safe_tr("Cannot load image:\n%s", path))
+        self.image_label.adjustSize()
+
     def _load_current(self) -> None:
         """Load the image at ``self._current_idx``."""
         if not self._image_list:
             return
+        self._current_idx = max(0, min(self._current_idx, len(self._image_list) - 1))
         path = self._image_list[self._current_idx]
         self.filepath = path
+        self._load_error = False
         self.setWindowTitle(safe_tr("Image View — %s", os.path.basename(path)))
 
         if hasattr(self, '_movie') and self._movie:
@@ -243,10 +259,27 @@ class ImageViewerDialog(QMainWindow):
             self._movie.deleteLater()
             self._movie = None
 
+        is_special = False
+        try:
+            st = os.stat(path)
+            if not stat.S_ISREG(st.st_mode):
+                is_special = True
+        except OSError:
+            pass
+
+        if is_special:
+            self._show_load_error(path)
+            self._update_info()
+            return
+
         reader = QImageReader(path)
         exif_rotate = getattr(self, "_image_exif_rotate", True)
         reader.setAutoTransform(exif_rotate)
         if reader.supportsAnimation():
+            self.image_label.clear()
+            self.image_label.setScaledContents(False)
+            self.image_label.setMinimumSize(1, 1)
+            self.image_label.setMaximumSize(16777215, 16777215)
             self._movie = QMovie(path)
             self._movie_original_size = QSize()
             self._movie.frameChanged.connect(self._on_movie_frame)
@@ -257,10 +290,9 @@ class ImageViewerDialog(QMainWindow):
         else:
             img = reader.read()
             if img.isNull():
-                self._pixmap = QPixmap()
-                self.image_label.setText(safe_tr("Cannot load image:\n%s", path))
-                self.image_label.setPixmap(QPixmap())
+                self._show_load_error(path)
             else:
+                self.image_label.setWordWrap(False)
                 self._pixmap = QPixmap.fromImage(img)
                 # Always re-enable auto-fit when loading a new image
                 self._auto_fit = True
@@ -479,7 +511,7 @@ class ImageViewerDialog(QMainWindow):
                 return True  # consume — don't let the child process it
         return super().eventFilter(obj, event)
 
-    def retranslate_ui(self) -> None:
+    def retranslate_ui(self, lang: str | None = None) -> None:
         self.setWindowTitle(safe_tr("Image View — %s", os.path.basename(self.filepath)))
         self.prev_btn.setText("◀ " + tr("Prev"))
         self.next_btn.setText(tr("Next") + " ▶")
@@ -488,13 +520,31 @@ class ImageViewerDialog(QMainWindow):
         self.fit_btn.setText(tr("Fit"))
         self.actual_btn.setText(tr("1:1"))
         self.close_btn.setText(tr("Close"))
+        if getattr(self, "_load_error", False):
+            self.image_label.setText(safe_tr("Cannot load image:\n%s", self.filepath))
+            self.image_label.adjustSize()
         self._update_info()
+
+    def _disconnect_i18n(self) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if callable(unsub):
+            try:
+                unsub()
+            except Exception:
+                pass
+            self._unsubscribe_i18n = None
+
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DeferredDelete:
+            self._disconnect_i18n()
+        return super().event(event)
 
     def closeEvent(self, event) -> None:
         super().closeEvent(event)
         if not event.isAccepted():
             return
 
+        self._disconnect_i18n()
         movie = getattr(self, "_movie", None)
         if movie is not None:
             movie.stop()

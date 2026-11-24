@@ -13,14 +13,17 @@ Features:
 """
 from __future__ import annotations
 
+import errno
+import io
 import logging
 import os
 import re
+import stat
 import sys
 import tempfile
 from typing import Any, Optional
 
-from PySide6.QtCore import QEventLoop, QSize, Qt, Signal
+from PySide6.QtCore import QEvent, QEventLoop, QSize, Qt, Signal
 from PySide6.QtGui import (
     QAction,
     QCloseEvent,
@@ -41,6 +44,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import on_language_changed, safe_tr, tr
+from ...core.theme_manager import ThemeManager
 from ...utils.encoding_utils import (
     ENCODING_CODEC_MAP,  # noqa: F401  re-exported for callers of the editor module
     detect_text_encoding,
@@ -89,6 +93,7 @@ class EditorWindow(QMainWindow):
 
         # Modal event loop reference for backward-compatible exec()
         self._modal_loop: Optional[QEventLoop] = None
+        self._theme_connected: bool = False
 
         self.resize(800, 600)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
@@ -97,6 +102,11 @@ class EditorWindow(QMainWindow):
         self._build_menus()
         self._build_toolbar()
         self._connect_signals()
+        self._sync_read_only_actions()
+
+        self.code_editor.set_theme(ThemeManager.instance().is_dark())
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
 
         if self.filepath:
             self.load_file(self.filepath)
@@ -235,14 +245,18 @@ class EditorWindow(QMainWindow):
         self._menu_edit.addSeparator()
 
         self._action_indent = QAction(tr("Indent Selection"), self)
-        self._action_indent.setShortcut(Qt.Key.Key_Tab)
-        self._action_indent.triggered.connect(self.code_editor.indent_selection)
+        self._action_indent.setShortcut(QKeySequence(Qt.Key.Key_Tab))
+        self._action_indent.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
+        self._action_indent.triggered.connect(self.indent_selection)
         self._menu_edit.addAction(self._action_indent)
+        self.code_editor.addAction(self._action_indent)
 
         self._action_unindent = QAction(tr("Unindent Selection"), self)
-        self._action_unindent.setShortcut(Qt.Key.Key_Backtab)
-        self._action_unindent.triggered.connect(self.code_editor.unindent_selection)
+        self._action_unindent.setShortcut(QKeySequence(Qt.Key.Key_Backtab))
+        self._action_unindent.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
+        self._action_unindent.triggered.connect(self.unindent_selection)
         self._menu_edit.addAction(self._action_unindent)
+        self.code_editor.addAction(self._action_unindent)
 
         # --- Search Menu ---
         self._menu_search = menubar.addMenu(tr("&Search"))
@@ -428,6 +442,7 @@ class EditorWindow(QMainWindow):
         # Code editor signals
         self.code_editor.cursorPositionChanged.connect(self._on_cursor_position_changed)
         self.code_editor.textChanged.connect(self._on_text_changed)
+        self.code_editor.read_only_changed.connect(self._sync_read_only_actions)
 
         # Replace bar signals
         self.replace_bar.search_text_changed.connect(self._on_search_query_changed)
@@ -460,31 +475,64 @@ class EditorWindow(QMainWindow):
         self._is_loading = True
         try:
             abs_path = os.path.abspath(filepath)
-            if not os.path.exists(abs_path):
-                # New non-existent file: start with empty buffer
-                self.filepath = abs_path
-                self.code_editor.setPlainText("")
-                self._current_encoding = "UTF-8"
-                self._eol_format = "LF"
-                self.code_editor.set_language(abs_path)
-                self.status_bar.update_encoding(self._current_encoding)
-                self.status_bar.update_eol_format(self._eol_format)
-                self.status_bar.update_file_size(0)
-                self._set_lossy(False)
-                self._set_dirty(False)
-                self._update_title()
-                return True
-
             try:
-                size = os.path.getsize(abs_path)
-            except OSError:
-                size = 0
+                st = os.stat(abs_path)
+            except FileNotFoundError:
+                if not os.path.lexists(abs_path):
+                    # New non-existent file: start with empty buffer
+                    self.filepath = abs_path
+                    self.code_editor.setPlainText("")
+                    self._current_encoding = "UTF-8"
+                    self._eol_format = "LF"
+                    self.code_editor.set_language(abs_path)
+                    self.status_bar.update_encoding(self._current_encoding)
+                    self.status_bar.update_eol_format(self._eol_format)
+                    self.status_bar.update_file_size(0)
+                    self._set_lossy(False)
+                    self._set_dirty(False)
+                    self._update_title()
+                    return True
+                QMessageBox.critical(
+                    self,
+                    tr("Error"),
+                    safe_tr("Could not read file:\n%s", abs_path),
+                )
+                return False
+            except OSError as exc:
+                QMessageBox.critical(
+                    self,
+                    tr("Error"),
+                    safe_tr("Could not read file:\n%s", str(exc)),
+                )
+                return False
+
+            if not stat.S_ISREG(st.st_mode):
+                QMessageBox.critical(
+                    self,
+                    tr("Error"),
+                    safe_tr("Skipped special file '%s': not a regular file", abs_path),
+                )
+                return False
+
+            size = st.st_size
             if size > MAX_EDIT_FILE_SIZE and not self._confirm_large_file(abs_path, size):
                 return False
 
             try:
-                with open(abs_path, "rb") as fh:
-                    raw = fh.read()
+                if open is io.open and hasattr(os, "O_NONBLOCK"):
+                    fd = os.open(abs_path, os.O_RDONLY | os.O_NONBLOCK)
+                    try:
+                        fst = os.fstat(fd)
+                        if not stat.S_ISREG(fst.st_mode):
+                            raise OSError(errno.EINVAL, "Not a regular file", abs_path)
+                    except BaseException:
+                        os.close(fd)
+                        raise
+                    with os.fdopen(fd, "rb") as fh:
+                        raw = fh.read()
+                else:
+                    with open(abs_path, "rb") as fh:
+                        raw = fh.read()
             except OSError as exc:
                 QMessageBox.critical(
                     self,
@@ -746,6 +794,46 @@ class EditorWindow(QMainWindow):
         """Lock the buffer read-only while it holds a lossy decode of the file."""
         self._lossy_decode = lossy
         self.code_editor.setReadOnly(lossy)
+        self._sync_read_only_actions(lossy)
+
+    def _sync_read_only_actions(self, read_only: bool | None = None) -> None:
+        """Enable/disable edit and replace actions according to read-only state."""
+        is_ro = self.code_editor.isReadOnly() if read_only is None else bool(read_only)
+        editable = not is_ro
+        for attr in (
+            "_action_undo",
+            "_action_redo",
+            "_action_cut",
+            "_action_paste",
+            "_action_indent",
+            "_action_unindent",
+            "_action_replace",
+            "_tb_action_undo",
+            "_tb_action_redo",
+            "_tb_action_replace",
+        ):
+            action = getattr(self, attr, None)
+            if action is not None:
+                action.setEnabled(editable)
+
+        if hasattr(self, "replace_bar"):
+            self.replace_bar.replace_btn.setEnabled(editable)
+            self.replace_bar.replace_all_btn.setEnabled(editable)
+            self.replace_bar.replace_input.setEnabled(editable)
+            if not editable and self.replace_bar.is_replace_visible:
+                self.replace_bar.replace_widget.hide()
+
+    def indent_selection(self) -> None:
+        """Indent selected lines if the editor is writable."""
+        if self.code_editor.isReadOnly():
+            return
+        self.code_editor.indent_selection()
+
+    def unindent_selection(self) -> None:
+        """Unindent selected lines if the editor is writable."""
+        if self.code_editor.isReadOnly():
+            return
+        self.code_editor.unindent_selection()
 
     # ------------------------------------------------------------------
     # Search, Replace & Navigation
@@ -773,7 +861,10 @@ class EditorWindow(QMainWindow):
         self._update_search_matches()
 
     def show_replace(self) -> None:
-        """Open the search bar in Replace mode."""
+        """Open the search bar in Replace mode (falls back to Find when read-only)."""
+        if self.code_editor.isReadOnly():
+            self.show_find()
+            return
         self._populate_search_from_cursor()
         self.replace_bar.show_replace()
         self._update_search_matches()
@@ -940,6 +1031,8 @@ class EditorWindow(QMainWindow):
         Returns:
             True if replaced, False otherwise.
         """
+        if self.code_editor.isReadOnly():
+            return False
         if self._search_matches_stale:
             self._update_search_matches(move_cursor=False)
 
@@ -1010,6 +1103,8 @@ class EditorWindow(QMainWindow):
         Returns:
             Number of occurrences replaced.
         """
+        if self.code_editor.isReadOnly():
+            return 0
         query = self.replace_bar.search_text
         if not query:
             return 0
@@ -1094,7 +1189,7 @@ class EditorWindow(QMainWindow):
         extra_selections: list[QTextEdit.ExtraSelection] = []
         palette = self.code_editor.palette()
         base_bg = palette.color(self.code_editor.backgroundRole())
-        is_dark = base_bg.lightness() < 128
+        is_dark = self.code_editor.highlighter.is_dark or ThemeManager.instance().is_dark() or base_bg.lightness() < 128
 
         # 1. Current line highlight
         current_line_sel = QTextEdit.ExtraSelection()
@@ -1318,12 +1413,7 @@ class EditorWindow(QMainWindow):
             event.accept()
 
         if event.isAccepted():
-            if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
-                try:
-                    self._unsubscribe_i18n()
-                except Exception:
-                    pass
-                self._unsubscribe_i18n = None
+            self._disconnect_listeners()
             if self._modal_loop and self._modal_loop.isRunning():
                 self._modal_loop.quit()
             if hasattr(self, "code_editor") and self.code_editor is not None:
@@ -1331,6 +1421,37 @@ class EditorWindow(QMainWindow):
                 self.code_editor.clear()
             self.closed.emit()
             self.deleteLater()
+
+    def _on_theme_changed(self, _theme: str | None = None) -> None:
+        """Update code editor syntax highlighting and selection colors for the active theme."""
+        if hasattr(self, "code_editor") and self.code_editor is not None:
+            self.code_editor.set_theme(ThemeManager.instance().is_dark())
+            self._update_extra_selections()
+
+    def _disconnect_listeners(self) -> None:
+        """Unsubscribe i18n and theme listeners idempotently."""
+        if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
+            try:
+                self._unsubscribe_i18n()
+            except Exception:
+                pass
+            self._unsubscribe_i18n = None
+        if getattr(self, "_theme_connected", False):
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+            self._theme_connected = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._on_theme_changed()
+
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DeferredDelete:
+            self._disconnect_listeners()
+        return super().event(event)
 
     def keyPressEvent(self, event: Any) -> None:
         """Dispatch window key events (Esc to close search bar or window)."""

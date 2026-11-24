@@ -197,6 +197,8 @@ class QuickViewPropertiesWidget(QWidget):
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def load_file(self, filepath: str, entry: FileEntry | None = None) -> None:
+        if getattr(self, "_unsubscribe_i18n", None) is None:
+            self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
         self.filepath = filepath
         name = os.path.basename(filepath) or filepath
         self.filename_lbl.setText(name)
@@ -204,7 +206,7 @@ class QuickViewPropertiesWidget(QWidget):
         self.lbl_full_path_val.setText(filepath)
 
         if self._hash_worker:
-            self.cleanup()
+            self._stop_hash_worker()
 
         # Set default icon
         style = QApplication.style()
@@ -281,8 +283,8 @@ class QuickViewPropertiesWidget(QWidget):
             size /= 1024.0
         return f"{size:.1f} PB"
 
-    def cleanup(self) -> None:
-        """Safely cancel background hash worker and retire it."""
+    def _stop_hash_worker(self) -> None:
+        """Safely cancel background hash worker and retire it without terminating."""
         if self._hash_worker:
             worker = self._hash_worker
             self._hash_worker = None
@@ -297,6 +299,17 @@ class QuickViewPropertiesWidget(QWidget):
             worker.cancel()
             retire_cancelled_thread(worker, 300)
 
+    def cleanup(self) -> None:
+        """Safely retire background hash worker and unsubscribe i18n listener."""
+        self._stop_hash_worker()
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if callable(unsub):
+            try:
+                unsub()
+            except Exception:
+                pass
+            self._unsubscribe_i18n = None
+
     def closeEvent(self, event) -> None:
         self.cleanup()
         super().closeEvent(event)
@@ -306,7 +319,7 @@ class QuickViewPropertiesWidget(QWidget):
             self.cleanup()
         return super().event(event)
 
-    def retranslate_ui(self) -> None:
+    def retranslate_ui(self, lang: str | None = None) -> None:
         self.meta_group.setTitle(tr("Metadata"))
         self.lbl_full_path_title.setText(tr("Full Path:"))
         self.lbl_size_title.setText(tr("Size:"))
@@ -352,7 +365,8 @@ class QuickViewContainer(QWidget):
 
     def load_file(self, filepath: str, entry: FileEntry | None = None) -> None:
         self.current_filepath = filepath
-        self.cleanup()
+        self._cleanup_viewer_panel()
+        self.properties_widget._stop_hash_worker()
 
         if not filepath or not _is_regular_file(filepath):
             self.properties_widget.load_file(filepath, entry)
@@ -412,11 +426,14 @@ class QuickViewContainer(QWidget):
         self.cleanup()
         self.current_filepath = ""
 
-    def cleanup(self) -> None:
-        self.properties_widget.cleanup()
+    def _cleanup_viewer_panel(self) -> None:
         if self._current_viewer_panel is not None:
             if hasattr(self._current_viewer_panel, "cleanup"):
                 self._current_viewer_panel.cleanup()
             self.stack.removeWidget(self._current_viewer_panel)
             self._current_viewer_panel.deleteLater()
             self._current_viewer_panel = None
+
+    def cleanup(self) -> None:
+        self.properties_widget.cleanup()
+        self._cleanup_viewer_panel()

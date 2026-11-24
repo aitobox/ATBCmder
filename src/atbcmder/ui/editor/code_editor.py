@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import (
     QColor, QFont, QFontDatabase, QKeyEvent, QPainter, QPaintEvent, QTextCursor
 )
@@ -26,6 +26,7 @@ class CodeEditorWidget(CodeViewerWidget):
     """
 
     DEFAULT_TAB_SIZE: int = 4
+    read_only_changed = Signal(bool)
 
     def __init__(self, parent: Optional[QWidget] = None, tab_size: int = DEFAULT_TAB_SIZE) -> None:
         super().__init__(parent)
@@ -123,6 +124,12 @@ class CodeEditorWidget(CodeViewerWidget):
         """
         self.highlighter.set_language(filepath_or_ext)
 
+    def setReadOnly(self, ro: bool) -> None:
+        was = self.isReadOnly()
+        super().setReadOnly(ro)
+        if was != self.isReadOnly():
+            self.read_only_changed.emit(self.isReadOnly())
+
     def set_theme(self, is_dark: bool) -> None:
         """Switch syntax highlighter theme between light and dark modes.
 
@@ -130,15 +137,20 @@ class CodeEditorWidget(CodeViewerWidget):
             is_dark: True for dark mode (e.g. Monokai), False for light mode.
         """
         self.highlighter.set_theme(is_dark)
+        self.highlight_current_line()
 
     def insert_tab(self) -> None:
         """Insert indentation spaces at the current cursor position."""
+        if self.isReadOnly():
+            return
         cursor = self.textCursor()
         cursor.insertText(" " * self._tab_size)
         self.setTextCursor(cursor)
 
     def auto_indent_newline(self) -> None:
         """Insert a newline and automatically match the leading whitespace of the current line."""
+        if self.isReadOnly():
+            return
         cursor = self.textCursor()
         cursor.beginEditBlock()
         try:
@@ -156,6 +168,8 @@ class CodeEditorWidget(CodeViewerWidget):
 
     def indent_selection(self) -> None:
         """Indent selected block(s) by inserting block_indent spaces at the beginning of each line."""
+        if self.isReadOnly():
+            return
         cursor = self.textCursor()
         doc = self.document()
         indent_step = self._block_indent if getattr(self, "_block_indent", 0) > 0 else self._tab_size
@@ -214,6 +228,8 @@ class CodeEditorWidget(CodeViewerWidget):
 
     def unindent_selection(self) -> None:
         """Unindent selected block(s) by removing up to block_indent leading spaces or 1 tab per line."""
+        if self.isReadOnly():
+            return
         cursor = self.textCursor()
         doc = self.document()
 

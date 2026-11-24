@@ -8,8 +8,10 @@ and saving changes.
 from __future__ import annotations
 
 import os
+import stat
+import warnings
 
-from PySide6.QtCore import QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QRect, QSize, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import (
     QCloseEvent, QColor, QFont, QPainter, QPaintEvent, QPalette, QResizeEvent,
     QTextCharFormat, QTextCursor, QTextFormat, QKeySequence, QShortcut,
@@ -21,12 +23,114 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.differ import (
-    BinaryDiffer, DiffHunk, DiffType, TextDiffResult, TextDiffer,
+    BinaryDiffer, DiffHunk, DiffType, TextDiffResult, TextDiffer, TextFileContent,
     compute_inline_diff,
 )
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.atomic_write import atomic_write_text
+from atbcmder.utils.qt_utils import retire_cancelled_thread
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+
+_ASYNC_DIFF_THRESHOLD = 2 * 1024 * 1024  # 2 MiB
+_ORIG_READ_FILE_INFO = getattr(TextDiffer.read_file_info, "__func__", TextDiffer.read_file_info)
+
+ErrorSpec = tuple[str, tuple[str, ...]]
+
+
+def _format_read_error(spec: ErrorSpec) -> str:
+    kind, args = spec
+    if kind == "special":
+        return safe_tr("Skipped special file '%s': not a regular file", *args)
+    return safe_tr("Error reading file: %s", *args)
+
+
+def _validate_readable_regular_file(path: str) -> tuple[bool, int, ErrorSpec | None]:
+    """Validate that *path* resolves to an existing, readable regular file without blocking."""
+    if not path:
+        return False, 0, ("special", ("<empty>",))
+    try:
+        st = os.stat(path)
+    except OSError as exc:
+        return False, 0, ("read_error", (f"{os.path.basename(path) or path}: {exc}",))
+    if not stat.S_ISREG(st.st_mode):
+        return False, 0, ("special", (path,))
+    try:
+        flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(path, flags)
+        try:
+            fst = os.fstat(fd)
+            if not stat.S_ISREG(fst.st_mode):
+                return False, 0, ("special", (path,))
+        finally:
+            os.close(fd)
+    except OSError as exc:
+        return False, 0, ("read_error", (f"{os.path.basename(path) or path}: {exc}",))
+    return True, st.st_size, None
+
+
+class _DiffLoadWorker(QThread):
+    """Background worker for loading and diffing large files off the GUI thread."""
+
+    finished_load = Signal(int, object)
+
+    def __init__(
+        self,
+        generation: int,
+        left_path: str,
+        right_path: str,
+        ignore_ws: bool,
+        ignore_case: bool,
+        ignore_blank: bool,
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.generation = generation
+        self.left_path = left_path
+        self.right_path = right_path
+        self.ignore_ws = ignore_ws
+        self.ignore_case = ignore_case
+        self.ignore_blank = ignore_blank
+        self._cancelled = False
+
+    def cancel(self) -> None:
+        self._cancelled = True
+        self.requestInterruption()
+
+    def run(self) -> None:
+        if self._cancelled or self.isInterruptionRequested():
+            return
+        differ = TextDiffer(
+            ignore_whitespace=self.ignore_ws,
+            ignore_case=self.ignore_case,
+            ignore_blank=self.ignore_blank,
+        )
+        left: TextFileContent = differ.read_file_info(self.left_path)
+        if self._cancelled or self.isInterruptionRequested():
+            return
+        right: TextFileContent = differ.read_file_info(self.right_path)
+        if self._cancelled or self.isInterruptionRequested():
+            return
+
+        if left.is_binary or right.is_binary:
+            bdiffer = BinaryDiffer()
+            bd = bdiffer.compare(self.left_path, self.right_path)
+            if self._cancelled or self.isInterruptionRequested():
+                return
+            hash_left = bdiffer.file_hash(self.left_path)
+            if self._cancelled or self.isInterruptionRequested():
+                return
+            hash_right = bdiffer.file_hash(self.right_path)
+            if self._cancelled or self.isInterruptionRequested():
+                return
+            payload = ("binary", left, right, (bd, hash_left, hash_right))
+        else:
+            result = differ.diff_lines(left.lines, right.lines, self.left_path, self.right_path)
+            if self._cancelled or self.isInterruptionRequested():
+                return
+            payload = ("text", left, right, result)
+
+        self.finished_load.emit(self.generation, payload)
 
 
 # ---------------------------------------------------------------------------
@@ -373,6 +477,7 @@ class DiffViewerDialog(QDialog):
         self._left_binary = False
         self._left_final_newline = False
         self._left_lossy = False
+        self._left_unreadable = False
 
         self._right_encoding = "utf-8"
         self._right_newline = "\n"
@@ -380,6 +485,12 @@ class DiffViewerDialog(QDialog):
         self._right_binary = False
         self._right_final_newline = False
         self._right_lossy = False
+        self._right_unreadable = False
+
+        self._read_error_specs: dict[str, ErrorSpec] = {}
+        self._load_worker: _DiffLoadWorker | None = None
+        self._load_generation: int = 0
+        self._is_loading_async: bool = False
 
         # Guard flags
         self._syncing_vscroll = False
@@ -482,6 +593,14 @@ class DiffViewerDialog(QDialog):
         self._lbl_hunk = QLabel(tr("No differences"))
         self._toolbar.addWidget(self._lbl_hunk)
 
+        # Read-error banner (hidden unless a file fails validation/reading)
+        self._error_banner = QLabel()
+        self._error_banner.setObjectName("DiffErrorBanner")
+        self._error_banner.setWordWrap(True)
+        self._error_banner.hide()
+        self._apply_error_banner_style()
+        layout.addWidget(self._error_banner)
+
         # Splitter with two editors
         self._splitter = QSplitter(Qt.Orientation.Horizontal)
         self._splitter.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -556,9 +675,19 @@ class DiffViewerDialog(QDialog):
         self._btn_last.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Last difference (Ctrl+End)")))
         self._btn_refresh.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Recalculate differences (F5 / Ctrl+R)")))
 
+    def _apply_error_banner_style(self) -> None:
+        tokens = ThemeManager.instance().tokens()
+        self._error_banner.setStyleSheet(
+            f"background-color: {tokens.surface}; color: {tokens.danger}; "
+            f"border: 1px solid {tokens.danger}; border-radius: 4px; padding: 4px 8px;"
+        )
+
     def retranslate_ui(self) -> None:
         """Re-apply every translatable string (called on live language change)."""
         self._retranslate_toolbar()
+        self._apply_error_banner_style()
+        if self._read_error_specs:
+            self._apply_read_error_ui_texts()
         self._lbl_hunk.setText(self._hunk_label_text())
         if self._binary_info is not None:
             self._render_binary_info()
@@ -566,6 +695,10 @@ class DiffViewerDialog(QDialog):
 
     def _hunk_label_text(self) -> str:
         """Text for the toolbar hunk indicator derived from the current diff state."""
+        if self._is_loading_async:
+            return tr("Loading…")
+        if self._read_error_specs:
+            return tr("Error")
         if self._binary_info is not None:
             bd = self._binary_info[0]
             if bd.identical:
@@ -742,57 +875,70 @@ class DiffViewerDialog(QDialog):
                 ", ".join(lossy_parts)))
         self._status.showMessage(" ".join(messages), 10000)
 
-    def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
-        """Run the diff and update the display."""
-        # Stop any pending debounce so we don't re-enter _compare recursively
-        # when apply_hunks/setExtraSelections fires textChanged on some Qt platforms.
-        if hasattr(self, "_debounce_timer"):
-            self._debounce_timer.stop()
-        self._is_comparing = True
-        try:
-            self._compare_inner(initial=initial, preserve_near_line=preserve_near_line)
-        finally:
-            self._is_comparing = False
+    def _retire_load_worker(self) -> None:
+        worker = getattr(self, "_load_worker", None)
+        if worker is None:
+            return
+        self._load_worker = None
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                worker.finished_load.disconnect(self._on_async_load_finished)
+            except (RuntimeError, TypeError):
+                pass
+        if isinstance(worker, QThread) and worker.parent() is not None:
+            worker.setParent(None)
+        worker.cancel()
+        retire_cancelled_thread(worker, 200)
 
-    def _compare_inner(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
-        """Internal diff logic; always called with _is_comparing=True."""
-        differ = TextDiffer(
-            ignore_whitespace=self._cb_ws.isChecked(),
-            ignore_case=self._cb_case.isChecked(),
-            ignore_blank=self._cb_blank.isChecked(),
-        )
+    def _apply_read_error_ui_texts(self) -> None:
+        formatted = {side: _format_read_error(spec) for side, spec in self._read_error_specs.items()}
+        combined = "\n".join(formatted.values())
+        self._apply_error_banner_style()
+        self._error_banner.setText(combined)
+        self._error_banner.show()
+        self._lbl_hunk.setText(self._hunk_label_text())
+        self._status.showMessage(" | ".join(formatted.values()))
+        if "left" in formatted:
+            self._editor_left.set_lines([formatted["left"]], [])
+        if "right" in formatted:
+            self._editor_right.set_lines([formatted["right"]], [])
 
-        if initial:
-            left = differ.read_file_info(self._left_path)
-            right = differ.read_file_info(self._right_path)
-            left_lines, right_lines = left.lines, right.lines
-            self._left_encoding, self._left_newline = left.encoding, left.newline
-            self._left_binary, self._left_final_newline = left.is_binary, left.final_newline
-            self._left_lossy = left.lossy
-            # A lossy decode gets the same read-only protection as a truncated load
-            self._left_truncated = left.is_truncated or left.lossy
-            self._right_encoding, self._right_newline = right.encoding, right.newline
-            self._right_binary, self._right_final_newline = right.is_binary, right.final_newline
-            self._right_lossy = right.lossy
-            self._right_truncated = right.is_truncated or right.lossy
+    def _apply_read_error_state(self) -> None:
+        self._is_loading_async = False
+        self._result = None
+        self._binary_info = None
+        self._hunk_positions.clear()
+        self._current_hunk_idx = -1
+        self._editor_left.setReadOnly(True)
+        self._editor_right.setReadOnly(True)
+        if "left" not in self._read_error_specs:
+            self._editor_left.set_lines([], [])
+        if "right" not in self._read_error_specs:
+            self._editor_right.set_lines([], [])
+        self._apply_read_error_ui_texts()
+        self._update_nav_buttons()
+        self._update_save_buttons()
 
-            if self._left_binary or self._right_binary:
-                self._handle_binary_compare()
-                return
+    def _store_loaded_file_metadata(self, left: TextFileContent, right: TextFileContent) -> None:
+        self._left_encoding, self._left_newline = left.encoding, left.newline
+        self._left_binary, self._left_final_newline = left.is_binary, left.final_newline
+        self._left_lossy = left.lossy
+        # A lossy decode gets the same read-only protection as a truncated load
+        self._left_truncated = left.is_truncated or left.lossy
+        self._right_encoding, self._right_newline = right.encoding, right.newline
+        self._right_binary, self._right_final_newline = right.is_binary, right.final_newline
+        self._right_lossy = right.lossy
+        self._right_truncated = right.is_truncated or right.lossy
 
-            if self._left_truncated or self._right_truncated:
-                self._handle_truncated_warning()
-
-            self._editor_left.set_lines(left_lines, [])
-            self._editor_right.set_lines(right_lines, [])
-        else:
-            left_lines = self._editor_left.get_lines()
-            right_lines = self._editor_right.get_lines()
-
-        self._result = differ.diff_lines(
-            left_lines, right_lines, self._left_path, self._right_path)
-
-        # Update hunk positions
+    def _finish_text_diff(
+        self,
+        result: TextDiffResult,
+        *,
+        initial: bool = False,
+        preserve_near_line: tuple[int, str] | None = None,
+    ) -> None:
+        self._result = result
         self._hunk_positions = [h.left_start for h in self._result.hunks]
 
         n = len(self._result.hunks)
@@ -829,6 +975,146 @@ class DiffViewerDialog(QDialog):
 
         self._update_nav_buttons()
         self._update_save_buttons()
+
+    def _on_async_load_finished(self, generation: int, payload: object) -> None:
+        if generation != self._load_generation:
+            return
+        self._is_loading_async = False
+        self._load_worker = None
+        if not isinstance(payload, tuple) or len(payload) != 4:
+            return
+        kind, left, right, extra = payload
+        self._is_comparing = True
+        try:
+            self._store_loaded_file_metadata(left, right)
+            if kind == "binary":
+                self._binary_info = extra
+                msg = self._hunk_label_text()
+                self._lbl_hunk.setText(msg)
+                self._status.showMessage(msg)
+                self._render_binary_info()
+                self._editor_left.setReadOnly(True)
+                self._editor_right.setReadOnly(True)
+                self._current_hunk_idx = -1
+                self._update_nav_buttons()
+                self._update_save_buttons()
+                return
+
+            self._editor_left.setReadOnly(self._left_truncated)
+            self._editor_right.setReadOnly(self._right_truncated)
+            if self._left_truncated or self._right_truncated:
+                self._handle_truncated_warning()
+            self._editor_left.set_lines(left.lines, [])
+            self._editor_right.set_lines(right.lines, [])
+            self._finish_text_diff(extra, initial=True)
+        finally:
+            self._is_comparing = False
+
+    def _compare(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
+        """Run the diff and update the display."""
+        # Stop any pending debounce so we don't re-enter _compare recursively
+        # when apply_hunks/setExtraSelections fires textChanged on some Qt platforms.
+        if hasattr(self, "_debounce_timer"):
+            self._debounce_timer.stop()
+        self._is_comparing = True
+        try:
+            self._compare_inner(initial=initial, preserve_near_line=preserve_near_line)
+        finally:
+            self._is_comparing = False
+
+    def _compare_inner(self, initial: bool = False, preserve_near_line: tuple[int, str] | None = None) -> None:
+        """Internal diff logic; always called with _is_comparing=True."""
+        if not initial:
+            if self._read_error_specs:
+                self._apply_read_error_state()
+                return
+            if self._is_loading_async:
+                return
+
+        differ = TextDiffer(
+            ignore_whitespace=self._cb_ws.isChecked(),
+            ignore_case=self._cb_case.isChecked(),
+            ignore_blank=self._cb_blank.isChecked(),
+        )
+
+        if initial:
+            self._read_error_specs.clear()
+            self._left_unreadable = False
+            self._right_unreadable = False
+            self._error_banner.hide()
+            self._error_banner.setText("")
+
+            left_ok, left_size, left_err_spec = _validate_readable_regular_file(self._left_path)
+            right_ok, right_size, right_err_spec = _validate_readable_regular_file(self._right_path)
+            if not left_ok and left_err_spec is not None:
+                self._read_error_specs["left"] = left_err_spec
+                self._left_unreadable = True
+            if not right_ok and right_err_spec is not None:
+                self._read_error_specs["right"] = right_err_spec
+                self._right_unreadable = True
+            if self._read_error_specs:
+                self._apply_read_error_state()
+                return
+
+            read_unpatched = getattr(TextDiffer.read_file_info, "__func__", TextDiffer.read_file_info) is _ORIG_READ_FILE_INFO
+            if read_unpatched and max(left_size, right_size) > _ASYNC_DIFF_THRESHOLD:
+                self._retire_load_worker()
+                self._load_generation += 1
+                self._is_loading_async = True
+                self._result = None
+                self._binary_info = None
+                self._editor_left.setReadOnly(True)
+                self._editor_right.setReadOnly(True)
+                self._editor_left.set_lines([], [])
+                self._editor_right.set_lines([], [])
+                self._lbl_hunk.setText(self._hunk_label_text())
+                self._status.showMessage(tr("Loading…"))
+                self._update_nav_buttons()
+                self._update_save_buttons()
+                worker = _DiffLoadWorker(
+                    self._load_generation,
+                    self._left_path,
+                    self._right_path,
+                    self._cb_ws.isChecked(),
+                    self._cb_case.isChecked(),
+                    self._cb_blank.isChecked(),
+                )
+                worker.finished_load.connect(self._on_async_load_finished)
+                self._load_worker = worker
+                worker.start()
+                return
+
+            left = differ.read_file_info(self._left_path)
+            right = differ.read_file_info(self._right_path)
+            if read_unpatched:
+                if left_size > 0 and not left.lines and not left.is_binary and not left.is_truncated:
+                    self._read_error_specs["left"] = ("read_error", (os.path.basename(self._left_path) or self._left_path,))
+                    self._left_unreadable = True
+                if right_size > 0 and not right.lines and not right.is_binary and not right.is_truncated:
+                    self._read_error_specs["right"] = ("read_error", (os.path.basename(self._right_path) or self._right_path,))
+                    self._right_unreadable = True
+                if self._read_error_specs:
+                    self._apply_read_error_state()
+                    return
+
+            left_lines, right_lines = left.lines, right.lines
+            self._store_loaded_file_metadata(left, right)
+
+            if self._left_binary or self._right_binary:
+                self._handle_binary_compare()
+                return
+
+            if self._left_truncated or self._right_truncated:
+                self._handle_truncated_warning()
+
+            self._editor_left.set_lines(left_lines, [])
+            self._editor_right.set_lines(right_lines, [])
+        else:
+            left_lines = self._editor_left.get_lines()
+            right_lines = self._editor_right.get_lines()
+
+        result = differ.diff_lines(left_lines, right_lines, self._left_path, self._right_path)
+        self._finish_text_diff(result, initial=initial, preserve_near_line=preserve_near_line)
 
     def _on_editor_text_changed(self) -> None:
         """Triggered on text edit; restarts the debounce timer for re-diff."""
@@ -899,20 +1185,33 @@ class DiffViewerDialog(QDialog):
             self._navigating_hunk = False
 
     def _update_nav_buttons(self) -> None:
-        has_hunks = bool(self._result and self._result.hunks)
+        blocked = bool(self._read_error_specs) or self._is_loading_async
+        has_hunks = (not blocked) and bool(self._result and self._result.hunks)
         self._btn_first.setEnabled(has_hunks)
         self._btn_prev.setEnabled(has_hunks)
         self._btn_next.setEnabled(has_hunks)
         self._btn_last.setEnabled(has_hunks)
         has_active_hunk = has_hunks and (0 <= self._current_hunk_idx < len(self._result.hunks))
-        can_copy_l2r = has_active_hunk and not self._right_truncated and not self._right_binary
-        can_copy_r2l = has_active_hunk and not self._left_truncated and not self._left_binary
+        can_copy_l2r = has_active_hunk and not self._right_truncated and not self._right_binary and not self._right_unreadable
+        can_copy_r2l = has_active_hunk and not self._left_truncated and not self._left_binary and not self._left_unreadable
         self._btn_copy_l2r.setEnabled(can_copy_l2r)
         self._btn_copy_r2l.setEnabled(can_copy_r2l)
 
     def _update_save_buttons(self) -> None:
-        can_save_left = self._editor_left.is_modified() and not self._left_truncated and not self._left_binary
-        can_save_right = self._editor_right.is_modified() and not self._right_truncated and not self._right_binary
+        can_save_left = (
+            not self._is_loading_async
+            and not self._left_unreadable
+            and self._editor_left.is_modified()
+            and not self._left_truncated
+            and not self._left_binary
+        )
+        can_save_right = (
+            not self._is_loading_async
+            and not self._right_unreadable
+            and self._editor_right.is_modified()
+            and not self._right_truncated
+            and not self._right_binary
+        )
         self._btn_save_left.setEnabled(can_save_left)
         self._btn_save_right.setEnabled(can_save_right)
 
@@ -936,7 +1235,9 @@ class DiffViewerDialog(QDialog):
 
     def _copy_left_to_right(self) -> None:
         """Copy current diff hunk from left editor to right editor (dp / diffput)."""
-        if self._right_truncated or self._right_binary:
+        if self._is_loading_async or self._read_error_specs:
+            return
+        if self._right_truncated or self._right_binary or self._right_unreadable:
             self._status.showMessage(tr("Cannot modify right file: read-only protection active"), 3000)
             return
         if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
@@ -956,7 +1257,9 @@ class DiffViewerDialog(QDialog):
 
     def _copy_right_to_left(self) -> None:
         """Copy current diff hunk from right editor to left editor (do / diffget)."""
-        if self._left_truncated or self._left_binary:
+        if self._is_loading_async or self._read_error_specs:
+            return
+        if self._left_truncated or self._left_binary or self._left_unreadable:
             self._status.showMessage(tr("Cannot modify left file: read-only protection active"), 3000)
             return
         if not self._result or not self._result.hunks or self._current_hunk_idx < 0:
@@ -999,6 +1302,7 @@ class DiffViewerDialog(QDialog):
             editor = self._editor_left
             is_trunc = self._left_truncated
             is_bin = self._left_binary
+            is_unreadable = self._left_unreadable
             encoding = self._left_encoding
             newline = self._left_newline
             final_newline = self._left_final_newline
@@ -1008,10 +1312,17 @@ class DiffViewerDialog(QDialog):
             editor = self._editor_right
             is_trunc = self._right_truncated
             is_bin = self._right_binary
+            is_unreadable = self._right_unreadable
             encoding = self._right_encoding
             newline = self._right_newline
             final_newline = self._right_final_newline
             is_lossy = self._right_lossy
+
+        if is_unreadable:
+            err_spec = self._read_error_specs.get(side)
+            msg = _format_read_error(err_spec) if err_spec else safe_tr("Error reading file: %s", path)
+            QMessageBox.warning(self, tr("Save Blocked"), msg)
+            return False
 
         if is_bin:
             QMessageBox.warning(self, tr("Save Blocked"), tr("Cannot save binary file."))
@@ -1106,6 +1417,8 @@ class DiffViewerDialog(QDialog):
             event.accept()
 
         if event.isAccepted():
+            self._load_generation += 1
+            self._retire_load_worker()
             self._result = None
             self._hunk_positions.clear()
             self._editor_left._suppress_modified = True
@@ -1122,3 +1435,8 @@ class DiffViewerDialog(QDialog):
             # stop it again so no dangling callbacks fire after the dialog is gone.
             if hasattr(self, "_debounce_timer"):
                 self._debounce_timer.stop()
+
+    def reject(self) -> None:
+        self._load_generation += 1
+        self._retire_load_worker()
+        super().reject()

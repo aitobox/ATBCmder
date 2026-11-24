@@ -13,7 +13,7 @@ import os
 import datetime
 from enum import Enum
 import numpy as np
-from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
+from PySide6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, Qt, QRectF, QSize, Signal, QObject, QRunnable, QThreadPool, QPointF, QRect
 from PySide6.QtGui import (
     QPixmap, QImageReader, QPainter, QColor, QIcon, QImage,
     QTransform, QPainterPath, QPen, QFont, QKeySequence, QShortcut,
@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import tr, safe_tr, on_language_changed
 from ..core.jpeg_metadata import transplant_metadata
+from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
 
 _log = logging.getLogger(__name__)
@@ -44,23 +45,37 @@ class CheckerboardScene(QGraphicsScene):
         self.color1 = QColor(255, 255, 255)
         self.color2 = QColor(204, 204, 204)
         self._disable_bg = False
+        self.apply_theme()
+
+    def apply_theme(self, is_dark: bool | None = None) -> None:
+        """Update checkerboard square colors for Light/Dark theme polarity."""
+        dark = ThemeManager.instance().is_dark() if is_dark is None else is_dark
+        if dark:
+            self.color1 = QColor(42, 46, 54)
+            self.color2 = QColor(56, 61, 70)
+        else:
+            self.color1 = QColor(255, 255, 255)
+            self.color2 = QColor(204, 204, 204)
+        self.update()
 
     def drawBackground(self, painter: QPainter, rect: QRectF) -> None:
         if self._disable_bg:
             return
-            
-        """Draw the gray and white checkerboard pattern."""
+
+        """Draw the checkerboard pattern."""
         painter.save()
         painter.fillRect(rect, self.color1)
 
-        left = int(rect.left()) - (int(rect.left()) % self.square_size)
-        top = int(rect.top()) - (int(rect.top()) % self.square_size)
-        
-        for y in range(top, int(rect.bottom()), self.square_size):
-            for x in range(left, int(rect.right()), self.square_size):
+        left = math.floor(rect.left() / self.square_size) * self.square_size
+        top = math.floor(rect.top() / self.square_size) * self.square_size
+        right = math.ceil(rect.right())
+        bottom = math.ceil(rect.bottom())
+
+        for y in range(top, bottom, self.square_size):
+            for x in range(left, right, self.square_size):
                 if ((x // self.square_size) + (y // self.square_size)) % 2 != 0:
                     painter.fillRect(x, y, self.square_size, self.square_size, self.color2)
-        
+
         painter.restore()
 
 class ImageLoadSignals(QObject):
@@ -390,7 +405,17 @@ class ImageCanvas(QGraphicsView):
         self.watermark_item.setVisible(False)
         self.scene.addItem(self.watermark_item)
 
+    def clear_temp_item(self) -> None:
+        """Remove any transient tool overlay item (such as an unapplied crop box)."""
+        if self.current_item is not None:
+            if self.current_item.scene() is self.scene:
+                self.scene.removeItem(self.current_item)
+            self.current_item = None
+        self.tool_start_pos = None
+        self._hide_guides()
+
     def set_tool(self, tool: ToolType) -> None:
+        prev_tool = self.current_tool
         self.current_tool = tool
         if tool == ToolType.NONE:
             self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
@@ -398,13 +423,16 @@ class ImageCanvas(QGraphicsView):
         else:
             self.setDragMode(QGraphicsView.DragMode.NoDrag)
             self.viewport().setCursor(Qt.CursorShape.CrossCursor)
-            
-        # Clean up temporary tool items if switching
-        if self.current_item and tool not in (ToolType.FREEHAND, ToolType.RECTANGLE, ToolType.ARROW, ToolType.WATERMARK_BRUSH, ToolType.WATERMARK_BOX):
-            if tool != ToolType.CROP or self.current_tool != ToolType.CROP:
-                # If we were cropping and switch away, remove crop box.
-                self.scene.removeItem(self.current_item)
-                self.current_item = None
+
+        # Clean up any temporary item / crop box whenever switching tools.
+        if self.current_item is not None and tool != prev_tool:
+            self.clear_temp_item()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.scene.apply_theme()
+            self.viewport().update()
 
     def set_crop_mode(self, enabled: bool) -> None:
         self.set_tool(ToolType.CROP if enabled else ToolType.NONE)
@@ -747,6 +775,8 @@ class ImageEditorDialog(QMainWindow):
         self._init_tool_strip(right_panel, right_layout)
         main_layout.addWidget(right_panel)
 
+        self.tools_stack.currentChanged.connect(self._on_tool_panel_changed)
+
         # Wire annotation signal
         self.canvas.annotation_added.connect(self._on_annotation_added)
 
@@ -765,8 +795,33 @@ class ImageEditorDialog(QMainWindow):
         QShortcut(QKeySequence(Qt.Key.Key_Equal | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_in)
         QShortcut(QKeySequence(Qt.Key.Key_Minus | Qt.KeyboardModifier.ControlModifier), self).activated.connect(self.canvas.zoom_out)
 
-        # Live language change subscription
+        # Live theme & language change subscriptions
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected: bool = True
         self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
+
+    def _on_tool_panel_changed(self, _index: int) -> None:
+        """Reset active canvas tool and clear transient items when switching tool panels."""
+        for attr in (
+            "_btn_start_crop",
+            "_btn_rect",
+            "_btn_arrow",
+            "_btn_free",
+            "_btn_mosaic",
+            "_btn_text",
+            "_btn_brush_remove",
+            "_btn_box_remove",
+        ):
+            btn = getattr(self, attr, None)
+            if btn is not None and btn.isChecked():
+                btn.blockSignals(True)
+                btn.setChecked(False)
+                btn.blockSignals(False)
+        self.canvas.set_tool(ToolType.NONE)
+
+    def _on_theme_changed(self, _theme: str | None = None) -> None:
+        self.canvas.scene.apply_theme()
+        self.canvas.viewport().update()
 
     def _get_icon(self, icon_name: str) -> QIcon:
         stem = icon_name[:-4] if icon_name.endswith(".png") else icon_name
@@ -1846,8 +1901,7 @@ class ImageEditorDialog(QMainWindow):
         self._anno_list.addItem(list_item)
         # Update group box title
         self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
-        # Push undo snapshot (image state only; item removal is tracked separately)
-        self._push_undo()
+        self._redo_stack.clear()
 
     def _delete_selected_annotation(self) -> None:
         row = self._anno_list.currentRow()
@@ -1875,11 +1929,19 @@ class ImageEditorDialog(QMainWindow):
         # First try to undo the last vector annotation item
         if self._annotations:
             item_obj, label = self._annotations.pop()
-            # Remove matching list entry
-            for i in range(self._anno_list.count()):
-                if self._anno_list.item(i).text() == label:
-                    self._anno_list.takeItem(i)
+            # Remove matching list entry (prefer item identity, fallback to label)
+            matched_idx = -1
+            for i in range(self._anno_list.count() - 1, -1, -1):
+                if self._anno_list.item(i).data(Qt.ItemDataRole.UserRole) == id(item_obj):
+                    matched_idx = i
                     break
+            if matched_idx < 0:
+                for i in range(self._anno_list.count() - 1, -1, -1):
+                    if self._anno_list.item(i).text() == label:
+                        matched_idx = i
+                        break
+            if matched_idx >= 0:
+                self._anno_list.takeItem(matched_idx)
             self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
             try:
                 self.canvas.scene.removeItem(item_obj)
@@ -1922,8 +1984,11 @@ class ImageEditorDialog(QMainWindow):
 
     def _is_annotation_item(self, item: object) -> bool:
         return item not in (
-            self.canvas.pixmap_item, self.canvas._guide_h, self.canvas._guide_v,
+            self.canvas.pixmap_item,
+            self.canvas._guide_h,
+            self.canvas._guide_v,
             getattr(self.canvas, 'watermark_item', None),
+            getattr(self.canvas, 'current_item', None),
         )
 
     def _render_annotated_image(self) -> QImage:
@@ -1933,6 +1998,10 @@ class ImageEditorDialog(QMainWindow):
         commits the result (see ``_commit_baked_image``).
         """
         self.canvas.scene._disable_bg = True
+        temp_item = getattr(self.canvas, 'current_item', None)
+        temp_was_visible = temp_item.isVisible() if temp_item is not None else False
+        if temp_item is not None:
+            temp_item.setVisible(False)
         img = self.current_image.copy()
         painter = QPainter(img)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -1944,6 +2013,8 @@ class ImageEditorDialog(QMainWindow):
             self.canvas.scene.render(painter, target_rect, source_rect)
         finally:
             painter.end()
+            if temp_item is not None:
+                temp_item.setVisible(temp_was_visible)
             self.canvas.scene._disable_bg = False
         return img
 
@@ -2202,6 +2273,10 @@ class ImageEditorDialog(QMainWindow):
                 self._push_undo()
                 self.current_image = self.current_image.copy(img_rect)
                 self._reset_fine_rot_ui()
+                if hasattr(self, '_btn_start_crop') and self._btn_start_crop.isChecked():
+                    self._btn_start_crop.blockSignals(True)
+                    self._btn_start_crop.setChecked(False)
+                    self._btn_start_crop.blockSignals(False)
                 self.canvas.set_crop_mode(False)
                 self.canvas.set_image(self.current_image)
                 self._update_image_info_label()
@@ -2232,9 +2307,19 @@ class ImageEditorDialog(QMainWindow):
         if hasattr(self.canvas, 'watermark_item') and self.canvas.watermark_item.isVisible():
             return True
         for item in self.canvas.scene.items():
-            if item not in (self.canvas.pixmap_item, self.canvas._guide_h, self.canvas._guide_v, getattr(self.canvas, 'watermark_item', None)):
+            if self._is_annotation_item(item):
                 return True
         return False
+
+    def _clear_active_crop_tool(self) -> None:
+        if hasattr(self, '_btn_start_crop') and self._btn_start_crop.isChecked():
+            self._btn_start_crop.blockSignals(True)
+            self._btn_start_crop.setChecked(False)
+            self._btn_start_crop.blockSignals(False)
+        if self.canvas.current_tool == ToolType.CROP:
+            self.canvas.set_tool(ToolType.NONE)
+        else:
+            self.canvas.clear_temp_item()
 
     def _save_overwrite(self, confirm: bool = True) -> bool:
         """Save over the original file.
@@ -2257,6 +2342,7 @@ class ImageEditorDialog(QMainWindow):
             )
             if answer != QMessageBox.StandardButton.Yes:
                 return False
+        self._clear_active_crop_tool()
         baked = self._render_annotated_image()
         if not self._write_image(baked, self.filepath):
             return False
@@ -2274,17 +2360,43 @@ class ImageEditorDialog(QMainWindow):
         path, _ = QFileDialog.getSaveFileName(self, tr("Save Image As"), self.filepath)
         if not path:
             return False
+        self._clear_active_crop_tool()
         baked = self._render_annotated_image()
         if not self._write_image(baked, path):
             return False
         self._commit_baked_image(baked)
         self.filepath = path
-        self.setWindowTitle(f"{tr('Image Editor')} - {os.path.basename(path)}")
+        self.filename = os.path.basename(path)
+        self.setWindowTitle(f"{tr('Image Editor')} - {self.filename}")
         self._undo_stack.clear()
         self._redo_stack.clear()
         self.file_saved.emit(path)
         self._update_image_info_label()
         return True
+
+    def _disconnect_listeners(self) -> None:
+        if callable(getattr(self, '_unsubscribe_i18n', None)):
+            try:
+                self._unsubscribe_i18n()
+            except Exception:
+                pass
+            self._unsubscribe_i18n = None
+        if getattr(self, '_theme_connected', False):
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+            self._theme_connected = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._on_theme_changed()
+
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.DeferredDelete:
+            self._disconnect_listeners()
+        return super().event(event)
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Intercept window close to protect against losing unsaved changes."""
@@ -2307,11 +2419,9 @@ class ImageEditorDialog(QMainWindow):
                 event.ignore()
                 return
 
-        # Close accepted: only now stop following language changes, so a
+        # Close accepted: only now stop following language/theme changes, so a
         # cancelled close leaves the window fully live-translatable.
-        if callable(getattr(self, '_unsubscribe_i18n', None)):
-            self._unsubscribe_i18n()
-            self._unsubscribe_i18n = None
+        self._disconnect_listeners()
         self.closed.emit()
         event.accept()
 

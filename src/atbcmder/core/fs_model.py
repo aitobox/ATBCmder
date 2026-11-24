@@ -984,7 +984,7 @@ class FileSystemModel(QAbstractTableModel):
             self._isdir_checkers.remove(checker)
         except ValueError:
             pass
-        checker.deleteLater()
+        delete_thread_when_finished(checker)
 
     def _on_isdir_result(self, path: str, is_dir: bool, push_history: bool, token: int, explicit_flat_view: bool | None = None) -> None:
         if token != self._nav_token:
@@ -1262,7 +1262,15 @@ class FileSystemModel(QAbstractTableModel):
         for ch in list(self._isdir_checkers):
             try:
                 ch.result_ready.disconnect()
-            except (RuntimeError, TypeError):
+            except (RuntimeError, TypeError, AttributeError):
+                pass
+            try:
+                ch.blockSignals(True)
+            except (RuntimeError, TypeError, AttributeError):
+                pass
+            try:
+                ch.requestInterruption()
+            except (RuntimeError, TypeError, AttributeError):
                 pass
             self._remove_isdir_checker(ch)
 

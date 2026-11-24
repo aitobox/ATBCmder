@@ -114,7 +114,6 @@ def test_p1_79_cm_flat_view_sel_is_not_silent_noop(
     assert is_flat is True
 
 
-@pytest.mark.xfail(strict=True, reason="P1-43: Cancelling QInputDialog on OverwriteDialog Rename resolves as auto-rename instead of returning/cancelling")
 def test_p1_43_overwrite_dialog_cancel_rename_does_not_auto_rename(
     qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -129,7 +128,6 @@ def test_p1_43_overwrite_dialog_cancel_rename_does_not_auto_rename(
     assert dlg.resolution != "rename_copied"
 
 
-@pytest.mark.xfail(strict=True, reason="P1-82: MultiRenameDialog case-insensitive plain replace passes unescaped backslash to re.sub")
 def test_p1_82_multi_rename_case_insensitive_backslash_replacement(
     qtbot, tmp_path: Path
 ) -> None:

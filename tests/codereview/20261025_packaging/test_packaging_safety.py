@@ -46,7 +46,7 @@ def test_failed_native_build_preserves_last_working_binary(tmp_path: Path) -> No
     go.chmod(0o755)
     result = subprocess.run(["/bin/bash", str(ROOT / "scripts/build_atbsys.sh")],
                             env={**os.environ, "HOME": str(home), "PATH": str(tools) + os.pathsep + os.environ["PATH"]},
-                            text=True, capture_output=True, timeout=20)
+                            text=True, capture_output=True, timeout=60)
     assert result.returncode != 0
     assert old.exists(), "failed compilation must preserve the last working bridge"
     assert old.read_bytes() == b"last working bridge"
@@ -140,7 +140,7 @@ def test_invalid_build_number_cannot_reach_store_metadata(tmp_path: Path, build:
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS release compiler")
 def test_intel_build_plan_keeps_native_mach_probe_and_monterey() -> None:
     result = subprocess.run([sys.executable, str(BUILDER), "--arch", "x86_64", "--print-plan"],
-                            capture_output=True, text=True, timeout=10)
+                            capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
     plan = json.loads(result.stdout)
     assert plan["GOARCH"] == "amd64"
@@ -199,9 +199,120 @@ def test_invalid_bridge_artifact_is_rejected(tmp_path: Path) -> None:
     binary = tmp_path / "atbsys"
     binary.write_text("not a compiled helper", encoding="utf-8")
     result = subprocess.run([sys.executable, str(BUILDER), "--verify", str(binary), "--arch", "arm64"],
-                            capture_output=True, text=True, timeout=10)
+                            capture_output=True, text=True, timeout=60)
     assert result.returncode != 0
     assert "Mach-O" in result.stderr
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
+def test_run_retries_transient_timeout_and_succeeds(monkeypatch: pytest.MonkeyPatch) -> None:
+    import scripts.build_atbsys_bridge as builder
+
+    popen_calls: list[dict[str, object]] = []
+    killpg_calls: list[tuple[int, int]] = []
+
+    class _FakeProcess:
+        def __init__(self, command: list[str], **kwargs: object) -> None:
+            self.attempt = len(popen_calls)
+            popen_calls.append({"command": command, **kwargs})
+            self.pid = 4200 + self.attempt
+            self.returncode = 0
+            self.waited = False
+
+        def __enter__(self) -> _FakeProcess:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def communicate(self, timeout: int | None = None) -> tuple[str, str]:
+            if self.attempt == 0:
+                raise subprocess.TimeoutExpired(popen_calls[self.attempt]["command"], timeout or 1)
+            return ("arm64\n", "")
+
+        def poll(self) -> int | None:
+            return None
+
+        def wait(self) -> int:
+            self.waited = True
+            return 0
+
+    monkeypatch.setattr(builder.subprocess, "Popen", _FakeProcess)
+    monkeypatch.setattr(builder.os, "killpg", lambda pid, sig: killpg_calls.append((pid, sig)))
+
+    output = builder.run(["/usr/bin/lipo", "-archs", "dummy"], timeout=1, retries=1)
+    assert output == "arm64"
+    assert len(popen_calls) == 2
+    assert all(call.get("stdin") is subprocess.DEVNULL for call in popen_calls)
+    assert len(killpg_calls) == 1
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
+def test_run_exhausted_timeout_ignores_process_lookup_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    import scripts.build_atbsys_bridge as builder
+
+    attempts = 0
+
+    class _AlwaysTimeoutProcess:
+        def __init__(self, command: list[str], **kwargs: object) -> None:
+            nonlocal attempts
+            attempts += 1
+            self.command = command
+            self.pid = 5100 + attempts
+            self.returncode = None
+
+        def __enter__(self) -> _AlwaysTimeoutProcess:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def communicate(self, timeout: int | None = None) -> tuple[str, str]:
+            raise subprocess.TimeoutExpired(self.command, timeout or 1)
+
+        def poll(self) -> int | None:
+            return None
+
+        def wait(self) -> int:
+            return -9
+
+    def _raise_lookup_error(pid: int, sig: int) -> None:
+        raise ProcessLookupError("already exited")
+
+    monkeypatch.setattr(builder.subprocess, "Popen", _AlwaysTimeoutProcess)
+    monkeypatch.setattr(builder.os, "killpg", _raise_lookup_error)
+
+    with pytest.raises(subprocess.TimeoutExpired):
+        builder.run(["/usr/bin/lipo", "-archs", "dummy"], timeout=1, retries=1)
+    assert attempts == 2
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Mach-O verification")
+def test_verify_binary_uses_resilient_timeout_and_retry(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import scripts.build_atbsys_bridge as builder
+
+    recorded: list[tuple[list[str], dict[str, object]]] = []
+
+    def _fake_run(command: list[str], *args: object, **kwargs: object) -> str:
+        recorded.append((list(command), dict(kwargs)))
+        if "lipo" in command[0]:
+            return "arm64"
+        if "otool" in command[0]:
+            return "cmd LC_BUILD_VERSION\nminos 12.0\n"
+        return ""
+
+    monkeypatch.setattr(builder, "run", _fake_run)
+    dummy = tmp_path / "atbsys"
+    dummy.write_bytes(b"dummy")
+    builder.verify_binary(dummy, "arm64", "12.0")
+
+    lipo_calls = [(cmd, kw) for cmd, kw in recorded if cmd and Path(cmd[0]).name == "lipo"]
+    otool_calls = [(cmd, kw) for cmd, kw in recorded if cmd and Path(cmd[0]).name == "otool"]
+    assert len(lipo_calls) == 1
+    assert len(otool_calls) == 1
+    for _, kw in lipo_calls + otool_calls:
+        assert int(kw.get("timeout", 0)) >= 60
+        assert int(kw.get("retries", 0)) >= 1
 
 
 @pytest.mark.parametrize("requested,expected", [("x86_64", "x86_64"), ("all", "all"), ("invalid", None)])

@@ -39,7 +39,7 @@ def test_release_slice_has_native_probe_and_monterey_target(universal_bridge: Pa
 
 def test_packaged_bridge_supports_new_review_plan_contract(universal_bridge: Path, tmp_path: Path) -> None:
     result = subprocess.run([str(universal_bridge), "clean", "--dry-run", "--home", str(tmp_path), "--json"],
-                            capture_output=True, text=True, timeout=20)
+                            capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
     scan = json.loads(result.stdout)
     assert re.fullmatch(r"[a-f0-9]{48}", scan["plan_id"])
@@ -121,7 +121,7 @@ def test_store_signing_failure_stops_before_productbuild(universal_bridge: Path,
                             env={**os.environ, "PATH": str(fake_tools) + os.pathsep + os.environ["PATH"],
                                  "PYTHON_BIN": sys.executable, "RELEASE_TAG": "", "BUILD_NUMBER": "1",
                                  "MACOSX_DEPLOYMENT_TARGET": "12.0", "MAC_PROVISION_PROFILE_BASE64": "",
-                                 "PRODUCTBUILD_MARKER": str(marker)}, capture_output=True, text=True, timeout=40)
+                                 "PRODUCTBUILD_MARKER": str(marker)}, capture_output=True, text=True, timeout=120)
     assert result.returncode != 0, result.stdout
     assert "intentional-signature-failure" in result.stderr
     assert not marker.exists(), "signature errors must not produce a distributable package"

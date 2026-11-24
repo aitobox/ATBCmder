@@ -18,25 +18,61 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/atbsys-bridge"
 ARCHES = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64", "amd64": "x86_64", "universal": "universal"}
+TOOL_TIMEOUT = 60
+LIPO_CREATE_TIMEOUT = 120
 
 
-def run(command: list[str], *, env: dict[str, str] | None = None, cwd: Path | None = None, timeout: int = 600) -> str:
-    """Reap compiler descendants on cancellation instead of leaving orphan builds."""
-    with subprocess.Popen(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, text=True, start_new_session=True) as process:
+def _reap_process_group(process: subprocess.Popen[str]) -> None:
+    """Terminate an orphaned process group if still alive without masking errors."""
+    if process.poll() is None:
         try:
-            output, error = process.communicate(timeout=timeout)
-        except BaseException:
-            if process.poll() is None:
-                os.killpg(process.pid, signal.SIGKILL)
-            process.wait()
-            raise
-        if process.returncode:
-            detail = re.sub(r"https?://[^\s/@]+(?::[^\s/@]*)?@", "https://[redacted]@", error.strip())
-            raise ValueError(f"{Path(command[0]).name} failed: {detail or output.strip()}")
-        if error.strip():
-            print(re.sub(r"https?://[^\s/@]+(?::[^\s/@]*)?@", "https://[redacted]@", error.strip()), file=sys.stderr)
-        return output.strip()
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    process.wait()
+
+
+def run(
+    command: list[str],
+    *,
+    env: dict[str, str] | None = None,
+    cwd: Path | None = None,
+    timeout: int = 600,
+    retries: int = 0,
+) -> str:
+    """Reap compiler descendants on cancellation instead of leaving orphan builds."""
+    for attempt in range(retries + 1):
+        with subprocess.Popen(
+            command,
+            cwd=cwd,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+        ) as process:
+            try:
+                output, error = process.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                _reap_process_group(process)
+                if attempt < retries:
+                    print(
+                        f"Retrying timed-out command ({attempt + 1}/{retries}): {Path(command[0]).name}",
+                        file=sys.stderr,
+                    )
+                    continue
+                raise
+            except BaseException:
+                _reap_process_group(process)
+                raise
+            if process.returncode:
+                detail = re.sub(r"https?://[^\s/@]+(?::[^\s/@]*)?@", "https://[redacted]@", error.strip())
+                raise ValueError(f"{Path(command[0]).name} failed: {detail or output.strip()}")
+            if error.strip():
+                print(re.sub(r"https?://[^\s/@]+(?::[^\s/@]*)?@", "https://[redacted]@", error.strip()), file=sys.stderr)
+            return output.strip()
+    raise AssertionError("unreachable")
 
 
 def normalize_arch(value: str) -> str:
@@ -62,8 +98,8 @@ def build_plan(arch: str, deployment: str) -> dict[str, str]:
     compiler_version = (SOURCE / ".go-version").read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"1\.26\.\d+", compiler_version):
         raise ValueError("release compiler must be a pinned Go 1.26 patch to preserve macOS 12 support")
-    clang = run(["/usr/bin/xcrun", "--sdk", "macosx", "--find", "clang"], timeout=15)
-    sdk = run(["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"], timeout=15)
+    clang = run(["/usr/bin/xcrun", "--sdk", "macosx", "--find", "clang"], timeout=TOOL_TIMEOUT, retries=1)
+    sdk = run(["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"], timeout=TOOL_TIMEOUT, retries=1)
     flags = ["-isysroot", sdk, "-arch", arch, f"-mmacosx-version-min={deployment}"]
     return {
         "GOOS": "darwin", "GOARCH": "amd64" if arch == "x86_64" else "arm64",
@@ -99,10 +135,10 @@ def verify_binary(binary: Path, arch: str, deployment: str) -> None:
     """Inspect every Mach-O slice without executing cross-architecture code."""
     expected = {"arm64", "x86_64"} if arch == "universal" else {arch}
     try:
-        actual = set(run(["/usr/bin/lipo", "-archs", str(binary)], timeout=15).split())
+        actual = set(run(["/usr/bin/lipo", "-archs", str(binary)], timeout=TOOL_TIMEOUT, retries=1).split())
         if actual != expected:
             raise ValueError(f"architecture mismatch: expected {sorted(expected)}, got {sorted(actual)}")
-        commands = run(["/usr/bin/otool", "-arch", "all", "-l", str(binary)], timeout=15)
+        commands = run(["/usr/bin/otool", "-arch", "all", "-l", str(binary)], timeout=TOOL_TIMEOUT, retries=1)
     except ValueError as error:
         raise ValueError(f"invalid Mach-O bridge {binary}: {error}") from error
     minimums: list[str] = []
@@ -134,7 +170,7 @@ def build_binary(output: Path, arch: str, deployment: str) -> None:
             print(f"Building atbsys: {target}, {plan['GOTOOLCHAIN']}, CGO=1, macOS {deployment}", file=sys.stderr)
             env = {**os.environ, **plan}
             run([executable, "build", "-trimpath", "-ldflags=-s -w", "-o", str(binary), "."], cwd=SOURCE, env=env)
-            info = run([executable, "version", "-m", str(binary)], env=env, timeout=20)
+            info = run([executable, "version", "-m", str(binary)], env=env, timeout=TOOL_TIMEOUT, retries=1)
             if "CGO_ENABLED=1" not in info or plan["GOTOOLCHAIN"] not in info.splitlines()[0]:
                 raise ValueError("bridge build metadata does not match compiler/CGO policy")
             verify_binary(binary, target, deployment)
@@ -142,7 +178,7 @@ def build_binary(output: Path, arch: str, deployment: str) -> None:
         result = binaries[0]
         if arch == "universal":
             result = stage / "universal"
-            run(["/usr/bin/lipo", "-create", *map(str, binaries), "-output", str(result)], timeout=30)
+            run(["/usr/bin/lipo", "-create", *map(str, binaries), "-output", str(result)], timeout=LIPO_CREATE_TIMEOUT)
             verify_binary(result, arch, deployment)
         result.chmod(0o755)
         os.replace(result, output)

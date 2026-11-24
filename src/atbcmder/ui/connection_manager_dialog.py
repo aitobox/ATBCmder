@@ -759,7 +759,7 @@ class ConnectionManagerDialog(QDialog):
         )
         self._test_worker = worker
         worker.done.connect(self._on_test_done)
-        delete_thread_when_finished(worker)
+        worker.finished.connect(lambda w=worker: delete_thread_when_finished(w))
         worker.start()
 
     def _on_test_done(self, success: bool, message: str) -> None:

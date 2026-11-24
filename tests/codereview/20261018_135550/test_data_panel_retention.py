@@ -3,7 +3,7 @@
 import json
 import weakref
 from pathlib import Path
-from typing import Any, TextIO
+from typing import Any
 
 import pytest
 from PySide6.QtCore import Qt
@@ -23,17 +23,18 @@ def test_parsed_data_released_without_changing_tree_or_reload(
     filepath = tmp_path / "data.json"
     filepath.write_text('{"nested": {"value": "hello"}, "other": false}', encoding="utf-8")
     parsed_refs: list[weakref.ReferenceType[TrackedDict]] = []
-    original_load = json.load
+    original_loads = json.loads
 
-    def tracked_load(stream: TextIO) -> dict[str, Any]:
-        parsed = TrackedDict(original_load(stream))
+    def tracked_loads(payload: str, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        parsed = TrackedDict(original_loads(payload, *args, **kwargs))
         parsed_refs.append(weakref.ref(parsed))
         return parsed
 
-    monkeypatch.setattr(data_panel.json, "load", tracked_load)
+    monkeypatch.setattr(data_panel.json, "loads", tracked_loads)
     panel = data_panel.DataPanel()
     qtbot.addWidget(panel)
     panel.load(str(filepath))
+    assert len(parsed_refs) == 1
     assert parsed_refs[0]() is None
     assert panel.tree.topLevelItemCount() == 2
     nested = panel.tree.topLevelItem(0)
@@ -51,6 +52,7 @@ def test_parsed_data_released_without_changing_tree_or_reload(
     if next_content.startswith("{"):
         assert panel.tree.topLevelItem(0).text(1) == "42"
         assert panel.error_banner.isHidden()
+        assert len(parsed_refs) == 2
         assert parsed_refs[-1]() is None
     else:
         assert panel.tree.topLevelItemCount() == 0

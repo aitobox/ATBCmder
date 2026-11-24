@@ -88,7 +88,7 @@ def test_permission_onboarding_retranslates(qtbot, lang_switch, monkeypatch):
     monkeypatch.setattr(mod, "is_sandboxed", lambda: False)
     dlg = mod.PermissionOnboardingDialog()
     qtbot.addWidget(dlg)
-    dlg._stop_poll_timer()
+    dlg._stop_owned_timers()
     lang_switch("zh_CN")
     assert dlg.windowTitle() == _zh("Grant Filesystem Access")
     assert dlg._lbl_title.text() == _zh("Grant Filesystem Access")

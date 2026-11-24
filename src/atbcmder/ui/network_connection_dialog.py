@@ -539,6 +539,8 @@ class NetworkConnectionForm(QWidget):
             _disconnect_signal_quietly(worker.finished_auth, self._on_oauth_finished)
             if hasattr(worker, "cancel"):
                 worker.cancel()
+            else:
+                worker.requestInterruption()
             retire_cancelled_thread(worker, _STOP_WAIT_MS)
         _retire_oauth_holder(self._oauth_workers_holder)
 
@@ -1068,6 +1070,8 @@ class NetworkConnectionDialog(QDialog):
             _disconnect_signal_quietly(worker.finished_test, self._on_test_finished)
             if hasattr(worker, "cancel"):
                 worker.cancel()
+            else:
+                worker.requestInterruption()
             retire_cancelled_thread(worker, _STOP_WAIT_MS)
 
     def _retire_workers(self) -> None:

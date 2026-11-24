@@ -181,22 +181,35 @@ def test_download_vfs_temp_runs_in_background_worker_with_cancel_support(monkeyp
 # 2.3 Dialog closeEvent Cleans Up Running Test Worker
 # ---------------------------------------------------------------------------
 
-def test_connection_dialogs_cleanup_test_worker_on_close(qapp):
-    """ConnectionManagerDialog and NetworkConnectionDialog closeEvent must quit/wait running test worker."""
+def test_connection_dialogs_cleanup_test_worker_on_close(qapp, monkeypatch):
+    """ConnectionManagerDialog and NetworkConnectionDialog closeEvent must cancel and retire running test worker."""
+    from atbcmder.ui import connection_manager_dialog as cm_mod
+    from atbcmder.ui import network_connection_dialog as nc_mod
     from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
     from atbcmder.ui.network_connection_dialog import NetworkConnectionDialog
     from PySide6.QtGui import QCloseEvent
+
+    retire_cm = MagicMock()
+    retire_nc = MagicMock()
+    monkeypatch.setattr(cm_mod, "retire_cancelled_thread", retire_cm)
+    monkeypatch.setattr(nc_mod, "retire_cancelled_thread", retire_nc)
 
     dlg1 = ConnectionManagerDialog()
     mock_tw1 = MagicMock()
     mock_tw1.isRunning.return_value = True
     dlg1._test_worker = mock_tw1
     dlg1.closeEvent(QCloseEvent())
-    assert mock_tw1.quit.called
+    assert dlg1._test_worker is None
+    mock_tw1.cancel.assert_called_once()
+    retire_cm.assert_called_once_with(mock_tw1, 250)
+    dlg1.deleteLater()
 
     dlg2 = NetworkConnectionDialog()
     mock_tw2 = MagicMock()
     mock_tw2.isRunning.return_value = True
     dlg2.test_worker = mock_tw2
     dlg2.closeEvent(QCloseEvent())
-    assert mock_tw2.quit.called
+    assert dlg2.test_worker is None
+    mock_tw2.cancel.assert_called_once()
+    retire_nc.assert_called_once_with(mock_tw2, 250)
+    dlg2.deleteLater()

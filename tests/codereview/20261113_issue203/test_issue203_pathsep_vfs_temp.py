@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -51,6 +51,9 @@ def test_new_vfs_file_temp_is_created_under_vfs_temp_dir(tmp_path: Path) -> None
         _show_editor=MagicMock(),
         _upload_vfs_temp=MagicMock(),
         _on_editor_file_saved=MagicMock(),
+    )
+    fake_self._wire_vfs_editor_temp_lifecycle = MethodType(
+        mw.MainWindow._wire_vfs_editor_temp_lifecycle, fake_self
     )
     editor_cls = MagicMock()
     with patch.object(mw, "vfs_temp_dir", return_value=tmp_path), patch.object(mw, "EditorDialog", editor_cls):

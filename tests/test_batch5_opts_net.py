@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEvent, QObject, QSize, Qt, QTimer
 from PySide6.QtWidgets import QApplication, QGroupBox, QHeaderView, QMessageBox, QPushButton, QTableWidget
 
 from atbcmder.core import i18n
@@ -540,6 +540,72 @@ def test_p1_38_workers_queued_connection_and_cancel(qapp: QApplication, monkeypa
     dlg.reject()
     assert dlg._test_worker is None
     assert fake_tw._cancelled is True
+
+
+def test_p1_38_connection_manager_on_test_defers_delete_until_finished(
+    qapp: QApplication, monkeypatch
+) -> None:
+    """ConnectionManagerDialog._on_test must defer deleteLater until QThread::finished()."""
+    fake_cm = MagicMock()
+    fake_cm.list_connections.return_value = []
+    monkeypatch.setattr("atbcmder.ui.connection_manager_dialog.ConnectionManager", lambda: fake_cm)
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **kw: QMessageBox.StandardButton.Ok)
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a, **kw: QMessageBox.StandardButton.Ok)
+
+    connect_entered = threading.Event()
+    release_connect = threading.Event()
+
+    class FakeDriver:
+        is_connected = False
+        last_error = ""
+
+        def connect(self) -> bool:
+            connect_entered.set()
+            release_connect.wait(timeout=2.0)
+            return True
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(
+        "atbcmder.ui.connection_manager_dialog.create_driver",
+        lambda *_a, **_kw: FakeDriver(),
+    )
+
+    dlg = ConnectionManagerDialog()
+    worker = None
+    deferred_while_running: list[bool] = []
+    try:
+        dlg._on_new()
+        dlg._edit.scheme_combo.setCurrentText("sftp")
+        dlg._edit.host_edit.setText("example.com")
+        dlg._edit.user_edit.setText("bob")
+
+        dlg._on_test()
+        assert connect_entered.wait(timeout=2.0), "Worker should invoke driver.connect()"
+        worker = dlg._test_worker
+        assert worker is not None
+
+        class _DeferredDeleteWatcher(QObject):
+            def eventFilter(self, obj: QObject, event: QEvent) -> bool:
+                if event.type() == QEvent.Type.DeferredDelete and worker.isRunning():
+                    deferred_while_running.append(True)
+                    return True
+                return False
+
+        watcher = _DeferredDeleteWatcher(dlg)
+        worker.installEventFilter(watcher)
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        assert deferred_while_running == [], "deleteLater must not run while worker QThread is running"
+        assert worker.isRunning()
+    finally:
+        release_connect.set()
+        if worker is not None:
+            assert worker.wait(2000)
+            qapp.processEvents()
+        dlg.close()
+        dlg.deleteLater()
+        qapp.processEvents()
 
 
 # ---------------------------------------------------------------------------

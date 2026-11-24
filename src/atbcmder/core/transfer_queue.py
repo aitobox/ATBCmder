@@ -44,6 +44,8 @@ class TransferTask:
     cancel_requested: bool = False
     # Source description for display in the queue viewer.
     description: str = ""
+    rename_to: str = ""
+    dest_may_be_file: bool = False
 
     def __post_init__(self) -> None:
         if not self.description:
@@ -169,24 +171,36 @@ class TransferQueue(QThread):
                 all_paths = list(task.sources) + [task.dest]
                 is_vfs = any(s.startswith("vfs://") for s in all_paths)
                 has_archive = any(s.startswith("vfs://") and "://" not in s[6:] for s in all_paths)
+                extra_kwargs: dict[str, object] = {
+                    k: v
+                    for k, v in (
+                        ("rename_to", task.rename_to),
+                        ("dest_may_be_file", task.dest_may_be_file),
+                    )
+                    if v
+                }
 
                 if has_archive:
                     from atbcmder.core.stream_copy_worker import StreamCopyWorker
                     worker = StreamCopyWorker(
                         task.sources, task.dest,
                         is_move=task.move, options=task.options,
+                        **extra_kwargs,
                     )
                 elif is_vfs:
                     from atbcmder.vfs.network_transfer import NetworkTransferWorker
                     worker = NetworkTransferWorker(
                         task.sources, task.dest,
                         move=task.move, options=task.options,
+                        **extra_kwargs,
                     )
                 else:
                     from atbcmder.core.transfer_dispatcher import TransferDispatcher
+                    disp_kwargs = {"rename_to": task.rename_to} if task.rename_to else {}
                     worker = TransferDispatcher.create_worker(
                         task.sources, task.dest,
                         move=task.move, options=task.options,
+                        **disp_kwargs,
                     )
 
                 with QMutexLocker(self._mutex):

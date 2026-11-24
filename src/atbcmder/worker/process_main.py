@@ -84,6 +84,16 @@ def main() -> None:
             dest = payload.get("dest", "")
             move = payload.get("move", False)
             low_impact = payload.get("low_impact", False)
+            rename_to = payload.get("rename_to", "") or ""
+            if rename_to and (
+                not isinstance(rename_to, str)
+                or rename_to in (".", "..")
+                or "/" in rename_to
+                or "\\" in rename_to
+                or "\0" in rename_to
+            ):
+                send_event("finished", success=False, message="rename_to must be a single filename")
+                return
             is_remote = (
                 is_network_filesystem(dest)
                 or any(is_network_filesystem(s) for s in sources)
@@ -156,12 +166,14 @@ def main() -> None:
             # dest is a literal file path when:
             #   - single file source AND dest doesn't already exist as a dir
             #   (e.g.  cp input.dat /tmp/output.dat  →  output.dat is the file)
+            has_rename = bool(rename_to and len(sources) == 1)
             single_src_is_dir = (
                 len(sources) == 1
                 and os.path.isdir(sources[0].rstrip(os.sep))
             )
             dest_is_container = (
-                len(sources) > 1
+                has_rename
+                or len(sources) > 1
                 or single_src_is_dir
                 or os.path.isdir(dest)
             )
@@ -178,7 +190,9 @@ def main() -> None:
                     break
                 clean_src = src.rstrip(os.sep)
                 src_name = os.path.basename(clean_src) or clean_src
-                if dest_is_container:
+                if has_rename:
+                    dest_path = os.path.join(dest, rename_to)
+                elif dest_is_container:
                     dest_path = os.path.join(dest, src_name)
                 else:
                     # Single-file copy to a literal target path

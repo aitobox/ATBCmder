@@ -36,7 +36,7 @@ from .. import __version__
 from ..core.fs_model import FileSystemModel
 from ..core.session_manager import SessionManager
 from ..core.file_ops import (
-    DeleteWorker, VFSDeleteWorker, WipeWorker, rename_file
+    DeleteWorker, VFSDeleteWorker, WipeWorker
 )
 from ..core.stream_copy_worker import StreamCopyWorker
 from ..core.cmd_registry import get_registry
@@ -2197,42 +2197,41 @@ class MainWindow(
         dest_path = result.dest_path
         opts = result.options
 
-        # Determine if this is a copy-and-rename: only when there's a single
-        # source AND the dest path is NOT an existing directory (and doesn't
-        # end with a path separator). If dest is an existing dir or ends with
-        # '/', treat it as a directory copy, not a rename.
-        if len(sources) == 1 and not (dest_path.endswith("/") or dest_path.endswith(os.sep)):
-            src_name = os.path.basename(sources[0].rstrip("/\\"))
-            dest_name = os.path.basename(dest_path.rstrip("/\\"))
+        # Determine if this is a copy-and-rename or VFS file-target transfer.
+        # Never probe VFS synchronously on the GUI thread; VFS workers check
+        # remote target types off-thread when dest_may_be_file=True.
+        is_vfs_dest = dest_path.startswith("vfs://") or "://" in dest_path
+        target_dest = dest_path
+        dispatch_kwargs: dict[str, object] = {}
 
-            is_vfs = dest_path.startswith("vfs://") or "://" in dest_path
-            if is_vfs:
-                try:
-                    from atbcmder.vfs.vfs_manager import VFSManager
-                    vm = VFSManager.get_instance()
-                    fs, clean_dest = vm.get_fs(dest_path)
-                    dest_is_dir = fs.isdir(clean_dest)
-                except Exception:
-                    dest_is_dir = True
-            else:
-                dest_is_dir = os.path.isdir(dest_path)
+        if is_vfs_dest:
+            dispatch_kwargs["dest_may_be_file"] = (
+                len(sources) == 1
+                and not dest_path.endswith("/")
+                and (not dest_dir or dest_path.rstrip("/") != dest_dir.rstrip("/"))
+            )
+        else:
+            if (
+                not os.path.isabs(target_dest)
+                and dest_dir
+                and not (dest_dir.startswith("vfs://") or "://" in dest_dir)
+            ):
+                target_dest = os.path.join(dest_dir, target_dest)
 
-            if dest_name and dest_name != src_name and not dest_is_dir:
-                # dest_path is a full file path (rename target) — copy to the
-                # parent dir first, then rename.
-                dest_dir_resolved = os.path.dirname(dest_path)
-                if not dest_dir_resolved:
-                    dest_dir_resolved = dest_dir
-                self._execute_copy_move(sources, dest_dir_resolved, move, opts,
-                                         rename_to=dest_name)
-                return
+            if len(sources) == 1 and not (target_dest.endswith("/") or target_dest.endswith(os.sep)):
+                dest_is_dir = os.path.isdir(target_dest)
+                src_name = os.path.basename(sources[0].rstrip("/\\"))
+                dest_name = os.path.basename(target_dest.rstrip("/\\"))
+                if dest_name and not dest_is_dir:
+                    target_dest = os.path.dirname(target_dest) or dest_dir
+                    dispatch_kwargs["rename_to"] = dest_name if dest_name != src_name else ""
 
         if result.queue_index is not None:
             # Add to background transfer queue.
-            self._enqueue_copy_move(sources, dest_path, move, opts, result.queue_index)
+            self._enqueue_copy_move(sources, target_dest, move, opts, result.queue_index, **dispatch_kwargs)
         else:
             # Foreground execution (Start button).
-            self._execute_copy_move(sources, dest_path, move, opts)
+            self._execute_copy_move(sources, target_dest, move, opts, **dispatch_kwargs)
 
     def _start_copy_move_worker(self, worker: QThread, title: str) -> None:
         self._op_dialog = FileOpProgressDialog(title, self)
@@ -2284,55 +2283,22 @@ class MainWindow(
         move: bool,
         opts: CopyOptions | None = None,
         rename_to: str = "",
+        dest_may_be_file: bool = False,
     ) -> None:
         op_name = tr("Move") if move else tr("Copy")
 
         is_vfs = any(s.startswith("vfs://") for s in sources) or dest_dir.startswith("vfs://") or "://" in dest_dir
         if is_vfs:
-            worker = StreamCopyWorker(sources, dest_dir, is_move=move, options=opts)
+            worker_kwargs: dict[str, object] = {}
+            if rename_to:
+                worker_kwargs["rename_to"] = rename_to
+            if dest_may_be_file:
+                worker_kwargs["dest_may_be_file"] = True
+            worker = StreamCopyWorker(sources, dest_dir, is_move=move, options=opts, **worker_kwargs)
         else:
             from ..core.transfer_dispatcher import TransferDispatcher
-            worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts)
-
-        # Handle copy/move-and-rename: after foreground copy/move completes, rename the file.
-        if rename_to and len(sources) == 1:
-            src_name = os.path.basename(sources[0].rstrip(os.sep))
-            copied_path = os.path.join(dest_dir, src_name) if not is_vfs else (
-                dest_dir.rstrip("/") + "/" + src_name
-            )
-            if is_vfs:
-                from atbcmder.vfs.vfs_manager import join_vfs_uri
-                renamed_path = join_vfs_uri(dest_dir, rename_to)
-            else:
-                renamed_path = os.path.join(dest_dir, rename_to)
-
-            def _on_rename_after_copy(
-                success: bool, msg: str,
-                cp=copied_path, rp=renamed_path, _is_vfs=is_vfs
-            ) -> None:
-                if not success:
-                    return
-                if _is_vfs:
-                    # VFS: use rename_file which handles vfs:// URIs
-                    res = rename_file(cp, rp)
-                    if not res.success:
-                        import logging
-                        logging.getLogger(__name__).warning(
-                            "copy-and-rename on VFS failed: %s", res.message
-                        )
-                else:
-                    # Local: only rename if the copied file exists and target doesn't
-                    if os.path.exists(cp) and not os.path.exists(rp):
-                        try:
-                            os.rename(cp, rp)
-                        except OSError as e:
-                            import logging
-                            logging.getLogger(__name__).warning(
-                                "copy-and-rename failed: %s", e
-                            )
-
-            if hasattr(worker, "finished"):
-                worker.finished.connect(_on_rename_after_copy)
+            disp_kwargs = {"rename_to": rename_to} if rename_to else {}
+            worker = TransferDispatcher.create_worker(sources, dest_dir, move=move, options=opts, **disp_kwargs)
 
         self._start_copy_move_worker(worker, safe_tr("%s Progress", op_name))
 

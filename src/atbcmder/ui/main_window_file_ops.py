@@ -133,6 +133,8 @@ class FileOperationsMixin:
         move: bool,
         opts: CopyOptions,
         queue_index: int,
+        rename_to: str = "",
+        dest_may_be_file: bool = False,
     ) -> None:
         """Add a copy/move task to the background transfer queue."""
         title = tr("Move") if move else tr("Copy")
@@ -142,6 +144,8 @@ class FileOperationsMixin:
             move=move,
             options=opts,
             title=title,
+            rename_to=rename_to,
+            dest_may_be_file=dest_may_be_file,
         )
         get_queue_manager().enqueue(task, queue_index)
 

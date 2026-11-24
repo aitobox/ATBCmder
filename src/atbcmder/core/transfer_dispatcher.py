@@ -7,7 +7,7 @@ import os
 import threading
 import time
 from PySide6.QtCore import QThread, Signal
-from atbcmder.core.file_ops import CopyMoveWorker
+from atbcmder.core.file_ops import CopyMoveWorker, validate_rename_to
 from atbcmder.core.copy_options import CopyOptions, from_config
 from atbcmder.platform.macos_xattr import is_network_filesystem
 from atbcmder.utils.qt_utils import safe_qthread_cleanup
@@ -44,14 +44,17 @@ class ProcessTransferWorker(QThread):
         move: bool = False,
         options: CopyOptions | None = None,
         low_impact: bool = False,
+        rename_to: str = "",
     ) -> None:
         super().__init__()
+        self.process: subprocess.Popen | None = None
+        validate_rename_to(rename_to)
         self.sources = sources
         self.dest_dir = dest_dir
         self.move = move
         self.options = options or from_config()
         self.low_impact = low_impact
-        self.process: subprocess.Popen | None = None
+        self.rename_to = rename_to
         # Set by cancel(); honoured even before the child process exists.
         self._cancelled = False
         # The child expects "start" as its first command; cancel is sent only after it.
@@ -177,6 +180,7 @@ class ProcessTransferWorker(QThread):
                 "move": self.move,
                 "low_impact": self.low_impact,
                 "options": self.options.to_dict() if self.options else None,
+                "rename_to": self.rename_to,
             }
         )
         self.process.stdin.write(start_msg)
@@ -298,7 +302,9 @@ class TransferDispatcher:
         options: CopyOptions | None = None,
         low_impact: bool = False,
         total_size: int = 0,
+        rename_to: str = "",
     ) -> QThread:
+        kwargs = {"rename_to": rename_to} if rename_to else {}
         if should_use_process_worker(sources, dest_dir, total_size, low_impact):
-            return ProcessTransferWorker(sources, dest_dir, move=move, options=options, low_impact=low_impact)
-        return CopyMoveWorker(sources, dest_dir, move=move, options=options)
+            return ProcessTransferWorker(sources, dest_dir, move=move, options=options, low_impact=low_impact, **kwargs)
+        return CopyMoveWorker(sources, dest_dir, move=move, options=options, **kwargs)

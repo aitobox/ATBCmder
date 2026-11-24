@@ -37,6 +37,18 @@ class FileOpResult:
         self.skipped = skipped
 
 
+def validate_rename_to(rename_to: str) -> None:
+    """Validate that *rename_to* is empty or a single relative filename."""
+    if rename_to and (
+        not isinstance(rename_to, str)
+        or rename_to in (".", "..")
+        or "/" in rename_to
+        or "\\" in rename_to
+        or "\0" in rename_to
+    ):
+        raise ValueError("rename_to must be a single filename")
+
+
 class CopyMoveWorker(BaseTransferWorker):
     """Background worker for copy/move operations."""
 
@@ -54,12 +66,15 @@ class CopyMoveWorker(BaseTransferWorker):
         overwrite: bool = False,
         options: CopyOptions | None = None,
         destinations: dict[str, str] | None = None,
+        rename_to: str = "",
     ) -> None:
         super().__init__()
+        validate_rename_to(rename_to)
         self._sources = sources
         self._dest_dir = dest_dir
         self._move = move
         self._overwrite = overwrite
+        self._rename_to = rename_to
         self._destinations = dict(destinations) if destinations is not None else None
         self._link_stack: set[tuple[int, int]] = set()
         if self._destinations is not None:
@@ -923,10 +938,16 @@ class CopyMoveWorker(BaseTransferWorker):
                 return
 
             clean_src = src.rstrip(os.sep)
-            name = os.path.basename(clean_src) or clean_src
-            dest = os.path.join(self._dest_dir, name)
             if self._destinations is not None:
                 dest = self._destinations[src]
+                name = os.path.basename(dest.rstrip(os.sep)) or dest
+            else:
+                name = (
+                    self._rename_to
+                    if (self._rename_to and len(self._sources) == 1)
+                    else (os.path.basename(clean_src) or clean_src)
+                )
+                dest = os.path.join(self._dest_dir, name)
 
             errs_before = len(self._errors)
             try:
@@ -941,7 +962,7 @@ class CopyMoveWorker(BaseTransferWorker):
                         continue
 
                     # Fast path for directory move when destination does not exist
-                    if self._move and not os.path.exists(dest):
+                    if self._move and not os.path.lexists(dest):
                         try:
                             os.makedirs(os.path.dirname(dest), exist_ok=True)
                             moved_files, moved_bytes = self._scan_sources([src])
@@ -1059,6 +1080,17 @@ def _message_says_no_trash(message: str, path: str = "") -> bool:
     return any(phrase in text.lower() for phrase in _NO_TRASH_PHRASES)
 
 
+def _remove_junction(path: str) -> None:
+    """Remove a Windows NTFS junction itself without traversing its target."""
+    try:
+        os.rmdir(path)
+    except PermissionError:
+        os.chmod(path, stat.S_IWRITE)
+        os.rmdir(path)
+    except NotADirectoryError:
+        os.unlink(path)
+
+
 def remove_tree_cancellable(path: str, cancelled: Callable[[], bool]) -> None:
     """Permanently remove the directory tree at *path*, checking *cancelled* per entry.
 
@@ -1074,6 +1106,15 @@ def remove_tree_cancellable(path: str, cancelled: Callable[[], bool]) -> None:
         if cancelled():
             raise InterruptedError("Cancelled")
 
+    if os.path.islink(path):
+        _check()
+        os.unlink(path)
+        return
+    if os.path.isjunction(path):
+        _check()
+        _remove_junction(path)
+        return
+
     stack: list[tuple[str, bool]] = [(path, False)]
     while stack:
         current, emptied = stack.pop()
@@ -1081,13 +1122,21 @@ def remove_tree_cancellable(path: str, cancelled: Callable[[], bool]) -> None:
             _check()
             os.rmdir(current)
             continue
+        if os.path.islink(current):
+            _check()
+            os.unlink(current)
+            continue
+        if os.path.isjunction(current):
+            _check()
+            _remove_junction(current)
+            continue
         stack.append((current, True))
         with os.scandir(current) as it:
             entries = list(it)
         for entry in entries:
             if os.path.isjunction(entry.path):
                 _check()
-                os.rmdir(entry.path)  # removes the junction only, not its target
+                _remove_junction(entry.path)  # removes the junction only, not its target
             elif entry.is_dir(follow_symlinks=False):
                 stack.append((entry.path, False))
             else:
@@ -1197,7 +1246,7 @@ class DeleteWorker(QThread):
             self.progress.emit(name, i, total)
 
             try:
-                is_directory = os.path.isdir(path) and not os.path.islink(path)
+                is_directory = os.path.isdir(path) and not os.path.islink(path) and not os.path.isjunction(path)
                 if self._use_trash:
                     trash_ok = False
                     trash_error: Exception | None = None
@@ -1248,7 +1297,9 @@ class DeleteWorker(QThread):
                         raise trash_error
 
                 # --- permanent delete ---
-                if os.path.isdir(path) and not os.path.islink(path):
+                if os.path.isjunction(path):
+                    _remove_junction(path)
+                elif os.path.isdir(path) and not os.path.islink(path):
                     remove_tree_cancellable(path, lambda: self._cancelled)
                 else:
                     os.unlink(path)

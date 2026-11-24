@@ -359,6 +359,10 @@ class EpubPanel(BaseViewerPanel):
         self._dark_mode: bool = False
         self._font_size_pt: int = 16
         self._pending_scroll_y: int = 0
+        self._pending_scroll_percent: float = 0.0
+        self._current_page: int = 1
+        self._current_scroll_y: int = 0
+        self._load_finished_connected: bool = False
         self.filepath: str = ""
 
         if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
@@ -430,6 +434,8 @@ class EpubPanel(BaseViewerPanel):
         # QWebEngineView is defined only when EBOOK_AVAILABLE; we can reference
         # the name because this branch is only reached in that case.
         self.web_view = QWebEngineView(self.splitter)  # type: ignore[name-defined]
+        self.web_view.loadFinished.connect(self._apply_styles)
+        self._load_finished_connected = True
 
         self.splitter.addWidget(self.toc_view)
         self.splitter.addWidget(self.web_view)
@@ -470,14 +476,44 @@ class EpubPanel(BaseViewerPanel):
     # Public interface
     # -----------------------------------------------------------------------
 
+    def _on_web_scroll_changed(self, pos: Any) -> None:
+        """Track the latest web view vertical scroll offset synchronously."""
+        try:
+            self._current_scroll_y = max(0, int(pos.y()))
+        except (AttributeError, TypeError, ValueError):
+            pass
+
+    def _save_current_progress_sync(self) -> None:
+        """Persist current chapter and scroll offset for the currently loaded book."""
+        if not self._is_loaded or not self.filepath or not self.model.spine:
+            return
+        key = self._get_progress_key()
+        Config().set(
+            "viewer",
+            key,
+            {
+                "chapter": self._current_chapter_index,
+                "scroll_y": self._current_scroll_y,
+            },
+        )
+
     def load(self, filepath: str) -> None:  # noqa: D102
         """Load the EPUB at *filepath* and display the first (or saved) chapter.
 
         Args:
             filepath: Absolute path to the ``.epub`` file.
         """
+        if EBOOK_AVAILABLE and WEBENGINE_AVAILABLE:
+            self._save_current_progress_sync()
+            self.toc_model.clear()
+
         self._is_loaded = True
         self.filepath = filepath
+        self._current_chapter_index = 0
+        self._pending_scroll_y = 0
+        self._pending_scroll_percent = 0.0
+        self._current_page = 1
+        self._current_scroll_y = 0
 
         if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             return
@@ -485,6 +521,9 @@ class EpubPanel(BaseViewerPanel):
         try:
             self.model.load(filepath)
         except Exception as exc:  # noqa: BLE001
+            self._is_loaded = False
+            self.status_lbl.setText("")
+            self.page_total_lbl.setText("/ 0")
             QMessageBox.critical(
                 self,
                 tr("Error"),
@@ -494,24 +533,49 @@ class EpubPanel(BaseViewerPanel):
 
         # Each profile is isolated per book so that resources don't bleed
         # across files opened in the same session.
+        old_page = self.web_view.page()
+        old_profile = getattr(self, "profile", None)
+        old_handler = getattr(self, "scheme_handler", None)
+
         self.profile = QWebEngineProfile(self)  # type: ignore[name-defined]
         self.scheme_handler = EpubUrlSchemeHandler(self.model.book, self)
         self.profile.installUrlSchemeHandler(b"epub", self.scheme_handler)
         page = QWebEnginePage(self.profile, self.web_view)  # type: ignore[name-defined]
+        if hasattr(page, "scrollPositionChanged"):
+            page.scrollPositionChanged.connect(self._on_web_scroll_changed)
         self.web_view.setPage(page)
-        self.web_view.loadFinished.connect(self._apply_styles)
+
+        if not self._load_finished_connected:
+            self.web_view.loadFinished.connect(self._apply_styles)
+            self._load_finished_connected = True
+
+        for old_obj in (old_page, old_handler, old_profile):
+            if old_obj is not None and old_obj is not page:
+                try:
+                    old_obj.deleteLater()
+                except RuntimeError:
+                    pass
 
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
 
         total_pages = self.model.total_pages
+        self.page_slider.blockSignals(True)
+        self.page_spinbox.blockSignals(True)
         if total_pages > 0:
             self.page_slider.setMaximum(total_pages)
             self.page_spinbox.setMaximum(total_pages)
             self.page_total_lbl.setText(f"/ {total_pages}")
-            self.bottom_widget.do_layout()
+        else:
+            self.page_slider.setMaximum(1)
+            self.page_spinbox.setMaximum(1)
+            self.page_total_lbl.setText("/ 0")
+        self.page_slider.blockSignals(False)
+        self.page_spinbox.blockSignals(False)
+        self.bottom_widget.do_layout()
 
-        self._current_chapter_index = 0
         self._restore_progress()
+        if self.model.spine:
+            self._current_chapter_index = max(0, min(self._current_chapter_index, len(self.model.spine) - 1))
         self._load_chapter(self._current_chapter_index, self._pending_scroll_y)
         self._update_status()
 
@@ -520,19 +584,25 @@ class EpubPanel(BaseViewerPanel):
         if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             return
 
-        def _save(scroll_y: object) -> None:
-            key = self._get_progress_key()
+        self._save_current_progress_sync()
+        key = self._get_progress_key()
+        chap_idx = self._current_chapter_index
+        has_book = bool(self._is_loaded and self.filepath and self.model.spine)
+
+        def _save(scroll_y: object, k: str = key, ch: int = chap_idx, active: bool = has_book) -> None:
+            if not active or not k:
+                return
             Config().set(
                 "viewer",
-                key,
+                k,
                 {
-                    "chapter": self._current_chapter_index,
+                    "chapter": ch,
                     "scroll_y": int(scroll_y) if scroll_y else 0,
                 },
             )
 
         page = getattr(self, "web_view", None) and self.web_view.page()
-        if page:
+        if page and has_book:
             page.runJavaScript("window.scrollY", 0, _save)
         super().cleanup()
 
@@ -768,6 +838,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         self._is_loaded = False
         self._current_chapter_index: int = -1
         self._pending_scroll_value: int = 0
+        self._pending_scroll_percent: float = 0.0
         self._current_page: int = 1
         self._font_size_pt: int = 16
         self._dark_mode: bool = False
@@ -864,29 +935,70 @@ class SimpleEpubPanel(BaseViewerPanel):
 
         self._main_layout.addWidget(self.bottom_widget)
 
+    def _save_current_progress(self) -> None:
+        """Persist reading position for the currently loaded book, if any."""
+        if (
+            not self._is_loaded
+            or not self.filepath
+            or not EBOOK_AVAILABLE
+            or self._current_chapter_index < 0
+        ):
+            return
+        key = self._get_progress_key()
+        Config().set(
+            "viewer",
+            key,
+            {
+                "chapter": self._current_chapter_index,
+                "chapter_index": self._current_chapter_index,
+                "scroll_y": self.text_browser.verticalScrollBar().value(),
+            },
+        )
+
     def load(self, filepath: str) -> None:
+        if EBOOK_AVAILABLE:
+            self._save_current_progress()
+            self.toc_model.clear()
+            self.text_browser.clear()
+
         self._is_loaded = True
         self.filepath = filepath
+        self._current_chapter_index = 0
+        self._pending_scroll_value = 0
+        self._pending_scroll_percent = 0.0
+        self._current_page = 1
         if not EBOOK_AVAILABLE:
             return
-            
+
         try:
             self.model.load(filepath)
         except Exception as exc:
+            self._is_loaded = False
+            self.status_lbl.setText("")
+            self.page_total_lbl.setText("/ 0")
             QMessageBox.critical(self, tr("Error"), safe_tr("Failed to load EPUB:\n%s", str(exc)))
             return
-            
+
         self._populate_toc(self.model.toc, self.toc_model.invisibleRootItem())
-        
+
         total_pages = self.model.total_pages
+        self.page_slider.blockSignals(True)
+        self.page_spinbox.blockSignals(True)
         if total_pages > 0:
             self.page_slider.setMaximum(total_pages)
             self.page_spinbox.setMaximum(total_pages)
             self.page_total_lbl.setText(f"/ {total_pages}")
-            self.bottom_widget.do_layout()
-            
-        self._current_chapter_index = 0
+        else:
+            self.page_slider.setMaximum(1)
+            self.page_spinbox.setMaximum(1)
+            self.page_total_lbl.setText("/ 0")
+        self.page_slider.blockSignals(False)
+        self.page_spinbox.blockSignals(False)
+        self.bottom_widget.do_layout()
+
         self._restore_progress()
+        if self.model.spine:
+            self._current_chapter_index = max(0, min(self._current_chapter_index, len(self.model.spine) - 1))
         self._load_chapter(self._current_chapter_index, scroll_value=self._pending_scroll_value)
         self._apply_styles()
 
@@ -1055,16 +1167,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         if not self._is_loaded or not EBOOK_AVAILABLE:
             super().cleanup()
             return
-        key = self._get_progress_key()
-        Config().set(
-            "viewer",
-            key,
-            {
-                "chapter": self._current_chapter_index,
-                "chapter_index": self._current_chapter_index,
-                "scroll_y": self.text_browser.verticalScrollBar().value(),
-            },
-        )
+        self._save_current_progress()
         super().cleanup()
 
 

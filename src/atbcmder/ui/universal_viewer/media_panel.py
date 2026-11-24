@@ -3,18 +3,19 @@ from __future__ import annotations
 
 import datetime
 import os
+import stat
 from typing import Any, Optional
 
-from PySide6.QtCore import Qt, QUrl, QTimer, QPoint, QEvent, Signal
+from PySide6.QtCore import QEvent, QPoint, QSizeF, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
-    QPixmap, QFont, QKeyEvent, QMouseEvent, QWheelEvent,
-    QGuiApplication
+    QFont, QGuiApplication, QKeyEvent, QMouseEvent, QPainter, QPixmap, QWheelEvent,
 )
 from PySide6.QtWidgets import (
-    QVBoxLayout, QLabel, QWidget, QStackedWidget, QFileDialog, QMainWindow
+    QFileDialog, QFrame, QGraphicsScene, QGraphicsView, QLabel, QMainWindow,
+    QStackedWidget, QVBoxLayout, QWidget,
 )
-from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
-from PySide6.QtMultimediaWidgets import QVideoWidget
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
+from PySide6.QtMultimediaWidgets import QGraphicsVideoItem
 
 from .base_panel import BaseViewerPanel
 from .subtitle_overlay import SubtitleOverlayWidget
@@ -25,6 +26,7 @@ from atbcmder.core.media_helpers import (
     SubtitleTrack, find_subtitles_for_video, find_sibling_videos,
     PlaybackHistoryManager
 )
+from atbcmder.ui.utils import _is_dark_mode
 
 try:
     import mutagen
@@ -33,14 +35,76 @@ except ImportError:
     MUTAGEN_AVAILABLE = False
 
 
-class VideoSurfaceWidget(QVideoWidget):
-    """Video widget with rich mouse event handling (click, double click, wheel, move tracking)."""
+def _media_is_dark() -> bool:
+    """Return True if either the Qt palette or ThemeManager indicates dark mode."""
+    if _is_dark_mode():
+        return True
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        return ThemeManager.instance().is_dark()
+    except Exception:
+        return False
+
+
+class VideoSurfaceWidget(QGraphicsView):
+    """Graphics-backed video surface supporting real rotation, aspect ratio, and rich input."""
 
     def __init__(self, panel: MediaPanel, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.panel: MediaPanel = panel
+        self._scene = QGraphicsScene(self)
+        self.setScene(self._scene)
+        self.video_item = QGraphicsVideoItem()
+        self._scene.addItem(self.video_item)
+
+        self._rotation_degrees: int = 0
+        self._aspect_ratio_mode: Qt.AspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
+
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setBackgroundBrush(Qt.GlobalColor.black)
+        self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setMouseTracking(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.viewport().setMouseTracking(True)
+
+        self.video_item.nativeSizeChanged.connect(lambda _: self._sync_video_geometry())
+        self._sync_video_geometry()
+
+    def aspectRatioMode(self) -> Qt.AspectRatioMode:
+        return self._aspect_ratio_mode
+
+    def setAspectRatioMode(self, mode: Qt.AspectRatioMode) -> None:
+        self._aspect_ratio_mode = mode
+        self.video_item.setAspectRatioMode(mode)
+        self._sync_video_geometry()
+
+    def rotation(self) -> int:
+        return self._rotation_degrees
+
+    def setRotation(self, degrees: int) -> None:
+        self._rotation_degrees = degrees % 360
+        self.video_item.setRotation(float(self._rotation_degrees))
+        self._sync_video_geometry()
+
+    def _sync_video_geometry(self) -> None:
+        vp = self.viewport()
+        vw = float(max(1, vp.width() if vp else self.width()))
+        vh = float(max(1, vp.height() if vp else self.height()))
+        if self._rotation_degrees in (90, 270):
+            w, h = vh, vw
+        else:
+            w, h = vw, vh
+        self.video_item.setSize(QSizeF(w, h))
+        self.video_item.setTransformOriginPoint(w / 2.0, h / 2.0)
+        self.video_item.setPos(-w / 2.0, -h / 2.0)
+        self._scene.setSceneRect(-vw / 2.0, -vh / 2.0, vw, vh)
+        self.centerOn(0.0, 0.0)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._sync_video_geometry()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -110,6 +174,14 @@ class AudioWidget(QWidget):
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
+        self.setObjectName("AudioWidget")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+
+        self._using_unknown_title: bool = True
+        self._using_unknown_artist: bool = True
+        self._using_unknown_album: bool = True
+        self._has_cover_art: bool = False
+
         self.layout = QVBoxLayout(self)
         self.layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.layout.setSpacing(16)
@@ -117,7 +189,6 @@ class AudioWidget(QWidget):
         self.cover_label = QLabel(self)
         self.cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.cover_label.setFixedSize(280, 280)
-        self.cover_label.setStyleSheet("background-color: #1E293B; border-radius: 14px; border: 1px solid #334155;")
 
         self.title_label = QLabel(tr("Unknown Title"), self)
         title_font = QFont()
@@ -125,25 +196,21 @@ class AudioWidget(QWidget):
         title_font.setBold(True)
         self.title_label.setFont(title_font)
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.title_label.setStyleSheet("color: #F8FAFC;")
 
         self.artist_label = QLabel(tr("Unknown Artist"), self)
         artist_font = QFont()
         artist_font.setPointSize(15)
         self.artist_label.setFont(artist_font)
         self.artist_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.artist_label.setStyleSheet("color: #94A3B8;")
 
         self.album_label = QLabel(tr("Unknown Album"), self)
         album_font = QFont()
         album_font.setPointSize(13)
         self.album_label.setFont(album_font)
         self.album_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.album_label.setStyleSheet("color: #64748B;")
 
         self.tech_info_label = QLabel("", self)
         self.tech_info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.tech_info_label.setStyleSheet("color: #38BDF8; font-size: 12px; font-weight: 500; margin-top: 4px;")
 
         self.layout.addStretch()
         self.layout.addWidget(self.cover_label)
@@ -154,18 +221,87 @@ class AudioWidget(QWidget):
         self.layout.addStretch()
 
         self.setDefaultCover()
+        self.apply_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        """Apply cohesive light/dark palette colors to AudioWidget and labels."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _media_is_dark()
+            if dark:
+                root_style = "QWidget#AudioWidget { background-color: #0F172A; }"
+                if self._has_cover_art:
+                    cover_style = "background-color: #1E293B; border-radius: 14px; border: 1px solid #334155;"
+                else:
+                    cover_style = "background-color: #1E293B; color: #64748B; border-radius: 14px; border: 1px solid #334155;"
+                title_style = "color: #F8FAFC; background: transparent;"
+                artist_style = "color: #CBD5E1; background: transparent;"
+                album_style = "color: #94A3B8; background: transparent;"
+                tech_style = "color: #38BDF8; font-size: 12px; font-weight: 500; margin-top: 4px; background: transparent;"
+            else:
+                root_style = "QWidget#AudioWidget { background-color: #F8FAFC; }"
+                if self._has_cover_art:
+                    cover_style = "background-color: #E2E8F0; border-radius: 14px; border: 1px solid #CBD5E1;"
+                else:
+                    cover_style = "background-color: #E2E8F0; color: #64748B; border-radius: 14px; border: 1px solid #CBD5E1;"
+                title_style = "color: #0F172A; background: transparent;"
+                artist_style = "color: #334155; background: transparent;"
+                album_style = "color: #64748B; background: transparent;"
+                tech_style = "color: #0284C7; font-size: 12px; font-weight: 500; margin-top: 4px; background: transparent;"
+
+            for widget, style in (
+                (self, root_style),
+                (self.cover_label, cover_style),
+                (self.title_label, title_style),
+                (self.artist_label, artist_style),
+                (self.album_label, album_style),
+                (self.tech_info_label, tech_style),
+            ):
+                if widget.styleSheet() != style:
+                    widget.setStyleSheet(style)
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.apply_theme()
 
     def setDefaultCover(self) -> None:
+        self._has_cover_art = False
+        self.cover_label.setPixmap(QPixmap())
         self.cover_label.setText("🎵")
         font = QFont()
         font.setPointSize(90)
         self.cover_label.setFont(font)
-        self.cover_label.setStyleSheet("background-color: #1E293B; color: #64748B; border-radius: 14px; border: 1px solid #334155;")
+        self.apply_theme()
+
+    def retranslate_ui(self) -> None:
+        """Retranslate fallback metadata labels regardless of active language."""
+        if self._using_unknown_title:
+            self.title_label.setText(tr("Unknown Title"))
+        if self._using_unknown_artist:
+            self.artist_label.setText(tr("Unknown Artist"))
+        if self._using_unknown_album:
+            self.album_label.setText(tr("Unknown Album"))
 
     def loadMetadata(self, filepath: str) -> None:
         self.title_label.setText(os.path.basename(filepath))
+        self._using_unknown_title = False
         self.artist_label.setText(tr("Unknown Artist"))
+        self._using_unknown_artist = True
         self.album_label.setText(tr("Unknown Album"))
+        self._using_unknown_album = True
         self.tech_info_label.setText("")
         self.setDefaultCover()
 
@@ -183,12 +319,16 @@ class AudioWidget(QWidget):
                 return str(val) if val is not None else ""
 
             title = f.get("TIT2") or f.get("title") or f.get("©nam")
-            if title:
-                self.title_label.setText(_clean(title))
+            clean_title = _clean(title).strip() if title else ""
+            if clean_title:
+                self.title_label.setText(clean_title)
+                self._using_unknown_title = False
 
             artist = f.get("TPE1") or f.get("artist") or f.get("©ART")
-            if artist:
-                self.artist_label.setText(_clean(artist))
+            clean_artist = _clean(artist).strip() if artist else ""
+            if clean_artist:
+                self.artist_label.setText(clean_artist)
+                self._using_unknown_artist = False
 
             album = f.get("TALB") or f.get("album") or f.get("©alb")
             year = f.get("TDRC") or f.get("TYER") or f.get("date") or f.get("©day")
@@ -203,6 +343,7 @@ class AudioWidget(QWidget):
                 album_parts.append(f"• {_clean(genre)}")
             if album_parts:
                 self.album_label.setText(" ".join(album_parts))
+                self._using_unknown_album = False
 
             # Technical details
             tech_parts = []
@@ -249,8 +390,10 @@ class AudioWidget(QWidget):
                         Qt.AspectRatioMode.KeepAspectRatioByExpanding,
                         Qt.TransformationMode.SmoothTransformation
                     )
+                    self._has_cover_art = True
                     self.cover_label.setPixmap(pixmap)
                     self.cover_label.setText("")
+                    self.apply_theme()
         except Exception:
             pass
 
@@ -302,7 +445,7 @@ class MediaPanel(BaseViewerPanel):
         self.main_layout.addWidget(self.display_stack, stretch=1)
 
         self.video_container = VideoContainer(self, self)
-        self.player.setVideoOutput(self.video_container.video_widget)
+        self.player.setVideoOutput(self.video_container.video_widget.video_item)
 
         self.audio_widget = AudioWidget(self)
         self.display_stack.addWidget(self.video_container)
@@ -316,6 +459,13 @@ class MediaPanel(BaseViewerPanel):
         self._inactivity_timer = QTimer(self)
         self._inactivity_timer.setInterval(2500)
         self._inactivity_timer.timeout.connect(self._on_inactivity_timeout)
+
+        # Self-owned resume timer (stopped on load/cleanup and guarded by target filepath)
+        self._resume_timer = QTimer(self)
+        self._resume_timer.setSingleShot(True)
+        self._resume_timer.timeout.connect(self._on_resume_timer_timeout)
+        self._pending_resume_filepath: str = ""
+        self._pending_resume_pos_ms: int = 0
 
         self._is_active: bool = True
 
@@ -348,8 +498,25 @@ class MediaPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         """Load media file and initialize subtitle detection, playlist and resume."""
+        self._resume_timer.stop()
+        self._pending_resume_filepath = ""
+        self._pending_resume_pos_ms = 0
+
         self._is_loaded = True
         self.filepath = os.path.abspath(filepath)
+        self.rotation_degrees = 0
+        self.video_container.video_widget.setRotation(0)
+
+        try:
+            st = os.stat(self.filepath)
+            if not stat.S_ISREG(st.st_mode):
+                self._is_loaded = False
+                self.player.stop()
+                self.show_hud("⚠️", safe_tr("Skipped special file '%s': not a regular file", filepath))
+                return
+        except OSError:
+            pass
+
         ext = os.path.splitext(self.filepath)[1].lower()
 
         self.is_video_mode = ext not in self.AUDIO_EXTENSIONS
@@ -377,10 +544,23 @@ class MediaPanel(BaseViewerPanel):
         # Check playback history resume
         saved_pos = self.history_mgr.get_position(self.filepath)
         if saved_pos and saved_pos > 3000:
-            QTimer.singleShot(150, lambda: self._apply_resume_position(saved_pos))
+            self._pending_resume_filepath = self.filepath
+            self._pending_resume_pos_ms = saved_pos
+            self._resume_timer.start(150)
 
-    def _apply_resume_position(self, pos_ms: int) -> None:
+    def _on_resume_timer_timeout(self) -> None:
+        target_path = self._pending_resume_filepath
+        pos_ms = self._pending_resume_pos_ms
+        self._pending_resume_filepath = ""
+        self._pending_resume_pos_ms = 0
+        if not target_path or pos_ms <= 0:
+            return
+        self._apply_resume_position(pos_ms, expected_filepath=target_path)
+
+    def _apply_resume_position(self, pos_ms: int, expected_filepath: Optional[str] = None) -> None:
         if not getattr(self, "_is_active", True):
+            return
+        if expected_filepath is not None and self.filepath != expected_filepath:
             return
         self.player.setPosition(pos_ms)
         self.show_hud("⏱", safe_tr("Resumed from %s", format_time_ms(pos_ms)))
@@ -496,6 +676,7 @@ class MediaPanel(BaseViewerPanel):
 
     def rotate_video(self) -> None:
         self.rotation_degrees = (self.rotation_degrees + 90) % 360
+        self.video_container.video_widget.setRotation(self.rotation_degrees)
         self.show_hud("🔄", safe_tr("Rotate: %d°", self.rotation_degrees))
 
     def cycle_aspect_ratio(self) -> None:
@@ -589,14 +770,35 @@ class MediaPanel(BaseViewerPanel):
                 if hasattr(win, "_update_title"):
                     win._update_title()
 
+    def _on_playlist_video_selected(self, path: str) -> None:
+        target_abs = os.path.abspath(path)
+        for idx, candidate in enumerate(self.sibling_videos):
+            if os.path.abspath(candidate) == target_abs:
+                self._switch_video_to(idx)
+                return
+        self._save_current_position()
+        self.load(target_abs)
+        self.file_changed.emit(target_abs)
+
     def show_playlist_popup(self) -> None:
         if not self.sibling_videos:
             return
         popup = PlaylistPopup(self.sibling_videos, self.filepath, self)
-        popup.video_selected.connect(lambda path: self.load(path))
+        popup.video_selected.connect(self._on_playlist_video_selected)
+        popup.adjustSize()
+        hint = popup.sizeHint()
+        popup_w = max(popup.width(), hint.width())
+        popup_h = max(popup.height(), hint.height())
         # Place near playlist button
         btn_pos = self.osd_controls.btn_playlist.mapToGlobal(QPoint(0, 0))
-        popup.move(btn_pos.x() - 150, btn_pos.y() - popup.height() - 10)
+        target_x = btn_pos.x() - 150
+        target_y = btn_pos.y() - popup_h - 10
+        screen = self.screen() or QGuiApplication.primaryScreen()
+        if screen:
+            avail = screen.availableGeometry()
+            target_x = max(avail.left() + 4, min(target_x, avail.right() - popup_w - 4))
+            target_y = max(avail.top() + 4, min(target_y, avail.bottom() - popup_h - 4))
+        popup.move(target_x, target_y)
         popup.exec()
 
     # ------------------------------------------------------------------
@@ -606,16 +808,15 @@ class MediaPanel(BaseViewerPanel):
     def capture_snapshot(self) -> None:
         """Capture the current video frame, save it to file, and copy to clipboard."""
         try:
+            if not self.filepath:
+                self.show_hud("⚠️", tr("Failed to capture snapshot"))
+                return
+
             pixmap = self.video_container.video_widget.grab()
             img = pixmap.toImage()
             if img.isNull() or img.width() == 0:
                 self.show_hud("⚠️", tr("Failed to capture snapshot"))
                 return
-
-            # Copy to clipboard
-            clipboard = QGuiApplication.clipboard()
-            if clipboard:
-                clipboard.setImage(img)
 
             # Save to same directory
             base_dir = os.path.dirname(self.filepath)
@@ -624,7 +825,15 @@ class MediaPanel(BaseViewerPanel):
             filename = f"{stem}_snapshot_{timestamp}.png"
             target_path = os.path.join(base_dir, filename)
 
-            img.save(target_path, "PNG")
+            if not img.save(target_path, "PNG"):
+                self.show_hud("⚠️", tr("Snapshot error"))
+                return
+
+            # Copy to clipboard
+            clipboard = QGuiApplication.clipboard()
+            if clipboard:
+                clipboard.setImage(img)
+
             self.show_hud("📸", tr("Snapshot saved & copied"))
         except Exception:
             self.show_hud("⚠️", tr("Snapshot error"))
@@ -653,10 +862,14 @@ class MediaPanel(BaseViewerPanel):
         self.video_container.video_widget.setFocus()
         self._inactivity_timer.start()
 
+    def _set_video_cursor(self, shape: Qt.CursorShape) -> None:
+        self.setCursor(shape)
+        self.video_container.video_widget.setCursor(shape)
+        self.video_container.video_widget.viewport().setCursor(shape)
+
     def _exit_fullscreen_mode(self, win: QWidget) -> None:
         self._inactivity_timer.stop()
-        self.setCursor(Qt.CursorShape.ArrowCursor)
-        self.video_container.video_widget.setCursor(Qt.CursorShape.ArrowCursor)
+        self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
         if isinstance(win, QMainWindow):
             if hasattr(win, "_update_toolbar_for_panel"):
@@ -668,8 +881,7 @@ class MediaPanel(BaseViewerPanel):
 
     def on_user_active(self) -> None:
         """Wake up controls and restore cursor on mouse movement."""
-        self.setCursor(Qt.CursorShape.ArrowCursor)
-        self.video_container.video_widget.setCursor(Qt.CursorShape.ArrowCursor)
+        self._set_video_cursor(Qt.CursorShape.ArrowCursor)
         self.osd_controls.show()
         if self.window() and self.window().isFullScreen():
             self._inactivity_timer.start()
@@ -678,8 +890,7 @@ class MediaPanel(BaseViewerPanel):
         """Hide controls and cursor when mouse is idle in fullscreen."""
         win = self.window()
         if win and win.isFullScreen():
-            self.setCursor(Qt.CursorShape.BlankCursor)
-            self.video_container.video_widget.setCursor(Qt.CursorShape.BlankCursor)
+            self._set_video_cursor(Qt.CursorShape.BlankCursor)
             self.osd_controls.hide()
 
     @property
@@ -823,6 +1034,9 @@ class MediaPanel(BaseViewerPanel):
         """Save history and release media resources cleanly."""
         self._is_active = False
         self._inactivity_timer.stop()
+        self._resume_timer.stop()
+        self._pending_resume_filepath = ""
+        self._pending_resume_pos_ms = 0
         self._save_current_position()
         self.player.stop()
         self.player.setVideoOutput(None)
@@ -832,7 +1046,4 @@ class MediaPanel(BaseViewerPanel):
         """Re-apply translations."""
         self.osd_controls.retranslate_ui()
         if hasattr(self, 'audio_widget'):
-            if self.audio_widget.artist_label.text() in ("Unknown Artist", tr("Unknown Artist")):
-                self.audio_widget.artist_label.setText(tr("Unknown Artist"))
-            if self.audio_widget.album_label.text() in ("Unknown Album", tr("Unknown Album")):
-                self.audio_widget.album_label.setText(tr("Unknown Album"))
+            self.audio_widget.retranslate_ui()

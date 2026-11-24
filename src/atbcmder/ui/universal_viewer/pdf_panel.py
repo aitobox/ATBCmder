@@ -2,13 +2,15 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
+import stat
 import sys
 import time
 from typing import Optional
 
 from PySide6.QtWidgets import (
-    QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
+    QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QWidget, QSplitter, QTreeView, QSpinBox, QLineEdit, QComboBox,
     QSlider, QStackedWidget, QListWidget, QListWidgetItem, QGraphicsColorizeEffect,
     QGraphicsEffect, QButtonGroup, QFrame
@@ -22,7 +24,11 @@ from .pdf_properties_dialog import PdfPropertiesDialog
 from .pdf_thumbnail_list import PdfThumbnailList
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.config import Config
+from atbcmder.ui.utils import _is_dark_mode
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+
+_log = logging.getLogger(__name__)
+_SESSION_PASSWORDS: dict[str, str] = {}
 
 try:
     from PySide6.QtPdf import QPdfDocument, QPdfBookmarkModel, QPdfSearchModel, QPdfLink
@@ -154,6 +160,46 @@ class PdfPanel(BaseViewerPanel):
         self._shortcut_props.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self._shortcut_props.activated.connect(self.show_properties)
 
+        self._apply_ui_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_ui_theme_changed)
+        except Exception:
+            pass
+
+    def _on_ui_theme_changed(self, _theme: str = "") -> None:
+        self._apply_ui_theme()
+
+    def _apply_ui_theme(self) -> None:
+        if not QTPDF_AVAILABLE or not hasattr(self, "page_spin"):
+            return
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _is_dark_mode()
+            if not dark:
+                try:
+                    from atbcmder.core.theme_manager import ThemeManager
+                    dark = ThemeManager.instance().is_dark()
+                except Exception:
+                    dark = False
+            border = "rgba(255, 255, 255, 0.22)" if dark else "rgba(0, 0, 0, 0.15)"
+            style = (
+                f"QSpinBox {{ border: 1px solid {border}; border-radius: 4px; padding: 1px 2px; }} "
+                "QSpinBox:focus { border: 1.5px solid #007aff; } "
+                "QSpinBox::up-button, QSpinBox::down-button { width: 0px; height: 0px; border: none; }"
+            )
+            if self.page_spin.styleSheet() != style:
+                self.page_spin.setStyleSheet(style)
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_ui_theme()
+
     def _setup_top_toolbar(self) -> None:
         """Create top toolbar widgets with all controls."""
         self.toolbar_widget = QWidget(self)
@@ -191,15 +237,21 @@ class PdfPanel(BaseViewerPanel):
 
         compact_btn_style = "padding: 2px 4px;"
 
-        # Rotate button (hidden for now)
+        # Rotate button (hidden & disabled when QPdfView lacks native rotation)
+        self._rotation_supported = hasattr(self.view, "setRotation")
         self.rotate_btn = QPushButton("🔄")
         self.rotate_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.rotate_btn.setAutoDefault(False)
-        self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
+        self.rotate_btn.setToolTip(
+            tr("Rotate 90° Clockwise")
+            if self._rotation_supported
+            else tr("These options are not supported yet and have no effect.")
+        )
         self.rotate_btn.setFixedWidth(32)
         self.rotate_btn.setStyleSheet(compact_btn_style)
         self.rotate_btn.clicked.connect(self.rotate_clockwise)
-        self.rotate_btn.hide()
+        self.rotate_btn.setEnabled(self._rotation_supported)
+        self.rotate_btn.setVisible(self._rotation_supported)
         self.toolbar_layout.addWidget(self.rotate_btn)
 
         # Theme Selector
@@ -435,42 +487,76 @@ class PdfPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         """Load a PDF document, handle password protection, and restore state."""
+        abs_path = os.path.abspath(filepath)
+        if self._is_loaded and self.filepath and self.doc and self.doc.pageCount() > 0 and self.filepath != abs_path:
+            self._save_reading_state()
+
         self._is_loaded = True
-        self.filepath = os.path.abspath(filepath)
+        self.filepath = abs_path
         if not QTPDF_AVAILABLE or not self.doc:
             return
 
+        try:
+            st = os.stat(self.filepath)
+            if not stat.S_ISREG(st.st_mode):
+                self.doc.close()
+                self.thumbnail_list.setDocument(None)
+                self.page_spin.setMaximum(1)
+                self.total_lbl.setText("/ 0")
+                return
+        except OSError:
+            self.doc.close()
+            self.thumbnail_list.setDocument(None)
+            self.page_spin.setMaximum(1)
+            self.total_lbl.setText("/ 0")
+            return
+
+        cached_pw = _SESSION_PASSWORDS.get(self.filepath, "")
+        self.doc.setPassword(cached_pw)
         self.doc.load(self.filepath)
 
         # Check password protection / error
         if self.doc.error() == QPdfDocument.Error.IncorrectPassword:
-            self._handle_password_prompt()
+            if cached_pw:
+                _SESSION_PASSWORDS.pop(self.filepath, None)
+                self.doc.setPassword("")
+            self._handle_password_prompt(initial_error=bool(cached_pw))
 
         total = self.doc.pageCount()
         self.page_spin.setMaximum(total if total > 0 else 1)
         self.total_lbl.setText(f"/ {total}")
 
-        # Update thumbnail list
+        # Update thumbnail list (lazy until visible)
         self.thumbnail_list.setDocument(self.doc)
 
         if self.bookmark_model.rowCount() > 0:
             self.bookmark_view.expandToDepth(0)
 
+        # Reset default zoom before restoring saved per-file reading state
+        self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+        self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+
         # Restore saved reading progress
         self._restore_reading_state()
 
-    def _handle_password_prompt(self) -> None:
-        """Prompt user with password dialog and unlock document."""
+    def _handle_password_prompt(self, initial_error: bool = False) -> None:
+        """Prompt user with a reused password dialog and optionally remember for session."""
         filename = os.path.basename(self.filepath)
+        dlg = PdfPasswordDialog(filename=filename, parent=self)
+        if initial_error:
+            dlg.show_error(tr("Incorrect password. Please try again."))
+
         while self.doc.error() == QPdfDocument.Error.IncorrectPassword:
-            dlg = PdfPasswordDialog(filename=filename, parent=self)
             if dlg.exec() == PdfPasswordDialog.DialogCode.Accepted:
                 password = dlg.get_password()
+                remember = dlg.is_remember_requested()
                 self.doc.setPassword(password)
                 self.doc.load(self.filepath)
                 if self.doc.error() == QPdfDocument.Error.IncorrectPassword:
                     dlg.show_error(tr("Incorrect password. Please try again."))
                 else:
+                    if remember and password:
+                        _SESSION_PASSWORDS[self.filepath] = password
                     break
             else:
                 # User cancelled
@@ -519,10 +605,6 @@ class PdfPanel(BaseViewerPanel):
         if not isinstance(state, dict):
             return
 
-        page = state.get("page", 0)
-        if 0 <= page < self.doc.pageCount():
-            self.nav.jump(page, QPointF(), self.nav.currentZoom())
-
         if state.get("sidebar_visible", False):
             self.toggle_bookmarks_btn.setChecked(True)
             self.sidebar_widget.show()
@@ -550,6 +632,28 @@ class PdfPanel(BaseViewerPanel):
         if state.get("page_mode", False) and not self.toggle_page_mode_btn.isChecked():
             self.toggle_page_mode_btn.setChecked(True)
             self._toggle_page_mode()
+
+        zoom_mode_val = state.get("zoom_mode")
+        zoom_factor = state.get("zoom_factor")
+        if zoom_mode_val == QPdfView.ZoomMode.FitToWidth.value:
+            self.view.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.FitToWidth)
+            self._on_zoom_changed(self.view.zoomFactor())
+        elif zoom_mode_val == QPdfView.ZoomMode.FitInView.value:
+            self.view.setZoomMode(QPdfView.ZoomMode.FitInView)
+            self.view_right.setZoomMode(QPdfView.ZoomMode.FitInView)
+            self._on_zoom_changed(self.view.zoomFactor())
+        elif (
+            zoom_mode_val == QPdfView.ZoomMode.Custom.value
+            and isinstance(zoom_factor, (int, float))
+            and 0.1 <= float(zoom_factor) <= 5.0
+        ):
+            self._apply_zoom_factor(float(zoom_factor))
+            self._on_zoom_changed(float(zoom_factor))
+
+        page = state.get("page", 0)
+        if isinstance(page, int) and 0 <= page < self.doc.pageCount():
+            self.nav.jump(page, QPointF(), self.nav.currentZoom())
 
     # ── Sidebar & Bookmarks Slots ────────────────────────────────────
 
@@ -828,14 +932,13 @@ class PdfPanel(BaseViewerPanel):
         self._apply_rotation()
 
     def _apply_rotation(self) -> None:
-        """Re-render view with rotation angle."""
-        # Refresh zoom mode recalculation
-        mode = self.view.zoomMode()
-        self.view.setZoomMode(QPdfView.ZoomMode.Custom)
-        self.view.setZoomMode(mode)
-        if hasattr(self, 'view_right'):
-            self.view_right.setZoomMode(QPdfView.ZoomMode.Custom)
-            self.view_right.setZoomMode(mode)
+        """Apply rotation if supported by the active QPdfView backend."""
+        if getattr(self, "_rotation_supported", False) and hasattr(self.view, "setRotation"):
+            self.view.setRotation(self._rotation_angle)
+            if hasattr(self, "view_right") and hasattr(self.view_right, "setRotation"):
+                self.view_right.setRotation(self._rotation_angle)
+        else:
+            _log.debug("QPdfView does not expose native page rotation; ignoring %d°", self._rotation_angle)
 
     def _on_zoom_combo_activated(self, index: int = -1) -> None:
         if isinstance(index, int) and 0 <= index < self.zoom_combo.count():
@@ -1054,7 +1157,11 @@ class PdfPanel(BaseViewerPanel):
             self.toggle_page_mode_btn.setText(tr("Single Page"))
             self.toggle_page_mode_btn.setToolTip(tr("Toggle Single Page / Continuous Scroll"))
         if hasattr(self, 'rotate_btn'):
-            self.rotate_btn.setToolTip(tr("Rotate 90° Clockwise"))
+            self.rotate_btn.setToolTip(
+                tr("Rotate 90° Clockwise")
+                if getattr(self, "_rotation_supported", False)
+                else tr("These options are not supported yet and have no effect.")
+            )
         if hasattr(self, 'theme_combo'):
             self.theme_combo.setItemText(0, tr("Default Theme"))
             self.theme_combo.setItemText(1, tr("Sepia Theme"))

@@ -6,6 +6,7 @@ import bisect
 import html
 import os
 import re
+import stat
 import zipfile
 from typing import Any, Optional
 
@@ -21,170 +22,233 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
 
-_PPT_CSS = """
+
+def _presentation_is_dark() -> bool:
+    """Return True if either the Qt palette or ThemeManager indicates dark mode."""
+    if _is_dark_mode():
+        return True
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        return ThemeManager.instance().is_dark()
+    except Exception:
+        return False
+
+
+def _build_ppt_css(dark: bool) -> str:
+    """Build light- or dark-mode HTML stylesheet for presentation slide cards."""
+    if dark:
+        body_bg = "#18181b"
+        body_text = "#e6edf3"
+        card_bg = "#1e1e20"
+        card_border = "#3a3a3c"
+        accent = "#62a8ff"
+        badge_bg = "#0a84ff"
+        subtag_bg = "#25354a"
+        title_col = "#f5f5f7"
+        col_bg = "#252529"
+        col_border = "#3a3a3c"
+        heading_col = "#f5f5f7"
+        subhead_col = "#a7a7ad"
+        card_text = "#d1d5db"
+        meta_bg = "#2c2c2e"
+        meta_col = "#cbd5e1"
+        tbl_border = "#3a3a3c"
+        th_bg = "#2c2c2e"
+        even_bg = "#242428"
+        notes_bg = "#252529"
+        notes_col = "#cbd5e1"
+    else:
+        body_bg = "#f1f3f5"
+        body_text = "#24292e"
+        card_bg = "#ffffff"
+        card_border = "#d0d7de"
+        accent = "#0969da"
+        badge_bg = "#0969da"
+        subtag_bg = "#eef2f8"
+        title_col = "#1f2328"
+        col_bg = "#f8fafc"
+        col_border = "#e2e8f0"
+        heading_col = "#1e293b"
+        subhead_col = "#64748b"
+        card_text = "#334155"
+        meta_bg = "#f1f5f9"
+        meta_col = "#475569"
+        tbl_border = "#cbd5e1"
+        th_bg = "#f1f5f9"
+        even_bg = "#f8fafc"
+        notes_bg = "#f8fafc"
+        notes_col = "#475569"
+
+    return f"""
 <style>
-body {
-    background-color: #f1f3f5;
-    color: #24292e;
+body {{
+    background-color: {body_bg};
+    color: {body_text};
     padding: 24px;
     margin: 0;
-}
-.slide-card {
-    background: #ffffff;
-    border: 1px solid #d0d7de;
+}}
+.slide-card {{
+    background: {card_bg};
+    color: {body_text};
+    border: 1px solid {card_border};
     border-radius: 8px;
     padding: 28px 36px;
     margin: 0 auto 24px auto;
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     max-width: 860px;
-}
-.slide-header {
-    border-bottom: 2px solid #0969da;
+}}
+.slide-header {{
+    border-bottom: 2px solid {accent};
     padding-bottom: 10px;
     margin-bottom: 18px;
-}
-.slide-badge-row {
+}}
+.slide-badge-row {{
     margin-bottom: 8px;
-}
-.slide-badge {
+}}
+.slide-badge {{
     display: inline-block;
-    background-color: #0969da;
+    background-color: {badge_bg};
     color: #ffffff;
     font-size: 11px;
     font-weight: 600;
     padding: 2px 10px;
     border-radius: 12px;
-}
-.slide-subtag {
+}}
+.slide-subtag {{
     display: inline-block;
-    background-color: #eef2f8;
-    color: #0969da;
+    background-color: {subtag_bg};
+    color: {accent};
     font-size: 11px;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 4px;
     margin-left: 8px;
     letter-spacing: 0.5px;
-}
-.slide-title {
+}}
+.slide-title {{
     font-size: 1.55em;
     font-weight: 700;
-    color: #1f2328;
+    color: {title_col};
     margin: 4px 0 0 0;
     line-height: 1.3;
-}
-.slide-body {
+}}
+.slide-body {{
     font-size: 14px;
     line-height: 1.6;
-    color: #24292e;
-}
-.slide-col-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    color: {body_text};
+}}
+.slide-col-card {{
+    background: {col_bg};
+    border: 1px solid {col_border};
     border-radius: 6px;
     padding: 12px 16px;
     margin: 10px 0;
-}
-.slide-row-item {
+}}
+.slide-row-item {{
     margin: 8px 0;
-}
-.card-num {
+}}
+.card-num {{
     display: inline-block;
     font-size: 1.25em;
     font-weight: 700;
-    color: #0969da;
+    color: {accent};
     margin-right: 6px;
-}
-.card-heading {
+}}
+.card-heading {{
     font-size: 1.1em;
     font-weight: 600;
-    color: #1e293b;
+    color: {heading_col};
     margin: 4px 0;
-}
-.card-subheading {
+}}
+.card-subheading {{
     font-size: 0.9em;
     font-weight: 500;
-    color: #64748b;
+    color: {subhead_col};
     margin: 2px 0 4px 0;
-}
-.card-text {
+}}
+.card-text {{
     font-size: 13.5px;
-    color: #334155;
+    color: {card_text};
     margin: 4px 0;
     line-height: 1.55;
-}
-.slide-meta-row {
+}}
+.slide-meta-row {{
     margin: 12px 0 4px 0;
-}
-.slide-meta {
+}}
+.slide-meta {{
     display: inline-block;
-    background: #f1f5f9;
-    color: #475569;
+    background: {meta_bg};
+    color: {meta_col};
     font-size: 12px;
     padding: 3px 10px;
     border-radius: 4px;
     margin-right: 8px;
     margin-bottom: 6px;
-}
-.slide-table-container {
+}}
+.slide-table-container {{
     margin: 14px 0;
-}
-.slide-table {
+}}
+.slide-table {{
     border-collapse: collapse;
     width: 100%;
-}
-.slide-table th, .slide-table td {
-    border: 1px solid #cbd5e1;
+}}
+.slide-table th, .slide-table td {{
+    border: 1px solid {tbl_border};
     padding: 8px 12px;
     text-align: left;
     font-size: 13px;
-}
-.slide-table th {
-    background-color: #f1f5f9;
+    color: {body_text};
+}}
+.slide-table th {{
+    background-color: {th_bg};
     font-weight: 600;
-    color: #1e293b;
-}
-.slide-table tr:nth-child(even) td {
-    background-color: #f8fafc;
-}
-.slide-image-wrap {
+    color: {heading_col};
+}}
+.slide-table tr:nth-child(even) td {{
+    background-color: {even_bg};
+}}
+.slide-image-wrap {{
     text-align: center;
     margin: 14px 0;
-}
-.slide-image-wrap img {
+}}
+.slide-image-wrap img {{
     max-width: 100%;
     height: auto;
     border-radius: 6px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-}
-.slide-notes {
+}}
+.slide-notes {{
     margin-top: 20px;
     padding: 12px 16px;
-    background-color: #f8fafc;
-    border-left: 4px solid #0969da;
+    background-color: {notes_bg};
+    border-left: 4px solid {accent};
     border-radius: 0 6px 6px 0;
     font-size: 12px;
-    color: #475569;
-}
-.notes-title {
+    color: {notes_col};
+}}
+.notes-title {{
     font-weight: 600;
-    color: #1e293b;
+    color: {heading_col};
     margin-bottom: 4px;
-}
-ul {
+}}
+ul {{
     padding-left: 24px;
     margin: 8px 0;
-}
-li {
+}}
+li {{
     margin-bottom: 6px;
-}
+}}
 </style>
 """
+
+
+_PPT_CSS = _build_ppt_css(False)
 
 
 def _find_best_title(slide: Any, slide_h: int) -> tuple[str, str]:
@@ -476,6 +540,7 @@ def _extract_printable_text(raw_bytes: bytes) -> str:
 class PresentationPanel(BaseViewerPanel):
     """Viewer panel rendering PPTX and PPT presentations as a stream of slide cards."""
 
+    MAX_RENDER_SIZE: int = 50 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".pptx", ".ppt"})
     REQUIRED_PACKAGES = ["python-pptx"]
 
@@ -486,6 +551,12 @@ class PresentationPanel(BaseViewerPanel):
         self._total_slides: int = 0
         self._slide_start_blocks: list[int] = []
         self._is_jumping: bool = False
+        self._last_body_html: Optional[str] = None
+        self._error_state: Optional[tuple[str, str]] = None
+
+        self._jump_timer = QTimer(self)
+        self._jump_timer.setSingleShot(True)
+        self._jump_timer.timeout.connect(self._finish_jump)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -494,13 +565,9 @@ class PresentationPanel(BaseViewerPanel):
         # 1. Error / Notification banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
-        self.error_banner.setStyleSheet(
-            "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }"
-        )
         banner_layout = QHBoxLayout(self.error_banner)
         banner_layout.setContentsMargins(8, 4, 8, 4)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #856404; font-weight: 500;")
         banner_layout.addWidget(self.error_label)
         banner_layout.addStretch()
         self.error_banner.hide()
@@ -537,16 +604,74 @@ class PresentationPanel(BaseViewerPanel):
         self.footer_widget.center_layout.addWidget(self.pagination)
 
         self.info_lbl = QLabel(self.footer_widget)
-        self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
         self.footer_widget.right_layout.addWidget(self.info_lbl)
 
         layout.addWidget(self.footer_widget)
 
-        # Zoom shortcuts
+        # Zoom shortcuts scoped to this panel so embedded QuickView does not conflict
         self._zoom_in = QShortcut(QKeySequence.StandardKey.ZoomIn, self)
+        self._zoom_in.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self._zoom_in.activated.connect(self.browser.zoomIn)
         self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
+        self._zoom_out.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         self._zoom_out.activated.connect(self.browser.zoomOut)
+
+        self._apply_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def _apply_theme(self) -> None:
+        """Apply light/dark contrast stylesheets to widgets and slide cards."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _presentation_is_dark()
+            if dark:
+                styles = [
+                    (
+                        self.error_banner,
+                        "QFrame#ErrorBanner { background-color: #3b2f10; border-bottom: 1px solid #6b531c; padding: 4px; }",
+                    ),
+                    (self.error_label, "color: #ffd666; font-weight: 500; background: transparent;"),
+                    (self.info_lbl, "color: #98989d; font-size: 11px; background: transparent;"),
+                    (self.browser, "QTextBrowser { border: none; background-color: #18181b; color: #e6edf3; }"),
+                ]
+            else:
+                styles = [
+                    (
+                        self.error_banner,
+                        "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }",
+                    ),
+                    (self.error_label, "color: #856404; font-weight: 500; background: transparent;"),
+                    (self.info_lbl, "color: #57606a; font-size: 11px; background: transparent;"),
+                    (self.browser, "QTextBrowser { border: none; background-color: #f1f3f5; color: #24292e; }"),
+                ]
+
+            for widget, style in styles:
+                if widget.styleSheet() != style:
+                    widget.setStyleSheet(style)
+
+            if self._last_body_html is not None and getattr(self, "_rendered_dark", None) != dark:
+                self._rendered_dark = dark
+                sb = self.browser.verticalScrollBar()
+                prev_scroll = sb.value()
+                css = _build_ppt_css(dark)
+                self.browser.setHtml(f"<html><head>{css}</head><body>{self._last_body_html}</body></html>")
+                sb.setValue(prev_scroll)
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
 
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched == self.browser and event.type() == QEvent.Type.KeyPress:
@@ -584,7 +709,7 @@ class PresentationPanel(BaseViewerPanel):
         self._update_nav_buttons()
 
         self.browser.scrollToAnchor(f"slide_{slide_num}")
-        QTimer.singleShot(150, self._finish_jump)
+        self._jump_timer.start(150)
 
     def _finish_jump(self) -> None:
         self._is_jumping = False
@@ -649,16 +774,45 @@ class PresentationPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         """Load and display presentation content."""
+        self._jump_timer.stop()
         self.filepath = filepath
         self._is_loaded = True
         self._current_slide_idx = 1
         self._total_slides = 0
         self._slide_start_blocks.clear()
+        self._is_jumping = False
+        self._last_body_html = None
+        self._error_state = None
         self.error_banner.hide()
         self.browser.clear()
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            self._error_state = ("empty", "")
             self._show_error(tr("Presentation is empty."))
+            self._update_footer_state(0)
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._error_state = ("special", filepath)
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            self._update_footer_state(0)
+            return
+
+        if st.st_size == 0:
+            self._error_state = ("empty", "")
+            self._show_error(tr("Presentation is empty."))
+            self._update_footer_state(0)
+            return
+
+        if st.st_size > self.MAX_RENDER_SIZE:
+            size_detail = (
+                f"{tr('Large File')} ({st.st_size / (1024 * 1024):.1f} {tr('MB')} "
+                f"> {self.MAX_RENDER_SIZE / (1024 * 1024):.1f} {tr('MB')})"
+            )
+            self._error_state = ("load_error", size_detail)
+            self._show_error(safe_tr("Error loading presentation: %s", size_detail))
             self._update_footer_state(0)
             return
 
@@ -691,6 +845,13 @@ class PresentationPanel(BaseViewerPanel):
 
     def _load_pptx(self, filepath: str) -> None:
         try:
+            st = os.stat(filepath)
+            if not stat.S_ISREG(st.st_mode):
+                self._error_state = ("special", filepath)
+                self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+                self._update_footer_state(0)
+                return
+
             from pptx import Presentation
 
             prs = Presentation(filepath)
@@ -698,6 +859,7 @@ class PresentationPanel(BaseViewerPanel):
             total = len(slides)
 
             if total == 0:
+                self._error_state = ("no_slides", "")
                 self._show_error(tr("Presentation contains no slides."))
                 self._update_footer_state(0)
                 return
@@ -747,7 +909,11 @@ class PresentationPanel(BaseViewerPanel):
                 card.append('</div>')
                 cards_html.append(''.join(card))
 
-            full_html = f"<html><head>{_PPT_CSS}</head><body>{''.join(cards_html)}</body></html>"
+            self._last_body_html = ''.join(cards_html)
+            dark = _presentation_is_dark()
+            self._rendered_dark = dark
+            css = _build_ppt_css(dark)
+            full_html = f"<html><head>{css}</head><body>{self._last_body_html}</body></html>"
             self.browser.setHtml(full_html)
 
             # Index block numbers for scroll synchronization
@@ -765,15 +931,24 @@ class PresentationPanel(BaseViewerPanel):
             self._update_footer_state(total)
 
         except (zipfile.BadZipFile, Exception) as e:
+            self._error_state = ("pptx_error", str(e))
             self._show_error(safe_tr("Could not read PPTX presentation: %s", str(e)))
             self.browser.setPlainText(tr("Unable to display presentation."))
             self._update_footer_state(0)
 
     def _load_ppt(self, filepath: str) -> None:
         try:
+            st = os.stat(filepath)
+            if not stat.S_ISREG(st.st_mode):
+                self._error_state = ("special", filepath)
+                self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+                self._update_footer_state(0)
+                return
+
             with open(filepath, "rb") as f:
                 raw = f.read(1024 * 1024)
             extracted = _extract_printable_text(raw)
+            self._error_state = ("legacy_ppt", "")
             self._show_error(
                 tr("Showing extracted text preview for legacy format (.ppt).")
             )
@@ -782,19 +957,29 @@ class PresentationPanel(BaseViewerPanel):
                 f'<div class="slide-title">{tr("Extracted Presentation Text")}</div></div>'
                 f'<div class="slide-body"><p>{extracted}</p></div></div>'
             )
-            full_html = f"<html><head>{_PPT_CSS}</head><body>{card}</body></html>"
+            self._last_body_html = card
+            dark = _presentation_is_dark()
+            self._rendered_dark = dark
+            css = _build_ppt_css(dark)
+            full_html = f"<html><head>{css}</head><body>{card}</body></html>"
             self.browser.setHtml(full_html)
             self._update_footer_state(1)
         except Exception as e:
+            self._error_state = ("load_error", str(e))
             self._show_error(safe_tr("Error loading presentation: %s", str(e)))
             self.browser.setPlainText("")
             self._update_footer_state(0)
 
     def cleanup(self) -> None:
+        self._jump_timer.stop()
         self._current_slide_idx = 1
         self._total_slides = 0
         self._slide_start_blocks.clear()
         self._is_jumping = False
+        self._last_body_html = None
+        self._error_state = None
+        self.search_bar.clear_search()
+        self.search_bar.hide()
         self.browser.clear()
         self.slide_spin.blockSignals(True)
         self.slide_spin.setValue(1)
@@ -811,4 +996,25 @@ class PresentationPanel(BaseViewerPanel):
             self.prev_btn.setToolTip(tr("Previous Slide"))
             self.next_btn.setToolTip(tr("Next Slide"))
             self.slide_spin.setToolTip(tr("Slide Number"))
+        if hasattr(self, "search_bar"):
+            self.search_bar.retranslate_ui()
+        if self._total_slides > 0:
+            self.info_lbl.setText(safe_tr("%d slides", self._total_slides))
+        else:
+            self.info_lbl.setText("")
+        self.footer_widget.do_layout()
+        if self._error_state is not None:
+            kind, detail = self._error_state
+            if kind == "empty":
+                self._show_error(tr("Presentation is empty."))
+            elif kind == "special":
+                self._show_error(safe_tr("Skipped special file '%s': not a regular file", detail))
+            elif kind == "no_slides":
+                self._show_error(tr("Presentation contains no slides."))
+            elif kind == "legacy_ppt":
+                self._show_error(tr("Showing extracted text preview for legacy format (.ppt)."))
+            elif kind == "pptx_error":
+                self._show_error(safe_tr("Could not read PPTX presentation: %s", detail))
+            elif kind == "load_error":
+                self._show_error(safe_tr("Error loading presentation: %s", detail))
 

@@ -5,13 +5,15 @@ Displays PNG, JPG, WEBP, GIF, SVG, BMP, ICO and other image formats.
 from __future__ import annotations
 
 import os
+import stat
 from typing import Any, Dict
 
-from PySide6.QtCore import Qt, QTimer, QRectF
+from PySide6.QtCore import QByteArray, QEvent, QRectF, QSize, Qt, QTimer
 from PySide6.QtGui import (
-    QPixmap, QImageReader, QWheelEvent, QMovie,
-    QPainter, QBrush, QColor, QResizeEvent
+    QBrush, QColor, QIcon, QImageReader, QMovie,
+    QPainter, QPixmap, QResizeEvent, QWheelEvent,
 )
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame,
     QGraphicsView, QGraphicsScene, QGraphicsPixmapItem,
@@ -19,8 +21,9 @@ from PySide6.QtWidgets import (
 )
 
 from .base_panel import BaseViewerPanel
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.thumbnail_manager import SUPPORTED_EXTENSIONS
+from atbcmder.ui.utils import _is_dark_mode
 
 try:
     from PIL import Image, ExifTags
@@ -32,6 +35,81 @@ except ImportError:
 IMAGE_EXTENSIONS = frozenset(
     SUPPORTED_EXTENSIONS | {".ico", ".jfif", ".webp", ".svg", ".bmp", ".gif", ".png", ".jpg", ".jpeg", ".tiff"}
 )
+
+_IMAGE_TOOLBAR_SVGS: dict[str, str] = {
+    "zoom_out": (
+        '<circle cx="11" cy="11" r="8"/>'
+        '<line x1="21" x2="16.65" y1="21" y2="16.65"/>'
+        '<line x1="8" x2="14" y1="11" y2="11"/>'
+    ),
+    "zoom_in": (
+        '<circle cx="11" cy="11" r="8"/>'
+        '<line x1="21" x2="16.65" y1="21" y2="16.65"/>'
+        '<line x1="11" x2="11" y1="8" y2="14"/>'
+        '<line x1="8" x2="14" y1="11" y2="11"/>'
+    ),
+    "fit": (
+        '<path d="M15 3h6v6"/><path d="m21 3-7 7"/>'
+        '<path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
+    ),
+    "rotate_left": (
+        '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>'
+        '<path d="M3 3v5h5"/>'
+    ),
+    "rotate_right": (
+        '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>'
+        '<path d="M21 3v5h-5"/>'
+    ),
+    "flip_h": (
+        '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/>'
+        '<path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>'
+    ),
+    "play": '<polygon points="6 3 20 12 6 21 6 3"/>',
+    "pause": (
+        '<rect x="6" y="4" width="4" height="16" rx="1"/>'
+        '<rect x="14" y="4" width="4" height="16" rx="1"/>'
+    ),
+    "info": (
+        '<circle cx="12" cy="12" r="10"/>'
+        '<path d="M12 16v-4"/><path d="M12 8h.01"/>'
+    ),
+}
+
+
+def _render_monochrome_toolbar_icon(name: str, color: str, size: int = 16) -> QIcon:
+    """Render a crisp monochrome Lucide vector icon tinted to *color*."""
+    body = _IMAGE_TOOLBAR_SVGS.get(name, "")
+    if not body:
+        return QIcon()
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
+        f'viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.1" '
+        f'stroke-linecap="round" stroke-linejoin="round">{body}</svg>'
+    )
+    renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
+    icon = QIcon()
+    target_rect = QRectF(0, 0, size, size)
+    for scale in (1, 2, 3):
+        px = size * scale
+        pm = QPixmap(px, px)
+        pm.setDevicePixelRatio(scale)
+        pm.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pm)
+        renderer.render(painter, target_rect)
+        painter.end()
+        icon.addPixmap(pm)
+    return icon
+
+
+def _panel_is_dark() -> bool:
+    """Return True if either the Qt palette or ThemeManager indicates dark mode."""
+    if _is_dark_mode():
+        return True
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        return ThemeManager.instance().is_dark()
+    except Exception:
+        return False
 
 
 class InteractiveImageView(QGraphicsView):
@@ -226,12 +304,14 @@ class ExifDialog(QDialog):
 class ImagePanel(BaseViewerPanel):
     """Panel for viewing image files."""
 
+    MAX_RENDER_SIZE: int = 50 * 1024 * 1024
     SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
         self.metadata: Dict[str, Any] = {}
+        self._error_kind: str = ""
         self.slideshow_timer = QTimer(self)
         self.slideshow_timer.setInterval(3000)  # 3 seconds default
         self.slideshow_timer.timeout.connect(self._on_slideshow_timeout)
@@ -246,72 +326,150 @@ class ImagePanel(BaseViewerPanel):
 
         # Toolbar overlay
         self.toolbar = QWidget(self.view)
-        self.toolbar.setStyleSheet("background-color: rgba(40, 40, 40, 200); border-radius: 8px;")
+        self.toolbar.setObjectName("ImageToolbar")
+        self.toolbar.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         t_layout = QHBoxLayout(self.toolbar)
         t_layout.setContentsMargins(10, 5, 10, 5)
-        
-        btn_style = "QPushButton { color: white; background: transparent; font-size: 14px; padding: 4px; } QPushButton:hover { background-color: rgba(255, 255, 255, 50); border-radius: 4px; }"
 
-        # Toolbar actions
-        self.btn_zoom_out = QPushButton("➖", self.toolbar)
+        # Toolbar actions (monochrome vector icons + accessible names)
+        self.btn_zoom_out = QPushButton("", self.toolbar)
         self.btn_zoom_out.setToolTip(tr("Zoom Out"))
-        self.btn_zoom_out.setStyleSheet(btn_style)
+        self.btn_zoom_out.setAccessibleName(tr("Zoom Out"))
         self.btn_zoom_out.clicked.connect(self.view.zoom_out)
-        
-        self.btn_zoom_in = QPushButton("➕", self.toolbar)
+
+        self.btn_zoom_in = QPushButton("", self.toolbar)
         self.btn_zoom_in.setToolTip(tr("Zoom In"))
-        self.btn_zoom_in.setStyleSheet(btn_style)
+        self.btn_zoom_in.setAccessibleName(tr("Zoom In"))
         self.btn_zoom_in.clicked.connect(self.view.zoom_in)
-        
+
         self.btn_1to1 = QPushButton("1:1", self.toolbar)
         self.btn_1to1.setToolTip(tr("Original Size"))
-        self.btn_1to1.setStyleSheet(btn_style)
+        self.btn_1to1.setAccessibleName(tr("Original Size"))
         self.btn_1to1.clicked.connect(self.view.zoom_1_to_1)
-        
-        self.btn_fit = QPushButton("⛶", self.toolbar)
+
+        self.btn_fit = QPushButton("", self.toolbar)
         self.btn_fit.setToolTip(tr("Fit to Window"))
-        self.btn_fit.setStyleSheet(btn_style)
+        self.btn_fit.setAccessibleName(tr("Fit to Window"))
         self.btn_fit.clicked.connect(self.view.fit_to_window)
-        
-        self.btn_rot_l = QPushButton("↺", self.toolbar)
+
+        self.btn_rot_l = QPushButton("", self.toolbar)
         self.btn_rot_l.setToolTip(tr("Rotate Left"))
-        self.btn_rot_l.setStyleSheet(btn_style)
+        self.btn_rot_l.setAccessibleName(tr("Rotate Left"))
         self.btn_rot_l.clicked.connect(lambda: self.view.rotate_image(-90))
-        
-        self.btn_rot_r = QPushButton("↻", self.toolbar)
+
+        self.btn_rot_r = QPushButton("", self.toolbar)
         self.btn_rot_r.setToolTip(tr("Rotate Right"))
-        self.btn_rot_r.setStyleSheet(btn_style)
+        self.btn_rot_r.setAccessibleName(tr("Rotate Right"))
         self.btn_rot_r.clicked.connect(lambda: self.view.rotate_image(90))
-        
-        self.btn_flip_h = QPushButton("↔", self.toolbar)
+
+        self.btn_flip_h = QPushButton("", self.toolbar)
         self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
-        self.btn_flip_h.setStyleSheet(btn_style)
+        self.btn_flip_h.setAccessibleName(tr("Flip Horizontal"))
         self.btn_flip_h.clicked.connect(lambda: self.view.flip_image(True, False))
-        
-        self.btn_play = QPushButton("▶", self.toolbar)
+
+        self.btn_play = QPushButton("", self.toolbar)
         self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
-        self.btn_play.setStyleSheet(btn_style)
+        self.btn_play.setAccessibleName(tr("Play/Pause Slideshow"))
         self.btn_play.clicked.connect(self.toggle_slideshow)
-        
-        self.btn_exif = QPushButton("ℹ️", self.toolbar)
+
+        self.btn_exif = QPushButton("", self.toolbar)
         self.btn_exif.setToolTip(tr("EXIF Metadata"))
-        self.btn_exif.setStyleSheet(btn_style)
+        self.btn_exif.setAccessibleName(tr("EXIF Metadata"))
         self.btn_exif.clicked.connect(self.show_exif)
 
-        for btn in [self.btn_zoom_out, self.btn_zoom_in, self.btn_1to1, self.btn_fit, 
+        for btn in [self.btn_zoom_out, self.btn_zoom_in, self.btn_1to1, self.btn_fit,
                     self.btn_rot_l, self.btn_rot_r, self.btn_flip_h, self.btn_play, self.btn_exif]:
+            if btn is not self.btn_1to1:
+                btn.setIconSize(QSize(16, 16))
             t_layout.addWidget(btn)
-        
-        self.toolbar.hide() # Initial hide
+
+        self.toolbar.hide()  # Initial hide
 
         # Info bar at bottom
         self.info_lbl = QLabel(self)
         self.info_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.info_lbl.setStyleSheet(
-            "background-color: rgba(0, 0, 0, 0.05); padding: 4px; font-size: 11px; color: gray;"
-        )
 
         layout.addWidget(self.info_lbl)
+
+        self._apply_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def _apply_theme(self) -> None:
+        """Apply light/dark contrast styling and monochrome vector icons."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _panel_is_dark()
+            if dark:
+                icon_color = "#F5F5F7"
+                tb_style = (
+                    "QWidget#ImageToolbar { background-color: rgba(36, 36, 40, 225); "
+                    "border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 8px; }"
+                )
+                btn_style = (
+                    "QPushButton { color: #F5F5F7; background: transparent; border: none; "
+                    "font-size: 13px; font-weight: 600; padding: 4px 6px; border-radius: 4px; } "
+                    "QPushButton:hover { background-color: rgba(255, 255, 255, 0.16); }"
+                )
+                info_style = (
+                    "background-color: rgba(255, 255, 255, 0.06); padding: 4px; font-size: 11px; "
+                    "color: #AEAEB2; border-top: 1px solid rgba(255, 255, 255, 0.10);"
+                )
+            else:
+                icon_color = "#1C1C1E"
+                tb_style = (
+                    "QWidget#ImageToolbar { background-color: rgba(255, 255, 255, 235); "
+                    "border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 8px; }"
+                )
+                btn_style = (
+                    "QPushButton { color: #1C1C1E; background: transparent; border: none; "
+                    "font-size: 13px; font-weight: 600; padding: 4px 6px; border-radius: 4px; } "
+                    "QPushButton:hover { background-color: rgba(0, 0, 0, 0.08); }"
+                )
+                info_style = (
+                    "background-color: rgba(0, 0, 0, 0.04); padding: 4px; font-size: 11px; "
+                    "color: #57606A; border-top: 1px solid rgba(0, 0, 0, 0.08);"
+                )
+
+            self._icon_color = icon_color
+            if self.toolbar.styleSheet() != tb_style:
+                self.toolbar.setStyleSheet(tb_style)
+            if self.info_lbl.styleSheet() != info_style:
+                self.info_lbl.setStyleSheet(info_style)
+
+            play_key = "pause" if self.slideshow_timer.isActive() else "play"
+            icon_map = [
+                (self.btn_zoom_out, "zoom_out"),
+                (self.btn_zoom_in, "zoom_in"),
+                (self.btn_fit, "fit"),
+                (self.btn_rot_l, "rotate_left"),
+                (self.btn_rot_r, "rotate_right"),
+                (self.btn_flip_h, "flip_h"),
+                (self.btn_play, play_key),
+                (self.btn_exif, "info"),
+            ]
+            if self.btn_1to1.styleSheet() != btn_style:
+                self.btn_1to1.setStyleSheet(btn_style)
+            for btn, icon_name in icon_map:
+                if btn.styleSheet() != btn_style:
+                    btn.setStyleSheet(btn_style)
+                btn.setIcon(_render_monochrome_toolbar_icon(icon_name, icon_color, 16))
+                btn.setIconSize(QSize(16, 16))
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
 
     def apply_viewer_settings(self, cfg: Any = None) -> None:
         """Apply viewer settings to image view."""
@@ -320,7 +478,8 @@ class ImagePanel(BaseViewerPanel):
     def load(self, filepath: str) -> None:
         self.filepath = filepath
         self.metadata.clear()
-        
+        self._error_kind = ""
+
         if hasattr(self, '_movie') and self._movie:
             self._movie.stop()
             self._movie.deleteLater()
@@ -330,18 +489,36 @@ class ImagePanel(BaseViewerPanel):
         self._is_loaded = False
         self.info_lbl.clear()
 
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            self._error_kind = "load_failed"
+            self.info_lbl.setText(tr("Could not load image file."))
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._error_kind = "special_file"
+            self.info_lbl.setText(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            return
+
+        if st.st_size > self.MAX_RENDER_SIZE:
+            self._error_kind = "too_large"
+            self.info_lbl.setText(f"{tr('Could not load image file.')} ({tr('Large File')})")
+            return
+
         from ...core.config import Config
         cfg = Config()
         exif_rotate = bool(cfg.get("viewer", "image_exif_rotate", default=True))
 
         reader = QImageReader(filepath)
         reader.setAutoTransform(exif_rotate)  # Auto-apply EXIF orientation if enabled
-        
+
         if reader.supportsAnimation():
             self._movie = QMovie(filepath)
             if not self._movie.isValid():
                 self._movie.deleteLater()
                 self._movie = None
+                self._error_kind = "load_failed"
                 self.info_lbl.setText(tr("Could not load image file."))
                 return
             self._movie.frameChanged.connect(self._on_movie_frame)
@@ -352,6 +529,7 @@ class ImagePanel(BaseViewerPanel):
             img = reader.read()
 
             if img.isNull():
+                self._error_kind = "load_failed"
                 self.info_lbl.setText(tr("Could not load image file."))
                 self._is_loaded = False
                 return
@@ -359,7 +537,7 @@ class ImagePanel(BaseViewerPanel):
             pixmap = QPixmap.fromImage(img)
             self.view.set_pixmap(pixmap)
             self._is_loaded = True
-            
+
             self._extract_metadata()
             self._update_info_label(pixmap.width(), pixmap.height())
 
@@ -413,20 +591,30 @@ class ImagePanel(BaseViewerPanel):
         dialog.exec()
 
     def retranslate_ui(self) -> None:
+        buttons = [
+            (self.btn_zoom_out, tr("Zoom Out")),
+            (self.btn_zoom_in, tr("Zoom In")),
+            (self.btn_1to1, tr("Original Size")),
+            (self.btn_fit, tr("Fit to Window")),
+            (self.btn_rot_l, tr("Rotate Left")),
+            (self.btn_rot_r, tr("Rotate Right")),
+            (self.btn_flip_h, tr("Flip Horizontal")),
+            (self.btn_play, tr("Play/Pause Slideshow")),
+            (self.btn_exif, tr("EXIF Metadata")),
+        ]
+        for btn, label in buttons:
+            btn.setToolTip(label)
+            btn.setAccessibleName(label)
+
         if not self._is_loaded and not self.filepath:
             return
         if not self._is_loaded:
-            self.info_lbl.setText(tr("Could not load image file."))
-        
-        self.btn_zoom_out.setToolTip(tr("Zoom Out"))
-        self.btn_zoom_in.setToolTip(tr("Zoom In"))
-        self.btn_1to1.setToolTip(tr("Original Size"))
-        self.btn_fit.setToolTip(tr("Fit to Window"))
-        self.btn_rot_l.setToolTip(tr("Rotate Left"))
-        self.btn_rot_r.setToolTip(tr("Rotate Right"))
-        self.btn_flip_h.setToolTip(tr("Flip Horizontal"))
-        self.btn_play.setToolTip(tr("Play/Pause Slideshow"))
-        self.btn_exif.setToolTip(tr("EXIF Metadata"))
+            if self._error_kind == "special_file":
+                self.info_lbl.setText(safe_tr("Skipped special file '%s': not a regular file", self.filepath))
+            elif self._error_kind == "too_large":
+                self.info_lbl.setText(f"{tr('Could not load image file.')} ({tr('Large File')})")
+            else:
+                self.info_lbl.setText(tr("Could not load image file."))
 
         if self._is_loaded and self.view.has_image():
             if hasattr(self, '_movie') and self._movie:
@@ -448,24 +636,27 @@ class ImagePanel(BaseViewerPanel):
         if self._is_loaded:
             self.toolbar.show()
         super().enterEvent(event)
-        
+
     def leaveEvent(self, event) -> None:
         self.toolbar.hide()
         super().leaveEvent(event)
 
     def toggle_slideshow(self) -> None:
+        icon_color = getattr(self, "_icon_color", "#1C1C1E")
         if self.slideshow_timer.isActive():
             self.slideshow_timer.stop()
-            self.btn_play.setText("▶")
+            self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))
         else:
             self.slideshow_timer.start()
-            self.btn_play.setText("⏸")
+            self.btn_play.setIcon(_render_monochrome_toolbar_icon("pause", icon_color, 16))
             
     def _on_slideshow_timeout(self) -> None:
         self.request_next_file.emit()
 
     def cleanup(self) -> None:
         self.slideshow_timer.stop()
+        icon_color = getattr(self, "_icon_color", "#1C1C1E")
+        self.btn_play.setIcon(_render_monochrome_toolbar_icon("play", icon_color, 16))
         if hasattr(self, '_movie') and self._movie:
             self._movie.stop()
             self._movie.deleteLater()

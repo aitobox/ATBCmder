@@ -6,9 +6,11 @@ from email.header import decode_header, make_header
 import html
 import logging
 import os
+import re
+import stat
 from typing import Optional
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import QEvent, QUrl, Qt
 from PySide6.QtGui import QFont, QImage, QKeySequence, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -25,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.ui.utils import _is_dark_mode
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -41,6 +44,16 @@ def _decode_header_str(raw_header: Optional[str]) -> str:
         return str(raw_header)
 
 
+def _sanitize_attachment_filename(raw_name: Optional[str]) -> str:
+    """Strip directory components and control characters from attachment filenames."""
+    name = str(raw_name or "").replace("\\", "/")
+    name = os.path.basename(name)
+    name = re.sub(r"[\x00-\x1f\x7f]", "", name).strip()
+    if name in ("", ".", ".."):
+        return "attachment.bin"
+    return name
+
+
 def _format_size(size_bytes: int) -> str:
     if size_bytes < 1024:
         return f"{size_bytes} B"
@@ -51,35 +64,68 @@ def _format_size(size_bytes: int) -> str:
     return f"{size_bytes:.1f} TB"
 
 
-_EMAIL_CSS = """
+def _panel_is_dark() -> bool:
+    """Return True if either the Qt palette or ThemeManager indicates dark mode."""
+    if _is_dark_mode():
+        return True
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        return ThemeManager.instance().is_dark()
+    except Exception:
+        return False
+
+
+def _build_email_css(dark: bool) -> str:
+    """Build light- or dark-mode HTML stylesheet for the email body."""
+    if dark:
+        text = "#e6edf3"
+        bg = "#1e1e20"
+        border = "#3a3a3c"
+        quote_border = "#62a8ff"
+        quote_text = "#98989d"
+        pre_bg = "#252529"
+        link = "#58a6ff"
+    else:
+        text = "#24292e"
+        bg = "#ffffff"
+        border = "#d0d7de"
+        quote_border = "#0969da"
+        quote_text = "#57606a"
+        pre_bg = "#f6f8fa"
+        link = "#0969da"
+
+    return f"""
 <style>
-body {
+body {{
     font-size: 14px;
     line-height: 1.6;
-    color: #24292e;
-    background-color: #ffffff;
+    color: {text};
+    background-color: {bg};
     padding: 20px 24px;
     margin: 0;
-}
-p { margin-top: 0; margin-bottom: 12px; }
-table { border-collapse: collapse; margin: 12px 0; }
-th, td { border: 1px solid #d0d7de; padding: 6px 10px; }
-blockquote {
-    border-left: 3px solid #0969da;
-    color: #57606a;
+}}
+p {{ margin-top: 0; margin-bottom: 12px; }}
+table {{ border-collapse: collapse; margin: 12px 0; }}
+th, td {{ border: 1px solid {border}; padding: 6px 10px; }}
+blockquote {{
+    border-left: 3px solid {quote_border};
+    color: {quote_text};
     padding-left: 12px;
     margin: 12px 0;
-}
-pre {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
+}}
+pre {{
+    background-color: {pre_bg};
+    border: 1px solid {border};
     border-radius: 6px;
     padding: 12px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
-}
-a { color: #0969da; text-decoration: none; }
+}}
+a {{ color: {link}; text-decoration: none; }}
 </style>
 """
+
+
+_EMAIL_CSS = _build_email_css(False)
 
 
 class EmailPanel(BaseViewerPanel):
@@ -91,10 +137,24 @@ class EmailPanel(BaseViewerPanel):
         super().__init__(parent)
         self.setObjectName("EmailPanel")
 
+        self.filepath: str = ""
         self._attachments: list[tuple[str, int, bytes]] = []  # (filename, size, data)
+        self._inline_images: list[tuple[str, QImage]] = []
+        self._body_fragment: Optional[str] = None
+        self._raw_subject: Optional[str] = None
+        self._raw_from: Optional[str] = None
+        self._raw_to: Optional[str] = None
+        self._raw_date: str = ""
+        self._error_state: Optional[tuple[str, str]] = None
 
         self._setup_ui()
         self._connect_signals()
+        self._apply_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -104,29 +164,26 @@ class EmailPanel(BaseViewerPanel):
         # 1. Error banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("EmailErrorBanner")
-        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(12, 6, 12, 6)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
         # 2. Header Card
-        header_card = QFrame(self)
-        header_card.setStyleSheet("background-color: #f6f8fa; border-bottom: 1px solid #d0d7de; padding: 4px;")
-        hc_layout = QVBoxLayout(header_card)
+        self.header_card = QFrame(self)
+        self.header_card.setObjectName("EmailHeaderCard")
+        hc_layout = QVBoxLayout(self.header_card)
         hc_layout.setContentsMargins(16, 12, 16, 12)
         hc_layout.setSpacing(6)
 
         # Subject
-        self.subject_label = QLabel(tr("No Subject"), header_card)
+        self.subject_label = QLabel(tr("No Subject"), self.header_card)
         subj_font = QFont()
         subj_font.setPointSize(16)
         subj_font.setBold(True)
         self.subject_label.setFont(subj_font)
-        self.subject_label.setStyleSheet("color: #1f2328;")
         self.subject_label.setWordWrap(True)
         hc_layout.addWidget(self.subject_label)
 
@@ -134,41 +191,31 @@ class EmailPanel(BaseViewerPanel):
         meta_layout = QVBoxLayout()
         meta_layout.setSpacing(3)
 
-        self.from_label = QLabel("", header_card)
-        self.from_label.setStyleSheet("font-size: 12px; color: #24292e;")
+        self.from_label = QLabel("", self.header_card)
         meta_layout.addWidget(self.from_label)
 
-        self.to_label = QLabel("", header_card)
-        self.to_label.setStyleSheet("font-size: 12px; color: #57606a;")
+        self.to_label = QLabel("", self.header_card)
         meta_layout.addWidget(self.to_label)
 
-        self.date_label = QLabel("", header_card)
-        self.date_label.setStyleSheet("font-size: 11px; color: #8c959f;")
+        self.date_label = QLabel("", self.header_card)
         meta_layout.addWidget(self.date_label)
 
         hc_layout.addLayout(meta_layout)
-        layout.addWidget(header_card)
+        layout.addWidget(self.header_card)
 
         # 3. Attachments Bar (hidden if no attachments)
         self.attach_frame = QFrame(self)
-        self.attach_frame.setStyleSheet("background-color: #f0f4f9; border-bottom: 1px solid #d0d7de; padding: 4px;")
+        self.attach_frame.setObjectName("EmailAttachFrame")
         af_layout = QHBoxLayout(self.attach_frame)
         af_layout.setContentsMargins(16, 6, 16, 6)
         af_layout.setSpacing(8)
 
         self.af_title = QLabel(tr("📎 Attachments:"), self.attach_frame)
-        self.af_title.setStyleSheet("font-size: 12px; font-weight: 600; color: #0969da;")
         af_layout.addWidget(self.af_title)
 
         self.attach_list = QListWidget(self.attach_frame)
         self.attach_list.setFlow(QListWidget.Flow.LeftToRight)
         self.attach_list.setFixedHeight(32)
-        self.attach_list.setStyleSheet(
-            "QListWidget { background: transparent; border: none; } "
-            "QListWidget::item { background: #ffffff; border: 1px solid #d0d7de; "
-            "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
-            "QListWidget::item:hover { background: #eef2ff; border-color: #0969da; }"
-        )
         af_layout.addWidget(self.attach_list, 1)
 
         self.btn_save_attach = QPushButton(tr("Save Attachment..."), self.attach_frame)
@@ -180,13 +227,100 @@ class EmailPanel(BaseViewerPanel):
         # 4. Email Body Browser
         self.browser = QTextBrowser(self)
         self.browser.setOpenExternalLinks(True)
-        self.browser.setStyleSheet("QTextBrowser { border: none; background-color: #ffffff; }")
         layout.addWidget(self.browser, 1)
 
         # 5. Search Bar
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
         layout.addWidget(self.search_bar)
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def _apply_theme(self) -> None:
+        """Apply light/dark contrast stylesheets with paired background and foreground colors."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _panel_is_dark()
+            if dark:
+                styles = [
+                    (self.error_banner, "background-color: #3d1b1e; border-bottom: 1px solid #a33b41;"),
+                    (self.error_label, "color: #ff8a80; font-weight: 500; background: transparent;"),
+                    (
+                        self.header_card,
+                        "QFrame#EmailHeaderCard { background-color: #252528; color: #f5f5f7; "
+                        "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
+                    ),
+                    (self.subject_label, "color: #f5f5f7; background: transparent;"),
+                    (self.from_label, "font-size: 12px; color: #e5e5ea; background: transparent;"),
+                    (self.to_label, "font-size: 12px; color: #a7a7ad; background: transparent;"),
+                    (self.date_label, "font-size: 11px; color: #8e8e93; background: transparent;"),
+                    (
+                        self.attach_frame,
+                        "QFrame#EmailAttachFrame { background-color: #222226; color: #f5f5f7; "
+                        "border-bottom: 1px solid #3a3a3c; padding: 4px; }",
+                    ),
+                    (self.af_title, "font-size: 12px; font-weight: 600; color: #62a8ff; background: transparent;"),
+                    (
+                        self.attach_list,
+                        "QListWidget { background: transparent; border: none; color: #f5f5f7; } "
+                        "QListWidget::item { background: #2c2c2e; color: #f5f5f7; border: 1px solid #48484e; "
+                        "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
+                        "QListWidget::item:hover { background: #36363a; color: #ffffff; border-color: #62a8ff; } "
+                        "QListWidget::item:selected { background: #0a84ff; color: #ffffff; border-color: #0a84ff; }",
+                    ),
+                    (self.browser, "QTextBrowser { border: none; background-color: #1e1e20; color: #e6edf3; }"),
+                ]
+            else:
+                styles = [
+                    (self.error_banner, "background-color: #ffebe9; border-bottom: 1px solid #ff8182;"),
+                    (self.error_label, "color: #cf222e; font-weight: 500; background: transparent;"),
+                    (
+                        self.header_card,
+                        "QFrame#EmailHeaderCard { background-color: #f6f8fa; color: #1f2328; "
+                        "border-bottom: 1px solid #d0d7de; padding: 4px; }",
+                    ),
+                    (self.subject_label, "color: #1f2328; background: transparent;"),
+                    (self.from_label, "font-size: 12px; color: #24292e; background: transparent;"),
+                    (self.to_label, "font-size: 12px; color: #57606a; background: transparent;"),
+                    (self.date_label, "font-size: 11px; color: #8c959f; background: transparent;"),
+                    (
+                        self.attach_frame,
+                        "QFrame#EmailAttachFrame { background-color: #f0f4f9; color: #1f2328; "
+                        "border-bottom: 1px solid #d0d7de; padding: 4px; }",
+                    ),
+                    (self.af_title, "font-size: 12px; font-weight: 600; color: #0969da; background: transparent;"),
+                    (
+                        self.attach_list,
+                        "QListWidget { background: transparent; border: none; color: #1f2328; } "
+                        "QListWidget::item { background: #ffffff; color: #1f2328; border: 1px solid #d0d7de; "
+                        "border-radius: 4px; padding: 2px 8px; margin-right: 6px; } "
+                        "QListWidget::item:hover { background: #eef2ff; color: #1f2328; border-color: #0969da; } "
+                        "QListWidget::item:selected { background: #0969da; color: #ffffff; border-color: #0969da; }",
+                    ),
+                    (self.browser, "QTextBrowser { border: none; background-color: #ffffff; color: #24292e; }"),
+                ]
+
+            for widget, style in styles:
+                if widget.styleSheet() != style:
+                    widget.setStyleSheet(style)
+
+            prev_dark = getattr(self, "_rendered_dark", None)
+            if (
+                prev_dark != dark
+                and self._is_loaded
+                and (self._body_fragment is not None or (self._error_state is None and self.filepath))
+            ):
+                self._render_body_html()
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
 
     def _connect_signals(self) -> None:
         self.btn_save_attach.clicked.connect(self._save_selected_attachment)
@@ -200,7 +334,8 @@ class EmailPanel(BaseViewerPanel):
         )
         self.search_bar.closed.connect(self._on_search_closed)
 
-        QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        find_sc = QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        find_sc.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -237,16 +372,71 @@ class EmailPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
+    def _render_body_html(self) -> None:
+        """Render stored body fragment with theme-adapted CSS and inline CID resources."""
+        dark = _panel_is_dark()
+        self._rendered_dark = dark
+        css = _build_email_css(dark)
+        for cid_url, img in self._inline_images:
+            self.browser.document().addResource(
+                QTextDocument.ResourceType.ImageResource,
+                QUrl(cid_url),
+                img,
+            )
+        if self._body_fragment is not None:
+            full_html = f"<html><head>{css}</head><body>{self._body_fragment}</body></html>"
+        else:
+            full_html = f"<html><head>{css}</head><body><i>{tr('(No content)')}</i></body></html>"
+        self.browser.setHtml(full_html)
+
+    def _apply_header_labels(self) -> None:
+        """Populate header labels using current language translations."""
+        if self._raw_subject is None and self._raw_from is None:
+            self.subject_label.setText(tr("No Subject"))
+            self.from_label.setText("")
+            self.to_label.setText("")
+            self.date_label.setText("")
+            return
+
+        subject = self._raw_subject or tr("(No Subject)")
+        from_hdr = self._raw_from or tr("Unknown Sender")
+        to_hdr = self._raw_to or ""
+        self.subject_label.setText(subject)
+        self.from_label.setText(f"<b>{tr('From:')}</b> {html.escape(from_hdr)}")
+        self.to_label.setText(f"<b>{tr('To:')}</b> {html.escape(to_hdr)}" if to_hdr else "")
+        self.date_label.setText(self._raw_date)
+
     def load(self, filepath: str) -> None:
         self.filepath = filepath
         self._is_loaded = True
+        self._error_state = None
+        self._body_fragment = None
+        self._inline_images.clear()
+        self._raw_subject = None
+        self._raw_from = None
+        self._raw_to = None
+        self._raw_date = ""
         self.error_banner.hide()
         self.attach_frame.hide()
         self.attach_list.clear()
         self._attachments.clear()
         self.browser.clear()
+        self._apply_header_labels()
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            self._error_state = ("empty", "")
+            self._show_error(tr("Email file is empty or missing."))
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._error_state = ("special", filepath)
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            return
+
+        if st.st_size == 0:
+            self._error_state = ("empty", "")
             self._show_error(tr("Email file is empty or missing."))
             return
 
@@ -254,15 +444,11 @@ class EmailPanel(BaseViewerPanel):
             with open(filepath, "rb") as f:
                 msg = email.message_from_binary_file(f)
 
-            subject = _decode_header_str(msg.get("subject")) or tr("(No Subject)")
-            from_hdr = _decode_header_str(msg.get("from")) or tr("Unknown Sender")
-            to_hdr = _decode_header_str(msg.get("to")) or ""
-            date_hdr = _decode_header_str(msg.get("date")) or ""
-
-            self.subject_label.setText(subject)
-            self.from_label.setText(f"<b>{tr('From:')}</b> {html.escape(from_hdr)}")
-            self.to_label.setText(f"<b>{tr('To:')}</b> {html.escape(to_hdr)}" if to_hdr else "")
-            self.date_label.setText(date_hdr)
+            self._raw_subject = _decode_header_str(msg.get("subject"))
+            self._raw_from = _decode_header_str(msg.get("from"))
+            self._raw_to = _decode_header_str(msg.get("to"))
+            self._raw_date = _decode_header_str(msg.get("date")) or ""
+            self._apply_header_labels()
 
             # Extract body and attachments
             html_body: Optional[str] = None
@@ -280,16 +466,19 @@ class EmailPanel(BaseViewerPanel):
 
                 if "attachment" in content_disposition.lower() or (filename and "inline" not in content_disposition.lower() and not clean_cid):
                     payload = part.get_payload(decode=True) or b""
-                    self._attachments.append((filename or "attachment.bin", len(payload), payload))
+                    safe_fn = _sanitize_attachment_filename(filename)
+                    self._attachments.append((safe_fn, len(payload), payload))
                 elif content_type.startswith("image/") and clean_cid:
                     # Inline CID image embedded in HTML body
                     payload = part.get_payload(decode=True) or b""
                     if payload:
                         img = QImage.fromData(payload)
                         if not img.isNull():
+                            cid_url = f"cid:{clean_cid}"
+                            self._inline_images.append((cid_url, img))
                             self.browser.document().addResource(
                                 QTextDocument.ResourceType.ImageResource,
-                                QUrl(f"cid:{clean_cid}"),
+                                QUrl(cid_url),
                                 img,
                             )
                 elif content_type == "text/html" and html_body is None:
@@ -309,14 +498,13 @@ class EmailPanel(BaseViewerPanel):
 
             # Set Body
             if html_body:
-                full_html = f"<html><head>{_EMAIL_CSS}</head><body>{html_body}</body></html>"
-                self.browser.setHtml(full_html)
+                self._body_fragment = html_body
             elif text_body:
                 escaped_text = html.escape(text_body).replace("\n", "<br/>")
-                full_html = f"<html><head>{_EMAIL_CSS}</head><body><p>{escaped_text}</p></body></html>"
-                self.browser.setHtml(full_html)
+                self._body_fragment = f"<p>{escaped_text}</p>"
             else:
-                self.browser.setHtml(f"<html><head>{_EMAIL_CSS}</head><body><i>{tr('(No content)')}</i></body></html>")
+                self._body_fragment = None
+            self._render_body_html()
 
             # Populate attachments
             if self._attachments:
@@ -327,6 +515,7 @@ class EmailPanel(BaseViewerPanel):
 
         except Exception as e:
             _log.warning("Failed to parse email %s: %s", filepath, e)
+            self._error_state = ("read_error", str(e))
             self._show_error(safe_tr("Could not read email file: %s", str(e)))
 
     def _save_selected_attachment(self) -> None:
@@ -335,7 +524,8 @@ class EmailPanel(BaseViewerPanel):
             idx = 0
         if 0 <= idx < len(self._attachments):
             fn, _, data = self._attachments[idx]
-            dest, _ = QFileDialog.getSaveFileName(self, tr("Save Attachment"), fn)
+            safe_fn = _sanitize_attachment_filename(fn)
+            dest, _ = QFileDialog.getSaveFileName(self, tr("Save Attachment"), safe_fn)
             if dest:
                 try:
                     with open(dest, "wb") as out:
@@ -360,10 +550,14 @@ class EmailPanel(BaseViewerPanel):
         self.search_bar.clear_search()
         self.search_bar.hide()
         self.browser.clear()
-        self.subject_label.setText(tr("No Subject"))
-        self.from_label.setText("")
-        self.to_label.setText("")
-        self.date_label.setText("")
+        self._body_fragment = None
+        self._inline_images.clear()
+        self._raw_subject = None
+        self._raw_from = None
+        self._raw_to = None
+        self._raw_date = ""
+        self._error_state = None
+        self._apply_header_labels()
         self.attach_list.clear()
         self._attachments.clear()
         self.attach_frame.hide()
@@ -371,3 +565,15 @@ class EmailPanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         self.af_title.setText(tr("📎 Attachments:"))
         self.btn_save_attach.setText(tr("Save Attachment..."))
+        self.search_bar.retranslate_ui()
+        self._apply_header_labels()
+        if self._error_state is not None:
+            kind, detail = self._error_state
+            if kind == "empty":
+                self._show_error(tr("Email file is empty or missing."))
+            elif kind == "special":
+                self._show_error(safe_tr("Skipped special file '%s': not a regular file", detail))
+            elif kind == "read_error":
+                self._show_error(safe_tr("Could not read email file: %s", detail))
+        elif self._is_loaded and self._body_fragment is None and self.filepath:
+            self._render_body_html()

@@ -1,12 +1,13 @@
 """Thumbnail sidebar widget for visual page navigation in PDF viewer."""
 from __future__ import annotations
 
-from typing import Optional, Dict
+from collections import OrderedDict
+from typing import Optional
 from PySide6.QtWidgets import (
     QListWidget, QListWidgetItem, QAbstractItemView, QWidget
 )
 from PySide6.QtCore import Qt, Signal, QSize, QTimer
-from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor
+from PySide6.QtGui import QIcon, QPixmap, QImage, QPainter, QColor, QShowEvent, QHideEvent, QResizeEvent
 
 
 try:
@@ -17,18 +18,20 @@ except ImportError:
 
 
 class PdfThumbnailList(QListWidget):
-    """Visual page thumbnails list with lazy asynchronous/batched rendering."""
+    """Visual page thumbnails list with lazy visible-only rendering and bounded LRU cache."""
 
     pageSelected = Signal(int)
 
     THUMBNAIL_WIDTH = 130
     THUMBNAIL_HEIGHT = 170
+    MAX_CACHE_SIZE = 100
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.doc: Optional[QPdfDocument] = None
-        self._cache: Dict[int, QPixmap] = {}
+        self._cache: OrderedDict[int, QPixmap] = OrderedDict()
         self._render_queue: list[int] = []
+        self._placeholder_icon: Optional[QIcon] = None
         self._is_rendering = False
         self._suppress_signal = False
 
@@ -73,7 +76,7 @@ class PdfThumbnailList(QListWidget):
         self._render_timer.timeout.connect(self._process_render_batch)
 
     def setDocument(self, doc: Optional[QPdfDocument]) -> None:
-        """Set the QPdfDocument and generate thumbnail entries."""
+        """Set the QPdfDocument and populate lightweight placeholders lazily."""
         self._render_timer.stop()
         self.clear()
         self._cache.clear()
@@ -84,19 +87,19 @@ class PdfThumbnailList(QListWidget):
             return
 
         page_count = doc.pageCount()
-        placeholder = self._create_placeholder_pixmap()
+        if self._placeholder_icon is None:
+            self._placeholder_icon = QIcon(self._create_placeholder_pixmap())
 
         for page in range(page_count):
             item = QListWidgetItem(self)
             item.setText(f"{page + 1}")
             item.setTextAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom)
-            item.setIcon(QIcon(placeholder))
+            item.setIcon(self._placeholder_icon)
             item.setData(Qt.ItemDataRole.UserRole, page)
             self.addItem(item)
-            self._render_queue.append(page)
 
-        if page_count > 0:
-            self._render_timer.start()
+        if page_count > 0 and self.isVisible():
+            self._schedule_visible_renders()
 
     def _create_placeholder_pixmap(self) -> QPixmap:
         """Create a lightweight blank page placeholder."""
@@ -108,9 +111,69 @@ class PdfThumbnailList(QListWidget):
         p.end()
         return pixmap
 
+    def _visible_page_indices(self) -> list[int]:
+        """Return page indices currently visible inside the viewport."""
+        total = self.count()
+        if not self.doc or not self.isVisible() or total == 0:
+            return []
+
+        vp = self.viewport()
+        vp_rect = vp.rect() if vp is not None else self.rect()
+        if vp_rect.isEmpty():
+            return []
+
+        grid = self.gridSize()
+        grid_w = max(1, grid.width())
+        grid_h = max(1, grid.height() + self.spacing())
+        cols = max(1, vp_rect.width() // grid_w)
+        scroll_y = self.verticalScrollBar().value()
+        first_row = max(0, (scroll_y // grid_h) - 1)
+        vis_rows = (vp_rect.height() // grid_h) + 3
+        start_idx = max(0, first_row * cols)
+        end_idx = min(total, (first_row + vis_rows) * cols)
+
+        visible: list[int] = []
+        for i in range(start_idx, end_idx):
+            item = self.item(i)
+            if item is None:
+                continue
+            rect = self.visualItemRect(item)
+            if rect.isValid() and vp_rect.intersects(rect):
+                page = item.data(Qt.ItemDataRole.UserRole)
+                if isinstance(page, int):
+                    visible.append(page)
+
+        if not visible and total > 0:
+            # Fallback before initial Qt layout pass completes
+            fallback_end = min(total, start_idx + cols * max(1, (vp_rect.height() // grid_h) + 1))
+            visible = list(range(start_idx, fallback_end))
+        return visible
+
+    def _schedule_visible_renders(self) -> None:
+        """Queue uncached visible pages and start batched rendering while visible."""
+        if not self.doc or not self.isVisible():
+            self._render_timer.stop()
+            self._render_queue.clear()
+            return
+
+        visible_pages = self._visible_page_indices()
+        needed: list[int] = []
+        for page in visible_pages:
+            if page in self._cache:
+                self._cache.move_to_end(page)
+            elif page not in needed:
+                needed.append(page)
+
+        self._render_queue = needed
+        if self._render_queue:
+            if not self._render_timer.isActive():
+                self._render_timer.start()
+        else:
+            self._render_timer.stop()
+
     def _process_render_batch(self) -> None:
-        """Render a small batch of thumbnails per timer tick."""
-        if not self.doc or not self._render_queue:
+        """Render a small batch of visible thumbnails per timer tick."""
+        if not self.doc or not self._render_queue or not self.isVisible():
             self._render_timer.stop()
             return
 
@@ -122,29 +185,31 @@ class PdfThumbnailList(QListWidget):
             page = self._render_queue.pop(0)
             self._render_page_thumbnail(page)
 
+        if not self._render_queue:
+            self._render_timer.stop()
+
     def _render_page_thumbnail(self, page: int) -> None:
-        """Render a single page thumbnail and update its QListWidgetItem."""
-        if not self.doc or page >= self.doc.pageCount():
+        """Render a single page thumbnail and update its QListWidgetItem with LRU eviction."""
+        if not self.doc or page < 0 or page >= self.doc.pageCount():
             return
 
         if page in self._cache:
+            self._cache.move_to_end(page)
             pixmap = self._cache[page]
         else:
             try:
-                # Calculate proportional thumbnail size
+                # Calculate proportional thumbnail size clamped >= 1
                 pt_size = self.doc.pagePointSize(page)
                 if pt_size and pt_size.width() > 0 and pt_size.height() > 0:
                     aspect = pt_size.width() / pt_size.height()
                     if aspect > 1.0:
-                        # Landscape
-                        target_w = self.THUMBNAIL_WIDTH
-                        target_h = int(target_w / aspect)
+                        target_w = max(1, self.THUMBNAIL_WIDTH)
+                        target_h = max(1, int(target_w / aspect))
                     else:
-                        # Portrait
-                        target_h = self.THUMBNAIL_HEIGHT
-                        target_w = int(target_h * aspect)
+                        target_h = max(1, self.THUMBNAIL_HEIGHT)
+                        target_w = max(1, int(target_h * aspect))
                 else:
-                    target_w, target_h = self.THUMBNAIL_WIDTH, self.THUMBNAIL_HEIGHT
+                    target_w, target_h = max(1, self.THUMBNAIL_WIDTH), max(1, self.THUMBNAIL_HEIGHT)
 
                 img: QImage = self.doc.render(page, QSize(target_w, target_h))
                 if not img.isNull():
@@ -152,7 +217,7 @@ class PdfThumbnailList(QListWidget):
                     # Add subtle border
                     p = QPainter(pixmap)
                     p.setPen(QColor(180, 180, 180, 120))
-                    p.drawRect(0, 0, pixmap.width() - 1, pixmap.height() - 1)
+                    p.drawRect(0, 0, max(0, pixmap.width() - 1), max(0, pixmap.height() - 1))
                     p.end()
                 else:
                     pixmap = self._create_placeholder_pixmap()
@@ -160,6 +225,14 @@ class PdfThumbnailList(QListWidget):
                 pixmap = self._create_placeholder_pixmap()
 
             self._cache[page] = pixmap
+            self._cache.move_to_end(page)
+            max_entries = max(1, self.MAX_CACHE_SIZE)
+            while len(self._cache) > max_entries:
+                evicted_page, _ = self._cache.popitem(last=False)
+                if 0 <= evicted_page < self.count() and self._placeholder_icon is not None:
+                    evicted_item = self.item(evicted_page)
+                    if evicted_item is not None:
+                        evicted_item.setIcon(self._placeholder_icon)
 
         if page < self.count():
             item = self.item(page)
@@ -167,23 +240,24 @@ class PdfThumbnailList(QListWidget):
                 item.setIcon(QIcon(pixmap))
 
     def _on_scroll(self) -> None:
-        """Prioritize visible thumbnails on scroll."""
-        # Find visible items and move them to front of queue
-        visible_pages = []
-        for i in range(self.count()):
-            item = self.item(i)
-            rect = self.visualItemRect(item)
-            if self.viewport().rect().intersects(rect):
-                page = item.data(Qt.ItemDataRole.UserRole)
-                if page not in self._cache and page in self._render_queue:
-                    visible_pages.append(page)
+        """Schedule lazy rendering for newly visible thumbnails on scroll."""
+        if self.isVisible():
+            self._schedule_visible_renders()
 
-        for page in reversed(visible_pages):
-            self._render_queue.remove(page)
-            self._render_queue.insert(0, page)
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        if self.doc and self.count() > 0:
+            self._schedule_visible_renders()
 
-        if visible_pages and not self._render_timer.isActive():
-            self._render_timer.start()
+    def hideEvent(self, event: QHideEvent) -> None:
+        self._render_timer.stop()
+        self._render_queue.clear()
+        super().hideEvent(event)
+
+    def resizeEvent(self, event: QResizeEvent) -> None:
+        super().resizeEvent(event)
+        if self.isVisible() and self.doc and self.count() > 0:
+            self._schedule_visible_renders()
 
     def _on_item_clicked(self, item: QListWidgetItem) -> None:
         if self._suppress_signal:
@@ -201,3 +275,5 @@ class PdfThumbnailList(QListWidget):
                 self.setCurrentItem(item)
                 self.scrollToItem(item, QAbstractItemView.ScrollHint.EnsureVisible)
                 self._suppress_signal = False
+                if self.isVisible():
+                    self._schedule_visible_renders()

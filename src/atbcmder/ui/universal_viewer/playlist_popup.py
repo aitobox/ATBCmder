@@ -4,13 +4,25 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QListWidget, QListWidgetItem,
     QLineEdit, QLabel, QPushButton, QWidget
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.ui.utils import _is_dark_mode
+
+
+def _popup_is_dark() -> bool:
+    """Return True if either the Qt palette or ThemeManager indicates dark mode."""
+    if _is_dark_mode():
+        return True
+    try:
+        from atbcmder.core.theme_manager import ThemeManager
+        return ThemeManager.instance().is_dark()
+    except Exception:
+        return False
 
 
 class PlaylistPopup(QDialog):
@@ -21,10 +33,12 @@ class PlaylistPopup(QDialog):
     def __init__(self, video_files: list[str], current_path: str, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent, Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.video_files = video_files
         self.current_path = os.path.abspath(current_path)
 
         self.setObjectName("PlaylistPopup")
+        self.setMinimumWidth(280)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
@@ -33,11 +47,9 @@ class PlaylistPopup(QDialog):
         # Header
         header_row = QHBoxLayout()
         self.lbl_title = QLabel(safe_tr("Playlist (%d videos)", len(self.video_files)), self)
-        self.lbl_title.setStyleSheet("font-weight: bold; color: #0F172A; font-size: 13px;")
         self.btn_close = QPushButton("✕", self)
         self.btn_close.setToolTip(tr("Close"))
         self.btn_close.setFixedSize(24, 24)
-        self.btn_close.setStyleSheet("padding: 0px; min-height: 0px;")
         self.btn_close.clicked.connect(self.close)
         header_row.addWidget(self.lbl_title)
         header_row.addStretch()
@@ -56,6 +68,86 @@ class PlaylistPopup(QDialog):
         layout.addWidget(self.list_widget)
 
         self._populate_items()
+        self._apply_theme()
+        try:
+            from atbcmder.core.theme_manager import ThemeManager
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        except Exception:
+            pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def _apply_theme(self) -> None:
+        """Apply light/dark contrast styling to popup, title, filter, and list."""
+        if getattr(self, "_updating_theme", False):
+            return
+        self._updating_theme = True
+        try:
+            dark = _popup_is_dark()
+            if dark:
+                root_style = (
+                    "QDialog#PlaylistPopup { background-color: #1E1E20; color: #F5F5F7; "
+                    "border: 1px solid #3A3A3C; border-radius: 10px; }"
+                )
+                title_style = "font-weight: bold; color: #F5F5F7; font-size: 13px; background: transparent;"
+                close_style = (
+                    "QPushButton { background: transparent; color: #AEAEB2; border: none; border-radius: 4px; "
+                    "padding: 0px; min-height: 0px; } "
+                    "QPushButton:hover { background-color: rgba(255, 255, 255, 0.12); color: #FFFFFF; }"
+                )
+                search_style = (
+                    "QLineEdit { background-color: #2C2C2E; color: #F5F5F7; border: 1px solid #48484E; "
+                    "border-radius: 6px; padding: 4px 8px; } "
+                    "QLineEdit:focus { border-color: #0A84FF; }"
+                )
+                list_style = (
+                    "QListWidget { background-color: #242426; color: #F5F5F7; border: 1px solid #3A3A3C; "
+                    "border-radius: 6px; padding: 2px; } "
+                    "QListWidget::item { color: #F5F5F7; padding: 4px 8px; border-radius: 4px; } "
+                    "QListWidget::item:hover { background-color: #323236; color: #FFFFFF; } "
+                    "QListWidget::item:selected { background-color: #0A84FF; color: #FFFFFF; }"
+                )
+            else:
+                root_style = (
+                    "QDialog#PlaylistPopup { background-color: #FFFFFF; color: #0F172A; "
+                    "border: 1px solid #CBD5E1; border-radius: 10px; }"
+                )
+                title_style = "font-weight: bold; color: #0F172A; font-size: 13px; background: transparent;"
+                close_style = (
+                    "QPushButton { background: transparent; color: #64748B; border: none; border-radius: 4px; "
+                    "padding: 0px; min-height: 0px; } "
+                    "QPushButton:hover { background-color: rgba(0, 0, 0, 0.08); color: #0F172A; }"
+                )
+                search_style = (
+                    "QLineEdit { background-color: #F8FAFC; color: #0F172A; border: 1px solid #CBD5E1; "
+                    "border-radius: 6px; padding: 4px 8px; } "
+                    "QLineEdit:focus { border-color: #007AFF; }"
+                )
+                list_style = (
+                    "QListWidget { background-color: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; "
+                    "border-radius: 6px; padding: 2px; } "
+                    "QListWidget::item { color: #0F172A; padding: 4px 8px; border-radius: 4px; } "
+                    "QListWidget::item:hover { background-color: #EEF2FF; color: #0F172A; } "
+                    "QListWidget::item:selected { background-color: #007AFF; color: #FFFFFF; }"
+                )
+
+            for widget, style in (
+                (self, root_style),
+                (self.lbl_title, title_style),
+                (self.btn_close, close_style),
+                (self.search_input, search_style),
+                (self.list_widget, list_style),
+            ):
+                if widget.styleSheet() != style:
+                    widget.setStyleSheet(style)
+        finally:
+            self._updating_theme = False
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
 
     def retranslate_ui(self) -> None:
         """Update translated UI strings."""

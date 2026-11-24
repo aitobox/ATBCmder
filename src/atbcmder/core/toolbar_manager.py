@@ -17,6 +17,17 @@ from atbcmder.core.config import Config
 
 CONF_SECTION = "toolbars"
 
+_NULLABLE_STR_FIELDS = ("command_id", "icon_path", "icon_name", "label_override", "tooltip")
+
+
+def _strip_none(value: Any) -> Any:
+    """Recursively omit None values from nested dicts and lists before XML serialization."""
+    if isinstance(value, dict):
+        return {k: _strip_none(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_strip_none(v) for v in value]
+    return value
+
 
 @dataclass
 class ToolbarItem:
@@ -32,13 +43,18 @@ class ToolbarItem:
     children: list['ToolbarItem'] = field(default_factory=list)
 
     def __post_init__(self) -> None:
+        for field_name in _NULLABLE_STR_FIELDS:
+            if getattr(self, field_name) == "None":
+                setattr(self, field_name, None)
         if not isinstance(self.children, list):
             self.children = []
         else:
             self.children = [
                 c if isinstance(c, ToolbarItem) else ToolbarItem(**{
                     k: v for k, v in c.items() if k in ToolbarItem.__dataclass_fields__
-                }) for c in self.children
+                })
+                for c in self.children
+                if isinstance(c, (ToolbarItem, dict))
             ]
 
 
@@ -118,6 +134,14 @@ class ToolbarManager:
                         items=items,
                     )
 
+    @staticmethod
+    def _serialize_toolbar(tb: ToolbarDef) -> dict[str, Any]:
+        return {
+            "name": tb.name,
+            "visible": tb.visible,
+            "items": [_strip_none(asdict(item)) for item in tb.items],
+        }
+
     def save(self, toolbar_name: Optional[str] = None) -> None:
         """Save toolbar definitions to config.
 
@@ -134,14 +158,7 @@ class ToolbarManager:
             raw = cfg.get("ui", "toolbars", default=[])
             current_list: list[dict[str, Any]] = [dict(x) for x in raw] if isinstance(raw, list) else []
 
-            tb_dict = {
-                "name": tb.name,
-                "visible": tb.visible,
-                "items": [
-                    {k: v for k, v in asdict(item).items() if v is not None}
-                    for item in tb.items
-                ],
-            }
+            tb_dict = self._serialize_toolbar(tb)
 
             replaced = False
             for idx, existing in enumerate(current_list):
@@ -154,16 +171,7 @@ class ToolbarManager:
 
             cfg.set("ui", "toolbars", current_list)
         else:
-            data = []
-            for tb in self._toolbars.values():
-                data.append({
-                    "name": tb.name,
-                    "visible": tb.visible,
-                    "items": [
-                        {k: v for k, v in asdict(item).items() if v is not None}
-                        for item in tb.items
-                    ],
-                })
+            data = [self._serialize_toolbar(tb) for tb in self._toolbars.values()]
             cfg.set("ui", "toolbars", data)
 
     def _load_defaults(self) -> None:

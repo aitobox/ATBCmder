@@ -15,11 +15,14 @@ from typing import Optional
 
 import codecs
 import difflib
+import errno
 import filecmp
 import hashlib
+import io
 import logging
 import os
 import re
+import stat
 
 from atbcmder.core.i18n import safe_tr
 
@@ -90,16 +93,56 @@ def _decodes(sample: bytes, encoding: str, truncated: bool) -> bool:
     return True
 
 
+def _stat_regular(path: str) -> os.stat_result | None:
+    """Return stat result if *path* resolves to a regular file, else None."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return st if stat.S_ISREG(st.st_mode) else None
+
+
+def _open_regular_rb(path: str):
+    """Open *path* for binary reading, refusing FIFOs and special files."""
+    if open is io.open and hasattr(os, "O_NONBLOCK"):
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+        try:
+            fst = os.fstat(fd)
+            if not stat.S_ISREG(fst.st_mode):
+                raise OSError(errno.EINVAL, "Not a regular file", path)
+        except BaseException:
+            os.close(fd)
+            raise
+        return os.fdopen(fd, "rb")
+    return open(path, "rb")
+
+
+def _detect_utf16_attributes(sample: bytes, encoding: str, truncated: bool) -> tuple[bool, str, str]:
+    """Decode a UTF-16 BOM sample and determine binary status and line ending."""
+    decoder = codecs.getincrementaldecoder(encoding)()
+    try:
+        decoded = decoder.decode(sample, final=not truncated)
+    except UnicodeDecodeError:
+        return True, encoding, "\n"
+    if "\x00" in decoded or any(
+        ord(ch) < 32 and ch not in ("\t", "\n", "\r", "\f", "\v", "\x1b")
+        for ch in decoded
+    ):
+        return True, encoding, "\n"
+    newline = "\r\n" if "\r\n" in decoded else ("\r" if "\r" in decoded else "\n")
+    return False, encoding, newline
+
+
 def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     """Detect if file is binary, its encoding, and its predominant line ending ('\r\n' or '\n').
 
     Returns (is_binary, encoding, newline).
     """
-    if not os.path.exists(path) or os.path.isdir(path):
+    if _stat_regular(path) is None:
         return False, "utf-8", "\n"
 
     try:
-        with open(path, "rb") as f:
+        with _open_regular_rb(path) as f:
             sample = f.read(_SAMPLE_SIZE)
             # A full sample may end mid-way through a multibyte sequence.
             truncated = len(sample) == _SAMPLE_SIZE and bool(f.read(1))
@@ -110,6 +153,13 @@ def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     if not sample:
         return False, "utf-8", "\n"
 
+    # Check UTF-16 BOMs before raw NUL-byte rejection so UTF-16 text is not
+    # misclassified as binary.
+    if sample.startswith(b"\xff\xfe"):
+        return _detect_utf16_attributes(sample, "utf-16-le", truncated)
+    if sample.startswith(b"\xfe\xff"):
+        return _detect_utf16_attributes(sample, "utf-16-be", truncated)
+
     # Binary check: null bytes in sample indicate binary data
     is_binary = b"\x00" in sample
 
@@ -119,17 +169,12 @@ def detect_file_attributes(path: str) -> tuple[bool, str, str]:
     # Encoding detection
     if sample.startswith(b"\xef\xbb\xbf"):
         encoding = "utf-8-sig"
-    elif sample.startswith(b"\xff\xfe"):
-        encoding = "utf-16-le"
-    elif sample.startswith(b"\xfe\xff"):
-        encoding = "utf-16-be"
+    elif _decodes(sample, "utf-8", truncated):
+        encoding = "utf-8"
+    elif _decodes(sample, "gb18030", truncated):
+        encoding = "gb18030"
     else:
-        if _decodes(sample, "utf-8", truncated):
-            encoding = "utf-8"
-        elif _decodes(sample, "gb18030", truncated):
-            encoding = "gb18030"
-        else:
-            encoding = "latin-1"
+        encoding = "latin-1"
 
     return is_binary, encoding, newline
 
@@ -210,21 +255,22 @@ class TextDiffer:
         not save them over the original. The newline is the predominant style across the
         whole file and ``final_newline`` records whether the last line was terminated.
         """
+        st = _stat_regular(path)
         is_binary, detected_enc, newline = detect_file_attributes(path)
         if encoding is None:
             encoding = detected_enc
         info = TextFileContent([], encoding, newline, is_binary)
-        if is_binary or not os.path.exists(path):
+        if is_binary or st is None:
             return info
 
         try:
-            size = os.path.getsize(path)
+            size = st.st_size
             if size > cls.MAX_DIFF_FILE_SIZE:
                 info.lines = [safe_tr("[File '%s' exceeds maximum diff size limit]", os.path.basename(path))]
                 info.is_truncated = True
                 return info
 
-            with open(path, "rb") as f:
+            with _open_regular_rb(path) as f:
                 raw = f.read()
             try:
                 text = raw.decode(encoding)
@@ -388,8 +434,20 @@ class BinaryDiffer:
         The hash path is kept only for the identical case where it avoids the
         full byte loop on a second pass.
         """
-        left_size = os.path.getsize(left_path) if os.path.exists(left_path) else 0
-        right_size = os.path.getsize(right_path) if os.path.exists(right_path) else 0
+        left_st = _stat_regular(left_path)
+        right_st = _stat_regular(right_path)
+        left_size = left_st.st_size if left_st is not None else 0
+        right_size = right_st.st_size if right_st is not None else 0
+
+        if left_st is None or right_st is None:
+            return BinaryDiffResult(
+                left_path=left_path,
+                right_path=right_path,
+                identical=False,
+                left_size=left_size,
+                right_size=right_size,
+                first_diff_offset=0 if left_size == right_size else min(left_size, right_size),
+            )
 
         # Fast path: different sizes → immediately different
         if left_size != right_size:
@@ -414,24 +472,28 @@ class BinaryDiffer:
 
     def file_hash(self, path: str) -> str:
         """Calculate SHA256 hash of a file."""
+        if _stat_regular(path) is None:
+            return ""
         h = hashlib.sha256()
         try:
-            with open(path, "rb") as f:
+            with _open_regular_rb(path) as f:
                 while True:
                     chunk = f.read(self.CHUNK_SIZE)
                     if not chunk:
                         break
                     h.update(chunk)
             return h.hexdigest()
-        except FileNotFoundError:
+        except OSError:
             return ""
 
     _file_hash = file_hash
 
     def _find_first_diff(self, left: str, right: str) -> int:
         """Returns the byte offset of the first difference, or -1 if identical."""
+        if _stat_regular(left) is None or _stat_regular(right) is None:
+            return 0
         try:
-            with open(left, "rb") as lf, open(right, "rb") as rf:
+            with _open_regular_rb(left) as lf, _open_regular_rb(right) as rf:
                 offset = 0
                 while True:
                     lc = lf.read(self.CHUNK_SIZE)
@@ -444,7 +506,7 @@ class BinaryDiffer:
                         if lc[i] != rc[i]:
                             return offset + i
                     offset += len(lc)
-        except FileNotFoundError:
+        except OSError:
             return 0
         return -1
 
@@ -539,10 +601,13 @@ class DirectoryDiffer:
                                                           left_mtime=l_info["mtime"], right_mtime=r_info["mtime"]))
                         stats["skipped"] += 1
                     else:
-                        try:
-                            identical = filecmp.cmp(left_full, right_full, shallow=False)
-                        except Exception:
+                        if _stat_regular(left_full) is None or _stat_regular(right_full) is None:
                             identical = False
+                        else:
+                            try:
+                                identical = filecmp.cmp(left_full, right_full, shallow=False)
+                            except OSError:
+                                identical = False
                         status = FileStatus.SAME if identical else FileStatus.DIFFERENT
                         entries.append(DirectoryDiffEntry(name=name,
                                                           status=status,
@@ -585,7 +650,9 @@ class DirectoryDiffer:
                         continue
                 try:
                     st = os.stat(full)
-                    result[rel] = {"size": st.st_size, "mtime": st.st_mtime}
                 except OSError:
-                    pass
+                    continue
+                if not stat.S_ISREG(st.st_mode):
+                    continue
+                result[rel] = {"size": st.st_size, "mtime": st.st_mtime}
         return result

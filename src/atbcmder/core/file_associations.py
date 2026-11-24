@@ -581,31 +581,33 @@ class AssociationManager:
             app_path: Full path to the app executable/bundle.
             mode: ``"view"`` or ``"edit"`` — determines the command label.
         """
-        pattern = f"*{extension}"
+        ext = extension if extension.startswith(".") else f".{extension}"
+        pattern = f"*{ext}"
+        mode_norm = mode.lower()
 
         # Build the shell command for launching the app
         command = _format_app_command(app_path, "%f")
 
-        label = f"{self._EXTERNAL_TAG} {mode.capitalize()} with {app_name}"
-        action = FileAction(label=label, command=command, is_internal=False, mode=mode)
+        label = f"{self._EXTERNAL_TAG} {mode_norm.capitalize()} with {app_name}"
+        action = FileAction(label=label, command=command, is_internal=False, mode=mode_norm)
 
-        # Check if we already have a remembered entry for this pattern + mode
+        # Check if we already have a remembered external entry for this pattern + mode
         for assoc in self._associations:
             if assoc.pattern.lower() == pattern.lower():
                 for i, existing_action in enumerate(assoc.actions):
-                    if (
-                        existing_action.label.startswith(self._EXTERNAL_TAG)
-                        and mode in existing_action.label.lower()
-                    ) or (
-                        existing_action.mode in (mode, "both")
+                    if existing_action.label.startswith(self._EXTERNAL_TAG) and (
+                        (existing_action.mode or "").lower() == mode_norm
+                        or existing_action.label.lower().startswith(f"{self._EXTERNAL_TAG} {mode_norm} ")
                     ):
-                        # Update existing entry
+                        # Update existing external entry
                         assoc.actions[i] = action
                         assoc.default_action_index = i
                         self.save()
                         return
-                # Pattern exists but no matching mode action — add it
-                assoc.actions.append(action)
+                # Pattern exists without a remembered external entry for this mode:
+                # prepend so it takes precedence without overwriting internal/custom actions.
+                assoc.actions.insert(0, action)
+                assoc.default_action_index = 0
                 self.save()
                 return
 

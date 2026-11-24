@@ -630,7 +630,9 @@ class SemanticTemplateCatalog(QObject):
         normalized = normalize_template_text(text.lstrip("/? "))
         example = self._example_for_text(normalized)
         if example is not None:
-            return example.action_id
+            definition = self.definitions.get(example.action_id)
+            if definition is not None and definition.enabled:
+                return example.action_id
         matches = [
             entry for entry in self._action_aliases
             if self._entry_alias_matches(entry, normalized, allow_partial=allow_partial)
@@ -696,12 +698,18 @@ class SemanticTemplateCatalog(QObject):
         self.ensure_loaded()
         examples = [
             example for example in self.examples
-            if example.locale == locale and example.action_id != "help.show"
+            if example.locale == locale
+            and example.action_id != "help.show"
+            and (defn := self.definitions.get(example.action_id)) is not None
+            and defn.enabled
         ]
         if not examples and locale != "en":
             examples = [
                 example for example in self.examples
-                if example.locale == "en" and example.action_id != "help.show"
+                if example.locale == "en"
+                and example.action_id != "help.show"
+                and (defn := self.definitions.get(example.action_id)) is not None
+                and defn.enabled
             ]
         return [
             (
@@ -749,6 +757,9 @@ class SemanticTemplateCatalog(QObject):
                 continue
             if example.locale == "en" and locale != "en" and example.action_id in localized_actions:
                 continue
+            definition = self.definitions.get(example.action_id)
+            if definition is None or not definition.enabled:
+                continue
             score = self._example_score(
                 normalized,
                 example.normalized_text or normalize_template_text(example.text),
@@ -763,7 +774,7 @@ class SemanticTemplateCatalog(QObject):
                     example.action_id, example.canonical or example.text, locale
                 ),
                 canonical_text=self.canonicalize(completion),
-                score=score + self.definitions[example.action_id].priority,
+                score=score + definition.priority,
                 locale=example.locale,
                 executable="<" not in example.text,
             ))
@@ -794,7 +805,9 @@ class SemanticTemplateCatalog(QObject):
         return 0
 
     def _summary_for(self, action_id: str, canonical_text: str, locale: str) -> str:
-        definition = self.definitions[action_id]
+        definition = self.definitions.get(action_id)
+        if definition is None:
+            return ""
         parts = [self.label_for(definition, locale)]
         normalized = normalize_template_text(canonical_text)
         for kind, kind_entries in self._summary_aliases_by_kind.items():

@@ -757,27 +757,44 @@ class FileSystemModel(QAbstractTableModel):
     def setData(self, index: QModelIndex, value: object, role: int = Qt.ItemDataRole.EditRole) -> bool:
         if role == Qt.ItemDataRole.EditRole and index.isValid():
             row, col = index.row(), index.column()
-            if col == COL_IDX.get("name", 0) and row < len(self._entries):
+            if col == COL_IDX.get("name", 0) and 0 <= row < len(self._entries):
                 entry = self._entries[row]
-                if entry.name == "..":
+                if entry.name == ".." or value is None:
                     return False
                 new_name = str(value).strip()
-                if new_name and new_name != entry.name:
-                    from .file_ops import rename_file
-                    from atbcmder.vfs.vfs_manager import sibling_path
-                    # The entry's own directory, not the panel path: in flat,
-                    # search and semantic views they differ (issue #230).
-                    new_path = sibling_path(entry.path, new_name)
-                    res = rename_file(entry.path, new_path)
-                    if res.success:
-                        entry.name = new_name
-                        entry.path = new_path
-                        self.dataChanged.emit(index, index)
-                        return True
-                    else:
-                        from PySide6.QtWidgets import QMessageBox
-                        QMessageBox.critical(None, tr("Error"), res.message)
-                        return False
+                if not new_name or new_name == entry.name:
+                    return False
+                if new_name in (".", "..") or "/" in new_name or "\\" in new_name or "\x00" in new_name:
+                    self.model_error.emit(tr("Enter a valid file name without path separators."))
+                    return False
+                from .file_ops import rename_file
+                from atbcmder.vfs.vfs_manager import sibling_path
+                # The entry's own directory, not the panel path: in flat,
+                # search and semantic views they differ (issue #230).
+                old_path = entry.path
+                old_name = entry.name
+                new_path = sibling_path(old_path, new_name)
+                res = rename_file(old_path, new_path)
+                if res.success:
+                    entry.name = new_name
+                    entry.path = new_path
+                    entry.is_hidden = new_name.startswith(".")
+                    entry._pinyin = None
+                    entry._pinyin_full = None
+                    _path_icon_cache.pop(old_path, None)
+                    if old_path in self._color_tag_cache:
+                        self._color_tag_cache[new_path] = self._color_tag_cache.pop(old_path)
+                    if old_path in self._dir_size_pending:
+                        self._dir_size_pending.discard(old_path)
+                        self._dir_size_pending.add(new_path)
+                    if old_name in self._last_attr_snapshot:
+                        self._last_attr_snapshot[new_name] = self._last_attr_snapshot.pop(old_name)
+                    self._emit_row_changed(row)
+                    return True
+                else:
+                    from PySide6.QtWidgets import QMessageBox
+                    QMessageBox.critical(None, tr("Error"), res.message)
+                    return False
         return False
 
     def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:

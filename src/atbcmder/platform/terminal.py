@@ -504,7 +504,7 @@ def _open_terminal_linux(command: str, work_dir: str, terminal_app: str) -> bool
     shell_cmd = f"cd {shlex.quote(work_dir)} && {command}; exec bash" if work_dir else f"{command}; exec bash"
 
     subprocess.Popen(
-        [term, "-e", f"bash -c {shlex.quote(shell_cmd)}"],
+        [term, "-e", "bash", "-c", shell_cmd],
         cwd=work_dir or None,
     )
     return True

@@ -1,16 +1,19 @@
 """Media playback helper modules: subtitle parsing (SRT/VTT), directory playlists, and playback position history."""
 from __future__ import annotations
 
-import logging
 import bisect
 from dataclasses import dataclass
 import hashlib
 import json
+import logging
 import os
 import re
+import stat
 from typing import Optional, Set
 
-from .config import Config
+from atbcmder.utils.atomic_write import atomic_write_bytes
+
+from .config import resolve_config_directory
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +38,7 @@ def parse_timestamp_ms(time_str: str) -> Optional[int]:
         elif len(parts) == 2:
             m = int(parts[0])
             return int(m * 60000 + float(parts[1]) * 1000)
-    except (ValueError, IndexError):
+    except (ValueError, IndexError, OverflowError):
         return None
     return None
 
@@ -82,7 +85,11 @@ class SubtitleTrack:
     @classmethod
     def from_file(cls, filepath: str) -> Optional[SubtitleTrack]:
         """Parse subtitle file (.srt or .vtt) with multiple encoding fallback."""
-        if not os.path.exists(filepath):
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            return None
+        if not stat.S_ISREG(st.st_mode):
             return None
         ext = os.path.splitext(filepath)[1].lower()
         if ext not in {".srt", ".vtt"}:
@@ -109,74 +116,53 @@ class SubtitleTrack:
         return cls(items, name=name, filepath=filepath)
 
     @staticmethod
-    def parse_srt(content: str) -> list[SubtitleItem]:
+    def _parse_cue_blocks(blocks: list[str]) -> list[SubtitleItem]:
+        """Parse SRT/VTT cue blocks, skipping malformed timestamp lines."""
+        items: list[SubtitleItem] = []
+        for block in blocks:
+            lines = [line.strip() for line in block.splitlines() if line.strip()]
+            if not lines:
+                continue
+            time_line_idx = -1
+            for i, line in enumerate(lines):
+                if "-->" in line:
+                    time_line_idx = i
+                    break
+            if time_line_idx == -1:
+                continue
+
+            time_parts = lines[time_line_idx].split("-->")
+            if len(time_parts) != 2:
+                continue
+
+            start_ms = parse_timestamp_ms(time_parts[0])
+            # End time might have positioning info, take first token.
+            parts_after = time_parts[1].strip().split()
+            if not parts_after:
+                continue
+            end_ms = parse_timestamp_ms(parts_after[0])
+            if start_ms is None or end_ms is None or start_ms > end_ms:
+                continue
+
+            text_lines = lines[time_line_idx + 1:]
+            text = clean_subtitle_text("\n".join(text_lines))
+            if text:
+                items.append(SubtitleItem(start_ms=start_ms, end_ms=end_ms, text=text))
+        return items
+
+    @classmethod
+    def parse_srt(cls, content: str) -> list[SubtitleItem]:
         """Parse SubRip (.srt) content."""
-        items: list[SubtitleItem] = []
         blocks = re.split(r"\r?\n\r?\n+", content.strip())
-        for block in blocks:
-            lines = [line.strip() for line in block.splitlines() if line.strip()]
-            if not lines:
-                continue
-            # Look for line with '-->'
-            time_line_idx = -1
-            for i, line in enumerate(lines):
-                if "-->" in line:
-                    time_line_idx = i
-                    break
-            if time_line_idx == -1:
-                continue
+        return cls._parse_cue_blocks(blocks)
 
-            time_parts = lines[time_line_idx].split("-->")
-            if len(time_parts) != 2:
-                continue
-
-            start_ms = parse_timestamp_ms(time_parts[0])
-            # End time might have positioning info, take first token
-            end_token = time_parts[1].strip().split()[0]
-            end_ms = parse_timestamp_ms(end_token)
-            if start_ms is None or end_ms is None or start_ms > end_ms:
-                continue
-
-            text_lines = lines[time_line_idx + 1:]
-            text = clean_subtitle_text("\n".join(text_lines))
-            if text:
-                items.append(SubtitleItem(start_ms=start_ms, end_ms=end_ms, text=text))
-        return items
-
-    @staticmethod
-    def parse_vtt(content: str) -> list[SubtitleItem]:
+    @classmethod
+    def parse_vtt(cls, content: str) -> list[SubtitleItem]:
         """Parse WebVTT (.vtt) content."""
-        items: list[SubtitleItem] = []
         # Strip header
-        content = re.sub(r"^WEBVTT[^\n]*\n", "", content.strip())
-        blocks = re.split(r"\r?\n\r?\n+", content.strip())
-        for block in blocks:
-            lines = [line.strip() for line in block.splitlines() if line.strip()]
-            if not lines:
-                continue
-            time_line_idx = -1
-            for i, line in enumerate(lines):
-                if "-->" in line:
-                    time_line_idx = i
-                    break
-            if time_line_idx == -1:
-                continue
-
-            time_parts = lines[time_line_idx].split("-->")
-            if len(time_parts) != 2:
-                continue
-
-            start_ms = parse_timestamp_ms(time_parts[0])
-            end_token = time_parts[1].strip().split()[0]
-            end_ms = parse_timestamp_ms(end_token)
-            if start_ms is None or end_ms is None or start_ms > end_ms:
-                continue
-
-            text_lines = lines[time_line_idx + 1:]
-            text = clean_subtitle_text("\n".join(text_lines))
-            if text:
-                items.append(SubtitleItem(start_ms=start_ms, end_ms=end_ms, text=text))
-        return items
+        stripped = re.sub(r"^WEBVTT[^\n]*\n", "", content.strip())
+        blocks = re.split(r"\r?\n\r?\n+", stripped.strip())
+        return cls._parse_cue_blocks(blocks)
 
 
 def find_subtitles_for_video(video_path: str) -> list[str]:
@@ -247,11 +233,12 @@ def find_sibling_videos(video_path: str, supported_extensions: Set[str]) -> tupl
 class PlaybackHistoryManager:
     """Manages playback resume timestamps for previously played videos."""
 
-    def __init__(self, config_dir: Optional[str] = None) -> None:
-        if config_dir is None:
-            cfg = Config()
-            config_dir = cfg.config_dir if hasattr(cfg, "config_dir") and cfg.config_dir else os.path.expanduser("~/.atbcmder")
-        self.history_file = os.path.join(config_dir, "video_history.json")
+    def __init__(self, config_dir: Optional[str | os.PathLike[str]] = None) -> None:
+        if not config_dir:
+            resolved_dir = str(resolve_config_directory())
+        else:
+            resolved_dir = os.fspath(config_dir)
+        self.history_file = os.path.join(resolved_dir, "video_history.json")
         self._history: dict[str, dict] = {}
         self._loaded = False
 
@@ -262,16 +249,17 @@ class PlaybackHistoryManager:
         if os.path.exists(self.history_file):
             try:
                 with open(self.history_file, "r", encoding="utf-8") as f:
-                    self._history = json.load(f)
-            except Exception:
+                    data = json.load(f)
+                self._history = data if isinstance(data, dict) else {}
+            except (OSError, ValueError):
                 self._history = {}
 
     def _save(self) -> None:
         try:
-            os.makedirs(os.path.dirname(self.history_file), exist_ok=True)
-            with open(self.history_file, "w", encoding="utf-8") as f:
-                json.dump(self._history, f, indent=2, ensure_ascii=False)
-        except Exception:
+            os.makedirs(os.path.dirname(self.history_file) or ".", exist_ok=True)
+            payload = json.dumps(self._history, indent=2, ensure_ascii=False)
+            atomic_write_bytes(self.history_file, payload.encode("utf-8"))
+        except OSError:
             logger.debug("Could not save media history to %s", self.history_file, exc_info=True)
 
     def _key_for_file(self, filepath: str) -> str:

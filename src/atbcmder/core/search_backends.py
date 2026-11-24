@@ -5,12 +5,16 @@ and a cross-platform fallback using os.walk.
 """
 from __future__ import annotations
 
-import os
-import sys
-import re
-import fnmatch
 import datetime
+import errno
+import fnmatch
+import io
+import os
+import re
+import stat
 import subprocess
+import sys
+import threading
 import time
 from PySide6.QtCore import QThread, Signal
 
@@ -83,6 +87,21 @@ def compile_search_regex(pattern: str) -> tuple[re.Pattern | None, str | None]:
         pass
 
     return None, first_err_msg
+
+
+def _open_regular_text(filepath: str):
+    """Open *filepath* for UTF-8 text reading, refusing FIFOs and special files."""
+    if open is io.open and hasattr(os, "O_NONBLOCK"):
+        fd = os.open(filepath, os.O_RDONLY | os.O_NONBLOCK)
+        try:
+            fst = os.fstat(fd)
+            if not stat.S_ISREG(fst.st_mode):
+                raise OSError(errno.EINVAL, "Not a regular file", filepath)
+        except BaseException:
+            os.close(fd)
+            raise
+        return os.fdopen(fd, "r", encoding="utf-8", errors="ignore")
+    return open(filepath, "r", encoding="utf-8", errors="ignore")
 
 
 class DeepScanWorker(BaseSearchWorker):
@@ -158,16 +177,16 @@ class DeepScanWorker(BaseSearchWorker):
                         if (now - item_date).days > self.days_old:
                             continue
                             
-                    # Content text filter (files only)
+                    # Content text filter (regular files only)
                     if self.content_text:
-                        if is_dir:
+                        if is_dir or not stat.S_ISREG(st.st_mode):
                             continue
                         found_content = False
                         target = self.content_text if self.case_sensitive else self.content_text.lower()
                         target_len = len(target)
                         overlap_size = target_len - 1
                         try:
-                            with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                            with _open_regular_text(filepath) as f:
                                 chunk_size = 65536
                                 carry = ""
                                 bytes_read = 0
@@ -216,14 +235,22 @@ class SpotlightSearchWorker(BaseSearchWorker):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self._process: subprocess.Popen | None = None
+        self._proc_lock = threading.Lock()
+
+    @staticmethod
+    def _terminate_process(proc: subprocess.Popen) -> None:
+        try:
+            if proc.poll() is None:
+                proc.terminate()
+        except OSError:
+            pass
 
     def cancel(self) -> None:
-        super().cancel()
-        if self._process and self._process.poll() is None:
-            try:
-                self._process.terminate()
-            except OSError:
-                pass
+        with self._proc_lock:
+            self._cancelled = True
+            proc = self._process
+        if proc is not None:
+            self._terminate_process(proc)
 
     def run(self) -> None:
         count = 0
@@ -246,6 +273,10 @@ class SpotlightSearchWorker(BaseSearchWorker):
                 self.finished_search.emit(0, False)
                 return
 
+        if self._cancelled:
+            self.finished_search.emit(0, True)
+            return
+
         query_str = build_mdfind_query(
             self.pattern,
             self.content_text,
@@ -264,27 +295,44 @@ class SpotlightSearchWorker(BaseSearchWorker):
         self.progress.emit(tr("Searching Spotlight..."))
         
         try:
-            self._process = subprocess.Popen(
+            with self._proc_lock:
+                if self._cancelled:
+                    self.finished_search.emit(0, True)
+                    return
+
+            proc = subprocess.Popen(
                 cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
                 text=True,
                 bufsize=1,
             )
-            
-            if self._process.stdout is None:
+
+            cancelled_during_start = False
+            with self._proc_lock:
+                self._process = proc
+                if self._cancelled:
+                    cancelled_during_start = True
+
+            if cancelled_during_start:
+                self._terminate_process(proc)
+                try:
+                    proc.wait(timeout=1.0)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+                self.finished_search.emit(0, True)
+                return
+
+            if proc.stdout is None:
                 self.finished_search.emit(0, self._cancelled)
                 return
 
             batch: list[str] = []
             last_emit_time = time.time()
             
-            for line in self._process.stdout:
+            for line in proc.stdout:
                 if self._cancelled:
-                    try:
-                        self._process.terminate()
-                    except OSError:
-                        pass
+                    self._terminate_process(proc)
                     break
                     
                 filepath = line.strip()
@@ -308,16 +356,25 @@ class SpotlightSearchWorker(BaseSearchWorker):
             if batch and not self._cancelled:
                 self.batch_found.emit(batch)
 
-            if self._process:
-                self._process.wait()
+            proc.wait()
         except (FileNotFoundError, OSError):
             pass
         finally:
-            if self._process and self._process.poll() is None:
-                try:
-                    self._process.kill()
-                except OSError:
-                    pass
+            with self._proc_lock:
+                proc_to_clean = self._process
+                self._process = None
+            if proc_to_clean is not None:
+                if proc_to_clean.poll() is None:
+                    try:
+                        proc_to_clean.kill()
+                    except OSError:
+                        pass
+                close_stdout = getattr(proc_to_clean.stdout, "close", None)
+                if callable(close_stdout):
+                    try:
+                        close_stdout()
+                    except OSError:
+                        pass
             
         self.finished_search.emit(count, self._cancelled)
 

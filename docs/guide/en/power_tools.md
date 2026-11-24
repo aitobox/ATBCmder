@@ -16,10 +16,10 @@ ATBCmder divides power tools and automation into six specialized functional doma
 │     Left Panel (Source / Directory A)        Right Panel (Target / Directory B)        │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │                                          │                                             │
-│  [1] Batch Multi-Rename (Ctrl+M)         │  [2] Side-by-Side File Diff (Meta+Shift+F12)│
+│  [1] Batch Multi-Rename (Cmd+M / Ctrl+M) │  [2] Side-by-Side Diff (Ctrl+Shift+F12)   │
 │      Tokens, RegEx, Counters, Preview    │      Line highlights, Hunk sync, In-place   │
 │                                          │                                             │
-│  [3] Directory Sync (Shift+F12)          │  [4] Advanced Search (Alt+F7)               │
+│  [3] Directory Sync (Shift+F12)          │  [4] Advanced Search (Cmd+F / Ctrl+F)       │
 │      Content/Date compare, Asym mirror   │      Spotlight / Deep scan ➔ Feed to Listbox│
 │                                          │                                             │
 │  [5] Semantic Command Bar (/)            │  [6] File Utilities & Security              │
@@ -34,22 +34,23 @@ ATBCmder divides power tools and automation into six specialized functional doma
 
 | Action | macOS Shortcut | Classic Commander Key | Command ID | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **Batch Multi-Rename** | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` | Opens the Batch Multi-Rename tool dialog. |
-| **Side-by-Side File Diff** | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` | Compares two selected files side by side (`Shift+F3` for `cm_CompareContents`). |
+| **Batch Multi-Rename** | `Cmd+M` / `⌘M` | `Ctrl+M` | `cm_MultiRename` | Opens the Batch Multi-Rename tool dialog. |
+| **Side-by-Side File Diff** | `Control+Shift+F12` / `⌃⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` | Compares two selected files side by side (`cm_CompareContents`). |
 | **Directory Synchronize** | `Shift+F12` / `⇧F12` | `Shift+F12` | `cm_SyncDirs` | Compares and synchronizes dual panel directories. |
 | **Advanced File Search** | `Cmd+F` / `⌘F` | `Ctrl+F` | `cm_Search` / `cm_FileSearch` | Opens the multi-filter search dialog. |
-| **Spotlight Fast Search** | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(Commands Menu)* | Initiates instant Spotlight metadata search. |
+| **Semantic Smart Filter** | `Option+F7` / `⌥F7` | `Alt+F7` | `cm_SemanticFilter` | Focuses the natural language Semantic Smart Filter bar. |
+| **Spotlight Fast Search** | Menu: Commands ➔ Spotlight Search... | — | `cm_SpotlightSearch` | Initiates instant Spotlight metadata search. |
 | **Semantic Command Input**| `/` | `/` | `cm_VisSemanticCommand` | Activates embedded natural language command bar. |
 | **Split Large File** | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` | Splits large file into numbered chunks. |
-| **Combine Split Files** | Menu: Files ➔ Combine Files | — | `cm_FileLinker` / `cm_Combine` | Reassembles `.001`, `.002` chunks into single file. |
-| **Calculate Checksum** | `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` | Computes MD5, SHA-1, SHA-256, or SHA-512 hashes. |
-| **Verify Checksum File** | Tools Menu | — | `cm_CheckSumVerify` / `cm_VerifyChecksum` | Verifies files against `.md5`, `.sha256`, or `.sfv`. |
-| **Secure Wipe (Shred)** | `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` | Securely overwrites and deletes files. |
-| **Run System Terminal** | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
+| **Combine Split Files** | Menu: File ➔ Combine Files... | — | `cm_FileLinker` / `cm_Combine` | Reassembles `.001`, `.002` chunks into single file. |
+| **Calculate Checksum** | Menu: File ➔ Calculate Checksum... | — | `cm_CalculateChecksum` / `cm_CheckSumCalc` | Computes MD5, SHA-1, SHA-256, or SHA-512 hashes. |
+| **Verify Checksum File** | Menu: File ➔ Verify Checksum... | — | `cm_VerifyChecksum` / `cm_CheckSumVerify` | Verifies files against `.md5`, `.sha256`, or `.sfv`. |
+| **Secure Wipe (Shred)** | `Option+Delete` / `⌥⌦` | `Alt+Delete` | `cm_Wipe` | Securely overwrites and deletes files. |
+| **Run System Terminal** | `Cmd+J` / `⌘J` | `Ctrl+J` | `cm_RunTerm` | Spawns macOS Terminal at current panel path. |
 
 ---
 
-## 2. Batch Multi-Rename Tool (`Ctrl+M` / `⌃M` / `cm_MultiRename`)
+## 2. Batch Multi-Rename Tool (`Cmd+M` / `⌘M` / `Ctrl+M` / `cm_MultiRename`)
 
 Renaming dozens or hundreds of files manually is tedious and error-prone. The **Batch Multi-Rename Tool** (`cm_MultiRename`, mapped to `fmultirename.pas` in the classic architecture) allows you to define flexible naming patterns, apply dynamic sequence counters, perform case conversions, and execute powerful Regular Expression (RegEx) find-and-replace rules with real-time visual safety guarantees.
 
@@ -59,7 +60,7 @@ Renaming dozens or hundreds of files manually is tedious and error-prone. The **
 ### 2.1 The Multi-Rename Workflow
 
 1. **Select Files**: In the active file panel, select the files or directories you wish to rename using `Space`, `Insert`, or wildcard selection (`+`). If nothing is selected, the item under the cursor is used.
-2. **Launch Tool**: Press **`Ctrl+M`** (`⌃M`) or choose **Files ➔ Multi-Rename Tool...** from the menu bar.
+2. **Launch Tool**: Press **`Cmd+M`** (`⌘M` / `Ctrl+M`) or choose **File ➔ Multi-Rename Tool** from the menu bar.
 3. **Configure Templates & Rules**: Enter filename/extension masks, set counter options, or define find-and-replace strings.
 4. **Inspect Live Preview**: The 3-column table (`Old Name`, `New Name`, `Directory`) updates instantly on every keystroke.
 5. **Execute**: Click **Start Rename** (or press `Enter`). ATBCmder performs the renames atomically and refreshes the file panels.
@@ -164,7 +165,7 @@ Renaming hundreds of files without previewing can result in disastrous data over
 #### Recipe A: Renaming Digital Camera Photos with Timestamps
 Transform cryptic camera names (`IMG_4092.JPG`, `IMG_4093.JPG`) into chronologically organized assets:
 
-1. Select the photo files and press **`Ctrl+M`**.
+1. Select the photo files and press **`Cmd+M`** (`⌘M` / `Ctrl+M`).
 2. Set **File Name Template** to: `Photo_[Y][M][D]_[C]`.
 3. Set **Extension Template** to: `[E]`.
 4. Set **Digits** to `3`, **Start At** to `1`.
@@ -175,14 +176,14 @@ Transform cryptic camera names (`IMG_4092.JPG`, `IMG_4093.JPG`) into chronologic
 #### Recipe B: Adding a Prefix While Preserving Name and Extension
 Prefix a batch of documents with a project code:
 
-1. Select documents and press **`Ctrl+M`**.
+1. Select documents and press **`Cmd+M`** (`⌘M` / `Ctrl+M`).
 2. In **File Name Template**, enter: `PRJ-ALPHA_[N]`.
 3. Leave **Extension Template** as `[E]`.
 4. Click **Start Rename**.
 
 ---
 
-## 3. Side-by-Side Visual File Diff (`Meta+Shift+F12` / `⌘⇧F12` / `cm_FileDiff`)
+## 3. Side-by-Side Visual File Diff (`Control+Shift+F12` / `⌃⇧F12` / `cm_FileDiff`)
 
 Detecting differences between configuration revisions, source code files, or data dumps is a daily task for power users. ATBCmder includes a built-in, side-by-side **Visual File Diff Viewer** (`DiffViewerDialog`) that eliminates the need to launch heavyweight external tools.
 
@@ -208,7 +209,7 @@ Detecting differences between configuration revisions, source code files, or dat
 
 ### 3.1 Launching File Diff
 
-- **Compare Two Selected Files**: In a single panel, select exactly two files and press **`Meta+Shift+F12`** (`⌘⇧F12`) or choose **Commands ➔ Compare by Content...**.
+- **Compare Two Selected Files**: In a single panel, select two files and press **`Control+Shift+F12`** (`⌃⇧F12` / `Meta+Shift+F12`) or choose **File ➔ Compare by Contents**.
 - **Compare Opposing Files**: Highlight a file in the Left Panel, highlight the corresponding file in the Right Panel, and trigger `cm_CompareContents`.
 - **Supported Commands**: `cm_CompareContents`, `cm_FileDiff`, and `cm_CompareByContent` all route to the side-by-side comparison engine.
 
@@ -462,7 +463,7 @@ The most transformative feature of orthodox file managers is **Feed to Listbox**
 
 ---
 
-## 6. Spotlight Integration & Semantic Command System (`/` & `Ctrl+Shift+F`)
+## 6. Spotlight Integration & Semantic Command System (`/` & `Option+F7`)
 
 Modern workflows require agile querying beyond rigid filter dialogs. ATBCmder integrates macOS Spotlight indexing directly with a **Natural Language Semantic Command System** accessible from the embedded command bar at the bottom of the main window.
 
@@ -475,7 +476,7 @@ Modern workflows require agile querying beyond rigid filter dialogs. ATBCmder in
 ### 6.1 Activating Semantic Commands
 
 - **Press `/`**: In the active file panel, simply press the slash key (`/`). ATBCmder immediately focuses the bottom command edit bar, pre-populating it with `/`.
-- **Spotlight Search Shortcut**: Press **`Ctrl+Shift+F`** (`⌃⇧F`) or `Cmd+Shift+F` to open the semantic filter interface.
+- **Semantic Filter Shortcut**: Press **`Option+F7`** (`⌥F7` / `Alt+F7` / `cm_SemanticFilter`) to activate the semantic filter interface, or use **Commands ➔ Spotlight Search...** (`cm_SpotlightSearch`) for the macOS Spotlight query dialog.
 - **Dismiss**: Press `Escape` to clear the filter and restore the standard directory listing.
 
 ---
@@ -550,7 +551,7 @@ Beyond search and batch renaming, ATBCmder integrates a suite of essential syste
 When transferring massive disk images, video archives, or virtual machine containers across storage devices with filesystem size limits (such as FAT32’s 4 GB boundary) or email attachment limits, the **File Splitter** (`SplitWorker`) divides files into numbered sequential segments:
 
 1. Select the large file in the active panel.
-2. Choose **Files ➔ Split File...** (or trigger `cm_Split`).
+2. Choose **File ➔ Split File...** (or trigger `cm_Split`).
 3. Choose the destination directory (defaults to the opposing panel).
 4. Select a standard chunk size preset or enter a custom byte size:
    - **1.44 MB**: Legacy 3.5" Floppy disk.
@@ -562,19 +563,19 @@ When transferring massive disk images, video archives, or virtual machine contai
 
 ---
 
-### 7.2 File Linker & Combiner (`cm_FileLinker` / `cm_Combine` / `Alt+F7`)
+### 7.2 File Linker & Combiner (`cm_FileLinker` / `cm_Combine`)
 
 Reassembling split file chunks into the original intact file is seamless:
 
 1. In the file panel, highlight the **first split part** (must end with extension `.001`).
-2. Choose **Files ➔ Combine Files...** (or trigger `cm_Combine`).
+2. Choose **File ➔ Combine Files...** (or trigger `cm_Combine` / `cm_FileLinker`).
 3. ATBCmder automatically detects all sequential parts (`.001`, `.002`, `.003`... up to `.999`).
 4. Select the output filename and target directory.
 5. Click **OK**. The background worker (`CombineWorker`) sequentially concatenates the parts back into an exact byte-for-byte binary replica.
 
 ---
 
-### 7.3 Cryptographic Checksums & Verification (`cm_CheckSumCalc`, `cm_CheckSumVerify`)
+### 7.3 Cryptographic Checksums & Verification (`cm_CalculateChecksum`, `cm_VerifyChecksum`)
 
 Verifying that downloaded files, disk images, or archive backups have not been corrupted or tampered with is vital for data integrity. ATBCmder includes a built-in **Checksum Calculator and Verifier** (`ChecksumDialog`).
 
@@ -593,15 +594,15 @@ Verifying that downloaded files, disk images, or archive backups have not been c
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Calculating Hashes (`cm_CheckSumCalc` / `Ctrl+X`)
+#### Calculating Hashes (`cm_CalculateChecksum` / `cm_CheckSumCalc`)
 1. Select one or more files in the panel.
-2. Choose **Files ➔ Calculate Checksum...** (or press `Ctrl+X`).
+2. Choose **File ➔ Calculate Checksum...** (no default shortcut; bind one in **Preferences ➔ Hotkeys** if desired).
 3. Select your desired algorithm: **MD5**, **SHA1**, **SHA256**, or **SHA512**.
 4. Click **Calculate**. The worker streams files through 64 KB chunks in the background without locking the interface.
 5. Click **Save to File** to export the hashes into a standard `.sha256` or `.md5` manifest file.
 
-#### Verifying Checksum Manifests (`cm_CheckSumVerify`)
-1. Choose **Files ➔ Verify Checksums...**.
+#### Verifying Checksum Manifests (`cm_VerifyChecksum` / `cm_CheckSumVerify`)
+1. Choose **File ➔ Verify Checksum...**.
 2. Select an existing checksum file (`.sha256`, `.md5`, `.sha1`, `.sha512`, or `.sfv`).
 3. ATBCmder automatically parses the manifest, locates corresponding files in the same directory, recalculates hashes on disk, and presents a color-coded status report:
    - **`OK`**: File matches checksum perfectly.
@@ -610,12 +611,12 @@ Verifying that downloaded files, disk images, or archive backups have not been c
 
 ---
 
-### 7.4 Secure File Shredding / Wipe (`cm_Wipe` / `Alt+Delete` / `⌥⌫`)
+### 7.4 Secure File Shredding / Wipe (`cm_Wipe` / `Option+Delete` / `⌥⌦`)
 
 Standard file deletion merely unlinks directory entries, leaving raw data blocks intact on disk where recovery utilities can extract them. When handling confidential keys, credentials, or proprietary source code, use **Secure Delete / Wipe** (`cm_Wipe`):
 
 1. Select the confidential files or directories.
-2. Press **`Alt+Delete`** (`⌥⌫`) or choose **File ➔ Secure Delete (Wipe)...**.
+2. Press **`Option+Delete`** (`⌥⌦` / `Alt+Delete`) or choose **File ➔ Secure Delete (Wipe)...**.
 3. Confirm the security alert prompt.
 4. **The Cryptographic Multi-Pass Shredding Sequence (`wipe_path`)**:
    - **Pass 1**: Overwrites the entire file byte length with cryptographically secure pseudo-random bytes (`os.urandom`).
@@ -627,11 +628,11 @@ Standard file deletion merely unlinks directory entries, leaving raw data blocks
 
 ---
 
-### 7.5 Embedded System Terminal (`Ctrl+J` / `⌃J` / `cm_RunTerm`)
+### 7.5 Embedded System Terminal (`Cmd+J` / `⌘J` / `Ctrl+J` / `cm_RunTerm`)
 
 While ATBCmder excels at graphical dual-panel workflows, shell access is often required for compilation, git branches, or server management:
 
-- Press **`Ctrl+J`** (`⌃J`) or choose **Commands ➔ Run Terminal**.
+- Press **`Cmd+J`** (`⌘J` / `Ctrl+J`) or choose **Commands ➔ Run Terminal**.
 - ATBCmder opens macOS **Terminal.app** (or your configured default terminal emulator) with its working directory initialized to the exact path open in the active panel—no typing `cd /Users/...` or dragging folders required.
 - **Executing Commands from the Bottom Command Bar**:
   - In standard builds, typing an external shell command in the bottom command bar opens your terminal in the active directory with the command pre-filled cleanly at the prompt.
@@ -645,11 +646,11 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 **Objective**: Strip version numbers from hundreds of asset files scattered across 50 nested subfolders.
 
 1. Open the project root in the Left Panel.
-2. Press **`Alt+F7`** to open Search.
+2. Press **`Cmd+F`** (`⌘F` / `Ctrl+F`) to open Search.
 3. In File names pattern, enter: `*_v[0-9]*.png`.
 4. Click **Start Search**. Once matching assets appear, click **Feed to listbox**.
 5. In the resulting virtual panel tab, select all files with **`Cmd+A`**.
-6. Press **`Ctrl+M`** to launch the Multi-Rename Tool.
+6. Press **`Cmd+M`** (`⌘M` / `Ctrl+M`) to launch the Multi-Rename Tool.
 7. In **Find**, enter: `_v\d+`. Enable **Use Regular Expressions (Regex)**.
 8. Leave **Replace with** empty.
 9. Verify the live preview table shows clean filenames without version suffixes.
@@ -677,11 +678,11 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 **Objective**: Calculate and store cryptographic checksums for a multi-terabyte project before moving it to cold tape or cloud glacier storage.
 
 1. Navigate to the directory containing your project deliverables.
-2. Select all items (`Cmd+A`) and press **`Ctrl+X`** (`cm_CheckSumCalc`).
+2. Select all items (`Cmd+A`) and choose **File ➔ Calculate Checksum...** (`cm_CalculateChecksum`).
 3. Set Algorithm to **SHA256**.
 4. Click **Calculate**. The streaming hash worker processes the files in the background.
 5. Click **Save to File** and name it `MANIFEST-SHA256.txt`.
-6. Whenever you retrieve the files years later, simply select `MANIFEST-SHA256.txt` and run **Verify Checksums** to guarantee zero bit rot or silent corruption.
+6. Whenever you retrieve the files years later, simply select `MANIFEST-SHA256.txt` and run **Verify Checksums** (`File ➔ Verify Checksum...`) to guarantee zero bit rot or silent corruption.
 
 ---
 
@@ -709,15 +710,15 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 
 > [!IMPORTANT]
 > **Solid-State Drive (SSD) Shredding Limitations**  
-> The Secure Wipe utility (`cm_Wipe` / `Alt+Delete`) overwrites file data with multiple passes of random and zero bytes, followed by an `fsync` call. However, modern Solid-State Drives (SSDs) utilize wear-leveling algorithms and controller-level over-provisioning that may redirect writes to alternate flash blocks. For high-security SSD disposal, combine file shredding with macOS FileVault full-disk encryption.
+> The Secure Wipe utility (`cm_Wipe` / `Option+Delete`) overwrites file data with multiple passes of random and zero bytes, followed by an `fsync` call. However, modern Solid-State Drives (SSDs) utilize wear-leveling algorithms and controller-level over-provisioning that may redirect writes to alternate flash blocks. For high-security SSD disposal, combine file shredding with macOS FileVault full-disk encryption.
 
 > [!NOTE]
 > **Spotlight Availability on Network & FAT Volumes**  
-> Fast Spotlight Search (`Ctrl+Shift+F`) relies on macOS metadata indices, which are active by default on internal APFS drives. Remote network mounts (SMB, SFTP) and external exFAT drives may not be indexed by Spotlight. If a Spotlight query returns no results on an external drive, use **Deep Scan** (`Alt+F7`) or enable recursive directory scanning.
+> Fast Spotlight Search (`cm_SpotlightSearch` via **Commands ➔ Spotlight Search...**) relies on macOS metadata indices, which are active by default on internal APFS drives. Remote network mounts (SMB, SFTP) and external exFAT drives may not be indexed by Spotlight. If a Spotlight query returns no results on an external drive, use **Deep Scan** inside Advanced Search (`Cmd+F` / `Ctrl+F`) or enable recursive directory scanning.
 
 > [!TIP]
 > **Apple Function Keys (`Fn`) Compatibility**  
-> On Apple Magic Keyboards and MacBooks, function keys (`F1`-`F12`) default to hardware actions (brightness, volume). To press `Shift+F12` or `Alt+F7`, hold the **`Fn`** key: `Fn+Shift+F12`, `Fn+Alt+F7`. Alternatively, enable **"Use F1, F2, etc. keys as standard function keys"** in macOS *System Settings ➔ Keyboard ➔ Keyboard Shortcuts ➔ Function Keys*.
+> On Apple Magic Keyboards and MacBooks, function keys (`F1`-`F12`) default to hardware actions (brightness, volume). To press `Shift+F12` (Directory Sync) or `Alt+F7` (Semantic Filter), hold the **`Fn`** key: `Fn+Shift+F12`, `Fn+Alt+F7`. Alternatively, enable **"Use F1, F2, etc. keys as standard function keys"** in macOS *System Settings ➔ Keyboard ➔ Keyboard Shortcuts ➔ Function Keys*.
 
 ---
 
@@ -725,10 +726,10 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 
 | Functional Area | Action Description | macOS Shortcut | Classic Commander Key | Command ID |
 | :--- | :--- | :--- | :--- | :--- |
-| **Multi-Rename** | Launch Batch Multi-Rename Tool | `Ctrl+M` / `⌃M` | `Ctrl+M` | `cm_MultiRename` |
+| **Multi-Rename** | Launch Batch Multi-Rename Tool | `Cmd+M` / `⌘M` | `Ctrl+M` | `cm_MultiRename` |
 | **Multi-Rename** | Execute / Start Rename | `Enter` / `⏎` | `Enter` | — |
 | **Multi-Rename** | Cancel / Close Tool | `Esc` | `Esc` | — |
-| **File Diff** | Compare Selected Files / Panes | `Meta+Shift+F12` / `⌘⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` |
+| **File Diff** | Compare Selected Files / Panes | `Control+Shift+F12` / `⌃⇧F12` | `Meta+Shift+F12` | `cm_FileDiff` / `cm_CompareFiles` |
 | **File Diff** | Jump to Next Difference | `Alt+Down` / `⌥↓` | `Ctrl+Down` | — |
 | **File Diff** | Jump to Previous Difference | `Alt+Up` / `⌥↑` | `Ctrl+Up` | — |
 | **File Diff** | Copy Hunk Left to Right | `Alt+Right` / `⌥→` / `Alt+P` | `Ctrl+Alt+Right` | — |
@@ -743,15 +744,16 @@ While ATBCmder excels at graphical dual-panel workflows, shell access is often r
 | **File Search** | Edit Result in Text Editor | `F4` / `Fn+F4` | `F4` | `cm_Edit` |
 | **File Search** | Go to File in Active Panel | `Enter` / `⏎` | `Enter` | — |
 | **File Search** | Feed Results to Virtual Panel | Click `Feed to listbox` | Click `Feed to listbox` | — *(Dialog Action)* |
-| **Spotlight & NLP**| Spotlight Fast Search | `Ctrl+Shift+F` / `⌃⇧F` | `Ctrl+Shift+F` | *(Commands Menu)* |
+| **Spotlight & NLP**| Spotlight Fast Search | Menu: Commands ➔ Spotlight Search... | — | `cm_SpotlightSearch` |
+| **Spotlight & NLP**| Semantic Smart Filter | `Option+F7` / `⌥F7` | `Alt+F7` | `cm_SemanticFilter` |
 | **Spotlight & NLP**| Activate Semantic Command Bar | `/` | `/` | `cm_VisSemanticCommand` |
 | **Spotlight & NLP**| Dismiss Semantic Filter | `Esc` | `Esc` | — |
 | **File Utilities**| Split File into Chunks | `Alt+F6` / `⌥F6` | `Alt+F6` | `cm_FileSpliter` / `cm_Split` |
-| **File Utilities**| Combine Numbered Split Chunks | Menu: Files ➔ Combine Files | — | `cm_FileLinker` / `cm_Combine` |
-| **File Utilities**| Calculate Checksum (Hash) | `Ctrl+X` / `⌃X` | `Ctrl+X` | `cm_CheckSumCalc` / `cm_CalculateChecksum` |
-| **File Utilities**| Verify Checksum Manifest File | Tools Menu | Tools Menu | `cm_CheckSumVerify` / `cm_VerifyChecksum` |
-| **File Utilities**| Secure Multi-Pass Wipe (Shred)| `Alt+Delete` / `⌥⌫` | `Alt+Delete` | `cm_Wipe` |
-| **File Utilities**| Open Native macOS Terminal | `Ctrl+J` / `⌃J` | `Ctrl+J` | `cm_RunTerm` |
+| **File Utilities**| Combine Numbered Split Chunks | Menu: File ➔ Combine Files... | — | `cm_FileLinker` / `cm_Combine` |
+| **File Utilities**| Calculate Checksum (Hash) | Menu: File ➔ Calculate Checksum... | — | `cm_CalculateChecksum` / `cm_CheckSumCalc` |
+| **File Utilities**| Verify Checksum Manifest File | Menu: File ➔ Verify Checksum... | — | `cm_VerifyChecksum` / `cm_CheckSumVerify` |
+| **File Utilities**| Secure Multi-Pass Wipe (Shred)| `Option+Delete` / `⌥⌦` | `Alt+Delete` | `cm_Wipe` |
+| **File Utilities**| Open Native macOS Terminal | `Cmd+J` / `⌘J` | `Ctrl+J` | `cm_RunTerm` |
 
 ---
 

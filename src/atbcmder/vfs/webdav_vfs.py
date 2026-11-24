@@ -8,6 +8,7 @@ import email.utils
 import functools
 import logging
 import os
+import re
 import stat
 from typing import Any, Callable, Optional
 
@@ -28,6 +29,7 @@ logger = logging.getLogger(__name__)
 def _handle_webdav_errors(func: Callable) -> Callable:
     @functools.wraps(func)
     def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
+        self.last_error = ""
         try:
             return func(self, *args, **kwargs)
         except Exception as e:
@@ -78,7 +80,7 @@ class WebDAVVFS(BaseNetworkVFS):
     def _normalize_target_path(self, path: str) -> str:
         if not path:
             return "/"
-        target = path
+        target = re.sub(r"/+", "/", path)
         if self._remote_root and (target == self._remote_root or target.startswith(self._remote_root + '/')):
             target = target[len(self._remote_root):] or '/'
         if not target.startswith("/"):
@@ -110,6 +112,8 @@ class WebDAVVFS(BaseNetworkVFS):
 
         self._client = Client(options)
         self._client.verify = self._verify_ssl
+        if hasattr(self._client, "session") and self._client.session is not None:
+            self._client.session.verify = self._verify_ssl
         if not self._verify_ssl:
             logger.warning("WebDAV: TLS certificate verification is disabled for %s", webdav_hostname)
 
@@ -153,7 +157,9 @@ class WebDAVVFS(BaseNetworkVFS):
 
         rel_path = info.get("path", "")
         if rel_path.startswith("/"):
-            if self._remote_root and not rel_path.startswith(self._remote_root):
+            if self._remote_root and not (
+                rel_path == self._remote_root or rel_path.startswith(self._remote_root + "/")
+            ):
                 full_entry_path = self._remote_root.rstrip("/") + rel_path
             else:
                 full_entry_path = rel_path
@@ -165,7 +171,7 @@ class WebDAVVFS(BaseNetworkVFS):
             full_entry_path += "/"
 
         return RemoteEntry(
-            name=name or os.path.basename(full_entry_path.rstrip("/")),
+            name=name or os.path.basename(full_entry_path.rstrip("/")) or ("/" if full_entry_path == "/" else ""),
             path=full_entry_path,
             is_dir=isdir,
             size=size,
@@ -189,8 +195,12 @@ class WebDAVVFS(BaseNetworkVFS):
 
         for item in items:
             item_path = item.get("path", "")
-            if item_path.rstrip("/") == target_norm or item_path.rstrip("/") == self._remote_root.rstrip("/"):
-                continue
+            if item_path:
+                item_norm = self._normalize_target_path(item_path).rstrip("/")
+                if item_norm == target_norm or (
+                    self._remote_root and item_path.rstrip("/") == self._remote_root.rstrip("/")
+                ):
+                    continue
 
             entry = self._dict_to_entry(path or self._remote_root or "/", item)
             if entry.name and entry.name not in (".", ".."):
@@ -227,7 +237,11 @@ class WebDAVVFS(BaseNetworkVFS):
             ):
                 url = self._client.get_url(target.lstrip("/"))
                 resp = self._client.session.request(
-                    "GET", url, stream=True, timeout=self.CONNECT_TIMEOUT
+                    "GET",
+                    url,
+                    stream=True,
+                    timeout=self.CONNECT_TIMEOUT,
+                    verify=self._verify_ssl,
                 )
                 try:
                     if hasattr(resp, "status_code") and isinstance(resp.status_code, int) and resp.status_code >= 400:
@@ -321,7 +335,11 @@ class WebDAVVFS(BaseNetworkVFS):
                 body = _ProgressBody()
                 try:
                     resp = self._client.session.request(
-                        "PUT", url, data=body, timeout=self.CONNECT_TIMEOUT
+                        "PUT",
+                        url,
+                        data=body,
+                        timeout=self.CONNECT_TIMEOUT,
+                        verify=self._verify_ssl,
                     )
                 finally:
                     body.close()

@@ -58,6 +58,13 @@ class NetworkTransferWorker(BaseTransferWorker):
             if not Config().get("operations", "confirm_overwrite", default=True):
                 self._options.conflict_file = ConflictMode.OVERWRITE
 
+        self._skipped_count = 0
+        self._source_scan_cache: dict[tuple[int, str], tuple[int, int]] = {}
+        self._always_overwrite = (
+            self._overwrite or self._options.conflict_file == ConflictMode.OVERWRITE
+        )
+        self._always_skip = self._options.conflict_file == ConflictMode.SKIP
+
     def cancel(self) -> None:
         self._cancelled = True
         self._mutex.lock()
@@ -135,6 +142,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 if not vfs:
                     continue
                 f, b = self._scan_vfs_recursive(vfs, vfs_path)
+                self._source_scan_cache[(id(vfs), vfs_path)] = (f, b)
                 total_files += f
                 total_bytes += b
             else:
@@ -143,6 +151,12 @@ class NetworkTransferWorker(BaseTransferWorker):
                 total_bytes += b
 
         return total_files, total_bytes
+
+    def _record_skip(self, files: int = 1, bytes_count: int = 0) -> None:
+        """Track a skipped item separately and shrink remaining progress totals."""
+        self._skipped_count += files
+        self._total_files = max(self._files_copied, self._total_files - files)
+        self._total_bytes = max(self._bytes_copied, self._total_bytes - max(0, bytes_count))
 
     def _scan_local_recursive(self, path: str) -> tuple[int, int]:
         total_files = 0
@@ -417,11 +431,15 @@ class NetworkTransferWorker(BaseTransferWorker):
         self._paused = False
         self._bytes_copied = 0
         self._files_copied = 0
+        self._skipped_count = 0
+        self._source_scan_cache = {}
         self._total_paused_time = 0.0
         self._start_time = time.time()
 
-        self._always_overwrite = self._overwrite or not Config().get("operations", "confirm_overwrite", default=True)
-        self._always_skip = False
+        self._always_overwrite = (
+            self._overwrite or self._options.conflict_file == ConflictMode.OVERWRITE
+        )
+        self._always_skip = self._options.conflict_file == ConflictMode.SKIP
         self._errors = []
 
         self._total_files, self._total_bytes = self._scan_sources()
@@ -504,8 +522,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                 msg += f"\n... and {len(self._errors) - 10} more errors"
             self.finished.emit(False, msg)
         else:
-            op = "Moved" if self._move else "Copied"
-            self.finished.emit(True, f"{op} {self._files_copied} item(s)")
+            op = tr("Moved") if self._move else tr("Copied")
+            self.finished.emit(True, safe_tr("%s %d item(s)", op, self._files_copied))
 
     def _copy_file_chunked(self, src: str, dest: str) -> bool:
         dest_parent = os.path.dirname(dest)
@@ -567,35 +585,36 @@ class NetworkTransferWorker(BaseTransferWorker):
                 return
         self._copy_or_move_local_recursive(src, dest, self._move)
 
-    def _copy_or_move_local_recursive(self, src: str, dest: str, is_move: bool) -> None:
+    def _copy_or_move_local_recursive(self, src: str, dest: str, is_move: bool) -> bool:
+        """Copy or move one local entry; True only when it transferred completely."""
         if self._check_pause_and_cancel():
-            return
+            return False
 
         if os.path.islink(src):
             if os.path.lexists(dest):
                 res, new_dest = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
-                    return
+                    return False
                 if res == "skip":
-                    self._files_copied += 1
                     try:
-                        self._bytes_copied += os.lstat(src).st_size
+                        sz = os.lstat(src).st_size
                     except OSError:
-                        pass
-                    return
+                        sz = 0
+                    self._record_skip(1, sz)
+                    return False
                 if res == "new":
                     dest = new_dest
                 # overwrite: never delete a real directory to make room for a link.
                 elif os.path.isdir(dest) and not os.path.islink(dest):
                     self._errors.append(safe_tr("Cannot replace directory '%s' with a symbolic link", dest))
-                    return
+                    return False
                 else:
                     try:
                         os.unlink(dest)
                     except OSError as e:
                         self._errors.append(f"{dest}: {e}")
-                        return
+                        return False
 
             try:
                 link_target = os.readlink(src)
@@ -609,42 +628,51 @@ class NetworkTransferWorker(BaseTransferWorker):
                     self._emit_detailed_progress(src)
                     if is_move:
                         os.unlink(src)
+                    return True
+                return False
             except OSError as e:
                 self._errors.append(f"{src}: {e}")
+                return False
 
         elif os.path.isdir(src):
             try:
                 os.makedirs(dest, exist_ok=True)
             except OSError as e:
                 self._errors.append(f"{dest}: {e}")
-                return
+                return False
 
             try:
                 entries = list(os.scandir(src))
             except OSError as e:
                 self._errors.append(f"{src}: {e}")
-                return
+                return False
 
+            complete = True
             for entry in entries:
                 if self._check_pause_and_cancel():
-                    return
+                    return False
                 child_dest = os.path.join(dest, entry.name)
-                self._copy_or_move_local_recursive(entry.path, child_dest, is_move)
+                if not self._copy_or_move_local_recursive(entry.path, child_dest, is_move):
+                    complete = False
 
-            if is_move and not self._cancelled:
+            if self._cancelled:
+                return False
+            if is_move and complete:
                 try:
                     os.rmdir(src)
-                except OSError:
-                    pass
+                except OSError as e:
+                    self._errors.append(safe_tr("Cannot remove directory '%s': %s", src, e))
+                    return False
+            return complete
         else:
             try:
                 st = os.lstat(src)
             except OSError as e:
                 self._errors.append(f"{src}: {e}")
-                return
+                return False
             if not stat.S_ISREG(st.st_mode):
                 self._errors.append(safe_tr("Skipped special file: %s", src))
-                return
+                return False
             if os.path.lexists(dest):
                 try:
                     same_file = os.path.samefile(src, dest)
@@ -652,21 +680,19 @@ class NetworkTransferWorker(BaseTransferWorker):
                     same_file = False
                 if same_file:
                     self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src))
-                    return
+                    return False
                 if os.path.isdir(dest) and not os.path.islink(dest):
                     self._errors.append(
                         safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
                     )
-                    return
+                    return False
                 res, new_dest = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
-                    return
+                    return False
                 if res == "skip":
-                    f, b = self._scan_local_recursive(src)
-                    self._files_copied += f
-                    self._bytes_copied += b
-                    return
+                    self._record_skip(1, st.st_size)
+                    return False
                 dest = new_dest
                 # overwrite: os.rename() and the staged chunked copy below both
                 # replace the destination atomically, so it is not deleted up front.
@@ -682,7 +708,8 @@ class NetworkTransferWorker(BaseTransferWorker):
                         except OSError:
                             pass
                         self._emit_detailed_progress(src)
-                    return
+                        return True
+                    return False
                 except OSError:
                     pass  # fallback to chunked copy and unlink
 
@@ -695,6 +722,9 @@ class NetworkTransferWorker(BaseTransferWorker):
                         os.unlink(src)
                     except OSError as e:
                         self._errors.append(f"{src}: {e}")
+                        return False
+                return True
+            return False
 
     def _transfer_vfs_to_local(
         self,
@@ -769,8 +799,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self.cancel()
                 return False
             if res == "skip":
-                self._files_copied += 1
-                self._bytes_copied += max(0, stat_info.size)
+                self._record_skip(1, max(0, stat_info.size))
                 return False
             if res == "new":
                 dest = new_dest
@@ -1017,11 +1046,11 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self.cancel()
                 return False
             if res == "skip":
-                self._files_copied += 1
                 try:
-                    self._bytes_copied += os.path.getsize(src)
+                    sz = os.path.getsize(src)
                 except OSError:
-                    pass
+                    sz = 0
+                self._record_skip(1, sz)
                 return False
             if res == "new":
                 dest_path = new_dest
@@ -1104,6 +1133,7 @@ class NetworkTransferWorker(BaseTransferWorker):
     def _move_within_vfs(self, vfs: BaseNetworkVFS, src_path: str, dest_path: str) -> None:
         """Move by server-side rename; an overwritten target is deleted only afterwards."""
         aside: str | None = None
+        src_stat: RemoteEntry | None = None
         dst_stat = vfs.stat(dest_path)
         if dst_stat is not None:
             src_stat = vfs.stat(src_path)
@@ -1125,9 +1155,14 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self.cancel()
                 return
             if res == "skip":
-                f, b = self._scan_vfs_recursive(vfs, src_path)
-                self._files_copied += f
-                self._bytes_copied += b
+                cached = self._source_scan_cache.get((id(vfs), src_path))
+                if cached is not None:
+                    f, b = cached
+                elif not src_is_dir:
+                    f, b = 1, max(0, src_stat.size)
+                else:
+                    f, b = self._scan_vfs_recursive(vfs, src_path)
+                self._record_skip(f, b)
                 return
             if res == "new":
                 dest_path = new_dest
@@ -1163,7 +1198,16 @@ class NetworkTransferWorker(BaseTransferWorker):
         if aside is not None and not self._remove_vfs_recursive(vfs, aside):
             self._errors.append(safe_tr("The replaced item '%s' could not be removed and was kept as '%s'", dest_path, aside))
         if not self._cancelled:
-            f, b = self._scan_vfs_recursive(vfs, dest_path)
+            cached = self._source_scan_cache.get((id(vfs), src_path))
+            if cached is not None:
+                f, b = cached
+            elif src_stat is not None:
+                f = 1
+                b = 0 if (src_stat.is_dir and not src_stat.is_link) else max(0, src_stat.size)
+            else:
+                st = vfs.stat(dest_path)
+                f = 1
+                b = max(0, st.size) if (st and not st.is_dir) else 0
             self._files_copied += f
             self._bytes_copied += b
             self._emit_detailed_progress(src_path)
@@ -1234,8 +1278,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 self.cancel()
                 return False
             if res == "skip":
-                self._files_copied += 1
-                self._bytes_copied += max(0, stat_info.size)
+                self._record_skip(1, max(0, stat_info.size))
                 return False
             if res == "new":
                 dest_path = new_dest

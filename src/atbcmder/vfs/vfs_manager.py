@@ -121,6 +121,11 @@ try:
         if hasattr(self, 'ftp') and self.ftp is not None:
             enc = getattr(self, "_custom_encoding", None) or 'latin-1'
             self.ftp.encoding = enc
+            if hasattr(self.ftp, "sock") and self.ftp.sock:
+                try:
+                    self.ftp.file = self.ftp.sock.makefile("r", encoding=enc)
+                except Exception:
+                    pass  # control socket may not be open yet; next connect re-creates it
             if hasattr(self, "_custom_passive"):
                 try:
                     self.ftp.set_pasv(bool(self._custom_passive))
@@ -772,9 +777,13 @@ class VFSManager:
                     if clean_path.endswith("/") and not local_target.endswith("/"):
                         local_target += "/"
                     return self._local_fs, local_target
+                except ValueError:
+                    raise
                 except Exception as ex:
-                    import logging
-                    logging.getLogger(__name__).warning("Failed to resolve Samba local path: %s", ex)
+                    logger.warning("Failed to resolve Samba local path: %s", ex)
+                    raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {ex}") from ex
+            err = getattr(VFSSessionCache, "last_error", "") or (getattr(driver, "last_error", "") if driver else "")
+            raise ConnectionError(f"Failed to connect to smb ({vfs_uri}): {err}")
 
         if scheme in ("gdrive", "dropbox"):
             from atbcmder.vfs.session_cache import VFSSessionCache
@@ -812,6 +821,10 @@ class VFSManager:
             # fsspec's own FTPS skips certificate checks; use the hardened one.
             from atbcmder.vfs.ftps_fsspec import ATBFTPSFileSystem
             fs_kwargs.pop("tls", None)
+            if custom_encoding:
+                fs_kwargs["encoding"] = custom_encoding
+            if custom_passive is not None:
+                fs_kwargs["passive_mode"] = bool(custom_passive)
             fs = ATBFTPSFileSystem(verify_ssl=bool(verify_ssl), **fs_kwargs)
         else:
             # Create fsspec filesystem instance
@@ -821,6 +834,11 @@ class VFSManager:
                 fs._custom_encoding = custom_encoding
                 if hasattr(fs, "ftp") and fs.ftp is not None:
                     fs.ftp.encoding = custom_encoding
+                    if hasattr(fs.ftp, "sock") and fs.ftp.sock:
+                        try:
+                            fs.ftp.file = fs.ftp.sock.makefile("r", encoding=custom_encoding)
+                        except Exception:
+                            pass  # control socket may not be open; next connect re-creates it
             if custom_passive is not None:
                 fs._custom_passive = custom_passive
                 if hasattr(fs, "ftp") and fs.ftp is not None:

@@ -11,11 +11,14 @@ Security: SSH host key verification follows TOFU (Trust On First Use) model.
 
 from __future__ import annotations
 
+import errno
+import functools
 import hashlib
 import logging
 import os
 import stat
 import posixpath
+import threading
 from typing import Optional, Callable, Any, TypeVar, cast
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
@@ -25,6 +28,24 @@ from atbcmder.core.i18n import safe_tr, tr
 logger = logging.getLogger(__name__)
 
 F = TypeVar('F', bound=Callable[..., Any])
+
+_KNOWN_HOSTS_LOCK = threading.Lock()
+_BRIDGE_LOCK = threading.Lock()
+
+_TRANSPORT_ERRNOS = frozenset({
+    errno.EBADF,
+    errno.ECONNABORTED,
+    errno.ECONNREFUSED,
+    errno.ECONNRESET,
+    errno.EHOSTDOWN,
+    errno.EHOSTUNREACH,
+    errno.ENETDOWN,
+    errno.ENETRESET,
+    errno.ENETUNREACH,
+    errno.EPIPE,
+    errno.ESHUTDOWN,
+    errno.ETIMEDOUT,
+})
 
 # Callback type: (hostname: str, fingerprint_sha256: str, key_type: str) -> bool
 # Return True to accept and persist the key, False to reject.
@@ -50,8 +71,6 @@ def get_ui_host_key_callback() -> HostKeyCallback:
     """
     global _ui_host_key_bridge
     try:
-        import os
-        import threading
         from PySide6.QtCore import QObject, Qt, QThread, Signal
         from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -59,61 +78,62 @@ def get_ui_host_key_callback() -> HostKeyCallback:
         if app is None or os.environ.get("PYTEST_CURRENT_TEST"):
             return _default_host_key_callback
 
-        if _ui_host_key_bridge is None:
-            class _HostKeyBridge(QObject):
-                # Carries a per-call request dict so concurrent prompts from
-                # several worker threads never read each other's answer.
-                confirm_signal = Signal(object)
+        with _BRIDGE_LOCK:
+            if _ui_host_key_bridge is None:
+                class _HostKeyBridge(QObject):
+                    # Carries a per-call request dict so concurrent prompts from
+                    # several worker threads never read each other's answer.
+                    confirm_signal = Signal(object)
 
-                def __init__(self) -> None:
-                    super().__init__()
-                    self.moveToThread(app.thread())
-                    self.confirm_signal.connect(
-                        self._on_confirm_main,
-                        Qt.ConnectionType.BlockingQueuedConnection,
-                    )
-
-                def _PromptDialog(self, hostname: str, fingerprint: str, key_type: str) -> bool:
-                    msg = tr(
-                        "The authenticity of host '{host}' cannot be established.\n\n"
-                        "Key type: {key_type}\n"
-                        "Fingerprint: {fp}\n\n"
-                        "Do you want to connect and trust this host?\n"
-                        "The key will be saved to ~/.ssh/known_hosts."
-                    ).format(host=hostname, key_type=key_type, fp=fingerprint)
-                    parent = QApplication.activeWindow()
-                    ret = QMessageBox.question(
-                        parent,
-                        tr("Unknown SSH Host Key"),
-                        msg,
-                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                        QMessageBox.StandardButton.No,
-                    )
-                    return ret == QMessageBox.StandardButton.Yes
-
-                def _on_confirm_main(self, request: dict[str, Any]) -> None:
-                    try:
-                        request["decision"] = self._PromptDialog(
-                            request["hostname"], request["fingerprint"], request["key_type"]
+                    def __init__(self) -> None:
+                        super().__init__()
+                        self.moveToThread(app.thread())
+                        self.confirm_signal.connect(
+                            self._on_confirm_main,
+                            Qt.ConnectionType.BlockingQueuedConnection,
                         )
-                    finally:
-                        request["event"].set()
 
-                def ask(self, hostname: str, fingerprint: str, key_type: str) -> bool:
-                    if QThread.currentThread() == app.thread():
-                        return self._PromptDialog(hostname, fingerprint, key_type)
-                    request: dict[str, Any] = {
-                        "hostname": hostname,
-                        "fingerprint": fingerprint,
-                        "key_type": key_type,
-                        "decision": False,
-                        "event": threading.Event(),
-                    }
-                    self.confirm_signal.emit(request)
-                    request["event"].wait(timeout=300)
-                    return bool(request["decision"])
+                    def _PromptDialog(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+                        msg = tr(
+                            "The authenticity of host '{host}' cannot be established.\n\n"
+                            "Key type: {key_type}\n"
+                            "Fingerprint: {fp}\n\n"
+                            "Do you want to connect and trust this host?\n"
+                            "The key will be saved to ~/.ssh/known_hosts."
+                        ).format(host=hostname, key_type=key_type, fp=fingerprint)
+                        parent = QApplication.activeWindow()
+                        ret = QMessageBox.question(
+                            parent,
+                            tr("Unknown SSH Host Key"),
+                            msg,
+                            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                            QMessageBox.StandardButton.No,
+                        )
+                        return ret == QMessageBox.StandardButton.Yes
 
-            _ui_host_key_bridge = _HostKeyBridge()
+                    def _on_confirm_main(self, request: dict[str, Any]) -> None:
+                        try:
+                            request["decision"] = self._PromptDialog(
+                                request["hostname"], request["fingerprint"], request["key_type"]
+                            )
+                        finally:
+                            request["event"].set()
+
+                    def ask(self, hostname: str, fingerprint: str, key_type: str) -> bool:
+                        if QThread.currentThread() == app.thread():
+                            return self._PromptDialog(hostname, fingerprint, key_type)
+                        request: dict[str, Any] = {
+                            "hostname": hostname,
+                            "fingerprint": fingerprint,
+                            "key_type": key_type,
+                            "decision": False,
+                            "event": threading.Event(),
+                        }
+                        self.confirm_signal.emit(request)
+                        request["event"].wait(timeout=300)
+                        return bool(request["decision"])
+
+                _ui_host_key_bridge = _HostKeyBridge()
 
         return _ui_host_key_bridge.ask
     except Exception:
@@ -174,25 +194,26 @@ class _ATBHostKeyPolicy:
         # Persist accepted key to ~/.ssh/known_hosts (OpenSSH-compatible)
         known_hosts = _known_hosts_path()
         try:
-            os.makedirs(os.path.dirname(known_hosts), mode=0o700, exist_ok=True)
-            # Check if the key is already in the file (race-condition guard)
-            existing_keys: set[str] = set()
-            needs_newline = False
-            if os.path.isfile(known_hosts):
-                with open(known_hosts, "r", encoding="utf-8", errors="replace") as fh:
-                    content = fh.read()
-                existing_keys = {line.strip() for line in content.splitlines()}
-                needs_newline = bool(content) and not content.endswith("\n")
+            with _KNOWN_HOSTS_LOCK:
+                os.makedirs(os.path.dirname(known_hosts), mode=0o700, exist_ok=True)
+                # Check if the key is already in the file (race-condition guard)
+                existing_keys: set[str] = set()
+                needs_newline = False
+                if os.path.isfile(known_hosts):
+                    with open(known_hosts, "r", encoding="utf-8", errors="replace") as fh:
+                        content = fh.read()
+                    existing_keys = {line.strip() for line in content.splitlines()}
+                    needs_newline = bool(content) and not content.endswith("\n")
 
-            # Build the known_hosts line: "<hostname> <key-type> <base64-key>"
-            import base64 as _b64
-            key_b64 = _b64.b64encode(key.asbytes()).decode()
-            new_line = f"{hostname} {key_type} {key_b64}"
-            if new_line not in existing_keys:
-                with open(known_hosts, "a", encoding="utf-8") as fh:
-                    # Never glue the new entry onto an unterminated last line.
-                    fh.write(("\n" if needs_newline else "") + new_line + "\n")
-            logger.info("Saved host key for %s to %s", hostname, known_hosts)
+                # Build the known_hosts line: "<hostname> <key-type> <base64-key>"
+                import base64 as _b64
+                key_b64 = _b64.b64encode(key.asbytes()).decode()
+                new_line = f"{hostname} {key_type} {key_b64}"
+                if new_line not in existing_keys:
+                    with open(known_hosts, "a", encoding="utf-8") as fh:
+                        # Never glue the new entry onto an unterminated last line.
+                        fh.write(("\n" if needs_newline else "") + new_line + "\n")
+                logger.info("Saved host key for %s to %s", hostname, known_hosts)
         except OSError as exc:
             # Persistence failure is non-fatal: key accepted for this session only.
             logger.warning("Could not save host key to %s: %s", known_hosts, exc)
@@ -201,17 +222,42 @@ class _ATBHostKeyPolicy:
         client.get_host_keys().add(hostname, key_type, key)
 
 
+def _is_transport_error(self_obj: Any, exc: BaseException) -> bool:
+    """True when *exc* reflects a broken SSH/SFTP transport rather than a file error."""
+    import paramiko
+
+    if isinstance(
+        exc,
+        (paramiko.SSHException, paramiko.SFTPError, EOFError, ConnectionError, TimeoutError),
+    ):
+        return True
+    if isinstance(exc, OSError) and exc.errno in _TRANSPORT_ERRNOS:
+        return True
+    ssh = getattr(self_obj, "_ssh", None)
+    if ssh is not None:
+        try:
+            transport = ssh.get_transport()
+            if transport is not None and not transport.is_active():
+                return True
+        except Exception:
+            return True
+    return False
+
+
 def _handle_sftp_errors(func: F) -> F:
-    def wrapper(self, *args, **kwargs):
+    @functools.wraps(func)
+    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
         import paramiko
         if not self._sftp:
             return False
+        self.last_error = ""
         try:
             return func(self, *args, **kwargs)
-        except (IOError, OSError, EOFError, paramiko.SSHException) as e:
+        except (IOError, OSError, EOFError, paramiko.SSHException, paramiko.SFTPError) as e:
             logger.error("SFTP error in %s: %s", func.__name__, e)
             self.last_error = str(e)
-            self._connected = False
+            if _is_transport_error(self, e):
+                self._connected = False
             return False
     return cast(F, wrapper)
 
@@ -270,11 +316,12 @@ class SFTPVFS(BaseNetworkVFS):
                 logger.debug("Could not load system SSH host keys", exc_info=True)
             # Also load the user known_hosts file (may differ from system-wide one)
             kh = _known_hosts_path()
-            if os.path.isfile(kh):
-                try:
-                    self._ssh.load_host_keys(kh)
-                except Exception as exc:
-                    logger.warning("Could not load %s: %s", kh, exc)
+            with _KNOWN_HOSTS_LOCK:
+                if os.path.isfile(kh):
+                    try:
+                        self._ssh.load_host_keys(kh)
+                    except Exception as exc:
+                        logger.warning("Could not load %s: %s", kh, exc)
 
             # SECURITY: Use our TOFU policy instead of WarningPolicy /
             # AutoAddPolicy.  Unknown keys are never silently accepted; the
@@ -338,7 +385,12 @@ class SFTPVFS(BaseNetworkVFS):
         mode = attr.st_mode if attr.st_mode is not None else 0
 
         name = attr.filename or ""
-        full = f"{base_path.rstrip('/')}/{name}" if name else base_path
+        if name == "/":
+            full = "/"
+        elif name:
+            full = f"{base_path.rstrip('/')}/{name}"
+        else:
+            full = base_path
 
         return RemoteEntry(
             name=name,
@@ -352,6 +404,7 @@ class SFTPVFS(BaseNetworkVFS):
 
     def listdir(self, path: str = "") -> list[RemoteEntry]:
         import paramiko
+        self.last_error = ""
         if not self._sftp:
             return []
         remote = path or self._url.path
@@ -372,9 +425,10 @@ class SFTPVFS(BaseNetworkVFS):
 
     def stat(self, path: str) -> Optional[RemoteEntry]:
         import paramiko
+        self.last_error = ""
         if not self._sftp:
             return None
-        path = posixpath.normpath(path)
+        path = posixpath.normpath(path or "/")
         try:
             # lstat: a symbolic link is reported as a link (never as its target),
             # so recursive transfers and deletes cannot follow it.

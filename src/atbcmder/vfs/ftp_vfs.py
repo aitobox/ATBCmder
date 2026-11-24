@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import datetime
 import ftplib
+import functools
 import logging
 import os
 from typing import Optional, Callable, Any, TypeVar, cast
@@ -18,6 +19,7 @@ logger = logging.getLogger(__name__)
 F = TypeVar('F', bound=Callable[..., Any])
 
 def _handle_ftp_errors(func: F) -> F:
+    @functools.wraps(func)
     def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
         self.last_error = ""
         if not self._ensure_connected():
@@ -170,8 +172,13 @@ class FTPVFS(BaseNetworkVFS):
             for name, facts in items:
                 if name in (".", ".."):
                     continue
-                is_dir = facts.get("type") in ("dir", "cdir", "pdir")
-                size = int(facts.get("size", -1)) if not is_dir else -1
+                ftype = str(facts.get("type") or "").lower()
+                is_dir = ftype in ("dir", "cdir", "pdir")
+                is_link = "slink" in ftype or "symlink" in ftype
+                try:
+                    size = int(facts.get("size", -1)) if not is_dir else -1
+                except (ValueError, TypeError):
+                    size = -1
 
                 mtime = 0.0
                 mod_str = facts.get("modify")
@@ -188,6 +195,7 @@ class FTPVFS(BaseNetworkVFS):
                     name=name,
                     path=full,
                     is_dir=is_dir,
+                    is_link=is_link,
                     size=size,
                     mtime=mtime
                 ))
@@ -213,6 +221,10 @@ class FTPVFS(BaseNetworkVFS):
                 self.close()
                 if not self._ensure_connected():
                     break
+            except ftplib.error_perm as e:
+                logger.error("FTP LIST error for %s with encoding %s: %s", remote, enc, e)
+                self.last_error = str(e)
+                break
             except Exception as e:
                 logger.error("FTP LIST error for %s with encoding %s: %s", remote, enc, e)
                 self.last_error = str(e)
@@ -227,12 +239,15 @@ class FTPVFS(BaseNetworkVFS):
 
     def _parse_list_line(self, line: str, base_path: str) -> Optional[RemoteEntry]:
         """Parse a single LIST output line (Unix-style or DOS-style)."""
+        line = line.rstrip("\r\n")
         parts = line.split(None, 8)
-        if len(parts) >= 9 and parts[0][0] in ("d", "-", "l"):
+        if len(parts) >= 9 and parts[0] and parts[0][0] in ("d", "-", "l"):
             perms = parts[0]
             name = parts[8]
             is_dir = perms.startswith("d")
             is_link = perms.startswith("l")
+            if is_link and " -> " in name:
+                name = name.split(" -> ", 1)[0]
             size_str = parts[4]
             try:
                 size = int(size_str)
@@ -250,6 +265,8 @@ class FTPVFS(BaseNetworkVFS):
                 size = -1
         else:
             return None
+        if not name:
+            return None
         full = f"{base_path.rstrip('/')}/{name}"
         return RemoteEntry(
             name=name,
@@ -264,11 +281,14 @@ class FTPVFS(BaseNetworkVFS):
     def stat(self, path: str) -> Optional[RemoteEntry]:
         if not self._ftp:
             return None
-        name = path.rsplit("/", 1)[-1] if "/" in path else path
-        
+        norm = path.rstrip("/")
+        if not norm:
+            return RemoteEntry(name="/", path="/", is_dir=True, size=-1, mtime=0.0)
+        name = norm.rsplit("/", 1)[-1] if "/" in norm else norm
+
         # Try MLST first
         try:
-            res = self._ftp.sendcmd(f"MLST {path}")
+            res = self._ftp.sendcmd(f"MLST {norm}")
             for line in res.split('\n'):
                 if line.startswith(' '):
                     line = line.strip()
@@ -279,9 +299,14 @@ class FTPVFS(BaseNetworkVFS):
                             if '=' in part:
                                 k, v = part.split('=', 1)
                                 facts[k.lower()] = v
-                        
-                        is_dir = facts.get("type") in ("dir", "cdir", "pdir")
-                        size = int(facts.get("size", -1)) if not is_dir else -1
+
+                        ftype = str(facts.get("type") or "").lower()
+                        is_dir = ftype in ("dir", "cdir", "pdir")
+                        is_link = "slink" in ftype or "symlink" in ftype
+                        try:
+                            size = int(facts.get("size", -1)) if not is_dir else -1
+                        except (ValueError, TypeError):
+                            size = -1
                         mtime = 0.0
                         mod_str = facts.get("modify")
                         if mod_str and len(mod_str) >= 14:
@@ -291,18 +316,19 @@ class FTPVFS(BaseNetworkVFS):
                                 mtime = dt.timestamp()
                             except ValueError:
                                 pass
-                        
+
                         return RemoteEntry(
                             name=name,
-                            path=path,
+                            path=norm,
                             is_dir=is_dir,
+                            is_link=is_link,
                             size=size,
                             mtime=mtime
                         )
         except ftplib.all_errors:
             pass
 
-        parent = path.rsplit("/", 1)[0] if "/" in path else ""
+        parent = norm.rsplit("/", 1)[0] if "/" in norm else ""
         if not parent:
             parent = "/"
         entries = self.listdir(parent)
@@ -310,6 +336,67 @@ class FTPVFS(BaseNetworkVFS):
             if e.name == name:
                 return e
         return None
+
+    def _run_transfer_with_encoding_retry(
+        self,
+        remote_path: str,
+        attempt_fn: Callable[[], None],
+        *,
+        on_cancel: Optional[Callable[[], None]] = None,
+    ) -> bool:
+        """Execute a file transfer command, retrying encodings only when needed.
+
+        Avoids tearing down and reconnecting 4x on protocol 5xx errors where the
+        encoded command bytes do not change (e.g. ASCII paths).
+        """
+        orig_encoding = self._encoding or "utf-8"
+        encs = [orig_encoding, "gbk", "utf-8", "gb18030", "latin-1"]
+        seen: set[str] = set()
+        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
+
+        perm_failed_bytes: set[bytes] = set()
+        last_exc: Exception | None = None
+        for enc in enc_list:
+            try:
+                encoded_path = remote_path.encode(enc)
+            except (UnicodeEncodeError, LookupError) as ue:
+                last_exc = ue
+                continue
+            if encoded_path in perm_failed_bytes:
+                continue
+
+            try:
+                self._set_encoding(enc)
+                attempt_fn()
+                return True
+            except VFSTransferCancelledError:
+                self.last_error = "Cancelled"
+                self.close()
+                if on_cancel:
+                    on_cancel()
+                return False
+            except UnicodeError as exc:
+                last_exc = exc
+                logger.debug("FTP transfer retry after UnicodeError (%s) for %s: %s", enc, remote_path, exc)
+                if not isinstance(exc, UnicodeEncodeError):
+                    self.close()
+                    if not self._ensure_connected():
+                        break
+            except ftplib.error_perm as exc:
+                last_exc = exc
+                perm_failed_bytes.add(encoded_path)
+                if remote_path.isascii() or str(exc).startswith("530"):
+                    break
+                logger.debug("FTP transfer retry with encoding %s after 5xx for %s: %s", enc, remote_path, exc)
+            except Exception as exc:
+                last_exc = exc
+                break
+
+        if self._ftp is not None and self._encoding != orig_encoding:
+            self._set_encoding(orig_encoding)
+        if last_exc:
+            self.last_error = str(last_exc)
+        return False
 
     @_handle_ftp_errors
     def download(
@@ -320,16 +407,19 @@ class FTPVFS(BaseNetworkVFS):
     ) -> bool:
         if not self._ftp:
             return False
-        encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
-        seen = set()
-        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
 
-        last_exc: Exception | None = None
-        for enc in enc_list:
-            try:
-                self._set_encoding(enc)
-                transferred = 0
+        def _cleanup_local() -> None:
+            if os.path.exists(local_path):
+                try:
+                    os.unlink(local_path)
+                except OSError:
+                    pass
 
+        def _attempt() -> None:
+            if not self._ftp:
+                raise ftplib.error_temp("Not connected")
+            transferred = 0
+            with open(local_path, "wb") as f:
                 def _write_chunk(data: bytes) -> None:
                     nonlocal transferred
                     f.write(data)
@@ -337,35 +427,14 @@ class FTPVFS(BaseNetworkVFS):
                     if progress_callback:
                         progress_callback(transferred, -1)
 
-                with open(local_path, "wb") as f:
-                    self._ftp.retrbinary(f"RETR {remote_path}", _write_chunk)
-                return True
-            except VFSTransferCancelledError:
-                self.last_error = "Cancelled"
-                self.close()
-                if os.path.exists(local_path):
-                    try:
-                        os.unlink(local_path)
-                    except OSError:
-                        pass
-                return False
-            except (ftplib.error_perm, UnicodeError) as exc:
-                last_exc = exc
-                logger.debug("FTP download retry with encoding %s for %s: %s", enc, remote_path, exc)
-                self.close()
-                if not self._ensure_connected():
-                    break
-            except Exception as exc:
-                last_exc = exc
-                break
-        if os.path.exists(local_path):
-            try:
-                os.unlink(local_path)
-            except OSError:
-                pass
-        if last_exc:
-            self.last_error = str(last_exc)
-        return False
+                self._ftp.retrbinary(f"RETR {remote_path}", _write_chunk)
+
+        ok = self._run_transfer_with_encoding_retry(
+            remote_path, _attempt, on_cancel=_cleanup_local
+        )
+        if not ok:
+            _cleanup_local()
+        return ok
 
     @_handle_ftp_errors
     def upload(
@@ -376,49 +445,30 @@ class FTPVFS(BaseNetworkVFS):
     ) -> bool:
         if not self._ftp:
             return False
-        encs = [self._encoding, "gbk", "utf-8", "gb18030", "latin-1"]
-        seen = set()
-        enc_list = [e for e in encs if e and not (e in seen or seen.add(e))]
-
         total_size = os.path.getsize(local_path) if os.path.exists(local_path) else -1
-        last_exc: Exception | None = None
-        for enc in enc_list:
-            try:
-                self._set_encoding(enc)
-                class _ProgressReader:
-                    def __init__(self, stream, total, cb):
-                        self._stream = stream
-                        self._total = total
-                        self._cb = cb
-                        self._cur = 0
 
-                    def read(self, blocksize=8192):
-                        chunk = self._stream.read(blocksize)
-                        if chunk and self._cb:
-                            self._cur += len(chunk)
-                            self._cb(self._cur, self._total)
-                        return chunk
+        class _ProgressReader:
+            def __init__(self, stream: Any, total: int, cb: Optional[Callable[[int, int], None]]) -> None:
+                self._stream = stream
+                self._total = total
+                self._cb = cb
+                self._cur = 0
 
-                with open(local_path, "rb") as f:
-                    reader = _ProgressReader(f, total_size, progress_callback)
-                    self._ftp.storbinary(f"STOR {remote_path}", reader)
-                return True
-            except VFSTransferCancelledError:
-                self.last_error = "Cancelled"
-                self.close()
-                return False
-            except (ftplib.error_perm, UnicodeError) as exc:
-                last_exc = exc
-                logger.debug("FTP upload retry with encoding %s for %s: %s", enc, remote_path, exc)
-                self.close()
-                if not self._ensure_connected():
-                    break
-            except Exception as exc:
-                last_exc = exc
-                break
-        if last_exc:
-            self.last_error = str(last_exc)
-        return False
+            def read(self, blocksize: int = 8192) -> bytes:
+                chunk = self._stream.read(blocksize)
+                if chunk and self._cb:
+                    self._cur += len(chunk)
+                    self._cb(self._cur, self._total)
+                return chunk
+
+        def _attempt() -> None:
+            if not self._ftp:
+                raise ftplib.error_temp("Not connected")
+            with open(local_path, "rb") as f:
+                reader = _ProgressReader(f, total_size, progress_callback)
+                self._ftp.storbinary(f"STOR {remote_path}", reader)
+
+        return self._run_transfer_with_encoding_retry(remote_path, _attempt)
 
 
     @_handle_ftp_errors

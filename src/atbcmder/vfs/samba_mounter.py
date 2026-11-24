@@ -33,27 +33,52 @@ class SambaMounter(BaseNetworkVFS):
         path_parts = [p for p in self._url.path.split('/') if p]
         self._share = urllib.parse.unquote(path_parts[0]) if path_parts else ""
 
-    def _find_existing_smb_mount(self, host: str, share: str) -> Optional[str]:
-        """Check system `mount` output for an active SMB mount matching host and share."""
+    def _find_existing_smb_mount(
+        self,
+        host: str,
+        share: str,
+        user: Optional[str] = None,
+        port: Optional[int] = None,
+    ) -> Optional[str]:
+        """Check system `mount` output for an active SMB mount matching host, share, user, and port."""
         try:
             res = subprocess.run(["mount"], capture_output=True, text=True, timeout=5)
             if res.returncode == 0:
-                target_share = share.lower().strip('/')
-                target_host = host.lower()
+                target_share = urllib.parse.unquote(share).strip("/").lower()
+                target_host = host.strip("[]").lower()
+                target_port = (port if port is not None else self._port) or 445
+                raw_user = self._url.user if user is None else user
+                target_user = urllib.parse.unquote(raw_user).lower()
                 for line in res.stdout.splitlines():
-                    if "smbfs" in line.lower() and " on " in line:
-                        parts = line.split(" on ", 1)
-                        device_part = parts[0].strip().lower()
-                        rest = parts[1].split(" (", 1)[0].strip()
-                        clean_dev = device_part.lstrip("/")
-                        if "@" in clean_dev:
-                            clean_dev = clean_dev.split("@", 1)[1]
-                        dev_parts = clean_dev.split("/", 1)
-                        dev_host = dev_parts[0].split(":")[0]
-                        dev_share = dev_parts[1].rstrip("/") if len(dev_parts) > 1 else ""
-                        if dev_host == target_host and dev_share == target_share:
-                            if os.path.exists(rest) and os.path.ismount(rest):
-                                return rest
+                    if " on " not in line or " (" not in line:
+                        continue
+                    device_part, rest = line.split(" on ", 1)
+                    if " (" not in rest:
+                        continue
+                    mount_point, opts = rest.rsplit(" (", 1)
+                    mount_point = mount_point.strip()
+                    opts_tokens = [tok.strip().lower() for tok in opts.rstrip(")").split(",")]
+                    if "smbfs" not in opts_tokens:
+                        continue
+
+                    clean_dev = device_part.strip().lstrip("/")
+                    try:
+                        parsed = urllib.parse.urlsplit(f"//{clean_dev}")
+                    except ValueError:
+                        continue
+                    dev_host = (parsed.hostname or "").lower()
+                    dev_port = parsed.port or 445
+                    dev_user = urllib.parse.unquote(parsed.username or "").lower()
+                    dev_share = urllib.parse.unquote(parsed.path.strip("/")).lower()
+
+                    if dev_host != target_host or dev_share != target_share or dev_port != target_port:
+                        continue
+                    if target_user:
+                        user_match = dev_user == target_user or dev_user.split(";", 1)[-1] == target_user
+                    else:
+                        user_match = dev_user in ("", "guest")
+                    if user_match and os.path.exists(mount_point) and os.path.ismount(mount_point):
+                        return mount_point
         except Exception:
             logger.debug("Could not check existing SMB mounts", exc_info=True)
         return None
@@ -93,7 +118,8 @@ class SambaMounter(BaseNetworkVFS):
             user_pass = f"{urllib.parse.quote(self._url.user)}@"
 
         port_str = f":{self._port}" if self._port and self._port != 445 else ""
-        smb_url = f"//{user_pass}{self._url.host}{port_str}/{share}"
+        host_fmt = f"[{self._url.host}]" if ":" in self._url.host and not self._url.host.startswith("[") else self._url.host
+        smb_url = f"//{user_pass}{host_fmt}{port_str}/{share}"
 
         cmd = ["mount_smbfs", smb_url, self.local_mount_path]
         
@@ -190,8 +216,11 @@ class SambaMounter(BaseNetworkVFS):
             raise RuntimeError(tr("Not connected"))
 
         # Strip the share name from the remote path if present
-        if remote_path.startswith(f"/{self._share}"):
-            subpath = remote_path[len(f"/{self._share}"):].lstrip('/')
+        share_prefix = f"/{self._share}"
+        if self._share and (
+            remote_path == share_prefix or remote_path.startswith(f"{share_prefix}/")
+        ):
+            subpath = remote_path[len(share_prefix):].lstrip('/')
         else:
             subpath = remote_path.lstrip('/')
 
@@ -203,6 +232,7 @@ class SambaMounter(BaseNetworkVFS):
 
 
     def listdir(self, path: str = "") -> list[RemoteEntry]:
+        self.last_error = ""
         path = path or self._url.path
         local_path = self._get_local_path(path)
         entries = []
@@ -220,9 +250,10 @@ class SambaMounter(BaseNetworkVFS):
                             mtime=int(st.st_mtime),
                             mode=st.st_mode,
                         ))
-                    except OSError:
-                        pass
-        except OSError:
+                    except OSError as exc:
+                        logger.debug("Skipping unreadable SMB entry %s: %s", entry.path, exc)
+        except OSError as exc:
+            self.last_error = str(exc)
             return []
         return entries
 
@@ -243,40 +274,65 @@ class SambaMounter(BaseNetworkVFS):
         except OSError:
             return None
 
+    def _copy_file_atomic(
+        self,
+        src_path: str,
+        dst_path: str,
+        progress_callback: Optional[Callable[[int, int], None]] = None,
+    ) -> bool:
+        """Copy *src_path* to *dst_path* atomically via a sibling staging file."""
+        dest_dir = os.path.dirname(os.path.abspath(dst_path)) or "."
+        base_name = os.path.basename(dst_path) or "file"
+        tmp_path: Optional[str] = None
+        try:
+            total = os.path.getsize(src_path) if os.path.exists(src_path) else -1
+            transferred = 0
+            with open(src_path, "rb") as fsrc:
+                with tempfile.NamedTemporaryFile(
+                    mode="wb",
+                    prefix=f".{base_name}.",
+                    suffix=".atbtmp",
+                    dir=dest_dir,
+                    delete=False,
+                ) as fdst:
+                    tmp_path = fdst.name
+                    while True:
+                        buf = fsrc.read(64 * 1024)
+                        if not buf:
+                            break
+                        fdst.write(buf)
+                        transferred += len(buf)
+                        if progress_callback:
+                            progress_callback(transferred, total)
+            try:
+                shutil.copystat(src_path, tmp_path)
+            except OSError as exc:
+                logger.debug("Could not preserve metadata for %s: %s", dst_path, exc)
+            os.replace(tmp_path, dst_path)
+            tmp_path = None
+            return True
+        except VFSTransferCancelledError:
+            self.last_error = "Cancelled"
+            return False
+        except OSError as exc:
+            self.last_error = str(exc)
+            return False
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+
     def download(
         self,
         remote_path: str,
         local_path: str,
         progress_callback: Optional[Callable[[int, int], None]] = None,
     ) -> bool:
+        self.last_error = ""
         source_path = self._get_local_path(remote_path)
-        try:
-            if not progress_callback:
-                shutil.copy2(source_path, local_path)
-                return True
-            total = os.path.getsize(source_path) if os.path.exists(source_path) else -1
-            transferred = 0
-            with open(source_path, "rb") as fsrc, open(local_path, "wb") as fdst:
-                while True:
-                    buf = fsrc.read(64 * 1024)
-                    if not buf:
-                        break
-                    fdst.write(buf)
-                    transferred += len(buf)
-                    progress_callback(transferred, total)
-            shutil.copystat(source_path, local_path)
-            return True
-        except VFSTransferCancelledError:
-            self.last_error = "Cancelled"
-            if os.path.exists(local_path):
-                try:
-                    os.unlink(local_path)
-                except OSError:
-                    pass
-            return False
-        except OSError as exc:
-            self.last_error = str(exc)
-            return False
+        return self._copy_file_atomic(source_path, local_path, progress_callback)
 
     def upload(
         self,
@@ -284,34 +340,9 @@ class SambaMounter(BaseNetworkVFS):
         remote_path: str,
         progress_callback: Optional[Callable[[int, int], None]] = None,
     ) -> bool:
+        self.last_error = ""
         dest_path = self._get_local_path(remote_path)
-        try:
-            if not progress_callback:
-                shutil.copy2(local_path, dest_path)
-                return True
-            total = os.path.getsize(local_path) if os.path.exists(local_path) else -1
-            transferred = 0
-            with open(local_path, "rb") as fsrc, open(dest_path, "wb") as fdst:
-                while True:
-                    buf = fsrc.read(64 * 1024)
-                    if not buf:
-                        break
-                    fdst.write(buf)
-                    transferred += len(buf)
-                    progress_callback(transferred, total)
-            shutil.copystat(local_path, dest_path)
-            return True
-        except VFSTransferCancelledError:
-            self.last_error = "Cancelled"
-            if os.path.exists(dest_path):
-                try:
-                    os.unlink(dest_path)
-                except OSError:
-                    pass
-            return False
-        except OSError as exc:
-            self.last_error = str(exc)
-            return False
+        return self._copy_file_atomic(local_path, dest_path, progress_callback)
 
 
     def rmdir(self, path: str) -> bool:

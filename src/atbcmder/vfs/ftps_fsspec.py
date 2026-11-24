@@ -33,19 +33,29 @@ def ftps_ssl_context(verify_ssl: bool = True) -> ssl.SSLContext:
 class ATBFTPSFileSystem(FTPFileSystem):
     """Explicit-TLS fsspec FTP filesystem that verifies the server certificate."""
 
-    def __init__(self, *args: Any, verify_ssl: bool = True, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        verify_ssl: bool = True,
+        passive_mode: bool = True,
+        **kwargs: Any,
+    ) -> None:
         # Set before super().__init__, which calls _connect().
         self._verify_ssl = bool(verify_ssl)
+        self._passive_mode = bool(passive_mode)
         kwargs["tls"] = True
         super().__init__(*args, **kwargs)
 
     def _connect(self) -> None:
+        encoding = getattr(self, "_custom_encoding", None) or self.encoding
+        passive = getattr(self, "_custom_passive", self._passive_mode)
         self.ftp = ftplib.FTP_TLS(
             context=ftps_ssl_context(self._verify_ssl),
             timeout=self.timeout,
-            encoding=self.encoding,
+            encoding=encoding,
         )
         self.ftp.connect(self.host, self.port)
         self.ftp.login(*self.cred)
         # Encrypt the data channel too, also after a reconnect.
         self.ftp.prot_p()
+        self.ftp.set_pasv(bool(passive))

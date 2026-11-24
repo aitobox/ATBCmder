@@ -118,7 +118,7 @@ msgstr "%d개의 경로가 더 이상 존재하지 않으며 건너뛰었습니�
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "%s을(를) 통해 %d개의 결과"
+msgstr "%d개 결과 (%s)"
 
 msgid "%d rows"
 msgstr "%d행"
@@ -3273,7 +3273,7 @@ msgstr "속성을 읽을 수 없습니다.\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "'%(path)s' 파일을 저장할 수 없습니다:\n%(오류)s"
+msgstr "'%(path)s' 파일을 저장할 수 없습니다:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "애플리케이션을 검사할 수 없습니다."
@@ -12046,8 +12046,8 @@ msgstr "%1(%2 확보됨)의 잔여 항목을 성공적으로 제거했습니다.
 #: src/atbcmder/ui/multi_rename.py:308
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "%d개 파일의 이름을 변경했습니다。"
-msgstr[1] ""
+msgstr[0] "%d개 파일의 이름을 변경했습니다."
+msgstr[1] "%d개 파일의 이름을 변경했습니다."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12511,8 +12511,8 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
-"문서에 %(encoding)s로 인코딩할 수 없는 문자가 포함되어 있습니다.\n%(오류)s\n\n저장하기 전에 다른"
-" 인코딩(예: UTF-8)을 선택하세요."
+"문서에 %(encoding)s로 인코딩할 수 없는 문자가 포함되어 있습니다.\n%(error)s\n\n저장하기 전에"
+" 다른 인코딩(예: UTF-8)을 선택하세요."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -13897,7 +13897,7 @@ msgstr "오류"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "파일"
-msgstr[1] ""
+msgstr[1] "파일"
 
 msgid ""
 "google-api-python-client is required for Google Drive. Install w"
@@ -13921,7 +13921,7 @@ msgstr "iCloud Drive"
 msgid "item"
 msgid_plural "items"
 msgstr[0] "항목"
-msgstr[1] ""
+msgstr[1] "항목"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"
@@ -14612,257 +14612,257 @@ msgstr "%1을(를) 휴지통으로 옮겼지만 잔여 파일을 삭제하지 �
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / 전체 %d개 항목"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d개 선택됨"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "'%s' 파일이 이미 존재합니다. 덮어쓰시겠습니까?"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "정리됨"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "정리 실패"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
-msgstr ""
+msgstr "정리가 완료되지 않았습니다(%1개 실패). 다시 시도하기 전에 재검사하세요."
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "글꼴 크기 줄이기 (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "글꼴 크기 줄이기 (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "원격 파일 다운로드 중"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "인코딩:"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "찾기 (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "찾기 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "텍스트 찾기 및 바꾸기 (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "텍스트 찾기 및 바꾸기 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "텍스트 찾기 (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "텍스트 찾기 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "글꼴 크기 늘리기 (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "글꼴 크기 늘리기 (⌘+)"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "파일 덮어쓰기"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "다시 실행 (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "다시 실행 (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "마지막 편집 다시 실행 (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "마지막 편집 다시 실행 (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "다시 불러오기 (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "다시 불러오기 (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "디스크에서 다시 불러오기 / 되돌리기 (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "디스크에서 다시 불러오기 / 되돌리기 (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "바꾸기 (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "바꾸기 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "줌 재설정 (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "줌 재설정 (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "글꼴 크기를 기본값으로 재설정 (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "글꼴 크기를 기본값으로 재설정 (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "저장 (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "저장 (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "다른 이름으로 저장 (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "다른 이름으로 저장 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "파일 저장 (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "파일 저장 (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "파일을 다른 이름으로 저장 (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "파일을 다른 이름으로 저장 (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "모든 파일 표시"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "사용자 지정 파일 표시(마스크 기준)"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "출력 파일은 분할된 파일 조각 중 하나일 수 없습니다: %s"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "실행 취소 (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "실행 취소 (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "마지막 편집 실행 취소 (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "마지막 편집 실행 취소 (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "원격 파일 업로드 중"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "확대 (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "확대 (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "축소 (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "축소 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15047,7 +15047,7 @@ msgstr "기본값으로 재설정"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "전체 경로 입력 후 이동"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15055,24 +15055,26 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"전체 경로 입력 후 이동합니다.\n\n단축키: Ctrl+Shift+G\n전체 경로를 붙여넣거나 입력하고 Enter "
+"키를 눌러 바로 이동하세요."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "전체 경로 입력 후 이동"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "경로가 존재하지 않습니다: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
-msgstr ""
+msgstr "경로 표시줄을 텍스트 입력 모드로 전환하여 전체 경로를 입력하거나 붙여넣고 Enter 키로 이동할 수 있습니다."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "지원되지 않는 경로 스키마입니다: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15261,69 +15263,69 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d개의 의미 필터 결과"
+msgstr[1] "%d개의 의미 필터 결과"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d개 항목 (%s)"
+msgstr[1] "%d개 항목 (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "인덱스로 탭 전환"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "대외비"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "무단 복제 금지"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "파일 검색 설명을 입력하세요"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "감사 전용"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini가 예기치 않은 응답을 반환했습니다"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "%s에 대한 API 키가 설정되지 않았습니다"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "샘플 워터마크"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "검색이 취소되었습니다"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "검색 범위가 디렉터리가 아닙니다: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind가 종료 코드 %d(으)로 종료되었습니다"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "이 Mac에서는 mdfind를 사용할 수 없습니다"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind 시간이 초과되었습니다"

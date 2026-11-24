@@ -86,11 +86,11 @@ msgstr "檔案：%d，資料夾：%d；已掃描：%d，已略過：%d"
 
 #: src/atbcmder/ui/main_window.py:5547
 msgid "%d items"
-msgstr "%d 个項目"
+msgstr "%d 個項目"
 
 #: src/atbcmder/core/fs_model.py:1827
 msgid "%d items in %s"
-msgstr "%d 个項目在 %s 中"
+msgstr "%d 個項目 (%s)"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d 行、%d 個單字、%d 個標題"
@@ -118,7 +118,7 @@ msgstr "%d 個路徑不再存在並被跳過：\n%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "通过 %s 找到 %d 个结果"
+msgstr "%d 筆結果（透過 %s）"
 
 msgid "%d rows"
 msgstr "%d 行"
@@ -4242,7 +4242,7 @@ msgstr "%s 的 Dropbox 令牌已過期或撤銷。請在網路連線管理員中
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
-msgstr "双重视图"
+msgstr "雙頁檢視"
 
 msgid "Dual-Panel Basics"
 msgstr "雙面板基礎知識"
@@ -6645,7 +6645,7 @@ msgstr "KB"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
-msgstr "保留儲存設定修改以供下次会话使用"
+msgstr "儲存設定變更以供下次工作階段使用"
 
 #: src/atbcmder/ui/options/page_viewer.py:144
 msgid "Keep terminal open"
@@ -7946,7 +7946,7 @@ msgstr ""
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
-msgstr "无变化"
+msgstr "保持不變"
 
 msgid ""
 "No cleanable files found. In the App Store edition, Full Disk Ac"
@@ -12020,7 +12020,7 @@ msgstr "步驟 %d / %d"
 
 #: src/atbcmder/ui/multi_rename.py:78 src/atbcmder/ui/multi_rename.py:328
 msgid "Step:"
-msgstr "步骤:"
+msgstr "步長:"
 
 #: src/atbcmder/ui/terminal_widget.py:74
 #: src/atbcmder/ui/terminal_widget.py:152
@@ -12412,11 +12412,11 @@ msgstr "標籤页位置:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "標籤页大小:"
+msgstr "定位字元寬度:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
-msgstr "制表符宽度："
+msgstr "定位字元寬度："
 
 msgid "Tables & Views"
 msgstr "表和視圖"
@@ -15117,69 +15117,69 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 筆語意過濾結果"
+msgstr[1] "%d 筆語意過濾結果"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 個項目 (%s)"
+msgstr[1] "%d 個項目 (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "依索引切換分頁"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "機密文件"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "嚴禁複製"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "請輸入檔案搜尋描述"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "僅供審核使用"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini 回傳了意外的回應"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "尚未為 %s 設定 API 金鑰"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "範例浮水印"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "搜尋已取消"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "搜尋範圍不是有效的目錄: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind 已結束，錯誤碼 %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "此 Mac 上無法使用 mdfind"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind 查詢逾時"

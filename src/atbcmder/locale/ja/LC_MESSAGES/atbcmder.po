@@ -118,7 +118,7 @@ msgstr "%d 個のパスはもう存在しないため、スキップされまし
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "%s 経由の %d 件の結果"
+msgstr "%d 件の結果（%s）"
 
 msgid "%d rows"
 msgstr "%d 行"
@@ -432,7 +432,7 @@ msgid "&Yes"
 msgstr "はい"
 
 msgid "(Document contains no readable content)"
-msgstr "(Document contains no readable content)"
+msgstr "（ドキュメントに読み取り可能な内容がありません）"
 
 msgid "(No Subject)"
 msgstr "(件名なし)"
@@ -567,7 +567,7 @@ msgid "<b>Destination:</b> %s<br>"
 msgstr "<b>保存先:</b> %s<br>"
 
 msgid "<b>Destination:</b> %s<br><br>"
-msgstr "<b>Destination:</b> %s<br><br>"
+msgstr "<b>保存先:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:288
 msgid "<b>File already exists at the destination.</b><br><br>"
@@ -625,7 +625,7 @@ msgid "= Equal"
 msgstr "= 一致"
 
 msgid "=== BINARY FILE (READ-ONLY) ==="
-msgstr "=== BINARY FILE (READ-ONLY) ==="
+msgstr "=== バイナリファイル（読み取り専用） ==="
 
 #: src/atbcmder/ui/connection_manager_dialog.py:457
 #: src/atbcmder/ui/connection_manager_dialog.py:472
@@ -728,9 +728,7 @@ msgstr "ATBCmder Pro (永久ライセンス) — クリックして確認"
 msgid ""
 "ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
 "syntax engine."
-msgstr ""
-"ATBCmder Text & Code Editor (F4)\nBuilt with PySide6 & Pygments "
-"syntax engine."
+msgstr "ATBCmder テキスト＆コードエディター (F4)\nPySide6 と Pygments 構文ハイライトエンジンで構築。"
 
 msgid ""
 "ATBCmder displays two file panels side-by-side: Source (active) "
@@ -992,7 +990,7 @@ msgid "Advanced Settings"
 msgstr "詳細設定"
 
 msgid "Advanced features (archives, search, sync, network)"
-msgstr "Advanced features (archives, search, sync, network)"
+msgstr "高度な機能（アーカイブ、検索、同期、ネットワーク）"
 
 msgid "All %d archive operations failed."
 msgstr "全 %d 件のアーカイブ作成が失敗しました。"
@@ -3273,7 +3271,7 @@ msgstr "プロパティを読み取れませんでした:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "ファイル '%(path)s' を保存できませんでした:\n%(エラー)s"
+msgstr "ファイル '%(path)s' を保存できませんでした:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "アプリケーションをスキャンできませんでした。"
@@ -12060,7 +12058,7 @@ msgstr "%1 の残骸が正常に削除されました (%2 が解放されまし�
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
 msgstr[0] "%d 件のファイル名を変更しました。"
-msgstr[1] ""
+msgstr[1] "%d 件のファイル名を変更しました。"
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12524,8 +12522,8 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
-"ドキュメントには、%(encoding)s でエンコードできない文字が含まれています:\n%(エラー)s\n\n保存する前に、別"
-"のエンコード (UTF-8 など) を選択してください。"
+"ドキュメントには、%(encoding)s でエンコードできない文字が含まれています:\n%(error)s\n\n保存する前に"
+"、別のエンコード (UTF-8 など) を選択してください。"
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -13910,7 +13908,7 @@ msgstr "エラー"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "ファイル"
-msgstr[1] ""
+msgstr[1] "ファイル"
 
 msgid ""
 "google-api-python-client is required for Google Drive. Install w"
@@ -13934,7 +13932,7 @@ msgstr "iCloud Drive"
 msgid "item"
 msgid_plural "items"
 msgstr[0] "項目"
-msgstr[1] ""
+msgstr[1] "項目"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"
@@ -14627,257 +14625,257 @@ msgstr "%1 はゴミ箱に移動しましたが、残余ファイルを削除で
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / 全 %d 項目"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d 件選択中"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "'%s' は既に存在します。上書きしますか？"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "クリーンアップ済み"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "クリーンアップに失敗しました"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
-msgstr ""
+msgstr "クリーンアップが不完全です（%1 件失敗）。再試行する前に再度スキャンしてください。"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "フォントサイズを小さくする (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "フォントサイズを小さくする (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "リモートファイルをダウンロード中"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "文字コード:"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "検索 (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "検索 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "テキストを検索して置換 (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "テキストを検索して置換 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "テキストを検索 (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "テキストを検索 (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "フォントサイズを大きくする (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "フォントサイズを大きくする (⌘+)"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "ファイルを上書き"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "やり直し (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "やり直し (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "直前の編集をやり直す (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "直前の編集をやり直す (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "再読み込み (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "再読み込み (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "ディスクから再読み込み / 元に戻す (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "ディスクから再読み込み / 元に戻す (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "置換 (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "置換 (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "ズームをリセット (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "ズームをリセット (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "フォントサイズをデフォルトに戻す (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "フォントサイズをデフォルトに戻す (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "保存 (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "保存 (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "別名で保存 (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "別名で保存 (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "ファイルを保存 (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "ファイルを保存 (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "名前を付けてファイルを保存 (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "名前を付けてファイルを保存 (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "すべてのファイルを表示"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "カスタムファイルを表示（マスク指定）"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "出力ファイルは分割パーツのいずれかであってはなりません: %s"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "元に戻す (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "元に戻す (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "直前の編集を元に戻す (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "直前の編集を元に戻す (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "リモートファイルをアップロード中"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "拡大 (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "拡大 (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "縮小 (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "縮小 (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15062,7 +15060,7 @@ msgstr "既定値に戻す"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "フルパスを入力して移動"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15070,24 +15068,26 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"フルパスを入力して移動します。\n\nショートカット: Ctrl+Shift+G\nフルパスを貼り付けまたは入力し、Enter "
+"キーを押して移動します。"
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "フルパスを入力して移動"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "パスが存在しません: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
-msgstr ""
+msgstr "パスバーをテキスト入力モードに切り替え、フルパスを入力または貼り付けて Enter キーで移動します。"
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "未対応のパススキームです: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15276,69 +15276,69 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 件のセマンティックフィルター結果"
+msgstr[1] "%d 件のセマンティックフィルター結果"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 個のアイテム (%s)"
+msgstr[1] "%d 個のアイテム (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "インデックスでタブを切り替え"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "社外秘"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "複製禁止"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "ファイル検索の説明を入力してください"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "監査専用"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini から予期しない応答が返されました"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "%s の API キーが設定されていません"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "サンプル透かし"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "検索がキャンセルされました"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "検索範囲がディレクトリではありません: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind が終了コード %d で終了しました"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "この Mac では mdfind を使用できません"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind がタイムアウトしました"

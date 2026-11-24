@@ -3420,7 +3420,7 @@ msgstr "Eigenschaften konnten nicht gelesen werden:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Die Datei „%(path)s“ konnte nicht gespeichert werden:\n%(Fehler)s"
+msgstr "Die Datei „%(path)s“ konnte nicht gespeichert werden:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Anwendungen konnten nicht gescannt werden."
@@ -12821,7 +12821,7 @@ msgstr "Tab-Position:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "Tab-Größe:"
+msgstr "Tabulatorbreite:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
@@ -13018,8 +13018,8 @@ msgid ""
 "as UTF-8) before saving."
 msgstr ""
 "Das Dokument enthält Zeichen, die nicht in %(encoding)s kodiert "
-"werden können:\n%(Fehler)s\n\nBitte wählen Sie vor dem Speichern"
-" eine andere Kodierung (z. B. UTF-8)."
+"werden können:\n%(error)s\n\nBitte wählen Sie vor dem Speichern "
+"eine andere Kodierung (z. B. UTF-8)."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -15643,7 +15643,7 @@ msgstr "Auf Standard zurücksetzen"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Vollständigen Pfad eingeben und wechseln"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15651,24 +15651,30 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Vollständigen Pfad eingeben und wechseln.\n\nTastenkürzel: Ctrl+"
+"Shift+G\nVollständigen Pfad einfügen oder eingeben und mit der E"
+"ingabetaste springen."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Vollständigen Pfad eingeben und wechseln"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Pfad existiert nicht: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Schaltet die Pfadleiste in den Texteingabemodus, sodass Sie eine"
+"n vollständigen Pfad eingeben oder einfügen und mit der Eingabet"
+"aste dorthin springen können."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Nicht unterstütztes Pfadschema: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15878,69 +15884,69 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Ergebnis des Semantischen Filters"
+msgstr[1] "%d Ergebnisse des Semantischen Filters"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Element in %s"
+msgstr[1] "%d Elemente in %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Tab nach Index aktivieren"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "VERTRAULICH"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "NICHT KOPIEREN"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Suchbeschreibung für Dateien eingeben"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "NUR ZUR PRÜFUNG"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini hat eine unerwartete Antwort zurückgegeben"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Kein API-Schlüssel für %s konfiguriert"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "MUSTER"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Suche abgebrochen"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Suchbereich ist kein Verzeichnis: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind wurde mit Code %d beendet"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind ist auf diesem Mac nicht verfügbar"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Zeitüberschreitung bei mdfind"

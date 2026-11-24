@@ -90,7 +90,7 @@ msgstr "%d 个项目"
 
 #: src/atbcmder/core/fs_model.py:1827
 msgid "%d items in %s"
-msgstr "%d 个项目在 %s 中"
+msgstr "%d 个项目 (%s)"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d 行、%d 个单词、%d 个标题"
@@ -118,7 +118,7 @@ msgstr "%d 个路径不再存在并被跳过：\n%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "通过 %s 找到 %d 个结果"
+msgstr "%d 条结果（通过 %s）"
 
 msgid "%d rows"
 msgstr "%d 行"
@@ -4274,7 +4274,7 @@ msgstr "%s 的 Dropbox 令牌已过期或被撤销。请在网络连接管理器
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:162
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:978
 msgid "Dual View"
-msgstr "双重视图"
+msgstr "双页视图"
 
 msgid "Dual-Panel Basics"
 msgstr "双面板基础"
@@ -6680,7 +6680,7 @@ msgstr "KB"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:98
 msgid "Keep saving setting modifications for next session"
-msgstr "保留保存设置修改以供下次会话使用"
+msgstr "保存设置修改以供下次会话使用"
 
 #: src/atbcmder/ui/options/page_viewer.py:144
 msgid "Keep terminal open"
@@ -8002,7 +8002,7 @@ msgstr ""
 #: src/atbcmder/ui/multi_rename.py:118
 #: src/atbcmder/ui/options/page_fileview.py:124
 msgid "No change"
-msgstr "无变化"
+msgstr "保持不变"
 
 msgid ""
 "No cleanable files found. In the App Store edition, Full Disk Ac"
@@ -12122,7 +12122,7 @@ msgstr "步骤 %d / %d"
 
 #: src/atbcmder/ui/multi_rename.py:78 src/atbcmder/ui/multi_rename.py:328
 msgid "Step:"
-msgstr "步骤:"
+msgstr "步长:"
 
 #: src/atbcmder/ui/terminal_widget.py:74
 #: src/atbcmder/ui/terminal_widget.py:152
@@ -12527,7 +12527,7 @@ msgstr "标签页位置:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "标签页大小:"
+msgstr "制表符宽度:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
@@ -15241,69 +15241,69 @@ msgstr ""
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 条语义过滤结果"
+msgstr[1] "%d 条语义过滤结果"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d 个项目 (%s)"
+msgstr[1] "%d 个项目 (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "按索引切换标签页"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "机密文件"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "严禁复制"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "请输入文件搜索描述"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "仅供审核使用"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini 返回了意外响应"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "尚未为 %s 配置 API 密钥"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "示例水印"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "搜索已取消"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "搜索范围不是有效目录: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind 退出，错误码 %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "当前 Mac 上无法使用 mdfind"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind 查询超时"

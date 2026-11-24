@@ -142,6 +142,7 @@ class SyncCompareWorker(QThread):
         """Build a comparison result with execution-time validation snapshots."""
         left_path = str(values["left_path"])
         right_path = str(values["right_path"])
+        diff_snapshot_ok = True
         try:
             left_snapshot = _path_snapshot(left_path, lambda: self._cancelled)
             right_snapshot = _path_snapshot(right_path, lambda: self._cancelled)
@@ -152,15 +153,17 @@ class SyncCompareWorker(QThread):
             self._record_scan_error(left_path if os.path.lexists(left_path) else right_path, exc)
             left_snapshot = None
             right_snapshot = None
+            diff_snapshot_ok = False
         for path, snapshot in ((left_path, left_snapshot), (right_path, right_snapshot)):
             if path not in self._observed_entries:
                 continue
             current_entry = snapshot[0] if snapshot else None
             if current_entry != self._observed_entries[path]:
                 self._record_scan_change(path)
+                diff_snapshot_ok = False
         values["left_snapshot"] = left_snapshot
         values["right_snapshot"] = right_snapshot
-        values["snapshot_captured"] = not self.scan_errors
+        values["snapshot_captured"] = diff_snapshot_ok
         values["left_root_identity"] = self.left_root_identity
         values["right_root_identity"] = self.right_root_identity
         return SyncDiffItem(**values)  # type: ignore[arg-type]
@@ -1970,10 +1973,23 @@ class SyncExecuteWorker(QThread):
                     continue
                 source = diff.left_path if diff.operation == OP_COPY_RIGHT else diff.right_path
                 destination = diff.right_path if diff.operation == OP_COPY_RIGHT else diff.left_path
-                if not os.path.lexists(source) or not os.path.lexists(destination):
+                try:
+                    source_st = os.lstat(source)
+                    destination_st = os.lstat(destination)
+                except (FileNotFoundError, NotADirectoryError):
                     continue
-                source_is_dir = stat.S_ISDIR(os.lstat(source).st_mode)
-                destination_is_dir = stat.S_ISDIR(os.lstat(destination).st_mode)
+                except OSError as exc:
+                    err_msg = f"{diff.rel_path}: {exc}"
+                    self.errors.append(err_msg)
+                    log_operation(
+                        f"Sync pre-check error on {diff.rel_path}: {exc}",
+                        [LogCategory.COPY_MOVE_LINK],
+                        LogStatus.ERROR,
+                    )
+                    self.finished_sync.emit(False, err_msg, len(self.errors))
+                    return
+                source_is_dir = stat.S_ISDIR(source_st.st_mode)
+                destination_is_dir = stat.S_ISDIR(destination_st.st_mode)
                 if source_is_dir != destination_is_dir:
                     message = tr("Type conflicts require explicit confirmation before synchronization.")
                     self.errors.append(f"{diff.rel_path}: {message}")

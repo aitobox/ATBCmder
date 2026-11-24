@@ -339,7 +339,7 @@ class UninstallPanel(QDialog):
         self.remnants_only_button.clicked.connect(self._on_delete_remnants_only_clicked)
         bottom_bar.addWidget(self.remnants_only_button)
 
-        self.delete_button = remember_translation(QPushButton(tr("Delete App & Remnants"), self), 'Delete App & Remnants')
+        self.delete_button = remember_translation(QPushButton(tr("Delete App & Remnants").replace("&", "&&"), self), 'Delete App & Remnants')
         self.delete_button.setEnabled(False)
         self.delete_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
         self.delete_button.clicked.connect(self._on_delete_full_clicked)

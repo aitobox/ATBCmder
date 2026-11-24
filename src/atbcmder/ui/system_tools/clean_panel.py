@@ -244,10 +244,12 @@ class CleanPanel(QDialog):
         fda_layout.addWidget(self.fda_label, 1)
 
         self.btn_open_fda = remember_translation(QPushButton(tr("Grant Access in Settings…"), self.fda_banner), 'Grant Access in Settings…')
+        self.btn_open_fda.setAutoDefault(False)
         self.btn_open_fda.clicked.connect(self._on_open_fda_clicked)
         fda_layout.addWidget(self.btn_open_fda)
 
         self.btn_check_fda = remember_translation(QPushButton(tr("Re-check"), self.fda_banner), 'Re-check')
+        self.btn_check_fda.setAutoDefault(False)
         self.btn_check_fda.clicked.connect(self._check_fda_status)
         fda_layout.addWidget(self.btn_check_fda)
 
@@ -320,30 +322,37 @@ class CleanPanel(QDialog):
         bottom_layout.addStretch(1)
 
         self.whitelist_button = remember_translation(QPushButton(tr("Whitelist..."), self), 'Whitelist...')
+        self.whitelist_button.setAutoDefault(False)
+        self.whitelist_button.setDefault(False)
         self.whitelist_button.clicked.connect(self._on_manage_whitelist)
         bottom_layout.addWidget(self.whitelist_button)
 
         self.btn_reveal_finder = remember_translation(QPushButton(tr("Reveal in Finder"), self), 'Reveal in Finder')
+        self.btn_reveal_finder.setAutoDefault(False)
         self.btn_reveal_finder.setEnabled(False)
         self.btn_reveal_finder.clicked.connect(self._on_reveal_finder)
         bottom_layout.addWidget(self.btn_reveal_finder)
 
         self.btn_open_in_panel = remember_translation(QPushButton(tr("Open in ATBCmder Panel"), self), 'Open in ATBCmder Panel')
+        self.btn_open_in_panel.setAutoDefault(False)
         self.btn_open_in_panel.setEnabled(False)
         self.btn_open_in_panel.clicked.connect(self._on_open_in_panel)
         bottom_layout.addWidget(self.btn_open_in_panel)
 
         self.scan_button = remember_translation(QPushButton(tr("Scan System"), self), 'Scan System')
+        self.scan_button.setDefault(True)
         self.scan_button.clicked.connect(self.start_scan)
         bottom_layout.addWidget(self.scan_button)
 
         self.execute_button = remember_translation(QPushButton(tr("Clean Selected"), self), 'Clean Selected')
+        self.execute_button.setAutoDefault(False)
         self.execute_button.setEnabled(False)  # Strictly gated before scan and selection!
         self.execute_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
         self.execute_button.clicked.connect(self._on_execute_clicked)
         bottom_layout.addWidget(self.execute_button)
 
         self.close_button = remember_translation(QPushButton(tr("Close"), self), 'Close')
+        self.close_button.setAutoDefault(False)
         self.close_button.clicked.connect(self.accept)
         bottom_layout.addWidget(self.close_button)
 

@@ -87,7 +87,9 @@ class CopyDialog(QDialog):
         self.dest_edit.selectAll()
         self.dest_edit.setFocus()
         self.browse_btn = QPushButton("...", self)
-        self.browse_btn.setMaximumWidth(30)
+        self.browse_btn.setMinimumWidth(34)
+        self.browse_btn.setStyleSheet("padding: 4px 8px;")
+        self.browse_btn.setAutoDefault(False)
         self.browse_btn.clicked.connect(self._on_browse)
         dest_layout.addWidget(self.dest_label)
         dest_layout.addWidget(self.dest_edit)
@@ -100,6 +102,7 @@ class CopyDialog(QDialog):
         self.options_btn = QPushButton(tr("Options"), self)
         self.options_btn.setCheckable(True)
         self.options_btn.setChecked(False)
+        self.options_btn.setAutoDefault(False)
         self.options_btn.clicked.connect(self._on_toggle_options)
         btn_layout.addWidget(self.options_btn)
 
@@ -109,18 +112,23 @@ class CopyDialog(QDialog):
         self.queue_tool = QToolButton(self)
         self.queue_tool.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
         self.queue_tool.setText(tr("Add To Queue #1"))
+        self.queue_tool.setStyleSheet(
+            'QToolButton[popupMode="1"] { padding: 5px 28px 5px 12px; }'
+            'QToolButton[popupMode="1"]::menu-button { width: 20px; }'
+        )
         self.queue_tool.clicked.connect(lambda: self._on_queue(0))
         queue_menu = QMenu(self.queue_tool)
-        act1 = queue_menu.addAction(tr("Queue #1"))
-        act1.triggered.connect(lambda: self._on_queue(0))
-        act2 = queue_menu.addAction(tr("Queue #2"))
-        act2.triggered.connect(lambda: self._on_queue(1))
-        act3 = queue_menu.addAction(tr("Queue #3"))
-        act3.triggered.connect(lambda: self._on_queue(2))
+        self._queue_act1 = queue_menu.addAction(tr("Queue #1"))
+        self._queue_act1.triggered.connect(lambda: self._on_queue(0))
+        self._queue_act2 = queue_menu.addAction(tr("Queue #2"))
+        self._queue_act2.triggered.connect(lambda: self._on_queue(1))
+        self._queue_act3 = queue_menu.addAction(tr("Queue #3"))
+        self._queue_act3.triggered.connect(lambda: self._on_queue(2))
         self.queue_tool.setMenu(queue_menu)
         btn_layout.addWidget(self.queue_tool)
 
         self.cancel_btn = QPushButton(tr("Cancel"), self)
+        self.cancel_btn.setAutoDefault(False)
         self.cancel_btn.clicked.connect(self.reject)
         btn_layout.addWidget(self.cancel_btn)
 
@@ -222,6 +230,7 @@ class CopyDialog(QDialog):
 
         # --- Save as default button ---
         self.save_default_btn = QPushButton(tr("Save these options as default"), self)
+        self.save_default_btn.setAutoDefault(False)
         self.save_default_btn.clicked.connect(self._on_save_default)
         layout.addWidget(self.save_default_btn)
 
@@ -374,6 +383,9 @@ class CopyDialog(QDialog):
         self.dest_label.setText(tr("To:"))
         self.options_btn.setText(tr("Options"))
         self.queue_tool.setText(tr("Add To Queue #1"))
+        self._queue_act1.setText(tr("Queue #1"))
+        self._queue_act2.setText(tr("Queue #2"))
+        self._queue_act3.setText(tr("Queue #3"))
         self.cancel_btn.setText(tr("Cancel"))
         self.start_btn.setText(tr("Start"))
         self.advanced_group.setTitle(tr("Options"))

@@ -85,6 +85,8 @@ class SearchDialog(QDialog):
         self.path_input.textChanged.connect(self.path_input.setToolTip)
         self.path_input.returnPressed.connect(self._trigger_enter_search)
         self.browse_btn = QPushButton("...", self.gen_group)
+        self.browse_btn.setAutoDefault(False)
+        self.browse_btn.setDefault(False)
         self.browse_btn.clicked.connect(self._browse_dir)
         path_layout = QHBoxLayout()
         path_layout.addWidget(self.path_input)
@@ -173,27 +175,38 @@ class SearchDialog(QDialog):
         # Search / Control Action buttons
         btn_layout = QHBoxLayout()
         self.search_btn = QPushButton(tr("&Start Search"), results_widget)
+        self.search_btn.setObjectName("primaryButton")
         self.search_btn.setDefault(False)
         self.search_btn.setAutoDefault(False)
         self.search_btn.clicked.connect(self._on_search_btn_clicked)
         self.stop_btn = self.search_btn  # Backward-compatible alias
 
         self.deep_scan_btn = QPushButton(tr("&Deep Scan"), results_widget)
+        self.deep_scan_btn.setAutoDefault(False)
+        self.deep_scan_btn.setDefault(False)
         self.deep_scan_btn.clicked.connect(self._start_deep_scan)
 
         self.view_btn = QPushButton(tr("View (F3)"), results_widget)
+        self.view_btn.setAutoDefault(False)
+        self.view_btn.setDefault(False)
         self.view_btn.setEnabled(False)
         self.view_btn.clicked.connect(self._view_selected)
 
         self.edit_btn = QPushButton(tr("Edit (F4)"), results_widget)
+        self.edit_btn.setAutoDefault(False)
+        self.edit_btn.setDefault(False)
         self.edit_btn.setEnabled(False)
         self.edit_btn.clicked.connect(self._edit_selected)
 
         self.go_to_btn = QPushButton(tr("&Go to File"), results_widget)
+        self.go_to_btn.setAutoDefault(False)
+        self.go_to_btn.setDefault(False)
         self.go_to_btn.setEnabled(False)
         self.go_to_btn.clicked.connect(self._go_to_selected)
 
         self.feed_to_listbox_btn = QPushButton(tr("Feed to &listbox"), results_widget)
+        self.feed_to_listbox_btn.setAutoDefault(False)
+        self.feed_to_listbox_btn.setDefault(False)
         self.feed_to_listbox_btn.setEnabled(False)
         self.feed_to_listbox_btn.clicked.connect(self._feed_to_listbox)
         

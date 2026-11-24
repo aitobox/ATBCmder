@@ -530,10 +530,12 @@ class DiffViewerDialog(QDialog):
 
         # Save actions
         self._btn_save_left = QPushButton()
+        self._btn_save_left.setAutoDefault(False)
         self._btn_save_left.clicked.connect(lambda: self._save_file("left"))
         self._toolbar.addWidget(self._btn_save_left)
 
         self._btn_save_right = QPushButton()
+        self._btn_save_right.setAutoDefault(False)
         self._btn_save_right.clicked.connect(lambda: self._save_file("right"))
         self._toolbar.addWidget(self._btn_save_right)
 
@@ -541,32 +543,39 @@ class DiffViewerDialog(QDialog):
 
         # Copy hunk actions (vimdiff dp / do)
         self._btn_copy_l2r = QPushButton()
+        self._btn_copy_l2r.setAutoDefault(False)
         self._btn_copy_l2r.clicked.connect(self._copy_left_to_right)
         self._toolbar.addWidget(self._btn_copy_l2r)
 
         self._btn_copy_r2l = QPushButton()
+        self._btn_copy_r2l.setAutoDefault(False)
         self._btn_copy_r2l.clicked.connect(self._copy_right_to_left)
         self._toolbar.addWidget(self._btn_copy_r2l)
 
         self._toolbar.addSeparator()
 
         self._btn_first = QPushButton()
+        self._btn_first.setAutoDefault(False)
         self._btn_first.clicked.connect(self._goto_first_hunk)
         self._toolbar.addWidget(self._btn_first)
 
         self._btn_prev = QPushButton()
+        self._btn_prev.setAutoDefault(False)
         self._btn_prev.clicked.connect(self._goto_prev_hunk)
         self._toolbar.addWidget(self._btn_prev)
 
         self._btn_next = QPushButton()
+        self._btn_next.setAutoDefault(False)
         self._btn_next.clicked.connect(self._goto_next_hunk)
         self._toolbar.addWidget(self._btn_next)
 
         self._btn_last = QPushButton()
+        self._btn_last.setAutoDefault(False)
         self._btn_last.clicked.connect(self._goto_last_hunk)
         self._toolbar.addWidget(self._btn_last)
 
         self._btn_refresh = QPushButton()
+        self._btn_refresh.setAutoDefault(False)
         self._btn_refresh.clicked.connect(self._recompare_editors)
         self._toolbar.addWidget(self._btn_refresh)
 

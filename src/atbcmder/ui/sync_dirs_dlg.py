@@ -8,7 +8,7 @@ import csv
 import os
 import sys
 
-from PySide6.QtCore import Qt, QItemSelection, QItemSelectionModel, QTimer
+from PySide6.QtCore import QEvent, Qt, QItemSelection, QItemSelectionModel, QTimer
 from PySide6.QtWidgets import (
     QApplication, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QCheckBox, QTableWidget, QProgressBar, QGroupBox,
@@ -20,6 +20,8 @@ from PySide6.QtGui import QColor, QFont, QGuiApplication, QKeySequence
 from ..core.config import Config
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, log_operation
+from ..core.theme_manager import ThemeManager
+from ..core.theme_tokens import ensure_contrast
 from .diff_viewer import DiffViewerDialog
 from .universal_viewer import UniversalViewerDialog
 
@@ -85,6 +87,7 @@ class SyncDirsDialog(QDialog):
         self._stopping = False
         self._pending_close_result: int | None = None
         self._needs_recompare_after_sync = False
+        self._theme_connected = False
         self.setWindowTitle(tr("Synchronize Directories"))
         self.resize(1020, 600)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
@@ -110,6 +113,8 @@ class SyncDirsDialog(QDialog):
         self.left_browse_btn.setToolTip(tr("Select the source directory on the left"))
         self.left_browse_btn.setFixedWidth(30)
         self.left_browse_btn.setStyleSheet("padding: 2px 4px;")
+        self.left_browse_btn.setAutoDefault(False)
+        self.left_browse_btn.setDefault(False)
         self.left_browse_btn.clicked.connect(self._browse_left_dir)
         dir_layout.addWidget(self.left_dir_edit)
         dir_layout.addWidget(self.left_browse_btn)
@@ -119,6 +124,8 @@ class SyncDirsDialog(QDialog):
         self.swap_btn.setToolTip(tr("Swap Left and Right directories and re-compare"))
         self.swap_btn.setFixedWidth(32)
         self.swap_btn.setStyleSheet("padding: 2px 4px;")
+        self.swap_btn.setAutoDefault(False)
+        self.swap_btn.setDefault(False)
         self.swap_btn.clicked.connect(self._on_swap_dirs)
         dir_layout.addWidget(self.swap_btn)
 
@@ -130,6 +137,8 @@ class SyncDirsDialog(QDialog):
         self.right_browse_btn.setToolTip(tr("Select the target directory on the right"))
         self.right_browse_btn.setFixedWidth(30)
         self.right_browse_btn.setStyleSheet("padding: 2px 4px;")
+        self.right_browse_btn.setAutoDefault(False)
+        self.right_browse_btn.setDefault(False)
         self.right_browse_btn.clicked.connect(self._browse_right_dir)
         dir_layout.addWidget(self.right_dir_edit)
         dir_layout.addWidget(self.right_browse_btn)
@@ -254,10 +263,11 @@ class SyncDirsDialog(QDialog):
         if dir_header:
             dir_header.setToolTip(tr("Double-click to change sync action"))
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        default_widths = [0, 90, 150, 60, 150, 90, 160]
+        default_widths = [0, 90, 150, 100, 150, 90, 160]
         for col in range(1, 7):
             self.table.horizontalHeader().setSectionResizeMode(col, QHeaderView.ResizeMode.Interactive)
             self.table.setColumnWidth(col, default_widths[col])
+        self._ensure_direction_column_width()
 
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -283,15 +293,20 @@ class SyncDirsDialog(QDialog):
         btn_layout = QHBoxLayout()
         self.compare_btn = QPushButton(tr("Compare"), self)
         self.compare_btn.setToolTip(tr("Scan both directories and list all differences between them"))
+        self.compare_btn.setDefault(True)
         self.compare_btn.clicked.connect(self._on_compare)
 
         self.sync_btn = QPushButton(tr("Synchronize"), self)
         self.sync_btn.setToolTip(tr("Open pre-flight dialog to preview and execute the file copy and delete operations"))
+        self.sync_btn.setAutoDefault(False)
+        self.sync_btn.setDefault(False)
         self.sync_btn.setEnabled(False)
         self.sync_btn.clicked.connect(self._on_sync)
 
         self.stop_btn = QPushButton(tr("Stop"), self)
         self.stop_btn.setToolTip(tr("Immediately cancel the ongoing directory comparison or file synchronization"))
+        self.stop_btn.setAutoDefault(False)
+        self.stop_btn.setDefault(False)
         self.stop_btn.setEnabled(False)
         self.stop_btn.clicked.connect(self._on_stop)
 
@@ -309,6 +324,8 @@ class SyncDirsDialog(QDialog):
         close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
         if close_btn:
             close_btn.setToolTip(tr("Close the directory synchronization dialog"))
+            close_btn.setAutoDefault(False)
+            close_btn.setDefault(False)
         self.btn_box.rejected.connect(self.close)
 
         btn_layout.addWidget(self.compare_btn)
@@ -327,6 +344,8 @@ class SyncDirsDialog(QDialog):
         self.setMaximumWidth(max_w)
 
         self._load_settings()
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
         for control in (self.recursive_cb, self.content_cb, self.ignore_date_cb):
             control.toggled.connect(self._on_comparison_setting_changed)
         self.filter_edit.currentTextChanged.connect(self._on_comparison_setting_changed)
@@ -408,6 +427,7 @@ class SyncDirsDialog(QDialog):
             for col in range(1, 7):
                 if isinstance(col_widths[col], int) and col_widths[col] > 10:
                     self.table.setColumnWidth(col, col_widths[col])
+        self._ensure_direction_column_width()
 
     def _save_settings(self) -> None:
         """Save sync dialog settings, window geometry, column widths, and filter history to Config."""
@@ -600,9 +620,35 @@ class SyncDirsDialog(QDialog):
     # Display and Filtering
     # ------------------------------------------------------------------
 
+    def _ensure_direction_column_width(self) -> None:
+        """Keep column 3 wide enough for the Direction header across translations."""
+        header = self.table.horizontalHeader()
+        item = self.table.horizontalHeaderItem(3)
+        text = item.text() if item else tr("Direction")
+        needed = max(96, header.fontMetrics().horizontalAdvance(text) + 28)
+        if self.table.columnWidth(3) < needed:
+            self.table.setColumnWidth(3, needed)
+
     @staticmethod
     def _color_for_op(op: str) -> QColor:
-        """Return theme color for operation type."""
+        """Return theme-aware foreground color for operation type."""
+        manager = ThemeManager.instance()
+        if manager.is_dark():
+            surface = manager.tokens().surface
+            if op == OP_COPY_RIGHT:
+                return QColor(ensure_contrast("#30D158", surface))
+            elif op == OP_COPY_LEFT:
+                return QColor(ensure_contrast("#5AC8FA", surface))
+            elif op in (OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH):
+                return QColor(ensure_contrast("#FF6961", surface))
+            elif op == OP_CONFLICT:
+                return QColor(ensure_contrast("#FF9F0A", surface))
+            elif op == OP_DO_NOTHING:
+                return QColor(manager.tokens().secondary)
+            elif op == OP_EQUAL:
+                return QColor(ensure_contrast("#9BA3AE", surface))
+            return QColor(manager.tokens().text)
+
         if op == OP_COPY_RIGHT:
             return QColor(0, 128, 0)
         elif op == OP_COPY_LEFT:
@@ -616,6 +662,33 @@ class SyncDirsDialog(QDialog):
         elif op == OP_EQUAL:
             return QColor(100, 100, 100)
         return QColor(0, 0, 0)
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._refresh_row_colors()
+
+    def _refresh_row_colors(self) -> None:
+        """Re-apply foreground colors for all existing rows on theme polarity changes."""
+        for row in range(self.table.rowCount()):
+            rel_item = self.table.item(row, 0)
+            dir_item = self.table.item(row, 3)
+            op = ""
+            if rel_item is not None:
+                rel_p = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+                diff = self._find_diff(rel_p)
+                if diff is not None:
+                    op = diff.operation
+            if not op and dir_item is not None:
+                op = dir_item.data(Qt.ItemDataRole.UserRole) or dir_item.text()
+            row_color = self._color_for_op(op)
+            for col_idx in range(self.table.columnCount()):
+                item_col = self.table.item(row, col_idx)
+                if item_col is not None:
+                    item_col.setForeground(row_color)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
+            self._refresh_row_colors()
+        super().changeEvent(event)
 
     def _update_status_bar(self) -> None:
         """Dynamically recalculate status bar statistics and sync button state."""
@@ -818,10 +891,15 @@ class SyncDirsDialog(QDialog):
     def _on_asymmetric_changed(self, _state: int) -> None:
         """Update items in self.diffs when asymmetric checkbox is toggled (no disk I/O)."""
         asymmetric = self.asymmetric_cb.isChecked()
+        ignore_date = self.ignore_date_cb.isChecked()
         updated = []
         for d in self.diffs:
+            base_op = d.original_operation or d.operation
             # Right-only item: left_size < 0 and not a left-side directory
             if d.left_size < 0 and not getattr(d, "left_is_dir", False):
+                if d.operation == OP_EQUAL or base_op in (OP_EQUAL, OP_CONFLICT):
+                    updated.append(d)
+                    continue
                 new_op = OP_DELETE_RIGHT if asymmetric else OP_COPY_LEFT
                 new_desc = tr("Left missing")
                 current_is_default = not d.user_overridden
@@ -833,7 +911,12 @@ class SyncDirsDialog(QDialog):
             elif (
                 d.left_size >= 0
                 and d.right_size >= 0
-                and d.right_mtime > d.left_mtime
+                and not getattr(d, "left_is_dir", False)
+                and not getattr(d, "right_is_dir", False)
+                and d.operation != OP_EQUAL
+                and base_op not in (OP_EQUAL, OP_CONFLICT)
+                and not ignore_date
+                and (d.right_mtime - d.left_mtime) >= _MTIME_TOLERANCE_SECS
             ):
                 new_op = OP_DO_NOTHING if asymmetric else OP_COPY_LEFT
                 new_desc = (
@@ -920,6 +1003,7 @@ class SyncDirsDialog(QDialog):
         dir_item = self.table.item(row, 3)
         if dir_item:
             dir_item.setText(next_op)
+            dir_item.setData(Qt.ItemDataRole.UserRole, next_op)
             bold_font = dir_item.font()
             bold_font.setBold(True)
             dir_item.setFont(bold_font)
@@ -1449,6 +1533,7 @@ class SyncDirsDialog(QDialog):
             result = self._pending_close_result
             self._pending_close_result = None
             self._save_settings()
+            self._disconnect_theme()
             super().done(result)
             return
 
@@ -1473,6 +1558,18 @@ class SyncDirsDialog(QDialog):
         self._finalize_worker_state()
         self.status_lbl.setText(tr("Operation stopped."))
 
+    def _disconnect_theme(self) -> None:
+        if self._theme_connected:
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+            self._theme_connected = False
+
+    def done(self, result: int) -> None:
+        self._disconnect_theme()
+        super().done(result)
+
     def closeEvent(self, event) -> None:
         if self._workers_running():
             self._pending_close_result = int(
@@ -1482,6 +1579,7 @@ class SyncDirsDialog(QDialog):
             self._on_stop()
             return
         self._save_settings()
+        self._disconnect_theme()
         self.setResult(int(QDialog.DialogCode.Accepted if self.has_synced else QDialog.DialogCode.Rejected))
         super().closeEvent(event)
 
@@ -1491,6 +1589,7 @@ class SyncDirsDialog(QDialog):
             self._on_stop()
             return
         self._save_settings()
+        self._disconnect_theme()
         super().reject()
 
     def accept(self) -> None:
@@ -1499,6 +1598,7 @@ class SyncDirsDialog(QDialog):
             self._on_stop()
             return
         self._save_settings()
+        self._disconnect_theme()
         super().accept()
 
     def retranslate_ui(self) -> None:
@@ -1556,6 +1656,7 @@ class SyncDirsDialog(QDialog):
         dir_header = self.table.horizontalHeaderItem(3)
         if dir_header:
             dir_header.setToolTip(tr("Double-click to change sync action"))
+        self._ensure_direction_column_width()
         self.compare_btn.setText(tr("Compare"))
         from .rich_tooltip import update_rich_tooltip
         update_rich_tooltip(self.compare_btn, "dlg_sync_compare")

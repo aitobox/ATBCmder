@@ -3,6 +3,7 @@ Custom dialogs for options, operations, progress tracking, and information.
 """
 from __future__ import annotations
 
+import html
 import os
 
 from PySide6.QtCore import Qt, Signal
@@ -46,6 +47,7 @@ class AboutDialog(QDialog):
         self.license_layout.setSpacing(10)
         self.license_label = QLabel(self)
         self.buy_btn = QPushButton(tr("Buy Pro..."), self)
+        self.buy_btn.setAutoDefault(False)
         self.buy_btn.setStyleSheet(
             "QPushButton { background-color: #007aff; color: white; border-radius: 4px; padding: 3px 10px; font-weight: bold; }"
             "QPushButton:hover { background-color: #0062cc; }"
@@ -142,7 +144,8 @@ class FileOpProgressDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setSpacing(10)
 
-        self.file_label = QLabel(tr("Initializing..."), self)
+        self._init_file_text = tr("Initializing...")
+        self.file_label = QLabel(self._init_file_text, self)
         self.file_label.setWordWrap(True)
         layout.addWidget(self.file_label)
 
@@ -152,8 +155,10 @@ class FileOpProgressDialog(QDialog):
 
         # Speed & ETA layout
         self.metrics_layout = QHBoxLayout()
-        self.speed_label = QLabel(tr("Speed: N/A"), self)
-        self.eta_label = QLabel(tr("ETA: N/A"), self)
+        self._init_speed_text = tr("Speed: N/A")
+        self._init_eta_text = tr("ETA: N/A")
+        self.speed_label = QLabel(self._init_speed_text, self)
+        self.eta_label = QLabel(self._init_eta_text, self)
         self.metrics_layout.addWidget(self.speed_label)
         self.metrics_layout.addWidget(self.eta_label)
         layout.addLayout(self.metrics_layout)
@@ -162,12 +167,15 @@ class FileOpProgressDialog(QDialog):
         layout.addWidget(self.status_label)
 
         self.pause_btn = QPushButton(tr("Pause"), self)
+        self.pause_btn.setAutoDefault(False)
         self.pause_btn.clicked.connect(self._on_pause)
 
         self.cancel_btn = QPushButton(tr("Cancel"), self)
+        self.cancel_btn.setAutoDefault(False)
         self.cancel_btn.clicked.connect(self._on_cancel)
 
         self.bg_btn = QPushButton(tr("Background"), self)
+        self.bg_btn.setAutoDefault(False)
         self.bg_btn.clicked.connect(self.background_requested.emit)
         self.bg_btn.setVisible(False)
 
@@ -186,13 +194,26 @@ class FileOpProgressDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(self._title)
-        self.file_label.setText(tr("Initializing..."))
-        self.speed_label.setText(tr("Speed: N/A"))
-        self.eta_label.setText(tr("ETA: N/A"))
+        new_init_file = tr("Initializing...")
+        if self.file_label.text() == self._init_file_text:
+            self.file_label.setText(new_init_file)
+        self._init_file_text = new_init_file
+
+        new_init_speed = tr("Speed: N/A")
+        if self.speed_label.text() == self._init_speed_text:
+            self.speed_label.setText(new_init_speed)
+        self._init_speed_text = new_init_speed
+
+        new_init_eta = tr("ETA: N/A")
+        if self.eta_label.text() == self._init_eta_text:
+            self.eta_label.setText(new_init_eta)
+        self._init_eta_text = new_init_eta
+
         if not self._is_paused:
             self.pause_btn.setText(tr("Pause"))
         else:
             self.pause_btn.setText(tr("Resume"))
+        self.bg_btn.setText(tr("Background"))
         self.cancel_btn.setText(tr("Cancel"))
 
     def enable_detailed_metrics(self, enabled: bool) -> None:
@@ -204,7 +225,9 @@ class FileOpProgressDialog(QDialog):
     def update_progress(self, current_file: str, value: int, total: int) -> None:
         self.file_label.setText(safe_tr("Processing: %s", current_file))
         if total > 0:
-            percentage = int((value / total) * 100)
+            if self.progress_bar.maximum() == 0:
+                self.progress_bar.setRange(0, 100)
+            percentage = max(0, min(100, int((value / total) * 100)))
             self.progress_bar.setValue(percentage)
             self.status_label.setText(safe_tr("%d of %d files completed.", value, total))
         else:
@@ -222,12 +245,16 @@ class FileOpProgressDialog(QDialog):
     ) -> None:
         self.file_label.setText(safe_tr("Processing: %s", current_file))
         if bytes_total > 0:
-            percentage = min(100, int((bytes_done / bytes_total) * 100))
+            if self.progress_bar.maximum() == 0:
+                self.progress_bar.setRange(0, 100)
+            percentage = max(0, min(100, int((bytes_done / bytes_total) * 100)))
             self.progress_bar.setValue(percentage)
             self.status_label.setText(
                 safe_tr("%d of %d files completed (%s of %s)", files_done, files_total, self._format_size(bytes_done), self._format_size(bytes_total))
             )
         else:
+            if self.progress_bar.maximum() == 0:
+                self.progress_bar.setRange(0, 100)
             self.progress_bar.setValue(0)
             self.status_label.setText(safe_tr("%d of %d files completed.", files_done, files_total))
 
@@ -332,25 +359,30 @@ class DirConflictDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._build_ui()
 
+    def _build_msg_text(self) -> str:
+        return (
+            tr("<b>The destination directory already exists.</b><br><br>")
+            + safe_tr("<b>Source:</b> %s<br>", html.escape(self._src))
+            + safe_tr("<b>Destination:</b> %s<br><br>", html.escape(self._dest))
+            + tr("How do you want to handle this?")
+        )
+
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
         layout.setSpacing(12)
         layout.setContentsMargins(16, 16, 16, 16)
 
-        msg = (
-            tr("<b>The destination directory already exists.</b><br><br>")
-            + safe_tr("<b>Source:</b> %s<br>", self._src)
-            + safe_tr("<b>Destination:</b> %s<br><br>", self._dest)
-            + tr("How do you want to handle this?")
-        )
-        label = QLabel(msg, self)
-        label.setWordWrap(True)
-        layout.addWidget(label)
+        self.msg_label = QLabel(self._build_msg_text(), self)
+        self.msg_label.setTextFormat(Qt.TextFormat.RichText)
+        self.msg_label.setWordWrap(True)
+        layout.addWidget(self.msg_label)
 
         # Batch row
         batch_row = QHBoxLayout()
         self.btn_skip_all = QPushButton(tr("Skip All"), self)
+        self.btn_skip_all.setAutoDefault(False)
         self.btn_merge_all = QPushButton(tr("Merge All"), self)
+        self.btn_merge_all.setAutoDefault(False)
         batch_row.addWidget(self.btn_skip_all)
         batch_row.addWidget(self.btn_merge_all)
         batch_row.addStretch()
@@ -359,7 +391,9 @@ class DirConflictDialog(QDialog):
         # Action row
         action_row = QHBoxLayout()
         self.btn_cancel = QPushButton(tr("Cancel"), self)
+        self.btn_cancel.setAutoDefault(False)
         self.btn_skip = QPushButton(tr("Skip"), self)
+        self.btn_skip.setAutoDefault(False)
         self.btn_merge = QPushButton(tr("Merge"), self)
         self.btn_merge.setDefault(True)
         action_row.addWidget(self.btn_cancel)
@@ -383,6 +417,7 @@ class DirConflictDialog(QDialog):
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Directory Already Exists"))
+        self.msg_label.setText(self._build_msg_text())
         self.btn_merge.setText(tr("Merge"))
         self.btn_merge_all.setText(tr("Merge All"))
         self.btn_skip.setText(tr("Skip"))
@@ -410,6 +445,7 @@ class OverwriteDialog(QDialog):
 
         # Message with size/date comparison.
         self.msg_label = QLabel(self._build_msg_text(), self)
+        self.msg_label.setTextFormat(Qt.TextFormat.RichText)
         self.msg_label.setWordWrap(True)
         layout.addWidget(self.msg_label)
 
@@ -417,11 +453,17 @@ class OverwriteDialog(QDialog):
         self.btn_overwrite = QPushButton(tr("Overwrite"), self)
         self.btn_overwrite.setDefault(True)
         self.btn_overwrite_all = QPushButton(tr("Overwrite All"), self)
+        self.btn_overwrite_all.setAutoDefault(False)
         self.btn_skip = QPushButton(tr("Skip"), self)
+        self.btn_skip.setAutoDefault(False)
         self.btn_skip_all = QPushButton(tr("Skip All"), self)
+        self.btn_skip_all.setAutoDefault(False)
         self.btn_rename = QPushButton(tr("Rename"), self)
+        self.btn_rename.setAutoDefault(False)
         self.btn_auto_rename = QPushButton(tr("Auto-rename"), self)
+        self.btn_auto_rename.setAutoDefault(False)
         self.btn_cancel = QPushButton(tr("Cancel"), self)
+        self.btn_cancel.setAutoDefault(False)
 
         self.btn_overwrite.clicked.connect(lambda: self._resolve("overwrite"))
         self.btn_overwrite_all.clicked.connect(lambda: self._resolve("overwrite_all"))
@@ -456,10 +498,10 @@ class OverwriteDialog(QDialog):
 
         def _file_info(path: str) -> str:
             try:
-                st = os.stat(path)
+                st = os.lstat(path)
                 size = st.st_size
                 mtime = _time.strftime("%Y-%m-%d %H:%M", _time.localtime(st.st_mtime))
-                return f"{size:,} bytes, {mtime}"
+                return f"{size:,} {tr('bytes')}, {mtime}"
             except OSError:
                 return tr("(unknown)")
 
@@ -468,10 +510,10 @@ class OverwriteDialog(QDialog):
 
         return (
             tr("<b>File already exists at the destination.</b><br><br>")
-            + safe_tr("<b>Source:</b> %s<br>", self._src)
-            + safe_tr("<b>Source info:</b> %s<br><br>", src_info)
-            + safe_tr("<b>Destination:</b> %s<br>", self._dest)
-            + safe_tr("<b>Destination info:</b> %s<br><br>", dest_info)
+            + safe_tr("<b>Source:</b> %s<br>", html.escape(self._src))
+            + safe_tr("<b>Source info:</b> %s<br><br>", html.escape(src_info))
+            + safe_tr("<b>Destination:</b> %s<br>", html.escape(self._dest))
+            + safe_tr("<b>Destination info:</b> %s<br><br>", html.escape(dest_info))
             + tr("Would you like to overwrite it?")
         )
 
@@ -488,10 +530,10 @@ class OverwriteDialog(QDialog):
 
     def _resolve(self, resolution: str) -> None:
         if resolution == "rename_copied":
-            # Ask the user for a custom new filename; fall back to auto-rename
-            # if they cancel or leave it empty.
+            # Ask the user for a custom new filename; return without changing
+            # state if they cancel so they stay in OverwriteDialog.
             from PySide6.QtWidgets import QInputDialog, QLineEdit
-            import os
+
             default_name = os.path.basename(self._src)
             new_name, ok = QInputDialog.getText(
                 self,
@@ -500,10 +542,13 @@ class OverwriteDialog(QDialog):
                 QLineEdit.EchoMode.Normal,
                 default_name,
             )
-            if ok and new_name.strip() and new_name.strip() != default_name:
-                self.resolution = f"rename:{new_name.strip()}"
+            if not ok:
+                return
+            cleaned = new_name.strip()
+            if cleaned and cleaned != default_name:
+                self.resolution = f"rename:{cleaned}"
             else:
-                # User cancelled or entered the same name → auto-rename with counter
+                # User confirmed empty or the same name → auto-rename with counter
                 self.resolution = "rename_copied"
         else:
             self.resolution = resolution
@@ -569,6 +614,7 @@ class ReleaseNotesDialog(QDialog):
         # Button bar
         btn_layout = QHBoxLayout()
         self.toggle_btn = QPushButton(self)
+        self.toggle_btn.setAutoDefault(False)
         self.toggle_btn.clicked.connect(self.toggle_history_mode)
         btn_layout.addWidget(self.toggle_btn)
         btn_layout.addStretch()

@@ -954,7 +954,7 @@ class SystemStatusPanel(QDialog):
 
     def _create_net_card(self) -> QGroupBox:
         """Construct Network & Hardware card."""
-        box = QGroupBox(tr("Network & Hardware"))
+        box = QGroupBox(tr("Network & Hardware").replace("&", "&&"))
         box.setObjectName("netSection")
         layout = QVBoxLayout(box)
         layout.setContentsMargins(10, 10, 10, 10)
@@ -1536,7 +1536,7 @@ class SystemStatusPanel(QDialog):
         self.cpu_section.setTitle(tr("Processor (CPU)"))
         self.mem_section.setTitle(tr("Memory (RAM)"))
         self.disk_section.setTitle(tr("Storage Volumes"))
-        self.net_section.setTitle(tr("Network & Hardware"))
+        self.net_section.setTitle(tr("Network & Hardware").replace("&", "&&"))
 
         self.mem_pressure_title_label.setText(tr("Pressure:"))
         self.mem_used_title_label.setText(tr("Used:"))

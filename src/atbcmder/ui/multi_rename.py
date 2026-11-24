@@ -31,7 +31,7 @@ class MultiRenameDialog(QDialog):
         self.setWindowTitle(tr("Multi-Rename Tool"))
         self.resize(860, 560)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.filepaths = filepaths
+        self.filepaths = list(filepaths)
         
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
@@ -103,7 +103,7 @@ class MultiRenameDialog(QDialog):
         right_col.setSpacing(8)
 
         # Group 3: Find & Replace
-        self.fr_group = QGroupBox(tr("Find & Replace"), self)
+        self.fr_group = QGroupBox(re.sub(r"(?<!&)&(?!&)", "&&", tr("Find & Replace")), self)
         fr_form = QFormLayout(self.fr_group)
 
         self.find_input = QLineEdit(self.fr_group)
@@ -115,6 +115,12 @@ class MultiRenameDialog(QDialog):
         self.regex_cb.stateChanged.connect(self._preview_rename)
         self.case_cb = QCheckBox(tr("Case Sensitive"), self.fr_group)
         self.case_cb.stateChanged.connect(self._preview_rename)
+
+        # Compatibility aliases for callers/tests referencing edit/chk names
+        self.find_edit = self.find_input
+        self.replace_edit = self.replace_input
+        self.chk_regex = self.regex_cb
+        self.chk_case = self.case_cb
 
         fr_form.addRow(tr("Find:"), self.find_input)
         fr_form.addRow(tr("Replace with:"), self.replace_input)
@@ -148,6 +154,7 @@ class MultiRenameDialog(QDialog):
         btn_layout = QHBoxLayout()
         btn_layout.setContentsMargins(0, 4, 0, 0)
         self.close_btn = QPushButton(tr("Cancel"), self)
+        self.close_btn.setAutoDefault(False)
         self.close_btn.clicked.connect(self.reject)
         self.start_btn = QPushButton(tr("Start Rename"), self)
         self.start_btn.setDefault(True)
@@ -184,6 +191,21 @@ class MultiRenameDialog(QDialog):
             self.table.setItem(i, 0, item_old)
             self.table.setItem(i, 1, item_new)
             self.table.setItem(i, 2, item_dir)
+
+    @staticmethod
+    def _is_invalid_filename(name: str) -> bool:
+        """Return True if *name* is empty, dot/dotdot, or contains path separators/NUL."""
+        if not name or not name.strip():
+            return True
+        if name in (".", ".."):
+            return True
+        if "/" in name or "\\" in name or "\x00" in name:
+            return True
+        return False
+
+    def update_preview(self) -> None:
+        """Public alias for refreshing the rename preview table."""
+        self._preview_rename()
 
     def _preview_rename(self) -> None:
         name_template = self.name_mask.text()
@@ -279,9 +301,9 @@ class MultiRenameDialog(QDialog):
                     if case_sensitive:
                         new_filename = new_filename.replace(find_pattern, replace_text)
                     else:
-                        # Case insensitive replacement
+                        # Case insensitive replacement (lambda keeps replace_text literal)
                         pattern = re.compile(re.escape(find_pattern), re.IGNORECASE)
-                        new_filename = pattern.sub(replace_text, new_filename)
+                        new_filename = pattern.sub(lambda _m: replace_text, new_filename)
                         
             # Case conversion: index 0=no change, 1=lowercase, 2=UPPERCASE, 3=capitalize
             if case_idx == 1:
@@ -317,6 +339,7 @@ class MultiRenameDialog(QDialog):
             seen_targets.setdefault(_norm_key(dirpath, new_name), []).append(i)
 
         has_collisions = False
+        has_invalid = False
         is_dark = False
         try:
             from ..core.theme_manager import ThemeManager
@@ -333,8 +356,9 @@ class MultiRenameDialog(QDialog):
             for r in rows:
                 old_name = row_old_names.get(r, "")
                 new_name = row_new_names.get(r, "")
+                is_invalid = self._is_invalid_filename(new_name)
                 disk_coll = False
-                if not dup_in_batch and dirpath and new_name != old_name:
+                if not is_invalid and not dup_in_batch and dirpath and new_name != old_name:
                     new_path = os.path.join(dirpath, new_name)
                     old_path = os.path.join(dirpath, old_name)
                     if _norm_key(dirpath, new_name) not in batch_sources and os.path.lexists(new_path):
@@ -342,7 +366,9 @@ class MultiRenameDialog(QDialog):
                             disk_coll = not os.path.samestat(os.lstat(old_path), os.lstat(new_path))
                         except OSError:
                             disk_coll = True
-                is_coll = dup_in_batch or disk_coll
+                is_coll = is_invalid or dup_in_batch or disk_coll
+                if is_invalid:
+                    has_invalid = True
                 if is_coll:
                     has_collisions = True
                 item_new = self.table.item(r, 1)
@@ -350,15 +376,31 @@ class MultiRenameDialog(QDialog):
                     if is_coll:
                         item_new.setBackground(collision_bg)
                         item_new.setForeground(collision_fg)
+                        item_new.setToolTip(
+                            tr("Enter a valid file name without path separators.")
+                            if is_invalid
+                            else tr("Name collisions detected. Please resolve duplicates before renaming.")
+                        )
                     else:
                         item_new.setBackground(QBrush(Qt.BrushStyle.NoBrush))
                         item_new.setForeground(QBrush(Qt.BrushStyle.NoBrush))
+                        item_new.setToolTip("")
 
         self.start_btn.setEnabled(not has_collisions)
-        if has_collisions:
+        if has_invalid:
+            self.start_btn.setToolTip(tr("Enter a valid file name without path separators."))
+        elif has_collisions:
             self.start_btn.setToolTip(tr("Name collisions detected. Please resolve duplicates before renaming."))
         else:
             self.start_btn.setToolTip("")
+
+    def _commit_row_rename(self, row_idx: int, new_path: str, new_name: str) -> None:
+        """Sync table cell and backing filepaths after a rename lands on disk."""
+        old_item = self.table.item(row_idx, 0)
+        if old_item is not None:
+            old_item.setText(new_name)
+        if 0 <= row_idx < len(self.filepaths):
+            self.filepaths[row_idx] = new_path
 
     def _start_rename(self) -> None:
         errors = []
@@ -372,6 +414,11 @@ class MultiRenameDialog(QDialog):
             new_name = self.table.item(i, 1).text()
             dirpath = self.table.item(i, 2).text()
             if old_name == new_name:
+                continue
+            if self._is_invalid_filename(new_name):
+                errors.append(
+                    f"{old_name} -> {new_name}: {tr('Enter a valid file name without path separators.')}"
+                )
                 continue
             old_path = os.path.join(dirpath, old_name)
             new_path = os.path.join(dirpath, new_name)
@@ -397,8 +444,12 @@ class MultiRenameDialog(QDialog):
 
             if phase1_failed:
                 # Roll back already-staged items in reverse order so no .tmp files remain
-                for _row_idx, _old_name, _new_name, old_path, tmp_path, _new_path in reversed(staged):
-                    rename_file(tmp_path, old_path)
+                for r_idx, _old_name, _new_name, old_path, tmp_path, _new_path in reversed(staged):
+                    rb_res = rename_file(tmp_path, old_path)
+                    if not rb_res.success:
+                        errors.append(f"{os.path.basename(tmp_path)} -> {_old_name}: {rb_res.message}")
+                        if os.path.lexists(tmp_path) and not os.path.lexists(old_path):
+                            self._commit_row_rename(r_idx, tmp_path, os.path.basename(tmp_path))
             else:
                 committed: list[tuple[int, str, str, str, str, str]] = []
                 for idx, item in enumerate(staged):
@@ -408,19 +459,25 @@ class MultiRenameDialog(QDialog):
                         errors.append(f"{old_name} -> {new_name}: {res.message}")
                         # Roll back committed items to their tmp_path first so no old_path is occupied,
                         # then restore all staged items back to their original old_path.
-                        for _r, _on, _nn, _op, c_tmp, c_new in reversed(committed):
-                            rename_file(c_new, c_tmp)
-                        for _r, _on, _nn, s_old, s_tmp, _np in reversed(staged):
+                        for c_r, _on, c_nn, _op, c_tmp, c_new in reversed(committed):
+                            rb_c = rename_file(c_new, c_tmp)
+                            if not rb_c.success:
+                                errors.append(f"{c_nn} -> {os.path.basename(c_tmp)}: {rb_c.message}")
+                                if os.path.lexists(c_new) and not os.path.lexists(c_tmp):
+                                    self._commit_row_rename(c_r, c_new, c_nn)
+                        for s_r, s_on, _nn, s_old, s_tmp, _np in reversed(staged):
                             if os.path.lexists(s_tmp):
-                                rename_file(s_tmp, s_old)
+                                rb_s = rename_file(s_tmp, s_old)
+                                if not rb_s.success:
+                                    errors.append(f"{os.path.basename(s_tmp)} -> {s_on}: {rb_s.message}")
+                                    if os.path.lexists(s_tmp) and not os.path.lexists(s_old):
+                                        self._commit_row_rename(s_r, s_tmp, os.path.basename(s_tmp))
                         committed.clear()
                         break
                     committed.append(item)
 
-                for row_idx, _old_name, new_name, _old_path, _tmp_path, _new_path in committed:
-                    old_item = self.table.item(row_idx, 0)
-                    if old_item is not None:
-                        old_item.setText(new_name)
+                for row_idx, _old_name, new_name, _old_path, _tmp_path, new_path in committed:
+                    self._commit_row_rename(row_idx, new_path, new_name)
                     renamed_count += 1
         else:
             for row_idx, old_name, new_name, dirpath, old_path, new_path in ops:
@@ -428,9 +485,7 @@ class MultiRenameDialog(QDialog):
                 if not res.success:
                     errors.append(f"{old_name} -> {new_name}: {res.message}")
                 else:
-                    old_item = self.table.item(row_idx, 0)
-                    if old_item is not None:
-                        old_item.setText(new_name)
+                    self._commit_row_rename(row_idx, new_path, new_name)
                     renamed_count += 1
                 
         if errors:
@@ -466,7 +521,7 @@ class MultiRenameDialog(QDialog):
         self.label_start.setText(tr("Start At:"))
         self.label_step.setText(tr("Step:"))
         self.label_digits.setText(tr("Digits:"))
-        self.fr_group.setTitle(tr("Find & Replace"))
+        self.fr_group.setTitle(re.sub(r"(?<!&)&(?!&)", "&&", tr("Find & Replace")))
         self.regex_cb.setText(tr("Use Regular Expressions (Regex)"))
         self.case_cb.setText(tr("Case Sensitive"))
         self.conversion_group.setTitle(tr("Case Conversion"))

@@ -368,8 +368,9 @@ class RecentChangesPanel(QDialog):
         self.tree.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         self.tree.horizontalHeader().setStretchLastSection(False)
         self.tree.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
-        for column, width in ((0, 170), (1, 65), (2, 105), (3, 150), (5, 100)):
+        for column, width in ((0, 170), (1, 65), (2, 105), (5, 100)):
             self.tree.setColumnWidth(column, width)
+        self._fit_recent_time_column()
         self.tree.selectionModel().currentChanged.connect(self._selection_changed)
         self.tree.doubleClicked.connect(self._reveal_selected)
         layout.addWidget(self.tree, 1)
@@ -711,6 +712,13 @@ class RecentChangesPanel(QDialog):
         if not success:
             QMessageBox.warning(self, tr("Error"), safe_tr("Could not open the file manager for: %s", path))
 
+    def _fit_recent_time_column(self) -> None:
+        """Keep the Matched modification time header unclipped across languages."""
+        fm = self.tree.horizontalHeader().fontMetrics()
+        needed = max(200, fm.horizontalAdvance(tr("Matched modification time")) + 32)
+        if self.tree.columnWidth(3) < needed:
+            self.tree.setColumnWidth(3, needed)
+
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Recent Changes"))
         self.description.setText(tr("Find recently modified files and folders, sorted by disk usage."))
@@ -744,6 +752,7 @@ class RecentChangesPanel(QDialog):
         self.btn_move_trash.setText(tr("Move to Trash"))
         self.permission_button.setText(tr("Grant Filesystem Access"))
         self.model.retranslate_ui()
+        self._fit_recent_time_column()
         self._validate()
         self._refresh_status()
 

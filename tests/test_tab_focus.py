@@ -28,10 +28,10 @@ def test_tab_panel_focus_navigation(qtbot):
         qtbot.waitUntil(check_loaded, timeout=5000)
 
         # Force initial focus to left panel explicitly to avoid OS/WM differences
+        from PySide6.QtWidgets import QApplication
         window._set_active_panel(window.left_panel)
         left_view = window.left_panel.current_view()
         left_view.setFocus()
-        from PySide6.QtWidgets import QApplication
         QApplication.processEvents()
         
         # Initially, left panel is active
@@ -42,7 +42,6 @@ def test_tab_panel_focus_navigation(qtbot):
         window.raise_()
         left_view = window.left_panel.current_view()
         left_view.setFocus()
-        from PySide6.QtWidgets import QApplication
         QApplication.processEvents()
         
         # Use waitUntil to avoid flakiness in CI/headless environments
@@ -142,6 +141,7 @@ def test_tab_bar_click_activates_inactive_panel(qtbot):
         from PySide6.QtTest import QTest
         from PySide6.QtCore import QPoint
         QTest.mousePress(window.left_panel.tab_bar, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QPoint(10, 10))
+        QTest.mouseRelease(window.left_panel.tab_bar, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QPoint(10, 10))
 
         # Left panel should now be active
         assert window.active_panel == window.left_panel

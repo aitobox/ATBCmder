@@ -497,15 +497,30 @@ def _cleanup_main_windows(_mock_qmessagebox):
     except Exception:
         pass
 
-    # Disconnect ThemeManager singleton signal to prevent leaking widget bound methods
+    # Disconnect ThemeManager singleton signal and reset between tests
     try:
         from atbcmder.core.theme_manager import ThemeManager
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            try:
-                ThemeManager.instance().theme_changed.disconnect()
-            except Exception:
-                pass
+        tm = ThemeManager._instance
+        if tm is not None:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                try:
+                    tm.theme_changed.disconnect()
+                except Exception:
+                    pass
+                try:
+                    if getattr(tm, "_tooltip_filter_installed", False):
+                        from PySide6.QtWidgets import QApplication
+                        app = QApplication.instance()
+                        if app is not None:
+                            app.removeEventFilter(tm)
+                except Exception:
+                    pass
+                try:
+                    tm._appearance_provider.stop()
+                except Exception:
+                    pass
+            ThemeManager._instance = None
     except Exception:
         pass
 
@@ -592,6 +607,10 @@ def _cleanup_main_windows(_mock_qmessagebox):
             app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
             app.processEvents()
             app.setStyleSheet("")
+            try:
+                app.setPalette(app.style().standardPalette())
+            except Exception:
+                pass
             while app.overrideCursor() is not None:
                 app.restoreOverrideCursor()
             try:

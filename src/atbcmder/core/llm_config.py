@@ -253,19 +253,30 @@ class LlmConfig:
         _deep_merge(self._data, overrides)
 
 
-def redacted_llm_xml(path: Path) -> bytes | None:
+def redacted_llm_xml(path: Path | None = None) -> bytes | None:
     """Return *path* (an ``atbllm.xml``) with every API key emptied.
 
-    Returns ``None`` when the file holds no API key, so callers can copy it
-    unchanged. Raises :class:`ET.ParseError` for a malformed file; callers
-    must then leave it out rather than copy keys they could not remove.
+    Defaults to ``config_directory() / "atbllm.xml"`` when *path* is ``None``.
+    Returns ``None`` when the file holds no API key (or when *path* was omitted
+    and no ``atbllm.xml`` exists), so callers can copy it unchanged. Raises
+    :class:`ET.ParseError` for a malformed file; callers must then leave it out
+    rather than copy keys they could not remove.
     """
+    if path is None:
+        path = config_directory() / "atbllm.xml"
+        if not path.exists():
+            return None
     root = ET.parse(path).getroot()
     found = False
     for elem in root.iter():
-        if elem.tag in SECRET_KEYS and (elem.text or "").strip():
-            elem.text = ""
-            found = True
+        if elem.tag in SECRET_KEYS or elem.attrib.get("Key") in SECRET_KEYS:
+            if (elem.text or "").strip():
+                elem.text = ""
+                found = True
+            for attr_key in ("Value", "value"):
+                if attr_key in elem.attrib and (elem.attrib[attr_key] or "").strip():
+                    elem.attrib[attr_key] = ""
+                    found = True
     if not found:
         return None
     return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"

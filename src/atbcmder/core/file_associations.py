@@ -51,13 +51,130 @@ def _escape_in_double_quotes(val: str) -> str:
     return val
 
 
+_SAFE_BARE_RE = re.compile(r"[\w@%+=:,./-]+")
+
+
+def _format_unquoted_token(val: str) -> str:
+    """Format *val* for an unquoted shell position."""
+    if not val:
+        return '""' if sys.platform == "win32" else "''"
+    if _SAFE_BARE_RE.fullmatch(val):
+        return val
+    return _quote_unquoted(val)
+
+
+def _format_app_command(
+    app_path: str,
+    params: str,
+    *,
+    require_app_bundle: bool = False,
+) -> str:
+    """Build a shell command invoking *app_path* with double-quote escaping."""
+    escaped_path = _escape_in_double_quotes(app_path)
+    if sys.platform == "darwin" and (not require_app_bundle or app_path.endswith(".app")):
+        return f'open -a "{escaped_path}" {params}'
+    return f'"{escaped_path}" {params}'
+
+
+def _substitute_tokens_win32(command: str, values: dict[str, str]) -> str:
+    """Single-pass token scanner for Windows ``cmd.exe`` quoting rules."""
+    out: list[str] = []
+    n = len(command)
+    i = 0
+    in_double_quote = False
+    while i < n:
+        ch = command[i]
+        if in_double_quote:
+            if ch == '"':
+                in_double_quote = False
+                out.append(ch)
+                i += 1
+            elif ch == "%" and command[i : i + 2] in values:
+                out.append(_escape_in_double_quotes(values[command[i : i + 2]]))
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+        else:
+            if ch == '"':
+                in_double_quote = True
+                out.append(ch)
+                i += 1
+            elif (
+                ch == "'"
+                and i + 3 < n
+                and command[i + 1 : i + 3] in values
+                and command[i + 3] == "'"
+            ):
+                out.append(_quote_unquoted(values[command[i + 1 : i + 3]]))
+                i += 4
+            elif ch == "%" and command[i : i + 2] in values:
+                out.append(_format_unquoted_token(values[command[i : i + 2]]))
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
+def _substitute_tokens_posix(command: str, values: dict[str, str]) -> str:
+    """Single-pass stateful scanner tracking POSIX shell quote state."""
+    out: list[str] = []
+    n = len(command)
+    i = 0
+    quote_state: str | None = None
+    while i < n:
+        ch = command[i]
+        if quote_state is None:
+            if ch == "\\" and i + 1 < n and command[i + 1] in ("\\", '"', "'", "$", "`"):
+                out.append(command[i : i + 2])
+                i += 2
+            elif ch in ('"', "'"):
+                quote_state = ch
+                out.append(ch)
+                i += 1
+            elif ch == "%" and command[i : i + 2] in values:
+                out.append(_format_unquoted_token(values[command[i : i + 2]]))
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+        elif quote_state == '"':
+            if ch == "\\" and i + 1 < n and command[i + 1] in ("\\", '"', "$", "`"):
+                out.append(command[i : i + 2])
+                i += 2
+            elif ch == '"':
+                quote_state = None
+                out.append(ch)
+                i += 1
+            elif ch == "%" and command[i : i + 2] in values:
+                out.append(_escape_in_double_quotes(values[command[i : i + 2]]))
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+        else:  # quote_state == "'"
+            if ch == "'":
+                quote_state = None
+                out.append(ch)
+                i += 1
+            elif ch == "%" and command[i : i + 2] in values:
+                out.append(values[command[i : i + 2]].replace("'", "'\\''"))
+                i += 2
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
 def substitute_tokens(command: str, filepath: str) -> str:
     """Replace %f, %d, %n, %e tokens in *command* with values from *filepath*.
 
     Values are shell-escaped so hostile file names (backticks, ``$()``, quotes,
-    ``;``, ``&``) cannot inject extra commands.  Tokens already wrapped by the
-    user in single or double quotes are escaped for that quoting context.
-    Plain tokens are quoted with ``shlex.quote`` (POSIX) or double quotes (Windows).
+    ``;``, ``&``) cannot inject extra commands.  Tokens already wrapped or
+    embedded inside single or double quotes are escaped for that enclosing
+    quoting context.  Plain tokens are quoted with ``shlex.quote`` (POSIX) or
+    double quotes (Windows).
     """
     directory = os.path.dirname(filepath)
     filename = os.path.basename(filepath)
@@ -65,23 +182,9 @@ def substitute_tokens(command: str, filepath: str) -> str:
     ext_no_dot = ext.lstrip(".")
     values = {"%f": filepath, "%d": directory, "%n": name, "%e": ext_no_dot}
 
-    def _sub(match: re.Match[str]) -> str:
-        tok = match.group(0)
-        # group 1/2: token inside user-written double/single quotes
-        if match.group(1):
-            return '"' + _escape_in_double_quotes(values[match.group(1)]) + '"'
-        if match.group(2):
-            if sys.platform == "win32":
-                return _quote_unquoted(values[match.group(2)])
-            return "'" + values[match.group(2)].replace("'", "'\\''") + "'"
-        val = values[tok]
-        # Plain safe values stay unquoted (e.g. "cd /path/to", "txt")
-        if val and re.fullmatch(r"[\w@%+=:,./-]+", val):
-            return val
-        return _quote_unquoted(val) if val else "''" if sys.platform != "win32" else '""'
-
-    pattern = re.compile(r'"(%[fdne])"|\'(%[fdne])\'|%[fdne]')
-    return pattern.sub(_sub, command)
+    if sys.platform == "win32":
+        return _substitute_tokens_win32(command, values)
+    return _substitute_tokens_posix(command, values)
 
 
 # ---------------------------------------------------------------------------
@@ -277,10 +380,7 @@ class AssociationManager:
             params = cfg.get("tools", "viewer_params", default="%f")
             if not params:
                 params = "%f"
-            if sys.platform == "darwin" and viewer_path.endswith(".app"):
-                command = f'open -a "{viewer_path}" {params}'
-            else:
-                command = f'"{viewer_path}" {params}'
+            command = _format_app_command(viewer_path, params, require_app_bundle=True)
 
             app_name = Path(viewer_path).stem
             if app_name.endswith(".app"):
@@ -313,10 +413,7 @@ class AssociationManager:
             params = cfg.get("tools", "editor_params", default="%f")
             if not params:
                 params = "%f"
-            if sys.platform == "darwin" and editor_path.endswith(".app"):
-                command = f'open -a "{editor_path}" {params}'
-            else:
-                command = f'"{editor_path}" {params}'
+            command = _format_app_command(editor_path, params, require_app_bundle=True)
 
             app_name = Path(editor_path).stem
             if app_name.endswith(".app"):
@@ -487,10 +584,7 @@ class AssociationManager:
         pattern = f"*{extension}"
 
         # Build the shell command for launching the app
-        if sys.platform == "darwin":
-            command = f'open -a "{app_path}" %f'
-        else:
-            command = f'"{app_path}" %f'
+        command = _format_app_command(app_path, "%f")
 
         label = f"{self._EXTERNAL_TAG} {mode.capitalize()} with {app_name}"
         action = FileAction(label=label, command=command, is_internal=False, mode=mode)

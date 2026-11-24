@@ -8,6 +8,7 @@ import datetime
 import hashlib
 import os
 import stat
+import warnings
 from pathlib import Path
 
 from PySide6.QtCore import QThread, Signal, QEvent
@@ -18,6 +19,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
+from ..utils.qt_utils import retire_cancelled_thread
 from .universal_viewer.text_panel import TextPanel
 from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.pdf_panel import PdfPanel
@@ -27,6 +29,16 @@ from .universal_viewer.presentation_panel import PresentationPanel
 from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
+
+
+def _is_regular_file(filepath: str) -> bool:
+    """Return True only if *filepath* resolves to an existing regular file."""
+    if not filepath:
+        return False
+    try:
+        return stat.S_ISREG(os.stat(filepath).st_mode)
+    except OSError:
+        return False
 
 
 class HashWorker(QThread):
@@ -44,6 +56,10 @@ class HashWorker(QThread):
         self.requestInterruption()
 
     def run(self) -> None:
+        if not _is_regular_file(self.filepath):
+            if not self._cancelled and not self.isInterruptionRequested():
+                self.finished_hash.emit("N/A", "N/A")
+            return
         md5 = hashlib.md5()
         sha256 = hashlib.sha256()
         try:
@@ -187,6 +203,9 @@ class QuickViewPropertiesWidget(QWidget):
         self.path_lbl.setText(filepath)
         self.lbl_full_path_val.setText(filepath)
 
+        if self._hash_worker:
+            self.cleanup()
+
         # Set default icon
         style = QApplication.style()
         if os.path.isdir(filepath):
@@ -223,16 +242,12 @@ class QuickViewPropertiesWidget(QWidget):
             self.chk_other_x.setChecked(bool(mode & stat.S_IXOTH))
 
             # Hashes / directory stats
-            if self._hash_worker:
-                self.cleanup()
-
-            if os.path.isfile(filepath):
-                self.lbl_md5_val.setText(tr("Calculating..."))
-                self.lbl_sha256_val.setText(tr("Calculating..."))
-                self._hash_worker = HashWorker(filepath, self)
+            if _is_regular_file(filepath):
+                self._set_hash_labels(tr("Calculating..."), tr("Calculating..."))
+                self._hash_worker = HashWorker(filepath)
                 self._hash_worker.finished_hash.connect(self._on_hash_finished)
                 self._hash_worker.start()
-            else:
+            elif os.path.isdir(filepath):
                 try:
                     entries = os.listdir(filepath)
                     files_cnt = sum(1 for e in entries if os.path.isfile(os.path.join(filepath, e)))
@@ -242,16 +257,21 @@ class QuickViewPropertiesWidget(QWidget):
                     self.lbl_sha256_title.setText("")
                     self.lbl_sha256_val.setText("")
                 except OSError:
-                    self.lbl_md5_val.setText(tr("N/A"))
-                    self.lbl_sha256_val.setText(tr("N/A"))
+                    self._set_hash_labels(tr("N/A"), tr("N/A"))
+            else:
+                self._set_hash_labels(tr("N/A"), tr("N/A"))
         except OSError as e:
             self.lbl_size_val.setText(safe_tr("Error reading file: %s", str(e)))
+            self._set_hash_labels(tr("N/A"), tr("N/A"))
 
-    def _on_hash_finished(self, md5: str, sha256: str) -> None:
+    def _set_hash_labels(self, md5: str, sha256: str) -> None:
         self.lbl_md5_title.setText(tr("MD5:"))
         self.lbl_md5_val.setText(md5)
         self.lbl_sha256_title.setText(tr("SHA256:"))
         self.lbl_sha256_val.setText(sha256)
+
+    def _on_hash_finished(self, md5: str, sha256: str) -> None:
+        self._set_hash_labels(md5, sha256)
 
     @staticmethod
     def _format_size(size: float) -> str:
@@ -262,20 +282,20 @@ class QuickViewPropertiesWidget(QWidget):
         return f"{size:.1f} PB"
 
     def cleanup(self) -> None:
-        """Safely cancel background hash worker and wait for termination."""
+        """Safely cancel background hash worker and retire it."""
         if self._hash_worker:
             worker = self._hash_worker
             self._hash_worker = None
-            try:
-                worker.finished_hash.disconnect(self._on_hash_finished)
-            except (RuntimeError, TypeError):
-                pass
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                try:
+                    worker.finished_hash.disconnect(self._on_hash_finished)
+                except (RuntimeError, TypeError):
+                    pass
+            if isinstance(worker, QThread) and worker.parent() is not None:
+                worker.setParent(None)
             worker.cancel()
-            if worker.isRunning():
-                worker.wait(300)
-                if worker.isRunning():
-                    worker.terminate()
-                    worker.wait(200)
+            retire_cancelled_thread(worker, 300)
 
     def closeEvent(self, event) -> None:
         self.cleanup()
@@ -334,7 +354,7 @@ class QuickViewContainer(QWidget):
         self.current_filepath = filepath
         self.cleanup()
 
-        if not filepath or not os.path.exists(filepath) or os.path.isdir(filepath):
+        if not filepath or not _is_regular_file(filepath):
             self.properties_widget.load_file(filepath, entry)
             self.stack.setCurrentIndex(1)
             return
@@ -352,6 +372,8 @@ class QuickViewContainer(QWidget):
             self.stack.setCurrentWidget(self.properties_widget)
 
     def _create_viewer_panel(self, ext: str, filepath: str) -> QWidget | None:
+        if not _is_regular_file(filepath):
+            return None
         if ext in PdfPanel.SUPPORTED_EXTENSIONS:
             try:
                 from PySide6.QtPdfWidgets import QPdfView  # noqa: F401
@@ -375,8 +397,8 @@ class QuickViewContainer(QWidget):
             return ImagePanel(self)
         if ext in TextPanel.SUPPORTED_EXTENSIONS:
             return TextPanel(self)
-        
-        # Check if plain text
+
+        # Check if plain text (filepath already verified regular at entry)
         try:
             with open(filepath, "rb") as f:
                 chunk = f.read(1024)

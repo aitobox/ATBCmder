@@ -4,8 +4,11 @@ Splits a large file into smaller chunks, or combines chunks (.001, .002, etc.) b
 """
 from __future__ import annotations
 
+import math
 import os
+import stat
 import tempfile
+import warnings
 from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -15,6 +18,20 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
+from ..utils.qt_utils import is_thread_running, retire_cancelled_thread
+
+_IO_BLOCK_SIZE: int = 65536
+
+
+def _disconnect_quietly(signal, slot) -> None:
+    if signal is None:
+        return
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        try:
+            signal.disconnect(slot)
+        except (RuntimeError, TypeError):
+            pass
 
 
 class SplitWorker(QThread):
@@ -31,44 +48,133 @@ class SplitWorker(QThread):
 
     def cancel(self) -> None:
         self._cancelled = True
+        self.requestInterruption()
+
+    def _is_cancelled(self) -> bool:
+        return self._cancelled or self.isInterruptionRequested()
+
+    @staticmethod
+    def _cleanup_artifacts(tmp_path: str | None, created_parts: list[str]) -> None:
+        for path in ([tmp_path] if tmp_path else []) + created_parts:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
 
     def run(self) -> None:
+        created_parts: list[str] = []
+        active_tmp_path: str | None = None
         try:
-            total_size = os.path.getsize(self.filepath)
+            if self._is_cancelled():
+                self.finished_split.emit(False, tr("Cancelled."))
+                return
+
+            if isinstance(self.chunk_size, bool) or not isinstance(self.chunk_size, int) or self.chunk_size <= 0:
+                raise ValueError("chunk_size must be positive")
+
+            st = os.stat(self.filepath)
+            if not stat.S_ISREG(st.st_mode):
+                self.finished_split.emit(
+                    False,
+                    safe_tr("Skipped special file '%s': not a regular file", self.filepath),
+                )
+                return
+
+            dest_dir = self.dest_dir or "."
+            os.makedirs(dest_dir, exist_ok=True)
+
+            total_size = st.st_size
+            if total_size == 0:
+                self.progress.emit(100)
+                self.finished_split.emit(
+                    True, safe_tr("Successfully split into %d parts.", 0)
+                )
+                return
+
             filename = os.path.basename(self.filepath)
-            
+            part_num = 1
+            bytes_written = 0
+            last_pct = -1
+
             with open(self.filepath, "rb") as src:
-                part_num = 1
-                bytes_written = 0
-                
                 while bytes_written < total_size:
-                    if self._cancelled:
+                    if self._is_cancelled():
                         break
-                        
+
                     part_name = f"{filename}.{part_num:03d}"
-                    part_path = os.path.join(self.dest_dir, part_name)
-                    
-                    # Read chunk_size bytes or remainder
-                    to_read = min(self.chunk_size, total_size - bytes_written)
-                    data = src.read(to_read)
-                    if not data:
+                    part_path = os.path.join(dest_dir, part_name)
+                    target_part_bytes = min(self.chunk_size, total_size - bytes_written)
+                    part_written = 0
+
+                    tmp_fd, tmp_path = tempfile.mkstemp(
+                        prefix=".atb_split_", dir=dest_dir
+                    )
+                    active_tmp_path = tmp_path
+                    eof_reached = False
+
+                    try:
+                        dest_file = os.fdopen(tmp_fd, "wb")
+                    except BaseException:
+                        os.close(tmp_fd)
+                        raise
+
+                    with dest_file as dest:
+                        while part_written < target_part_bytes:
+                            if self._is_cancelled():
+                                break
+                            to_read = min(
+                                _IO_BLOCK_SIZE, target_part_bytes - part_written
+                            )
+                            chunk = src.read(to_read)
+                            if not chunk:
+                                eof_reached = True
+                                break
+                            dest.write(chunk)
+                            chunk_len = len(chunk)
+                            part_written += chunk_len
+                            bytes_written += chunk_len
+
+                            pct = min(100, int((bytes_written / total_size) * 100))
+                            if pct > last_pct:
+                                last_pct = pct
+                                self.progress.emit(pct)
+
+                    if self._is_cancelled():
                         break
-                        
-                    with open(part_path, "wb") as dest:
-                        dest.write(data)
-                        
-                    bytes_written += len(data)
+
+                    if part_written == 0:
+                        os.unlink(tmp_path)
+                        active_tmp_path = None
+                        break
+
+                    mode = 0o644
+                    try:
+                        mode = stat.S_IMODE(os.stat(part_path).st_mode)
+                    except OSError:
+                        pass
+                    try:
+                        os.chmod(tmp_path, mode)
+                    except OSError:
+                        pass
+
+                    os.replace(tmp_path, part_path)
+                    active_tmp_path = None
+                    created_parts.append(part_path)
                     part_num += 1
-                    
-                    self.progress.emit(int((bytes_written / total_size) * 100))
-                    
-            if self._cancelled:
+
+                    if eof_reached:
+                        break
+
+            if self._is_cancelled():
+                self._cleanup_artifacts(active_tmp_path, created_parts)
+                active_tmp_path = None
                 self.finished_split.emit(False, tr("Cancelled."))
             else:
                 self.finished_split.emit(
-                    True, safe_tr("Successfully split into %d parts.", part_num - 1)
+                    True, safe_tr("Successfully split into %d parts.", len(created_parts))
                 )
         except Exception as e:
+            self._cleanup_artifacts(active_tmp_path, created_parts)
             self.finished_split.emit(False, str(e))
 
 
@@ -190,6 +296,7 @@ class SplitLinkDialog(QDialog):
         self.resize(500, 360)
         self.split_worker: SplitWorker | None = None
         self.combine_worker: CombineWorker | None = None
+        self._stopping_workers: list[QThread] = []
         
         layout = QVBoxLayout(self)
         
@@ -336,20 +443,120 @@ class SplitLinkDialog(QDialog):
             return int(presets[preset_index])
         return self.custom_size.value() * 1024 * 1024
 
+    @staticmethod
+    def _find_existing_split_part(
+        input_file: str, output_dest: str, chunk_size: int
+    ) -> str | None:
+        """Return lowest-numbered existing split part path matching input_file, if any."""
+        if not input_file or not output_dest or chunk_size <= 0:
+            return None
+        try:
+            st = os.stat(input_file)
+        except OSError:
+            return None
+        if not stat.S_ISREG(st.st_mode) or st.st_size <= 0:
+            return None
+        if not os.path.isdir(output_dest):
+            return None
+
+        expected_parts = math.ceil(st.st_size / chunk_size)
+        filename = os.path.basename(input_file)
+        prefix = f"{filename}."
+        prefix_lower = prefix.lower()
+        try:
+            entries = os.listdir(output_dest)
+        except OSError:
+            return None
+
+        lowest_num: int | None = None
+        lowest_name: str | None = None
+        for name in entries:
+            if not name.lower().startswith(prefix_lower):
+                continue
+            suffix = name[len(prefix):]
+            if len(suffix) < 3 or not (suffix.isascii() and suffix.isdigit()):
+                continue
+            part_num = int(suffix)
+            if not (1 <= part_num <= expected_parts):
+                continue
+            candidate_name = f"{filename}.{part_num:03d}"
+            if len(suffix) != len(f"{part_num:03d}"):
+                continue
+            if name == candidate_name or os.path.exists(
+                os.path.join(output_dest, candidate_name)
+            ):
+                if lowest_num is None or part_num < lowest_num:
+                    lowest_num = part_num
+                    lowest_name = candidate_name
+
+        if lowest_name is not None:
+            return os.path.join(output_dest, lowest_name)
+        return None
+
+    @staticmethod
+    def _worker_running(worker) -> bool:
+        if worker is None:
+            return False
+        if isinstance(worker, QThread):
+            return is_thread_running(worker)
+        return bool(hasattr(worker, "isRunning") and worker.isRunning())
+
+    def _retire_workers(self, on_finished=None) -> bool:
+        still_running = False
+        for attr, sig_name in (
+            ("split_worker", "finished_split"),
+            ("combine_worker", "finished_combine"),
+        ):
+            worker = getattr(self, attr)
+            if worker is None:
+                continue
+            setattr(self, attr, None)
+            _disconnect_quietly(getattr(worker, "progress", None), self.progress_bar.setValue)
+            _disconnect_quietly(getattr(worker, sig_name, None), self._on_worker_finished)
+            if self._worker_running(worker):
+                if hasattr(worker, "cancel"):
+                    worker.cancel()
+                if retire_cancelled_thread(worker, 1000, on_finished):
+                    self._stopping_workers.append(worker)
+                    still_running = True
+            else:
+                retire_cancelled_thread(worker, 1000)
+        return still_running
+
+    def _on_stopped_worker_finished(self) -> None:
+        self._stopping_workers = [
+            w for w in self._stopping_workers if self._worker_running(w)
+        ]
+        if self._stopping_workers:
+            return
+        self.start_btn.setEnabled(True)
+        self.status_label.setText(tr("Operation stopped by user."))
+
     def _on_start(self) -> None:
-        self.start_btn.setEnabled(False)
-        self.stop_btn.setEnabled(True)
-        self.progress_bar.setVisible(True)
-        self.progress_bar.setValue(0)
-        
+        self._stopping_workers = [
+            w for w in self._stopping_workers if self._worker_running(w)
+        ]
+        if self._stopping_workers:
+            return
+
         input_file = self.input_input.text()
         output_dest = self.output_input.text()
+        is_split = self.radio_split.isChecked()
+        chunk_size = self._get_chunk_bytes() if is_split else 0
 
-        if not self.radio_split.isChecked() and os.path.exists(output_dest):
+        existing_target: str | None = None
+        if is_split:
+            existing_target = self._find_existing_split_part(
+                input_file, output_dest, chunk_size
+            )
+        elif os.path.exists(output_dest):
+            existing_target = output_dest
+
+        if existing_target is not None:
             answer = QMessageBox.question(
                 self,
                 tr("Overwrite File"),
-                safe_tr("'%s' already exists. Overwrite it?", output_dest),
+                safe_tr("'%s' already exists. Overwrite it?", existing_target),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
             )
@@ -358,10 +565,16 @@ class SplitLinkDialog(QDialog):
                 self.stop_btn.setEnabled(False)
                 self.progress_bar.setVisible(False)
                 return
-        
-        if self.radio_split.isChecked():
+
+        self._retire_workers(on_finished=None)
+
+        self.start_btn.setEnabled(False)
+        self.stop_btn.setEnabled(True)
+        self.progress_bar.setVisible(True)
+        self.progress_bar.setValue(0)
+
+        if is_split:
             self.status_label.setText(tr("Splitting file..."))
-            chunk_size = self._get_chunk_bytes()
             self.split_worker = SplitWorker(input_file, output_dest, chunk_size)
             self.split_worker.progress.connect(self.progress_bar.setValue)
             self.split_worker.finished_split.connect(self._on_worker_finished)
@@ -389,24 +602,21 @@ class SplitLinkDialog(QDialog):
                 self.status_label.setText(message)
 
     def _on_stop(self) -> None:
-        if self.split_worker and hasattr(self.split_worker, "isRunning") and self.split_worker.isRunning():
-            self.split_worker.cancel()
-            self.split_worker.wait(1000)
-        if self.combine_worker and hasattr(self.combine_worker, "isRunning") and self.combine_worker.isRunning():
-            self.combine_worker.cancel()
-            self.combine_worker.wait(1000)
-        self.start_btn.setEnabled(True)
+        still_running = self._retire_workers(on_finished=self._on_stopped_worker_finished)
+        self.start_btn.setEnabled(not still_running)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
-        self.status_label.setText(tr("Operation stopped by user."))
+        if still_running:
+            self.status_label.setText(tr("Stopping..."))
+        else:
+            self.status_label.setText(tr("Operation stopped by user."))
+
+    def reject(self) -> None:
+        self._retire_workers(on_finished=None)
+        super().reject()
 
     def closeEvent(self, event) -> None:
-        if self.split_worker and hasattr(self.split_worker, "isRunning") and self.split_worker.isRunning():
-            self.split_worker.cancel()
-            self.split_worker.wait(1000)
-        if self.combine_worker and hasattr(self.combine_worker, "isRunning") and self.combine_worker.isRunning():
-            self.combine_worker.cancel()
-            self.combine_worker.wait(1000)
+        self._retire_workers(on_finished=None)
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

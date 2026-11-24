@@ -87,7 +87,7 @@ msgstr "%d öğe"
 
 #: src/atbcmder/core/fs_model.py:1827
 msgid "%d items in %s"
-msgstr "%s'de %d öğe"
+msgstr "%d öğe (%s)"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d satır, %d kelime, %d başlık"
@@ -115,7 +115,7 @@ msgstr "%d yol artık mevcut değil ve atlandı:\n%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "%s aracılığıyla %d sonuç"
+msgstr "%d sonuç (%s ile)"
 
 msgid "%d rows"
 msgstr "%d satır"
@@ -3356,7 +3356,7 @@ msgstr "Özellikler okunamadı:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "'%(path)s' dosyası kaydedilemedi:\n%(hata)s"
+msgstr "'%(path)s' dosyası kaydedilemedi:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Uygulamalar taranamadı."
@@ -12336,7 +12336,7 @@ msgstr "%1 için kalanlar başarıyla kaldırıldı (%2 serbest bırakıldı)."
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
 msgstr[0] "%d dosya başarıyla yeniden adlandırıldı."
-msgstr[1] ""
+msgstr[1] "%d dosya başarıyla yeniden adlandırıldı."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
@@ -12818,9 +12818,9 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
-"Belge %(encoding)s ile kodlanamayan karakterler içeriyor:\n%(hat"
-"a)s\n\nLütfen kaydetmeden önce farklı bir kodlama (UTF-8 gibi) s"
-"eçin."
+"Belge %(encoding)s ile kodlanamayan karakterler içeriyor:\n%(err"
+"or)s\n\nLütfen kaydetmeden önce farklı bir kodlama (UTF-8 gibi) "
+"seçin."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -14240,7 +14240,7 @@ msgstr "hata"
 msgid "file"
 msgid_plural "files"
 msgstr[0] "dosya"
-msgstr[1] ""
+msgstr[1] "dosyalar"
 
 msgid ""
 "google-api-python-client is required for Google Drive. Install w"
@@ -14265,7 +14265,7 @@ msgstr "iCloud Sürücüsü"
 msgid "item"
 msgid_plural "items"
 msgstr[0] "öğe"
-msgstr[1] ""
+msgstr[1] "öğeler"
 
 #: src/atbcmder/ui/main_window.py:5649
 msgid "local rules"
@@ -14963,338 +14963,342 @@ msgstr "%1 Çöp Sepeti'ne taşındı, ancak artık dosyaları kaldırılamadı.
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d öğe"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d seçili"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "'%s' zaten mevcut. Üzerine yazılsın mı?"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Gelişmiş Ayarlar"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
-msgstr ""
+msgstr "Uzak sunucudaki dosya adları için kullanılan karakter kodlaması"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Temizlendi"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Temizleme başarısız"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Temizleme tamamlanamadı (%1 başarısız). Yeniden denemeden önce t"
+"ekrar tarayın."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Veri Modu:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Yazı tipi boyutunu azalt (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Yazı tipi boyutunu azalt (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Uzak Dosya İndiriliyor"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Kodlama:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "%s için kimlik doğrulama parolasını girin"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Bul (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Bul (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Metni bul ve değiştir (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Metni bul ve değiştir (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Metni bul (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Metni bul (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Parolayı gizle"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Yazı tipi boyutunu artır (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Yazı tipi boyutunu artır (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Ağ Kimlik Doğrulaması"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Saniye cinsinden ağ soketi zaman aşımı"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Dosyanın Üzerine Yaz"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Pasif mod (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Yinele (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Yinele (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Son düzenlemeyi yinele (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Son düzenlemeyi yinele (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Yeniden yükle (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Yeniden yükle (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Yeniden yükle / diskten geri al (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Yeniden yükle / diskten geri al (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Değiştir (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Değiştir (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Yakınlaştırmayı Sıfırla (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Yakınlaştırmayı Sıfırla (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Yazı tipi boyutunu varsayılana sıfırla (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Yazı tipi boyutunu varsayılana sıfırla (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Kaydet (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Kaydet (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Farklı Kaydet (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Farklı Kaydet (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Dosyayı kaydet (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Dosyayı kaydet (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Dosyayı farklı kaydet (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Dosyayı farklı kaydet (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Tüm dosyaları göster"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Özel dosyaları göster (maskeye göre)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Parolayı göster"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "Çıktı dosyası bölünmüş parçalardan biri olmamalıdır: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Zaman aşımı:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Geri al (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Geri al (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Son düzenlemeyi geri al (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Son düzenlemeyi geri al (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Uzak Dosya Yükleniyor"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"NAT ve güvenlik duvarları için önerilen pasif aktarım modunu (PA"
+"SV) kullan"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
-msgstr ""
+msgstr "Sunucu SSL/TLS sertifikalarını güvenilir makamlara göre doğrula"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "SSL sertifikasını doğrula"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Yakınlaştır (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Yakınlaştır (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Uzaklaştır (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Uzaklaştır (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "parola"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15484,7 +15488,7 @@ msgstr "Varsayılanlara sıfırla"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Tam Yolu Gir ve Git"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15492,24 +15496,29 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Tam Yolu Gir ve Git.\n\nKısayol: Ctrl+Shift+G\nGitmek için tam b"
+"ir yol yapıştırın veya yazın ve Enter'a basın."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Tam yolu gir ve git"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Yol mevcut değil: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Tam bir yol yazabilmeniz veya yapıştırabilmeniz ve gitmek için E"
+"nter'a basabilmeniz için yol çubuğunu metin giriş moduna geçirir"
+"."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Desteklenmeyen yol şeması: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15587,31 +15596,31 @@ msgstr "Geçerli kullanıcı süreçleri (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Geçerli Sekmeyi Kilitle / Kilidini Aç"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Sekmeyi Kilitle / Kilidini Aç"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Sekmeyi Kilitle (Dizin Değişikliklerine İzin Verilir)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Sekmeyi Kilitle (Gezinme Yok)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Bu Sekmeyi Kilitle"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Sekmeyi kilitle (gezinme yok)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Sekmenin Kilidini Aç"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15619,6 +15628,10 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Yol çubuğunun yanındaki kalem simgesine tıklayın, Komutlar → Tam"
+" Yolu Gir ve Git öğesini seçin veya tam bir dizin ya da dosya yo"
+"lunu yapıştırıp yazmak için %s tuşlarına basın ve doğrudan gitme"
+"k için Enter'a basın."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15630,6 +15643,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Daha fazla özelliği keşfedin: Dosya Arşivleme (Dosya → Dosyaları"
+" Paketle...), Tam Metin Arama (Komutlar → Ara... veya Alt+F7), K"
+"lasör Senkronizasyonu (Komutlar → Dizinleri Senkronize Et...), U"
+"zak ve Bulut Sürücüler (FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox"
+" için Ağ → Bağlantıları Yönet...) ve Özel Sütunlar ile Finder Re"
+"nk Etiketleri (Yapılandırma → Tercihler...). Kılavuzlar için <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adresin"
+"i ziyaret edin."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15641,10 +15662,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Daha fazla özelliği keşfedin: Dosya Arşivleme (Dosya → Dosyaları"
+" Paketle...), Tam Metin Arama (Komutlar → Ara... veya ⌥F7), Klas"
+"ör Senkronizasyonu (Komutlar → Dizinleri Senkronize Et...), Uzak"
+" ve Bulut Sürücüler (FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox iç"
+"in Ağ → Bağlantıları Yönet...) ve Özel Sütunlar ile Finder Renk "
+"Etiketleri (Yapılandırma → Tercihler...). Kılavuzlar için <a hre"
+"f=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> adresini z"
+"iyaret edin."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Sekmeleri Kilitle ve Koru"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15652,10 +15681,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Araçlar → Son değiştirilen dosyaları/klasörleri görüntüle... yol"
+"uyla diskinizde yakın zamanda oluşturulan veya değiştirilen dosy"
+"a ve klasörleri zaman aralığına (1 saat - 30 gün) ve dosya boyut"
+"una göre hızlıca bulun."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Son Değiştirilen Dosyalar"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15664,6 +15697,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Önceden ziyaret edilen dizinlere dönmek için menü çubuğundan Kom"
+"utlar → Geçmiş Geri öğesini seçin, araç çubuğundaki geri okuna t"
+"ıklayın veya %s tuşlarına basın (Seçenekler → Dosya Görünümleri "
+"altında macOS izleme dörtgeninde iki parmakla yatay kaydırma da "
+"desteklenir)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15672,6 +15710,11 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Bir sekmeyi (* ile işaretli) kilitlemek veya kilidini açmak için"
+" menü çubuğundan Sekmeler → Bu sekmeyi kilitle öğesini seçin, he"
+"rhangi bir sekme başlığına sağ tıklayın veya %s tuşlarına basın."
+" Kilitli bir sekme içinde gezinmek otomatik olarak bitişikte yen"
+"i bir sekme açar."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15680,73 +15723,78 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Eşleşen dosyaları bulmak için doğrudan panelde harfler veya Çinc"
+"e Pinyin baş harfleri yazın, Komutlar → Hızlı Arama öğesini seçi"
+"n veya %s tuşlarına basın (ya da uzantı maskesine göre filtrelem"
+"ek için ⌘F11 / Ctrl+F11 tuşlarına basın). Kapatmak için Esc tuşu"
+"na basın."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Anlamsal Filtre sonucu"
+msgstr[1] "%d Anlamsal Filtre sonucu"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d öğe (%s)"
+msgstr[1] "%d öğe (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Dizine Göre Sekmeyi Etkinleştir"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "GİZLİ"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "KOPYALAMAYIN"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Bir dosya arama açıklaması girin"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "YALNIZCA DENETİM İÇİNDİR"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini beklenmeyen bir yanıt döndürdü"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "%s için yapılandırılmış API anahtarı yok"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "ÖRNEK"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Arama iptal edildi"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Arama kapsamı bir dizin değil: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind %d koduyla sonlandı"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind bu Mac'te kullanılamıyor"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind zaman aşımına uğradı"

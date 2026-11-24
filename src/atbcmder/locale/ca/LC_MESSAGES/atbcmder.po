@@ -15075,338 +15075,346 @@ msgstr "%1 s'ha mogut a la Paperera, però no s'han pogut eliminar els fitxers r
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d elements"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d seleccionats"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "'%s' ja existeix. Voleu sobreescriure'l?"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Configuració avançada"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
 msgstr ""
+"Codificació de caràcters utilitzada per als noms de fitxer al se"
+"rvidor remot"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Netejat"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "La neteja ha fallat"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Neteja incompleta (%1 fallits). Torneu a analitzar abans de torn"
+"ar-ho a provar."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Mode de dades:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Disminueix la mida de la lletra (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Disminueix la mida de la lletra (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "S'està baixant el fitxer remot"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Codificació:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "Introduïu la contrasenya d'autenticació per a %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Cerca (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Cerca (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Cerca i substitueix text (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Cerca i substitueix text (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Cerca text (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Cerca text (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Amaga la contrasenya"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Augmenta la mida de la lletra (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Augmenta la mida de la lletra (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Autenticació de xarxa"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Temps d'espera del sòcol de xarxa en segons"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Sobreescriu el fitxer"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Mode passiu (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Refés (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Refés (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Refés l'última edició (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Refés l'última edició (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Torna a carregar (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Torna a carregar (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Torna a carregar / reverteix des del disc (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Torna a carregar / reverteix des del disc (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Substitueix (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Substitueix (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Restableix el zoom (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Restableix el zoom (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Restableix la mida de la lletra per defecte (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Restableix la mida de la lletra per defecte (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Desa (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Desa (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Anomena i desa (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Anomena i desa (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Desa el fitxer (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Desa el fitxer (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Anomena i desa el fitxer (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Anomena i desa el fitxer (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Mostra tots els fitxers"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Mostra fitxers personalitzats (per màscara)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Mostra la contrasenya"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "El fitxer de sortida no pot ser una de les parts dividides: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Temps d'espera:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Desfés (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Desfés (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Desfés l'última edició (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Desfés l'última edició (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "S'està carregant el fitxer remot"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"Utilitzeu el mode de transferència passiva (PASV), recomanat per"
+" a NAT i tallafocs"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
+"Valida els certificats SSL/TLS del servidor amb autoritats de co"
+"nfiança"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "Verifica el certificat SSL"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Apropa (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Apropa (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Allunya (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Allunya (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "contrasenya"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15597,7 +15605,7 @@ msgstr "Restableix els valors per defecte"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Introdueix el camí complet i ves-hi"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15605,24 +15613,30 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Introdueix el camí complet i ves-hi.\n\nDrecera: Ctrl+Shift+G\nE"
+"nganxeu o escriviu un camí complet i premeu Retorn per saltar-hi"
+"."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Introdueix el camí complet i ves-hi"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "El camí no existeix: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Canvia la barra de ruta al mode d'entrada de text perquè pugueu "
+"escriure o enganxar un camí complet i prémer Retorn per saltar-h"
+"i."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Esquema de camí no admès: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15700,31 +15714,31 @@ msgstr "Processos de l'usuari actual (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Bloca / desbloca la pestanya actual"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Bloca / desbloca la pestanya"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Bloca la pestanya (canvis de directori permesos)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Bloca la pestanya (sense navegació)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Bloca aquesta pestanya"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Bloca la pestanya (sense navegació)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Desbloca la pestanya"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15732,6 +15746,10 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Feu clic a la icona del llapis al costat de la barra de ruta, se"
+"leccioneu Ordres → Introdueix el camí complet i ves-hi, o premeu"
+" %s per enganxar o escriure un camí complet de directori o fitxe"
+"r i premeu Retorn per saltar-hi directament."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15743,6 +15761,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Exploreu més funcions: Arxivament de fitxers (Fitxer → Comprimei"
+"x fitxers...), Cerca de text complet (Ordres → Cerca... o Alt+F7"
+"), Sincronització de carpetes (Ordres → Sincronitza directoris.."
+".), Unitats remotes i al núvol (Xarxa → Gestiona les connexions."
+".. per a FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox) i Columnes pe"
+"rsonalitzades i Etiquetes de color del Finder (Configuració → Pr"
+"eferències...). Visiteu <a href=\"https://cmder.aitobox.com\">cm"
+"der.aitobox.com</a> per obtenir guies."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15754,10 +15780,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Exploreu més funcions: Arxivament de fitxers (Fitxer → Comprimei"
+"x fitxers...), Cerca de text complet (Ordres → Cerca... o ⌥F7), "
+"Sincronització de carpetes (Ordres → Sincronitza directoris...),"
+" Unitats remotes i al núvol (Xarxa → Gestiona les connexions... "
+"per a FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox) i Columnes perso"
+"nalitzades i Etiquetes de color del Finder (Configuració → Prefe"
+"rències...). Visiteu <a href=\"https://cmder.aitobox.com\">cmder"
+".aitobox.com</a> per obtenir guies."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Bloca i protegeix les pestanyes"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15765,10 +15799,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Trobeu ràpidament fitxers i carpetes creats o modificats recentm"
+"ent al disc per interval de temps (d'1 hora a 30 dies) i mida de"
+"l fitxer mitjançant Eines → Mostra els fitxers/carpetes modifica"
+"ts recentment..."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Fitxers modificats recentment"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15777,6 +15815,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Seleccioneu Ordres → Història Enrere a la barra de menús, feu cl"
+"ic a la fletxa enrere a la barra d'eines o premeu %s per tornar "
+"als directoris visitats anteriorment (el lliscament horitzontal "
+"amb dos dits al trackpad de macOS també és compatible a Opcions "
+"→ Visualitzacions de fitxers)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15785,6 +15828,11 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Seleccioneu Pestanyes → Bloca aquesta pestanya a la barra de men"
+"ús, feu clic dret sobre qualsevol capçalera de pestanya o premeu"
+" %s per blocar o desblocar una pestanya (marcada amb *). Navegar"
+" dins d'una pestanya blocada obre automàticament una nova pestan"
+"ya adjacent."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15793,73 +15841,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Escriviu lletres o inicials pinyin xineses directament al tauler"
+", seleccioneu Ordres → Cerca ràpida o premeu %s per localitzar f"
+"itxers coincidents (o premeu ⌘F11 / Ctrl+F11 per filtrar per màs"
+"cara d'extensió). Premeu Esc per tancar."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d resultat del filtre semàntic"
+msgstr[1] "%d resultats del filtre semàntic"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d element a %s"
+msgstr[1] "%d elements a %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Activa la pestanya per índex"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "CONFIDENCIAL"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "NO COPIAR"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Introduïu una descripció per a la cerca de fitxers"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "NOMÉS PER A AUDITORIA"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini ha retornat una resposta inesperada"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "No hi ha cap clau d'API configurada per a %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "MOSTRA"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Cerca cancel·lada"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "L'àmbit de cerca no és un directori: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind ha sortit amb el codi %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind no està disponible en aquest Mac"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "mdfind ha esgotat el temps d'espera"

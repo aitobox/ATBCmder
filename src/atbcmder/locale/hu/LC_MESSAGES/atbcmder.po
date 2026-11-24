@@ -3371,7 +3371,7 @@ msgstr "Nem sikerült beolvasni a tulajdonságokat:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Nem sikerült menteni a(z) '%(path)s' fájlt:\n%(hiba)s"
+msgstr "Nem sikerült menteni a(z) '%(path)s' fájlt:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Nem sikerült beolvasni az alkalmazásokat."
@@ -12878,8 +12878,8 @@ msgid ""
 "as UTF-8) before saving."
 msgstr ""
 "A dokumentum olyan karaktereket tartalmaz, amelyek nem kódolható"
-"k %(encoding)s-ben:\n%(hiba)s\n\nMentés előtt válasszon másik kó"
-"dolást (például UTF-8)."
+"k %(encoding)s-ben:\n%(error)s\n\nMentés előtt válasszon másik k"
+"ódolást (például UTF-8)."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -15032,338 +15032,344 @@ msgstr "A(z) %1 a Kukába került, de a maradványfájlokat nem sikerült eltáv
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d elem"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d kijelölve"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "A(z) '%s' már létezik. Felülírja?"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Speciális beállítások"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
-msgstr ""
+msgstr "A távoli kiszolgálón lévő fájlnevekhez használt karakterkódolás"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Tisztítva"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "A tisztítás sikertelen"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"A tisztítás nem fejeződött be (%1 sikertelen). Újrapróbálkozás e"
+"lőtt végezzen új vizsgálatot."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Adatmód:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Betűméret csökkentése (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Betűméret csökkentése (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Távoli fájl letöltése"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Kódolás:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "Adja meg a hitelesítési jelszót ehhez: %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Keresés (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Keresés (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Szöveg keresése és cseréje (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Szöveg keresése és cseréje (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Szöveg keresése (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Szöveg keresése (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Jelszó elrejtése"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Betűméret növelése (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Betűméret növelése (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Hálózati hitelesítés"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Hálózati socket időtúllépés másodpercben"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Fájl felülírása"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Passzív mód (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Újra (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Újra (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Utolsó szerkesztés megismétlése (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Utolsó szerkesztés megismétlése (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Újratöltés (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Újratöltés (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Újratöltés / visszaállítás lemezről (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Újratöltés / visszaállítás lemezről (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Csere (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Csere (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Nagyítás visszaállítása (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Nagyítás visszaállítása (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Betűméret visszaállítása alapértelmezettre (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Betűméret visszaállítása alapértelmezettre (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Mentés (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Mentés (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Mentés másként (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Mentés másként (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Fájl mentése (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Fájl mentése (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Fájl mentése másként (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Fájl mentése másként (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Összes fájl megjelenítése"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Egyéni fájlok megjelenítése (maszk szerint)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Jelszó megjelenítése"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "A kimeneti fájl nem lehet a darabolt részek egyike: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Időtúllépés:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Visszavonás (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Visszavonás (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Utolsó szerkesztés visszavonása (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Utolsó szerkesztés visszavonása (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Távoli fájl feltöltése"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"Passzív átviteli mód (PASV) használata, NAT és tűzfalak esetén a"
+"jánlott"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
+"A kiszolgáló SSL/TLS-tanúsítványainak ellenőrzése megbízható hat"
+"óságokkal szemben"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "SSL-tanúsítvány ellenőrzése"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Nagyítás (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Nagyítás (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Kicsinyítés (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Kicsinyítés (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "jelszó"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15556,7 +15562,7 @@ msgstr "Alapértékek visszaállítása"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Teljes elérési út megadása és ugrás"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15564,24 +15570,30 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Teljes elérési út megadása és ugrás.\n\nGyorsbillentyű: Ctrl+Shi"
+"ft+G\nIllesszen be vagy írjon be egy teljes útvonalat, majd nyom"
+"ja meg az Enter billentyűt az ugráshoz."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Teljes elérési út megadása és ugrás"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Az elérési út nem létezik: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Átváltja az útvonalsávot szövegbeviteli módra, így beírhat vagy "
+"beilleszthet egy teljes útvonalat, majd az Enter lenyomásával od"
+"augorhat."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Nem támogatott útvonalséma: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15659,31 +15671,31 @@ msgstr "Aktuális felhasználó folyamatai (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Aktuális lap zárolása / feloldása"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Lap zárolása / feloldása"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Lap zárolása (mappaváltás engedélyezve)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Lap zárolása (navigáció nélkül)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Jelenlegi lap zárolása"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Lap zárolása (navigáció nélkül)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Lap feloldása"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15691,6 +15703,11 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Kattintson az útvonalsáv melletti ceruzaikonra, válassza a Paran"
+"csok → Teljes elérési út megadása és ugrás menüpontot, vagy nyom"
+"ja meg a %s billentyűt egy teljes mappa- vagy fájlútvonal beille"
+"sztéséhez vagy beírásához, majd nyomja meg az Enter billentyűt a"
+"z azonnali ugráshoz."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15702,6 +15719,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
+"somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
+"vagy Alt+F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkr"
+"onizálása...), Távoli és felhőmeghajtók (Hálózat → Kapcsolatok k"
+"ezelése... FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox eléréséhez),"
+" valamint Egyéni oszlopok és Finder-színcímkék (Beállítások → Be"
+"állítások...). Útmutatókért látogasson el a <a href=\"https://cm"
+"der.aitobox.com\">cmder.aitobox.com</a> oldalra."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15713,10 +15738,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Fedezzen fel további funkciókat: Fájlarchiválás (Fájl → Fájlok c"
+"somagolása...), Teljes szöveges keresés (Parancsok → Keresés... "
+"vagy ⌥F7), Mappaszinkronizálás (Parancsok → Könyvtárak szinkroni"
+"zálása...), Távoli és felhőmeghajtók (Hálózat → Kapcsolatok keze"
+"lése... FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox eléréséhez), va"
+"lamint Egyéni oszlopok és Finder-színcímkék (Beállítások → Beáll"
+"ítások...). Útmutatókért látogasson el a <a href=\"https://cmder"
+".aitobox.com\">cmder.aitobox.com</a> oldalra."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Lapok zárolása és védelme"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15724,10 +15757,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Keresse meg gyorsan a lemezen nemrég létrehozott vagy módosított"
+" fájlokat és mappákat időtartomány (1 órától 30 napig) és fájlmé"
+"ret alapján az Eszközök → Nemrég módosított fájlok/mappák megtek"
+"intése... menüpontban."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Nemrég módosított fájlok"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15736,6 +15773,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Válassza a Parancsok → Előzmények vissza parancsot a menüsorból,"
+" kattintson az eszköztár vissza nyilára, vagy nyomja meg a %s bi"
+"llentyűt a korábban meglátogatott mappákhoz való visszatéréshez "
+"(a macOS érintőpadon a kétujjas vízszintes csúsztatás szintén tá"
+"mogatott a Beállítások → Fájlnézetek menüben)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15744,6 +15786,11 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Válassza a Lapok → Fül zárolása parancsot a menüsorból, kattints"
+"on jobb gombbal bármelyik lap fülére, vagy nyomja meg a %s bille"
+"ntyűt egy lap (csillaggal * jelölve) zárolásához vagy feloldásáh"
+"oz. A zárolt lapon belüli navigálás automatikusan új szomszédos "
+"lapot nyit."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15752,73 +15799,78 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Írjon be betűket vagy kínai pinjin kezdőbetűket közvetlenül a pa"
+"nelen, válassza a Parancsok → Gyors keresés parancsot, vagy nyom"
+"ja meg a %s billentyűt az egyező fájlok megkereséséhez (vagy nyo"
+"mja meg a ⌘F11 / Ctrl+F11 billentyűt kiterjesztésmaszk szerinti "
+"szűréshez). A bezáráshoz nyomja meg az Esc billentyűt."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d szemantikus szűrőtalálat"
+msgstr[1] "%d szemantikus szűrőtalálat"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d elem (%s)"
+msgstr[1] "%d elem (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Lap aktiválása sorszám szerint"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "BIZALMAS"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "MÁSOLNI TILOS"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Adjon meg egy fájlkeresési leírást"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "CSAK ELLENŐRZÉSRE"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "A Gemini váratlan választ adott"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Nincs API-kulcs beállítva a következőhöz: %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "MINTA"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Keresés megszakítva"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "A keresési hatókör nem könyvtár: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "Az mdfind %d kóddal kilépett"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "Az mdfind nem érhető el ezen a Macen"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Az mdfind időtúllépést szenvedett"

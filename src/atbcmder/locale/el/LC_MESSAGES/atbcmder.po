@@ -3420,7 +3420,7 @@ msgstr "Δεν ήταν δυνατή η ανάγνωση ιδιοτήτων:\n%s
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχείου '%(path)s':\n%(σφάλμα)s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχείου '%(path)s':\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Δεν ήταν δυνατή η σάρωση εφαρμογών."
@@ -12977,8 +12977,8 @@ msgid ""
 "as UTF-8) before saving."
 msgstr ""
 "Το έγγραφο περιέχει χαρακτήρες που δεν μπορούν να κωδικοποιηθούν"
-" σε %(encoding)s:\n%(σφάλμα)s\n\nΕπιλέξτε μια διαφορετική κωδικο"
-"ποίηση (όπως UTF-8) πριν την αποθήκευση."
+" σε %(encoding)s:\n%(error)s\n\nΕπιλέξτε μια διαφορετική κωδικοπ"
+"οίηση (όπως UTF-8) πριν την αποθήκευση."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -15145,338 +15145,348 @@ msgstr "Το %1 μετακινήθηκε στον Κάδο, αλλά τα υπο
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d στοιχεία"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d επιλεγμένα"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "Το '%s' υπάρχει ήδη. Να αντικατασταθεί;"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Ρυθμίσεις για προχωρημένους"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
 msgstr ""
+"Κωδικοποίηση χαρακτήρων για ονόματα αρχείων στον απομακρυσμένο δ"
+"ιακομιστή"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Καθαρίστηκε"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Η εκκαθάριση απέτυχε"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Η εκκαθάριση είναι ημιτελής (%1 απέτυχαν). Επαναλάβετε τη σάρωση"
+" πριν δοκιμάσετε ξανά."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Λειτουργία δεδομένων:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Μείωση μεγέθους γραμματοσειράς (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Μείωση μεγέθους γραμματοσειράς (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Λήψη απομακρυσμένου αρχείου"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Κωδικοποίηση:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "Εισαγάγετε τον κωδικό πρόσβασης ελέγχου ταυτότητας για %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Εύρεση (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Εύρεση (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Εύρεση και αντικατάσταση κειμένου (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Εύρεση και αντικατάσταση κειμένου (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Εύρεση κειμένου (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Εύρεση κειμένου (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Απόκρυψη κωδικού"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Αύξηση μεγέθους γραμματοσειράς (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Αύξηση μεγέθους γραμματοσειράς (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Έλεγχος ταυτότητας δικτύου"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Χρονικό όριο υποδοχής δικτύου σε δευτερόλεπτα"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Αντικατάσταση αρχείου"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Παθητική λειτουργία (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Επανάληψη (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Επανάληψη (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Επανάληψη τελευταίας επεξεργασίας (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Επανάληψη τελευταίας επεξεργασίας (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Επαναφόρτωση (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Επαναφόρτωση (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Επαναφόρτωση / επαναφορά από δίσκο (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Επαναφόρτωση / επαναφορά από δίσκο (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Αντικατάσταση (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Αντικατάσταση (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Επαναφορά ζουμ (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Επαναφορά ζουμ (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Επαναφορά μεγέθους γραμματοσειράς στο προεπιλεγμένο (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Επαναφορά μεγέθους γραμματοσειράς στο προεπιλεγμένο (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Αποθήκευση (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Αποθήκευση (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Αποθήκευση ως (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Αποθήκευση ως (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Αποθήκευση αρχείου (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Αποθήκευση αρχείου (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Αποθήκευση αρχείου ως (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Αποθήκευση αρχείου ως (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Εμφάνιση όλων των αρχείων"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Εμφάνιση προσαρμοσμένων αρχείων (κατά μάσκα)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Εμφάνιση κωδικού"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
 msgstr ""
+"Το αρχείο εξόδου δεν πρέπει να είναι ένα από τα διαχωρισμένα μέρ"
+"η: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Χρονικό όριο:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Αναίρεση (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Αναίρεση (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Αναίρεση τελευταίας επεξεργασίας (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Αναίρεση τελευταίας επεξεργασίας (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Μεταφόρτωση απομακρυσμένου αρχείου"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"Χρήση παθητικής λειτουργίας μεταφοράς (PASV), συνιστάται για NAT"
+" και τείχη προστασίας"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
+"Επικύρωση πιστοποιητικών SSL/TLS του διακομιστή έναντι αξιόπιστω"
+"ν αρχών"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "Επαλήθευση πιστοποιητικού SSL"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Μεγέθυνση (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Μεγέθυνση (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Σμίκρυνση (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Σμίκρυνση (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "κωδικός πρόσβασης"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15668,7 +15678,7 @@ msgstr "Επαναφορά προεπιλογών"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Εισαγωγή πλήρους διαδρομής και μετάβαση"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15676,24 +15686,30 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Εισαγωγή πλήρους διαδρομής και μετάβαση.\n\nΣυντόμευση: Ctrl+Shi"
+"ft+G\nΕπικολλήστε ή πληκτρολογήστε μια πλήρη διαδρομή και πατήστ"
+"ε Enter για μετάβαση."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Εισαγωγή πλήρους διαδρομής και μετάβαση"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Η διαδρομή δεν υπάρχει: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Εναλλάσσει τη γραμμή διαδρομής σε λειτουργία εισαγωγής κειμένου,"
+" ώστε να μπορείτε να πληκτρολογήσετε ή να επικολλήσετε μια πλήρη"
+" διαδρομή και να πατήσετε Enter για μετάβαση."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Μη υποστηριζόμενο σχήμα διαδρομής: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15771,31 +15787,31 @@ msgstr "Διαδικασίες τρέχοντος χρήστη (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Κλείδωμα / ξεκλείδωμα τρέχουσας καρτέλας"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Κλείδωμα / ξεκλείδωμα καρτέλας"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Κλείδωμα καρτέλας (επιτρέπονται αλλαγές καταλόγου)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Κλείδωμα καρτέλας (χωρίς πλοήγηση)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Κλείδωμα αυτής της καρτέλας"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Κλείδωμα καρτέλας (χωρίς πλοήγηση)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Ξεκλείδωμα καρτέλας"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15803,6 +15819,10 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Κάντε κλικ στο εικονίδιο μολυβιού δίπλα στη γραμμή διαδρομής, επ"
+"ιλέξτε Εντολές → Εισαγωγή πλήρους διαδρομής και μετάβαση ή πατήσ"
+"τε %s για να επικολλήσετε ή να πληκτρολογήσετε μια πλήρη διαδρομ"
+"ή φακέλου ή αρχείου και πατήστε Enter για άμεση μετάβαση."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15814,6 +15834,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
+"ίο → Συμπίεση αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές →"
+" Αναζήτηση... ή Alt+F7), Συγχρονισμός φακέλων (Εντολές → Συγχρον"
+"ισμός καταλόγων...), Απομακρυσμένοι και cloud δίσκοι (Δίκτυο → Δ"
+"ιαχείριση συνδέσεων... για FTP/SFTP/SMB/WebDAV/Google Drive/Drop"
+"box) και Προσαρμοσμένες στήλες & Ετικέτες χρώματος Finder (Διαμό"
+"ρφωση → Προτιμήσεις...). Επισκεφτείτε τη διεύθυνση <a href=\"htt"
+"ps://cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15825,10 +15853,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Εξερευνήστε περισσότερες δυνατότητες: Αρχειοθέτηση αρχείων (Αρχε"
+"ίο → Συμπίεση αρχείων...), Αναζήτηση πλήρους κειμένου (Εντολές →"
+" Αναζήτηση... ή ⌥F7), Συγχρονισμός φακέλων (Εντολές → Συγχρονισμ"
+"ός καταλόγων...), Απομακρυσμένοι και cloud δίσκοι (Δίκτυο → Διαχ"
+"είριση συνδέσεων... για FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox"
+") και Προσαρμοσμένες στήλες & Ετικέτες χρώματος Finder (Διαμόρφω"
+"ση → Προτιμήσεις...). Επισκεφτείτε τη διεύθυνση <a href=\"https:"
+"//cmder.aitobox.com\">cmder.aitobox.com</a> για οδηγούς."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Κλείδωμα και προστασία καρτελών"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15836,10 +15872,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Εντοπίστε γρήγορα πρόσφατα δημιουργημένα ή τροποποιημένα αρχεία "
+"και φακέλους στον δίσκο σας κατά χρονικό εύρος (1 ώρα έως 30 ημέ"
+"ρες) και μέγεθος αρχείου μέσω Εργαλεία → Προβολή πρόσφατα τροποπ"
+"οιημένων αρχείων/φακέλων..."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Πρόσφατα τροποποιημένα αρχεία"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15848,6 +15888,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Επιλέξτε Εντολές → Ιστορία Επιστροφή από τη γραμμή μενού, κάντε "
+"κλικ στο βέλος επιστροφής στη γραμμή εργαλείων ή πατήστε %s για "
+"να επιστρέψετε σε καταλόγους που επισκεφθήκατε προηγουμένως (υπο"
+"στηρίζεται επίσης η οριζόντια σάρωση με δύο δάχτυλα στο trackpad"
+" του macOS στις Επιλογές → Προβολές αρχείων)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15856,6 +15901,11 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Επιλέξτε Καρτέλες → Κλείδωμα αυτής της καρτέλας από τη γραμμή με"
+"νού, κάντε δεξί κλικ σε οποιαδήποτε κεφαλίδα καρτέλας ή πατήστε "
+"%s για να κλειδώσετε ή να ξεκλειδώσετε μια καρτέλα (επισημασμένη"
+" με *). Η πλοήγηση μέσα σε μια κλειδωμένη καρτέλα ανοίγει αυτόμα"
+"τα μια νέα διπλανή καρτέλα."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15864,73 +15914,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Πληκτρολογήστε γράμματα ή κινεζικά αρχικά Pinyin απευθείας στον "
+"πίνακα, επιλέξτε Εντολές → Γρήγορη αναζήτηση ή πατήστε %s για να"
+" εντοπίσετε αντίστοιχα αρχεία (ή πατήστε ⌘F11 / Ctrl+F11 για φιλ"
+"τράρισμα κατά μάσκα επέκτασης). Πατήστε Esc για κλείσιμο."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d αποτέλεσμα Σημασιολογικού φίλτρου"
+msgstr[1] "%d αποτελέσματα Σημασιολογικού φίλτρου"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d στοιχείο (%s)"
+msgstr[1] "%d στοιχεία (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Ενεργοποίηση καρτέλας κατά ευρετήριο"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "ΕΜΠΙΣΤΕΥΤΙΚΟ"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "ΑΠΑΓΟΡΕΥΕΤΑΙ Η ΑΝΤΙΓΡΑΦΗ"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Εισαγάγετε μια περιγραφή αναζήτησης αρχείων"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "ΜΟΝΟ ΓΙΑ ΕΛΕΓΧΟ"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Το Gemini επέστρεψε μη αναμενόμενη απόκριση"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Δεν έχει ρυθμιστεί κλειδί API για %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "ΔΕΙΓΜΑ"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Η αναζήτηση ακυρώθηκε"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Το εύρος αναζήτησης δεν είναι κατάλογος: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "Το mdfind τερματίστηκε με κωδικό %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "Το mdfind δεν είναι διαθέσιμο σε αυτό το Mac"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Έληξε το χρονικό όριο του mdfind"

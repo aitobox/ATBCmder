@@ -2728,7 +2728,7 @@ msgid "Could not read properties:\n%s"
 msgstr "لا يمكن قراءة الخصائص:\n%s"
 
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "تعذر حفظ الملف '%(المسار)s':\n%(خطأ)س"
+msgstr "تعذر حفظ الملف '%(path)s':\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Could not scan applications."
@@ -9872,8 +9872,8 @@ msgstr "Successfully removed remnants for %1 (freed %2)."
 
 msgid "Successfully renamed %d file."
 msgid_plural "Successfully renamed %d files."
-msgstr[0] "لم تتم إعادة تسمية أي ملف."
-msgstr[1] "تمت إعادة تسمية ملف واحد بنجاح."
+msgstr[0] "تمت إعادة تسمية %d ملف بنجاح."
+msgstr[1] "تمت إعادة تسمية %d ملفات بنجاح."
 
 msgid "Successfully split into %d parts."
 msgstr "تم التقسيم بنجاح إلى %d أجزاء."
@@ -10283,8 +10283,8 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
-"يحتوي المستند على أحرف لا يمكن ترميزها في %(encoding)s:\n%(خطأ)س"
-"\n\nيرجى اختيار ترميز مختلف (مثل UTF-8) قبل الحفظ."
+"يحتوي المستند على أحرف لا يمكن ترميزها في %(encoding)s:\n%(error"
+")s\n\nيرجى اختيار ترميز مختلف (مثل UTF-8) قبل الحفظ."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -10812,7 +10812,7 @@ msgid "Unsupported Path Type"
 msgstr "نوع المسار غير مدعوم"
 
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
-msgstr "ترميز غير مدعوم '%(ترميز)s': %(خطأ)s"
+msgstr "ترميز غير مدعوم '%(encoding)s': %(error)s"
 
 msgid "Untitled"
 msgstr "بدون عنوان"
@@ -11404,8 +11404,8 @@ msgstr "خطأ"
 
 msgid "file"
 msgid_plural "files"
-msgstr[0] "ملفات"
-msgstr[1] "ملف"
+msgstr[0] "ملف"
+msgstr[1] "ملفات"
 
 msgid ""
 "google-api-python-client is required for Google Drive. Install w"
@@ -11428,8 +11428,8 @@ msgstr "تجاهل التاريخ"
 
 msgid "item"
 msgid_plural "items"
-msgstr[0] "عناصر"
-msgstr[1] "عنصر"
+msgstr[0] "عنصر"
+msgstr[1] "عناصر"
 
 msgid "local rules"
 msgstr "القواعد المحلية"
@@ -12090,338 +12090,338 @@ msgstr "نُقل %1 إلى سلة المهملات، لكن تعذّرت إزا�
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d عناصر"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " ث"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d محدد"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "'%s' موجود بالفعل. هل تريد استبداله؟"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "إعدادات متقدمة"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
-msgstr ""
+msgstr "ترميز الأحرف المستخدم لأسماء الملفات على الخادم البعيد"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "تم التنظيف"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "فشل التنظيف"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
-msgstr ""
+msgstr "لم يكتمل التنظيف (فشل %1). أعد الفحص قبل إعادة المحاولة."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "وضع البيانات:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "تصغير حجم الخط (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "تصغير حجم الخط (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "تنزيل ملف بعيد"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "الترميز:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "أدخل كلمة مرور المصادقة لـ %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "بحث (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "بحث (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "بحث عن النص واستبداله (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "بحث عن النص واستبداله (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "بحث عن نص (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "بحث عن نص (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "إخفاء كلمة المرور"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "تكبير حجم الخط (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "تكبير حجم الخط (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "مصادقة الشبكة"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "مهلة مقبس الشبكة بالثواني"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "استبدال الملف"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "الوضع السلبي (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "إعادة (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "إعادة (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "إعادة آخر تعديل (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "إعادة آخر تعديل (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "إعادة تحميل (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "إعادة تحميل (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "إعادة التحميل / الاسترجاع من القرص (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "إعادة التحميل / الاسترجاع من القرص (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "استبدال (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "استبدال (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "إعادة ضبط التكبير (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "إعادة ضبط التكبير (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "إعادة ضبط حجم الخط إلى الافتراضي (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "إعادة ضبط حجم الخط إلى الافتراضي (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "حفظ (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "حفظ (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "حفظ باسم (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "حفظ باسم (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "حفظ الملف (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "حفظ الملف (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "حفظ الملف باسم (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "حفظ الملف باسم (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "إظهار كل الملفات"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "إظهار ملفات مخصصة (حسب القناع)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "إظهار كلمة المرور"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "يجب ألا يكون ملف الإخراج أحد الأجزاء المقسمة: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "المهلة:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "تراجع (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "تراجع (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "تراجع عن آخر تعديل (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "تراجع عن آخر تعديل (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "تحميل ملف بعيد"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
-msgstr ""
+msgstr "استخدام وضع النقل السلبي (PASV)، موصى به مع NAT وجدران الحماية"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
-msgstr ""
+msgstr "التحقق من صحة شهادات SSL/TLS للخادم لدى الجهات الموثوقة"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "التحقق من شهادة SSL"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "تكبير (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "تكبير (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "تصغير (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "تصغير (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "كلمة المرور"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -12607,7 +12607,7 @@ msgstr "استعادة الإعدادات الافتراضية"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "إدخال المسار الكامل والانتقال"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -12615,24 +12615,28 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"إدخال المسار الكامل والانتقال.\n\nالاختصار: Ctrl+Shift+G\nالصق أ"
+"و اكتب مسارًا كاملًا واضغط Enter للانتقال."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "إدخال المسار الكامل والانتقال"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "المسار غير موجود: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"يبدّل شريط المسار إلى وضع إدخال النص لتتمكن من كتابة مسار كامل أ"
+"و لصقه والضغط على Enter للانتقال."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "نظام مسار غير مدعوم: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -12706,31 +12710,31 @@ msgstr "عمليات المستخدم الحالي (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "قفل / إلغاء قفل علامة التبويب الحالية"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "قفل / إلغاء قفل علامة التبويب"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "قفل علامة التبويب (يُسمح بتغيير المجلد)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "قفل علامة التبويب (بدون تنقل)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "قفل علامة التبويب هذه"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "قفل علامة التبويب (بدون تنقل)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "إلغاء قفل علامة التبويب"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -12738,6 +12742,9 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"انقر فوق أيقونة القلم بجوار شريط المسار، أو اختر الأوامر ← إدخال"
+" المسار الكامل والانتقال، أو اضغط %s للصق أو كتابة مسار مجلد أو "
+"ملف كامل ثم اضغط Enter للانتقال مباشرة."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -12749,6 +12756,13 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"اكتشف المزيد من الميزات: أرشفة الملفات (ملف ← حزم الملفات...)، ا"
+"لبحث في النص الكامل (الأوامر ← بحث... أو Alt+F7)، مزامنة المجلدا"
+"ت (الأوامر ← مزامنة المجلدات...)، الأقراص البعيدة والسحابية (الش"
+"بكة ← إدارة الاتصالات... لبروتوكولات FTP/SFTP/SMB/WebDAV/Google "
+"Drive/Dropbox)، والأعمدة المخصصة وعلامات ألوان Finder (التكوين ←"
+" التفضيلات...). تفضل بزيارة <a href=\"https://cmder.aitobox.com"
+"\">cmder.aitobox.com</a> للاطلاع على الأدلة."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -12760,10 +12774,17 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"اكتشف المزيد من الميزات: أرشفة الملفات (ملف ← حزم الملفات...)، ا"
+"لبحث في النص الكامل (الأوامر ← بحث... أو ⌥F7)، مزامنة المجلدات ("
+"الأوامر ← مزامنة المجلدات...)، الأقراص البعيدة والسحابية (الشبكة"
+" ← إدارة الاتصالات... لبروتوكولات FTP/SFTP/SMB/WebDAV/Google Dri"
+"ve/Dropbox)، والأعمدة المخصصة وعلامات ألوان Finder (التكوين ← ال"
+"تفضيلات...). تفضل بزيارة <a href=\"https://cmder.aitobox.com\">c"
+"mder.aitobox.com</a> للاطلاع على الأدلة."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "قفل علامات التبويب وحمايتها"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -12771,10 +12792,13 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"اعثر بسرعة على الملفات والمجلدات المُنشأة أو المعدّلة حديثًا عبر"
+" القرص حسب النطاق الزمني (من ساعة واحدة إلى 30 يومًا) وحجم الملف"
+" عبر أدوات ← عرض الملفات/المجلدات المعدلة مؤخرًا..."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "الملفات المعدلة مؤخرًا"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -12783,6 +12807,10 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"اختر الأوامر ← الرجوع في السجل من شريط القوائم، أو انقر فوق سهم "
+"الرجوع في شريط الأدوات، أو اضغط %s للعودة إلى المجلدات التي زرته"
+"ا سابقًا (يُدعم أيضًا السحب الأفقي بإصبعين على لوحة التتبع في ma"
+"cOS ضمن خيارات ← طرق عرض الملف)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -12791,6 +12819,10 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"اختر علامات التبويب ← قفل هذا اللسان من شريط القوائم، أو انقر بز"
+"ر الماوس الأيمن فوق أي عنوان علامة تبويب، أو اضغط %s لقفل علامة "
+"تبويب أو إلغاء قفلها (المعلّمة بـ *). يؤدي التنقل داخل علامة تبو"
+"يب مقفلة إلى فتح علامة تبويب مجاورة جديدة تلقائيًا."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -12799,73 +12831,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"اكتب أحرفًا أو الأحرف الأولى للبينيين الصينية مباشرة في اللوحة، "
+"أو اختر الأوامر ← بحث سريع، أو اضغط %s لتحديد الملفات المطابقة ("
+"أو اضغط ⌘F11 / Ctrl+F11 للتصفية حسب قناع الامتداد). اضغط Esc للإ"
+"غلاق."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d نتيجة من التصفية الدلالية"
+msgstr[1] "%d نتائج من التصفية الدلالية"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d عنصر (%s)"
+msgstr[1] "%d عناصر (%s)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "تنشيط علامة التبويب حسب الفهرس"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "سري"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "ممنوع النسخ"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "أدخل وصفًا للبحث عن الملفات"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "للمراجعة فقط"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "أرجع Gemini استجابة غير متوقعة"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "لم يتم إعداد مفتاح API لـ %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "نموذج"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "تم إلغاء البحث"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "نطاق البحث ليس مجلدًا: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "أنهى mdfind التنفيذ بالرمز %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "أداة mdfind غير متوفرة على جهاز Mac هذا"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "انتهت مهلة mdfind"

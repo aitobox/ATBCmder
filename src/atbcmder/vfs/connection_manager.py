@@ -10,6 +10,7 @@ import importlib.util
 import json
 import logging
 import threading
+from collections.abc import Iterator
 from dataclasses import dataclass, field, asdict
 from typing import Any, Optional
 
@@ -26,7 +27,8 @@ def _keyring() -> Any:
     return keyring
 
 from atbcmder.core.i18n import safe_tr, tr
-from atbcmder.vfs.vfs_config import VFSConfig
+from atbcmder.vfs.base_network import format_vfs_uri
+from atbcmder.vfs.vfs_config import VFSConfig, coerce_connection_dict
 
 
 KEYRING_SERVICE = "ATBCmder_VFS"
@@ -61,8 +63,8 @@ def _unreadable_store_error() -> CredentialStoreError:
 class ConnectionConfig:
     """A saved network connection."""
 
-    label: str                    # user-friendly name
-    scheme: str                   # sftp, ftp, smb, webdav, gdrive
+    label: str = ""               # user-friendly name
+    scheme: str = ""              # sftp, ftp, smb, webdav, gdrive
     host: str = ""
     port: int = 0                 # 0 = protocol default
     user: str = ""
@@ -77,16 +79,53 @@ class ConnectionConfig:
     custom_client_id: str = ""    # Custom OAuth Client ID / App Key
     custom_client_secret: str = "" # Custom OAuth Client Secret / App Secret
 
+    def __init__(
+        self,
+        label: str = "",
+        scheme: str = "",
+        host: str = "",
+        port: int = 0,
+        user: str = "",
+        password: str = "",
+        remote_path: str = "/",
+        save_password: bool = False,
+        timeout: int = 30,
+        encoding: str = "utf-8",
+        passive_mode: bool = True,
+        verify_ssl: bool = True,
+        private_key: str = "",
+        custom_client_id: str = "",
+        custom_client_secret: str = "",
+        *,
+        name: Optional[str] = None,
+    ) -> None:
+        self.label = label or (name or "")
+        self.scheme = scheme
+        self.host = host
+        self.port = port
+        self.user = user
+        self.password = password
+        self.remote_path = remote_path
+        self.save_password = save_password
+        self.timeout = timeout
+        self.encoding = encoding
+        self.passive_mode = passive_mode
+        self.verify_ssl = verify_ssl
+        self.private_key = private_key
+        self.custom_client_id = custom_client_id
+        self.custom_client_secret = custom_client_secret
+
     @property
     def uri(self) -> str:
         """The vfs:// URI for this connection."""
-        path = self.remote_path if self.remote_path.startswith("/") else f"/{self.remote_path}"
-        if self.scheme in ("gdrive", "dropbox"):
-            user = self.user or "account"
-            return f"vfs://{self.scheme}://{user}{path}"
-        user = self.user or "anonymous"
-        port_part = f":{self.port}" if self.port else ""
-        return f"vfs://{self.scheme}://{user}@{self.host}{port_part}{path}"
+        return format_vfs_uri(
+            self.scheme,
+            self.user,
+            self.host,
+            self.port,
+            self.remote_path,
+            cloud_default_user="account",
+        )
 
 
 @dataclass
@@ -116,13 +155,14 @@ class ConnectionManager:
 
         for item in items:
             if isinstance(item, dict):
+                coerced = coerce_connection_dict(item, fill_defaults=True)
                 # Ensure password and client credentials are not loaded from plain text
-                item.pop("password", None)
-                raw_cid = (item.pop("custom_client_id", "") or "").strip()
-                raw_sec = (item.pop("custom_client_secret", "") or "").strip()
+                coerced.pop("password", None)
+                raw_cid = str(coerced.pop("custom_client_id", "") or "").strip()
+                raw_sec = str(coerced.pop("custom_client_secret", "") or "").strip()
 
                 conn = ConnectionConfig(**{
-                    k: v for k, v in item.items()
+                    k: v for k, v in coerced.items()
                     if k in ConnectionConfig.__dataclass_fields__
                 })
                 self._connections.append(conn)
@@ -132,36 +172,39 @@ class ConnectionManager:
 
         # Only touch keyring if legacy plaintext credentials need migration!
         if items_to_migrate:
-            pwds = self._load_all_passwords()
-            migrated = False
-            for lbl, raw_cid, raw_sec in items_to_migrate:
-                entry = pwds.get(lbl)
-                if isinstance(entry, str):
-                    entry = {"password": entry, "client_id": "", "client_secret": ""}
-                elif not isinstance(entry, dict):
-                    entry = {"password": "", "client_id": "", "client_secret": ""}
+            with _keyring_lock:
+                pwds = self._load_all_passwords()
+                migrated = False
+                for lbl, raw_cid, raw_sec in items_to_migrate:
+                    entry = pwds.get(lbl)
+                    if isinstance(entry, str):
+                        entry = {"password": entry, "client_id": "", "client_secret": ""}
+                    elif isinstance(entry, dict):
+                        entry = dict(entry)
+                    else:
+                        entry = {"password": "", "client_id": "", "client_secret": ""}
 
-                updated = False
-                if raw_cid and not entry.get("client_id"):
-                    entry["client_id"] = raw_cid
-                    updated = True
-                if raw_sec and not entry.get("client_secret"):
-                    entry["client_secret"] = raw_sec
-                    updated = True
+                    updated = False
+                    if raw_cid and not entry.get("client_id"):
+                        entry["client_id"] = raw_cid
+                        updated = True
+                    if raw_sec and not entry.get("client_secret"):
+                        entry["client_secret"] = raw_sec
+                        updated = True
 
-                if updated:
-                    pwds[lbl] = entry
-                    migrated = True
+                    if updated:
+                        pwds[lbl] = entry
+                        migrated = True
 
-            if migrated:
-                try:
-                    self._save_all_passwords(pwds)
-                except CredentialStoreError as e:
-                    # Keep the plaintext copy in the XML until it is safely in
-                    # the keychain; migration is retried on the next load.
-                    logger.error("Deferred client credential migration: %s", e)
-                else:
-                    self.save()
+                if migrated:
+                    try:
+                        self._save_all_passwords(pwds)
+                    except CredentialStoreError as e:
+                        # Keep the plaintext copy in the XML until it is safely in
+                        # the keychain; migration is retried on the next load.
+                        logger.error("Deferred client credential migration: %s", e)
+                    else:
+                        self.save()
 
     def save(self) -> None:
         """Persist connections to VFSConfig, ensuring secrets are never saved in plaintext."""
@@ -206,9 +249,7 @@ class ConnectionManager:
                 # (raised as CredentialStoreError) cannot leave it half-updated.
                 self._connections[i] = conn
                 self.save()
-                if label != conn.label:
-                    self._delete_password(label)
-                self._save_credentials(conn)
+                self._save_credentials(conn, old_label=label)
                 return True
         return False
 
@@ -222,8 +263,12 @@ class ConnectionManager:
                 return True
         return False
 
+    @staticmethod
+    def _copy_passwords_dict(pwds: dict) -> dict:
+        return {k: dict(v) if isinstance(v, dict) else v for k, v in pwds.items()}
+
     def _load_all_passwords(self, force_reload: bool = False) -> dict:
-        """Return the aggregate password blob from the keychain (cached).
+        """Return a copy of the aggregate password blob from the keychain (cached).
 
         A failed read (locked keychain, access denied, corrupt JSON) returns a
         throw-away empty dict and leaves the cache *unloaded*, so a later
@@ -231,9 +276,9 @@ class ConnectionManager:
         """
         if not HAS_KEYRING:
             return {}
-        if not force_reload and self._passwords_cache is not None:
-            return self._passwords_cache
         with _keyring_lock:
+            if not force_reload and self._passwords_cache is not None:
+                return self._copy_passwords_dict(self._passwords_cache)
             try:
                 pwd_json = _keyring().get_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 loaded = json.loads(pwd_json) if pwd_json else {}
@@ -244,9 +289,9 @@ class ConnectionManager:
                 self._passwords_cache = None
                 self._passwords_read_failed = True
                 return {}
-            self._passwords_cache = loaded
+            self._passwords_cache = self._copy_passwords_dict(loaded)
             self._passwords_read_failed = False
-            return self._passwords_cache
+            return self._copy_passwords_dict(self._passwords_cache)
 
     def _save_all_passwords(self, pwds: dict) -> None:
         """Persist the aggregate password blob.
@@ -255,50 +300,56 @@ class ConnectionManager:
         successfully (writing would erase every other saved secret) or when the
         keychain write itself fails.
         """
+        snapshot = self._copy_passwords_dict(pwds)
+        to_persist = {k: v for k, v in snapshot.items() if v}
         if not HAS_KEYRING:
-            self._passwords_cache = pwds
+            self._passwords_cache = snapshot
             return
         with _keyring_lock:
             if self._passwords_cache is None:
                 raise _unreadable_store_error()
-            self._passwords_cache = pwds
             try:
-                if not pwds:
+                if not to_persist:
                     _keyring().delete_password(KEYRING_SERVICE, "VFS_Passwords_JSON")
                 else:
-                    _keyring().set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(pwds))
+                    _keyring().set_password(KEYRING_SERVICE, "VFS_Passwords_JSON", json.dumps(to_persist))
             except Exception as e:
-                if not pwds and _is_password_missing(e):
+                if not to_persist and _is_password_missing(e):
+                    self._passwords_cache = snapshot
                     return
                 logger.error("Failed to save VFS passwords to keyring: %s", e)
                 raise CredentialStoreError(
                     safe_tr("Failed to save the password to the system keychain: %s", e)
                 ) from e
+            self._passwords_cache = snapshot
 
     def get_password(self, label: str) -> str:
         """Fetch password for a given connection label lazily."""
         conn = self.get_connection(label)
         if not conn or not conn.save_password:
             return ""
-        
-        pwds = self._load_all_passwords()
-        # Fallback to old individual keyring item if missing in JSON
-        if label not in pwds and HAS_KEYRING:
-            with _keyring_lock:
+
+        with _keyring_lock:
+            pwds = self._load_all_passwords()
+            # Fallback to old individual keyring item if missing in JSON
+            if label not in pwds and HAS_KEYRING:
                 try:
                     old_pwd = _keyring().get_password(KEYRING_SERVICE, label)
                     if old_pwd:
                         pwds[label] = old_pwd
                         self._save_all_passwords(pwds)
-                        # Optionally delete old keyring item, but maybe it's fine to leave it.
-                        _keyring().delete_password(KEYRING_SERVICE, label)
+                        try:
+                            _keyring().delete_password(KEYRING_SERVICE, label)
+                        except Exception as del_ex:
+                            if not _is_password_missing(del_ex):
+                                logger.debug("Could not delete legacy keyring password for %s: %s", label, del_ex)
                     else:
                         # Cache empty in memory so we do not repeatedly probe keychain for missing legacy items
                         if self._passwords_cache is not None:
                             self._passwords_cache[label] = ""
                 except Exception:
                     logger.debug("Could not read legacy keyring password for %s", label, exc_info=True)
-                
+
         entry = pwds.get(label, "")
         if isinstance(entry, dict):
             return entry.get("password", "") or ""
@@ -310,54 +361,68 @@ class ConnectionManager:
         pwds = self._load_all_passwords()
         entry = pwds.get(label)
 
-        cid = ""
-        sec = ""
         if isinstance(entry, dict):
             cid = entry.get("client_id", "") or ""
             sec = entry.get("client_secret", "") or ""
+            return cid, sec
 
         # Fallback to in-memory conn fields (useful in mock tests or before first save)
-        if not cid and conn:
-            cid = getattr(conn, "custom_client_id", "") or ""
-        if not sec and conn:
-            sec = getattr(conn, "custom_client_secret", "") or ""
-
+        cid = getattr(conn, "custom_client_id", "") or "" if conn else ""
+        sec = getattr(conn, "custom_client_secret", "") or "" if conn else ""
         return cid, sec
 
-    def _save_credentials(self, conn: ConnectionConfig) -> None:
-        """Save password and/or custom client credentials to keyring."""
+    def _cleanup_legacy_keyring_items(self, *labels: str) -> None:
+        """Best-effort cleanup of legacy per-connection keychain items."""
+        for lbl in labels:
+            if not lbl:
+                continue
+            try:
+                if _keyring().get_password(KEYRING_SERVICE, lbl):
+                    _keyring().delete_password(KEYRING_SERVICE, lbl)
+            except Exception as ex:
+                if not _is_password_missing(ex):
+                    logger.debug("Could not clean up legacy keyring item %s: %s", lbl, ex)
+
+    def _save_credentials(self, conn: ConnectionConfig, old_label: str = "") -> None:
+        """Save or clear password and custom client credentials in keyring."""
         if not HAS_KEYRING:
             return
-        pwds = self._load_all_passwords()
-        pwd = conn.password if (conn.save_password and conn.password) else ""
-        cid = (getattr(conn, "custom_client_id", "") or "").strip()
-        sec = (getattr(conn, "custom_client_secret", "") or "").strip()
+        with _keyring_lock:
+            pwds = self._load_all_passwords()
+            if self._passwords_cache is None:
+                raise _unreadable_store_error()
 
-        # If custom credentials or existing entry has credentials, preserve and store dict
-        existing = pwds.get(conn.label)
-        if isinstance(existing, dict):
-            if not pwd and conn.save_password and existing.get("password"):
-                pwd = existing.get("password", "")
-            if not cid and existing.get("client_id"):
-                cid = existing.get("client_id", "")
-            if not sec and existing.get("client_secret"):
-                sec = existing.get("client_secret", "")
-        elif isinstance(existing, str):
-            if not pwd and conn.save_password:
-                pwd = existing
+            pwd = conn.password if (conn.save_password and conn.password) else ""
+            cid = (getattr(conn, "custom_client_id", "") or "").strip()
+            sec = (getattr(conn, "custom_client_secret", "") or "").strip()
 
-        if cid or sec:
-            pwds[conn.label] = {
-                "password": pwd,
-                "client_id": cid,
-                "client_secret": sec,
-            }
-        elif pwd:
-            pwds[conn.label] = pwd
-        else:
-            pwds.pop(conn.label, None)
+            renamed = bool(old_label and old_label != conn.label)
+            had_existing = (conn.label in pwds) or (renamed and old_label in pwds)
 
-        self._save_all_passwords(pwds)
+            if renamed:
+                pwds.pop(old_label, None)
+
+            if cid or sec:
+                pwds[conn.label] = {
+                    "password": pwd,
+                    "client_id": cid,
+                    "client_secret": sec,
+                }
+            elif pwd:
+                pwds[conn.label] = pwd
+            else:
+                pwds.pop(conn.label, None)
+
+            if had_existing or pwd or cid or sec:
+                self._save_all_passwords(pwds)
+
+            legacy_to_clean = []
+            if not pwd:
+                legacy_to_clean.append(conn.label)
+            if renamed:
+                legacy_to_clean.append(old_label)
+            if legacy_to_clean:
+                self._cleanup_legacy_keyring_items(*legacy_to_clean)
 
     def _save_password(self, conn: ConnectionConfig) -> None:
         """Backward-compatible alias for _save_credentials."""
@@ -366,19 +431,14 @@ class ConnectionManager:
     def _delete_password(self, label: str) -> None:
         if not HAS_KEYRING:
             return
-        pwds = self._load_all_passwords()
-        if self._passwords_cache is None:
-            raise _unreadable_store_error()
-        if label in pwds:
-            del pwds[label]
-            self._save_all_passwords(pwds)
-        # Also clean up legacy individual keychain item
         with _keyring_lock:
-            try:
-                if _keyring().get_password(KEYRING_SERVICE, label):
-                    _keyring().delete_password(KEYRING_SERVICE, label)
-            except Exception:
-                pass  # no stored password to delete
+            pwds = self._load_all_passwords()
+            if self._passwords_cache is None:
+                raise _unreadable_store_error()
+            if label in pwds:
+                del pwds[label]
+                self._save_all_passwords(pwds)
+            self._cleanup_legacy_keyring_items(label)
 
     # --- query ---------------------------------------------------------------
 
@@ -389,5 +449,5 @@ class ConnectionManager:
     def __len__(self) -> int:
         return len(self._connections)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[ConnectionConfig]:
         return iter(self._connections)

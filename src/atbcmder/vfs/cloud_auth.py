@@ -32,6 +32,15 @@ CLOUD_TOKENS_KEY = "VFS_Cloud_Tokens_JSON"
 _cloud_tokens_lock = threading.RLock()
 _cloud_tokens_cache: Optional[dict[str, str]] = None
 
+
+def _is_password_missing(exc: BaseException) -> bool:
+    """True if *exc* is keyring's 'nothing to delete' error."""
+    try:
+        from keyring.errors import PasswordDeleteError
+    except ImportError:
+        return False
+    return isinstance(exc, PasswordDeleteError)
+
 # ---------------------------------------------------------------------------
 # IMPORTANT: Replace these with your real OAuth app credentials before shipping.
 # The values below are placeholders that will NOT work with Google or Dropbox.
@@ -93,7 +102,7 @@ def get_client_credentials(
     sec = (custom_client_secret or "").strip()
 
     if cid and not is_placeholder_credential(cid):
-        return cid, sec
+        return cid, ("" if is_placeholder_credential(sec) else sec)
 
     def _env(keys: list[str]) -> str:
         for k in keys:
@@ -114,7 +123,7 @@ def get_client_credentials(
             cfg_cid = (cfg.get("network", "gdrive_client_id", default="") or "").strip()
             cfg_sec = (cfg.get("network", "gdrive_client_secret", default="") or "").strip()
             if cfg_cid and not is_placeholder_credential(cfg_cid):
-                return cfg_cid, cfg_sec
+                return cfg_cid, ("" if is_placeholder_credential(cfg_sec) else cfg_sec)
         except Exception:
             logger.debug("Could not read Google Drive client ID from config", exc_info=True)
 
@@ -132,7 +141,7 @@ def get_client_credentials(
             cfg_cid = (cfg.get("network", "dropbox_app_key", default="") or "").strip()
             cfg_sec = (cfg.get("network", "dropbox_app_secret", default="") or "").strip()
             if cfg_cid and not is_placeholder_credential(cfg_cid):
-                return cfg_cid, cfg_sec
+                return cfg_cid, ("" if is_placeholder_credential(cfg_sec) else cfg_sec)
         except Exception:
             logger.debug("Could not read Dropbox app key from config", exc_info=True)
 
@@ -251,10 +260,9 @@ class CloudAuthManager:
         global _cloud_tokens_cache
         if not HAS_KEYRING:
             return {}
-        if not force_reload and _cloud_tokens_cache is not None:
-            return _cloud_tokens_cache
-
         with _cloud_tokens_lock:
+            if not force_reload and _cloud_tokens_cache is not None:
+                return dict(_cloud_tokens_cache)
             try:
                 raw_json = keyring.get_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
                 loaded = json.loads(raw_json) if raw_json else {}
@@ -266,8 +274,8 @@ class CloudAuthManager:
                 logger.error("Failed to load VFS cloud tokens from keyring: %s", ex)
                 _cloud_tokens_cache = None
                 return {}
-            _cloud_tokens_cache = loaded
-            return _cloud_tokens_cache
+            _cloud_tokens_cache = dict(loaded)
+            return dict(_cloud_tokens_cache)
 
     @classmethod
     def _save_all_tokens(cls, tokens: dict[str, str]) -> None:
@@ -277,10 +285,12 @@ class CloudAuthManager:
         because writing *tokens* would erase every other saved account.
         """
         global _cloud_tokens_cache
+        snapshot = dict(tokens)
+        to_persist = {k: v for k, v in snapshot.items() if v}
         if not HAS_KEYRING:
-            _cloud_tokens_cache = dict(tokens)
+            with _cloud_tokens_lock:
+                _cloud_tokens_cache = snapshot
             return
-        to_persist = {k: v for k, v in tokens.items() if v}
         with _cloud_tokens_lock:
             if _cloud_tokens_cache is None:
                 raise RuntimeError(tr(
@@ -288,14 +298,15 @@ class CloudAuthManager:
                     "so they were not changed to avoid erasing them. "
                     "Unlock the keychain or allow access, then try again."
                 ))
-            _cloud_tokens_cache = dict(tokens)
             if not to_persist:
                 try:
                     keyring.delete_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY)
-                except Exception:
-                    pass  # no stored token to delete
+                except Exception as ex:
+                    if not _is_password_missing(ex):
+                        raise
             else:
                 keyring.set_password(KEYRING_SERVICE, CLOUD_TOKENS_KEY, json.dumps(to_persist))
+            _cloud_tokens_cache = snapshot
 
     def save_tokens(self, provider: str, account_id: str, refresh_token: str) -> None:
         """Store the refresh token securely in the OS keychain.
@@ -328,19 +339,19 @@ class CloudAuthManager:
         if not HAS_KEYRING:
             return None
         token_id = f"{provider.lower()}:{account_id.strip().lower()}"
-        tokens = self._load_all_tokens()
-        val = tokens.get(token_id)
-        if val:
-            return val
-        if val == "":
-            return None
-
         legacy_key = f"{provider.lower()}:{account_id.strip().lower()}:refresh_token"
-        if legacy_key in tokens:
-            return tokens[legacy_key]
-
-        # Probe legacy individual keyring item
         with _cloud_tokens_lock:
+            tokens = self._load_all_tokens()
+            val = tokens.get(token_id)
+            if val:
+                return val
+            if val == "":
+                return None
+
+            if legacy_key in tokens:
+                return tokens[legacy_key]
+
+            # Probe legacy individual keyring item
             try:
                 old_token = keyring.get_password(KEYRING_SERVICE, legacy_key)
                 if old_token:
@@ -354,8 +365,9 @@ class CloudAuthManager:
                         return old_token
                     try:
                         keyring.delete_password(KEYRING_SERVICE, legacy_key)
-                    except Exception:
-                        pass  # legacy key may not exist
+                    except Exception as ex:
+                        if not _is_password_missing(ex):
+                            logger.debug("Could not remove legacy cloud token %s: %s", legacy_key, ex)
                     return old_token
                 else:
                     # Cache empty string in memory so we do not repeatedly probe the keychain
@@ -382,19 +394,22 @@ class CloudAuthManager:
             if legacy_key in tokens:
                 del tokens[legacy_key]
                 changed = True
-            global _cloud_tokens_cache
-            if _cloud_tokens_cache is not None:
-                _cloud_tokens_cache[token_id] = ""
             if changed:
                 try:
                     self._save_all_tokens(tokens)
                 except Exception as ex:
                     logger.error("Failed to update cloud tokens in keyring: %s", ex)
+                    return
             # Also clear legacy individual key if it was present
             try:
                 keyring.delete_password(KEYRING_SERVICE, legacy_key)
-            except Exception:
-                pass  # legacy key may not exist
+            except Exception as ex:
+                if not _is_password_missing(ex):
+                    logger.error("Failed to delete legacy cloud token from keyring: %s", ex)
+                    return
+            global _cloud_tokens_cache
+            if _cloud_tokens_cache is not None:
+                _cloud_tokens_cache[token_id] = ""
 
     # --- Ephemeral Loopback Server -------------------------------------------
 
@@ -557,10 +572,11 @@ class CloudAuthManager:
             except ImportError as ex:
                 raise ImportError("google_auth_oauthlib is required for Google Drive authentication") from ex
 
+            clean_secret = None if is_placeholder_credential(client_secret) else client_secret
             client_config = {
                 "installed": {
                     "client_id": client_id,
-                    "client_secret": client_secret,
+                    "client_secret": clean_secret,
                     "auth_uri": "https://accounts.google.com/o/oauth2/auth",
                     "token_uri": "https://oauth2.googleapis.com/token",
                 }
@@ -572,14 +588,17 @@ class CloudAuthManager:
                 code_verifier=code_verifier or None,
                 autogenerate_code_verifier=False,
             )
-            flow.fetch_token(code=code)
+            if clean_secret is None:
+                flow.fetch_token(code=code, include_client_id=True)
+            else:
+                flow.fetch_token(code=code)
             credentials = flow.credentials
 
             # Fetch user email using discovery
             email = "gdrive_user"
             try:
                 from googleapiclient.discovery import build
-                service = build("drive", "v3", credentials=credentials)
+                service = build("drive", "v3", credentials=credentials, cache_discovery=False)
                 about = service.about().get(fields="user").execute()
                 email = about.get("user", {}).get("emailAddress", email)
             except Exception as e:
@@ -599,7 +618,7 @@ class CloudAuthManager:
                 raise ImportError("dropbox is required for Dropbox authentication") from ex
 
             app_key = client_id
-            app_secret = client_secret
+            app_secret = "" if is_placeholder_credential(client_secret) else client_secret
 
             # Exchange code for tokens directly — DropboxOAuth2Flow requires
             # a real session store for CSRF; our loopback server validates state
@@ -608,22 +627,27 @@ class CloudAuthManager:
             import json as _json
             import base64 as _b64
 
-            credentials = _b64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
-            token_fields = {
+            token_fields: dict[str, str] = {
                 "code": code,
                 "grant_type": "authorization_code",
                 "redirect_uri": redirect_uri,
             }
             if code_verifier:
                 token_fields["code_verifier"] = code_verifier
+            headers = {
+                "Content-Type": "application/x-www-form-urlencoded",
+            }
+            if app_secret:
+                credentials = _b64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
+                headers["Authorization"] = f"Basic {credentials}"
+            else:
+                token_fields["client_id"] = app_key
+
             token_data = urllib.parse.urlencode(token_fields).encode()
             req = urllib.request.Request(
                 "https://api.dropboxapi.com/oauth2/token",
                 data=token_data,
-                headers={
-                    "Authorization": f"Basic {credentials}",
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
+                headers=headers,
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310

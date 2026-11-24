@@ -1,16 +1,19 @@
 # atbcmder/vfs/session_cache.py
 from __future__ import annotations
+
 import logging
 import threading
-from typing import Optional
-from atbcmder.vfs.base_network import BaseNetworkVFS, parse_vfs_url
+from typing import Any, Optional
+from urllib.parse import quote
+
+from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, parse_vfs_url
 from atbcmder.vfs.registry import create_driver
 
 logger = logging.getLogger(__name__)
 
 
 class _VFSSessionCache:
-    def __init__(self):
+    def __init__(self) -> None:
         self._sessions: dict[str, BaseNetworkVFS] = {}
         self._temp_passwords: dict[str, str] = {}
         self._temp_private_keys: dict[str, str] = {}
@@ -18,15 +21,21 @@ class _VFSSessionCache:
         self.last_error: str = ""
         self._lock = threading.Lock()
 
-    def _get_key(self, url_obj) -> str:
-        if url_obj.scheme in ("gdrive", "dropbox"):
-            return f"{url_obj.scheme}://{url_obj.user}"
-        user_part = f"{url_obj.user}@" if url_obj.user else ""
-        if url_obj.scheme == "smb":
+    def _get_key(self, url_obj: VFSURL) -> str:
+        scheme = (url_obj.scheme or "").lower()
+        if scheme in ("gdrive", "dropbox"):
+            cloud_user = (url_obj.user or "").strip().lower()
+            return f"{scheme}://{cloud_user}"
+        user_part = f"{quote(url_obj.user, safe='')}@" if url_obj.user else ""
+        host = (url_obj.host or "").lower()
+        if host and ":" in host and not host.startswith("["):
+            host = f"[{host}]"
+        port = url_obj.port or BaseNetworkVFS.DEFAULT_PORTS.get(scheme, 0)
+        if scheme == "smb":
             path_parts = [p for p in url_obj.path.split('/') if p]
             share = path_parts[0] if path_parts else ""
-            return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}/{share}"
-        return f"{url_obj.scheme}://{user_part}{url_obj.host}:{url_obj.port}"
+            return f"{scheme}://{user_part}{host}:{port}/{share}"
+        return f"{scheme}://{user_part}{host}:{port}"
 
     def register_temp_password(self, uri: str, password: str) -> None:
         url_obj = parse_vfs_url(uri)
@@ -126,6 +135,7 @@ class _VFSSessionCache:
         if not url_obj:
             return None
 
+        scheme = (url_obj.scheme or "").lower()
         key = self._get_key(url_obj)
         if not url_obj.password:
             with self._lock:
@@ -140,20 +150,23 @@ class _VFSSessionCache:
         # Look up password, private_key, and cloud client credentials from ConnectionManager
         # password is read via get_password(label) from keyring
         matched_conn = None
+        cm: Any = None
         try:
             from atbcmder.vfs.connection_manager import ConnectionManager
             cm = ConnectionManager()
             for conn in cm.list_connections():
-                if url_obj.scheme in ("gdrive", "dropbox"):
+                conn_scheme = (conn.scheme or "").lower()
+                if scheme in ("gdrive", "dropbox"):
                     is_match = (
-                        conn.scheme == url_obj.scheme and
-                        (conn.user == url_obj.user or not conn.user or not url_obj.user)
+                        conn_scheme == scheme and
+                        ((conn.user or "").strip().lower() == (url_obj.user or "").strip().lower()
+                         or not conn.user or not url_obj.user)
                     )
                 else:
-                    c_port = conn.port or BaseNetworkVFS.DEFAULT_PORTS.get(conn.scheme.lower(), 0)
-                    u_port = url_obj.port or BaseNetworkVFS.DEFAULT_PORTS.get(url_obj.scheme.lower(), 0)
+                    c_port = conn.port or BaseNetworkVFS.DEFAULT_PORTS.get(conn_scheme, 0)
+                    u_port = url_obj.port or BaseNetworkVFS.DEFAULT_PORTS.get(scheme, 0)
                     is_match = (
-                        conn.scheme.lower() == url_obj.scheme.lower() and
+                        conn_scheme == scheme and
                         (conn.host or "").lower() == (url_obj.host or "").lower() and
                         (conn.user == url_obj.user or (not conn.user and not url_obj.user)) and
                         c_port == u_port
@@ -179,8 +192,8 @@ class _VFSSessionCache:
                     del self._sessions[key]
 
         # Connect outside the lock to avoid blocking other threads
-        kwargs = {}
-        if url_obj.scheme == "sftp":
+        kwargs: dict[str, Any] = {}
+        if scheme == "sftp":
             try:
                 from atbcmder.vfs.sftp_vfs import get_ui_host_key_callback
                 kwargs["host_key_callback"] = get_ui_host_key_callback()
@@ -190,22 +203,22 @@ class _VFSSessionCache:
                 kwargs["private_key"] = url_obj.private_key
             if matched_conn and getattr(matched_conn, "timeout", 0):
                 kwargs["timeout"] = matched_conn.timeout
-        elif url_obj.scheme in ("ftp", "ftps"):
+        elif scheme in ("ftp", "ftps"):
             if matched_conn:
                 kwargs["passive"] = getattr(matched_conn, "passive_mode", True)
                 if getattr(matched_conn, "encoding", ""):
                     kwargs["encoding"] = matched_conn.encoding
                 if getattr(matched_conn, "timeout", 0):
                     kwargs["timeout"] = matched_conn.timeout
-                if url_obj.scheme == "ftps":
+                if scheme == "ftps":
                     kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
-        elif url_obj.scheme in ("webdav", "webdavs"):
+        elif scheme in ("webdav", "webdavs"):
             if matched_conn:
                 kwargs["verify_ssl"] = getattr(matched_conn, "verify_ssl", True)
                 if getattr(matched_conn, "timeout", 0):
                     kwargs["timeout"] = matched_conn.timeout
 
-        if url_obj.scheme in ("gdrive", "dropbox"):
+        if scheme in ("gdrive", "dropbox"):
             custom_cid = ""
             custom_sec = ""
             with self._lock:
@@ -213,8 +226,9 @@ class _VFSSessionCache:
                     custom_cid, custom_sec = self._temp_client_credentials[key]
             if not custom_cid and matched_conn:
                 try:
-                    from atbcmder.vfs.connection_manager import ConnectionManager
-                    cm = ConnectionManager()
+                    if cm is None:
+                        from atbcmder.vfs.connection_manager import ConnectionManager
+                        cm = ConnectionManager()
                     custom_cid, custom_sec = cm.get_client_credentials(matched_conn.label)
                 except Exception:
                     custom_cid = ""
@@ -298,7 +312,10 @@ class _VFSSessionCache:
             self._sessions.clear()
 
         for driver in drivers_to_close:
-            driver.close()
+            try:
+                driver.close()
+            except Exception as ex:
+                logger.debug("Error closing cached VFS driver %s: %s", driver, ex)
 
         # Step 2: Also clear all fsspec handles in VFSManager
         try:

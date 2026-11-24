@@ -16,18 +16,67 @@ The ``scheme`` after ``vfs://`` identifies which driver handles the URL.
 
 from __future__ import annotations
 
+import re
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
-from urllib.parse import urlparse, unquote
+from urllib.parse import quote, unquote, urlparse
 
 from atbcmder.core.i18n import safe_tr
 
 
 # ---------------------------------------------------------------------------
-# URL parsing
+# URL parsing & construction
 # ---------------------------------------------------------------------------
+
+def _encode_vfs_path(path: str) -> str:
+    """Normalize a VFS path and escape URI delimiter characters (%, #, ?).
+
+    Leaves spaces and non-ASCII characters unescaped so panel paths stay
+    readable and compatible with callers that do not unquote path strings,
+    while preventing '?' and '#' from truncating paths in URL parsers.
+    """
+    raw = str(path) if path is not None and not isinstance(path, str) else path
+    clean_path = re.sub(r"/+", "/", raw) if raw else "/"
+    if not clean_path.startswith("/"):
+        clean_path = "/" + clean_path
+    return clean_path.replace("%", "%25").replace("#", "%23").replace("?", "%3F")
+
+
+def _encode_vfs_user(scheme: str, user: str) -> str:
+    """Percent-encode a VFS username for safe URI embedding."""
+    if not user:
+        return ""
+    user_str = user if isinstance(user, str) else str(user)
+    if scheme in ("gdrive", "dropbox"):
+        # Preserve single '@' for email account identifiers while escaping URI delimiters.
+        if user_str.count("@") <= 1 and ":" not in user_str:
+            return quote(user_str, safe="@")
+    return quote(user_str, safe="")
+
+
+def format_vfs_uri(
+    scheme: str,
+    user: str = "",
+    host: str = "",
+    port: int = 0,
+    path: str = "/",
+    *,
+    cloud_default_user: str = "",
+) -> str:
+    """Build a canonical ``vfs://`` URI with properly encoded userinfo and path."""
+    encoded_path = _encode_vfs_path(path)
+    if scheme in ("gdrive", "dropbox"):
+        effective_user = user or cloud_default_user
+        userinfo = _encode_vfs_user(scheme, effective_user)
+        return f"vfs://{scheme}://{userinfo}{encoded_path}"
+
+    userinfo = f"{_encode_vfs_user(scheme, user)}@" if user else ""
+    formatted_host = f"[{host}]" if host and ":" in host and not host.startswith("[") else host
+    port_part = f":{port}" if port else ""
+    return f"vfs://{scheme}://{userinfo}{formatted_host}{port_part}{encoded_path}"
+
 
 @dataclass
 class VFSURL:
@@ -45,16 +94,7 @@ class VFSURL:
     @property
     def uri(self) -> str:
         """Reconstruct the full vfs:// URI."""
-        import re
-        clean_path = re.sub(r"/+", "/", self.path) if self.path else "/"
-        if not clean_path.startswith("/"):
-            clean_path = "/" + clean_path
-        if self.scheme in ("gdrive", "dropbox"):
-            userinfo = f"{self.user}" if self.user else ""
-            return f"vfs://{self.scheme}://{userinfo}{clean_path}"
-        userinfo = f"{self.user}@" if self.user else ""
-        port_part = f":{self.port}" if self.port else ""
-        return f"vfs://{self.scheme}://{userinfo}{self.host}{port_part}{clean_path}"
+        return format_vfs_uri(self.scheme, self.user, self.host, self.port, self.path)
 
 
 def parse_vfs_url(url: str) -> Optional[VFSURL]:
@@ -69,16 +109,29 @@ def parse_vfs_url(url: str) -> Optional[VFSURL]:
     # The embedded scheme is the first segment before "://"
     if "://" not in rest:
         return None
-    embedded_scheme = rest.split("://")[0]
-    parsed = urlparse(rest)
+    embedded_scheme, after_scheme = rest.split("://", 1)
+    if not embedded_scheme:
+        return None
+
+    # Split authority and path before urlparse so '?' and '#' in filenames are
+    # never interpreted as HTTP query/fragment delimiters and truncated.
+    if "/" in after_scheme:
+        authority, path_tail = after_scheme.split("/", 1)
+        raw_path = "/" + path_tail
+    else:
+        authority = after_scheme
+        raw_path = "/"
+
+    try:
+        parsed = urlparse(f"{embedded_scheme}://{authority}/")
+        port = parsed.port or 0
+    except ValueError:
+        return None
 
     user = parsed.username or ""
     password = parsed.password or ""
     host = parsed.hostname or ""
-    port = parsed.port or 0
-    raw_path = parsed.path or "/"
-    import re
-    path = re.sub(r"/+", "/", raw_path)
+    path = re.sub(r"/+", "/", unquote(raw_path))
     if not path.startswith("/"):
         path = "/" + path
 
@@ -300,7 +353,7 @@ class BaseNetworkVFS(ABC):
 
     # --- helpers -------------------------------------------------------------
 
-    def _retry(self, func, *args, **kwargs) -> Any:
+    def _retry(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         """Execute *func* with retry logic.
 
         Non-retriable errors (e.g. :class:`~atbcmder.vfs.cloud_auth.VFSAuthExpiredError`)

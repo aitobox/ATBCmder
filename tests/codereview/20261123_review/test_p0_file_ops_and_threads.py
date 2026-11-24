@@ -47,15 +47,16 @@ def test_p0_02_remove_tree_cancellable_top_level_junction_preserves_target(
     assert victim.exists()
 
 
-@pytest.mark.xfail(strict=True, reason="P0-03: set_search_results calls deleteLater directly on still-running IsDirChecker QThread")
 def test_p0_03_set_search_results_retires_running_isdir_checker_safely(
     qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    model = FileSystemModel(str(tmp_path))
+    model = FileSystemModel()
 
     class _FakeRunningThread:
         def __init__(self) -> None:
             self.result_ready = MagicMock()
+            self.blockSignals = MagicMock()
+            self.requestInterruption = MagicMock()
             self.deleted_immediately = False
             self.retired_safely = False
 
@@ -66,7 +67,7 @@ def test_p0_03_set_search_results_retires_running_isdir_checker_safely(
             self.deleted_immediately = True
 
     fake_ch = _FakeRunningThread()
-    model._isdir_checkers.add(fake_ch)  # type: ignore[arg-type]
+    model._isdir_checkers.append(fake_ch)  # type: ignore[arg-type]
 
     retired: list[object] = []
     monkeypatch.setattr(
@@ -142,7 +143,6 @@ def test_p0_06_copy_and_rename_does_not_rename_existing_skipped_file(
     assert pre_existing.exists() and not (dst_dir / "renamed.txt").exists()
 
 
-@pytest.mark.xfail(strict=True, reason="P0-07: QuickViewContainer synchronously calls open() on FIFOs on GUI thread")
 def test_p0_07_quick_view_skips_fifo_before_opening(
     qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -167,7 +167,6 @@ def test_p0_07_quick_view_skips_fifo_before_opening(
     assert not opened_fifo
 
 
-@pytest.mark.xfail(strict=True, reason="P0-08: SplitWorker reads entire chunk_size into RAM in a single read()")
 def test_p0_08_split_worker_streams_in_bounded_buffers(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -206,7 +205,6 @@ def test_p0_08_split_worker_streams_in_bounded_buffers(
     assert max(read_sizes) <= 65_536
 
 
-@pytest.mark.xfail(strict=True, reason="P0-09: TextPanel does not guard against FIFO/special files before opening")
 def test_p0_09_text_panel_rejects_fifo_before_starting_worker(
     qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -226,16 +224,17 @@ def test_p0_09_text_panel_rejects_fifo_before_starting_worker(
     assert not started_worker
 
 
-@pytest.mark.xfail(strict=True, reason="P0-10: TextPanel._perform_search calls nonexistent ViewerStatusBar.show_message")
 def test_p0_10_text_panel_perform_search_status_notification_does_not_raise(qtbot) -> None:
     panel = TextPanel()
     qtbot.addWidget(panel)
     panel._stream_eof = False
     panel._file_size = 10 * 1024 * 1024
     panel._loaded_bytes = 1024 * 1024
-    panel._max_stream_limit = 50 * 1024 * 1024
+    panel.max_stream_limit = 50 * 1024 * 1024
     panel.code_viewer.setPlainText("hello world\n")
     panel._load_next_stream_chunk = lambda: None  # type: ignore[method-assign]
+    panel.search_bar.search_text = "nonexistent_needle"
 
     # Searching for an unmatched string when more stream chunks exist hits status_bar.show_message(...)
-    panel._perform_search("nonexistent_needle")
+    panel._perform_search()
+    assert panel.status_bar.message_label.text() != ""

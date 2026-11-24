@@ -1,7 +1,6 @@
 """Validate .github/workflows/release.yml YAML syntax and job structure."""
 import os
 import yaml
-import pytest
 
 WORKFLOW_PATH = os.path.abspath(".github/workflows/release.yml")
 
@@ -150,7 +149,7 @@ def test_workflow_upload_artifact_retry_resilience():
         assert os.path.exists(wf), f"Workflow file not found: {wf}"
         with open(wf, "r", encoding="utf-8") as f:
             content = f.read()
-            data = yaml.safe_load(content)
+            yaml.safe_load(content)
 
         # Must have overwrite: true enabled for upload-artifact steps
         assert "overwrite: true" in content, f"Workflow {wf} missing overwrite: true"
@@ -177,5 +176,34 @@ def test_workflows_use_macos_latest_for_cloud():
     assert "macos-14" not in release_content
     # Confirm self-hosted x86 runner is strictly preserved
     assert "[self-hosted, macOS, X64]" in release_content
+
+
+def test_pyproject_test_extras_and_environment_include_test_tools() -> None:
+    """Verify CI test extras and environment.yml declare packages needed by the test suite."""
+    import tomllib
+    from packaging.requirements import Requirement
+
+    with open(os.path.abspath("pyproject.toml"), "rb") as f:
+        pyproject = tomllib.load(f)
+
+    test_reqs = pyproject.get("project", {}).get("optional-dependencies", {}).get("test", [])
+    test_pkg_names = {Requirement(item).name.lower() for item in test_reqs}
+    assert {"pytest", "pytest-qt", "ruff", "polib", "packaging"}.issubset(test_pkg_names)
+
+    for workflow_rel in (".github/workflows/test.yml", ".github/workflows/testx86.yml"):
+        with open(os.path.abspath(workflow_rel), "r", encoding="utf-8") as f:
+            workflow_text = f.read()
+        assert 'pip install -e ".[test]"' in workflow_text
+
+    with open(os.path.abspath("environment.yml"), "r", encoding="utf-8") as f:
+        env_data = yaml.safe_load(f)
+
+    pip_entries: list[str] = []
+    for dep in env_data.get("dependencies", []):
+        if isinstance(dep, dict) and "pip" in dep:
+            pip_entries.extend(str(item) for item in dep["pip"])
+
+    env_pip_names = {Requirement(item).name.lower() for item in pip_entries}
+    assert {"polib", "packaging", "ruff"}.issubset(env_pip_names)
 
 

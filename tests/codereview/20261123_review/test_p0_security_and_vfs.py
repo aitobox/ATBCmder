@@ -83,7 +83,6 @@ def test_p0_12_transfer_vfs_to_local_rejects_dotdot_top_level(tmp_path: Path) ->
     assert not escaped_file.exists()
 
 
-@pytest.mark.xfail(strict=True, reason="P0-13: SevenZipFileSystem._open calls removed py7zr.SevenZipFile.read() and close() calls missing super().close()")
 def test_p0_13_sevenzip_fs_open_and_close_work(tmp_path: Path) -> None:
     import py7zr
 

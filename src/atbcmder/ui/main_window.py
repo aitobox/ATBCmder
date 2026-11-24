@@ -2205,11 +2205,13 @@ class MainWindow(
         dispatch_kwargs: dict[str, object] = {}
 
         if is_vfs_dest:
-            dispatch_kwargs["dest_may_be_file"] = (
+            dest_may_be_file = (
                 len(sources) == 1
                 and not dest_path.endswith("/")
                 and (not dest_dir or dest_path.rstrip("/") != dest_dir.rstrip("/"))
             )
+            if dest_may_be_file:
+                dispatch_kwargs["dest_may_be_file"] = True
         else:
             if (
                 not os.path.isabs(target_dest)
@@ -2224,7 +2226,8 @@ class MainWindow(
                 dest_name = os.path.basename(target_dest.rstrip("/\\"))
                 if dest_name and not dest_is_dir:
                     target_dest = os.path.dirname(target_dest) or dest_dir
-                    dispatch_kwargs["rename_to"] = dest_name if dest_name != src_name else ""
+                    if dest_name != src_name:
+                        dispatch_kwargs["rename_to"] = dest_name
 
         if result.queue_index is not None:
             # Add to background transfer queue.

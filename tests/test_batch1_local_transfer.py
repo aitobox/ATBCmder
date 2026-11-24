@@ -590,9 +590,9 @@ def test_p0_06_handle_copy_move_vfs_no_gui_probe_and_respects_queue(
         win._handle_copy_move(move=False)
         assert len(executed) == 1
         assert executed[0][0] == ([str(src_file)], str(local_dst), False, opts)
-        assert executed[0][1] == {"rename_to": ""}
+        assert executed[0][1] == {}
 
-        # Case 4: foreground VFS copy when dest_path == dest_dir -> dest_may_be_file=False
+        # Case 4: foreground VFS copy when dest_path == dest_dir -> dest_may_be_file omitted
         executed.clear()
         monkeypatch.setattr(win, "_opposite_panel", lambda: fake_opp)
         fake_dlg.result = SimpleNamespace(
@@ -604,7 +604,7 @@ def test_p0_06_handle_copy_move_vfs_no_gui_probe_and_respects_queue(
         win._handle_copy_move(move=False)
         assert len(executed) == 1
         assert executed[0][0] == ([str(src_file)], vfs_dir, False, opts)
-        assert executed[0][1] == {"dest_may_be_file": False}
+        assert executed[0][1] == {}
     finally:
         _close_main_window(win)
 

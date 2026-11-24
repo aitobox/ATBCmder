@@ -237,26 +237,34 @@ class ToolbarMixin:
             button.setText(msgid.split()[0] if compact else tr(msgid))  # i18n: dynamic
         self._update_cmd_prompt()
 
+    def _sync_cmd_actions_checked(self, cmd_name: str, checked: bool) -> None:
+        """Keep menu/toolbar checkable actions synchronized with *checked*."""
+        if not hasattr(self, "_cmd_actions"):
+            return
+        for action in self._cmd_actions.get(cmd_name, []):
+            try:
+                if action.isCheckable() and action.isChecked() != checked:
+                    was_blocked = action.blockSignals(True)
+                    action.setChecked(checked)
+                    action.blockSignals(was_blocked)
+            except (RuntimeError, ReferenceError):
+                pass
+
     def _toggle_show_hidden(self, checked: bool | None = None) -> None:
-        if checked is None:
+        if not isinstance(checked, bool):
             checked = not self._cfg.get("view", "show_hidden", default=False)
         self.left_panel.current_model().set_show_hidden(checked)
         self.right_panel.current_model().set_show_hidden(checked)
         self._cfg.set("view", "show_hidden", checked)
         self._cfg.save()
-        if hasattr(self, "_cmd_actions"):
-            for cmd_name in ("cm_ShowHiddenFiles", "cm_ShowSysFiles"):
-                for act in self._cmd_actions.get(cmd_name, []):
-                    try:
-                        if act.isCheckable() and act.isChecked() != checked:
-                            was_blocked = act.blockSignals(True)
-                            act.setChecked(checked)
-                            act.blockSignals(was_blocked)
-                    except (RuntimeError, ReferenceError):
-                        pass
+        for cmd_name in ("cm_ShowHiddenFiles", "cm_ShowSysFiles"):
+            self._sync_cmd_actions_checked(cmd_name, checked)
 
-    def cmd_VisButtonbar(self, checked: bool = True) -> None:
+    def cmd_VisButtonbar(self, checked: bool | None = None) -> None:
+        if not isinstance(checked, bool):
+            checked = self.main_toolbar.isHidden()
         self.main_toolbar.setVisible(checked)
+        self._sync_cmd_actions_checked("cm_VisButtonbar", checked)
         self._cfg.set("ui", "toolbar_visible", checked)
         self._cfg.save()
 
@@ -266,23 +274,21 @@ class ToolbarMixin:
     def set_function_keys_visible(self, visible: bool) -> None:
         self.cmd_VisKeyButtons(visible)
 
-    def cmd_VisSemanticCommand(self, checked: bool = True) -> None:
+    def cmd_VisSemanticCommand(self, checked: bool | None = None) -> None:
+        if not isinstance(checked, bool):
+            checked = self.cmd_line_widget.isHidden()
         self.cmd_line_widget.setVisible(checked)
         if not checked:
             self._semantic_completion.close_popup()
-        for action in self._cmd_actions.get("cm_VisSemanticCommand", []):
-            signals_blocked = action.blockSignals(True)
-            action.setChecked(checked)
-            action.blockSignals(signals_blocked)
+        self._sync_cmd_actions_checked("cm_VisSemanticCommand", checked)
         self._cfg.set("ui", "cmdline_visible", checked)
         self._cfg.save()
 
-    def cmd_VisKeyButtons(self, checked: bool = True) -> None:
+    def cmd_VisKeyButtons(self, checked: bool | None = None) -> None:
+        if not isinstance(checked, bool):
+            checked = self.fkeys_widget.isHidden()
         self.fkeys_widget.setVisible(checked)
-        for action in self._cmd_actions.get("cm_VisKeyButtons", []):
-            signals_blocked = action.blockSignals(True)
-            action.setChecked(checked)
-            action.blockSignals(signals_blocked)
+        self._sync_cmd_actions_checked("cm_VisKeyButtons", checked)
         self._cfg.set("ui", "function_keys_visible", checked)
         self._cfg.save()
 

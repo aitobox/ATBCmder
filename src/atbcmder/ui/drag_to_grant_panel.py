@@ -98,8 +98,12 @@ class DragToGrantPanel(QObject):
             from ..platform.macos_drag_grant import get_app_bundle_path
             b = get_app_bundle_path()
             if b:
-                show_native_panel(str(b))
-        except Exception:
+                show_native_panel(
+                    str(b),
+                    on_drag_started=self._on_drag_started,
+                    on_dismissed=self._on_dismissed,
+                )
+        except Exception:  # noqa: BLE001
             pass
 
     def _on_drag_started(self) -> None:

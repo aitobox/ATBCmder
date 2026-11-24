@@ -198,41 +198,106 @@ class AppCommandsMixin:
         if not filename:
             return
         try:
-            lines = Path(filename).read_text(encoding="utf-8").strip().splitlines()
-        except OSError:
+            lines = Path(filename).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError) as exc:
+            QMessageBox.critical(
+                self,
+                tr("Load List File"),
+                safe_tr("Could not read file:\n%s", str(exc)),
+            )
             return
-        paths = [line.strip() for line in lines if line.strip()]
+
+        list_dir = Path(filename).parent
+        paths: list[str] = []
+        for raw_line in lines:
+            item = raw_line.strip()
+            if not item:
+                continue
+            if "://" not in item and not os.path.isabs(item):
+                candidate = list_dir / item
+                if candidate.exists() or candidate.is_symlink():
+                    item = str(candidate)
+            paths.append(item)
+
         if not paths:
             return
-        model = self.active_panel.current_model()
-        if model:
-            model.navigate_to(os.path.dirname(paths[0]) or os.getcwd())
-            model.select_by_paths(paths)
+
+        panel = getattr(self, "active_panel", None)
+        if panel is None:
+            return
+        if hasattr(panel, "add_search_results_tab"):
+            panel.add_search_results_tab(paths, title=Path(filename).name)
+        else:
+            model = panel.current_model()
+            if model and hasattr(model, "set_search_results"):
+                model.set_search_results(paths, search_name=Path(filename).name)
 
     def cmd_LoadTabs(self) -> None:
         filename, _ = QFileDialog.getOpenFileName(self, tr("Load Tabs"), "", tr("Tab Files (*.json)"))
         if not filename:
             return
         import json
+        from ..core.tab_lock import LOCK_MODES, LOCK_NORMAL
+
         try:
             data = json.loads(Path(filename).read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError, TypeError) as exc:
+            QMessageBox.critical(
+                self,
+                tr("Load Tabs"),
+                safe_tr("Could not read file:\n%s", str(exc)),
+            )
             return
-        panel = self.active_panel
-        for tab_data in data.get("tabs", []):
-            panel.add_tab(tab_data.get("path", os.getcwd()))
+
+        if not isinstance(data, dict) or not isinstance(data.get("tabs"), list):
+            QMessageBox.critical(
+                self,
+                tr("Load Tabs"),
+                safe_tr("Could not read file:\n%s", filename),
+            )
+            return
+
+        panel = getattr(self, "active_panel", None)
+        if panel is None:
+            return
+
+        for tab_data in data["tabs"]:
+            if not isinstance(tab_data, dict):
+                continue
+            raw_path = tab_data.get("path")
+            tab_path = raw_path if isinstance(raw_path, str) and raw_path.strip() else os.getcwd()
+            panel.add_tab(tab_path)
             tab = panel.current_tab()
-            if tab and "lock_mode" in tab_data:
-                tab.lock_mode = tab_data["lock_mode"]
+            raw_lock = tab_data.get("lock_mode")
+            if tab is not None and isinstance(raw_lock, str) and raw_lock:
+                lock_mode = raw_lock if raw_lock in LOCK_MODES else LOCK_NORMAL
+                if hasattr(panel, "set_tab_lock_mode"):
+                    idx = panel.tab_widget.indexOf(tab) if hasattr(panel, "tab_widget") else panel.tabs.index(tab)
+                    if idx >= 0:
+                        panel.set_tab_lock_mode(idx, lock_mode, emit_command=False)
+                else:
+                    tab.lock_mode = lock_mode
 
     def cmd_SaveTabs(self) -> None:
         filename, _ = QFileDialog.getSaveFileName(self, tr("Save Tabs"), "tabs.json", tr("Tab Files (*.json)"))
         if not filename:
             return
         import json
-        panel = self.active_panel
-        tabs_data = [{"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")} for tab in panel.tabs]
-        Path(filename).write_text(json.dumps({"tabs": tabs_data}, indent=2), encoding="utf-8")
+        panel = getattr(self, "active_panel", None)
+        if panel is None:
+            return
+        tabs_data = [
+            {"path": tab.model.current_path, "lock_mode": getattr(tab, "lock_mode", "normal")}
+            for tab in panel.tabs
+        ]
+        try:
+            Path(filename).write_text(json.dumps({"tabs": tabs_data}, indent=2), encoding="utf-8")
+        except (OSError, ValueError, TypeError) as exc:
+            QMessageBox.critical(
+                self,
+                tr("Save Tabs"),
+                safe_tr("Failed to save file '%s':\n%s", filename, str(exc)),
+            )
     def cmd_SaveFileDetailsToFile(self) -> None: pass
     def cmd_SwitchIgnoreList(self) -> None: pass
     def cmd_OpenArchive(self) -> None: pass

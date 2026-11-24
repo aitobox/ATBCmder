@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+import shiboken6
 
 from ..core.i18n import safe_tr, tr
 from ..platform.macos import open_full_disk_access_settings, relaunch_app
@@ -123,6 +124,17 @@ class PermissionOnboardingDialog(QDialog):
         self._btn_close.clicked.connect(self.accept)
         bottom_layout.addWidget(self._btn_close)
         layout.addLayout(bottom_layout)
+
+        # Owned child timers so closing/deleting the dialog stops them safely
+        self._grant_target_timer = QTimer(self)
+        self._grant_target_timer.setSingleShot(True)
+        self._grant_target_timer.setInterval(0)
+        self._grant_target_timer.timeout.connect(self._grant_target)
+
+        self._auto_accept_timer = QTimer(self)
+        self._auto_accept_timer.setSingleShot(True)
+        self._auto_accept_timer.setInterval(400)
+        self._auto_accept_timer.timeout.connect(self.accept)
 
         # Background polling: continuously detect when FDA is toggled ON in System Settings
         self._fda_poll_timer = QTimer(self)
@@ -261,16 +273,44 @@ class PermissionOnboardingDialog(QDialog):
         loop.exec()
         return res[0]
 
-    def _stop_poll_timer(self) -> None:
-        if hasattr(self, "_fda_poll_timer") and self._fda_poll_timer.isActive():
-            self._fda_poll_timer.stop()
+    def _stop_owned_timers(self) -> None:
+        for timer_attr in ("_fda_poll_timer", "_grant_target_timer", "_auto_accept_timer"):
+            timer = getattr(self, timer_attr, None)
+            if timer is not None and shiboken6.isValid(timer) and timer.isActive():
+                timer.stop()
+
+    def _teardown_drag_panel(self) -> None:
+        panel = getattr(self, "_drag_panel", None)
+        if panel is None:
+            return
+        self._drag_panel = None
+        for sig, slot in (
+            (getattr(panel, "drag_completed", None), self._on_drag_completed),
+            (getattr(panel, "granted", None), self._on_drag_granted),
+            (getattr(panel, "dismissed", None), self._on_drag_dismissed),
+        ):
+            if sig is not None:
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+        try:
+            panel.close()
+        except (RuntimeError, AttributeError):
+            pass
+        if shiboken6.isValid(panel):
+            panel.deleteLater()
+
+    def _cleanup_resources(self) -> None:
+        self._stop_owned_timers()
+        self._teardown_drag_panel()
 
     def done(self, result: int) -> None:
-        self._stop_poll_timer()
+        self._cleanup_resources()
         super().done(result)
 
     def closeEvent(self, event) -> None:
-        self._stop_poll_timer()
+        self._cleanup_resources()
         super().closeEvent(event)
 
     # ------------------------------------------------------------------
@@ -300,6 +340,8 @@ class PermissionOnboardingDialog(QDialog):
             self.btn_restart.setVisible(True)
 
     def _update_button_states(self) -> None:
+        if not shiboken6.isValid(self):
+            return
         if self._sandboxed:
             mgr = get_bookmark_manager()
             has_vol = mgr.has_access_to("/Volumes")
@@ -346,7 +388,7 @@ class PermissionOnboardingDialog(QDialog):
 
         self._drag_panel = DragToGrantPanel(
             permission_name="Full Disk Access",
-            parent=None,
+            parent=self,
         )
         self._drag_panel.drag_completed.connect(self._on_drag_completed)
         self._drag_panel.granted.connect(self._on_drag_granted)
@@ -367,7 +409,9 @@ class PermissionOnboardingDialog(QDialog):
 
     def _on_drag_granted(self) -> None:
         """FDA polling confirmed permission is now active."""
-        self._drag_panel = None
+        self._teardown_drag_panel()
+        if not shiboken6.isValid(self):
+            return
         # Restore dialog in background without stealing focus or activating
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.show()
@@ -375,7 +419,9 @@ class PermissionOnboardingDialog(QDialog):
 
     def _on_drag_dismissed(self) -> None:
         """User closed the drag panel without completing the grant."""
-        self._drag_panel = None
+        self._teardown_drag_panel()
+        if not shiboken6.isValid(self):
+            return
         # Restore dialog in background without aggressively forcing to front
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.show()
@@ -478,20 +524,24 @@ class PermissionOnboardingDialog(QDialog):
 
         Calling NSOpenPanel.runModal() synchronously from within a Qt signal
         handler can block Qt's native event processing and cause the UI to
-        appear frozen.  Deferring via QTimer.singleShot(0) lets the current
+        appear frozen.  Deferring via a child QTimer lets the current
         handler return before the modal sheet opens.
         """
         if self.btn_target:
             self.btn_target.setEnabled(False)
             self.btn_target.setText(tr("Opening file picker…"))
-        QTimer.singleShot(0, self._grant_target)
+        self._grant_target_timer.start(0)
 
     def _grant_target(self) -> None:
+        if not shiboken6.isValid(self):
+            return
         target = self._promoted_target or self.target_path
         if not target:
             return
         mgr = get_bookmark_manager()
         granted = mgr.request_access(target, self)
+        if not shiboken6.isValid(self):
+            return
         if granted:
             self._update_button_states()
             self.access_granted.emit(target)
@@ -517,4 +567,4 @@ class PermissionOnboardingDialog(QDialog):
                 self._promoted_target and mgr.has_access_to(self._promoted_target)
             ):
                 # Brief delay so the user can see the "✓ Granted" button state.
-                QTimer.singleShot(400, self.accept)
+                self._auto_accept_timer.start(400)

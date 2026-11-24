@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import tr, safe_tr
 from .file_panel import FilePanel
-from ..utils.qt_utils import delete_thread_when_finished
+from ..utils.qt_utils import delete_thread_when_finished, safe_qthread_cleanup
 from .dialogs import DirConflictDialog, OverwriteDialog
 from ..core.transfer_queue import TransferTask, get_queue_manager
 from .main_window_support import TrashUnavailableDialog, _safe_delete_later
@@ -76,11 +76,49 @@ class FileOperationsMixin:
         row = view.currentIndex().row()
         entry = model.entry_at(row) if row >= 0 else None
         if row < 0 or (entry and entry.name == ".."):
+            cur_path = getattr(model, "current_path", "") or ""
+            if cur_path.startswith("search://"):
+                QMessageBox.warning(
+                    self,
+                    tr("Warning"),
+                    tr("Cannot copy into search results. Choose a real folder as the target."),
+                )
+                return
+
             name, ok = QInputDialog.getText(self, tr("New File"), tr("Enter name of new file:"))
             if ok and name:
-                filepath = os.path.join(model.current_path, name)
-                if filepath.startswith("vfs://") and "://" in filepath[6:]:
-                    self._open_new_vfs_editor(filepath, name)
+                name = name.strip()
+                if not name:
+                    return
+                if cur_path.startswith("vfs://"):
+                    from ..vfs.vfs_manager import join_vfs_uri
+                    filepath = join_vfs_uri(cur_path, name)
+                    if "://" in filepath[6:]:
+                        self._open_new_vfs_editor(filepath, name)
+                        return
+                    QMessageBox.warning(
+                        self,
+                        tr("Error"),
+                        safe_tr("Could not create file: %s", filepath),
+                    )
+                    return
+
+                filepath = os.path.join(cur_path, name)
+
+                if os.path.isdir(filepath):
+                    QMessageBox.critical(
+                        self,
+                        tr("Error"),
+                        tr("A directory with that name already exists."),
+                    )
+                    return
+
+                if os.path.islink(filepath) and not os.path.exists(filepath):
+                    QMessageBox.critical(
+                        self,
+                        tr("Error"),
+                        safe_tr("Could not create file: %s", filepath),
+                    )
                     return
 
                 if not os.path.exists(filepath):
@@ -453,36 +491,70 @@ class FileOperationsMixin:
 
     def _cancel_all_operations(self) -> None:
         """Cancel all active file operation workers and wait briefly for cleanup."""
-        # Cancel foreground worker
-        if self._op_worker is not None and self._op_worker.isRunning():
-            self._op_worker.cancel()
+        import time as _time
 
-        # Cancel backgrounded workers
-        for entry in self._background_ops:
-            w = entry.get("worker")
-            if w is not None and w.isRunning():
-                w.cancel()
+        workers: list[object] = []
+        seen_ids: set[int] = set()
 
-        # Cancel any other tracked workers
-        for w in self._active_workers:
-            if hasattr(w, 'cancel') and w.isRunning():
-                w.cancel()
+        def _collect(w: object | None) -> None:
+            if w is not None and id(w) not in seen_ids:
+                seen_ids.add(id(w))
+                workers.append(w)
 
-        # Wait up to 3 seconds for workers to finish
-        deadline_ms = 3000
-        elapsed = 0
-        while elapsed < deadline_ms:
-            still_running = False
-            if self._op_worker is not None and self._op_worker.isRunning():
-                still_running = True
-            for entry in self._background_ops:
-                w = entry.get("worker")
-                if w is not None and w.isRunning():
-                    still_running = True
-                    break
-            if not still_running:
-                break
+        _collect(getattr(self, "_op_worker", None))
+        for entry in list(getattr(self, "_background_ops", [])):
+            _collect(entry.get("worker"))
+        for w in list(getattr(self, "_active_workers", set())):
+            _collect(w)
+
+        for w in workers:
+            try:
+                if not w.isRunning():
+                    continue
+                if hasattr(w, "cancel"):
+                    w.cancel()
+                if hasattr(w, "requestInterruption"):
+                    w.requestInterruption()
+            except (RuntimeError, AttributeError):
+                pass
+
+        # Wait up to 3 seconds using QThread.wait() in short slices while pumping
+        # Qt events so finished signals and UI-bound conflict resolutions settle.
+        deadline = _time.monotonic() + 3.0
+        while _time.monotonic() < deadline:
             QApplication.processEvents()
-            import time as _time
-            _time.sleep(0.1)
-            elapsed += 100
+            for w in list(getattr(self, "_active_workers", set())):
+                _collect(w)
+            running_workers = []
+            for w in workers:
+                try:
+                    if w.isRunning():
+                        running_workers.append(w)
+                except (RuntimeError, AttributeError):
+                    pass
+            if not running_workers:
+                break
+
+            remaining_ms = max(1, int((deadline - _time.monotonic()) * 1000))
+            slice_ms = min(50, remaining_ms)
+            waited_native = False
+            for w in running_workers:
+                if isinstance(w, QThread) or hasattr(w, "wait"):
+                    try:
+                        w.wait(slice_ms)
+                        waited_native = True
+                        break
+                    except (RuntimeError, TypeError):
+                        pass
+            if not waited_native:
+                _time.sleep(min(0.05, max(0.001, deadline - _time.monotonic())))
+
+        # Retire any stubborn QThread that did not stop within the grace period
+        # so Python/Shiboken never aborts with "QThread: Destroyed while still running".
+        for w in workers:
+            if isinstance(w, QThread):
+                try:
+                    if w.isRunning():
+                        safe_qthread_cleanup(w, wait_ms=0)
+                except RuntimeError:
+                    pass

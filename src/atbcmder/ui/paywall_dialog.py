@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QProgressBar,
     QWidget,
 )
+import shiboken6
 from ..core.i18n import tr, safe_tr
 from ..core.license_service import get_license_service, LicenseState
 
@@ -23,6 +24,7 @@ class PaywallDialog(QDialog):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        self._closed = False
         self.service = get_license_service()
         self.setFixedWidth(560)
         self.setMinimumHeight(340)
@@ -157,7 +159,7 @@ class PaywallDialog(QDialog):
             self.purchase_button.setText(tr("Buy Lifetime License"))
             self.purchase_button.setToolTip(tr("Purchase lifetime license via Mac App Store"))
             self.purchase_button.setVisible(True)
-        else:
+        elif state == LicenseState.TRIAL_EXPIRED:
             self.title_label.setText(tr("🎉 Support ATBCmder Development"))
             self.info_label.setText(
                 tr(
@@ -165,6 +167,16 @@ class PaywallDialog(QDialog):
                     "All features remain fully functional, but your support allows us to continue building ATBCmder!"
                 )
             )
+            self.price_title.setText(tr("Lifetime License — One-time Purchase"))
+            self.price_desc.setText(tr("Valid for all your Mac devices on the same Apple ID"))
+            self.later_button.setText(tr("Maybe Later"))
+            self.later_button.setToolTip(tr("Dismiss dialog"))
+            self.purchase_button.setText(tr("Buy Lifetime License"))
+            self.purchase_button.setToolTip(tr("Purchase lifetime license via Mac App Store"))
+            self.purchase_button.setVisible(True)
+        else:
+            self.title_label.setText(tr("🎉 Support ATBCmder Development"))
+            self.info_label.setText(tr("License: Unregistered"))
             self.price_title.setText(tr("Lifetime License — One-time Purchase"))
             self.price_desc.setText(tr("Valid for all your Mac devices on the same Apple ID"))
             self.later_button.setText(tr("Maybe Later"))
@@ -200,6 +212,8 @@ class PaywallDialog(QDialog):
         self.service.restore(self._on_purchase_complete)
 
     def _on_purchase_complete(self, success: bool, error_msg: str | None) -> None:
+        if self._closed or not shiboken6.isValid(self):
+            return
         self._set_loading(False)
         if success:
             self.accept()
@@ -207,14 +221,24 @@ class PaywallDialog(QDialog):
             self.status_label.setText(error_msg or tr("Operation failed. Please try again."))
             self.status_label.setVisible(True)
 
-    def done(self, r: int) -> None:
+    def _disconnect_service_signals(self) -> None:
+        self._closed = True
         try:
             self.service.state_changed.disconnect(self._on_state_changed)
         except (RuntimeError, TypeError):
             pass
+
+    def done(self, r: int) -> None:
+        self._disconnect_service_signals()
         super().done(r)
 
+    def closeEvent(self, event) -> None:
+        self._disconnect_service_signals()
+        super().closeEvent(event)
+
     def _on_state_changed(self, state: LicenseState) -> None:
+        if self._closed or not shiboken6.isValid(self):
+            return
         if state == LicenseState.LICENSED:
             self.accept()
         else:

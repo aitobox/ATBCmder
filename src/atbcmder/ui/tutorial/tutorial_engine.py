@@ -10,10 +10,12 @@ persistence upon completion.
 from __future__ import annotations
 
 import logging
+import weakref
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QTimer, Signal
 from PySide6.QtWidgets import QMainWindow, QPushButton, QToolBar, QWidget
+import shiboken6
 
 from atbcmder.core.cmd_registry import get_registry
 from atbcmder.core.config import Config
@@ -72,15 +74,67 @@ class TutorialEngine(QObject):
             pass
 
         self._chapter_card_heights: dict[str, int] = {}
-        try:
-            from atbcmder.core.i18n import on_language_changed
+        self._unsubscribe_i18n = None
+        self._install_i18n_listener()
 
-            self._unsubscribe_i18n = on_language_changed(self._on_language_changed)
-        except Exception:
-            self._unsubscribe_i18n = None
+        # Owned single-shot timer for deferred step advance after match animation
+        self._advance_timer = QTimer(self)
+        self._advance_timer.setSingleShot(True)
+        self._advance_timer.timeout.connect(self._do_advance)
 
         # Install event filter to track main window resizes and close events
-        self._main_window.installEventFilter(self)
+        self._event_filter_installed: bool = False
+        self._install_event_filter()
+        self_ref = weakref.ref(self)
+        self.destroyed.connect(lambda *_args, ref=self_ref: (eng := ref()) and eng._remove_i18n_listener())
+
+    def _install_i18n_listener(self) -> None:
+        if self._unsubscribe_i18n is None:
+            try:
+                from atbcmder.core.i18n import on_language_changed
+
+                self._unsubscribe_i18n = on_language_changed(self._on_language_changed)
+            except Exception:  # noqa: BLE001
+                self._unsubscribe_i18n = None
+
+    def _remove_i18n_listener(self) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            try:
+                unsub()
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _install_event_filter(self) -> None:
+        if not self._event_filter_installed and self._main_window is not None and shiboken6.isValid(self._main_window):
+            self._main_window.installEventFilter(self)
+            self._event_filter_installed = True
+
+    def _ensure_card_listeners(self) -> None:
+        """Re-attach card i18n and theme listeners if detached during previous _cleanup()."""
+        if not self.overlay or not getattr(self.overlay, "card", None):
+            return
+        card = self.overlay.card
+        if getattr(card, "_unsubscribe_i18n", None) is None:
+            try:
+                from atbcmder.core.i18n import on_language_changed
+
+                card._unsubscribe_i18n = on_language_changed(card.retranslate_ui)
+            except Exception:  # noqa: BLE001
+                pass
+        if not getattr(card, "_theme_connected", False):
+            try:
+                from atbcmder.core.theme_manager import ThemeManager
+
+                ThemeManager.instance().theme_changed.connect(card._apply_theme_style)
+                card._theme_connected = True
+            except Exception:  # noqa: BLE001
+                pass
+        try:
+            card._apply_theme_style()
+        except Exception:  # noqa: BLE001
+            pass
 
     @property
     def current_step(self) -> TutorialStep | None:
@@ -131,16 +185,21 @@ class TutorialEngine(QObject):
             self.is_finished = True
             return
 
+        self._advance_timer.stop()
         self.current_index = max(0, min(step_index, len(self._steps) - 1))
         self.is_running = True
         self.is_finished = False
         self._advance_pending = False
 
+        self._install_event_filter()
+        self._install_i18n_listener()
+        self._ensure_card_listeners()
+
         if not self._cmd_registry_connected:
             try:
                 get_registry().command_executed.connect(self.handle_command_executed)
                 self._cmd_registry_connected = True
-            except Exception:
+            except Exception:  # noqa: BLE001
                 pass
 
         self._show_step(self.current_index)
@@ -281,6 +340,8 @@ class TutorialEngine(QObject):
         if not self.is_running:
             return
 
+        self._advance_timer.stop()
+        self._advance_pending = False
         self._unhook_drive_combo()
 
         if self.current_index + 1 < len(self._steps):
@@ -295,6 +356,8 @@ class TutorialEngine(QObject):
         if not self.is_running:
             return
 
+        self._advance_timer.stop()
+        self._advance_pending = False
         self._unhook_drive_combo()
 
         if self.current_index > 0:
@@ -308,24 +371,28 @@ class TutorialEngine(QObject):
         self.next_step()
 
     def _cleanup(self) -> None:
-        """Common teardown: remove event filter, clean up card, hide overlay."""
+        """Common teardown: stop pending advance timer, remove event filter, clean up card, hide overlay."""
+        self._advance_timer.stop()
         self._unhook_drive_combo()
         self._advance_pending = False
+        self._remove_i18n_listener()
         if self._cmd_registry_connected:
             try:
                 get_registry().command_executed.disconnect(self.handle_command_executed)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 pass
             self._cmd_registry_connected = False
         self._dismiss_transient_panel_states()
-        try:
-            self._main_window.removeEventFilter(self)
-        except Exception:
-            pass
+        if self._event_filter_installed:
+            try:
+                self._main_window.removeEventFilter(self)
+            except Exception:  # noqa: BLE001
+                pass
+            self._event_filter_installed = False
         if self.overlay:
             try:
                 self.overlay.card.cleanup()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 pass
             self.overlay.hide()
 
@@ -400,12 +467,14 @@ class TutorialEngine(QObject):
                 pass
             delay = getattr(self, "advance_delay_ms", 400)
             if delay > 0:
-                QTimer.singleShot(delay, self._do_advance)
+                self._advance_timer.start(delay)
             else:
                 self._do_advance()
 
     def _do_advance(self) -> None:
         """Perform the deferred step advance after success animation."""
+        if not shiboken6.isValid(self):
+            return
         self._advance_pending = False
         if self.is_running:
             self.next_step()

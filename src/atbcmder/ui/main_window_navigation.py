@@ -212,32 +212,46 @@ class NavigationMixin:
 
         missing_paths: list[str] = []
 
+        from ..core.tab_lock import LOCK_MODES, LOCK_NORMAL
+
         for panel, tabs_data in [(self.left_panel, fav.left_tabs), (self.right_panel, fav.right_tabs)]:
-            # Filter to paths that actually exist; collect the rest for the warning
+            # Filter to valid VFS URIs or existing local paths; collect missing paths for the warning
             valid_tabs = []
             for tab_data in tabs_data:
-                if _Path(tab_data.path).exists():
+                tab_path = getattr(tab_data, "path", "") or ""
+                is_vfs_tab = tab_path.startswith("vfs://")
+                if is_vfs_tab or ("://" not in tab_path and _Path(tab_path).exists()):
                     valid_tabs.append(tab_data)
                 else:
-                    missing_paths.append(tab_data.path)
+                    missing_paths.append(tab_path)
 
             if not valid_tabs:
                 continue
 
-            # Close all but the first tab
+            # Close all but the first tab without prompting per locked tab
             while len(panel.tabs) > 1:
-                panel.close_tab(1)
+                if not panel.close_tab(1, skip_confirm=True):
+                    break
 
-            # Add all the valid tabs
+            old_tab = panel.tabs[0] if panel.tabs else None
+
+            # Add all the valid tabs and refresh lock UI state
             for tab_data in valid_tabs:
                 panel.add_tab(tab_data.path)
                 tab = panel.current_tab()
                 if tab:
-                    tab.lock_mode = tab_data.lock_mode
+                    raw_lock = getattr(tab_data, "lock_mode", LOCK_NORMAL)
+                    lock_mode = raw_lock if raw_lock in LOCK_MODES else LOCK_NORMAL
+                    if hasattr(panel, "set_tab_lock_mode"):
+                        idx = panel.tab_widget.indexOf(tab) if hasattr(panel, "tab_widget") else panel.tabs.index(tab)
+                        if idx >= 0:
+                            panel.set_tab_lock_mode(idx, lock_mode, emit_command=False)
+                    else:
+                        tab.lock_mode = lock_mode
 
             # Remove the old tab that was originally left open
-            if len(panel.tabs) > len(valid_tabs):
-                panel.close_tab(0)
+            if old_tab is not None and old_tab in panel.tabs and len(panel.tabs) > len(valid_tabs):
+                panel.close_tab(panel.tabs.index(old_tab), skip_confirm=True)
 
         if missing_paths:
             paths_text = "\n".join(f"  • {p}" for p in missing_paths)

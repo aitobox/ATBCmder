@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from PySide6.QtCore import QEventLoop, QObject, QThread, Signal
 from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import (
     QInputDialog,
     QApplication,
     QFileDialog,
+    QWidget,
 )
 
 from ..core.theme_manager import ThemeManager
@@ -22,8 +24,73 @@ from ..core.i18n import tr, safe_tr
 from ..core.fs_model import NUM_COLS, COL_IDX
 from ..core.file_ops import CopyMoveWorker, make_directory, rename_file
 from ..core.operation_log import LogCategory, LogStatus, log_operation
+from ..utils.qt_utils import delete_thread_when_finished
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+
+
+class _ArchiveTestWorker(QThread):
+    """Background worker testing archive integrity with guaranteed handle cleanup."""
+
+    finished_signal = Signal(bool, str)
+
+    def __init__(self, driver_cls: type, archive_path: str, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._driver_cls = driver_cls
+        self._archive_path = archive_path
+        self.ok: bool = False
+        self.error_msg: str = ""
+        self.cancelled: bool = False
+
+    def cancel(self) -> None:
+        self.cancelled = True
+        self.requestInterruption()
+
+    def run(self) -> None:
+        driver = None
+        try:
+            driver = self._driver_cls(self._archive_path, "r")
+            if self.cancelled or self.isInterruptionRequested():
+                return
+            ok = bool(driver.test_integrity())
+            if not self.cancelled and not self.isInterruptionRequested():
+                self.ok = ok
+                self.finished_signal.emit(ok, "")
+        except Exception as exc:  # noqa: BLE001
+            if not self.cancelled and not self.isInterruptionRequested():
+                self.error_msg = str(exc)
+                self.finished_signal.emit(False, self.error_msg)
+        finally:
+            if driver is not None:
+                try:
+                    driver.close()
+                except Exception:  # noqa: BLE001
+                    pass
+
+
+def _parse_descript_ion_line(line: str) -> tuple[str, str]:
+    """Parse a single ``descript.ion`` line into ``(filename, comment)``."""
+    if line.startswith('"'):
+        end_quote = line.find('"', 1)
+        if end_quote > 1:
+            name = line[1:end_quote]
+            rest = line[end_quote + 1 :].lstrip(" ")
+            if len(rest) >= 2 and rest.startswith('"') and rest.endswith('"'):
+                rest = rest[1:-1]
+            return name, rest
+    name, sep, rest = line.partition(" ")
+    if not sep:
+        return name, ""
+    if len(rest) >= 2 and rest.startswith('"') and rest.endswith('"'):
+        rest = rest[1:-1]
+    return name, rest
+
+
+def _format_descript_ion_line(name: str, comment: str) -> str:
+    """Format a filename and comment into a safe single-line ``descript.ion`` entry."""
+    clean_comment = comment.replace("\r", " ").replace("\n", " ").strip()
+    quoted_name = f'"{name}"' if " " in name else name
+    return f"{quoted_name} {clean_comment}"
 
 
 class FileCommandsMixin:
@@ -574,22 +641,40 @@ class FileCommandsMixin:
         model = self.active_panel.current_model()
         if not model:
             return
+        cur_path = getattr(model, "current_path", "") or ""
+        if cur_path.startswith("search://"):
+            QMessageBox.warning(
+                self,
+                tr("Warning"),
+                tr("Cannot copy into search results. Choose a real folder as the target."),
+            )
+            return
+
         filename, ok = QInputDialog.getText(self, tr("New File"), tr("Enter filename:"))
         if ok and filename:
             filename = filename.strip()
             if not filename:
                 return
-            if model.current_path.startswith("vfs://"):
+            if cur_path.startswith("vfs://"):
                 from atbcmder.vfs.vfs_manager import join_vfs_uri
-                filepath = join_vfs_uri(model.current_path, filename)
+                filepath = join_vfs_uri(cur_path, filename)
                 if "://" in filepath[6:]:
                     self._open_new_vfs_editor(filepath, filename)
                     return
-            else:
-                filepath = os.path.join(model.current_path, filename)
+                QMessageBox.warning(
+                    self,
+                    tr("Error"),
+                    safe_tr("Could not create file: %s", filepath),
+                )
+                return
+
+            filepath = os.path.join(cur_path, filename)
 
             if os.path.isdir(filepath):
                 QMessageBox.critical(self, tr("Error"), tr("A directory with that name already exists."))
+                return
+            if os.path.islink(filepath):
+                QMessageBox.critical(self, tr("Error"), safe_tr("Could not create file: %s", filepath))
                 return
 
             if not os.path.exists(filepath):
@@ -615,39 +700,92 @@ class FileCommandsMixin:
         entry = model.entry_at(row)
         if not entry or entry.name == "..":
             return
-        comment_file = Path(model.current_path) / "descript.ion"
+
+        cur_path = getattr(model, "current_path", "") or ""
+        entry_path = getattr(entry, "path", "") or ""
+        if (
+            not cur_path
+            or cur_path.startswith(("vfs://", "search://"))
+            or "://" in cur_path
+            or "://" in entry_path
+        ):
+            QMessageBox.warning(
+                self,
+                tr("Warning"),
+                tr("Links cannot be created on virtual/network filesystems."),
+            )
+            return
+
+        base_dir = Path(entry_path).parent if getattr(model, "flat_view", False) and entry_path else Path(cur_path)
+        comment_file = base_dir / "descript.ion"
+        if os.path.islink(comment_file) or comment_file.is_dir():
+            QMessageBox.warning(
+                self,
+                tr("Edit Comment"),
+                safe_tr("Failed to save file '%s':\n%s", str(comment_file), tr("Contains symbolic link")),
+            )
+            return
+
         existing = ""
+        lines: list[str] = []
         if comment_file.exists():
-            for line in comment_file.read_text(encoding="utf-8", errors="ignore").splitlines():
-                if line.startswith(entry.name + " ") or line.startswith('"' + entry.name + '" '):
-                    existing = line.split(" ", 1)[-1].strip('"')
+            try:
+                lines = comment_file.read_text(encoding="utf-8", errors="ignore").splitlines()
+            except OSError as exc:
+                QMessageBox.critical(
+                    self,
+                    tr("Edit Comment"),
+                    safe_tr("Could not read file:\n%s", str(exc)),
+                )
+                return
+            for line in lines:
+                parsed_name, parsed_comment = _parse_descript_ion_line(line)
+                if parsed_name == entry.name:
+                    existing = parsed_comment
                     break
-        new_comment, ok = QInputDialog.getText(self, tr("Edit Comment"), safe_tr("Comment for %s:", entry.name), text=existing)
+
+        new_comment, ok = QInputDialog.getText(
+            self,
+            tr("Edit Comment"),
+            safe_tr("Comment for %s:", entry.name),
+            text=existing,
+        )
         if not ok:
             return
-        lines = []
-        if comment_file.exists():
-            lines = comment_file.read_text(encoding="utf-8", errors="ignore").splitlines()
-            found = False
-            for i, line in enumerate(lines):
-                if line.startswith(entry.name + " ") or line.startswith('"' + entry.name + '" '):
-                    if new_comment:
-                        lines[i] = f"{entry.name} \"{new_comment}\""
-                    else:
-                        lines.pop(i)
-                    found = True
-                    break
-            if not found and new_comment:
-                lines.append(f"{entry.name} \"{new_comment}\"")
-        elif new_comment:
-            lines.append(f"{entry.name} \"{new_comment}\"")
-        if lines:
-            comment_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        elif comment_file.exists():
-            try:
+
+        sanitized_comment = new_comment.replace("\r", " ").replace("\n", " ").strip()
+        if os.path.islink(comment_file) or comment_file.is_dir():
+            QMessageBox.warning(
+                self,
+                tr("Edit Comment"),
+                safe_tr("Failed to save file '%s':\n%s", str(comment_file), tr("Contains symbolic link")),
+            )
+            return
+
+        found = False
+        for i, line in enumerate(lines):
+            parsed_name, _ = _parse_descript_ion_line(line)
+            if parsed_name == entry.name:
+                if sanitized_comment:
+                    lines[i] = _format_descript_ion_line(entry.name, sanitized_comment)
+                else:
+                    lines.pop(i)
+                found = True
+                break
+        if not found and sanitized_comment:
+            lines.append(_format_descript_ion_line(entry.name, sanitized_comment))
+
+        try:
+            if lines:
+                comment_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            elif comment_file.exists():
                 comment_file.unlink()
-            except OSError:
-                pass
+        except OSError as exc:
+            QMessageBox.critical(
+                self,
+                tr("Edit Comment"),
+                safe_tr("Failed to save file '%s':\n%s", str(comment_file), str(exc)),
+            )
 
     def cmd_CountDirContent(self) -> None:
         """Calculate occupied space for ALL directories in the active panel.
@@ -817,7 +955,7 @@ class FileCommandsMixin:
         self.cmd_Pack()
 
     def cmd_TestArchive(self) -> None:
-        """Test the integrity of the selected archive file."""
+        """Test the integrity of the selected archive file in a cancellable worker thread."""
         model = self.active_panel.current_model()
         view = self.active_panel.current_view()
         if not model or not view:
@@ -828,34 +966,102 @@ class FileCommandsMixin:
         entry = model.entry_at(row)
         if not entry or entry.name == ".." or entry.is_dir:
             return
+        if entry.path.startswith(("vfs://", "search://")) or "://" in entry.path:
+            QMessageBox.warning(
+                self,
+                tr("Test Archive"),
+                safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, tr("Invalid VFS path: %s", entry.path)),
+            )
+            return
+
         try:
-            driver_cls = None
             from ..core.archive_drivers import get_driver
             driver_cls = get_driver(entry.path)
-            driver = driver_cls(entry.path, "r")
-            ok = driver.test_integrity()
-            driver.close()
-            if ok:
-                log_operation(
-                    f"Test file integrity {entry.path}",
-                    [LogCategory.PACK_UNPACK],
-                    LogStatus.SUCCESS,
-                )
-                QMessageBox.information(self, tr("Test Archive"), safe_tr("Archive test passed for:\n%s", entry.name))
-            else:
-                log_operation(
-                    f"Test file integrity {entry.path}",
-                    [LogCategory.PACK_UNPACK],
-                    LogStatus.ERROR,
-                )
-                QMessageBox.warning(self, tr("Test Archive"), safe_tr("Archive test FAILED for:\n%s", entry.name))
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             log_operation(
                 f"Test file integrity {entry.path}: {e}",
                 [LogCategory.PACK_UNPACK],
                 LogStatus.ERROR,
             )
             QMessageBox.warning(self, tr("Test Archive"), safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, str(e)))
+            return
+
+        from .dialogs import FileOpProgressDialog
+        parent_widget = self if isinstance(self, QWidget) else None
+        dlg = FileOpProgressDialog(tr("Test Archive"), parent_widget)
+        dlg.file_label.setText(entry.name)
+        dlg.progress_bar.setRange(0, 0)
+        dlg.speed_label.setVisible(False)
+        dlg.eta_label.setVisible(False)
+        dlg.pause_btn.setVisible(False)
+        dlg.bg_btn.setVisible(False)
+
+        worker = _ArchiveTestWorker(driver_cls, entry.path)
+        loop = QEventLoop(parent_widget)
+        done = {"finished": False}
+
+        def _on_done(*_args: object) -> None:
+            done["finished"] = True
+            loop.quit()
+
+        def _on_cancel() -> None:
+            worker.cancel()
+            loop.quit()
+
+        worker.finished_signal.connect(_on_done)
+        dlg.cancel_requested.connect(_on_cancel)
+        dlg.rejected.connect(_on_cancel)
+
+        dlg.show()
+        finished = False
+        try:
+            if not worker.cancelled:
+                worker.start()
+                if not worker.cancelled and not done["finished"] and not worker.isFinished():
+                    loop.exec()
+        finally:
+            for sig, slot in ((dlg.cancel_requested, _on_cancel), (dlg.rejected, _on_cancel)):
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+            dlg.close()
+            _safe_delete_later(dlg)
+            if done["finished"] or worker.isFinished():
+                finished = worker.wait(5000)
+            if finished:
+                _safe_delete_later(worker)
+            else:
+                worker.cancel()
+                delete_thread_when_finished(worker)
+
+        if worker.cancelled:
+            return
+        if worker.error_msg:
+            log_operation(
+                f"Test file integrity {entry.path}: {worker.error_msg}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
+            QMessageBox.warning(
+                self,
+                tr("Test Archive"),
+                safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, worker.error_msg),
+            )
+        elif worker.ok:
+            log_operation(
+                f"Test file integrity {entry.path}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.SUCCESS,
+            )
+            QMessageBox.information(self, tr("Test Archive"), safe_tr("Archive test passed for:\n%s", entry.name))
+        else:
+            log_operation(
+                f"Test file integrity {entry.path}",
+                [LogCategory.PACK_UNPACK],
+                LogStatus.ERROR,
+            )
+            QMessageBox.warning(self, tr("Test Archive"), safe_tr("Archive test FAILED for:\n%s", entry.name))
 
     def _get_panel_selected_files(self, panel: FilePanel | None) -> list[str]:
         """Get list of selected non-directory file paths in panel."""

@@ -164,6 +164,8 @@ class ConfigCommandsMixin:
         if confirm != QMessageBox.StandardButton.Yes:
             return
 
+        pre_lang = self._cfg.get("language", "po_file", default="")
+
         try:
             summary = self._cfg.import_all_from_zip(
                 filename,
@@ -175,13 +177,46 @@ class ConfigCommandsMixin:
                                  safe_tr("Failed to import configuration: %s", str(exc)))
             return
 
-        # Refresh panels to reflect the newly loaded settings.
-        self.left_panel.current_model().refresh()
-        self.right_panel.current_model().refresh()
-        for panel in (self.left_panel, self.right_panel):
-            view = panel.current_view()
-            if view is not None and hasattr(view, "_apply_column_widths"):
-                view._apply_column_widths()
+        # Reload live UI, hotkeys, language, theme, toolbars, and panels.
+        try:
+            from ..core.hotkeys import HotkeyManager
+            HotkeyManager()._load()
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.warning("Failed to reload hotkeys after import: %s", exc)
+
+        try:
+            from ..core.i18n import change_language, current_language
+            imported_lang = self._cfg.get("language", "po_file", default="")
+            if imported_lang and (
+                (imported_lang != "auto" and imported_lang != current_language())
+                or (imported_lang == "auto" and pre_lang != "auto")
+            ):
+                change_language(imported_lang)
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.warning("Failed to apply imported language: %s", exc)
+
+        try:
+            from ..core.theme_manager import ThemeManager
+            imported_theme = self._cfg.get("ui", "theme", default="")
+            if imported_theme and imported_theme != ThemeManager.instance().get_theme():
+                ThemeManager.instance().apply(imported_theme)
+        except (RuntimeError, ValueError) as exc:
+            logger.warning("Failed to apply imported theme: %s", exc)
+
+        if hasattr(self, "_apply_options_changes"):
+            self._apply_options_changes()
+        else:
+            for panel in (self.left_panel, self.right_panel):
+                model = panel.current_model()
+                if model:
+                    model.refresh()
+                view = panel.current_view()
+                if view is not None and hasattr(view, "_apply_column_widths"):
+                    view._apply_column_widths()
+        if hasattr(self, "retranslate_ui"):
+            self.retranslate_ui()
+        if hasattr(self, "populate_toolbar"):
+            self.populate_toolbar()
 
         num_pwds = summary.get("passwords_count", 0)
         num_tokens = summary.get("tokens_count", 0)
@@ -308,7 +343,11 @@ class ConfigCommandsMixin:
                 if entry.size != opp_size or abs(entry.mtime - opp_mtime) > 2.0:
                     model_act._selected.add(i)
 
-        model_act.dataChanged.emit(model_act.index(0, 0), model_act.index(len(model_act.entries) - 1, NUM_COLS - 1))
+        if model_act.entries:
+            model_act.dataChanged.emit(
+                model_act.index(0, 0),
+                model_act.index(len(model_act.entries) - 1, NUM_COLS - 1),
+            )
         model_act._emit_selection_changed()
 
     def _navigate_to_file(self, filepath: str) -> None:

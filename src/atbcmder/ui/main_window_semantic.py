@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QMessageBox, QDialog
+import shiboken6
 
 from ..core import i18n
 from ..core.i18n import tr, safe_tr
@@ -115,15 +116,32 @@ class SemanticFilterMixin:
         if model is None:
             return
 
-        # Gather matching entries from the current panel directory
-        try:
-            import os as _os
-            panel_dir = model.current_path
-            if not panel_dir or not _os.path.isdir(panel_dir):
+        # Gather matching entries from model.entries when populated to avoid
+        # synchronous os.listdir() calls on the GUI thread; fall back to disk
+        # only when the model has no cached entries yet.
+        model_entries = getattr(model, "entries", None) or []
+        panel_dir = getattr(model, "current_path", "") or ""
+        dir_names: set[str] = set()
+        if model_entries:
+            names: list[str] = []
+            for entry in model_entries:
+                name = getattr(entry, "name", "")
+                if not name or name == "..":
+                    continue
+                names.append(name)
+                if getattr(entry, "is_dir", False):
+                    dir_names.add(name)
+            entries = sorted(names)
+        else:
+            if not panel_dir or panel_dir.startswith(("vfs://", "search://")) or not os.path.isdir(panel_dir):
                 return
-            entries = sorted(_os.listdir(panel_dir))
-        except OSError:
-            return
+            try:
+                entries = sorted(os.listdir(panel_dir))
+            except OSError:
+                return
+            for name in entries:
+                if os.path.isdir(os.path.join(panel_dir, name)):
+                    dir_names.add(name)
 
         matches = [e for e in entries if e.lower().startswith(current_word.lower())]
         if not matches:
@@ -133,24 +151,24 @@ class SemanticFilterMixin:
         if len(matches) == 1:
             completed = matches[0]
             # Append "/" for directories
-            full_path = _os.path.join(panel_dir, completed)
-            if _os.path.isdir(full_path):
+            if completed in dir_names:
                 completed += "/"
             new_text = text[:word_start] + completed + text[cursor_pos:]
             self.cmd_edit.setText(new_text)
             self.cmd_edit.setCursorPosition(word_start + len(completed))
             return
 
-        # Multiple matches — find the longest common prefix and complete up to it
+        # Multiple matches — find the longest case-insensitive common prefix
+        # while preserving characters from ``common`` (the original casing).
         common = matches[0]
         for m in matches[1:]:
-            new_common = ""
-            for a, b in zip(common.lower(), m.lower()):
-                if a == b:
-                    new_common += a
+            prefix_len = 0
+            for ca, cb in zip(common, m):
+                if ca.lower() == cb.lower():
+                    prefix_len += 1
                 else:
                     break
-            common = new_common
+            common = common[:prefix_len]
         if len(common) > len(current_word):
             new_text = text[:word_start] + common + text[cursor_pos:]
             self.cmd_edit.setText(new_text)
@@ -189,10 +207,28 @@ class SemanticFilterMixin:
         if candidate is not None:
             self._semantic_candidate = candidate
 
+    def _stop_panel_loading(self, panel: FilePanel | None) -> None:
+        """Stop the panel's loading timer and hide its loading indicator safely."""
+        if panel is None:
+            return
+        try:
+            if not shiboken6.isValid(panel):
+                return
+            timer = getattr(panel, "_loading_timer", None)
+            if timer is not None:
+                timer.stop()
+            bar = getattr(panel, "loading_bar", None)
+            if bar is not None:
+                bar.hide()
+        except RuntimeError:
+            pass
+
     def exit_semantic_filter(self) -> None:
         worker = self._semantic_worker
+        worker_panel = self._semantic_worker_panel
         if worker and worker.isRunning():
             worker.requestInterruption()
+        self._stop_panel_loading(worker_panel)
         self._pending_recursive_semantic = None
         self._semantic_worker = None
         self._semantic_worker_panel = None
@@ -214,6 +250,8 @@ class SemanticFilterMixin:
                 hidden = self._semantic_path_column_hidden.pop(panel, True)
                 view.setColumnHidden(path_column, hidden)
             self._show_semantic_status(tr("Semantic Filter closed"), 2000)
+        if panel is not worker_panel and model and not getattr(model, "is_loading", False):
+            self._stop_panel_loading(panel)
         self._update_cmd_prompt()
         view = panel.current_view() if panel else None
         if view:
@@ -482,10 +520,33 @@ class SemanticFilterMixin:
         self.cmd_edit.setFocus()
         self.cmd_edit.selectAll()
 
-    def _on_semantic_worker_finished(self, worker: SemanticSearchWorker) -> None:
-        if self._semantic_worker_panel:
-            self._semantic_worker_panel._loading_timer.stop()
-            self._semantic_worker_panel.loading_bar.hide()
+    def _on_semantic_worker_finished(
+        self,
+        worker: SemanticSearchWorker,
+        panel: FilePanel | None = None,
+    ) -> None:
+        target_panel = panel or (
+            self._semantic_worker_panel if worker is self._semantic_worker else None
+        )
+        if target_panel is not None:
+            self._stop_panel_loading(target_panel)
+        else:
+            # A cancelled/superseded worker may finish after _semantic_worker_panel
+            # was cleared or reassigned; clear any idle panel still showing a spinner.
+            active_semantic_panel = (
+                self._semantic_worker_panel
+                if self._semantic_worker is not None and self._semantic_worker.isRunning()
+                else None
+            )
+            for candidate_panel in (
+                getattr(self, "left_panel", None),
+                getattr(self, "right_panel", None),
+            ):
+                if candidate_panel is None or candidate_panel is active_semantic_panel:
+                    continue
+                model = candidate_panel.current_model() if hasattr(candidate_panel, "current_model") else None
+                if not getattr(model, "is_loading", False):
+                    self._stop_panel_loading(candidate_panel)
         self._semantic_workers.discard(worker)
         if worker is self._semantic_worker:
             self._semantic_worker = None

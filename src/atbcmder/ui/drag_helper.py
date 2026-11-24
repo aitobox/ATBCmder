@@ -10,15 +10,71 @@ import os
 import shutil
 import tempfile
 import uuid
-from PySide6.QtCore import QPoint, Qt, QUrl, QMimeData
+from collections.abc import Callable
+
+from PySide6.QtCore import QEventLoop, QMimeData, QObject, QPoint, Qt, QThread, QUrl, Signal
 from PySide6.QtGui import QColor, QDrag, QPainter, QPainterPath, QPixmap
-from PySide6.QtWidgets import QAbstractItemView, QMessageBox, QStyle, QWidget
+from PySide6.QtWidgets import QAbstractItemView, QApplication, QMessageBox, QProgressDialog, QStyle, QWidget
 
 from atbcmder.core.config import Config
 from atbcmder.core.fs_model import FileEntry
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.utils.qt_utils import delete_thread_when_finished
 
 logger = logging.getLogger(__name__)
+
+
+class _VfsDragExtractWorker(QThread):
+    """Extract VFS drag payload entries to a temporary session directory off the GUI thread."""
+
+    progress = Signal(int, int, str)
+    finished_signal = Signal(list)
+
+    def __init__(
+        self,
+        entries: list[FileEntry],
+        session_dir: str,
+        parent: QObject | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self._entries = list(entries)
+        self._session_dir = session_dir
+        self.extracted_paths: list[str] = []
+        self.cancelled: bool = False
+
+    def cancel(self) -> None:
+        self.cancelled = True
+        self.requestInterruption()
+
+    def _is_cancelled(self) -> bool:
+        return self.cancelled or self.isInterruptionRequested()
+
+    def run(self) -> None:
+        results: list[str] = []
+        total = len(self._entries)
+        try:
+            for idx, entry in enumerate(self._entries):
+                if self._is_cancelled():
+                    break
+                self.progress.emit(idx, total, entry.name or entry.path)
+                extracted = DragPayloadHelper.extract_vfs_file(
+                    entry.path,
+                    self._session_dir,
+                    cancel_check=self._is_cancelled,
+                )
+                if self._is_cancelled():
+                    break
+                if extracted and os.path.exists(extracted):
+                    results.append(extracted)
+                self.progress.emit(idx + 1, total, entry.name or entry.path)
+        finally:
+            if self._is_cancelled():
+                shutil.rmtree(self._session_dir, ignore_errors=True)
+                self.extracted_paths = []
+            else:
+                self.extracted_paths = results
+        if not self._is_cancelled():
+            self.finished_signal.emit(list(self.extracted_paths))
 
 
 class DragPayloadHelper:
@@ -90,8 +146,20 @@ class DragPayloadHelper:
         return []
 
     @classmethod
-    def extract_vfs_file(cls, vfs_path: str, session_dir: str) -> str | None:
+    def _is_vfs_uri(cls, path: str) -> bool:
+        """Return True if *path* is a non-file VFS or network URI."""
+        return bool(path) and "://" in path and not path.startswith(("file://", "search://"))
+
+    @classmethod
+    def extract_vfs_file(
+        cls,
+        vfs_path: str,
+        session_dir: str,
+        cancel_check: Callable[[], bool] | None = None,
+    ) -> str | None:
         """Extract or download a VFS file or directory to a session cache directory."""
+        if cancel_check and cancel_check():
+            return None
         os.makedirs(session_dir, exist_ok=True)
 
         # Check archive VFS: vfs:///path/to/archive.ext/inner/path
@@ -113,18 +181,23 @@ class DragPayloadHelper:
                     driver_cls = get_driver(archive_path)
                     driver = driver_cls(archive_path, "r")
                     try:
+                        if cancel_check and cancel_check():
+                            return None
                         members = driver.get_members()
                         prefix = internal_path.rstrip("/") + "/"
                         dir_members = [
                             m for m in members
                             if m.name.startswith(prefix) or m.name.rstrip("/") == internal_path.rstrip("/")
                         ]
-                        
+
                         target_member = None
                         for m in members:
                             if m.name.rstrip("/") == internal_path.rstrip("/"):
                                 target_member = m
                                 break
+
+                        if cancel_check and cancel_check():
+                            return None
 
                         if target_member and not getattr(target_member, "is_dir", False):
                             driver.extract_member(target_member, session_dir)
@@ -147,21 +220,115 @@ class DragPayloadHelper:
                 except Exception as ex:
                     logger.error("Failed to extract archive member %s: %s", vfs_path, ex)
 
+        if cancel_check and cancel_check():
+            return None
+
         # Fallback to VFSManager / network VFS
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
-            from atbcmder.core.stream_copy_worker import stream_copy_file
+            from atbcmder.core.stream_copy_worker import CancelledError, stream_copy_file
             vm = VFSManager.get_instance()
             fs, clean_path = vm.get_fs(vfs_path)
             basename = os.path.basename(clean_path.rstrip("/")) or "downloaded_file"
             dest_file = os.path.join(session_dir, basename)
-            stream_copy_file(fs, clean_path, vm._local_fs, dest_file)
+
+            def _progress_cb(_delta: int) -> None:
+                if cancel_check and cancel_check():
+                    raise CancelledError()
+
+            stream_copy_file(
+                fs,
+                clean_path,
+                vm._local_fs,
+                dest_file,
+                progress_callback=_progress_cb if cancel_check else None,
+            )
             if os.path.exists(dest_file):
                 return dest_file
         except Exception as ex:
+            if type(ex).__name__ == "CancelledError":
+                return None
             logger.error("VFSManager extraction failed for %s: %s", vfs_path, ex)
 
         return None
+
+    @classmethod
+    def _extract_vfs_entries_in_background(
+        cls,
+        vfs_entries: list[FileEntry],
+        session_dir: str,
+        parent_widget: QWidget | None = None,
+    ) -> tuple[list[str], bool]:
+        """Extract *vfs_entries* off the GUI thread behind a cancellable progress dialog."""
+        app = QApplication.instance()
+        if app is None:
+            paths: list[str] = []
+            for entry in vfs_entries:
+                extracted = cls.extract_vfs_file(entry.path, session_dir)
+                if extracted and os.path.exists(extracted):
+                    paths.append(extracted)
+            return paths, False
+
+        dlg = QProgressDialog(
+            tr("Extracting archive..."),
+            tr("Cancel"),
+            0,
+            max(1, len(vfs_entries)),
+            parent_widget,
+        )
+        dlg.setWindowTitle(tr("Extract Files for Drag & Drop"))
+        dlg.setWindowModality(Qt.WindowModality.WindowModal if parent_widget else Qt.WindowModality.ApplicationModal)
+        dlg.setAutoClose(False)
+        dlg.setAutoReset(False)
+        dlg.setMinimumDuration(0)
+
+        worker = _VfsDragExtractWorker(vfs_entries, session_dir)
+        loop = QEventLoop(parent_widget)
+        done = {"finished": False}
+
+        def _on_progress(cur: int, total: int, label: str) -> None:
+            dlg.setMaximum(max(1, total))
+            dlg.setValue(cur)
+            dlg.setLabelText(label)
+
+        def _on_done(_paths: list[str]) -> None:
+            done["finished"] = True
+            loop.quit()
+
+        def _on_cancel() -> None:
+            worker.cancel()
+            loop.quit()
+
+        worker.progress.connect(_on_progress)
+        worker.finished_signal.connect(_on_done)
+        dlg.canceled.connect(_on_cancel)
+
+        dlg.show()
+        finished = False
+        try:
+            if not worker.cancelled:
+                worker.start()
+                if not worker.cancelled and not done["finished"] and not worker.isFinished():
+                    loop.exec()
+        finally:
+            try:
+                dlg.canceled.disconnect(_on_cancel)
+            except (RuntimeError, TypeError):
+                pass
+            dlg.close()
+            dlg.deleteLater()
+            if done["finished"] or worker.isFinished():
+                finished = worker.wait(5000)
+            if finished:
+                worker.deleteLater()
+            else:
+                worker.cancel()
+                delete_thread_when_finished(worker)
+
+        if worker.cancelled:
+            shutil.rmtree(session_dir, ignore_errors=True)
+            return [], True
+        return list(worker.extracted_paths), False
 
     @classmethod
     def resolve_local_paths(
@@ -170,13 +337,19 @@ class DragPayloadHelper:
         parent_widget: QWidget | None = None,
     ) -> list[str]:
         """Convert a list of FileEntries to local filesystem paths.
-        Extracts VFS entries to a temp directory, prompting if total size >= 100MB."""
+        Extracts VFS entries in a cancellable background worker, prompting if total size >= 100MB."""
         local_paths: list[str] = []
         vfs_entries: list[FileEntry] = []
         vfs_total_size: int = 0
 
         for entry in entries:
-            if not entry.path.startswith("vfs://"):
+            if entry.path.startswith("search://"):
+                continue
+            if entry.path.startswith("file://"):
+                local_file = QUrl(entry.path).toLocalFile()
+                if local_file:
+                    local_paths.append(local_file)
+            elif not cls._is_vfs_uri(entry.path):
                 local_paths.append(entry.path)
             else:
                 vfs_entries.append(entry)
@@ -208,11 +381,14 @@ class DragPayloadHelper:
         session_id = str(uuid.uuid4())[:8]
         session_dir = os.path.join(cls.get_cache_root(), session_id)
 
-        for entry in vfs_entries:
-            extracted_path = cls.extract_vfs_file(entry.path, session_dir)
-            if extracted_path and os.path.exists(extracted_path):
-                local_paths.append(extracted_path)
-
+        extracted, cancelled = cls._extract_vfs_entries_in_background(
+            vfs_entries,
+            session_dir,
+            parent_widget=parent_widget,
+        )
+        if cancelled:
+            return []
+        local_paths.extend(extracted)
         return local_paths
 
     @classmethod

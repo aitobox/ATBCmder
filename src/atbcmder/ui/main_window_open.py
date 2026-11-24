@@ -10,12 +10,13 @@ import os
 import weakref
 from typing import TYPE_CHECKING, Any
 
-from PySide6.QtCore import Qt, QUrl
+from PySide6.QtCore import QEventLoop, QObject, QThread, Qt, QUrl, Signal
 from PySide6.QtWidgets import QMessageBox, QInputDialog, QApplication, QWidget
 
 from ..core.i18n import tr, safe_tr
 from ..core.memory_reclaim import ReclaimReason, get_memory_reclaim_coordinator
 from ..core.operation_log import LogCategory, LogStatus, write_log
+from ..utils.qt_utils import delete_thread_when_finished
 from .main_window_support import _MACOS_AVAILABLE, _safe_delete_later
 
 if _MACOS_AVAILABLE:  # defined only when the macOS integration imported
@@ -26,6 +27,34 @@ if TYPE_CHECKING:
 
 # Keep the logger name these methods had inside ``main_window``.
 logger = logging.getLogger("atbcmder.ui.main_window")
+
+
+class _SpotlightSearchWorker(QThread):
+    """Background worker executing Spotlight search without blocking the GUI."""
+
+    finished_signal = Signal(list)
+
+    def __init__(self, query: str, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._query = query
+        self.results: list[str] = []
+        self.cancelled: bool = False
+
+    def cancel(self) -> None:
+        self.cancelled = True
+        self.requestInterruption()
+
+    def run(self) -> None:
+        results: list[str] = []
+        try:
+            if not self.cancelled and not self.isInterruptionRequested():
+                results = list(_spotlight_search(self._query))
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Spotlight search failed: %s", exc)
+            results = []
+        if not self.cancelled and not self.isInterruptionRequested():
+            self.results = results
+            self.finished_signal.emit(results)
 
 
 class OpenFilesMixin:
@@ -52,6 +81,49 @@ class OpenFilesMixin:
                         selected = [entry]
         for entry in selected:
             if not entry.is_dir:
+                if entry.path.startswith("search://"):
+                    continue
+                if entry.path.startswith("vfs://") or "://" in entry.path:
+                    work_dir = entry.path.rstrip("/").rpartition("/")[0]
+                    write_log(
+                        f"Launch external: Filename={entry.path} / Param= / WorkDir={work_dir}",
+                        categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                        status=LogStatus.INFORMATION,
+                        respect_status_filter=False,
+                    )
+                    if entry.path.startswith("vfs://") and "://" in entry.path[6:]:
+                        self._open_vfs_file(entry.path)
+                        result = "Success!"
+                    else:
+                        from atbcmder.core.fs_model import FileEntry
+                        from .drag_helper import DragPayloadHelper
+
+                        parent_widget = self if isinstance(self, QWidget) else None
+                        local_paths = DragPayloadHelper.resolve_local_paths(
+                            [
+                                FileEntry.virtual(
+                                    name=entry.name,
+                                    is_dir=False,
+                                    size=max(0, getattr(entry, "size", 0)),
+                                    mtime=getattr(entry, "mtime", 0.0),
+                                    path=entry.path,
+                                )
+                            ],
+                            parent_widget=parent_widget,
+                        )
+                        if local_paths:
+                            success = QDesktopServices.openUrl(QUrl.fromLocalFile(local_paths[0]))
+                            result = "Success!" if success else "Failed!"
+                        else:
+                            result = "Failed!"
+                    write_log(
+                        f"Result external: Result={result} / Filename={entry.path} / Param= / WorkDir={work_dir}",
+                        categories=[LogCategory.COMMAND_LINE_EXECUTION],
+                        status=LogStatus.INFORMATION,
+                        respect_status_filter=False,
+                    )
+                    continue
+
                 work_dir = os.path.dirname(entry.path)
                 write_log(
                     f"Launch external: Filename={entry.path} / Param= / WorkDir={work_dir}",
@@ -337,7 +409,59 @@ class OpenFilesMixin:
         if not ok or not query.strip():
             return
 
-        results = _spotlight_search(query.strip())
+        from .dialogs import FileOpProgressDialog
+        parent_widget = self if isinstance(self, QWidget) else None
+        dlg = FileOpProgressDialog(tr("Spotlight Search"), parent_widget)
+        dlg.file_label.setText(tr("Searching with Spotlight..."))
+        dlg.progress_bar.setRange(0, 0)
+        dlg.speed_label.setVisible(False)
+        dlg.eta_label.setVisible(False)
+        dlg.pause_btn.setVisible(False)
+        dlg.bg_btn.setVisible(False)
+
+        worker = _SpotlightSearchWorker(query.strip())
+        loop = QEventLoop(parent_widget)
+        done = {"finished": False}
+
+        def _on_done(*_args: object) -> None:
+            done["finished"] = True
+            loop.quit()
+
+        def _on_cancel() -> None:
+            worker.cancel()
+            loop.quit()
+
+        worker.finished_signal.connect(_on_done)
+        dlg.cancel_requested.connect(_on_cancel)
+        dlg.rejected.connect(_on_cancel)
+
+        dlg.show()
+        finished = False
+        try:
+            if not worker.cancelled:
+                worker.start()
+                if not worker.cancelled and not done["finished"] and not worker.isFinished():
+                    loop.exec()
+        finally:
+            for sig, slot in ((dlg.cancel_requested, _on_cancel), (dlg.rejected, _on_cancel)):
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+            dlg.close()
+            _safe_delete_later(dlg)
+            if done["finished"] or worker.isFinished():
+                finished = worker.wait(5000)
+            if finished:
+                _safe_delete_later(worker)
+            else:
+                worker.cancel()
+                delete_thread_when_finished(worker)
+
+        if worker.cancelled:
+            return
+
+        results = worker.results
 
         if not results:
             QMessageBox.information(self, tr("Spotlight Search"),

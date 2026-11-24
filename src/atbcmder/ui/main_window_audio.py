@@ -6,11 +6,13 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+import weakref
 
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QLabel, QToolButton
+import shiboken6
 
-from ..core.i18n import tr
+from ..core.i18n import on_language_changed, tr
 from ..core.fs_model import FileSystemModel
 from .main_window_support import AUDIO_EXTS, _safe_delete_later
 
@@ -33,6 +35,49 @@ class AudioMixin:
                 audio_list.append(e.path)
         return audio_list if audio_list else [current_path], current_idx
 
+    def _connect_audio_playback_state(self) -> None:
+        """Connect playbackStateChanged cleanly without duplicate slots."""
+        player = getattr(self, "_active_audio_player", None)
+        if not player or not getattr(player, "player", None):
+            return
+        sig = player.player.playbackStateChanged
+        try:
+            sig.disconnect(self._update_audio_play_btn_state)
+        except (RuntimeError, TypeError):
+            pass
+        sig.connect(self._update_audio_play_btn_state)
+
+    def _update_audio_marquee_from_player(self) -> None:
+        """Refresh marquee text and tooltip safely from the active audio player."""
+        player = getattr(self, "_active_audio_player", None)
+        filepaths = getattr(player, "filepaths", None) if player else None
+        idx = getattr(player, "current_index", -1) if player else -1
+        if player and filepaths and 0 <= idx < len(filepaths):
+            current_file = filepaths[idx]
+            from atbcmder.ui.audio_player_dialog import extract_audio_metadata
+            title, artist, _, _ = extract_audio_metadata(current_file)
+            self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+        else:
+            self._audio_marquee_text = tr("Audio Playing")
+        self._audio_marquee_pos = 0
+        if hasattr(self, "_audio_marquee_label") and shiboken6.isValid(self._audio_marquee_label):
+            self._audio_marquee_label.setToolTip(self._audio_marquee_text)
+        self._update_audio_marquee()
+
+    def _retranslate_audio_ui(self, *_args: object) -> None:
+        """Update background audio mini-bar tooltips and marquee text after language changes."""
+        if not hasattr(self, "_audio_bg_widget") or not shiboken6.isValid(self._audio_bg_widget):
+            return
+        self._audio_prev_btn.setToolTip(tr("Previous Track"))
+        self._audio_play_btn.setToolTip(tr("Play / Pause"))
+        self._audio_next_btn.setToolTip(tr("Next Track"))
+        self._audio_restore_btn.setToolTip(tr("Restore Audio Player"))
+        self._update_audio_marquee_from_player()
+
+    def retranslate_ui(self) -> None:
+        """Retranslate audio mini-bar strings (for standalone mixin or explicit calls)."""
+        self._retranslate_audio_ui()
+
     def _on_audio_background_requested(self) -> None:
         # Create a background indicator in the right panel
         if not hasattr(self, '_audio_bg_widget'):
@@ -43,18 +88,15 @@ class AudioMixin:
 
             self._audio_prev_btn = QToolButton()
             self._audio_prev_btn.setText("⏮")
-            self._audio_prev_btn.setToolTip(tr("Previous Track"))
             self._audio_prev_btn.clicked.connect(lambda: self._active_audio_player.play_previous() if self._active_audio_player else None)
 
             from PySide6.QtMultimedia import QMediaPlayer
             self._audio_play_btn = QToolButton()
             self._audio_play_btn.setText("⏸" if self._active_audio_player and self._active_audio_player.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState else "▶")
-            self._audio_play_btn.setToolTip(tr("Play / Pause"))
             self._audio_play_btn.clicked.connect(lambda: self._active_audio_player._toggle_play() if self._active_audio_player else None)
 
             self._audio_next_btn = QToolButton()
             self._audio_next_btn.setText("⏭")
-            self._audio_next_btn.setToolTip(tr("Next Track"))
             self._audio_next_btn.clicked.connect(lambda: self._active_audio_player.play_next() if self._active_audio_player else None)
 
             self._audio_marquee_label = QLabel(tr("🎵 Audio Playing"))
@@ -62,7 +104,6 @@ class AudioMixin:
 
             self._audio_restore_btn = QToolButton()
             self._audio_restore_btn.setText("↗")
-            self._audio_restore_btn.setToolTip(tr("Restore Audio Player"))
             self._audio_restore_btn.clicked.connect(self._restore_audio_dialog)
 
             bg_layout.addWidget(self._audio_prev_btn)
@@ -76,28 +117,33 @@ class AudioMixin:
             self._audio_marquee_timer = QTimer(self)
             self._audio_marquee_timer.timeout.connect(self._update_audio_marquee)
 
-            if self._active_audio_player:
-                self._active_audio_player.player.playbackStateChanged.connect(self._update_audio_play_btn_state)
+            self._connect_audio_playback_state()
+            self._retranslate_audio_ui()
+            if not getattr(self, "_audio_i18n_unsub", None):
+                self._audio_i18n_unsub = on_language_changed(self._retranslate_audio_ui)
+                self_ref = weakref.ref(self)
 
-            if self._active_audio_player and self._active_audio_player.filepaths:
-                current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
-                from atbcmder.ui.audio_player_dialog import extract_audio_metadata
-                title, artist, _, _ = extract_audio_metadata(current_file)
-                self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
-            else:
-                self._audio_marquee_text = tr("Audio Playing")
+                def _cleanup_i18n(*_args: object, ref=self_ref) -> None:
+                    owner = ref()
+                    if owner is not None:
+                        unsub = getattr(owner, "_audio_i18n_unsub", None)
+                        if callable(unsub):
+                            owner._audio_i18n_unsub = None
+                            try:
+                                unsub()
+                            except (RuntimeError, TypeError):
+                                pass
 
-            self._audio_marquee_pos = 0
+                self._audio_bg_widget.destroyed.connect(_cleanup_i18n)
+
             self._audio_marquee_timer.start(250)
 
         else:
-            self._audio_marquee_timer.start(250)
+            self._connect_audio_playback_state()
             if self._active_audio_player:
                 self._update_audio_play_btn_state(self._active_audio_player.player.playbackState())
-                current_file = self._active_audio_player.filepaths[self._active_audio_player.current_index]
-                from atbcmder.ui.audio_player_dialog import extract_audio_metadata
-                title, artist, _, _ = extract_audio_metadata(current_file)
-                self._audio_marquee_text = f"{title} - {artist}" if artist != tr("Unknown Artist") else title
+            self._retranslate_audio_ui()
+            self._audio_marquee_timer.start(250)
 
         self._audio_bg_widget.show()
         self._sync_background_indicators_visibility()
@@ -142,6 +188,13 @@ class AudioMixin:
 
     def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None
+        unsub = getattr(self, "_audio_i18n_unsub", None)
+        if callable(unsub):
+            try:
+                unsub()
+            except (RuntimeError, TypeError):
+                pass
+            self._audio_i18n_unsub = None
         if hasattr(self, '_audio_bg_widget'):
             self._audio_marquee_timer.stop()
             _safe_delete_later(self._audio_marquee_timer)

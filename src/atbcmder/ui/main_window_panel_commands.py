@@ -270,15 +270,28 @@ class PanelCommandsMixin:
                 if entry:
                     model.select_by_pattern(entry.name)
 
+    def _mark_current_name_ext(self, select: bool) -> None:
+        """Select or deselect all entries sharing the current file's extension."""
+        panel = getattr(self, "active_panel", None)
+        if not panel:
+            return
+        model = panel.current_model()
+        view = panel.current_view()
+        if not model or not view:
+            return
+        row = view.currentIndex().row()
+        if row < 0:
+            return
+        entry = model.entry_at(row)
+        if entry and entry.name != ".." and not entry.is_dir and entry.ext:
+            pattern = f"*.{entry.ext}"
+            if select:
+                model.select_by_pattern(pattern)
+            else:
+                model.deselect_by_pattern(pattern)
+
     def cmd_MarkCurrentNameExt(self) -> None:
-        model = self.active_panel.current_model()
-        view = self.active_panel.current_view()
-        if model and view:
-            row = view.currentIndex().row()
-            if row >= 0:
-                entry = model.entry_at(row)
-                if entry:
-                    model.select_by_pattern(f"*{entry.ext}")
+        self._mark_current_name_ext(select=True)
 
     def cmd_MarkCurrentPath(self) -> None:
         pass # Stub: current path selection is folder selection
@@ -294,14 +307,7 @@ class PanelCommandsMixin:
                     model.deselect_by_pattern(entry.name)
 
     def cmd_UnmarkCurrentNameExt(self) -> None:
-        model = self.active_panel.current_model()
-        view = self.active_panel.current_view()
-        if model and view:
-            row = view.currentIndex().row()
-            if row >= 0:
-                entry = model.entry_at(row)
-                if entry:
-                    model.deselect_by_pattern(f"*{entry.ext}")
+        self._mark_current_name_ext(select=False)
 
     def cmd_UnmarkCurrentPath(self) -> None:
         pass

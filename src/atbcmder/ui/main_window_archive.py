@@ -8,10 +8,30 @@ from __future__ import annotations
 import os
 
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMessageBox
 
 from ..core.i18n import tr
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+
+
+def _resolve_archive_parent_dir(path: str) -> str:
+    """Resolve the parent directory of a local path or scheme URI without corrupting ``://``."""
+    if not path:
+        return ""
+    if "://" in path:
+        stripped = path.rstrip("/")
+        parent, _, _ = stripped.rpartition("/")
+        # Guard against stripping down to bare scheme prefix such as "vfs://" or "vfs:/".
+        if not parent or parent.endswith(":/") or parent.endswith(":"):
+            return ""
+        return parent
+    return os.path.dirname(os.path.normpath(path))
+
+
+def _is_virtual_or_search_path(path: str) -> bool:
+    """Return True when *path* is a virtual/remote/search URI rather than a local directory."""
+    return bool(path) and (path.startswith("search://") or "://" in path)
 
 
 class ArchiveMixin:
@@ -134,12 +154,65 @@ class ArchiveMixin:
         # Click button → restore the full dialog.
         btn.clicked.connect(lambda checked, e=bg_entry: self._restore_bg_dialog(e))
 
+    def _resolve_opposite_archive_dest(self) -> str | None:
+        """Resolve a writable local destination directory from the opposite or active panel."""
+        opp = self._opposite_panel()
+        opp_model = opp.current_model() if opp else None
+        dest_dir = opp_model.current_path if opp_model else ""
+        if not dest_dir or _is_virtual_or_search_path(dest_dir):
+            active_model = self.active_panel.current_model() if self.active_panel else None
+            active_path = active_model.current_path if active_model else ""
+            if active_path and not _is_virtual_or_search_path(active_path):
+                return active_path
+            QMessageBox.warning(
+                self,
+                tr("Warning"),
+                tr("Cannot copy into search results. Choose a real folder as the target."),
+            )
+            return None
+        return dest_dir
+
+    def _run_archive_here(self, extract_mode: bool, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
+        """Shared implementation for cmd_PackHere and cmd_ExtractHere."""
+        target_panel = panel or self.active_panel
+        if sources is None:
+            sources = self._get_selected_or_current_paths(target_panel)
+        if not sources:
+            return
+
+        dest_dir = _resolve_archive_parent_dir(sources[0])
+        if not dest_dir and target_panel and target_panel.current_model():
+            path = target_panel.current_model().current_path
+            if path and not _is_virtual_or_search_path(path):
+                dest_dir = path
+
+        if not dest_dir or _is_virtual_or_search_path(dest_dir):
+            QMessageBox.warning(
+                self,
+                tr("Warning"),
+                tr("Cannot copy into search results. Choose a real folder as the target."),
+            )
+            return
+
+        panels = []
+        if target_panel:
+            panels.append(target_panel)
+        opp = self._opposite_panel()
+        if opp and opp is not target_panel:
+            panels.append(opp)
+        self._run_archive_dialog(sources, dest_dir, extract_mode=extract_mode, panels_to_refresh=panels)
+
     def cmd_Pack(self) -> None:
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
-        dest_dir = self._opposite_panel().current_model().current_path
-        panels = [self._opposite_panel()]
+        dest_dir = self._resolve_opposite_archive_dest()
+        if not dest_dir:
+            return
+        panels = []
+        opp = self._opposite_panel()
+        if opp:
+            panels.append(opp)
         if self.active_panel:
             panels.append(self.active_panel)
         self._run_archive_dialog(sources, dest_dir, extract_mode=False, panels_to_refresh=panels)
@@ -148,52 +221,21 @@ class ArchiveMixin:
         sources = self._get_selected_or_current_paths()
         if not sources:
             return
-        dest_dir = self._opposite_panel().current_model().current_path
-        panels = [self._opposite_panel()]
+        dest_dir = self._resolve_opposite_archive_dest()
+        if not dest_dir:
+            return
+        panels = []
+        opp = self._opposite_panel()
+        if opp:
+            panels.append(opp)
         if self.active_panel:
             panels.append(self.active_panel)
         self._run_archive_dialog(sources, dest_dir, extract_mode=True, panels_to_refresh=panels)
 
     def cmd_PackHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
         """Pack files defaulting to the directory of the selected files (for right-click context menu)."""
-        target_panel = panel or self.active_panel
-        if sources is None:
-            sources = self._get_selected_or_current_paths(target_panel)
-        if not sources:
-            return
-
-        dest_dir = os.path.dirname(os.path.normpath(sources[0]))
-        if not dest_dir and target_panel and target_panel.current_model():
-            path = target_panel.current_model().current_path
-            if not path.startswith("search://"):
-                dest_dir = path
-
-        panels = []
-        if target_panel:
-            panels.append(target_panel)
-        opp = self._opposite_panel()
-        if opp:
-            panels.append(opp)
-        self._run_archive_dialog(sources, dest_dir, extract_mode=False, panels_to_refresh=panels)
+        self._run_archive_here(False, panel=panel, sources=sources)
 
     def cmd_ExtractHere(self, panel: FilePanel | None = None, sources: list[str] | None = None) -> None:
         """Extract archive defaulting to the directory of the archive (for right-click context menu)."""
-        target_panel = panel or self.active_panel
-        if sources is None:
-            sources = self._get_selected_or_current_paths(target_panel)
-        if not sources:
-            return
-
-        dest_dir = os.path.dirname(os.path.normpath(sources[0]))
-        if not dest_dir and target_panel and target_panel.current_model():
-            path = target_panel.current_model().current_path
-            if not path.startswith("search://"):
-                dest_dir = path
-
-        panels = []
-        if target_panel:
-            panels.append(target_panel)
-        opp = self._opposite_panel()
-        if opp:
-            panels.append(opp)
-        self._run_archive_dialog(sources, dest_dir, extract_mode=True, panels_to_refresh=panels)
+        self._run_archive_here(True, panel=panel, sources=sources)

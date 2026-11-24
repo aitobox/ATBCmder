@@ -1,11 +1,33 @@
 import pytest
-from PySide6.QtWidgets import QApplication
 
-def test_image_editor_import():
-    try:
-        from atbcmder.ui.image_editor import ImageEditorDialog, ImageCanvas
-    except ImportError as e:
-        pytest.fail(f"Could not import ImageEditor modules: {e}")
+def test_image_canvas_tools_and_image_loading(qtbot):
+    from PySide6.QtGui import QColor, QImage
+    from PySide6.QtWidgets import QGraphicsView
+
+    from atbcmder.ui.image_editor import ImageCanvas, ImageEditorDialog, ToolType
+
+    assert issubclass(ImageCanvas, QGraphicsView)
+    assert hasattr(ImageEditorDialog, "_rotate_image")
+
+    canvas = ImageCanvas()
+    qtbot.addWidget(canvas)
+    assert canvas.current_tool == ToolType.NONE
+    assert canvas.pixmap_item is None
+
+    canvas.set_tool(ToolType.CROP)
+    assert canvas.current_tool == ToolType.CROP
+    assert canvas.dragMode() == QGraphicsView.DragMode.NoDrag
+
+    canvas.set_crop_mode(False)
+    assert canvas.current_tool == ToolType.NONE
+    assert canvas.dragMode() == QGraphicsView.DragMode.ScrollHandDrag
+
+    img = QImage(40, 30, QImage.Format.Format_RGB32)
+    img.fill(QColor("green"))
+    canvas.set_image(img)
+    assert canvas.pixmap_item is not None
+    assert canvas.scene.sceneRect().width() == 40
+    assert canvas.scene.sceneRect().height() == 30
 
 def test_image_editor_instantiation(qtbot, tmp_path):
     from atbcmder.ui.image_editor import ImageEditorDialog
@@ -203,9 +225,8 @@ def test_watermark_graphics_item(qtbot):
     painter.end()
 
 def test_watermark_editor_integration(qtbot, tmp_path):
-    from atbcmder.ui.image_editor import ImageEditorDialog, ToolType, WatermarkPreset
+    from atbcmder.ui.image_editor import ImageEditorDialog
     from PySide6.QtGui import QImage, QColor
-    from PySide6.QtWidgets import QPushButton
 
     img_path = tmp_path / "wm_test.png"
     img = QImage(200, 200, QImage.Format.Format_RGB32)
@@ -339,7 +360,6 @@ def test_image_resize_pixel_and_ratio_lock(qtbot, tmp_path):
 @pytest.mark.parametrize("font_size", [14, 28])
 def test_status_bar_buttons_no_overflow(qtbot, tmp_path, font_size):
     from atbcmder.ui.image_editor import ImageEditorDialog
-    from atbcmder.core.theme_manager import STYLISH_LIGHT_QSS, STYLISH_DARK_QSS
     from PySide6.QtGui import QImage, QColor
     from PySide6.QtWidgets import QApplication
     from atbcmder.core.theme_styles import build_stylish_qss

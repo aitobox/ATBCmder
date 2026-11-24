@@ -41,12 +41,24 @@ def test_hotkeys_page_contexts(qtbot):
     assert list(page._bindings.keys()) == expected_contexts_internal
 
 def test_hotkeys_page_load_save(qtbot):
+    import atbcmder.core.hotkeys as hk_mod
+
     page = HotkeysPage()
     qtbot.addWidget(page)
-    
-    # Should run load and save without crash
+
     page.load_settings()
+    assert page.table.rowCount() > 0
+
+    page._bindings["Main"]["Ctrl+Alt+Shift+Y"] = "cm_About"
     page.save_settings()
+
+    hk_mod.HotkeyManager._reset_instance()
+
+    fresh_page = HotkeysPage()
+    qtbot.addWidget(fresh_page)
+    fresh_page.load_settings()
+    assert fresh_page._bindings["Main"].get("Ctrl+Alt+Shift+Y") == "cm_About"
+    assert hk_mod.HotkeyManager().command_for_key("Ctrl+Alt+Shift+Y", "Main") == "cm_About"
 
 def get_row_for_cmd(page, cmd):
     for i in range(page.table.rowCount()):

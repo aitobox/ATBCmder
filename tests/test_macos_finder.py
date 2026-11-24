@@ -30,13 +30,38 @@ def test_read_clipboard_files_returns_list() -> None:
 
 
 def test_write_clipboard_files_runs(tmp_path) -> None:
-    """Test write_clipboard_files executes without errors."""
+    """Test write_clipboard_files updates pasteboard cleanly without touching host clipboard."""
+    from unittest.mock import patch
+
     finder = MacOSFinder()
     test_file = tmp_path / "test.txt"
     test_file.write_text("content")
 
-    finder.write_clipboard_files([str(test_file)], cut=True)
-    finder.write_clipboard_files([str(test_file)], cut=False)
+    if HAS_APPKIT:
+        mock_pb = MagicMock()
+        with patch("atbcmder.platform.macos_finder.NSPasteboard") as mock_pb_cls:
+            mock_pb_cls.generalPasteboard.return_value = mock_pb
+
+            finder.write_clipboard_files([str(test_file)], cut=True)
+            mock_pb.clearContents.assert_called_once()
+            mock_pb.writeObjects_.assert_called_once()
+            written_urls = mock_pb.writeObjects_.call_args[0][0]
+            assert len(written_urls) == 1
+            assert os.path.realpath(written_urls[0].path()) == os.path.realpath(str(test_file))
+            mock_pb.setString_forType_.assert_called_once_with("Y", "org.nspasteboard.CutBuffer")
+
+            mock_pb.reset_mock()
+            finder.write_clipboard_files([str(test_file)], cut=False)
+            mock_pb.clearContents.assert_called_once()
+            mock_pb.writeObjects_.assert_called_once()
+            mock_pb.setString_forType_.assert_not_called()
+    else:
+        with patch("atbcmder.platform.stub_finder.StubFinder.write_clipboard_files") as mock_stub_write:
+            finder.write_clipboard_files([str(test_file)], cut=True)
+            finder.write_clipboard_files([str(test_file)], cut=False)
+            assert mock_stub_write.call_count == 2
+            assert mock_stub_write.call_args_list[0].args == ([str(test_file)], True)
+            assert mock_stub_write.call_args_list[1].args == ([str(test_file)], False)
 
 
 def test_get_file_icon_pixmap_nonexistent() -> None:

@@ -68,7 +68,7 @@ from atbcmder.core.atbsys.schemas import (
     format_bytes,
 )
 from atbcmder.ui.system_tools.status_popup import format_rate_compact, get_threshold_color
-from atbcmder.utils.qt_utils import clear_layout, safe_qthread_cleanup
+from atbcmder.utils.qt_utils import clear_layout, safe_disconnect, safe_qthread_cleanup
 
 logger = logging.getLogger(__name__)
 
@@ -121,7 +121,7 @@ class RunningAppsWorker(QThread):
                 apps = self._fetch_apps()
                 if not self._stop_flag and not self.isInterruptionRequested():
                     self.apps_updated.emit(apps)
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 logger.warning("RunningAppsWorker poll error: %s", exc)
                 self.apps_updated.emit([])
             # Sleep in 100 ms slices so stop() is responsive
@@ -153,7 +153,7 @@ class RunningAppsWorker(QThread):
             try:
                 workspace = NSWorkspace.sharedWorkspace()
                 running_apps = workspace.runningApplications()
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 logger.warning("NSWorkspace query failed: %s", exc)
                 return []
 
@@ -184,8 +184,8 @@ class RunningAppsWorker(QThread):
                             p = url.path()
                             if p:
                                 bundle_path = str(p)
-                    except Exception:  # noqa: BLE001
-                        pass
+                    except Exception as exc:
+                        logger.debug("Error reading app bundleURL: %s", exc)
 
                     # Launch date
                     launch_date = ""
@@ -196,8 +196,8 @@ class RunningAppsWorker(QThread):
                             # Truncate to date+time only (first 19 chars of ISO-like repr)
                             if len(launch_date) > 19:
                                 launch_date = launch_date[:19]
-                    except Exception:  # noqa: BLE001
-                        pass
+                    except Exception as exc:
+                        logger.debug("Error reading app launchDate: %s", exc)
 
                     result.append(RunningAppInfo(
                         name=name,
@@ -208,7 +208,7 @@ class RunningAppsWorker(QThread):
                         launch_date=launch_date,
                         bundle_path=bundle_path,
                     ))
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     logger.warning("Error reading app info: %s", exc)
 
         # Sort: Active first, then alphabetically
@@ -780,7 +780,7 @@ class SystemStatusPanel(QDialog):
                     app.forceTerminate()
                 else:
                     app.terminate()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("Failed to quit app '%s': %s", app_info.name, exc)
             QMessageBox.warning(
                 self,
@@ -794,7 +794,7 @@ class SystemStatusPanel(QDialog):
             app = self._find_running_ns_app(app_info)
             if app is not None:
                 app.activateWithOptions_(0)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("Failed to bring '%s' to front: %s", app_info.name, exc)
 
     def _reveal_app_in_finder(self, app_info: "RunningAppInfo") -> None:
@@ -803,7 +803,7 @@ class SystemStatusPanel(QDialog):
             return
         try:
             subprocess.Popen(["open", "-R", app_info.bundle_path])
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("Failed to reveal '%s' in Finder: %s", app_info.bundle_path, exc)
 
     def _create_cpu_card(self) -> QGroupBox:
@@ -1089,7 +1089,7 @@ class SystemStatusPanel(QDialog):
         import subprocess
         try:
             subprocess.Popen(["open", "-a", "Activity Monitor"])
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("Failed to open Activity Monitor: %s", exc)
 
     def _show_process_context_menu(self, pos: QPoint) -> None:
@@ -1609,23 +1609,17 @@ class SystemStatusPanel(QDialog):
             safe_qthread_cleanup(worker, wait_ms=1000)
 
         if self._theme_connected:
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except (RuntimeError, TypeError):
-                pass
             self._theme_connected = False
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
 
         if self._bridge_connected:
+            self._bridge_connected = False
             for sig, slot in (
                 (self._bridge.status_updated, self.update_status),
                 (self._bridge.status_error, self._on_status_error),
                 (self._bridge.status_unavailable, self._on_status_unavailable),
             ):
-                try:
-                    sig.disconnect(slot)
-                except (RuntimeError, TypeError):
-                    pass
-            self._bridge_connected = False
+                safe_disconnect(sig, slot)
         self._history.clear()
         self._last_apps.clear()
 

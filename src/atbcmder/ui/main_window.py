@@ -59,7 +59,7 @@ from .command_parser import CommandHistory
 from .file_panel import FilePanel
 from .semantic_completion import SemanticCompletionPopup
 from ..utils.path_utils import real_home
-from ..utils.qt_utils import delete_thread_when_finished
+from ..utils.qt_utils import delete_thread_when_finished, safe_disconnect
 from .middle_toolbar import MiddleToolBarWidget
 from .resize_interaction import WindowEdgeResizeController
 
@@ -187,10 +187,7 @@ def _run_vfs_transfer(worker: QThread, dlg: FileOpProgressDialog, parent_widget:
     finally:
         # Disconnect first so closing the dialog cannot be mistaken for a cancel.
         for sig, slot in ((dlg.cancel_requested, _on_user_cancel), (dlg.rejected, _on_user_cancel)):
-            try:
-                sig.disconnect(slot)
-            except (RuntimeError, TypeError):
-                pass
+            safe_disconnect(sig, slot)
         dlg.close()
         _safe_delete_later(dlg)
         # finished_signal is the last thing run() does, so the thread exits promptly.
@@ -228,7 +225,7 @@ class VFSConnectWorker(QThread):
             self.driver = VFSSessionCache.get_or_connect(self.vfs_uri)
             if self.driver is None:
                 self.error_msg = _vfs_connect_error() or tr("Could not connect to network share.")
-        except Exception as e:  # noqa: BLE001 - surfaced to the user below
+        except Exception as e:  # Surfaced to the user below
             self.driver = None
             self.error_msg = str(e) or tr("Could not connect to network share.")
         self.finished_signal.emit(self.driver, self.error_msg)
@@ -449,20 +446,20 @@ from .main_window_hotkeys import (
     _DARWIN_KEY_TO_VK,  # noqa: F401
     _parse_pynput_to_carbon,  # noqa: F401
     _CarbonGlobalHotkeyListener,  # noqa: F401
-    _load_pynput_hotkeys,  # noqa: F401
+    _load_pynput_hotkeys,
     GlobalHotkeyWorker,  # noqa: F401
 )
 
 
 # Re-exported so ``from atbcmder.ui.main_window import ...`` keeps working.
 from .main_window_support import (
-    AUDIO_EXTS,  # noqa: F401
-    SemanticCommandEdit,  # noqa: F401
-    _MACOS_AVAILABLE,  # noqa: F401
+    AUDIO_EXTS,
+    SemanticCommandEdit,
+    _MACOS_AVAILABLE,
     TrashUnavailableDialog,  # noqa: F401
-    CMD_ALIASES,  # noqa: F401
-    _safe_delete_later,  # noqa: F401
-    _connect_worker_completion,  # noqa: F401
+    CMD_ALIASES,
+    _safe_delete_later,
+    _connect_worker_completion,
     _sort_model_once,  # noqa: F401
 )
 
@@ -975,7 +972,7 @@ class MainWindow(
         for action in self.findChildren(QAction):
             is_menu_action = False
             if hasattr(self, "_cmd_actions"):
-                for cmd, actions in self._cmd_actions.items():
+                for actions in self._cmd_actions.values():
                     for a in actions:
                         if a == action:
                             is_menu_action = True
@@ -1094,8 +1091,8 @@ class MainWindow(
                     invalidate_icon_cache()
                     from ..core.fs_model import _icon_cache_clear
                     _icon_cache_clear()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to invalidate icon cache on PaletteChange: %s", exc)
                 if ThemeManager.instance().get_theme() != "stylish":
                     QTimer.singleShot(0, self.populate_toolbar)
         elif event.type() == QEvent.Type.FontChange and getattr(self, "_init_complete", False):
@@ -1818,9 +1815,8 @@ class MainWindow(
     def _open_new_vfs_editor(self, vfs_path: str, filename: str) -> EditorWindow:
         """Create a new temporary file for a new VFS entry and open non-modal editor."""
         ext = Path(filename).suffix
-        tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir())
-        tmp_path = tmp.name
-        tmp.close()
+        with tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir()) as tmp:
+            tmp_path = tmp.name
 
         editor = EditorDialog(tmp_path, self)
         editor.setWindowTitle(f"{filename} — {tr('Editor')}")
@@ -1925,9 +1921,8 @@ class MainWindow(
         remote_subpath = url_obj.path or "/"
         ext = Path(remote_subpath).suffix
         try:
-            tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir())
-            tmp_path = tmp.name
-            tmp.close()
+            with tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=vfs_temp_dir()) as tmp:
+                tmp_path = tmp.name
 
             dlg = FileOpProgressDialog(tr("Downloading Remote File"), parent_widget)
             # Parentless: a cancelled transfer stalled in I/O may outlive this window.
@@ -2805,8 +2800,8 @@ class MainWindow(
             has_sessions = bool(list(VFSSessionCache.iter_session_items()))
             if hasattr(self, "act_net_disconnect"):
                 self.act_net_disconnect.setEnabled(is_network or has_sessions)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to update network menu state: %s", exc)
 
     def cmd_NetworkDisconnect(self) -> None:
         """Disconnect from a network resource."""
@@ -3013,12 +3008,8 @@ class MainWindow(
                 return
             dlg._is_backgrounded = True
             # Disconnect dialog controls from the worker (same pattern as copy/move).
-            try:
-                dlg.cancel_requested.disconnect()
-                dlg.pause_requested.disconnect()
-                dlg.resume_requested.disconnect()
-            except (TypeError, RuntimeError):
-                pass
+            for sig in (dlg.cancel_requested, dlg.pause_requested, dlg.resume_requested):
+                safe_disconnect(sig)
             # Hide the dialog.
             dlg.accept()
             # Register mini progress indicator in the drive bar.
@@ -3250,12 +3241,11 @@ class MainWindow(
         if hasattr(self, "_i18n_unsub") and callable(self._i18n_unsub):
             try:
                 self._i18n_unsub()
-            except Exception:
-                pass
-        try:
-            QApplication.instance().focusChanged.disconnect(self._on_focus_changed)
-        except (TypeError, RuntimeError):
-            pass
+            except Exception as exc:
+                logger.debug("Failed to unsubscribe i18n on close: %s", exc)
+        app = QApplication.instance()
+        if app is not None:
+            safe_disconnect(app.focusChanged, self._on_focus_changed)
 
         if hasattr(self, 'hotkey_worker') and self.hotkey_worker:
             self.hotkey_worker.stop()
@@ -3284,32 +3274,23 @@ class MainWindow(
         except Exception as e:
             logger.debug("Failed to stop AtbSysBridge on exit: %s", e)
 
-        if hasattr(self, "_system_status_panel") and self._system_status_panel:
-            try:
-                self._system_status_panel.close()
-            except Exception:
-                pass
-
-        if hasattr(self, "_disk_analyze_panel") and self._disk_analyze_panel:
-            try:
-                self._disk_analyze_panel.close()
-            except Exception:
-                pass
-
-        if hasattr(self, "_clean_panel") and self._clean_panel:
-            try:
-                self._clean_panel.close()
-            except Exception:
-                pass
+        for attr in ("_system_status_panel", "_disk_analyze_panel", "_clean_panel"):
+            panel = getattr(self, attr, None)
+            if panel:
+                try:
+                    panel.close()
+                except Exception as exc:
+                    logger.debug("Failed to close %s on exit: %s", attr, exc)
 
         if self._cached_tool_panel("_recent_changes_panel") is not None:
             self._recent_changes_panel.close()
 
-        if hasattr(self, "_uninstall_panel") and self._uninstall_panel:
+        uninstall_panel = getattr(self, "_uninstall_panel", None)
+        if uninstall_panel:
             try:
-                self._uninstall_panel.close()
-            except Exception:
-                pass
+                uninstall_panel.close()
+            except Exception as exc:
+                logger.debug("Failed to close _uninstall_panel on exit: %s", exc)
 
         write_log(
             f"Program shutdown ({getpass.getuser()}/{platform.node()})",

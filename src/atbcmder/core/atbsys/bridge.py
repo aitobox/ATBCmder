@@ -14,7 +14,6 @@ import logging
 import os
 from pathlib import Path
 from typing import Optional
-import warnings
 import weakref
 
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, QProcessEnvironment, QTimer, Signal
@@ -23,6 +22,7 @@ from atbcmder.core.atbsys.bridge_installer import AtbSysInstaller
 from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.i18n import tr
 from atbcmder.utils.path_utils import real_home
+from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.schemas import (
     AnalyzeTree,
     AppInfo,
@@ -138,6 +138,20 @@ class AtbSysBridge(QObject):
         # Background async build state
         self._build_process: QProcess | None = None
 
+        app = QCoreApplication.instance()
+        if app is not None:
+            self_ref = weakref.ref(self)
+
+            def _on_about_to_quit() -> None:
+                obj = self_ref()
+                if obj is not None:
+                    try:
+                        obj.shutdown(wait_ms=300)
+                    except RuntimeError:
+                        pass
+
+            app.aboutToQuit.connect(_on_about_to_quit)
+
     def get_binary_path(self, auto_build: bool = False) -> Path | None:
         """Resolve atbsys executable path without blocking the UI thread."""
         if self._binary_path and self._binary_path.is_file() and os.access(self._binary_path, os.X_OK):
@@ -224,13 +238,16 @@ class AtbSysBridge(QObject):
         self._status_crash_retries = 0
         return self._spawn_status_process()
 
-    def stop_status_watch(self) -> None:
+    def stop_status_watch(self, wait_ms: int = 0) -> None:
         """Stop status watch process and disable crash recovery."""
         self._status_watch_requested = False
         if self._status_process is not None:
             proc = self._status_process
             self._status_process = None
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
         self._status_buffer = ""
 
     def is_status_watching(self) -> bool:
@@ -400,13 +417,16 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def cancel_analyze(self) -> None:
+    def cancel_analyze(self, wait_ms: int = 0) -> None:
         """Cancel active disk analysis process if running."""
         if self._analyze_process is not None:
             proc = self._analyze_process
             self._analyze_process = None
             self._analyze_buffer = ""
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
 
     def _on_analyze_stdout(self) -> None:
         """Buffer stdout from disk analysis."""
@@ -527,7 +547,7 @@ class AtbSysBridge(QObject):
         proc.start(str(binary), args)
         return True
 
-    def cancel_recent(self, discard: bool = False) -> None:
+    def cancel_recent(self, discard: bool = False, wait_ms: int = 0) -> None:
         """Request a final partial stream, or detach immediately when closing."""
         proc = self._recent_process
         if proc is None:
@@ -538,7 +558,10 @@ class AtbSysBridge(QObject):
             self._recent_generation += 1
             self._recent_buffer = b""
             self._recent_paths.clear()
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
             return
         proc.terminate()
         self_ref = weakref.ref(self)
@@ -802,13 +825,16 @@ class AtbSysBridge(QObject):
         proc.start(str(bin_path), args)
         return True
 
-    def cancel_clean(self) -> None:
+    def cancel_clean(self, wait_ms: int = 0) -> None:
         """Cancel active clean process."""
         if self._clean_process is not None:
             proc = self._clean_process
             self._clean_process = None
             self._clean_buffer = ""
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
 
     def _on_clean_stdout(self) -> None:
         """Process stdout from clean operations."""
@@ -1046,13 +1072,16 @@ class AtbSysBridge(QObject):
             proc.closeWriteChannel()
         return True
 
-    def cancel_uninstall(self) -> None:
+    def cancel_uninstall(self, wait_ms: int = 0) -> None:
         """Cancel active uninstall process."""
         if self._uninstall_process is not None:
             proc = self._uninstall_process
             self._uninstall_process = None
             self._uninstall_buffer = ""
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
 
     def _on_uninstall_stdout(self) -> None:
         """Process stdout from uninstall operations."""
@@ -1199,41 +1228,54 @@ class AtbSysBridge(QObject):
     # Lifecycle & Cleanup
     # -------------------------------------------------------------------------
 
-    def stop_all(self) -> None:
+    def stop_all(self, wait_ms: int = 0) -> None:
         """Stop all running processes (status, analyze, clean, uninstall, build)."""
-        self.stop_status_watch()
-        self.cancel_analyze()
-        self.cancel_recent(discard=True)
-        self.cancel_clean()
-        self.cancel_uninstall()
+        if wait_ms > 0:
+            self.stop_status_watch(wait_ms=wait_ms)
+            self.cancel_analyze(wait_ms=wait_ms)
+            self.cancel_recent(discard=True, wait_ms=wait_ms)
+            self.cancel_clean(wait_ms=wait_ms)
+            self.cancel_uninstall(wait_ms=wait_ms)
+        else:
+            self.stop_status_watch()
+            self.cancel_analyze()
+            self.cancel_recent(discard=True)
+            self.cancel_clean()
+            self.cancel_uninstall()
         if self._build_process is not None:
             proc = self._build_process
             self._build_process = None
-            self._stop_process(proc)
+            if wait_ms > 0:
+                self._stop_process(proc, wait_ms=wait_ms)
+            else:
+                self._stop_process(proc)
 
-    def shutdown(self) -> None:
-        """Alias for stop_all."""
-        self.stop_all()
+    def shutdown(self, wait_ms: int = 300) -> None:
+        """Stop all running processes, waiting up to *wait_ms* for clean exit."""
+        self.stop_all(wait_ms=wait_ms)
 
-    def _stop_process(self, proc: QProcess | None, timeout_ms: int = 1000) -> None:
-        """Safely and asynchronously terminate a QProcess without blocking the event loop."""
+    def _stop_process(self, proc: QProcess | None, timeout_ms: int = 1000, wait_ms: int = 0) -> None:
+        """Safely terminate a QProcess, non-blocking at runtime or bounded-wait on shutdown."""
         if proc is None:
             return
 
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", RuntimeWarning)
-            for sig in (
-                proc.readyReadStandardOutput,
-                proc.readyReadStandardError,
-                proc.finished,
-                proc.errorOccurred,
-            ):
-                try:
-                    sig.disconnect()
-                except Exception:
-                    pass  # signal may already be disconnected
+        for sig in (
+            proc.readyReadStandardOutput,
+            proc.readyReadStandardError,
+            proc.finished,
+            proc.errorOccurred,
+        ):
+            safe_disconnect(sig)
 
         if proc.state() == QProcess.ProcessState.NotRunning:
+            proc.deleteLater()
+            return
+
+        if wait_ms > 0:
+            proc.terminate()
+            if not proc.waitForFinished(wait_ms):
+                proc.kill()
+                proc.waitForFinished(100)
             proc.deleteLater()
             return
 

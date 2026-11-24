@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import tr
 from atbcmder.core.atbsys.schemas import StatusSnapshot
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
+from atbcmder.utils.qt_utils import safe_disconnect
 
 logger = logging.getLogger(__name__)
 
@@ -51,8 +52,10 @@ class StatusBarWidget(QWidget):
         self._popup: Optional[StatusPopup] = None
         self.retranslate_ui()
         self._apply_visual_metrics()
+        self._theme_connected = False
         from ...core.theme_manager import ThemeManager
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
 
     def _on_theme_changed(self, theme: str) -> None:
         self._apply_visual_metrics()
@@ -433,8 +436,11 @@ class StatusBarWidget(QWidget):
     def contextMenuEvent(self, event: QContextMenuEvent) -> None:
         """Provide options to pause/resume monitoring, set refresh interval, and hide widget."""
         menu = self._create_context_menu()
-        menu.exec(event.globalPos())
-        event.accept()
+        try:
+            menu.exec(event.globalPos())
+            event.accept()
+        finally:
+            menu.deleteLater()
 
     def _on_hide_clicked(self) -> None:
         if self._popup and self._popup.isVisible():
@@ -444,6 +450,10 @@ class StatusBarWidget(QWidget):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         """Close companion popup when status bar widget is closed."""
+        if getattr(self, "_theme_connected", False):
+            self._theme_connected = False
+            from ...core.theme_manager import ThemeManager
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
         if self._popup:
             self._popup.close()
         super().closeEvent(event)

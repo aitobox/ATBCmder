@@ -7,6 +7,7 @@ treemap layout algorithm (Bruls, Huizing, van Wijk) minimizing aspect ratios.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import html
 import os
 from typing import Any
 
@@ -336,10 +337,10 @@ class TreemapWidget(QWidget):
             if self._hovered_path != item.path:
                 self._hovered_path = item.path
                 tip_lines = [
-                    f"<b>{item.label}</b>",
+                    f"<b>{html.escape(item.label)}</b>",
                     f"{tr('Size')}: {format_bytes(item.size_bytes)}",
                     f"{tr('Type')}: {tr('File') if item.is_file else tr('Folder')}",
-                    f"{tr('Path')}: {item.path}",
+                    f"{tr('Path')}: {html.escape(item.path)}",
                 ]
                 if self._total_bytes > 0 and item.size_bytes > 0:
                     pct = (item.size_bytes / self._total_bytes) * 100

@@ -45,11 +45,13 @@ from atbcmder.ui.system_tools.translation import remember_translation, retransla
 from atbcmder.core.i18n import tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.path_utils import expand_user
+from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
 
 logger = logging.getLogger(__name__)
+_INVALID_INDEX = QModelIndex()
 
 
 class DiskTreeNode:
@@ -167,16 +169,16 @@ class DiskTreeModel(QAbstractItemModel):
             if node.children:
                 self._build_subtree(node.children, child_item, total_bytes)
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.column() > 0:
             return 0
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
         return parent_node.child_count() if parent_node else 0
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         return 3
 
-    def index(self, row: int, column: int, parent: QModelIndex = QModelIndex()) -> QModelIndex:
+    def index(self, row: int, column: int, parent: QModelIndex = _INVALID_INDEX) -> QModelIndex:
         if not self.hasIndex(row, column, parent):
             return QModelIndex()
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
@@ -261,7 +263,7 @@ class DiskTreeModel(QAbstractItemModel):
                 self.createIndex(node.row(), old_idx.column(), node)
                 if node is not None and node is not self.root_node and old_idx.isValid()
                 else QModelIndex()
-                for old_idx, node in zip(old_indexes, nodes)
+                for old_idx, node in zip(old_indexes, nodes, strict=True)
             ]
             self.changePersistentIndexList(old_indexes, new_indexes)
         self.layoutChanged.emit()
@@ -479,29 +481,23 @@ class DiskAnalyzePanel(QDialog):
             # Stop a running trash operation; the worker deletes itself once stopped.
             self._trash_worker = None
             for sig in (worker.finished, worker.trash_unavailable, worker.progress):
-                try:
-                    sig.disconnect()
-                except (RuntimeError, TypeError):
-                    pass
+                safe_disconnect(sig)
             worker.cancel()
             if self._trash_dialog is not None:
                 self._trash_dialog.close()
                 self._trash_dialog = None
         if self._theme_connected:
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except Exception:
-                pass
             self._theme_connected = False
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
         if self._bridge_connected:
-            try:
-                bridge = AtbSysBridge.instance()
-                bridge.analyze_ready.disconnect(self._on_analyze_ready)
-                bridge.analyze_error.disconnect(self._on_analyze_error)
-                bridge.analyze_unavailable.disconnect(self._on_bridge_unavailable)
-            except Exception:
-                pass
             self._bridge_connected = False
+            bridge = AtbSysBridge.instance()
+            for sig, slot in (
+                (bridge.analyze_ready, self._on_analyze_ready),
+                (bridge.analyze_error, self._on_analyze_error),
+                (bridge.analyze_unavailable, self._on_bridge_unavailable),
+            ):
+                safe_disconnect(sig, slot)
         self.tree_model.clear()
         self.treemap_widget.set_tree(None)
         self._current_tree = None

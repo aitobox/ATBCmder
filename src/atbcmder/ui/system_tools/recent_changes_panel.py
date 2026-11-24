@@ -27,6 +27,9 @@ from atbcmder.core.atbsys.schemas import format_bytes
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.trash import TrashTarget, TrashWorker
 from atbcmder.utils.path_utils import expand_user, real_home
+from atbcmder.utils.qt_utils import safe_disconnect
+
+_INVALID_INDEX = QModelIndex()
 
 
 class RecentResultsModel(QAbstractTableModel):
@@ -44,10 +47,10 @@ class RecentResultsModel(QAbstractTableModel):
         self._sort_column = 2
         self._sort_order = Qt.SortOrder.DescendingOrder
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         return 0 if parent.isValid() else len(self.entries)
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         return 6
 
     def headerData(self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
@@ -238,6 +241,7 @@ class RecentChangesPanel(QDialog):
         self.resize(1020, 680)
         self.setMinimumSize(720, 480)
         self._bridge = AtbSysBridge.instance()
+        self._bridge_connected = False
         self._scanning = False
         self._closed = False
         self._state = "ready"
@@ -256,6 +260,7 @@ class RecentChangesPanel(QDialog):
         self._bridge.recent_progress.connect(self._on_progress)
         self._bridge.recent_finished.connect(self._on_finished)
         self._bridge.recent_error.connect(self._on_error)
+        self._bridge_connected = True
         self.retranslate_ui()
 
     def _init_ui(self) -> None:
@@ -762,18 +767,20 @@ class RecentChangesPanel(QDialog):
         self._closed = True
         self._trash_target = None
         if self._trash_worker is not None:
-            self._trash_worker.finished.disconnect(self._on_trashed)
+            safe_disconnect(self._trash_worker.finished, self._on_trashed)
             self._trash_worker.requestInterruption()
             self._trash_worker = None
         self._flush_timer.stop()
         if self._scanning:
             self._bridge.cancel_recent(discard=True)
-        for signal, slot in ((self._bridge.recent_items, self._on_items),
-                             (self._bridge.recent_removed, self._on_removed),
-                             (self._bridge.recent_progress, self._on_progress),
-                             (self._bridge.recent_finished, self._on_finished),
-                             (self._bridge.recent_error, self._on_error)):
-            signal.disconnect(slot)
+        if self._bridge_connected:
+            self._bridge_connected = False
+            for signal, slot in ((self._bridge.recent_items, self._on_items),
+                                 (self._bridge.recent_removed, self._on_removed),
+                                 (self._bridge.recent_progress, self._on_progress),
+                                 (self._bridge.recent_finished, self._on_finished),
+                                 (self._bridge.recent_error, self._on_error)):
+                safe_disconnect(signal, slot)
         self._pending.clear()
         self.model.clear()
 

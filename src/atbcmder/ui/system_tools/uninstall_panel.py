@@ -42,6 +42,7 @@ from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
+from atbcmder.utils.qt_utils import safe_disconnect
 
 logger = logging.getLogger(__name__)
 
@@ -415,27 +416,24 @@ class UninstallPanel(QDialog):
     def _cleanup_on_close(self) -> None:
         try:
             AtbSysBridge.instance().cancel_uninstall()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to cancel uninstall on close: %s", exc)
         if self._theme_connected:
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except Exception:
-                pass
             self._theme_connected = False
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
         if self._bridge_connected:
-            try:
-                bridge = AtbSysBridge.instance()
-                bridge.uninstall_apps_loaded.disconnect(self._on_apps_loaded)
-                bridge.uninstall_preview_ready.disconnect(self._on_preview_ready)
-                bridge.uninstall_progress.disconnect(self._on_uninstall_progress)
-                bridge.uninstall_result_ready.disconnect(self._on_uninstall_result_ready)
-                bridge.uninstall_completed.disconnect(self._on_uninstall_completed_signal)
-                bridge.uninstall_error.disconnect(self._on_bridge_error)
-                bridge.uninstall_unavailable.disconnect(self._on_bridge_unavailable)
-            except Exception:
-                pass
             self._bridge_connected = False
+            bridge = AtbSysBridge.instance()
+            for sig, slot in (
+                (bridge.uninstall_apps_loaded, self._on_apps_loaded),
+                (bridge.uninstall_preview_ready, self._on_preview_ready),
+                (bridge.uninstall_progress, self._on_uninstall_progress),
+                (bridge.uninstall_result_ready, self._on_uninstall_result_ready),
+                (bridge.uninstall_completed, self._on_uninstall_completed_signal),
+                (bridge.uninstall_error, self._on_bridge_error),
+                (bridge.uninstall_unavailable, self._on_bridge_unavailable),
+            ):
+                safe_disconnect(sig, slot)
         self._apps = []
 
     def done(self, result: int) -> None:
@@ -569,8 +567,8 @@ class UninstallPanel(QDialog):
         bridge = AtbSysBridge.instance()
         try:
             bridge.cancel_uninstall()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to cancel previous uninstall preview: %s", exc)
 
         if app.path and os.path.exists(app.path) and app.path.endswith(".app"):
             target = app.path

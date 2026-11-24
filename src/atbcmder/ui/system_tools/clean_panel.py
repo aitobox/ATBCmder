@@ -41,6 +41,7 @@ from atbcmder.core.theme_tokens import ensure_contrast
 from atbcmder.platform.macos import open_full_disk_access_settings
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.utils.path_utils import expand_user, real_home
+from atbcmder.utils.qt_utils import safe_disconnect
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import CleanCategory, CleanResult, CleanScanResult, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
@@ -422,26 +423,23 @@ class CleanPanel(QDialog):
         if self._is_cleaning or self._is_scanning:
             try:
                 AtbSysBridge.instance().cancel_clean()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to cancel clean on close: %s", exc)
         if self._theme_connected:
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except Exception:
-                pass
             self._theme_connected = False
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
         if self._bridge_connected:
-            try:
-                bridge = AtbSysBridge.instance()
-                bridge.clean_scan_completed.disconnect(self._on_scan_completed)
-                bridge.clean_scan_ready.disconnect(self._on_full_scan_completed)
-                bridge.clean_progress.disconnect(self._on_clean_progress)
-                bridge.clean_result_ready.disconnect(self._on_clean_result)
-                bridge.clean_error.disconnect(self._on_bridge_error)
-                bridge.clean_unavailable.disconnect(self._on_bridge_unavailable)
-            except Exception:
-                pass
             self._bridge_connected = False
+            bridge = AtbSysBridge.instance()
+            for sig, slot in (
+                (bridge.clean_scan_completed, self._on_scan_completed),
+                (bridge.clean_scan_ready, self._on_full_scan_completed),
+                (bridge.clean_progress, self._on_clean_progress),
+                (bridge.clean_result_ready, self._on_clean_result),
+                (bridge.clean_error, self._on_bridge_error),
+                (bridge.clean_unavailable, self._on_bridge_unavailable),
+            ):
+                safe_disconnect(sig, slot)
         self._categories = []
         self._full_scan = None
         self._is_scanning = False

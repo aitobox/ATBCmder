@@ -4,8 +4,10 @@ Qt / PySide6 utility functions.
 
 from __future__ import annotations
 
+import contextlib
 import sys
 from collections.abc import Callable
+import warnings
 
 from PySide6.QtCore import SIGNAL, SLOT, QObject, QThread
 from PySide6.QtWidgets import QLayout
@@ -18,6 +20,19 @@ except ImportError:
 _ORPHANED_RUNNING_QTHREADS: set[QThread] = set()
 # Threads awaiting deferred deletion; see delete_thread_when_finished().
 _PENDING_DELETE_QTHREADS: set[QThread] = set()
+
+
+def safe_disconnect(signal: object, slot: object = None) -> None:
+    """Disconnect *slot* from *signal* (or all slots when *slot* is None) without RuntimeWarning."""
+    if signal is None:
+        return
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        with contextlib.suppress(RuntimeError, TypeError):
+            if slot is None:
+                signal.disconnect()  # type: ignore[attr-defined]
+            else:
+                signal.disconnect(slot)  # type: ignore[attr-defined]
 
 
 def clear_layout(layout: QLayout | None) -> None:
@@ -138,32 +153,26 @@ def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:
     except Exception:
         return
 
-    try:
+    with contextlib.suppress(RuntimeError, TypeError, Exception):
         if not thread.isRunning():
             return
         if hasattr(thread, "cancel") and callable(thread.cancel):
-            try:
+            with contextlib.suppress(Exception):
                 thread.cancel()
-            except Exception:
-                pass
         thread.requestInterruption()
         thread.quit()
         if not thread.wait(wait_ms):
             # Still running: anchor in global retention set to prevent C++ destruction on GC
             if not sys.is_finalizing():
                 _ORPHANED_RUNNING_QTHREADS.add(thread)
-                try:
+                with contextlib.suppress(Exception):
                     QObject.connect(
                         thread,
                         SIGNAL("finished()"),
                         lambda *args, t=thread: _ORPHANED_RUNNING_QTHREADS.discard(t),
                     )
-                except Exception:
-                    pass
                 if not thread.isRunning():
                     _ORPHANED_RUNNING_QTHREADS.discard(thread)
-    except (RuntimeError, TypeError, Exception):
-        pass
 
 
 def reap_orphaned_qthreads() -> None:
@@ -182,21 +191,17 @@ def _safe_qthread_del(self: QThread) -> None:
     """
     if sys.is_finalizing():
         return
-    try:
+    with contextlib.suppress(Exception):
         safe_qthread_cleanup(self, wait_ms=100)
-    except Exception:
-        pass
 
 
 def install_qthread_lifecycle_safety() -> None:
     """Install safe deletion handler on PySide6.QtCore.QThread."""
-    try:
+    with contextlib.suppress(Exception):
         if getattr(QThread, "_lifecycle_safety_installed", False):
             return
         QThread.__del__ = _safe_qthread_del
         QThread._lifecycle_safety_installed = True
-    except Exception:
-        pass
 
 
 # Automatically install lifecycle safety upon importing qt_utils

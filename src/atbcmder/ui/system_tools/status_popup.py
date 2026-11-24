@@ -6,6 +6,7 @@ GPU, battery, disk usage, network throughput, and top processes.
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import sys
 import time
@@ -81,7 +82,6 @@ class StatusPopup(QWidget):
         self._event_filter_installed: bool = False
         self._suppress_reopen_until: float = 0.0
         self._disk_rows: list[dict[str, Any]] = []
-        self.destroyed.connect(lambda: self._remove_filter())
 
         self._build_ui()
 
@@ -508,16 +508,14 @@ class StatusPopup(QWidget):
             if app:
                 try:
                     app.removeEventFilter(self)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to remove StatusPopup event filter: %s", exc)
 
     def __del__(self) -> None:
         if sys.is_finalizing():
             return
-        try:
+        with contextlib.suppress(Exception):
             self._remove_filter()
-        except Exception:
-            pass
 
     def eventFilter(self, watched: QObject | None, event: QEvent | None) -> bool:
         """Intercept clicks to dismiss popover when clicking outside."""

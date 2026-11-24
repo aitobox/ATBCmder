@@ -4,13 +4,15 @@ from __future__ import annotations
 import base64
 import bisect
 import html
+import io
 import logging
 import os
 import re
+import stat
 import subprocess
 import sys
 import zipfile
-from typing import Any, Optional
+from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRunnable, QThreadPool, QTimer, Qt, Signal
 from PySide6.QtWidgets import (
@@ -224,9 +226,32 @@ class _TextutilRunnable(QRunnable):
         self.signals.finished.emit(self._generation, self._filepath, self._ext, html_text)
 
 
+class _SpecialFileError(OSError):
+    """Raised when a path resolves to a non-regular file."""
+
+
+def _open_regular_binary(filepath: str) -> BinaryIO:
+    """Open *filepath* for binary reading while guarding against blocking on special files."""
+    if open is not io.open:
+        return open(filepath, "rb")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(filepath, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise _SpecialFileError(filepath)
+        if hasattr(os, "set_blocking"):
+            os.set_blocking(fd, True)
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
 class DocumentPanel(BaseViewerPanel):
     """Rich document viewing panel for Word (.docx, .doc), RTF, and ODT."""
 
+    # Full XML/document parsing runs on the GUI thread; larger files open in TextPanel.
+    MAX_RENDER_SIZE: int = 10 * 1024 * 1024
     SUPPORTED_EXTENSIONS = frozenset({".docx", ".doc", ".rtf", ".odt"})
     REQUIRED_PACKAGES = ["python-docx"]
 
@@ -410,8 +435,30 @@ class DocumentPanel(BaseViewerPanel):
         self.error_banner.hide()
         self.browser.clear()
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
             self._show_error(tr("Document is empty."))
+            self._render_pages([], 0)
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            self._render_pages([], 0)
+            return
+
+        if st.st_size == 0:
+            self._show_error(tr("Document is empty."))
+            self._render_pages([], 0)
+            return
+
+        if st.st_size > self.MAX_RENDER_SIZE:
+            self._show_error(
+                safe_tr(
+                    "Error loading file: %s",
+                    f"File size ({st.st_size} bytes) exceeds render limit ({self.MAX_RENDER_SIZE} bytes)",
+                )
+            )
             self._render_pages([], 0)
             return
 
@@ -483,7 +530,8 @@ class DocumentPanel(BaseViewerPanel):
         try:
             import docx
 
-            doc = docx.Document(filepath)
+            with _open_regular_binary(filepath) as fh:
+                doc = docx.Document(fh)
             pages: list[str] = []
             current_page_items: list[str] = []
             current_page_chars: int = 0
@@ -708,7 +756,7 @@ class DocumentPanel(BaseViewerPanel):
     def _load_legacy_fallback(self, filepath: str, ext: str) -> None:
         # Fallback text extraction
         try:
-            with open(filepath, "rb") as f:
+            with _open_regular_binary(filepath) as f:
                 raw = f.read(1024 * 1024)
             extracted = _extract_printable_text(raw)
             self._show_error(

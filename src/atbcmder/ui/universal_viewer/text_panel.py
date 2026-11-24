@@ -11,11 +11,12 @@ import io
 import os
 import re
 import stat
+import sys
 import warnings
 from pathlib import Path
 from typing import Any, BinaryIO, Optional
 
-from PySide6.QtCore import Qt, QThread, QTimer, Signal
+from PySide6.QtCore import QEvent, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QColor, QTextCursor, QTextFormat
 from PySide6.QtWidgets import (
     QHBoxLayout, QInputDialog, QLabel, QPushButton, QSlider,
@@ -23,6 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 from ...core.i18n import safe_tr, tr
+from ...core.theme_manager import ThemeManager
 from ...utils.encoding_utils import (
     detect_text_encoding,
     format_display_encoding,
@@ -65,6 +67,112 @@ def _open_regular_binary(filepath: str) -> BinaryIO:
     except BaseException:
         os.close(fd)
         raise
+
+
+def _detect_bom_encoding(raw: bytes) -> tuple[str, str] | None:
+    """Detect wide UTF BOMs, checking 4-byte UTF-32 BOMs before 2-byte UTF-16 BOMs."""
+    if raw.startswith(b"\xff\xfe\x00\x00"):
+        return "UTF-32 LE", "utf-32-le"
+    if raw.startswith(b"\x00\x00\xfe\xff"):
+        return "UTF-32 BE", "utf-32-be"
+    if raw.startswith(b"\xff\xfe"):
+        return "UTF-16 LE", "utf-16-le"
+    if raw.startswith(b"\xfe\xff"):
+        return "UTF-16 BE", "utf-16-be"
+    return None
+
+
+def _is_wide_utf_encoding(encoding: str | None) -> bool:
+    """Return True if *encoding* refers to UTF-16 or UTF-32."""
+    if not encoding:
+        return False
+    norm = encoding.lower().replace("-", "").replace("_", "").replace(" ", "")
+    return norm.startswith(("utf16", "utf32"))
+
+
+def _wide_codec_unit_info(codec_name: str, raw: bytes = b"") -> tuple[int, bytes]:
+    """Return ``(code_unit_bytes, newline_bytes)`` for *codec_name*."""
+    norm = (codec_name or "").lower().replace("-", "").replace("_", "").replace(" ", "")
+    if norm == "utf32le":
+        return 4, b"\n\x00\x00\x00"
+    if norm == "utf32be":
+        return 4, b"\x00\x00\x00\n"
+    if norm == "utf32":
+        if raw.startswith(b"\x00\x00\xfe\xff") or (
+            not raw.startswith(b"\xff\xfe\x00\x00") and sys.byteorder == "big"
+        ):
+            return 4, b"\x00\x00\x00\n"
+        return 4, b"\n\x00\x00\x00"
+    if norm == "utf16le":
+        return 2, b"\n\x00"
+    if norm == "utf16be":
+        return 2, b"\x00\n"
+    if norm == "utf16":
+        if raw.startswith(b"\xfe\xff") or (
+            not raw.startswith(b"\xff\xfe") and sys.byteorder == "big"
+        ):
+            return 2, b"\x00\n"
+        return 2, b"\n\x00"
+    return 1, b"\n"
+
+
+def _find_aligned_newline(
+    raw: bytes,
+    nl_bytes: bytes,
+    unit_size: int,
+    *,
+    reverse: bool = False,
+) -> int:
+    """Find a newline sequence aligned to a *unit_size*-byte code-unit boundary."""
+    if unit_size <= 1:
+        return raw.rfind(nl_bytes) if reverse else raw.find(nl_bytes)
+
+    nl_len = len(nl_bytes)
+    if reverse:
+        end = len(raw) - (len(raw) % unit_size)
+        while end >= nl_len:
+            idx = raw.rfind(nl_bytes, 0, end)
+            if idx == -1:
+                return -1
+            if idx % unit_size == 0:
+                return idx
+            end = idx + nl_len - 1
+        return -1
+
+    pos = 0
+    while True:
+        idx = raw.find(nl_bytes, pos)
+        if idx == -1:
+            return -1
+        if idx % unit_size == 0:
+            return idx
+        pos = idx + 1
+
+
+def _trim_wide_incomplete_tail(raw: bytes, codec_name: str, unit_size: int) -> tuple[bytes, int]:
+    """Trim trailing partial code units (or split UTF-16 surrogate pairs) at chunk end."""
+    if unit_size <= 1:
+        return trim_incomplete_multibyte_tail(raw, codec_name)
+
+    trimmed = len(raw) % unit_size
+    if trimmed:
+        raw = raw[:-trimmed]
+    if unit_size == 2 and len(raw) >= 2:
+        endian = "big" if "be" in codec_name.lower() or (
+            "le" not in codec_name.lower() and sys.byteorder == "big"
+        ) else "little"
+        last_unit = int.from_bytes(raw[-2:], endian)
+        if 0xD800 <= last_unit <= 0xDBFF:
+            raw = raw[:-2]
+            trimmed += 2
+    return raw, trimmed
+
+
+def _utf16_len(text: str) -> int:
+    """Return UTF-16 code-unit length of *text* without allocating whole-document index maps."""
+    if text.isascii():
+        return len(text)
+    return len(text.encode("utf-16-le", errors="surrogatepass")) >> 1
 
 
 class FileLoaderWorker(QThread):
@@ -126,14 +234,11 @@ class FileLoaderWorker(QThread):
             actual_bytes = len(raw)
             is_eof = (self.offset + actual_bytes >= total_file_size)
 
-            # If file has UTF-16 BOM or encoding is UTF-16, it is text even if b"\x00" is present
-            is_utf16 = False
-            if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
-                is_utf16 = True
-            elif self.encoding and self.encoding.lower().replace("-", "").startswith("utf16"):
-                is_utf16 = True
+            # Check UTF-32 BOMs before UTF-16 BOMs so b"\xff\xfe\x00\x00" is not misread as UTF-16 LE.
+            bom_match = _detect_bom_encoding(raw)
+            is_wide_utf = (bom_match is not None) or _is_wide_utf_encoding(self.encoding)
 
-            if b"\x00" in raw and not self.hex_mode and not is_utf16:
+            if b"\x00" in raw and not self.hex_mode and not is_wide_utf:
                 self.hex_mode = True
                 self.hex_mode_detected.emit(True)
 
@@ -144,45 +249,41 @@ class FileLoaderWorker(QThread):
                     actual_bytes = aligned_len
                 content = _build_hex_dump(raw, start_offset=self.offset)
             else:
-                # 1. Arbitrary offset jump: if is_jump and offset > 0, skip leading partial line
-                if self.is_jump and self.offset > 0 and self.align_lines and actual_bytes > 4096:
-                    first_newline = raw.find(b"\n")
-                    if 0 <= first_newline < 4096:
-                        skip_leading = first_newline + 1
-                        raw = raw[skip_leading:]
-
-                # 2. Detect encoding and promote ASCII to UTF-8
-                if is_utf16 and (self.encoding is None or self.encoding.lower() == "auto-detect"):
-                    if raw.startswith(b"\xff\xfe"):
-                        self.encoding = "UTF-16 LE"
-                        codec_name = "utf-16-le"
-                    elif raw.startswith(b"\xfe\xff"):
-                        self.encoding = "UTF-16 BE"
-                        codec_name = "utf-16-be"
+                # 1. Detect encoding first so line-boundary snapping matches code-unit width.
+                if self.encoding is None or self.encoding.lower() == "auto-detect":
+                    if bom_match is not None:
+                        self.encoding, codec_name = bom_match
                     else:
-                        self.encoding = "UTF-16 LE"
-                        codec_name = "utf-16"
-                    self.encoding_detected.emit(self.encoding)
-                elif self.encoding is None or self.encoding.lower() == "auto-detect":
-                    codec_name, display_name = detect_text_encoding(raw[:65536])
-                    self.encoding = format_display_encoding(display_name, preserve_bom=False)
+                        codec_name, display_name = detect_text_encoding(raw[:65536])
+                        self.encoding = format_display_encoding(display_name, preserve_bom=False)
                     self.encoding_detected.emit(self.encoding)
                 else:
                     if self.encoding.lower() in ("ascii", "us-ascii"):
                         self.encoding = "UTF-8"
                     codec_name = resolve_codec_name(self.encoding)
 
-                # 3. Line snapping at chunk boundary
-                if not is_eof and self.align_lines and len(raw) > 4096:
-                    last_newline = raw.rfind(b"\n")
-                    if last_newline != -1 and (len(raw) - last_newline) < 65536:
-                        aligned_len = last_newline + 1
-                        diff = len(raw) - aligned_len
-                        raw = raw[:aligned_len]
-                        actual_bytes -= diff
-                    else:
-                        # 4. If no newline near end, trim incomplete multi-byte boundary to avoid \ufffd
-                        raw, trimmed = trim_incomplete_multibyte_tail(raw, codec_name)
+                unit_size, nl_bytes = _wide_codec_unit_info(codec_name, raw)
+
+                # 2. Arbitrary offset jump: skip leading partial line on code-unit boundary
+                if self.is_jump and self.offset > 0 and self.align_lines and actual_bytes > 4096:
+                    first_newline = _find_aligned_newline(raw, nl_bytes, unit_size, reverse=False)
+                    if 0 <= first_newline < 4096:
+                        skip_leading = first_newline + len(nl_bytes)
+                        raw = raw[skip_leading:]
+
+                # 3. Line snapping / code-unit alignment at chunk boundary
+                if not is_eof and self.align_lines:
+                    snapped = False
+                    if len(raw) > 4096:
+                        last_newline = _find_aligned_newline(raw, nl_bytes, unit_size, reverse=True)
+                        if last_newline != -1 and (len(raw) - last_newline) < 65536:
+                            aligned_len = last_newline + len(nl_bytes)
+                            diff = len(raw) - aligned_len
+                            raw = raw[:aligned_len]
+                            actual_bytes -= diff
+                            snapped = True
+                    if not snapped:
+                        raw, trimmed = _trim_wide_incomplete_tail(raw, codec_name, unit_size)
                         actual_bytes -= trimmed
 
                 if self._cancelled or self.isInterruptionRequested():
@@ -229,6 +330,8 @@ class TextPanel(BaseViewerPanel):
     """Integrated text and hex viewer panel for Universal Viewer."""
 
     SUPPORTED_EXTENSIONS: frozenset[str] = PLAIN_TEXT_EXTENSIONS
+    MAX_HIGHLIGHT_MATCHES: int = 1000
+    MAX_SEARCH_MATCHES: int = 100_000
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -247,6 +350,7 @@ class TextPanel(BaseViewerPanel):
         self.auto_stream_threshold: int = AUTO_STREAM_THRESHOLD
         self.max_stream_limit: int = MAX_STREAM_LIMIT
         self._load_generation: int = 0
+        self._theme_connected: bool = False
 
         # Managed single-shot timer for seamless stream scheduling
         self._stream_timer: QTimer = QTimer(self)
@@ -259,6 +363,44 @@ class TextPanel(BaseViewerPanel):
 
         self._setup_ui()
         self._connect_signals()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        palette = self.code_viewer.palette()
+        base_bg = palette.color(self.code_viewer.backgroundRole())
+        return base_bg.lightness() < 128
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self.highlighter.set_theme(ThemeManager.instance().is_dark())
+        self._update_extra_selections()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.highlighter.set_theme(self._is_dark_theme())
+            self._update_extra_selections()
+
+    def closeEvent(self, event: Any) -> None:
+        self.cleanup()
+        super().closeEvent(event)
 
     @property
     def is_hex_mode(self) -> bool:
@@ -290,6 +432,7 @@ class TextPanel(BaseViewerPanel):
 
         # 2. Pygments Syntax Highlighter
         self.highlighter = PygmentsHighlighter(self.code_viewer.document())
+        self.highlighter.set_theme(ThemeManager.instance().is_dark())
 
         self._main_layout.addWidget(self.code_viewer, stretch=1)
 
@@ -360,6 +503,9 @@ class TextPanel(BaseViewerPanel):
         self.tail_watcher.tail_appended.connect(self._on_tail_appended)
         self.tail_watcher.file_truncated.connect(self._on_file_truncated)
 
+        # Theme synchronization
+        self._connect_theme_signal()
+
     # ------------------------------------------------------------------
     # BaseViewerPanel interface & Public API
     # ------------------------------------------------------------------
@@ -414,6 +560,30 @@ class TextPanel(BaseViewerPanel):
         sender = self.sender()
         return sender is None or sender is self._active_worker
 
+    def _is_valid_worker_callback(
+        self,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> bool:
+        """Return True only when a worker callback belongs to the current generation and worker."""
+        if gen is not None and gen != self._load_generation:
+            return False
+        if worker is not None:
+            return worker is self._active_worker
+        return self._is_active_worker_sender()
+
+    def _align_offset_for_encoding(self, offset: int) -> int:
+        """Snap *offset* to 16-byte hex row or wide UTF code-unit boundaries."""
+        if offset <= 0:
+            return 0
+        if self._hex_mode:
+            return offset - (offset % 16)
+        if self._detected_encoding:
+            unit_size, _ = _wide_codec_unit_info(resolve_codec_name(self._detected_encoding))
+            if unit_size > 1:
+                return offset - (offset % unit_size)
+        return offset
+
     def _reset_on_load_error(self, message: str) -> None:
         """Retire active work, clear loaded state, and show an error message."""
         self._retire_active_worker()
@@ -436,6 +606,8 @@ class TextPanel(BaseViewerPanel):
         encoding: Optional[str] = None,
     ) -> None:
         """Load *filepath* and display its content in text or hex mode."""
+        self._connect_theme_signal()
+        self.highlighter.set_theme(self._is_dark_theme())
         self._load_generation += 1
         self._stream_timer.stop()
         self._is_loaded = True
@@ -496,6 +668,7 @@ class TextPanel(BaseViewerPanel):
         """Release background threads, stop tail watcher, and clear buffer."""
         self._load_generation += 1
         self._stream_timer.stop()
+        self._disconnect_theme_signal()
 
         if self.tail_watcher.is_tailing:
             self.tail_watcher.stop_tail()
@@ -571,7 +744,7 @@ class TextPanel(BaseViewerPanel):
         if new_state:
             # If large file and not at EOF, fast-forward view to near end before tailing
             if not self._stream_eof and self._file_size > 500 * 1024:
-                self._current_offset = max(0, self._file_size - 100 * 1024)
+                self._current_offset = self._align_offset_for_encoding(max(0, self._file_size - 100 * 1024))
                 self._sync_slider()
                 self._load_current_chunk()
             enc = resolve_codec_name(self._detected_encoding)
@@ -727,18 +900,19 @@ class TextPanel(BaseViewerPanel):
                 pattern = r"\b" + escaped + r"\b" if whole_word else escaped
 
             regex = re.compile(pattern, flags)
-            raw_matches = list(regex.finditer(doc_text))
-            if raw_matches:
-                if any(ord(c) > 0xFFFF for c in doc_text):
-                    mapping = [0] * (len(doc_text) + 1)
-                    u16 = 0
-                    for i, ch in enumerate(doc_text):
-                        mapping[i] = u16
-                        u16 += 2 if ord(ch) > 0xFFFF else 1
-                    mapping[len(doc_text)] = u16
-                    matches = [(mapping[m.start()], mapping[m.end()] - mapping[m.start()]) for m in raw_matches]
-                else:
-                    matches = [(m.start(), m.end() - m.start()) for m in raw_matches]
+            prev_cp = 0
+            u16_pos = 0
+            for m in regex.finditer(doc_text):
+                ms, me = m.start(), m.end()
+                if ms > prev_cp:
+                    u16_pos += _utf16_len(doc_text[prev_cp:ms])
+                u16_start = u16_pos
+                u16_len = _utf16_len(doc_text[ms:me]) if me > ms else 0
+                u16_pos += u16_len
+                prev_cp = me
+                matches.append((u16_start, u16_len))
+                if len(matches) >= self.MAX_SEARCH_MATCHES:
+                    break
         except re.error:
             matches = []
 
@@ -784,9 +958,7 @@ class TextPanel(BaseViewerPanel):
     def _update_extra_selections(self) -> None:
         """Combine current line highlight and search match highlights."""
         extra_selections: list[QTextEdit.ExtraSelection] = []
-        palette = self.code_viewer.palette()
-        base_bg = palette.color(self.code_viewer.backgroundRole())
-        is_dark = base_bg.lightness() < 128
+        is_dark = self._is_dark_theme()
 
         # 1. Current line highlight
         current_line_sel = QTextEdit.ExtraSelection()
@@ -797,12 +969,23 @@ class TextPanel(BaseViewerPanel):
         current_line_sel.cursor.clearSelection()
         extra_selections.append(current_line_sel)
 
-        # 2. Search match highlights
+        # 2. Search match highlights (capped to keep GUI painting fast on huge result sets)
         if self._search_matches:
             match_color = QColor(180, 140, 20, 140) if is_dark else QColor(255, 235, 59, 150)
             active_color = QColor(255, 179, 0, 220) if is_dark else QColor(255, 152, 0, 200)
 
-            for i, (start, length) in enumerate(self._search_matches):
+            total_matches = len(self._search_matches)
+            max_hl = max(1, self.MAX_HIGHLIGHT_MATCHES)
+            if total_matches <= max_hl:
+                start_idx, end_idx = 0, total_matches
+            else:
+                center = max(0, self._current_match_index)
+                half = max_hl // 2
+                start_idx = max(0, min(center - half, total_matches - max_hl))
+                end_idx = start_idx + max_hl
+
+            for i in range(start_idx, end_idx):
+                start, length = self._search_matches[i]
                 sel = QTextEdit.ExtraSelection()
                 sel.format.setBackground(active_color if i == self._current_match_index else match_color)
                 c = self.code_viewer.textCursor()
@@ -872,9 +1055,7 @@ class TextPanel(BaseViewerPanel):
                 target_offset = int(value * self._slider_scale)
             else:
                 target_offset = value
-            if self._hex_mode:
-                target_offset -= target_offset % 16
-            self._current_offset = target_offset
+            self._current_offset = self._align_offset_for_encoding(target_offset)
         else:
             self._current_offset = 0
         self._loaded_bytes = 0
@@ -911,23 +1092,22 @@ class TextPanel(BaseViewerPanel):
         self._load_generation += 1
         self._stream_timer.stop()
 
-        offset = self._current_offset
-        if self._hex_mode:
-            offset = offset - (offset % 16)
-            self._current_offset = offset
+        offset = self._align_offset_for_encoding(self._current_offset)
+        self._current_offset = offset
 
         self._retire_active_worker()
 
         self._is_streaming = True
         self._loaded_bytes = 0
         self._stream_eof = False
+        current_gen = self._load_generation
 
         mb_total = self._file_size / (1024 * 1024) if self._file_size else 0.0
         self.overlay_label.setText(safe_tr("⏳ Loading... (%0.1f MB)", mb_total))
         self.overlay_label.resize(self.code_viewer.size())
         self.overlay_label.show()
 
-        self._active_worker = FileLoaderWorker(
+        worker = FileLoaderWorker(
             filepath=self._filepath,
             offset=offset,
             size=CHUNK_SIZE,
@@ -937,23 +1117,44 @@ class TextPanel(BaseViewerPanel):
             is_jump=(offset > 0),
             parent=self,
         )
-        self._active_worker.chunk_loaded.connect(self._on_initial_chunk_loaded)
-        self._active_worker.error.connect(self._on_error)
-        self._active_worker.encoding_detected.connect(self._on_encoding_detected)
-        self._active_worker.hex_mode_detected.connect(self._on_hex_mode_detected)
-        self._active_worker.start()
+        self._active_worker = worker
+        worker.chunk_loaded.connect(
+            lambda content, bytes_read, is_eof, g=current_gen, w=worker: self._on_initial_chunk_loaded(
+                content, bytes_read, is_eof, gen=g, worker=w
+            )
+        )
+        worker.error.connect(
+            lambda err, g=current_gen, w=worker: self._on_error(err, gen=g, worker=w)
+        )
+        worker.encoding_detected.connect(
+            lambda enc, g=current_gen, w=worker: self._on_encoding_detected(enc, gen=g, worker=w)
+        )
+        worker.hex_mode_detected.connect(
+            lambda detected, g=current_gen, w=worker: self._on_hex_mode_detected(detected, gen=g, worker=w)
+        )
+        worker.start()
 
-    def _on_hex_mode_detected(self, detected: bool) -> None:
+    def _on_hex_mode_detected(
+        self,
+        detected: bool,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> None:
         """Handle null byte auto-detection and switch to hex view."""
-        if not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         if detected:
             self._hex_mode = True
             self.highlighter.setDocument(None)
 
-    def _on_encoding_detected(self, encoding: str) -> None:
+    def _on_encoding_detected(
+        self,
+        encoding: str,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> None:
         """Handle encoding detection from worker, promoting ASCII to UTF-8."""
-        if not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         if encoding.lower() in ("ascii", "us-ascii"):
             encoding = "UTF-8"
@@ -962,9 +1163,16 @@ class TextPanel(BaseViewerPanel):
         if self.tail_watcher.is_tailing:
             self.tail_watcher.set_encoding(resolve_codec_name(encoding))
 
-    def _on_initial_chunk_loaded(self, content: str, bytes_read: int, is_eof: bool) -> None:
+    def _on_initial_chunk_loaded(
+        self,
+        content: str,
+        bytes_read: int,
+        is_eof: bool,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> None:
         """Receive loaded initial text chunk, update status indicators, and display text."""
-        if not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         self.overlay_label.hide()
         self._is_streaming = False
@@ -1063,18 +1271,25 @@ class TextPanel(BaseViewerPanel):
         )
         self._active_worker = worker
         worker.chunk_loaded.connect(
-            lambda content, bytes_read, is_eof: self._on_append_chunk_loaded(
-                content, bytes_read, is_eof, gen=current_gen
+            lambda content, bytes_read, is_eof, g=current_gen, w=worker: self._on_append_chunk_loaded(
+                content, bytes_read, is_eof, gen=g, worker=w
             )
         )
-        worker.error.connect(self._on_append_chunk_error)
+        worker.error.connect(
+            lambda err, g=current_gen, w=worker: self._on_append_chunk_error(err, gen=g, worker=w)
+        )
         worker.start()
 
     def _on_append_chunk_loaded(
-        self, content: str, bytes_read: int, is_eof: bool, gen: Optional[int] = None
+        self,
+        content: str,
+        bytes_read: int,
+        is_eof: bool,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
     ) -> None:
         """Append newly loaded chunk to the end of the text viewer seamlessly."""
-        if (gen is not None and gen != self._load_generation) or not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         self._is_streaming = False
         if bytes_read <= 0:
@@ -1110,15 +1325,25 @@ class TextPanel(BaseViewerPanel):
         if not self._stream_eof and self._file_size <= self._effective_stream_threshold:
             self._stream_timer.start(10)
 
-    def _on_append_chunk_error(self, error_msg: str) -> None:
+    def _on_append_chunk_error(
+        self,
+        error_msg: str,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> None:
         """Handle error when loading subsequent stream chunk."""
-        if not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         self._is_streaming = False
 
-    def _on_error(self, error_msg: str) -> None:
+    def _on_error(
+        self,
+        error_msg: str,
+        gen: Optional[int] = None,
+        worker: Optional[QThread] = None,
+    ) -> None:
         """Handle file loading error from worker."""
-        if not self._is_active_worker_sender():
+        if not self._is_valid_worker_callback(gen, worker):
             return
         self.overlay_label.hide()
         self._is_streaming = False

@@ -1,15 +1,18 @@
 """DataPanel — Hierarchical structured data viewer for JSON, TOML, YAML, XML, and Plist files."""
 from __future__ import annotations
 
+import io
 import json
 import logging
 import os
 import plistlib
+import stat
 import sys
-from typing import Any, Optional
+import warnings
+from typing import Any, BinaryIO, Optional
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtCore import QEvent, Qt
+from PySide6.QtGui import QAction, QColor, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -26,11 +29,35 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
 
 MAX_STRUCTURE_DEPTH = 50
+MAX_TREE_NODES = 10_000
+MAX_PREVIEW_ITEMS = 1000
+
+
+class _SpecialFileError(OSError):
+    """Raised when a path resolves to a non-regular file."""
+
+
+def _open_regular_binary(filepath: str) -> BinaryIO:
+    """Open *filepath* for binary reading while guarding against blocking on special files."""
+    if open is not io.open:
+        return open(filepath, "rb")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(filepath, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise _SpecialFileError(filepath)
+        if hasattr(os, "set_blocking"):
+            os.set_blocking(fd, True)
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
 
 
 def _get_type_label(val: Any) -> str:
@@ -53,6 +80,11 @@ def _get_type_label(val: Any) -> str:
 class DataPanel(BaseViewerPanel):
     """Panel providing tree structure inspection for JSON, TOML, YAML, XML, and Plist files."""
 
+    # Parsing and QTreeWidget construction run on the GUI thread; larger files open in TextPanel.
+    MAX_RENDER_SIZE: int = 5 * 1024 * 1024
+    MAX_TREE_NODES: int = MAX_TREE_NODES
+    MAX_PREVIEW_ITEMS: int = MAX_PREVIEW_ITEMS
+
     SUPPORTED_EXTENSIONS = frozenset({".json", ".toml", ".yaml", ".yml", ".xml", ".plist"})
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
@@ -60,9 +92,79 @@ class DataPanel(BaseViewerPanel):
         self.setObjectName("DataPanel")
 
         self._all_items: list[QTreeWidgetItem] = []
+        self._total_nodes: int = 0
+        self._truncated: bool = False
+        self._updating_theme: bool = False
+        self._theme_connected: bool = False
 
         self._setup_ui()
         self._connect_signals()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        app = QApplication.instance()
+        if app is not None and app.palette().window().color().lightness() < 128:
+            return True
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _apply_theme(self) -> None:
+        """Apply theme-aware colors to error banner, toolbar, and labels."""
+        if self._updating_theme:
+            return
+        self._updating_theme = True
+        try:
+            dark = self._is_dark_theme()
+            if dark:
+                err_bg, err_border, err_fg = "#3b1d20", "#7f2f35", "#ffb4ab"
+                bar_bg, bar_border = "#25272b", "#3a3d42"
+                summary_fg = "#a7a7ad"
+            else:
+                err_bg, err_border, err_fg = "#ffebe9", "#ff8182", "#cf222e"
+                bar_bg, bar_border = "#f6f8fa", "#d0d7de"
+                summary_fg = "#57606a"
+
+            self.error_banner.setStyleSheet(
+                f"QFrame#DataErrorBanner {{ background-color: {err_bg}; border-bottom: 1px solid {err_border}; }}"
+            )
+            self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
+            self.top_bar.setStyleSheet(
+                f"QFrame#DataTopBar {{ background-color: {bar_bg}; border-bottom: 1px solid {bar_border}; }}"
+            )
+            self.summary_label.setStyleSheet(
+                f"color: {summary_fg}; font-size: 12px; margin-left: 8px; background: transparent;"
+            )
+        finally:
+            self._updating_theme = False
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
+
+    def closeEvent(self, event) -> None:
+        self._disconnect_theme_signal()
+        super().closeEvent(event)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -72,39 +174,36 @@ class DataPanel(BaseViewerPanel):
         # 1. Error Banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("DataErrorBanner")
-        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(12, 6, 12, 6)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
         # 2. Top Toolbar
-        top_bar = QFrame(self)
-        top_bar.setStyleSheet("background-color: #f6f8fa; border-bottom: 1px solid #d0d7de;")
-        tb_layout = QHBoxLayout(top_bar)
+        self.top_bar = QFrame(self)
+        self.top_bar.setObjectName("DataTopBar")
+        tb_layout = QHBoxLayout(self.top_bar)
         tb_layout.setContentsMargins(8, 4, 8, 4)
         tb_layout.setSpacing(6)
 
-        self.filter_edit = QLineEdit(top_bar)
+        self.filter_edit = QLineEdit(self.top_bar)
         filter_holder = tr("Filter keys & values (⌘F)...") if sys.platform == "darwin" else tr("Filter keys & values (Ctrl+F)...")
         self.filter_edit.setPlaceholderText(filter_holder)
         self.filter_edit.setClearButtonEnabled(True)
         tb_layout.addWidget(self.filter_edit, 1)
 
-        self.btn_expand_all = QPushButton(tr("Expand All"), top_bar)
+        self.btn_expand_all = QPushButton(tr("Expand All"), self.top_bar)
         tb_layout.addWidget(self.btn_expand_all)
 
-        self.btn_collapse_all = QPushButton(tr("Collapse All"), top_bar)
+        self.btn_collapse_all = QPushButton(tr("Collapse All"), self.top_bar)
         tb_layout.addWidget(self.btn_collapse_all)
 
-        self.summary_label = QLabel("", top_bar)
-        self.summary_label.setStyleSheet("color: #57606a; font-size: 12px; margin-left: 8px;")
+        self.summary_label = QLabel("", self.top_bar)
         tb_layout.addWidget(self.summary_label)
 
-        layout.addWidget(top_bar)
+        layout.addWidget(self.top_bar)
 
         # 3. Main Tree Widget
         self.tree = QTreeWidget(self)
@@ -124,6 +223,7 @@ class DataPanel(BaseViewerPanel):
         self.tree.setFont(mono_font)
 
         layout.addWidget(self.tree, 1)
+        self._apply_theme()
 
     def _connect_signals(self) -> None:
         self.filter_edit.textChanged.connect(self._apply_filter)
@@ -132,6 +232,7 @@ class DataPanel(BaseViewerPanel):
         self.tree.customContextMenuRequested.connect(self._show_context_menu)
 
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        self._connect_theme_signal()
 
     def show_search_bar(self) -> None:
         self.filter_edit.setFocus()
@@ -189,45 +290,69 @@ class DataPanel(BaseViewerPanel):
         self.error_banner.show()
 
     def load(self, filepath: str) -> None:
+        self._connect_theme_signal()
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
         self.tree.clear()
         self._all_items.clear()
+        self._total_nodes = 0
+        self._truncated = False
         self.summary_label.setText("")
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            self._show_error(tr("File is empty or missing."))
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            return
+
+        if st.st_size == 0:
             self._show_error(tr("File is empty or missing."))
             return
 
         ext = os.path.splitext(filepath)[1].lower()
+        if st.st_size > self.MAX_RENDER_SIZE:
+            self._show_error(
+                safe_tr(
+                    "Could not parse file (%s): %s",
+                    ext or os.path.basename(filepath),
+                    f"File size ({st.st_size} bytes) exceeds render limit ({self.MAX_RENDER_SIZE} bytes)",
+                )
+            )
+            return
+
         try:
             if ext == ".json":
-                with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-                    data = json.load(f)
+                with _open_regular_binary(filepath) as f:
+                    data = json.loads(f.read().decode("utf-8", errors="replace"))
             elif ext == ".toml":
                 try:
                     import tomllib
                 except ImportError:
                     import tomli as tomllib  # type: ignore
-                with open(filepath, "rb") as f:
+                with _open_regular_binary(filepath) as f:
                     data = tomllib.load(f)
             elif ext in (".yaml", ".yml"):
                 try:
                     import yaml
-                    with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-                        data = yaml.safe_load(f)
+                    with _open_regular_binary(filepath) as f:
+                        data = yaml.safe_load(f.read().decode("utf-8", errors="replace"))
                 except ImportError:
                     self._show_error(tr("YAML support requires 'pyyaml' library."))
                     return
             elif ext == ".plist":
-                with open(filepath, "rb") as f:
+                with _open_regular_binary(filepath) as f:
                     data = plistlib.load(f)
             elif ext == ".xml":
-                data = self._parse_xml(filepath)
+                with _open_regular_binary(filepath) as f:
+                    data = self._parse_xml(f)
             else:
-                with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-                    data = json.load(f)
+                with _open_regular_binary(filepath) as f:
+                    data = json.loads(f.read().decode("utf-8", errors="replace"))
 
             updates_enabled = self.tree.updatesEnabled()
             self.tree.setUpdatesEnabled(False)
@@ -238,21 +363,29 @@ class DataPanel(BaseViewerPanel):
             finally:
                 self.tree.setUpdatesEnabled(updates_enabled)
 
-            total_nodes = len(self._all_items)
-            self.summary_label.setText(safe_tr("%d items", total_nodes))
+            self._total_nodes = len(self._all_items)
+            self._update_summary_label()
 
+        except _SpecialFileError:
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
         except Exception as e:
             _log.warning("Failed to parse data file %s: %s", filepath, e)
             self._show_error(safe_tr("Could not parse file (%s): %s", ext, str(e)))
 
-    def _parse_xml(self, filepath: str) -> dict[str, Any]:
-        """Convert XML Document to a nested dictionary/list structure."""
+    def _parse_xml(self, source: Any) -> dict[str, Any]:
+        """Convert XML Document to a nested dictionary/list structure with depth and node caps."""
         import xml.etree.ElementTree as ET
 
-        tree = ET.parse(filepath)
+        tree = ET.parse(source)
         root = tree.getroot()
+        node_budget = [0]
+        max_xml_nodes = max(100, self.MAX_TREE_NODES * 2)
 
-        def elem_to_dict(elem: ET.Element) -> Any:
+        def elem_to_dict(elem: ET.Element, depth: int = 0) -> Any:
+            node_budget[0] += 1
+            if depth > MAX_STRUCTURE_DEPTH or node_budget[0] > max_xml_nodes:
+                return (elem.text or "").strip()
+
             node: dict[str, Any] = {}
             if elem.attrib:
                 for k, v in elem.attrib.items():
@@ -269,7 +402,9 @@ class DataPanel(BaseViewerPanel):
 
             child_map: dict[str, list[Any]] = {}
             for child in children:
-                child_map.setdefault(child.tag, []).append(elem_to_dict(child))
+                if node_budget[0] > max_xml_nodes:
+                    break
+                child_map.setdefault(child.tag, []).append(elem_to_dict(child, depth + 1))
 
             for tag, items in child_map.items():
                 if len(items) == 1:
@@ -281,14 +416,30 @@ class DataPanel(BaseViewerPanel):
                 node["#text"] = text
             return node
 
-        return {root.tag: elem_to_dict(root)}
+        return {root.tag: elem_to_dict(root, 0)}
+
+    def _add_truncation_item(self, parent_item: QTreeWidgetItem, remaining: int) -> None:
+        trunc_item = QTreeWidgetItem(parent_item, [safe_tr("... (%d more items)", remaining), "", ""])
+        muted = QColor("#98989d") if self._is_dark_theme() else QColor("#6e7781")
+        trunc_item.setForeground(0, muted)
+        self._all_items.append(trunc_item)
 
     def _build_tree(self, data: Any, parent_item: QTreeWidgetItem, depth: int, path: str) -> None:
-        if depth > MAX_STRUCTURE_DEPTH:
+        if depth > MAX_STRUCTURE_DEPTH or len(self._all_items) >= self.MAX_TREE_NODES:
             return
 
+        max_preview_items = self.MAX_PREVIEW_ITEMS
+        max_tree_nodes = self.MAX_TREE_NODES
+
         if isinstance(data, dict):
-            for k, v in data.items():
+            total_keys = len(data)
+            for idx, (k, v) in enumerate(data.items()):
+                if idx >= max_preview_items or len(self._all_items) >= max_tree_nodes:
+                    remaining = total_keys - idx
+                    if remaining > 0:
+                        self._add_truncation_item(parent_item, remaining)
+                    self._truncated = True
+                    return
                 curr_path = f"{path}.{k}" if path else str(k)
                 type_lbl = _get_type_label(v)
                 val_str = "" if isinstance(v, (dict, list)) else ("null" if v is None else str(v))
@@ -298,8 +449,14 @@ class DataPanel(BaseViewerPanel):
                 if isinstance(v, (dict, list)):
                     self._build_tree(v, item, depth + 1, curr_path)
         elif isinstance(data, list):
-            max_preview_items = 1000
-            for i, v in enumerate(data[:max_preview_items]):
+            total_elems = len(data)
+            for i, v in enumerate(data):
+                if i >= max_preview_items or len(self._all_items) >= max_tree_nodes:
+                    remaining = total_elems - i
+                    if remaining > 0:
+                        self._add_truncation_item(parent_item, remaining)
+                    self._truncated = True
+                    return
                 curr_path = f"{path}[{i}]"
                 type_lbl = _get_type_label(v)
                 val_str = "" if isinstance(v, (dict, list)) else ("null" if v is None else str(v))
@@ -308,11 +465,6 @@ class DataPanel(BaseViewerPanel):
                 self._all_items.append(item)
                 if isinstance(v, (dict, list)):
                     self._build_tree(v, item, depth + 1, curr_path)
-            if len(data) > max_preview_items:
-                remaining = len(data) - max_preview_items
-                trunc_item = QTreeWidgetItem(parent_item, [safe_tr("... (%d more items)", remaining), "", ""])
-                trunc_item.setForeground(0, Qt.GlobalColor.gray)
-                self._all_items.append(trunc_item)
         else:
             item = QTreeWidgetItem(parent_item, ["", str(data), _get_type_label(data)])
             item.setData(0, Qt.ItemDataRole.UserRole, path)
@@ -349,10 +501,19 @@ class DataPanel(BaseViewerPanel):
             check_item(root.child(i))
         self.tree.setUpdatesEnabled(True)
 
+    def _update_summary_label(self) -> None:
+        if self._total_nodes > 0 or self._is_loaded and not self.error_banner.isVisible():
+            self.summary_label.setText(safe_tr("%d items", self._total_nodes))
+        else:
+            self.summary_label.setText("")
+
     def cleanup(self) -> None:
+        self._disconnect_theme_signal()
         self.filter_edit.clear()
         self.tree.clear()
         self._all_items.clear()
+        self._total_nodes = 0
+        self._truncated = False
         self.summary_label.setText("")
 
     def retranslate_ui(self) -> None:
@@ -361,3 +522,5 @@ class DataPanel(BaseViewerPanel):
         self.filter_edit.setPlaceholderText(filter_holder)
         self.btn_expand_all.setText(tr("Expand All"))
         self.btn_collapse_all.setText(tr("Collapse All"))
+        if self._total_nodes > 0:
+            self._update_summary_label()

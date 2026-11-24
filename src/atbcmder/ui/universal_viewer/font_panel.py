@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import logging
 import os
+import stat
+import warnings
 from typing import Optional
 
-from PySide6.QtGui import QFont, QFontDatabase
+from PySide6.QtCore import QEvent
+from PySide6.QtGui import QFont, QFontDatabase, QPalette
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -18,6 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
@@ -50,9 +55,111 @@ class FontPanel(BaseViewerPanel):
         # (extension, size in bytes, file name, style names) of the loaded font
         self._font_info: tuple[str, int, str, list[str]] | None = None
         self._waterfall_labels: list[tuple[int, QLabel]] = []
+        self._waterfall_rows: list[QFrame] = []
+        self._waterfall_tags: list[QLabel] = []
+        self._updating_theme: bool = False
+        self._theme_connected: bool = False
 
         self._setup_ui()
         self._connect_signals()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        app = QApplication.instance()
+        if app is not None and app.palette().window().color().lightness() < 128:
+            return True
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _apply_theme(self) -> None:
+        """Apply theme-aware colors across font header, alpha card, and waterfall rows."""
+        if self._updating_theme:
+            return
+        self._updating_theme = True
+        try:
+            dark = self._is_dark_theme()
+            if dark:
+                err_bg, err_border, err_fg = "#3b1d20", "#7f2f35", "#ffb4ab"
+                header_bg, header_border = "#25272b", "#3a3d42"
+                title_fg, secondary_fg, body_fg = "#f2f2f7", "#a7a7ad", "#e5e5ea"
+                canvas_bg = "#1c222b"
+                card_bg, card_border = "#232a35", "#3d4b60"
+                row_border, tag_fg = "#30363d", "#98989d"
+            else:
+                err_bg, err_border, err_fg = "#ffebe9", "#ff8182", "#cf222e"
+                header_bg, header_border = "#f6f8fa", "#d0d7de"
+                title_fg, secondary_fg, body_fg = "#1f2328", "#57606a", "#24292e"
+                canvas_bg = "#ffffff"
+                card_bg, card_border = "#f6f8fa", "#d0d7de"
+                row_border, tag_fg = "#f0f2f4", "#8c959f"
+
+            self.error_banner.setStyleSheet(
+                f"QFrame#FontErrorBanner {{ background-color: {err_bg}; border-bottom: 1px solid {err_border}; }}"
+            )
+            self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
+            self.header_frame.setStyleSheet(
+                f"QFrame#FontHeaderFrame {{ background-color: {header_bg}; border-bottom: 1px solid {header_border}; padding: 12px; }}"
+            )
+            self.font_title_label.setStyleSheet(
+                f"font-size: 20px; font-weight: 700; color: {title_fg}; background: transparent;"
+            )
+            self.font_info_label.setStyleSheet(
+                f"color: {secondary_fg}; font-size: 12px; background: transparent;"
+            )
+            self.input_lbl.setStyleSheet(
+                f"font-size: 12px; font-weight: 600; color: {secondary_fg}; background: transparent;"
+            )
+            self.scroll_area.setStyleSheet(f"QScrollArea {{ border: none; background-color: {canvas_bg}; }}")
+            self.scroll_content.setStyleSheet(f"background-color: {canvas_bg};")
+            self.alpha_card.setStyleSheet(
+                f"QFrame#FontAlphaCard {{ background-color: {card_bg}; border: 1px solid {card_border}; border-radius: 6px; padding: 12px; }}"
+            )
+            self.ac_title.setStyleSheet(
+                f"font-size: 11px; font-weight: 700; color: {secondary_fg}; letter-spacing: 0.5px; background: transparent;"
+            )
+            for lbl in (self.alpha_upper, self.alpha_lower, self.alpha_num):
+                lbl.setStyleSheet(f"color: {body_fg}; background: transparent;")
+            for row_frame in self._waterfall_rows:
+                row_frame.setStyleSheet(
+                    f"QFrame#FontWaterfallRow {{ border-bottom: 1px solid {row_border}; padding-bottom: 8px; }}"
+                )
+            for tag_lbl in self._waterfall_tags:
+                tag_lbl.setStyleSheet(
+                    f"color: {tag_fg}; font-size: 11px; font-weight: 600; background: transparent;"
+                )
+            for _, text_lbl in self._waterfall_labels:
+                text_lbl.setStyleSheet(f"color: {title_fg}; background: transparent;")
+        finally:
+            self._updating_theme = False
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
+
+    def closeEvent(self, event) -> None:
+        self._disconnect_theme_signal()
+        super().closeEvent(event)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -62,28 +169,24 @@ class FontPanel(BaseViewerPanel):
         # 1. Error Banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("FontErrorBanner")
-        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(12, 6, 12, 6)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         layout.addWidget(self.error_banner)
 
         # 2. Font Info Header Card
-        header_frame = QFrame(self)
-        header_frame.setStyleSheet("background-color: #f6f8fa; border-bottom: 1px solid #d0d7de; padding: 12px;")
-        hf_layout = QVBoxLayout(header_frame)
+        self.header_frame = QFrame(self)
+        self.header_frame.setObjectName("FontHeaderFrame")
+        hf_layout = QVBoxLayout(self.header_frame)
         hf_layout.setContentsMargins(16, 12, 16, 12)
         hf_layout.setSpacing(4)
 
-        self.font_title_label = QLabel(tr("No Font Loaded"), header_frame)
-        self.font_title_label.setStyleSheet("font-size: 20px; font-weight: 700; color: #1f2328;")
+        self.font_title_label = QLabel(tr("No Font Loaded"), self.header_frame)
         hf_layout.addWidget(self.font_title_label)
 
-        self.font_info_label = QLabel("", header_frame)
-        self.font_info_label.setStyleSheet("color: #57606a; font-size: 12px;")
+        self.font_info_label = QLabel("", self.header_frame)
         hf_layout.addWidget(self.font_info_label)
 
         # Custom text input row
@@ -91,28 +194,25 @@ class FontPanel(BaseViewerPanel):
         input_row.setContentsMargins(0, 8, 0, 0)
         input_row.setSpacing(8)
 
-        self.input_lbl = QLabel(tr("Preview Text:"), header_frame)
-        self.input_lbl.setStyleSheet("font-size: 12px; font-weight: 600; color: #57606a;")
+        self.input_lbl = QLabel(tr("Preview Text:"), self.header_frame)
         input_row.addWidget(self.input_lbl)
 
-        self.preview_input = QLineEdit(header_frame)
+        self.preview_input = QLineEdit(self.header_frame)
         self.preview_input.setText(DEFAULT_PREVIEW_TEXT)
         self.preview_input.setClearButtonEnabled(True)
         input_row.addWidget(self.preview_input, 1)
 
-        self.btn_reset_text = QPushButton(tr("Reset"), header_frame)
+        self.btn_reset_text = QPushButton(tr("Reset"), self.header_frame)
         input_row.addWidget(self.btn_reset_text)
 
         hf_layout.addLayout(input_row)
-        layout.addWidget(header_frame)
+        layout.addWidget(self.header_frame)
 
         # 3. Waterfall Scroll Area
         self.scroll_area = QScrollArea(self)
         self.scroll_area.setWidgetResizable(True)
-        self.scroll_area.setStyleSheet("QScrollArea { border: none; background-color: #ffffff; }")
 
         self.scroll_content = QWidget(self.scroll_area)
-        self.scroll_content.setStyleSheet("background-color: #ffffff;")
         self.waterfall_layout = QVBoxLayout(self.scroll_content)
         self.waterfall_layout.setContentsMargins(24, 20, 24, 20)
         self.waterfall_layout.setSpacing(18)
@@ -121,48 +221,49 @@ class FontPanel(BaseViewerPanel):
 
         self.scroll_area.setWidget(self.scroll_content)
         layout.addWidget(self.scroll_area, 1)
+        self._apply_theme()
 
     def _build_waterfall_widgets(self) -> None:
         # Standard Alphabet Card
-        alpha_card = QFrame(self.scroll_content)
-        alpha_card.setStyleSheet("background-color: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 12px;")
-        ac_layout = QVBoxLayout(alpha_card)
+        self.alpha_card = QFrame(self.scroll_content)
+        self.alpha_card.setObjectName("FontAlphaCard")
+        ac_layout = QVBoxLayout(self.alpha_card)
         ac_layout.setContentsMargins(12, 10, 12, 10)
         ac_layout.setSpacing(6)
 
-        self.ac_title = QLabel(tr("GLYPH OVERVIEW"), alpha_card)
-        self.ac_title.setStyleSheet("font-size: 11px; font-weight: 700; color: #57606a; letter-spacing: 0.5px;")
+        self.ac_title = QLabel(tr("GLYPH OVERVIEW"), self.alpha_card)
         ac_layout.addWidget(self.ac_title)
 
-        self.alpha_upper = QLabel("ABCDEFGHIJKLMNOPQRSTUVWXYZ", alpha_card)
-        self.alpha_lower = QLabel("abcdefghijklmnopqrstuvwxyz", alpha_card)
-        self.alpha_num = QLabel("0123456789 !@#$%^&*()_+-=[]{}|;':\",./<>?", alpha_card)
+        self.alpha_upper = QLabel("ABCDEFGHIJKLMNOPQRSTUVWXYZ", self.alpha_card)
+        self.alpha_lower = QLabel("abcdefghijklmnopqrstuvwxyz", self.alpha_card)
+        self.alpha_num = QLabel("0123456789 !@#$%^&*()_+-=[]{}|;':\",./<>?", self.alpha_card)
 
         for lbl in (self.alpha_upper, self.alpha_lower, self.alpha_num):
-            lbl.setStyleSheet("color: #24292e;")
             ac_layout.addWidget(lbl)
 
-        self.waterfall_layout.addWidget(alpha_card)
+        self.waterfall_layout.addWidget(self.alpha_card)
 
         # Waterfall sizes
         self._waterfall_labels.clear()
+        self._waterfall_rows.clear()
+        self._waterfall_tags.clear()
         for size in WATERFALL_SIZES:
             row_frame = QFrame(self.scroll_content)
-            row_frame.setStyleSheet("border-bottom: 1px solid #f0f2f4; padding-bottom: 8px;")
+            row_frame.setObjectName("FontWaterfallRow")
             r_layout = QVBoxLayout(row_frame)
             r_layout.setContentsMargins(0, 4, 0, 4)
             r_layout.setSpacing(4)
 
             tag_lbl = QLabel(f"{size} pt", row_frame)
-            tag_lbl.setStyleSheet("color: #8c959f; font-size: 11px; font-weight: 600;")
             r_layout.addWidget(tag_lbl)
 
             text_lbl = QLabel(DEFAULT_PREVIEW_TEXT, row_frame)
             text_lbl.setWordWrap(True)
-            text_lbl.setStyleSheet("color: #1f2328;")
             r_layout.addWidget(text_lbl)
 
             self.waterfall_layout.addWidget(row_frame)
+            self._waterfall_rows.append(row_frame)
+            self._waterfall_tags.append(tag_lbl)
             self._waterfall_labels.append((size, text_lbl))
 
         self.waterfall_layout.addStretch(1)
@@ -170,6 +271,7 @@ class FontPanel(BaseViewerPanel):
     def _connect_signals(self) -> None:
         self.preview_input.textChanged.connect(self._update_preview_text)
         self.btn_reset_text.clicked.connect(lambda: self.preview_input.setText(DEFAULT_PREVIEW_TEXT))
+        self._connect_theme_signal()
 
     def _show_error(self, message: str) -> None:
         self.error_label.setText(message)
@@ -182,15 +284,26 @@ class FontPanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         self.cleanup()
+        self._connect_theme_signal()
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
             self._show_error(tr("Font file is empty or missing."))
             return
 
-        file_size = os.path.getsize(filepath)
+        if not stat.S_ISREG(st.st_mode):
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            return
+
+        if st.st_size == 0:
+            self._show_error(tr("Font file is empty or missing."))
+            return
+
+        file_size = st.st_size
         ext = os.path.splitext(filepath)[1].upper().replace(".", "")
 
         font_id = QFontDatabase.addApplicationFont(filepath)
@@ -245,6 +358,7 @@ class FontPanel(BaseViewerPanel):
                 lbl.setFont(QFont(self._font_family, size))
 
     def cleanup(self) -> None:
+        self._disconnect_theme_signal()
         if self._font_id >= 0:
             try:
                 QFontDatabase.removeApplicationFont(self._font_id)

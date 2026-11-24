@@ -448,6 +448,28 @@ class UniversalViewerDialog(QMainWindow):
         self.stack.setCurrentWidget(panel)
         self._update_toolbar_for_panel(panel)
 
+    def _mount_panel(
+        self,
+        panel: BaseViewerPanel,
+        previous: Optional[QWidget] = None,
+    ) -> BaseViewerPanel:
+        """Retire *previous* cleanly, mount *panel* on the stack, and sync toolbar state."""
+        if previous is not None and previous is not panel:
+            if hasattr(previous, "cleanup"):
+                try:
+                    previous.cleanup()
+                except Exception:
+                    _log.exception("Error cleaning up panel %s", type(previous).__name__)
+            self.stack.removeWidget(previous)
+            previous.deleteLater()
+
+        panel.request_next_file.connect(self.navigate_next_file)
+        self.stack.addWidget(panel)
+        self.stack.setCurrentWidget(panel)
+        self._update_toolbar_for_panel(panel)
+        self._reset_panel_search_state(panel)
+        return panel
+
     def open_file(self, filepath: str) -> None:
         """Open a new file in the viewer, reusing or switching panels as appropriate."""
         self.filepath = os.path.abspath(filepath)
@@ -459,19 +481,10 @@ class UniversalViewerDialog(QMainWindow):
 
         if isinstance(current, needed_cls):
             panel = current
+            self._update_toolbar_for_panel(panel)
+            self._reset_panel_search_state(panel)
         else:
-            if isinstance(current, BaseViewerPanel):
-                current.cleanup()
-            if current is not None:
-                self.stack.removeWidget(current)
-                current.deleteLater()
-            panel = needed_cls(self)
-            panel.request_next_file.connect(self.navigate_next_file)
-            self.stack.addWidget(panel)
-            self.stack.setCurrentWidget(panel)
-
-        self._update_toolbar_for_panel(panel)
-        self._reset_panel_search_state(panel)
+            panel = self._mount_panel(needed_cls(self), previous=current)
 
         try:
             panel.load(self.filepath)
@@ -482,16 +495,7 @@ class UniversalViewerDialog(QMainWindow):
                 self.filepath,
             )
             if not isinstance(panel, TextPanel):
-                if isinstance(panel, BaseViewerPanel):
-                    panel.cleanup()
-                self.stack.removeWidget(panel)
-                panel.deleteLater()
-                fallback = TextPanel(self)
-                fallback.request_next_file.connect(self.navigate_next_file)
-                self.stack.addWidget(fallback)
-                self.stack.setCurrentWidget(fallback)
-                self._update_toolbar_for_panel(fallback)
-                self._reset_panel_search_state(fallback)
+                fallback = self._mount_panel(TextPanel(self), previous=panel)
                 fallback.load(self.filepath)
 
     def _reset_panel_search_state(self, panel: Optional[QWidget]) -> None:
@@ -539,10 +543,9 @@ class UniversalViewerDialog(QMainWindow):
                     type(panel).__name__,
                     self.filepath,
                 )
-                fallback = TextPanel(self)
-                self.stack.addWidget(fallback)
-                self.stack.setCurrentWidget(fallback)
-                fallback.load(self.filepath)
+                if not isinstance(panel, TextPanel):
+                    fallback = self._mount_panel(TextPanel(self), previous=panel)
+                    fallback.load(self.filepath)
 
         current = self.stack.currentWidget()
         if current:
@@ -595,13 +598,8 @@ class UniversalViewerDialog(QMainWindow):
         if hasattr(current, "toggle_hex_mode"):
             current.toggle_hex_mode(hex_mode)
         else:
-            text_panel = TextPanel(self)
-            text_panel.request_next_file.connect(self.navigate_next_file)
-            self.stack.addWidget(text_panel)
-            self.stack.setCurrentWidget(text_panel)
-            text_panel.load(self.filepath)
-            if hex_mode:
-                text_panel.toggle_hex_mode(True)
+            text_panel = self._mount_panel(TextPanel(self), previous=current)
+            text_panel.load(self.filepath, hex_mode=hex_mode)
             self._update_toolbar_for_panel(text_panel)
 
     def _toggle_word_wrap(self) -> None:

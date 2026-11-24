@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import codecs
 import csv
+import logging
 import os
 import re
+import stat
+import warnings
 import zipfile
 from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtCore import QAbstractTableModel, QEvent, QModelIndex, Qt, Signal
+from PySide6.QtGui import QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -23,9 +26,11 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
+_log = logging.getLogger(__name__)
 _NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
 
 
@@ -61,6 +66,8 @@ def sniff_encoding(sample: bytes, truncated: bool) -> str:
 class VirtualSpreadsheetModel(QAbstractTableModel):
     """Virtual table model with lazy incremental row loading via canFetchMore / fetchMore."""
 
+    load_error = Signal(str)
+
     def __init__(
         self,
         row_generator: Iterator[Sequence[Any]],
@@ -77,10 +84,26 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         self._has_more: bool = True
         self._peek: Optional[list[str]] = None
         self._fetching: bool = False
+        self.last_error: Optional[str] = None
 
         # The initial batch is built before any view observes the model.
         self._loaded_rows = self._read_next_batch()
         self._col_count = max(self._col_count, max(map(len, self._loaded_rows), default=0))
+
+    def _pull_next_row(self) -> Optional[list[str]]:
+        """Advance the iterator by one row, distinguishing normal EOF from errors."""
+        try:
+            raw = next(self._iterator)
+            return [str(c) if c is not None else "" for c in raw]
+        except StopIteration:
+            self._has_more = False
+            return None
+        except Exception as exc:
+            _log.warning("Spreadsheet iterator failed: %s", exc)
+            self._has_more = False
+            self.last_error = str(exc)
+            self.load_error.emit(str(exc))
+            return None
 
     def _read_next_batch(self) -> list[list[str]]:
         """Prepare a bounded batch without changing the model's public dimensions."""
@@ -93,22 +116,15 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
                 row = self._peek
                 self._peek = None
             else:
-                try:
-                    raw = next(self._iterator)
-                    row = [str(c) if c is not None else "" for c in raw]
-                except Exception:
-                    self._has_more = False
+                row = self._pull_next_row()
+                if row is None:
                     break
 
             rows.append(row)
 
         # Check if there's any remaining row to set _has_more accurately
         if self._has_more and self._peek is None:
-            try:
-                raw = next(self._iterator)
-                self._peek = [str(c) if c is not None else "" for c in raw]
-            except Exception:
-                self._has_more = False
+            self._peek = self._pull_next_row()
 
         return rows
 
@@ -209,12 +225,15 @@ class SpreadsheetPanel(BaseViewerPanel):
 
     SUPPORTED_EXTENSIONS = frozenset({".csv", ".tsv", ".xlsx", ".xls"})
     REQUIRED_PACKAGES = ["openpyxl"]
+    MAX_SEARCH_ROWS: int = 200_000
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.filepath: str = ""
         self._current_wb = None
         self._current_xls_book = None
+        self._updating_theme: bool = False
+        self._theme_connected: bool = False
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -223,13 +242,9 @@ class SpreadsheetPanel(BaseViewerPanel):
         # 1. Error / Notification banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("ErrorBanner")
-        self.error_banner.setStyleSheet(
-            "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }"
-        )
         banner_layout = QHBoxLayout(self.error_banner)
         banner_layout.setContentsMargins(8, 4, 8, 4)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #856404; font-weight: 500;")
         banner_layout.addWidget(self.error_label)
         banner_layout.addStretch()
         self.error_banner.hide()
@@ -247,22 +262,22 @@ class SpreadsheetPanel(BaseViewerPanel):
         layout.addWidget(self.table_view)
 
         # 3. Bottom Bar: Sheet Tabs and Status
-        bottom_bar = QWidget(self)
-        bottom_bar_layout = QHBoxLayout(bottom_bar)
+        self.bottom_bar = QWidget(self)
+        self.bottom_bar.setObjectName("SpreadsheetBottomBar")
+        bottom_bar_layout = QHBoxLayout(self.bottom_bar)
         bottom_bar_layout.setContentsMargins(4, 2, 4, 2)
         bottom_bar_layout.setSpacing(8)
 
-        self.tab_bar = QTabBar(bottom_bar)
+        self.tab_bar = QTabBar(self.bottom_bar)
         self.tab_bar.setDrawBase(False)
         self.tab_bar.currentChanged.connect(self._on_sheet_tab_changed)
         bottom_bar_layout.addWidget(self.tab_bar)
 
         bottom_bar_layout.addStretch()
-        self.status_label = QLabel(bottom_bar)
-        self.status_label.setStyleSheet("color: #666; font-size: 11px;")
+        self.status_label = QLabel(self.bottom_bar)
         bottom_bar_layout.addWidget(self.status_label)
 
-        layout.addWidget(bottom_bar)
+        layout.addWidget(self.bottom_bar)
 
         # 4. Search bar (Ctrl+F)
         self.search_bar = ViewerSearchBar(self)
@@ -277,6 +292,71 @@ class SpreadsheetPanel(BaseViewerPanel):
         self._copy_shortcut = QShortcut(QKeySequence.StandardKey.Copy, self.table_view)
         self._copy_shortcut.activated.connect(self.copy_selection_to_clipboard)
 
+        self._apply_theme()
+        self._connect_theme_signal()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        app = QApplication.instance()
+        if app is not None and app.palette().window().color().lightness() < 128:
+            return True
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _apply_theme(self) -> None:
+        """Apply theme-aware colors to error banner and bottom status bar."""
+        if self._updating_theme:
+            return
+        self._updating_theme = True
+        try:
+            dark = self._is_dark_theme()
+            if dark:
+                err_bg, err_border, err_fg = "#3b3016", "#6e5620", "#ffd666"
+                bar_bg, bar_border, status_fg = "#1e1e20", "#3a3d42", "#a7a7ad"
+            else:
+                err_bg, err_border, err_fg = "#fff3cd", "#ffeeba", "#856404"
+                bar_bg, bar_border, status_fg = "#fbfbfd", "#d0d7de", "#57606a"
+
+            self.error_banner.setStyleSheet(
+                f"QFrame#ErrorBanner {{ background-color: {err_bg}; border-bottom: 1px solid {err_border}; padding: 4px; }}"
+            )
+            self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
+            self.bottom_bar.setStyleSheet(
+                f"QWidget#SpreadsheetBottomBar {{ background-color: {bar_bg}; border-top: 1px solid {bar_border}; }}"
+            )
+            self.status_label.setStyleSheet(f"color: {status_fg}; font-size: 11px; background: transparent;")
+        finally:
+            self._updating_theme = False
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
+
+    def closeEvent(self, event) -> None:
+        self._disconnect_theme_signal()
+        super().closeEvent(event)
+
     def _clear_tabs(self) -> None:
         while self.tab_bar.count() > 0:
             self.tab_bar.removeTab(0)
@@ -285,10 +365,21 @@ class SpreadsheetPanel(BaseViewerPanel):
         """Load tabular data from the given file."""
         self.filepath = filepath
         self.cleanup()
+        self._connect_theme_signal()
         self._is_loaded = True
         self.error_banner.hide()
         self._clear_tabs()
         self.status_label.setText("")
+
+        if os.path.lexists(filepath):
+            try:
+                st = os.stat(filepath)
+                if not stat.S_ISREG(st.st_mode):
+                    self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+                    self._load_empty_model()
+                    return
+            except OSError:
+                pass
 
         ext = os.path.splitext(filepath)[1].lower()
         try:
@@ -320,6 +411,10 @@ class SpreadsheetPanel(BaseViewerPanel):
         elif w > 600:
             self.table_view.setColumnWidth(logical_index, 600)
 
+    def _on_model_load_error(self, message: str) -> None:
+        """Surface unexpected iterator failures from VirtualSpreadsheetModel."""
+        self._show_error(safe_tr("Error loading spreadsheet: %s", message))
+
     def _set_model(self, model: Optional[VirtualSpreadsheetModel]) -> None:
         """Replace the view's model and release this panel's retired resources."""
         old_model = self.table_view.model()
@@ -335,6 +430,11 @@ class SpreadsheetPanel(BaseViewerPanel):
             # Models created by this panel are not shared with other views.
             old_model.close()
             old_model.deleteLater()
+
+        if isinstance(model, VirtualSpreadsheetModel):
+            model.load_error.connect(self._on_model_load_error)
+            if model.last_error:
+                self._on_model_load_error(model.last_error)
 
         sel_model = self.table_view.selectionModel()
         if sel_model:
@@ -563,13 +663,24 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.setFocus()
 
     def _find_cell(self, text: str, forward: bool = True) -> None:
-        """Locate and select matching cells in the loaded model."""
+        """Locate and select matching cells across loaded and lazily buffered rows."""
         if not text:
             self.search_bar.set_match_info(0, 0)
             return
 
         model = self.table_view.model()
-        if not isinstance(model, VirtualSpreadsheetModel) or not model._loaded_rows:
+        if not isinstance(model, VirtualSpreadsheetModel):
+            self.search_bar.set_match_info(0, 0)
+            return
+
+        # Fetch remaining unloaded rows so search does not miss cells beyond the initial batch.
+        before_rows = model.rowCount()
+        while model.canFetchMore() and model.rowCount() < self.MAX_SEARCH_ROWS:
+            model.fetchMore()
+        if model.rowCount() != before_rows:
+            self._update_status(model)
+
+        if not model._loaded_rows:
             self.search_bar.set_match_info(0, 0)
             return
 
@@ -615,6 +726,7 @@ class SpreadsheetPanel(BaseViewerPanel):
         self.table_view.scrollTo(idx)
 
     def cleanup(self) -> None:
+        self._disconnect_theme_signal()
         # Close the row iterator before closing the workbook it reads from.
         self._set_model(None)
         if self._current_wb:
@@ -631,4 +743,5 @@ class SpreadsheetPanel(BaseViewerPanel):
             self._current_xls_book = None
 
     def retranslate_ui(self) -> None:
+        self.search_bar.retranslate_ui()
         self._update_status()

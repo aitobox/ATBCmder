@@ -4,12 +4,14 @@ from __future__ import annotations
 import logging
 import os
 import sqlite3
+import stat
 import threading
 import urllib.request
+import warnings
 from typing import Any, Iterator, Optional, Sequence
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal
-from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtCore import QEvent, QObject, QRunnable, QThreadPool, Qt, Signal
+from PySide6.QtGui import QAction, QFontDatabase, QKeySequence, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -29,6 +31,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 from .spreadsheet_panel import VirtualSpreadsheetModel
@@ -126,6 +129,41 @@ def _object_item_text(obj_type: str, name: str, count: int) -> str:
     return f"{type_tag} {name}{count_str}"
 
 
+def _iter_search_cells(
+    rows: int,
+    cols: int,
+    start_row: int,
+    start_col: int,
+    forward: bool,
+) -> Iterator[tuple[int, int]]:
+    """Lazily yield ``(row, col)`` cell coordinates in wrap-around search order."""
+    if rows <= 0 or cols <= 0:
+        return
+
+    if forward:
+        for c in range(max(0, start_col + 1), cols):
+            yield (start_row, c)
+        for r in range(start_row + 1, rows):
+            for c in range(cols):
+                yield (r, c)
+        for r in range(start_row):
+            for c in range(cols):
+                yield (r, c)
+        for c in range(0, min(max(0, start_col + 1), cols)):
+            yield (start_row, c)
+    else:
+        for c in range(start_col - 1, -1, -1):
+            yield (start_row, c)
+        for r in range(start_row - 1, -1, -1):
+            for c in range(cols - 1, -1, -1):
+                yield (r, c)
+        for r in range(rows - 1, start_row, -1):
+            for c in range(cols - 1, -1, -1):
+                yield (r, c)
+        for c in range(cols - 1, max(-1, start_col - 1), -1):
+            yield (start_row, c)
+
+
 class SqlitePanel(BaseViewerPanel):
     """Panel providing structured schema and data view for SQLite database files."""
 
@@ -138,12 +176,75 @@ class SqlitePanel(BaseViewerPanel):
         self._conn: Optional[sqlite3.Connection] = None
         self._active_cursor: Optional[sqlite3.Cursor] = None
         self._current_table: Optional[str] = None
+        self._no_data_state: bool = False
         self._all_objects: list[tuple[str, str, int, str]] = []  # (type, name, row_count, ddl)
         self._count_generation = 0
         self._count_job: Optional[_RowCountRunnable] = None
+        self._updating_theme: bool = False
+        self._theme_connected: bool = False
 
         self._setup_ui()
         self._connect_signals()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        app = QApplication.instance()
+        if app is not None and app.palette().window().color().lightness() < 128:
+            return True
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _apply_theme(self) -> None:
+        """Apply theme-aware colors to error banner and secondary labels."""
+        if self._updating_theme:
+            return
+        self._updating_theme = True
+        try:
+            dark = self._is_dark_theme()
+            if dark:
+                err_bg, err_border, err_fg = "#3b1d20", "#7f2f35", "#ffb4ab"
+                secondary_fg = "#a7a7ad"
+            else:
+                err_bg, err_border, err_fg = "#ffebe9", "#ff8182", "#cf222e"
+                secondary_fg = "#57606a"
+
+            self.error_banner.setStyleSheet(
+                f"QFrame#SqliteErrorBanner {{ background-color: {err_bg}; border-bottom: 1px solid {err_border}; }}"
+            )
+            self.error_label.setStyleSheet(f"color: {err_fg}; font-weight: 500; background: transparent;")
+            self.left_header.setStyleSheet(f"font-weight: 600; color: {secondary_fg}; background: transparent;")
+            self.row_count_label.setStyleSheet(f"color: {secondary_fg}; font-size: 12px; background: transparent;")
+        finally:
+            self._updating_theme = False
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
+
+    def closeEvent(self, event) -> None:
+        self._disconnect_theme_signal()
+        super().closeEvent(event)
 
     def _setup_ui(self) -> None:
         main_layout = QVBoxLayout(self)
@@ -153,11 +254,9 @@ class SqlitePanel(BaseViewerPanel):
         # 1. Error banner
         self.error_banner = QFrame(self)
         self.error_banner.setObjectName("SqliteErrorBanner")
-        self.error_banner.setStyleSheet("background-color: #ffebe9; border-bottom: 1px solid #ff8182;")
         eb_layout = QHBoxLayout(self.error_banner)
         eb_layout.setContentsMargins(12, 6, 12, 6)
         self.error_label = QLabel(self.error_banner)
-        self.error_label.setStyleSheet("color: #cf222e; font-weight: 500;")
         eb_layout.addWidget(self.error_label)
         self.error_banner.hide()
         main_layout.addWidget(self.error_banner)
@@ -174,7 +273,6 @@ class SqlitePanel(BaseViewerPanel):
         left_layout.setSpacing(6)
 
         self.left_header = QLabel(tr("Tables & Views"), left_widget)
-        self.left_header.setStyleSheet("font-weight: 600; color: #57606a;")
         left_layout.addWidget(self.left_header)
 
         self.filter_edit = QLineEdit(left_widget)
@@ -202,7 +300,6 @@ class SqlitePanel(BaseViewerPanel):
         top_bar.addWidget(self.table_title_label)
 
         self.row_count_label = QLabel("", right_widget)
-        self.row_count_label.setStyleSheet("color: #57606a; font-size: 12px;")
         top_bar.addWidget(self.row_count_label)
         top_bar.addStretch(1)
 
@@ -244,6 +341,7 @@ class SqlitePanel(BaseViewerPanel):
         self.search_bar = ViewerSearchBar(self)
         self.search_bar.hide()
         main_layout.addWidget(self.search_bar)
+        self._apply_theme()
 
     def _connect_signals(self) -> None:
         self.filter_edit.textChanged.connect(self._apply_table_filter)
@@ -263,6 +361,7 @@ class SqlitePanel(BaseViewerPanel):
         # Keyboard shortcuts
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
         QShortcut(QKeySequence.StandardKey.Copy, self.table_view, self.copy_selection_to_clipboard)
+        self._connect_theme_signal()
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -281,45 +380,24 @@ class SqlitePanel(BaseViewerPanel):
             self.search_bar.set_match_info(0, 0)
             return
 
-        current_idx = self.table_view.currentIndex()
-        start_row = current_idx.row() if current_idx.isValid() else 0
-        start_col = current_idx.column() if current_idx.isValid() else 0
-
         rows = model.rowCount()
         cols = model.columnCount()
         if rows == 0 or cols == 0:
             self.search_bar.set_match_info(0, 0)
             return
 
+        current_idx = self.table_view.currentIndex()
+        if current_idx.isValid():
+            start_row = max(0, min(current_idx.row(), rows - 1))
+            start_col = max(0, min(current_idx.column(), cols - 1))
+        else:
+            start_row = 0
+            start_col = -1 if forward else 0
+
         query = text.lower()
         found = False
 
-        if forward:
-            indices = [
-                (r, c)
-                for r in range(rows)
-                for c in range(cols)
-                if (r > start_row) or (r == start_row and c > start_col)
-            ] + [
-                (r, c)
-                for r in range(start_row + 1)
-                for c in range(cols)
-                if (r < start_row) or (r == start_row and c <= start_col)
-            ]
-        else:
-            indices = [
-                (r, c)
-                for r in range(rows - 1, -1, -1)
-                for c in range(cols - 1, -1, -1)
-                if (r < start_row) or (r == start_row and c < start_col)
-            ] + [
-                (r, c)
-                for r in range(rows - 1, start_row - 1, -1)
-                for c in range(cols - 1, -1, -1)
-                if (r > start_row) or (r == start_row and c >= start_col)
-            ]
-
-        for r, c in indices:
+        for r, c in _iter_search_cells(rows, cols, start_row, start_col, forward):
             val = str(model.data(model.index(r, c), Qt.ItemDataRole.DisplayRole) or "").lower()
             if query in val:
                 idx = model.index(r, c)
@@ -422,6 +500,7 @@ class SqlitePanel(BaseViewerPanel):
 
     def load(self, filepath: str) -> None:
         self._release_data_source()
+        self._connect_theme_signal()
         self.filepath = filepath
         self._is_loaded = True
         self.error_banner.hide()
@@ -429,8 +508,21 @@ class SqlitePanel(BaseViewerPanel):
         self.ddl_edit.clear()
         self._all_objects.clear()
         self._current_table = None
+        self._no_data_state = False
 
-        if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
+        try:
+            st = os.stat(filepath)
+        except OSError:
+            self._show_error(tr("Database file is empty or missing."))
+            self._load_empty_table()
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self._show_error(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            self._load_empty_table()
+            return
+
+        if st.st_size == 0:
             self._show_error(tr("Database file is empty or missing."))
             self._load_empty_table()
             return
@@ -548,6 +640,7 @@ class SqlitePanel(BaseViewerPanel):
         if not self._conn or not table_name:
             return
 
+        self._no_data_state = False
         self._current_table = table_name
 
         obj_meta = next((m for m in self._all_objects if m[1] == table_name), None)
@@ -613,6 +706,7 @@ class SqlitePanel(BaseViewerPanel):
         model = VirtualSpreadsheetModel(empty_gen(), batch_size=50, headers=[], parent=self)
         self._set_model(model)
         self._close_active_cursor()
+        self._no_data_state = True
         self.table_title_label.setText(tr("No Data"))
         self.row_count_label.setText("")
 
@@ -653,9 +747,11 @@ class SqlitePanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         """Close readers and release all rows before resetting the panel UI."""
+        self._disconnect_theme_signal()
         self._release_data_source()
         self._all_objects.clear()
         self._current_table = None
+        self._no_data_state = False
         self.table_list.clear()
         self.ddl_edit.clear()
         self.filter_edit.clear()
@@ -665,8 +761,15 @@ class SqlitePanel(BaseViewerPanel):
     def retranslate_ui(self) -> None:
         self.left_header.setText(tr("Tables & Views"))
         self.filter_edit.setPlaceholderText(tr("Filter tables..."))
+        self.ddl_edit.setPlaceholderText(tr("Schema definition (DDL) will appear here."))
+        self.search_bar.retranslate_ui()
         if self._current_table is None:
-            self.table_title_label.setText(tr("No Table Selected"))
+            self.table_title_label.setText(tr("No Data") if self._no_data_state else tr("No Table Selected"))
+            self.row_count_label.setText("")
+        else:
+            obj_meta = next((m for m in self._all_objects if m[1] == self._current_table), None)
+            row_count = obj_meta[2] if obj_meta else ROW_COUNT_UNKNOWN
+            self._set_row_count_label(row_count)
         if self.btn_toggle_ddl.isChecked():
             self.btn_toggle_ddl.setText(tr("Hide Schema DDL"))
         else:

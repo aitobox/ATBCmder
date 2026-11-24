@@ -2,15 +2,19 @@
 from __future__ import annotations
 
 import html
+import io
 import logging
 import os
 import re
+import stat
 import sys
-from typing import Any, Optional
+import warnings
+from typing import Any, BinaryIO, Optional
 
-from PySide6.QtCore import QUrl, Qt
-from PySide6.QtGui import QFontDatabase, QKeySequence, QShortcut, QTextDocument
+from PySide6.QtCore import QEvent, QUrl, Qt
+from PySide6.QtGui import QFontDatabase, QKeySequence, QPalette, QShortcut, QTextDocument
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -27,118 +31,185 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
 _log = logging.getLogger(__name__)
 
-_MARKDOWN_CSS = """
+
+class _SpecialFileError(OSError):
+    """Raised when a path resolves to a non-regular file."""
+
+
+def _open_regular_binary(filepath: str) -> BinaryIO:
+    """Open *filepath* for binary reading while guarding against blocking on special files."""
+    if open is not io.open:
+        return open(filepath, "rb")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(filepath, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise _SpecialFileError(filepath)
+        if hasattr(os, "set_blocking"):
+            os.set_blocking(fd, True)
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def _build_markdown_css(is_dark: bool) -> str:
+    """Build theme-aware stylesheet for rendered Markdown preview."""
+    if is_dark:
+        body_fg = "#e6edf3"
+        body_bg = "#161b22"
+        card_bg = "#1c222b"
+        card_border = "#30363d"
+        heading_fg = "#f0f6fc"
+        code_bg = "#262c36"
+        code_border = "#3d444d"
+        row_even_bg = "#21262e"
+        quote_fg = "#9da7b3"
+        quote_bg = "#21262e"
+        quote_border = "#3d4b60"
+        link_fg = "#58a6ff"
+    else:
+        body_fg = "#24292e"
+        body_bg = "#f6f8fa"
+        card_bg = "#ffffff"
+        card_border = "#d0d7de"
+        heading_fg = "#1f2328"
+        code_bg = "#f6f8fa"
+        code_border = "#eaecef"
+        row_even_bg = "#fcfcfc"
+        quote_fg = "#57606a"
+        quote_bg = "#f6f8fa"
+        quote_border = "#d0d7de"
+        link_fg = "#0969da"
+
+    return f"""
 <style>
-body {
+body {{
     font-size: 14px;
     line-height: 1.6;
-    color: #24292e;
-    background-color: #f6f8fa;
+    color: {body_fg};
+    background-color: {body_bg};
     padding: 24px;
     margin: 0;
-}
-.markdown-body {
-    background-color: #ffffff;
-    border: 1px solid #d0d7de;
+}}
+.markdown-body {{
+    background-color: {card_bg};
+    color: {body_fg};
+    border: 1px solid {card_border};
     border-radius: 8px;
     padding: 32px 40px;
     margin: 0 auto;
     max-width: 880px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-}
-h1, h2, h3, h4, h5, h6 {
-    color: #1f2328;
+}}
+h1, h2, h3, h4, h5, h6 {{
+    color: {heading_fg};
     margin-top: 24px;
     margin-bottom: 14px;
     font-weight: 600;
-}
-h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; }
-h2 { font-size: 1.5em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; }
-h3 { font-size: 1.25em; }
-h4 { font-size: 1em; }
-p {
+}}
+h1 {{ font-size: 2em; border-bottom: 1px solid {card_border}; padding-bottom: 0.3em; }}
+h2 {{ font-size: 1.5em; border-bottom: 1px solid {card_border}; padding-bottom: 0.3em; }}
+h3 {{ font-size: 1.25em; }}
+h4 {{ font-size: 1em; }}
+p {{
     margin-top: 0;
     margin-bottom: 16px;
-}
-code {
+}}
+code {{
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 0.9em;
-    background-color: #f6f8fa;
+    color: {body_fg};
+    background-color: {code_bg};
     padding: 2px 6px;
     border-radius: 4px;
-    border: 1px solid #eaecef;
-}
-pre {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
+    border: 1px solid {code_border};
+}}
+pre {{
+    background-color: {code_bg};
+    color: {body_fg};
+    border: 1px solid {card_border};
     border-radius: 6px;
     padding: 16px;
     overflow: auto;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
-}
-pre code {
+}}
+pre code {{
     background: transparent;
+    color: {body_fg};
     padding: 0;
     border: 0;
-}
-ul, ol {
+}}
+ul, ol {{
     margin-top: 0;
     margin-bottom: 16px;
     padding-left: 2em;
-}
-li {
+}}
+li {{
     margin-bottom: 4px;
-}
-table {
+}}
+table {{
     border-collapse: collapse;
     width: 100%;
     margin-top: 12px;
     margin-bottom: 16px;
-}
-th, td {
-    border: 1px solid #d0d7de;
+}}
+th, td {{
+    border: 1px solid {card_border};
+    color: {body_fg};
     padding: 8px 12px;
     text-align: left;
-}
-th {
-    background-color: #f6f8fa;
+}}
+th {{
+    background-color: {code_bg};
+    color: {heading_fg};
     font-weight: 600;
-}
-tr:nth-child(even) td {
-    background-color: #fcfcfc;
-}
-blockquote {
-    border-left: 4px solid #d0d7de;
+}}
+tr:nth-child(even) td {{
+    background-color: {row_even_bg};
+}}
+blockquote {{
+    border-left: 4px solid {quote_border};
     padding: 4px 16px;
-    color: #57606a;
+    color: {quote_fg};
     margin: 16px 0;
-    background-color: #f6f8fa;
-}
-hr {
+    background-color: {quote_bg};
+}}
+hr {{
     border: 0;
     height: 1px;
-    background-color: #d0d7de;
+    background-color: {card_border};
     margin: 24px 0;
-}
-img {
+}}
+img {{
     max-width: 100%;
     height: auto;
     border-radius: 4px;
-}
-a {
-    color: #0969da;
+}}
+a {{
+    color: {link_fg};
     text-decoration: none;
-}
+}}
 </style>
 """
+
+
+_MARKDOWN_CSS = _build_markdown_css(False)
+
+
+def _mode_button_text(preview_mode: bool) -> str:
+    """Return platform-aware toggle button label for preview/source mode."""
+    if preview_mode:
+        return tr("Source (⌘⇧V)") if sys.platform == "darwin" else tr("Source (Ctrl+Shift+V)")
+    return tr("Preview (⌘⇧V)") if sys.platform == "darwin" else tr("Preview (Ctrl+Shift+V)")
 
 
 class MarkdownPanel(BaseViewerPanel):
@@ -154,12 +225,110 @@ class MarkdownPanel(BaseViewerPanel):
         self.setObjectName("MarkdownPanel")
 
         self._raw_content: str = ""
+        self._raw_html_body: str = ""
         self._rendered_html: str = ""
         self._is_preview_mode: bool = True
         self._outline_items: list[QTreeWidgetItem] = []
+        self._stats_info: Optional[tuple[int, int, int]] = None
+        self._updating_theme: bool = False
+        self._theme_connected: bool = False
 
         self._setup_ui()
         self._connect_signals()
+
+    def _is_dark_theme(self) -> bool:
+        if ThemeManager.instance().is_dark():
+            return True
+        app = QApplication.instance()
+        if app is not None and app.palette().window().color().lightness() < 128:
+            return True
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _apply_theme(self) -> None:
+        """Apply paired theme foreground/background colors across toolbar, outline, and preview."""
+        if self._updating_theme:
+            return
+        self._updating_theme = True
+        try:
+            dark = self._is_dark_theme()
+            if dark:
+                bar_bg, bar_border, bar_fg = "#25272b", "#3a3d42", "#f2f2f7"
+                secondary_fg = "#a7a7ad"
+                outline_bg, outline_border = "#1e2228", "#3a3d42"
+                tree_bg, tree_alt, tree_fg, tree_border = "#1c222b", "#202733", "#f2f2f7", "#3d4b60"
+                sel_bg, sel_fg = "#006bd6", "#ffffff"
+                browser_bg, browser_fg = "#161b22", "#e6edf3"
+            else:
+                bar_bg, bar_border, bar_fg = "#f6f8fa", "#d0d7de", "#24292e"
+                secondary_fg = "#57606a"
+                outline_bg, outline_border = "#f6f8fa", "#d0d7de"
+                tree_bg, tree_alt, tree_fg, tree_border = "#ffffff", "#f6f8fa", "#24292e", "#d0d7de"
+                sel_bg, sel_fg = "#0969da", "#ffffff"
+                browser_bg, browser_fg = "#f6f8fa", "#24292e"
+
+            self.top_bar.setStyleSheet(
+                f"QFrame#MarkdownTopBar {{ background-color: {bar_bg}; color: {bar_fg}; border-bottom: 1px solid {bar_border}; }}"
+            )
+            self.info_label.setStyleSheet(
+                f"color: {secondary_fg}; font-size: 12px; font-weight: 500; background: transparent;"
+            )
+            self.outline_frame.setStyleSheet(
+                f"QFrame#MarkdownOutlineFrame {{ background-color: {outline_bg}; color: {bar_fg}; border-right: 1px solid {outline_border}; }}"
+            )
+            self.outline_tree.setStyleSheet(
+                f"QTreeWidget {{ background-color: {tree_bg}; color: {tree_fg}; "
+                f"alternate-background-color: {tree_alt}; border: 1px solid {tree_border}; border-radius: 4px; }} "
+                f"QTreeWidget::item {{ padding: 3px 0; color: {tree_fg}; }} "
+                f"QTreeWidget::item:selected {{ background-color: {sel_bg}; color: {sel_fg}; }}"
+            )
+            self.empty_outline_lbl.setStyleSheet(
+                f"color: {secondary_fg}; font-size: 12px; padding: 20px 0; background: transparent;"
+            )
+            self.browser.setStyleSheet(
+                f"QTextBrowser {{ background-color: {browser_bg}; color: {browser_fg}; border: none; }}"
+            )
+            if self._raw_html_body:
+                sb = self.browser.verticalScrollBar()
+                scroll_val = sb.value()
+                css = _build_markdown_css(dark)
+                full_html = (
+                    f"<html><head>{css}</head>"
+                    f"<body><div class=\"markdown-body\">{self._raw_html_body}</div></body></html>"
+                )
+                self._rendered_html = full_html
+                self.browser.setHtml(full_html)
+                sb.setValue(scroll_val)
+        finally:
+            self._updating_theme = False
+
+    def _connect_theme_signal(self) -> None:
+        if self._theme_connected:
+            return
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
+
+    def _disconnect_theme_signal(self) -> None:
+        if not self._theme_connected:
+            return
+        self._theme_connected = False
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+
+    def _on_theme_changed(self, _theme: str = "") -> None:
+        self._apply_theme()
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self._apply_theme()
+
+    def closeEvent(self, event) -> None:
+        self._disconnect_theme_signal()
+        super().closeEvent(event)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -167,31 +336,29 @@ class MarkdownPanel(BaseViewerPanel):
         layout.setSpacing(0)
 
         # 1. Top toolbar / status bar
-        top_bar = QFrame(self)
-        top_bar.setStyleSheet("background-color: #f6f8fa; border-bottom: 1px solid #d0d7de;")
-        tb_layout = QHBoxLayout(top_bar)
+        self.top_bar = QFrame(self)
+        self.top_bar.setObjectName("MarkdownTopBar")
+        tb_layout = QHBoxLayout(self.top_bar)
         tb_layout.setContentsMargins(8, 4, 12, 4)
         tb_layout.setSpacing(8)
 
         outline_text = tr("Outline (⌥O)") if sys.platform == "darwin" else tr("Outline (Alt+O)")
         outline_tip = tr("Toggle Document Outline Sidebar (⌥O)") if sys.platform == "darwin" else tr("Toggle Document Outline Sidebar (Alt+O)")
-        self.btn_toggle_outline = QPushButton(outline_text, top_bar)
+        self.btn_toggle_outline = QPushButton(outline_text, self.top_bar)
         self.btn_toggle_outline.setCheckable(True)
         self.btn_toggle_outline.setChecked(True)
         self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(outline_tip))
         tb_layout.addWidget(self.btn_toggle_outline)
 
-        self.info_label = QLabel("", top_bar)
-        self.info_label.setStyleSheet("color: #57606a; font-size: 12px; font-weight: 500;")
+        self.info_label = QLabel("", self.top_bar)
         tb_layout.addWidget(self.info_label)
         tb_layout.addStretch(1)
 
-        mode_text = tr("Source (⌘⇧V)") if sys.platform == "darwin" else tr("Source (Ctrl+Shift+V)")
-        self.btn_toggle_mode = QPushButton(mode_text, top_bar)
+        self.btn_toggle_mode = QPushButton(_mode_button_text(True), self.top_bar)
         self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
         tb_layout.addWidget(self.btn_toggle_mode)
 
-        layout.addWidget(top_bar)
+        layout.addWidget(self.top_bar)
 
         # 2. Main Horizontal Splitter (Outline Sidebar | Content Area)
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
@@ -200,7 +367,7 @@ class MarkdownPanel(BaseViewerPanel):
 
         # Left: Outline Sidebar Frame
         self.outline_frame = QFrame(self.splitter)
-        self.outline_frame.setStyleSheet("background-color: #f6f8fa; border-right: 1px solid #d0d7de;")
+        self.outline_frame.setObjectName("MarkdownOutlineFrame")
         outline_layout = QVBoxLayout(self.outline_frame)
         outline_layout.setContentsMargins(6, 6, 6, 6)
         outline_layout.setSpacing(6)
@@ -217,17 +384,11 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_tree.setAlternatingRowColors(True)
         self.outline_tree.setAnimated(True)
         self.outline_tree.setIndentation(14)
-        self.outline_tree.setStyleSheet(
-            "QTreeWidget { background: #ffffff; border: 1px solid #d0d7de; border-radius: 4px; } "
-            "QTreeWidget::item { padding: 3px 0; } "
-            "QTreeWidget::item:selected { background-color: #0969da; color: white; }"
-        )
         outline_layout.addWidget(self.outline_tree, 1)
 
         # Empty outline state label
         self.empty_outline_lbl = QLabel(tr("(No outline headings)"), self.outline_frame)
         self.empty_outline_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.empty_outline_lbl.setStyleSheet("color: #8c959f; font-size: 12px; padding: 20px 0;")
         self.empty_outline_lbl.hide()
         outline_layout.addWidget(self.empty_outline_lbl)
 
@@ -264,6 +425,7 @@ class MarkdownPanel(BaseViewerPanel):
 
         self.splitter.addWidget(content_widget)
         self.splitter.setSizes([220, 780])
+        self._apply_theme()
 
     def _connect_signals(self) -> None:
         self.btn_toggle_outline.toggled.connect(self._on_toggle_outline)
@@ -285,16 +447,33 @@ class MarkdownPanel(BaseViewerPanel):
         QShortcut(QKeySequence("Alt+O"), self, self._toggle_outline_shortcut)
         QShortcut(QKeySequence("Ctrl+Shift+V"), self, self._toggle_mode)
         QShortcut(QKeySequence.StandardKey.Find, self, self.show_search_bar)
+        self._connect_theme_signal()
 
     def _on_browser_anchor_clicked(self, url: QUrl) -> None:
         scheme = url.scheme().lower()
         if scheme in ("http", "https", "mailto"):
             from PySide6.QtGui import QDesktopServices
             QDesktopServices.openUrl(url)
-        elif url.fragment():
-            self.browser.scrollToAnchor(url.fragment())
-        elif scheme == "file" or not scheme:
-            local_path = url.toLocalFile() if scheme == "file" else url.toString()
+            return
+
+        if url.fragment():
+            url_path = url.toLocalFile() if scheme == "file" else url.path()
+            same_doc = not url_path or (
+                self.filepath and os.path.abspath(url_path) == os.path.abspath(self.filepath)
+            )
+            if same_doc:
+                self.browser.scrollToAnchor(url.fragment())
+                return
+
+        if scheme == "file" or not scheme:
+            raw_path = url.toLocalFile() if scheme == "file" else (url.path() or url.toString())
+            if not raw_path:
+                return
+            if not os.path.isabs(raw_path) and self.filepath:
+                base_dir = os.path.dirname(os.path.abspath(self.filepath))
+                local_path = os.path.normpath(os.path.join(base_dir, raw_path))
+            else:
+                local_path = raw_path
             if os.path.exists(local_path):
                 from PySide6.QtGui import QDesktopServices
                 QDesktopServices.openUrl(QUrl.fromLocalFile(local_path))
@@ -384,12 +563,8 @@ class MarkdownPanel(BaseViewerPanel):
 
     def _toggle_mode(self) -> None:
         self._is_preview_mode = not self._is_preview_mode
-        if self._is_preview_mode:
-            self.stack.setCurrentIndex(0)
-            self.btn_toggle_mode.setText(tr("Source (⌘⇧V)") if sys.platform == "darwin" else tr("Source (Ctrl+Shift+V)"))
-        else:
-            self.stack.setCurrentIndex(1)
-            self.btn_toggle_mode.setText(tr("Preview (⌘⇧V)") if sys.platform == "darwin" else tr("Preview (Ctrl+Shift+V)"))
+        self.stack.setCurrentIndex(0 if self._is_preview_mode else 1)
+        self.btn_toggle_mode.setText(_mode_button_text(self._is_preview_mode))
 
     def show_search_bar(self) -> None:
         self.search_bar.show_and_focus()
@@ -427,6 +602,7 @@ class MarkdownPanel(BaseViewerPanel):
             self.search_bar.set_match_info(0, 0)
 
     def load(self, filepath: str) -> None:
+        self._connect_theme_signal()
         self.filepath = filepath
         self._is_loaded = True
         self.browser.clear()
@@ -434,14 +610,33 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_tree.clear()
         self._outline_items.clear()
         self.outline_filter_edit.clear()
+        self._raw_content = ""
+        self._raw_html_body = ""
+        self._rendered_html = ""
+        self._stats_info = None
 
-        if not os.path.exists(filepath):
+        try:
+            st = os.stat(filepath)
+        except OSError:
             self.info_label.setText(tr("File does not exist."))
+            return
+
+        if not stat.S_ISREG(st.st_mode):
+            self.info_label.setText(safe_tr("Skipped special file '%s': not a regular file", filepath))
+            return
+
+        if st.st_size > self.MAX_RENDER_SIZE:
+            self.info_label.setText(
+                safe_tr(
+                    "Error rendering: %s",
+                    f"File size ({st.st_size} bytes) exceeds render limit ({self.MAX_RENDER_SIZE} bytes)",
+                )
+            )
             return
 
         try:
             from ...utils.encoding_utils import detect_text_encoding
-            with open(filepath, "rb") as f:
+            with _open_regular_binary(filepath) as f:
                 raw_bytes = f.read()
             codec, _ = detect_text_encoding(raw_bytes)
             content = raw_bytes.decode(codec, errors="replace")
@@ -461,8 +656,10 @@ class MarkdownPanel(BaseViewerPanel):
             except ImportError:
                 raw_html = f"<pre>{html.escape(content)}</pre>"
 
+            self._raw_html_body = raw_html
+            css = _build_markdown_css(self._is_dark_theme())
             full_html = (
-                f"<html><head>{_MARKDOWN_CSS}</head>"
+                f"<html><head>{css}</head>"
                 f"<body><div class=\"markdown-body\">{raw_html}</div></body></html>"
             )
             self._rendered_html = full_html
@@ -479,6 +676,7 @@ class MarkdownPanel(BaseViewerPanel):
             words = len(re.findall(r"\b\w+\b", content))
             lines = content.count("\n") + 1
             headings_count = len(self._outline_items)
+            self._stats_info = (lines, words, headings_count)
             self.info_label.setText(
                 safe_tr("%d lines, %d words, %d headings", lines, words, headings_count)
             )
@@ -486,8 +684,10 @@ class MarkdownPanel(BaseViewerPanel):
             # Default to preview
             self._is_preview_mode = True
             self.stack.setCurrentIndex(0)
-            self.btn_toggle_mode.setText(tr("Source (Ctrl+Shift+V)"))
+            self.btn_toggle_mode.setText(_mode_button_text(True))
 
+        except _SpecialFileError:
+            self.info_label.setText(safe_tr("Skipped special file '%s': not a regular file", filepath))
         except Exception as e:
             _log.warning("Failed to render Markdown file %s: %s", filepath, e)
             self.source_edit.setPlainText(self._raw_content)
@@ -524,6 +724,7 @@ class MarkdownPanel(BaseViewerPanel):
             self.empty_outline_lbl.show()
 
     def cleanup(self) -> None:
+        self._disconnect_theme_signal()
         self.search_bar.clear_search()
         self.search_bar.hide()
         self.outline_filter_edit.clear()
@@ -532,25 +733,24 @@ class MarkdownPanel(BaseViewerPanel):
         self.outline_tree.clear()
         self._outline_items.clear()
         self._raw_content = ""
+        self._raw_html_body = ""
         self._rendered_html = ""
+        self._stats_info = None
         self.info_label.setText("")
 
     def retranslate_ui(self) -> None:
         if sys.platform == "darwin":
             self.btn_toggle_outline.setText(tr("Outline (⌥O)"))
             self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (⌥O)")))
-            self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
-            self.empty_outline_lbl.setText(tr("(No outline headings)"))
-            if self._is_preview_mode:
-                self.btn_toggle_mode.setText(tr("Source (⌘⇧V)"))
-            else:
-                self.btn_toggle_mode.setText(tr("Preview (⌘⇧V)"))
         else:
             self.btn_toggle_outline.setText(tr("Outline (Alt+O)"))
             self.btn_toggle_outline.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Toggle Document Outline Sidebar (Alt+O)")))
-            self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
-            self.empty_outline_lbl.setText(tr("(No outline headings)"))
-            if self._is_preview_mode:
-                self.btn_toggle_mode.setText(tr("Source (Ctrl+Shift+V)"))
-            else:
-                self.btn_toggle_mode.setText(tr("Preview (Ctrl+Shift+V)"))
+        self.outline_filter_edit.setPlaceholderText(tr("Filter headings..."))
+        self.empty_outline_lbl.setText(tr("(No outline headings)"))
+        self.btn_toggle_mode.setText(_mode_button_text(self._is_preview_mode))
+        self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
+        self.search_bar.retranslate_ui()
+        if self._stats_info is not None:
+            self.info_label.setText(
+                safe_tr("%d lines, %d words, %d headings", *self._stats_info)
+            )

@@ -2,8 +2,9 @@ import logging
 import os
 import posixpath
 import shutil
-import time
+import stat
 import tempfile
+import time
 import uuid
 from PySide6.QtCore import Signal
 
@@ -37,12 +38,16 @@ class NetworkTransferWorker(BaseTransferWorker):
         move: bool = False,
         overwrite: bool = False,
         options: CopyOptions | None = None,
+        rename_to: str = "",
+        dest_may_be_file: bool = False,
     ) -> None:
         super().__init__()
         self._sources = sources
         self._dest_dir = dest_dir
         self._move = move
         self._overwrite = overwrite
+        self._rename_to = rename_to
+        self._dest_may_be_file = dest_may_be_file
         self._buffer_size = Config().get("operations", "copy_buffer_size", default=1048576)
 
         # Advanced copy options (same pattern as CopyMoveWorker).
@@ -321,7 +326,10 @@ class NetworkTransferWorker(BaseTransferWorker):
         def _mtime(path: str, vfs: BaseNetworkVFS | None) -> float | None:
             try:
                 if vfs is None:
-                    return os.path.getmtime(path)
+                    try:
+                        return os.path.getmtime(path)
+                    except OSError:
+                        return os.lstat(path).st_mtime
                 entry = vfs.stat(path)
                 return entry.mtime if entry and entry.mtime else None
             except Exception:
@@ -332,6 +340,78 @@ class NetworkTransferWorker(BaseTransferWorker):
         if src_mtime is None or dest_mtime is None:
             return True
         return src_mtime > dest_mtime
+
+    @staticmethod
+    def _is_valid_rename_name(name: str) -> bool:
+        return is_safe_remote_name(name) and "\\" not in name
+
+    @staticmethod
+    def _is_local_self_or_descendant(src_path: str, target_path: str) -> bool:
+        """True if *target_path* is *src_path* itself or lies inside it on local FS."""
+        src = os.path.normcase(os.path.realpath(src_path))
+        tgt = os.path.normcase(os.path.realpath(target_path))
+        try:
+            if os.path.commonpath([src, tgt]) == src:
+                return True
+        except ValueError:
+            return False
+        if os.path.exists(src_path):
+            cur = os.path.abspath(target_path)
+            while True:
+                if os.path.exists(cur):
+                    try:
+                        if os.path.samefile(src_path, cur):
+                            return True
+                    except OSError:
+                        pass
+                parent = os.path.dirname(cur)
+                if parent == cur:
+                    break
+                cur = parent
+        return False
+
+    def _resolve_dest_and_rename(
+        self,
+        dest_is_vfs: bool,
+        dest_vfs: BaseNetworkVFS | None,
+        dest_path: str,
+    ) -> tuple[str, str, bool]:
+        """Resolve effective target directory and optional single-source rename target."""
+        effective_rename_to = self._rename_to
+        if effective_rename_to:
+            if not self._is_valid_rename_name(effective_rename_to):
+                self._report_unsafe_name(self._dest_dir, effective_rename_to)
+                return dest_path, "", False
+            return dest_path, effective_rename_to, True
+
+        if self._dest_may_be_file and len(self._sources) == 1:
+            if dest_is_vfs:
+                stripped = dest_path.rstrip("/")
+                if stripped:
+                    try:
+                        dest_stat = dest_vfs.stat(dest_path) if dest_vfs else None
+                    except Exception:
+                        dest_stat = None
+                    if not (dest_stat and dest_stat.is_dir):
+                        parent = posixpath.dirname(stripped)
+                        leaf = posixpath.basename(stripped)
+                        if leaf and leaf not in (".", ".."):
+                            dest_path = parent or "/"
+                            effective_rename_to = leaf
+            else:
+                if not os.path.isdir(dest_path):
+                    stripped = dest_path.rstrip("/\\")
+                    parent = os.path.dirname(stripped)
+                    leaf = os.path.basename(stripped)
+                    if leaf and leaf not in (".", ".."):
+                        dest_path = parent or "."
+                        effective_rename_to = leaf
+
+        if effective_rename_to and not self._is_valid_rename_name(effective_rename_to):
+            self._report_unsafe_name(self._dest_dir, effective_rename_to)
+            return dest_path, "", False
+
+        return dest_path, effective_rename_to, True
 
     def run(self) -> None:
         self._paused = False
@@ -359,6 +439,16 @@ class NetworkTransferWorker(BaseTransferWorker):
             self.finished.emit(False, message)
             return
 
+        dest_path, effective_rename_to, dest_ok = self._resolve_dest_and_rename(
+            dest_is_vfs, dest_vfs, dest_path,
+        )
+        if not dest_ok:
+            msg = "\n".join(self._errors[:10])
+            self.finished.emit(False, msg)
+            return
+
+        rename_kwargs = {"rename_to": effective_rename_to} if (effective_rename_to and len(self._sources) == 1) else {}
+
         for src in self._sources:
             if self._check_pause_and_cancel():
                 self.finished.emit(False, "Cancelled")
@@ -374,13 +464,13 @@ class NetworkTransferWorker(BaseTransferWorker):
                     continue
 
                 if not src_is_vfs and not dest_is_vfs:
-                    self._transfer_local_to_local(src_path, dest_path)
+                    self._transfer_local_to_local(src_path, dest_path, **rename_kwargs)
                 elif src_is_vfs and not dest_is_vfs:
-                    self._transfer_vfs_to_local(src_vfs, src_path, dest_path)
+                    self._transfer_vfs_to_local(src_vfs, src_path, dest_path, **rename_kwargs)
                 elif not src_is_vfs and dest_is_vfs:
-                    self._transfer_local_to_vfs(src_path, dest_vfs, dest_path)
+                    self._transfer_local_to_vfs(src_path, dest_vfs, dest_path, **rename_kwargs)
                 else:
-                    self._transfer_vfs_to_vfs(src_vfs, src_path, dest_vfs, dest_path)
+                    self._transfer_vfs_to_vfs(src_vfs, src_path, dest_vfs, dest_path, **rename_kwargs)
                 action = "Move file" if self._move else "Copy file"
                 new_errors = self._errors[previous_error_count:]
                 if new_errors:
@@ -418,11 +508,13 @@ class NetworkTransferWorker(BaseTransferWorker):
             self.finished.emit(True, f"{op} {self._files_copied} item(s)")
 
     def _copy_file_chunked(self, src: str, dest: str) -> bool:
-        try:
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-        except OSError as e:
-            self._errors.append(f"Failed to create directory for {dest}: {e}")
-            return False
+        dest_parent = os.path.dirname(dest)
+        if dest_parent:
+            try:
+                os.makedirs(dest_parent, exist_ok=True)
+            except OSError as e:
+                self._errors.append(f"Failed to create directory for {dest}: {e}")
+                return False
             
         bytes_this_file = 0
         # Overwrites go to a sibling temp file that replaces the destination only
@@ -460,9 +552,19 @@ class NetworkTransferWorker(BaseTransferWorker):
             self._errors.append(safe_tr("Failed to copy '%s': %s", src, e))
             return False
 
-    def _transfer_local_to_local(self, src: str, dest_dir: str):
-        name = os.path.basename(src)
-        dest = os.path.join(dest_dir, name)
+    def _transfer_local_to_local(self, src: str, dest_dir: str, rename_to: str = ""):
+        raw_name = os.path.basename(src.rstrip("/\\"))
+        name = rename_to or raw_name
+        dest = safe_local_child(dest_dir, name) if name else None
+        if not name or dest is None:
+            self._report_unsafe_name(src, name or src)
+            return
+        if os.path.isdir(src) and not os.path.islink(src):
+            if self._is_local_self_or_descendant(src, dest):
+                self._errors.append(
+                    safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src)
+                )
+                return
         self._copy_or_move_local_recursive(src, dest, self._move)
 
     def _copy_or_move_local_recursive(self, src: str, dest: str, is_move: bool) -> None:
@@ -470,7 +572,7 @@ class NetworkTransferWorker(BaseTransferWorker):
             return
 
         if os.path.islink(src):
-            if os.path.exists(dest) or os.path.islink(dest):
+            if os.path.lexists(dest):
                 res, new_dest = self._handle_conflict(src, dest)
                 if res == "cancel":
                     self.cancel()
@@ -535,7 +637,15 @@ class NetworkTransferWorker(BaseTransferWorker):
                 except OSError:
                     pass
         else:
-            if os.path.exists(dest):
+            try:
+                st = os.lstat(src)
+            except OSError as e:
+                self._errors.append(f"{src}: {e}")
+                return
+            if not stat.S_ISREG(st.st_mode):
+                self._errors.append(safe_tr("Skipped special file: %s", src))
+                return
+            if os.path.lexists(dest):
                 try:
                     same_file = os.path.samefile(src, dest)
                 except OSError:
@@ -586,9 +696,22 @@ class NetworkTransferWorker(BaseTransferWorker):
                     except OSError as e:
                         self._errors.append(f"{src}: {e}")
 
-    def _transfer_vfs_to_local(self, vfs: BaseNetworkVFS, src_path: str, dest_dir: str):
-        name = src_path.rstrip('/').split('/')[-1]
-        dest = os.path.join(dest_dir, name)
+    def _transfer_vfs_to_local(
+        self,
+        vfs: BaseNetworkVFS,
+        src_path: str,
+        dest_dir: str,
+        rename_to: str = "",
+    ):
+        raw_name = src_path.rstrip("/").split("/")[-1]
+        if raw_name in (".", ".."):
+            self._report_unsafe_name(src_path, raw_name)
+            return
+        name = rename_to or raw_name
+        dest = safe_local_child(dest_dir, name) if name else None
+        if not name or dest is None:
+            self._report_unsafe_name(src_path, name or src_path)
+            return
         self._copy_or_move_vfs_to_local_recursive(vfs, src_path, dest, self._move)
 
     def _copy_or_move_vfs_to_local_recursive(
@@ -637,7 +760,7 @@ class NetworkTransferWorker(BaseTransferWorker):
                 return False
             return complete
 
-        if os.path.exists(dest):
+        if os.path.lexists(dest):
             if os.path.isdir(dest) and not os.path.islink(dest):
                 self._report_type_mismatch(dest, src_path)
                 return False
@@ -799,9 +922,14 @@ class NetworkTransferWorker(BaseTransferWorker):
     def _vfs_exists(self, vfs: BaseNetworkVFS, path: str) -> bool:
         return vfs.stat(path) is not None
 
-    def _transfer_local_to_vfs(self, src: str, vfs: BaseNetworkVFS, dest_dir: str):
-        name = os.path.basename(src)
-        dest_path = dest_dir.rstrip('/') + '/' + name
+    def _transfer_local_to_vfs(
+        self, src: str, vfs: BaseNetworkVFS, dest_dir: str, rename_to: str = "",
+    ):
+        name = rename_to or os.path.basename(src.rstrip("/\\"))
+        if not is_safe_remote_name(name):
+            self._report_unsafe_name(src, name or src)
+            return
+        dest_path = dest_dir.rstrip("/") + "/" + name
         self._copy_or_move_local_to_vfs_recursive(src, vfs, dest_path, self._move)
 
     def _remove_vfs_recursive(self, vfs: BaseNetworkVFS, path: str) -> bool:
@@ -933,18 +1061,40 @@ class NetworkTransferWorker(BaseTransferWorker):
             self._errors.append(upload_error or safe_tr("Failed to upload file to remote server: %s", dest_path))
         return False
 
-    def _transfer_vfs_to_vfs(self, src_vfs: BaseNetworkVFS, src_path: str, dest_vfs: BaseNetworkVFS, dest_dir: str):
-        name = src_path.rstrip('/').split('/')[-1]
-        dest_path = dest_dir.rstrip('/') + '/' + name
-
-        if src_vfs is dest_vfs and src_path.rstrip('/') == dest_path.rstrip('/'):
-            # The "existing destination" is the source itself: overwriting it
-            # would delete the very file being transferred.
-            if self._move:
-                self._errors.append(safe_tr("Cannot move '%s' onto itself", src_path))
-            else:
-                self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src_path))
+    def _transfer_vfs_to_vfs(
+        self,
+        src_vfs: BaseNetworkVFS,
+        src_path: str,
+        dest_vfs: BaseNetworkVFS,
+        dest_dir: str,
+        rename_to: str = "",
+    ):
+        raw_name = src_path.rstrip("/").split("/")[-1]
+        if raw_name in (".", ".."):
+            self._report_unsafe_name(src_path, raw_name)
             return
+        name = rename_to or raw_name
+        if not is_safe_remote_name(name):
+            self._report_unsafe_name(src_path, name or src_path)
+            return
+        dest_path = dest_dir.rstrip("/") + "/" + name
+
+        if src_vfs is dest_vfs:
+            src_norm = posixpath.normpath("/" + src_path.strip("/"))
+            dest_norm = posixpath.normpath("/" + dest_path.strip("/"))
+            if src_norm == dest_norm:
+                # The "existing destination" is the source itself: overwriting it
+                # would delete the very file being transferred.
+                if self._move:
+                    self._errors.append(safe_tr("Cannot move '%s' onto itself", src_path))
+                else:
+                    self._errors.append(safe_tr("Cannot copy file '%s' onto itself", src_path))
+                return
+            if dest_norm.startswith(src_norm.rstrip("/") + "/"):
+                self._errors.append(
+                    safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src_path)
+                )
+                return
 
         if src_vfs is dest_vfs and self._move:
             self._move_within_vfs(src_vfs, src_path, dest_path)

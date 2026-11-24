@@ -368,6 +368,8 @@ class StreamCopyWorker(BaseTransferWorker):
         chunk_size: int = 1024 * 1024,
         options: Optional[CopyOptions] = None,
         parent: Optional[QObject] = None,
+        rename_to: str = "",
+        dest_may_be_file: bool = False,
     ) -> None:
         super().__init__(parent)
         self.sources = sources
@@ -375,6 +377,8 @@ class StreamCopyWorker(BaseTransferWorker):
         self.is_move = is_move
         self.chunk_size = chunk_size or Config().get("operations", "copy_buffer_size", default=1048576)
         self.options = options or from_config()
+        self.rename_to = rename_to
+        self.dest_may_be_file = dest_may_be_file
         self._always_overwrite = False
         self._always_skip = False
         self._copy_errors = 0
@@ -421,12 +425,29 @@ class StreamCopyWorker(BaseTransferWorker):
     ) -> bool:
         """True if *target_path* is *src_path* itself or lies inside it (same backend only)."""
         if _is_local_fs(src_fs) and _is_local_fs(dst_fs):
-            src = os.path.realpath(src_path)
-            tgt = os.path.realpath(target_path)
+            src = os.path.normcase(os.path.realpath(src_path))
+            tgt = os.path.normcase(os.path.realpath(target_path))
             try:
-                return os.path.commonpath([src, tgt]) == src
+                if os.path.commonpath([src, tgt]) == src:
+                    return True
             except ValueError:  # different drives on Windows
                 return False
+            # On macOS APFS (case-insensitive), os.path.normcase is a no-op and realpath
+            # preserves input casing; walk existing ancestors and check os.path.samefile.
+            if os.path.exists(src_path):
+                cur = os.path.abspath(target_path)
+                while True:
+                    if os.path.exists(cur):
+                        try:
+                            if os.path.samefile(src_path, cur):
+                                return True
+                        except OSError:
+                            pass
+                    parent = os.path.dirname(cur)
+                    if parent == cur:
+                        break
+                    cur = parent
+            return False
         if not _same_backend(src_fs, dst_fs):
             return False
         src = posixpath.normpath("/" + src_path.strip("/"))
@@ -474,13 +495,19 @@ class StreamCopyWorker(BaseTransferWorker):
         except Exception:
             logger.debug("Could not remove partial destination %s", dst_path, exc_info=True)
 
+    @staticmethod
+    def _target_exists(dst_fs: AbstractFileSystem, path: str) -> bool:
+        if _is_local_fs(dst_fs):
+            return os.path.lexists(path)
+        return bool(dst_fs.exists(path))
+
     def _auto_rename_vfs_path(self, dst_fs: AbstractFileSystem, path: str) -> str:
         dir_name = posixpath.dirname(path)
         base_name = posixpath.basename(path)
         name, ext = posixpath.splitext(base_name)
         counter = 1
         new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
-        while dst_fs.exists(new_path):
+        while self._target_exists(dst_fs, new_path):
             counter += 1
             new_path = f"{dir_name.rstrip('/')}/{name} ({counter}){ext}"
         return new_path
@@ -491,7 +518,7 @@ class StreamCopyWorker(BaseTransferWorker):
         if name is None:
             return self._auto_rename_vfs_path(dst_fs, target_path)
         candidate = posixpath.join(posixpath.dirname(target_path), name)
-        if dst_fs.exists(candidate):
+        if self._target_exists(dst_fs, candidate):
             return self._auto_rename_vfs_path(dst_fs, candidate)
         return candidate
 
@@ -504,6 +531,9 @@ class StreamCopyWorker(BaseTransferWorker):
     ) -> tuple[bool, str]:
         """Check if destination file exists and handle conflict resolution. Returns (should_copy, final_dst_path)."""
         def _safe_exists(fs: AbstractFileSystem, path: str) -> bool:
+            if _is_local_fs(fs):
+                return os.path.lexists(path)
+
             parent = fs._parent(path)
             target_norm = path.strip("/")
             
@@ -532,7 +562,10 @@ class StreamCopyWorker(BaseTransferWorker):
             return True, target_path
 
         should_copy, final_path = self._resolve_existing_target(src_path, dst_fs, target_path, src_fs)
-        if should_copy and final_path == target_path and dst_fs.exists(target_path):
+        target_exists = (
+            os.path.lexists(target_path) if _is_local_fs(dst_fs) else _remote_exists(dst_fs, target_path)
+        )
+        if should_copy and final_path == target_path and target_exists:
             self._overwritten_targets.add(target_path)
         return should_copy, final_path
 
@@ -672,7 +705,35 @@ class StreamCopyWorker(BaseTransferWorker):
                 vm.close_archives_backed_by(src_url)
             vm.close_archives_backed_by(self.dest_dir)
 
+            effective_rename_to = self.rename_to
+            if effective_rename_to and (
+                effective_rename_to in (".", "..")
+                or "/" in effective_rename_to
+                or "\\" in effective_rename_to
+                or "\x00" in effective_rename_to
+            ):
+                msg = safe_tr("Invalid path component in %s", effective_rename_to)
+                self.operation_failed.emit(msg)
+                self.operation_completed.emit(False, msg)
+                self.finished.emit(False, msg)
+                return
+
             dst_fs, clean_dest_dir = vm.get_fs(self.dest_dir)
+
+            if not effective_rename_to and self.dest_may_be_file and len(self.sources) == 1:
+                try:
+                    is_existing_dir = bool(dst_fs.isdir(clean_dest_dir))
+                except FileNotFoundError:
+                    is_existing_dir = False
+                if not is_existing_dir:
+                    stripped_dest = clean_dest_dir.rstrip("/")
+                    parent = posixpath.dirname(stripped_dest)
+                    leaf = posixpath.basename(stripped_dest)
+                    if leaf and leaf not in (".", "..") and "\\" not in leaf and "\x00" not in leaf:
+                        clean_dest_dir = parent
+                        effective_rename_to = leaf
+
+            single_rename = effective_rename_to if len(self.sources) == 1 else ""
 
             # Reject copying/moving a folder onto itself or into its own subfolder before touching
             # anything: a copy would recurse into its own output, and for a move every file would be
@@ -680,7 +741,7 @@ class StreamCopyWorker(BaseTransferWorker):
             for src_url in self.sources:
                 src_fs, clean_src = vm.get_fs(src_url)
                 item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
-                target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
+                target_item_path = posixpath.join(clean_dest_dir, (single_rename or item_name).lstrip("/"))
                 if src_fs.isdir(clean_src) and self._is_self_or_descendant(
                     src_fs, clean_src, dst_fs, target_item_path,
                 ):
@@ -704,11 +765,9 @@ class StreamCopyWorker(BaseTransferWorker):
                     break
 
                 src_fs, clean_src = vm.get_fs(src_url)
-                item_name = posixpath.basename(clean_src.rstrip("/"))
-                if not item_name:
-                    item_name = "item"
+                item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
                 # VFS endpoints always use POSIX paths internally
-                target_item_path = posixpath.join(clean_dest_dir, item_name.lstrip("/"))
+                target_item_path = posixpath.join(clean_dest_dir, (single_rename or item_name).lstrip("/"))
 
                 if src_fs.isfile(clean_src):
                     should_copy, final_dest_path = self._should_copy_file(

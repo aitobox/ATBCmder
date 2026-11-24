@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import IO, Optional
 
 import codecs
 import difflib
@@ -102,7 +102,7 @@ def _stat_regular(path: str) -> os.stat_result | None:
     return st if stat.S_ISREG(st.st_mode) else None
 
 
-def _open_regular_rb(path: str):
+def _open_regular_rb(path: str) -> IO[bytes]:
     """Open *path* for binary reading, refusing FIFOs and special files."""
     if open is io.open and hasattr(os, "O_NONBLOCK"):
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)

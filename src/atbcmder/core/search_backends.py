@@ -16,6 +16,8 @@ import subprocess
 import sys
 import threading
 import time
+from typing import IO
+
 from PySide6.QtCore import QThread, Signal
 
 from .i18n import safe_tr, tr
@@ -89,7 +91,7 @@ def compile_search_regex(pattern: str) -> tuple[re.Pattern | None, str | None]:
     return None, first_err_msg
 
 
-def _open_regular_text(filepath: str):
+def _open_regular_text(filepath: str) -> IO[str]:
     """Open *filepath* for UTF-8 text reading, refusing FIFOs and special files."""
     if open is io.open and hasattr(os, "O_NONBLOCK"):
         fd = os.open(filepath, os.O_RDONLY | os.O_NONBLOCK)

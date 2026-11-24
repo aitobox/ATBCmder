@@ -29,7 +29,7 @@ jobs:
   build-x86-dmg:
     name: Build x86_64 DMG
     runs-on: [self-hosted, macOS, X64]
-    timeout-minutes: 36000
+    timeout-minutes: 180
 
     steps:
       - name: Check out repository
@@ -89,6 +89,7 @@ jobs:
           LDFLAGS: "-Wl,-needed_framework,AppKit"
           # NOTE: workflow_dispatch boolean inputs are strings "true"/"false" inside GHA expressions.
           # A non-empty string (including "false") is truthy, so we MUST use fromJSON() to get real booleans.
+          SKIP_SIGNING: ${{ inputs.skip_signing == true && 'true' || 'false' }}
           APPLE_ID: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

@@ -11,10 +11,14 @@ Tests for previously-unwired settings that were fixed in the settings audit:
 from __future__ import annotations
 
 import datetime
+import os
+from pathlib import Path
 import sys
-import types
+import tempfile
 import unittest
-from unittest.mock import MagicMock, patch, PropertyMock
+from unittest.mock import MagicMock, patch
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
 _qapp = QApplication.instance() or QApplication(sys.argv[:1])
@@ -28,18 +32,75 @@ def _make_cfg(overrides: dict) -> MagicMock:
     """Return a MagicMock that behaves like Config() for the given overrides."""
 
     def _get(*keys, default=None):
-        # Support both two-arg ("section", "key") and slash-separated forms
+        # Support ("section", "key"), ("section/key",), and ("section",) section-dict forms
         if len(keys) == 2:
             section, key = keys
             return overrides.get(f"{section}.{key}", default)
-        if len(keys) == 1 and "/" in keys[0]:
-            parts = keys[0].split("/")
-            return overrides.get(".".join(parts), default)
+        if len(keys) == 1:
+            if "/" in keys[0]:
+                parts = keys[0].split("/")
+                return overrides.get(".".join(parts), default)
+            prefix = f"{keys[0]}."
+            section_dict = {
+                k[len(prefix):]: v
+                for k, v in overrides.items()
+                if k.startswith(prefix)
+            }
+            return section_dict if section_dict or default is None else default
         return default
 
     cfg = MagicMock()
     cfg.get.side_effect = _get
     return cfg
+
+
+class _MainWindowTestCase(unittest.TestCase):
+    """Base test case providing an isolated real MainWindow with clean teardown."""
+
+    def setUp(self) -> None:
+        import atbcmder.core.config as cfg_mod
+        from atbcmder.core.atbsys.bridge import AtbSysBridge
+        from atbcmder.core.config import Config
+        from atbcmder.core.session_manager import SessionManager
+        from atbcmder.ui.main_window import MainWindow
+
+        self._tmpdir = tempfile.TemporaryDirectory()
+        tmp_dir = Path(self._tmpdir.name)
+        self._orig_font = QFont(_qapp.font())
+
+        self._patches = []
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            self._patches.append(patch.object(cfg_mod, "_CONFIG_DIR", tmp_dir))
+            self._patches.append(patch.object(cfg_mod, "_CONFIG_FILE", tmp_dir / "test_config.xml"))
+            Config._instance = None
+        self._patches.append(patch.object(SessionManager, "SESSION_FILE", tmp_dir / "session.xml"))
+        self._patches.append(patch.object(AtbSysBridge.instance(), "start_status_watch", return_value=True))
+        self._patches.append(patch.object(MainWindow, "check_first_run_tutorial", lambda _self: None))
+        for p in self._patches:
+            p.start()
+
+        cfg = Config()
+        cfg.set("panels", "left_path", str(tmp_dir))
+        cfg.set("panels", "right_path", str(tmp_dir))
+        self.cfg = cfg
+        self.win = MainWindow()
+        _qapp.processEvents()
+
+    def tearDown(self) -> None:
+        from atbcmder.core.config import Config
+
+        try:
+            if getattr(self, "win", None) is not None:
+                self.win.close()
+                self.win.deleteLater()
+                _qapp.processEvents()
+        finally:
+            _qapp.setFont(self._orig_font)
+            for p in reversed(self._patches):
+                p.stop()
+            if not os.environ.get("PYTEST_CURRENT_TEST"):
+                Config._instance = None
+            self._tmpdir.cleanup()
 
 
 # ---------------------------------------------------------------------------
@@ -51,8 +112,6 @@ class TestMtimeStrUsesDatetimeFormatLong(unittest.TestCase):
 
     def _make_entry(self, cfg_overrides: dict):
         """Patch Config() inside fs_model and return a minimal FileEntry."""
-        import importlib, types
-
         mock_cfg = _make_cfg(cfg_overrides)
 
         with patch("atbcmder.core.fs_entry.Config", return_value=mock_cfg):
@@ -145,158 +204,172 @@ class TestFormatMtimeUsesSyncFormat(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestSortSpecial(unittest.TestCase):
-    """sort_special=True should sort names with punctuation before plain names."""
+    """FileSystemModel.sort should sort punctuation names first when view.sort_special is True."""
 
-    def _sorted_names(self, names: list[str], sort_special: bool) -> list[str]:
-        """
-        Use the same _name_key logic extracted from fs_model._sort_entries
-        so we can test it without a full model / Qt setup.
-        """
-        import re
-
-        sort_case = False
-        sort_natural = False
-
-        def natural_parts(s):
-            parts = re.split(r"(\d+)", s)
-            return [int(p) if p.isdigit() else p for p in parts]
-
-        def _name_key(name: str):
-            s = name.lower()
-            if sort_special:
-                special_key = tuple(
-                    (0, c) if not (c.isalnum() or c == " ") else (1, c)
-                    for c in s
-                )
-                if sort_natural:
-                    return (special_key, natural_parts(s))
-                return (special_key, s)
-            if sort_natural:
-                return natural_parts(s)
-            return s
-
-        return sorted(names, key=_name_key)
+    def _sorted_names(
+        self,
+        names: list[str],
+        sort_special: bool,
+        *,
+        sort_natural: bool = False,
+        include_parent: bool = False,
+        order: Qt.SortOrder = Qt.SortOrder.AscendingOrder,
+    ) -> list[str]:
+        mock_cfg = _make_cfg({
+            "view.sort_special": sort_special,
+            "view.sort_natural": sort_natural,
+            "view.sort_case_sensitive": False,
+            "view.sort_folder_mode": "folders_first",
+        })
+        with patch("atbcmder.core.fs_model.Config", return_value=mock_cfg), \
+             patch("atbcmder.core.config.Config", return_value=mock_cfg):
+            from atbcmder.core.fs_model import FileEntry, FileSystemModel
+            model = FileSystemModel()
+            try:
+                entries = []
+                if include_parent:
+                    entries.append(FileEntry.virtual("..", is_dir=True, size=-1))
+                entries.extend(FileEntry.virtual(name, is_dir=False) for name in names)
+                model._entries = entries
+                model.sort(0, order)
+                return [entry.name for entry in model._entries]
+            finally:
+                model.cleanup()
+                model.deleteLater()
+                _qapp.processEvents()
 
     def test_special_chars_sort_first_when_enabled(self):
         names = ["banana", "_private", "apple", ".hidden"]
         result = self._sorted_names(names, sort_special=True)
-        # Names starting with special chars (.  _) should come before alpha names
-        self.assertIn(result[0][0], (".", "_"))
-        self.assertIn(result[1][0], (".", "_"))
+        self.assertEqual(result, [".hidden", "_private", "apple", "banana"])
 
     def test_normal_alpha_sort_when_disabled(self):
-        # Use names where sort_special=True moves them, but Python's default
-        # str sort would NOT: "az" < "b" < "{b}" in ASCII — the brace char
-        # (ASCII 123) sorts AFTER lowercase letters (97-122), so without
-        # sort_special, "{b}" lands last; with sort_special, it lands first.
+        # '{' (ASCII 123) sorts after lowercase letters (97-122) unless sort_special=True.
         names = ["banana", "{bracket}", "apple"]
         result_normal = self._sorted_names(names, sort_special=False)
         result_special = self._sorted_names(names, sort_special=True)
-        # Both lists must contain the same names.
-        self.assertEqual(sorted(result_normal), sorted(result_special))
-        # Normal sort puts "{bracket}" last (ASCII 123 > 97 for 'a').
-        self.assertEqual(result_normal[-1], "{bracket}")
-        # sort_special puts "{bracket}" first (specials before alphanum).
-        self.assertEqual(result_special[0], "{bracket}")
+        self.assertEqual(result_normal, ["apple", "banana", "{bracket}"])
+        self.assertEqual(result_special, ["{bracket}", "apple", "banana"])
 
     def test_sort_special_stable_for_pure_alpha(self):
         names = ["zebra", "apple", "mango"]
         result_special = self._sorted_names(names, sort_special=True)
         result_normal = self._sorted_names(names, sort_special=False)
-        # Pure alpha names should sort the same way either way
+        self.assertEqual(result_special, ["apple", "mango", "zebra"])
         self.assertEqual(result_special, result_normal)
+
+    def test_parent_entry_pinned_across_sort_orders(self):
+        names = ["z.txt", "_a.txt", "b.txt"]
+        asc = self._sorted_names(
+            names,
+            sort_special=True,
+            include_parent=True,
+            order=Qt.SortOrder.AscendingOrder,
+        )
+        desc = self._sorted_names(
+            names,
+            sort_special=True,
+            include_parent=True,
+            order=Qt.SortOrder.DescendingOrder,
+        )
+        self.assertEqual(asc, ["..", "_a.txt", "b.txt", "z.txt"])
+        self.assertEqual(desc, ["..", "z.txt", "b.txt", "_a.txt"])
 
 
 # ---------------------------------------------------------------------------
 # 4. _apply_options_changes triggers font live-reload path
 # ---------------------------------------------------------------------------
 
-class TestApplyOptionsChangesFontReload(unittest.TestCase):
-    """Verify _apply_options_changes calls app.setFont when font_size changed."""
+class TestApplyOptionsChangesFontReload(_MainWindowTestCase):
+    """Verify MainWindow._apply_options_changes updates QApplication font when font_size changes."""
 
     def test_font_set_when_size_differs(self):
-        """If config font_size != current app font pointSize, setFont is called."""
-        # We just test the logic path — we don't need a real QApplication.
-        mock_app = MagicMock()
-        mock_font = MagicMock()
-        mock_font.pointSize.return_value = 13  # current size
-        mock_app.font.return_value = mock_font
+        """If config font_size != current app font pointSize, app.setFont is called with new size."""
+        start_font = QFont(_qapp.font())
+        start_font.setPointSize(13)
+        _qapp.setFont(start_font)
 
-        cfg_overrides = {"ui.font_size": 16}
-        mock_cfg = _make_cfg(cfg_overrides)
+        self.cfg.set("ui", "font_size", 16)
+        with patch.object(_qapp, "setFont", wraps=_qapp.setFont) as spy_set_font:
+            self.win._apply_options_changes()
 
-        # Simulate the relevant block from _apply_options_changes
-        font_size = mock_cfg.get("ui", "font_size", default=14)
-        font = mock_app.font()
-        if font.pointSize() != font_size:
-            font.setPointSize(font_size)
-            mock_app.setFont(font)
-
-        mock_font.setPointSize.assert_called_once_with(16)
-        mock_app.setFont.assert_called_once()
+        spy_set_font.assert_called_once()
+        applied_font = spy_set_font.call_args.args[0]
+        self.assertEqual(applied_font.pointSize(), 16)
+        self.assertEqual(_qapp.font().pointSize(), 16)
 
     def test_font_not_set_when_size_same(self):
-        """If font_size matches current app font, setFont should NOT be called."""
-        mock_app = MagicMock()
-        mock_font = MagicMock()
-        mock_font.pointSize.return_value = 14
-        mock_app.font.return_value = mock_font
+        """If ui.font_size matches current app font pointSize, app.setFont should not be called."""
+        start_font = QFont(_qapp.font())
+        start_font.setPointSize(14)
+        _qapp.setFont(start_font)
 
-        cfg_overrides = {"ui.font_size": 14}
-        mock_cfg = _make_cfg(cfg_overrides)
+        self.cfg.set("ui", "font_size", 14)
+        with patch.object(_qapp, "setFont", wraps=_qapp.setFont) as spy_set_font:
+            self.win._apply_options_changes()
 
-        font_size = mock_cfg.get("ui", "font_size", default=14)
-        font = mock_app.font()
-        if font.pointSize() != font_size:
-            font.setPointSize(font_size)
-            mock_app.setFont(font)
-
-        mock_font.setPointSize.assert_not_called()
-        mock_app.setFont.assert_not_called()
+        spy_set_font.assert_not_called()
+        self.assertEqual(_qapp.font().pointSize(), 14)
 
 
 # ---------------------------------------------------------------------------
 # 5. apply_toolbar_appearance reads bar_size
 # ---------------------------------------------------------------------------
 
-class TestApplyToolbarAppearanceBarSize(unittest.TestCase):
-    """apply_toolbar_appearance should apply toolbar.bar_size to the toolbar height."""
+class TestApplyToolbarAppearanceBarSize(_MainWindowTestCase):
+    """MainWindow.apply_toolbar_appearance should apply toolbar.bar_size and icon_size."""
 
     def test_bar_size_applied(self):
-        """Verify that toolbar.bar_size is read and setMinimumHeight is called with it."""
-        mock_toolbar = MagicMock()
-        cfg_overrides = {
-            "ui.status_widget_visible": True,
-            "toolbar.icon_size": 24,
-            "toolbar.bar_size": 40,
-            "toolbar.show_captions": False,
-            "toolbar.flat_buttons": True,
-        }
-        mock_cfg = _make_cfg(cfg_overrides)
+        """Verify toolbar.bar_size and toolbar.icon_size update the real main_toolbar geometry."""
+        self.cfg.set("ui", "status_widget_visible", True)
+        self.cfg.set("toolbar", "icon_size", 24)
+        self.cfg.set("toolbar", "bar_size", 40)
+        self.cfg.set("toolbar", "custom_size_set", True)
+        self.cfg.set("toolbar", "show_captions", False)
+        self.cfg.set("toolbar", "flat_buttons", True)
 
-        # Simulate the relevant block from apply_toolbar_appearance
-        icon_size = mock_cfg.get("toolbar", "icon_size", default=24)
-        bar_size = mock_cfg.get("toolbar", "bar_size", default=24)
-        show_captions = mock_cfg.get("toolbar", "show_captions", default=False)
-        min_h = max(40, bar_size + 8, icon_size + 14)
-        if show_captions:
-            min_h = max(min_h, icon_size + 30)
+        self.win.apply_toolbar_appearance()
 
-        mock_toolbar.setIconSize(MagicMock())
-        mock_toolbar.setMinimumHeight(min_h)
-        mock_toolbar.setMaximumHeight(min_h)
-
-        mock_toolbar.setMinimumHeight.assert_called_once_with(48)
-        mock_toolbar.setMaximumHeight.assert_called_once_with(48)
+        self.assertEqual(self.win.main_toolbar.iconSize(), QSize(24, 24))
+        self.assertEqual(self.win.main_toolbar.minimumHeight(), 48)
+        self.assertEqual(self.win.main_toolbar.maximumHeight(), 16777215)
+        self.assertEqual(self.win.main_toolbar.toolButtonStyle(), Qt.ToolButtonStyle.ToolButtonIconOnly)
 
     def test_bar_size_default(self):
-        """Default bar_size (24) should produce comfortable height 40 (not squashed to 32)."""
-        cfg_overrides = {}
-        mock_cfg = _make_cfg(cfg_overrides)
-        bar_size = mock_cfg.get("toolbar", "bar_size", default=24)
-        icon_size = mock_cfg.get("toolbar", "icon_size", default=24)
-        min_h = max(40, bar_size + 8, icon_size + 14)
-        self.assertEqual(min_h, 40)
+        """Default v4 toolbar geometry (icon=34, bar=42, custom_size_set=False) produces height 52."""
+        self.cfg.set("ui", "default_visual_version", 4)
+        self.cfg.set("toolbar", "icon_size", 34)
+        self.cfg.set("toolbar", "bar_size", 42)
+        self.cfg.set("toolbar", "custom_size_set", False)
+        self.cfg.set("toolbar", "show_captions", False)
+
+        self.win.apply_toolbar_appearance()
+
+        self.assertEqual(self.win.main_toolbar.iconSize(), QSize(34, 34))
+        self.assertEqual(self.win.main_toolbar.minimumHeight(), 52)
+        self.assertEqual(self.win.main_toolbar.maximumHeight(), 16777215)
+
+    def test_bar_size_with_captions(self):
+        """Enabling captions computes taller height (60) and sets ToolButtonTextUnderIcon."""
+        self.cfg.set("ui", "font_size", 14)
+        self.cfg.set("toolbar", "icon_size", 24)
+        self.cfg.set("toolbar", "bar_size", 48)
+        self.cfg.set("toolbar", "custom_size_set", True)
+        self.cfg.set("toolbar", "show_captions", True)
+        self.cfg.set("toolbar", "flat_buttons", True)
+
+        # Spy on setMinimumHeight directly because setToolButtonStyle/setStyleSheet runs
+        # later in apply_toolbar_appearance and Qt's stylesheet repolish resets minimumHeight.
+        with patch.object(
+            self.win.main_toolbar,
+            "setMinimumHeight",
+            wraps=self.win.main_toolbar.setMinimumHeight,
+        ) as spy_min_h:
+            self.win.apply_toolbar_appearance()
+
+        spy_min_h.assert_called_with(60)
+        self.assertEqual(self.win.main_toolbar.maximumHeight(), 16777215)
+        self.assertEqual(self.win.main_toolbar.toolButtonStyle(), Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
 
 
 # ---------------------------------------------------------------------------

@@ -96,9 +96,23 @@ mkdir -p "$OUTPUT_DIR"
 
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
 
+TARGET_ARCH="${TARGET_ARCH:-$(uname -m)}"
+case "$TARGET_ARCH" in
+    arm64|aarch64)
+        TARGET_ARCH="arm64"
+        ;;
+    x86_64|amd64|intel)
+        TARGET_ARCH="x86_64"
+        ;;
+    *)
+        echo "❌ Error: Unsupported TARGET_ARCH '$TARGET_ARCH'. Must be 'arm64' or 'x86_64'." >&2
+        exit 1
+        ;;
+esac
+
 PACKAGE_METADATA=$("$VENV_PYTHON" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
 read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
-"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
+"${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "$TARGET_ARCH"
 
 "$VENV_PYTHON" "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install
 
@@ -108,6 +122,7 @@ PYTHONPATH=src "$VENV_PYTHON" -m nuitka \
     --macos-app-icon="$ICON_PATH" \
     --macos-app-name="$APP_NAME" \
     --macos-app-version="$APP_VERSION" \
+    --macos-target-arch="$TARGET_ARCH" \
     --macos-disable-console \
     --enable-plugin=pyside6 \
     --include-qt-plugins=sensible,multimedia \
@@ -189,9 +204,7 @@ find "$APP_BUNDLE" -name ".keep_dir.txt" -delete 2>/dev/null || true
 # 注入原生 ATBLicenseKit dylib 到 Contents/Frameworks
 echo "🔨 注入 ATBLicenseKit.dylib 到 $APP_BUNDLE/Contents/Frameworks..."
 SWIFT_DYLIB="$PROJECT_ROOT/swift/build/libATBLicenseKit.dylib"
-# Detect current machine arch for swiftc target selection.
-# Store builds are typically built per-arch on the matching CI runner.
-TARGET_ARCH="$(uname -m)"
+# TARGET_ARCH was resolved earlier (defaulting to uname -m, or caller-specified for cross builds).
 # Check: rebuild if dylib missing OR if it doesn't contain the required arch.
 _needs_build=0
 if [ ! -f "$SWIFT_DYLIB" ]; then

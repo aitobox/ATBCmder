@@ -345,9 +345,17 @@ echo "🔍 Running binary itms-services patch..."
 
 
 # Resolve Developer ID certificate
-DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "")
-if [ -z "$DEV_ID_CERT" ]; then
-    DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "${TEAM_ID}" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "-")
+if [ "${SKIP_SIGNING:-false}" = "true" ]; then
+    echo "⚠️  SKIP_SIGNING=true: skipping Keychain lookup and using ad-hoc signing (-)."
+    DEV_ID_CERT="-"
+else
+    DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "")
+    if [ -z "$DEV_ID_CERT" ]; then
+        DEV_ID_CERT=$(security find-identity -v -p codesigning 2>/dev/null | grep "${TEAM_ID}" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "-")
+    fi
+    if [ -z "$DEV_ID_CERT" ]; then
+        DEV_ID_CERT="-"
+    fi
 fi
 
 echo "🔐 Signing identity: $DEV_ID_CERT"
@@ -382,7 +390,7 @@ sign_file_with_retry() {
     local attempt=1
     
     while [ $attempt -le $max_retries ]; do
-        if [ "$use_timestamp" = "yes" ]; then
+        if [ "$DEV_ID_CERT" != "-" ] && [ "$use_timestamp" = "yes" ]; then
             if codesign --force --timestamp --sign "$DEV_ID_CERT" "$@" "$filepath" 2>/dev/null; then
                 return 0
             fi
@@ -455,7 +463,9 @@ echo "   -> Signing DMG image..."
 sign_file_with_retry "$DMG_PATH" "yes"
 
 # Notarization
-if [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ]; then
+if [ "$DEV_ID_CERT" = "-" ]; then
+    echo "⚠️  Ad-hoc signing (-) cannot be notarized. Skipping notarization."
+elif [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ]; then
     echo "🌐 Submitting DMG to Apple Notary Service..."
     set +e
     NOTARY_OUTPUT=$(xcrun notarytool submit "$DMG_PATH" \

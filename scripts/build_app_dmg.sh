@@ -7,7 +7,8 @@ PROJECT_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PROJECT_ROOT"
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-12.0}"
 
-NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
+DEFAULT_NOTARY_PROFILE="ATBCmder-Build-IMG-profile"
+NOTARY_PROFILE="${NOTARY_PROFILE:-}"
 
 # ==========================================
 # 1. Configuration & Variable Setup
@@ -21,47 +22,61 @@ TEAM_ID="WC7C59Q92T"
 
 # Code signing certificate for Direct Distribution (Developer ID Application)
 DEFAULT_DEV_ID_CERT="Developer ID Application: Shanghai Tianzhi Cloud Information Technology Co., LTD (${TEAM_ID})"
+if [ -n "${DEV_ID_CERT:-}" ]; then
+    DEV_ID_CERT_EXPLICIT=1
+else
+    DEV_ID_CERT_EXPLICIT=0
+fi
 DEV_ID_CERT="${DEV_ID_CERT:-$DEFAULT_DEV_ID_CERT}"
 
 resolve_signing_identity() {
     local target_cert="$1"
+    if [ "$target_cert" = "-" ]; then
+        echo "-"
+        return
+    fi
+
     # 1. Check if exact specified certificate is in Keychain
-    if security find-identity -v -p codesigning 2>/dev/null | grep -F "$target_cert" >/dev/null 2>&1; then
+    if security find-identity -v -p codesigning 2>/dev/null | grep -F -- "$target_cert" >/dev/null 2>&1; then
         echo "$target_cert"
         return
     fi
 
     # 2. Try to find Developer ID Application certificate
     local found_cert
-    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "Developer ID Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)
     if [ -n "$found_cert" ]; then
         echo "$found_cert"
         return
     fi
 
     # 3. Try to find 3rd Party Mac Developer Application certificate (App Store Dev cert)
-    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "3rd Party Mac Developer Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep "3rd Party Mac Developer Application:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)
     if [ -n "$found_cert" ]; then
         echo "$found_cert"
         return
     fi
 
     # 4. Try to find Apple Development / Distribution certificate
-    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "Apple Development:|Apple Distribution:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "Apple Development:|Apple Distribution:" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)
     if [ -n "$found_cert" ]; then
         echo "$found_cert"
         return
     fi
 
     # 5. Try to find any certificate matching Team ID or Company Name
-    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "${TEAM_ID}|Shanghai Tianzhi Cloud" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+    found_cert=$(security find-identity -v -p codesigning 2>/dev/null | grep -E "${TEAM_ID}|Shanghai Tianzhi Cloud" | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)
     if [ -n "$found_cert" ]; then
         echo "$found_cert"
         return
     fi
 
     # Fallback to exact default cert string if user forces it, else "-"
-    echo "$target_cert"
+    if [ "${DEV_ID_CERT_EXPLICIT:-0}" = "1" ]; then
+        echo "$target_cert"
+    else
+        echo "-"
+    fi
 }
 
 parse_arch() {
@@ -130,7 +145,6 @@ build_single_arch() {
 
     local ARCH_OUTPUT_DIR="$PROJECT_ROOT/build/${TARGET_ARCH}"
     local APP_BUNDLE="${ARCH_OUTPUT_DIR}/${APP_NAME}.app"
-    local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"
 
     rm -rf "$ARCH_OUTPUT_DIR"
     mkdir -p "$ARCH_OUTPUT_DIR"
@@ -167,6 +181,7 @@ build_single_arch() {
     export LDFLAGS="${LDFLAGS:-} -Wl,-needed_framework,AppKit"
     PACKAGE_METADATA=$("$VENV_PYTHON" "$PROJECT_ROOT/scripts/package_metadata.py" --check-runtime --shell)
     read -r APP_VERSION BUILD_NUMBER <<< "$PACKAGE_METADATA"
+    local DMG_PATH="$PROJECT_ROOT/build/${APP_NAME}-${APP_VERSION}-${TARGET_ARCH}.dmg"
     "${PYTHON_BIN:-python3}" "$PROJECT_ROOT/scripts/build_atbsys_bridge.py" --check --arch "${TARGET_ARCH:-$(uname -m)}"
 
     "$VENV_PYTHON" "$PROJECT_ROOT/scripts/check_cloud_dependencies.py" --install
@@ -431,7 +446,7 @@ EOF
         local attempt=1
         
         while [ $attempt -le $max_retries ]; do
-            if [ "$use_timestamp" = "yes" ]; then
+            if [ "$SIGN_IDENTITY" != "-" ] && [ "$use_timestamp" = "yes" ]; then
                 if codesign --force --timestamp --sign "$SIGN_IDENTITY" "$@" "$filepath" 2>/dev/null; then
                     return 0
                 fi
@@ -521,39 +536,48 @@ EOF
     echo "🌐 [5/5] Checking Apple Notarization credentials..."
 
     local NOTARY_CMD=""
-    if [ -n "$NOTARY_PROFILE" ]; then
-        NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --keychain-profile \"$NOTARY_PROFILE\" --wait"
-    elif [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ]; then
-        NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --apple-id \"$APPLE_ID\" --password \"$APPLE_PASSWORD\" --team-id \"$TEAM_ID\" --wait"
-    fi
-
-    if [ -n "$NOTARY_CMD" ]; then
-        echo "   -> Submitting DMG to Apple Notary Service..."
-        set +e
-        NOTARY_OUTPUT=$(eval "$NOTARY_CMD" 2>&1)
-        NOTARY_EXIT_CODE=$?
-        set -e
-
-        echo "$NOTARY_OUTPUT"
-
-        if [ $NOTARY_EXIT_CODE -eq 0 ] && echo "$NOTARY_OUTPUT" | grep -q "status: Accepted"; then
-            echo "   -> Stapling notarization ticket to DMG..."
-            xcrun stapler staple "$DMG_PATH"
-            echo "✅ Notarization complete and ticket stapled!"
-        else
-            echo "❌ Notarization failed or returned 'Invalid'."
-            echo "   (Note: Apple Notary Service requires signing with a 'Developer ID Application' certificate."
-            echo "    App Store certificates such as '3rd Party Mac Developer Application' will be rejected by Notary Service.)"
-            SUBMISSION_ID=$(echo "$NOTARY_OUTPUT" | grep -E "id: [0-9a-f-]+" | head -n 1 | awk '{print $2}')
-            if [ -n "$SUBMISSION_ID" ] && [ -n "$NOTARY_PROFILE" ]; then
-                echo "   To view Apple's detailed rejection log, run:"
-                echo "   xcrun notarytool log $SUBMISSION_ID --keychain-profile $NOTARY_PROFILE"
-            fi
-            return 1
-        fi
+    local EFFECTIVE_NOTARY_PROFILE=""
+    if [ "${SIGN_IDENTITY:-}" = "-" ]; then
+        echo "⚠️  Ad-hoc signing (-) cannot be notarized. Skipping notarization."
     else
-        echo "⚠️  No Apple Notarization credentials detected (NOTARY_PROFILE or APPLE_ID/APPLE_PASSWORD)."
-        echo "   DMG has been signed, but notarization step was skipped."
+        if [ -n "${NOTARY_PROFILE:-}" ]; then
+            EFFECTIVE_NOTARY_PROFILE="$NOTARY_PROFILE"
+            NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --keychain-profile \"$NOTARY_PROFILE\" --wait"
+        elif [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_PASSWORD:-}" ]; then
+            NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --apple-id \"$APPLE_ID\" --password \"$APPLE_PASSWORD\" --team-id \"$TEAM_ID\" --wait"
+        elif [ -n "${DEFAULT_NOTARY_PROFILE:-}" ]; then
+            EFFECTIVE_NOTARY_PROFILE="$DEFAULT_NOTARY_PROFILE"
+            NOTARY_CMD="xcrun notarytool submit \"$DMG_PATH\" --keychain-profile \"$DEFAULT_NOTARY_PROFILE\" --wait"
+        fi
+
+        if [ -n "$NOTARY_CMD" ]; then
+            echo "   -> Submitting DMG to Apple Notary Service..."
+            set +e
+            NOTARY_OUTPUT=$(eval "$NOTARY_CMD" 2>&1)
+            NOTARY_EXIT_CODE=$?
+            set -e
+
+            echo "$NOTARY_OUTPUT"
+
+            if [ $NOTARY_EXIT_CODE -eq 0 ] && echo "$NOTARY_OUTPUT" | grep -q "status: Accepted"; then
+                echo "   -> Stapling notarization ticket to DMG..."
+                xcrun stapler staple "$DMG_PATH"
+                echo "✅ Notarization complete and ticket stapled!"
+            else
+                echo "❌ Notarization failed or returned 'Invalid'."
+                echo "   (Note: Apple Notary Service requires signing with a 'Developer ID Application' certificate."
+                echo "    App Store certificates such as '3rd Party Mac Developer Application' will be rejected by Notary Service.)"
+                SUBMISSION_ID=$(echo "$NOTARY_OUTPUT" | grep -E "id: [0-9a-f-]+" | head -n 1 | awk '{print $2}' || true)
+                if [ -n "$SUBMISSION_ID" ] && [ -n "$EFFECTIVE_NOTARY_PROFILE" ]; then
+                    echo "   To view Apple's detailed rejection log, run:"
+                    echo "   xcrun notarytool log $SUBMISSION_ID --keychain-profile $EFFECTIVE_NOTARY_PROFILE"
+                fi
+                return 1
+            fi
+        else
+            echo "⚠️  No Apple Notarization credentials detected (NOTARY_PROFILE or APPLE_ID/APPLE_PASSWORD)."
+            echo "   DMG has been signed, but notarization step was skipped."
+        fi
     fi
 
     # SHA-256 sidecar consumed by the in-app updater (upload it next to the DMG).

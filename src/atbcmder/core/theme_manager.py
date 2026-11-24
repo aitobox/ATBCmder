@@ -563,7 +563,10 @@ class ThemeManager(QObject):
             theme = "stylish"
         self._current_theme = theme
         self._appearance = self._appearance_provider.read()
-        self._tokens = resolve_tokens(self._appearance)
+        if theme == "stylish":
+            self._tokens = resolve_tokens(self._appearance)
+        else:
+            self._tokens = resolve_tokens(AppearanceState(dark=theme == "dark"), stylish=False)
         if app is not None:
             self._setup_tooltip_filter()
             for w in app.allWidgets():
@@ -584,16 +587,15 @@ class ThemeManager(QObject):
                 except ImportError:
                     logger.warning("qdarktheme unavailable; falling back to stylish")
                     self._current_theme = "stylish"
+                    self._tokens = resolve_tokens(self._appearance)
             if self._current_theme == "stylish":
                 from .config import Config
-                from ..ui.utils import invalidate_icon_cache
                 self._setup_system_scheme_listener()
                 app.setStyle(UnifiedDialogButtonStyle("Fusion"))
                 app.setPalette(build_palette(self._tokens))
                 size = int(Config().get("ui", "font_size", default=14))
                 app.setStyleSheet(build_stylish_qss(self._tokens, font_size=size))
-                invalidate_icon_cache()
             apply_unified_button_style(app)
-        if self._current_theme != "stylish":
-            self._tokens = resolve_tokens(AppearanceState(dark=self._current_theme == "dark"), stylish=False)
+            from ..ui.utils import invalidate_icon_cache
+            invalidate_icon_cache()
         self.theme_changed.emit(self._current_theme)

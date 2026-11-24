@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt, Signal, QSize
 from PySide6.QtGui import QMouseEvent, QPainter, QColor
+from shiboken6 import isValid as shiboken_is_valid
 
 from atbcmder.core.i18n import tr, on_language_changed
 from atbcmder.core.toolbar_manager import ToolbarDef
@@ -104,6 +105,10 @@ class MiddleToolBarWidget(QWidget):
     def _on_destroyed(self, *_: object) -> None:
         self._stop_drag()
         self._unsub_i18n()
+        try:
+            ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+        except (RuntimeError, TypeError):
+            pass
 
     def _update_tooltip(self) -> None:
         if self._is_horizontal_panels:
@@ -131,7 +136,11 @@ class MiddleToolBarWidget(QWidget):
     _on_language_changed = retranslate_ui
 
     def _on_theme_changed(self, _theme: str) -> None:
+        if not shiboken_is_valid(self):
+            return
         self.set_horizontal_panels_mode(self._is_horizontal_panels)
+        if self._last_cfg is not None and getattr(self, "_last_toolbar_def", None) is None:
+            self.apply_appearance(self._last_cfg)
         self.update()
 
     # ------------------------------------------------------------------
@@ -490,16 +499,19 @@ class MiddleToolBarWidget(QWidget):
                     t = ThemeManager.instance().tokens()
                     w_btn.setStyleSheet(f"QToolButton {{ border: 1px solid transparent; background: transparent; border-radius: 5px; }} QToolButton:hover {{ background: {t.hover}; }} QToolButton:focus {{ border-color: {t.focus}; }}")
                 elif flat_buttons:
+                    t = ThemeManager.instance().tokens()
                     w_btn.setStyleSheet(
-                        "QToolButton { border: 1px solid transparent; background: transparent;"
+                        f"QToolButton {{ border: 1px solid transparent; background: transparent; color: {t.text};"
                         " border-radius: 4px; }"
-                        " QToolButton:hover { background: rgba(0,122,255,0.10);"
-                        " border-color: rgba(0,122,255,0.25); }")
+                        f" QToolButton:hover {{ background: {t.hover};"
+                        f" border-color: {t.border}; }}")
                 else:
+                    t = ThemeManager.instance().tokens()
                     w_btn.setStyleSheet(
-                        "QToolButton { border: 1px solid #D0D8E4; border-radius: 4px;"
-                        " background: #FFFFFF; }"
-                        " QToolButton:hover { background: #EEF5FD; border-color: #8EBCEB; }")
+                        f"QToolButton {{ border: 1px solid {t.border}; border-radius: 4px;"
+                        f" background: {t.surface}; color: {t.text}; }}"
+                        f" QToolButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}"
+                        f" QToolButton:pressed {{ background: {t.inactive}; }}")
                 w_btn.setCursor(Qt.CursorShape.PointingHandCursor)
 
         for btn in self.findChildren(QToolButton):

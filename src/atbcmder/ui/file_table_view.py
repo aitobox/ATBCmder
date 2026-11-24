@@ -5,7 +5,9 @@ Split out of ``file_panel.py`` (issue #130).
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QTimer, QPoint, QSize, QRect
+import weakref
+
+from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QTimer, QPoint, QSize, QRect, QSortFilterProxyModel
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent, QFontMetrics
 )
@@ -26,6 +28,115 @@ from .delegates import (
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
 from .trackpad_navigation import BACK, TrackpadNavigationFilter
 from ..core.theme_manager import ThemeManager
+
+
+def _source_model(model):
+    """Unwrap QSortFilterProxyModel chain to the underlying source model."""
+    while isinstance(model, QSortFilterProxyModel):
+        model = model.sourceModel()
+    return model
+
+
+def _map_row_to_source(model, view_row: int) -> int:
+    """Map a view row index through any QSortFilterProxyModel chain."""
+    cur = model
+    row = view_row
+    while isinstance(cur, QSortFilterProxyModel) and row >= 0:
+        idx = cur.index(row, 0)
+        if not idx.isValid():
+            return -1
+        row = cur.mapToSource(idx).row()
+        cur = cur.sourceModel()
+    return row
+
+
+def _source_entry_at(model, view_row: int) -> FileEntry | None:
+    """Return the source FileEntry for *view_row*, unwrapping proxy models."""
+    if model is None or view_row < 0:
+        return None
+    src = _source_model(model)
+    src_row = _map_row_to_source(model, view_row)
+    if src_row >= 0 and hasattr(src, "entry_at"):
+        return src.entry_at(src_row)
+    return None
+
+
+def _apply_range_selection(
+    view: QAbstractItemView,
+    anchor: int,
+    row: int,
+    *,
+    selected: bool | None = None,
+    toggle: bool = False,
+) -> None:
+    """Select, deselect, or toggle a visual row range, mapping through proxy models."""
+    m = view.model()
+    if m is None:
+        return
+    is_proxy = isinstance(m, QSortFilterProxyModel)
+    src = _source_model(m)
+    src_anchor = _map_row_to_source(m, anchor) if is_proxy else anchor
+    src_row = _map_row_to_source(m, row) if is_proxy else row
+    if src_anchor < 0 or src_row < 0:
+        return
+
+    if toggle:
+        if is_proxy and hasattr(src, "select_indices"):
+            lo, hi = min(anchor, row), max(anchor, row)
+            mapped_rows = {
+                _map_row_to_source(m, r)
+                for r in range(lo, hi + 1)
+            }
+            mapped_rows.discard(-1)
+            current_sel = set(getattr(src, "_selected", set()))
+            src.select_indices(current_sel ^ mapped_rows, add=False)
+        elif hasattr(src, "toggle_range_selection"):
+            src.toggle_range_selection(src_anchor, src_row)
+        return
+
+    if hasattr(src, "select_range"):
+        if selected is None:
+            is_anchor_selected = (
+                src.is_selected(src_anchor)
+                if hasattr(src, "is_selected")
+                else (src_anchor in getattr(src, "_selected", set()))
+            )
+            target_state = not is_anchor_selected
+        else:
+            target_state = selected
+
+        if is_proxy and hasattr(src, "select_indices"):
+            lo, hi = min(anchor, row), max(anchor, row)
+            mapped_rows = {
+                _map_row_to_source(m, r)
+                for r in range(lo, hi + 1)
+            }
+            mapped_rows.discard(-1)
+            if target_state:
+                src.select_indices(mapped_rows, add=True)
+            else:
+                current_sel = set(getattr(src, "_selected", set()))
+                src.select_indices(current_sel - mapped_rows, add=False)
+        else:
+            src.select_range(src_anchor, src_row, target_state)
+    elif hasattr(src, "toggle_range_selection"):
+        src.toggle_range_selection(src_anchor, src_row)
+
+
+def _create_trackpad_filter(view: QAbstractItemView, cfg: Config) -> TrackpadNavigationFilter:
+    """Create a TrackpadNavigationFilter without forming a reference cycle on *view*."""
+    view_ref = weakref.ref(view)
+
+    def _on_swipe(direction: str) -> None:
+        v = view_ref()
+        if v is not None and hasattr(v, "_on_trackpad_navigate"):
+            v._on_trackpad_navigate(direction)
+
+    return TrackpadNavigationFilter(
+        _on_swipe,
+        lambda: bool(cfg.get("view", "trackpad_swipe_navigation", default=False)),
+        view,
+    )
 
 
 class FileTableView(QTableView):
@@ -61,6 +172,8 @@ class FileTableView(QTableView):
         self._cfg = Config()
         self._auto_fitting = False
         self._width_dirty = False
+        self._user_resized_cols = False
+        self._last_fitted_vp_width = -1
         self._brief_view = False
         self._init_done = False
         self._header_mouse_pressed = False
@@ -155,11 +268,7 @@ class FileTableView(QTableView):
 
         # Two-finger horizontal trackpad swipe -> directory history (issue #185).
         # The option is read per event so toggling it applies without a restart.
-        self._trackpad_filter = TrackpadNavigationFilter(
-            self._on_trackpad_navigate,
-            lambda: bool(self._cfg.get("view", "trackpad_swipe_navigation", default=False)),
-            self,
-        )
+        self._trackpad_filter = _create_trackpad_filter(self, self._cfg)
         self.viewport().installEventFilter(self._trackpad_filter)
         self.installEventFilter(self._trackpad_filter)
         self._rubber_band: QRubberBand | None = None
@@ -202,13 +311,13 @@ class FileTableView(QTableView):
         safe_hide_tooltip()
         if not index.isValid():
             return
-        entry = self.model().entry_at(index.row())
+        entry = _source_entry_at(self.model(), index.row())
         if entry:
             self.activated_entry.emit(entry)
 
     def focusInEvent(self, event: QEvent) -> None:
         super().focusInEvent(event)
-        model = self.model()
+        model = _source_model(self.model())
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(True)
         self.viewport().update()
@@ -219,22 +328,26 @@ class FileTableView(QTableView):
         self._header_mouse_pressed = False
         super().focusOutEvent(event)
         safe_hide_tooltip()
-        model = self.model()
+        model = _source_model(self.model())
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
         self.viewport().update()
 
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        src = _source_model(self.model())
         if current.isValid():
-            self.model().set_active_row(current.row())
+            src_row = _map_row_to_source(self.model(), current.row())
+            if src and hasattr(src, "set_active_row"):
+                src.set_active_row(src_row)
             if not (QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier):
                 self._anchor_row = current.row()
-            entry = self.model().entry_at(current.row())
+            entry = _source_entry_at(self.model(), current.row())
             if entry:
                 self.active_item_changed.emit(str(entry.path))
             self._check_and_show_selection_tooltip(current)
         else:
-            self.model().set_active_row(-1)
+            if src and hasattr(src, "set_active_row"):
+                src.set_active_row(-1)
             self._anchor_row = -1
             safe_hide_tooltip()
 
@@ -291,6 +404,7 @@ class FileTableView(QTableView):
 
     def set_brief_view(self, enabled: bool) -> None:
         self._brief_view = enabled
+        self._user_resized_cols = False
         # Brief view hides the secondary columns (ext, size, modified,
         # permissions, owner); leaving it restores the user's column layout.
         # Path is managed exclusively by flat-view toggling and color_tag by
@@ -311,6 +425,7 @@ class FileTableView(QTableView):
         """
         if self._brief_view:
             return
+        self._user_resized_cols = False
         order, visible = load_column_config(self._cfg)
         header = self.horizontalHeader()
         name_col = COL_IDX["name"]
@@ -414,6 +529,7 @@ class FileTableView(QTableView):
         # A quick-filter keystroke only hides rows: keep the widths fitted to
         # the full listing instead of re-measuring every cell per keystroke.
         if not getattr(self.model(), "filter_reset_in_progress", False):
+            self._user_resized_cols = False
             self._apply_column_widths()
         if hasattr(self, "_saved_vscroll"):
             self.verticalScrollBar().setValue(self._saved_vscroll)
@@ -429,10 +545,67 @@ class FileTableView(QTableView):
         else:
             self._restore_fixed_widths()
 
+    def _clamp_columns_to_viewport(self, widths: dict[int, int], vp_w: int) -> dict[int, int]:
+        """Scale desired column widths proportionally when their sum exceeds *vp_w*."""
+        total = sum(widths.values())
+        if total <= vp_w or vp_w <= 0 or not widths:
+            return widths
+
+        color_tag_col = COL_IDX.get("color_tag", 7)
+        floors: dict[int, int] = {}
+        for col, w in widths.items():
+            if col == 0:
+                floor = min(w, max(110, int(vp_w * 0.25)))
+            elif col == color_tag_col:
+                floor = min(w, 32)
+            else:
+                floor = min(w, 48)
+            floors[col] = max(1, min(w, floor))
+
+        floor_sum = sum(floors.values())
+        if floor_sum <= vp_w:
+            slack = total - floor_sum
+            avail_slack = vp_w - floor_sum
+            ratio = (avail_slack / slack) if slack > 0 else 0.0
+            clamped = {
+                col: floors[col] + int((w - floors[col]) * ratio)
+                for col, w in widths.items()
+            }
+        else:
+            min_floor = min(self._MIN_WIDTH, max(1, vp_w // len(widths)))
+            scale = vp_w / total
+            clamped = {
+                col: max(min_floor, int(w * scale))
+                for col, w in widths.items()
+            }
+
+        excess = sum(clamped.values()) - vp_w
+        if excess > 0:
+            for col in sorted(clamped, key=clamped.__getitem__, reverse=True):
+                if excess <= 0:
+                    break
+                reducible = max(0, clamped[col] - 1)
+                cut = min(reducible, excess)
+                clamped[col] -= cut
+                excess -= cut
+        return clamped
+
+    def _refit_if_viewport_changed(self) -> None:
+        if (
+            self._user_resized_cols
+            or not self.isVisible()
+            or self.viewport().width() <= 0
+            or self._cfg.get("view", "auto_fit_mode", default="average") != "average"
+        ):
+            return
+        vp_w = self.viewport().width()
+        if vp_w != self._last_fitted_vp_width:
+            self._auto_fit_columns("average")
+
     def _auto_fit_columns(self, mode: str) -> None:
         """Size each visible column based on the chosen mode (max or average)."""
         model = self.model()
-        if model is None or model.rowCount() == 0:
+        if model is None or (model.rowCount() == 0 and not self.isVisible()):
             return
         fm = QFontMetrics(self.font())
         padding = float(self._cfg.get("view", "auto_fit_padding", default=1.0))
@@ -444,58 +617,67 @@ class FileTableView(QTableView):
             row for row in range(0, n_rows, step)
             if model.data(model.index(row, 0), Qt.ItemDataRole.DisplayRole) != ".."
         ]
+        desired_widths: dict[int, int] = {}
+        for col in range(model.columnCount()):
+            if self.isColumnHidden(col):
+                continue
+            widths = []
+            for row in rows:
+                idx = model.index(row, col)
+                text = model.data(idx, Qt.ItemDataRole.DisplayRole)
+                if text:
+                    widths.append(fm.horizontalAdvance(str(text)))
+
+            header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
+            header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+            min_header_w = header_w + 35 if header_w else self._MIN_WIDTH
+
+            if not widths:
+                avg = 0
+                max_w = 0
+            else:
+                avg = int(sum(widths) / len(widths))
+                max_w = max(widths)
+
+            if col == 0:
+                # Name column: accounts for icon (16px), cell padding and breathing room
+                extra = 40
+                if not widths:
+                    w = max(min_header_w, 200)
+                elif mode == "max":
+                    w = max(min_header_w, max_w + 50, 200)
+                else:
+                    calc_w = int(avg * padding) + extra
+                    w = max(min_header_w, max_w + extra, calc_w, 200)
+            else:
+                # Secondary columns (Ext, Size, Date, Permissions, Owner, Path)
+                fallback = self._FALLBACK_WIDTHS.get(col, 100)
+                if col == COL_IDX.get("color_tag", 7):
+                    # Color tag indicator column: contains dots only (no text cells), keep compact
+                    col_header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
+                    w = max(col_header_w + 12, fallback)
+                    w = min(w, 42)
+                elif not widths:
+                    w = max(min_header_w, fallback)
+                elif col == 6 and mode == "average":  # Path column in flat view
+                    calc_w = int(avg * padding) + 20
+                    w = max(min_header_w, max_w + 20, calc_w)
+                elif mode == "max":
+                    w = max(min_header_w, max_w + 30)
+                else:
+                    w = max(min_header_w, max_w + 30)
+                    w = min(w, fallback * 2)
+
+            desired_widths[col] = w
+
+        vp_w = self.viewport().width()
+        if mode == "average" and self.isVisible() and vp_w > 0:
+            desired_widths = self._clamp_columns_to_viewport(desired_widths, vp_w)
+            self._last_fitted_vp_width = vp_w
+
         self._auto_fitting = True
         try:
-            for col in range(model.columnCount()):
-                if self.isColumnHidden(col):
-                    continue
-                widths = []
-                for row in rows:
-                    idx = model.index(row, col)
-                    text = model.data(idx, Qt.ItemDataRole.DisplayRole)
-                    if text:
-                        widths.append(fm.horizontalAdvance(str(text)))
-
-                header_label = model.headerData(col, Qt.Orientation.Horizontal, Qt.ItemDataRole.DisplayRole)
-                header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
-                min_header_w = header_w + 35 if header_w else self._MIN_WIDTH
-
-                if not widths:
-                    avg = 0
-                    max_w = 0
-                else:
-                    avg = int(sum(widths) / len(widths))
-                    max_w = max(widths)
-
-                if col == 0:
-                    # Name column: accounts for icon (16px), cell padding and breathing room
-                    extra = 40
-                    if not widths:
-                        w = max(min_header_w, 200)
-                    elif mode == "max":
-                        w = max(min_header_w, max_w + 50, 200)
-                    else:
-                        calc_w = int(avg * padding) + extra
-                        w = max(min_header_w, max_w + extra, calc_w, 200)
-                else:
-                    # Secondary columns (Ext, Size, Date, Permissions, Owner, Path)
-                    fallback = self._FALLBACK_WIDTHS.get(col, 100)
-                    if col == COL_IDX.get("color_tag", 7):
-                        # Color tag indicator column: contains dots only (no text cells), keep compact
-                        col_header_w = fm.horizontalAdvance(str(header_label)) if header_label else 0
-                        w = max(col_header_w + 12, fallback)
-                        w = min(w, 42)
-                    elif not widths:
-                        w = max(min_header_w, fallback)
-                    elif col == 6 and mode == "average":  # Path column in flat view
-                        calc_w = int(avg * padding) + 20
-                        w = max(min_header_w, max_w + 20, calc_w)
-                    elif mode == "max":
-                        w = max(min_header_w, max_w + 30)
-                    else:
-                        w = max(min_header_w, max_w + 30)
-                        w = min(w, fallback * 2)
-
+            for col, w in desired_widths.items():
                 self.setColumnWidth(col, w)
         finally:
             self._auto_fitting = False
@@ -548,6 +730,7 @@ class FileTableView(QTableView):
         is_user_drag = getattr(self, "_header_mouse_pressed", False) or getattr(self, "_simulating_user_drag", False)
         if not is_user_drag:
             return
+        self._user_resized_cols = True
         # A user manually resized a column in this view.
         # Manual adjustments are local/temporary to this view and MUST NOT alter
         # the global configuration (such as auto_fit_mode).
@@ -577,6 +760,8 @@ class FileTableView(QTableView):
         self._header_mouse_pressed = False
         if hasattr(self, "_persist_timer") and self._persist_timer.isActive():
             self._persist_timer.stop()
+        if getattr(self, "_width_dirty", False):
+            self._persist_widths()
         super().closeEvent(event)
 
     @staticmethod
@@ -711,9 +896,14 @@ class FileTableView(QTableView):
         super().leaveEvent(event)
 
 
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        self._refit_if_viewport_changed()
+
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
         self._update_viewport_rows()
+        self._refit_if_viewport_changed()
 
     def mousePressEvent(self, event) -> None:
         pos = event.position().toPoint()
@@ -729,7 +919,9 @@ class FileTableView(QTableView):
                 if has_cmd_or_ctrl:
                     self.setCurrentIndex(index)
                     self._anchor_row = row
-                    self.space_pressed.emit(row)
+                    src_row = _map_row_to_source(self.model(), row)
+                    if src_row >= 0:
+                        self.space_pressed.emit(src_row)
                     self._drag_start_pos = pos
                     event.accept()
                     return
@@ -738,22 +930,7 @@ class FileTableView(QTableView):
                     if anchor < 0:
                         anchor = row
                         self._anchor_row = anchor
-                    m = self.model()
-                    from PySide6.QtCore import QSortFilterProxyModel
-                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                    if hasattr(src, "select_range"):
-                        src_anchor = (
-                            m.mapToSource(m.index(anchor, 0)).row()
-                            if isinstance(m, QSortFilterProxyModel)
-                            else anchor
-                        )
-                        is_anchor_selected = (
-                            src.is_selected(src_anchor)
-                            if hasattr(src, "is_selected")
-                            else (src_anchor in getattr(src, "_selected", set()))
-                        )
-                        target_state = not is_anchor_selected
-                        src.select_range(anchor, row, target_state)
+                    _apply_range_selection(self, anchor, row)
                     self.setCurrentIndex(index)
                     event.accept()
                     return
@@ -811,11 +988,14 @@ class FileTableView(QTableView):
             row = 0
             self.setCurrentIndex(self.model().index(0, 0))
         if row >= 0:
-            self.space_pressed.emit(row)
-            if calculate_size:
-                entry = self.model().entry_at(row)
-                if entry and entry.is_dir and entry.name != "..":
-                    self.model().calculate_dir_size(row)
+            src_row = _map_row_to_source(self.model(), row)
+            if src_row >= 0:
+                self.space_pressed.emit(src_row)
+                if calculate_size:
+                    entry = _source_entry_at(self.model(), row)
+                    src = _source_model(self.model())
+                    if entry and entry.is_dir and entry.name != ".." and hasattr(src, "calculate_dir_size"):
+                        src.calculate_dir_size(src_row)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         if self.state() == QAbstractItemView.State.EditingState:
@@ -889,11 +1069,14 @@ class FileTableView(QTableView):
 
         if event.key() == Qt.Key.Key_Space or event.key() == Qt.Key.Key_Insert:
             if row >= 0:
-                self.space_pressed.emit(row)
-                if event.key() == Qt.Key.Key_Space:
-                    entry = self.model().entry_at(row)
-                    if entry and entry.is_dir and entry.name != "..":
-                        self.model().calculate_dir_size(row)
+                src_row = _map_row_to_source(self.model(), row)
+                if src_row >= 0:
+                    self.space_pressed.emit(src_row)
+                    if event.key() == Qt.Key.Key_Space:
+                        entry = _source_entry_at(self.model(), row)
+                        src = _source_model(self.model())
+                        if entry and entry.is_dir and entry.name != ".." and hasattr(src, "calculate_dir_size"):
+                            src.calculate_dir_size(src_row)
                 # Move to next row
                 next_row = (row + 1) % self.model().rowCount()
                 self.setCurrentIndex(self.model().index(next_row, 0))
@@ -902,7 +1085,7 @@ class FileTableView(QTableView):
             
         if event.key() == Qt.Key.Key_Return or event.key() == Qt.Key.Key_Enter:
             if row >= 0:
-                entry = self.model().entry_at(row)
+                entry = _source_entry_at(self.model(), row)
                 if entry:
                     self.activated_entry.emit(entry)
             event.accept()
@@ -910,10 +1093,11 @@ class FileTableView(QTableView):
 
         if event.key() == Qt.Key.Key_Backspace:
             window = self.window()
+            src = _source_model(self.model())
             if hasattr(window, "execute_command"):
                 window.execute_command("cm_ChangeDirToParent", event)
-            elif hasattr(self.model(), 'navigate_parent'):
-                self.model().navigate_parent()
+            elif hasattr(src, 'navigate_parent'):
+                src.navigate_parent()
             event.accept()
             return
 
@@ -929,26 +1113,30 @@ class FileTableView(QTableView):
                 return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
-            if hasattr(self.model(), 'history_back'):
-                self.model().history_back()
+            src = _source_model(self.model())
+            if hasattr(src, 'history_back'):
+                src.history_back()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.AltModifier:
-            if hasattr(self.model(), 'history_forward'):
-                self.model().history_forward()
+            src = _source_model(self.model())
+            if hasattr(src, 'history_forward'):
+                src.history_forward()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
-            if hasattr(self.model(), 'history_back'):
-                self.model().history_back()
+            src = _source_model(self.model())
+            if hasattr(src, 'history_back'):
+                src.history_back()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
-            if hasattr(self.model(), 'history_forward'):
-                self.model().history_forward()
+            src = _source_model(self.model())
+            if hasattr(src, 'history_forward'):
+                src.history_forward()
             event.accept()
             return
 
@@ -963,11 +1151,7 @@ class FileTableView(QTableView):
                 if mods & shift:
                     if row < 0:
                         row = 0
-                    m = self.model()
-                    from PySide6.QtCore import QSortFilterProxyModel
-                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                    if hasattr(src, "toggle_range_selection"):
-                        src.toggle_range_selection(row, target_row)
+                    _apply_range_selection(self, row, target_row, toggle=True)
                 self.setCurrentIndex(self.model().index(target_row, 0))
             event.accept()
             return
@@ -995,7 +1179,9 @@ class FileTableView(QTableView):
         # Shift+Down / Shift+Up: toggle selection on current row, then move
         if event.key() in (Qt.Key.Key_Down, Qt.Key.Key_Up) and event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
             if row >= 0:
-                self.space_pressed.emit(row)
+                src_row = _map_row_to_source(self.model(), row)
+                if src_row >= 0:
+                    self.space_pressed.emit(src_row)
                 # Move cursor to next/previous row
                 if event.key() == Qt.Key.Key_Down:
                     next_row = min(row + 1, self.model().rowCount() - 1)
@@ -1025,11 +1211,7 @@ class FileTableView(QTableView):
                     else:
                         target_row = min(self.model().rowCount() - 1, row + page_step)
 
-                m = self.model()
-                from PySide6.QtCore import QSortFilterProxyModel
-                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                if hasattr(src, "toggle_range_selection"):
-                    src.toggle_range_selection(row, target_row)
+                _apply_range_selection(self, row, target_row, toggle=True)
 
                 self.setCurrentIndex(self.model().index(target_row, 0))
             event.accept()
@@ -1070,7 +1252,9 @@ class FileTableView(QTableView):
         if self._spring_target_dir:
             path = self._spring_target_dir
             self._stop_spring_loaded_timer()
-            self.model().navigate_to(path)
+            src = _source_model(self.model())
+            if src and hasattr(src, "navigate_to"):
+                src.navigate_to(path)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         from atbcmder.ui.drag_helper import DragPayloadHelper
@@ -1097,7 +1281,7 @@ class FileTableView(QTableView):
                 pos = event.position().toPoint()
                 index = self.indexAt(pos)
                 if index.isValid():
-                    entry = self.model().entry_at(index.row())
+                    entry = _source_entry_at(self.model(), index.row())
                     if entry and entry.is_dir and entry.name != "..":
                         self._drop_target_row = index.row()
                         self.viewport().update()
@@ -1137,12 +1321,13 @@ class FileTableView(QTableView):
                 except TypeError:
                     pass
 
-                dest_dir = self.model().current_path
+                src = _source_model(self.model())
+                dest_dir = src.current_path
                 try:
                     pos = event.position().toPoint()
                     index = self.indexAt(pos)
                     if index.isValid():
-                        entry = self.model().entry_at(index.row())
+                        entry = _source_entry_at(self.model(), index.row())
                         if entry and entry.is_dir and entry.name != "..":
                             dest_dir = entry.path
                 except (AttributeError, TypeError):

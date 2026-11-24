@@ -878,6 +878,10 @@ class MainWindow(
         self._active_workers = set()
         # Background operations: list of dicts with worker, dialog, progress_btn, title
         self._background_ops: list[dict] = []
+        # VFS temp files handed to external viewers / audio player or actively uploading
+        self._external_vfs_temps: set[str] = set()
+        self._audio_vfs_temps: set[str] = set()
+        self._active_vfs_uploads: set[str] = set()
 
         # Define Tab key shortcut for toggling panel focus
         self.act_toggle_focus = QAction(self)
@@ -898,12 +902,20 @@ class MainWindow(
         import atbcmder.core.commands  # noqa: F401 - Ensure all stubs are registered
         self.command_registry = get_registry()
 
+        def _make_cmd_wrapper(method_name: str):
+            # Dynamic lookup wrapper respects runtime patching in tests while exposing
+            # the underlying method name so execute_command inspects its real signature.
+            def _wrapper(*args, **kwargs):
+                return getattr(self, method_name)(*args, **kwargs)
+
+            _wrapper._target_method_name = method_name  # type: ignore[attr-defined]
+            return _wrapper
+
         for attr_name in dir(self):
             if attr_name.startswith("cmd_"):
                 attr = getattr(self, attr_name)
                 if callable(attr):
-                    # Use a dynamic lookup wrapper to respect runtime patching/mocking of MainWindow methods in tests
-                    wrapper = lambda *args, name=attr_name, **kwargs: getattr(self, name)(*args, **kwargs)
+                    wrapper = _make_cmd_wrapper(attr_name)
                     cm_name = "cm_" + attr_name[4:]
                     if self.command_registry.is_registered(cm_name):
                         self.command_registry.bind_handler(cm_name, wrapper)
@@ -916,38 +928,38 @@ class MainWindow(
             else:
                 self.command_registry.register(name, func)
 
-        _bind("cm_SwitchPanel", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
-        _bind("cm_SelectOrDeselectFile", lambda *args, **kwargs: self.cmd_SelectOrDeselectFile(*args, **kwargs))
-        _bind("cm_Open", lambda *args, **kwargs: self.cmd_Open(*args, **kwargs))
-        _bind("toggle_panel_focus", lambda *args, **kwargs: self.toggle_panel_focus(*args, **kwargs))
-        _bind("cm_MkDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
-        _bind("cm_MakeDir", lambda *args, **kwargs: self.cmd_MakeDir(*args, **kwargs))
-        _bind("cm_ShowHiddenFiles", lambda *args, **kwargs: self._toggle_show_hidden())
-        _bind("cm_ShowSysFiles", lambda *args, **kwargs: self._toggle_show_hidden())
-        _bind("cm_CalculateChecksum", lambda *args, **kwargs: self.cmd_ChecksumCalc(*args, **kwargs))
-        _bind("cm_CheckSumCalc", lambda *args, **kwargs: self.cmd_ChecksumCalc(*args, **kwargs))
-        _bind("cm_VerifyChecksum", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
-        _bind("cm_CheckSumVerify", lambda *args, **kwargs: self.cmd_ChecksumVerify(*args, **kwargs))
-        _bind("cm_FileSearch", lambda *args, **kwargs: self.cmd_Search(*args, **kwargs))
-        _bind("cm_ClearAll", lambda *args, **kwargs: self.cmd_ClearAll(*args, **kwargs))
-        _bind("cm_FullScreen", lambda *args, **kwargs: self.cmd_FullScreen(*args, **kwargs))
-        _bind("cm_Drives", lambda *args, **kwargs: self.cmd_Drives(*args, **kwargs))
-        _bind("cm_HelpContents", lambda *args, **kwargs: self.cmd_HelpContents(*args, **kwargs))
-        _bind("cm_FTPConnect", lambda *args, **kwargs: self.cmd_FTPConnect(*args, **kwargs))
-        _bind("cm_FileDiff", lambda *args, **kwargs: self.cmd_FileDiff(*args, **kwargs))
-        _bind("cm_CompareFiles", lambda *args, **kwargs: self.cmd_CompareFiles(*args, **kwargs))
-        _bind("cm_CompareByContent", lambda *args, **kwargs: self.cmd_CompareByContent(*args, **kwargs))
-        _bind("cm_NextTabCtrl", lambda *args, **kwargs: self.cmd_NextTabCtrl(*args, **kwargs))
-        _bind("cm_PrevTabCtrl", lambda *args, **kwargs: self.cmd_PrevTabCtrl(*args, **kwargs))
-        _bind("cm_NextTab", lambda *args, **kwargs: self.cmd_NextTab(*args, **kwargs))
-        _bind("cm_PrevTab", lambda *args, **kwargs: self.cmd_PrevTab(*args, **kwargs))
-        _bind("cm_FocusSwap", lambda *args, **kwargs: self.cmd_FocusSwap(*args, **kwargs))
-        _bind("cm_ToggleBetweenPanels", lambda *args, **kwargs: self.cmd_ToggleBetweenPanels(*args, **kwargs))
-        _bind("cm_GoToFirst", lambda *args, **kwargs: self.cmd_GoToFirst(*args, **kwargs))
-        _bind("cm_GoToLast", lambda *args, **kwargs: self.cmd_GoToLast(*args, **kwargs))
-        _bind("cm_GoToHome", lambda *args, **kwargs: self.cmd_GoToHome(*args, **kwargs))
-        _bind("cm_GoToRoot", lambda *args, **kwargs: self.cmd_GoToRoot(*args, **kwargs))
-        _bind("cm_GoToParent", lambda *args, **kwargs: self.cmd_GoToParent(*args, **kwargs))
+        _bind("cm_SwitchPanel", _make_cmd_wrapper("toggle_panel_focus"))
+        _bind("cm_SelectOrDeselectFile", _make_cmd_wrapper("cmd_SelectOrDeselectFile"))
+        _bind("cm_Open", _make_cmd_wrapper("cmd_Open"))
+        _bind("toggle_panel_focus", _make_cmd_wrapper("toggle_panel_focus"))
+        _bind("cm_MkDir", _make_cmd_wrapper("cmd_MakeDir"))
+        _bind("cm_MakeDir", _make_cmd_wrapper("cmd_MakeDir"))
+        _bind("cm_ShowHiddenFiles", _make_cmd_wrapper("_toggle_show_hidden"))
+        _bind("cm_ShowSysFiles", _make_cmd_wrapper("_toggle_show_hidden"))
+        _bind("cm_CalculateChecksum", _make_cmd_wrapper("cmd_ChecksumCalc"))
+        _bind("cm_CheckSumCalc", _make_cmd_wrapper("cmd_ChecksumCalc"))
+        _bind("cm_VerifyChecksum", _make_cmd_wrapper("cmd_ChecksumVerify"))
+        _bind("cm_CheckSumVerify", _make_cmd_wrapper("cmd_ChecksumVerify"))
+        _bind("cm_FileSearch", _make_cmd_wrapper("cmd_Search"))
+        _bind("cm_ClearAll", _make_cmd_wrapper("cmd_ClearAll"))
+        _bind("cm_FullScreen", _make_cmd_wrapper("cmd_FullScreen"))
+        _bind("cm_Drives", _make_cmd_wrapper("cmd_Drives"))
+        _bind("cm_HelpContents", _make_cmd_wrapper("cmd_HelpContents"))
+        _bind("cm_FTPConnect", _make_cmd_wrapper("cmd_FTPConnect"))
+        _bind("cm_FileDiff", _make_cmd_wrapper("cmd_FileDiff"))
+        _bind("cm_CompareFiles", _make_cmd_wrapper("cmd_CompareFiles"))
+        _bind("cm_CompareByContent", _make_cmd_wrapper("cmd_CompareByContent"))
+        _bind("cm_NextTabCtrl", _make_cmd_wrapper("cmd_NextTabCtrl"))
+        _bind("cm_PrevTabCtrl", _make_cmd_wrapper("cmd_PrevTabCtrl"))
+        _bind("cm_NextTab", _make_cmd_wrapper("cmd_NextTab"))
+        _bind("cm_PrevTab", _make_cmd_wrapper("cmd_PrevTab"))
+        _bind("cm_FocusSwap", _make_cmd_wrapper("cmd_FocusSwap"))
+        _bind("cm_ToggleBetweenPanels", _make_cmd_wrapper("cmd_ToggleBetweenPanels"))
+        _bind("cm_GoToFirst", _make_cmd_wrapper("cmd_GoToFirst"))
+        _bind("cm_GoToLast", _make_cmd_wrapper("cmd_GoToLast"))
+        _bind("cm_GoToHome", _make_cmd_wrapper("cmd_GoToHome"))
+        _bind("cm_GoToRoot", _make_cmd_wrapper("cmd_GoToRoot"))
+        _bind("cm_GoToParent", _make_cmd_wrapper("cmd_GoToParent"))
 
         # Populate toolbar items
         self.toolbar_mgr = ToolbarManager()
@@ -1095,6 +1107,30 @@ class MainWindow(
             view.setFocus()
             self._set_active_panel(opposite)
 
+    @staticmethod
+    def _accepts_key_event(target: object) -> bool:
+        """Return True when *target* expects a QKeyEvent positional argument."""
+        try:
+            sig = inspect.signature(target)  # type: ignore[arg-type]
+        except (ValueError, TypeError):
+            return False
+        params = [
+            p for p in sig.parameters.values()
+            if p.kind in (
+                inspect.Parameter.POSITIONAL_ONLY,
+                inspect.Parameter.POSITIONAL_OR_KEYWORD,
+            )
+        ]
+        if "event" in sig.parameters:
+            return True
+        return (
+            len(params) == 1
+            and params[0].name not in (
+                "checked", "initial_page", "index", "percent", "command", "cmd_name",
+            )
+            and params[0].default is inspect.Parameter.empty
+        )
+
     def execute_command(self, cmd: str, event: QKeyEvent | None = None) -> None:
         info = self.command_registry.get_info(cmd)
         handler = info.handler if info else None
@@ -1105,16 +1141,12 @@ class MainWindow(
             if method_name:
                 method = getattr(self, method_name, None)
                 if callable(method):
-                    try:
-                        sig = inspect.signature(method)
-                        if len(sig.parameters) > 0 and event is not None:
-                            method(event)
-                        else:
-                            method()
-                        self.command_executed.emit(cmd)
-                        return
-                    except Exception:
-                        pass
+                    if event is not None and MainWindow._accepts_key_event(method):
+                        method(event)
+                    else:
+                        method()
+                    self.command_executed.emit(cmd)
+                    return
             # No matching method — silently ignore stubs.
             return
         # Handle "custom_command" — legacy fallback that maps to cm_View on F3.
@@ -1123,16 +1155,13 @@ class MainWindow(
             self.command_executed.emit(cmd)
             return
         if handler:
-            try:
-                sig = inspect.signature(handler)
-                if len(sig.parameters) > 0 and event is not None:
-                    self.command_registry.execute(cmd, event)
-                else:
-                    self.command_registry.execute(cmd)
-                self.command_executed.emit(cmd)
-            except Exception:
+            target_name = getattr(handler, "_target_method_name", None)
+            target = getattr(self, target_name, handler) if target_name else handler
+            if event is not None and MainWindow._accepts_key_event(target):
+                self.command_registry.execute(cmd, event)
+            else:
                 self.command_registry.execute(cmd)
-                self.command_executed.emit(cmd)
+            self.command_executed.emit(cmd)
         else:
             logger.warning("Unknown command: %s", cmd)
 
@@ -1353,11 +1382,21 @@ class MainWindow(
     def active_panel(self) -> FilePanel | None:
         right = getattr(self, "right_panel", None)
         left = getattr(self, "left_panel", None)
-        if right and (right.hasFocus() or right.isAncestorOf(QApplication.focusWidget())):
-            return right
-        if left and (left.hasFocus() or left.isAncestorOf(QApplication.focusWidget())):
-            return left
-        return getattr(self, '_last_active_panel', left or right)
+        focus = QApplication.focusWidget()
+        for panel in (right, left):
+            if not panel or not focus:
+                continue
+            if panel.hasFocus() or panel.isAncestorOf(focus):
+                if hasattr(panel, "is_quick_view_active") and panel.is_quick_view_active():
+                    continue
+                return panel
+        last = getattr(self, "_last_active_panel", None)
+        if last is not None and not (hasattr(last, "is_quick_view_active") and last.is_quick_view_active()):
+            return last
+        for panel in (left, right):
+            if panel is not None and not (hasattr(panel, "is_quick_view_active") and panel.is_quick_view_active()):
+                return panel
+        return last or left or right
 
     @active_panel.setter
     def active_panel(self, panel: "FilePanel | None") -> None:
@@ -1628,7 +1667,7 @@ class MainWindow(
 
             if sys.platform == "darwin":
                 menu.addSeparator()
-                act_reveal = QAction(get_action_icon(None, "view-file"), tr("Reveal in Finder"), self)
+                act_reveal = QAction(get_action_icon(None, "reveal-finder"), tr("Reveal in Finder"), self)
                 act_reveal.triggered.connect(
                     lambda checked=False, paths=selected_paths: self._reveal_in_finder(paths)
                 )
@@ -1721,9 +1760,56 @@ class MainWindow(
         act_terminal.triggered.connect(lambda checked=False, p=panel: self.cmd_RunTerm(panel=p))
         menu.addAction(act_terminal)
 
+        def _enable_context_shortcuts(target_menu: QMenu) -> None:
+            for act in target_menu.actions():
+                if not act.shortcut().isEmpty():
+                    act.setShortcutVisibleInContextMenu(True)
+                sub = act.menu()
+                if sub is not None:
+                    _enable_context_shortcuts(sub)
+
+        _enable_context_shortcuts(menu)
+
         if exec_menu and pos is not None:
             menu.exec(pos)
         return menu
+
+    def _wire_vfs_editor_temp_lifecycle(self, editor: EditorWindow, vfs_path: str, tmp_path: str) -> None:
+        """Upload temp edits back to VFS and defer temp-file removal while uploads run."""
+        state = {"active_uploads": 0, "pending_unlink": False}
+
+        def _unlink_if_idle() -> None:
+            if state["active_uploads"] > 0:
+                state["pending_unlink"] = True
+                return
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+
+        def _on_save(_saved_path: str = "") -> None:
+            state["active_uploads"] += 1
+            if not hasattr(self, "_active_vfs_uploads"):
+                self._active_vfs_uploads = set()
+            self._active_vfs_uploads.add(tmp_path)
+            try:
+                self._upload_vfs_temp(vfs_path, tmp_path)
+                self._on_editor_file_saved(vfs_path)
+            finally:
+                state["active_uploads"] = max(0, state["active_uploads"] - 1)
+                if state["active_uploads"] == 0:
+                    self._active_vfs_uploads.discard(tmp_path)
+                    if state["pending_unlink"]:
+                        state["pending_unlink"] = False
+                        _unlink_if_idle()
+
+        def _on_closed() -> None:
+            _unlink_if_idle()
+            self._on_editor_file_saved(vfs_path)
+
+        editor.file_saved.connect(_on_save)
+        editor.closed.connect(_on_closed)
 
     def _open_new_vfs_editor(self, vfs_path: str, filename: str) -> EditorWindow:
         """Create a new temporary file for a new VFS entry and open non-modal editor."""
@@ -1734,17 +1820,7 @@ class MainWindow(
 
         editor = EditorDialog(tmp_path, self)
         editor.setWindowTitle(f"{filename} — {tr('Editor')}")
-        editor.file_saved.connect(lambda p: (self._upload_vfs_temp(vfs_path, tmp_path), self._on_editor_file_saved(vfs_path)))
-
-        def _cleanup_vfs_new() -> None:
-            if os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:
-                    pass
-            self._on_editor_file_saved(vfs_path)
-
-        editor.closed.connect(_cleanup_vfs_new)
+        self._wire_vfs_editor_temp_lifecycle(editor, vfs_path, tmp_path)
         editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._show_editor(editor)
         return editor
@@ -1767,20 +1843,7 @@ class MainWindow(
         else:
             editor.setWindowTitle(f"{filename} — {tr('Editor')}")
 
-        def _on_save(saved_path: str) -> None:
-            self._upload_vfs_temp(vfs_path, tmp_path)
-            self._on_editor_file_saved(vfs_path)
-
-        def _cleanup_temp() -> None:
-            if os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:
-                    pass
-            self._on_editor_file_saved(vfs_path)
-
-        editor.file_saved.connect(_on_save)
-        editor.closed.connect(_cleanup_temp)
+        self._wire_vfs_editor_temp_lifecycle(editor, vfs_path, tmp_path)
         editor.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self._show_editor(editor)
         return editor
@@ -2033,13 +2096,84 @@ class MainWindow(
         if not is_viewer_supported(tmp_path):
             from PySide6.QtCore import QUrl
             from PySide6.QtGui import QDesktopServices
-            QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path))
+            if QDesktopServices.openUrl(QUrl.fromLocalFile(tmp_path)):
+                if not hasattr(self, "_external_vfs_temps"):
+                    self._external_vfs_temps = set()
+                self._external_vfs_temps.add(tmp_path)
+            else:
+                _cleanup_temp()
+                self._show_panel_message(safe_tr("Could not open file with default application: %s", vfs_path), 4000)
             return
 
         dlg = UniversalViewerDialog(tmp_path, self)
         dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         dlg.destroyed.connect(lambda: _cleanup_temp())
         self._show_viewer(dlg)
+
+    def _cleanup_temp_paths(self, attr_name: str) -> None:
+        """Unlink tracked scratch files unless an upload is actively using them."""
+        paths = getattr(self, attr_name, None)
+        if not paths:
+            return
+        active_uploads = getattr(self, "_active_vfs_uploads", set())
+        for tmp_path in list(paths):
+            if tmp_path in active_uploads:
+                continue
+            if os.path.exists(tmp_path):
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+            paths.discard(tmp_path)
+
+    def _open_audio_paths(self, audio_paths: list[str]) -> None:
+        """Open or append local audio file paths in the shared AudioPlayerDialog."""
+        if not audio_paths:
+            return
+        if self._active_audio_player:
+            self._active_audio_player.append_tracks(audio_paths)
+        else:
+            self._active_audio_player = AudioPlayerDialog(audio_paths, 0, self)
+            self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
+            self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
+            self._active_audio_player.finished.connect(self._on_audio_player_finished)
+            self._active_audio_player.finished.connect(lambda *_a: self._cleanup_temp_paths("_audio_vfs_temps"))
+            self._active_audio_player.show()
+
+    def _resolve_vfs_audio_path(self, vfs_path: str) -> str | None:
+        """Resolve a network or archive vfs:// audio path to a playable local path."""
+        if not vfs_path.startswith("vfs://"):
+            return vfs_path
+        if "://" in vfs_path[6:]:
+            driver, error, cancelled = self._connect_vfs_in_background(vfs_path)
+            if cancelled:
+                return None
+            if driver is None:
+                QMessageBox.critical(
+                    self if isinstance(self, QWidget) else None,
+                    tr("Download Error"),
+                    error or tr("Could not connect to network share."),
+                )
+                return None
+            url_obj = parse_vfs_url(vfs_path)
+            if url_obj:
+                mounted_path = driver.local_path(url_obj.path)
+                if mounted_path and os.path.isfile(mounted_path):
+                    return mounted_path
+            tmp_path = self._download_vfs_temp(vfs_path, driver)
+            if tmp_path:
+                if not hasattr(self, "_audio_vfs_temps"):
+                    self._audio_vfs_temps = set()
+                self._audio_vfs_temps.add(tmp_path)
+            return tmp_path
+        from .drag_helper import DragPayloadHelper
+        extracted = DragPayloadHelper.extract_vfs_file(vfs_path, str(vfs_temp_dir()))
+        if extracted and os.path.exists(extracted):
+            if not hasattr(self, "_audio_vfs_temps"):
+                self._audio_vfs_temps = set()
+            self._audio_vfs_temps.add(extracted)
+            return extracted
+        return None
 
 
     def _open_file(self, filepath: str) -> None:
@@ -2081,7 +2215,7 @@ class MainWindow(
                 respect_status_filter=False,
             )
             if not success:
-                self.statusBar().showMessage(safe_tr("Could not open file with default application: %s", filepath), 4000)
+                self._show_panel_message(safe_tr("Could not open file with default application: %s", filepath), 4000)
             return
 
         if is_image_file(filepath):
@@ -2090,7 +2224,7 @@ class MainWindow(
             return
 
         if filepath.lower().endswith(AUDIO_EXTS):
-            self.cmd_View()
+            self._open_audio_paths([filepath])
             return
 
         from atbcmder.ui.universal_viewer import UniversalViewerDialog
@@ -2123,35 +2257,33 @@ class MainWindow(
             return
 
         selected_entries = model.selected_entries()
-        entries = selected_entries if selected_entries else []
+        entries = list(selected_entries) if selected_entries else []
         if not entries:
             row = view.currentIndex().row()
             if row >= 0:
-                entries = [model.entry_at(row)]
+                entry_at_row = model.entry_at(row)
+                if entry_at_row is not None:
+                    entries = [entry_at_row]
 
+        entries = [e for e in entries if e is not None and getattr(e, "name", "") != ".."]
         if not entries:
             return
 
-        audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
+        raw_audio_paths = [e.path for e in entries if not e.is_dir and e.path.lower().endswith(AUDIO_EXTS)]
 
-        if audio_paths:
-            start_idx = 0
-
-            if self._active_audio_player:
-                self._active_audio_player.append_tracks(audio_paths)
-            else:
-                self._active_audio_player = AudioPlayerDialog(audio_paths, start_idx, self)
-                self._active_audio_player.background_requested.connect(self._on_audio_background_requested)
-                self._active_audio_player.track_changed.connect(self._on_audio_track_changed)
-                self._active_audio_player.finished.connect(self._on_audio_player_finished)
-                self._active_audio_player.show()
+        if raw_audio_paths:
+            audio_paths: list[str] = []
+            for p in raw_audio_paths:
+                resolved = self._resolve_vfs_audio_path(p) if p.startswith("vfs://") else p
+                if resolved:
+                    audio_paths.append(resolved)
+            self._open_audio_paths(audio_paths)
             return
 
         row = view.currentIndex().row()
-        if row < 0:
-            return
-
-        entry = model.entry_at(row)
+        entry = model.entry_at(row) if row >= 0 else None
+        if entry is None or getattr(entry, "name", "") == "..":
+            entry = entries[0]
         if entry and not entry.is_dir:
             if entry.path.startswith("vfs://") and "://" in entry.path[6:]:
                 self._open_vfs_file(entry.path)
@@ -2195,6 +2327,13 @@ class MainWindow(
             return
 
         dest_path = result.dest_path
+        if dest_path.startswith("search://"):
+            QMessageBox.warning(
+                self,
+                tr("Move") if move else tr("Copy"),
+                tr("Cannot copy into search results. Choose a real folder as the target."),
+            )
+            return
         opts = result.options
 
         # Determine if this is a copy-and-rename or VFS file-target transfer.
@@ -2417,15 +2556,14 @@ class MainWindow(
         self._op_worker.finished.connect(self._on_operation_finished)
         self._op_dialog.cancel_requested.connect(self._op_worker.cancel)
 
-        self.left_panel.current_model().set_file_op_in_progress(True)
-        self.right_panel.current_model().set_file_op_in_progress(True)
+        self._active_workers.add(self._op_worker)
+        self._worker_dialogs[self._op_worker] = self._op_dialog
+        for panel in (self.left_panel, self.right_panel):
+            if panel:
+                for model in panel.all_models():
+                    model.set_file_op_in_progress(True)
         self._op_worker.start()
         self._op_dialog.exec()
-
-        self.left_panel.current_model().set_file_op_in_progress(False)
-        self.right_panel.current_model().set_file_op_in_progress(False)
-        self.left_panel.current_model().refresh()
-        self.right_panel.current_model().refresh()
 
     def cmd_CopyNoAsk(self) -> None:
         sources = self._get_selected_or_current_paths()
@@ -2448,7 +2586,15 @@ class MainWindow(
 
     def cmd_CopySamePanel(self) -> None:
         sources = self._get_selected_or_current_paths()
-        dest = self.active_panel.current_model().current_path
+        model = self.active_panel.current_model() if self.active_panel else None
+        dest = model.current_path if model else ""
+        if dest.startswith("search://"):
+            QMessageBox.warning(
+                self,
+                tr("Copy"),
+                tr("Cannot copy into search results. Choose a real folder as the target."),
+            )
+            return
         if sources and dest:
             is_vfs = any(s.startswith("vfs://") for s in sources) or dest.startswith("vfs://") or "://" in dest
             if is_vfs:
@@ -2670,7 +2816,7 @@ class MainWindow(
             home_dir = real_home()
             if cur_panel and cur_panel.current_model():
                 cur_panel.current_model().navigate_to(home_dir)
-            self.statusBar().showMessage(safe_tr("Disconnected from %s", cur_path), 4000)
+            self._show_panel_message(safe_tr("Disconnected from %s", cur_path), 4000)
             return
 
         active_sessions = list(VFSSessionCache.iter_session_items())
@@ -2697,7 +2843,7 @@ class MainWindow(
             for p in (self.left_panel, self.right_panel):
                 if p and p.current_model() and item in p.current_model().current_path:
                     p.current_model().navigate_to(real_home())
-            self.statusBar().showMessage(safe_tr("Disconnected from %s", item), 4000)
+            self._show_panel_message(safe_tr("Disconnected from %s", item), 4000)
 
     def cmd_ExportConfiguration(self) -> None:
         """Export the full configuration to a ZIP backup file with optional Keychain credentials."""
@@ -3033,12 +3179,34 @@ class MainWindow(
                 event.ignore()
                 return
 
+        # Prompt open editors before committing exit so unsaved edits can cancel close.
+        for editor in list(getattr(self, "_open_editors", ())):
+            if not shiboken_is_valid(editor):
+                continue
+            try:
+                if not editor.close():
+                    event.ignore()
+                    return
+            except RuntimeError:
+                pass
+
         # Exit is committed after confirmation, before cancellation pumps events.
         # aboutToQuit remains the fallback; non-exiting closes only suspend.
         if self._should_quit_after_close():
             get_memory_reclaim_coordinator(QApplication.instance()).stop()
         if has_active_operations:
             self._cancel_all_operations()
+
+        for calc_attr in ("_active_space_calc", "_active_dir_calc"):
+            calc = getattr(self, calc_attr, None)
+            if calc is not None:
+                if hasattr(calc, "cancel"):
+                    calc.cancel()
+                _safe_delete_later(calc)
+                setattr(self, calc_attr, None)
+
+        self._cleanup_temp_paths("_external_vfs_temps")
+        self._cleanup_temp_paths("_audio_vfs_temps")
 
         try:
             from atbcmder.vfs.vfs_manager import VFSManager

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="squircle_grad_edit_paste" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34C759" />
+      <stop offset="100%" stop-color="#248A3D" />
+    </linearGradient>
+  </defs>
+  <!-- Apple Squircle Capsule Background -->
+  <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" ry="5.5" fill="url(#squircle_grad_edit_paste)" />
+  <!-- Crisp White Clipboard Paste Glyphs centered -->
+  <g transform="translate(3.6, 3.6) scale(0.70)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+    <path d="M12 11v6" />
+    <path d="m9 14 3 3 3-3" />
+  </g>
+</svg>

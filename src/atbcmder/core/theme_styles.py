@@ -55,7 +55,12 @@ QPushButton:default, QPushButton[default="true"], QPushButton#primaryButton {{ b
 QPushButton:disabled, QToolButton:disabled {{ color: {t.disabled_text}; }}
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 4px 8px; min-height: 20px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
 QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {{ border: 2px solid {t.focus}; padding: 3px 7px; }}
-QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
+QTextEdit, QPlainTextEdit {{ border: 1px solid {t.border}; border-radius: 6px; padding: 4px 6px; font-size: {control}pt; selection-background-color: {t.selection}; selection-color: {t.selection_text}; }}
+QTextEdit:focus, QPlainTextEdit:focus {{ border: 2px solid {t.focus}; padding: 3px 5px; }}
+QTextEdit:disabled, QPlainTextEdit:disabled {{ color: {t.disabled_text}; background: {t.window}; border: 1px solid {t.border}; }}
+QGroupBox QTextEdit, QGroupBox QPlainTextEdit {{ background: {t.surface}; color: {t.text}; }}
+QGroupBox QTextEdit:disabled, QGroupBox QPlainTextEdit:disabled {{ color: {t.disabled_text}; background: {t.window}; }}
 QComboBox {{ combobox-popup: 0; padding-right: 26px; }}
 QComboBox::drop-down {{ width: 22px; border: none; }}
 QComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
@@ -93,6 +98,8 @@ QComboBox#DriveComboBox::drop-down {{ subcontrol-origin: padding; subcontrol-pos
 QComboBox#DriveComboBox::down-arrow {{ image: url("{down}"); width: 10px; height: 10px; }}
 #DriveCornerContainer {{ background: transparent; border: none; }}
 QTableView, QTableWidget, QTreeView, QListView {{ background: {t.surface}; color: {t.text}; alternate-background-color: {t.hover}; selection-background-color: {t.selection}; selection-color: {t.selection_text}; gridline-color: {t.separator}; font-size: {font_size}pt; outline: 0; }}
+QListWidget, QGroupBox QListWidget, QGroupBox QTableView, QGroupBox QTableWidget {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; }}
+QListWidget:disabled, QGroupBox QListWidget:disabled, QGroupBox QTableView:disabled, QGroupBox QTableWidget:disabled {{ color: {t.disabled_text}; background: {t.window}; border: 1px solid {t.border}; }}
 QTableView::item, QTableWidget::item {{ border: none; padding: 2px 4px; }}
 QHeaderView::section {{ background: {t.header}; color: {t.secondary}; border: none; border-bottom: 1px solid {t.separator}; padding: 5px 8px; min-height: 20px; font-size: {control}pt; }}
 QHeaderView::section:hover {{ background: {t.hover}; color: {t.text}; }}

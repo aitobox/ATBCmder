@@ -41,7 +41,14 @@ from ..utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils.drive_utils import get_volume_info, get_drive_icon, get_cloud_drives
 
 # Moved to submodules in issue #130; re-exported so existing imports keep working.
-from .file_table_view import FileTableView  # noqa: F401
+from .file_table_view import (  # noqa: F401
+    FileTableView,
+    _apply_range_selection,
+    _create_trackpad_filter,
+    _map_row_to_source,
+    _source_entry_at,
+    _source_model,
+)
 from .file_panel_tab import FilePanelTab  # noqa: F401
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
 
@@ -1364,6 +1371,10 @@ class FilePanel(QWidget):
         if hasattr(window, "cmd_RunTerm"):
             act_term.triggered.connect(lambda: window.cmd_RunTerm(panel=self))
 
+        for act in menu.actions():
+            if not act.shortcut().isEmpty():
+                act.setShortcutVisibleInContextMenu(True)
+
         return menu
 
     def _show_context_menu(
@@ -1528,21 +1539,7 @@ class FilePanel(QWidget):
                         return
 
         tab = FilePanelTab(path, self, side=self._side, tab_state=tab_state)
-            
-        tab.path_changed.connect(self._on_tab_path_changed)
-        tab.activated_entry.connect(self._on_entry_activated)
-        tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
-        tab.files_dropped.connect(self.files_dropped.emit)
-        if hasattr(tab, "active_item_changed"):
-            tab.active_item_changed.connect(self.active_item_changed.emit)
-        if hasattr(tab, "drop_requested"):
-            tab.drop_requested.connect(self.drop_requested.emit)
-        tab.quick_search_triggered.connect(self._on_quick_search_triggered)
-        tab.model.load_error.connect(lambda msg, t=tab: self._on_tab_load_error(t, msg))
-        tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
-        tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
-        tab.locked_navigation_requested.connect(lambda target, t=tab: self._on_locked_navigation(t, target))
-        tab.locked_navigation_refused.connect(lambda target, t=tab: self._on_locked_navigation_refused(t, target))
+        self._connect_tab_signals(tab)
 
         title = self._get_tab_title(path, tab=tab)
         icon = self._get_tab_icon(path, tab=tab)
@@ -1612,9 +1609,8 @@ class FilePanel(QWidget):
         tab = tab or self.current_tab()
         return bool(tab and tab.reset_to_base())
 
-    def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
-        """Create a new tab and populate it with search results."""
-        tab = FilePanelTab(f"search://{title}", self, side=self._side)
+    def _connect_tab_signals(self, tab: FilePanelTab) -> None:
+        """Connect FilePanelTab signals (model, view, and lock guards) to this panel."""
         tab.path_changed.connect(self._on_tab_path_changed)
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
@@ -1627,6 +1623,13 @@ class FilePanel(QWidget):
         tab.model.load_error.connect(lambda msg, t=tab: self._on_tab_load_error(t, msg))
         tab.loading_changed.connect(lambda loading, t=tab: self._on_tab_loading_changed(t, loading))
         tab.model_error.connect(lambda msg, t=tab: self._on_tab_model_error(t, msg))
+        tab.locked_navigation_requested.connect(lambda target, t=tab: self._on_locked_navigation(t, target))
+        tab.locked_navigation_refused.connect(lambda target, t=tab: self._on_locked_navigation_refused(t, target))
+
+    def add_search_results_tab(self, filepaths: list[str], title: str = "Search Results") -> None:
+        """Create a new tab and populate it with search results."""
+        tab = FilePanelTab(f"search://{title}", self, side=self._side)
+        self._connect_tab_signals(tab)
 
         # Ensure Path column is visible for search results
         from ..core.fs_model import COL_IDX

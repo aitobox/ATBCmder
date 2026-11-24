@@ -11,6 +11,7 @@ from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QWheelEvent, QDragEnterEvent, QDragMoveEvent, QDropEvent,
 )
 from PySide6.QtWidgets import (
+    QWidget,
     QListView,
     QAbstractItemView,
     QApplication,
@@ -23,7 +24,14 @@ from ..core.fs_model import FileSystemModel, FileEntry
 from ..core.hotkeys import HotkeyManager
 from ..core.config import Config
 from .delegates import ThumbnailItemDelegate, safe_hide_tooltip
-from .trackpad_navigation import BACK, TrackpadNavigationFilter
+from .file_table_view import (
+    _source_model,
+    _map_row_to_source,
+    _source_entry_at,
+    _apply_range_selection,
+    _create_trackpad_filter,
+)
+from .trackpad_navigation import BACK
 
 
 class ThumbnailView(QListView):
@@ -31,12 +39,15 @@ class ThumbnailView(QListView):
     QListView in IconMode for grid thumbnail display.
 
     Emits the same signals as FileTableView (activated_entry, space_pressed,
-    files_dropped) so FilePanelTab can treat both views interchangeably.
+    files_dropped, drop_requested, quick_search_triggered) so FilePanelTab can
+    treat both views interchangeably.
     """
 
     activated_entry = Signal(FileEntry)
     space_pressed = Signal(int)
     files_dropped = Signal(list, str, bool)
+    drop_requested = Signal(list, str, Qt.DropAction)
+    quick_search_triggered = Signal(str)
     active_item_changed = Signal(str)
 
     MIN_THUMB_SIZE = 48
@@ -62,8 +73,10 @@ class ThumbnailView(QListView):
         self.setModelColumn(0)
         self._current_thumb_size = self.DEFAULT_THUMB_SIZE
 
-        # Selection state
+        # Selection & hover state
         self._anchor_row: int = -1
+        self._hovered_row: int = -1
+        self._drop_target_row: int = -1
         self._drag_start_pos: QPoint | None = None
         self._rubber_band: QRubberBand | None = None
         self._rubberband_active: bool = False
@@ -71,6 +84,12 @@ class ThumbnailView(QListView):
         self._rubberband_initial_selected: set[int] = set()
 
         self._is_background_click: bool = False
+
+        # Spring-loaded folder timer
+        self._spring_timer = QTimer(self)
+        self._spring_timer.setSingleShot(True)
+        self._spring_timer.timeout.connect(self._on_spring_timer_timeout)
+        self._spring_target_dir: str | None = None
 
         # Icon-mode grid layout
         self.setViewMode(QListView.ViewMode.IconMode)
@@ -109,11 +128,7 @@ class ThumbnailView(QListView):
 
         # Two-finger horizontal trackpad swipe -> directory history (issue #185).
         self._cfg = Config()
-        self._trackpad_filter = TrackpadNavigationFilter(
-            self._on_trackpad_navigate,
-            lambda: bool(self._cfg.get("view", "trackpad_swipe_navigation", default=False)),
-            self,
-        )
+        self._trackpad_filter = _create_trackpad_filter(self, self._cfg)
         self.viewport().installEventFilter(self._trackpad_filter)
         self.installEventFilter(self._trackpad_filter)
 
@@ -147,13 +162,13 @@ class ThumbnailView(QListView):
         safe_hide_tooltip()
         if not index.isValid():
             return
-        entry = self.model().entry_at(index.row())
+        entry = _source_entry_at(self.model(), index.row())
         if entry:
             self.activated_entry.emit(entry)
 
     def focusInEvent(self, event: QEvent) -> None:
         super().focusInEvent(event)
-        model = self.model()
+        model = _source_model(self.model())
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(True)
         self.viewport().update()
@@ -163,22 +178,26 @@ class ThumbnailView(QListView):
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)
         safe_hide_tooltip()
-        model = self.model()
+        model = _source_model(self.model())
         if model and hasattr(model, "set_active_panel"):
             model.set_active_panel(False)
         self.viewport().update()
 
     def _on_current_changed(self, current: QModelIndex, previous: QModelIndex) -> None:
+        src = _source_model(self.model())
         if current.isValid():
-            self.model().set_active_row(current.row())
+            src_row = _map_row_to_source(self.model(), current.row())
+            if src and hasattr(src, "set_active_row"):
+                src.set_active_row(src_row)
             if not (QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier):
                 self._anchor_row = current.row()
-            entry = self.model().entry_at(current.row())
+            entry = _source_entry_at(self.model(), current.row())
             if entry:
                 self.active_item_changed.emit(str(entry.path))
             self._check_and_show_selection_tooltip(current)
         else:
-            self.model().set_active_row(-1)
+            if src and hasattr(src, "set_active_row"):
+                src.set_active_row(-1)
             self._anchor_row = -1
             safe_hide_tooltip()
 
@@ -190,10 +209,8 @@ class ThumbnailView(QListView):
             return False
 
         m = self.model()
-        entry = None
-        if hasattr(m, "entry_at"):
-            entry = m.entry_at(index.row())
-        elif hasattr(m, "data"):
+        entry = _source_entry_at(m, index.row())
+        if entry is None and hasattr(m, "data"):
             entry = m.data(index, Qt.ItemDataRole.UserRole)
 
         if not entry or getattr(entry, "name", "") == "..":
@@ -225,7 +242,33 @@ class ThumbnailView(QListView):
 
     def edit(self, index: QModelIndex, trigger: QAbstractItemView.EditTrigger = QAbstractItemView.EditTrigger.AllEditTriggers, event: QEvent = None) -> bool:
         safe_hide_tooltip()
-        return super().edit(index, trigger, event)
+        if super().edit(index, trigger, event):
+            model = _source_model(self.model())
+            if hasattr(model, "_is_editing"):
+                model._is_editing = True
+            return True
+        return False
+
+    def closeEditor(self, editor: QWidget, hint) -> None:
+        super().closeEditor(editor, hint)
+        model = _source_model(self.model())
+        if hasattr(model, "_is_editing"):
+            model._is_editing = False
+
+    def select_or_deselect_current(self, calculate_size: bool = True) -> None:
+        row = self.currentIndex().row()
+        if row < 0 and self.model().rowCount() > 0:
+            row = 0
+            self.setCurrentIndex(self.model().index(0, 0))
+        if row >= 0:
+            src_row = _map_row_to_source(self.model(), row)
+            if src_row >= 0:
+                self.space_pressed.emit(src_row)
+                if calculate_size:
+                    entry = _source_entry_at(self.model(), row)
+                    src = _source_model(self.model())
+                    if entry and entry.is_dir and entry.name != ".." and hasattr(src, "calculate_dir_size"):
+                        src.calculate_dir_size(src_row)
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         index = self.indexAt(event.position().toPoint())
@@ -238,9 +281,44 @@ class ThumbnailView(QListView):
     # -- keyboard handling (mirror FileTableView) -----------------------------
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
+        if self.state() == QAbstractItemView.State.EditingState:
+            super().keyPressEvent(event)
+            return
+
+        key = event.key()
+        mods = event.modifiers()
+        alt = Qt.KeyboardModifier.AltModifier
+        only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == alt
+        window = self.window()
+
+        no_modifiers = not bool(
+            mods & (
+                Qt.KeyboardModifier.AltModifier
+                | Qt.KeyboardModifier.ControlModifier
+                | Qt.KeyboardModifier.MetaModifier
+                | Qt.KeyboardModifier.ShiftModifier
+            )
+        )
+        if key == Qt.Key.Key_Slash and no_modifiers and hasattr(window, "show_semantic_filter"):
+            window.show_semantic_filter("/")
+            event.accept()
+            return
+
+        if key == Qt.Key.Key_Escape:
+            source = _source_model(self.model())
+            if getattr(source, "is_semantic_results", False) and hasattr(window, "exit_semantic_filter"):
+                window.exit_semantic_filter()
+                event.accept()
+                return
+
+        if key == Qt.Key.Key_Down and only_alt:
+            if hasattr(window, "execute_command"):
+                window.execute_command("cm_DirHistory", event)
+            event.accept()
+            return
+
         cmd = HotkeyManager().resolve_key("FilePanel", event)
         if cmd:
-            window = self.window()
             if hasattr(window, "execute_command"):
                 window.execute_command(cmd, event)
                 event.accept()
@@ -248,13 +326,25 @@ class ThumbnailView(QListView):
 
         row = self.currentIndex().row()
 
+        if key in (Qt.Key.Key_Escape, Qt.Key.Key_Backspace):
+            src = _source_model(self.model())
+            if getattr(src, "_flat_view", False):
+                src.set_flat_view(False)
+                if hasattr(window, "_update_view_actions_state"):
+                    window._update_view_actions_state()
+                event.accept()
+                return
+
         if event.key() in (Qt.Key.Key_Space, Qt.Key.Key_Insert):
             if row >= 0:
-                self.space_pressed.emit(row)
-                if event.key() == Qt.Key.Key_Space:
-                    entry = self.model().entry_at(row)
-                    if entry and entry.is_dir and entry.name != "..":
-                        self.model().calculate_dir_size(row)
+                src_row = _map_row_to_source(self.model(), row)
+                if src_row >= 0:
+                    self.space_pressed.emit(src_row)
+                    if event.key() == Qt.Key.Key_Space:
+                        entry = _source_entry_at(self.model(), row)
+                        src = _source_model(self.model())
+                        if entry and entry.is_dir and entry.name != ".." and hasattr(src, "calculate_dir_size"):
+                            src.calculate_dir_size(src_row)
                 next_row = (row + 1) % self.model().rowCount()
                 self.setCurrentIndex(self.model().index(next_row, 0))
             event.accept()
@@ -262,53 +352,56 @@ class ThumbnailView(QListView):
 
         if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             if row >= 0:
-                entry = self.model().entry_at(row)
+                entry = _source_entry_at(self.model(), row)
                 if entry:
                     self.activated_entry.emit(entry)
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Backspace:
-            window = self.window()
+            src = _source_model(self.model())
             if hasattr(window, "execute_command"):
                 window.execute_command("cm_ChangeDirToParent", event)
-            elif hasattr(self.model(), "navigate_parent"):
-                self.model().navigate_parent()
+            elif hasattr(src, "navigate_parent"):
+                src.navigate_parent()
             event.accept()
             return
 
         if (
             event.key() == Qt.Key.Key_Up
-            and bool(event.modifiers() & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
-            and not bool(event.modifiers() & Qt.KeyboardModifier.AltModifier)
+            and bool(mods & (Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.MetaModifier))
+            and not bool(mods & Qt.KeyboardModifier.AltModifier)
         ):
-            window = self.window()
             if hasattr(window, "execute_command"):
                 window.execute_command("cm_ChangeDirToParent", event)
                 event.accept()
                 return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.AltModifier:
-            if hasattr(self.model(), "history_back"):
-                self.model().history_back()
+            src = _source_model(self.model())
+            if hasattr(src, "history_back"):
+                src.history_back()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.AltModifier:
-            if hasattr(self.model(), "history_forward"):
-                self.model().history_forward()
+            src = _source_model(self.model())
+            if hasattr(src, "history_forward"):
+                src.history_forward()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Left and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
-            if hasattr(self.model(), "history_back"):
-                self.model().history_back()
+            src = _source_model(self.model())
+            if hasattr(src, "history_back"):
+                src.history_back()
             event.accept()
             return
 
         if event.key() == Qt.Key.Key_Right and event.modifiers() & Qt.KeyboardModifier.MetaModifier:
-            if hasattr(self.model(), "history_forward"):
-                self.model().history_forward()
+            src = _source_model(self.model())
+            if hasattr(src, "history_forward"):
+                src.history_forward()
             event.accept()
             return
 
@@ -337,25 +430,9 @@ class ThumbnailView(QListView):
                     anchor = row
                     self._anchor_row = anchor
 
-                m = self.model()
-                from PySide6.QtCore import QSortFilterProxyModel
-                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                if hasattr(src, "select_range"):
-                    src.select_range(anchor, target_row, True)
-                elif hasattr(src, "toggle_range_selection"):
-                    src.toggle_range_selection(row, target_row)
+                _apply_range_selection(self, anchor, target_row, selected=True, toggle=False)
 
                 self.setCurrentIndex(self.model().index(target_row, 0))
-            event.accept()
-            return
-
-
-        mods = event.modifiers()
-        only_alt = (mods & ~Qt.KeyboardModifier.KeypadModifier) == Qt.KeyboardModifier.AltModifier
-        if event.key() == Qt.Key.Key_Down and only_alt:
-            window = self.window()
-            if hasattr(window, "execute_command"):
-                window.execute_command("cm_DirHistory", event)
             event.accept()
             return
 
@@ -371,11 +448,7 @@ class ThumbnailView(QListView):
                     if anchor < 0:
                         anchor = max(0, row)
                         self._anchor_row = anchor
-                    m = self.model()
-                    from PySide6.QtCore import QSortFilterProxyModel
-                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                    if hasattr(src, "select_range"):
-                        src.select_range(anchor, target_row, True)
+                    _apply_range_selection(self, anchor, target_row, selected=True, toggle=False)
                 else:
                     self._anchor_row = target_row
                 self.setCurrentIndex(self.model().index(target_row, 0))
@@ -405,20 +478,46 @@ class ThumbnailView(QListView):
                             if anchor < 0:
                                 anchor = row
                                 self._anchor_row = row
-                            m = self.model()
-                            from PySide6.QtCore import QSortFilterProxyModel
-                            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                            if hasattr(src, "select_range"):
-                                src.select_range(anchor, target_row, True)
-                            elif hasattr(src, "toggle_range_selection"):
-                                src.toggle_range_selection(row, target_row)
+                            _apply_range_selection(self, anchor, target_row, selected=True, toggle=False)
                         else:
                             self._anchor_row = target_row
                         self.setCurrentIndex(target_index)
             event.accept()
             return
 
+        # Handle quick search activation (align with FileTableView)
+        trigger_mode = self._cfg.get("quick_search", "trigger_mode", default="letter_explicit")
+        if trigger_mode != "disabled":
+            text = event.text()
+            if text and text.isprintable():
+                alt_pressed = bool(mods & Qt.KeyboardModifier.AltModifier)
+                ctrl_pressed = bool(mods & Qt.KeyboardModifier.ControlModifier)
+                meta_pressed = bool(mods & Qt.KeyboardModifier.MetaModifier)
+
+                trigger = False
+                if trigger_mode in ("letter", "letter_explicit", "letter_implicit") and not (alt_pressed or ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "opt_letter" and alt_pressed and not (ctrl_pressed or meta_pressed):
+                    trigger = True
+                elif trigger_mode == "cmd_opt_letter" and alt_pressed and meta_pressed and not ctrl_pressed:
+                    trigger = True
+
+                if trigger:
+                    self.quick_search_triggered.emit(text)
+                    event.accept()
+                    return
+
         super().keyPressEvent(event)
+
+    def _update_row_viewport(self, row: int) -> None:
+        if row < 0:
+            return
+        m = self.model()
+        if not m or row >= m.rowCount():
+            return
+        rect = self.visualRect(m.index(row, 0))
+        if rect.isValid():
+            self.viewport().update(rect)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         pos = event.position().toPoint()
@@ -434,7 +533,9 @@ class ThumbnailView(QListView):
                 if has_cmd_or_ctrl:
                     self.setCurrentIndex(index)
                     self._anchor_row = row
-                    self.space_pressed.emit(row)
+                    src_row = _map_row_to_source(self.model(), row)
+                    if src_row >= 0:
+                        self.space_pressed.emit(src_row)
                     self._drag_start_pos = pos
                     event.accept()
                     return
@@ -442,26 +543,10 @@ class ThumbnailView(QListView):
                     anchor = getattr(self, "_anchor_row", -1)
                     if anchor < 0:
                         curr = self.currentIndex().row()
-                        anchor = curr if curr >= 0 else 0
+                        anchor = curr if curr >= 0 else row
+                        self._anchor_row = anchor
                     self.setCurrentIndex(index)
-                    m = self.model()
-                    from PySide6.QtCore import QSortFilterProxyModel
-                    src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
-                    if hasattr(src, "select_range"):
-                        src_anchor = (
-                            m.mapToSource(m.index(anchor, 0)).row()
-                            if isinstance(m, QSortFilterProxyModel)
-                            else anchor
-                        )
-                        is_anchor_selected = (
-                            src.is_selected(src_anchor)
-                            if hasattr(src, "is_selected")
-                            else (src_anchor in getattr(src, "_selected", set()))
-                        )
-                        target_state = not is_anchor_selected
-                        src.select_range(anchor, row, target_state)
-                    elif hasattr(src, "toggle_range_selection"):
-                        src.toggle_range_selection(anchor, row)
+                    _apply_range_selection(self, anchor, row, selected=None, toggle=False)
                     self._drag_start_pos = pos
                     event.accept()
                     return
@@ -487,15 +572,15 @@ class ThumbnailView(QListView):
         else:
             self._drag_start_pos = None
             if event.button() == Qt.MouseButton.LeftButton:
-                m = self.model()
-                from PySide6.QtCore import QSortFilterProxyModel
-                src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+                src = _source_model(self.model())
                 if not (has_cmd_or_ctrl or has_shift):
                     if hasattr(src, "deselect_all"):
                         src.deselect_all()
                     self._rubberband_initial_selected = set()
                 else:
-                    self._rubberband_initial_selected = set(getattr(src, "selected_indices", set()))
+                    self._rubberband_initial_selected = set(
+                        getattr(src, "_selected", getattr(src, "selected_indices", set()))
+                    )
 
                 self._rubberband_origin = pos
                 if self._rubber_band is None:
@@ -522,21 +607,44 @@ class ThumbnailView(QListView):
         super().mousePressEvent(event)
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        pos = event.position().toPoint()
+        if not getattr(self, "_rubberband_active", False):
+            idx_hover = self.indexAt(pos)
+            new_row = idx_hover.row() if idx_hover.isValid() else -1
+            if new_row != self._hovered_row:
+                old_row = self._hovered_row
+                self._hovered_row = new_row
+                self._update_row_viewport(old_row)
+                self._update_row_viewport(new_row)
+        else:
+            if self._hovered_row != -1:
+                old_row = self._hovered_row
+                self._hovered_row = -1
+                self._update_row_viewport(old_row)
+
         if getattr(self, "_rubberband_active", False) and self._rubber_band:
-            pos = event.position().toPoint()
             rect = QRect(self._rubberband_origin, pos).normalized()
             self._rubber_band.setGeometry(rect)
 
+            if pos.y() < 0:
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value() - 20)
+            elif pos.y() > self.viewport().height():
+                self.verticalScrollBar().setValue(self.verticalScrollBar().value() + 20)
+
             m = self.model()
-            from PySide6.QtCore import QSortFilterProxyModel
-            src = m.sourceModel() if isinstance(m, QSortFilterProxyModel) else m
+            src = _source_model(m)
 
             intersected: set[int] = set()
             count = m.rowCount()
             for r in range(count):
                 idx = m.index(r, 0)
                 if self.visualRect(idx).intersects(rect):
-                    src_row = r if src is m else m.mapToSource(idx).row()
+                    src_row = _map_row_to_source(m, r)
+                    if src_row < 0:
+                        continue
+                    entry = src.entry_at(src_row) if hasattr(src, "entry_at") else None
+                    if entry and entry.name == "..":
+                        continue
                     intersected.add(src_row)
 
             combined = set(self._rubberband_initial_selected) | intersected
@@ -548,7 +656,7 @@ class ThumbnailView(QListView):
             return
 
         if bool(event.buttons() & Qt.MouseButton.LeftButton) and getattr(self, "_drag_start_pos", None) is not None:
-            dist = (event.position().toPoint() - self._drag_start_pos).manhattanLength()
+            dist = (pos - self._drag_start_pos).manhattanLength()
             if dist >= QApplication.startDragDistance():
                 self._drag_start_pos = None
                 self.startDrag(Qt.DropAction.CopyAction | Qt.DropAction.MoveAction)
@@ -564,16 +672,33 @@ class ThumbnailView(QListView):
             self._rubberband_active = False
             self._rubberband_initial_selected = set()
             self.viewport().update()
-            event.accept()
-            return
 
         super().mouseReleaseEvent(event)
         if event.button() == Qt.MouseButton.LeftButton and not getattr(self, "_is_background_click", False):
             QTimer.singleShot(0, self._check_and_show_selection_tooltip)
 
     def leaveEvent(self, event) -> None:
+        if self._hovered_row != -1:
+            old_row = self._hovered_row
+            self._hovered_row = -1
+            self._update_row_viewport(old_row)
         self.viewport().update()
         super().leaveEvent(event)
+
+    def _stop_spring_loaded_timer(self) -> None:
+        if hasattr(self, "_spring_timer") and self._spring_timer.isActive():
+            self._spring_timer.stop()
+        self._spring_target_dir = None
+        self._drop_target_row = -1
+        self.viewport().update()
+
+    def _on_spring_timer_timeout(self) -> None:
+        if self._spring_target_dir:
+            path = self._spring_target_dir
+            self._stop_spring_loaded_timer()
+            src = _source_model(self.model())
+            if src and hasattr(src, "navigate_to"):
+                src.navigate_to(path)
 
     def startDrag(self, supportedActions: Qt.DropAction) -> None:
         from atbcmder.ui.drag_helper import DragPayloadHelper
@@ -587,19 +712,72 @@ class ThumbnailView(QListView):
 
     def dragMoveEvent(self, event: QDragMoveEvent) -> None:
         if event.mimeData().hasFormat("text/uri-list"):
+            try:
+                modifiers = event.modifiers()
+                if modifiers & Qt.KeyboardModifier.ControlModifier:
+                    event.setDropAction(Qt.DropAction.MoveAction)
+                elif modifiers & Qt.KeyboardModifier.AltModifier:
+                    event.setDropAction(Qt.DropAction.CopyAction)
+            except TypeError:
+                pass
+
+            try:
+                pos = event.position().toPoint()
+                index = self.indexAt(pos)
+                if index.isValid():
+                    entry = _source_entry_at(self.model(), index.row())
+                    if entry and entry.is_dir and entry.name != "..":
+                        self._drop_target_row = index.row()
+                        self.viewport().update()
+                        if self._spring_target_dir != entry.path:
+                            self._spring_target_dir = entry.path
+                            self._spring_timer.start(750)
+                    else:
+                        self._stop_spring_loaded_timer()
+                else:
+                    self._stop_spring_loaded_timer()
+            except (AttributeError, TypeError):
+                self._stop_spring_loaded_timer()
+
             event.acceptProposedAction()
         else:
             super().dragMoveEvent(event)
 
+    def dragLeaveEvent(self, event) -> None:
+        self._stop_spring_loaded_timer()
+        super().dragLeaveEvent(event)
+
     def dropEvent(self, event: QDropEvent) -> None:
+        self._stop_spring_loaded_timer()
         if event.mimeData().hasFormat("text/uri-list"):
             urls = event.mimeData().urls()
             paths = [url.toLocalFile() for url in urls if url.isLocalFile()]
             if paths:
-                modifiers = event.modifiers()
-                move = bool(modifiers & (Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.ControlModifier))
-                dest_dir = self.model().current_path
-                self.files_dropped.emit(paths, dest_dir, move)
+                action = event.dropAction()
+                try:
+                    modifiers = event.modifiers()
+                    if modifiers & Qt.KeyboardModifier.ControlModifier:
+                        action = Qt.DropAction.MoveAction
+                    elif modifiers & Qt.KeyboardModifier.AltModifier:
+                        action = Qt.DropAction.CopyAction
+                    else:
+                        action = Qt.DropAction.CopyAction
+                except TypeError:
+                    pass
+
+                src = _source_model(self.model())
+                dest_dir = src.current_path
+                try:
+                    pos = event.position().toPoint()
+                    index = self.indexAt(pos)
+                    if index.isValid():
+                        entry = _source_entry_at(self.model(), index.row())
+                        if entry and entry.is_dir and entry.name != "..":
+                            dest_dir = entry.path
+                except (AttributeError, TypeError):
+                    pass
+
+                self.drop_requested.emit(paths, dest_dir, action)
                 event.acceptProposedAction()
                 return
         super().dropEvent(event)

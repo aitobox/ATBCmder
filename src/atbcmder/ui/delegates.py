@@ -419,6 +419,8 @@ class ColorTagDelegate(QStyledItemDelegate):
         from ..core.theme_manager import ThemeManager
         if ThemeManager.instance().get_theme() == "stylish":
             MacFileItemDelegate.paint(self, painter, option, index)
+        else:
+            super().paint(painter, option, index)
 
         tags = index.data(Qt.ItemDataRole.DisplayRole)
         if not tags or not isinstance(tags, list):

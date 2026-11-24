@@ -89,7 +89,7 @@ jobs:
           LDFLAGS: "-Wl,-needed_framework,AppKit"
           # NOTE: workflow_dispatch boolean inputs are strings "true"/"false" inside GHA expressions.
           # A non-empty string (including "false") is truthy, so we MUST use fromJSON() to get real booleans.
-          SKIP_SIGNING: ${{ inputs.skip_signing == true && 'true' || 'false' }}
+          SKIP_SIGNING: ${{ fromJSON(inputs.skip_signing) && 'true' || 'false' }}
           APPLE_ID: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ (fromJSON(inputs.skip_notarization) || fromJSON(inputs.skip_signing)) && '' || secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

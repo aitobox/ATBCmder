@@ -297,7 +297,7 @@ def test_p1_02_build_dmg_x86_workflow_timeout_and_skip_signing_env() -> None:
     build_step = next(s for s in job["steps"] if s.get("name") == "Compile and Package x86_64 DMG")
     step_env = build_step["env"]
     assert "SKIP_SIGNING" in step_env
-    assert "inputs.skip_signing" in step_env["SKIP_SIGNING"]
+    assert "fromJSON(inputs.skip_signing)" in step_env["SKIP_SIGNING"]
     assert "'true'" in step_env["SKIP_SIGNING"]
     assert "'false'" in step_env["SKIP_SIGNING"]
 

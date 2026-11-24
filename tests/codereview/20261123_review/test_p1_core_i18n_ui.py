@@ -20,7 +20,6 @@ from atbcmder.vfs.connection_manager import ConnectionConfig
 from atbcmder.worker.io_engine import ProcessIOEngine
 
 
-@pytest.mark.xfail(strict=True, reason="P1-07: detect_file_attributes classifies UTF-16 text with BOM as binary due to NUL bytes")
 def test_p1_07_detect_file_attributes_utf16_not_binary(tmp_path: Path) -> None:
     f = tmp_path / "readme_utf16.txt"
     f.write_bytes("Hello ATBCmder\n".encode("utf-16"))
@@ -29,13 +28,11 @@ def test_p1_07_detect_file_attributes_utf16_not_binary(tmp_path: Path) -> None:
     assert is_binary is False
 
 
-@pytest.mark.xfail(strict=True, reason="P1-15: expand_macros replaces sequentially so %t inside active_panel_path is re-expanded")
 def test_p1_15_expand_macros_single_pass(tmp_path: Path) -> None:
     out = expand_macros("%p -> %t", "/tmp/dir_%t_name", "/other/dest", "a.txt")
     assert out == "/tmp/dir_%t_name -> /other/dest"
 
 
-@pytest.mark.xfail(strict=True, reason="P1-17: PlaybackHistoryManager reads non-existent cfg.config_dir and falls back to ~/.atbcmder")
 def test_p1_17_playback_history_uses_configured_directory(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -46,7 +43,6 @@ def test_p1_17_playback_history_uses_configured_directory(
     assert Path(mgr.history_file).parent == cfg_dir
 
 
-@pytest.mark.xfail(strict=True, reason="P1-28: TrashWorker marks symlinks as changed because stat.S_IFLNK is not in (S_IFREG, S_IFDIR)")
 def test_p1_28_trash_worker_accepts_symbolic_links(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -149,13 +145,11 @@ def test_p1_82_multi_rename_case_insensitive_backslash_replacement(
     assert dlg.table.item(0, 1).text() == "\\1.txt"
 
 
-@pytest.mark.xfail(strict=True, reason="P1-145: ConnectionConfig.uri injects 'anonymous@' for non-FTP protocols like sftp/webdav")
 def test_p1_145_connection_config_uri_no_anonymous_for_sftp() -> None:
     cfg = ConnectionConfig(name="srv", scheme="sftp", host="example.com", remote_path="/data")
     assert "anonymous@" not in cfg.uri
 
 
-@pytest.mark.xfail(strict=True, reason="P1-156: ProcessIOEngine._remove_file silently ignores unlink OSError on move")
 def test_p1_156_io_engine_move_reports_source_unlink_failure(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -165,11 +159,13 @@ def test_p1_156_io_engine_move_reports_source_unlink_failure(
     engine = ProcessIOEngine()
     monkeypatch.setattr(os, "rename", lambda *a, **kw: (_ for _ in ()).throw(OSError("EXDEV")))
     monkeypatch.setattr(os, "unlink", lambda *a, **kw: (_ for _ in ()).throw(PermissionError("locked")))
-    ok, _ = engine.transfer_single(str(src), str(dst), is_move=True, options=CopyOptions())
-    assert not ok or len(engine.errors) > 0
+    ok, msg = engine.copy_path(str(src), str(dst), CopyOptions(), is_move=True)
+    assert not ok
+    assert len(engine.errors) > 0 and "src.txt" in msg
+    assert dst.read_bytes() == b"data"
+    assert src.exists()
 
 
-@pytest.mark.xfail(strict=True, reason="P1-157: ProcessIOEngine ignores CopyOptions.verify checksum verification")
 def test_p1_157_io_engine_verifies_checksum_when_verify_enabled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

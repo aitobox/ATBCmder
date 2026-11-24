@@ -5,18 +5,26 @@ import io
 import os
 import stat
 import threading
+import uuid
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
+from fsspec.implementations.memory import MemoryFileSystem
+from PySide6.QtCore import Qt
 
 from atbcmder.core import file_ops
 from atbcmder.core.copy_options import ConflictMode, CopyOptions
 from atbcmder.core.file_ops import CopyMoveWorker, DeleteWorker, remove_tree_cancellable
+from atbcmder.core.stream_copy_worker import StreamCopyWorker
 from atbcmder.core.transfer_dispatcher import ProcessTransferWorker, TransferDispatcher
 from atbcmder.core.transfer_queue import TransferQueue, TransferTask
 from atbcmder.ui.main_window import MainWindow
+from atbcmder.vfs.base_network import BaseNetworkVFS, RemoteEntry, VFSURL
+from atbcmder.vfs.session_cache import VFSSessionCache
+from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.worker import process_main
 from atbcmder.worker.ipc_protocol import IPCMessageType, deserialize_ipc_message, serialize_ipc_message
 
@@ -679,3 +687,242 @@ def test_p0_06_transfer_queue_forwards_optional_kwargs_compatibly(tmp_path: Path
         )
         q3.wait(5000)
     assert seen_calls[-1]["kwargs"] == {"dest_may_be_file": True}
+
+
+class _CrossWorkerInMemoryVFS(BaseNetworkVFS):
+    """Minimal in-memory BaseNetworkVFS for real NetworkTransferWorker queue integration tests."""
+
+    def __init__(self) -> None:
+        super().__init__(VFSURL(scheme="sftp", user="u", password="", host="h", port=22, path="/"))
+        self._connected = True
+        self.dirs: set[str] = {"/", "/remote", "/remote/dir"}
+        self.files: dict[str, bytes] = {}
+
+    def connect(self) -> bool:
+        return True
+
+    def close(self) -> None:
+        pass
+
+    def stat(self, path: str) -> RemoteEntry | None:
+        norm = path.rstrip("/") or "/"
+        name = norm.rsplit("/", 1)[-1]
+        if norm in self.dirs:
+            return RemoteEntry(name=name or "/", path=norm, is_dir=True)
+        if norm in self.files:
+            return RemoteEntry(name=name, path=norm, is_dir=False, size=len(self.files[norm]), mtime=100.0)
+        return None
+
+    def listdir(self, path: str = "") -> list[RemoteEntry]:
+        norm = path.rstrip("/") or "/"
+        prefix = "/" if norm == "/" else norm + "/"
+        entries: list[RemoteEntry] = []
+        for d in sorted(self.dirs):
+            if d != norm and d.startswith(prefix) and "/" not in d[len(prefix):]:
+                entries.append(RemoteEntry(name=d[len(prefix):], path=d, is_dir=True))
+        for f, data in sorted(self.files.items()):
+            if f.startswith(prefix) and "/" not in f[len(prefix):]:
+                entries.append(RemoteEntry(name=f[len(prefix):], path=f, is_dir=False, size=len(data), mtime=100.0))
+        return entries
+
+    def download(self, remote_path: str, local_path: str, progress_callback=None) -> bool:
+        if remote_path not in self.files:
+            return False
+        data = self.files[remote_path]
+        Path(local_path).write_bytes(data)
+        if progress_callback:
+            progress_callback(len(data), len(data))
+        return True
+
+    def upload(self, local_path: str, remote_path: str, progress_callback=None) -> bool:
+        data = Path(local_path).read_bytes()
+        self.files[remote_path] = data
+        if progress_callback:
+            progress_callback(len(data), len(data))
+        return True
+
+    def mkdir(self, path: str) -> bool:
+        self.dirs.add(path.rstrip("/") or "/")
+        return True
+
+    def rmdir(self, path: str) -> bool:
+        norm = path.rstrip("/") or "/"
+        if norm in self.dirs and not self.listdir(norm):
+            self.dirs.discard(norm)
+            return True
+        return False
+
+    def remove(self, path: str) -> bool:
+        return self.files.pop(path, None) is not None
+
+    def rename(self, old_path: str, new_path: str) -> bool:
+        if old_path in self.files:
+            self.files[new_path] = self.files.pop(old_path)
+            return True
+        return False
+
+
+def test_cross_worker_main_window_execute_copy_move_real_stream_worker(
+    qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Merged MainWindow._execute_copy_move invokes real StreamCopyWorker with rename_to & dest_may_be_file."""
+    VFSManager.reset_instance()
+    root = f"/e2e_mw_{uuid.uuid4().hex[:8]}"
+    mem = MemoryFileSystem()
+    mem.makedirs(f"{root}/dst", exist_ok=True)
+    mem.pipe(f"{root}/dst/a.txt", b"must_stay_a")
+
+    local_src = tmp_path / "a.txt"
+    local_src.write_bytes(b"from_local")
+
+    zip_path = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("a.txt", b"from_zip")
+
+    local_dst = tmp_path / "local_dst"
+    local_dst.mkdir()
+    (local_dst / "a.txt").write_bytes(b"keep_local_a")
+
+    win = _make_main_window(qtbot, tmp_path, monkeypatch)
+    seen_workers: list[tuple[StreamCopyWorker, str, bool]] = []
+    finished: list[tuple[bool, str]] = []
+
+    def _run_real_worker(worker: StreamCopyWorker, title: str) -> None:  # noqa: ARG001
+        assert isinstance(worker, StreamCopyWorker)
+        seen_workers.append((worker, worker.rename_to, worker.dest_may_be_file))
+        worker.finished.connect(lambda ok, msg: finished.append((ok, msg)))
+        worker.run()
+
+    monkeypatch.setattr(win, "_start_copy_move_worker", _run_real_worker)
+    opts = CopyOptions(conflict_file=ConflictMode.SKIP)
+
+    try:
+        # 1. Local -> VFS with both rename_to and dest_may_be_file=True
+        win._execute_copy_move(
+            [str(local_src)],
+            f"vfs://memory://{root}/dst",
+            move=False,
+            opts=opts,
+            rename_to="renamed.txt",
+            dest_may_be_file=True,
+        )
+        assert seen_workers[-1][1:] == ("renamed.txt", True)
+        assert finished[-1][0] is True
+        assert mem.cat(f"{root}/dst/a.txt") == b"must_stay_a"
+        assert mem.cat(f"{root}/dst/renamed.txt") == b"from_local"
+
+        # 2. Local -> VFS file-target path via dest_may_be_file=True (empty rename_to)
+        win._execute_copy_move(
+            [str(local_src)],
+            f"vfs://memory://{root}/dst/via_dmbf.txt",
+            move=False,
+            opts=opts,
+            dest_may_be_file=True,
+        )
+        assert seen_workers[-1][1:] == ("", True)
+        assert finished[-1][0] is True
+        assert mem.cat(f"{root}/dst/via_dmbf.txt") == b"from_local"
+
+        # 3. Archive vfs:// URI -> local with rename_to and dest_may_be_file=True
+        win._execute_copy_move(
+            [f"vfs://{zip_path}/a.txt"],
+            str(local_dst),
+            move=False,
+            opts=opts,
+            rename_to="extracted_renamed.txt",
+            dest_may_be_file=True,
+        )
+        assert seen_workers[-1][1:] == ("extracted_renamed.txt", True)
+        assert finished[-1][0] is True
+        assert (local_dst / "a.txt").read_bytes() == b"keep_local_a"
+        assert (local_dst / "extracted_renamed.txt").read_bytes() == b"from_zip"
+    finally:
+        _close_main_window(win)
+        VFSManager.reset_instance()
+        try:
+            mem.rm(root, recursive=True)
+        except Exception:
+            pass
+
+
+def test_cross_worker_transfer_queue_real_stream_and_network_workers(tmp_path: Path) -> None:
+    """Merged TransferQueue transfers archive & VFS items end-to-end with real StreamCopyWorker & NetworkTransferWorker."""
+    VFSManager.reset_instance()
+    zip_path = tmp_path / "archive.zip"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("a.txt", b"zip_payload")
+
+    local_dst = tmp_path / "arc_dst"
+    local_dst.mkdir()
+    (local_dst / "a.txt").write_bytes(b"keep_local_a")
+
+    local_src = tmp_path / "a.txt"
+    local_src.write_bytes(b"local_payload")
+
+    vfs = _CrossWorkerInMemoryVFS()
+    vfs.files["/remote/dir/a.txt"] = b"keep_remote_a"
+
+    q_arc = TransferQueue(0)
+    arc_events: list[tuple[bool, str]] = []
+    q_arc.task_finished.connect(
+        lambda _t, ok, msg: arc_events.append((ok, msg)),
+        Qt.ConnectionType.DirectConnection,
+    )
+
+    try:
+        # 1. Real StreamCopyWorker via TransferQueue (archive -> local, rename_to & dest_may_be_file)
+        t_arc_rename = TransferTask(
+            sources=[f"vfs://{zip_path}/a.txt"],
+            dest=str(local_dst),
+            move=False,
+            options=CopyOptions(conflict_file=ConflictMode.SKIP),
+            rename_to="arc_renamed.txt",
+        )
+        t_arc_dmbf = TransferTask(
+            sources=[f"vfs://{zip_path}/a.txt"],
+            dest=str(local_dst / "arc_dmbf.txt"),
+            move=False,
+            options=CopyOptions(conflict_file=ConflictMode.SKIP),
+            dest_may_be_file=True,
+        )
+        q_arc.enqueue(t_arc_rename)
+        q_arc.enqueue(t_arc_dmbf)
+        assert q_arc.wait(5000)
+        assert [ok for ok, _ in arc_events] == [True, True]
+        assert (local_dst / "a.txt").read_bytes() == b"keep_local_a"
+        assert (local_dst / "arc_renamed.txt").read_bytes() == b"zip_payload"
+        assert (local_dst / "arc_dmbf.txt").read_bytes() == b"zip_payload"
+
+        # 2. Real NetworkTransferWorker via TransferQueue (local -> VFS, rename_to & dest_may_be_file)
+        q_net = TransferQueue(1)
+        net_events: list[tuple[bool, str]] = []
+        q_net.task_finished.connect(
+            lambda _t, ok, msg: net_events.append((ok, msg)),
+            Qt.ConnectionType.DirectConnection,
+        )
+        with patch.object(VFSSessionCache, "get_or_connect", return_value=vfs):
+            t_vfs_rename = TransferTask(
+                sources=[str(local_src)],
+                dest="vfs://sftp://h/remote/dir",
+                move=False,
+                options=CopyOptions(conflict_file=ConflictMode.SKIP),
+                rename_to="vfs_renamed.txt",
+            )
+            t_vfs_dmbf = TransferTask(
+                sources=[str(local_src)],
+                dest="vfs://sftp://h/remote/dir/vfs_dmbf.txt",
+                move=True,
+                options=CopyOptions(conflict_file=ConflictMode.OVERWRITE),
+                dest_may_be_file=True,
+            )
+            q_net.enqueue(t_vfs_rename)
+            q_net.enqueue(t_vfs_dmbf)
+            assert q_net.wait(5000)
+
+        assert [ok for ok, _ in net_events] == [True, True]
+        assert vfs.files["/remote/dir/a.txt"] == b"keep_remote_a"
+        assert vfs.files["/remote/dir/vfs_renamed.txt"] == b"local_payload"
+        assert vfs.files["/remote/dir/vfs_dmbf.txt"] == b"local_payload"
+        assert not local_src.exists()
+    finally:
+        VFSManager.reset_instance()

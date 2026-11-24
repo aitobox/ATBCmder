@@ -1270,7 +1270,8 @@ msgid ""
 "e(s) for '%2'?\n\nThe main application bundle will remain untouc"
 "hed."
 msgstr ""
-"Czy na pewno chcesz usunąć tylko %1 pozostałe pliki dla „%2”?\n\\\\nGłówny pakiet aplikacji pozostanie niezmieniony."
+"Czy na pewno chcesz usunąć tylko %1 pozostałe pliki dla „%2”?\n"
+"\nGłówny pakiet aplikacji pozostanie niezmieniony."
 
 msgid "Are you sure you want to delete the selected associations?"
 msgstr "Czy na pewno chcesz usunąć wybrane powiązania?"
@@ -3375,7 +3376,7 @@ msgstr "Nie można odczytać właściwości:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Nie można zapisać pliku „%(path)s”:\n%(błąd) s"
+msgstr "Nie można zapisać pliku „%(path)s”:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Nie można przeskanować aplikacji."
@@ -7710,7 +7711,7 @@ msgid "Moved to Trash: %1"
 msgstr "Przeniesiono do Kosza: %1"
 
 msgid "Moving %1 to Trash..."
-msgstr "Przenoszę% 1 do Kosza..."
+msgstr "Przenoszę %1 do Kosza..."
 
 msgid "Moving to Trash..."
 msgstr "Przenoszenie do kosza..."
@@ -12688,7 +12689,7 @@ msgstr "Pozycja zakładki:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "Rozmiar zakładki:"
+msgstr "Rozmiar tabulatora:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
@@ -12881,8 +12882,8 @@ msgid ""
 "as UTF-8) before saving."
 msgstr ""
 "Dokument zawiera znaki, których nie można zakodować w %(encoding"
-"):\n%(błąd) s\n\nPrzed zapisaniem wybierz inne kodowanie (np. UT"
-"F-8)."
+")s:\n%(error)s\n\nPrzed zapisaniem wybierz inne kodowanie (np. U"
+"TF-8)."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -15050,257 +15051,259 @@ msgstr "%1 przeniesiono do Kosza, ale nie udało się usunąć pozostałych plik
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d elementów"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "Wybrano %d"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "„%s” już istnieje. Czy zastąpić?"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Wyczyszczono"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Czyszczenie nie powiodło się"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Czyszczenie nie zostało w pełni ukończone (błędów: %1). Przed po"
+"nowną próbą wykonaj nowe skanowanie."
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Zmniejsz rozmiar czcionki (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Zmniejsz rozmiar czcionki (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Pobieranie pliku zdalnego"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Kodowanie:"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Znajdź (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Znajdź (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Znajdź i zamień tekst (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Znajdź i zamień tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Znajdź tekst (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Znajdź tekst (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Zwiększ rozmiar czcionki (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Zwiększ rozmiar czcionki (⌘+)"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Zastąp plik"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Powtórz (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Powtórz (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Powtórz ostatnią zmianę (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Powtórz ostatnią zmianę (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Załaduj ponownie (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Załaduj ponownie (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Załaduj ponownie / przywróć z dysku (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Załaduj ponownie / przywróć z dysku (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Zamień (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Zamień (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Resetuj powiększenie (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Resetuj powiększenie (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Przywróć domyślny rozmiar czcionki (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Przywróć domyślny rozmiar czcionki (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Zachowaj (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Zachowaj (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Zapisz jako (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Zapisz jako (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Zapisz plik (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Zapisz plik (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Zapisz plik jako (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Zapisz plik jako (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Pokaż wszystkie pliki"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Pokaż wybrane pliki (według maski)"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "Plik wyjściowy nie może być jedną z podzielonych części: %s"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Cofnij (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Cofnij (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Cofnij ostatnią zmianę (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Cofnij ostatnią zmianę (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Wysyłanie pliku zdalnego"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Powiększ (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Powiększ (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Pomniejsz (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Pomniejsz (⌘-)"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15491,7 +15494,7 @@ msgstr "Przywróć domyślne"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Wprowadź pełną ścieżkę i przejdź"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15499,24 +15502,28 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Wprowadź pełną ścieżkę i przejdź.\n\nSkrót: Ctrl+Shift+G\nWklej "
+"lub wpisz pełną ścieżkę i naciśnij Enter, aby przejść."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Wprowadź pełną ścieżkę i przejdź"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Ścieżka nie istnieje: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Przełącz pasek ścieżki w tryb wprowadzania tekstu, aby wpisać lu"
+"b wkleić pełną ścieżkę i nacisnąć Enter."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Nieobsługiwany schemat ścieżki: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15596,31 +15603,31 @@ msgstr "Procesy bieżącego użytkownika (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Zablokuj / odblokuj bieżącą kartę"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Zablokuj / odblokuj kartę"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Zablokuj kartę (zmiana katalogu dozwolona)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Zablokuj kartę (bez nawigacji)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Zablokuj tę kartę"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Zablokuj kartę (bez nawigacji)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Odblokuj kartę"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15628,6 +15635,9 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Kliknij ikonę ołówka obok paska ścieżki, wybierz Polecenia → Wpr"
+"owadź pełną ścieżkę i przejdź lub naciśnij %s, aby wkleić albo w"
+"pisać pełną ścieżkę do katalogu lub pliku i nacisnąć Enter."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15639,6 +15649,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Poznaj więcej funkcji: archiwizacja plików (Plik → Spakuj pliki."
+"..), wyszukiwanie pełnotekstowe (Polecenia → Znajdź... lub Alt+F"
+"7), synchronizacja katalogów (Polecenia → Synchronizuj katalogi."
+"..), dyski zdalne i chmurowe (Sieć → Zarządzaj połączeniami... d"
+"la FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox) oraz kolumny użytko"
+"wnika i kolorowe tagi Findera (Konfiguracja → Preferencje...). P"
+"oradniki na <a href=\"https://cmder.aitobox.com\">cmder.aitobox."
+"com</a>."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15650,10 +15668,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Poznaj więcej funkcji: archiwizacja plików (Plik → Spakuj pliki."
+"..), wyszukiwanie pełnotekstowe (Polecenia → Znajdź... lub ⌥F7),"
+" synchronizacja katalogów (Polecenia → Synchronizuj katalogi...)"
+", dyski zdalne i chmurowe (Sieć → Zarządzaj połączeniami... dla "
+"FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox) oraz kolumny użytkowni"
+"ka i kolorowe tagi Findera (Konfiguracja → Preferencje...). Pora"
+"dniki na <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com"
+"</a>."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Blokowanie i ochrona kart"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15661,10 +15687,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Szybko wyszukuj ostatnio utworzone lub zmodyfikowane pliki i fol"
+"dery na dysku według zakresu czasu (od 1 godziny do 30 dni) i ro"
+"zmiaru przez Narzędzia → Pokaż ostatnio zmienione pliki/foldery."
+".."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Ostatnio zmodyfikowane pliki"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15673,6 +15703,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Wybierz Polecenia → Historia z powrotem z paska menu, kliknij st"
+"rzałkę wstecz na pasku narzędzi lub naciśnij %s, aby wrócić do p"
+"oprzednio odwiedzonych katalogów (w Opcje → Widoki plików obsług"
+"iwane jest też poziome przesunięcie dwoma palcami na gładziku ma"
+"cOS)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15681,6 +15716,10 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Wybierz Zakładki → Zablokuj tę kartę z paska menu, kliknij prawy"
+"m przyciskiem dowolną kartę lub naciśnij %s, aby zablokować lub "
+"odblokować kartę (oznaczoną *). Nawigacja w zablokowanej karcie "
+"automatycznie otwiera nową sąsiednią kartę."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15689,73 +15728,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Wpisz litery lub inicjały Pinyin bezpośrednio w panelu, wybierz "
+"Polecenia → Szybkie wyszukiwanie lub naciśnij %s, aby znaleźć pa"
+"sujące pliki (albo ⌘F11 / Ctrl+F11, aby filtrować według maski r"
+"ozszerzeń). Naciśnij Esc, aby zamknąć."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d wynik filtra semantycznego"
+msgstr[1] "%d wyników filtra semantycznego"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d element w %s"
+msgstr[1] "%d elementów w %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Aktywuj kartę według indeksu"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "POUFNE"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "NIE KOPIOWAĆ"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Wpisz opis wyszukiwania plików"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "TYLKO DO AUDYTU"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini zwrócił nieoczekiwaną odpowiedź"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Nie skonfigurowano klucza API dla %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "WZÓR"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Wyszukiwanie anulowane"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Zakres wyszukiwania nie jest katalogiem: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind zakończył działanie z kodem %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind jest niedostępny na tym Macu"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Przekroczono limit czasu mdfind"

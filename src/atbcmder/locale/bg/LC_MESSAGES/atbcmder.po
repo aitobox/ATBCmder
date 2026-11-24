@@ -3378,7 +3378,7 @@ msgstr "Не можах да прочета свойства:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Файлът „%(path)s“ не можа да бъде запазен:\n%(грешка)s"
+msgstr "Файлът „%(path)s“ не можа да бъде запазен:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Неуспешно сканиране на приложения."
@@ -12702,11 +12702,11 @@ msgstr "Позиция на раздела:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "Размер на раздела:"
+msgstr "Размер на табулацията:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
-msgstr "Ширина на раздела:"
+msgstr "Ширина на табулацията:"
 
 msgid "Tables & Views"
 msgstr "Таблици и изгледи"
@@ -12897,8 +12897,8 @@ msgid ""
 "as UTF-8) before saving."
 msgstr ""
 "Документът съдържа знаци, които не могат да бъдат кодирани в %(e"
-"ncoding)s:\n%(грешка)s\n\nМоля, изберете различно кодиране (като"
-" UTF-8), преди да запазите."
+"ncoding)s:\n%(error)s\n\nМоля, изберете различно кодиране (като "
+"UTF-8), преди да запазите."
 
 msgid ""
 "The encryption passwords you entered do not match. Please re-ent"
@@ -13574,7 +13574,7 @@ msgstr "Неподдържан тип път"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
-msgstr "Неподдържано кодиране „%(encoding)s“: %(грешка)s"
+msgstr "Неподдържано кодиране „%(encoding)s“: %(error)s"
 
 #: src/atbcmder/ui/editor/window.py:937
 #: src/atbcmder/ui/editor/window.py:1002
@@ -15058,338 +15058,344 @@ msgstr "%1 беше преместено в Кошчето, но остатъч�
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d елемента"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " с"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "%d избрани"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "„%s“ вече съществува. Да се презапише ли?"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Разширени настройки"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
-msgstr ""
+msgstr "Кодиране на знаците за имената на файлове на отдалечения сървър"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Почистено"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Почистването е неуспешно"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Почистването не е завършено изцяло (неуспешни: %1). Сканирайте о"
+"тново, преди да опитате пак."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Режим на данните:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Намаляване размера на шрифта (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Намаляване размера на шрифта (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Изтегляне на отдалечен файл"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Кодиране:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "Въведете парола за удостоверяване за %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Намери (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Намери (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Намиране и замяна на текст (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Намиране и замяна на текст (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Намиране на текст (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Намиране на текст (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Скриване на паролата"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Увеличаване размера на шрифта (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Увеличаване размера на шрифта (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Мрежово удостоверяване"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Време за изчакване на мрежовия сокет в секунди"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Презаписване на файл"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Пасивен режим (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Повтаряне (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Повтаряне (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Повтаряне на последната промяна (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Повтаряне на последната промяна (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Презареждане (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Презареждане (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Презареждане / връщане от диска (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Презареждане / връщане от диска (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Замяна (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Замяна (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Нулиране на мащаба (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Нулиране на мащаба (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Нулиране на размера на шрифта по подразбиране (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Нулиране на размера на шрифта по подразбиране (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Запазване (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Запазване (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Запазване като (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Запазване като (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Запазване на файла (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Запазване на файла (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Запазване на файла като (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Запазване на файла като (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Показване на всички файлове"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Показване на избрани файлове (по маска)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Показване на паролата"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "Изходният файл не трябва да бъде една от разделените части: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Време за изчакване:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Отмяна (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Отмяна (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Отмяна на последната промяна (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Отмяна на последната промяна (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Качване на отдалечен файл"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"Използване на пасивен режим на прехвърляне (PASV), препоръчителн"
+"о за NAT и защитни стени"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
 msgstr ""
+"Проверяване на SSL/TLS сертификатите на сървъра спрямо доверени "
+"органи"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "Проверка на SSL сертификат"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Увеличаване (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Увеличаване (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Намаляване (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Намаляване (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "парола"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15580,7 +15586,7 @@ msgstr "Възстанови по подразбиране"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Въвеждане на пълен път и отиване"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15588,24 +15594,30 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Въвеждане на пълен път и отиване.\n\nКлавишна комбинация: Ctrl+S"
+"hift+G\nПоставете или въведете пълен път и натиснете Enter за пр"
+"еход."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Въвеждане на пълен път и отиване"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Пътят не съществува: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Превключване на лентата за пътя в режим на въвеждане на текст, з"
+"а да можете да напишете или поставите пълен път и да натиснете E"
+"nter за преход."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Неподдържана схема на пътя: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15683,31 +15695,31 @@ msgstr "Процеси на текущия потребител (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Заключване / отключване на текущия раздел"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Заключване / отключване на раздел"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Заключване на раздела (смяната на папката е разрешена)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Заключване на раздела (без навигиране)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Заключване на този раздел"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Заключване на раздела (без навигиране)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Отключване на раздел"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15715,6 +15727,10 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Щракнете върху иконата на молив до лентата за пътя, изберете Ком"
+"анди → Въвеждане на пълен път и отиване или натиснете %s, за да "
+"поставите или въведете пълен път до папка или файл и да натиснет"
+"е Enter за директен преход."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15726,6 +15742,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Разгледайте още възможности: архивиране на файлове (Файл → Сбива"
+"не на файлове...), пълнотекстово търсене (Команди → Търсене... и"
+"ли Alt+F7), синхронизиране на папки (Команди → Съгласуване на па"
+"пки...), отдалечени и облачни дискове (Мрежа → Управление на връ"
+"зките... за FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), потребите"
+"лски колони и цветни етикети на Finder (Настройка → Предпочитани"
+"я...). Вижте <a href=\"https://cmder.aitobox.com\">cmder.aitobox"
+".com</a> за ръководства."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15737,10 +15761,18 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Разгледайте още възможности: архивиране на файлове (Файл → Сбива"
+"не на файлове...), пълнотекстово търсене (Команди → Търсене... и"
+"ли ⌥F7), синхронизиране на папки (Команди → Съгласуване на папки"
+"...), отдалечени и облачни дискове (Мрежа → Управление на връзки"
+"те... за FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), потребителск"
+"и колони и цветни етикети на Finder (Настройка → Предпочитания.."
+".). Вижте <a href=\"https://cmder.aitobox.com\">cmder.aitobox.co"
+"m</a> за ръководства."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Заключване и защита на разделите"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15748,10 +15780,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Бързо намирайте наскоро създадени или променени файлове и папки "
+"на диска по времеви диапазон (от 1 час до 30 дни) и размер на фа"
+"йла чрез Пособия → Показване на наскоро променени файлове/папки."
+".."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Наскоро променени файлове"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15760,6 +15796,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Изберете Команди → История назад от лентата с менюта, щракнете в"
+"ърху стрелката назад на лентата с инструменти или натиснете %s, "
+"за да се върнете към предишно посетените папки (в Възможности → "
+"Изгледи на файлове се поддържа и хоризонтално плъзгане с два пръ"
+"ста на тракпада на macOS)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15768,6 +15809,11 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Изберете Подпрозорци → Заключване на този раздел от лентата с ме"
+"нюта, щракнете с десния бутон върху заглавка на раздел или натис"
+"нете %s, за да заключите или отключите раздел (отбелязан с *). Н"
+"авигирането вътре в заключен раздел автоматично отваря нов съсед"
+"ен раздел."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15776,73 +15822,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Въвеждайте букви или инициали на Pinyin директно в панела, избер"
+"ете Команди → Бързо търсене или натиснете %s, за да намерите съв"
+"падащи файлове (или ⌘F11 / Ctrl+F11 за филтриране по маска на ра"
+"зширение). Натиснете Esc за затваряне."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d резултат от семантичния филтър"
+msgstr[1] "%d резултата от семантичния филтър"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d елемент в %s"
+msgstr[1] "%d елемента в %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Активиране на раздел по индекс"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "ПОВЕРИТЕЛНО"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "ДА НЕ СЕ КОПИРА"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Въведете описание за търсене на файлове"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "САМО ЗА ОДИТ"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini върна неочакван отговор"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Няма конфигуриран API ключ за %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "ОБРАЗЕЦ"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Търсенето е отменено"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Обхватът на търсенето не е папка: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind завърши с код %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind не е наличен на този Mac"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Времето за изчакване на mdfind изтече"

@@ -9,7 +9,7 @@ msgstr ""
 
 #: src/atbcmder/ui/terminal_widget.py:123
 msgid "\n[Process exited with code %d]"
-msgstr "\n[Процес је завршен са кодом %д]"
+msgstr "\n[Процес је завршен са кодом %d]"
 
 msgid " (%d cores)"
 msgstr " (%d cores)"
@@ -74,7 +74,7 @@ msgstr "%d files"
 
 #: src/atbcmder/ui/quick_view_panel.py:231
 msgid "%d files, %d folders"
-msgstr "%д датотека, %д фолдера"
+msgstr "%d датотека, %d фолдера"
 
 msgid "%d files, %d folders | Total: %s | Packed: %s | %s"
 msgstr "%d files, %d folders | Total: %s | Packed: %s | %s"
@@ -84,11 +84,11 @@ msgstr "Datoteke: %d, fascikle: %d; skenirano: %d, preskočeno: %d"
 
 #: src/atbcmder/ui/main_window.py:5547
 msgid "%d items"
-msgstr "%д ставке"
+msgstr "%d ставке"
 
 #: src/atbcmder/core/fs_model.py:1827
 msgid "%d items in %s"
-msgstr "%д ставке у %с"
+msgstr "%d ставке у %s"
 
 msgid "%d lines, %d words, %d headings"
 msgstr "%d lines, %d words, %d headings"
@@ -99,11 +99,11 @@ msgstr "%d matches"
 
 #: src/atbcmder/ui/dialogs.py:158
 msgid "%d of %d files completed (%s of %s)"
-msgstr "%д од %д датотека је завршено (%с од %с)"
+msgstr "%d од %d датотека је завршено (%s од %s)"
 
 #: src/atbcmder/ui/dialogs.py:139 src/atbcmder/ui/dialogs.py:164
 msgid "%d of %d files completed."
-msgstr "%д од %д датотека је завршено."
+msgstr "%d од %d датотека је завршено."
 
 msgid "%d pages"
 msgstr "%d pages"
@@ -116,7 +116,7 @@ msgstr "%d path(s) no longer exist and were skipped:\n%s"
 
 #: src/atbcmder/ui/main_window.py:5650
 msgid "%d results via %s"
-msgstr "%д резултата преко %с"
+msgstr "%d резултата преко %s"
 
 msgid "%d rows"
 msgstr "%d rows"
@@ -134,28 +134,28 @@ msgid ""
 "%f = full path, %d = directory, %n = name without ext, %e = exte"
 "nsion"
 msgstr ""
-"%ф = пуна путања, %д = директоријум, %н = име без екст, %е = екс"
+"%f = пуна путања, %d = директоријум, %n = име без екст, %e = екс"
 "тензија"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "%s $"
-msgstr "%с $"
+msgstr "%s $"
 
 #: src/atbcmder/core/file_ops.py:600
 msgid "%s %d item(s)"
-msgstr "%с %д ставка(е)"
+msgstr "%s %d ставка(е)"
 
 #: src/atbcmder/ui/main_window.py:5617
 msgid "%s %d matching items"
-msgstr "%с %д одговарајућих ставки"
+msgstr "%s %d одговарајућих ставки"
 
 #: src/atbcmder/ui/file_panel.py:1303
 msgid "%s / %s Free"
-msgstr "%с / %с Бесплатно"
+msgstr "%s / %s Бесплатно"
 
 #: src/atbcmder/ui/main_window.py:3355
 msgid "%s Progress"
-msgstr "%с Напредак"
+msgstr "%s Напредак"
 
 msgid "%s Used"
 msgstr "%s Used"
@@ -500,11 +500,11 @@ msgstr "... and %d more"
 
 #: src/atbcmder/core/file_ops.py:596
 msgid "... and %d more errors"
-msgstr "... и још %д грешака"
+msgstr "... и још %d грешака"
 
 #: src/atbcmder/ui/multi_rename.py:302
 msgid "... and %d more errors."
-msgstr "... и још %д грешака."
+msgstr "... и још %d грешака."
 
 msgid "0 files found. Try Deep Scan for full directory traversal."
 msgstr ""
@@ -568,41 +568,41 @@ msgid ""
 "<a href=\"https://console.cloud.google.com/apis/credentials\">Cr"
 "eate OAuth 2.0 credentials in Google Cloud Console</a>"
 msgstr ""
-"<а хреф=\"хттпс://цонсоле.цлоуд.гоогле.цом/апис/цредентиалс\">Кр"
-"еирајте ОАутх 2.0 акредитиве у Гоогле Цлоуд Цонсоле</а>"
+"<a href=\"https://console.cloud.google.com/apis/credentials\">Кр"
+"еирајте ОАутх 2.0 акредитиве у Гоогле Цлоуд Цонсоле</a>"
 
 msgid ""
 "<a href=\"https://www.dropbox.com/developers/apps\">Create app i"
 "n Dropbox App Console</a>"
 msgstr ""
-"<а хреф=\"хттпс://ввв.дропбок.цом/девелоперс/аппс\">Креирајте ап"
-"ликацију у Дропбок Апп Цонсоле</а>"
+"<a href=\"https://www.dropbox.com/developers/apps\">Креирајте ап"
+"ликацију у Дропбок Апп Цонсоле</a>"
 
 #: src/atbcmder/ui/dialogs.py:292
 msgid "<b>Destination info:</b> %s<br><br>"
-msgstr "<б>Информације о одредишту:</б> %с<бр><бр>"
+msgstr "<b>Информације о одредишту:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:291
 msgid "<b>Destination:</b> %s<br>"
-msgstr "<б>Одредиште:</б> %с<бр>"
+msgstr "<b>Одредиште:</b> %s<br>"
 
 msgid "<b>Destination:</b> %s<br><br>"
 msgstr "<b>Destination:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:288
 msgid "<b>File already exists at the destination.</b><br><br>"
-msgstr "<б>Датотека већ постоји на одредишту.</б><бр><бр>"
+msgstr "<b>Датотека већ постоји на одредишту.</b><br><br>"
 
 #: src/atbcmder/ui/dialogs.py:290
 msgid "<b>Source info:</b> %s<br><br>"
-msgstr "<б>Информације о извору:</б> %с<бр><бр>"
+msgstr "<b>Информације о извору:</b> %s<br><br>"
 
 #: src/atbcmder/ui/dialogs.py:289
 msgid "<b>Source:</b> %s<br>"
-msgstr "<б>Извор:</б> %с<бр>"
+msgstr "<b>Извор:</b> %s<br>"
 
 msgid "<b>The destination directory already exists.</b><br><br>"
-msgstr "<б>Одредишни директоријум већ постоји.</б><бр><бр>"
+msgstr "<b>Одредишни директоријум већ постоји.</b><br><br>"
 
 msgid ""
 "<i>Full Disk Access is a macOS permission for protected user dat"
@@ -620,17 +620,17 @@ msgid ""
 "sk Access is a separate macOS permission for protected user data"
 ".</i>"
 msgstr ""
-"<и>Заштићено окружење апликације захтева приступ роот директориј"
+"<i>Заштићено окружење апликације захтева приступ роот директориј"
 "уму. Пуни приступ диску је посебна дозвола за мацОС за заштићене"
-" корисничке податке.</и>"
+" корисничке податке.</i>"
 
 #: src/atbcmder/ui/permission_onboarding.py:108
 msgid ""
 "<i>macOS does not provide an API for granting Full Disk Access. "
 "It must be enabled manually in System Settings.</i>"
 msgstr ""
-"<и>мацОС не пружа АПИ за одобравање пуног приступа диску. Мора б"
-"ити омогућено ручно у подешавањима система.</и>"
+"<i>мацОС не пружа АПИ за одобравање пуног приступа диску. Мора б"
+"ити омогућено ручно у подешавањима система.</i>"
 
 msgid ""
 "<i>✓ Full Disk Access granted! Please restart ATBCmder for chang"
@@ -656,7 +656,7 @@ msgstr "=== БИНАРНА ДАТОТЕКА (САМО ЗА ЧИТАЊЕ) ==="
 #: src/atbcmder/ui/connection_manager_dialog.py:457
 #: src/atbcmder/ui/connection_manager_dialog.py:472
 msgid "A connection named '%s' already exists.\nUse a different label."
-msgstr "Веза под називом '%с' већ постоји.\nКористите другу ознаку."
+msgstr "Веза под називом '%s' већ постоји.\nКористите другу ознаку."
 
 msgid "A directory with that name already exists."
 msgstr "Директоријум са тим именом већ постоји."
@@ -713,11 +713,11 @@ msgstr "АИ захтев (секунде):"
 
 #: src/atbcmder/core/semantic_filter.py:403
 msgid "AI request failed with HTTP %s"
-msgstr "АИ захтев није успео са ХТТП %с"
+msgstr "АИ захтев није успео са ХТТП %s"
 
 #: src/atbcmder/core/semantic_filter.py:407
 msgid "AI request failed: %s"
-msgstr "АИ захтев није успео: %с"
+msgstr "АИ захтев није успео: %s"
 
 #: src/atbcmder/core/semantic_filter.py:425
 msgid "AI response did not contain a Spotlight query"
@@ -804,7 +804,7 @@ msgid ""
 "t access."
 msgstr ""
 "АТБЦмдер захтева вашу дозволу за приступ следећој локацији:\n\n%"
-"с\n\nИзаберите опцију ауторизације у наставку да бисте одобрили "
+"s\n\nИзаберите опцију ауторизације у наставку да бисте одобрили "
 "приступ."
 
 msgid ""
@@ -1242,7 +1242,7 @@ msgid ""
 "Are you sure you want to PERMANENTLY WIPE (secure delete) %d ite"
 "m(s)? Data cannot be recovered."
 msgstr ""
-"Да ли сте сигурни да желите ТРАЈНО БРИШЕ (безбедно брисање) %д с"
+"Да ли сте сигурни да желите ТРАЈНО БРИШЕ (безбедно брисање) %d с"
 "тавки? Подаци се не могу повратити."
 
 #: src/atbcmder/ui/main_window.py:3408
@@ -1266,11 +1266,11 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window.py:3384
 msgid "Are you sure you want to delete %d item(s)?"
-msgstr "Да ли сте сигурни да желите да избришете %д ставку(е)?"
+msgstr "Да ли сте сигурни да желите да избришете %d ставку(е)?"
 
 #: src/atbcmder/ui/network_sidebar.py:110
 msgid "Are you sure you want to delete connection '%s'?"
-msgstr "Да ли сте сигурни да желите да избришете везу „%с“?"
+msgstr "Да ли сте сигурни да желите да избришете везу „%s“?"
 
 msgid ""
 "Are you sure you want to delete only the %1 leftover remnant fil"
@@ -1476,7 +1476,7 @@ msgstr "Просечан фактор допуне режима:"
 
 #: src/atbcmder/ui/main_window.py:5540
 msgid "Average size: %d bytes"
-msgstr "Просечна величина: %д бајтова"
+msgstr "Просечна величина: %d бајтова"
 
 msgid "B"
 msgstr "B"
@@ -1909,11 +1909,11 @@ msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:340
 msgid "Cannot preview: %s"
-msgstr "Није могуће прегледати: %с"
+msgstr "Није могуће прегледати: %s"
 
 #: src/atbcmder/core/file_ops.py:322
 msgid "Cannot read directory '%s': %s"
-msgstr "Није могуће прочитати директоријум '%с': %с"
+msgstr "Није могуће прочитати директоријум '%s': %s"
 
 msgid "Cannot remove directory '%s': %s"
 msgstr "Cannot remove directory '%s': %s"
@@ -2085,7 +2085,7 @@ msgstr "Калкулатор контролне суме"
 
 #: src/atbcmder/ui/checksum_dlg.py:174
 msgid "Checksum Files (*.%s)"
-msgstr "Датотеке контролне суме (*.%с)"
+msgstr "Датотеке контролне суме (*.%s)"
 
 #: src/atbcmder/ui/checksum_dlg.py:187
 msgid "Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)"
@@ -2512,7 +2512,7 @@ msgstr "Comparing file content: %s"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:55
 msgid "Comparing: %s"
-msgstr "Поређење: %с"
+msgstr "Поређење: %s"
 
 msgid "Comparing: %s (%d items)"
 msgstr "Comparing: %s (%d items)"
@@ -2528,7 +2528,7 @@ msgstr "Поређење треба освежити"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:379
 msgid "Comparison finished. Found %d differences."
-msgstr "Поређење је завршено. Пронађено %д разлике."
+msgstr "Поређење је завршено. Пронађено %d разлике."
 
 msgid "Complete"
 msgstr "Potpuno"
@@ -2921,7 +2921,7 @@ msgstr ""
 #: src/atbcmder/ui/connection_manager_dialog.py:478
 #: src/atbcmder/ui/network_connection_dialog.py:194
 msgid "Connection '%s' saved."
-msgstr "Веза '%с' је сачувана."
+msgstr "Веза '%s' је сачувана."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:100
 msgid "Connection Details"
@@ -2941,7 +2941,7 @@ msgstr "Веза није успела"
 
 #: src/atbcmder/ui/network_connection_dialog.py:182
 msgid "Connection failed: %s"
-msgstr "Повезивање није успело: %с"
+msgstr "Повезивање није успело: %s"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:54
 #: src/atbcmder/ui/network_connection_dialog.py:38
@@ -3186,11 +3186,11 @@ msgstr "Власништво над копирањем"
 
 #: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
 msgid "Copy selected %d files?"
-msgstr "Копирати изабране датотеке (%д)?"
+msgstr "Копирати изабране датотеке (%d)?"
 
 #: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
 msgid "Copy selected %s?"
-msgstr "Копирати изабрани %с?"
+msgstr "Копирати изабрани %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:41
 msgid "Copy selected files"
@@ -3314,15 +3314,15 @@ msgstr "Could not create file: %s"
 
 #: src/atbcmder/ui/main_window.py:3607
 msgid "Could not create link for %s:\n%s"
-msgstr "Није могуће направити везу за %с:\n%с"
+msgstr "Није могуће направити везу за %s:\n%s"
 
 #: src/atbcmder/core/fs_model.py:539 src/atbcmder/core/fs_model.py:543
 msgid "Could not load directory: %s"
-msgstr "Није могуће учитати директоријум: %с"
+msgstr "Није могуће учитати директоријум: %s"
 
 #: src/atbcmder/ui/viewer.py:100
 msgid "Could not load file:\n%s"
-msgstr "Није могуће учитати датотеку:\n%с"
+msgstr "Није могуће учитати датотеку:\n%s"
 
 #: src/atbcmder/ui/universal_viewer/image_panel.py:256
 #: src/atbcmder/ui/universal_viewer/image_panel.py:318
@@ -3372,11 +3372,11 @@ msgstr "Could not read file:\n%s"
 
 #: src/atbcmder/ui/properties_dlg.py:50
 msgid "Could not read properties:\n%s"
-msgstr "Није могуће прочитати својства:\n%с"
+msgstr "Није могуће прочитати својства:\n%s"
 
 #: src/atbcmder/ui/editor/window.py:547
 msgid "Could not save file '%(path)s':\n%(error)s"
-msgstr "Није могуће сачувати датотеку „%(патх)с“:\n%(еррор)с"
+msgstr "Није могуће сачувати датотеку „%(path)s“:\n%(error)s"
 
 msgid "Could not scan applications."
 msgstr "Није могуће скенирати апликације."
@@ -3743,7 +3743,7 @@ msgstr "Избришите листу изабраних датотека"
 
 #: src/atbcmder/ui/connection_manager_dialog.py:438
 msgid "Delete connection '%s'?"
-msgstr "Избрисати везу „%с“?"
+msgstr "Избрисати везу „%s“?"
 
 msgid "Delete favorite tab set '%s'?"
 msgstr "Delete favorite tab set '%s'?"
@@ -3805,7 +3805,7 @@ msgstr "ДелетеСелецтедФилесЛист"
 
 #: src/atbcmder/core/file_ops.py:754
 msgid "Deleted %d item(s)"
-msgstr "Избрисано %д ставке(и)"
+msgstr "Избрисано %d ставке(и)"
 
 #: src/atbcmder/core/file_ops.py
 msgid "Deleted %d item(s), skipped %d"
@@ -3884,7 +3884,7 @@ msgstr "Детаљи"
 
 #: src/atbcmder/ui/options/page_language.py:95
 msgid "Detected system language: %s"
-msgstr "Откривени системски језик: %с"
+msgstr "Откривени системски језик: %s"
 
 msgid "Detecting..."
 msgstr "Откривање..."
@@ -4024,7 +4024,7 @@ msgstr "ДирецториХотлистСортБи"
 
 #: src/atbcmder/core/fs_model.py:522
 msgid "DirectoryLoader: no driver registered for scheme '%s'"
-msgstr "ДирецториЛоадер: ниједан драјвер није регистрован за шему '%с'"
+msgstr "ДирецториЛоадер: ниједан драјвер није регистрован за шему '%s'"
 
 #: src/atbcmder/ui/options/page_auto_refresh.py:37
 msgid "Disable auto-refresh"
@@ -4175,7 +4175,7 @@ msgstr "Да ли заиста желите да затворите све ка�
 
 #: src/atbcmder/ui/main_window.py:4568
 msgid "Do you really want to delete log file (%s)?"
-msgstr "Да ли заиста желите да избришете датотеку евиденције (%с)?"
+msgstr "Да ли заиста желите да избришете датотеку евиденције (%s)?"
 
 msgid "Docker Data & Caches"
 msgstr "Доцкер подаци и кешови"
@@ -4288,10 +4288,10 @@ msgid "Drop readonly flag"
 msgstr "Испустите ознаку само за читање"
 
 msgid "Dropbox App Key (or via DROPBOX_APP_KEY)"
-msgstr "Дропбок Апп Кеи (или преко ДРОПБОКС_АПП_КЕИ)"
+msgstr "Дропбок Апп Кеи (или преко DROPBOX_APP_KEY)"
 
 msgid "Dropbox App Secret (or via DROPBOX_APP_SECRET)"
-msgstr "Дропбок Апп Сецрет (или преко ДРОПБОКС_АПП_СЕЦРЕТ)"
+msgstr "Дропбок Апп Сецрет (или преко DROPBOX_APP_SECRET)"
 
 msgid "Dropbox is not connected"
 msgstr "Дропбок није повезан"
@@ -4329,15 +4329,15 @@ msgid ""
 "_APP_KEY and DROPBOX_APP_SECRET in your environment)."
 msgstr ""
 "Дропбок захтева регистровани кључ апликације.\n\nДа бисте одобри"
-"ли приступ:\n1. Посетите Дропбок Апп Цонсоле (хттпс://ввв.дропбо"
-"к.цом/девелоперс/аппс)\n2. Направите апликацију са приступом „Сц"
+"ли приступ:\n1. Посетите Дропбок Апп Цонсоле (https://www.dropbo"
+"x.com/developers/apps)\n2. Направите апликацију са приступом „Сц"
 "опед аццесс“ и „Фулл Дропбок“.\n3. На картици Дозволе омогућите:"
-" филес.метадата.реад, филес.цонтент.реад, филес.цонтент.врите, а"
-"ццоунт_инфо.реад, а затим кликните на Пошаљи на дну странице\n4."
-" На картици Подешавања додајте УРИ за преусмеравање: хттп://127."
-"0.0.1:53682/цаллбацк\n5. Унесите кључ апликације и тајну апликац"
-"ије у поља испод (или извезите ДРОПБОКС_АПП_КЕИ и ДРОПБОКС_АПП_С"
-"ЕЦРЕТ у своје окружење)."
+" files.metadata.read, files.content.read, files.content.write, a"
+"ccount_info.read, а затим кликните на Пошаљи на дну странице\n4."
+" На картици Подешавања додајте УРИ за преусмеравање: http://127."
+"0.0.1:53682/callback\n5. Унесите кључ апликације и тајну апликац"
+"ије у поља испод (или извезите DROPBOX_APP_KEY и DROPBOX_APP_SEC"
+"RET у своје окружење)."
 
 #: src/atbcmder/vfs/dropbox_vfs.py
 msgid ""
@@ -4385,11 +4385,11 @@ msgstr "Дуплицатетаб"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
-msgstr "ЕПУБ датотека није пронађена: {патх}"
+msgstr "EPUB datoteka nije pronađena: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"
-msgstr "ЕТА: %с"
+msgstr "ЕТА: %s"
 
 #: src/atbcmder/ui/dialogs.py:176
 msgid "ETA: --"
@@ -4715,7 +4715,7 @@ msgstr "Грешка при примени дозвола"
 
 #: src/atbcmder/ui/main_window.py:3607
 msgid "Error Creating %s"
-msgstr "Грешка при креирању %с"
+msgstr "Грешка при креирању %s"
 
 #: src/atbcmder/ui/checksum_dlg.py:200
 msgid "Error Reading File"
@@ -4739,7 +4739,7 @@ msgstr "Грешка при копирању датотеке:"
 
 #: src/atbcmder/ui/file_panel.py:1646
 msgid "Error loading directory: %s"
-msgstr "Грешка при учитавању директоријума: %с"
+msgstr "Грешка при учитавању директоријума: %s"
 
 msgid "Error loading file: %s"
 msgstr "Error loading file: %s"
@@ -4758,7 +4758,7 @@ msgstr "Error loading table data: %s"
 
 #: src/atbcmder/ui/quick_view_panel.py:238
 msgid "Error reading file: %s"
-msgstr "Грешка при читању датотеке: %с"
+msgstr "Грешка при читању датотеке: %s"
 
 msgid "Error rendering: %s"
 msgstr "Error rendering: %s"
@@ -4771,7 +4771,7 @@ msgstr "Greška: %1"
 
 #: src/atbcmder/ui/file_panel.py:1493
 msgid "Error: %s"
-msgstr "Грешка: %с"
+msgstr "Грешка: %s"
 
 #: src/atbcmder/ui/options/page_quicksearch.py:86
 msgid "Exact name match"
@@ -4920,8 +4920,8 @@ msgstr ""
 "е датотека...), Претрага пуног текста (Команде → Претрага... или"
 " Алт+Ф7), Синхронизација фасцикли (Команде → Синхронизујте дирек"
 "торијуме...) и Удаљене мрежне везе (Мрежа → Брзо повезивање...)."
-" Посетите <а хреф=\"хттпс://цмдер.аитобок.цом\">цмдер.аитобок.цо"
-"м</а> за водиче."
+" Посетите <a href=\"https://cmder.aitobox.com\">cmder.aitobox.co"
+"m</a> за водиче."
 
 msgid ""
 "Explore more features: File Archiving (File → Pack Files...), Fu"
@@ -4934,7 +4934,7 @@ msgstr ""
 " датотека...), Претрага пуног текста (Команде → Претрага... или "
 "⌥Ф7), Синхронизација фасцикли (Команде → Синхронизујте директори"
 "јуме...) и Удаљене мрежне везе (Мрежа → Брзо повезивање...). Пос"
-"етите <а хреф=\"хттпс://цмдер.аитобок.цом\">цмдер.аитобок.цом</а"
+"етите <a href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a"
 "> за водиче."
 
 msgid "Export"
@@ -5124,7 +5124,7 @@ msgstr "Повезивање са одредишним ВФС-ом није ус
 
 #: src/atbcmder/core/file_ops.py:357
 msgid "Failed to copy '%s': %s"
-msgstr "Копирање '%с' није успело: %с"
+msgstr "Копирање '%s' није успело: %s"
 
 msgid "Failed to copy attributes for '%s': %s"
 msgstr "Failed to copy attributes for '%s': %s"
@@ -5144,7 +5144,7 @@ msgstr "Преузимање удаљене датотеке није успел
 
 #: src/atbcmder/ui/main_window.py:111
 msgid "Failed to download remote file: %s"
-msgstr "Преузимање удаљене датотеке није успело: %с"
+msgstr "Преузимање удаљене датотеке није успело: %s"
 
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr "Failed to drop readonly flag for '%s': %s"
@@ -5177,7 +5177,7 @@ msgstr "Покретање терминала није успело"
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:479
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:873
 msgid "Failed to load EPUB:\n%s"
-msgstr "Учитавање ЕПУБ-а није успело:\n%с"
+msgstr "Учитавање ЕПУБ-а није успело:\n%s"
 
 msgid "Failed to load font from file."
 msgstr "Учитавање фонта из датотеке није успело."
@@ -5191,7 +5191,7 @@ msgstr "Рашчлањивање титла није успело"
 
 #: src/atbcmder/core/file_ops.py:332
 msgid "Failed to process '%s': %s"
-msgstr "Обрада „%с“ није успела: %с"
+msgstr "Обрада „%s“ није успела: %s"
 
 msgid "Failed to process symlink '%s': %s"
 msgstr "Failed to process symlink '%s': %s"
@@ -5201,7 +5201,7 @@ msgstr "Failed to read archive: %s"
 
 #: src/atbcmder/core/file_ops.py:353 src/atbcmder/core/file_ops.py:355
 msgid "Failed to remove source file '%s': %s"
-msgstr "Уклањање изворне датотеке „%с“ није успело: %с"
+msgstr "Уклањање изворне датотеке „%s“ није успело: %s"
 
 msgid "Failed to save attachment: %s"
 msgstr "Failed to save attachment: %s"
@@ -5223,7 +5223,7 @@ msgstr "Покретање деинсталације није успело."
 
 #: src/atbcmder/ui/main_window.py:139
 msgid "Failed to upload file to remote server: %s"
-msgstr "Отпремање датотеке на удаљени сервер није успело: %с"
+msgstr "Отпремање датотеке на удаљени сервер није успело: %s"
 
 msgid "Failed to upload file:"
 msgstr "Отпремање датотеке није успело:"
@@ -5234,7 +5234,7 @@ msgstr "Отпремање удаљене датотеке није успело
 
 #: src/atbcmder/ui/connection_manager_dialog.py:501
 msgid "Failed: %s"
-msgstr "Неуспешно: %с"
+msgstr "Неуспешно: %s"
 
 #: src/atbcmder/ui/archive_dlg.py:277 src/atbcmder/ui/archive_dlg.py:466
 msgid "Fast"
@@ -5349,7 +5349,7 @@ msgstr "Филе Виевс"
 
 #: src/atbcmder/ui/archive_dlg.py:395
 msgid "File already exists: %s"
-msgstr "Датотека већ постоји: %с"
+msgstr "Датотека већ постоји: %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:106
 msgid "File association"
@@ -5486,11 +5486,11 @@ msgstr "Datoteke veće od %1: %2"
 
 #: src/atbcmder/ui/main_window.py:3646
 msgid "Files: %d, Dirs: %d, Size: %s (%d bytes)"
-msgstr "Датотеке: %д, Дирс: %д, Величина: %с (%д бајтова)"
+msgstr "Датотеке: %d, Дирс: %d, Величина: %s (%d бајтова)"
 
 #: src/atbcmder/ui/main_window.py:3650
 msgid "Files: %d, Dirs: %d, Size: ??? (???)"
-msgstr "Фајлови: %д, Дирс: %д, Величина: ??? (???)"
+msgstr "Фајлови: %d, Дирс: %d, Величина: ??? (???)"
 
 msgid "Files: %s, Dirs: %s, Size: %s (%s bytes)"
 msgstr "Files: %s, Dirs: %s, Size: %s (%s bytes)"
@@ -5754,8 +5754,8 @@ msgid ""
 "Flat view truncated at %d files - narrow scope or raise soft_cap"
 " in settings"
 msgstr ""
-"Равни приказ скраћен на %д фајлова – сузи опсег или повећајте со"
-"фт_цап у подешавањима"
+"Равни приказ скраћен на %d фајлова – сузи опсег или повећајте so"
+"ft_cap у подешавањима"
 
 msgid "Flip H"
 msgstr "Флип Х"
@@ -5883,8 +5883,8 @@ msgid ""
 "Format uses Python strftime patterns: %Y=year, %m=month, %d=day,"
 " %H=hour, %M=minute, %S=second"
 msgstr ""
-"Формат користи Питхон стрфтиме обрасце: %И=година, %м=месец, %д="
-"дан, %Х=сат, %М=минута, %С=секунда"
+"Формат користи Питхон стрфтиме обрасце: %Y=година, %m=месец, %d="
+"дан, %H=сат, %M=минута, %S=секунда"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:290
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:432
@@ -5893,7 +5893,7 @@ msgstr "10с унапред (стрелица удесно)"
 
 #: src/atbcmder/ui/search_dlg.py:219
 msgid "Found %d item(s)..."
-msgstr "Пронађен %д артикала(е)..."
+msgstr "Пронађен %d артикала(е)..."
 
 msgid "Free"
 msgstr "Slobodno"
@@ -6182,12 +6182,12 @@ msgid ""
 "E_CLIENT_SECRET in your environment)."
 msgstr ""
 "Гоогле диск захтева регистрован ИД клијента за ОАутх 2.0.\n\nДа "
-"бисте одобрили приступ:\n1. Посетите Гоогле Цлоуд Цонсоле (хттпс"
-"://цонсоле.цлоуд.гоогле.цом/апис/цредентиалс)\n2. Направите ИД к"
+"бисте одобрили приступ:\n1. Посетите Гоогле Цлоуд Цонсоле (https"
+"://console.cloud.google.com/apis/credentials)\n2. Направите ИД к"
 "лијента ОАутх 2.0 за „апликацију за рачунаре“\n3. Омогућите АПИ "
 "за Гоогле диск у свом Гоогле Цлоуд пројекту\n4. Унесите свој Цли"
-"ент ИД и Цлиент Сецрет у поља испод (или извезите ГООГЛЕ_ЦЛИЕНТ_"
-"ИД и ГООГЛЕ_ЦЛИЕНТ_СЕЦРЕТ у своје окружење)."
+"ент ИД и Цлиент Сецрет у поља испод (или извезите GOOGLE_CLIENT_"
+"ID и GOOGLE_CLIENT_SECRET у своје окружење)."
 
 #: src/atbcmder/vfs/gdrive_vfs.py
 msgid ""
@@ -6213,10 +6213,10 @@ msgstr ""
 "-authorize in Network Connection Manager."
 
 msgid "Google OAuth Client ID (or via GOOGLE_CLIENT_ID)"
-msgstr "ИД Гоогле ОАутх клијента (или преко ГООГЛЕ_ЦЛИЕНТ_ИД)"
+msgstr "ИД Гоогле ОАутх клијента (или преко GOOGLE_CLIENT_ID)"
 
 msgid "Google OAuth Client Secret (or via GOOGLE_CLIENT_SECRET)"
-msgstr "Тајна тајна Гоогле ОАутх клијента (или преко ГООГЛЕ_ЦЛИЕНТ_СЕЦРЕТ)"
+msgstr "Тајна тајна Гоогле ОАутх клијента (или преко GOOGLE_CLIENT_SECRET)"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:137
 msgid "GotoNextFile"
@@ -6239,7 +6239,7 @@ msgstr "Одобре приступ спољним дисковима (/Волу
 #: src/atbcmder/ui/permission_onboarding.py:96
 #: src/atbcmder/ui/permission_onboarding.py:206
 msgid "Grant Access to Folder (%s)"
-msgstr "Одобре приступ фасцикли (%с)"
+msgstr "Одобре приступ фасцикли (%s)"
 
 msgid "Grant Access to Home Directory (~)"
 msgstr "Odobri pristup početnoj fascikli (~)"
@@ -6314,7 +6314,7 @@ msgstr "Хеширање је завршено."
 
 #: src/atbcmder/ui/checksum_dlg.py:149
 msgid "Hashing: %s"
-msgstr "Хеширање: %с"
+msgstr "Хеширање: %s"
 
 msgid "Heal"
 msgstr "Хеал"
@@ -6721,7 +6721,7 @@ msgstr "Неважећи УРИ"
 #: src/atbcmder/ui/main_window.py:2298 src/atbcmder/ui/main_window.py:2354
 #: src/atbcmder/core/fs_model.py:612
 msgid "Invalid VFS path: %s"
-msgstr "Неважећа ВФС путања: %с"
+msgstr "Неважећа ВФС путања: %s"
 
 msgid "Invalid regular expression: %s"
 msgstr "Invalid regular expression: %s"
@@ -6903,7 +6903,7 @@ msgstr "Лефт Дате"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:264 src/atbcmder/ui/sync_dirs_dlg.py:443
 msgid "Left Directory: <b>%s</b>"
-msgstr "Леви директоријум: <б>%с</б>"
+msgstr "Леви директоријум: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:59
 msgid "Left Open Drives"
@@ -7506,7 +7506,7 @@ msgstr "Режим:"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:277
 msgid "Model API test failed: %s"
-msgstr "Тест АПИ модела није успео: %с"
+msgstr "Тест АПИ модела није успео: %s"
 
 #: src/atbcmder/ui/options/page_semantic_filter.py:273
 msgid "Model API test succeeded."
@@ -7607,11 +7607,11 @@ msgstr "Premesti datoteku(e)"
 
 #: src/atbcmder/ui/copy_dialog.py:76 src/atbcmder/ui/copy_dialog.py:367
 msgid "Move selected %d files?"
-msgstr "Желите ли да преместите изабране датотеке (%д)?"
+msgstr "Желите ли да преместите изабране датотеке (%d)?"
 
 #: src/atbcmder/ui/copy_dialog.py:74 src/atbcmder/ui/copy_dialog.py:363
 msgid "Move selected %s?"
-msgstr "Желите ли да преместите изабрани %с?"
+msgstr "Желите ли да преместите изабрани %s?"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:190
 msgid "Move selected files"
@@ -8115,7 +8115,7 @@ msgstr "No driver for scheme: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:32
 msgid "No driver found for scheme: %s"
-msgstr "Није пронађен драјвер за шему: %с"
+msgstr "Није пронађен драјвер за шему: %s"
 
 msgid "No files are marked for copying or deletion."
 msgstr "Ниједна датотека није означена за копирање или брисање."
@@ -8209,7 +8209,7 @@ msgstr "Није доступно"
 
 #: src/atbcmder/core/fs_model.py:1152
 msgid "Not a directory: %s"
-msgstr "Није директоријум: %с"
+msgstr "Није директоријум: %s"
 
 msgid "Not calculated"
 msgstr "Nije izračunato"
@@ -8430,9 +8430,9 @@ msgid ""
 "ps);\nCreate an app with Full Dropbox access;\nAdd redirect URI:"
 " http://127.0.0.1;\nCopy the generated App Key and App Secret."
 msgstr ""
-"Отворите [Дропбок Апп Цонсоле](хттпс://ввв.дропбок.цом/девелопер"
-"с/аппс);\nНаправите апликацију са пуним приступом Дропбок-у;\nДо"
-"дајте УРИ за преусмеравање: хттп://127.0.0.1;\nКопирајте генерис"
+"Отворите [Дропбок Апп Цонсоле](https://www.dropbox.com/developer"
+"s/apps);\nНаправите апликацију са пуним приступом Дропбок-у;\nДо"
+"дајте УРИ за преусмеравање: http://127.0.0.1;\nКопирајте генерис"
 "ани кључ апликације и тајну апликације."
 
 #: src/atbcmder/ui/connection_manager_dialog.py:346
@@ -8445,12 +8445,12 @@ msgid ""
 "//127.0.0.1:53682/callback;\nCopy the generated App Key and App "
 "Secret."
 msgstr ""
-"Отворите [Дропбок Апп Цонсоле](хттпс://ввв.дропбок.цом/девелопер"
-"с/аппс);\nНаправите апликацију са опсежним приступом и пуним Дро"
-"пбок приступом;\nНа картици Дозволе означите: филес.метадата.реа"
-"д, филес.цонтент.реад, филес.цонтент.врите, аццоунт_инфо.реад (з"
+"Отворите [Дропбок Апп Цонсоле](https://www.dropbox.com/developer"
+"s/apps);\nНаправите апликацију са опсежним приступом и пуним Дро"
+"пбок приступом;\nНа картици Дозволе означите: files.metadata.rea"
+"d, files.content.read, files.content.write, account_info.read (з"
 "атим кликните на Пошаљи на дну);\nНа картици Подешавања додајте "
-"УРИ за преусмеравање: хттп://127.0.0.1:53682/цаллбацк;\nКопирајт"
+"УРИ за преусмеравање: http://127.0.0.1:53682/callback;\nКопирајт"
 "е генерисани кључ апликације и тајну апликације."
 
 msgid ""
@@ -8473,8 +8473,8 @@ msgid ""
 "Select Desktop app as Application type;\nCopy the generated Clie"
 "nt ID and Client Secret."
 msgstr ""
-"Отворите [Гоогле Цлоуд Цонсоле Цредентиалс](хттпс://цонсоле.цлоу"
-"д.гоогле.цом/апис/цредентиалс);\nУверите се да је АПИ за Гоогле "
+"Отворите [Гоогле Цлоуд Цонсоле Цредентиалс](https://console.clou"
+"d.google.com/apis/credentials);\nУверите се да је АПИ за Гоогле "
 "диск омогућен у вашем пројекту;\nКликните Креирај акредитиве -> "
 "ИД ОАутх клијента;\nИзаберите апликацију за десктоп као тип апли"
 "кације;\nКопирајте генерисани ИД клијента и Цлиент Сецрет."
@@ -8488,8 +8488,8 @@ msgid ""
 "tep, Google will show a security warning. This is normal. Expand"
 " options and click 'Continue anyway' to proceed."
 msgstr ""
-"Отворите [Гоогле Цлоуд Цонсоле Цредентиалс](хттпс://цонсоле.цлоу"
-"д.гоогле.цом/апис/цредентиалс);\nУверите се да је АПИ за Гоогле "
+"Отворите [Гоогле Цлоуд Цонсоле Цредентиалс](https://console.clou"
+"d.google.com/apis/credentials);\nУверите се да је АПИ за Гоогле "
 "диск омогућен у вашем пројекту;\nКликните Креирај акредитиве -> "
 "ИД ОАутх клијента;\nИзаберите апликацију за десктоп као тип апли"
 "кације;\nКопирајте генерисани ИД клијента и Цлиент Сецрет.\n\nНа"
@@ -9344,7 +9344,7 @@ msgstr "Назив процеса"
 #: src/atbcmder/ui/archive_dlg.py:419 src/atbcmder/ui/dialogs.py:135
 #: src/atbcmder/ui/dialogs.py:153
 msgid "Processing: %s"
-msgstr "Обрада: %с"
+msgstr "Обрада: %s"
 
 msgid "Processor (CPU)"
 msgstr "процесор (ЦПУ)"
@@ -9375,7 +9375,7 @@ msgstr "Svojstva"
 #: src/atbcmder/ui/properties_dlg.py:28
 #: src/atbcmder/ui/properties_dlg.py:217
 msgid "Properties - %s"
-msgstr "Својства - %с"
+msgstr "Својства - %s"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:306
 msgid "Properties / attributes"
@@ -9421,7 +9421,7 @@ msgstr "У ЧЕКУ"
 
 #: src/atbcmder/ui/queue_viewer.py:77 src/atbcmder/ui/queue_viewer.py:120
 msgid "Queue #%d"
-msgstr "Ред чекања #%д"
+msgstr "Ред чекања #%d"
 
 #: src/atbcmder/ui/copy_dialog.py:113
 msgid "Queue #1"
@@ -9800,7 +9800,7 @@ msgstr "Preimenuj"
 
 #: src/atbcmder/ui/main_window.py:3504
 msgid "Rename '%s' to:"
-msgstr "Преименујте '%с' у:"
+msgstr "Преименујте '%s' у:"
 
 #: src/atbcmder/ui/paste_rename_dialog.py
 msgid "Rename Copy"
@@ -10047,7 +10047,7 @@ msgstr "Прави датум"
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:265 src/atbcmder/ui/sync_dirs_dlg.py:444
 msgid "Right Directory: <b>%s</b>"
-msgstr "Десни директоријум: <б>%с</б>"
+msgstr "Десни директоријум: <b>%s</b>"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:73
 msgid "Right Open Drives"
@@ -10470,11 +10470,11 @@ msgstr "Skeniranje..."
 
 #: src/atbcmder/core/fs_model.py:1764
 msgid "Scanning... %d dirs, %d files"
-msgstr "Скенирање... %д директоријума, %д датотека"
+msgstr "Скенирање... %d директоријума, %d датотека"
 
 #: src/atbcmder/core/search_backends.py:58
 msgid "Scanning: %s"
-msgstr "Скенирање: %с"
+msgstr "Скенирање: %s"
 
 msgid "Schema definition (DDL) will appear here."
 msgstr "Овде ће се појавити дефиниција шеме (ДДЛ)."
@@ -10546,7 +10546,7 @@ msgstr "Претражите датотеке"
 
 #: src/atbcmder/ui/search_dlg.py:234
 msgid "Search finished. %d %s found."
-msgstr "Претрага је завршена. %д %с пронађено."
+msgstr "Претрага је завршена. %d %s пронађено."
 
 #: src/atbcmder/ui/options/page_hotkeys.py:205
 msgid "Search for Files"
@@ -10593,7 +10593,7 @@ msgstr "Резултати претраге"
 
 #: src/atbcmder/ui/search_dlg.py:230
 msgid "Search stopped. %d %s found."
-msgstr "Претрага је прекинута. %д %с пронађено."
+msgstr "Претрага је прекинута. %d %s пронађено."
 
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:363
 #: src/atbcmder/ui/universal_viewer/pdf_panel.py:1026
@@ -11033,7 +11033,7 @@ msgstr "Одабрано"
 
 #: src/atbcmder/ui/main_window.py:5483
 msgid "Selected %d visible items"
-msgstr "Изабране су %д видљиве ставке"
+msgstr "Изабране су %d видљиве ставке"
 
 msgid "Selected %s:%s (%d × %d, %d cells)"
 msgstr "Selected %s:%s (%d × %d, %d cells)"
@@ -11096,11 +11096,11 @@ msgstr "Семантички филтер захтева мацОС Спотли
 
 #: src/atbcmder/core/semantic_filter.py:571
 msgid "Semantic filter failed: %s"
-msgstr "Семантички филтер није успео: %с"
+msgstr "Семантички филтер није успео: %s"
 
 #: src/atbcmder/ui/main_window.py:5530 src/atbcmder/ui/main_window.py:5641
 msgid "Semantic: %s"
-msgstr "Семантичко: %с"
+msgstr "Семантичко: %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:390
 msgid "Send Selected via Email"
@@ -11858,7 +11858,7 @@ msgstr "Zauzeće diska"
 
 #: src/atbcmder/ui/main_window.py:5543
 msgid "Size range: %d to %d bytes"
-msgstr "Опсег величине: %д до %д бајтова"
+msgstr "Опсег величине: %d до %d бајтова"
 
 msgid "Size unit"
 msgstr "Jedinica veličine"
@@ -12089,7 +12089,7 @@ msgstr "Посебно сортирање"
 
 #: src/atbcmder/ui/dialogs.py:168
 msgid "Speed: %s/s"
-msgstr "Брзина: %с/с"
+msgstr "Брзина: %s/с"
 
 #: src/atbcmder/ui/dialogs.py:170
 msgid "Speed: --"
@@ -12141,7 +12141,7 @@ msgstr "Спотлигхт Сеарцх"
 
 #: src/atbcmder/ui/main_window.py:3017
 msgid "Spotlight Search – %d result(s)"
-msgstr "Претрага у центру пажње – %д резултат(а)"
+msgstr "Претрага у центру пажње – %d резултат(а)"
 
 #: src/atbcmder/ui/main_window.py:1482
 msgid "Spotlight Search..."
@@ -12318,7 +12318,7 @@ msgstr "Successfully created %d archives."
 
 #: src/atbcmder/ui/archive_dlg.py:77
 msgid "Successfully created archive: %s"
-msgstr "Успешно креирана архива: %с"
+msgstr "Успешно креирана архива: %s"
 
 msgid "Successfully removed remnants for %1 (freed %2)."
 msgstr "Uspešno uklonjeni ostaci za %1 (oslobođeni %2)."
@@ -12331,7 +12331,7 @@ msgstr[1] "Uspešno preimenovane %d datoteke."
 
 #: src/atbcmder/ui/split_link_dlg.py:68
 msgid "Successfully split into %d parts."
-msgstr "Успешно подељено на %д делова."
+msgstr "Успешно подељено на %d делова."
 
 msgid "Successfully uninstalled %1 (freed %2)."
 msgstr "Uspešno deinstaliran %1 (oslobođen %2)."
@@ -12503,7 +12503,7 @@ msgstr "Uspešno sinhronizovano %d %s."
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:408
 msgid "Synchronizing: %s"
-msgstr "Синхронизација: %с"
+msgstr "Синхронизација: %s"
 
 msgid "Synchronizing: %s (%s / %s)"
 msgstr "Synchronizing: %s (%s / %s)"
@@ -12618,11 +12618,11 @@ msgstr "Положај картице:"
 
 #: src/atbcmder/ui/options/page_viewer.py:150
 msgid "Tab size:"
-msgstr "Величина картице:"
+msgstr "Veličina tabulatora:"
 
 #: src/atbcmder/ui/options/page_editor.py:115
 msgid "Tab width:"
-msgstr "Ширина картице:"
+msgstr "Širina tabulatora:"
 
 msgid "Tables & Views"
 msgstr "Табеле и погледи"
@@ -12741,7 +12741,7 @@ msgstr "Текст"
 
 #: src/atbcmder/ui/viewer.py:117
 msgid "Text '%s' not found."
-msgstr "Текст „%с“ није пронађен."
+msgstr "Текст „%s“ није пронађен."
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:79
 #: src/atbcmder/ui/universal_viewer/dialog.py:157
@@ -12780,10 +12780,10 @@ msgid ""
 "type: {key_type}\nFingerprint: {fp}\n\nDo you want to connect an"
 "d trust this host?\nThe key will be saved to ~/.ssh/known_hosts."
 msgstr ""
-"Аутентичност хоста '{хост}' се не може утврдити.\n\nТип кључа: {"
-"кеи_типе}\nОтисак прста: {фп}\n\nДа ли желите да се повежете и в"
-"ерујете овом домаћину?\nКључ ће бити сачуван у ~/.ссх/кновн_хост"
-"с."
+"Autentičnost hosta '{host}' se ne može utvrditi.\n\nTip ključa: "
+"{key_type}\nOtisak prsta: {fp}\n\nDa li želite da se povežete i "
+"verujete ovom domaćinu?\nKljuč će biti sačuvan u ~/.ssh/known_ho"
+"sts."
 
 msgid ""
 "The backup file will contain UNENCRYPTED connection passwords an"
@@ -12812,8 +12812,8 @@ msgid ""
 "oding)s:\n%(error)s\n\nPlease choose a different encoding (such "
 "as UTF-8) before saving."
 msgstr ""
-"Документ садржи знакове који се не могу кодирати у %(кодирање)с:"
-"\n%(еррор)с\n\nМолимо изаберите друго кодирање (као што је УТФ-8"
+"Документ садржи знакове који се не могу кодирати у %(encoding)s:"
+"\n%(error)s\n\nМолимо изаберите друго кодирање (као што је УТФ-8"
 ") пре чувања."
 
 msgid ""
@@ -12877,7 +12877,7 @@ msgid ""
 "e permanently deleted and cannot be recovered.\n\nDo you want to"
 " permanently delete this item?"
 msgstr ""
-"Волумен нема смеће (корпа за отпатке).\n\n„%с“ ће бити трајно из"
+"Волумен нема смеће (корпа за отпатке).\n\n„%s“ ће бити трајно из"
 "брисано и не може се вратити.\n\nДа ли желите да трајно избришет"
 "е ову ставку?"
 
@@ -12886,7 +12886,7 @@ msgid ""
 "There are %d file operation(s) still in progress.\n\nAre you sur"
 "e you want to interrupt and exit?"
 msgstr ""
-"Још %д операција са датотекама је у току.\n\nДа ли сте сигурни д"
+"Још %d операција са датотекама је у току.\n\nДа ли сте сигурни д"
 "а желите да прекинете и изађете?"
 
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:31
@@ -13173,7 +13173,7 @@ msgstr "Ukupna veličina: %1 | Stavke najvišeg nivoa: %2"
 
 #: src/atbcmder/ui/main_window.py:5545
 msgid "Total size: %d bytes"
-msgstr "Укупна величина: %д бајтова"
+msgstr "Укупна величина: %d бајтова"
 
 msgid "Total:"
 msgstr "Укупно:"
@@ -13476,7 +13476,7 @@ msgstr "Неподржани тип путање"
 
 #: src/atbcmder/ui/editor/window.py:516
 msgid "Unsupported encoding '%(encoding)s': %(error)s"
-msgstr "Неподржано кодирање „%(енцодинг)с“: %(еррор)с"
+msgstr "Неподржано кодирање „%(encoding)s“: %(error)s"
 
 #: src/atbcmder/ui/editor/window.py:937
 #: src/atbcmder/ui/editor/window.py:1002
@@ -13616,7 +13616,7 @@ msgstr "Vrednost"
 
 #: src/atbcmder/ui/checksum_dlg.py:246
 msgid "Verification complete: %d passed, %d failed."
-msgstr "Верификација је завршена: %д је прошло, %д није успело."
+msgstr "Верификација је завршена: %d је прошло, %d није успело."
 
 msgid "Verified %d file pair(s)"
 msgstr "Verified %d file pair(s)"
@@ -13667,7 +13667,7 @@ msgstr "Прикажи (Ф3)"
 #: src/atbcmder/ui/viewer.py:27 src/atbcmder/ui/viewer.py:72
 #: src/atbcmder/ui/universal_viewer/dialog.py:146
 msgid "View - %s"
-msgstr "Поглед - %с"
+msgstr "Поглед - %s"
 
 #: src/atbcmder/ui/universal_viewer/dialog.py:144
 msgid "View - %s (%d/%d)"
@@ -14089,7 +14089,7 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_language.py:98
 msgid "Your system language (%s) is not supported — displaying in English"
-msgstr "Ваш системски језик (%с) није подржан — приказује се на енглеском"
+msgstr "Ваш системски језик (%s) није подржан — приказује се на енглеском"
 
 #: src/atbcmder/ui/main_window.py:4859 src/atbcmder/ui/main_window.py:4874
 msgid "ZIP Archives (*.zip);;All Files (*)"
@@ -14169,7 +14169,7 @@ msgstr "[Selected: %d / %d items, Left: %s, Right: %s]"
 
 #: src/atbcmder/ui/main_window.py:931
 msgid "[Semantic] %s $"
-msgstr "[Семантички] %с $"
+msgstr "[Семантички] %s $"
 
 msgid "[Warning: %d paths permission denied]"
 msgstr "[Warning: %d paths permission denied]"
@@ -14344,7 +14344,7 @@ msgstr "• Delete from Right: %d items"
 
 #: src/atbcmder/ui/main_window.py:3014
 msgid "… and %d more"
-msgstr "… и још %д"
+msgstr "… и још %d"
 
 msgid "← Copy Left"
 msgstr "← Копирај лево"
@@ -14949,338 +14949,342 @@ msgstr "%1 je premešten u Otpad, ali preostale datoteke nije bilo moguće uklon
 
 #: src/atbcmder/core/fs_model.py:2410
 msgid " / %d items"
-msgstr ""
+msgstr " / %d stavki"
 
 #: src/atbcmder/ui/network_connection_dialog.py:377
 #: src/atbcmder/ui/network_connection_dialog.py:435
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: src/atbcmder/core/fs_model.py:2408
 msgid "%d selected"
-msgstr ""
+msgstr "Izabrano %d"
 
 #: src/atbcmder/ui/split_link_dlg.py:352
 msgid "'%s' already exists. Overwrite it?"
-msgstr ""
+msgstr "„%s“ već postoji. Želite li da prepišete?"
 
 #: src/atbcmder/ui/network_connection_dialog.py:355
 #: src/atbcmder/ui/network_connection_dialog.py:423
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Napredna podešavanja"
 
 #: src/atbcmder/ui/network_connection_dialog.py:371
 #: src/atbcmder/ui/network_connection_dialog.py:432
 msgid "Character encoding used for filenames on the remote server"
-msgstr ""
+msgstr "Kodiranje znakova za imena datoteka na udaljenom serveru"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:262
 msgid "Cleaned"
-msgstr ""
+msgstr "Očišćeno"
 
 #: src/atbcmder/ui/system_tools/application_clean_view.py:45
 #: src/atbcmder/ui/system_tools/application_clean_view.py:173
 msgid "Cleanup failed"
-msgstr ""
+msgstr "Čišćenje nije uspelo"
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:785
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
+"Čišćenje nije u potpunosti završeno (neuspelih: %1). Ponovo sken"
+"irajte pre novog pokušaja."
 
 #: src/atbcmder/ui/network_connection_dialog.py:367
 #: src/atbcmder/ui/network_connection_dialog.py:430
 msgid "Data Mode:"
-msgstr ""
+msgstr "Režim podataka:"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (Ctrl+-)"
-msgstr ""
+msgstr "Smanji veličinu fonta (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:422
 #: src/atbcmder/ui/editor/window.py:1390
 msgid "Decrease font size (⌘-)"
-msgstr ""
+msgstr "Smanji veličinu fonta (⌘-)"
 
 #: src/atbcmder/ui/main_window.py:1862
 msgid "Downloading Remote File"
-msgstr ""
+msgstr "Preuzimanje udaljene datoteke"
 
 #: src/atbcmder/ui/network_connection_dialog.py:372
 #: src/atbcmder/ui/network_connection_dialog.py:433
 msgid "Encoding:"
-msgstr ""
+msgstr "Kodiranje:"
 
 #: src/atbcmder/ui/network_password_dialog.py:96
 #: src/atbcmder/ui/network_password_dialog.py:194
 msgid "Enter authentication password for %s"
-msgstr ""
+msgstr "Unesite lozinku za proveru autentičnosti za %s"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (Ctrl+F)"
-msgstr ""
+msgstr "Pronađi (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:376
 #: src/atbcmder/ui/editor/window.py:1359
 msgid "Find (⌘F)"
-msgstr ""
+msgstr "Pronađi (⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (Ctrl+H)"
-msgstr ""
+msgstr "Pronađi i zameni tekst (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:384
 #: src/atbcmder/ui/editor/window.py:1366
 msgid "Find and replace text (⌥⌘F)"
-msgstr ""
+msgstr "Pronađi i zameni tekst (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (Ctrl+F)"
-msgstr ""
+msgstr "Pronađi tekst (Ctrl+F)"
 
 #: src/atbcmder/ui/editor/window.py:377
 #: src/atbcmder/ui/editor/window.py:1360
 msgid "Find text (⌘F)"
-msgstr ""
+msgstr "Pronađi tekst (⌘F)"
 
 #: src/atbcmder/ui/network_password_dialog.py:172
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Hide password"
-msgstr ""
+msgstr "Sakrij lozinku"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (Ctrl++)"
-msgstr ""
+msgstr "Povećaj veličinu fonta (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:415
 #: src/atbcmder/ui/editor/window.py:1384
 msgid "Increase font size (⌘+)"
-msgstr ""
+msgstr "Povećaj veličinu fonta (⌘+)"
 
 #: src/atbcmder/ui/network_password_dialog.py:61
 #: src/atbcmder/ui/network_password_dialog.py:191
 msgid "Network Authentication"
-msgstr ""
+msgstr "Mrežna provera autentičnosti"
 
 #: src/atbcmder/ui/network_connection_dialog.py:378
 #: src/atbcmder/ui/network_connection_dialog.py:436
 msgid "Network socket timeout in seconds"
-msgstr ""
+msgstr "Vremensko ograničenje mrežnog priključka u sekundama"
 
 #: src/atbcmder/ui/split_link_dlg.py:351
 msgid "Overwrite File"
-msgstr ""
+msgstr "Prepiši datoteku"
 
 #: src/atbcmder/ui/network_connection_dialog.py:364
 #: src/atbcmder/ui/network_connection_dialog.py:428
 msgid "Passive mode (PASV)"
-msgstr ""
+msgstr "Pasivni režim (PASV)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (Ctrl+Y)"
-msgstr ""
+msgstr "Ponovi (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:366
 #: src/atbcmder/ui/editor/window.py:1353
 msgid "Redo (⇧⌘Z)"
-msgstr ""
+msgstr "Ponovi (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (Ctrl+Y)"
-msgstr ""
+msgstr "Ponovi poslednju izmenu (Ctrl+Y)"
 
 #: src/atbcmder/ui/editor/window.py:367
 #: src/atbcmder/ui/editor/window.py:1354
 msgid "Redo last edit (⇧⌘Z)"
-msgstr ""
+msgstr "Ponovi poslednju izmenu (⇧⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (Ctrl+R)"
-msgstr ""
+msgstr "Ponovo učitaj (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:349
 #: src/atbcmder/ui/editor/window.py:1341
 msgid "Reload (⌘R)"
-msgstr ""
+msgstr "Ponovo učitaj (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (Ctrl+R)"
-msgstr ""
+msgstr "Ponovo učitaj / vrati sa diska (Ctrl+R)"
 
 #: src/atbcmder/ui/editor/window.py:350
 #: src/atbcmder/ui/editor/window.py:1342
 msgid "Reload / revert from disk (⌘R)"
-msgstr ""
+msgstr "Ponovo učitaj / vrati sa diska (⌘R)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (Ctrl+H)"
-msgstr ""
+msgstr "Zameni (Ctrl+H)"
 
 #: src/atbcmder/ui/editor/window.py:383
 #: src/atbcmder/ui/editor/window.py:1365
 msgid "Replace (⌥⌘F)"
-msgstr ""
+msgstr "Zameni (⌥⌘F)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (Ctrl+0)"
-msgstr ""
+msgstr "Resetuj zum (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:428
 #: src/atbcmder/ui/editor/window.py:1395
 msgid "Reset Zoom (⌘0)"
-msgstr ""
+msgstr "Resetuj zum (⌘0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (Ctrl+0)"
-msgstr ""
+msgstr "Vrati podrazumevanu veličinu fonta (Ctrl+0)"
 
 #: src/atbcmder/ui/editor/window.py:429
 #: src/atbcmder/ui/editor/window.py:1396
 msgid "Reset font size to default (⌘0)"
-msgstr ""
+msgstr "Vrati podrazumevanu veličinu fonta (⌘0)"
 
 #: src/atbcmder/ui/network_connection_dialog.py:362
 #: src/atbcmder/ui/network_connection_dialog.py:426
 msgid "SSL/TLS:"
-msgstr ""
+msgstr "SSL/TLS:"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (Ctrl+S)"
-msgstr ""
+msgstr "Sačuvaj (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:335
 #: src/atbcmder/ui/editor/window.py:1329
 msgid "Save (⌘S)"
-msgstr ""
+msgstr "Sačuvaj (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Sačuvaj kao (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:342
 #: src/atbcmder/ui/editor/window.py:1335
 msgid "Save As (⇧⌘S)"
-msgstr ""
+msgstr "Sačuvaj kao (⇧⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (Ctrl+S)"
-msgstr ""
+msgstr "Sačuvaj datoteku (Ctrl+S)"
 
 #: src/atbcmder/ui/editor/window.py:336
 #: src/atbcmder/ui/editor/window.py:1330
 msgid "Save file (⌘S)"
-msgstr ""
+msgstr "Sačuvaj datoteku (⌘S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (Ctrl+Shift+S)"
-msgstr ""
+msgstr "Sačuvaj datoteku kao (Ctrl+Shift+S)"
 
 #: src/atbcmder/ui/editor/window.py:343
 #: src/atbcmder/ui/editor/window.py:1336
 msgid "Save file as (⇧⌘S)"
-msgstr ""
+msgstr "Sačuvaj datoteku kao (⇧⌘S)"
 
 #: cmd:cm_SrcAllFiles:0
 msgid "Show all files"
-msgstr ""
+msgstr "Prikaži sve datoteke"
 
 #: cmd:cm_SrcUserDef:0
 msgid "Show custom files (by mask)"
-msgstr ""
+msgstr "Prikaži prilagođene datoteke (po maski)"
 
 #: src/atbcmder/ui/network_password_dialog.py:130
 #: src/atbcmder/ui/network_password_dialog.py:175
 #: src/atbcmder/ui/network_password_dialog.py:203
 msgid "Show password"
-msgstr ""
+msgstr "Prikaži lozinku"
 
 #: src/atbcmder/ui/split_link_dlg.py:127
 msgid "The output file must not be one of the split parts: %s"
-msgstr ""
+msgstr "Izlazna datoteka ne sme biti jedan od podeljenih delova: %s"
 
 #: src/atbcmder/ui/network_connection_dialog.py:379
 #: src/atbcmder/ui/network_connection_dialog.py:437
 msgid "Timeout:"
-msgstr ""
+msgstr "Vremensko ograničenje:"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Poništi (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:359
 #: src/atbcmder/ui/editor/window.py:1347
 msgid "Undo (⌘Z)"
-msgstr ""
+msgstr "Poništi (⌘Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (Ctrl+Z)"
-msgstr ""
+msgstr "Poništi poslednju izmenu (Ctrl+Z)"
 
 #: src/atbcmder/ui/editor/window.py:360
 #: src/atbcmder/ui/editor/window.py:1348
 msgid "Undo last edit (⌘Z)"
-msgstr ""
+msgstr "Poništi poslednju izmenu (⌘Z)"
 
 #: src/atbcmder/ui/main_window.py:1903
 msgid "Uploading Remote File"
-msgstr ""
+msgstr "Otpremanje udaljene datoteke"
 
 #: src/atbcmder/ui/network_connection_dialog.py:366
 #: src/atbcmder/ui/network_connection_dialog.py:429
 msgid "Use passive transfer mode (PASV), recommended for NAT and firewalls"
 msgstr ""
+"Koristi pasivni režim prenosa (PASV), preporučeno za NAT i zašti"
+"tne zidove"
 
 #: src/atbcmder/ui/network_connection_dialog.py:361
 #: src/atbcmder/ui/network_connection_dialog.py:425
 msgid "Validate server SSL/TLS certificates against trusted authorities"
-msgstr ""
+msgstr "Proveri SSL/TLS sertifikate servera kod pouzdanih tela"
 
 #: src/atbcmder/ui/network_connection_dialog.py:359
 #: src/atbcmder/ui/network_connection_dialog.py:424
 msgid "Verify SSL certificate"
-msgstr ""
+msgstr "Proveri SSL sertifikat"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (Ctrl++)"
-msgstr ""
+msgstr "Uvećaj (Ctrl++)"
 
 #: src/atbcmder/ui/editor/window.py:414
 #: src/atbcmder/ui/editor/window.py:1383
 msgid "Zoom In (⌘+)"
-msgstr ""
+msgstr "Uvećaj (⌘+)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (Ctrl+-)"
-msgstr ""
+msgstr "Umanji (Ctrl+-)"
 
 #: src/atbcmder/ui/editor/window.py:421
 #: src/atbcmder/ui/editor/window.py:1389
 msgid "Zoom Out (⌘-)"
-msgstr ""
+msgstr "Umanji (⌘-)"
 
 #: src/atbcmder/ui/network_password_dialog.py:125
 #: src/atbcmder/ui/network_password_dialog.py:198
 msgid "password"
-msgstr ""
+msgstr "lozinka"
 
 #: src/atbcmder/scripting/script_runner.py:29
 msgid "A script wants to run this command:\n\n%s\n\nAllow it to run?"
@@ -15471,7 +15475,7 @@ msgstr "Vrati podrazumevano"
 #: src/atbcmder/ui/file_panel.py:433
 #: src/atbcmder/ui/options/page_hotkeys.py:176
 msgid "Enter Full Path and Go"
-msgstr ""
+msgstr "Unesi punu putanju i idi"
 
 #: src/atbcmder/ui/file_panel.py:186
 #: src/atbcmder/ui/file_panel.py:443
@@ -15479,24 +15483,28 @@ msgid ""
 "Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type"
 " a full path and press Enter to jump."
 msgstr ""
+"Unesi punu putanju i idi.\n\nPrečica: Ctrl+Shift+G\nNalepite ili"
+" unesite punu putanju i pritisnite Enter za prelaz."
 
 #: cmd:cm_EditPath:0
 msgid "Enter full path and go"
-msgstr ""
+msgstr "Unesi punu putanju i idi"
 
 #: src/atbcmder/ui/file_panel.py:820
 msgid "Path does not exist: %s"
-msgstr ""
+msgstr "Putanja ne postoji: %s"
 
 #: src/atbcmder/ui/tooltip_registry.py:77
 msgid ""
 "Switch the path bar to text input mode so you can type or paste "
 "a full path and press Enter to jump."
 msgstr ""
+"Prebacite traku putanje u režim unosa teksta da biste mogli da u"
+"nesete ili nalepite punu putanju i pritisnete Enter za prelaz."
 
 #: src/atbcmder/ui/file_panel.py:833
 msgid "Unsupported path scheme: %s"
-msgstr ""
+msgstr "Nepodržana šema putanje: %s"
 
 #: src/atbcmder/ui/main_window_navigation.py:548
 msgid "Terminal opened and command copied. Press ⌘V, then Return to run it."
@@ -15574,31 +15582,31 @@ msgstr "Procesi trenutnog korisnika (App Sandbox)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:479
 msgid "Lock / Unlock Current Tab"
-msgstr ""
+msgstr "Zaključaj / otključaj trenutnu karticu"
 
 #: cmd:cm_ToggleLockTab:0
 msgid "Lock / Unlock Tab"
-msgstr ""
+msgstr "Zaključaj / otključaj karticu"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:409
 msgid "Lock Tab (Directory Changes Allowed)"
-msgstr ""
+msgstr "Zaključaj karticu (promena fascikle dozvoljena)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:408
 msgid "Lock Tab (No Navigation)"
-msgstr ""
+msgstr "Zaključaj karticu (bez navigacije)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:407
 msgid "Lock This Tab"
-msgstr ""
+msgstr "Zaključaj ovu karticu"
 
 #: cmd:cm_SetTabOptionLockNoNavigation:0
 msgid "Lock tab (no navigation)"
-msgstr ""
+msgstr "Zaključaj karticu (bez navigacije)"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:410
 msgid "Unlock Tab"
-msgstr ""
+msgstr "Otključaj karticu"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:289
 msgid ""
@@ -15606,6 +15614,10 @@ msgid ""
 "ter Full Path and Go, or press %s to paste or type a full direct"
 "ory or file path and press Enter to jump directly."
 msgstr ""
+"Kliknite na ikonu olovke pored trake putanje, izaberite Naredbe "
+"→ Unesi punu putanju i idi ili pritisnite %s da nalepite ili une"
+"sete punu putanju fascikle ili datoteke i pritisnite Enter za di"
+"rektan prelaz."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:538
 msgid ""
@@ -15617,6 +15629,14 @@ msgid ""
 "ferences...). Visit <a href=\"https://cmder.aitobox.com\">cmder."
 "aitobox.com</a> for guides."
 msgstr ""
+"Istražite više mogućnosti: arhiviranje datoteka (Datoteka → Skla"
+"dišti datoteke...), pretraga celog teksta (Naredbe → Traži... il"
+"i Alt+F7), sinhronizacija fascikli (Naredbe → Uskladi fascikle.."
+".), udaljeni i oblačni diskovi (Mreža → Upravljanje vezama... za"
+" FTP/SFTP/SMB/WebDAV/Google Drive/Dropbox), prilagođene kolone i"
+" oznake boja za Finder (Postavke → Podešavanja...). Posetite <a "
+"href=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> za vodi"
+"če."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:530
 msgid ""
@@ -15628,10 +15648,17 @@ msgid ""
 "ences...). Visit <a href=\"https://cmder.aitobox.com\">cmder.ait"
 "obox.com</a> for guides."
 msgstr ""
+"Istražite više mogućnosti: arhiviranje datoteka (Datoteka → Skla"
+"dišti datoteke...), pretraga celog teksta (Naredbe → Traži... il"
+"i ⌥F7), sinhronizacija fascikli (Naredbe → Uskladi fascikle...),"
+" udaljeni i oblačni diskovi (Mreža → Upravljanje vezama... za FT"
+"P/SFTP/SMB/WebDAV/Google Drive/Dropbox), prilagođene kolone i oz"
+"nake boja za Finder (Postavke → Podešavanja...). Posetite <a hre"
+"f=\"https://cmder.aitobox.com\">cmder.aitobox.com</a> za vodiče."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:211
 msgid "Lock & Protect Tabs"
-msgstr ""
+msgstr "Zaključavanje i zaštita kartica"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:486
 msgid ""
@@ -15639,10 +15666,14 @@ msgid ""
 "s across your disk by time range (1 hour to 30 days) and file si"
 "ze via Tools → View Recently Modified Files/Folders..."
 msgstr ""
+"Brzo pronađite nedavno napravljene ili izmenjene datoteke i fasc"
+"ikle na disku prema vremenskom opsegu (od 1 sata do 30 dana) i v"
+"eličini datoteke putem Alatke → Prikaži nedavno izmenjene datote"
+"ke/fascikle..."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:485
 msgid "Recently Modified Files"
-msgstr ""
+msgstr "Nedavno izmenjene datoteke"
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:304
 msgid ""
@@ -15651,6 +15682,11 @@ msgid ""
 "ed directories (macOS trackpad two-finger horizontal swipe is al"
 "so supported in Options → File Views)."
 msgstr ""
+"Izaberite Naredbe → Istorija nazad na traci menija, kliknite na "
+"strelicu nazad na traci alata ili pritisnite %s za povratak u pr"
+"ethodno posećene fascikle (horizontalni potez sa dva prsta na do"
+"dirnoj tabli sistema macOS je takođe podržan u Mogućnosti → Preg"
+"ledi datoteka)."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:212
 msgid ""
@@ -15659,6 +15695,10 @@ msgid ""
 "Navigating inside a locked tab automatically opens a new adjacen"
 "t tab."
 msgstr ""
+"Izaberite Listovi → Zaključaj ovu karticu na traci menija, klikn"
+"ite desnim tasterom na zaglavlje kartice ili pritisnite %s da za"
+"ključate ili otključate karticu (označenu sa *). Kretanje unutar"
+" zaključane kartice automatski otvara novu susednu karticu."
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:334
 msgid ""
@@ -15667,73 +15707,77 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+"Kucajte slova ili Pinyin inicijale direktno u panelu, izaberite "
+"Naredbe → Brza pretraga ili pritisnite %s da pronađete odgovaraj"
+"uće datoteke (ili ⌘F11 / Ctrl+F11 za filtriranje po maski eksten"
+"zija). Pritisnite Esc za zatvaranje."
 
 #: src/atbcmder/core/fs_model.py:1267
 msgid "%d Semantic Filter result"
 msgid_plural "%d Semantic Filter results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d rezultat semantičkog filtera"
+msgstr[1] "%d rezultata semantičkog filtera"
 
 #: src/atbcmder/core/fs_model.py:1986
 msgid "%d item in %s"
 msgid_plural "%d items in %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d stavka u %s"
+msgstr[1] "%d stavki u %s"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:14
 msgid "Activate Tab By Index"
-msgstr ""
+msgstr "Aktiviraj karticu po indeksu"
 
 #: src/atbcmder/ui/image_editor.py:1211
 #: src/atbcmder/ui/image_editor.py:2594
 msgid "CONFIDENTIAL"
-msgstr ""
+msgstr "POVERLJIVO"
 
 #: src/atbcmder/ui/image_editor.py:137
 #: src/atbcmder/ui/image_editor.py:956
 #: src/atbcmder/ui/image_editor.py:1208
 #: src/atbcmder/ui/image_editor.py:2593
 msgid "DO NOT COPY"
-msgstr ""
+msgstr "NE KOPIRATI"
 
 #: src/atbcmder/core/semantic_filter.py:506
 msgid "Enter a file-search description"
-msgstr ""
+msgstr "Unesite opis za pretragu datoteka"
 
 #: src/atbcmder/ui/image_editor.py:1214
 #: src/atbcmder/ui/image_editor.py:2595
 msgid "FOR AUDIT ONLY"
-msgstr ""
+msgstr "SAMO ZA REVIZIJU"
 
 #: src/atbcmder/core/semantic_filter.py:364
 msgid "Gemini returned an unexpected response"
-msgstr ""
+msgstr "Gemini je vratio neočekivan odgovor"
 
 #: src/atbcmder/core/semantic_filter.py:334
 msgid "No API key configured for %s"
-msgstr ""
+msgstr "Nije podešen API ključ za %s"
 
 #: src/atbcmder/ui/image_editor.py:1217
 #: src/atbcmder/ui/image_editor.py:2596
 msgid "SAMPLE"
-msgstr ""
+msgstr "UZORAK"
 
 #: src/atbcmder/core/semantic_filter.py:475
 msgid "Search cancelled"
-msgstr ""
+msgstr "Pretraga je otkazana"
 
 #: src/atbcmder/core/semantic_filter.py:456
 msgid "Search scope is not a directory: %s"
-msgstr ""
+msgstr "Opseg pretrage nije fascikla: %s"
 
 #: src/atbcmder/core/semantic_filter.py:488
 msgid "mdfind exited with code %d"
-msgstr ""
+msgstr "mdfind je završio sa kodom %d"
 
 #: src/atbcmder/core/semantic_filter.py:468
 msgid "mdfind is not available on this Mac"
-msgstr ""
+msgstr "mdfind nije dostupan na ovom Mac-u"
 
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
-msgstr ""
+msgstr "Vremensko ograničenje za mdfind je isteklo"

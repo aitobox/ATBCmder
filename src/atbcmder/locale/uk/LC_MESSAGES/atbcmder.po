@@ -15677,3 +15677,73 @@ msgid ""
 "les (or press ⌘F11 / Ctrl+F11 to filter by extension mask). Pres"
 "s Esc to dismiss."
 msgstr ""
+
+#: src/atbcmder/core/fs_model.py:1267
+msgid "%d Semantic Filter result"
+msgid_plural "%d Semantic Filter results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atbcmder/core/fs_model.py:1986
+msgid "%d item in %s"
+msgid_plural "%d items in %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atbcmder/ui/options/page_hotkeys.py:14
+msgid "Activate Tab By Index"
+msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1211
+#: src/atbcmder/ui/image_editor.py:2594
+msgid "CONFIDENTIAL"
+msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:137
+#: src/atbcmder/ui/image_editor.py:956
+#: src/atbcmder/ui/image_editor.py:1208
+#: src/atbcmder/ui/image_editor.py:2593
+msgid "DO NOT COPY"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:506
+msgid "Enter a file-search description"
+msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1214
+#: src/atbcmder/ui/image_editor.py:2595
+msgid "FOR AUDIT ONLY"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:364
+msgid "Gemini returned an unexpected response"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:334
+msgid "No API key configured for %s"
+msgstr ""
+
+#: src/atbcmder/ui/image_editor.py:1217
+#: src/atbcmder/ui/image_editor.py:2596
+msgid "SAMPLE"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:475
+msgid "Search cancelled"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:456
+msgid "Search scope is not a directory: %s"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:488
+msgid "mdfind exited with code %d"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:468
+msgid "mdfind is not available on this Mac"
+msgstr ""
+
+#: src/atbcmder/core/semantic_filter.py:480
+msgid "mdfind timed out"
+msgstr ""

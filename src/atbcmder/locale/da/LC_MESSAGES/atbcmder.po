@@ -4355,7 +4355,7 @@ msgstr "Duplicatetab"
 
 #: src/atbcmder/ui/universal_viewer/epub_panel.py:132
 msgid "EPUB file not found: {path}"
-msgstr "EPUB-fil blev ikke fundet: {sti}"
+msgstr "EPUB-fil blev ikke fundet: {path}"
 
 #: src/atbcmder/ui/dialogs.py:174
 msgid "ETA: %s"

@@ -7,7 +7,7 @@ and log tailing status indicator.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QLabel, QPushButton, QMenu
@@ -55,6 +55,9 @@ class ViewerStatusBar(QWidget):
         self._is_tail_active: bool = False
 
         self._setup_ui()
+        self._message_timer = QTimer(self)
+        self._message_timer.setSingleShot(True)
+        self._message_timer.timeout.connect(self.clear_message)
         self._build_encoding_menu()
         self._apply_styles()
         self.retranslate_ui()
@@ -73,6 +76,11 @@ class ViewerStatusBar(QWidget):
         self.sel_label = QLabel(self)
         self.sel_label.setObjectName("SelLabel")
         layout.addWidget(self.sel_label)
+
+        self.message_label = QLabel(self)
+        self.message_label.setObjectName("StatusMessageLabel")
+        self.message_label.hide()
+        layout.addWidget(self.message_label)
 
         # Spacer to push indicators to the right
         layout.addStretch(1)
@@ -133,6 +141,11 @@ class ViewerStatusBar(QWidget):
             }
             QLabel {
                 padding: 0 4px;
+            }
+            #StatusMessageLabel {
+                color: palette(placeholder-text);
+                font-style: italic;
+                padding: 0 6px;
             }
             #TailLabel {
                 color: #2e7d32;
@@ -244,6 +257,24 @@ class ViewerStatusBar(QWidget):
         else:
             self.tail_label.setText("")
             self.tail_label.hide()
+
+    def show_message(self, text: str, timeout_ms: int = 3000) -> None:
+        """Display a transient status message, auto-clearing after *timeout_ms* if > 0."""
+        if not text:
+            self.clear_message()
+            return
+        self.message_label.setText(text)
+        self.message_label.show()
+        if timeout_ms > 0:
+            self._message_timer.start(timeout_ms)
+        else:
+            self._message_timer.stop()
+
+    def clear_message(self) -> None:
+        """Clear and hide any active status message."""
+        self._message_timer.stop()
+        self.message_label.clear()
+        self.message_label.hide()
 
     def retranslate_ui(self) -> None:
         """Re-apply localized strings and tooltips."""

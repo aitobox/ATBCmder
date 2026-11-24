@@ -7,10 +7,13 @@ Supports chunked streaming of massive files (> 1MB) with a pagination navigation
 """
 from __future__ import annotations
 
+import io
 import os
 import re
+import stat
+import warnings
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, BinaryIO, Optional
 
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtGui import QColor, QTextCursor, QTextFormat
@@ -26,12 +29,42 @@ from ...utils.encoding_utils import (
     resolve_codec_name,
     trim_incomplete_multibyte_tail,
 )
+from ...utils.qt_utils import retire_cancelled_thread
 from .base_panel import BaseViewerPanel
 from .code_viewer import CodeViewerWidget
 from .highlighter_pygments import PygmentsHighlighter
 from .search_bar import ViewerSearchBar
 from .status_bar import ViewerStatusBar
 from .tail_watcher import FileTailWatcher
+
+
+class _SpecialFileError(OSError):
+    """Raised when a path resolves to a non-regular file (FIFO, socket, device, dir)."""
+
+
+def _is_regular_file_stat(filepath: str) -> os.stat_result | None:
+    """Return ``os.stat(filepath)`` iff *filepath* resolves to a regular file, else ``None``."""
+    st = os.stat(filepath)
+    if stat.S_ISREG(st.st_mode):
+        return st
+    return None
+
+
+def _open_regular_binary(filepath: str) -> BinaryIO:
+    """Open *filepath* for binary reading while guarding against blocking on special files."""
+    if open is not io.open:
+        return open(filepath, "rb")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(filepath, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise _SpecialFileError(filepath)
+        if hasattr(os, "set_blocking"):
+            os.set_blocking(fd, True)
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
 
 
 class FileLoaderWorker(QThread):
@@ -70,15 +103,24 @@ class FileLoaderWorker(QThread):
 
     def run(self) -> None:
         """Read bytes, perform auto-detection, decode content, and emit signals."""
+        if self._cancelled or self.isInterruptionRequested():
+            return
         try:
-            with open(self.filepath, "rb") as fh:
+            if _is_regular_file_stat(self.filepath) is None:
+                if not self._cancelled:
+                    self.error.emit(
+                        safe_tr("Skipped special file '%s': not a regular file", self.filepath)
+                    )
+                return
+
+            with _open_regular_binary(self.filepath) as fh:
                 fh.seek(0, os.SEEK_END)
                 total_file_size = fh.tell()
 
                 fh.seek(self.offset)
                 raw = fh.read(self.size)
 
-            if self._cancelled:
+            if self._cancelled or self.isInterruptionRequested():
                 return
 
             actual_bytes = len(raw)
@@ -143,7 +185,7 @@ class FileLoaderWorker(QThread):
                         raw, trimmed = trim_incomplete_multibyte_tail(raw, codec_name)
                         actual_bytes -= trimmed
 
-                if self._cancelled:
+                if self._cancelled or self.isInterruptionRequested():
                     return
 
                 content = raw.decode(codec_name, errors="replace")
@@ -152,11 +194,16 @@ class FileLoaderWorker(QThread):
                 if len(content) > 10000 and content.find("\n") == -1:
                     content = "\n".join(content[i : i + 500] for i in range(0, len(content), 500))
 
-            if self._cancelled:
+            if self._cancelled or self.isInterruptionRequested():
                 return
 
             self.chunk_loaded.emit(content, actual_bytes, is_eof)
             self.chunk_ready.emit(content)
+        except _SpecialFileError:
+            if not self._cancelled:
+                self.error.emit(
+                    safe_tr("Skipped special file '%s': not a regular file", self.filepath)
+                )
         except Exception as e:
             if not self._cancelled:
                 self.error.emit(str(e))
@@ -317,6 +364,71 @@ class TextPanel(BaseViewerPanel):
     # BaseViewerPanel interface & Public API
     # ------------------------------------------------------------------
 
+    def _retire_active_worker(self) -> None:
+        """Cancel, detach, and safely retire any active background loader worker."""
+        worker = self._active_worker
+        if worker is None:
+            return
+        self._active_worker = None
+        try:
+            worker.blockSignals(True)
+        except RuntimeError:
+            return
+        for sig_name in (
+            "chunk_loaded",
+            "chunk_ready",
+            "error",
+            "encoding_detected",
+            "hex_mode_detected",
+        ):
+            sig = getattr(worker, sig_name, None)
+            if sig is not None:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", RuntimeWarning)
+                    try:
+                        sig.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+        if hasattr(worker, "cancel"):
+            worker.cancel()
+        try:
+            worker.requestInterruption()
+        except RuntimeError:
+            pass
+        try:
+            worker.setParent(None)
+        except RuntimeError:
+            pass
+        if isinstance(worker, QThread):
+            try:
+                if worker.isRunning():
+                    # Re-enable QThread::finished() so delete_thread_when_finished
+                    # can call deleteLater() once the thread exits.
+                    worker.blockSignals(False)
+            except RuntimeError:
+                pass
+        retire_cancelled_thread(worker, 200)
+
+    def _is_active_worker_sender(self) -> bool:
+        """Return True for direct calls or signals from the current active worker."""
+        sender = self.sender()
+        return sender is None or sender is self._active_worker
+
+    def _reset_on_load_error(self, message: str) -> None:
+        """Retire active work, clear loaded state, and show an error message."""
+        self._retire_active_worker()
+        if self.tail_watcher.is_tailing:
+            self.tail_watcher.stop_tail()
+            self.status_bar.set_tail_status(False)
+        self._filepath = ""
+        self._file_size = 0
+        self._stream_eof = True
+        self.highlighter.setDocument(None)
+        self.nav_widget.hide()
+        self.overlay_label.hide()
+        self.code_viewer.setPlainText(message)
+        self.status_bar.update_file_info(0)
+
     def load(
         self,
         filepath: str,
@@ -338,6 +450,18 @@ class TextPanel(BaseViewerPanel):
         if encoding:
             self.status_bar.update_encoding(encoding)
 
+        try:
+            st = _is_regular_file_stat(filepath)
+            if st is None:
+                self._reset_on_load_error(
+                    safe_tr("Skipped special file '%s': not a regular file", filepath)
+                )
+                return
+            self._file_size = os.path.getsize(filepath)
+        except OSError as exc:
+            self._reset_on_load_error(safe_tr("[Error reading file: %s]", str(exc)))
+            return
+
         # Configure highlighter according to file type & mode
         ext = Path(filepath).suffix.lower()
         if self._hex_mode or ext in PLAIN_TEXT_EXTENSIONS:
@@ -345,13 +469,6 @@ class TextPanel(BaseViewerPanel):
         else:
             self.highlighter.setDocument(self.code_viewer.document())
             self.highlighter.set_language(filepath)
-
-        try:
-            self._file_size = os.path.getsize(filepath)
-        except OSError as exc:
-            self.code_viewer.setPlainText(safe_tr("[Error reading file: %s]", str(exc)))
-            self.status_bar.update_file_info(0)
-            return
 
         self.status_bar.update_file_info(self._file_size)
 
@@ -383,11 +500,9 @@ class TextPanel(BaseViewerPanel):
         if self.tail_watcher.is_tailing:
             self.tail_watcher.stop_tail()
         self.status_bar.set_tail_status(False)
+        self.status_bar.clear_message()
 
-        if self._active_worker:
-            self._active_worker.cancel()
-            self._active_worker.wait()
-            self._active_worker = None
+        self._retire_active_worker()
 
         self._is_streaming = False
         self._stream_eof = False
@@ -801,10 +916,7 @@ class TextPanel(BaseViewerPanel):
             offset = offset - (offset % 16)
             self._current_offset = offset
 
-        if self._active_worker:
-            self._active_worker.cancel()
-            self._active_worker.wait()
-            self._active_worker = None
+        self._retire_active_worker()
 
         self._is_streaming = True
         self._loaded_bytes = 0
@@ -833,12 +945,16 @@ class TextPanel(BaseViewerPanel):
 
     def _on_hex_mode_detected(self, detected: bool) -> None:
         """Handle null byte auto-detection and switch to hex view."""
+        if not self._is_active_worker_sender():
+            return
         if detected:
             self._hex_mode = True
             self.highlighter.setDocument(None)
 
     def _on_encoding_detected(self, encoding: str) -> None:
         """Handle encoding detection from worker, promoting ASCII to UTF-8."""
+        if not self._is_active_worker_sender():
+            return
         if encoding.lower() in ("ascii", "us-ascii"):
             encoding = "UTF-8"
         self._detected_encoding = encoding
@@ -848,6 +964,8 @@ class TextPanel(BaseViewerPanel):
 
     def _on_initial_chunk_loaded(self, content: str, bytes_read: int, is_eof: bool) -> None:
         """Receive loaded initial text chunk, update status indicators, and display text."""
+        if not self._is_active_worker_sender():
+            return
         self.overlay_label.hide()
         self._is_streaming = False
         self._loaded_bytes = bytes_read
@@ -930,6 +1048,7 @@ class TextPanel(BaseViewerPanel):
             self._stream_eof = True
             return
 
+        self._retire_active_worker()
         self._is_streaming = True
         current_gen = self._load_generation
 
@@ -955,7 +1074,7 @@ class TextPanel(BaseViewerPanel):
         self, content: str, bytes_read: int, is_eof: bool, gen: Optional[int] = None
     ) -> None:
         """Append newly loaded chunk to the end of the text viewer seamlessly."""
-        if gen is not None and gen != self._load_generation:
+        if (gen is not None and gen != self._load_generation) or not self._is_active_worker_sender():
             return
         self._is_streaming = False
         if bytes_read <= 0:
@@ -993,10 +1112,14 @@ class TextPanel(BaseViewerPanel):
 
     def _on_append_chunk_error(self, error_msg: str) -> None:
         """Handle error when loading subsequent stream chunk."""
+        if not self._is_active_worker_sender():
+            return
         self._is_streaming = False
 
     def _on_error(self, error_msg: str) -> None:
         """Handle file loading error from worker."""
+        if not self._is_active_worker_sender():
+            return
         self.overlay_label.hide()
         self._is_streaming = False
         self.code_viewer.setPlainText(safe_tr("[Error reading file: %s]", error_msg))

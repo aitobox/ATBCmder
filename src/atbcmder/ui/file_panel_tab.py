@@ -290,8 +290,8 @@ class FilePanelTab(QWidget):
             self.set_thumbnail_view(False)
         self.table_view.set_brief_view(enabled)
 
-    def set_flat_view(self, enabled: bool) -> None:
-        self.model.set_flat_view(enabled)
+    def set_flat_view(self, enabled: bool, roots: list[str] | None = None) -> None:
+        self.model.set_flat_view(enabled, roots=roots)
 
     def collect_tab_state(self) -> TabState:
         model = getattr(self, "model", None)

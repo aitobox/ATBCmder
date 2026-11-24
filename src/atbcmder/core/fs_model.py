@@ -21,7 +21,7 @@ from PySide6.QtGui import QColor
 from .config import Config
 from .quick_search import QuickSearchOptions, item_type_matches, matches_file_masks, parse_file_masks, prepare_filter_patterns, matches_prepared_patterns
 from .navigation_history import NavigationHistory
-from .i18n import safe_tr, tr
+from .i18n import ntr, safe_tr, tr
 from .theme_manager import ThemeManager
 from atbcmder.utils.path_utils import expand_path
 from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
@@ -51,6 +51,14 @@ def _safe_isdir_result(model_ref, path: str, is_dir: bool, push_history: bool, t
         model_ref._on_isdir_result(path, is_dir, push_history, token, flat_view)
     except RuntimeError:
         pass
+
+
+def _format_plural_status(template: str, fallback: str, *args: object) -> str:
+    """Format a pluralized status template, falling back on malformed translations."""
+    try:
+        return template % args
+    except (TypeError, ValueError):
+        return fallback % args
 
 
 class FileSystemModel(QAbstractTableModel):
@@ -102,6 +110,7 @@ class FileSystemModel(QAbstractTableModel):
         self._internal_is_loading_flag = False        # incremented on every new load
         self._loading = False
         self._flat_view = False
+        self._flat_roots: list[str] | None = None
         self._isdir_checkers: list[IsDirChecker] = []
         self._orphaned_loaders: list[DirectoryLoader] = []
         self._pending_entries: list[FileEntry] = []
@@ -850,6 +859,10 @@ class FileSystemModel(QAbstractTableModel):
     def selected_entries(self) -> list[FileEntry]:
         return [self._entries[i] for i in sorted(self._selected) if i < len(self._entries)]
 
+    @property
+    def active_row(self) -> int:
+        return self._active_row
+
     def entry_at(self, row: int) -> FileEntry | None:
         if 0 <= row < len(self._entries):
             return self._entries[row]
@@ -928,6 +941,7 @@ class FileSystemModel(QAbstractTableModel):
         self._nav_rollback = {
             "path": self._path,
             "flat_view": self._flat_view,
+            "flat_roots": list(self._flat_roots) if self._flat_roots is not None else None,
             "selected": set(self._selected),
             "hidden_selected": list(self._hidden_selected),
             "selected_paths": self._selection_paths(),
@@ -944,6 +958,9 @@ class FileSystemModel(QAbstractTableModel):
         self._nav_history.restore(rb["history"])
         self._nav_history.discard(failed_path)
         flat_changed = rb["flat_view"] != self._flat_view
+        rb_roots = rb.get("flat_roots")
+        roots_changed = rb_roots != self._flat_roots
+        self._flat_roots = list(rb_roots) if rb_roots is not None else None
         if flat_changed:
             self._flat_view = rb["flat_view"]
             if self._flat_view:
@@ -964,7 +981,7 @@ class FileSystemModel(QAbstractTableModel):
         if old_path == self._path:
             # Path unchanged (is-dir check failed, or a flat-view toggle failed):
             # only reload if the flat-view switch already discarded the listing.
-            if flat_changed:
+            if flat_changed or roots_changed:
                 if not self._flat_view:
                     self.apply_auto_refresh_config()
                 self._selected.clear()
@@ -1014,11 +1031,14 @@ class FileSystemModel(QAbstractTableModel):
             return
 
         if explicit_flat_view is not None:
+            if not explicit_flat_view or self._path != path:
+                self._flat_roots = None
             self._flat_view = explicit_flat_view
             self.flat_view_changed.emit(explicit_flat_view)
         elif self._flat_view and self._path != path:
             # Auto-exit flat view when navigating to a different directory.
             self._flat_view = False
+            self._flat_roots = None
             self.flat_view_changed.emit(False)
 
         if push_history:
@@ -1243,7 +1263,10 @@ class FileSystemModel(QAbstractTableModel):
         self._emit_selection_changed()
         if self._active_row >= 0:
             self.cursor_restored.emit(self._active_row)
-        self.status_changed.emit(f"{len(entries)} Semantic Filter results")
+        n = len(entries)
+        tmpl = ntr("%d Semantic Filter result", "%d Semantic Filter results", n)
+        fallback = "%d Semantic Filter result" if n == 1 else "%d Semantic Filter results"
+        self.status_changed.emit(_format_plural_status(tmpl, fallback, n))
 
     def exit_semantic_results(self) -> bool:
         snapshot = self._semantic_snapshot
@@ -1264,9 +1287,7 @@ class FileSystemModel(QAbstractTableModel):
         if self._active_row >= 0:
             self.cursor_restored.emit(self._active_row)
         self._update_watcher_path()
-        self.status_changed.emit(
-            f"{len(self._entries)} items in {os.path.basename(self._path) or self._path}"
-        )
+        self._emit_item_count_status()
         return True
 
     def set_search_results(
@@ -1551,14 +1572,20 @@ class FileSystemModel(QAbstractTableModel):
         return self._flat_view
 
     @property
+    def is_flat_view(self) -> bool:
+        return self._flat_view
+
+    @property
     def is_loading(self) -> bool:
         return self._is_loading_flag or bool(self._pending_entries)
 
-    def set_flat_view(self, val: bool) -> None:
-        if self._flat_view == val:
+    def set_flat_view(self, val: bool, roots: list[str] | None = None) -> None:
+        norm_roots = list(roots) if (val and roots) else None
+        if self._flat_view == val and self._flat_roots == norm_roots:
             return
         if self.is_semantic_results or self.is_search_results:
             self._flat_view = val
+            self._flat_roots = norm_roots
             self.apply_auto_refresh_config()
             self.flat_view_changed.emit(val)
             self.refresh()
@@ -1568,6 +1595,7 @@ class FileSystemModel(QAbstractTableModel):
         self._begin_navigation()
         self._pending_selected_paths = self._selection_paths()
         self._flat_view = val
+        self._flat_roots = norm_roots
         self.apply_auto_refresh_config()
         self.flat_view_changed.emit(val)
         # refresh() would mark this as a watcher reload (_is_navigation=False)
@@ -1760,8 +1788,14 @@ class FileSystemModel(QAbstractTableModel):
             self._hidden_selected = []
             self.endResetModel()
 
-        loader = DirectoryLoader(self._path, self.show_hidden, self._flat_view,
-                                 excludes=excludes, batch_size=batch_size)
+        loader = DirectoryLoader(
+            self._path,
+            self.show_hidden,
+            self._flat_view,
+            excludes=excludes,
+            batch_size=batch_size,
+            flat_roots=self._flat_roots,
+        )
         weak_self = weakref.ref(self)
         def _on_loaded_weakref(entries, path, t=token):
             obj = weak_self()
@@ -1946,6 +1980,13 @@ class FileSystemModel(QAbstractTableModel):
         # Start background color tag scan for the newly loaded directory (macOS only)
         self._start_tag_loader()
 
+    def _emit_item_count_status(self) -> None:
+        n = len(self._entries)
+        folder = os.path.basename(self._path) or self._path
+        tmpl = ntr("%d item in %s", "%d items in %s", n)
+        fallback = "%d item in %s" if n == 1 else "%d items in %s"
+        self.status_changed.emit(_format_plural_status(tmpl, fallback, n, folder))
+
     def _emit_loaded_status(self) -> None:
         if self._flat_capped and self._flat_view:
             self.status_changed.emit(safe_tr(
@@ -1953,9 +1994,7 @@ class FileSystemModel(QAbstractTableModel):
                 self._flat_soft_cap,
             ))
             return
-        self.status_changed.emit(
-            safe_tr("%d items in %s", len(self._entries), os.path.basename(self._path) or self._path)
-        )
+        self._emit_item_count_status()
 
     @staticmethod
     def _path_key(entry: FileEntry) -> str:
@@ -2508,14 +2547,11 @@ class FileSystemModel(QAbstractTableModel):
                     sel_size += s
                     
         if sel_count > 0:
-            from .i18n import safe_tr
             msg = (
                 safe_tr("%d selected", sel_count)
                 + (f" ({_format_size(sel_size)})" if sel_size > 0 else "")
                 + safe_tr(" / %d items", tot_count)
             )
+            self.status_changed.emit(msg)
         else:
-            from .i18n import safe_tr
-            msg = safe_tr("%d items in %s", tot_count, os.path.basename(self._path) or self._path)
-            
-        self.status_changed.emit(msg)
+            self._emit_item_count_status()

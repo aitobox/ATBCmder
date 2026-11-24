@@ -915,8 +915,12 @@ class MainWindow(
             if attr_name.startswith("cmd_"):
                 attr = getattr(self, attr_name)
                 if callable(attr):
-                    wrapper = _make_cmd_wrapper(attr_name)
                     cm_name = "cm_" + attr_name[4:]
+                    if getattr(attr, "_is_stub_command", False) is True:
+                        if not self.command_registry.is_registered(cm_name):
+                            self.command_registry.register_stub(cm_name)
+                        continue
+                    wrapper = _make_cmd_wrapper(attr_name)
                     if self.command_registry.is_registered(cm_name):
                         self.command_registry.bind_handler(cm_name, wrapper)
                     else:

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QBoxLayout, QMessageBox, QInputDialog, QApplication
 
+from ..core.cmd_registry import stub_command
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import LogCategory, LogStatus, write_log
@@ -68,6 +69,7 @@ class NavigationMixin:
     def cmd_ConfirmCommandLine(self) -> None:
         self._execute_cmd()
 
+    @stub_command
     def cmd_ToggleFullscreenConsole(self) -> None:
         pass
 
@@ -420,8 +422,11 @@ class NavigationMixin:
                     self.panels_layout.setStretch(2, int((1 - ratio) * 1000))
                 self.middle_toolbar_bar.panel_ratio_changed.emit(ratio)
 
+    @stub_command
     def cmd_Benchmark(self) -> None: pass
+    @stub_command
     def cmd_ExecuteScript(self) -> None: pass
+    @stub_command
     def cmd_ExecuteToolbarItem(self) -> None: pass
     def cmd_DoAnyCmCommand(self, cmd_name: str, *args) -> None:
         method_name = f"cmd_{cmd_name.replace('cm_', '')}"

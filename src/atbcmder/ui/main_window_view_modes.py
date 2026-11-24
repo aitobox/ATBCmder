@@ -216,4 +216,26 @@ class ViewModesMixin:
         self._update_view_actions_state()
 
     def cmd_FlatViewSel(self) -> None:
-        pass
+        """Toggle flat view for the selected entries (or active cursor entry)."""
+        panel = getattr(self, "active_panel", None)
+        tab = panel.current_tab() if panel else None
+        model = getattr(tab, "model", None) if tab else None
+        if tab is None or model is None:
+            return
+        if tab.is_flat_view():
+            tab.set_flat_view(False)
+            if hasattr(self, "_update_view_actions_state"):
+                self._update_view_actions_state()
+            return
+        cur_path = getattr(model, "current_path", "") or ""
+        if cur_path.startswith(("vfs://", "search://")) or "://" in cur_path or getattr(model, "is_semantic_results", False):
+            return
+        targets = [e for e in model.selected_entries() if e.name != ".."]
+        if not targets:
+            cur = model.entry_at(model.active_row)
+            if cur is not None and cur.name != "..":
+                targets = [cur]
+        if targets:
+            tab.set_flat_view(True, roots=[e.path for e in targets])
+            if hasattr(self, "_update_view_actions_state"):
+                self._update_view_actions_state()

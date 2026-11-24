@@ -43,7 +43,6 @@ _COMMANDS = [
     ("cm_ShowTabsList", "Show tabs list", ['Ctrl+Shift+L'], "Main", ""),
     ("cm_CalculateSpace", "Calculate selected directory space", ['Ctrl+L'], "Main", ""),
     ("cm_MultiRename", "Multi-rename tool", ['Ctrl+M'], "Main", ""),
-    ("cm_FocusOn safest", "Focus on safest", [], "Main", ""),
     ("cm_LeftOpen", "Open in left panel", [], "Main", ""),
     ("cm_RightOpen", "Open in right panel", [], "Main", ""),
     ("cm_SetCurDir", "Set current directory", [], "Main", ""),

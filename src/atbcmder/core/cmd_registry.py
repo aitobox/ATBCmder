@@ -273,6 +273,12 @@ def _stub_handler(*args: Any, **kwargs: Any) -> None:
     pass
 
 
+def stub_command(func: Callable[..., Any]) -> Callable[..., Any]:
+    """Mark a ``MainWindow.cmd_*`` placeholder method as an unimplemented stub."""
+    setattr(func, "_is_stub_command", True)
+    return func
+
+
 # ---------------------------------------------------------------------------
 # Singleton accessor
 # ---------------------------------------------------------------------------

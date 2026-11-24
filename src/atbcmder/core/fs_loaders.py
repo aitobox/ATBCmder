@@ -70,13 +70,15 @@ class DirectoryLoader(QThread):
     })
 
     def __init__(self, path: str, show_hidden: bool, flat_view: bool = False,
-                 excludes: set[str] | None = None, batch_size: int = 400) -> None:
+                 excludes: set[str] | None = None, batch_size: int = 400,
+                 flat_roots: list[str] | None = None) -> None:
         super().__init__()
         self._path = path
         self._show_hidden = show_hidden
         self._flat_view = flat_view
         self._excludes = excludes if excludes is not None else set(self._DEFAULT_EXCLUDES)
         self._batch_size = batch_size
+        self._flat_roots = list(flat_roots) if flat_roots else None
         self._cancelled = False
         self._has_error = False
 
@@ -153,22 +155,28 @@ class DirectoryLoader(QThread):
     # Flat (branch) view: recursive os.scandir with streaming + exclusions
     # ------------------------------------------------------------------
 
-    def _scan_flat(self, root: str, sink: list[FileEntry]) -> None:
-        """Recursively walk *root* collecting files into *sink*.
+    def _flush_flat_batch(self, buffer: list[FileEntry], sink: list[FileEntry]) -> None:
+        """Emit a streamed batch of flat-view entries and append them to *sink*."""
+        if buffer:
+            self.batch.emit(list(buffer), self._path)
+            sink.extend(buffer)
+            buffer.clear()
 
-        Emits ``batch`` every ``_batch_size`` files and ``progress`` every
-        ``_PROGRESS_EVERY`` directories. Prunes excluded / hidden dirs.
-        Cancels mid-traversal if ``cancel()`` was called.
-        """
-        _PROGRESS_EVERY = 25
-        buffer: list[FileEntry] = []
-        nfiles = 0
-        ndirs = 0
+    def _scan_flat_subtree(
+        self,
+        start_dir: str,
+        root: str,
+        buffer: list[FileEntry],
+        sink: list[FileEntry],
+        counts: list[int],
+        progress_every: int = 25,
+    ) -> None:
+        """Iteratively walk *start_dir*, collecting entries relative to *root*."""
         # Stack of (dirpath, iterator). Iterative to avoid Python recursion
         # limits on very deep trees. Resuming an os.scandir iterator after
         # a child is pushed/resumed is safe: the iterator object pauses in
         # place and the for-loop resumes from the current position.
-        stack: list[tuple[str, object]] = [(root, os.scandir(root))]
+        stack: list[tuple[str, object]] = [(start_dir, os.scandir(start_dir))]
         try:
             while stack:
                 if self._cancelled:
@@ -184,9 +192,9 @@ class DirectoryLoader(QThread):
                                 continue
                             if not self._show_hidden and name.startswith("."):
                                 continue
-                            ndirs += 1
-                            if ndirs % _PROGRESS_EVERY == 0:
-                                self.progress.emit(ndirs, nfiles, dirpath)
+                            counts[0] += 1
+                            if counts[0] % progress_every == 0:
+                                self.progress.emit(counts[0], counts[1], dirpath)
                             stack.append((entry.path, os.scandir(entry.path)))
                             break  # descend into the child on the next while iteration
                         else:
@@ -194,19 +202,17 @@ class DirectoryLoader(QThread):
                                 continue
                             fe = FileEntry(entry=entry, root=root)
                             buffer.append(fe)
-                            nfiles += 1
+                            counts[1] += 1
                             if len(buffer) >= self._batch_size:
-                                self.batch.emit(list(buffer), self._path)
-                                sink.extend(buffer)
-                                buffer.clear()
+                                self._flush_flat_batch(buffer, sink)
                     except OSError:
                         # symlink broken / permission denied on a single entry - skip
                         continue
                 else:
                     # iterator exhausted: close and pop this directory
                     stack.pop()[1].close()
-                    if ndirs % _PROGRESS_EVERY == 0:
-                        self.progress.emit(ndirs, nfiles, dirpath)
+                    if counts[0] % progress_every == 0:
+                        self.progress.emit(counts[0], counts[1], dirpath)
                     continue
                 # If we broke out of the for-loop, continue the while-loop to descend
                 continue
@@ -217,12 +223,47 @@ class DirectoryLoader(QThread):
                     open_it.close()
                 except OSError:
                     pass
+
+    def _scan_flat(self, root: str, sink: list[FileEntry]) -> None:
+        """Recursively walk *root* (or ``_flat_roots``) collecting files into *sink*.
+
+        Emits ``batch`` every ``_batch_size`` files and ``progress`` every
+        ``_PROGRESS_EVERY`` directories. Prunes excluded / hidden dirs.
+        Cancels mid-traversal if ``cancel()`` was called.
+        """
+        _PROGRESS_EVERY = 25
+        buffer: list[FileEntry] = []
+        counts = [0, 0]  # [ndirs, nfiles]
+        if self._flat_roots:
+            for target in self._flat_roots:
+                if self._cancelled:
+                    return
+                if os.path.isdir(target) and not os.path.islink(target):
+                    try:
+                        self._scan_flat_subtree(
+                            target, root, buffer, sink, counts, _PROGRESS_EVERY
+                        )
+                    except OSError:
+                        continue
+                elif os.path.exists(target) or os.path.islink(target):
+                    if not self._show_hidden and os.path.basename(target).startswith("."):
+                        continue
+                    try:
+                        fe = FileEntry(filepath=target, root=root)
+                    except OSError:
+                        continue
+                    buffer.append(fe)
+                    counts[1] += 1
+                    if len(buffer) >= self._batch_size:
+                        self._flush_flat_batch(buffer, sink)
+        else:
+            self._scan_flat_subtree(
+                root, root, buffer, sink, counts, _PROGRESS_EVERY
+            )
         if self._cancelled:
             return
-        if buffer:
-            self.batch.emit(list(buffer), self._path)
-            sink.extend(buffer)
-        self.progress.emit(ndirs, nfiles, root)
+        self._flush_flat_batch(buffer, sink)
+        self.progress.emit(counts[0], counts[1], root)
 
     # ---------------------------------------------------------------------------
     # Network VFS helpers

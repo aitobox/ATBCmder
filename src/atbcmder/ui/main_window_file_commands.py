@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..core.cmd_registry import stub_command
 from ..core.theme_manager import ThemeManager
 from ..core.i18n import tr, safe_tr
 from ..core.fs_model import NUM_COLS, COL_IDX
@@ -493,6 +494,7 @@ class FileCommandsMixin:
     def cmd_CopyPathNoSepOfFilesToClip(self) -> None:
         self.cmd_CopyPathOfFilesToClip()
 
+    @stub_command
     def cmd_CopyNetNamesToClip(self) -> None:
         pass
 
@@ -508,12 +510,15 @@ class FileCommandsMixin:
         left_path = self.left_panel.current_model().current_path
         self.right_panel.current_model().navigate_to(left_path)
 
+    @stub_command
     def cmd_SyncChangeDir(self, checked: bool) -> None:
         pass
 
+    @stub_command
     def cmd_TransferLeft(self) -> None:
         pass
 
+    @stub_command
     def cmd_TransferRight(self) -> None:
         pass
 
@@ -553,6 +558,7 @@ class FileCommandsMixin:
     def cmd_Minimize(self) -> None:
         self.showMinimized()
 
+    @stub_command
     def cmd_ContextMenu(self) -> None:
         pass
 
@@ -628,9 +634,11 @@ class FileCommandsMixin:
     def cmd_ShowMainMenu(self, checked: bool) -> None:
         self.menuBar().setVisible(checked)
 
+    @stub_command
     def cmd_ShowButtonMenu(self) -> None:
         pass
 
+    @stub_command
     def cmd_RenameNoAsk(self) -> None:
         pass
 

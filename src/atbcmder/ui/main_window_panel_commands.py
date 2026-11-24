@@ -10,6 +10,7 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox, QInputDialog
 
+from ..core.cmd_registry import stub_command
 from ..core.i18n import tr
 from ..utils.path_utils import expand_path, real_home
 from .image_viewer import is_image_file
@@ -157,6 +158,7 @@ class PanelCommandsMixin:
     def cmd_FocusSwap(self) -> None:
         self.toggle_panel_focus()
 
+    @stub_command
     def cmd_FocusTreeView(self) -> None:
         pass  # Stub: Tree view is not implemented yet
 
@@ -210,7 +212,9 @@ class PanelCommandsMixin:
             order = Qt.SortOrder.DescendingOrder if model._sort_order == Qt.SortOrder.AscendingOrder else Qt.SortOrder.AscendingOrder
             self._apply_panel_sort(panel, model._sort_col, order)
 
+    @stub_command
     def cmd_SetSortMode(self) -> None: pass
+    @stub_command
     def cmd_UniversalSingleDirectSort(self) -> None: pass
 
     # Panel-specific sorting commands
@@ -293,6 +297,7 @@ class PanelCommandsMixin:
     def cmd_MarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=True)
 
+    @stub_command
     def cmd_MarkCurrentPath(self) -> None:
         pass # Stub: current path selection is folder selection
 
@@ -309,6 +314,7 @@ class PanelCommandsMixin:
     def cmd_UnmarkCurrentNameExt(self) -> None:
         self._mark_current_name_ext(select=False)
 
+    @stub_command
     def cmd_UnmarkCurrentPath(self) -> None:
         pass
 

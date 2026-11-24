@@ -12,6 +12,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtWidgets import QMessageBox, QFileDialog
 
+from ..core.cmd_registry import stub_command
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import actual_log_path
 from .main_window_support import _safe_delete_later
@@ -298,6 +299,9 @@ class AppCommandsMixin:
                 tr("Save Tabs"),
                 safe_tr("Failed to save file '%s':\n%s", filename, str(exc)),
             )
+    @stub_command
     def cmd_SaveFileDetailsToFile(self) -> None: pass
+    @stub_command
     def cmd_SwitchIgnoreList(self) -> None: pass
+    @stub_command
     def cmd_OpenArchive(self) -> None: pass

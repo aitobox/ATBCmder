@@ -48,6 +48,8 @@ class ProcessTransferWorker(QThread):
     ) -> None:
         super().__init__()
         self.process: subprocess.Popen | None = None
+        self._stdin_closed = False
+        self._stdin_lock = threading.Lock()
         validate_rename_to(rename_to)
         self.sources = sources
         self.dest_dir = dest_dir
@@ -77,9 +79,16 @@ class ProcessTransferWorker(QThread):
 
     def _cleanup_process(self) -> None:
         """Terminate the child process and reap it, idempotently."""
-        proc = self.process
-        if proc is None:
-            return
+        with self._stdin_lock:
+            proc = self.process
+            if proc is None:
+                return
+            self._stdin_closed = True
+            if proc.stdin is not None:
+                try:
+                    proc.stdin.close()
+                except OSError:
+                    pass
         if proc.poll() is None:  # still running
             try:
                 proc.terminate()
@@ -96,8 +105,8 @@ class ProcessTransferWorker(QThread):
                     proc.wait(timeout=2)
                 except Exception:
                     pass  # worker may already have exited
-        # Close pipes to avoid ResourceWarning
-        for pipe in (proc.stdin, proc.stdout, proc.stderr):
+        # Close remaining pipes to avoid ResourceWarning
+        for pipe in (proc.stdout, proc.stderr):
             if pipe is not None:
                 try:
                     pipe.close()
@@ -123,7 +132,7 @@ class ProcessTransferWorker(QThread):
             return
 
         try:
-            self.process = subprocess.Popen(
+            proc = subprocess.Popen(
                 cmd,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
@@ -132,6 +141,10 @@ class ProcessTransferWorker(QThread):
                 encoding="utf-8",
                 env=env,
             )
+            with self._stdin_lock:
+                self.process = proc
+                self._stdin_closed = False
+                self._start_sent = False
         except Exception as e:
             self.finished.emit(False, f"Failed to spawn transfer worker process: {e}")
             return
@@ -150,12 +163,15 @@ class ProcessTransferWorker(QThread):
 
     def _run_transfer(self) -> None:
         """Inner transfer loop — reads IPC events from the child process."""
+        proc = self.process
+        if proc is None:
+            return
         # Drain stderr concurrently: if the child fills the stderr pipe while we
         # block on stdout, both sides would wait on each other forever.
         stderr_chunks: list[str] = []
         stderr_thread: threading.Thread | None = None
-        if self.process.stderr is not None:
-            stderr_pipe = self.process.stderr
+        if proc.stderr is not None:
+            stderr_pipe = proc.stderr
 
             def _drain_stderr() -> None:
                 try:
@@ -183,11 +199,17 @@ class ProcessTransferWorker(QThread):
                 "rename_to": self.rename_to,
             }
         )
-        self.process.stdin.write(start_msg)
-        self.process.stdin.flush()
-        self._start_sent = True
-        if self._cancelled:  # cancel() ran before "start" went out
-            self._send_command({"cmd": "cancel"})
+        with self._stdin_lock:
+            cur_proc = self.process
+            if not self._stdin_closed and cur_proc is not None and cur_proc.stdin is not None:
+                try:
+                    cur_proc.stdin.write(start_msg)
+                    cur_proc.stdin.flush()
+                    self._start_sent = True
+                except (OSError, ValueError):
+                    pass
+            if self._cancelled and self._start_sent:  # cancel() ran before "start" went out
+                self._write_command_locked({"cmd": "cancel"})
 
         finished_emitted = False
         start_time = time.time()
@@ -244,37 +266,31 @@ class ProcessTransferWorker(QThread):
             self.finished.emit(False, err_msg or "Transfer process terminated unexpectedly")
 
     def cancel(self) -> None:
-        self._cancelled = True
-        if self._start_sent:
-            self._send_command({"cmd": "cancel"})
+        with self._stdin_lock:
+            self._cancelled = True
+            if self._start_sent:
+                self._write_command_locked({"cmd": "cancel"})
 
-    def _send_command(self, payload: dict) -> None:
-        """Write one IPC command to the child process, if it is still running."""
+    def _write_command_locked(self, payload: dict) -> None:
+        """Write one IPC command while ``self._stdin_lock`` is held."""
         proc = self.process
-        if proc and proc.poll() is None:
+        if not self._stdin_closed and proc is not None and proc.stdin is not None and proc.poll() is None:
             try:
                 proc.stdin.write(serialize_ipc_message(IPCMessageType.COMMAND, payload))
                 proc.stdin.flush()
             except Exception:
                 pass  # worker pipe may be closed; the process is being torn down
 
+    def _send_command(self, payload: dict) -> None:
+        """Write one IPC command to the child process, if it is still running."""
+        with self._stdin_lock:
+            self._write_command_locked(payload)
+
     def pause(self) -> None:
-        if self.process and self.process.poll() is None:
-            try:
-                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "pause"})
-                self.process.stdin.write(msg)
-                self.process.stdin.flush()
-            except Exception:
-                pass  # worker pipe may be closed; nothing left to pause
+        self._send_command({"cmd": "pause"})
 
     def resume(self) -> None:
-        if self.process and self.process.poll() is None:
-            try:
-                msg = serialize_ipc_message(IPCMessageType.COMMAND, {"cmd": "resume"})
-                self.process.stdin.write(msg)
-                self.process.stdin.flush()
-            except Exception:
-                pass  # worker pipe may be closed; nothing left to resume
+        self._send_command({"cmd": "resume"})
 
     def resolve_conflict(self, resolution: str) -> None:
         self._send_command({"cmd": "resolve_conflict", "resolution": resolution})

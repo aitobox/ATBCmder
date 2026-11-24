@@ -668,6 +668,11 @@ class CopyMoveWorker(BaseTransferWorker):
                     except OSError as exc:
                         self._errors.append(safe_tr("Failed to remove source file '%s': %s", src, exc))
             else:
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    self._errors.append(
+                        safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
+                    )
+                    return
                 try:
                     if self._destinations is None:
                         should_copy, dest = self._handle_conflict(src, dest)
@@ -693,6 +698,12 @@ class CopyMoveWorker(BaseTransferWorker):
                     self._errors.append(safe_tr("Failed to copy '%s': %s", src, exc))
 
         elif os.path.isdir(src):
+            if os.path.lexists(dest) and not os.path.isdir(dest):
+                self._errors.append(
+                    safe_tr("Cannot overwrite non-directory '%s' with directory '%s'", dest, src)
+                )
+                return
+
             # Guard against copying a directory into itself or a subdirectory of itself
             src_real = os.path.realpath(src)
             dest_real = os.path.realpath(dest)
@@ -767,6 +778,11 @@ class CopyMoveWorker(BaseTransferWorker):
                     pass
 
         else:
+            if os.path.isdir(dest) and not os.path.islink(dest):
+                self._errors.append(
+                    safe_tr("Cannot overwrite directory '%s' with non-directory '%s'", dest, src)
+                )
+                return
             if self._destinations is None:
                 should_copy, resolved_dest = self._handle_conflict(src, dest)
                 if not should_copy:
@@ -839,47 +855,30 @@ class CopyMoveWorker(BaseTransferWorker):
 
     def _verify_pairs(self, pairs: list[tuple[str, str]]) -> tuple[bool, str]:
         """Verify copied files by checksum. Returns (success, message)."""
-        import hashlib
-        import zlib
+        from atbcmder.core.verify_worker import ALLOWED_VERIFY_ALGORITHMS, hash_file
 
-        algo = self._options.verify_algorithm.lower()
+        algo = (
+            self._options.verify_algorithm.strip().lower()
+            if isinstance(self._options.verify_algorithm, str)
+            else ""
+        )
+        if algo not in ALLOWED_VERIFY_ALGORITHMS:
+            return False, f"Unsupported verification algorithm: {self._options.verify_algorithm}"
+
         chunk_size = 1048576  # 1 MB I/O buffer for high verification throughput
         mismatches: list[str] = []
 
-        for i, (src, dest) in enumerate(pairs):
+        for _i, (src, dest) in enumerate(pairs):
             if self._cancelled:
                 return False, "Cancelled"
             label = os.path.basename(src)
 
-            def _hash_file(path: str) -> str | None:
-                try:
-                    if algo == "crc32":
-                        crc = 0
-                        with open(path, "rb") as f:
-                            while True:
-                                if self._cancelled:
-                                    return None
-                                chunk = f.read(chunk_size)
-                                if not chunk:
-                                    break
-                                crc = zlib.crc32(chunk, crc)
-                        return f"{crc & 0xFFFFFFFF:08x}"
-                    else:
-                        h = getattr(hashlib, algo)()
-                        with open(path, "rb") as f:
-                            while True:
-                                if self._cancelled:
-                                    return None
-                                chunk = f.read(chunk_size)
-                                if not chunk:
-                                    break
-                                h.update(chunk)
-                        return h.hexdigest()
-                except OSError:
-                    return None
-
-            src_hash = _hash_file(src)
-            dest_hash = _hash_file(dest)
+            src_hash = hash_file(src, algo, is_cancelled=lambda: self._cancelled, chunk_size=chunk_size)
+            if self._cancelled:
+                return False, "Cancelled"
+            dest_hash = hash_file(dest, algo, is_cancelled=lambda: self._cancelled, chunk_size=chunk_size)
+            if self._cancelled:
+                return False, "Cancelled"
             if src_hash is None:
                 mismatches.append(f"{label} ({tr('unreadable source')})")
             elif dest_hash is None:
@@ -895,141 +894,152 @@ class CopyMoveWorker(BaseTransferWorker):
         return True, safe_tr("Verified %d file pair(s)", len(pairs))
 
     def run(self) -> None:
-        self._paused = False
-        self._bytes_copied = 0
-        self._files_copied = 0
-        self._total_paused_time = 0.0
-        self._start_time = time.time()
+        finished_emitted = False
+        try:
+            self._paused = False
+            self._bytes_copied = 0
+            self._files_copied = 0
+            self._total_paused_time = 0.0
+            self._start_time = time.time()
 
-        self._total_files, self._total_bytes = self._scan_sources(self._sources)
-        errors: list[str] = []
+            self._total_files, self._total_bytes = self._scan_sources(self._sources)
+            errors: list[str] = []
 
-        # Check free space before starting (if enabled).
-        if self._options.check_free_space and self._total_bytes > 0:
-            is_same_fs_move = False
-            if self._move and self._sources:
+            # Check free space before starting (if enabled).
+            if self._options.check_free_space and self._total_bytes > 0:
+                is_same_fs_move = False
+                if self._move and self._sources:
+                    try:
+                        src_stat = os.stat(self._sources[0])
+                        dest_stat = os.stat(self._dest_dir)
+                        if src_stat.st_dev == dest_stat.st_dev:
+                            is_same_fs_move = True
+                    except OSError:
+                        pass
+
+                if not is_same_fs_move:
+                    try:
+                        disk = shutil.disk_usage(self._dest_dir)
+                        if disk.free < self._total_bytes:
+                            finished_emitted = True
+                            self.finished.emit(
+                                False,
+                                safe_tr("Insufficient space: need %d bytes, have %d bytes", self._total_bytes, disk.free),
+                            )
+                            return
+                    except OSError:
+                        pass  # Can't check (e.g. VFS path) — proceed without check.
+
+            # Conflict mode from options.
+            self._always_overwrite = self._options.conflict_file == ConflictMode.OVERWRITE
+            self._always_skip = self._options.conflict_file == ConflictMode.SKIP
+
+            for src in self._sources:
+                if self._check_pause_and_cancel():
+                    finished_emitted = True
+                    self.finished.emit(False, "Cancelled")
+                    return
+
+                clean_src = src.rstrip(os.sep)
+                if self._destinations is not None:
+                    dest = self._destinations[src]
+                    name = os.path.basename(dest.rstrip(os.sep)) or dest
+                else:
+                    name = (
+                        self._rename_to
+                        if (self._rename_to and len(self._sources) == 1)
+                        else (os.path.basename(clean_src) or clean_src)
+                    )
+                    dest = os.path.join(self._dest_dir, name)
+
+                errs_before = len(self._errors)
                 try:
-                    src_stat = os.stat(self._sources[0])
-                    dest_stat = os.stat(self._dest_dir)
-                    if src_stat.st_dev == dest_stat.st_dev:
-                        is_same_fs_move = True
-                except OSError:
-                    pass
+                    # A symlink is handled by _copy_or_move_recursive (kept or followed
+                    # there); its target must not feed the self-copy check or fast rename.
+                    if os.path.isdir(src) and not os.path.islink(src):
+                        src_real = os.path.realpath(src)
+                        dest_real = os.path.realpath(dest)
+                        if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
+                                or (os.path.exists(dest) and os.path.samefile(src, dest))):
+                            self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
+                            continue
 
-            if not is_same_fs_move:
-                try:
-                    disk = shutil.disk_usage(self._dest_dir)
-                    if disk.free < self._total_bytes:
-                        self.finished.emit(
-                            False,
-                            safe_tr("Insufficient space: need %d bytes, have %d bytes", self._total_bytes, disk.free),
-                        )
-                        return
-                except OSError:
-                    pass  # Can't check (e.g. VFS path) — proceed without check.
+                        # Fast path for directory move when destination does not exist
+                        if self._move and not os.path.lexists(dest):
+                            try:
+                                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                                moved_files, moved_bytes = self._scan_sources([src])
+                                os.rename(src, dest)
+                                if not self._cancelled:
+                                    self._files_copied += moved_files
+                                    self._bytes_copied += moved_bytes
+                                    self._emit_detailed_progress(src)
+                                continue
+                            except OSError:
+                                pass  # Cross-device move, fall back to recursive copy + delete
 
-        # Conflict mode from options.
-        self._always_overwrite = self._options.conflict_file == ConflictMode.OVERWRITE
-        self._always_skip = self._options.conflict_file == ConflictMode.SKIP
+                        self._copy_or_move_recursive(src, dest, is_move=self._move)
+                    else:
+                        self._copy_or_move_recursive(src, dest, is_move=self._move)
 
-        for src in self._sources:
-            if self._check_pause_and_cancel():
+                    if not self._cancelled:
+                        action = "Move file" if self._move else "Copy file"
+                        if len(self._errors) == errs_before:
+                            log_operation(
+                                f"{action} {src} -> {dest}",
+                                [LogCategory.COPY_MOVE_LINK],
+                                LogStatus.SUCCESS,
+                            )
+                        else:
+                            log_operation(
+                                f"{action} {src} -> {dest}: {self._errors[-1]}",
+                                [LogCategory.COPY_MOVE_LINK],
+                                LogStatus.ERROR,
+                            )
+
+                except Exception as e:
+                    errors.append(f"{name}: {e}")
+                    action = "Move file" if self._move else "Copy file"
+                    log_operation(
+                        f"{action} {src} -> {dest}: {e}",
+                        [LogCategory.COPY_MOVE_LINK],
+                        LogStatus.ERROR,
+                    )
+
+            if self._errors:
+                errors.extend(self._errors)
+
+            if self._cancelled:
+                finished_emitted = True
                 self.finished.emit(False, "Cancelled")
                 return
 
-            clean_src = src.rstrip(os.sep)
-            if self._destinations is not None:
-                dest = self._destinations[src]
-                name = os.path.basename(dest.rstrip(os.sep)) or dest
+            # Post-copy verification phase (only verifies files actually written in this run).
+            if self._options.verify and not errors:
+                pairs = list(self._copied_pairs)
+                if pairs:
+                    ok, msg = self._verify_pairs(pairs)
+                    if not ok:
+                        finished_emitted = True
+                        self.finished.emit(
+                            False,
+                            "Cancelled" if (self._cancelled or msg == "Cancelled") else msg,
+                        )
+                        return
+
+            finished_emitted = True
+            if errors:
+                msg = "\n".join(errors[:10])
+                if len(errors) > 10:
+                    msg += "\n" + safe_tr("... and %d more errors", len(errors) - 10)
+                self.finished.emit(False, msg)
             else:
-                name = (
-                    self._rename_to
-                    if (self._rename_to and len(self._sources) == 1)
-                    else (os.path.basename(clean_src) or clean_src)
-                )
-                dest = os.path.join(self._dest_dir, name)
-
-            errs_before = len(self._errors)
-            try:
-                # A symlink is handled by _copy_or_move_recursive (kept or followed
-                # there); its target must not feed the self-copy check or fast rename.
-                if os.path.isdir(src) and not os.path.islink(src):
-                    src_real = os.path.realpath(src)
-                    dest_real = os.path.realpath(dest)
-                    if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
-                            or (os.path.exists(dest) and os.path.samefile(src, dest))):
-                        self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
-                        continue
-
-                    # Fast path for directory move when destination does not exist
-                    if self._move and not os.path.lexists(dest):
-                        try:
-                            os.makedirs(os.path.dirname(dest), exist_ok=True)
-                            moved_files, moved_bytes = self._scan_sources([src])
-                            os.rename(src, dest)
-                            if not self._cancelled:
-                                self._files_copied += moved_files
-                                self._bytes_copied += moved_bytes
-                                self._emit_detailed_progress(src)
-                            continue
-                        except OSError:
-                            pass  # Cross-device move, fall back to recursive copy + delete
-
-                    self._copy_or_move_recursive(src, dest, is_move=self._move)
-                else:
-                    self._copy_or_move_recursive(src, dest, is_move=self._move)
-
-                if not self._cancelled:
-                    action = "Move file" if self._move else "Copy file"
-                    if len(self._errors) == errs_before:
-                        log_operation(
-                            f"{action} {src} -> {dest}",
-                            [LogCategory.COPY_MOVE_LINK],
-                            LogStatus.SUCCESS,
-                        )
-                    else:
-                        log_operation(
-                            f"{action} {src} -> {dest}: {self._errors[-1]}",
-                            [LogCategory.COPY_MOVE_LINK],
-                            LogStatus.ERROR,
-                        )
-
-            except Exception as e:
-                errors.append(f"{name}: {e}")
-                action = "Move file" if self._move else "Copy file"
-                log_operation(
-                    f"{action} {src} -> {dest}: {e}",
-                    [LogCategory.COPY_MOVE_LINK],
-                    LogStatus.ERROR,
-                )
-
-        if self._errors:
-            errors.extend(self._errors)
-
-        if self._cancelled:
-            self.finished.emit(False, "Cancelled")
-            return
-
-        # Post-copy verification phase (only verifies files actually written in this run).
-        if self._options.verify and not errors:
-            pairs = list(self._copied_pairs)
-            if pairs:
-                ok, msg = self._verify_pairs(pairs)
-                if not ok:
-                    self.finished.emit(
-                        False,
-                        "Cancelled" if (self._cancelled or msg == "Cancelled") else msg,
-                    )
-                    return
-
-        if errors:
-            msg = "\n".join(errors[:10])
-            if len(errors) > 10:
-                msg += "\n" + safe_tr("... and %d more errors", len(errors) - 10)
-            self.finished.emit(False, msg)
-        else:
-            op = tr("Moved") if self._move else tr("Copied")
-            self.finished.emit(True, safe_tr("%s %d item(s)", op, self._files_copied))
+                op = tr("Moved") if self._move else tr("Copied")
+                self.finished.emit(True, safe_tr("%s %d item(s)", op, self._files_copied))
+        except Exception as exc:
+            logger.error("CopyMoveWorker outer exception: %s", exc, exc_info=True)
+            if not finished_emitted:
+                self.finished.emit(False, str(exc))
 
 
 class TrashUnavailableError(OSError):
@@ -1170,9 +1180,11 @@ class DeleteWorker(QThread):
         self._cancelled = True
         # Wake the worker in case it's waiting for a no-trash resolution.
         self._no_trash_mutex.lock()
-        self._no_trash_resolution = "skip"
-        self._no_trash_cond.wakeAll()
-        self._no_trash_mutex.unlock()
+        try:
+            self._no_trash_resolution = "skip"
+            self._no_trash_cond.wakeAll()
+        finally:
+            self._no_trash_mutex.unlock()
 
     def resolve_no_trash(self, resolution: str, apply_to_all: bool = False) -> None:
         """Called from the UI thread to resolve a trash-unavailable prompt.
@@ -1182,22 +1194,26 @@ class DeleteWorker(QThread):
             apply_to_all: If True, apply resolution to all remaining items without prompting.
         """
         self._no_trash_mutex.lock()
-        self._no_trash_resolution = resolution
-        if apply_to_all:
-            self._no_trash_apply_all = True
-            self._no_trash_all_resolution = resolution
-        self._no_trash_cond.wakeAll()
-        self._no_trash_mutex.unlock()
+        try:
+            self._no_trash_resolution = resolution
+            if apply_to_all:
+                self._no_trash_apply_all = True
+                self._no_trash_all_resolution = resolution
+            self._no_trash_cond.wakeAll()
+        finally:
+            self._no_trash_mutex.unlock()
 
     def _wait_for_no_trash_resolution(self) -> str:
         """Block until the UI provides a resolution (delete / skip)."""
         self._no_trash_mutex.lock()
-        while self._no_trash_resolution is None and not self._cancelled:
-            self._no_trash_cond.wait(self._no_trash_mutex)
-        result = self._no_trash_resolution or "skip"
-        self._no_trash_resolution = None  # reset for next item
-        self._no_trash_mutex.unlock()
-        return result
+        try:
+            while self._no_trash_resolution is None and not self._cancelled:
+                self._no_trash_cond.wait(self._no_trash_mutex)
+            result = self._no_trash_resolution or "skip"
+            self._no_trash_resolution = None  # reset for next item
+            return result
+        finally:
+            self._no_trash_mutex.unlock()
 
     @staticmethod
     def _is_trash_unavailable_error(exc: Exception, path: str = "") -> bool:
@@ -1312,6 +1328,10 @@ class DeleteWorker(QThread):
             except Exception as e:
                 errors.append(f"{name}: {e}")
                 self._log_result(path, is_directory, LogStatus.ERROR, str(e))
+
+        if self._cancelled:
+            self.finished.emit(False, "Cancelled")
+            return
 
         if errors:
             self.finished.emit(False, "\n".join(errors[:10]))

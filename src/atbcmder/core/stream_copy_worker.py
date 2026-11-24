@@ -583,6 +583,43 @@ class StreamCopyWorker(BaseTransferWorker):
             self._dir_ls_cache[parent].add(new_dest.strip("/"))
         return True, target_path
 
+    @staticmethod
+    def _get_mtime(fs: AbstractFileSystem | None, path: str) -> float | None:
+        """Return a numeric modification timestamp for *path* on *fs*, or None."""
+        if fs is None or _is_local_fs(fs):
+            try:
+                return os.path.getmtime(path)
+            except OSError:
+                try:
+                    return os.lstat(path).st_mtime
+                except OSError:
+                    return None
+        try:
+            info = fs.info(path)
+        except Exception:
+            info = None
+        raw: Any = None
+        if isinstance(info, dict):
+            for key in ("mtime", "modified", "created"):
+                val = info.get(key)
+                if val is not None:
+                    raw = val
+                    break
+        if raw is None and hasattr(fs, "modified"):
+            try:
+                raw = fs.modified(path)
+            except Exception:
+                raw = None
+        if raw is None:
+            return None
+        if hasattr(raw, "timestamp"):
+            return float(raw.timestamp())
+        try:
+            val_f = float(raw)
+        except (TypeError, ValueError):
+            return None
+        return val_f if val_f > 0 else None
+
     def _resolve_existing_target(
         self,
         src_path: str,
@@ -598,6 +635,9 @@ class StreamCopyWorker(BaseTransferWorker):
                 return True, self._auto_rename_vfs_path(dst_fs, target_path)
             return False, target_path
 
+        if self._cancelled:
+            return False, target_path
+
         if self._always_skip:
             return False, target_path
 
@@ -609,6 +649,12 @@ class StreamCopyWorker(BaseTransferWorker):
             return True, target_path
         elif conflict_mode == ConflictMode.SKIP:
             return False, target_path
+        elif conflict_mode == ConflictMode.OVERWRITE_OLDER:
+            src_mtime = self._get_mtime(src_fs, src_path)
+            dest_mtime = self._get_mtime(dst_fs, target_path)
+            if src_mtime is None or dest_mtime is None:
+                return True, target_path
+            return (src_mtime > dest_mtime), target_path
         elif conflict_mode == ConflictMode.RENAME_COPIED:
             return True, self._auto_rename_vfs_path(dst_fs, target_path)
         elif conflict_mode == ConflictMode.AUTO_RENAME_TARGET:
@@ -629,6 +675,7 @@ class StreamCopyWorker(BaseTransferWorker):
             self._mutex.unlock()
 
         if self._cancelled or self._resolution == "cancel":
+            self._cancelled = True
             return False, target_path
 
         res = self._resolution
@@ -773,7 +820,9 @@ class StreamCopyWorker(BaseTransferWorker):
                     should_copy, final_dest_path = self._should_copy_file(
                         clean_src, dst_fs, target_item_path, src_fs=src_fs,
                     )
-                    if not should_copy or self._cancelled:
+                    if self._cancelled:
+                        break
+                    if not should_copy:
                         continue
 
                     def on_progress(chunk_len: int, name: str = item_name) -> None:
@@ -866,7 +915,9 @@ class StreamCopyWorker(BaseTransferWorker):
                             should_copy, final_d_file = self._should_copy_file(
                                 s_file, dst_fs, d_file, src_fs=src_fs,
                             )
-                            if not should_copy or self._cancelled:
+                            if self._cancelled:
+                                break
+                            if not should_copy:
                                 _skipped += 1
                                 continue
 

@@ -157,13 +157,20 @@ class ProcessIOEngine:
         try:
             os.unlink(path)
         except PermissionError:
-            try:
-                os.chmod(path, stat.S_IWUSR | stat.S_IRUSR)
-                os.unlink(path)
-            except OSError:
-                pass
-        except OSError:
-            pass
+            if os.path.islink(path):
+                raise
+            os.chmod(path, stat.S_IWUSR | stat.S_IRUSR)
+            os.unlink(path)
+
+    def _unlink_moved_source(self, path: str) -> str | None:
+        """Remove a moved source entry and record any unlink failure in ``self.errors``."""
+        try:
+            self._remove_file(path)
+        except OSError as exc:
+            msg = safe_tr("Failed to remove source file '%s': %s", path, exc)
+            self.errors.append(msg)
+            return msg
+        return None
 
     def _rename_existing_target(self, dest: str) -> tuple[bool, str]:
         """Move the existing target aside so the copy can take its name.
@@ -179,6 +186,9 @@ class ProcessIOEngine:
         return True, dest
 
     def _should_copy_file(self, src: str, dest: str, options: CopyOptions) -> tuple[bool, str]:
+        if self.cancelled:
+            return False, dest
+
         if not os.path.exists(dest) and not os.path.islink(dest):
             return True, dest
 
@@ -223,6 +233,7 @@ class ProcessIOEngine:
 
             res = self.resolution
             if self.cancelled or res == "cancel":
+                self.cancelled = True
                 return False, dest
             elif res == "overwrite_all":
                 self.always_overwrite = True
@@ -285,7 +296,9 @@ class ProcessIOEngine:
                 except OSError:
                     pass
                 if is_move:
-                    self._remove_file(src)
+                    err = self._unlink_moved_source(src)
+                    if err is not None:
+                        return False, err
                 if self.on_progress:
                     tot = max(self.total_bytes, self.bytes_copied)
                     self.on_progress(src, self.bytes_copied, tot)
@@ -318,7 +331,9 @@ class ProcessIOEngine:
                 ok, msg = self.copy_file(real_src, final_dest, options, is_move=False)
             # Keep the link unless everything behind it was really copied.
             if ok and is_move and msg == "Success" and not self.cancelled:
-                self._remove_file(src)
+                err = self._unlink_moved_source(src)
+                if err is not None:
+                    return False, err
             return ok, msg
 
         elif os.path.isdir(src):
@@ -454,7 +469,9 @@ class ProcessIOEngine:
         if not stat.S_ISREG(src_st.st_mode):
             self.errors.append(safe_tr("Skipped special file '%s': not a regular file", src))
             return True, "Skipped"
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        dest_dir = os.path.dirname(dest)
+        if dest_dir:
+            os.makedirs(dest_dir, exist_ok=True)
         file_size = src_st.st_size
 
         # Guard against truncating if src and dest are the exact same file
@@ -478,6 +495,14 @@ class ProcessIOEngine:
             )
         replacing = write_path != dest
         committed = False
+
+        def _abort_write(message: str) -> tuple[bool, str]:
+            self.bytes_copied -= bytes_this_file
+            try:
+                os.unlink(write_path)
+            except OSError:
+                pass
+            return False, message
 
         try:
             with open(src, "rb") as fsrc, open(write_path, "xb" if replacing else "wb") as fdst:
@@ -531,12 +556,23 @@ class ProcessIOEngine:
                     self.on_progress(src, self.bytes_copied, tot)
 
             if self.cancelled:
-                self.bytes_copied -= bytes_this_file
-                try:
-                    os.unlink(write_path)
-                except OSError:
-                    pass
-                return False, "Cancelled"
+                return _abort_write("Cancelled")
+
+            if options.verify:
+                from atbcmder.core import verify_worker
+
+                verified = verify_worker.verify_file_pair(
+                    src,
+                    write_path,
+                    algorithm=options.verify_algorithm,
+                    is_cancelled=lambda: self.cancelled,
+                )
+                if self.cancelled:
+                    return _abort_write("Cancelled")
+                if not verified:
+                    err = safe_tr("Verify failed: ") + os.path.basename(src)
+                    self.errors.append(err)
+                    return _abort_write(err)
 
             if replacing:
                 try:
@@ -574,7 +610,9 @@ class ProcessIOEngine:
                     pass
 
             if is_move and not self.cancelled:
-                self._remove_file(src)
+                err = self._unlink_moved_source(src)
+                if err is not None:
+                    return False, err
 
             return True, "Success"
         except Exception as e:

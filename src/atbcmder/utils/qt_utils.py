@@ -106,7 +106,7 @@ def retire_cancelled_thread(
             return False
         if thread.isRunning() and not thread.wait(wait_ms):
             if on_finished is not None:
-                QThread.finished.__get__(thread, QThread).connect(on_finished)
+                QObject.connect(thread, SIGNAL("finished()"), on_finished)
             delete_thread_when_finished(thread)
             return thread.isRunning()
         delete_thread_when_finished(thread)
@@ -153,11 +153,15 @@ def safe_qthread_cleanup(thread: QThread | None, wait_ms: int = 500) -> None:
             if not sys.is_finalizing():
                 _ORPHANED_RUNNING_QTHREADS.add(thread)
                 try:
-                    thread.finished.connect(
-                        lambda *args, t=thread: _ORPHANED_RUNNING_QTHREADS.discard(t)
+                    QObject.connect(
+                        thread,
+                        SIGNAL("finished()"),
+                        lambda *args, t=thread: _ORPHANED_RUNNING_QTHREADS.discard(t),
                     )
                 except Exception:
                     pass
+                if not thread.isRunning():
+                    _ORPHANED_RUNNING_QTHREADS.discard(thread)
     except (RuntimeError, TypeError, Exception):
         pass
 

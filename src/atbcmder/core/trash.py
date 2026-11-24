@@ -49,7 +49,7 @@ class TrashWorker(QThread):
             if self.isInterruptionRequested():
                 return
             current = TrashTarget.capture(self.target.path)
-            if current != self.target or current.kind not in (stat.S_IFREG, stat.S_IFDIR):
+            if current != self.target or current.kind not in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK):
                 self.changed = True
                 return
             # This is also the preferred backend of platform.macos.send_to_trash.

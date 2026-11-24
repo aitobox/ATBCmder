@@ -17,13 +17,21 @@ def _resolve_target(path: str | os.PathLike[str]) -> str:
     return os.path.realpath(target) if os.path.islink(target) else target
 
 
+def _initial_default_file_mode() -> int:
+    """Capture default new-file permission bits from process umask once at import."""
+    umask = os.umask(0o022)
+    os.umask(umask)
+    return 0o666 & ~umask
+
+
+_DEFAULT_FILE_MODE: int = _initial_default_file_mode()
+
+
 def _target_mode(target: str) -> int:
     try:
         return os.stat(target).st_mode & 0o7777
     except OSError:
-        umask = os.umask(0)
-        os.umask(umask)
-        return 0o666 & ~umask
+        return _DEFAULT_FILE_MODE
 
 
 def atomic_write_bytes(path: str | os.PathLike[str], data: bytes) -> None:

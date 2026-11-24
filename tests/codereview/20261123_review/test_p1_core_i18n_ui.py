@@ -59,7 +59,6 @@ def test_p1_28_trash_worker_accepts_symbolic_links(
     assert worker.result.success and trashed == [str(link)]
 
 
-@pytest.mark.xfail(strict=True, reason="P1-30: da, pt, pt_BR shipped .mo files are stale vs .po (missing trailing quote)")
 @pytest.mark.parametrize("locale", ["da", "pt", "pt_BR"])
 def test_p1_30_shipped_mo_matches_po_entries(locale: str) -> None:
     root = Path(__file__).resolve().parents[3] / "src" / "atbcmder" / "locale" / locale / "LC_MESSAGES"
@@ -75,7 +74,6 @@ def test_p1_30_shipped_mo_matches_po_entries(locale: str) -> None:
         assert mo_cat.get(msgid) == msgstr
 
 
-@pytest.mark.xfail(strict=True, reason="P1-79: cm_FlatViewSel has Ctrl+Shift+B default shortcut and implemented status, yet handler is pass")
 def test_p1_79_cm_flat_view_sel_is_not_silent_noop(
     qtbot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

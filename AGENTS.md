@@ -37,7 +37,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 # Lint gate used by CI:
 conda run -n ATBCmder ruff check src
 
-# ~440 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
+# 487 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
 ```
 
 ## Project Structure
@@ -74,7 +74,7 @@ ATBCmder/
 
 ## Port Status (Gap Analysis Summary)
 
-_Last verified against the source tree on 2026-11-13 (issue #206). The `## Status` lines in
+_Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` lines in
 `docs/tasks/*.md` predate most of this work and are not authoritative; check the code first._
 
 ### ✅ Ported
@@ -97,7 +97,7 @@ _Last verified against the source tree on 2026-11-13 (issue #206). The `## Statu
 ### 🟡 Partial
 | Task | Gap |
 |------|-----|
-| 04 command system | 579 `cm_*` commands registered, 286 bound to handlers, 293 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
+| 04 command system | 579 `cm_*` commands registered, 268 bound to handlers, 311 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
 | 05 Lua scripting | Engine exists in `scripting/`; no UI entry point (`cm_ScriptManager` is a stub) and the sandbox/timeout need hardening (#207). |
 | 15 custom columns | `core/column_manager.py` exists; user-configurable column visibility and order is epic #214. |
 | 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |

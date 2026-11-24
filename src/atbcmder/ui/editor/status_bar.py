@@ -384,7 +384,7 @@ class EditorStatusBar(QWidget):
             if enc_key == "Auto-detect":
                 action.setText(tr("Auto-detect"))
 
-        for action, code, label in self._eol_actions:
+        for action, code, _label in self._eol_actions:
             if code == "LF":
                 action.setText(tr("LF (Unix / macOS)"))
             elif code == "CRLF":

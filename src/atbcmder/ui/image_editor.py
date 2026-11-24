@@ -1934,8 +1934,8 @@ class ImageEditorDialog(QMainWindow):
         # Remove from scene
         try:
             self.canvas.scene.removeItem(item_obj)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("Failed to remove annotation item from scene: %s", exc)
 
     # ── Undo / Redo ────────────────────────────────────────────────────────────
 
@@ -1966,8 +1966,8 @@ class ImageEditorDialog(QMainWindow):
             self._anno_group.setTitle(safe_tr("Annotations (%d)", len(self._annotations)))
             try:
                 self.canvas.scene.removeItem(item_obj)
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to undo annotation item from scene: %s", exc)
             return
         # Then try to undo a pixel-level operation (crop, mosaic, rotate…)
         if self._undo_stack:
@@ -2399,8 +2399,8 @@ class ImageEditorDialog(QMainWindow):
         if callable(getattr(self, '_unsubscribe_i18n', None)):
             try:
                 self._unsubscribe_i18n()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         if getattr(self, '_theme_connected', False):
             try:

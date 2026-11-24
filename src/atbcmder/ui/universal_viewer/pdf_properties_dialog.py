@@ -1,6 +1,7 @@
 """Dialog for viewing PDF document properties and metadata."""
 from __future__ import annotations
 
+import logging
 import os
 from typing import Callable, Optional
 from PySide6.QtWidgets import (
@@ -16,6 +17,8 @@ try:
     QTPDF_AVAILABLE = True
 except ImportError:
     QTPDF_AVAILABLE = False
+
+logger = logging.getLogger(__name__)
 
 
 def _format_size(size_bytes: int) -> str:
@@ -123,8 +126,8 @@ class PdfPropertiesDialog(QDialog):
         if doc and page_count > 0:
             try:
                 page_point_size = doc.pagePointSize(0)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to read PDF page point size: %s", exc)
 
         def _size_text() -> str:
             return _format_size(size_bytes) if size_bytes is not None else "—"

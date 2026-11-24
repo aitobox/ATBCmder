@@ -3,6 +3,7 @@ File panel containing path navigator, tab widget, and list of files.
 """
 from __future__ import annotations
 
+import logging
 import os
 from typing import Any
 from PySide6.QtCore import Qt, Signal, QEvent, QObject, QItemSelectionModel, QTimer, QPoint, QSize
@@ -49,8 +50,10 @@ from .file_table_view import (  # noqa: F401
     _source_entry_at,
     _source_model,
 )
-from .file_panel_tab import FilePanelTab  # noqa: F401
+from .file_panel_tab import FilePanelTab
 from .file_panel_tabbar import ATBTabBar, DriveComboBox, DriveCornerContainer  # noqa: F401
+
+logger = logging.getLogger(__name__)
 
 # Drive combo item flag marking cloud-drive entries (issue #187).
 _CLOUD_ITEM_ROLE = Qt.ItemDataRole.UserRole + 3
@@ -441,7 +444,7 @@ class FilePanel(QWidget):
         fallback = (tr("Enter Full Path and Go"),
                     tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
                     tr("Directory Hotlist"), tr("Directory History List"), tr("Target Equal Source"))
-        for (button, command), label in zip(commands, fallback):
+        for (button, command), label in zip(commands, fallback, strict=True):
             data = get_tooltip_data(command)
             button.setAccessibleName(data.title if data else label)
             if data:
@@ -620,8 +623,8 @@ class FilePanel(QWidget):
                         tr("Select to grant ATBCmder access to this cloud drive."),
                         Qt.ItemDataRole.ToolTipRole,
                     )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to populate cloud drives in drive combo: %s", exc)
 
         try:
             from ..vfs.connection_manager import ConnectionManager
@@ -638,8 +641,8 @@ class FilePanel(QWidget):
                     detail_text,
                     Qt.ItemDataRole.UserRole + 2,
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to populate volumes in drive combo: %s", exc)
             
         self.drive_combo.blockSignals(False)
 
@@ -892,7 +895,7 @@ class FilePanel(QWidget):
             lambda p: self.current_model().navigate_to(p) if self.current_model() else None
         )
         self._hotlist_popup.configure_requested.connect(
-            lambda: getattr(self.window(), "cmd_WorkWithDirectoryHotlist")() if hasattr(self.window(), "cmd_WorkWithDirectoryHotlist") else None
+            lambda: self.window().cmd_WorkWithDirectoryHotlist() if hasattr(self.window(), "cmd_WorkWithDirectoryHotlist") else None
         )
         
         anchor = self.btn_hotlist if self.btn_hotlist.isVisible() else getattr(self, "btn_navigation", self.btn_hotlist)
@@ -986,7 +989,8 @@ class FilePanel(QWidget):
             try:
                 norm_path = os.path.abspath(path)
                 norm_data = os.path.abspath(data)
-            except Exception:
+            except Exception as exc:
+                logger.debug("Skipping unnormalizable drive path %r: %s", data, exc)
                 continue
 
             # Check if norm_path is under norm_data (or exact match)
@@ -1478,8 +1482,8 @@ class FilePanel(QWidget):
                 return get_symbol_icon("home", size=16)
             if norm in ("/", os.path.abspath(os.sep)):
                 return get_symbol_icon("root", size=16)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to resolve icon for path %r: %s", path, exc)
         return get_symbol_icon("folder", size=16)
 
     def _get_tab_title(self, path: str, tab: FilePanelTab | None = None) -> str:

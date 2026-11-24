@@ -139,6 +139,7 @@ class SearchDialog(QDialog):
         self.label_max_size = QLabel(tr("Max size (0=unlimited):"), self.adv_group)
         size_layout.addWidget(self.label_min_size)
         size_layout.addWidget(self.min_size_spin)
+        size_layout.addSpacing(12)
         size_layout.addWidget(self.label_max_size)
         size_layout.addWidget(self.max_size_spin)
         self.label_file_size = QLabel(tr("File size:"))

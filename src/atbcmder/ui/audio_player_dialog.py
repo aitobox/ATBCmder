@@ -569,8 +569,8 @@ class AudioPlayerDialog(QDialog):
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         player = getattr(self, "player", None)
         if player is not None and (shiboken6 is None or shiboken6.isValid(player)):

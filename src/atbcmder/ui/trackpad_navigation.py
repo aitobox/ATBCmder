@@ -8,10 +8,13 @@ vertical scrolling pass through untouched.
 """
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 
 from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtGui import QNativeGestureEvent, QWheelEvent
+
+logger = logging.getLogger(__name__)
 
 # Accumulated horizontal travel (px) that triggers navigation on its own.
 # Tuned for responsive swipe navigation without accidental triggers.
@@ -49,7 +52,7 @@ class TrackpadNavigationFilter(QObject):
         self._dy = 0.0
         self._start_ms: int | None = None
 
-    def eventFilter(self, obj: QObject, event: QEvent) -> bool:  # noqa: N802 (Qt API)
+    def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         etype = event.type()
         if etype == QEvent.Type.Wheel:
             return self.handle_wheel(event)  # type: ignore[arg-type]
@@ -76,13 +79,13 @@ class TrackpadNavigationFilter(QObject):
                 pt = event.delta()
                 if hasattr(pt, "x"):
                     dx = float(pt.x())
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to read native gesture delta: %s", exc)
         if dx == 0.0 and hasattr(event, "value"):
             try:
                 dx = float(event.value())
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to read native gesture value: %s", exc)
 
         if dx == 0.0:
             return False

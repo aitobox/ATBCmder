@@ -5,6 +5,7 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 import os
 
 from PySide6.QtCore import Qt
@@ -13,6 +14,8 @@ from PySide6.QtWidgets import QMessageBox
 from ..core.i18n import tr
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+
+logger = logging.getLogger(__name__)
 
 
 def _resolve_archive_parent_dir(path: str) -> str:
@@ -106,8 +109,8 @@ class ArchiveMixin:
                 val = dialog.progress_bar.value()
                 if isinstance(val, int):
                     initial_pct = max(0, min(100, val))
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to read archive progress bar value: %s", exc)
 
         container = QWidget(self.right_panel)
         container_layout = QHBoxLayout(container)

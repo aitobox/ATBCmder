@@ -23,6 +23,8 @@ from shiboken6 import isValid as shiboken_is_valid
 from atbcmder.core.background_call import BackgroundCall
 from atbcmder.ui.rich_tooltip import attach_rich_tooltip, update_rich_tooltip
 
+logger = logging.getLogger(__name__)
+
 
 def _style_path_button(button: QToolButton, *, current: bool = False) -> bool:
     from ..core.theme_manager import ThemeManager
@@ -204,8 +206,8 @@ class SegmentButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
             menu.setStyleSheet("""
@@ -292,8 +294,8 @@ class SegmentButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         weight = "600" if self.is_last else "normal"
         if is_dark:
@@ -380,8 +382,8 @@ class BreadcrumbFolderDelegate(QStyledItemDelegate):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         is_hover = bool(opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_Selected))
         if is_hover:
@@ -491,8 +493,8 @@ class BreadcrumbFolderMenu(QFrame):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
             self._scroll_area.setStyleSheet("""
@@ -822,8 +824,8 @@ class ChevronButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.45)" if is_dark else "rgba(60, 60, 67, 0.45)"
         hover_color = "#0A84FF" if is_dark else "#007AFF"
@@ -883,8 +885,8 @@ class EllipsisButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         text_color = "rgba(235, 235, 245, 0.6)" if is_dark else "rgba(60, 60, 67, 0.6)"
         hover_bg = "rgba(255, 255, 255, 0.10)" if is_dark else "rgba(0, 0, 0, 0.05)"
@@ -919,8 +921,8 @@ class EllipsisButton(QToolButton):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         if is_dark:
             menu.setStyleSheet("""
@@ -1056,8 +1058,8 @@ class MacBreadcrumbBar(QWidget):
         try:
             from ..core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         self.drive_btn = DriveButton("Root", "/", parent=self)
         self.drive_btn.hide()
@@ -1168,7 +1170,7 @@ class MacBreadcrumbBar(QWidget):
 
         # Measure each segment (button text + padding + chevron + spacing)
         seg_widths: list[int] = []
-        for idx, (path, name) in enumerate(self._segments):
+        for idx, (_path, name) in enumerate(self._segments):
             is_last = (idx == total_segments - 1)
             metric = bold_fm if is_last else fm
             txt_w = metric.horizontalAdvance(name)

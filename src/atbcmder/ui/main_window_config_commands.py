@@ -270,8 +270,8 @@ class ConfigCommandsMixin:
             if model:
                 try:
                     model.refresh()
-                except Exception:  # noqa: BLE001
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to refresh panel model after permission grant: %s", exc)
 
     def cmd_ConfigTooltip(self) -> None:
         """Toggle file tooltips."""

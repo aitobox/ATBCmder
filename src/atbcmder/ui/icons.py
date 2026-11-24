@@ -4,8 +4,12 @@ Renders crisp, resolution-independent monochrome vector icons with full theme ad
 """
 from __future__ import annotations
 
+import logging
+
 from PySide6.QtCore import Qt, QRectF, QPointF
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QPainterPath, QColor, QPen, QBrush
+
+logger = logging.getLogger(__name__)
 
 
 def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
@@ -18,8 +22,8 @@ def _get_theme_icon_color(color: QColor | str | None = None) -> QColor:
             return QColor(manager.tokens().text)
         if manager.is_dark():
             return QColor("#E5E5EA")
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("ThemeManager icon color lookup failed: %s", exc)
     return QColor("#2C2C2E")
 
 
@@ -259,8 +263,6 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
 
     painter.end()
     icon = QIcon(pixmap)
-    if len(_symbol_icon_cache) >= 256:
-        _symbol_icon_cache.clear()
     if len(_symbol_icon_cache) >= 128:
         _symbol_icon_cache.clear()
     _symbol_icon_cache[cache_key] = icon

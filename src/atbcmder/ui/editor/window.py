@@ -939,7 +939,7 @@ class EditorWindow(QMainWindow):
             # Pick match closest to or at current cursor position
             current_pos = self.code_editor.textCursor().selectionStart()
             idx = 0
-            for i, (start, length) in enumerate(matches):
+            for i, (start, _length) in enumerate(matches):
                 if start >= current_pos:
                     idx = i
                     break
@@ -1433,8 +1433,8 @@ class EditorWindow(QMainWindow):
         if hasattr(self, "_unsubscribe_i18n") and callable(self._unsubscribe_i18n):
             try:
                 self._unsubscribe_i18n()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         if getattr(self, "_theme_connected", False):
             try:

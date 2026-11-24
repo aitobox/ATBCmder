@@ -307,7 +307,7 @@ if WEBENGINE_AVAILABLE:
             super().__init__(parent)
             self.book = book
 
-        def requestStarted(self, job: QWebEngineUrlRequestJob) -> None:  # noqa: N802
+        def requestStarted(self, job: QWebEngineUrlRequestJob) -> None:
             """Serve the requested EPUB resource or fail with UrlNotFound.
 
             The ``epub://`` URL path maps directly to the EPUB item ``file_name``.
@@ -497,7 +497,7 @@ class EpubPanel(BaseViewerPanel):
             },
         )
 
-    def load(self, filepath: str) -> None:  # noqa: D102
+    def load(self, filepath: str) -> None:
         """Load the EPUB at *filepath* and display the first (or saved) chapter.
 
         Args:
@@ -520,7 +520,7 @@ class EpubPanel(BaseViewerPanel):
 
         try:
             self.model.load(filepath)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self._is_loaded = False
             self.status_lbl.setText("")
             self.page_total_lbl.setText("/ 0")
@@ -579,7 +579,7 @@ class EpubPanel(BaseViewerPanel):
         self._load_chapter(self._current_chapter_index, self._pending_scroll_y)
         self._update_status()
 
-    def cleanup(self) -> None:  # noqa: D102
+    def cleanup(self) -> None:
         """Save reading progress and release Qt resources."""
         if not EBOOK_AVAILABLE or not WEBENGINE_AVAILABLE:
             return

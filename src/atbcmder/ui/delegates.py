@@ -1,6 +1,8 @@
 """File item delegates, inline rename handling and content tooltips."""
 from __future__ import annotations
 
+import logging
+
 from PySide6.QtCore import Qt, QEvent, QModelIndex, QRect, QSize
 from PySide6.QtWidgets import (
     QWidget,
@@ -15,6 +17,8 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QPainter, QColor, QPalette, QFont, QBrush, QFontDatabase, QIcon, QPixmap, QPen
 from atbcmder.core.config import Config
 from .file_row_style import RowState
+
+logger = logging.getLogger(__name__)
 
 
 def safe_hide_tooltip() -> None:
@@ -326,8 +330,8 @@ class MacComboBoxDelegate(QStyledItemDelegate):
             from ..core.theme_manager import ThemeManager
             if ThemeManager.instance().is_dark():
                 is_dark = True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         if not is_dark and option.widget:
             is_dark = option.widget.palette().color(QPalette.ColorRole.Base).lightness() < 128
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import logging
 import os
 import stat
 from typing import Any, Optional
@@ -27,6 +28,8 @@ from atbcmder.core.media_helpers import (
     PlaybackHistoryManager
 )
 from atbcmder.ui.utils import _is_dark_mode
+
+logger = logging.getLogger(__name__)
 
 try:
     import mutagen
@@ -225,8 +228,8 @@ class AudioWidget(QWidget):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self.apply_theme()
@@ -394,8 +397,8 @@ class AudioWidget(QWidget):
                     self.cover_label.setPixmap(pixmap)
                     self.cover_label.setText("")
                     self.apply_theme()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to extract media cover art: %s", exc)
 
 
 class MediaPanel(BaseViewerPanel):

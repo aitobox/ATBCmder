@@ -6,6 +6,7 @@ to regex-based CodeHighlighter rules when pygments is missing or for unknown for
 """
 from __future__ import annotations
 
+import logging
 from typing import Any, Optional
 
 from PySide6.QtCore import QRegularExpression
@@ -21,6 +22,8 @@ try:
     PYGMENTS_AVAILABLE: bool = True
 except ImportError:
     PYGMENTS_AVAILABLE = False
+
+logger = logging.getLogger(__name__)
 
 
 class PygmentsHighlighter(QSyntaxHighlighter):
@@ -137,9 +140,9 @@ class PygmentsHighlighter(QSyntaxHighlighter):
                     ):
                         self.setFormat(index, length, fmt)
                 return
-            except Exception:
+            except Exception as exc:
                 # If Pygments lexer fails on a particular line, fallback to regex
-                pass
+                logger.debug("Pygments highlightBlock failed, falling back to regex: %s", exc)
 
         self._highlight_fallback_block(text)
 
@@ -149,21 +152,21 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         try:
             if "." in name or "/" in name or "\\" in name or name in ("Dockerfile", "Makefile", "CMakeLists.txt"):
                 return get_lexer_for_filename(name, stripnl=False)
-        except (ClassNotFound, Exception):
-            pass
+        except Exception as exc:
+            logger.debug("Pygments filename lexer lookup failed for %s: %s", name, exc)
 
         # 2. Try by language alias / name
         try:
             return get_lexer_by_name(name, stripnl=False)
-        except (ClassNotFound, Exception):
-            pass
+        except Exception as exc:
+            logger.debug("Pygments alias lexer lookup failed for %s: %s", name, exc)
 
         # 3. Try with prepended dummy extension
         if not name.startswith("."):
             try:
                 return get_lexer_for_filename("dummy." + name, stripnl=False)
-            except (ClassNotFound, Exception):
-                pass
+            except Exception as exc:
+                logger.debug("Pygments dummy-ext lexer lookup failed for %s: %s", name, exc)
 
         return None
 
@@ -204,8 +207,8 @@ class PygmentsHighlighter(QSyntaxHighlighter):
                     fmt.setFontItalic(True)
                 if style_def.get("underline"):
                     fmt.setFontUnderline(True)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to resolve Pygments style for %s: %s", token_type, exc)
 
         self._format_cache[token_type] = fmt
         return fmt

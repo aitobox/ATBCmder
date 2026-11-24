@@ -49,7 +49,7 @@ class _SpotlightSearchWorker(QThread):
         try:
             if not self.cancelled and not self.isInterruptionRequested():
                 results = list(_spotlight_search(self._query))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.debug("Spotlight search failed: %s", exc)
             results = []
         if not self.cancelled and not self.isInterruptionRequested():

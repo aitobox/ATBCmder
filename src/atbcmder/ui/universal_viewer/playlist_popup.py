@@ -1,6 +1,7 @@
 """Directory playlist popup widget showing all video files in current folder with filtering."""
 from __future__ import annotations
 
+import logging
 import os
 from typing import Optional
 
@@ -12,6 +13,8 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.ui.utils import _is_dark_mode
+
+logger = logging.getLogger(__name__)
 
 
 def _popup_is_dark() -> bool:
@@ -72,8 +75,8 @@ class PlaylistPopup(QDialog):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()

@@ -5,6 +5,7 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from pathlib import Path
@@ -16,6 +17,8 @@ from ..core.cmd_registry import stub_command
 from ..core.i18n import tr, safe_tr
 from ..core.operation_log import actual_log_path
 from .main_window_support import _safe_delete_later
+
+logger = logging.getLogger(__name__)
 
 
 class AppCommandsMixin:
@@ -131,8 +134,8 @@ class AppCommandsMixin:
         cfg.set("tutorial", "welcome_shown", True)
         try:
             cfg.save()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to persist tutorial welcome_shown config: %s", exc)
 
         if dlg.exec() == QDialog.DialogCode.Accepted:
             QTimer.singleShot(200, self.cmd_Tutorial)

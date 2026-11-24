@@ -8,6 +8,7 @@ interactive tour or defer for later.
 
 from __future__ import annotations
 
+import logging
 from typing import Callable, Optional
 
 from PySide6.QtCore import QEvent, Qt
@@ -23,6 +24,8 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.ui.utils import get_app_icon
+
+logger = logging.getLogger(__name__)
 
 
 class TutorialWelcomeDialog(QDialog):
@@ -51,8 +54,8 @@ class TutorialWelcomeDialog(QDialog):
             from atbcmder.core.theme_manager import ThemeManager
 
             ThemeManager.instance().theme_changed.connect(self._apply_theme_style)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         # Apply initial theme styling
         self._apply_theme_style()
@@ -171,8 +174,8 @@ class TutorialWelcomeDialog(QDialog):
 
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().window().color().lightness() < 128
 
     def _apply_theme_style(self, *args: object) -> None:
@@ -332,7 +335,7 @@ class TutorialWelcomeDialog(QDialog):
             tr("System tools (diagnostics, disk analysis, cleaner, uninstaller)"),
             tr("Advanced features (archives, search, sync, network)"),
         ]
-        for lbl, text in zip(self.bullet_labels, bullet_texts):
+        for lbl, text in zip(self.bullet_labels, bullet_texts, strict=True):
             lbl.setText(text)
 
         self.reminder_label.setText(
@@ -357,8 +360,8 @@ class TutorialWelcomeDialog(QDialog):
             from atbcmder.core.theme_manager import ThemeManager
 
             ThemeManager.instance().theme_changed.disconnect(self._apply_theme_style)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to disconnect ThemeManager.theme_changed: %s", exc)
 
     def accept(self) -> None:
         self._cleanup()

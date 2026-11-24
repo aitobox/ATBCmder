@@ -8,6 +8,7 @@ Supports Add, Edit, Delete, Duplicate, Test, and Connect.
 from __future__ import annotations
 
 from pathlib import Path
+import logging
 import re
 import threading
 import time
@@ -30,6 +31,8 @@ from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, Creden
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
 from ..vfs.cloud_auth import CloudAuthManager
+
+logger = logging.getLogger(__name__)
 from .network_connection_dialog import (
     NetworkConnectionForm,
     _SCHEME_DEFAULTS,  # noqa: F401 - re-exported for tests
@@ -267,8 +270,8 @@ class _TestWorker(QThread):
             if driver and getattr(driver, "is_connected", False):
                 try:
                     driver.close()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to close test driver: %s", exc)
 
 
 # ---------------------------------------------------------------------------

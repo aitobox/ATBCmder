@@ -7,6 +7,7 @@ and saving changes.
 """
 from __future__ import annotations
 
+import logging
 import os
 import stat
 import warnings
@@ -30,6 +31,8 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.atomic_write import atomic_write_text
 from atbcmder.utils.qt_utils import retire_cancelled_thread
+
+logger = logging.getLogger(__name__)
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 
 _ASYNC_DIFF_THRESHOLD = 2 * 1024 * 1024  # 2 MiB
@@ -286,8 +289,8 @@ class DiffEditor(QPlainTextEdit):
         try:
             from ..core.theme_manager import ThemeManager
             return ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().color(QPalette.ColorRole.Base).lightness() < 128
 
     def _on_text_changed(self) -> None:

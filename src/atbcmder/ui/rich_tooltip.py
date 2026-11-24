@@ -269,7 +269,7 @@ def attach_rich_tooltip(target: QWidget, key_or_data: Union[str, TooltipData]) -
             setter(value)
             setattr(target, key, value)
 
-    setattr(target, "_rich_tooltip_data", data)
+    target._rich_tooltip_data = data
     target.setProperty("_rich_tooltip_data", data)
     # Clear native Qt tooltip to eliminate duplicate tooltips
     target.setToolTip("")

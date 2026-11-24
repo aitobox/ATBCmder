@@ -3,6 +3,7 @@ Dialog to input network connection details.
 """
 from __future__ import annotations
 
+import logging
 import re
 import socket
 import threading
@@ -28,6 +29,8 @@ from ..vfs.cloud_auth import (
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import safe_tr, tr
 from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+
+logger = logging.getLogger(__name__)
 
 
 _STOP_WAIT_MS = 250
@@ -272,8 +275,8 @@ class CloudOAuthWorker(QThread):
             if server is not None and hasattr(server, "server_close"):
                 try:
                     server.server_close()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to close OAuth callback server: %s", exc)
 
     def run(self):
         import uuid
@@ -350,8 +353,8 @@ class CloudOAuthWorker(QThread):
                 if server is not None and hasattr(server, "server_close"):
                     try:
                         server.server_close()
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        logger.debug("Failed to close OAuth callback server during cancel: %s", exc)
 
 
 def _retire_oauth_holder(holder: list[CloudOAuthWorker]) -> None:
@@ -796,8 +799,8 @@ class NetworkConnectionForm(QWidget):
             try:
                 from atbcmder.vfs.session_cache import VFSSessionCache
                 VFSSessionCache.disconnect(f"vfs://{scheme}://{account}/")
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to clear VFS session cache after OAuth grant: %s", exc)
             self.changed.emit()
             QMessageBox.information(self, tr("Authorization Successful"), safe_tr("Successfully authorized account: %s", account))
         else:

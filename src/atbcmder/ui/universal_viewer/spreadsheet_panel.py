@@ -32,6 +32,7 @@ from .search_bar import ViewerSearchBar
 
 _log = logging.getLogger(__name__)
 _NUMERIC_RE = re.compile(r"^-?\$?\d+([.,]\d+)?%?$")
+_INVALID_INDEX = QModelIndex()
 
 
 def _col_idx_to_letter(col_idx: int) -> str:
@@ -134,15 +135,15 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
         if hasattr(self._iterator, "close"):
             try:
                 self._iterator.close()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to close spreadsheet row iterator: %s", exc)
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0
         return len(self._loaded_rows)
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0
         return self._col_count
@@ -190,12 +191,12 @@ class VirtualSpreadsheetModel(QAbstractTableModel):
             return _col_idx_to_letter(section)
         return str(section + 1)
 
-    def canFetchMore(self, parent: QModelIndex = QModelIndex()) -> bool:
+    def canFetchMore(self, parent: QModelIndex = _INVALID_INDEX) -> bool:
         if parent.isValid():
             return False
         return self._has_more and not self._fetching
 
-    def fetchMore(self, parent: QModelIndex = QModelIndex()) -> None:
+    def fetchMore(self, parent: QModelIndex = _INVALID_INDEX) -> None:
         if parent.isValid() or not self._has_more or self._fetching:
             return
 
@@ -732,14 +733,14 @@ class SpreadsheetPanel(BaseViewerPanel):
         if self._current_wb:
             try:
                 self._current_wb.close()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to close workbook: %s", exc)
             self._current_wb = None
         if self._current_xls_book:
             try:
                 self._current_xls_book.release_resources()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to release XLS workbook resources: %s", exc)
             self._current_xls_book = None
 
     def retranslate_ui(self) -> None:

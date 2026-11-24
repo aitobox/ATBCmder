@@ -108,10 +108,10 @@ class DragPayloadHelper:
                     if os.path.isdir(full_path) and full_path != current_root:
                         try:
                             shutil.rmtree(full_path, ignore_errors=True)
-                        except Exception:
-                            pass
-        except Exception:
-            pass
+                        except Exception as exc:
+                            logger.debug("Failed to remove stale drag temp dir %s: %s", full_path, exc)
+        except Exception as exc:
+            logger.debug("Failed to clean stale drag temp dirs: %s", exc)
 
     @classmethod
     def resolve_drag_entries(cls, view: QAbstractItemView) -> list[FileEntry]:

@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import bisect
 import html
+import logging
 import os
 import re
 import stat
@@ -27,6 +28,8 @@ from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
 from .search_bar import ViewerSearchBar
+
+logger = logging.getLogger(__name__)
 
 
 def _presentation_is_dark() -> bool:
@@ -403,8 +406,8 @@ def _format_slide_content(slide: Any, main_title: str, sub_title: str, slide_w: 
                         ct = getattr(img, "content_type", "image/png")
                         b64 = base64.b64encode(blob).decode("ascii")
                         card_parts.append(f'<div class="slide-image-wrap"><img src="data:{ct};base64,{b64}"/></div>')
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to encode slide image: %s", exc)
 
         if card_parts:
             tag_cls = "slide-col-card" if is_group else "slide-row-item"
@@ -620,8 +623,8 @@ class PresentationPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -877,8 +880,8 @@ class PresentationPanel(BaseViewerPanel):
                 try:
                     if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
                         notes_text = slide.notes_slide.notes_text_frame.text.strip()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to extract slide notes: %s", exc)
 
                 # Build slide card HTML
                 badge_text = safe_tr("Slide %d / %d", idx, total)

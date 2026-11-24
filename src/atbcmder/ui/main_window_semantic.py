@@ -163,7 +163,7 @@ class SemanticFilterMixin:
         common = matches[0]
         for m in matches[1:]:
             prefix_len = 0
-            for ca, cb in zip(common, m):
+            for ca, cb in zip(common, m, strict=False):
                 if ca.lower() == cb.lower():
                     prefix_len += 1
                 else:

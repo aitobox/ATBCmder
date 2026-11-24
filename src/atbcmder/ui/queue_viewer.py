@@ -6,6 +6,7 @@ completed, and failed tasks. Allows canceling tasks and clearing completed.
 """
 from __future__ import annotations
 
+import logging
 from typing import Optional
 
 from PySide6.QtCore import Qt, QTimer
@@ -22,6 +23,8 @@ from atbcmder.core.transfer_queue import (
 from atbcmder.core.i18n import safe_tr, tr
 from .empty_state import EmptyStateWidget
 from PySide6.QtGui import QColor
+
+logger = logging.getLogger(__name__)
 
 
 _STATUS_COLORS_LIGHT = {
@@ -122,8 +125,8 @@ class QueueViewerDialog(QDialog):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         status_colors = _STATUS_COLORS_DARK if is_dark else _STATUS_COLORS_LIGHT
         status_map = {
             STATUS_QUEUED: tr("QUEUED"),

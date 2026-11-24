@@ -374,14 +374,14 @@ class DataPanel(BaseViewerPanel):
 
     def _parse_xml(self, source: Any) -> dict[str, Any]:
         """Convert XML Document to a nested dictionary/list structure with depth and node caps."""
-        import xml.etree.ElementTree as ET
+        import defusedxml.ElementTree as ET
 
         tree = ET.parse(source)
         root = tree.getroot()
         node_budget = [0]
         max_xml_nodes = max(100, self.MAX_TREE_NODES * 2)
 
-        def elem_to_dict(elem: ET.Element, depth: int = 0) -> Any:
+        def elem_to_dict(elem: Any, depth: int = 0) -> Any:
             node_budget[0] += 1
             if depth > MAX_STRUCTURE_DEPTH or node_budget[0] > max_xml_nodes:
                 return (elem.text or "").strip()

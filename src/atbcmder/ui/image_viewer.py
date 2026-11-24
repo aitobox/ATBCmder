@@ -8,6 +8,7 @@ Arrow keys navigate between sibling image files in the same directory.
 """
 from __future__ import annotations
 
+import logging
 import os
 import stat
 from pathlib import Path
@@ -24,6 +25,8 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import on_language_changed, safe_tr, tr
 from ..core.thumbnail_manager import SUPPORTED_EXTENSIONS
+
+logger = logging.getLogger(__name__)
 
 
 IMAGE_EXTS = SUPPORTED_EXTENSIONS | {".ico", ".jfif"}
@@ -530,8 +533,8 @@ class ImageViewerDialog(QMainWindow):
         if callable(unsub):
             try:
                 unsub()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
 
     def event(self, event: QEvent) -> bool:

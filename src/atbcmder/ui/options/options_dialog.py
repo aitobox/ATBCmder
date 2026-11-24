@@ -1,4 +1,6 @@
 """Scrollable preferences with a consistent form reading width."""
+import logging
+
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QVBoxLayout, QListWidget, QStackedWidget,
@@ -26,6 +28,8 @@ from ...core.i18n import tr, current_language, change_language
 from ...core.config import Config
 from ...core.theme_manager import ThemeManager
 from ..utils import get_app_icon_by_name
+
+logger = logging.getLogger(__name__)
 
 
 PAGE_ICON_MAP: dict[str, str] = {
@@ -180,8 +184,8 @@ class OptionsDialog(QDialog):
         if hasattr(page, "load_settings") and callable(page.load_settings) and not getattr(page, "_dirty", False):
             try:
                 page.load_settings()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to load settings for page %s: %s", type(page).__name__, exc)
 
     def _get_page_titles(self) -> list[str]:
         """Return all page titles in their raw (English source) form."""

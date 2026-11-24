@@ -9,6 +9,7 @@ between observe and interactive modes.
 
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
@@ -29,6 +30,8 @@ from atbcmder.ui.tutorial.tutorial_card import TutorialCard
 
 if TYPE_CHECKING:
     pass
+
+logger = logging.getLogger(__name__)
 
 
 class NativeMenuHighlight(QWidget):
@@ -71,8 +74,8 @@ class NativeMenuHighlight(QWidget):
             if ns_win is not None:
                 ns_win.setIgnoresMouseEvents_(True)
                 return
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Direct NSView mouse-transparency setup failed: %s", exc)
         try:
             from AppKit import NSApplication
             ns_app = NSApplication.sharedApplication()
@@ -84,10 +87,10 @@ class NativeMenuHighlight(QWidget):
                         if int(objc.pyobjc_id(content_view)) == win_id:
                             win.setIgnoresMouseEvents_(True)
                             return
-                    except Exception:
-                        pass
-        except Exception:
-            pass
+                    except Exception as exc:
+                        logger.debug("AppKit window match failed during overlay setup: %s", exc)
+        except Exception as exc:
+            logger.debug("AppKit mouse-transparency fallback failed: %s", exc)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         event.ignore()

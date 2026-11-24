@@ -935,7 +935,7 @@ class TextPanel(BaseViewerPanel):
             # Pick match closest to current cursor position
             current_pos = self.code_viewer.textCursor().selectionStart()
             idx = 0
-            for i, (start, length) in enumerate(matches):
+            for i, (start, _length) in enumerate(matches):
                 if start >= current_pos:
                     idx = i
                     break

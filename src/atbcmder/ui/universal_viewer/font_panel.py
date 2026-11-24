@@ -341,13 +341,13 @@ class FontPanel(BaseViewerPanel):
         self.preview_input.selectAll()
 
     def zoom_in(self) -> None:
-        for size, lbl in self._waterfall_labels:
+        for _size, lbl in self._waterfall_labels:
             font = lbl.font()
             font.setPointSize(min(96, font.pointSize() + 2))
             lbl.setFont(font)
 
     def zoom_out(self) -> None:
-        for size, lbl in self._waterfall_labels:
+        for _size, lbl in self._waterfall_labels:
             font = lbl.font()
             font.setPointSize(max(8, font.pointSize() - 2))
             lbl.setFont(font)
@@ -362,8 +362,8 @@ class FontPanel(BaseViewerPanel):
         if self._font_id >= 0:
             try:
                 QFontDatabase.removeApplicationFont(self._font_id)
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to remove application font %s: %s", self._font_id, exc)
             self._font_id = -1
             self._font_family = ""
 

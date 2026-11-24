@@ -1,3 +1,5 @@
+import logging
+
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QTableWidget,
     QTableWidgetItem, QPushButton, QDialog, QFormLayout, QLabel, QHeaderView, QDialogButtonBox, QLineEdit, QMessageBox
@@ -6,6 +8,8 @@ from PySide6.QtGui import QKeySequence
 from atbcmder.core.hotkeys import HotkeyManager
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.utils.shortcut_formatter import format_dual_shortcut
+
+logger = logging.getLogger(__name__)
 
 
 def _cmd_desc(cmd: str) -> str:
@@ -520,8 +524,8 @@ def _cmd_desc(cmd: str) -> str:
         info = get_registry().get_info(cmd)
         if info and info.description:
             return tr(info.description)  # i18n: dynamic
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Registry description lookup failed for %s: %s", cmd, exc)
 
     if cmd.startswith("cm_"):
         import re

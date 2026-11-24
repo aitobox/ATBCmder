@@ -5,6 +5,7 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 
@@ -28,6 +29,8 @@ from ..core.operation_log import LogCategory, LogStatus, log_operation
 from ..utils.qt_utils import delete_thread_when_finished
 from .file_panel import FilePanel
 from .main_window_support import _safe_delete_later
+
+logger = logging.getLogger(__name__)
 
 
 class _ArchiveTestWorker(QThread):
@@ -57,7 +60,7 @@ class _ArchiveTestWorker(QThread):
             if not self.cancelled and not self.isInterruptionRequested():
                 self.ok = ok
                 self.finished_signal.emit(ok, "")
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             if not self.cancelled and not self.isInterruptionRequested():
                 self.error_msg = str(exc)
                 self.finished_signal.emit(False, self.error_msg)
@@ -65,8 +68,8 @@ class _ArchiveTestWorker(QThread):
             if driver is not None:
                 try:
                     driver.close()
-                except Exception:  # noqa: BLE001
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to close archive driver: %s", exc)
 
 
 def _parse_descript_ion_line(line: str) -> tuple[str, str]:
@@ -985,7 +988,7 @@ class FileCommandsMixin:
         try:
             from ..core.archive_drivers import get_driver
             driver_cls = get_driver(entry.path)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log_operation(
                 f"Test file integrity {entry.path}: {e}",
                 [LogCategory.PACK_UNPACK],

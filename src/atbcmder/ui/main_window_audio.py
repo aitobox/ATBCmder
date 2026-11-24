@@ -5,6 +5,7 @@ Split out of ``main_window.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 import weakref
 
@@ -15,6 +16,8 @@ import shiboken6
 from ..core.i18n import on_language_changed, tr
 from ..core.fs_model import FileSystemModel
 from .main_window_support import AUDIO_EXTS, _safe_delete_later
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     # QtMultimedia is optional; it is imported lazily at runtime.
@@ -183,8 +186,8 @@ class AudioMixin:
                 # Disconnect the state changed signal so it doesn't leak memory on multiple hides/shows
                 try:
                     self._active_audio_player.player.playbackStateChanged.disconnect(self._update_audio_play_btn_state)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to disconnect audio playbackStateChanged: %s", exc)
 
     def _on_audio_player_finished(self) -> None:
         self._active_audio_player = None

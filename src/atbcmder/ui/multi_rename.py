@@ -5,10 +5,11 @@ capitalization options, and counters.
 """
 from __future__ import annotations
 
+import datetime
+import logging
 import os
 import re
 import sys
-import datetime
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
@@ -20,6 +21,8 @@ from PySide6.QtWidgets import (
 
 from ..core.file_ops import rename_file
 from ..core.i18n import safe_tr, tr, ntr
+
+logger = logging.getLogger(__name__)
 
 
 class MultiRenameDialog(QDialog):
@@ -344,8 +347,8 @@ class MultiRenameDialog(QDialog):
         try:
             from ..core.theme_manager import ThemeManager
             is_dark = ThemeManager.instance().is_dark()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
 
         collision_bg = QColor("#4A1515" if is_dark else "#FFEBEB")
         collision_fg = QColor("#FF8080" if is_dark else "#D70000")
@@ -452,7 +455,7 @@ class MultiRenameDialog(QDialog):
                             self._commit_row_rename(r_idx, tmp_path, os.path.basename(tmp_path))
             else:
                 committed: list[tuple[int, str, str, str, str, str]] = []
-                for idx, item in enumerate(staged):
+                for item in staged:
                     row_idx, old_name, new_name, old_path, tmp_path, new_path = item
                     res = rename_file(tmp_path, new_path)
                     if not res.success:
@@ -480,7 +483,7 @@ class MultiRenameDialog(QDialog):
                     self._commit_row_rename(row_idx, new_path, new_name)
                     renamed_count += 1
         else:
-            for row_idx, old_name, new_name, dirpath, old_path, new_path in ops:
+            for row_idx, old_name, new_name, _dirpath, old_path, new_path in ops:
                 res = rename_file(old_path, new_path)
                 if not res.success:
                     errors.append(f"{old_name} -> {new_name}: {res.message}")

@@ -1,10 +1,13 @@
 """Central tooltip and documentation link metadata registry."""
 from __future__ import annotations
 
+import logging
 import sys
 from typing import NamedTuple, Optional
 
 from atbcmder.core.i18n import tr
+
+logger = logging.getLogger(__name__)
 
 
 class TooltipData(NamedTuple):
@@ -329,8 +332,8 @@ def format_badge_shortcut(shortcut: str) -> str:
         if parsed:
             win_str, mac_sym, _ = parsed
             return mac_sym or win_str
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Failed to parse shortcut chord %r: %s", shortcut, exc)
     return shortcut
 
 
@@ -373,8 +376,8 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
                     shortcut=format_badge_shortcut(keys[0]),
                     doc_url=data.doc_url,
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to resolve live hotkey badge for %s: %s", key, exc)
         return data
 
     if not fallback:
@@ -406,7 +409,7 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
                 shortcut=sc_str,
                 doc_url="https://cmder.aitobox.com/docs",
             )
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Failed to build fallback tooltip data for %s: %s", key, exc)
 
     return None

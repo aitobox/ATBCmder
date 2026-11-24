@@ -19,10 +19,13 @@ dismissed       — user closed the panel without granting.
 """
 from __future__ import annotations
 
+import logging
 
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from ..platform.macos_drag_grant import get_app_bundle_path, is_drag_grant_available
+
+logger = logging.getLogger(__name__)
 
 
 class DragToGrantPanel(QObject):
@@ -82,8 +85,8 @@ class DragToGrantPanel(QObject):
         try:
             from ..platform.macos_native_drag_panel import hide_native_panel
             hide_native_panel()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to hide native drag panel: %s", exc)
 
     def close(self) -> None:
         self.hide()
@@ -103,8 +106,8 @@ class DragToGrantPanel(QObject):
                     on_drag_started=self._on_drag_started,
                     on_dismissed=self._on_dismissed,
                 )
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:
+            logger.debug("Failed to re-raise native drag panel: %s", exc)
 
     def _on_drag_started(self) -> None:
         self.drag_completed.emit()
@@ -126,8 +129,8 @@ class DragToGrantPanel(QObject):
             try:
                 from ..platform.macos_native_drag_panel import hide_native_panel
                 hide_native_panel()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to hide native drag panel after grant: %s", exc)
             self.granted.emit()
         elif self._poll_count >= self._POLL_MAX:
             self._poll_timer.stop()

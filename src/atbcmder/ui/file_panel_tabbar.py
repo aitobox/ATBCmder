@@ -5,6 +5,7 @@ Split out of ``file_panel.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import Qt, QSize, QRect
@@ -21,6 +22,8 @@ from PySide6.QtWidgets import (
 from ..core.config import Config
 from ..core.i18n import tr
 from ..core.theme_manager import ThemeManager
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from .file_panel import FilePanel
@@ -118,8 +121,8 @@ class ATBTabBar(QTabBar):
             is_dark = False
             try:
                 is_dark = ThemeManager.instance().is_dark()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("ThemeManager dark check failed: %s", exc)
 
             theme = ThemeManager.instance().get_theme()
             tokens = ThemeManager.instance().tokens()

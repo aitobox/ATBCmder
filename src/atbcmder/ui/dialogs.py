@@ -4,6 +4,7 @@ Custom dialogs for options, operations, progress tracking, and information.
 from __future__ import annotations
 
 import html
+import logging
 import os
 
 from PySide6.QtCore import Qt, Signal
@@ -19,6 +20,8 @@ from ..core.version_manager import (
     get_incremental_release_notes,
 )
 from .utils import get_app_icon
+
+logger = logging.getLogger(__name__)
 
 
 class AboutDialog(QDialog):
@@ -112,8 +115,8 @@ class AboutDialog(QDialog):
             dlg = PaywallDialog(self)
             dlg.exec()
             self._update_license_info()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Paywall dialog failed: %s", exc)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("About ATBCmder"))

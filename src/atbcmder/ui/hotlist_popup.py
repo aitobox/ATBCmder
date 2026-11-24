@@ -1,4 +1,5 @@
 """Searchable bookmarks popup positioned within its owning file panel."""
+import logging
 import os
 import posixpath
 import sys
@@ -12,6 +13,8 @@ from atbcmder.core.i18n import tr
 from atbcmder.core.hotlist_config import HotlistConfig
 from .icons import get_symbol_icon
 from .empty_state import EmptyStateWidget
+
+logger = logging.getLogger(__name__)
 
 
 class HotlistPopup(QFrame):
@@ -190,16 +193,16 @@ class HotlistPopup(QFrame):
             if app:
                 try:
                     app.removeEventFilter(self)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to remove app event filter: %s", exc)
 
     def __del__(self) -> None:
         if sys.is_finalizing():
             return
         try:
             self._remove_app_filter()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("HotlistPopup __del__ cleanup failed: %s", exc)
 
     def changeEvent(self, event: QEvent) -> None:
         """Dismiss popup when active window focus is lost to another application."""

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import logging
 import os
 import stat
 import warnings
@@ -29,6 +30,8 @@ from .universal_viewer.presentation_panel import PresentationPanel
 from .universal_viewer.spreadsheet_panel import SpreadsheetPanel
 from .universal_viewer.image_panel import ImagePanel
 from .image_viewer import is_image_file
+
+logger = logging.getLogger(__name__)
 
 
 def _is_regular_file(filepath: str) -> bool:
@@ -306,8 +309,8 @@ class QuickViewPropertiesWidget(QWidget):
         if callable(unsub):
             try:
                 unsub()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
 
     def closeEvent(self, event) -> None:

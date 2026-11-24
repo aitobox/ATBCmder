@@ -8,6 +8,7 @@ Adapts dynamically to light and dark themes with macOS HIG styling.
 
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING, Callable, Optional
 
 from PySide6.QtCore import QEvent, Qt, Signal
@@ -27,6 +28,8 @@ from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 
 if TYPE_CHECKING:
     from atbcmder.ui.tutorial.tutorial_steps import TutorialStep
+
+logger = logging.getLogger(__name__)
 
 
 class TutorialCard(QFrame):
@@ -71,8 +74,8 @@ class TutorialCard(QFrame):
 
             ThemeManager.instance().theme_changed.connect(self._apply_theme_style)
             self._theme_connected = True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
         # Apply initial theme styling
         self._apply_theme_style()
@@ -172,8 +175,8 @@ class TutorialCard(QFrame):
 
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().window().color().lightness() < 128
 
     def _apply_theme_style(self, *args: object) -> None:
@@ -443,8 +446,8 @@ class TutorialCard(QFrame):
                         else:
                             self.shortcut_badge.setText("")
                             self.shortcut_badge.setVisible(False)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to resolve tutorial shortcut badge: %s", exc)
 
         if self._total_steps > 0:
             self.step_badge.setText(
@@ -484,16 +487,16 @@ class TutorialCard(QFrame):
         if self._unsubscribe_i18n:
             try:
                 self._unsubscribe_i18n()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to unsubscribe tutorial card i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         if self._theme_connected:
             try:
                 from atbcmder.core.theme_manager import ThemeManager
 
                 ThemeManager.instance().theme_changed.disconnect(self._apply_theme_style)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to disconnect tutorial card theme listener: %s", exc)
             self._theme_connected = False
 
     def closeEvent(self, event: QEvent) -> None:

@@ -50,11 +50,11 @@ from .sync_dirs_common import (  # noqa: F401
     _format_mtime,
     _reveal_in_finder,
 )
-from .sync_dirs_workers import (  # noqa: F401
+from .sync_dirs_workers import (
     SyncCompareWorker,
     SyncExecuteWorker,
 )
-from .sync_dirs_subdialogs import (  # noqa: F401
+from .sync_dirs_subdialogs import (
     OverwriteConfirmDialog,
     SyncPerformDialog,
     SyncErrorsDialog,

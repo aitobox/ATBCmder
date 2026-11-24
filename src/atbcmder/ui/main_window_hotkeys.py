@@ -298,13 +298,13 @@ class _CarbonGlobalHotkeyListener:
             try:
                 if hk_ref is not None and hk_ref.value:
                     carbon.UnregisterEventHotKey(hk_ref)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to unregister Carbon hotkey: %s", exc)
             try:
                 if handler_ref is not None and handler_ref.value:
                     carbon.RemoveEventHandler(handler_ref)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed to remove Carbon event handler: %s", exc)
         self._upp = None
 
     def join(self, timeout: float = 1.0) -> None:

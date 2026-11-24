@@ -4,6 +4,7 @@ Displays PNG, JPG, WEBP, GIF, SVG, BMP, ICO and other image formats.
 """
 from __future__ import annotations
 
+import logging
 import os
 import stat
 from typing import Any, Dict
@@ -30,6 +31,8 @@ try:
     HAS_PILLOW = True
 except ImportError:
     HAS_PILLOW = False
+
+logger = logging.getLogger(__name__)
 
 
 IMAGE_EXTENSIONS = frozenset(
@@ -395,8 +398,8 @@ class ImagePanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _on_theme_changed(self, _theme: str = "") -> None:
         self._apply_theme()
@@ -570,8 +573,8 @@ class ImagePanel(BaseViewerPanel):
                         if isinstance(value, bytes):
                             continue # Skip binary data
                         self.metadata[decoded] = value
-        except Exception:
-            pass # Ignore PIL parsing errors
+        except Exception as exc:
+            logger.debug("Failed to extract EXIF metadata: %s", exc)
 
     def _update_info_label(self, w: int, h: int) -> None:
         if not self._is_loaded:

@@ -1,9 +1,13 @@
 """Custom macOS Finder / Chrome style TabBar widget."""
 from __future__ import annotations
 
+import logging
+
 from PySide6.QtCore import Qt, QRect, QSize, QEvent
 from PySide6.QtGui import QPainter, QPainterPath, QColor, QFontMetrics, QMouseEvent, QPen, QBrush, QPaintEvent
 from PySide6.QtWidgets import QTabBar, QWidget
+
+logger = logging.getLogger(__name__)
 
 
 class MacNativeTabBar(QTabBar):
@@ -45,8 +49,8 @@ class MacNativeTabBar(QTabBar):
             from ..core.theme_manager import ThemeManager
             if ThemeManager.instance().is_dark():
                 return True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("ThemeManager dark check failed: %s", exc)
         return self.palette().color(self.backgroundRole()).lightness() < 128
 
     def paintEvent(self, event: QPaintEvent) -> None:

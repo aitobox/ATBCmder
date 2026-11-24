@@ -5,6 +5,7 @@ Split out of ``file_panel.py`` (issue #130).
 """
 from __future__ import annotations
 
+import logging
 import weakref
 
 from PySide6.QtCore import Qt, Signal, QModelIndex, QEvent, QObject, QTimer, QPoint, QSize, QRect, QSortFilterProxyModel
@@ -28,6 +29,8 @@ from .delegates import (
 from .resize_interaction import DividerHeaderView, HeaderResizeCursorController
 from .trackpad_navigation import BACK, TrackpadNavigationFilter
 from ..core.theme_manager import ThemeManager
+
+logger = logging.getLogger(__name__)
 
 
 def _source_model(model):
@@ -286,8 +289,8 @@ class FileTableView(QTableView):
             cs = self._cfg.clipboard_service
             if cs:
                 cs.clipboard_changed.connect(self.viewport().update)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to connect clipboard_changed signal: %s", exc)
 
         # Detect manual user drags to auto-disable auto-fit and persist widths.
         header.installEventFilter(self)

@@ -269,8 +269,8 @@ class NotebookPanel(BaseViewerPanel):
         try:
             from atbcmder.core.theme_manager import ThemeManager
             ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            _log.debug("Failed to connect ThemeManager.theme_changed: %s", exc)
 
     def _setup_ui(self) -> None:
         layout = QVBoxLayout(self)

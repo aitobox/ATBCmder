@@ -578,8 +578,8 @@ class UniversalViewerDialog(QMainWindow):
                     _log.exception("Error cleaning up panel %s", type(widget).__name__)
             try:
                 widget.deleteLater()
-            except Exception:
-                pass
+            except Exception as exc:
+                _log.debug("Failed to schedule panel deletion: %s", exc)
         self.closed.emit()
         self.deleteLater()
 

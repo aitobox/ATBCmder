@@ -11,6 +11,7 @@ from atbcmder.utils.shortcut_formatter import format_dual_shortcut
 def _cmd_desc(cmd: str) -> str:
     """Return a translated tooltip description for *cmd*."""
     _DESC = {
+        "cm_ActivateTabByIndex": tr("Activate Tab By Index"),
         "cm_ActivateTabByIndex_1": tr("Activate Tab By Index 1"),
         "cm_ActivateTabByIndex_2": tr("Activate Tab By Index 2"),
         "cm_ActivateTabByIndex_3": tr("Activate Tab By Index 3"),

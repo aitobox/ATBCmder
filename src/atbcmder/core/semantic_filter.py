@@ -331,7 +331,7 @@ class SemanticAIClient:
     def translate(self, text: str) -> str:
         if not self.settings.api_key:
             raise SemanticFilterError(
-                f"No API key configured for {self.settings.provider.title()}"
+                safe_tr("No API key configured for %s", self.settings.provider.title())
             )
         prompt = self._prompt(text)
         if self.settings.provider == "gemini":
@@ -361,7 +361,7 @@ class SemanticAIClient:
         try:
             return str(data["candidates"][0]["content"]["parts"][0]["text"])
         except (KeyError, IndexError, TypeError) as exc:
-            raise SemanticFilterError("Gemini returned an unexpected response") from exc
+            raise SemanticFilterError(tr("Gemini returned an unexpected response")) from exc
 
     def _call_openai_compatible(self, prompt: str) -> str:
         base_url = self.settings.base_url.rstrip("/")
@@ -452,7 +452,9 @@ class MDFindRunner:
             from ..utils.path_utils import expand_user
             scope_path = str(Path(expand_user(scope)).resolve())
             if not os.path.isdir(scope_path):
-                raise SemanticFilterError(f"Search scope is not a directory: {scope}")
+                raise SemanticFilterError(
+                    safe_tr("Search scope is not a directory: %s", scope)
+                )
             args.extend(("-onlyin", scope_path))
         args.append(query)
         try:
@@ -463,26 +465,28 @@ class MDFindRunner:
                 text=True,
             )
         except (FileNotFoundError, OSError) as exc:
-            raise SemanticFilterError("mdfind is not available on this Mac") from exc
+            raise SemanticFilterError(tr("mdfind is not available on this Mac")) from exc
 
         deadline = time.monotonic() + timeout_seconds
         while True:
             if cancelled and cancelled():
                 process.kill()
                 process.communicate()
-                raise SemanticFilterError("Search cancelled")
+                raise SemanticFilterError(tr("Search cancelled"))
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 process.kill()
                 process.communicate()
-                raise SemanticFilterError("mdfind timed out")
+                raise SemanticFilterError(tr("mdfind timed out"))
             try:
                 stdout, stderr = process.communicate(timeout=min(0.1, remaining))
                 break
             except subprocess.TimeoutExpired:
                 continue
         if process.returncode != 0:
-            raise SemanticFilterError(stderr.strip() or f"mdfind exited with code {process.returncode}")
+            raise SemanticFilterError(
+                stderr.strip() or safe_tr("mdfind exited with code %d", process.returncode)
+            )
 
         results: list[str] = []
         seen: set[str] = set()
@@ -499,7 +503,7 @@ class MDFindRunner:
 def fallback_text_query(text: str) -> str:
     term = text.strip().strip("\"'“”")
     if not term:
-        raise SemanticFilterError("Enter a file-search description")
+        raise SemanticFilterError(tr("Enter a file-search description"))
     wildcard = _quoted(f"*{term}*")
     return f"(kMDItemFSName == {wildcard}cd) || (kMDItemTextContent == {wildcard}cd)"
 

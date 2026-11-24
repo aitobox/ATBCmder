@@ -134,7 +134,7 @@ class WatermarkGraphicsItem(QGraphicsItem):
         self.bounds = bounds
         self.preset = WatermarkPreset.TILED
         self.placement = WatermarkPlacement.TILED
-        self.text = tr("DO NOT COPY / 严禁复制")
+        self.text = tr("DO NOT COPY")
         self.pixmap: QPixmap | None = None
         self.color = QColor(0, 0, 0)
         self.opacity = 0.3
@@ -953,8 +953,11 @@ class ImageEditorDialog(QMainWindow):
         add_layout.addLayout(type_layout)
         combo_type = self._combo_wm_type
 
-        self._txt_wm_input = QLineEdit(tr("DO NOT COPY / 严禁复制"))
+        initial_wm_text = tr("DO NOT COPY")
+        self._txt_wm_input = QLineEdit(initial_wm_text)
         self._txt_wm_input.setPlaceholderText(tr("Enter watermark text..."))
+        self._wm_preset_msgid: str | None = "DO NOT COPY"
+        self._wm_preset_rendered: str = initial_wm_text
         add_layout.addWidget(self._txt_wm_input)
         txt_input = self._txt_wm_input
 
@@ -1130,6 +1133,8 @@ class ImageEditorDialog(QMainWindow):
         combo_type.currentIndexChanged.connect(_on_type_changed)
 
         def _on_text_changed(txt: str):
+            if txt != self._wm_preset_rendered:
+                self._wm_preset_msgid = None
             _ensure_watermark_active()
             self.canvas.watermark_item.set_text(txt)
 
@@ -1176,7 +1181,13 @@ class ImageEditorDialog(QMainWindow):
         combo_place.currentIndexChanged.connect(_on_place_changed)
 
         # Presets
-        def _apply_preset(preset: WatermarkPreset, text: str, angle: int, place: WatermarkPlacement):
+        def _apply_preset(
+            preset: WatermarkPreset,
+            text: str,
+            angle: int,
+            place: WatermarkPlacement,
+            preset_msgid: str | None = None,
+        ):
             _ensure_watermark_active()
             combo_type.setCurrentIndex(0)
             self.canvas.watermark_item.set_pixmap(None)
@@ -1184,6 +1195,8 @@ class ImageEditorDialog(QMainWindow):
             self.canvas.watermark_item.set_text(text)
             self.canvas.watermark_item.set_angle(angle)
             self.canvas.watermark_item.set_placement(place)
+            self._wm_preset_msgid = preset_msgid
+            self._wm_preset_rendered = text
             txt_input.setText(text)
             slider_angle.setValue(angle)
             for i in range(combo_place.count()):
@@ -1191,10 +1204,18 @@ class ImageEditorDialog(QMainWindow):
                     combo_place.setCurrentIndex(i)
                     break
 
-        btn_pre_tiled.clicked.connect(lambda: _apply_preset(WatermarkPreset.TILED, tr("DO NOT COPY / 严禁复制"), 45, WatermarkPlacement.TILED))
-        btn_pre_stamp.clicked.connect(lambda: _apply_preset(WatermarkPreset.STAMP, tr("CONFIDENTIAL / 机密文件"), -15, WatermarkPlacement.CENTER))
-        btn_pre_banner.clicked.connect(lambda: _apply_preset(WatermarkPreset.BANNER, tr("FOR AUDIT ONLY / 仅供审核使用"), 0, WatermarkPlacement.BOTTOM_RIGHT))
-        btn_pre_single.clicked.connect(lambda: _apply_preset(WatermarkPreset.SINGLE, tr("SAMPLE / 示例水印"), 0, WatermarkPlacement.BOTTOM_RIGHT))
+        btn_pre_tiled.clicked.connect(
+            lambda: _apply_preset(WatermarkPreset.TILED, tr("DO NOT COPY"), 45, WatermarkPlacement.TILED, "DO NOT COPY")
+        )
+        btn_pre_stamp.clicked.connect(
+            lambda: _apply_preset(WatermarkPreset.STAMP, tr("CONFIDENTIAL"), -15, WatermarkPlacement.CENTER, "CONFIDENTIAL")
+        )
+        btn_pre_banner.clicked.connect(
+            lambda: _apply_preset(WatermarkPreset.BANNER, tr("FOR AUDIT ONLY"), 0, WatermarkPlacement.BOTTOM_RIGHT, "FOR AUDIT ONLY")
+        )
+        btn_pre_single.clicked.connect(
+            lambda: _apply_preset(WatermarkPreset.SINGLE, tr("SAMPLE"), 0, WatermarkPlacement.BOTTOM_RIGHT, "SAMPLE")
+        )
 
         # Choose image
         def _choose_img():
@@ -2565,6 +2586,26 @@ class ImageEditorDialog(QMainWindow):
             self._combo_wm_type.setItemText(1, tr("Image Watermark"))
         if hasattr(self, '_txt_wm_input'):
             self._txt_wm_input.setPlaceholderText(tr("Enter watermark text..."))
+            preset_msgid = getattr(self, '_wm_preset_msgid', None)
+            prev_wm_text = getattr(self, '_wm_preset_rendered', None)
+            if preset_msgid is not None and self._txt_wm_input.text() == prev_wm_text:
+                preset_texts = {
+                    "DO NOT COPY": tr("DO NOT COPY"),
+                    "CONFIDENTIAL": tr("CONFIDENTIAL"),
+                    "FOR AUDIT ONLY": tr("FOR AUDIT ONLY"),
+                    "SAMPLE": tr("SAMPLE"),
+                }
+                new_wm_text = preset_texts.get(preset_msgid, self._txt_wm_input.text())
+                self._wm_preset_rendered = new_wm_text
+                self._txt_wm_input.blockSignals(True)
+                self._txt_wm_input.setText(new_wm_text)
+                self._txt_wm_input.blockSignals(False)
+                if (
+                    hasattr(self, 'canvas')
+                    and hasattr(self.canvas, 'watermark_item')
+                    and self.canvas.watermark_item.text == prev_wm_text
+                ):
+                    self.canvas.watermark_item.set_text(new_wm_text)
         if hasattr(self, '_btn_choose_img'):
             self._btn_choose_img.setText(tr("Choose Image..."))
         if hasattr(self, '_lbl_wm_place'):

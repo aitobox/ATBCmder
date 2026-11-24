@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import os
 from typing import Any
 
-from PySide6.QtCore import QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -22,8 +22,10 @@ from PySide6.QtGui import (
     QResizeEvent,
 )
 from PySide6.QtWidgets import QWidget
+import shiboken6
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
 
 # Modern Apple-inspired vibrant palette for disk blocks
@@ -226,6 +228,16 @@ class TreemapWidget(QWidget):
 
         self.setMouseTracking(True)
         self.setMinimumSize(120, 80)
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+
+    def _on_theme_changed(self, _theme: str) -> None:
+        if shiboken6.isValid(self):
+            self.update()
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.update()
+        super().changeEvent(event)
 
     @property
     def items(self) -> list[TreemapItem]:
@@ -367,12 +379,16 @@ class TreemapWidget(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
 
-        # Background
-        bg_color = QColor(26, 26, 28)
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        is_dark = manager.is_dark()
+
+        # Background follows active theme polarity
+        bg_color = QColor(tokens.surface)
         painter.fillRect(self.rect(), bg_color)
 
         if not self._layout_rects or all(r.width() <= 0 or r.height() <= 0 for _, r in self._layout_rects):
-            painter.setPen(QColor(150, 150, 155))
+            painter.setPen(QColor(tokens.secondary))
             painter.drawText(
                 self.rect(),
                 Qt.AlignmentFlag.AlignCenter,
@@ -392,11 +408,11 @@ class TreemapWidget(QWidget):
 
             if is_selected:
                 fill_color = base_color.lighter(125)
-                border_color = QColor(255, 255, 255, 240)
+                border_color = QColor(255, 255, 255, 240) if is_dark else QColor(29, 29, 31, 230)
                 border_width = 2.5
             elif is_hovered:
                 fill_color = base_color.lighter(115)
-                border_color = QColor(255, 255, 255, 180)
+                border_color = QColor(255, 255, 255, 180) if is_dark else QColor(29, 29, 31, 165)
                 border_width = 1.5
             else:
                 fill_color = base_color

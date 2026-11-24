@@ -684,7 +684,7 @@ class RecentChangesPanel(QDialog):
         path = self.tree.currentIndex().data(Qt.ItemDataRole.UserRole)
         if not path:
             return ""
-        if not os.path.exists(path):
+        if not os.path.lexists(path):
             QMessageBox.warning(self, tr("Path Not Found"), safe_tr("The path no longer exists: %s", path))
             return ""
         return path

@@ -14,7 +14,7 @@ import subprocess
 import sys
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -36,6 +36,8 @@ from PySide6.QtWidgets import (
 
 from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_tokens import ensure_contrast
 from atbcmder.platform.macos import open_full_disk_access_settings
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.utils.path_utils import expand_user, real_home
@@ -173,11 +175,15 @@ class CleanPanel(QDialog):
         self._whitelist: list[str] = []
         self._load_whitelist()
         self._bridge_connected = False
+        self._theme_connected = False
         self._is_cleaning = False
         self._is_scanning = False
         self._step_state = "ready"
 
         self._init_ui()
+        self._apply_theme_colors()
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
         self._connect_bridge()
 
     def _load_whitelist(self) -> None:
@@ -209,21 +215,16 @@ class CleanPanel(QDialog):
         layout.setSpacing(10)
 
         # Header description
-        desc_label = remember_translation(QLabel(
+        self.desc_label = remember_translation(QLabel(
             tr("Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts."),
             self,
         ), 'Scan your system to identify reclaimable space from temporary caches, logs, and development artifacts.')
-        desc_label.setStyleSheet("color: #666;")
-        desc_label.setWordWrap(True)
-        layout.addWidget(desc_label)
+        self.desc_label.setWordWrap(True)
+        layout.addWidget(self.desc_label)
 
         # App Sandbox / Full Disk Access Guidance Banner
         self.fda_banner = QFrame(self)
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
-        self.fda_banner.setStyleSheet(
-            "QFrame { background-color: #fef7e0; border: 1px solid #f9ab00; border-radius: 6px; }"
-            "QLabel { color: #3c4043; font-size: 12px; }"
-        )
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(10, 6, 10, 6)
         fda_layout.setSpacing(8)
@@ -293,11 +294,9 @@ class CleanPanel(QDialog):
 
         status_line = QHBoxLayout()
         self.step_label = remember_translation(QLabel(tr("Ready to scan"), self), 'Ready to scan')
-        self.step_label.setStyleSheet("font-weight: bold; color: #444;")
         status_line.addWidget(self.step_label, 1)
 
         self.freed_label = QLabel("", self)
-        self.freed_label.setStyleSheet("font-weight: bold; color: #0a84ff;")
         status_line.addWidget(self.freed_label)
         prog_layout.addLayout(status_line)
 
@@ -340,7 +339,7 @@ class CleanPanel(QDialog):
 
         self.execute_button = remember_translation(QPushButton(tr("Clean Selected"), self), 'Clean Selected')
         self.execute_button.setEnabled(False)  # Strictly gated before scan and selection!
-        self.execute_button.setStyleSheet("background-color: #d32f2f; color: white; font-weight: bold;")
+        self.execute_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
         self.execute_button.clicked.connect(self._on_execute_clicked)
         bottom_layout.addWidget(self.execute_button)
 
@@ -350,14 +349,64 @@ class CleanPanel(QDialog):
 
         layout.addLayout(bottom_layout)
 
+    def _risk_color(self, risk: str) -> QColor:
+        """Return theme-aware WCAG-legible color for category risk tier."""
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        is_dark = manager.is_dark()
+        norm = risk.lower()
+        if norm == "safe":
+            base = "#30D158" if is_dark else "#2E7D32"
+        elif norm == "warning":
+            base = "#FF9F0A" if is_dark else "#E65100"
+        else:
+            base = tokens.danger
+        return QColor(ensure_contrast(base, tokens.surface))
+
+    def _on_theme_changed(self, _theme: str) -> None:
+        self._apply_theme_colors()
+
+    def _apply_theme_colors(self) -> None:
+        """Apply theme-aware tokens across CleanPanel labels, banners, and risk badges."""
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        is_dark = manager.is_dark()
+        self.desc_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.step_label.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
+        self.freed_label.setStyleSheet(f"font-weight: bold; color: {tokens.accent};")
+        if is_dark:
+            self.fda_banner.setStyleSheet(
+                "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
+                f"QLabel {{ color: {tokens.text}; font-size: 12px; }}"
+            )
+        else:
+            self.fda_banner.setStyleSheet(
+                "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
+                "QLabel { color: #3C4043; font-size: 12px; }"
+            )
+        was_blocked = self.category_table.signalsBlocked()
+        self.category_table.blockSignals(True)
+        for row in range(self.category_table.rowCount()):
+            risk_item = self.category_table.item(row, 1)
+            if risk_item is not None:
+                risk_key = risk_item.data(Qt.ItemDataRole.UserRole + 1)
+                if isinstance(risk_key, str):
+                    risk_item.setForeground(self._risk_color(risk_key))
+        self.category_table.blockSignals(was_blocked)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
+            self._apply_theme_colors()
+        super().changeEvent(event)
+
     def _connect_bridge(self) -> None:
         bridge = AtbSysBridge.instance()
         bridge.clean_scan_completed.connect(self._on_scan_completed)
         bridge.clean_scan_ready.connect(self._on_full_scan_completed)
         bridge.clean_progress.connect(self._on_clean_progress)
         bridge.clean_result_ready.connect(self._on_clean_result)
-        bridge.error_occurred.connect(self._on_bridge_error)
-        bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
+        bridge.clean_error.connect(self._on_bridge_error)
+        bridge.clean_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
@@ -366,6 +415,12 @@ class CleanPanel(QDialog):
                 AtbSysBridge.instance().cancel_clean()
             except Exception:
                 pass
+        if self._theme_connected:
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except Exception:
+                pass
+            self._theme_connected = False
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
@@ -373,8 +428,8 @@ class CleanPanel(QDialog):
                 bridge.clean_scan_ready.disconnect(self._on_full_scan_completed)
                 bridge.clean_progress.disconnect(self._on_clean_progress)
                 bridge.clean_result_ready.disconnect(self._on_clean_result)
-                bridge.error_occurred.disconnect(self._on_bridge_error)
-                bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
+                bridge.clean_error.disconnect(self._on_bridge_error)
+                bridge.clean_unavailable.disconnect(self._on_bridge_unavailable)
             except Exception:
                 pass
             self._bridge_connected = False
@@ -610,15 +665,12 @@ class CleanPanel(QDialog):
             risk_item = NumericTableWidgetItem(tr(cat.risk.capitalize()))  # i18n: dynamic
             risk_item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
             risk_item.setData(Qt.ItemDataRole.UserRole, risk_order.get(cat.risk.lower(), 99))
-            if cat.risk == "safe":
-                risk_item.setForeground(QColor("#2e7d32"))  # Green
-            elif cat.risk == "warning":
-                risk_item.setForeground(QColor("#e65100"))  # Orange
+            risk_item.setData(Qt.ItemDataRole.UserRole + 1, cat.risk.lower())
+            risk_item.setForeground(self._risk_color(cat.risk))
+            if cat.risk == "warning":
                 font = risk_item.font()
                 font.setBold(True)
                 risk_item.setFont(font)
-            else:
-                risk_item.setForeground(QColor("#c62828"))  # Red
             self.category_table.setItem(row, 1, risk_item)
 
             # Column 2: Items (numeric sort)

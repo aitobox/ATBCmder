@@ -1,10 +1,9 @@
 """Tests for DiskAnalyzePanel, synchronized TreemapWidget, and context menu hooks."""
 
 import os
-from unittest.mock import MagicMock, patch
-import pytest
+from unittest.mock import patch
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtWidgets import QDialog, QMenu, QMessageBox
+from PySide6.QtWidgets import QMenu, QMessageBox
 
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree
 from atbcmder.ui.system_tools.treemap_widget import TreemapWidget
@@ -128,7 +127,7 @@ def test_disk_analyze_panel_actions_and_signals(qapp):
     # Test Move to Trash button with confirmation
     from PySide6.QtWidgets import QMessageBox
     with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes), \
-         patch("os.path.exists", return_value=True), \
+         patch("os.path.lexists", return_value=True), \
          patch("atbcmder.platform.macos.send_to_trash") as mock_trash:
         panel.btn_move_trash.click()
         # Trashing runs on a DeleteWorker (issue #202); wait for it inside the patch.

@@ -14,6 +14,7 @@ from typing import Optional
 
 from PySide6.QtCore import (
     QAbstractItemModel,
+    QEvent,
     QModelIndex,
     Qt,
     QThread,
@@ -42,6 +43,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.path_utils import expand_user
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AnalyzeNode, AnalyzeTree, format_bytes
@@ -247,11 +249,21 @@ class DiskTreeModel(QAbstractItemModel):
         return None
 
     def sort(self, column: int, order: Qt.SortOrder = Qt.SortOrder.AscendingOrder) -> None:
-        """Sort nodes by specified column."""
+        """Sort nodes by specified column and remap persistent indexes."""
         self._sort_column = column
         self._sort_order = order
         self.layoutAboutToBeChanged.emit()
+        old_indexes = self.persistentIndexList()
+        nodes = [idx.internalPointer() for idx in old_indexes]
         self.root_node.sort_children(column, order)
+        if old_indexes:
+            new_indexes = [
+                self.createIndex(node.row(), old_idx.column(), node)
+                if node is not None and node is not self.root_node and old_idx.isValid()
+                else QModelIndex()
+                for old_idx, node in zip(old_indexes, nodes)
+            ]
+            self.changePersistentIndexList(old_indexes, new_indexes)
         self.layoutChanged.emit()
 
     def index_for_path(self, path: str) -> QModelIndex:
@@ -290,10 +302,14 @@ class DiskAnalyzePanel(QDialog):
         self.target_path = os.path.abspath(expand_user(target_path)) if target_path else os.getcwd()
         self._current_tree: AnalyzeTree | None = None
         self._bridge_connected = False
+        self._theme_connected = False
         self._trash_worker: Optional[QThread] = None
         self._trash_dialog: Optional[QDialog] = None
 
         self._init_ui()
+        self._apply_theme_colors()
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
         self._connect_bridge_signals()
 
         # If auto_start requested and valid path is given, start analysis
@@ -351,7 +367,6 @@ class DiskAnalyzePanel(QDialog):
         progress_layout.addWidget(self.progress_bar, 1)
 
         self.status_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
-        self.status_label.setStyleSheet("color: #666;")
         progress_layout.addWidget(self.status_label)
         main_layout.addLayout(progress_layout)
 
@@ -407,7 +422,6 @@ class DiskAnalyzePanel(QDialog):
 
         actions_layout = QHBoxLayout()
         self.summary_label = QLabel("", bottom_frame)
-        self.summary_label.setStyleSheet("color: #444; font-weight: bold;")
         actions_layout.addWidget(self.summary_label)
 
         actions_layout.addStretch(1)
@@ -436,12 +450,26 @@ class DiskAnalyzePanel(QDialog):
         bottom_layout.addLayout(actions_layout)
         main_layout.addWidget(bottom_frame)
 
+    def _on_theme_changed(self, _theme: str) -> None:
+        self._apply_theme_colors()
+
+    def _apply_theme_colors(self) -> None:
+        """Apply theme-aware tokens to DiskAnalyzePanel labels."""
+        tokens = ThemeManager.instance().tokens()
+        self.status_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.summary_label.setStyleSheet(f"color: {tokens.text}; font-weight: bold;")
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
+            self._apply_theme_colors()
+        super().changeEvent(event)
+
     def _connect_bridge_signals(self) -> None:
         """Connect AtbSysBridge async signals."""
         bridge = AtbSysBridge.instance()
         bridge.analyze_ready.connect(self._on_analyze_ready)
-        bridge.error_occurred.connect(self._on_analyze_error)
-        bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
+        bridge.analyze_error.connect(self._on_analyze_error)
+        bridge.analyze_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
@@ -459,12 +487,18 @@ class DiskAnalyzePanel(QDialog):
             if self._trash_dialog is not None:
                 self._trash_dialog.close()
                 self._trash_dialog = None
+        if self._theme_connected:
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except Exception:
+                pass
+            self._theme_connected = False
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
                 bridge.analyze_ready.disconnect(self._on_analyze_ready)
-                bridge.error_occurred.disconnect(self._on_analyze_error)
-                bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
+                bridge.analyze_error.disconnect(self._on_analyze_error)
+                bridge.analyze_unavailable.disconnect(self._on_bridge_unavailable)
             except Exception:
                 pass
             self._bridge_connected = False
@@ -700,7 +734,7 @@ class DiskAnalyzePanel(QDialog):
             self.set_tree_data(tree)
 
     def _on_analyze_error(self, err_msg: str) -> None:
-        """Slot for AtbSysBridge.error_occurred."""
+        """Slot for AtbSysBridge.analyze_error."""
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.status_label.setText(tr("Analysis error: %1").replace("%1", err_msg))
@@ -708,7 +742,7 @@ class DiskAnalyzePanel(QDialog):
         self.btn_refresh.setEnabled(True)
 
     def _on_bridge_unavailable(self, msg: str) -> None:
-        """Slot for AtbSysBridge.bridge_unavailable."""
+        """Slot for AtbSysBridge.analyze_unavailable."""
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.status_label.setText(tr("ATBSys bridge is unavailable."))
@@ -802,7 +836,7 @@ class DiskAnalyzePanel(QDialog):
             QMessageBox.information(self, tr("Notice"), tr("Please select an item to move to Trash."))
             return
 
-        if not os.path.exists(target):
+        if not os.path.lexists(target):
             QMessageBox.warning(
                 self,
                 tr("Path Not Found"),

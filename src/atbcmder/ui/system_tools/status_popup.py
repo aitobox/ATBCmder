@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import sys
+import time
 from typing import Any, Optional
 
 from PySide6.QtCore import QEvent, QObject, Qt, Signal
@@ -78,6 +79,7 @@ class StatusPopup(QWidget):
         self.setMaximumWidth(500)
         self._last_snapshot: Optional[StatusSnapshot] = None
         self._event_filter_installed: bool = False
+        self._suppress_reopen_until: float = 0.0
         self._disk_rows: list[dict[str, Any]] = []
         self.destroyed.connect(lambda: self._remove_filter())
 
@@ -134,7 +136,7 @@ class StatusPopup(QWidget):
             "QPushButton { border: none; font-size: 11px; color: gray; border-radius: 10px; }"
             "QPushButton:hover { background-color: rgba(128, 128, 128, 0.25); color: palette(window-text); }"
         )
-        self.btn_close.clicked.connect(self.hide)
+        self.btn_close.clicked.connect(self._dismiss_explicitly)
         header_row.addWidget(self.btn_close)
         card_layout.addLayout(header_row)
 
@@ -438,26 +440,42 @@ class StatusPopup(QWidget):
         if self._last_snapshot:
             self.update_status(self._last_snapshot)
 
+    def _dismiss_explicitly(self) -> None:
+        """Hide popup via explicit user action without suppressing the next reopen."""
+        self._suppress_reopen_until = 0.0
+        self.hide()
+
     def _on_open_full(self) -> None:
         """Hide popup and emit signal requesting opening the full system monitor."""
-        self.hide()
+        self._dismiss_explicitly()
         self.open_full_requested.emit()
 
     # -------------------------------------------------------------------------
     # Auto-Dismissal & Event Handling
     # -------------------------------------------------------------------------
 
+    def setVisible(self, visible: bool) -> None:
+        """Avoid double-toggling when ActivationChange just hid the popup on anchor click."""
+        if visible and self._suppress_reopen_until > 0.0:
+            deadline = self._suppress_reopen_until
+            self._suppress_reopen_until = 0.0
+            if time.monotonic() < deadline:
+                return
+        super().setVisible(visible)
+
     def changeEvent(self, event: QEvent) -> None:
         """Auto-dismiss popup when active window focus is lost."""
         if event.type() == QEvent.Type.ActivationChange:
-            if not self.isActiveWindow():
+            if self.isVisible() and not self.isActiveWindow():
+                if self._anchor_widget is not None:
+                    self._suppress_reopen_until = time.monotonic() + 0.35
                 self.hide()
         super().changeEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent) -> None:
         """Dismiss popup when Escape is pressed."""
         if event.key() == Qt.Key.Key_Escape:
-            self.hide()
+            self._dismiss_explicitly()
             event.accept()
             return
         super().keyPressEvent(event)
@@ -517,7 +535,7 @@ class StatusPopup(QWidget):
                     return False
                 # If clicked outside popup bounds, dismiss
                 if self.isVisible() and not self.frameGeometry().contains(global_pos):
-                    self.hide()
+                    self._dismiss_explicitly()
                     return False
             return super().eventFilter(watched, event)
         return False

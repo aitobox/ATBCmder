@@ -22,7 +22,7 @@ import subprocess
 import sys
 from typing import Any, Optional
 
-from PySide6.QtCore import QFileInfo, QPoint, QPointF, QRect, QSize, Qt, QThread, Signal
+from PySide6.QtCore import QEvent, QFileInfo, QPoint, QPointF, QRect, QSize, Qt, QThread, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -54,8 +54,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+import shiboken6
 
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.core.theme_tokens import ensure_contrast
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.platform.macos_sandbox import is_sandboxed
 from atbcmder.core.atbsys.schemas import (
@@ -237,6 +240,16 @@ class MetricHistoryGraphWidget(QWidget):
         self.setFixedHeight(90)
         self.setMinimumWidth(220)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+
+    def _on_theme_changed(self, _theme: str) -> None:
+        if shiboken6.isValid(self):
+            self.update()
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.ThemeChange):
+            self.update()
+        super().changeEvent(event)
 
     def add_sample(self, value: float) -> None:
         """Push a new CPU utilization sample [0.0 - 100.0] and schedule repaint."""
@@ -256,16 +269,24 @@ class MetricHistoryGraphWidget(QWidget):
 
         w = self.width()
         h = self.height()
+        tokens = ThemeManager.instance().tokens()
 
-        # 1. Background
+        # 1. Theme-aware background
         bg_rect = QRect(0, 0, w, h)
-        painter.fillRect(bg_rect, QColor(24, 26, 30, 240))
+        painter.fillRect(bg_rect, QColor(tokens.surface))
 
         # 2. Subtle horizontal grid lines (25%, 50%, 75%)
-        painter.setPen(QPen(QColor(60, 65, 75, 120), 1, Qt.PenStyle.DashLine))
+        grid_color = QColor(tokens.separator)
+        grid_color.setAlpha(160)
+        painter.setPen(QPen(grid_color, 1, Qt.PenStyle.DashLine))
         for pct in (0.25, 0.5, 0.75):
             y = int(h * (1.0 - pct))
             painter.drawLine(0, y, w, y)
+
+        # Subtle frame border so chart edges stay distinct in light and dark themes
+        if w > 1 and h > 1:
+            painter.setPen(QPen(QColor(tokens.separator), 1))
+            painter.drawRect(0, 0, w - 1, h - 1)
 
         if not self._history:
             return
@@ -335,8 +356,14 @@ class SystemStatusPanel(QDialog):
         self._last_tx_bps: int = 0
         self._apps_worker: Optional[RunningAppsWorker] = None  # initialized below if sandboxed
         self._running_apps_by_pid: dict[int, RunningAppInfo] = {}
+        self._last_apps: list[RunningAppInfo] = []
+        self._theme_connected: bool = False
+        self._bridge_connected: bool = False
 
         self._build_ui()
+        self._apply_theme_colors()
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
 
         # Sandbox: start running apps worker
         if is_sandboxed():
@@ -357,6 +384,11 @@ class SystemStatusPanel(QDialog):
                 self.mem_chart.add_sample(prior_snap.memory.percent)
 
         self._bridge.status_updated.connect(self.update_status)
+        self._bridge.status_error.connect(self._on_status_error)
+        self._bridge.status_unavailable.connect(self._on_status_unavailable)
+        self._bridge_connected = True
+        if self._history:
+            self._render_snapshot(self._history[-1])
 
     def _build_ui(self) -> None:
         """Construct all monitor cards and tabular views."""
@@ -366,12 +398,12 @@ class SystemStatusPanel(QDialog):
 
         # Header bar
         header_layout = QHBoxLayout()
-        header_title = QLabel(tr("System Monitor"))
+        self.header_title = QLabel(tr("System Monitor"))
         header_font = QFont()
         header_font.setPointSize(16)
         header_font.setBold(True)
-        header_title.setFont(header_font)
-        header_layout.addWidget(header_title)
+        self.header_title.setFont(header_font)
+        header_layout.addWidget(self.header_title)
 
         header_layout.addStretch()
 
@@ -394,9 +426,16 @@ class SystemStatusPanel(QDialog):
 
         main_layout.addLayout(header_layout)
 
+        self.status_error_label = QLabel()
+        self.status_error_label.setWordWrap(True)
+        self.status_error_label.hide()
+        main_layout.addWidget(self.status_error_label)
+
         # Top section grid: CPU & Memory cards
         top_grid = QGridLayout()
         top_grid.setSpacing(12)
+        top_grid.setColumnStretch(0, 1)
+        top_grid.setColumnStretch(1, 1)
 
         # 1. CPU Section
         self.cpu_section = self._create_cpu_card()
@@ -411,6 +450,8 @@ class SystemStatusPanel(QDialog):
         # Middle section: Disks & Network
         mid_grid = QGridLayout()
         mid_grid.setSpacing(12)
+        mid_grid.setColumnStretch(0, 1)
+        mid_grid.setColumnStretch(1, 1)
 
         # 3. Disks Section
         self.disk_section = self._create_disk_card()
@@ -456,8 +497,8 @@ class SystemStatusPanel(QDialog):
 
         # Search bar
         search_layout = QHBoxLayout()
-        search_label = QLabel(tr("Filter:"))
-        search_layout.addWidget(search_label)
+        self.apps_filter_label = QLabel(tr("Filter:"))
+        search_layout.addWidget(self.apps_filter_label)
 
         self.apps_search_input = QLineEdit()
         self.apps_search_input.setPlaceholderText(tr("Search by name, PID, or bundle ID…"))
@@ -527,10 +568,11 @@ class SystemStatusPanel(QDialog):
 
     def slot_apps_updated(self, apps: list) -> None:
         """Receive updated running applications list from RunningAppsWorker."""
+        self._last_apps = list(apps or [])
         self._running_apps_by_pid = {
-            a.pid: a for a in (apps or []) if isinstance(a, RunningAppInfo) and a.pid > 0
+            a.pid: a for a in self._last_apps if isinstance(a, RunningAppInfo) and a.pid > 0
         }
-        self._populate_running_apps_table(apps)
+        self._populate_running_apps_table(self._last_apps)
 
     def _populate_running_apps_table(self, apps: list) -> None:
         """Batch-update apps_table from a list of RunningAppInfo objects."""
@@ -820,9 +862,9 @@ class SystemStatusPanel(QDialog):
         top_line.addWidget(self.mem_percent_label)
         top_line.addStretch()
 
-        pressure_title = QLabel(tr("Pressure:"))
-        pressure_title.setStyleSheet("color: gray; font-size: 11px;")
-        top_line.addWidget(pressure_title)
+        self.mem_pressure_title_label = QLabel(tr("Pressure:"))
+        self.mem_pressure_title_label.setStyleSheet("font-size: 11px;")
+        top_line.addWidget(self.mem_pressure_title_label)
 
         self.mem_pressure_label = QLabel(tr("Normal"))
         self.mem_pressure_label.setStyleSheet(
@@ -841,27 +883,33 @@ class SystemStatusPanel(QDialog):
 
         # Metrics breakdown grid
         metrics_grid = QGridLayout()
-        metrics_grid.setSpacing(4)
+        metrics_grid.setHorizontalSpacing(12)
+        metrics_grid.setVerticalSpacing(6)
+        metrics_grid.setColumnMinimumWidth(2, 16)
+        metrics_grid.setColumnStretch(1, 1)
+        metrics_grid.setColumnStretch(4, 1)
 
-        metrics_grid.addWidget(QLabel(tr("Used:")), 0, 0)
+        self.mem_used_title_label = QLabel(tr("Used:"))
+        metrics_grid.addWidget(self.mem_used_title_label, 0, 0)
         self.mem_used_label = QLabel("0.0 GB")
         self.mem_used_label.setStyleSheet("font-weight: bold;")
         metrics_grid.addWidget(self.mem_used_label, 0, 1)
 
-        metrics_grid.addWidget(QLabel(tr("Free:")), 0, 2)
+        self.mem_free_title_label = QLabel(tr("Free:"))
+        metrics_grid.addWidget(self.mem_free_title_label, 0, 3)
         self.mem_free_label = QLabel("0.0 GB")
         self.mem_free_label.setStyleSheet("font-weight: bold;")
-        metrics_grid.addWidget(self.mem_free_label, 0, 3)
+        metrics_grid.addWidget(self.mem_free_label, 0, 4)
 
-        metrics_grid.addWidget(QLabel(tr("Total:")), 1, 0)
+        self.mem_total_title_label = QLabel(tr("Total:"))
+        metrics_grid.addWidget(self.mem_total_title_label, 1, 0)
         self.mem_total_label = QLabel("0.0 GB")
-        self.mem_total_label.setStyleSheet("color: gray;")
         metrics_grid.addWidget(self.mem_total_label, 1, 1)
 
-        metrics_grid.addWidget(QLabel(tr("Swap / Pressure:")), 1, 2)
+        self.mem_swap_title_label = QLabel(tr("Swap / Pressure:"))
+        metrics_grid.addWidget(self.mem_swap_title_label, 1, 3)
         self.mem_swap_label = QLabel(tr("Normal"))
-        self.mem_swap_label.setStyleSheet("color: gray;")
-        metrics_grid.addWidget(self.mem_swap_label, 1, 3)
+        metrics_grid.addWidget(self.mem_swap_label, 1, 4)
 
         layout.addLayout(metrics_grid)
 
@@ -913,41 +961,50 @@ class SystemStatusPanel(QDialog):
         layout.setSpacing(6)
 
         net_grid = QGridLayout()
-        net_grid.setSpacing(4)
+        net_grid.setHorizontalSpacing(12)
+        net_grid.setVerticalSpacing(6)
+        net_grid.setColumnMinimumWidth(2, 16)
+        net_grid.setColumnStretch(1, 1)
+        net_grid.setColumnStretch(4, 1)
 
         # Interface
-        net_grid.addWidget(QLabel(tr("Interface:")), 0, 0)
+        self.net_interface_title_label = QLabel(tr("Interface:"))
+        net_grid.addWidget(self.net_interface_title_label, 0, 0)
         self.net_interface_label = QLabel("N/A")
         self.net_interface_label.setStyleSheet('font-weight: bold; font-family: "Menlo", "Monaco", "Consolas", monospace;')
         net_grid.addWidget(self.net_interface_label, 0, 1)
 
         # Battery / Hardware
-        net_grid.addWidget(QLabel(tr("Battery:")), 0, 2)
+        self.battery_title_label = QLabel(tr("Battery:"))
+        net_grid.addWidget(self.battery_title_label, 0, 3)
         self.battery_label = QLabel("N/A")
-        net_grid.addWidget(self.battery_label, 0, 3)
+        net_grid.addWidget(self.battery_label, 0, 4)
 
         # Live Rx
-        net_grid.addWidget(QLabel(tr("Download Rate:")), 1, 0)
+        self.net_rx_title_label = QLabel(tr("Download Rate:"))
+        net_grid.addWidget(self.net_rx_title_label, 1, 0)
         self.net_rx_label = QLabel("↓ 0 B/s")
-        self.net_rx_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: #34c759; font-weight: bold;')
         net_grid.addWidget(self.net_rx_label, 1, 1)
 
         # Live Tx
-        net_grid.addWidget(QLabel(tr("Upload Rate:")), 1, 2)
+        self.net_tx_title_label = QLabel(tr("Upload Rate:"))
+        net_grid.addWidget(self.net_tx_title_label, 1, 3)
         self.net_tx_label = QLabel("↑ 0 B/s")
-        self.net_tx_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: #007aff; font-weight: bold;')
-        net_grid.addWidget(self.net_tx_label, 1, 3)
+        net_grid.addWidget(self.net_tx_label, 1, 4)
 
         # GPU
-        net_grid.addWidget(QLabel(tr("GPU:")), 2, 0)
+        self.gpu_title_label = QLabel(tr("GPU:"))
+        net_grid.addWidget(self.gpu_title_label, 2, 0)
         self.gpu_label = QLabel("N/A")
+        self.gpu_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        self.gpu_label.setMinimumWidth(0)
         net_grid.addWidget(self.gpu_label, 2, 1)
 
         # Session Total
-        net_grid.addWidget(QLabel(tr("Session Transfer:")), 2, 2)
+        self.net_total_title_label = QLabel(tr("Session Transfer:"))
+        net_grid.addWidget(self.net_total_title_label, 2, 3)
         self.net_total_label = QLabel("↓ 0 B  ↑ 0 B")
-        self.net_total_label.setStyleSheet('font-family: "Menlo", "Monaco", "Consolas", monospace; color: gray;')
-        net_grid.addWidget(self.net_total_label, 2, 3)
+        net_grid.addWidget(self.net_total_label, 2, 4)
 
         layout.addLayout(net_grid)
         layout.addStretch()
@@ -964,8 +1021,8 @@ class SystemStatusPanel(QDialog):
 
         # Search bar
         search_layout = QHBoxLayout()
-        search_label = QLabel(tr("Filter:"))
-        search_layout.addWidget(search_label)
+        self.proc_filter_label = QLabel(tr("Filter:"))
+        search_layout.addWidget(self.proc_filter_label)
 
         self.proc_search_input = QLineEdit()
         self.proc_search_input.setPlaceholderText(tr("Search by name or PID..."))
@@ -1113,8 +1170,16 @@ class SystemStatusPanel(QDialog):
         if not isinstance(snap, StatusSnapshot):
             return
 
+        self.status_error_label.hide()
         self._history.append(snap)
+        self.cpu_chart.add_sample(max(0.0, min(100.0, snap.cpu.usage)))
+        self.mem_chart.add_sample(snap.memory.percent)
+        self._total_rx_bytes += snap.network.rx_bps
+        self._total_tx_bytes += snap.network.tx_bps
+        self._render_snapshot(snap)
 
+    def _render_snapshot(self, snap: StatusSnapshot) -> None:
+        """Render a snapshot onto widgets without mutating history, charts, or session totals."""
         # 1. CPU
         cpu_usage = max(0.0, min(100.0, snap.cpu.usage))
         cpu_int = int(round(cpu_usage))
@@ -1125,7 +1190,6 @@ class SystemStatusPanel(QDialog):
             self.cpu_model_label.setText(snap.cpu.model)
         if snap.cpu.cores > 0:
             self.cpu_cores_label.setText(tr("%1 Cores").replace("%1", str(snap.cpu.cores)))
-        self.cpu_chart.add_sample(cpu_usage)
 
         # 2. Memory
         mem_pct = snap.memory.percent
@@ -1161,8 +1225,7 @@ class SystemStatusPanel(QDialog):
                 f"padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; "
                 f"background-color: {bg_color}; color: white;"
             )
-        self.mem_swap_label.setText(snap.memory.pressure.title())
-        self.mem_chart.add_sample(mem_pct)
+        self.mem_swap_label.setText(text_disp)
 
         # 3. Disks
         self._update_disks(snap.disk)
@@ -1173,9 +1236,6 @@ class SystemStatusPanel(QDialog):
         tx_speed = format_rate_compact(snap.network.tx_bps)
         self.net_rx_label.setText(f"↓ {rx_speed}/s" if snap.network.available else tr("Unknown"))
         self.net_tx_label.setText(f"↑ {tx_speed}/s" if snap.network.available else tr("Unknown"))
-
-        self._total_rx_bytes += snap.network.rx_bps
-        self._total_tx_bytes += snap.network.tx_bps
         self.net_total_label.setText(
             f"↓ {format_bytes(self._total_rx_bytes)}  ↑ {format_bytes(self._total_tx_bytes)}"
         )
@@ -1272,7 +1332,7 @@ class SystemStatusPanel(QDialog):
                 pct_lbl = QLabel(f"{int(round(d.percent))}%")
                 pct_lbl.setFixedWidth(34)
                 pct_lbl.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-                pct_lbl.setStyleSheet("font-size: 10px; color: gray;")
+                pct_lbl.setStyleSheet(f"font-size: 10px; color: {ThemeManager.instance().tokens().secondary};")
                 bar_layout.addWidget(pct_lbl)
 
                 bar_container._pbar = pbar
@@ -1407,14 +1467,67 @@ class SystemStatusPanel(QDialog):
             """
         )
 
+    def _on_theme_changed(self, _theme: str) -> None:
+        self._apply_theme_colors()
+
+    def _apply_theme_colors(self) -> None:
+        """Apply theme-aware colors across SystemStatusPanel labels."""
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        rx_color = ensure_contrast("#30D158" if manager.is_dark() else "#28A745", tokens.window)
+        self.cpu_cores_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.mem_pressure_title_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.mem_total_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.mem_swap_label.setStyleSheet(f"color: {tokens.secondary};")
+        self.net_rx_label.setStyleSheet(
+            f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {rx_color}; font-weight: bold;'
+        )
+        self.net_tx_label.setStyleSheet(
+            f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {tokens.accent}; font-weight: bold;'
+        )
+        self.net_total_label.setStyleSheet(
+            f'font-family: "Menlo", "Monaco", "Consolas", monospace; color: {tokens.secondary};'
+        )
+        self.proc_scope_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.status_error_label.setStyleSheet(f"color: {tokens.danger}; font-size: 12px;")
+        for row in range(self.disk_table.rowCount()):
+            bar_container = self.disk_table.cellWidget(row, 4)
+            pct_lbl = getattr(bar_container, "_pct_lbl", None) if bar_container is not None else None
+            if pct_lbl is not None:
+                pct_lbl.setStyleSheet(f"font-size: 10px; color: {tokens.secondary};")
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
+            self._apply_theme_colors()
+        super().changeEvent(event)
+
+    def _on_status_error(self, message: str) -> None:
+        """Display scoped status monitor error without affecting other tool dialogs."""
+        logger.warning("SystemStatusPanel bridge error: %s", message)
+        self.status_error_label.setText(message)
+        self.status_error_label.show()
+
+    def _on_status_unavailable(self, message: str) -> None:
+        """Display scoped status monitor unavailability notice."""
+        logger.warning("SystemStatusPanel bridge unavailable: %s", message)
+        self.status_error_label.setText(message)
+        self.status_error_label.show()
+
     def _manual_refresh(self) -> None:
-        """Trigger an on-demand status snapshot via MoleBridge."""
-        # MoleBridge streaming handles periodic snapshots automatically.
-        logger.debug("Manual refresh clicked in SystemStatusPanel")
+        """Trigger an immediate status poll and sync any buffered bridge snapshot."""
+        logger.debug("Manual refresh triggered in SystemStatusPanel")
+        history = self._bridge.get_history()
+        if history and (not self._history or history[-1] is not self._history[-1]):
+            self.update_status(history[-1])
+        interval = getattr(self._bridge, "_status_interval_sec", 1.0)
+        if not isinstance(interval, (int, float)) or interval <= 0:
+            interval = 1.0
+        self._bridge.start_status_watch(interval)
 
     def retranslate_ui(self) -> None:
         """Update all user-facing strings on language switch."""
         self.setWindowTitle(tr("System Status"))
+        self.header_title.setText(tr("System Monitor"))
         if hasattr(self, "btn_activity_monitor"):
             self.btn_activity_monitor.setText(tr("Activity Monitor"))
             self.btn_activity_monitor.setToolTip(tr("Open macOS Activity Monitor for system process management"))
@@ -1424,6 +1537,18 @@ class SystemStatusPanel(QDialog):
         self.mem_section.setTitle(tr("Memory (RAM)"))
         self.disk_section.setTitle(tr("Storage Volumes"))
         self.net_section.setTitle(tr("Network & Hardware"))
+
+        self.mem_pressure_title_label.setText(tr("Pressure:"))
+        self.mem_used_title_label.setText(tr("Used:"))
+        self.mem_free_title_label.setText(tr("Free:"))
+        self.mem_total_title_label.setText(tr("Total:"))
+        self.mem_swap_title_label.setText(tr("Swap / Pressure:"))
+        self.net_interface_title_label.setText(tr("Interface:"))
+        self.battery_title_label.setText(tr("Battery:"))
+        self.net_rx_title_label.setText(tr("Download Rate:"))
+        self.net_tx_title_label.setText(tr("Upload Rate:"))
+        self.gpu_title_label.setText(tr("GPU:"))
+        self.net_total_title_label.setText(tr("Session Transfer:"))
 
         self.disk_table.setHorizontalHeaderLabels([
             tr("Mount Point"),
@@ -1440,6 +1565,7 @@ class SystemStatusPanel(QDialog):
 
         if hasattr(self, "apps_section"):
             self.apps_section.setTitle(tr("Running Applications"))
+            self.apps_filter_label.setText(tr("Filter:"))
             self.apps_search_input.setPlaceholderText(tr("Search by name, PID, or bundle ID…"))
             self.apps_table.setHorizontalHeaderLabels([
                 "",
@@ -1449,10 +1575,13 @@ class SystemStatusPanel(QDialog):
                 tr("Launch Time"),
                 tr("Bundle ID"),
             ])
+            if self._last_apps:
+                self._populate_running_apps_table(self._last_apps)
 
         # Top processes card (available in both sandbox and non-sandbox modes)
         if hasattr(self, "proc_section"):
             self.proc_section.setTitle(tr("Top Processes"))
+            self.proc_filter_label.setText(tr("Filter:"))
             self.proc_search_input.setPlaceholderText(tr("Search by name or PID..."))
             if hasattr(self, "proc_scope_label"):
                 self.proc_scope_label.setText(tr("Current user processes (App Sandbox)"))
@@ -1463,6 +1592,14 @@ class SystemStatusPanel(QDialog):
                 tr("Memory (MB)"),
             ])
 
+        if self._history:
+            self._render_snapshot(self._history[-1])
+        else:
+            self.cpu_model_label.setText(tr("Detecting..."))
+            self.cpu_cores_label.setText(tr("%1 Cores").replace("%1", "0"))
+            self.mem_pressure_label.setText(tr("Normal"))
+            self.mem_swap_label.setText(tr("Normal"))
+
     def _cleanup_on_close(self) -> None:
         """Safely disconnect bridge signals, stop apps worker, and release retained snapshots."""
         # Stop sandbox running apps worker thread safely
@@ -1471,11 +1608,26 @@ class SystemStatusPanel(QDialog):
             self._apps_worker = None
             safe_qthread_cleanup(worker, wait_ms=1000)
 
-        try:
-            self._bridge.status_updated.disconnect(self.update_status)
-        except (RuntimeError, TypeError):
-            pass
+        if self._theme_connected:
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except (RuntimeError, TypeError):
+                pass
+            self._theme_connected = False
+
+        if self._bridge_connected:
+            for sig, slot in (
+                (self._bridge.status_updated, self.update_status),
+                (self._bridge.status_error, self._on_status_error),
+                (self._bridge.status_unavailable, self._on_status_unavailable),
+            ):
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+            self._bridge_connected = False
         self._history.clear()
+        self._last_apps.clear()
 
     def done(self, result: int) -> None:
         self._cleanup_on_close()

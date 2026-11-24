@@ -63,9 +63,20 @@ class AtbSysBridge(QObject):
     uninstall_apps_loaded = Signal(list)  # list[AppInfo]
     uninstall_preview_ready = Signal(object)  # UninstallPreview
     uninstall_progress = Signal(str, int, int)  # app_name, done, total
+    uninstall_result_ready = Signal(object)  # {"app_name": str, "freed_bytes": int, "success": bool, "errors": list[str]}
     uninstall_completed = Signal(str, object, bool)  # app_name, freed_bytes, success (object avoids 32-bit int overflow)
 
-    # Error & availability signals
+    # Scoped subsystem error & availability signals
+    analyze_error = Signal(str)
+    analyze_unavailable = Signal(str)
+    clean_error = Signal(str)
+    clean_unavailable = Signal(str)
+    uninstall_error = Signal(str)
+    uninstall_unavailable = Signal(str)
+    status_error = Signal(str)
+    status_unavailable = Signal(str)
+
+    # Legacy shared error & availability signals (kept for backward compatibility)
     error_occurred = Signal(str)
     bridge_unavailable = Signal(str)
     bridge_built = Signal(str)  # binary_path
@@ -204,6 +215,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.status_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -305,6 +317,8 @@ class AtbSysBridge(QObject):
                     "AtbSysBridge", "atbsys status restart failed; binary unavailable."
                 )
                 logger.error(msg)
+                self.status_error.emit(msg)
+                self.status_unavailable.emit(msg)
                 self.error_occurred.emit(msg)
                 self.bridge_unavailable.emit(msg)
         else:
@@ -314,15 +328,24 @@ class AtbSysBridge(QObject):
                 "atbsys status monitor stopped after %1 crashes.",
             ).replace("%1", str(self._max_crash_retries))
             logger.error(msg)
+            self.status_error.emit(msg)
+            self.status_unavailable.emit(msg)
             self.error_occurred.emit(msg)
             self.bridge_unavailable.emit(msg)
 
     def _on_status_error(self, error: QProcess.ProcessError) -> None:
         """Handle status process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
+            proc = self._status_process
+            self._status_process = None
+            if proc is not None:
+                proc.deleteLater()
+            self._status_buffer = ""
             self._status_watch_requested = False
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys process failed to start.")
             logger.error(msg)
+            self.status_error.emit(msg)
+            self.status_unavailable.emit(msg)
             self.error_occurred.emit(msg)
             self.bridge_unavailable.emit(msg)
 
@@ -358,6 +381,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.analyze_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -411,6 +435,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Disk analysis failed with exit code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
+            self.analyze_error.emit(msg)
             self.error_occurred.emit(msg)
             self._analyze_buffer = ""
             return
@@ -423,8 +448,14 @@ class AtbSysBridge(QObject):
     def _on_analyze_error(self, error: QProcess.ProcessError) -> None:
         """Handle analyze process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
+            proc = self._analyze_process
+            self._analyze_process = None
+            if proc is not None:
+                proc.deleteLater()
+            self._analyze_buffer = ""
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys analyze failed to start.")
             logger.error(msg)
+            self.analyze_error.emit(msg)
             self.error_occurred.emit(msg)
 
     def _handle_analyze_output(self, output: str) -> None:
@@ -436,6 +467,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Failed to parse analyze JSON: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
+            self.analyze_error.emit(msg)
             self.error_occurred.emit(msg)
             return
 
@@ -701,6 +733,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.clean_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -733,6 +766,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.clean_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -741,7 +775,9 @@ class AtbSysBridge(QObject):
             return False
 
         if not self._clean_plan_id:
-            self.error_occurred.emit(tr("Scan again before continuing."))
+            msg = tr("Scan again before continuing.")
+            self.clean_error.emit(msg)
+            self.error_occurred.emit(msg)
             return False
 
         self._clean_is_scan = False
@@ -809,6 +845,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Clean operation failed with code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
+            self.clean_error.emit(msg)
             self.error_occurred.emit(msg)
             self._clean_buffer = ""
             return
@@ -825,8 +862,14 @@ class AtbSysBridge(QObject):
     def _on_clean_error(self, error: QProcess.ProcessError) -> None:
         """Handle clean process start errors."""
         if error == QProcess.ProcessError.FailedToStart:
+            proc = self._clean_process
+            self._clean_process = None
+            if proc is not None:
+                proc.deleteLater()
+            self._clean_buffer = ""
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys clean failed to start.")
             logger.error(msg)
+            self.clean_error.emit(msg)
             self.error_occurred.emit(msg)
 
     def _handle_clean_scan_output(self, output: str) -> None:
@@ -838,6 +881,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Failed to parse clean scan output: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
+            self.clean_error.emit(msg)
             self.error_occurred.emit(msg)
             return
 
@@ -878,6 +922,7 @@ class AtbSysBridge(QObject):
                     tr("Cleanup was incomplete: %1").replace("%1", "\n".join(res.errors))
                     if res.errors else tr("Cleanup was incomplete. Scan again before retrying.")
                 )
+                self.clean_error.emit(msg)
                 self.error_occurred.emit(msg)
             else:
                 self.clean_completed.emit(res.freed_bytes)
@@ -893,6 +938,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.uninstall_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -925,6 +971,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.uninstall_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -957,6 +1004,7 @@ class AtbSysBridge(QObject):
         bin_path = self.get_binary_path()
         if not bin_path:
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys binary is unavailable or not found.")
+            self.uninstall_unavailable.emit(msg)
             self.bridge_unavailable.emit(msg)
             return False
 
@@ -965,7 +1013,9 @@ class AtbSysBridge(QObject):
             return False
 
         if preview is None or not preview.plan_id:
-            self.error_occurred.emit(tr("Scan again before continuing."))
+            msg = tr("Scan again before continuing.")
+            self.uninstall_error.emit(msg)
+            self.error_occurred.emit(msg)
             return False
 
         self._uninstall_action = "execute"
@@ -1039,6 +1089,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Uninstall operation failed with exit code %1."
             ).replace("%1", str(exit_code))
             logger.error(msg)
+            self.uninstall_error.emit(msg)
             self.error_occurred.emit(msg)
             self._uninstall_buffer = ""
             return
@@ -1057,8 +1108,14 @@ class AtbSysBridge(QObject):
     def _on_uninstall_error(self, error: QProcess.ProcessError) -> None:
         """Handle uninstall process spawn errors."""
         if error == QProcess.ProcessError.FailedToStart:
+            proc = self._uninstall_process
+            self._uninstall_process = None
+            if proc is not None:
+                proc.deleteLater()
+            self._uninstall_buffer = ""
             msg = QCoreApplication.translate("AtbSysBridge", "atbsys uninstall failed to start.")
             logger.error(msg)
+            self.uninstall_error.emit(msg)
             self.error_occurred.emit(msg)
 
     def _handle_uninstall_list_output(self, output: str) -> None:
@@ -1070,6 +1127,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Failed to parse app list JSON: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
+            self.uninstall_error.emit(msg)
             self.error_occurred.emit(msg)
             return
 
@@ -1093,6 +1151,7 @@ class AtbSysBridge(QObject):
                 "AtbSysBridge", "Failed to parse uninstall preview: %1"
             ).replace("%1", str(exc))
             logger.error(msg)
+            self.uninstall_error.emit(msg)
             self.error_occurred.emit(msg)
             return
 
@@ -1120,8 +1179,20 @@ class AtbSysBridge(QObject):
             app_name = str(payload.get("app_name", self._uninstall_target))
             freed_bytes = int(payload.get("freed_bytes", 0))
             success = bool(payload.get("success", False))
-            if payload.get("errors"):
-                self.error_occurred.emit(tr("Uninstallation was incomplete: %1").replace("%1", "\n".join(str(error) for error in payload["errors"])))
+            raw_errors = payload.get("errors") or []
+            errors = (
+                [str(error) for error in raw_errors]
+                if isinstance(raw_errors, (list, tuple))
+                else [str(raw_errors)]
+            )
+            self.uninstall_result_ready.emit(
+                {
+                    "app_name": app_name,
+                    "freed_bytes": freed_bytes,
+                    "success": success,
+                    "errors": errors,
+                }
+            )
             self.uninstall_completed.emit(app_name, freed_bytes, success)
 
     # -------------------------------------------------------------------------

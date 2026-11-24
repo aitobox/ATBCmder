@@ -517,7 +517,11 @@ def _cleanup_main_windows(_mock_qmessagebox):
             bridge.stop_all()
             for sig in [
                 bridge.status_updated,
+                bridge.status_error,
+                bridge.status_unavailable,
                 bridge.analyze_ready,
+                bridge.analyze_error,
+                bridge.analyze_unavailable,
                 bridge.recent_items,
                 bridge.recent_removed,
                 bridge.recent_progress,
@@ -528,10 +532,15 @@ def _cleanup_main_windows(_mock_qmessagebox):
                 bridge.clean_progress,
                 bridge.clean_result_ready,
                 bridge.clean_completed,
+                bridge.clean_error,
+                bridge.clean_unavailable,
                 bridge.uninstall_apps_loaded,
                 bridge.uninstall_preview_ready,
                 bridge.uninstall_progress,
+                bridge.uninstall_result_ready,
                 bridge.uninstall_completed,
+                bridge.uninstall_error,
+                bridge.uninstall_unavailable,
                 bridge.error_occurred,
                 bridge.bridge_unavailable,
                 bridge.bridge_built,
@@ -598,7 +607,6 @@ def _cleanup_main_windows(_mock_qmessagebox):
 def _mock_qfileiconprovider(monkeypatch):
     """Prevent QFileIconProvider from hanging on headless macOS runners."""
     from PySide6.QtWidgets import QFileIconProvider
-    from PySide6.QtGui import QIcon
     def dummy_icon(*args, **kwargs):
         from PySide6.QtWidgets import QApplication, QStyle
         app = QApplication.instance()

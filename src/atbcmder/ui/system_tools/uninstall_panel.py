@@ -14,7 +14,7 @@ import stat
 import time
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QColor, QFont, QIcon
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
 from atbcmder.core.i18n import tr
+from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.platform.macos import open_full_disk_access_settings, send_to_trash
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
@@ -130,8 +131,13 @@ class UninstallPanel(QDialog):
         self._app_trashed: bool = False
         self._starting_remnant_cleanup: bool = False
         self._bridge_connected: bool = False
+        self._theme_connected: bool = False
+        self._pending_completed_ack: tuple[str, int, bool] | None = None
 
         self._init_ui()
+        self._apply_theme_colors()
+        ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+        self._theme_connected = True
         self._connect_bridge()
 
         if auto_load:
@@ -164,10 +170,6 @@ class UninstallPanel(QDialog):
         # App Sandbox / Full Disk Access Guidance Banner
         self.fda_banner = QFrame(self)
         self.fda_banner.setFrameShape(QFrame.Shape.StyledPanel)
-        self.fda_banner.setStyleSheet(
-            "QFrame { background-color: #fef7e0; border: 1px solid #f9ab00; border-radius: 6px; }"
-            "QLabel { color: #3c4043; font-size: 12px; }"
-        )
         fda_layout = QHBoxLayout(self.fda_banner)
         fda_layout.setContentsMargins(10, 6, 10, 6)
         fda_layout.setSpacing(8)
@@ -206,9 +208,8 @@ class UninstallPanel(QDialog):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(6)
 
-        left_header = remember_translation(QLabel(tr("Installed Applications"), left_widget), 'Installed Applications')
-        left_header.setStyleSheet("font-weight: bold; color: #444;")
-        left_layout.addWidget(left_header)
+        self.left_header = remember_translation(QLabel(tr("Installed Applications"), left_widget), 'Installed Applications')
+        left_layout.addWidget(self.left_header)
 
         self.app_table = QTableWidget(left_widget)
         self.app_table.setColumnCount(4)
@@ -245,9 +246,8 @@ class UninstallPanel(QDialog):
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(8)
 
-        right_header = remember_translation(QLabel(tr("Application Details & Leftovers"), right_widget), 'Application Details & Leftovers')
-        right_header.setStyleSheet("font-weight: bold; color: #444;")
-        right_layout.addWidget(right_header)
+        self.right_header = remember_translation(QLabel(tr("Application Details & Leftovers"), right_widget), 'Application Details & Leftovers')
+        right_layout.addWidget(self.right_header)
 
         # Details card
         info_card = QFrame(right_widget)
@@ -264,24 +264,20 @@ class UninstallPanel(QDialog):
         info_layout.addWidget(self.detail_name_label)
 
         self.detail_bundle_label = QLabel("", info_card)
-        self.detail_bundle_label.setStyleSheet("color: #666; font-size: 11px;")
         info_layout.addWidget(self.detail_bundle_label)
 
         self.detail_path_label = QLabel("", info_card)
-        self.detail_path_label.setStyleSheet("color: #888; font-size: 11px;")
         self.detail_path_label.setWordWrap(True)
         info_layout.addWidget(self.detail_path_label)
 
         self.total_footprint_label = QLabel("", info_card)
-        self.total_footprint_label.setStyleSheet("font-weight: bold; color: #0a84ff; margin-top: 4px;")
         info_layout.addWidget(self.total_footprint_label)
 
         right_layout.addWidget(info_card)
 
         # Remnants table
-        remnants_title = remember_translation(QLabel(tr("Discovered Remnant Files:"), right_widget), 'Discovered Remnant Files:')
-        remnants_title.setStyleSheet("font-weight: 500; font-size: 11px; color: #555;")
-        right_layout.addWidget(remnants_title)
+        self.remnants_title = remember_translation(QLabel(tr("Discovered Remnant Files:"), right_widget), 'Discovered Remnant Files:')
+        right_layout.addWidget(self.remnants_title)
 
         self.remnants_table = QTableWidget(right_widget)
         self.remnants_table.setColumnCount(3)
@@ -318,7 +314,6 @@ class UninstallPanel(QDialog):
         prog_layout.setSpacing(4)
 
         self.step_label = remember_translation(QLabel(tr("Ready"), self), 'Ready')
-        self.step_label.setStyleSheet("font-weight: 500; color: #444;")
         prog_layout.addWidget(self.step_label)
 
         self.progress_bar = QProgressBar(self)
@@ -335,7 +330,6 @@ class UninstallPanel(QDialog):
         bottom_bar.setSpacing(8)
 
         self.app_count_label = QLabel("", self)
-        self.app_count_label.setStyleSheet("color: #666; font-size: 11px;")
         bottom_bar.addWidget(self.app_count_label)
 
         bottom_bar.addStretch(1)
@@ -347,7 +341,7 @@ class UninstallPanel(QDialog):
 
         self.delete_button = remember_translation(QPushButton(tr("Delete App & Remnants"), self), 'Delete App & Remnants')
         self.delete_button.setEnabled(False)
-        self.delete_button.setStyleSheet("background-color: #d32f2f; color: white; font-weight: bold;")
+        self.delete_button.setStyleSheet("background-color: #C62828; color: #FFFFFF; font-weight: bold;")
         self.delete_button.clicked.connect(self._on_delete_full_clicked)
         bottom_bar.addWidget(self.delete_button)
 
@@ -357,14 +351,65 @@ class UninstallPanel(QDialog):
 
         main_layout.addLayout(bottom_bar)
 
+    def _on_theme_changed(self, _theme: str) -> None:
+        self._apply_theme_colors()
+
+    def _apply_theme_colors(self) -> None:
+        """Apply theme-aware tokens across UninstallPanel labels, banners, and table cells."""
+        manager = ThemeManager.instance()
+        tokens = manager.tokens()
+        is_dark = manager.is_dark()
+        if is_dark:
+            self.fda_banner.setStyleSheet(
+                "QFrame { background-color: #332B14; border: 1px solid #D99B00; border-radius: 6px; }"
+                f"QLabel {{ color: {tokens.text}; font-size: 12px; }}"
+            )
+        else:
+            self.fda_banner.setStyleSheet(
+                "QFrame { background-color: #FEF7E0; border: 1px solid #F9AB00; border-radius: 6px; }"
+                "QLabel { color: #3C4043; font-size: 12px; }"
+            )
+        self.left_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
+        self.right_header.setStyleSheet(f"font-weight: bold; color: {tokens.text};")
+        self.detail_bundle_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.detail_path_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+        self.total_footprint_label.setStyleSheet(f"font-weight: bold; color: {tokens.accent}; margin-top: 4px;")
+        self.remnants_title.setStyleSheet(f"font-weight: 500; font-size: 11px; color: {tokens.secondary};")
+        self.step_label.setStyleSheet(f"font-weight: 500; color: {tokens.text};")
+        self.app_count_label.setStyleSheet(f"color: {tokens.secondary}; font-size: 11px;")
+
+        sec_color = QColor(tokens.secondary)
+        app_blocked = self.app_table.signalsBlocked()
+        self.app_table.blockSignals(True)
+        for row in range(self.app_table.rowCount()):
+            for col in (1, 3):
+                item = self.app_table.item(row, col)
+                if item is not None:
+                    item.setForeground(sec_color)
+        self.app_table.blockSignals(app_blocked)
+
+        rem_blocked = self.remnants_table.signalsBlocked()
+        self.remnants_table.blockSignals(True)
+        for row in range(self.remnants_table.rowCount()):
+            cat_item = self.remnants_table.item(row, 1)
+            if cat_item is not None:
+                cat_item.setForeground(sec_color)
+        self.remnants_table.blockSignals(rem_blocked)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
+            self._apply_theme_colors()
+        super().changeEvent(event)
+
     def _connect_bridge(self) -> None:
         bridge = AtbSysBridge.instance()
         bridge.uninstall_apps_loaded.connect(self._on_apps_loaded)
         bridge.uninstall_preview_ready.connect(self._on_preview_ready)
         bridge.uninstall_progress.connect(self._on_uninstall_progress)
-        bridge.uninstall_completed.connect(self._on_uninstall_completed)
-        bridge.error_occurred.connect(self._on_bridge_error)
-        bridge.bridge_unavailable.connect(self._on_bridge_unavailable)
+        bridge.uninstall_result_ready.connect(self._on_uninstall_result_ready)
+        bridge.uninstall_completed.connect(self._on_uninstall_completed_signal)
+        bridge.uninstall_error.connect(self._on_bridge_error)
+        bridge.uninstall_unavailable.connect(self._on_bridge_unavailable)
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
@@ -372,15 +417,22 @@ class UninstallPanel(QDialog):
             AtbSysBridge.instance().cancel_uninstall()
         except Exception:
             pass
+        if self._theme_connected:
+            try:
+                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
+            except Exception:
+                pass
+            self._theme_connected = False
         if self._bridge_connected:
             try:
                 bridge = AtbSysBridge.instance()
                 bridge.uninstall_apps_loaded.disconnect(self._on_apps_loaded)
                 bridge.uninstall_preview_ready.disconnect(self._on_preview_ready)
                 bridge.uninstall_progress.disconnect(self._on_uninstall_progress)
-                bridge.uninstall_completed.disconnect(self._on_uninstall_completed)
-                bridge.error_occurred.disconnect(self._on_bridge_error)
-                bridge.bridge_unavailable.disconnect(self._on_bridge_unavailable)
+                bridge.uninstall_result_ready.disconnect(self._on_uninstall_result_ready)
+                bridge.uninstall_completed.disconnect(self._on_uninstall_completed_signal)
+                bridge.uninstall_error.disconnect(self._on_bridge_error)
+                bridge.uninstall_unavailable.disconnect(self._on_bridge_unavailable)
             except Exception:
                 pass
             self._bridge_connected = False
@@ -440,8 +492,9 @@ class UninstallPanel(QDialog):
             self.app_table.setItem(row, 0, name_item)
 
             # Column 1: Version (natural semver sorting)
+            sec_color = QColor(ThemeManager.instance().tokens().secondary)
             ver_item = VersionTableWidgetItem(app.version or "-")
-            ver_item.setForeground(QColor("#666"))
+            ver_item.setForeground(sec_color)
             self.app_table.setItem(row, 1, ver_item)
 
             # Column 2: Size (numeric sorting by raw bytes)
@@ -453,7 +506,7 @@ class UninstallPanel(QDialog):
             # Column 3: Install date (ISO YYYY-MM-DD, sorts lexicographically)
             date_text = app.install_date if app.install_date else "-"
             date_item = DateTableWidgetItem(date_text)
-            date_item.setForeground(QColor("#555"))
+            date_item.setForeground(sec_color)
             date_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
             self.app_table.setItem(row, 3, date_item)
 
@@ -487,6 +540,8 @@ class UninstallPanel(QDialog):
     # -------------------------------------------------------------------------
 
     def _on_app_selection_changed(self) -> None:
+        if self._is_uninstalling:
+            return
         selected_rows = self.app_table.selectedItems()
         if not selected_rows:
             self._selected_app = None
@@ -526,7 +581,7 @@ class UninstallPanel(QDialog):
         bridge.run_uninstall_preview(target)
 
     def _on_preview_ready(self, preview: UninstallPreview) -> None:
-        if not self._selected_app:
+        if self._is_uninstalling or not self._selected_app:
             return
 
         target_match = False
@@ -585,7 +640,7 @@ class UninstallPanel(QDialog):
             cat_item = QTableWidgetItem(tr(remnant.category))  # i18n: dynamic
             if not remnant.selected:
                 cat_item.setText(tr("Kept") + " — " + cat_item.text())
-            cat_item.setForeground(QColor("#555"))
+            cat_item.setForeground(QColor(ThemeManager.instance().tokens().secondary))
             self.remnants_table.setItem(row, 1, cat_item)
 
             size_item = NumericTableWidgetItem(remnant.human_size)
@@ -697,9 +752,12 @@ class UninstallPanel(QDialog):
         self._is_uninstalling = True
         self._is_remnants_only = remnants_only
         self._app_trashed = False
+        self._pending_completed_ack = None
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
         self.refresh_button.setEnabled(False)
+        self.app_table.setEnabled(False)
+        self.search_edit.setEnabled(False)
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.step_label.setText(tr("Starting uninstallation of %1...").replace("%1", app.name))
@@ -741,6 +799,8 @@ class UninstallPanel(QDialog):
         if not ok:
             self._is_uninstalling = False
             self.refresh_button.setEnabled(True)
+            self.app_table.setEnabled(True)
+            self.search_edit.setEnabled(True)
             self.delete_button.setEnabled(True)
             self.remnants_only_button.setEnabled(True)
             self.step_label.setText(tr("Failed to start uninstallation."))
@@ -755,7 +815,13 @@ class UninstallPanel(QDialog):
                 ).replace("%3", str(total))
             )
 
-    def _on_app_trashed_remnants_failed(self, app_name: str, freed_bytes: int, plan_consumed: bool) -> None:
+    def _on_app_trashed_remnants_failed(
+        self,
+        app_name: str,
+        freed_bytes: int,
+        plan_consumed: bool,
+        errors: list[str] | None = None,
+    ) -> None:
         """Report partial success: the app is in the Trash but its remnants were not removed."""
         if not self._app_trashed:
             return
@@ -764,6 +830,8 @@ class UninstallPanel(QDialog):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.refresh_button.setEnabled(True)
+        self.app_table.setEnabled(True)
+        self.search_edit.setEnabled(True)
         self.delete_button.setEnabled(False)
         self._record_audit(app_name, freed_bytes, success=False)
         self._is_remnants_only = False
@@ -785,23 +853,60 @@ class UninstallPanel(QDialog):
                 "Scan again to remove them."
             ).replace("%1", app_name)
         self.step_label.setText(msg)
-        QMessageBox.warning(self, tr("Uninstall Partially Completed"), msg)
+        error_list = [str(err) for err in (errors or []) if str(err)]
+        warning_msg = f"{msg}\n\n" + "\n".join(error_list) if error_list else msg
+        QMessageBox.warning(self, tr("Uninstall Partially Completed"), warning_msg)
 
-    def _on_uninstall_completed(self, app_name: str, freed_bytes: int, success: bool) -> None:
-        if not success and self._app_trashed:
-            self._on_app_trashed_remnants_failed(app_name, freed_bytes, plan_consumed=True)
+    def _on_uninstall_result_ready(self, result: object) -> None:
+        """Handle structured uninstall completion details without duplicate audit or popups."""
+        if not isinstance(result, dict):
+            return
+        app_name = str(result.get("app_name", ""))
+        freed_bytes = int(result.get("freed_bytes", 0))
+        success = bool(result.get("success", False))
+        raw_errors = result.get("errors") or []
+        errors = (
+            [str(err) for err in raw_errors if str(err)]
+            if isinstance(raw_errors, (list, tuple))
+            else [str(raw_errors)]
+        )
+        self._pending_completed_ack = (app_name, freed_bytes, success)
+        self._on_uninstall_completed(app_name, freed_bytes, success, errors=errors)
+
+    def _on_uninstall_completed_signal(self, app_name: str, freed_bytes: int, success: bool) -> None:
+        """Handle legacy 3-arg uninstall_completed if not already handled by uninstall_result_ready."""
+        if self._pending_completed_ack == (app_name, freed_bytes, success):
+            self._pending_completed_ack = None
+            return
+        self._pending_completed_ack = None
+        self._on_uninstall_completed(app_name, freed_bytes, success)
+
+    def _on_uninstall_completed(
+        self,
+        app_name: str,
+        freed_bytes: int,
+        success: bool,
+        errors: list[str] | None = None,
+    ) -> None:
+        error_list = [str(err) for err in (errors or []) if str(err)]
+        effective_success = bool(success) and not error_list
+        if not effective_success and self._app_trashed:
+            self._on_app_trashed_remnants_failed(
+                app_name, freed_bytes, plan_consumed=True, errors=error_list
+            )
             return
         self._app_trashed = False
         self._is_uninstalling = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
         self.refresh_button.setEnabled(True)
+        self.app_table.setEnabled(True)
+        self.search_edit.setEnabled(True)
         self.delete_button.setEnabled(False)
         self.remnants_only_button.setEnabled(False)
-        self._record_audit(app_name, freed_bytes, success)
+        self._record_audit(app_name, freed_bytes, effective_success)
 
-
-        if success:
+        if effective_success:
             freed_str = format_bytes(freed_bytes)
             if self._is_remnants_only:
                 self.step_label.setText(
@@ -843,10 +948,14 @@ class UninstallPanel(QDialog):
             if self._current_preview:
                 self._current_preview.plan_id = ""
             self.step_label.setText(tr("Uninstallation of %1 encountered an error.").replace("%1", app_name))
+            warning_msg = tr("Uninstallation of '%1' could not be completed.").replace("%1", app_name)
+            if error_list:
+                details = tr("Uninstallation was incomplete: %1").replace("%1", "\n".join(error_list))
+                warning_msg = f"{warning_msg}\n\n{details}"
             QMessageBox.warning(
                 self,
                 tr("Uninstall Failed"),
-                tr("Uninstallation of '%1' could not be completed.").replace("%1", app_name),
+                warning_msg,
             )
 
     def _record_audit(self, app_name: str, freed_bytes: int, success: bool) -> None:
@@ -880,14 +989,18 @@ class UninstallPanel(QDialog):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.refresh_button.setEnabled(True)
+        self.app_table.setEnabled(True)
+        self.search_edit.setEnabled(True)
         if self._current_preview:
             self.delete_button.setEnabled(bool(self._current_preview.plan_id))
             self.remnants_only_button.setEnabled(bool(self._current_preview.plan_id) and any(r.selected for r in self._current_preview.remnants))
         self.step_label.setText(tr("Error: %1").replace("%1", message))
 
-    def _on_bridge_unavailable(self) -> None:
+    def _on_bridge_unavailable(self, _msg: str = "") -> None:
         self._is_uninstalling = False
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.refresh_button.setEnabled(True)
+        self.app_table.setEnabled(True)
+        self.search_edit.setEnabled(True)
         self.step_label.setText(tr("ATBSys bridge executable is unavailable."))

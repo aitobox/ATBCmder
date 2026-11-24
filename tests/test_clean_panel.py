@@ -1,7 +1,6 @@
 """Tests for CleanPanel two-stage system cleaner, execution gating, and AtbSysBridge integration."""
 
 from unittest.mock import MagicMock, patch
-import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox
 
@@ -222,7 +221,7 @@ def test_clean_panel_error_resets_progress(qapp):
     panel.progress_bar.setValue(50)
 
     bridge = AtbSysBridge.instance()
-    bridge.error_occurred.emit("Test disk error")
+    bridge.clean_error.emit("Test disk error")
 
     assert panel.progress_bar.maximum() == 100
     assert panel.progress_bar.value() == 0
@@ -399,7 +398,6 @@ def test_clean_panel_default_group_by_category(qapp, tmp_path):
 
 def test_clean_panel_group_bytes_excludes_unknown_items(qapp, tmp_path):
     """Verify group size sums calculated items and excludes unknown items."""
-    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
     from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
     from atbcmder.core.i18n import tr
 
@@ -569,8 +567,8 @@ def test_clean_panel_execution_failure_retains_tree_and_shows_error(qapp, tmp_pa
         status="failed",
     )
 
-    # Emit error_occurred then clean_result_ready (the exact sequence bridge emits)
-    bridge.error_occurred.emit(err_msg)
+    # Emit clean_error then clean_result_ready (the exact sequence bridge emits)
+    bridge.clean_error.emit(err_msg)
     bridge.clean_result_ready.emit(result)
 
     # 1. View must NOT be cleared!
@@ -594,7 +592,6 @@ def test_clean_panel_execution_failure_retains_tree_and_shows_error(qapp, tmp_pa
 def test_clean_panel_reveal_in_finder(qapp, tmp_path):
     """Verify Reveal in Finder button enables on leaf path selection and reveals in Finder."""
     from unittest.mock import patch
-    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
     from atbcmder.core.atbsys.schemas import CleanScanResult, CleanItem
     from atbcmder.core.i18n import tr
 
@@ -770,7 +767,6 @@ def test_clean_panel_sandbox_known_sizes_and_running_states(qapp, tmp_path, monk
     """Verify that in sandbox mode items with size_known=True display accurate sizes and Ready status."""
     from atbcmder.core.atbsys.schemas import CleanCategory, CleanItem, CleanScanResult
     from atbcmder.core.i18n import tr
-    from atbcmder.ui.system_tools.application_clean_view import ApplicationCleanView
 
     monkeypatch.setenv("APP_SANDBOX_CONTAINER_ID", "com.aitobox.atbcmder")
 

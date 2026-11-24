@@ -68,6 +68,8 @@ class QueueViewerDialog(QDialog):
         self.tab_widget = QTabWidget(self)
         self._tab_lists: list[QListWidget] = []
         self._empty_states: list[EmptyStateWidget] = []
+        self._cancel_btns: list[QPushButton] = []
+        self._clear_btns: list[QPushButton] = []
 
         for i in range(3):
             tab = QWidget()
@@ -92,8 +94,10 @@ class QueueViewerDialog(QDialog):
             btn_row = QHBoxLayout()
             cancel_btn = QPushButton(tr("Cancel Task"), tab)
             cancel_btn.clicked.connect(lambda checked, idx=i: self._on_cancel(idx))
+            self._cancel_btns.append(cancel_btn)
             clear_btn = QPushButton(tr("Clear Completed"), tab)
             clear_btn.clicked.connect(lambda checked, idx=i: self._on_clear(idx))
+            self._clear_btns.append(clear_btn)
             btn_row.addStretch()
             btn_row.addWidget(cancel_btn)
             btn_row.addWidget(clear_btn)
@@ -106,14 +110,14 @@ class QueueViewerDialog(QDialog):
         # macOS standard button bar
         bottom_bar = QHBoxLayout()
         bottom_bar.setContentsMargins(0, 4, 0, 0)
-        close_btn = QPushButton(tr("Close"), self)
-        close_btn.clicked.connect(self.accept)
+        self.close_btn = QPushButton(tr("Close"), self)
+        self.close_btn.clicked.connect(self.accept)
         bottom_bar.addStretch()
-        bottom_bar.addWidget(close_btn)
+        bottom_bar.addWidget(self.close_btn)
         layout.addLayout(bottom_bar)
 
     def _refresh(self) -> None:
-        """Refresh the task lists from the queue manager."""
+        """Refresh the task lists from the queue manager in-place, preserving selection and scroll."""
         is_dark = False
         try:
             from atbcmder.core.theme_manager import ThemeManager
@@ -121,31 +125,61 @@ class QueueViewerDialog(QDialog):
         except Exception:
             pass
         status_colors = _STATUS_COLORS_DARK if is_dark else _STATUS_COLORS_LIGHT
+        status_map = {
+            STATUS_QUEUED: tr("QUEUED"),
+            STATUS_RUNNING: tr("RUNNING"),
+            STATUS_COMPLETED: tr("COMPLETED"),
+            STATUS_FAILED: tr("FAILED"),
+            STATUS_CANCELLED: tr("CANCELLED"),
+        }
 
         for i, q in enumerate(self._mgr.queues):
             lst = self._tab_lists[i]
             empty = self._empty_states[i]
-            lst.clear()
-            for task in q.tasks:
-                status_map = {
-                    STATUS_QUEUED: tr("QUEUED"),
-                    STATUS_RUNNING: tr("RUNNING"),
-                    STATUS_COMPLETED: tr("COMPLETED"),
-                    STATUS_FAILED: tr("FAILED"),
-                    STATUS_CANCELLED: tr("CANCELLED"),
-                }
+            tasks = q.tasks
+
+            curr_item = lst.currentItem()
+            selected_task = curr_item.data(Qt.ItemDataRole.UserRole) if curr_item is not None else None
+            selected_task_id = id(selected_task) if selected_task is not None else None
+            vbar = lst.verticalScrollBar()
+            scroll_val = vbar.value() if vbar is not None else 0
+
+            for row, task in enumerate(tasks):
                 status_str = status_map.get(task.status, task.status.upper())
                 text = f"[{status_str}] {task.description}"
                 if task.status == STATUS_FAILED and task.error_msg:
                     text += f"\n  {tr('Error:')} {task.error_msg}"
-                item = QListWidgetItem(text)
                 hex_color = status_colors.get(task.status)
-                if hex_color:
-                    item.setForeground(QColor(hex_color))
-                item.setData(Qt.ItemDataRole.UserRole, task)
-                lst.addItem(item)
 
-            if len(q.tasks) == 0:
+                if row < lst.count():
+                    item = lst.item(row)
+                    if item.text() != text:
+                        item.setText(text)
+                    if item.data(Qt.ItemDataRole.UserRole) is not task:
+                        item.setData(Qt.ItemDataRole.UserRole, task)
+                else:
+                    item = QListWidgetItem(text)
+                    item.setData(Qt.ItemDataRole.UserRole, task)
+                    lst.addItem(item)
+
+                if hex_color:
+                    color = QColor(hex_color)
+                    if item.foreground().color() != color:
+                        item.setForeground(color)
+
+            while lst.count() > len(tasks):
+                lst.takeItem(lst.count() - 1)
+
+            if selected_task_id is not None:
+                for r in range(lst.count()):
+                    if id(lst.item(r).data(Qt.ItemDataRole.UserRole)) == selected_task_id:
+                        lst.setCurrentRow(r)
+                        break
+
+            if vbar is not None:
+                vbar.setValue(min(scroll_val, vbar.maximum()))
+
+            if len(tasks) == 0:
                 lst.hide()
                 empty.show()
             else:
@@ -169,7 +203,29 @@ class QueueViewerDialog(QDialog):
         self._mgr.queues[queue_idx].remove_completed()
         self._refresh()
 
+    def done(self, result: int) -> None:
+        if hasattr(self, "_timer") and self._timer is not None:
+            self._timer.stop()
+        super().done(result)
+
+    def closeEvent(self, event) -> None:
+        if hasattr(self, "_timer") and self._timer is not None:
+            self._timer.stop()
+        super().closeEvent(event)
+
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Background Operations"))
         for i in range(self.tab_widget.count()):
             self.tab_widget.setTabText(i, safe_tr("Queue #%d", i + 1))
+            if i < len(self._cancel_btns):
+                self._cancel_btns[i].setText(tr("Cancel Task"))
+            if i < len(self._clear_btns):
+                self._clear_btns[i].setText(tr("Clear Completed"))
+            if i < len(self._empty_states):
+                self._empty_states[i].set_text(
+                    safe_tr("No Tasks in Queue #%d", i + 1),
+                    tr("Background file copies and operations will appear here."),
+                )
+        self.close_btn.setText(tr("Close"))
+        if hasattr(self, "_mgr"):
+            self._refresh()

@@ -79,7 +79,6 @@ def test_dialog_load_and_save_cloud_connection(qapp):
 
 def test_dialog_start_oauth_guards_against_placeholder(qapp, monkeypatch):
     """Clicking Log in with Browser when client_id is placeholder should show warning and not start worker."""
-    from unittest.mock import MagicMock
     from PySide6.QtWidgets import QMessageBox
 
     warn_called = []
@@ -109,6 +108,8 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
 
         en_tip = dlg.client_id_edit.toolTip()
         assert "Google Cloud Console Credentials" in en_tip
+        assert "https://console.cloud.google.com/apis/credentials" in en_tip
+        assert "](" not in en_tip
         assert "OAuth client ID" in en_tip
         assert "Desktop app" in en_tip
         assert dlg.oauth_help_label.toolTip() == en_tip
@@ -129,7 +130,8 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         dlg_zh.scheme_combo.setCurrentText("gdrive")
 
         zh_tip = dlg_zh.client_id_edit.toolTip()
-        assert "打开 [Google Cloud Console 凭据管理]" in zh_tip
+        assert "打开 Google Cloud Console 凭据管理 (https://console.cloud.google.com/apis/credentials)" in zh_tip
+        assert "](" not in zh_tip
         assert "Google Drive API" in zh_tip
         assert "OAuth 客户端 ID" in zh_tip
         assert "桌面应用 (Desktop app)" in zh_tip
@@ -143,14 +145,17 @@ def test_dialog_gdrive_tooltip_and_i18n(qapp):
         assert dlg.tr("Client Secret:") == "用戶端密鑰："
         dlg_tw = NetworkConnectionDialog()
         dlg_tw.scheme_combo.setCurrentText("gdrive")
-        assert "開啟 [Google Cloud Console 憑證管理]" in dlg_tw.client_id_edit.toolTip()
+        tw_gdrive_tip = dlg_tw.client_id_edit.toolTip()
+        assert "開啟 Google Cloud Console 憑證管理 (https://console.cloud.google.com/apis/credentials)" in tw_gdrive_tip
+        assert "](" not in tw_gdrive_tip
 
         # Test ConnectionManagerDialog._EditPanel
         set_language("zh_CN")
         cmd_dlg = ConnectionManagerDialog()
         cmd_dlg._edit.scheme_combo.setCurrentText("gdrive")
         panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
-        assert "打开 [Google Cloud Console 凭据管理]" in panel_tip
+        assert "打开 Google Cloud Console 凭据管理 (https://console.cloud.google.com/apis/credentials)" in panel_tip
+        assert "](" not in panel_tip
         assert "桌面应用 (Desktop app)" in panel_tip
         assert cmd_dlg._edit.oauth_help_label.toolTip() == panel_tip
     finally:
@@ -183,47 +188,53 @@ def test_dialog_dropbox_tooltip(qapp):
     """Verify Dropbox setup step instructions in tooltip and fixed port for OAuth loopback."""
     from atbcmder.core.i18n import set_language
     from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog
-    dlg = NetworkConnectionDialog()
-    dlg.scheme_combo.setCurrentText("dropbox")
 
-    tip = dlg.client_id_edit.toolTip()
-    assert "Dropbox App Console" in tip
-    assert "files.metadata.read" in tip
-    assert "53682" in tip
-    assert dlg.oauth_help_label.toolTip() == tip
-    assert dlg.client_secret_edit.toolTip() == tip
-    assert dlg.oauth_btn.toolTip() == tip
+    try:
+        dlg = NetworkConnectionDialog()
+        dlg.scheme_combo.setCurrentText("dropbox")
 
-    cmd_dlg = ConnectionManagerDialog()
-    cmd_dlg._edit.scheme_combo.setCurrentText("dropbox")
-    panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
-    assert "Dropbox App Console" in panel_tip
-    assert "53682" in panel_tip
-    # Test zh_CN
-    set_language("zh_CN")
-    dlg_zh = NetworkConnectionDialog()
-    dlg_zh.scheme_combo.setCurrentText("dropbox")
-    zh_tip = dlg_zh.client_id_edit.toolTip()
-    assert "打开 [Dropbox App 控制台]" in zh_tip
-    assert "53682" in zh_tip
-    assert "Submit" in zh_tip
-    assert dlg_zh.oauth_help_label.toolTip() == zh_tip
-    assert dlg_zh.client_secret_edit.toolTip() == zh_tip
-    assert dlg_zh.oauth_btn.toolTip() == zh_tip
-    assert dlg_zh.client_id_row_label.text() == "App Key："
-    assert dlg_zh.client_secret_row_label.text() == "App Secret："
+        tip = dlg.client_id_edit.toolTip()
+        assert "Dropbox App Console (https://www.dropbox.com/developers/apps)" in tip
+        assert "](" not in tip
+        assert "files.metadata.read" in tip
+        assert "53682" in tip
+        assert dlg.oauth_help_label.toolTip() == tip
+        assert dlg.client_secret_edit.toolTip() == tip
+        assert dlg.oauth_btn.toolTip() == tip
 
-    # Test zh_TW
-    set_language("zh_TW")
-    dlg_tw = NetworkConnectionDialog()
-    dlg_tw.scheme_combo.setCurrentText("dropbox")
-    tw_tip = dlg_tw.client_id_edit.toolTip()
-    assert "開啟 [Dropbox App 主控台]" in tw_tip
-    assert "53682" in tw_tip
-    assert "Submit" in tw_tip
-    assert dlg_tw.oauth_help_label.toolTip() == tw_tip
+        cmd_dlg = ConnectionManagerDialog()
+        cmd_dlg._edit.scheme_combo.setCurrentText("dropbox")
+        panel_tip = cmd_dlg._edit.client_id_edit.toolTip()
+        assert "Dropbox App Console (https://www.dropbox.com/developers/apps)" in panel_tip
+        assert "](" not in panel_tip
+        assert "53682" in panel_tip
+        # Test zh_CN
+        set_language("zh_CN")
+        dlg_zh = NetworkConnectionDialog()
+        dlg_zh.scheme_combo.setCurrentText("dropbox")
+        zh_tip = dlg_zh.client_id_edit.toolTip()
+        assert "打开 Dropbox App 控制台 (https://www.dropbox.com/developers/apps)" in zh_tip
+        assert "](" not in zh_tip
+        assert "53682" in zh_tip
+        assert "Submit" in zh_tip
+        assert dlg_zh.oauth_help_label.toolTip() == zh_tip
+        assert dlg_zh.client_secret_edit.toolTip() == zh_tip
+        assert dlg_zh.oauth_btn.toolTip() == zh_tip
+        assert dlg_zh.client_id_row_label.text() == "App Key："
+        assert dlg_zh.client_secret_row_label.text() == "App Secret："
 
-    set_language("en")
+        # Test zh_TW
+        set_language("zh_TW")
+        dlg_tw = NetworkConnectionDialog()
+        dlg_tw.scheme_combo.setCurrentText("dropbox")
+        tw_tip = dlg_tw.client_id_edit.toolTip()
+        assert "開啟 Dropbox App 主控台 (https://www.dropbox.com/developers/apps)" in tw_tip
+        assert "](" not in tw_tip
+        assert "53682" in tw_tip
+        assert "Submit" in tw_tip
+        assert dlg_tw.oauth_help_label.toolTip() == tw_tip
+    finally:
+        set_language("en")
 
 
 

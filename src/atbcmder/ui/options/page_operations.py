@@ -153,7 +153,7 @@ class OperationsPage(BaseOptionsPage):
         self._copy_datetime_check.setText(tr("Copy date/time"))
         self._copy_ownership_check.setText(tr("Copy ownership"))
 
-        self._filter_group.setTitle(tr("Filter & Verification"))
+        self._filter_group.setTitle(tr("Filter & Verification").replace("&&", "&").replace("&", "&&"))
         self._exclude_empty_check.setText(tr("Exclude empty directories"))
         self._verify_check.setText(tr("Verify after copy"))
         self._verify_algo_label.setText(tr("Verify algorithm:"))

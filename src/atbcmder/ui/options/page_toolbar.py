@@ -322,7 +322,7 @@ class ToolbarEditorBase(QWidget):
         icon_layout.addWidget(self.icon_name_edit)
         self.btn_choose = QPushButton(tr("Choose..."))
         self.icon_choose_btn = self.btn_choose
-        self.icon_choose_btn.setFixedWidth(80)
+        self.icon_choose_btn.setMinimumWidth(80)
         icon_layout.addWidget(self.icon_choose_btn)
         self._icon_label = QLabel(tr("Icon:"))
         form_layout.addRow(self._icon_label, self.icon_name_widget)

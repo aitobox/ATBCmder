@@ -3,8 +3,12 @@ Dialog to input network connection details.
 """
 from __future__ import annotations
 
+import re
+import socket
+import threading
 from typing import Optional
 
+import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
 from PySide6.QtGui import QDesktopServices, QFont
 from PySide6.QtWidgets import (
@@ -23,6 +27,25 @@ from ..vfs.cloud_auth import (
 )
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..core.i18n import safe_tr, tr
+from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+
+
+_STOP_WAIT_MS = 250
+
+
+def _strip_markdown_links(text: str) -> str:
+    """Convert raw ``[label](url)`` Markdown links in tooltips to ``label (url)``."""
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
+
+
+def _disconnect_signal_quietly(signal, slot=None) -> None:
+    try:
+        if slot is not None:
+            signal.disconnect(slot)
+        else:
+            signal.disconnect()
+    except (RuntimeError, TypeError):
+        pass
 
 
 _SCHEME_DEFAULTS: dict[str, int] = {
@@ -102,41 +125,71 @@ class ConnectionTestWorker(QThread):
         self.timeout = timeout
         self._parent_widget = parent_widget
         self._host_key_decision: bool = False
+        self._cancelled = False
+        self._active_host_key_msg: Optional[QMessageBox] = None
 
-        import threading
         self._host_key_event = threading.Event()
-        self._host_key_confirm.connect(self._on_host_key_confirm_main, Qt.ConnectionType.BlockingQueuedConnection)
+        self._host_key_confirm.connect(self._on_host_key_confirm_main, Qt.ConnectionType.QueuedConnection)
+
+    def cancel(self) -> None:
+        self._cancelled = True
+        self._host_key_decision = False
+        self._host_key_event.set()
+        msg = self._active_host_key_msg
+        if msg is not None and shiboken6.isValid(msg):
+            self._active_host_key_msg = None
+            msg.reject()
+        self.requestInterruption()
 
     def _on_host_key_confirm_main(self, hostname: str, fingerprint: str, key_type: str) -> None:
         """Runs on main thread. Shows dialog, stores answer, signals worker."""
-        msg = tr(
+        if self._cancelled or (self._parent_widget is not None and not shiboken6.isValid(self._parent_widget)):
+            self._host_key_decision = False
+            self._host_key_event.set()
+            return
+        msg_text = tr(
             "The authenticity of host '{host}' cannot be established.\n\n"
             "Key type: {key_type}\n"
             "Fingerprint: {fp}\n\n"
             "Do you want to connect and trust this host?\n"
             "The key will be saved to ~/.ssh/known_hosts."
         ).format(host=hostname, key_type=key_type, fp=fingerprint)
-        ret = QMessageBox.question(
-            self._parent_widget,
-            tr("Unknown SSH Host Key"),
-            msg,
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        self._host_key_decision = (ret == QMessageBox.StandardButton.Yes)
+        box = QMessageBox(self._parent_widget)
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setWindowTitle(tr("Unknown SSH Host Key"))
+        box.setText(msg_text)
+        yes_btn = box.addButton(QMessageBox.StandardButton.Yes)
+        no_btn = box.addButton(QMessageBox.StandardButton.No)
+        box.setDefaultButton(no_btn)
+        self._active_host_key_msg = box
+        try:
+            box.exec()
+        finally:
+            if self._active_host_key_msg is box:
+                self._active_host_key_msg = None
+        self._host_key_decision = (not self._cancelled and box.clickedButton() == yes_btn)
         self._host_key_event.set()
 
     def _host_key_callback(self, hostname: str, fingerprint: str, key_type: str) -> bool:
         """Called from worker thread. Delegates decision to main thread via signal."""
+        if self._cancelled:
+            return False
         self._host_key_event.clear()
         self._host_key_confirm.emit(hostname, fingerprint, key_type)
-        self._host_key_event.wait(timeout=300)
-        return self._host_key_decision
+        waited = 0.0
+        while not self._cancelled and waited < 300.0:
+            if self._host_key_event.wait(timeout=0.5):
+                break
+            waited += 0.5
+        return False if self._cancelled else self._host_key_decision
 
     def run(self):
+        if self._cancelled:
+            return
         url_obj = parse_vfs_url(self.uri)
         if not url_obj:
-            self.finished_test.emit(False, tr("Invalid URI"))
+            if not self._cancelled:
+                self.finished_test.emit(False, tr("Invalid URI"))
             return
 
         if self.password:
@@ -163,18 +216,24 @@ class ConnectionTestWorker(QThread):
 
         driver = create_driver(url_obj, **kwargs)
         if not driver:
-            self.finished_test.emit(False, safe_tr("No driver found for scheme: %s", url_obj.scheme))
+            if not self._cancelled:
+                self.finished_test.emit(False, safe_tr("No driver found for scheme: %s", url_obj.scheme))
             return
 
         try:
+            if self._cancelled:
+                return
             success = driver.connect()
+            if self._cancelled:
+                return
             if success:
                 self.finished_test.emit(True, tr("Connection successful ✓"))
             else:
                 err_msg = getattr(driver, "last_error", "") or tr("Connection failed")
                 self.finished_test.emit(False, err_msg)
         except Exception as e:
-            self.finished_test.emit(False, str(e))
+            if not self._cancelled:
+                self.finished_test.emit(False, str(e))
         finally:
             if driver and driver.is_connected:
                 driver.close()
@@ -189,13 +248,46 @@ class CloudOAuthWorker(QThread):
         self.custom_client_id = custom_client_id
         self.custom_client_secret = custom_client_secret
         self._auth = CloudAuthManager()
+        self._cancelled = False
+        self._server_lock = threading.Lock()
+        self._server_info: Optional[dict] = None
+
+    def cancel(self) -> None:
+        self._cancelled = True
+        self.requestInterruption()
+        with self._server_lock:
+            info = self._server_info
+        if info is not None:
+            result_box = info.get("result_box")
+            if isinstance(result_box, dict):
+                result_box.setdefault("error", tr("Authorization was cancelled or timed out."))
+            port = info.get("port")
+            if port:
+                try:
+                    with socket.create_connection(("127.0.0.1", int(port)), timeout=0.2):
+                        pass
+                except OSError:
+                    pass
+            server = info.get("server")
+            if server is not None and hasattr(server, "server_close"):
+                try:
+                    server.server_close()
+                except Exception:
+                    pass
 
     def run(self):
         import uuid
+        server_info = None
         try:
+            if self._cancelled:
+                return
             state = uuid.uuid4().hex
             fixed_port = 53682 if self.provider == "dropbox" else 0
             server_info = self._auth.create_loopback_server(state=state, timeout=300, port=fixed_port)
+            with self._server_lock:
+                self._server_info = server_info
+            if self._cancelled:
+                return
             port = server_info["port"]
             redirect_uri = f"http://127.0.0.1:{port}/callback"
             code_verifier, code_challenge = generate_pkce_pair()
@@ -208,9 +300,13 @@ class CloudOAuthWorker(QThread):
                 custom_client_secret=self.custom_client_secret,
                 code_challenge=code_challenge,
             )
+            if self._cancelled:
+                return
             QDesktopServices.openUrl(QUrl(auth_url))
 
             callback_data = self._auth.wait_for_callback(server_info)
+            if self._cancelled:
+                return
             if not callback_data or "code" not in callback_data:
                 error = callback_data.get("error", tr("Authorization timed out or was cancelled.")) if callback_data else tr("Authorization timed out or was cancelled.")
                 self.finished_auth.emit(False, "", error)
@@ -225,6 +321,8 @@ class CloudOAuthWorker(QThread):
                 custom_client_secret=self.custom_client_secret,
                 code_verifier=code_verifier,
             )
+            if self._cancelled:
+                return
             account = tokens.get("account_id") or tokens.get("email") or "account"
             refresh_token = tokens.get("refresh_token") or ""
             if not refresh_token:
@@ -239,9 +337,33 @@ class CloudOAuthWorker(QThread):
                 )
                 return
             self._auth.save_tokens(self.provider, account, refresh_token)
-            self.finished_auth.emit(True, account, "")
+            if not self._cancelled:
+                self.finished_auth.emit(True, account, "")
         except Exception as ex:
-            self.finished_auth.emit(False, "", str(ex))
+            if not self._cancelled:
+                self.finished_auth.emit(False, "", str(ex))
+        finally:
+            with self._server_lock:
+                self._server_info = None
+            if server_info is not None:
+                server = server_info.get("server")
+                if server is not None and hasattr(server, "server_close"):
+                    try:
+                        server.server_close()
+                    except Exception:
+                        pass
+
+
+def _retire_oauth_holder(holder: list[CloudOAuthWorker]) -> None:
+    """Safely cancel and retire any OAuth worker recorded in *holder*."""
+    while holder:
+        worker = holder.pop()
+        if not shiboken6.isValid(worker):
+            continue
+        _disconnect_signal_quietly(worker.finished_auth)
+        if hasattr(worker, "cancel"):
+            worker.cancel()
+        retire_cancelled_thread(worker, _STOP_WAIT_MS)
 
 
 class NetworkConnectionForm(QWidget):
@@ -252,17 +374,22 @@ class NetworkConnectionForm(QWidget):
     def __init__(self, parent: Optional[QWidget] = None, show_title: bool = False) -> None:
         super().__init__(parent)
         self.oauth_worker: Optional[CloudOAuthWorker] = None
+        self._suppress_changed: bool = False
+        self._oauth_workers_holder: list[CloudOAuthWorker] = []
+        self.destroyed.connect(
+            lambda _obj=None, holder=self._oauth_workers_holder: _retire_oauth_holder(holder)
+        )
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
         if show_title:
-            title = QLabel(tr("Connection Details"))
+            self._title_label = QLabel(tr("Connection Details"))
             font = QFont()
             font.setBold(True)
             font.setPointSize(11)
-            title.setFont(font)
-            layout.addWidget(title)
+            self._title_label.setFont(font)
+            layout.addWidget(self._title_label)
 
             sep = QFrame()
             sep.setFrameShape(QFrame.Shape.HLine)
@@ -389,54 +516,75 @@ class NetworkConnectionForm(QWidget):
         for w in (self.label_edit, self.host_edit, self.port_edit,
                   self.user_edit, self.pass_edit, self.key_edit, self.path_edit,
                   self.client_id_edit, self.client_secret_edit):
-            w.textChanged.connect(lambda _: self.changed.emit())
-        self.scheme_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
-        self.remember_cb.stateChanged.connect(lambda _: self.changed.emit())
-        self.verify_ssl_cb.stateChanged.connect(lambda _: self.changed.emit())
-        self.passive_cb.stateChanged.connect(lambda _: self.changed.emit())
-        self.encoding_combo.currentIndexChanged.connect(lambda _: self.changed.emit())
-        self.timeout_spin.valueChanged.connect(lambda _: self.changed.emit())
+            w.textChanged.connect(self._emit_changed)
+        self.scheme_combo.currentIndexChanged.connect(self._emit_changed)
+        self.remember_cb.stateChanged.connect(self._emit_changed)
+        self.verify_ssl_cb.stateChanged.connect(self._emit_changed)
+        self.passive_cb.stateChanged.connect(self._emit_changed)
+        self.encoding_combo.currentIndexChanged.connect(self._emit_changed)
+        self.timeout_spin.valueChanged.connect(self._emit_changed)
 
-        self._on_scheme_changed(self.scheme_combo.currentText())
+        self._on_scheme_changed(self.scheme_combo.currentText(), emit_changed=False)
+
+    def _emit_changed(self, *_args) -> None:
+        if not self._suppress_changed:
+            self.changed.emit()
+
+    def _retire_oauth_worker(self) -> None:
+        worker = self.oauth_worker
+        self.oauth_worker = None
+        if worker is not None and worker in self._oauth_workers_holder:
+            self._oauth_workers_holder.remove(worker)
+        if worker is not None and shiboken6.isValid(worker):
+            _disconnect_signal_quietly(worker.finished_auth, self._on_oauth_finished)
+            if hasattr(worker, "cancel"):
+                worker.cancel()
+            retire_cancelled_thread(worker, _STOP_WAIT_MS)
+        _retire_oauth_holder(self._oauth_workers_holder)
 
     def retranslate_ui(self) -> None:
         """Update all UI text when the application language changes."""
-        if hasattr(self, "_title_label"):
-            self._title_label.setText(tr("Connection Details"))
-        self.label_edit.setPlaceholderText(tr("My Server (optional)"))
-        self.host_edit.setPlaceholderText(tr("hostname or IP"))
-        self.port_edit.setPlaceholderText(tr("Default"))
-        self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
-        self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
-        self.key_btn.setText(tr("Browse..."))
-        self.key_row_label.setText(tr("Private Key:"))
-        self.remember_cb.setText(tr("Remember password (stored in system keychain)"))
-        self.label_row_label.setText(tr("Label:"))
-        self.scheme_row_label.setText(tr("Protocol:"))
-        self.host_row_label.setText(tr("Host:"))
-        self.port_row_label.setText(tr("Port:"))
-        self.pass_row_label.setText(tr("Password:"))
-        self.path_row_label.setText(tr("Remote Path:"))
-        self.oauth_row_label.setText(tr("OAuth:"))
+        prev_suppress = self._suppress_changed
+        self._suppress_changed = True
+        try:
+            if hasattr(self, "_title_label"):
+                self._title_label.setText(tr("Connection Details"))
+            self.label_edit.setPlaceholderText(tr("My Server (optional)"))
+            self.host_edit.setPlaceholderText(tr("hostname or IP"))
+            self.port_edit.setPlaceholderText(tr("Default"))
+            self.pass_edit.setPlaceholderText(tr("password (not stored unless 'Remember' is checked)"))
+            self.key_edit.setPlaceholderText(tr("Path to private key (~/.ssh/id_rsa, optional)"))
+            self.key_btn.setText(tr("Browse..."))
+            self.key_row_label.setText(tr("Private Key:"))
+            self.remember_cb.setText(tr("Remember password (stored in system keychain)"))
+            self.label_row_label.setText(tr("Label:"))
+            self.scheme_row_label.setText(tr("Protocol:"))
+            self.host_row_label.setText(tr("Host:"))
+            self.port_row_label.setText(tr("Port:"))
+            self.pass_row_label.setText(tr("Password:"))
+            self.path_row_label.setText(tr("Remote Path:"))
+            self.oauth_row_label.setText(tr("OAuth:"))
 
-        # Advanced Settings
-        self.advanced_group.setTitle(tr("Advanced Settings"))
-        self.verify_ssl_cb.setText(tr("Verify SSL certificate"))
-        self.verify_ssl_cb.setToolTip(tr("Validate server SSL/TLS certificates against trusted authorities"))
-        self.verify_ssl_row_label.setText(tr("SSL/TLS:"))
+            # Advanced Settings
+            self.advanced_group.setTitle(tr("Advanced Settings"))
+            self.verify_ssl_cb.setText(tr("Verify SSL certificate"))
+            self.verify_ssl_cb.setToolTip(tr("Validate server SSL/TLS certificates against trusted authorities"))
+            self.verify_ssl_row_label.setText(tr("SSL/TLS:"))
 
-        self.passive_cb.setText(tr("Passive mode (PASV)"))
-        self.passive_cb.setToolTip(tr("Use passive transfer mode (PASV), recommended for NAT and firewalls"))
-        self.passive_row_label.setText(tr("Data Mode:"))
+            self.passive_cb.setText(tr("Passive mode (PASV)"))
+            self.passive_cb.setToolTip(tr("Use passive transfer mode (PASV), recommended for NAT and firewalls"))
+            self.passive_row_label.setText(tr("Data Mode:"))
 
-        self.encoding_combo.setToolTip(tr("Character encoding used for filenames on the remote server"))
-        self.encoding_row_label.setText(tr("Encoding:"))
+            self.encoding_combo.setToolTip(tr("Character encoding used for filenames on the remote server"))
+            self.encoding_row_label.setText(tr("Encoding:"))
 
-        self.timeout_spin.setSuffix(tr(" s"))
-        self.timeout_spin.setToolTip(tr("Network socket timeout in seconds"))
-        self.timeout_row_label.setText(tr("Timeout:"))
+            self.timeout_spin.setSuffix(tr(" s"))
+            self.timeout_spin.setToolTip(tr("Network socket timeout in seconds"))
+            self.timeout_row_label.setText(tr("Timeout:"))
 
-        self._on_scheme_changed(self.scheme_combo.currentText())
+            self._on_scheme_changed(self.scheme_combo.currentText(), emit_changed=False)
+        finally:
+            self._suppress_changed = prev_suppress
 
     def _browse_private_key(self) -> None:
         import os
@@ -448,7 +596,7 @@ class NetworkConnectionForm(QWidget):
         if path:
             self.key_edit.setText(path)
 
-    def _on_scheme_changed(self, scheme: str) -> None:
+    def _on_scheme_changed(self, scheme: str, *, emit_changed: bool = True) -> None:
         is_cloud = (scheme in ("gdrive", "dropbox"))
         is_sftp = (scheme == "sftp")
         is_ftp = (scheme in ("ftp", "ftps"))
@@ -507,14 +655,14 @@ class NetworkConnectionForm(QWidget):
                 self.oauth_help_label.setText(
                     tr('<a href="https://console.cloud.google.com/apis/credentials">Create OAuth 2.0 credentials in Google Cloud Console</a>')
                 )
-                tip = tr(
+                tip = _strip_markdown_links(tr(
                     "Open [Google Cloud Console Credentials](https://console.cloud.google.com/apis/credentials);\n"
                     "Ensure Google Drive API is enabled in your project;\n"
                     "Click Create Credentials -> OAuth client ID;\n"
                     "Select Desktop app as Application type;\n"
                     "Copy the generated Client ID and Client Secret.\n\n"
                     "Note: In the browser authorization step, Google will show a security warning. This is normal. Expand options and click 'Continue anyway' to proceed."
-                )
+                ))
                 self.oauth_help_label.setToolTip(tip)
                 self.client_id_edit.setToolTip(tip)
                 self.client_id_row_label.setToolTip(tip)
@@ -529,13 +677,13 @@ class NetworkConnectionForm(QWidget):
                 self.oauth_help_label.setText(
                     tr('<a href="https://www.dropbox.com/developers/apps">Create app in Dropbox App Console</a>')
                 )
-                tip = tr(
+                tip = _strip_markdown_links(tr(
                     "Open [Dropbox App Console](https://www.dropbox.com/developers/apps);\n"
                     "Create an app with Scoped access and Full Dropbox access;\n"
                     "In the Permissions tab, check: files.metadata.read, files.content.read, files.content.write, account_info.read (then click Submit at the bottom);\n"
                     "In the Settings tab, add redirect URI: http://127.0.0.1:53682/callback;\n"
                     "Copy the generated App Key and App Secret."
-                )
+                ))
                 self.oauth_help_label.setToolTip(tip)
                 self.client_id_edit.setToolTip(tip)
                 self.client_id_row_label.setToolTip(tip)
@@ -566,7 +714,8 @@ class NetworkConnectionForm(QWidget):
             self.client_secret_row_label.setToolTip("")
             self.oauth_btn.setToolTip("")
 
-        self.changed.emit()
+        if emit_changed and not self._suppress_changed:
+            self.changed.emit()
 
     def _on_user_changed(self, text: str) -> None:
         scheme = self.scheme_combo.currentText()
@@ -614,10 +763,8 @@ class NetworkConnectionForm(QWidget):
             self.client_id_edit.setFocus()
             return
 
-        # If a previous OAuth flow is still running, stop it before starting a new one.
-        if self.oauth_worker is not None and self.oauth_worker.isRunning():
-            self.oauth_worker.quit()
-            self.oauth_worker.wait(2000)
+        # If a previous OAuth flow is still running, retire it safely before starting a new one.
+        self._retire_oauth_worker()
 
         self.oauth_btn.setEnabled(False)
         self.oauth_btn.setText(tr("Waiting for browser authorization..."))
@@ -625,12 +772,20 @@ class NetworkConnectionForm(QWidget):
             self.oauth_status_label.setText(tr("Browser opened. If a security warning appears, expand options and click 'Continue anyway'."))
         elif scheme == "dropbox":
             self.oauth_status_label.setText(tr("Browser opened. Please grant access in your browser to authorize ATBCmder."))
-        self.oauth_worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
-        self.oauth_worker.finished_auth.connect(self._on_oauth_finished)
-        self.oauth_worker.finished.connect(self.oauth_worker.deleteLater)
-        self.oauth_worker.start()
+        worker = CloudOAuthWorker(scheme, custom_client_id=cid, custom_client_secret=sec)
+        self.oauth_worker = worker
+        self._oauth_workers_holder.append(worker)
+        worker.finished_auth.connect(self._on_oauth_finished)
+        worker.finished.connect(lambda w=worker: delete_thread_when_finished(w))
+        worker.start()
 
     def _on_oauth_finished(self, success: bool, account: str, error: str) -> None:
+        if not shiboken6.isValid(self):
+            return
+        worker = self.oauth_worker
+        if worker is not None and worker in self._oauth_workers_holder:
+            self._oauth_workers_holder.remove(worker)
+        self.oauth_worker = None
         self.oauth_btn.setEnabled(True)
         scheme = self.scheme_combo.currentText()
         if success:
@@ -648,54 +803,64 @@ class NetworkConnectionForm(QWidget):
             QMessageBox.critical(self, tr("Authorization Failed"), error or tr("Authorization was cancelled or timed out."))
 
     def load(self, conn: ConnectionConfig) -> None:
-        self.label_edit.setText(conn.label)
-        idx = self.scheme_combo.findText(conn.scheme)
-        if idx >= 0:
-            self.scheme_combo.setCurrentIndex(idx)
-        else:
-            self.scheme_combo.setCurrentText(conn.scheme)
-        self.host_edit.setText(conn.host)
-        self.port_edit.setText(str(conn.port) if conn.port else "")
-        self.user_edit.setText(conn.user)
-        self.pass_edit.setText(conn.password or "")
-        self.key_edit.setText(getattr(conn, "private_key", "") or "")
-        self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
-        self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
-        self.path_edit.setText(conn.remote_path or "/")
-        self.remember_cb.setChecked(conn.save_password)
+        prev_suppress = self._suppress_changed
+        self._suppress_changed = True
+        try:
+            self.label_edit.setText(conn.label)
+            idx = self.scheme_combo.findText(conn.scheme)
+            if idx >= 0:
+                self.scheme_combo.setCurrentIndex(idx)
+            else:
+                self.scheme_combo.setCurrentText(conn.scheme)
+            self.host_edit.setText(conn.host)
+            self.port_edit.setText(str(conn.port) if conn.port else "")
+            self.user_edit.setText(conn.user)
+            self.pass_edit.setText(conn.password or "")
+            self.key_edit.setText(getattr(conn, "private_key", "") or "")
+            self.client_id_edit.setText(getattr(conn, "custom_client_id", "") or "")
+            self.client_secret_edit.setText(getattr(conn, "custom_client_secret", "") or "")
+            self.path_edit.setText(conn.remote_path or "/")
+            self.remember_cb.setChecked(conn.save_password)
 
-        # Advanced settings
-        self.verify_ssl_cb.setChecked(getattr(conn, "verify_ssl", True))
-        self.passive_cb.setChecked(getattr(conn, "passive_mode", True))
-        encoding = getattr(conn, "encoding", "utf-8") or "utf-8"
-        enc_idx = self.encoding_combo.findText(encoding, Qt.MatchFixedString)
-        if enc_idx >= 0:
-            self.encoding_combo.setCurrentIndex(enc_idx)
-        else:
-            self.encoding_combo.setCurrentText(encoding)
-        self.timeout_spin.setValue(int(getattr(conn, "timeout", 15) or 15))
+            # Advanced settings
+            self.verify_ssl_cb.setChecked(getattr(conn, "verify_ssl", True))
+            self.passive_cb.setChecked(getattr(conn, "passive_mode", True))
+            encoding = getattr(conn, "encoding", "utf-8") or "utf-8"
+            enc_idx = self.encoding_combo.findText(encoding, Qt.MatchFixedString)
+            if enc_idx >= 0:
+                self.encoding_combo.setCurrentIndex(enc_idx)
+            else:
+                self.encoding_combo.setCurrentText(encoding)
+            self.timeout_spin.setValue(int(getattr(conn, "timeout", 15) or 15))
 
-        self._on_scheme_changed(conn.scheme)
-        self.setEnabled(True)
+            self._on_scheme_changed(conn.scheme, emit_changed=False)
+            self.setEnabled(True)
+        finally:
+            self._suppress_changed = prev_suppress
 
     def clear(self) -> None:
-        self.label_edit.clear()
-        self.scheme_combo.setCurrentIndex(0)
-        self.host_edit.clear()
-        self.port_edit.setText("22")
-        self.user_edit.clear()
-        self.pass_edit.clear()
-        self.key_edit.clear()
-        self.client_id_edit.clear()
-        self.client_secret_edit.clear()
-        self.path_edit.setText("/")
-        self.remember_cb.setChecked(False)
-        self.verify_ssl_cb.setChecked(True)
-        self.passive_cb.setChecked(True)
-        self.encoding_combo.setCurrentText("utf-8")
-        self.timeout_spin.setValue(15)
-        self._on_scheme_changed(self.scheme_combo.currentText())
-        self.setEnabled(True)
+        prev_suppress = self._suppress_changed
+        self._suppress_changed = True
+        try:
+            self.label_edit.clear()
+            self.scheme_combo.setCurrentIndex(0)
+            self.host_edit.clear()
+            self.port_edit.setText("22")
+            self.user_edit.clear()
+            self.pass_edit.clear()
+            self.key_edit.clear()
+            self.client_id_edit.clear()
+            self.client_secret_edit.clear()
+            self.path_edit.setText("/")
+            self.remember_cb.setChecked(False)
+            self.verify_ssl_cb.setChecked(True)
+            self.passive_cb.setChecked(True)
+            self.encoding_combo.setCurrentText("utf-8")
+            self.timeout_spin.setValue(15)
+            self._on_scheme_changed(self.scheme_combo.currentText(), emit_changed=False)
+            self.setEnabled(True)
+        finally:
+            self._suppress_changed = prev_suppress
 
     def build(self) -> ConnectionConfig:
         port = 0
@@ -742,6 +907,7 @@ class NetworkConnectionDialog(QDialog):
         self.conn_manager = ConnectionManager()
         self.result_url = ""
         self.save_connection = False
+        self.test_worker: Optional[ConnectionTestWorker] = None
 
         layout = QVBoxLayout(self)
 
@@ -826,8 +992,8 @@ class NetworkConnectionDialog(QDialog):
     def oauth_worker(self, worker: Optional[CloudOAuthWorker]) -> None:
         self.form.oauth_worker = worker
 
-    def _on_scheme_changed(self, scheme: str) -> None:
-        self.form._on_scheme_changed(scheme)
+    def _on_scheme_changed(self, scheme: str, *, emit_changed: bool = True) -> None:
+        self.form._on_scheme_changed(scheme, emit_changed=emit_changed)
 
     def _on_user_changed(self, text: str) -> None:
         self.form._on_user_changed(text)
@@ -854,13 +1020,18 @@ class NetworkConnectionDialog(QDialog):
             actual_password = conn.password
             cid, sec = "", ""
 
-        self.form.load(conn)
-        if actual_password:
-            self.form.pass_edit.setText(actual_password)
-        if cid:
-            self.form.client_id_edit.setText(cid)
-        if sec:
-            self.form.client_secret_edit.setText(sec)
+        prev_suppress = self.form._suppress_changed
+        self.form._suppress_changed = True
+        try:
+            self.form.load(conn)
+            if actual_password:
+                self.form.pass_edit.setText(actual_password)
+            if cid:
+                self.form.client_id_edit.setText(cid)
+            if sec:
+                self.form.client_secret_edit.setText(sec)
+        finally:
+            self.form._suppress_changed = prev_suppress
 
     def build_config(self) -> ConnectionConfig:
         return self.form.build()
@@ -890,15 +1061,30 @@ class NetworkConnectionDialog(QDialog):
                 return False
         return True
 
+    def _retire_test_worker(self) -> None:
+        worker = getattr(self, "test_worker", None)
+        self.test_worker = None
+        if worker is not None and shiboken6.isValid(worker):
+            _disconnect_signal_quietly(worker.finished_test, self._on_test_finished)
+            if hasattr(worker, "cancel"):
+                worker.cancel()
+            retire_cancelled_thread(worker, _STOP_WAIT_MS)
+
+    def _retire_workers(self) -> None:
+        if hasattr(self, "form") and shiboken6.isValid(self.form):
+            self.form._retire_oauth_worker()
+        self._retire_test_worker()
+
     def test_connection(self):
         cfg = self.build_config()
         if not self._validate_config(cfg):
             return
 
+        self._retire_test_worker()
         self.test_btn.setEnabled(False)
         self.test_btn.setText(tr("Testing..."))
-        
-        self.test_worker = ConnectionTestWorker(
+
+        worker = ConnectionTestWorker(
             cfg.uri,
             cfg.password,
             private_key=cfg.private_key,
@@ -910,10 +1096,15 @@ class NetworkConnectionDialog(QDialog):
             timeout=cfg.timeout,
             parent_widget=self,
         )
-        self.test_worker.finished_test.connect(self._on_test_finished)
-        self.test_worker.start()
+        self.test_worker = worker
+        worker.finished_test.connect(self._on_test_finished)
+        worker.finished.connect(lambda w=worker: delete_thread_when_finished(w))
+        worker.start()
 
     def _on_test_finished(self, success: bool, message: str):
+        if not shiboken6.isValid(self):
+            return
+        self.test_worker = None
         self.test_btn.setEnabled(True)
         self.test_btn.setText(tr("Test Connection"))
         if success:
@@ -953,12 +1144,15 @@ class NetworkConnectionDialog(QDialog):
             
         super().accept()
 
+    def reject(self) -> None:
+        self._retire_workers()
+        super().reject()
+
+    def done(self, result: int) -> None:
+        self._retire_workers()
+        super().done(result)
+
     def closeEvent(self, event) -> None:
         """Stop the OAuth and Test worker threads on dialog close."""
-        if self.form.oauth_worker is not None and self.form.oauth_worker.isRunning():
-            self.form.oauth_worker.quit()
-            self.form.oauth_worker.wait(2000)
-        if getattr(self, "test_worker", None) is not None and self.test_worker.isRunning():
-            self.test_worker.quit()
-            self.test_worker.wait(2000)
+        self._retire_workers()
         super().closeEvent(event)

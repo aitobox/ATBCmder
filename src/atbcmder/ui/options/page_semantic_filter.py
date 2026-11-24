@@ -1,6 +1,7 @@
 """Options page for Spotlight semantic filtering and AI providers."""
 from __future__ import annotations
 
+import shiboken6
 from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -20,6 +21,7 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.llm_config import LlmConfig
 from atbcmder.core.semantic_filter import AIProviderSettings, SemanticAIClient
 from atbcmder.ui.options.base_page import BaseOptionsPage
+from atbcmder.utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
 
 
 _PROVIDER_DEFAULTS = {
@@ -81,12 +83,38 @@ class _ProviderTestWorker(QThread):
         self._settings = settings
 
     def run(self) -> None:
+        if self.isInterruptionRequested():
+            return
         try:
             query = SemanticAIClient(self._settings).translate("files modified today")
         except Exception as exc:
-            self.failed.emit(str(exc))
+            if not self.isInterruptionRequested():
+                self.failed.emit(str(exc))
             return
-        self.succeeded.emit(query)
+        if not self.isInterruptionRequested():
+            self.succeeded.emit(query)
+
+
+def _retire_provider_workers(workers: set[_ProviderTestWorker]) -> None:
+    """Disconnect signals and safely retire any in-flight provider test workers."""
+    for worker in list(workers):
+        workers.discard(worker)
+        if not shiboken6.isValid(worker):
+            continue
+        worker.blockSignals(True)
+        for sig in (
+            getattr(worker, "succeeded", None),
+            getattr(worker, "failed", None),
+            getattr(worker, "finished", None),
+        ):
+            if sig is not None:
+                try:
+                    sig.disconnect()
+                except (RuntimeError, TypeError):
+                    pass
+        if isinstance(worker, QThread):
+            worker.requestInterruption()
+            retire_cancelled_thread(worker, 200)
 
 
 class SemanticFilterPage(BaseOptionsPage):
@@ -100,8 +128,15 @@ class SemanticFilterPage(BaseOptionsPage):
         self._active_provider = "gemini"
         self._loading = False
         self._plaintext_warned = False
+        self.destroyed.connect(
+            lambda _obj=None, workers=self._test_workers: _retire_provider_workers(workers)
+        )
         self._build_ui()
         self.load_settings()
+
+    def closeEvent(self, event) -> None:
+        _retire_provider_workers(self._test_workers)
+        super().closeEvent(event)
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -200,12 +235,16 @@ class SemanticFilterPage(BaseOptionsPage):
         self._timeouts_group.setTitle(tr("Timeouts"))
         self._ai_timeout_label.setText(tr("AI request (seconds):"))
         self._mdfind_timeout_label.setText(tr("Spotlight search (seconds):"))
-        for i in range(self._provider_combo.count()):
-            key = self._provider_combo.itemData(i)
-            for p_key, p_name in _PROVIDERS:
-                if p_key == key:
-                    self._provider_combo.setItemText(i, tr(p_name))  # i18n: dynamic
-                    break
+        self._provider_combo.blockSignals(True)
+        try:
+            for i in range(self._provider_combo.count()):
+                key = self._provider_combo.itemData(i)
+                for p_key, p_name in _PROVIDERS:
+                    if p_key == key:
+                        self._provider_combo.setItemText(i, tr(p_name))  # i18n: dynamic
+                        break
+        finally:
+            self._provider_combo.blockSignals(False)
 
     def _provider_key(self) -> str:
         return str(self._provider_combo.currentData() or "gemini")
@@ -277,17 +316,27 @@ class SemanticFilterPage(BaseOptionsPage):
         worker.start()
 
     def _on_provider_test_succeeded(self, worker: _ProviderTestWorker, query: str) -> None:
+        if not shiboken6.isValid(self):
+            return
         if worker in self._test_workers:
             self._test_result_label.setText(tr("Model API test succeeded."))
 
     def _on_provider_test_failed(self, worker: _ProviderTestWorker, message: str) -> None:
+        if not shiboken6.isValid(self):
+            return
         if worker in self._test_workers:
             self._test_result_label.setText(safe_tr("Model API test failed: %s", message))
 
     def _on_provider_test_finished(self, worker: _ProviderTestWorker) -> None:
+        if not shiboken6.isValid(self):
+            return
         self._test_workers.discard(worker)
-        self._test_button.setEnabled(True)
-        worker.deleteLater()
+        if not self._test_workers:
+            self._test_button.setEnabled(True)
+        if isinstance(worker, QThread):
+            delete_thread_when_finished(worker)
+        elif hasattr(worker, "deleteLater"):
+            worker.deleteLater()
 
     def load_settings(self) -> None:
         self._loading = True

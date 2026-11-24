@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shlex
 import sys
 from collections import OrderedDict
 from typing import Any
@@ -15,7 +16,38 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import tr
 from atbcmder.ui.options.base_page import BaseOptionsPage
-from atbcmder.core.file_associations import AssociationManager, FileAction, FileAssociation
+from atbcmder.core.file_associations import (
+    AssociationManager, FileAction, FileAssociation, _escape_in_double_quotes,
+)
+
+
+def _parse_external_command(command: str | None) -> tuple[str, str]:
+    """Parse an external association command into ``(app_path, params)``."""
+    raw = (command or "").strip()
+    if not raw:
+        return "", "%f"
+    try:
+        tokens = shlex.split(raw, posix=(sys.platform != "win32"))
+    except ValueError:
+        tokens = raw.split()
+    if not tokens:
+        return "", "%f"
+
+    if sys.platform == "darwin" and len(tokens) >= 3 and tokens[0] == "open" and tokens[1] == "-a":
+        path = tokens[2]
+        rest = tokens[3:]
+    else:
+        path = tokens[0]
+        rest = tokens[1:]
+
+    if len(path) >= 2 and path[0] == path[-1] and path[0] in ('"', "'"):
+        path = path[1:-1]
+
+    if rest:
+        params = " ".join(rest) if sys.platform == "win32" else shlex.join(rest)
+    else:
+        params = ""
+    return path, params
 
 
 class AssociationEditDialog(QDialog):
@@ -163,6 +195,35 @@ class AssociationEditDialog(QDialog):
         basename = os.path.basename(path)
         name, _ = os.path.splitext(basename)
         self.app_label.setText(name)
+
+    def accept(self) -> None:
+        if not self.pattern_edit.text().strip():
+            QMessageBox.warning(
+                self,
+                tr("Validation"),
+                tr("Enter wildcard pattern (e.g. *.txt):").rstrip(":："),
+            )
+            self.pattern_edit.setFocus()
+            return
+        if self.internal_check.isChecked():
+            if not self.command_edit.text().strip():
+                QMessageBox.warning(
+                    self,
+                    tr("Validation"),
+                    tr("Enter shell command here..."),
+                )
+                self.command_edit.setFocus()
+                return
+        else:
+            if not self.path_edit.text().strip():
+                QMessageBox.warning(
+                    self,
+                    tr("Validation"),
+                    tr("Invalid Path"),
+                )
+                self.path_edit.setFocus()
+                return
+        super().accept()
 
     def get_data(self) -> dict[str, Any]:
         mode = self.mode_combo.currentData() or "View"
@@ -423,26 +484,11 @@ class FileAssociationsPage(BaseOptionsPage):
         }
 
         if is_internal:
-            data["command"] = command
+            data["command"] = command or ""
         else:
-            if sys.platform == "darwin" and command.startswith("open -a "):
-                cmd_rest = command[8:]
-                if cmd_rest.startswith('"'):
-                    path, _, params = cmd_rest[1:].partition('" ')
-                elif cmd_rest.startswith("'"):
-                    path, _, params = cmd_rest[1:].partition("' ")
-                else:
-                    path, _, params = cmd_rest.partition(" ")
-            else:
-                if command.startswith('"'):
-                    path, _, params = command[1:].partition('" ')
-                elif command.startswith("'"):
-                    path, _, params = command[1:].partition("' ")
-                else:
-                    path, _, params = command.partition(" ")
-
-            data["path"] = path.strip()
-            data["params"] = params.strip() if params.strip() else "%f"
+            path, params = _parse_external_command(command)
+            data["path"] = path
+            data["params"] = params
             data["app_name"] = app_name_full.replace("📱 ", "")
 
         dlg = AssociationEditDialog(self, is_new=False)
@@ -494,10 +540,11 @@ class FileAssociationsPage(BaseOptionsPage):
         else:
             path = data["path"]
             params = data["params"]
+            escaped_path = _escape_in_double_quotes(path)
             if sys.platform == "darwin":
-                command = f'open -a "{path}" {params}'.strip()
+                command = f'open -a "{escaped_path}" {params}'.strip()
             else:
-                command = f'"{path}" {params}'.strip()
+                command = f'"{escaped_path}" {params}'.strip()
 
             label = f"[external] {mode} with {data['app_name']}"
 

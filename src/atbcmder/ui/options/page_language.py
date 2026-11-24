@@ -76,6 +76,17 @@ class LanguagePage(BaseOptionsPage):
         self._group.setTitle(tr("Language"))
         self._lang_label.setText(tr("Language:"))
         self._note.setText(tr("Changes apply immediately. Switch back anytime here."))
+        if self._lang_combo.count() > 0:
+            model = self._lang_combo.model()
+            self._lang_combo.blockSignals(True)
+            try:
+                if isinstance(model, QStandardItemModel):
+                    item0 = model.item(0)
+                    if item0 is not None and item0.data(Qt.ItemDataRole.UserRole) == "auto":
+                        item0.setText(tr("System Language"))
+            finally:
+                self._lang_combo.blockSignals(False)
+            self._on_combo_changed(self._lang_combo.currentIndex())
 
     def load_settings(self) -> None:
         from atbcmder.core.config import Config

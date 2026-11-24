@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import hashlib
+import stat
 import zlib
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
@@ -15,6 +16,9 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.i18n import safe_tr, tr
+from atbcmder.utils.qt_utils import retire_cancelled_thread
+
+_STOP_WAIT_MS = 250
 
 # Checksum-file extension -> algorithm name ("crc32" is handled via zlib, not hashlib).
 _EXT_ALGORITHMS = {
@@ -70,40 +74,63 @@ class ChecksumVerifyWorker(QThread):
 
     def cancel(self) -> None:
         self._cancelled = True
+        self.requestInterruption()
 
     def _hash(self, path: str) -> str | None:
         if self.algorithm == "crc32":
             crc = 0
             with open(path, "rb") as f:
-                for chunk in iter(lambda: f.read(65536), b""):
-                    if self._cancelled:
-                        return None
+                while not self._cancelled:
+                    chunk = f.read(65536)
+                    if not chunk:
+                        break
                     crc = zlib.crc32(chunk, crc)
+                if self._cancelled:
+                    return None
             return f"{crc & 0xFFFFFFFF:08x}"
         h = hashlib.new(self.algorithm)
         with open(path, "rb") as f:
-            for chunk in iter(lambda: f.read(65536), b""):
-                if self._cancelled:
-                    return None
+            while not self._cancelled:
+                chunk = f.read(65536)
+                if not chunk:
+                    break
                 h.update(chunk)
+            if self._cancelled:
+                return None
         return h.hexdigest()
 
     def run(self) -> None:
         log_lines: list[str] = []
         passed = failed = 0
         total = len(self.entries)
+        root_real = os.path.realpath(self.dirpath)
         for i, (expected, rel_name) in enumerate(self.entries):
             if self._cancelled:
                 break
             self.progress.emit(rel_name, i, total)
             rel_native = rel_name.replace("\\", os.path.sep).replace("/", os.path.sep)
             path = os.path.join(self.dirpath, rel_native)
-            if not os.path.isfile(path):
-                log_lines.append(f"MISSING: {rel_name}")
+            path_real = os.path.realpath(path)
+            try:
+                inside_root = os.path.commonpath((root_real, path_real)) == root_real
+            except ValueError:
+                inside_root = False
+            if not inside_root or path_real == root_real:
+                log_lines.append(f"ERROR: {rel_name} (Path escapes checksum directory)")
                 failed += 1
                 continue
             try:
-                computed = self._hash(path)
+                st = os.stat(path_real)
+            except OSError:
+                log_lines.append(f"MISSING: {rel_name}")
+                failed += 1
+                continue
+            if not stat.S_ISREG(st.st_mode):
+                log_lines.append(f"ERROR: {rel_name} (Not a regular file)")
+                failed += 1
+                continue
+            try:
+                computed = self._hash(path_real)
             except (OSError, ValueError) as e:
                 log_lines.append(f"ERROR: {rel_name} ({e})")
                 failed += 1
@@ -134,28 +161,40 @@ class ChecksumWorker(QThread):
 
     def cancel(self) -> None:
         self._cancelled = True
+        self.requestInterruption()
 
     def run(self) -> None:
         lines = []
         total = len(self.filepaths)
-        
+
         for i, filepath in enumerate(self.filepaths):
             if self._cancelled:
                 break
-                
+
             filename = os.path.basename(filepath)
             self.progress.emit(filename, i, total)
-            
+
             if os.path.isdir(filepath):
                 # Skip directories in checksum
                 continue
-                
+
+            try:
+                st = os.stat(filepath)
+            except OSError as e:
+                lines.append(f"ERROR: {filename} ({e})")
+                continue
+
+            if not stat.S_ISREG(st.st_mode):
+                lines.append(f"ERROR: {filename} (Not a regular file)")
+                continue
+
             try:
                 h = getattr(hashlib, self.algorithm.lower())()
                 with open(filepath, "rb") as f:
                     # Read in 64k chunks
-                    for chunk in iter(lambda: f.read(65536), b""):
-                        if self._cancelled:
+                    while not self._cancelled:
+                        chunk = f.read(65536)
+                        if not chunk:
                             break
                         h.update(chunk)
                 if self._cancelled:
@@ -163,7 +202,7 @@ class ChecksumWorker(QThread):
                 lines.append(f"{h.hexdigest()}  {filename}")
             except OSError as e:
                 lines.append(f"ERROR: {filename} ({e})")
-                
+
         if self._cancelled:
             return
         self.finished_calc.emit("\n".join(lines))
@@ -180,7 +219,8 @@ class ChecksumDialog(QDialog):
         self.setWindowTitle(tr("Checksum Calculator") if not verify_mode else tr("Verify Checksums"))
         self.resize(600, 450)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        self.worker: ChecksumWorker | None = None
+        self.worker: ChecksumWorker | ChecksumVerifyWorker | None = None
+        self._stopping_worker: QThread | None = None
 
         layout = QVBoxLayout(self)
 
@@ -241,6 +281,8 @@ class ChecksumDialog(QDialog):
             self._calculate_checksums()
 
     def _calculate_checksums(self) -> None:
+        if self._stopping_worker is not None:
+            return
         self.output_log.clear()
         self.start_btn.setEnabled(False)
         self.stop_btn.setEnabled(True)
@@ -267,13 +309,41 @@ class ChecksumDialog(QDialog):
         if log_result:
             self.save_btn.setEnabled(True)
 
-    def _on_stop(self) -> None:
-        if not (self.worker and self.worker.isRunning()):
+    def _retire_worker(self) -> bool:
+        worker = self.worker
+        if worker is None or not (hasattr(worker, "isRunning") and worker.isRunning()):
+            return False
+        self.worker = None
+        for sig_name, slot in (
+            ("progress", self._on_progress),
+            ("finished_calc", self._on_finished),
+            ("finished_verify", self._on_verify_finished),
+        ):
+            sig = getattr(worker, sig_name, None)
+            if sig is not None:
+                try:
+                    sig.disconnect(slot)
+                except (RuntimeError, TypeError):
+                    pass
+        worker.cancel()
+        if retire_cancelled_thread(worker, _STOP_WAIT_MS, self._on_stopped_worker_finished):
+            self._stopping_worker = worker
+            return True
+        return False
+
+    def _on_stopped_worker_finished(self) -> None:
+        if self._stopping_worker is None:
             return
-        self.worker.cancel()
-        self.worker.wait()
-        self.status_label.setText(tr("Hashing cancelled."))
+        self._stopping_worker = None
         self.start_btn.setEnabled(True)
+        self.status_label.setText(tr("Hashing cancelled."))
+
+    def _on_stop(self) -> None:
+        if not (self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning()):
+            return
+        still_running = self._retire_worker()
+        self.status_label.setText(tr("Cancelling...") if still_running else tr("Hashing cancelled."))
+        self.start_btn.setEnabled(not still_running)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
 
@@ -291,6 +361,8 @@ class ChecksumDialog(QDialog):
                 QMessageBox.critical(self, tr("Error Saving File"), str(e))
 
     def _verify_checksum_file(self) -> None:
+        if self._stopping_worker is not None:
+            return
         # Prompt user to choose a checksum file
         filename, _ = QFileDialog.getOpenFileName(
             self, tr("Open Checksum File"), "", tr("Checksum Files (*.md5 *.sha1 *.sha256 *.sha512 *.sfv)")
@@ -334,11 +406,11 @@ class ChecksumDialog(QDialog):
         )
 
     def done(self, result: int) -> None:
-        self._on_stop()
+        self._retire_worker()
         super().done(result)
 
     def closeEvent(self, event) -> None:
-        self._on_stop()
+        self._retire_worker()
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:

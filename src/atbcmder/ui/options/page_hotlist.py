@@ -127,7 +127,9 @@ class DirectoryHotlistPage(BaseOptionsPage):
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
-        self.editor_group.setTitle(tr("Directory Hotlist (reorder by drag & drop)"))
+        self.editor_group.setTitle(
+            tr("Directory Hotlist (reorder by drag & drop)").replace("&&", "&").replace("&", "&&")
+        )
         self.btn_add.setText(tr("Add..."))
         self.btn_delete.setText(tr("Delete..."))
         self.btn_up.setText(tr("Move Up"))

@@ -5,6 +5,7 @@ Supports packaging selected files to ZIP/TAR formats and extracting them in back
 from __future__ import annotations
 
 import os
+import stat
 import time
 import warnings
 from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
@@ -78,7 +79,7 @@ class PackWorker(QThread):
         self._mutex.unlock()
 
     def _check_collision(self, dest_archive: str) -> tuple[str, bool]:
-        if not os.path.exists(dest_archive):
+        if not os.path.lexists(dest_archive):
             return dest_archive, True
         if self._overwrite_all:
             return dest_archive, True
@@ -119,7 +120,7 @@ class PackWorker(QThread):
                     break
             counter = 1
             candidate = f"{base}_{counter}{ext}"
-            while os.path.exists(candidate):
+            while os.path.lexists(candidate):
                 counter += 1
                 candidate = f"{base}_{counter}{ext}"
             return candidate, True
@@ -137,7 +138,26 @@ class PackWorker(QThread):
                         dirs.remove(d)
                         symlink_dirs.append(d)
 
-                if not dirs and not files and not symlink_dirs:
+                regular_or_link_files: list[str] = []
+                for file in files:
+                    full_path = os.path.join(root, file)
+                    try:
+                        st = os.lstat(full_path)
+                    except OSError:
+                        st = None
+                    if st is not None and not (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode)):
+                        log_operation(
+                            f"Skipped special file {full_path}",
+                            [LogCategory.PACK_UNPACK],
+                            LogStatus.ERROR,
+                        )
+                        continue
+                    regular_or_link_files.append(file)
+                    rel_path = os.path.relpath(full_path, os.path.dirname(src))
+                    sz = st.st_size if (st is not None and stat.S_ISREG(st.st_mode)) else 0
+                    items.append((full_path, rel_path, sz))
+
+                if not dirs and not regular_or_link_files and not symlink_dirs:
                     rel_path = os.path.relpath(root, os.path.dirname(src)).replace('\\', '/')
                     if not rel_path.endswith('/'):
                         rel_path += '/'
@@ -147,24 +167,19 @@ class PackWorker(QThread):
                     full_path = os.path.join(root, sd)
                     rel_path = os.path.relpath(full_path, os.path.dirname(src))
                     items.append((full_path, rel_path, 0))
-
-                for file in files:
-                    full_path = os.path.join(root, file)
-                    rel_path = os.path.relpath(full_path, os.path.dirname(src))
-                    sz = 0
-                    if not os.path.islink(full_path):
-                        try:
-                            sz = os.path.getsize(full_path)
-                        except OSError:
-                            sz = 0
-                    items.append((full_path, rel_path, sz))
         else:
-            sz = 0
-            if os.path.isfile(src) and not os.path.islink(src):
-                try:
-                    sz = os.path.getsize(src)
-                except OSError:
-                    sz = 0
+            try:
+                st = os.lstat(src)
+            except OSError:
+                st = None
+            if st is not None and not (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode)):
+                log_operation(
+                    f"Skipped special file {src}",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.ERROR,
+                )
+                return items
+            sz = st.st_size if (st is not None and stat.S_ISREG(st.st_mode)) else 0
             items.append((src, os.path.basename(src), sz))
         return items
 
@@ -203,6 +218,8 @@ class PackWorker(QThread):
                     last_time = self._emit_progress_throttled(os.path.basename(full_path), processed_work, total_work, last_time)
 
             try:
+                failed_files: list[str] = []
+                added_count = 0
                 for idx, (full_path, rel_path, file_size) in enumerate(all_items):
                     if self._cancelled: break
                     current = processed_work if use_bytes else idx
@@ -210,13 +227,16 @@ class PackWorker(QThread):
                     file_start_bytes = processed_work
                     try:
                         driver.add_file(full_path, rel_path, progress_callback=on_chunk)
+                        added_count += 1
                     except (FileNotFoundError, PermissionError) as e:
+                        failed_files.append(f"{os.path.basename(full_path)}: {e}")
                         log_operation(
                             f"Pack file warning {full_path}: {e}",
                             [LogCategory.PACK_UNPACK],
                             LogStatus.ERROR,
                         )
                     except Exception as e:
+                        failed_files.append(f"{os.path.basename(full_path)}: {e}")
                         log_operation(
                             f"Pack warning {full_path}: {e}",
                             [LogCategory.PACK_UNPACK],
@@ -237,6 +257,24 @@ class PackWorker(QThread):
                     except OSError:
                         pass
                 self.finished_pack.emit(False, tr("Cancelled."))
+            elif failed_files:
+                if added_count == 0 and all_items and os.path.exists(final_archive):
+                    try:
+                        os.remove(final_archive)
+                    except OSError:
+                        pass
+                summary = "\n".join(failed_files[:5])
+                if len(failed_files) > 5:
+                    summary += f"\n... (+{len(failed_files) - 5})"
+                log_operation(
+                    f"Pack to file {final_archive} had {len(failed_files)} failure(s)",
+                    [LogCategory.PACK_UNPACK],
+                    LogStatus.ERROR,
+                )
+                self.finished_pack.emit(
+                    False,
+                    safe_tr("Failed: %s", summary),
+                )
             else:
                 self.progress.emit(os.path.basename(final_archive), total_work, total_work)
                 log_operation(
@@ -257,6 +295,7 @@ class PackWorker(QThread):
         total_sources = len(self.sources)
         created_archives: list[str] = []
         failed_count = 0
+        failed_details: list[str] = []
         current_archive: str | None = None
         used_archive_names: set[str] = set()
 
@@ -313,6 +352,8 @@ class PackWorker(QThread):
                 try:
                     driver_cls = get_driver(final_archive)
                     driver = driver_cls(final_archive, "w", self.compression_level, password=self.password)
+                    archive_failed_files: list[str] = []
+                    archive_added = 0
                     try:
                         for full_path, rel_path, file_size in items:
                             if self._cancelled:
@@ -330,13 +371,16 @@ class PackWorker(QThread):
 
                             try:
                                 driver.add_file(full_path, rel_path, progress_callback=on_chunk)
+                                archive_added += 1
                             except (FileNotFoundError, PermissionError) as e:
+                                archive_failed_files.append(f"{os.path.basename(full_path)}: {e}")
                                 log_operation(
                                     f"Pack file warning {full_path}: {e}",
                                     [LogCategory.PACK_UNPACK],
                                     LogStatus.ERROR,
                                 )
                             except Exception as e:
+                                archive_failed_files.append(f"{os.path.basename(full_path)}: {e}")
                                 log_operation(
                                     f"Pack warning {full_path}: {e}",
                                     [LogCategory.PACK_UNPACK],
@@ -358,12 +402,23 @@ class PackWorker(QThread):
                                 pass
                         break
 
-                    created_archives.append(final_archive)
-                    log_operation(
-                        f"Pack to file {final_archive}",
-                        [LogCategory.PACK_UNPACK],
-                        LogStatus.SUCCESS,
-                    )
+                    if archive_failed_files:
+                        failed_count += 1
+                        failed_details.extend(archive_failed_files)
+                        if archive_added == 0 and items and os.path.exists(final_archive):
+                            try:
+                                os.remove(final_archive)
+                            except OSError:
+                                pass
+                        else:
+                            created_archives.append(final_archive)
+                    else:
+                        created_archives.append(final_archive)
+                        log_operation(
+                            f"Pack to file {final_archive}",
+                            [LogCategory.PACK_UNPACK],
+                            LogStatus.SUCCESS,
+                        )
                 except Exception as e:
                     failed_count += 1
                     if current_archive and os.path.exists(current_archive):
@@ -392,9 +447,19 @@ class PackWorker(QThread):
                     self.finished_pack.emit(True, msg)
                 elif len(created_archives) > 0 and failed_count > 0:
                     msg = safe_tr("Completed %d archives, %d failed.", len(created_archives), failed_count)
+                    if failed_details:
+                        summary = "\n".join(failed_details[:5])
+                        if len(failed_details) > 5:
+                            summary += f"\n... (+{len(failed_details) - 5})"
+                        msg = f"{msg}\n{summary}"
                     self.finished_pack.emit(True, msg)
                 elif len(created_archives) == 0 and failed_count > 0:
                     msg = safe_tr("All %d archive operations failed.", failed_count)
+                    if failed_details:
+                        summary = "\n".join(failed_details[:5])
+                        if len(failed_details) > 5:
+                            summary += f"\n... (+{len(failed_details) - 5})"
+                        msg = f"{msg}\n{summary}"
                     self.finished_pack.emit(False, msg)
                 else:
                     self.finished_pack.emit(False, tr("Operation stopped by user."))
@@ -470,7 +535,9 @@ class ExtractWorker(QThread):
                     self.progress.emit(name, idx, total)
                     
                     dest_path = os.path.join(self.dest_dir, name)
-                    if os.path.exists(dest_path) and not os.path.isdir(dest_path):
+                    if os.path.lexists(dest_path) and (
+                        os.path.islink(dest_path) or not os.path.isdir(dest_path)
+                    ):
                         if skip_all:
                             continue
                         if not overwrite_all:
@@ -500,7 +567,7 @@ class ExtractWorker(QThread):
                                 base, ext = os.path.splitext(name)
                                 counter = 1
                                 new_name = f"{base}_{counter}{ext}"
-                                while os.path.exists(os.path.join(self.dest_dir, new_name)):
+                                while os.path.lexists(os.path.join(self.dest_dir, new_name)):
                                     counter += 1
                                     new_name = f"{base}_{counter}{ext}"
                                 member.name = new_name
@@ -593,6 +660,7 @@ class ArchiveDialog(QDialog):
         # its native finished() so two jobs never overlap (issue #231).
         self._stopping_worker = None
         self._is_backgrounded: bool = False
+        self._active_conflict_msg: QMessageBox | None = None
 
         layout = QVBoxLayout(self)
 
@@ -919,6 +987,9 @@ class ArchiveDialog(QDialog):
         self.worker.start()
 
     def _on_conflict_detected(self, filename: str) -> None:
+        worker = self.worker
+        if worker is None:
+            return
         parent_widget = self if self.isVisible() else (self.parentWidget() or self)
         msg = QMessageBox(parent_widget)
         msg.setWindowTitle(tr("File Conflict"))
@@ -932,22 +1003,32 @@ class ArchiveDialog(QDialog):
         btn_auto_rename = msg.addButton(tr("Auto Rename"), QMessageBox.ButtonRole.AcceptRole)
         msg.addButton(tr("Cancel"), QMessageBox.ButtonRole.DestructiveRole)
         msg.setDefaultButton(btn_skip)
-        
-        msg.exec()
-        
+
+        self._active_conflict_msg = msg
+        try:
+            msg.exec()
+        finally:
+            if self._active_conflict_msg is msg:
+                self._active_conflict_msg = None
+
+        if self.worker is not worker:
+            if self.worker is None:
+                worker.resolve_conflict(4)
+            return
+
         clicked = msg.clickedButton()
         if clicked == btn_overwrite:
-            self.worker.resolve_conflict(0)
+            worker.resolve_conflict(0)
         elif clicked == btn_skip:
-            self.worker.resolve_conflict(1)
+            worker.resolve_conflict(1)
         elif clicked == btn_overwrite_all:
-            self.worker.resolve_conflict(2)
+            worker.resolve_conflict(2)
         elif clicked == btn_skip_all:
-            self.worker.resolve_conflict(3)
+            worker.resolve_conflict(3)
         elif clicked == btn_auto_rename:
-            self.worker.resolve_conflict(5)
+            worker.resolve_conflict(5)
         else:
-            self.worker.resolve_conflict(4)
+            worker.resolve_conflict(4)
 
     def _on_progress(self, filename: str, idx: int, total: int) -> None:
         self.status_lbl.setText(safe_tr("Processing: %s", filename))
@@ -991,6 +1072,10 @@ class ArchiveDialog(QDialog):
 
     def _retire_worker(self) -> bool:
         """Cancel the job worker and drop it; True if it is still running."""
+        conflict_msg = self._active_conflict_msg
+        if conflict_msg is not None:
+            self._active_conflict_msg = None
+            conflict_msg.reject()
         worker = self.worker
         if worker is None or not (hasattr(worker, "isRunning") and worker.isRunning()):
             return False

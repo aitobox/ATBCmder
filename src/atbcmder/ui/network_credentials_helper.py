@@ -68,9 +68,9 @@ def resolve_or_prompt_network_credentials(
         if conn.scheme.lower() != scheme:
             continue
         c_host = (conn.host or "").lower()
-        if host and c_host != host.lower():
+        if c_host != host.lower():
             continue
-        if user and conn.user and conn.user != user:
+        if (conn.user or "") != (user or ""):
             continue
         c_port = conn.port or DEFAULT_PORTS.get(conn.scheme.lower(), 0)
         req_port = port or DEFAULT_PORTS.get(scheme, 0)
@@ -120,20 +120,44 @@ def resolve_or_prompt_network_credentials(
         VFSSessionCache.register_temp_password(uri, entered_password)
 
     # If user checked "Remember password in system keychain", persist to ConnectionManager
-    if save_to_keychain and matched_conn:
+    if save_to_keychain:
         import dataclasses
-        updated_conn = dataclasses.replace(
-            matched_conn,
-            user=entered_user or matched_conn.user,
-            password=entered_password,
-            save_password=True,
-        )
-        try:
-            cm.update_connection(matched_conn.label, updated_conn)
-        except CredentialStoreError as e:
-            # The password is still cached for this session; tell the user it
-            # was not remembered instead of failing silently.
-            logger.error("Could not remember network password: %s", e)
-            QMessageBox.warning(parent, tr("Keychain Error"), str(e))
+        if matched_conn:
+            updated_conn = dataclasses.replace(
+                matched_conn,
+                user=entered_user or matched_conn.user,
+                password=entered_password,
+                save_password=True,
+            )
+            try:
+                cm.update_connection(matched_conn.label, updated_conn)
+            except CredentialStoreError as e:
+                # The password is still cached for this session; tell the user it
+                # was not remembered instead of failing silently.
+                logger.error("Could not remember network password: %s", e)
+                QMessageBox.warning(parent, tr("Keychain Error"), str(e))
+        else:
+            effective_user = entered_user or user
+            base_label = f"{effective_user}@{host}" if effective_user else f"{scheme}://{host}"
+            label = base_label
+            suffix = 2
+            while cm.get_connection(label) is not None:
+                label = f"{base_label} ({suffix})"
+                suffix += 1
+            new_conn = ConnectionConfig(
+                label=label,
+                scheme=scheme,
+                host=host,
+                port=url_obj.port or port,
+                user=effective_user,
+                password=entered_password,
+                remote_path=url_obj.path or "/",
+                save_password=True,
+            )
+            try:
+                cm.add_connection(new_conn)
+            except CredentialStoreError as e:
+                logger.error("Could not remember network password: %s", e)
+                QMessageBox.warning(parent, tr("Keychain Error"), str(e))
 
     return True, target_uri

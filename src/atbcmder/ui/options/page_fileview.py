@@ -297,7 +297,7 @@ class FileViewPage(BaseOptionsPage):
         self._color_tag_interval_spin.setEnabled(checked)
 
     def _combo_idx(self, combo: QComboBox, value: str) -> int:
-        idx = combo.findText(value)
+        idx = combo.findData(value)
         return idx if idx >= 0 else 0
 
     def load_settings(self) -> None:
@@ -317,7 +317,8 @@ class FileViewPage(BaseOptionsPage):
         self._new_combo.setCurrentIndex(idx if idx >= 0 else 0)
 
         upd_pos = cfg.get("view", "updated_files_position", default="no_change")
-        self._updated_combo.setCurrentIndex(self._combo_idx(self._updated_combo, upd_pos))
+        idx = self._updated_combo.findData(upd_pos)
+        self._updated_combo.setCurrentIndex(idx if idx >= 0 else 0)
 
         self._datetime_edit.setText(cfg.get("view", "datetime_format_long", default="%Y-%m-%d %H:%M:%S"))
         self._sync_dt_edit.setText(cfg.get("view", "datetime_format_sync", default="%Y.%m.%d %H:%M:%S"))

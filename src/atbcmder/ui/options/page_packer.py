@@ -181,7 +181,7 @@ class _BrowseWrapper(QWidget):
         super().__init__(parent)
         self.edit = QLineEdit()
         self.btn = QPushButton("...")
-        self.btn.setMaximumWidth(30)
+        self.btn.setMinimumWidth(36)
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.edit)

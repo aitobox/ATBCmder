@@ -144,7 +144,7 @@ class GeneralPage(QWidget):
         self.show_hidden_cb.setText(tr("Show hidden files and folders"))
         self.show_icons_cb.setText(tr("Show file and directory icons"))
 
-        self._ops_box.setTitle(tr("Operations & Confirmations"))
+        self._ops_box.setTitle(tr("Operations & Confirmations").replace("&&", "&").replace("&", "&&"))
         self.confirm_del_cb.setText(tr("Confirm delete operations"))
         self.confirm_overwrite_cb.setText(tr("Confirm file overwrite conflicts"))
         self.use_trash_cb.setText(tr("Use System Trash when deleting"))

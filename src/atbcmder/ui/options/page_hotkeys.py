@@ -574,7 +574,16 @@ class HotkeysPage(QWidget):
         table_layout = QHBoxLayout()
         self.table = QTableWidget(self)
         self.table.setColumnCount(4)
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Interactive)
+        self.table.setColumnWidth(0, 210)
+        self.table.setColumnWidth(2, 125)
+        self.table.setColumnWidth(3, 125)
+        self.table.verticalHeader().setVisible(False)
+        self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
         self.table.doubleClicked.connect(self._on_edit)
@@ -672,10 +681,13 @@ class HotkeysPage(QWidget):
         for row, cmd in enumerate(all_cmds):
             self.table.insertRow(row)
             
+            desc_text = _cmd_desc(cmd)
             cmd_item = QTableWidgetItem(cmd)
+            cmd_item.setToolTip(desc_text)
             self.table.setItem(row, 0, cmd_item)
             
-            desc_item = QTableWidgetItem(_cmd_desc(cmd))
+            desc_item = QTableWidgetItem(desc_text)
+            desc_item.setToolTip(desc_text)
             self.table.setItem(row, 1, desc_item)
             
             keys = cmd_to_keys.get(cmd, [])
@@ -788,8 +800,6 @@ class HotkeysPage(QWidget):
                     default_ctx_bindings[norm_key] = cmd_id
         
         self._bindings[ctx] = default_ctx_bindings
-        if ctx in self.mgr._user_overrides:
-            del self.mgr._user_overrides[ctx]
         self._on_context_changed(self.context_combo.currentIndex())
 
     def save_settings(self) -> None:

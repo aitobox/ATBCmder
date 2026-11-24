@@ -195,5 +195,5 @@ class ExportConfigDialog(QDialog):
     def credential_password(self) -> Optional[str]:
         if not self.include_credentials:
             return None
-        pwd = self.txt_password.text().strip()
+        pwd = self.txt_password.text()
         return pwd if pwd else None

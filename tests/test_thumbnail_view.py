@@ -1,17 +1,11 @@
 """
 Tests for the thumbnail view feature.
 """
-import os
-import tempfile
-import struct
-from pathlib import Path
-from unittest.mock import patch
-
 import pytest
-from PySide6.QtCore import Qt, QModelIndex
+from PySide6.QtCore import Qt
 
 from atbcmder.ui.thumbnail_view import ThumbnailView
-from atbcmder.core.fs_model import FileSystemModel, FileEntry
+from atbcmder.core.fs_model import FileSystemModel
 from atbcmder.ui.file_panel import FilePanelTab, FilePanel
 
 DEFAULT_WAIT_TIMEOUT = 15000
@@ -453,8 +447,6 @@ def test_thumbnail_view_shift_click_batch_deselect(qtbot, tmp_path):
     model.select_indices({1, 2, 3, 4})
     assert {1, 2, 3, 4}.issubset(model.selected_indices)
 
-    pos4 = QPointF(thumb.visualRect(model.index(4, 0)).center())
-
     thumb._anchor_row = 1
     thumb.setCurrentIndex(model.index(1, 0))
 
@@ -620,7 +612,7 @@ def test_thumbnail_view_shift_home_end_selection(qtbot, tmp_path):
 
 def test_thumbnail_item_delegate_paint_selected(qtbot, tmp_path):
     """ThumbnailItemDelegate renders selected state with card highlight and badge."""
-    from PySide6.QtCore import Qt, QRect
+    from PySide6.QtCore import QRect
     from PySide6.QtGui import QPixmap, QPainter
     from PySide6.QtWidgets import QStyleOptionViewItem
     from atbcmder.ui.delegates import ThumbnailItemDelegate
@@ -683,6 +675,7 @@ def test_thumbnail_view_right_click_immediate(qtbot, tmp_path):
     center = rect.center()
 
     qtbot.mousePress(thumb.viewport(), Qt.MouseButton.RightButton, pos=center)
+    qtbot.mouseRelease(thumb.viewport(), Qt.MouseButton.RightButton, pos=center)
 
     assert context_menu_called is True
     assert context_menu_background is False
@@ -716,6 +709,7 @@ def test_thumbnail_view_right_click_background(qtbot, tmp_path):
 
     empty_pos = QPoint(350, 250)
     qtbot.mousePress(thumb.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
+    qtbot.mouseRelease(thumb.viewport(), Qt.MouseButton.RightButton, pos=empty_pos)
 
     assert context_menu_called is True
     assert context_menu_background is True

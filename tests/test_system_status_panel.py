@@ -1,10 +1,7 @@
 """Tests for SystemStatusPanel dialog and MainWindow live status integration."""
 
-import gc
 from unittest.mock import MagicMock, patch
-import pytest
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QTableWidgetItem
 
 from atbcmder.core.atbsys.schemas import (
     BatteryInfo,
@@ -34,6 +31,7 @@ def test_main_window_has_status_widget(qapp, monkeypatch):
     assert window.status_bar_widget is not None
     # Check that status_bar_widget is on the main toolbar
     assert window.status_bar_widget.parent() is not None
+    window.resize(1920, 800)
     window.show()
     qapp.processEvents()
     assert window.status_bar_widget.isVisible()
@@ -46,6 +44,7 @@ def test_main_window_status_widget_visibility_and_toggle(qapp, monkeypatch):
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
     window = MainWindow()
+    window.resize(1920, 800)
     window.show()
     qapp.processEvents()
     assert window.status_bar_widget.isVisible()
@@ -472,7 +471,6 @@ def test_running_app_info_dataclass(qapp):
 
 def test_running_apps_worker_falls_back_without_pyobjc(qapp, monkeypatch):
     """Worker should emit empty list if NSWorkspace import fails."""
-    import importlib
     from atbcmder.ui.system_tools.system_status_panel import RunningAppsWorker
     from unittest.mock import MagicMock
 

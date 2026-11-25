@@ -15925,3 +15925,41 @@ msgstr "Previzualizare trunchiată (fișierul depășește limita de dimensiune)
 #: src/atbcmder/ui/command_parser.py:105
 msgid "Unknown command: %s"
 msgstr "Comandă necunoscută: %s"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/tar)"
+msgstr "Arhivă (zip/7z/tar)"
+
+#: src/atbcmder/ui/main_window_network.py:47
+#: src/atbcmder/ui/main_window_network.py:52
+msgid "Cloud VFS"
+msgstr "VFS în cloud"
+
+#: src/atbcmder/ui/main_window_network.py:51
+msgid "Dropbox"
+msgstr "Dropbox"
+
+#: src/atbcmder/ui/main_window_network.py:31
+msgid "FTP/SFTP"
+msgstr "FTP/SFTP"
+
+#: src/atbcmder/ui/main_window_network.py:46
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: src/atbcmder/ui/dialogs.py:64
+#: src/atbcmder/ui/dialogs.py:126
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Inspirat de Double Commander / Total Commander."
+
+#: src/atbcmder/ui/system_tools/status_bar_widget.py:347
+msgid "Network"
+msgstr "Rețea"
+
+#: src/atbcmder/ui/main_window_network.py:36
+msgid "Samba"
+msgstr "Samba"
+
+#: src/atbcmder/ui/main_window_network.py:41
+msgid "WebDAV"
+msgstr "WebDAV"

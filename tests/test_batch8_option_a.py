@@ -374,6 +374,7 @@ def test_p2_19_fav_tab_config_marks_migrated_json(tmp_path: Path, monkeypatch: p
     monkeypatch.setattr("atbcmder.core.fav_tab_config.config_directory", lambda: cfg_dir)
     monkeypatch.setattr("atbcmder.core.config._CONFIG_DIR", cfg_dir)
     monkeypatch.setattr("atbcmder.core.config._CONFIG_FILE", cfg_dir / "atbcmder.xml")
+    monkeypatch.setattr(FavTabConfig, "_instance", None)
 
     ftc = FavTabConfig()
     assert any(s.get("name") == "WorkSet" for s in ftc.get_sets())

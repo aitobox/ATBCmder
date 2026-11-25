@@ -15220,3 +15220,41 @@ msgstr "預覽已截斷（檔案超出大小上限）。"
 #: src/atbcmder/ui/command_parser.py:105
 msgid "Unknown command: %s"
 msgstr "未知命令：%s"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/tar)"
+msgstr "封存壓縮檔 (zip/7z/tar)"
+
+#: src/atbcmder/ui/main_window_network.py:47
+#: src/atbcmder/ui/main_window_network.py:52
+msgid "Cloud VFS"
+msgstr "雲端虛擬檔案系統"
+
+#: src/atbcmder/ui/main_window_network.py:51
+msgid "Dropbox"
+msgstr "Dropbox"
+
+#: src/atbcmder/ui/main_window_network.py:31
+msgid "FTP/SFTP"
+msgstr "FTP/SFTP"
+
+#: src/atbcmder/ui/main_window_network.py:46
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: src/atbcmder/ui/dialogs.py:64
+#: src/atbcmder/ui/dialogs.py:126
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "靈感源自 Double Commander / Total Commander。"
+
+#: src/atbcmder/ui/system_tools/status_bar_widget.py:347
+msgid "Network"
+msgstr "網路"
+
+#: src/atbcmder/ui/main_window_network.py:36
+msgid "Samba"
+msgstr "Samba"
+
+#: src/atbcmder/ui/main_window_network.py:41
+msgid "WebDAV"
+msgstr "WebDAV"

@@ -15934,3 +15934,41 @@ msgstr "Vista previa truncada (el archivo supera el límite de tamaño)."
 #: src/atbcmder/ui/command_parser.py:105
 msgid "Unknown command: %s"
 msgstr "Comando desconocido: %s"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/tar)"
+msgstr "Archivo (zip/7z/tar)"
+
+#: src/atbcmder/ui/main_window_network.py:47
+#: src/atbcmder/ui/main_window_network.py:52
+msgid "Cloud VFS"
+msgstr "VFS en la nube"
+
+#: src/atbcmder/ui/main_window_network.py:51
+msgid "Dropbox"
+msgstr "Dropbox"
+
+#: src/atbcmder/ui/main_window_network.py:31
+msgid "FTP/SFTP"
+msgstr "FTP/SFTP"
+
+#: src/atbcmder/ui/main_window_network.py:46
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: src/atbcmder/ui/dialogs.py:64
+#: src/atbcmder/ui/dialogs.py:126
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Inspirado en Double Commander / Total Commander."
+
+#: src/atbcmder/ui/system_tools/status_bar_widget.py:347
+msgid "Network"
+msgstr "Red"
+
+#: src/atbcmder/ui/main_window_network.py:36
+msgid "Samba"
+msgstr "Samba"
+
+#: src/atbcmder/ui/main_window_network.py:41
+msgid "WebDAV"
+msgstr "WebDAV"

@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.atbsys.schemas import StatusSnapshot
 from atbcmder.ui.system_tools.status_popup import StatusPopup, format_rate_compact, get_threshold_color
 from atbcmder.utils.qt_utils import safe_disconnect
@@ -159,7 +159,8 @@ class StatusBarWidget(QWidget):
         self.compact_button = QToolButton(self)
         from ..utils import get_action_icon
         self.compact_button.setIcon(get_action_icon(None, "opt-general", size=18))
-        self.compact_button.setMinimumSize(32, 28)
+        self.compact_button.setIconSize(QSize(20, 20))
+        self.compact_button.setMinimumSize(32, 32)
         self.compact_button.clicked.connect(self.toggle_popup)
         root_layout.addWidget(self.compact_button, 0, Qt.AlignmentFlag.AlignVCenter)
         self.compact_button.hide()
@@ -339,9 +340,15 @@ class StatusBarWidget(QWidget):
         self.net_label.setText(f"↓{rx_str} ↑{tx_str}" if snap.network.available else "—")
 
         # Tooltip
+        iface = getattr(snap.network, "interface", "") or "en0"
+        net_line = (
+            safe_tr("Network (%s): ↓%s/s ↑%s/s", iface, rx_str, tx_str)
+            if snap.network.available
+            else f"{tr('Network')}: —"
+        )
         self.setToolTip(
-            f"CPU: {cpu_round}% | RAM: {snap.memory.used_gb:.1f}/{snap.memory.total_gb:.1f} GB ({mem_round}%)\n"
-            f"Net: ↓{rx_str}/s ↑{tx_str}/s\n"
+            f"{tr('CPU')}: {cpu_round}% | {tr('RAM')}: {snap.memory.used_gb:.1f}/{snap.memory.total_gb:.1f} GB ({mem_round}%)\n"
+            f"{net_line}\n"
             f"{tr('Click for System Details')}"
         )
 

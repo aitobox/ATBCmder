@@ -37,7 +37,7 @@ PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
 # Lint gate used by CI:
 conda run -n ATBCmder ruff check src
 
-# 491 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
+# 493 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
 ```
 
 ## Project Structure

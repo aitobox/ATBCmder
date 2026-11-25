@@ -15835,3 +15835,41 @@ msgstr "Ön izleme kısaltıldı (dosya boyut sınırını aşıyor)."
 #: src/atbcmder/ui/command_parser.py:105
 msgid "Unknown command: %s"
 msgstr "Bilinmeyen komut: %s"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/tar)"
+msgstr "Arşiv (zip/7z/tar)"
+
+#: src/atbcmder/ui/main_window_network.py:47
+#: src/atbcmder/ui/main_window_network.py:52
+msgid "Cloud VFS"
+msgstr "Bulut VFS"
+
+#: src/atbcmder/ui/main_window_network.py:51
+msgid "Dropbox"
+msgstr "Dropbox"
+
+#: src/atbcmder/ui/main_window_network.py:31
+msgid "FTP/SFTP"
+msgstr "FTP/SFTP"
+
+#: src/atbcmder/ui/main_window_network.py:46
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: src/atbcmder/ui/dialogs.py:64
+#: src/atbcmder/ui/dialogs.py:126
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Double Commander / Total Commander'dan ilham alındı."
+
+#: src/atbcmder/ui/system_tools/status_bar_widget.py:347
+msgid "Network"
+msgstr "Ağ"
+
+#: src/atbcmder/ui/main_window_network.py:36
+msgid "Samba"
+msgstr "Samba"
+
+#: src/atbcmder/ui/main_window_network.py:41
+msgid "WebDAV"
+msgstr "WebDAV"

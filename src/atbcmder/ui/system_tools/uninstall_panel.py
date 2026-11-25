@@ -12,7 +12,9 @@ import os
 import re
 import stat
 import time
+import weakref
 from typing import Any, Optional
+from shiboken6 import isValid as shiboken_is_valid
 
 from PySide6.QtCore import QEvent, Qt, QThread, Signal
 from PySide6.QtGui import QColor, QFont, QIcon
@@ -35,7 +37,7 @@ from PySide6.QtWidgets import (
 )
 
 from atbcmder.ui.system_tools.translation import remember_translation, retranslate_widgets
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.platform.macos import open_full_disk_access_settings, send_to_trash
 from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
@@ -161,9 +163,32 @@ class UninstallPanel(QDialog):
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
         self._theme_connected = True
         self._connect_bridge()
+        panel_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            panel = panel_ref()
+            if panel is not None and shiboken_is_valid(panel):
+                panel.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
 
         if auto_load:
             self.start_load_apps()
+
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
 
     def _init_ui(self) -> None:
         main_layout = QVBoxLayout(self)
@@ -421,6 +446,8 @@ class UninstallPanel(QDialog):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
             self._apply_theme_colors()
+        elif event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
         super().changeEvent(event)
 
     def _connect_bridge(self) -> None:
@@ -435,6 +462,7 @@ class UninstallPanel(QDialog):
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
+        self._cleanup_i18n()
         self._closed = True
         worker = getattr(self, "_trash_worker", None)
         self._trash_worker = None
@@ -635,7 +663,7 @@ class UninstallPanel(QDialog):
         retranslate_widgets(self)
         self.search_edit.setPlaceholderText(tr("Search applications by name or bundle ID..."))
         self.app_table.setHorizontalHeaderLabels([tr("Application"), tr("Version"), tr("Size"), tr("Installed Date")])
-        self.remnants_table.setHorizontalHeaderLabels([tr("Path"), tr("Category"), tr("Size")])
+        self.remnants_table.setHorizontalHeaderLabels([tr("Remnant Path"), tr("Category"), tr("Size")])
         if self._current_preview and not self._is_uninstalling:
             self.display_preview(self._current_preview)
 

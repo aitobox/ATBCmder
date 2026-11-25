@@ -61,7 +61,7 @@ class AboutDialog(QDialog):
         self._update_license_info()
 
         self.desc_label = QLabel(tr("A dual-pane file manager for macOS."), self)
-        self.author_label = QLabel(tr("Inspired by ATBCmder / Total Commander."), self)
+        self.author_label = QLabel(tr("Inspired by Double Commander / Total Commander."), self)
 
         self.ok_btn = QPushButton(tr("OK"), self)
         self.ok_btn.setMinimumWidth(80)
@@ -123,7 +123,7 @@ class AboutDialog(QDialog):
         self.title_label.setText(tr("ATBCmder"))
         self.ver_label.setText(f"{tr('Version:')} {__version__}")
         self.desc_label.setText(tr("A dual-pane file manager for macOS."))
-        self.author_label.setText(tr("Inspired by ATBCmder / Total Commander."))
+        self.author_label.setText(tr("Inspired by Double Commander / Total Commander."))
         self._update_license_info()
         self.ok_btn.setText(tr("OK"))
 

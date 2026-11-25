@@ -3,14 +3,16 @@ from __future__ import annotations
 
 import os
 import sys
+import weakref
 from collections import deque
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
 from typing import Any
+from shiboken6 import isValid as shiboken_is_valid
 
 from PySide6.QtCore import (
-    QAbstractTableModel, QDateTime, QLocale, QModelIndex, QProcess,
+    QAbstractTableModel, QDateTime, QEvent, QLocale, QModelIndex, QProcess,
     QSortFilterProxyModel, Qt, QTimer, QUrl, Signal,
 )
 from PySide6.QtGui import QCloseEvent, QDesktopServices
@@ -24,7 +26,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.recent import RecentEntry, RecentQuery, RecentSummary
 from atbcmder.core.atbsys.schemas import format_bytes
-from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.trash import TrashTarget, TrashWorker
 from atbcmder.utils.path_utils import expand_user, real_home
 from atbcmder.utils.qt_utils import safe_disconnect
@@ -262,6 +264,34 @@ class RecentChangesPanel(QDialog):
         self._bridge.recent_error.connect(self._on_error)
         self._bridge_connected = True
         self.retranslate_ui()
+        panel_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            panel = panel_ref()
+            if panel is not None and shiboken_is_valid(panel):
+                panel.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
+
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
 
     def _init_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -762,6 +792,7 @@ class RecentChangesPanel(QDialog):
         self._refresh_status()
 
     def _cleanup(self) -> None:
+        self._cleanup_i18n()
         if self._closed:
             return
         self._closed = True

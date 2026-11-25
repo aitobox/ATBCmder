@@ -15911,3 +15911,41 @@ msgstr "Az előnézet csonkolva (a fájl túllépi a méretkorlátot)."
 #: src/atbcmder/ui/command_parser.py:105
 msgid "Unknown command: %s"
 msgstr "Ismeretlen parancs: %s"
+
+#: src/atbcmder/ui/main_window_network.py:29
+msgid "Archive (zip/7z/tar)"
+msgstr "Archívum (zip/7z/tar)"
+
+#: src/atbcmder/ui/main_window_network.py:47
+#: src/atbcmder/ui/main_window_network.py:52
+msgid "Cloud VFS"
+msgstr "Felhő alapú VFS"
+
+#: src/atbcmder/ui/main_window_network.py:51
+msgid "Dropbox"
+msgstr "Dropbox"
+
+#: src/atbcmder/ui/main_window_network.py:31
+msgid "FTP/SFTP"
+msgstr "FTP/SFTP"
+
+#: src/atbcmder/ui/main_window_network.py:46
+msgid "Google Drive"
+msgstr "Google Drive"
+
+#: src/atbcmder/ui/dialogs.py:64
+#: src/atbcmder/ui/dialogs.py:126
+msgid "Inspired by Double Commander / Total Commander."
+msgstr "Az Double Commander / Total Commander ihlette."
+
+#: src/atbcmder/ui/system_tools/status_bar_widget.py:347
+msgid "Network"
+msgstr "Hálózat"
+
+#: src/atbcmder/ui/main_window_network.py:36
+msgid "Samba"
+msgstr "Samba"
+
+#: src/atbcmder/ui/main_window_network.py:41
+msgid "WebDAV"
+msgstr "WebDAV"

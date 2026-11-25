@@ -10,7 +10,9 @@ import logging
 import os
 import subprocess
 import sys
+import weakref
 from typing import Optional
+from shiboken6 import isValid as shiboken_is_valid
 
 from PySide6.QtCore import (
     QAbstractItemModel,
@@ -313,10 +315,34 @@ class DiskAnalyzePanel(QDialog):
         ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
         self._theme_connected = True
         self._connect_bridge_signals()
+        from atbcmder.core.i18n import on_language_changed
+        panel_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            panel = panel_ref()
+            if panel is not None and shiboken_is_valid(panel):
+                panel.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
 
         # If auto_start requested and valid path is given, start analysis
         if auto_start and self.target_path and os.path.exists(self.target_path):
             self.start_analyze(self.target_path)
+
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
 
     def _init_ui(self) -> None:
         """Construct top bar, splitter (tree + treemap), and insights/actions bottom panel."""
@@ -464,6 +490,8 @@ class DiskAnalyzePanel(QDialog):
     def changeEvent(self, event: QEvent) -> None:
         if event.type() in (QEvent.Type.ThemeChange, QEvent.Type.PaletteChange):
             self._apply_theme_colors()
+        elif event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
         super().changeEvent(event)
 
     def _connect_bridge_signals(self) -> None:
@@ -476,6 +504,7 @@ class DiskAnalyzePanel(QDialog):
 
     def _cleanup_on_close(self) -> None:
         """Safely disconnect bridge signals and release tree hierarchy."""
+        self._cleanup_i18n()
         worker = self._trash_worker
         if worker is not None:
             # Stop a running trash operation; the worker deletes itself once stopped.
@@ -706,9 +735,10 @@ class DiskAnalyzePanel(QDialog):
             "============================================================\n",
         ]
 
-        if self._current_tree.insights:
+        translated_insights = self._translated_insights(self._current_tree)
+        if translated_insights:
             lines.append("--- Insights & Recommendations ---")
-            for insight in self._current_tree.insights:
+            for insight in translated_insights:
                 lines.append(f"- {insight}")
             lines.append("")
 

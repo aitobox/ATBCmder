@@ -10,7 +10,7 @@ import logging
 import os
 import re
 import sys
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -35,6 +35,12 @@ class MultiRenameDialog(QDialog):
         self.resize(860, 560)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.filepaths = list(filepaths)
+        self._is_dir_cache: dict[str, bool] = {}
+        self._mtime_cache: dict[str, datetime.datetime] = {}
+        self._preview_timer = QTimer(self)
+        self._preview_timer.setSingleShot(True)
+        self._preview_timer.setInterval(60)
+        self._preview_timer.timeout.connect(self._preview_rename)
         
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
@@ -61,12 +67,12 @@ class MultiRenameDialog(QDialog):
         
         self.name_mask = QLineEdit("[N]", self.template_group)
         self.name_mask.setToolTip(tr("[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time"))
-        self.name_mask.textChanged.connect(self._preview_rename)
+        self.name_mask.textChanged.connect(self._schedule_preview)
         template_form.addRow(tr("File Name Template:"), self.name_mask)
 
         self.ext_mask = QLineEdit("[E]", self.template_group)
         self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
-        self.ext_mask.textChanged.connect(self._preview_rename)
+        self.ext_mask.textChanged.connect(self._schedule_preview)
         template_form.addRow(tr("Extension Template:"), self.ext_mask)
         left_col.addWidget(self.template_group)
         
@@ -110,9 +116,9 @@ class MultiRenameDialog(QDialog):
         fr_form = QFormLayout(self.fr_group)
 
         self.find_input = QLineEdit(self.fr_group)
-        self.find_input.textChanged.connect(self._preview_rename)
+        self.find_input.textChanged.connect(self._schedule_preview)
         self.replace_input = QLineEdit(self.fr_group)
-        self.replace_input.textChanged.connect(self._preview_rename)
+        self.replace_input.textChanged.connect(self._schedule_preview)
 
         self.regex_cb = QCheckBox(tr("Use Regular Expressions (Regex)"), self.fr_group)
         self.regex_cb.stateChanged.connect(self._preview_rename)
@@ -176,9 +182,24 @@ class MultiRenameDialog(QDialog):
         self._load_table()
         self._preview_rename()
 
+    def _schedule_preview(self) -> None:
+        """Debounce rapid typing on large selections; refresh immediately for <=50 files."""
+        if len(self.filepaths) > 50:
+            self._preview_timer.start()
+        else:
+            self._preview_rename()
+
     def _load_table(self) -> None:
+        self._is_dir_cache.clear()
+        self._mtime_cache.clear()
         self.table.setRowCount(len(self.filepaths))
         for i, filepath in enumerate(self.filepaths):
+            self._is_dir_cache[filepath] = os.path.isdir(filepath)
+            try:
+                st = os.stat(filepath)
+                self._mtime_cache[filepath] = datetime.datetime.fromtimestamp(st.st_mtime)
+            except OSError:
+                self._mtime_cache[filepath] = datetime.datetime.now()
             filename = os.path.basename(filepath)
             dirpath = os.path.dirname(filepath)
             
@@ -211,8 +232,14 @@ class MultiRenameDialog(QDialog):
         self._preview_rename()
 
     def _preview_rename(self) -> None:
+        if self._preview_timer.isActive():
+            self._preview_timer.stop()
         name_template = self.name_mask.text()
         ext_template = self.ext_mask.text()
+        needs_date = any(
+            tok in name_template or tok in ext_template
+            for tok in ("[Y]", "[M]", "[D]", "[h]", "[m]", "[s]")
+        )
         
         counter = self.counter_start.value()
         step = self.counter_step.value()
@@ -226,7 +253,11 @@ class MultiRenameDialog(QDialog):
         
         for i, filepath in enumerate(self.filepaths):
             orig_filename = os.path.basename(filepath)
-            if os.path.isdir(filepath):
+            is_dir = self._is_dir_cache.get(filepath)
+            if is_dir is None:
+                is_dir = os.path.isdir(filepath)
+                self._is_dir_cache[filepath] = is_dir
+            if is_dir:
                 orig_name = orig_filename
                 orig_ext = ""
             else:
@@ -237,21 +268,25 @@ class MultiRenameDialog(QDialog):
             counter_str = str(counter).zfill(digits)
             counter += step
             
-            # Format Date / Time tags
-            try:
-                st = os.stat(filepath)
-                mtime = datetime.datetime.fromtimestamp(st.st_mtime)
-            except OSError:
-                mtime = datetime.datetime.now()
-                
-            date_tags = {
-                "[Y]": mtime.strftime("%Y"),
-                "[M]": mtime.strftime("%m"),
-                "[D]": mtime.strftime("%d"),
-                "[h]": mtime.strftime("%H"),
-                "[m]": mtime.strftime("%M"),
-                "[s]": mtime.strftime("%S"),
-            }
+            # Format Date / Time tags only when referenced by templates
+            date_tags: dict[str, str] = {}
+            if needs_date:
+                mtime = self._mtime_cache.get(filepath)
+                if mtime is None:
+                    try:
+                        st = os.stat(filepath)
+                        mtime = datetime.datetime.fromtimestamp(st.st_mtime)
+                    except OSError:
+                        mtime = datetime.datetime.now()
+                    self._mtime_cache[filepath] = mtime
+                date_tags = {
+                    "[Y]": mtime.strftime("%Y"),
+                    "[M]": mtime.strftime("%m"),
+                    "[D]": mtime.strftime("%d"),
+                    "[h]": mtime.strftime("%H"),
+                    "[m]": mtime.strftime("%M"),
+                    "[s]": mtime.strftime("%S"),
+                }
             
             # Expand range tags e.g. [N1-5], [N2-], [E1-2] in a single pass, so text
             # inserted from the original name is never re-parsed as a tag.
@@ -403,9 +438,17 @@ class MultiRenameDialog(QDialog):
         if old_item is not None:
             old_item.setText(new_name)
         if 0 <= row_idx < len(self.filepaths):
+            old_path = self.filepaths[row_idx]
             self.filepaths[row_idx] = new_path
+            if old_path in self._is_dir_cache:
+                self._is_dir_cache[new_path] = self._is_dir_cache.pop(old_path)
+            if old_path in self._mtime_cache:
+                self._mtime_cache[new_path] = self._mtime_cache.pop(old_path)
 
     def _start_rename(self) -> None:
+        if self._preview_timer.isActive():
+            self._preview_timer.stop()
+            self._preview_rename()
         errors = []
         renamed_count = 0
 

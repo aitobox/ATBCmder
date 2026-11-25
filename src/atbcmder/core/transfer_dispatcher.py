@@ -132,6 +132,10 @@ class ProcessTransferWorker(QThread):
         existing_pythonpath = env.get("PYTHONPATH", "")
         env["PYTHONPATH"] = f"{src_dir}{os.pathsep}{existing_pythonpath}" if existing_pythonpath else src_dir
         env["PYTHONIOENCODING"] = "utf-8"
+        from atbcmder.core.i18n import current_language
+        lang = current_language()
+        if lang:
+            env["ATBCMDER_LANG"] = lang
 
         if self._cancelled:
             self.finished.emit(False, "Cancelled")
@@ -240,12 +244,15 @@ class ProcessTransferWorker(QThread):
                             speed = 0.0
                             eta = 0.0
 
+                        files_done = int(payload.get("files_done", 1))
+                        files_total = int(payload.get("files_total", 1))
                         self.progress.emit(file_path, bytes_done, total_bytes)
                         self.progress_detailed.emit(
                             file_path,
                             float(bytes_done),
                             float(total_bytes),
-                            1, 1,
+                            files_done,
+                            files_total,
                             float(speed),
                             float(eta),
                         )

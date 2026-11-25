@@ -817,11 +817,11 @@ class DiskAnalyzePanel(QDialog):
 
         try:
             if sys.platform == "darwin":
-                subprocess.run(["open", "-R", target], check=False)
+                subprocess.Popen(["open", "-R", target])
             elif sys.platform == "win32":
-                subprocess.run(["explorer", f"/select,{os.path.normpath(target)}"], check=False)
+                subprocess.Popen(["explorer", f"/select,{os.path.normpath(target)}"])
             else:
-                subprocess.run(["xdg-open", os.path.dirname(target) if os.path.isfile(target) else target], check=False)
+                subprocess.Popen(["xdg-open", os.path.dirname(target) if os.path.isfile(target) else target])
         except Exception as exc:
             logger.error("Failed to reveal %s: %s", target, exc)
 

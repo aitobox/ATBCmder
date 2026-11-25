@@ -109,10 +109,18 @@ def _assert_partial(panel, preview, audit, warn, *, can_retry: bool) -> None:
     assert audit.call_args.kwargs["success"] is False
 
 
+def _wait_trash(panel) -> None:
+    if getattr(panel, "_trash_worker", None) is not None:
+        assert panel._trash_worker.wait(5000)
+        from PySide6.QtWidgets import QApplication
+        QApplication.processEvents()
+
+
 def test_trashed_app_with_remnant_cleanup_start_failure_is_partial(sandboxed_panel):
     panel, preview, trash, audit, warn = sandboxed_panel
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=False):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     trash.assert_called_once()
     _assert_partial(panel, preview, audit, warn, can_retry=True)
 
@@ -121,6 +129,7 @@ def test_trashed_app_with_remnant_cleanup_error_is_partial(sandboxed_panel):
     panel, preview, trash, audit, warn = sandboxed_panel
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     assert panel._is_uninstalling is True
     panel._on_uninstall_completed("Target", 0, success=False)
     # The bridge consumed the single-use plan, so a retry needs a fresh scan.
@@ -132,6 +141,7 @@ def test_trashed_app_with_remnant_cleanup_bridge_error_is_partial(sandboxed_pane
     panel, preview, trash, audit, warn = sandboxed_panel
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     panel._on_bridge_error("atbsys uninstall crashed")
     _assert_partial(panel, preview, audit, warn, can_retry=False)
 
@@ -145,6 +155,7 @@ def test_sync_bridge_error_during_start_is_reported_once(sandboxed_panel):
 
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", side_effect=fail_start):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     _assert_partial(panel, preview, audit, warn, can_retry=True)
 
 
@@ -152,6 +163,7 @@ def test_trashed_app_with_successful_remnant_cleanup_is_full_success(sandboxed_p
     panel, preview, trash, audit, warn = sandboxed_panel
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     panel._on_uninstall_completed("Target", 5100, success=True)
     warn.assert_not_called()
     assert panel.detail_name_label.text() == "Uninstalled Target"
@@ -162,6 +174,7 @@ def test_remnants_retry_after_partial_success_targets_remnants_only(sandboxed_pa
     panel, preview, trash, audit, warn = sandboxed_panel
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=False):
         panel._execute_uninstall(remnants_only=False)
+        _wait_trash(panel)
     with patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute", return_value=True) as run, \
          patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes):
         panel.remnants_only_button.click()

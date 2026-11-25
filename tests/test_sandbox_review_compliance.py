@@ -139,6 +139,10 @@ def test_uninstall_panel_sandbox_banner_and_trash_fallback(qapp, tmp_path):
         with patch("atbcmder.ui.system_tools.uninstall_panel.send_to_trash") as mock_trash, \
              patch("atbcmder.core.atbsys.bridge.AtbSysBridge.run_uninstall_execute") as mock_exec:
             panel._execute_uninstall(remnants_only=False)
+            if panel._trash_worker is not None:
+                assert panel._trash_worker.wait(5000)
+                from PySide6.QtWidgets import QApplication
+                QApplication.processEvents()
             mock_trash.assert_called_once_with(str(app_file))
             # No remnants -> no bridge execution needed
             mock_exec.assert_not_called()

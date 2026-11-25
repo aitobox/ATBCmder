@@ -112,6 +112,7 @@ class CopyMoveWorker(BaseTransferWorker):
         self._total_bytes = 0
         self._start_time = time.time()
         self._total_paused_time = 0.0
+        self._progress_interval: float = 0.1
 
         self._paused = False
         self._pause_mutex = QMutex()
@@ -540,6 +541,8 @@ class CopyMoveWorker(BaseTransferWorker):
                                 fdst.truncate(src_size)
                         except OSError:
                             pass
+                    last_emit = 0.0
+                    emitted_last = False
                     while True:
                         if self._check_pause_and_cancel():
                             fdst.close()
@@ -557,6 +560,14 @@ class CopyMoveWorker(BaseTransferWorker):
 
                         self._bytes_copied += len(chunk)
                         bytes_this_file += len(chunk)
+                        now = time.monotonic()
+                        if self._progress_interval <= 0 or now - last_emit >= self._progress_interval:
+                            self._emit_detailed_progress(src)
+                            last_emit = now
+                            emitted_last = True
+                        else:
+                            emitted_last = False
+                    if bytes_this_file > 0 and not emitted_last and not self._cancelled:
                         self._emit_detailed_progress(src)
             if verify:
                 ok, msg = self._verify_pairs([(src, write_path)])

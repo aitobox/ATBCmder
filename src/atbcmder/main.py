@@ -354,6 +354,9 @@ def main() -> None:
     io_pool = get_io_pool()
     app.aboutToQuit.connect(io_pool.stop)
 
+    from atbcmder.core.fs_icons import shutdown_thumb_mgr
+    app.aboutToQuit.connect(shutdown_thumb_mgr)
+
     # Set application icon (macOS uses native 1024x1024 NSImage; non-macOS uses Qt QIcon)
     _configure_application_icon(app)
 

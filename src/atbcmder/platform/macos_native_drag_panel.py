@@ -107,12 +107,18 @@ def _create_panel(bundle_path: str) -> object:
     W, H = 280, 130
 
     screen = NSScreen.mainScreen()
-    sf = screen.frame()
-    win_frame = NSMakeRect(
-        sf.origin.x + (sf.size.width - W) / 2.0,
-        sf.origin.y + 120.0,
-        W, H,
-    )
+    if screen is None:
+        screens = NSScreen.screens()
+        screen = screens[0] if screens else None
+    if screen is not None:
+        sf = screen.frame()
+        win_frame = NSMakeRect(
+            sf.origin.x + (sf.size.width - W) / 2.0,
+            sf.origin.y + 120.0,
+            W, H,
+        )
+    else:
+        win_frame = NSMakeRect(400.0, 120.0, W, H)
 
     win = PanelWindow.alloc().initWithContentRect_styleMask_backing_defer_(
         win_frame,
@@ -205,30 +211,24 @@ def _drag_view_class() -> type:
             W = b.size.width
 
             # Background card
-            NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                0.965, 0.965, 0.970, 1.0
-            ).setFill()
+            NSColor.windowBackgroundColor().setFill()
             path = NSBezierPath.bezierPathWithRoundedRect_xRadius_yRadius_(
                 b, 14.0, 14.0
             )
             path.fill()
 
             # Border
-            NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                0.82, 0.82, 0.84, 1.0
-            ).setStroke()
+            NSColor.separatorColor().setStroke()
             path.setLineWidth_(0.5)
             path.stroke()
 
-            # Blue arrow ⬆
+            # Accent arrow ⬆
+            accent = NSColor.controlAccentColor() if hasattr(NSColor, "controlAccentColor") else NSColor.systemBlueColor()
             NSString.stringWithString_("\u2B06").drawAtPoint_withAttributes_(
                 (14.0, 9.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(15.0),
-                    NSForegroundColorAttributeName:
-                        NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                            0.1, 0.45, 0.9, 1.0
-                        ),
+                    NSForegroundColorAttributeName: accent,
                 },
             )
 
@@ -239,10 +239,7 @@ def _drag_view_class() -> type:
                 NSMakeRect(36.0, 6.0, W - 60.0, 36.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(11.0),
-                    NSForegroundColorAttributeName:
-                        NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                            0.12, 0.12, 0.12, 1.0
-                        ),
+                    NSForegroundColorAttributeName: NSColor.labelColor(),
                     NSParagraphStyleAttributeName: para,
                 },
             )
@@ -252,17 +249,12 @@ def _drag_view_class() -> type:
                 (W - 24.0, 9.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(11.0),
-                    NSForegroundColorAttributeName:
-                        NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                            0.56, 0.56, 0.58, 1.0
-                        ),
+                    NSForegroundColorAttributeName: NSColor.secondaryLabelColor(),
                 },
             )
 
             # Divider
-            NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                0.82, 0.82, 0.84, 1.0
-            ).setStroke()
+            NSColor.separatorColor().setStroke()
             div = NSBezierPath.bezierPath()
             div.moveToPoint_((14.0, 44.0))
             div.lineToPoint_((W - 14.0, 44.0))
@@ -284,10 +276,7 @@ def _drag_view_class() -> type:
                 (74.0, 58.0),
                 {
                     NSFontAttributeName: NSFont.boldSystemFontOfSize_(13.0),
-                    NSForegroundColorAttributeName:
-                        NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                            0.12, 0.12, 0.12, 1.0
-                        ),
+                    NSForegroundColorAttributeName: NSColor.labelColor(),
                 },
             )
 
@@ -296,10 +285,7 @@ def _drag_view_class() -> type:
                 (74.0, 76.0),
                 {
                     NSFontAttributeName: NSFont.systemFontOfSize_(10.5),
-                    NSForegroundColorAttributeName:
-                        NSColor.colorWithCalibratedRed_green_blue_alpha_(
-                            0.44, 0.44, 0.48, 1.0
-                        ),
+                    NSForegroundColorAttributeName: NSColor.secondaryLabelColor(),
                 },
             )
 

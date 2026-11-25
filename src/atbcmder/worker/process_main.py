@@ -9,6 +9,7 @@ logger = logging.getLogger(__name__)
 from atbcmder.worker.ipc_protocol import deserialize_ipc_message, serialize_ipc_message, IPCMessageType
 from atbcmder.worker.io_engine import ProcessIOEngine
 from atbcmder.core.copy_options import CopyOptions, from_config
+from atbcmder.core.i18n import safe_tr
 from atbcmder.platform.macos_xattr import is_network_filesystem
 
 import threading
@@ -32,6 +33,14 @@ def main() -> None:
     # Ensure stdin and stdout use UTF-8
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
+
+    lang = os.environ.get("ATBCMDER_LANG", "").strip()
+    if lang:
+        try:
+            from atbcmder.core.i18n import setup as setup_i18n
+            setup_i18n(language=lang)
+        except Exception as exc:
+            logger.debug("Worker i18n setup skipped: %s", exc)
 
     # State shared between reader thread and main thread
     state = {"engine": None, "should_exit": False}
@@ -105,7 +114,17 @@ def main() -> None:
             )
 
             def on_progress(file_path, done, total):
-                send_event("progress", file=file_path, bytes=done, total_bytes=total)
+                eng = state.get("engine")
+                fdone = eng.files_copied if eng is not None else 1
+                ftotal = max(eng.total_files, fdone, 1) if eng is not None else 1
+                send_event(
+                    "progress",
+                    file=file_path,
+                    bytes=done,
+                    total_bytes=total,
+                    files_done=fdone,
+                    files_total=ftotal,
+                )
 
             def on_conflict(src, dest):
                 send_event("conflict", src=src, dest=dest)
@@ -127,7 +146,14 @@ def main() -> None:
             reader_thread = threading.Thread(target=stdin_reader, daemon=True)
             reader_thread.start()
 
-            engine.total_bytes = sum(engine.scan_size(s) for s in sources)
+            total_files = 0
+            total_bytes = 0
+            for s in sources:
+                fc, bc = engine.scan_stats(s)
+                total_files += fc
+                total_bytes += bc
+            engine.total_files = total_files
+            engine.total_bytes = total_bytes
 
             options_data = payload.get("options")
             if options_data and isinstance(options_data, dict):
@@ -153,7 +179,15 @@ def main() -> None:
                             import shutil
                             disk = shutil.disk_usage(check_target)
                             if disk.free < engine.total_bytes:
-                                send_event("finished", success=False, message=f"Insufficient space: need {engine.total_bytes} bytes, have {disk.free} bytes")
+                                send_event(
+                                    "finished",
+                                    success=False,
+                                    message=safe_tr(
+                                        "Insufficient space: need %d bytes, have %d bytes",
+                                        engine.total_bytes,
+                                        disk.free,
+                                    ),
+                                )
                                 return
                     except OSError:
                         pass

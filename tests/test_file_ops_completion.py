@@ -134,8 +134,9 @@ def test_copy_move_worker_cancelled(tmp_path):
     dest_dir.mkdir()
     
     worker = CopyMoveWorker([str(f1)], str(dest_dir), move=False)
-    # Set buffer size small so it reads multiple chunks
+    # Set buffer size small and disable throttle so every 10-byte chunk emits progress
     worker._buffer_size = 10
+    worker._progress_interval = 0.0
     
     detailed_progress = []
     def on_progress(name, b_done, b_total, f_done, f_total, speed, eta):

@@ -20,6 +20,7 @@ from typing import Callable, Optional
 from atbcmder.utils.path_utils import expand_path
 
 from atbcmder.core.cmd_registry import get_registry
+from atbcmder.core.i18n import safe_tr, tr
 
 
 # ---------------------------------------------------------------------------
@@ -87,23 +88,25 @@ class CommandParser:
                 path = os.path.normpath(os.path.join(base, path))
 
         if not os.path.isdir(path):
-            return CommandResult(success=False, message=f"Directory not found: {path}")
+            return CommandResult(success=False, message=safe_tr("Directory not found: %s", path))
 
         if self._navigate:
             success = self._navigate(path)
-            return CommandResult(success=success,
-                                 message="" if success else f"Navigation failed: {path}")
-        return CommandResult(success=False, message="No navigation handler configured")
+            return CommandResult(
+                success=success,
+                message="" if success else safe_tr("Navigation failed: %s", path),
+            )
+        return CommandResult(success=False, message=tr("No navigation handler configured"))
 
     def _do_internal_command(self, cmd_name: str) -> CommandResult:
         """Execute an internal cm_* command."""
         reg = get_registry()
         if not reg.is_registered(cmd_name):
-            return CommandResult(success=False, message=f"Unknown command: {cmd_name}")
+            return CommandResult(success=False, message=safe_tr("Unknown command: %s", cmd_name))
 
         try:
             reg.execute(cmd_name)
-            return CommandResult(success=True, message=f"Executed: {cmd_name}")
+            return CommandResult(success=True, message=safe_tr("Executed: %s", cmd_name))
         except Exception as e:
             return CommandResult(success=False, message=str(e))
 
@@ -112,25 +115,37 @@ class CommandParser:
         try:
             parts = shlex.split(text)
         except ValueError as e:
-            return CommandResult(success=False, message=f"Parse error: {e}")
+            return CommandResult(success=False, message=safe_tr("Parse error: %s", str(e)))
 
         if not parts:
             return CommandResult(success=True)
 
+        cwd: Optional[str] = None
+        if self._base_dir_provider:
+            base = self._base_dir_provider()
+            if base and os.path.isdir(base):
+                cwd = base
+
+        output_lines: list[str] = []
         try:
             if self._run_external:
                 exit_code = self._run_external(parts)
             else:
                 import subprocess
-                result = subprocess.run(parts, capture_output=True, text=True, timeout=30)
+                result = subprocess.run(parts, capture_output=True, text=True, timeout=30, cwd=cwd)
                 exit_code = result.returncode
+                if result.stdout:
+                    output_lines.extend(result.stdout.splitlines())
+                if result.stderr:
+                    output_lines.extend(result.stderr.splitlines())
 
             return CommandResult(
                 success=(exit_code == 0),
-                message=f"Exit code: {exit_code}",
+                message=safe_tr("Exit code: %d", exit_code),
+                output_lines=output_lines,
             )
         except FileNotFoundError:
-            return CommandResult(success=False, message="Command not found")
+            return CommandResult(success=False, message=tr("Command not found"))
         except Exception as e:
             return CommandResult(success=False, message=str(e))
 

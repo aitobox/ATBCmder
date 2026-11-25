@@ -640,10 +640,10 @@ def test_clean_panel_reveal_in_finder(qapp, tmp_path):
     assert view.current_selected_path() == p1
 
     # Click button -> invokes reveal
-    with patch("subprocess.run") as mock_run:
+    with patch("subprocess.Popen") as mock_popen:
         panel.btn_reveal_finder.click()
-        assert mock_run.called
-        args = mock_run.call_args[0][0]
+        assert mock_popen.called
+        args = mock_popen.call_args[0][0]
         assert p1 in args
 
     # Move focus back to root category -> disabled again
@@ -652,10 +652,10 @@ def test_clean_panel_reveal_in_finder(qapp, tmp_path):
 
     # Double click on leaf row -> invokes reveal
     view.tree.setCurrentIndex(leaf_proxy)
-    with patch("subprocess.run") as mock_run:
+    with patch("subprocess.Popen") as mock_popen:
         view.tree.doubleClicked.emit(leaf_proxy)
-        assert mock_run.called
-        args = mock_run.call_args[0][0]
+        assert mock_popen.called
+        args = mock_popen.call_args[0][0]
         assert p1 in args
 
     panel.close()

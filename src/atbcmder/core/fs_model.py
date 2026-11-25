@@ -188,6 +188,8 @@ class FileSystemModel(QAbstractTableModel):
         self._tag_loader: ColorTagLoader | None = None
         # Bumped whenever a loader is retired so late results are discarded.
         self._tag_generation: int = 0
+        self._poll_tag_loader: ColorTagLoader | None = None
+        self._poll_tag_generation: int = 0
         # Live-sync polling timer (Issue #24); only starts if feature is enabled
         self._color_tag_poll_timer = QTimer(self)
         self._color_tag_poll_timer.setSingleShot(False)
@@ -234,11 +236,13 @@ class FileSystemModel(QAbstractTableModel):
         )
         if not self._color_tag_enabled or sys.platform != "darwin":
             self._retire_tag_loader()
+            self._retire_poll_tag_loader()
             self._color_tag_cache.clear()
             self._color_tag_poll_timer.stop()
             self.color_tag_column_visibility_changed.emit(False)
             return
         self._retire_tag_loader()
+        self._retire_poll_tag_loader()
         self._color_tag_cache.clear()
         entries = list(self._entries)
         loader = ColorTagLoader(entries, self)
@@ -258,6 +262,21 @@ class FileSystemModel(QAbstractTableModel):
         self._tag_generation += 1
         loader = self._tag_loader
         self._tag_loader = None
+        if loader is None:
+            return
+        try:
+            loader.blockSignals(True)
+            loader.requestInterruption()
+            loader.setParent(None)
+        except RuntimeError:
+            return
+        delete_thread_when_finished(loader)
+
+    def _retire_poll_tag_loader(self) -> None:
+        """Supersede any running periodic viewport color-tag poll loader."""
+        self._poll_tag_generation += 1
+        loader = getattr(self, "_poll_tag_loader", None)
+        self._poll_tag_loader = None
         if loader is None:
             return
         try:
@@ -320,26 +339,26 @@ class FileSystemModel(QAbstractTableModel):
         self._viewport_rows = (first, last)
 
     def _poll_color_tags(self) -> None:
-        """Polling tick: re-read tags only for currently visible (viewport) rows.
+        """Polling tick: re-read tags asynchronously for currently visible (viewport) rows.
 
-        Skips when app is inactive or feature is disabled.
+        Skips when app is inactive, feature is disabled, or a poll worker is active.
         """
         if not self._app_is_active or not self._color_tag_enabled:
             return
         if sys.platform != "darwin":
             return
-        try:
-            from atbcmder.platform.macos_color_tags import get_color_tags
-        except ImportError:
+        if is_thread_running(getattr(self, "_poll_tag_loader", None)):
             return
 
-        col = COL_IDX.get("color_tag", 7)
-        changed_rows: list[int] = []
-
-        # Restrict to viewport rows when available; fall back to full list
         vp = self._viewport_rows
-        rows_to_check = range(vp[0], min(vp[1] + 1, len(self._entries))) if vp else range(len(self._entries))
+        if vp:
+            start = max(0, vp[0])
+            end = min(vp[1] + 1, len(self._entries))
+            rows_to_check = range(start, end)
+        else:
+            rows_to_check = range(len(self._entries))
 
+        slice_entries = []
         for row in rows_to_check:
             entry = self._entries[row]
             if entry.name == "..":
@@ -347,17 +366,47 @@ class FileSystemModel(QAbstractTableModel):
             path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
             if not path or path.startswith("vfs://"):
                 continue
-            try:
-                new_tags = get_color_tags(path)
-            except Exception as exc:
-                logger.debug("Color tag poll failed for %s: %s", path, exc)
+            slice_entries.append(entry)
+
+        if not slice_entries:
+            return
+
+        self._poll_tag_generation += 1
+        generation = self._poll_tag_generation
+        loader = ColorTagLoader(slice_entries, self)
+        loader.tags_ready.connect(
+            functools.partial(self._on_poll_tags_ready, generation)
+        )
+        loader.finished.connect(lambda l=loader: self._on_poll_loader_finished(l))
+        self._poll_tag_loader = loader
+        loader.start()
+
+    def _on_poll_loader_finished(self, loader: ColorTagLoader) -> None:
+        if self._poll_tag_loader is loader:
+            self._poll_tag_loader = None
+        delete_thread_when_finished(loader)
+
+    def _on_poll_tags_ready(self, generation: int, tags: dict) -> None:
+        if generation != self._poll_tag_generation:
+            return
+        col = COL_IDX.get("color_tag", 7)
+        path_to_row: dict[str, int] = {}
+        for row, entry in enumerate(self._entries):
+            if entry.name == "..":
                 continue
+            path = getattr(entry, "path", None) or getattr(entry, "full_path", None)
+            if path and not path.startswith("vfs://"):
+                path_to_row[path] = row
+
+        changed_rows: list[int] = []
+        for path, new_tags in tags.items():
             old_tags = self._color_tag_cache.get(path)
             if new_tags != old_tags:
                 self._color_tag_cache[path] = new_tags
-                changed_rows.append(row)
+                row = path_to_row.get(path)
+                if row is not None:
+                    changed_rows.append(row)
 
-        # Emit per-row dataChanged to minimise unnecessary repaints
         for row in changed_rows:
             idx = self.index(row, col)
             self.dataChanged.emit(idx, idx, [])
@@ -560,6 +609,15 @@ class FileSystemModel(QAbstractTableModel):
                 logger.debug("Tag loader blockSignals failed during shutdown: %s", exc)
             safe_qthread_cleanup(tag_loader, wait_ms=200)
 
+        if getattr(self, "_poll_tag_loader", None) is not None:
+            poll_loader = self._poll_tag_loader
+            self._poll_tag_loader = None
+            try:
+                poll_loader.blockSignals(True)
+            except Exception as exc:
+                logger.debug("Poll tag loader blockSignals failed during shutdown: %s", exc)
+            safe_qthread_cleanup(poll_loader, wait_ms=200)
+
         try:
             self._watcher.blockSignals(True)
             dirs = self._watcher.directories()
@@ -627,10 +685,15 @@ class FileSystemModel(QAbstractTableModel):
 
     def headerData(self, section: int, orientation: Qt.Orientation,
                    role: int = Qt.ItemDataRole.DisplayRole) -> object:
-        if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            names = _col_names()
-            if 0 <= section < len(names):
-                return names[section]
+        if orientation == Qt.Orientation.Horizontal:
+            if role == Qt.ItemDataRole.DisplayRole:
+                names = _col_names()
+                if 0 <= section < len(names):
+                    return names[section]
+            elif role == Qt.ItemDataRole.TextAlignmentRole:
+                if section == COL_IDX.get("size", 2):
+                    return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                return int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         return None
 
     def match(self, start: QModelIndex, role: int, value: object, hits: int = 1, flags: Qt.MatchFlag = Qt.MatchFlag.MatchStartsWith | Qt.MatchFlag.MatchWrap) -> list[QModelIndex]:
@@ -916,8 +979,8 @@ class FileSystemModel(QAbstractTableModel):
         self._begin_navigation(_history_snapshot)
         self._retire_attr_poll_worker()
         self.cancel_dir_size_jobs()
-        if self._thumb_mgr is not None:
-            self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
+        if self._thumb_mgr is not None and self._path:
+            self._thumb_mgr.cancel_pending(self._path)
         self._nav_token += 1
         token = self._nav_token
         self._pending_nav_token = token
@@ -1623,9 +1686,9 @@ class FileSystemModel(QAbstractTableModel):
             if enabled and self._thumb_mgr is None:
                 self._thumb_mgr = _get_thumb_mgr()
                 self._thumb_mgr.thumbnail_ready.connect(self._on_thumbnail_ready)
-            if not enabled and self._thumb_mgr is not None:
+            if not enabled and self._thumb_mgr is not None and self._path:
                 # The manager is shared: only cancel this panel's directory.
-                self._thumb_mgr.cancel_pending(os.path.join(self._path, ""))
+                self._thumb_mgr.cancel_pending(self._path)
             if self._entries:
                 top_left = self.index(0, 0)
                 bottom_right = self.index(len(self._entries) - 1, 0)

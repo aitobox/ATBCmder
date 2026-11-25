@@ -126,7 +126,7 @@ QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
 QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 #PanelNavigationRow, #FKeysWidget {{ background: {t.window}; }}
 #StatusContainer {{ background: {t.window}; border: none; }}
-#StatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
+#StatusLabel, #MaskStatusLabel, #QuickStatusLabel, #CmdPrompt {{ color: {t.secondary}; font-size: {caption}pt; }}
 #CmdLineWidget {{ background: {t.window}; border: none; }}
 #FKeyButton {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.border}; border-radius: 6px; padding: 3px 6px; min-height: 22px; font-size: {caption}pt; }}
 #FKeyButton:hover {{ background: {t.hover}; border-color: {t.focus}; }}

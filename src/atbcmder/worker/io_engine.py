@@ -38,6 +38,8 @@ class ProcessIOEngine:
         self.always_skip_dir = False
         self.bytes_copied = 0
         self.total_bytes = 0
+        self.files_copied = 0
+        self.total_files = 0
         # Per-item problems that were skipped without aborting the whole transfer.
         self.errors: list[str] = []
         # (st_dev, st_ino) of directories on the current recursion path; a followed
@@ -122,23 +124,27 @@ class ProcessIOEngine:
 
     def _skip_progress(self, src: str) -> None:
         """Count a skipped item as done so overall progress still reaches 100%."""
-        self.bytes_copied += self.scan_size(src)
+        files, size = self.scan_stats(src)
+        self.files_copied += files
+        self.bytes_copied += size
         if self.on_progress:
             self.on_progress(src, self.bytes_copied, max(self.total_bytes, self.bytes_copied))
 
-    def scan_size(self, path: str) -> int:
-        """Calculate total size of a file or directory tree."""
+    def scan_stats(self, path: str) -> tuple[int, int]:
+        """Calculate ``(file_count, total_bytes)`` for a file, symlink, or directory tree."""
         if os.path.islink(path):
             try:
-                return os.lstat(path).st_size
+                return 1, os.lstat(path).st_size
             except OSError:
-                return 0
+                return 1, 0
         elif os.path.isdir(path):
+            files_cnt = 0
             total = 0
             try:
                 for root, _, files in os.walk(path):
                     for f in files:
                         fp = os.path.join(root, f)
+                        files_cnt += 1
                         try:
                             if os.path.islink(fp):
                                 total += os.lstat(fp).st_size
@@ -148,12 +154,16 @@ class ProcessIOEngine:
                             pass
             except OSError:
                 pass
-            return total
+            return files_cnt, total
         else:
             try:
-                return os.path.getsize(path)
+                return 1, os.path.getsize(path)
             except OSError:
-                return 0
+                return 1, 0
+
+    def scan_size(self, path: str) -> int:
+        """Calculate total size of a file or directory tree."""
+        return self.scan_stats(path)[1]
 
     @staticmethod
     def _remove_file(path: str) -> None:
@@ -274,7 +284,8 @@ class ProcessIOEngine:
                 return False, "Cancelled"
             if not should_copy:
                 try:
-                    size = self.scan_size(src)
+                    files, size = self.scan_stats(src)
+                    self.files_copied += files
                     self.bytes_copied += size
                     if self.on_progress:
                         tot = max(self.total_bytes, self.bytes_copied)
@@ -298,6 +309,7 @@ class ProcessIOEngine:
                     self.bytes_copied += os.lstat(src).st_size
                 except OSError:
                     pass
+                self.files_copied += 1
                 if is_move:
                     err = self._unlink_moved_source(src)
                     if err is not None:
@@ -364,7 +376,8 @@ class ProcessIOEngine:
                 try:
                     os.makedirs(os.path.dirname(dest), exist_ok=True)
                     os.rename(src, dest)
-                    size = self.scan_size(dest)
+                    files, size = self.scan_stats(dest)
+                    self.files_copied += files
                     self.bytes_copied += size
                     if self.on_progress:
                         tot = max(self.total_bytes, self.bytes_copied)
@@ -438,7 +451,8 @@ class ProcessIOEngine:
                 return False, "Cancelled"
             if not should_copy:
                 try:
-                    size = self.scan_size(src)
+                    files, size = self.scan_stats(src)
+                    self.files_copied += files
                     self.bytes_copied += size
                     if self.on_progress:
                         tot = max(self.total_bytes, self.bytes_copied)
@@ -451,7 +465,8 @@ class ProcessIOEngine:
                 try:
                     os.makedirs(os.path.dirname(final_dest), exist_ok=True)
                     os.rename(src, final_dest)
-                    size = self.scan_size(final_dest)
+                    files, size = self.scan_stats(final_dest)
+                    self.files_copied += files
                     self.bytes_copied += size
                     if self.on_progress:
                         tot = max(self.total_bytes, self.bytes_copied)
@@ -617,6 +632,7 @@ class ProcessIOEngine:
                 if err is not None:
                     return False, err
 
+            self.files_copied += 1
             return True, "Success"
         except Exception as e:
             if not committed:

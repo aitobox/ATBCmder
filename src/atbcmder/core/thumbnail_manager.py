@@ -12,6 +12,7 @@ import logging
 import os
 import threading
 import time
+import uuid
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,6 +43,22 @@ SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff
 # ---------------------------------------------------------------------------
 # Disk cache pruning
 # ---------------------------------------------------------------------------
+
+
+def _save_png_atomic(img_or_pix: Any, disk_path: Path) -> bool:
+    """Write a QImage/QPixmap atomically to *disk_path* as PNG."""
+    tmp_path = disk_path.parent / f".{disk_path.stem}.{uuid.uuid4().hex[:8]}.tmp"
+    try:
+        disk_path.parent.mkdir(parents=True, exist_ok=True)
+        if not img_or_pix.save(str(tmp_path), "PNG") or not tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+            return False
+        os.replace(tmp_path, disk_path)
+        return True
+    except Exception as exc:
+        logging.debug("Atomic thumbnail write failed for %s: %s", disk_path, exc)
+        tmp_path.unlink(missing_ok=True)
+        return False
 
 _prune_lock = threading.Lock()
 
@@ -177,7 +194,7 @@ class _ThumbnailRunnable(QRunnable):
                 qimage = ThumbnailManager._generate_image(self._filepath, self._size)
                 if qimage is not None and not qimage.isNull():
                     try:
-                        self.wrote_disk_cache = bool(qimage.save(str(self._disk_path)))
+                        self.wrote_disk_cache = _save_png_atomic(qimage, self._disk_path)
                     except Exception as exc:  # disk cache is best effort
                         logging.debug("Thumbnail disk cache write failed for %s: %s", self._filepath, exc)
         except Exception as exc:  # a bad file must never kill the pool
@@ -276,7 +293,7 @@ class ThumbnailManager(QObject):
         if qimage is not None and not qimage.isNull():
             pixmap = QPixmap.fromImage(qimage)
             # Save to disk
-            if pixmap.save(str(disk_path)):
+            if _save_png_atomic(pixmap, disk_path):
                 self._note_disk_write()
             self._store(cache_key, pixmap)
             return pixmap
@@ -371,8 +388,20 @@ class ThumbnailManager(QObject):
         self._thread_pool.start(runnable)
 
     def cancel_pending(self, prefix_path: str = "") -> None:
-        """Cancel all pending workers whose filepath starts with *prefix_path*."""
-        keys_to_cancel = [k for k in self._in_flight if not prefix_path or k.startswith(prefix_path)]
+        """Cancel all pending workers whose filepath belongs to *prefix_path*."""
+        if not prefix_path:
+            keys_to_cancel = list(self._in_flight.keys())
+        else:
+            norm = os.path.normpath(prefix_path)
+            is_root = os.path.dirname(norm) == norm
+            keys_to_cancel = []
+            for k in self._in_flight:
+                filepath = k.rsplit(":", 1)[0]
+                if is_root:
+                    if os.path.dirname(filepath) == norm:
+                        keys_to_cancel.append(k)
+                elif filepath == norm or filepath.startswith(norm + os.sep):
+                    keys_to_cancel.append(k)
         for key in keys_to_cancel:
             runnable = self._in_flight.pop(key, None)
             if runnable is not None:
@@ -423,10 +452,10 @@ class ThumbnailManager(QObject):
             from PIL import Image  # type: ignore[import-untyped]
             from PIL.ImageQt import ImageQt  # type: ignore[import-untyped]
 
-            img = Image.open(filepath)
-            img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
-            # Convert to QImage natively using ImageQt
-            return QImage(ImageQt(img))
+            with Image.open(filepath) as img:
+                img.thumbnail((size, size), Image.LANCZOS)  # type: ignore[attr-defined]
+                # Convert to QImage cleanly and detach before file handle closes
+                return QImage(ImageQt(img)).copy()
         except Exception as e:
             logging.debug("PIL thumbnail generation failed for %s: %s", filepath, e)
 

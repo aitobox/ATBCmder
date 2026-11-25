@@ -186,6 +186,14 @@ def _get_thumb_mgr() -> ThumbnailManager:
     return _thumb_mgr_singleton
 
 
+def shutdown_thumb_mgr() -> None:
+    """Shut down the shared ThumbnailManager on exit if it was initialized."""
+    global _thumb_mgr_singleton
+    if _thumb_mgr_singleton is not None:
+        _thumb_mgr_singleton.shutdown()
+        _thumb_mgr_singleton = None
+
+
 def _thumbnail_for_entry(entry: FileEntry) -> QIcon | None:
     """Return a cached thumbnail QIcon, or ``None`` (caller shows the type icon).
 

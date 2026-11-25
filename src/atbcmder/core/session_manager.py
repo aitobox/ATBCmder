@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import logging
 import os
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 import xml.etree.ElementTree as ET
 
@@ -48,10 +50,18 @@ class SessionState:
 
 
 class SessionManager:
-    SESSION_FILE = config_directory() / "atbcmder_session.xml"
+    SESSION_FILE: Path | None = None
+
+    @classmethod
+    def session_file(cls) -> Path:
+        """Return the active session file path, resolving config_directory dynamically."""
+        if cls.SESSION_FILE is not None:
+            return cls.SESSION_FILE
+        return config_directory() / "atbcmder_session.xml"
 
     @classmethod
     def save(cls, state: SessionState) -> None:
+        session_path = cls.session_file()
         root = ET.Element("SESSION", app_version=get_current_version())
 
         win = ET.SubElement(root, "window")
@@ -79,25 +89,41 @@ class SessionManager:
                     ET.SubElement(tab_elem, "base_path").text = tab.base_path
 
         ET.indent(root, space="  ")
-        temp_path = cls.SESSION_FILE.with_suffix(".tmp")
+        temp_path: str | None = None
         try:
-            cls.SESSION_FILE.parent.mkdir(parents=True, exist_ok=True)
-            with open(temp_path, "wb") as f:
-                os.chmod(temp_path, 0o600)
+            session_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(
+                dir=session_path.parent,
+                prefix=".atbcmder_session_",
+                suffix=".tmp",
+                delete=False,
+            ) as f:
+                temp_path = f.name
+                if hasattr(os, "fchmod"):
+                    os.fchmod(f.fileno(), 0o600)
+                else:
+                    os.chmod(temp_path, 0o600)
                 ET.ElementTree(root).write(f, encoding="utf-8", xml_declaration=True)
                 f.flush()
                 os.fsync(f.fileno())
-            os.replace(temp_path, cls.SESSION_FILE)
+            os.replace(temp_path, session_path)
+            temp_path = None
         except Exception as e:
             logger.warning("Failed to write session file: %s", e)
+            if temp_path:
+                try:
+                    os.unlink(temp_path)
+                except OSError:
+                    pass
 
     @classmethod
     def load(cls) -> Optional[SessionState]:
-        if not cls.SESSION_FILE.exists():
+        session_path = cls.session_file()
+        if not session_path.exists():
             return None
 
         try:
-            tree = defused_ET.parse(cls.SESSION_FILE)
+            tree = defused_ET.parse(session_path)
             root = tree.getroot()
 
             win = root.find("window")

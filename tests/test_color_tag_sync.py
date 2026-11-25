@@ -81,11 +81,17 @@ class TestColorTagPollTick:
 
         with _mock.patch.dict(sys.modules, {"atbcmder.platform.macos_color_tags": fake_mod}):
             model._poll_color_tags()
+            if model._poll_tag_loader is not None:
+                model._poll_tag_loader.wait(2000)
+                qtbot.waitUntil(lambda: len(changed_signals) > 0, timeout=2000)
 
-        # Only a.txt changed → dataChanged should be emitted for row 0 only
-        col7 = COL_IDX["color_tag"]
-        assert any(row_tl == 0 and row_br == 0 for row_tl, row_br in changed_signals), \
-            f"Expected dataChanged for row 0, got: {changed_signals}"
+        try:
+            # Only a.txt changed → dataChanged should be emitted for row 0 only
+            col7 = COL_IDX["color_tag"]
+            assert any(row_tl == 0 and row_br == 0 for row_tl, row_br in changed_signals), \
+                f"Expected dataChanged for row 0, got: {changed_signals}"
+        finally:
+            model.shutdown()
 
     def test_poll_tick_does_nothing_when_inactive(self, qtbot) -> None:
         """When _app_is_active is False, _poll_color_tags() returns early."""
@@ -126,8 +132,14 @@ class TestColorTagPollTick:
 
         with _mock.patch.dict(sys.modules, {"atbcmder.platform.macos_color_tags": fake_mod}):
             model._poll_color_tags()
+            if model._poll_tag_loader is not None:
+                model._poll_tag_loader.wait(2000)
+                qtbot.waitUntil(lambda: model._color_tag_cache.get("/fake/c.txt") == ["Blue"], timeout=2000)
 
-        assert model._color_tag_cache.get("/fake/c.txt") == ["Blue"]
+        try:
+            assert model._color_tag_cache.get("/fake/c.txt") == ["Blue"]
+        finally:
+            model.shutdown()
 
     def test_poll_tick_skips_vfs_and_dotdot(self, qtbot) -> None:
         """_poll_color_tags() skips '..' entries and vfs:// paths."""
@@ -150,8 +162,13 @@ class TestColorTagPollTick:
 
         with _mock.patch.dict(sys.modules, {"atbcmder.platform.macos_color_tags": fake_mod}):
             model._poll_color_tags()
+            if model._poll_tag_loader is not None:
+                model._poll_tag_loader.wait(2000)
 
-        assert call_count == [], f"Should not call get_color_tags for '..' or vfs://, but got: {call_count}"
+        try:
+            assert call_count == [], f"Should not call get_color_tags for '..' or vfs://, but got: {call_count}"
+        finally:
+            model.shutdown()
 
 
 class TestColorTagSyncConfig:

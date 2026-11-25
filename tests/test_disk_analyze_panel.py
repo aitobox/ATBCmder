@@ -120,7 +120,7 @@ def test_disk_analyze_panel_actions_and_signals(qapp):
     assert emitted_paths == ["/tmp/target.log"]
 
     # Test Reveal in Finder button triggers subprocess or platform open
-    with patch("subprocess.run") as mock_subproc:
+    with patch("subprocess.Popen") as mock_subproc:
         panel.btn_reveal_finder.click()
         assert mock_subproc.called
 
@@ -277,10 +277,10 @@ def test_disk_analyze_panel_action_buttons_with_real_paths(qapp, tmp_path):
     assert received_panel_paths[0] == str(test_file)
 
     # 2. Test Reveal in Finder
-    with patch("subprocess.run") as mock_run:
+    with patch("subprocess.Popen") as mock_popen:
         panel._on_reveal_finder()
-        mock_run.assert_called_once()
-        args = mock_run.call_args[0][0]
+        mock_popen.assert_called_once()
+        args = mock_popen.call_args[0][0]
         assert str(test_file) in args
 
     # 3. Test Move to Trash with confirmation

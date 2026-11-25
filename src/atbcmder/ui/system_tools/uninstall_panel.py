@@ -12,9 +12,9 @@ import os
 import re
 import stat
 import time
-from typing import Optional
+from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import QEvent, Qt, QThread, Signal
 from PySide6.QtGui import QColor, QFont, QIcon
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -42,9 +42,27 @@ from atbcmder.platform.macos_sandbox import has_full_disk_access, is_sandboxed
 from atbcmder.core.atbsys.bridge import AtbSysBridge
 from atbcmder.core.atbsys.schemas import AppInfo, UninstallPreview, format_bytes
 from atbcmder.ui.system_tools.system_status_panel import NumericTableWidgetItem
-from atbcmder.utils.qt_utils import safe_disconnect
+from atbcmder.utils.qt_utils import delete_thread_when_finished, safe_disconnect
 
 logger = logging.getLogger(__name__)
+
+
+class _AppTrashWorker(QThread):
+    """Move an app bundle to macOS Trash off the GUI thread."""
+
+    finished_trash = Signal(bool, str)
+
+    def __init__(self, app_path: str, trash_fn, parent=None) -> None:
+        super().__init__(parent)
+        self._app_path = app_path
+        self._trash_fn = trash_fn
+
+    def run(self) -> None:
+        try:
+            self._trash_fn(self._app_path)
+            self.finished_trash.emit(True, "")
+        except Exception as exc:
+            self.finished_trash.emit(False, str(exc))
 
 
 def _reviewed_app_is_current(preview: UninstallPreview) -> bool:
@@ -134,6 +152,9 @@ class UninstallPanel(QDialog):
         self._bridge_connected: bool = False
         self._theme_connected: bool = False
         self._pending_completed_ack: tuple[str, int, bool] | None = None
+        self._trash_worker: _AppTrashWorker | None = None
+        self._pending_trash_ctx: tuple[AppInfo, Any, AtbSysBridge] | None = None
+        self._closed: bool = False
 
         self._init_ui()
         self._apply_theme_colors()
@@ -414,6 +435,13 @@ class UninstallPanel(QDialog):
         self._bridge_connected = True
 
     def _cleanup_on_close(self) -> None:
+        self._closed = True
+        worker = getattr(self, "_trash_worker", None)
+        self._trash_worker = None
+        self._pending_trash_ctx = None
+        if worker is not None:
+            safe_disconnect(worker.finished_trash, self._on_app_trash_finished)
+            delete_thread_when_finished(worker)
         try:
             AtbSysBridge.instance().cancel_uninstall()
         except Exception as exc:
@@ -767,41 +795,59 @@ class UninstallPanel(QDialog):
         # for the main application bundle, allowing macOS to prompt for Touch ID/password,
         # then proceed to clean leftover remnants via bridge.
         if not remnants_only and is_sandboxed() and app.path and os.path.exists(app.path):
-            try:
-                self.step_label.setText(tr("Moving %1 to Trash...").replace("%1", app.name))
-                send_to_trash(app.path)
-            except Exception as e:
-                logger.warning("send_to_trash failed for %s: %s", app.path, e)
-                # If send_to_trash fails, fall through to bridge execution
-            else:
-                # App bundle successfully moved to Trash!
-                # Now clean any associated remnants via bridge
-                remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
-                if remnants_count > 0:
-                    self._app_trashed = True
-                    self._starting_remnant_cleanup = True
-                    try:
-                        ok = bridge.run_uninstall_execute(target, remnants_only=True, preview=self._current_preview)
-                    finally:
-                        self._starting_remnant_cleanup = False
-                    if ok:
-                        return
-                    # The bridge never ran, so the reviewed plan is still usable for a retry.
-                    self._on_app_trashed_remnants_failed(app.name, app.size_bytes, plan_consumed=False)
-                    return
-                # If no remnants or bridge call not needed, finish immediately
-                self._on_uninstall_completed(app.name, app.size_bytes, success=True)
-                return
+            self.step_label.setText(tr("Moving %1 to Trash...").replace("%1", app.name))
+            self._pending_trash_ctx = (app, target, bridge)
+            worker = _AppTrashWorker(app.path, send_to_trash, self)
+            worker.finished_trash.connect(self._on_app_trash_finished)
+            worker.finished.connect(lambda w=worker: self._on_trash_worker_done(w))
+            self._trash_worker = worker
+            worker.start()
+            return
 
         ok = bridge.run_uninstall_execute(target, remnants_only=remnants_only, preview=self._current_preview)
         if not ok:
-            self._is_uninstalling = False
-            self.refresh_button.setEnabled(True)
-            self.app_table.setEnabled(True)
-            self.search_edit.setEnabled(True)
-            self.delete_button.setEnabled(True)
-            self.remnants_only_button.setEnabled(True)
-            self.step_label.setText(tr("Failed to start uninstallation."))
+            self._handle_uninstall_start_failure()
+
+    def _on_trash_worker_done(self, worker: _AppTrashWorker) -> None:
+        if self._trash_worker is worker:
+            self._trash_worker = None
+        delete_thread_when_finished(worker)
+
+    def _handle_uninstall_start_failure(self) -> None:
+        self._is_uninstalling = False
+        self.refresh_button.setEnabled(True)
+        self.app_table.setEnabled(True)
+        self.search_edit.setEnabled(True)
+        self.delete_button.setEnabled(True)
+        self.remnants_only_button.setEnabled(True)
+        self.step_label.setText(tr("Failed to start uninstallation."))
+
+    def _on_app_trash_finished(self, ok: bool, err_msg: str) -> None:
+        ctx = self._pending_trash_ctx
+        self._pending_trash_ctx = None
+        if self._closed or ctx is None:
+            return
+        app, target, bridge = ctx
+        if ok:
+            remnants_count = sum(r.selected for r in self._current_preview.remnants) if self._current_preview else 0
+            if remnants_count > 0:
+                self._app_trashed = True
+                self._starting_remnant_cleanup = True
+                try:
+                    started = bridge.run_uninstall_execute(target, remnants_only=True, preview=self._current_preview)
+                finally:
+                    self._starting_remnant_cleanup = False
+                if started:
+                    return
+                self._on_app_trashed_remnants_failed(app.name, app.size_bytes, plan_consumed=False)
+                return
+            self._on_uninstall_completed(app.name, app.size_bytes, success=True)
+            return
+
+        logger.warning("send_to_trash failed for %s: %s", app.path, err_msg)
+        started = bridge.run_uninstall_execute(target, remnants_only=False, preview=self._current_preview)
+        if not started:
+            self._handle_uninstall_start_failure()
 
     def _on_uninstall_progress(self, app_name: str, done: int, total: int) -> None:
         if total > 0:

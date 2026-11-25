@@ -998,7 +998,7 @@ class MenusMixin:
         """Prompt user to select an application and launch it with selected paths."""
         if sys.platform == "darwin":
             default_dir = "/Applications"
-            app_filter = "Applications (*.app)"
+            app_filter = tr("Applications (*.app)")
         else:
             default_dir = str(Path.home())
             app_filter = tr("All Files (*)")
@@ -1014,10 +1014,16 @@ class MenusMixin:
         if sys.platform != "darwin" or not selected_paths:
             return
 
-        import subprocess
         import logging
-        for path in selected_paths:
-            try:
-                subprocess.run(["open", "-R", path], check=False)
-            except Exception as e:
-                logging.getLogger(__name__).error(f"Failed to reveal {path} in Finder: {e}")
+        import os
+        import subprocess
+        existing = [
+            p for p in selected_paths
+            if p and not p.startswith("vfs://") and os.path.lexists(p)
+        ]
+        if not existing:
+            return
+        try:
+            subprocess.Popen(["open", "-R", *existing])
+        except OSError as e:
+            logging.getLogger(__name__).error("Failed to reveal %s in Finder: %s", existing, e)

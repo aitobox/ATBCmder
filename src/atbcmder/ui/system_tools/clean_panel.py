@@ -174,6 +174,8 @@ class CleanPanel(QDialog):
         self._categories: list[CleanCategory] = []
         self._full_scan: CleanScanResult | None = None
         self._whitelist: list[str] = []
+        self._whitelist_real: list[str] = []
+        self._realpath_cache: dict[str, str] = {}
         self._load_whitelist()
         self._bridge_connected = False
         self._theme_connected = False
@@ -199,6 +201,8 @@ class CleanPanel(QDialog):
                             self._whitelist.append(os.path.abspath(p))
             except Exception as exc:
                 logger.warning("Failed reading whitelist %s: %s", self._whitelist_path, exc)
+        self._whitelist_real = [os.path.realpath(w) for w in self._whitelist]
+        self._realpath_cache.clear()
 
     def _save_whitelist(self) -> None:
         """Persist whitelist exclusions to disk (~/.config/atbsys/whitelist)."""
@@ -461,6 +465,8 @@ class CleanPanel(QDialog):
 
     def set_whitelist(self, paths: list[str]) -> None:
         self._whitelist = [os.path.abspath(p) for p in paths]
+        self._whitelist_real = [os.path.realpath(w) for w in self._whitelist]
+        self._realpath_cache.clear()
         self._save_whitelist()
         self.application_view.refresh_exclusions()
         self._update_total_size()
@@ -477,9 +483,13 @@ class CleanPanel(QDialog):
             dlg.deleteLater()
 
     def _is_path_whitelisted(self, path: str) -> bool:
-        abs_p = os.path.realpath(path)
-        for w in self._whitelist:
-            w = os.path.realpath(w)
+        abs_p = self._realpath_cache.get(path)
+        if abs_p is None:
+            abs_p = os.path.realpath(path)
+            if len(self._realpath_cache) > 8192:
+                self._realpath_cache.clear()
+            self._realpath_cache[path] = abs_p
+        for w in self._whitelist_real:
             if abs_p == w or abs_p.startswith(w + os.sep) or w.startswith(abs_p + os.sep):
                 return True
         return False
@@ -513,11 +523,11 @@ class CleanPanel(QDialog):
             return
         try:
             if sys.platform == "darwin":
-                subprocess.run(["open", "-R", path], check=False)
+                subprocess.Popen(["open", "-R", path])
             elif sys.platform == "win32":
-                subprocess.run(["explorer", f"/select,{os.path.normpath(path)}"], check=False)
+                subprocess.Popen(["explorer", f"/select,{os.path.normpath(path)}"])
             else:
-                subprocess.run(["xdg-open", os.path.dirname(path) if os.path.isfile(path) else path], check=False)
+                subprocess.Popen(["xdg-open", os.path.dirname(path) if os.path.isfile(path) else path])
         except Exception as exc:
             logger.error("Failed to reveal %s in file manager: %s", path, exc)
 
@@ -722,10 +732,15 @@ class CleanPanel(QDialog):
                 cat_id = item.data(Qt.ItemDataRole.UserRole)
                 for cat in self._categories:
                     if cat.id == cat_id:
-                        for p in cat.paths:
-                            if not self._is_path_whitelisted(p):
-                                selected_count += 1
-                        selected_bytes += sum(cat.path_bytes.get(p, 0) for p in cat.paths if not self._is_path_whitelisted(p)) if cat.path_bytes else (cat.size_bytes if all(not self._is_path_whitelisted(p) for p in cat.paths) else 0)
+                        allowed = [p for p in cat.paths if not self._is_path_whitelisted(p)]
+                        selected_count += len(allowed)
+                        if cat.path_bytes:
+                            selected_bytes += sum(cat.path_bytes.get(p, 0) for p in allowed)
+                        elif allowed:
+                            if len(allowed) == len(cat.paths):
+                                selected_bytes += cat.size_bytes
+                            elif cat.size_bytes > 0:
+                                selected_bytes += max(1, int(cat.size_bytes * len(allowed) / len(cat.paths)))
 
         text = tr("Total Reclaimable: %1").replace("%1", format_bytes(selected_bytes))
         self.total_size_label.setText(text)

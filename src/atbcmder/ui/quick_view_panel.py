@@ -9,7 +9,6 @@ import hashlib
 import logging
 import os
 import stat
-import warnings
 from pathlib import Path
 
 from PySide6.QtCore import QThread, Signal, QEvent
@@ -20,7 +19,7 @@ from PySide6.QtWidgets import (
 
 from ..core.i18n import safe_tr, tr, on_language_changed
 from ..core.fs_model import FileEntry
-from ..utils.qt_utils import retire_cancelled_thread
+from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
 from .universal_viewer.text_panel import TextPanel
 from .universal_viewer.media_panel import MediaPanel
 from .universal_viewer.pdf_panel import PdfPanel
@@ -79,6 +78,42 @@ class HashWorker(QThread):
                 self.finished_hash.emit("N/A", "N/A")
 
 
+class DirStatsWorker(QThread):
+    """Background worker counting files and sub-folders via os.scandir."""
+    finished_stats = Signal(str, int, int)
+
+    def __init__(self, filepath: str, parent=None) -> None:
+        super().__init__(parent)
+        self.filepath = filepath
+        self._cancelled: bool = False
+
+    def cancel(self) -> None:
+        """Cooperatively request cancellation of directory stats worker."""
+        self._cancelled = True
+        self.requestInterruption()
+
+    def run(self) -> None:
+        files_cnt = 0
+        dirs_cnt = 0
+        try:
+            with os.scandir(self.filepath) as it:
+                for entry in it:
+                    if self._cancelled or self.isInterruptionRequested():
+                        return
+                    try:
+                        if entry.is_dir(follow_symlinks=True):
+                            dirs_cnt += 1
+                        elif entry.is_file(follow_symlinks=True):
+                            files_cnt += 1
+                    except OSError:
+                        continue
+            if not self._cancelled and not self.isInterruptionRequested():
+                self.finished_stats.emit(self.filepath, files_cnt, dirs_cnt)
+        except OSError:
+            if not self._cancelled and not self.isInterruptionRequested():
+                self.finished_stats.emit(self.filepath, -1, -1)
+
+
 class QuickViewPropertiesWidget(QWidget):
     """Fallback widget displaying file metadata, permissions matrix, and stats/hashes."""
 
@@ -86,6 +121,11 @@ class QuickViewPropertiesWidget(QWidget):
         super().__init__(parent)
         self.filepath: str = ""
         self._hash_worker: HashWorker | None = None
+        self._dir_stats_worker: DirStatsWorker | None = None
+        self._is_dir_entry: bool = False
+        self._dir_counts: tuple[int, int] | None = None
+        self._hash_state: str = ""
+        self._hash_values: tuple[str, str] = ("", "")
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
@@ -247,25 +287,34 @@ class QuickViewPropertiesWidget(QWidget):
             self.chk_other_x.setChecked(bool(mode & stat.S_IXOTH))
 
             # Hashes / directory stats
+            self._stop_dir_stats_worker()
+            self._is_dir_entry = False
+            self._dir_counts = None
+            self._hash_state = ""
+            self._hash_values = ("", "")
             if _is_regular_file(filepath):
+                self._hash_state = "calculating"
                 self._set_hash_labels(tr("Calculating..."), tr("Calculating..."))
                 self._hash_worker = HashWorker(filepath)
                 self._hash_worker.finished_hash.connect(self._on_hash_finished)
                 self._hash_worker.start()
             elif os.path.isdir(filepath):
-                try:
-                    entries = os.listdir(filepath)
-                    files_cnt = sum(1 for e in entries if os.path.isfile(os.path.join(filepath, e)))
-                    dirs_cnt = sum(1 for e in entries if os.path.isdir(os.path.join(filepath, e)))
-                    self.lbl_md5_title.setText(tr("Contents:"))
-                    self.lbl_md5_val.setText(safe_tr("%d files, %d folders", files_cnt, dirs_cnt))
-                    self.lbl_sha256_title.setText("")
-                    self.lbl_sha256_val.setText("")
-                except OSError:
-                    self._set_hash_labels(tr("N/A"), tr("N/A"))
+                self._is_dir_entry = True
+                self._hash_state = "calculating"
+                self.lbl_md5_title.setText(tr("Contents:"))
+                self.lbl_md5_val.setText(tr("Calculating..."))
+                self.lbl_sha256_title.setText("")
+                self.lbl_sha256_val.setText("")
+                self._dir_stats_worker = DirStatsWorker(filepath)
+                self._dir_stats_worker.finished_stats.connect(self._on_dir_stats_finished)
+                self._dir_stats_worker.start()
             else:
+                self._hash_state = "na"
                 self._set_hash_labels(tr("N/A"), tr("N/A"))
         except OSError as e:
+            self._is_dir_entry = False
+            self._dir_counts = None
+            self._hash_state = "na"
             self.lbl_size_val.setText(safe_tr("Error reading file: %s", str(e)))
             self._set_hash_labels(tr("N/A"), tr("N/A"))
 
@@ -276,7 +325,30 @@ class QuickViewPropertiesWidget(QWidget):
         self.lbl_sha256_val.setText(sha256)
 
     def _on_hash_finished(self, md5: str, sha256: str) -> None:
-        self._set_hash_labels(md5, sha256)
+        if self._is_dir_entry:
+            return
+        if md5 == "N/A" and sha256 == "N/A":
+            self._hash_state = "na"
+            self._set_hash_labels(tr("N/A"), tr("N/A"))
+        else:
+            self._hash_state = "done"
+            self._hash_values = (md5, sha256)
+            self._set_hash_labels(md5, sha256)
+
+    def _on_dir_stats_finished(self, path: str, files_cnt: int, dirs_cnt: int) -> None:
+        if path != self.filepath or not self._is_dir_entry:
+            return
+        if files_cnt < 0 or dirs_cnt < 0:
+            self._hash_state = "na"
+            self._dir_counts = None
+            self._set_hash_labels(tr("N/A"), tr("N/A"))
+            return
+        self._hash_state = "done"
+        self._dir_counts = (files_cnt, dirs_cnt)
+        self.lbl_md5_title.setText(tr("Contents:"))
+        self.lbl_md5_val.setText(safe_tr("%d files, %d folders", files_cnt, dirs_cnt))
+        self.lbl_sha256_title.setText("")
+        self.lbl_sha256_val.setText("")
 
     @staticmethod
     def _format_size(size: float) -> str:
@@ -291,20 +363,28 @@ class QuickViewPropertiesWidget(QWidget):
         if self._hash_worker:
             worker = self._hash_worker
             self._hash_worker = None
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore", RuntimeWarning)
-                try:
-                    worker.finished_hash.disconnect(self._on_hash_finished)
-                except (RuntimeError, TypeError):
-                    pass
+            safe_disconnect(worker.finished_hash, self._on_hash_finished)
             if isinstance(worker, QThread) and worker.parent() is not None:
                 worker.setParent(None)
             worker.cancel()
             retire_cancelled_thread(worker, 300)
 
+    def _stop_dir_stats_worker(self) -> None:
+        """Safely cancel background directory stats worker and retire it."""
+        if getattr(self, "_dir_stats_worker", None):
+            worker = self._dir_stats_worker
+            self._dir_stats_worker = None
+            if worker is not None:
+                safe_disconnect(worker.finished_stats, self._on_dir_stats_finished)
+                if isinstance(worker, QThread) and worker.parent() is not None:
+                    worker.setParent(None)
+                worker.cancel()
+                retire_cancelled_thread(worker, 300)
+
     def cleanup(self) -> None:
         """Safely retire background hash worker and unsubscribe i18n listener."""
         self._stop_hash_worker()
+        self._stop_dir_stats_worker()
         unsub = getattr(self, "_unsubscribe_i18n", None)
         if callable(unsub):
             try:
@@ -343,6 +423,28 @@ class QuickViewPropertiesWidget(QWidget):
         self.chk_other_w.setText(tr("Write"))
         self.chk_other_x.setText(tr("Execute"))
         self.hash_group.setTitle(tr("Checksums / Stats"))
+        if self._is_dir_entry:
+            self.lbl_size_val.setText(tr("Directory"))
+            if self._hash_state == "calculating":
+                self.lbl_md5_title.setText(tr("Contents:"))
+                self.lbl_md5_val.setText(tr("Calculating..."))
+                self.lbl_sha256_title.setText("")
+                self.lbl_sha256_val.setText("")
+            elif self._hash_state == "done" and self._dir_counts is not None:
+                self.lbl_md5_title.setText(tr("Contents:"))
+                self.lbl_md5_val.setText(
+                    safe_tr("%d files, %d folders", self._dir_counts[0], self._dir_counts[1])
+                )
+                self.lbl_sha256_title.setText("")
+                self.lbl_sha256_val.setText("")
+            elif self._hash_state == "na":
+                self._set_hash_labels(tr("N/A"), tr("N/A"))
+        elif self._hash_state == "calculating":
+            self._set_hash_labels(tr("Calculating..."), tr("Calculating..."))
+        elif self._hash_state == "na":
+            self._set_hash_labels(tr("N/A"), tr("N/A"))
+        elif self._hash_state == "done":
+            self._set_hash_labels(self._hash_values[0], self._hash_values[1])
 
 
 class QuickViewContainer(QWidget):
@@ -370,6 +472,7 @@ class QuickViewContainer(QWidget):
         self.current_filepath = filepath
         self._cleanup_viewer_panel()
         self.properties_widget._stop_hash_worker()
+        self.properties_widget._stop_dir_stats_worker()
 
         if not filepath or not _is_regular_file(filepath):
             self.properties_widget.load_file(filepath, entry)

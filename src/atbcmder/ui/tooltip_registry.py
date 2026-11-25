@@ -5,7 +5,7 @@ import logging
 import sys
 from typing import NamedTuple, Optional
 
-from atbcmder.core.i18n import tr
+from atbcmder.core.i18n import current_language, tr
 
 logger = logging.getLogger(__name__)
 
@@ -15,6 +15,11 @@ class TooltipData(NamedTuple):
     description: str
     shortcut: str
     doc_url: str
+
+
+def _shortcut(mac: str, other: str) -> str:
+    """Return platform-appropriate shortcut glyphs for badge display."""
+    return mac if sys.platform == "darwin" else other
 
 
 def _function_key_shortcut(key: str) -> str:
@@ -78,7 +83,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_EditPath": TooltipData(
             title=tr("Enter Full Path and Go"),
             description=tr("Switch the path bar to text input mode so you can type or paste a full path and press Enter to jump."),
-            shortcut="⌘⇧G",
+            shortcut=_shortcut("⌘⇧G", "Ctrl+Shift+G"),
             doc_url=f"{base_url}/docs/features#navigation",
         ),
         "cm_ChangeDirToParent": TooltipData(
@@ -90,55 +95,55 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_ChangeDirToHome": TooltipData(
             title=tr("Home Directory"),
             description=tr("Jump directly to the current user's home folder (~)."),
-            shortcut="⌘⇧Home",
+            shortcut=_shortcut("⌘⇧Home", "Ctrl+Shift+Home"),
             doc_url=f"{base_url}/docs/features#navigation",
         ),
         "cm_ChangeDirToRoot": TooltipData(
             title=tr("Root Directory"),
             description=tr("Jump directly to the system root volume (/ )."),
-            shortcut="⌘\\",
+            shortcut=_shortcut("⌘\\", "Ctrl+\\"),
             doc_url=f"{base_url}/docs/features#navigation",
         ),
         "cm_BriefView": TooltipData(
             title=tr("Brief View"),
             description=tr("Display items in a compact multi-column list layout."),
-            shortcut="⌘F1",
+            shortcut=_shortcut("⌘F1", "Ctrl+F1"),
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_ColumnsView": TooltipData(
             title=tr("Detailed Columns"),
             description=tr("Display full file metadata including size, modification date, and permissions."),
-            shortcut="⌘F2",
+            shortcut=_shortcut("⌘F2", "Ctrl+F2"),
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_ThumbnailsView": TooltipData(
             title=tr("Thumbnails View"),
             description=tr("Display photo and media thumbnails in an adaptive grid."),
-            shortcut="⌘⇧F1",
+            shortcut=_shortcut("⌘⇧F1", "Ctrl+Shift+F1"),
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_Search": TooltipData(
             title=tr("Search Files"),
             description=tr("Find files by filename pattern, regex, text content, file size, or modified dates."),
-            shortcut="⌘F",
+            shortcut=_shortcut("⌘F", "Ctrl+F"),
             doc_url=f"{base_url}/docs/features#search",
         ),
         "cm_MultiRename": TooltipData(
             title=tr("Multi-Rename Tool"),
             description=tr("Batch rename multiple files using numbered sequences, string replacements, and regex patterns."),
-            shortcut="⌘M",
+            shortcut=_shortcut("⌘M", "Ctrl+M"),
             doc_url=f"{base_url}/docs/features#tools",
         ),
         "cm_PackFiles": TooltipData(
             title=tr("Pack Files"),
             description=tr("Compress selected items into ZIP, 7z, TAR, or GZ archives."),
-            shortcut="⌥F5",
+            shortcut=_shortcut("⌥F5", "Alt+F5"),
             doc_url=f"{base_url}/docs/features#archives",
         ),
         "cm_ExtractFiles": TooltipData(
             title=tr("Extract Files"),
             description=tr("Unpack archive contents into the active or opposite panel."),
-            shortcut="⌥F9",
+            shortcut=_shortcut("⌥F9", "Alt+F9"),
             doc_url=f"{base_url}/docs/features#archives",
         ),
         "cm_CompareDirs": TooltipData(
@@ -150,44 +155,44 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_Options": TooltipData(
             title=tr("Preferences"),
             description=tr("Configure appearance, keyboard shortcuts, file associations, and plugin extensions."),
-            shortcut="⌘,",
+            shortcut=_shortcut("⌘,", "Ctrl+,"),
             doc_url=f"{base_url}/docs/features#config",
         ),
         # Core Toolbar & Operations Commands
         "cm_Exchange": TooltipData(
             title=tr("Exchange Panels"),
             description=tr("Swap directories, tabs, and selection state between left and right panels."),
-            shortcut="⌘U",
+            shortcut=_shortcut("⌘U", "Ctrl+U"),
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "cm_Refresh": TooltipData(
             title=tr("Refresh Panel"),
             description=tr("Reload current directory listing, file sizes, and storage information."),
-            shortcut="⌘R",
+            shortcut=_shortcut("⌘R", "Ctrl+R"),
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "cm_FlatView": TooltipData(
             title=tr("Flat View"),
             description=tr("Display all files from the current folder and its subfolders in a single flat list."),
-            shortcut="⌘B",
+            shortcut=_shortcut("⌘B", "Ctrl+B"),
             doc_url=f"{base_url}/docs/features#views",
         ),
         "cm_SyncDirs": TooltipData(
             title=tr("Synchronize Directories"),
             description=tr("Compare and synchronize files and subdirectories between left and right panels."),
-            shortcut="⇧F12",
+            shortcut=_shortcut("⇧F12", "Shift+F12"),
             doc_url=f"{base_url}/docs/features#tools",
         ),
         "cm_TargetEqualSource": TooltipData(
             title=tr("Target Equal Source"),
             description=tr("Synchronize the opposite panel directory to match the current active panel."),
-            shortcut="⌘←",
+            shortcut=_shortcut("⌘←", "Ctrl+Left"),
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "cm_RunTerm": TooltipData(
             title=tr("Open Terminal"),
             description=tr("Open system terminal emulator at current directory path."),
-            shortcut="⌘J",
+            shortcut=_shortcut("⌘J", "Ctrl+J"),
             doc_url=f"{base_url}/docs/features#tools",
         ),
         "cm_Copy": TooltipData(
@@ -211,7 +216,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_Rename": TooltipData(
             title=tr("Rename File"),
             description=tr("Rename selected file or folder in place."),
-            shortcut="⇧F6",
+            shortcut=_shortcut("⇧F6", "Shift+F6"),
             doc_url=f"{base_url}/docs/features#file-ops",
         ),
         "cm_MkDir": TooltipData(
@@ -235,7 +240,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "cm_FileProperties": TooltipData(
             title=tr("File Properties"),
             description=tr("Show detailed file attributes and permissions."),
-            shortcut="⌥↩",
+            shortcut=_shortcut("⌥↩", "Alt+Enter"),
             doc_url=f"{base_url}/docs/features#tools",
         ),
         # Middle Toolbar & Breadcrumbs
@@ -248,7 +253,7 @@ def _build_definitions() -> dict[str, TooltipData]:
         "mid_swap": TooltipData(
             title=tr("Swap Panels"),
             description=tr("Exchange directories, tabs, and selection state between left and right panels."),
-            shortcut="⌘U",
+            shortcut=_shortcut("⌘U", "Ctrl+U"),
             doc_url=f"{base_url}/docs/features#panels",
         ),
         "breadcrumb_seg": TooltipData(
@@ -310,6 +315,16 @@ def _build_definitions() -> dict[str, TooltipData]:
 
 
 TOOLTIP_DEFINITIONS: dict[str, TooltipData] = _build_definitions()
+_DEFS_CACHE: dict[tuple[str, bool], dict[str, TooltipData]] = {}
+
+
+def _get_definitions() -> dict[str, TooltipData]:
+    key = (current_language(), sys.platform == "darwin")
+    cached = _DEFS_CACHE.get(key)
+    if cached is None:
+        cached = _build_definitions()
+        _DEFS_CACHE[key] = cached
+    return cached
 
 ALIASES: dict[str, str] = {
     "cm_FileSearch": "cm_Search",
@@ -321,17 +336,22 @@ ALIASES: dict[str, str] = {
 
 
 def format_badge_shortcut(shortcut: str) -> str:
-    """Format shortcut string for badge display, keeping only the macOS-native representation."""
+    """Format shortcut string for badge display in platform-appropriate notation."""
     if not shortcut:
         return ""
     if "/" in shortcut:
-        return shortcut.split("/")[0].strip()
+        left, right = (part.strip() for part in shortcut.split("/", 1))
+        if sys.platform == "darwin":
+            return left
+        if any(sym in left for sym in ("⌘", "⌥", "⇧", "↩", "←")) and right:
+            return right
+        return left
     try:
         from atbcmder.utils.shortcut_formatter import _parse_shortcut_chord
         parsed = _parse_shortcut_chord(shortcut)
         if parsed:
             win_str, mac_sym, _ = parsed
-            return mac_sym or win_str
+            return (mac_sym or win_str) if sys.platform == "darwin" else (win_str or shortcut)
     except Exception as exc:
         logger.debug("Failed to parse shortcut chord %r: %s", shortcut, exc)
     return shortcut
@@ -347,7 +367,7 @@ def get_tooltip_data(key: str, fallback: bool = True) -> Optional[TooltipData]:
         return None
 
     canonical_key = ALIASES.get(key, key)
-    defs = _build_definitions()
+    defs = _get_definitions()
     data = defs.get(canonical_key)
     if data is None and canonical_key != key:
         data = defs.get(key)

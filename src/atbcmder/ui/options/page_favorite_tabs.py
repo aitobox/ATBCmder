@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTreeWidget, QTreeWidgetItem,
-    QPushButton, QInputDialog, QMessageBox, QAbstractItemView
+    QPushButton, QInputDialog, QMessageBox, QAbstractItemView, QLabel
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, Qt
 
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.core.i18n import safe_tr, tr
@@ -34,6 +34,13 @@ class FavoriteTabsPage(BaseOptionsPage):
         self._tree.setHeaderHidden(True)
         self._tree.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self._tree.itemSelectionChanged.connect(self._update_buttons)
+        self._empty_hint_label = QLabel(self._tree.viewport())
+        self._empty_hint_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._empty_hint_label.setWordWrap(True)
+        self._empty_hint_label.setStyleSheet("color: palette(placeholder-text);")
+        self._empty_hint_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self._empty_hint_label.hide()
+        self._tree.viewport().installEventFilter(self)
         tree_model = self._tree.model()
         tree_model.rowsInserted.connect(self._on_rows_changed)
         tree_model.rowsRemoved.connect(self._on_rows_changed)
@@ -64,6 +71,7 @@ class FavoriteTabsPage(BaseOptionsPage):
         self._btn_add.setText(tr("Add..."))
         self._btn_delete.setText(tr("Delete..."))
         self._btn_sort.setText(tr("Sort..."))
+        self._empty_hint_label.setText(tr("No saved tab sets found."))
         for i in range(self._tree.topLevelItemCount()):
             top = self._tree.topLevelItem(i)
             for j in range(top.childCount()):
@@ -73,6 +81,20 @@ class FavoriteTabsPage(BaseOptionsPage):
                     side, tab = data
                     prefix = tr("Left") if side == "left" else tr("Right")
                     child.setText(0, safe_tr("%s: %s (%s)", prefix, tab.path, tab.lock_mode))
+        self._update_empty_hint()
+
+    def _update_empty_hint(self) -> None:
+        if self._tree.topLevelItemCount() == 0:
+            self._empty_hint_label.setGeometry(self._tree.viewport().rect().adjusted(16, 16, -16, -16))
+            self._empty_hint_label.show()
+            self._empty_hint_label.raise_()
+        else:
+            self._empty_hint_label.hide()
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self._tree.viewport() and event.type() in (QEvent.Type.Resize, QEvent.Type.Show):
+            self._update_empty_hint()
+        return super().eventFilter(watched, event)
 
     def load_settings(self) -> None:
         self._loading = True
@@ -162,6 +184,7 @@ class FavoriteTabsPage(BaseOptionsPage):
         self._btn_rename.setEnabled(has_sel)
         self._btn_delete.setEnabled(has_sel)
         self._btn_add.setEnabled(self._main_window() is not None)
+        self._update_empty_hint()
 
     def showEvent(self, event) -> None:
         # The page is built before it is reparented into the dialog, so the

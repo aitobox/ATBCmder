@@ -16,7 +16,7 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QGroupBox, QCheckBox, QComboBox, QFormLayout, QFileDialog,
@@ -368,6 +368,11 @@ class CopyDialog(QDialog):
     def result(self) -> CopyDialogResult:
         return self._result
 
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
+
     def retranslate_ui(self) -> None:
         count = len(self._sources)
         if count == 1:
@@ -390,7 +395,28 @@ class CopyDialog(QDialog):
         self.start_btn.setText(tr("Start"))
         self.advanced_group.setTitle(tr("Options"))
         self.file_exists_label.setText(tr("When f&ile exists:"))
+        for i, label in enumerate((
+            tr("Ask"), tr("Overwrite"), tr("Skip"), tr("Overwrite older"),
+            tr("Rename copied"), tr("Auto-rename target"),
+        )):
+            if i < self.file_exists_combo.count():
+                self.file_exists_combo.setItemText(i, label)
         self.dir_exists_label.setText(tr("When &directory exists:"))
+        for i, label in enumerate((tr("Ask"), tr("Overwrite"), tr("Skip"), tr("Merge"))):
+            if i < self.dir_exists_combo.count():
+                self.dir_exists_combo.setItemText(i, label)
         self.attr_label.setText(tr("When cannot set &property:"))
+        for i, label in enumerate((tr("Ask"), tr("Skip"))):
+            if i < self.attr_combo.count():
+                self.attr_combo.setItemText(i, label)
         self.exclude_empty_check.setText(tr("Exclude empty directories"))
+        self.check_free_space_check.setText(tr("Check free space"))
+        self.reserve_space_check.setText(tr("Reserve space"))
+        self.follow_links_check.setText(tr("Follow links"))
+        self.correct_links_check.setText(tr("Correct links"))
+        self.copy_attributes_check.setText(tr("Copy attributes"))
+        self.drop_readonly_check.setText(tr("Drop readonly flag"))
+        self.copy_datetime_check.setText(tr("Copy date/time"))
+        self.copy_ownership_check.setText(tr("Copy ownership"))
+        self.verify_check.setText(tr("Verify after copy"))
         self.save_default_btn.setText(tr("Save these options as default"))

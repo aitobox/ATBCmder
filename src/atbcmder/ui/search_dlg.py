@@ -7,7 +7,9 @@ from __future__ import annotations
 import os
 import time
 import warnings
-from PySide6.QtCore import Qt, Signal, QCoreApplication
+import weakref
+from shiboken6 import isValid as shiboken_is_valid
+from PySide6.QtCore import QEvent, Qt, Signal, QCoreApplication
 from PySide6.QtGui import QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -15,7 +17,7 @@ from PySide6.QtWidgets import (
     QFormLayout, QFileDialog, QSpinBox, QSplitter, QListWidgetItem, QWidget
 )
 
-from ..core.i18n import ntr, safe_tr, tr
+from ..core.i18n import ntr, on_language_changed, safe_tr, tr
 from ..core.search_backends import (
     BaseSearchWorker,
     DeepScanWorker,
@@ -54,6 +56,24 @@ class SearchDialog(QDialog):
         self._is_searching: bool = False
         self._found_filepaths: list[str] = []
         self._last_status_update: float = 0.0
+        self._status_state: tuple[str, object] = ("ready", "")
+        dlg_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            dlg = dlg_ref()
+            if dlg is not None and shiboken_is_valid(dlg):
+                dlg.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
 
         screen = self.screen() or QGuiApplication.primaryScreen()
         screen_w = screen.availableGeometry().width() if screen and screen.availableGeometry().width() > 0 else 1920
@@ -277,7 +297,8 @@ class SearchDialog(QDialog):
         import sys
         if sys.platform == "darwin":
             self._start_search(SpotlightSearchWorker)
-            self.status_label.setText(tr("⚡️ Spotlight searching..."))
+            if self._is_searching:
+                self._set_status_state("spotlight")
         else:
             self._start_deep_scan()
 
@@ -312,7 +333,7 @@ class SearchDialog(QDialog):
             self.search_btn.setText(tr("&Start Search"))
             self.deep_scan_btn.setEnabled(True)
             self.feed_to_listbox_btn.setEnabled(False)
-            self.status_label.setText(safe_tr("Directory not found: %s", start_dir or "''"))
+            self._set_status_state("dir_not_found", start_dir or "''")
             return
         
         is_regex = self.regex_cb.isChecked()
@@ -335,7 +356,7 @@ class SearchDialog(QDialog):
                 self.search_btn.setText(tr("&Start Search"))
                 self.deep_scan_btn.setEnabled(True)
                 self.feed_to_listbox_btn.setEnabled(False)
-                self.status_label.setText(safe_tr("Invalid regular expression: %s", err))
+                self._set_status_state("invalid_regex", err)
                 return
 
         self.results_list.setUpdatesEnabled(False)
@@ -358,7 +379,7 @@ class SearchDialog(QDialog):
         days_old = self.days_spin.value() if self.days_spin.value() > 0 else -1
         
         self.worker = worker_cls(
-            start_dir=self.path_input.text(),
+            start_dir=start_dir,
             pattern=pattern,
             content_text=self.content_input.text(),
             case_sensitive=self.case_sensitive_cb.isChecked(),
@@ -373,13 +394,55 @@ class SearchDialog(QDialog):
         self.worker.finished_search.connect(self._on_finished)
         self.worker.start()
 
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
+
+    def _set_status_state(self, state: str, payload: object = "") -> None:
+        self._status_state = (state, payload)
+        self._apply_status_text()
+
+    def _apply_status_text(self) -> None:
+        state, payload = self._status_state
+        if state == "spotlight":
+            self.status_label.setText(tr("⚡️ Spotlight searching..."))
+        elif state == "dir_not_found":
+            self.status_label.setText(safe_tr("Directory not found: %s", str(payload)))
+        elif state == "invalid_regex":
+            self.status_label.setText(safe_tr("Invalid regular expression: %s", str(payload)))
+        elif state == "progress_found":
+            msg, count = payload
+            self.status_label.setText(f"{msg} ({safe_tr('Found %d item(s)...', count)})")
+        elif state == "found_count":
+            self.status_label.setText(safe_tr("Found %d item(s)...", int(payload)))
+        elif state == "stopping":
+            self.status_label.setText(tr("Stopping search..."))
+        elif state == "stopped":
+            count = int(payload)
+            noun = ntr("file", "files", count)
+            self.status_label.setText(safe_tr("Search stopped. %d %s found.", count, noun))
+        elif state == "spotlight_empty":
+            self.status_label.setText(
+                tr("0 files found. Try Deep Scan for full directory traversal.")
+            )
+        elif state == "finished":
+            count = int(payload)
+            noun = ntr("file", "files", count)
+            self.status_label.setText(safe_tr("Search finished. %d %s found.", count, noun))
+        elif state == "raw":
+            self.status_label.setText(str(payload))
+        else:
+            self.status_label.setText(tr("Ready."))
+
     def _on_progress(self, msg: str) -> None:
         if not self._is_searching:
             return
         if self._found_filepaths:
-            self.status_label.setText(f"{msg} ({safe_tr('Found %d item(s)...', len(self._found_filepaths))})")
+            self._set_status_state("progress_found", (msg, len(self._found_filepaths)))
         else:
-            self.status_label.setText(msg)
+            self._set_status_state("raw", msg)
 
     def _detach_worker(self, worker: BaseSearchWorker) -> None:
         """Disconnect *worker* from this dialog's slots (safe to call twice)."""
@@ -419,8 +482,12 @@ class SearchDialog(QDialog):
         self._stopping_worker = None
         self.search_btn.setEnabled(True)
         self.deep_scan_btn.setEnabled(True)
-        if self._stopped_status:
-            self.status_label.setText(self._stopped_status)
+        stopped_state = getattr(self, "_stopped_status_state", None)
+        if stopped_state:
+            self._status_state = stopped_state
+            self._apply_status_text()
+        elif self._stopped_status:
+            self._set_status_state("raw", self._stopped_status)
 
     def _stop_search(self) -> None:
         was_searching = self._is_searching
@@ -429,13 +496,15 @@ class SearchDialog(QDialog):
         if not was_searching:
             return
         self._on_finished(len(self._found_filepaths), cancelled=True)
+        self._stopped_status_state = ("ready", "")
         if self._stopping_worker is not None:
             # _on_finished re-enabled the buttons; keep them off until the
             # cancelled worker has really exited.
             self.search_btn.setEnabled(False)
             self.deep_scan_btn.setEnabled(False)
+            self._stopped_status_state = self._status_state
             self._stopped_status = self.status_label.text()
-            self.status_label.setText(tr("Stopping search..."))
+            self._set_status_state("stopping")
 
     def _on_batch_found(self, filepaths: list[str]) -> None:
         if not filepaths:
@@ -458,9 +527,7 @@ class SearchDialog(QDialog):
 
         now = time.time()
         if now - self._last_status_update >= 0.1:
-            self.status_label.setText(
-                safe_tr("Found %d item(s)...", len(self._found_filepaths))
-            )
+            self._set_status_state("found_count", len(self._found_filepaths))
             self._last_status_update = now
             QCoreApplication.processEvents()
 
@@ -476,19 +543,12 @@ class SearchDialog(QDialog):
         self.feed_to_listbox_btn.setEnabled(count > 0)
         self._update_item_buttons()
         
-        noun = ntr("file", "files", count)
         if cancelled:
-            self.status_label.setText(
-                safe_tr("Search stopped. %d %s found.", count, noun)
-            )
+            self._set_status_state("stopped", count)
         elif count == 0 and isinstance(self.worker, SpotlightSearchWorker):
-            self.status_label.setText(
-                tr("0 files found. Try Deep Scan for full directory traversal.")
-            )
+            self._set_status_state("spotlight_empty")
         else:
-            self.status_label.setText(
-                safe_tr("Search finished. %d %s found.", count, noun)
-            )
+            self._set_status_state("finished", count)
 
     def _get_selected_filepath(self) -> str | None:
         item = self.results_list.currentItem()
@@ -553,17 +613,24 @@ class SearchDialog(QDialog):
 
     def done(self, result: int) -> None:
         self._stop_search()
+        self._cleanup_i18n()
         SearchDialog._last_pattern = self.pattern_input.text()
         SearchDialog._last_is_regex = self.regex_cb.isChecked()
         super().done(result)
 
     def closeEvent(self, event) -> None:
         self._stop_search()
+        self._cleanup_i18n()
         SearchDialog._last_pattern = self.pattern_input.text()
         SearchDialog._last_is_regex = self.regex_cb.isChecked()
         self.results_list.clear()
         self._found_filepaths.clear()
         super().closeEvent(event)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Find Files"))
@@ -581,7 +648,7 @@ class SearchDialog(QDialog):
         self.label_file_size.setText(tr("File size:"))
         self.label_modified.setText(tr("Modified within last:"))
         self.days_spin.setSuffix(f" {tr('days')}")
-        self.status_label.setText(tr("Ready."))
+        self._apply_status_text()
         self.search_btn.setText(tr("&Stop Search") if self._is_searching else tr("&Start Search"))
         self.deep_scan_btn.setText(tr("&Deep Scan"))
         self.view_btn.setText(tr("View (F3)"))

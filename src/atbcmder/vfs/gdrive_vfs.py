@@ -479,6 +479,8 @@ class GDriveVFS(BaseNetworkVFS):
                 if self._connected and self._service is service:
                     self._path_cache.update(new_paths)
                     self._meta_cache.update(new_metas)
+                    while len(self._meta_cache) > 2000:
+                        self._meta_cache.pop(next(iter(self._meta_cache)))
                     self._dir_entries_cache[norm] = entries
             return entries
 

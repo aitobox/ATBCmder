@@ -10,7 +10,9 @@ import logging
 import os
 import re
 import sys
-from PySide6.QtCore import Qt, QTimer
+import weakref
+from shiboken6 import isValid as shiboken_is_valid
+from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtGui import QColor, QBrush
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -20,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.file_ops import rename_file
-from ..core.i18n import safe_tr, tr, ntr
+from ..core.i18n import on_language_changed, safe_tr, tr, ntr
 
 logger = logging.getLogger(__name__)
 
@@ -68,12 +70,14 @@ class MultiRenameDialog(QDialog):
         self.name_mask = QLineEdit("[N]", self.template_group)
         self.name_mask.setToolTip(tr("[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time"))
         self.name_mask.textChanged.connect(self._schedule_preview)
-        template_form.addRow(tr("File Name Template:"), self.name_mask)
+        self.label_name_mask = QLabel(tr("File Name Template:"), self.template_group)
+        template_form.addRow(self.label_name_mask, self.name_mask)
 
         self.ext_mask = QLineEdit("[E]", self.template_group)
         self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
         self.ext_mask.textChanged.connect(self._schedule_preview)
-        template_form.addRow(tr("Extension Template:"), self.ext_mask)
+        self.label_ext_mask = QLabel(tr("Extension Template:"), self.template_group)
+        template_form.addRow(self.label_ext_mask, self.ext_mask)
         left_col.addWidget(self.template_group)
         
         # Group 2: Counter Settings
@@ -131,8 +135,10 @@ class MultiRenameDialog(QDialog):
         self.chk_regex = self.regex_cb
         self.chk_case = self.case_cb
 
-        fr_form.addRow(tr("Find:"), self.find_input)
-        fr_form.addRow(tr("Replace with:"), self.replace_input)
+        self.label_find = QLabel(tr("Find:"), self.fr_group)
+        self.label_replace = QLabel(tr("Replace with:"), self.fr_group)
+        fr_form.addRow(self.label_find, self.find_input)
+        fr_form.addRow(self.label_replace, self.replace_input)
 
         checkboxes_layout = QHBoxLayout()
         checkboxes_layout.addWidget(self.regex_cb)
@@ -181,6 +187,38 @@ class MultiRenameDialog(QDialog):
         # Initialize table and load list
         self._load_table()
         self._preview_rename()
+        dlg_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            dlg = dlg_ref()
+            if dlg is not None and shiboken_is_valid(dlg):
+                dlg.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
+
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
+
+    def closeEvent(self, event) -> None:
+        self._cleanup_i18n()
+        super().closeEvent(event)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
 
     def _schedule_preview(self) -> None:
         """Debounce rapid typing on large selections; refresh immediately for <=50 files."""
@@ -561,6 +599,8 @@ class MultiRenameDialog(QDialog):
             [tr("Old Name"), tr("New Name"), tr("Directory")]
         )
         self.template_group.setTitle(tr("Rename Templates"))
+        self.label_name_mask.setText(tr("File Name Template:"))
+        self.label_ext_mask.setText(tr("Extension Template:"))
         self.name_mask.setToolTip(tr("[N]=Name, [N1-5]=Chars 1-5, [E]=Ext, [C]=Counter, [Y][M][D]=Date, [h][m][s]=Time"))
         self.ext_mask.setToolTip(tr("[E]=Extension, [C]=Counter"))
         self.counter_group.setTitle(tr("Counter Settings"))
@@ -568,9 +608,19 @@ class MultiRenameDialog(QDialog):
         self.label_step.setText(tr("Step:"))
         self.label_digits.setText(tr("Digits:"))
         self.fr_group.setTitle(re.sub(r"(?<!&)&(?!&)", "&&", tr("Find & Replace")))
+        self.label_find.setText(tr("Find:"))
+        self.label_replace.setText(tr("Replace with:"))
         self.regex_cb.setText(tr("Use Regular Expressions (Regex)"))
         self.case_cb.setText(tr("Case Sensitive"))
         self.conversion_group.setTitle(tr("Case Conversion"))
         self.label_convert_case.setText(tr("Convert Case:"))
+        for i, label in enumerate((
+            tr("No change"),
+            tr("lowercase"),
+            tr("UPPERCASE"),
+            tr("First letter uppercase"),
+        )):
+            if i < self.case_conversion.count():
+                self.case_conversion.setItemText(i, label)
         self.start_btn.setText(tr("Start Rename"))
-        self.close_btn.setText(tr("Close"))
+        self.close_btn.setText(tr("Cancel"))

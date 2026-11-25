@@ -431,11 +431,6 @@ class FilePanel(QWidget):
         super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
-        if not hasattr(self, "_navigation_menu"):
-            return
-        self.btn_navigation.setAccessibleName(tr("Navigation"))
-        self.btn_navigation.setToolTip(tr("Navigation"))
-        self._navigation_menu.clear()
         from .tooltip_registry import get_tooltip_data
         commands = ((self.btn_edit_path, "cm_EditPath"),
                     (self.btn_up, "cm_ChangeDirToParent"), (self.btn_home, "cm_ChangeDirToHome"),
@@ -444,13 +439,19 @@ class FilePanel(QWidget):
         fallback = (tr("Enter Full Path and Go"),
                     tr("Go to Parent Directory"), tr("Go to Home Directory."), tr("Go to Root Directory"),
                     tr("Directory Hotlist"), tr("Directory History List"), tr("Target Equal Source"))
+        nav_menu = getattr(self, "_navigation_menu", None)
+        if nav_menu is not None:
+            self.btn_navigation.setAccessibleName(tr("Navigation"))
+            self.btn_navigation.setToolTip(tr("Navigation"))
+            nav_menu.clear()
         for (button, command), label in zip(commands, fallback, strict=True):
             data = get_tooltip_data(command)
             button.setAccessibleName(data.title if data else label)
             if data:
                 button.setAccessibleDescription(data.description)
-            action = self._navigation_menu.addAction(button.icon(), button.accessibleName())
-            action.triggered.connect(button.click)
+            if nav_menu is not None:
+                action = nav_menu.addAction(button.icon(), button.accessibleName())
+                action.triggered.connect(button.click)
         self.btn_edit_path.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Enter Full Path and Go.\n\nShortcut: Ctrl+Shift+G\nPaste or type a full path and press Enter to jump.")))
         self.btn_up.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Go to Parent Directory.\n\nShortcut: Backspace | ⌘↑ (Command+Up)\nOr double-click '..' at the top of the file list.")))
         self.btn_home.setToolTip(tr("Go to Home Directory."))
@@ -458,8 +459,15 @@ class FilePanel(QWidget):
         self.btn_hotlist.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Directory Bookmarks / Hotlist.\n\nShortcut: Ctrl+D")))
         self.btn_history.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Directory History.\n\nShortcut: Alt+Down\nBack: Alt+Left\nForward: Alt+Right")))
         self.btn_equal.setToolTip(enhance_tooltip_with_dual_shortcuts(tr("Equal to Opposite Panel Path.\n\nShortcut: Ctrl+=")))
+        self.loading_bar.setToolTip(tr("Loading directory contents..."))
         self.drive_combo.setAccessibleDescription(self.storage_meter.description() if hasattr(self.storage_meter, "description") else self.storage_meter.text())
         self.tab_bar._adjust_close_buttons()
+        self.quick_search_overlay.retranslate_ui()
+        self.breadcrumb_bar.retranslate_ui()
+        self.update_mask_status()
+        for tab in getattr(self, "tabs", []):
+            if hasattr(tab, "retranslate_ui"):
+                tab.retranslate_ui()
 
     @property
     def is_active(self) -> bool:
@@ -2292,8 +2300,6 @@ class FilePanel(QWidget):
     def focusInEvent(self, event: QEvent) -> None:
         super().focusInEvent(event)
         self.focused.emit(self)
-        # Highlight path edit slightly when panel is active
-        self.path_edit.setStyleSheet("QLineEdit { border: 1px solid #2ECC71; padding: 2px; }")
 
     def focusOutEvent(self, event: QEvent) -> None:
         super().focusOutEvent(event)

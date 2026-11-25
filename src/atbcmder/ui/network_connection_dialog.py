@@ -11,7 +11,7 @@ from typing import Optional
 
 import shiboken6
 from PySide6.QtCore import Qt, QThread, Signal, QUrl
-from PySide6.QtGui import QDesktopServices, QFont
+from PySide6.QtGui import QDesktopServices, QFont, QIntValidator
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel, QLineEdit,
     QComboBox, QCheckBox, QPushButton, QMessageBox, QWidget, QGroupBox,
@@ -72,31 +72,6 @@ _SCHEME_ICONS: dict[str, str] = {
     "gdrive":  "☁️",
     "dropbox": "📦",
 }
-
-
-def _make_sftp_host_key_callback(parent_widget=None):
-    """
-    Return a host_key_callback suitable for SFTPVFS that shows a Qt
-    confirmation dialog for unknown SSH host keys (TOFU flow).
-    """
-    def callback(hostname: str, fingerprint: str, key_type: str) -> bool:
-        msg = tr(
-            "The authenticity of host '{host}' cannot be established.\n\n"
-            "Key type: {key_type}\n"
-            "Fingerprint: {fp}\n\n"
-            "Do you want to connect and trust this host?\n"
-            "The key will be saved to ~/.ssh/known_hosts."
-        ).format(host=hostname, key_type=key_type, fp=fingerprint)
-        ret = QMessageBox.question(
-            parent_widget,
-            tr("Unknown SSH Host Key"),
-            msg,
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        return ret == QMessageBox.StandardButton.Yes
-
-    return callback
 
 
 class ConnectionTestWorker(QThread):
@@ -415,6 +390,7 @@ class NetworkConnectionForm(QWidget):
 
         self.port_edit = QLineEdit()
         self.port_edit.setPlaceholderText(tr("Default"))
+        self.port_edit.setValidator(QIntValidator(1, 65535, self))
 
         self.user_edit = QLineEdit()
         self.user_edit.setPlaceholderText(tr("username"))
@@ -911,7 +887,6 @@ class NetworkConnectionDialog(QDialog):
         self.setWindowTitle(tr("Connect to Network Server"))
         self.conn_manager = ConnectionManager()
         self.result_url = ""
-        self.save_connection = False
         self.test_worker: Optional[ConnectionTestWorker] = None
 
         layout = QVBoxLayout(self)
@@ -1055,6 +1030,10 @@ class NetworkConnectionDialog(QDialog):
         if not cfg.host:
             QMessageBox.warning(self, tr("Error"), tr("Host is required."))
             return False
+        port_text = self.form.port_edit.text().strip()
+        if port_text and (not port_text.isdigit() or not (1 <= int(port_text) <= 65535)):
+            QMessageBox.warning(self, tr("Error"), f"{tr('Port:')} 1-65535")
+            return False
         if cfg.scheme == "smb":
             path_parts = [p for p in cfg.remote_path.split('/') if p]
             if not path_parts:
@@ -1127,6 +1106,15 @@ class NetworkConnectionDialog(QDialog):
         existing = self.conn_manager.get_connection(cfg.label)
         try:
             if existing:
+                ans = QMessageBox.question(
+                    self,
+                    tr("Overwrite"),
+                    safe_tr("'%s' already exists. Overwrite it?", cfg.label),
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No,
+                )
+                if ans != QMessageBox.StandardButton.Yes:
+                    return
                 self.conn_manager.update_connection(cfg.label, cfg)
             else:
                 self.conn_manager.add_connection(cfg)

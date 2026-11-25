@@ -383,7 +383,7 @@ class FileAssociationsPage(BaseOptionsPage):
 
             command = cmd_item.data(Qt.UserRole)
             is_internal = cmd_item.data(Qt.UserRole + 1)
-            app_display = app_item.text().replace("📱 ", "")
+            app_display = app_item.text()
 
             mode = (mode_raw or "both").lower()
 
@@ -431,11 +431,11 @@ class FileAssociationsPage(BaseOptionsPage):
                 if not action.mode and len(parts) > 0:
                     mode_str = parts[0]
                 if len(parts) > 1:
-                    app_name = f"📱 {parts[1]}"
+                    app_name = parts[1]
                 else:
-                    app_name = f"📱 {tr('External')}"
+                    app_name = tr("External")
             else:
-                app_name = f"📱 {tr('External')}"
+                app_name = tr("External")
 
         item_pattern = QTableWidgetItem(pattern)
 
@@ -443,6 +443,9 @@ class FileAssociationsPage(BaseOptionsPage):
         item_mode.setData(Qt.UserRole, mode_str)  # Keep english for saving
 
         item_app = QTableWidgetItem(app_name)
+        if not action.is_internal:
+            from atbcmder.ui.icons import get_symbol_icon
+            item_app.setIcon(get_symbol_icon("app", size=14))
 
         item_command = QTableWidgetItem(action.command)
         item_command.setData(Qt.UserRole, action.command)
@@ -489,7 +492,7 @@ class FileAssociationsPage(BaseOptionsPage):
             path, params = _parse_external_command(command)
             data["path"] = path
             data["params"] = params
-            data["app_name"] = app_name_full.replace("📱 ", "")
+            data["app_name"] = app_name_full
 
         dlg = AssociationEditDialog(self, is_new=False)
         dlg.set_data(data)

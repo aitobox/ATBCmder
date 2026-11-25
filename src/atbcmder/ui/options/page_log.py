@@ -1,7 +1,6 @@
 """Double Commander compatible logging options page."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -13,7 +12,6 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QMenu,
     QSpinBox,
-    QStyle,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -22,6 +20,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import tr
 from atbcmder.core.operation_log import actual_log_path
+from atbcmder.ui.icons import get_symbol_icon
 from atbcmder.ui.options.base_page import BaseOptionsPage
 from atbcmder.ui.universal_viewer import UniversalViewerDialog
 
@@ -38,14 +37,6 @@ class LogPage(BaseOptionsPage):
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
 
-        self._title_label = QLabel()
-        self._title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._title_label.setFixedHeight(36)
-        self._title_label.setStyleSheet(
-            "QLabel { background: palette(mid); font-weight: bold; }"
-        )
-        layout.addWidget(self._title_label)
-
         self._file_group = QGroupBox()
         file_layout = QVBoxLayout(self._file_group)
 
@@ -53,17 +44,11 @@ class LogPage(BaseOptionsPage):
         self._enabled_check = QCheckBox()
         self._filename_edit = QLineEdit()
         self._browse_button = QToolButton()
-        self._browse_button.setIcon(
-            self.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton)
-        )
+        self._browse_button.setIcon(get_symbol_icon("save", size=16))
         self._special_path_button = QToolButton()
-        self._special_path_button.setIcon(
-            self.style().standardIcon(QStyle.StandardPixmap.SP_DirOpenIcon)
-        )
+        self._special_path_button.setIcon(get_symbol_icon("folder", size=16))
         self._view_button = QToolButton()
-        self._view_button.setIcon(
-            self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogContentsView)
-        )
+        self._view_button.setIcon(get_symbol_icon("document", size=16))
         file_row.addWidget(self._enabled_check)
         file_row.addWidget(self._filename_edit, 1)
         file_row.addWidget(self._browse_button)
@@ -142,7 +127,6 @@ class LogPage(BaseOptionsPage):
         self.retranslate_ui()
 
     def retranslate_ui(self) -> None:
-        self._title_label.setText(tr("Log"))
         self._file_group.setTitle(tr("File operation log file"))
         self._enabled_check.setText(tr("Create a log file:"))
         self._include_date_check.setText(tr("Include date in log filename"))

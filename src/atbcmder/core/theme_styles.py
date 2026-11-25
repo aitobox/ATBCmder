@@ -43,6 +43,7 @@ QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget, QWidget#centralWid
 QSplitter::handle {{ background: transparent; width: 8px; height: 8px; }}
 QSplitter::handle:hover {{ background: {t.separator}; }}
 QToolBar {{ background: {t.window}; border: none; border-bottom: 1px solid {t.separator}; padding: 4px 8px; spacing: 4px; }}
+QToolBar::separator {{ width: 1px; background: {t.separator}; margin: 6px 4px; }}
 QToolButton {{ color: {t.text}; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px; }}
 QToolButton:hover {{ background: {t.hover}; }}
 QToolButton:pressed, QToolButton:checked {{ background: {t.inactive}; }}

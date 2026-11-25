@@ -24,6 +24,9 @@ def create_action(
 ) -> QAction:
     """Create a QAction, connect callback, set shortcut, and register into CommandRegistry."""
     action = QAction(tr(text), parent)  # i18n: dynamic
+    if icon_name:
+        from .utils import get_action_icon
+        action.setIcon(get_action_icon(cmd_id, icon_name))
     action.triggered.connect(callback)
 
     reg = get_registry()

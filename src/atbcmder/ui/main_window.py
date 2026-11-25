@@ -658,9 +658,7 @@ class MainWindow(
 
         # Track active panel
         self._last_active_panel = self.left_panel
-        self.left_panel.path_edit.setStyleSheet(
-            "QLineEdit { border: 1px solid #2ECC71; padding: 2px; }"
-        )
+        self.left_panel.set_active_appearance(True)
         # Track focus globally to always know which panel is active
         from PySide6.QtWidgets import QApplication
         QApplication.instance().focusChanged.connect(self._on_focus_changed)
@@ -1463,6 +1461,7 @@ class MainWindow(
         self.left_panel.current_model().update_status()
         self.right_panel.current_model().update_status()
         for panel in (self.left_panel, self.right_panel):
+            panel.retranslate_ui()
             panel.update_mask_status()
 
         # Retranslate license badge

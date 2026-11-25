@@ -8,15 +8,17 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import Qt, Signal, QItemSelectionModel
+from PySide6.QtCore import QEvent, QObject, QRect, Qt, Signal, QItemSelectionModel
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QLineEdit, QAbstractItemView, QStackedWidget, QSplitter, QApplication
 )
 
 from ..core.fs_model import FileSystemModel, FileEntry, COL_IDX
+from ..core.i18n import tr
 from ..core.session_manager import TabState
 from ..core.tab_lock import LOCK_DIRS_IN_NEW_TAB, LOCK_NO_NAVIGATION, LOCK_NORMAL, LOCK_PATH_RESETS, same_path
 from ..utils.path_utils import real_home
+from .empty_state import EmptyStateWidget
 from .file_table_view import FileTableView
 
 if TYPE_CHECKING:
@@ -53,6 +55,7 @@ class FilePanelTab(QWidget):
         self._vfs_model = None
         self._tree_view = None
         self._thumb_view = None
+        self._restoring_state = False
 
         # Connect model signals
         if hasattr(self.model, "loading_changed"):
@@ -68,6 +71,15 @@ class FilePanelTab(QWidget):
         self.table_idx = self.stacked.addWidget(self.table_view)
         self._thumb_idx = -1
         self.stacked.setCurrentIndex(self.table_idx)
+
+        # Overlay empty state inside self.stacked without altering stacked.currentIndex().
+        self.empty_state = EmptyStateWidget("", "", icon_name="empty_box", parent=self.stacked)
+        self.empty_state.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.empty_state.action_btn.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        self.empty_state.setAutoFillBackground(False)
+        self.empty_state.hide()
+        self.empty_state.action_clicked.connect(self._on_empty_state_action)
+        self.stacked.installEventFilter(self)
 
         # ``self.view`` always points to whichever view is currently active.
         # Initially that's the table view.
@@ -89,6 +101,12 @@ class FilePanelTab(QWidget):
         self.model.path_changed.connect(self.path_changed.emit)
         self.model.cursor_restored.connect(self._on_cursor_restored)
         self.model.flat_view_changed.connect(self._on_flat_view_changed)
+        self.model.modelReset.connect(self._update_empty_state)
+        self.model.rowsInserted.connect(self._update_empty_state)
+        self.model.rowsRemoved.connect(self._update_empty_state)
+        self.model.layoutChanged.connect(self._update_empty_state)
+        if hasattr(self.model, "loading_changed"):
+            self.model.loading_changed.connect(self._update_empty_state)
 
         if initial_path.startswith("search://"):
             self.model._path = initial_path
@@ -98,6 +116,7 @@ class FilePanelTab(QWidget):
             self.model.navigate_to(initial_path, push_history=False, flat_view=fv)
         else:
             self.model.navigate_to(initial_path, push_history=False)
+        self._update_empty_state()
 
     @property
     def lock_mode(self) -> str:
@@ -222,6 +241,84 @@ class FilePanelTab(QWidget):
         elif mode == "split":
             self.tree_view.show()
             self.stacked.show()
+        self._update_empty_state()
+
+    def _is_active_panel_tab(self) -> bool:
+        if self._restoring_state or self.tree_mode == "tree_only":
+            return False
+        active_panel = getattr(self.window(), "active_panel", None)
+        return active_panel is not None and active_panel.current_tab() is self
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        if watched is self.stacked and event.type() in (QEvent.Type.Resize, QEvent.Type.Show):
+            self.empty_state.setGeometry(self._empty_state_geometry())
+        return super().eventFilter(watched, event)
+
+    def _empty_state_geometry(self) -> QRect:
+        rect = self.stacked.rect()
+        if self.view is self.table_view and self.model.rowCount() == 1:
+            first = self.model.entry_at(0)
+            if first is not None and first.name == "..":
+                header = self.table_view.horizontalHeader()
+                header_h = header.height() if not header.isHidden() else 0
+                row_h = self.table_view.rowHeight(0)
+                top_offset = header_h + row_h
+                if rect.height() - top_offset >= 120:
+                    rect = rect.adjusted(0, top_offset, 0, 0)
+        return rect
+
+    def _has_visible_entries(self) -> bool:
+        rows = self.model.rowCount()
+        if rows <= 0:
+            return False
+        if rows == 1:
+            first = self.model.entry_at(0)
+            if first is not None and first.name == "..":
+                return False
+        return True
+
+    def _update_empty_state(self, *_args: object) -> None:
+        if (
+            self.tree_mode == "tree_only"
+            or getattr(self.model, "_loading", False)
+            or self._has_visible_entries()
+        ):
+            self.empty_state.hide()
+            return
+
+        has_filter = bool(getattr(self.model, "_filter_text", "") or getattr(self.model, "file_mask", ""))
+        self.empty_state.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, not has_filter)
+        if has_filter:
+            self.empty_state.set_icon("search", 40)
+            self.empty_state.set_text(
+                tr("No Matches"),
+                tr("Clear the file mask and quick filter so every file is listed again"),
+            )
+            self.empty_state.action_btn.setText(tr("Clear filter"))
+            self.empty_state.action_btn.show()
+        else:
+            self.empty_state.set_icon("empty_box", 40)
+            self.empty_state.set_text(tr("Empty Directory"), "")
+            self.empty_state.action_btn.hide()
+        self.empty_state.setGeometry(self._empty_state_geometry())
+        self.empty_state.show()
+        self.empty_state.raise_()
+
+    def _on_empty_state_action(self) -> None:
+        parent = self.parentWidget()
+        while parent is not None:
+            if hasattr(parent, "show_all_files"):
+                parent.show_all_files()
+                break
+            parent = parent.parentWidget()
+        else:
+            self.model.set_file_mask("")
+            self.model.set_filter("")
+        if getattr(self, "view", None) is not None and self.tree_mode != "tree_only":
+            self.view.setFocus()
+
+    def retranslate_ui(self) -> None:
+        self._update_empty_state()
 
     def _on_cursor_restored(self, row: int) -> None:
         if 0 <= row < self.model.rowCount():
@@ -240,8 +337,7 @@ class FilePanelTab(QWidget):
                 view.scrollTo(index, QAbstractItemView.ScrollHint.EnsureVisible)
             focus = QApplication.focusWidget()
             if focus is None or not isinstance(focus, QLineEdit):
-                active_panel = getattr(self.window(), "active_panel", None)
-                if active_panel is not None and active_panel.current_tab() is self:
+                if self._is_active_panel_tab():
                     self.view.setFocus()
 
     def set_view_mode(self, mode: str) -> None:
@@ -283,7 +379,8 @@ class FilePanelTab(QWidget):
             self.view = self.table_view
             self.model.set_thumbnail_mode(False)
         self.setFocusProxy(self.view)
-        self.view.setFocus()
+        if self._is_active_panel_tab():
+            self.view.setFocus()
 
     def set_brief_view(self, enabled: bool) -> None:
         if enabled and self.model._thumbnail_mode:
@@ -319,30 +416,34 @@ class FilePanelTab(QWidget):
         )
 
     def restore_tab_state(self, state: TabState, load_path: bool = True) -> None:
-        lock_mode = getattr(state, "lock_mode", LOCK_NORMAL) or LOCK_NORMAL
-        self._lock_mode = lock_mode
-        self.base_path = (getattr(state, "base_path", "") or state.path) if lock_mode != LOCK_NORMAL else ""
-        if state.view_mode == "brief":
-            self.set_view_mode("brief")
-        elif state.view_mode == "thumbnail":
-            self.set_view_mode("thumbnail")
-        else:
-            self.set_view_mode("columns")
+        self._restoring_state = True
+        try:
+            lock_mode = getattr(state, "lock_mode", LOCK_NORMAL) or LOCK_NORMAL
+            self._lock_mode = lock_mode
+            self.base_path = (getattr(state, "base_path", "") or state.path) if lock_mode != LOCK_NORMAL else ""
+            if state.view_mode == "brief":
+                self.set_view_mode("brief")
+            elif state.view_mode == "thumbnail":
+                self.set_view_mode("thumbnail")
+            else:
+                self.set_view_mode("columns")
 
-        is_flat = getattr(state, "flat_view", False) or state.view_mode == "flat"
-        if load_path:
-            self.set_flat_view(is_flat)
-        else:
-            self.model._flat_view = is_flat
+            is_flat = getattr(state, "flat_view", False) or state.view_mode == "flat"
+            if load_path:
+                self.set_flat_view(is_flat)
+            else:
+                self.model._flat_view = is_flat
 
-        tree_mode = getattr(state, "tree_mode", "none")
-        self.set_tree_mode(tree_mode)
+            tree_mode = getattr(state, "tree_mode", "none")
+            self.set_tree_mode(tree_mode)
 
-        order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
-        if getattr(self, "table_view", None):
-            self.table_view.sortByColumn(state.sort_col, order)
-        elif getattr(self, "model", None):
-            self.model.sort(state.sort_col, order)
+            order = Qt.SortOrder.DescendingOrder if state.sort_order == "desc" else Qt.SortOrder.AscendingOrder
+            if getattr(self, "table_view", None):
+                self.table_view.sortByColumn(state.sort_col, order)
+            elif getattr(self, "model", None):
+                self.model.sort(state.sort_col, order)
+        finally:
+            self._restoring_state = False
 
     def _on_flat_view_changed(self, enabled: bool) -> None:
         """React to flat view toggling — update Path column visibility."""

@@ -30,7 +30,7 @@ class HotlistPopup(QFrame):
         self.setWindowFlags(Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setAttribute(Qt.WidgetAttribute.WA_InputMethodEnabled)
-        self.setMinimumWidth(320)
+        self.setMinimumWidth(360)
         self.setObjectName("hotlistPopup")
         
         self._cfg = cfg if isinstance(cfg, HotlistConfig) else HotlistConfig()
@@ -72,6 +72,7 @@ class HotlistPopup(QFrame):
             parent=self
         )
         self.empty_state.title_label.setWordWrap(True)
+        self.empty_state.layout().setContentsMargins(12, 12, 12, 12)
         layout.addWidget(self.empty_state)
         self.empty_state.hide()
         
@@ -84,7 +85,7 @@ class HotlistPopup(QFrame):
         self.btn_add.clicked.connect(self._add_current)
         
         self.btn_config = QPushButton(tr("Configure..."))
-        self.btn_config.setIcon(get_symbol_icon("history", size=14))
+        self.btn_config.setIcon(get_symbol_icon("settings", size=14))
         self.btn_config.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_config.clicked.connect(self._on_configure)
         for button in (self.btn_add, self.btn_config):
@@ -406,7 +407,7 @@ class HotlistPopup(QFrame):
                     chrome = button.sizeHint().width() - metrics.horizontalAdvance(text)
                     text_width = max(0, available_width - margins.left() - margins.right() - chrome)
                     button.setText(metrics.elidedText(text, Qt.TextElideMode.ElideRight, text_width))
-            self.setMinimumWidth(min(320, available_width))
+            self.setMinimumWidth(min(360, available_width))
             self.setMaximumWidth(available_width)
         self.adjustSize()
         self.setFixedWidth(self.width())

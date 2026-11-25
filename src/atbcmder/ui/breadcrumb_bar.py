@@ -5,7 +5,7 @@ import os
 import sys
 import logging
 import subprocess
-from PySide6.QtCore import Qt, Signal, QFileInfo, QSize, QPoint, QTimer, QRect
+from PySide6.QtCore import Qt, Signal, QEvent, QFileInfo, QSize, QPoint, QTimer, QRect
 from PySide6.QtGui import (
     QKeyEvent, QMouseEvent, QContextMenuEvent, QAction, QPainter, QColor,
     QFontMetrics, QFont, QResizeEvent, QIcon
@@ -1069,6 +1069,11 @@ class MacBreadcrumbBar(QWidget):
         self._apply_line_edit_style()
         self.set_path(initial_path)
 
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
+
     def minimumSizeHint(self) -> QSize:
         return QSize(80, max(32, self.fontMetrics().height() + 16))
 
@@ -1244,9 +1249,10 @@ class MacBreadcrumbBar(QWidget):
         root_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
         self._segment_layout.addWidget(root_btn)
 
-        root_chev = ChevronButton(root_path, self._container)
-        root_chev.path_selected.connect(self.path_selected)
-        self._segment_layout.addWidget(root_chev)
+        if total_segments > 1:
+            root_chev = ChevronButton(root_path, self._container)
+            root_chev.path_selected.connect(self.path_selected)
+            self._segment_layout.addWidget(root_chev)
 
         # 2. Ellipsis button if segments collapsed
         if collapsed_indices:
@@ -1282,10 +1288,6 @@ class MacBreadcrumbBar(QWidget):
             tail_btn.clicked.connect(lambda checked=False, p=tail_path: self.path_selected.emit(p))
             tail_btn.open_in_new_tab_requested.connect(self.open_in_new_tab_requested)
             self._segment_layout.addWidget(tail_btn)
-
-            tail_chev = ChevronButton(tail_path, self._container)
-            tail_chev.path_selected.connect(self.path_selected)
-            self._segment_layout.addWidget(tail_chev)
 
         self._segment_layout.addStretch()
 

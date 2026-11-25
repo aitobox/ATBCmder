@@ -1,13 +1,14 @@
 import sys
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QGroupBox, QFormLayout, QCheckBox,
+    QVBoxLayout, QGroupBox, QFormLayout, QCheckBox,
     QComboBox, QSpinBox, QLabel, QHBoxLayout, QPushButton, QKeySequenceEdit,
     QApplication
 )
 from PySide6.QtGui import QKeyEvent, QKeySequence
 from atbcmder.core.config import Config
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.ui.options.base_page import BaseOptionsPage
 
 # Default global hotkey in Qt portable-text format.
 # On macOS: Ctrl=⌘Command, Alt=⌥Option → "Ctrl+Alt+H" = ⌘⌥H
@@ -47,7 +48,7 @@ class _MacAwareKeySequenceEdit(QKeySequenceEdit):
         super().keyPressEvent(event)
 
 
-class GeneralPage(QWidget):
+class GeneralPage(BaseOptionsPage):
     """General Preferences Page."""
 
     page_title: str = "General"
@@ -55,6 +56,7 @@ class GeneralPage(QWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self._cfg = Config()
+        self._loading = False
         self._init_ui()
         self.load_settings()
 
@@ -121,8 +123,20 @@ class GeneralPage(QWidget):
         _hk_row.addWidget(self.global_hotkey_edit)
         _hk_row.addWidget(self._global_hotkey_reset_btn)
 
-        self._global_hotkey_label = QLabel()
         self._global_hotkey_row_label = QLabel()
+
+        self.show_hidden_cb.toggled.connect(self._mark_user_dirty)
+        self.show_icons_cb.toggled.connect(self._mark_user_dirty)
+        self.confirm_del_cb.toggled.connect(self._mark_user_dirty)
+        self.confirm_overwrite_cb.toggled.connect(self._mark_user_dirty)
+        self.use_trash_cb.toggled.connect(self._mark_user_dirty)
+        self.buffer_spin.valueChanged.connect(self._mark_user_dirty)
+        self.font_spin.valueChanged.connect(self._mark_user_dirty)
+        self.show_status_capsule_cb.toggled.connect(self._mark_user_dirty)
+        self.show_cmd_line_cb.toggled.connect(self._mark_user_dirty)
+        self.show_fkeys_cb.toggled.connect(self._mark_user_dirty)
+        self.minimize_to_tray_cb.toggled.connect(self._mark_user_dirty)
+        self.global_hotkey_edit.keySequenceChanged.connect(self._mark_user_dirty)
 
         self._theme_label = QLabel()
         self._font_label = QLabel()
@@ -181,41 +195,50 @@ class GeneralPage(QWidget):
         self.theme_combo.setItemText(2, tr("Dark"))
         self.theme_combo.setItemText(3, tr("macOS Native (Stylish)"))
 
+    def _mark_user_dirty(self, *_args: object) -> None:
+        if not getattr(self, "_loading", False):
+            self.mark_dirty()
+
     def load_settings(self) -> None:
-        self.show_hidden_cb.setChecked(self._cfg.get("view", "show_hidden", default=False))
-        self.show_icons_cb.setChecked(self._cfg.get("view", "show_icons", default=True))
+        self._loading = True
+        try:
+            self.show_hidden_cb.setChecked(self._cfg.get("view", "show_hidden", default=False))
+            self.show_icons_cb.setChecked(self._cfg.get("view", "show_icons", default=True))
 
-        self.confirm_del_cb.setChecked(self._cfg.get("operations", "confirm_delete", default=True))
-        self.confirm_overwrite_cb.setChecked(self._cfg.get("operations", "confirm_overwrite", default=True))
-        self.use_trash_cb.setChecked(self._cfg.get("operations", "use_trash", default=True))
-        self.buffer_spin.setValue(self._cfg.get("operations", "copy_buffer_size", default=524288))
+            self.confirm_del_cb.setChecked(self._cfg.get("operations", "confirm_delete", default=True))
+            self.confirm_overwrite_cb.setChecked(self._cfg.get("operations", "confirm_overwrite", default=True))
+            self.use_trash_cb.setChecked(self._cfg.get("operations", "use_trash", default=True))
+            self.buffer_spin.setValue(self._cfg.get("operations", "copy_buffer_size", default=524288))
 
-        theme = self._cfg.get("ui", "theme", default="stylish").lower()
-        idx = self.theme_combo.findData(theme)
-        if idx >= 0:
-            self.theme_combo.blockSignals(True)
-            self.theme_combo.setCurrentIndex(idx)
-            self.theme_combo.blockSignals(False)
-        self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
+            theme = self._cfg.get("ui", "theme", default="stylish").lower()
+            idx = self.theme_combo.findData(theme)
+            if idx >= 0:
+                self.theme_combo.blockSignals(True)
+                self.theme_combo.setCurrentIndex(idx)
+                self.theme_combo.blockSignals(False)
+            self.font_spin.setValue(self._cfg.get("ui", "font_size", default=13))
 
-        self.show_status_capsule_cb.setChecked(
-            self._cfg.get("ui", "status_widget_visible", default=True)
-        )
-        self.show_cmd_line_cb.setChecked(
-            self._cfg.get("ui", "cmdline_visible", default=False)
-        )
-        self.show_fkeys_cb.setChecked(
-            self._cfg.get("ui", "function_keys_visible", default=True)
-        )
+            self.show_status_capsule_cb.setChecked(
+                self._cfg.get("ui", "status_widget_visible", default=True)
+            )
+            self.show_cmd_line_cb.setChecked(
+                self._cfg.get("ui", "cmdline_visible", default=False)
+            )
+            self.show_fkeys_cb.setChecked(
+                self._cfg.get("ui", "function_keys_visible", default=True)
+            )
 
-        tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
-        self.minimize_to_tray_cb.setChecked(tray_enabled)
+            tray_enabled = self._cfg.get("ui", "minimize_to_tray", default=False)
+            self.minimize_to_tray_cb.setChecked(tray_enabled)
 
-        hotkey_str = self._cfg.get("ui", "global_hotkey", default=_DEFAULT_GLOBAL_HOTKEY)
-        self.global_hotkey_edit.setKeySequence(QKeySequence(hotkey_str))
+            hotkey_str = self._cfg.get("ui", "global_hotkey", default=_DEFAULT_GLOBAL_HOTKEY)
+            self.global_hotkey_edit.setKeySequence(QKeySequence(hotkey_str))
 
-        # Show/hide the hotkey row based on tray setting (without triggering save)
-        self._update_hotkey_row_visibility(tray_enabled)
+            # Show/hide the hotkey row based on tray setting (without triggering save)
+            self._update_hotkey_row_visibility(tray_enabled)
+        finally:
+            self._loading = False
+        self.mark_clean()
 
     def save_settings(self) -> None:
         self._cfg.set("view", "show_hidden", self.show_hidden_cb.isChecked())
@@ -246,6 +269,7 @@ class GeneralPage(QWidget):
 
         hotkey_seq = self.global_hotkey_edit.keySequence().toString()
         self._cfg.set("ui", "global_hotkey", hotkey_seq or _DEFAULT_GLOBAL_HOTKEY)
+        self.mark_clean()
 
     def _update_hotkey_row_visibility(self, visible: bool) -> None:
         """Show or hide the global hotkey row based on minimize-to-tray state."""
@@ -265,3 +289,4 @@ class GeneralPage(QWidget):
         if not theme:
             theme = "stylish"
         ThemeManager.instance().apply(theme)
+        self._mark_user_dirty()

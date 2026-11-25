@@ -7,15 +7,17 @@ from __future__ import annotations
 import os
 import hashlib
 import stat
+import weakref
 import zlib
-from PySide6.QtCore import Qt, QThread, Signal
+from shiboken6 import isValid as shiboken_is_valid
+from PySide6.QtCore import QEvent, Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QComboBox, QPlainTextEdit, QProgressBar, QGroupBox, QMessageBox,
     QFileDialog, QDialogButtonBox
 )
 
-from ..core.i18n import safe_tr, tr
+from ..core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.qt_utils import retire_cancelled_thread
 
 _STOP_WAIT_MS = 250
@@ -221,6 +223,24 @@ class ChecksumDialog(QDialog):
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.worker: ChecksumWorker | ChecksumVerifyWorker | None = None
         self._stopping_worker: QThread | None = None
+        self._status_state: tuple[str, object] = ("ready", "")
+        dlg_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            dlg = dlg_ref()
+            if dlg is not None and shiboken_is_valid(dlg):
+                dlg.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
 
         layout = QVBoxLayout(self)
 
@@ -295,8 +315,36 @@ class ChecksumDialog(QDialog):
         self.worker.finished_calc.connect(self._on_finished)
         self.worker.start()
 
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
+
+    def _set_status_state(self, state: str, payload: object = "") -> None:
+        self._status_state = (state, payload)
+        self._apply_status_text()
+
+    def _apply_status_text(self) -> None:
+        state, payload = self._status_state
+        if state == "hashing":
+            self.status_label.setText(safe_tr("Hashing: %s", str(payload)))
+        elif state == "completed":
+            self.status_label.setText(tr("Hashing completed."))
+        elif state == "cancelling":
+            self.status_label.setText(tr("Cancelling..."))
+        elif state == "cancelled":
+            self.status_label.setText(tr("Hashing cancelled."))
+        elif state == "verified":
+            passed, failed = payload
+            self.status_label.setText(
+                safe_tr("Verification complete: %d passed, %d failed.", passed, failed)
+            )
+        else:
+            self.status_label.setText(tr("Ready."))
+
     def _on_progress(self, filename: str, idx: int, total: int) -> None:
-        self.status_label.setText(safe_tr("Hashing: %s", filename))
+        self._set_status_state("hashing", filename)
         if total > 0:
             self.progress_bar.setValue(int((idx / total) * 100))
 
@@ -305,7 +353,7 @@ class ChecksumDialog(QDialog):
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
-        self.status_label.setText(tr("Hashing completed."))
+        self._set_status_state("completed")
         if log_result:
             self.save_btn.setEnabled(True)
 
@@ -336,13 +384,13 @@ class ChecksumDialog(QDialog):
             return
         self._stopping_worker = None
         self.start_btn.setEnabled(True)
-        self.status_label.setText(tr("Hashing cancelled."))
+        self._set_status_state("cancelled")
 
     def _on_stop(self) -> None:
         if not (self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning()):
             return
         still_running = self._retire_worker()
-        self.status_label.setText(tr("Cancelling...") if still_running else tr("Hashing cancelled."))
+        self._set_status_state("cancelling" if still_running else "cancelled")
         self.start_btn.setEnabled(not still_running)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
@@ -380,7 +428,7 @@ class ChecksumDialog(QDialog):
             return
 
         if not entries:
-            self.status_label.setText(safe_tr("Verification complete: %d passed, %d failed.", 0, 0))
+            self._set_status_state("verified", (0, 0))
             return
 
         self.start_btn.setEnabled(False)
@@ -401,17 +449,22 @@ class ChecksumDialog(QDialog):
         self.start_btn.setEnabled(True)
         self.stop_btn.setEnabled(False)
         self.progress_bar.setVisible(False)
-        self.status_label.setText(
-            safe_tr("Verification complete: %d passed, %d failed.", passed, failed)
-        )
+        self._set_status_state("verified", (passed, failed))
 
     def done(self, result: int) -> None:
         self._retire_worker()
+        self._cleanup_i18n()
         super().done(result)
 
     def closeEvent(self, event) -> None:
         self._retire_worker()
+        self._cleanup_i18n()
         super().closeEvent(event)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(
@@ -419,9 +472,12 @@ class ChecksumDialog(QDialog):
         )
         self.settings_group.setTitle(tr("Settings"))
         self.label_algo.setText(tr("Hash Algorithm:"))
-        self.status_label.setText(tr("Ready."))
+        self._apply_status_text()
         self.start_btn.setText(
             tr("Calculate") if not self.verify_mode else tr("Verify File")
         )
         self.stop_btn.setText(tr("Stop"))
         self.save_btn.setText(tr("Save to File"))
+        close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
+        if close_btn is not None:
+            close_btn.setText(tr("Close"))

@@ -193,6 +193,58 @@ def get_symbol_icon(name: str, size: int = 32, color: QColor | str | None = None
         painter.drawLine(QPointF(c, s * 0.18), QPointF(c, s * 0.82))
         painter.drawLine(QPointF(s * 0.18, c), QPointF(s * 0.82, c))
 
+    elif name == "settings":
+        import math
+        pen.setWidthF(max(1.5, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        outer_r = s * 0.36
+        inner_r = s * 0.25
+        hole_r = s * 0.13
+        gear = QPainterPath()
+        teeth = 8
+        for i in range(teeth * 2):
+            angle = (i * math.pi) / teeth
+            r = outer_r if i % 2 == 0 else inner_r
+            pt = QPointF(c + r * math.cos(angle), c + r * math.sin(angle))
+            if i == 0:
+                gear.moveTo(pt)
+            else:
+                gear.lineTo(pt)
+        gear.closeSubpath()
+        painter.drawPath(gear)
+        painter.drawEllipse(QPointF(c, c), hole_r, hole_r)
+
+    elif name in ("app", "window"):
+        pen.setWidthF(max(1.5, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.16, s * 0.72, s * 0.68), 2.0, 2.0)
+        painter.drawLine(QPointF(s * 0.14, s * 0.34), QPointF(s * 0.86, s * 0.34))
+
+    elif name in ("document", "file", "view_doc"):
+        pen.setWidthF(max(1.5, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        doc = QPainterPath()
+        doc.moveTo(s * 0.22, s * 0.14)
+        doc.lineTo(s * 0.62, s * 0.14)
+        doc.lineTo(s * 0.78, s * 0.30)
+        doc.lineTo(s * 0.78, s * 0.86)
+        doc.lineTo(s * 0.22, s * 0.86)
+        doc.closeSubpath()
+        painter.drawPath(doc)
+        painter.drawLine(QPointF(s * 0.34, s * 0.48), QPointF(s * 0.66, s * 0.48))
+        painter.drawLine(QPointF(s * 0.34, s * 0.64), QPointF(s * 0.66, s * 0.64))
+
+    elif name == "save":
+        pen.setWidthF(max(1.5, s * 0.08))
+        painter.setPen(pen)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QRectF(s * 0.16, s * 0.16, s * 0.68, s * 0.68), 1.8, 1.8)
+        painter.drawRect(QRectF(s * 0.30, s * 0.16, s * 0.36, s * 0.24))
+        painter.drawRect(QRectF(s * 0.30, s * 0.56, s * 0.40, s * 0.28))
+
     elif name in ("folder", "dir"):
         pen.setWidthF(max(1.6, s * 0.08))
         painter.setPen(pen)

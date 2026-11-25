@@ -238,8 +238,9 @@ class ToolbarEditorBase(QWidget):
         self.tree.setHeaderLabels([tr("Command Label"), tr("Command Name"), tr("Tooltip")])
         self.tree.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.tree.setAlternatingRowColors(True)
+        self.tree.setMinimumHeight(200)
         tree_layout.addWidget(self.tree)
-        
+
         buttons_layout = QVBoxLayout()
         buttons_layout.setSpacing(4)
         self.btn_add = QPushButton(tr("Add"))
@@ -251,8 +252,9 @@ class ToolbarEditorBase(QWidget):
             buttons_layout.addWidget(btn)
         buttons_layout.addStretch()
         tree_layout.addLayout(buttons_layout)
-        
+
         splitter.addWidget(tree_container)
+        splitter.setMinimumHeight(220)
         layout.addWidget(splitter, stretch=1)
         
         # --- Properties Form (QFormLayout for aligned labels) ---
@@ -340,6 +342,7 @@ class ToolbarEditorBase(QWidget):
         form_layout.addRow(self._tooltip_label, self.tooltip_edit)
         
         layout.addWidget(self.form_group)
+        self._update_form_visibility("separator")
 
         self.toolbar_mgr = toolbar_mgr or ToolbarManager.instance()
         self._load_tree()

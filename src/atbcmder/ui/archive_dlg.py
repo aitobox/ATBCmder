@@ -8,14 +8,16 @@ import os
 import stat
 import time
 import warnings
-from PySide6.QtCore import QThread, Signal, QMutex, QWaitCondition
+import weakref
+from shiboken6 import isValid as shiboken_is_valid
+from PySide6.QtCore import QEvent, QThread, Signal, QMutex, QWaitCondition
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QComboBox, QProgressBar, QGroupBox, QMessageBox,
     QFileDialog, QDialogButtonBox, QFormLayout, QListWidget, QCheckBox
 )
 
-from ..core.i18n import tr, safe_tr
+from ..core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.core.archive_drivers import get_driver, is_7z_supported
 from atbcmder.core.operation_log import LogCategory, LogStatus, log_operation
 from atbcmder.utils.qt_utils import retire_cancelled_thread
@@ -620,8 +622,10 @@ class PreviewWorker(QThread):
             from atbcmder.core.archive_drivers import get_driver
             driver_cls = get_driver(self.archive_path)
             driver = driver_cls(self.archive_path, "r")
-            members = [m.name for m in driver.get_members()]
-            driver.close()
+            try:
+                members = [m.name for m in driver.get_members()]
+            finally:
+                driver.close()
             self.preview_loaded.emit(members)
         except Exception as e:
             self.preview_failed.emit(str(e))
@@ -661,6 +665,24 @@ class ArchiveDialog(QDialog):
         self._stopping_worker = None
         self._is_backgrounded: bool = False
         self._active_conflict_msg: QMessageBox | None = None
+        self._status_state: tuple[str, object] = ("ready", "")
+        dlg_ref = weakref.ref(self)
+        active = [True]
+
+        def _on_lang(_lang: str) -> None:
+            dlg = dlg_ref()
+            if dlg is not None and shiboken_is_valid(dlg):
+                dlg.retranslate_ui()
+
+        unsub = on_language_changed(_on_lang)
+
+        def _disconnect_i18n(*_args: object) -> None:
+            if active[0]:
+                active[0] = False
+                unsub()
+
+        self._unsubscribe_i18n = _disconnect_i18n
+        self.destroyed.connect(_disconnect_i18n)
 
         layout = QVBoxLayout(self)
 
@@ -817,6 +839,40 @@ class ArchiveDialog(QDialog):
         layout.addLayout(self.btn_layout)
 
         self.start_btn.setFocus()
+        if not extract_mode:
+            self.adjustSize()
+            self.resize(max(500, self.width()), self.sizeHint().height())
+
+    def _cleanup_i18n(self, *_args: object) -> None:
+        unsub = getattr(self, "_unsubscribe_i18n", None)
+        if unsub is not None:
+            self._unsubscribe_i18n = None
+            unsub()
+
+    def _set_status_state(self, state: str, payload: object = "") -> None:
+        self._status_state = (state, payload)
+        self._apply_status_text()
+
+    def _apply_status_text(self) -> None:
+        state, payload = self._status_state
+        if state == "extracting":
+            self.status_lbl.setText(tr("Extracting archive..."))
+        elif state == "packing":
+            self.status_lbl.setText(tr("Packing files..."))
+        elif state == "processing":
+            self.status_lbl.setText(safe_tr("Processing: %s", str(payload)))
+        elif state == "failed":
+            self.status_lbl.setText(tr("Operation failed."))
+        elif state == "stopping":
+            self.status_lbl.setText(tr("Stopping..."))
+        elif state == "stopped":
+            self.status_lbl.setText(tr("Operation stopped by user."))
+        elif state == "cancelled":
+            self.status_lbl.setText(tr("Cancelled."))
+        elif state == "raw":
+            self.status_lbl.setText(str(payload))
+        else:
+            self.status_lbl.setText(tr("Ready."))
 
     def _get_current_ext(self) -> str:
         fmt = self.format_combo.currentText()
@@ -933,7 +989,7 @@ class ArchiveDialog(QDialog):
         if self.extract_mode:
             pwd = self.password_input.text()
             if pwd == "": pwd = None
-            self.status_lbl.setText(tr("Extracting archive..."))
+            self._set_status_state("extracting")
             from atbcmder.core.config import Config
             overwrite_default = bool(Config().get("packer", "extract_overwrite", default=Config().get("packer", "overwrite_on_extract", default=False)))
             self.worker = ExtractWorker(
@@ -946,7 +1002,7 @@ class ArchiveDialog(QDialog):
             self.worker.progress.connect(self._on_progress)
             self.worker.finished_extract.connect(self._on_worker_finished)
         else:
-            self.status_lbl.setText(tr("Packing files..."))
+            self._set_status_state("packing")
             lvl = self.level_combo.currentIndex() # 0: Normal, 1: Store, 2: Fast, 3: Max
             comp_level = -1
             if lvl == 1: comp_level = 0
@@ -1031,7 +1087,7 @@ class ArchiveDialog(QDialog):
             worker.resolve_conflict(4)
 
     def _on_progress(self, filename: str, idx: int, total: int) -> None:
-        self.status_lbl.setText(safe_tr("Processing: %s", filename))
+        self._set_status_state("processing", filename)
         if total > 0:
             pct = min(100, max(0, int((idx / total) * 100)))
             self.progress_bar.setValue(pct)
@@ -1066,9 +1122,13 @@ class ArchiveDialog(QDialog):
             self.adjustSize()
             if message not in (tr("Cancelled."), tr("Operation stopped by user.")):
                 QMessageBox.critical(self, tr("Failed"), message)
-                self.status_lbl.setText(tr("Operation failed."))
+                self._set_status_state("failed")
+            elif message == tr("Cancelled."):
+                self._set_status_state("cancelled")
+            elif message == tr("Operation stopped by user."):
+                self._set_status_state("stopped")
             else:
-                self.status_lbl.setText(message)
+                self._set_status_state("raw", message)
 
     def _retire_worker(self) -> bool:
         """Cancel the job worker and drop it; True if it is still running."""
@@ -1100,7 +1160,7 @@ class ArchiveDialog(QDialog):
             return
         self._stopping_worker = None
         self.start_btn.setEnabled(True)
-        self.status_lbl.setText(tr("Operation stopped by user."))
+        self._set_status_state("stopped")
 
     def _on_stop(self) -> None:
         self._is_backgrounded = False
@@ -1114,9 +1174,9 @@ class ArchiveDialog(QDialog):
         self.io_group.setVisible(True)
         self.adjustSize()
         if still_running:
-            self.status_lbl.setText(tr("Stopping..."))
+            self._set_status_state("stopping")
         else:
-            self.status_lbl.setText(tr("Operation stopped by user."))
+            self._set_status_state("stopped")
 
     def reject(self) -> None:
         if self.worker and hasattr(self.worker, "isRunning") and self.worker.isRunning():
@@ -1126,7 +1186,10 @@ class ArchiveDialog(QDialog):
         super().reject()
 
     def done(self, result: int) -> None:
+        if not self._is_backgrounded:
+            self._retire_worker()
         self._retire_preview_worker()
+        self._cleanup_i18n()
         super().done(result)
 
     def showEvent(self, event) -> None:
@@ -1141,7 +1204,13 @@ class ArchiveDialog(QDialog):
             self._is_backgrounded = False
             self._retire_worker()
         self._retire_preview_worker()
+        self._cleanup_i18n()
         super().closeEvent(event)
+
+    def changeEvent(self, event: QEvent) -> None:
+        if event.type() == QEvent.Type.LanguageChange:
+            self.retranslate_ui()
+        super().changeEvent(event)
 
     def retranslate_ui(self) -> None:
         self.setWindowTitle(tr("Extract Files") if self.extract_mode else tr("Pack Files"))
@@ -1169,14 +1238,17 @@ class ArchiveDialog(QDialog):
                 ]
                 for i, label in enumerate(labels):
                     self.level_combo.setItemText(i, label)
-            if hasattr(self, "label_password"):
-                self.label_password.setText(tr("Password:"))
-            if hasattr(self, "password_input"):
-                self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
             if hasattr(self, "cb_separate_archives"):
                 self.cb_separate_archives.setText(tr("Create separate archive for each selected file/folder"))
-        self.status_lbl.setText(tr("Ready."))
+        if hasattr(self, "label_password"):
+            self.label_password.setText(tr("Password:"))
+        if hasattr(self, "password_input"):
+            self.password_input.setPlaceholderText(tr("Optional (ZIP only)"))
+        self._apply_status_text()
         self.start_btn.setText(tr("Start"))
         self.stop_btn.setText(tr("Stop"))
         self.bg_btn.setText(tr("Background"))
+        close_btn = self.btn_box.button(QDialogButtonBox.StandardButton.Close)
+        if close_btn is not None:
+            close_btn.setText(tr("Close"))
 

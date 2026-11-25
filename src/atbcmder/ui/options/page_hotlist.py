@@ -62,7 +62,11 @@ class DirectoryHotlistPage(BaseOptionsPage):
         
         path_layout = QHBoxLayout()
         path_layout.addWidget(self.edit_path)
-        self.btn_browse = QPushButton("📂")
+        from atbcmder.ui.icons import get_symbol_icon
+        self.btn_browse = QPushButton()
+        self.btn_browse.setIcon(get_symbol_icon("folder", size=16))
+        self.btn_browse.setToolTip(tr("Browse..."))
+        self.btn_browse.setAccessibleName(tr("Browse..."))
         self.btn_browse.setFixedWidth(32)
         self.btn_browse.setStyleSheet("padding: 2px 4px;")
         self.btn_browse.clicked.connect(self._on_browse)
@@ -136,6 +140,8 @@ class DirectoryHotlistPage(BaseOptionsPage):
         self.btn_down.setText(tr("Move Down"))
         self.lbl_name.setText(tr("Name:"))
         self.lbl_path.setText(tr("Path:"))
+        self.btn_browse.setToolTip(tr("Browse..."))
+        self.btn_browse.setAccessibleName(tr("Browse..."))
         self._group.setTitle(tr("Other options"))
         self._add_target_check.setText(tr("Add target panel to hotlist entries"))
         self._full_expand_check.setText(tr("Fully expand hotlist tree on open"))

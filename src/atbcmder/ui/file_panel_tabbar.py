@@ -118,13 +118,6 @@ class ATBTabBar(QTabBar):
         try:
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-            is_dark = False
-            try:
-                is_dark = ThemeManager.instance().is_dark()
-            except Exception as exc:
-                logger.debug("ThemeManager dark check failed: %s", exc)
-
-            theme = ThemeManager.instance().get_theme()
             tokens = ThemeManager.instance().tokens()
 
             # Dual-panel active / inactive tab indicator
@@ -139,13 +132,13 @@ class ATBTabBar(QTabBar):
                 if rect.isValid() and not rect.isEmpty():
                     painter.setPen(Qt.PenStyle.NoPen)
                     if is_panel_active:
-                        accent_color = QColor(tokens.accent if theme == "stylish" else ("#0A84FF" if is_dark else "#007AFF"))
+                        accent_color = QColor(tokens.accent)
                         bar_height = 3
                         bar_rect = QRect(rect.left() + 4, rect.bottom() - bar_height + 1, rect.width() - 8, bar_height)
                         painter.setBrush(accent_color)
                         painter.drawRoundedRect(bar_rect, 1.5, 1.5)
                     else:
-                        neutral_color = QColor("#636366" if is_dark else "#8E8E93")
+                        neutral_color = QColor(tokens.secondary)
                         bar_height = 2
                         bar_rect = QRect(rect.left() + 6, rect.bottom() - bar_height + 1, rect.width() - 12, bar_height)
                         painter.setBrush(neutral_color)

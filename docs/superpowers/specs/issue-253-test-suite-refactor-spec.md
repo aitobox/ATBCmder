@@ -38,17 +38,17 @@ of failing tests must equal the pre-refactor baseline. No new `skip` or `xfail` 
 
 ## Task List
 
-- [ ] Task 1: Capture baseline (collected count + failure set) on the current tree
-- [ ] Task 2: Add `tests/_paths.py` and replace all `__file__`-based repo path lookups
-- [ ] Task 3: Extract shared network-transfer fakes into `tests/vfs/_helpers.py`
-- [ ] Task 4: Move the 5 Go tests into `src/atbsys-bridge/`, delete the overlay wrappers, promote `bridge_binary`
-- [ ] Task 5: Move all Python files into the 13 domain packages (git mv), delete `tests/codereview/` and `tests/ui/`
-- [ ] Task 6: Fold `test_tree_model_scratch.py` into `test_tree_model.py`
-- [ ] Task 7: Register pytest markers with `--strict-markers`, add `pytest-cov`, and gate Qt-heavy autouse cleanup
-- [ ] Task 8: Make `scripts/ATBCmder_test.sh` write its config to `mktemp -d`
-- [ ] Task 9: Add the `tests/packaging/test_test_suite_hygiene.py` guard
-- [ ] Task 10: Add `tests/README.md` and update `AGENTS.md`
-- [ ] Task 11: Verify that the collected count and failure set match the baseline, then run ruff and go vet
+- [x] Task 1: Capture baseline (collected count + failure set) on the current tree
+- [x] Task 2: Add `tests/_paths.py` and replace all `__file__`-based repo path lookups
+- [x] Task 3: Extract shared network-transfer fakes into `tests/vfs/_helpers.py`
+- [x] Task 4: Move the 5 Go tests into `src/atbsys-bridge/`, delete the overlay wrappers, promote `bridge_binary`
+- [x] Task 5: Move all Python files into the 13 domain packages (git mv), delete `tests/codereview/` and `tests/ui/`
+- [x] Task 6: Fold `test_tree_model_scratch.py` into `test_tree_model.py`
+- [x] Task 7: Register pytest markers with `--strict-markers`, add `pytest-cov`, and gate Qt-heavy autouse cleanup
+- [x] Task 8: Make `scripts/ATBCmder_test.sh` write its config to `mktemp -d`
+- [x] Task 9: Add the `tests/packaging/test_test_suite_hygiene.py` guard
+- [x] Task 10: Add `tests/README.md` and update `AGENTS.md`
+- [x] Task 11: Verify that the collected count and failure set match the baseline, then run ruff and go vet
 
 ## Edge Cases
 

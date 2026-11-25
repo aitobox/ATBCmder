@@ -31,13 +31,18 @@ PYTHONPATH=src conda run -n ATBCmder python -m atbcmder.main
 # Run all tests (Qt needs the offscreen platform when no display is attached):
 QT_QPA_PLATFORM=offscreen PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/ -q
 
-# Single file:
-PYTHONPATH=src conda run -n ATBCmder python -m pytest tests/test_xxx.py -v
+# One domain or one file:
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src:. conda run -n ATBCmder python -m pytest tests/vfs -q
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src:. conda run -n ATBCmder python -m pytest tests/vfs/test_sftp_vfs.py -v
+
+# Go bridge tests (live next to the code):
+(cd src/atbsys-bridge && go test ./...)
 
 # Lint gate used by CI:
 conda run -n ATBCmder ruff check src
 
-# 493 test files (tests/ plus audit regressions in tests/codereview/<timestamp>/).
+# Tests are grouped into 13 domain packages (tests/core, tests/vfs, tests/viewer, ...);
+# see tests/README.md for the layout, markers and conventions.
 ```
 
 ## Project Structure
@@ -48,7 +53,7 @@ ATBCmder/
 ├── pyproject.toml       # Python packaging configuration
 ├── docs/wiki/design     # Feature design docs
 ├── scripts/             # Ad-hoc dev scripts (patch_*, fix_*, build)
-├── tests/               # Pytest files
+├── tests/               # Pytest files in 13 domain packages (see tests/README.md)
 └── src/
     └── atbcmder/
         ├── __init__.py      # __version__, __app_name__
@@ -137,7 +142,7 @@ Tasks tagged by priority in the filename (numbered roughly by priority). Start w
    - **MUST auto-handle or prompt for file collisions** (e.g., overwrite, skip, rename).
    - **MUST gracefully handle OS limitations** (e.g., access denied, path too long).
    - **MUST check for user cancellation** periodically during long-running tasks.
-9. **Testing**: pytest, one file per module, use `PYTHONPATH=src` when running
+9. **Testing**: pytest, one file per feature in its domain package (`tests/<domain>/test_<feature>.py`), never named after a batch/issue/review; repo paths via `tests/_paths.py`; use `PYTHONPATH=src:.` when running
 
 ## Key Architecture Decisions
 

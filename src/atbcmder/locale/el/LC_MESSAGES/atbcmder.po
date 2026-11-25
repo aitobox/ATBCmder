@@ -15988,3 +15988,40 @@ msgstr "Το mdfind δεν είναι διαθέσιμο σε αυτό το Mac"
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
 msgstr "Έληξε το χρονικό όριο του mdfind"
+
+#: src/atbcmder/ui/main_window_menus.py:1001
+msgid "Applications (*.app)"
+msgstr "Εφαρμογές (*.app)"
+
+#: src/atbcmder/ui/command_parser.py:148
+msgid "Command not found"
+msgstr "Η εντολή δεν βρέθηκε"
+
+#: src/atbcmder/ui/command_parser.py:109
+msgid "Executed: %s"
+msgstr "Εκτελέστηκε: %s"
+
+#: src/atbcmder/ui/command_parser.py:144
+msgid "Exit code: %d"
+msgstr "Κωδικός εξόδου: %d"
+
+#: src/atbcmder/ui/command_parser.py:97
+msgid "Navigation failed: %s"
+msgstr "Η πλοήγηση απέτυχε: %s"
+
+#: src/atbcmder/ui/command_parser.py:99
+msgid "No navigation handler configured"
+msgstr "Δεν έχει ρυθμιστεί χειριστής πλοήγησης"
+
+#: src/atbcmder/ui/command_parser.py:118
+msgid "Parse error: %s"
+msgstr "Σφάλμα ανάλυσης: %s"
+
+#: src/atbcmder/ui/viewer.py:120
+#: src/atbcmder/ui/viewer.py:132
+msgid "Preview truncated (file exceeds size limit)."
+msgstr "Η προεπισκόπηση περικόπηκε (το αρχείο υπερβαίνει το όριο μεγέθους)."
+
+#: src/atbcmder/ui/command_parser.py:105
+msgid "Unknown command: %s"
+msgstr "Άγνωστη εντολή: %s"

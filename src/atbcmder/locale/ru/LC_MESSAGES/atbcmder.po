@@ -15811,3 +15811,40 @@ msgstr "mdfind недоступен на этом Mac"
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
 msgstr "Время ожидания mdfind истекло"
+
+#: src/atbcmder/ui/main_window_menus.py:1001
+msgid "Applications (*.app)"
+msgstr "Программы (*.app)"
+
+#: src/atbcmder/ui/command_parser.py:148
+msgid "Command not found"
+msgstr "Команда не найдена"
+
+#: src/atbcmder/ui/command_parser.py:109
+msgid "Executed: %s"
+msgstr "Выполнено: %s"
+
+#: src/atbcmder/ui/command_parser.py:144
+msgid "Exit code: %d"
+msgstr "Код выхода: %d"
+
+#: src/atbcmder/ui/command_parser.py:97
+msgid "Navigation failed: %s"
+msgstr "Ошибка перехода: %s"
+
+#: src/atbcmder/ui/command_parser.py:99
+msgid "No navigation handler configured"
+msgstr "Обработчик навигации не настроен"
+
+#: src/atbcmder/ui/command_parser.py:118
+msgid "Parse error: %s"
+msgstr "Ошибка разбора: %s"
+
+#: src/atbcmder/ui/viewer.py:120
+#: src/atbcmder/ui/viewer.py:132
+msgid "Preview truncated (file exceeds size limit)."
+msgstr "Предпросмотр обрезан (файл превышает ограничение размера)."
+
+#: src/atbcmder/ui/command_parser.py:105
+msgid "Unknown command: %s"
+msgstr "Неизвестная команда: %s"

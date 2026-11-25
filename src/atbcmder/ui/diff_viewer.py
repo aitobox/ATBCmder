@@ -382,17 +382,36 @@ class DiffEditor(QPlainTextEdit):
                         r_str = hunk.right_lines[k]
                         l_ranges, r_ranges = compute_inline_diff(l_str, r_str)
                         ranges = l_ranges if self._side == "left" else r_ranges
+                        line_str = l_str if self._side == "left" else r_str
+
+                        u16_offsets: list[int] | None = None
+                        if any(ord(c) > 0xFFFF for c in line_str):
+                            u16_offsets = [0]
+                            off = 0
+                            for ch in line_str:
+                                off += 2 if ord(ch) > 0xFFFF else 1
+                                u16_offsets.append(off)
 
                         block_pos = block.position()
-                        block_len = block.length()
+                        block_max = max(0, block.length() - 1)
                         for char_start, char_end in ranges:
-                            if char_start >= block_len:
+                            if u16_offsets is not None:
+                                s_idx = max(0, min(char_start, len(line_str)))
+                                e_idx = max(0, min(char_end, len(line_str)))
+                                u16_start = u16_offsets[s_idx]
+                                u16_end = u16_offsets[e_idx]
+                            else:
+                                u16_start = char_start
+                                u16_end = char_end
+                            u16_start = max(0, u16_start)
+                            u16_end = min(u16_end, block_max)
+                            if u16_start >= block_max or u16_end <= u16_start:
                                 continue
                             sel = QTextEdit.ExtraSelection()
                             sel.format = inline_fmt
                             cursor = QTextCursor(doc)
-                            cursor.setPosition(block_pos + char_start)
-                            cursor.setPosition(block_pos + min(char_end, block_len), QTextCursor.MoveMode.KeepAnchor)
+                            cursor.setPosition(block_pos + u16_start)
+                            cursor.setPosition(block_pos + u16_end, QTextCursor.MoveMode.KeepAnchor)
                             sel.cursor = cursor
                             self._inline_selections.append(sel)
 

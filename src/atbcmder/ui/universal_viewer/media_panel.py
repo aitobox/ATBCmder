@@ -663,18 +663,15 @@ class MediaPanel(BaseViewerPanel):
     def toggle_loop_mode(self) -> None:
         if self.loop_mode == "none":
             self.loop_mode = "single"
-            self.osd_controls.btn_loop.setText("🔂")
-            self.osd_controls.btn_loop.setToolTip(tr("Loop: Single Track (L)"))
+            self.osd_controls.set_loop_mode("single")
             self.show_hud("🔂", tr("Loop: Single Track"))
         elif self.loop_mode == "single":
             self.loop_mode = "playlist"
-            self.osd_controls.btn_loop.setText("🔁")
-            self.osd_controls.btn_loop.setToolTip(tr("Loop: Entire Playlist (L)"))
+            self.osd_controls.set_loop_mode("playlist")
             self.show_hud("🔁", tr("Loop: Playlist"))
         else:
             self.loop_mode = "none"
-            self.osd_controls.btn_loop.setText("➡️")
-            self.osd_controls.btn_loop.setToolTip(tr("Loop: Off (L)"))
+            self.osd_controls.set_loop_mode("none")
             self.show_hud("➡️", tr("Loop: Off"))
 
     def rotate_video(self) -> None:

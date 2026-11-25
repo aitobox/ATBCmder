@@ -15788,3 +15788,40 @@ msgstr "mdfind није доступан на овом Mac-у"
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
 msgstr "Временско ограничење за mdfind је истекло"
+
+#: src/atbcmder/ui/main_window_menus.py:1001
+msgid "Applications (*.app)"
+msgstr "Апликације (*.app)"
+
+#: src/atbcmder/ui/command_parser.py:148
+msgid "Command not found"
+msgstr "Наредба није пронађена"
+
+#: src/atbcmder/ui/command_parser.py:109
+msgid "Executed: %s"
+msgstr "Извршено: %s"
+
+#: src/atbcmder/ui/command_parser.py:144
+msgid "Exit code: %d"
+msgstr "Излазни код: %d"
+
+#: src/atbcmder/ui/command_parser.py:97
+msgid "Navigation failed: %s"
+msgstr "Навигација није успела: %s"
+
+#: src/atbcmder/ui/command_parser.py:99
+msgid "No navigation handler configured"
+msgstr "Руковалац навигацијом није подешен"
+
+#: src/atbcmder/ui/command_parser.py:118
+msgid "Parse error: %s"
+msgstr "Грешка при рашчлањивању: %s"
+
+#: src/atbcmder/ui/viewer.py:120
+#: src/atbcmder/ui/viewer.py:132
+msgid "Preview truncated (file exceeds size limit)."
+msgstr "Преглед је скраћен (датотека премашује ограничење величине)."
+
+#: src/atbcmder/ui/command_parser.py:105
+msgid "Unknown command: %s"
+msgstr "Непозната наредба: %s"

@@ -95,11 +95,14 @@ class CodeEditorWidget(CodeViewerWidget):
         if getattr(self, "_right_edge", 0) > 0:
             char_w = self.fontMetrics().horizontalAdvance(' ')
             if char_w > 0:
-                x = self.line_number_area_width() + self._right_edge * char_w - self.horizontalScrollBar().value()
+                x = round(self.contentOffset().x() + self.document().documentMargin() + self._right_edge * char_w)
                 if 0 <= x <= self.viewport().width():
                     painter = QPainter(self.viewport())
-                    painter.setPen(QColor(128, 128, 128, 60))
-                    painter.drawLine(x, 0, x, self.viewport().height())
+                    try:
+                        painter.setPen(QColor(128, 128, 128, 60))
+                        painter.drawLine(x, 0, x, self.viewport().height())
+                    finally:
+                        painter.end()
 
     @property
     def tab_size(self) -> int:

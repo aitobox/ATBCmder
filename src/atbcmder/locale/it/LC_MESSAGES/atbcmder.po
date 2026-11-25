@@ -15877,3 +15877,40 @@ msgstr "mdfind non è disponibile su questo Mac"
 #: src/atbcmder/core/semantic_filter.py:480
 msgid "mdfind timed out"
 msgstr "Timeout di mdfind"
+
+#: src/atbcmder/ui/main_window_menus.py:1001
+msgid "Applications (*.app)"
+msgstr "Applicazioni (*.app)"
+
+#: src/atbcmder/ui/command_parser.py:148
+msgid "Command not found"
+msgstr "Comando non trovato"
+
+#: src/atbcmder/ui/command_parser.py:109
+msgid "Executed: %s"
+msgstr "Eseguito: %s"
+
+#: src/atbcmder/ui/command_parser.py:144
+msgid "Exit code: %d"
+msgstr "Codice di uscita: %d"
+
+#: src/atbcmder/ui/command_parser.py:97
+msgid "Navigation failed: %s"
+msgstr "Navigazione non riuscita: %s"
+
+#: src/atbcmder/ui/command_parser.py:99
+msgid "No navigation handler configured"
+msgstr "Nessun gestore di navigazione configurato"
+
+#: src/atbcmder/ui/command_parser.py:118
+msgid "Parse error: %s"
+msgstr "Errore di analisi: %s"
+
+#: src/atbcmder/ui/viewer.py:120
+#: src/atbcmder/ui/viewer.py:132
+msgid "Preview truncated (file exceeds size limit)."
+msgstr "Anteprima troncata (il file supera il limite di dimensione)."
+
+#: src/atbcmder/ui/command_parser.py:105
+msgid "Unknown command: %s"
+msgstr "Comando sconosciuto: %s"

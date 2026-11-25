@@ -163,7 +163,7 @@ def test_text_panel_toggles_and_zoom(tmp_path, qtbot):
     panel.zoom_out()
     assert panel.code_viewer.font_point_size == base_font_size
     panel.zoom_reset()
-    assert panel.code_viewer.font_point_size == 12
+    assert panel.code_viewer.font_point_size == panel.code_viewer._default_font_size
 
     panel.cleanup()
 

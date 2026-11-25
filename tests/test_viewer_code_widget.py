@@ -43,7 +43,7 @@ def test_code_viewer_word_wrap_and_zoom(qtbot):
     widget.zoom_out()
     assert widget.font().pointSize() == initial_size
     widget.zoom_reset()
-    assert widget.font().pointSize() == 12
+    assert widget.font().pointSize() == widget._default_font_size
 
 
 def test_code_viewer_goto_line(qtbot):
@@ -86,7 +86,7 @@ def test_code_viewer_zoom_limits(qtbot):
     assert widget.font().pointSize() <= 72
 
     widget.zoom_reset()
-    assert widget.font().pointSize() == 12
+    assert widget.font().pointSize() == widget._default_font_size
 
 
 def test_code_viewer_wheel_zoom(qtbot):
@@ -171,7 +171,7 @@ def test_code_viewer_key_shortcuts_zoom(qtbot):
         "0"
     )
     widget.keyPressEvent(event_reset)
-    assert widget.font().pointSize() == 12
+    assert widget.font().pointSize() == widget._default_font_size
 
 
 def test_code_viewer_line_number_paint(qtbot):

@@ -23,9 +23,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from PySide6.QtGui import QKeySequence, QShortcut, QTextDocument
+from PySide6.QtGui import QKeySequence, QPalette, QShortcut, QTextDocument
 
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.theme_manager import ThemeManager
+from atbcmder.utils.qt_utils import safe_disconnect
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from .pagination_capsule import PaginationCapsule
@@ -33,113 +35,140 @@ from .search_bar import ViewerSearchBar
 
 _log = logging.getLogger(__name__)
 
-_DOC_CSS = """
+def _build_doc_css(is_dark: bool) -> str:
+    """Build document stylesheet adapted to light or dark theme."""
+    if is_dark:
+        bg_body = "#1e1e1e"
+        fg_body = "#d4d4d4"
+        bg_page = "#252526"
+        border_col = "#3e3e42"
+        sep_col = "#333337"
+        muted_col = "#9da5b0"
+        heading_col = "#f3f3f3"
+        surface_col = "#2d2d30"
+        zebra_col = "#2a2a2d"
+        quote_fg = "#b0bac5"
+    else:
+        bg_body = "#f4f5f7"
+        fg_body = "#24292e"
+        bg_page = "#ffffff"
+        border_col = "#d0d7de"
+        sep_col = "#eaecef"
+        muted_col = "#8c959f"
+        heading_col = "#1a1a1a"
+        surface_col = "#f6f8fa"
+        zebra_col = "#fcfcfc"
+        quote_fg = "#57606a"
+    return f"""
 <style>
-body {
+body {{
     font-size: 14px;
     line-height: 1.6;
-    color: #24292e;
-    background-color: #f4f5f7;
+    color: {fg_body};
+    background-color: {bg_body};
     padding: 16px 20px;
     margin: 0;
-}
-.doc-page {
-    background-color: #ffffff;
-    border: 1px solid #d0d7de;
+}}
+.doc-page {{
+    background-color: {bg_page};
+    border: 1px solid {border_col};
     border-radius: 6px;
     padding: 32px 40px;
     margin: 16px auto;
     max-width: 860px;
-}
-.page-header {
-    border-bottom: 1px solid #eaecef;
+}}
+.page-header {{
+    border-bottom: 1px solid {sep_col};
     padding-bottom: 6px;
     margin-bottom: 20px;
     text-align: right;
     font-size: 11px;
-    color: #8c959f;
+    color: {muted_col};
     font-weight: 500;
-}
-.page-content {
+}}
+.page-content {{
     min-height: 100px;
-}
-h1, h2, h3, h4, h5, h6 {
-    color: #1a1a1a;
+}}
+h1, h2, h3, h4, h5, h6 {{
+    color: {heading_col};
     margin-top: 1.4em;
     margin-bottom: 0.6em;
     font-weight: 600;
-}
-h1 { font-size: 1.8em; border-bottom: 1px solid #eaecef; padding-bottom: 0.3em; }
-h2 { font-size: 1.4em; border-bottom: 1px solid #eaecef; padding-bottom: 0.2em; }
-h3 { font-size: 1.2em; }
-h4 { font-size: 1.05em; }
-p {
+}}
+h1 {{ font-size: 1.8em; border-bottom: 1px solid {sep_col}; padding-bottom: 0.3em; }}
+h2 {{ font-size: 1.4em; border-bottom: 1px solid {sep_col}; padding-bottom: 0.2em; }}
+h3 {{ font-size: 1.2em; }}
+h4 {{ font-size: 1.05em; }}
+p {{
     margin-top: 0.5em;
     margin-bottom: 0.8em;
-}
-code {
+}}
+code {{
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 0.9em;
-    background-color: #f6f8fa;
+    background-color: {surface_col};
     padding: 2px 5px;
     border-radius: 4px;
-}
-pre {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
+}}
+pre {{
+    background-color: {surface_col};
+    border: 1px solid {border_col};
     border-radius: 6px;
     padding: 12px 16px;
     font-family: "Menlo", "Monaco", "Consolas", "Courier";
     font-size: 13px;
     line-height: 1.45;
-}
-ul, ol {
+}}
+ul, ol {{
     margin-top: 0.4em;
     margin-bottom: 0.8em;
     padding-left: 28px;
-}
-li {
+}}
+li {{
     margin-bottom: 0.3em;
-}
-table {
+}}
+table {{
     border-collapse: collapse;
     width: 100%;
     margin-top: 1em;
     margin-bottom: 1.2em;
-}
-th, td {
-    border: 1px solid #d0d7de;
+}}
+th, td {{
+    border: 1px solid {border_col};
     padding: 8px 12px;
     text-align: left;
-}
-th {
-    background-color: #f6f8fa;
+}}
+th {{
+    background-color: {surface_col};
     font-weight: 600;
-}
-tr:nth-child(even) td {
-    background-color: #fcfcfc;
-}
-blockquote {
-    border-left: 4px solid #d0d7de;
+}}
+tr:nth-child(even) td {{
+    background-color: {zebra_col};
+}}
+blockquote {{
+    border-left: 4px solid {border_col};
     padding: 4px 16px;
-    color: #57606a;
+    color: {quote_fg};
     margin: 1em 0;
-    background-color: #f6f8fa;
-}
-hr {
+    background-color: {surface_col};
+}}
+hr {{
     border: 0;
     height: 1px;
-    background-color: #d0d7de;
+    background-color: {border_col};
     margin: 1.5em 0;
-}
-img {
+}}
+img {{
     max-width: 100%;
     height: auto;
     border-radius: 4px;
     margin: 8px auto;
-}
+}}
 </style>
 """
+
+
+_DOC_CSS = _build_doc_css(False)
 
 
 def _get_rel_id(elem: Any) -> Optional[str]:
@@ -265,6 +294,14 @@ class DocumentPanel(BaseViewerPanel):
         self._textutil_generation: int = 0
         # Keep the signal objects of running conversions alive until they report.
         self._textutil_jobs: dict[int, QObject] = {}
+        self._last_pages: list[str] = []
+        self._last_total_words: int = 0
+        self._updating_theme: bool = False
+        self._applied_dark: Optional[bool] = None
+        self._theme_connected: bool = False
+        self._jump_timer = QTimer(self)
+        self._jump_timer.setSingleShot(True)
+        self._jump_timer.timeout.connect(self._finish_jump)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -328,6 +365,56 @@ class DocumentPanel(BaseViewerPanel):
         self._zoom_out = QShortcut(QKeySequence.StandardKey.ZoomOut, self)
         self._zoom_out.activated.connect(self.browser.zoomOut)
 
+        try:
+            ThemeManager.instance().theme_changed.connect(self._on_theme_changed)
+            self._theme_connected = True
+        except Exception as exc:
+            _log.debug("ThemeManager subscription skipped: %s", exc)
+        self._apply_theme()
+
+    def _is_dark_theme(self) -> bool:
+        try:
+            if ThemeManager.instance().is_dark():
+                return True
+        except Exception as exc:
+            _ = exc
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def _on_theme_changed(self, *_args: object) -> None:
+        self._apply_theme()
+
+    def _apply_theme(self) -> None:
+        dark = self._is_dark_theme()
+        if self._applied_dark == dark:
+            return
+        self._applied_dark = dark
+        self._updating_theme = True
+        try:
+            if dark:
+                self.error_banner.setStyleSheet(
+                    "QFrame#ErrorBanner { background-color: #3f3217; border-bottom: 1px solid #6b5323; padding: 4px; }"
+                )
+                self.error_label.setStyleSheet("color: #f6d57a; font-weight: 500;")
+                self.info_lbl.setStyleSheet("color: #9da5b0; font-size: 11px;")
+            else:
+                self.error_banner.setStyleSheet(
+                    "QFrame#ErrorBanner { background-color: #fff3cd; border-bottom: 1px solid #ffeeba; padding: 4px; }"
+                )
+                self.error_label.setStyleSheet("color: #856404; font-weight: 500;")
+                self.info_lbl.setStyleSheet("color: #8c959f; font-size: 11px;")
+        finally:
+            self._updating_theme = False
+        if self._last_pages:
+            self._render_pages(self._last_pages, self._last_total_words, preserve_page=self._current_page)
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if not getattr(self, "_updating_theme", False) and event.type() in (
+            QEvent.Type.PaletteChange,
+            QEvent.Type.ThemeChange,
+        ):
+            self._apply_theme()
+
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         if watched == self.browser and event.type() == QEvent.Type.KeyPress:
             if event.key() == Qt.Key.Key_PageDown:
@@ -364,7 +451,7 @@ class DocumentPanel(BaseViewerPanel):
         self._update_nav_buttons()
 
         self.browser.scrollToAnchor(f"page_{page_num}")
-        QTimer.singleShot(150, self._finish_jump)
+        self._jump_timer.start(150)
 
     def _finish_jump(self) -> None:
         self._is_jumping = False
@@ -474,11 +561,19 @@ class DocumentPanel(BaseViewerPanel):
         self.error_label.setText(message)
         self.error_banner.show()
 
-    def _render_pages(self, pages: list[str], total_words: int) -> None:
+    def _render_pages(
+        self,
+        pages: list[str],
+        total_words: int,
+        preserve_page: Optional[int] = None,
+    ) -> None:
         """Render segmented pages into HTML cards and update navigation state."""
+        self._last_pages = list(pages)
+        self._last_total_words = total_words
         total_pages = max(1, len(pages))
         self._total_pages = total_pages
-        self._current_page = 1
+        target_page = max(1, min(preserve_page, total_pages)) if preserve_page else 1
+        self._current_page = target_page
 
         if pages:
             cards = []
@@ -486,22 +581,39 @@ class DocumentPanel(BaseViewerPanel):
                 header_tag = safe_tr("Page %d / %d", idx, total_pages)
                 cards.append(
                     f'<div class="doc-page">'
-                    f'<a name="page_{idx}"></a>'
+                    f'<a name="__doc_page_{idx}"></a><a name="page_{idx}"></a>'
                     f'<div class="page-header"><span class="page-number-tag">{header_tag}</span></div>'
                     f'<div class="page-content">{p_html}</div>'
                     f'</div>'
                 )
 
-            full_html = f"<html><head>{_DOC_CSS}</head><body>{''.join(cards)}</body></html>"
+            css = _build_doc_css(self._is_dark_theme())
+            full_html = f"<html><head>{css}</head><body>{''.join(cards)}</body></html>"
             self.browser.setHtml(full_html)
 
-            # Index page header block numbers for scroll tracking
+            # Index page header block numbers via unique internal anchors (immune to body text matches).
             self._page_start_blocks.clear()
+            anchor_blocks: dict[int, int] = {}
+            doc = self.browser.document()
+            block = doc.begin()
+            while block.isValid():
+                it = block.begin()
+                while not it.atEnd():
+                    frag = it.fragment()
+                    if frag.isValid():
+                        for name in frag.charFormat().anchorNames():
+                            if name.startswith("__doc_page_"):
+                                try:
+                                    page_i = int(name[11:])
+                                    anchor_blocks.setdefault(page_i, block.blockNumber())
+                                except ValueError:
+                                    pass
+                    it += 1
+                block = block.next()
+
             for idx in range(1, total_pages + 1):
-                hdr = safe_tr("Page %d / %d", idx, total_pages)
-                cursor = self.browser.document().find(hdr)
-                if not cursor.isNull():
-                    self._page_start_blocks.append(cursor.blockNumber())
+                if idx in anchor_blocks:
+                    self._page_start_blocks.append(anchor_blocks[idx])
                 else:
                     self._page_start_blocks.append(
                         self._page_start_blocks[-1] if self._page_start_blocks else 0
@@ -513,7 +625,7 @@ class DocumentPanel(BaseViewerPanel):
         self.page_spin.blockSignals(True)
         self.page_spin.setMinimum(1)
         self.page_spin.setMaximum(total_pages)
-        self.page_spin.setValue(1)
+        self.page_spin.setValue(target_page)
         self.page_spin.blockSignals(False)
 
         self.total_lbl.setText(f"/ {total_pages}")
@@ -525,6 +637,8 @@ class DocumentPanel(BaseViewerPanel):
             self.info_lbl.setText("")
 
         self._update_nav_buttons()
+        if preserve_page and target_page > 1 and pages:
+            self.browser.scrollToAnchor(f"page_{target_page}")
 
     def _load_docx(self, filepath: str) -> None:
         try:
@@ -788,6 +902,16 @@ class DocumentPanel(BaseViewerPanel):
 
     def cleanup(self) -> None:
         self._textutil_generation += 1
+        if hasattr(self, "_jump_timer") and self._jump_timer.isActive():
+            self._jump_timer.stop()
+        if getattr(self, "_theme_connected", False):
+            self._theme_connected = False
+            try:
+                safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
+            except Exception as exc:
+                _log.debug("ThemeManager disconnect skipped: %s", exc)
+        self._last_pages = []
+        self._last_total_words = 0
         self.browser.clear()
         self._current_page = 1
         self._total_pages = 1
@@ -800,6 +924,10 @@ class DocumentPanel(BaseViewerPanel):
         self.total_lbl.setText("/ 1")
         self.info_lbl.setText("")
         self._update_nav_buttons()
+
+    def closeEvent(self, event) -> None:
+        self.cleanup()
+        super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
         if hasattr(self, "pagination"):

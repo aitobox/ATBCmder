@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import os
 from typing import Callable, Optional
+from PySide6.QtCore import QDate, QDateTime, Qt
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTabWidget, QWidget, QFormLayout,
@@ -185,7 +186,11 @@ class PdfPropertiesDialog(QDialog):
             return ""
         try:
             val = self.doc.metaData(field)
-            return str(val) if val is not None else ""
+            if val is None:
+                return ""
+            if isinstance(val, (QDateTime, QDate)):
+                return val.toString(Qt.DateFormat.ISODate) if val.isValid() else ""
+            return str(val)
         except Exception:
             return ""
 

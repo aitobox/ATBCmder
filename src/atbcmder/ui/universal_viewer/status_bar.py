@@ -7,14 +7,15 @@ and log tailing status indicator.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QActionGroup
+from PySide6.QtCore import QEvent, Qt, QTimer, Signal
+from PySide6.QtGui import QAction, QActionGroup, QPalette
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QLabel, QPushButton, QMenu
 )
 
 from ...core.file_ops import _format_size
 from ...core.i18n import safe_tr, tr
+from ...core.theme_manager import ThemeManager
 
 
 STANDARD_ENCODINGS: list[str] = [
@@ -53,6 +54,8 @@ class ViewerStatusBar(QWidget):
         self._file_size: int = 0
         self._progress_pct: float = 100.0
         self._is_tail_active: bool = False
+        self._updating_theme: bool = False
+        self._applied_style_dark: bool | None = None
 
         self._setup_ui()
         self._message_timer = QTimer(self)
@@ -75,6 +78,7 @@ class ViewerStatusBar(QWidget):
 
         self.sel_label = QLabel(self)
         self.sel_label.setObjectName("SelLabel")
+        self.sel_label.hide()
         layout.addWidget(self.sel_label)
 
         self.message_label = QLabel(self)
@@ -132,44 +136,71 @@ class ViewerStatusBar(QWidget):
 
         self.encoding_btn.setMenu(self._encoding_menu)
 
+    def _is_dark_mode(self) -> bool:
+        try:
+            if ThemeManager.instance().is_dark():
+                return True
+        except Exception as exc:
+            _ = exc
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if not getattr(self, "_updating_theme", False) and event.type() in (
+            QEvent.Type.PaletteChange,
+            QEvent.Type.ThemeChange,
+        ):
+            self._apply_styles()
+
     def _apply_styles(self) -> None:
         """Apply subtle, clean styling for status items."""
-        self.setStyleSheet("""
-            ViewerStatusBar {
-                border-top: 1px solid palette(midlight);
-                font-size: 11px;
-            }
-            QLabel {
-                padding: 0 4px;
-            }
-            #StatusMessageLabel {
-                color: palette(placeholder-text);
-                font-style: italic;
-                padding: 0 6px;
-            }
-            #TailLabel {
-                color: #2e7d32;
-                font-weight: bold;
-                padding: 1px 6px;
-                background-color: rgba(76, 175, 80, 0.15);
-                border: 1px solid rgba(76, 175, 80, 0.3);
-                border-radius: 3px;
-            }
-            #EncodingButton {
-                padding: 1px 6px;
-                border: 1px solid transparent;
-                border-radius: 3px;
-                font-size: 11px;
-            }
-            #EncodingButton:hover {
-                border-color: palette(mid);
-                background-color: palette(midlight);
-            }
-            #EncodingButton::menu-indicator {
-                image: none;
-                width: 0;
-            }
-        """)
+        dark = self._is_dark_mode()
+        if self._applied_style_dark == dark:
+            return
+        self._applied_style_dark = dark
+        tail_fg = "#4ade80" if dark else "#2e7d32"
+        tail_bg = "rgba(74, 222, 128, 0.18)" if dark else "rgba(76, 175, 80, 0.15)"
+        tail_border = "rgba(74, 222, 128, 0.4)" if dark else "rgba(76, 175, 80, 0.3)"
+        self._updating_theme = True
+        try:
+            self.setStyleSheet(f"""
+                ViewerStatusBar {{
+                    border-top: 1px solid palette(midlight);
+                    font-size: 11px;
+                }}
+                QLabel {{
+                    padding: 0 4px;
+                }}
+                #StatusMessageLabel {{
+                    color: palette(placeholder-text);
+                    font-style: italic;
+                    padding: 0 6px;
+                }}
+                #TailLabel {{
+                    color: {tail_fg};
+                    font-weight: bold;
+                    padding: 1px 6px;
+                    background-color: {tail_bg};
+                    border: 1px solid {tail_border};
+                    border-radius: 3px;
+                }}
+                #EncodingButton {{
+                    padding: 1px 6px;
+                    border: 1px solid transparent;
+                    border-radius: 3px;
+                    font-size: 11px;
+                }}
+                #EncodingButton:hover {{
+                    border-color: palette(mid);
+                    background-color: palette(midlight);
+                }}
+                #EncodingButton::menu-indicator {{
+                    image: none;
+                    width: 0;
+                }}
+            """)
+        finally:
+            self._updating_theme = False
 
     @property
     def encoding_menu(self) -> QMenu:
@@ -212,6 +243,7 @@ class ViewerStatusBar(QWidget):
             self.sel_label.show()
         else:
             self.sel_label.setText("")
+            self.sel_label.hide()
 
     def update_encoding(self, encoding_name: str) -> None:
         """Update the displayed encoding and sync menu action check state."""

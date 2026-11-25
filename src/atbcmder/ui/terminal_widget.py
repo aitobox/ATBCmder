@@ -20,12 +20,13 @@ import re
 import sys
 from typing import Optional
 
-from PySide6.QtCore import QProcess, QByteArray
-from PySide6.QtGui import QFont
+from PySide6.QtCore import QByteArray, QProcess, Qt, Signal
+from PySide6.QtGui import QFont, QKeySequence
 from PySide6.QtWidgets import (QPlainTextEdit, QWidget, QVBoxLayout,
                                 QHBoxLayout, QPushButton, QLabel)
 
 from ..core.i18n import safe_tr, tr
+from ..utils.qt_utils import safe_disconnect
 
 
 # ANSI escape code regex (basic)
@@ -50,11 +51,38 @@ def build_cd_command(path: str) -> str:
 class TerminalDisplay(QPlainTextEdit):
     """Text widget that renders ANSI escape codes for terminal output."""
 
+    input_submitted = Signal(str)
+
     def __init__(self) -> None:
         super().__init__()
         self.setReadOnly(True)
+        self.setMaximumBlockCount(5000)
         self.setFont(QFont("Menlo", 12))
         self.setObjectName("TerminalDisplay")
+
+    def keyPressEvent(self, event) -> None:
+        if event.matches(QKeySequence.StandardKey.Copy) and self.textCursor().hasSelection():
+            super().keyPressEvent(event)
+            return
+        if (event.modifiers() & Qt.KeyboardModifier.ControlModifier) and event.key() == Qt.Key.Key_C:
+            self.input_submitted.emit("\x03")
+            event.accept()
+            return
+        key = event.key()
+        if key in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self.input_submitted.emit("\r\n" if sys.platform == "win32" else "\n")
+            event.accept()
+            return
+        if key == Qt.Key.Key_Backspace:
+            self.input_submitted.emit("\x7f")
+            event.accept()
+            return
+        text = event.text()
+        if text:
+            self.input_submitted.emit(text)
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def append_output(self, data: bytes) -> None:
         """Append raw terminal output (with ANSI codes) to the display."""
@@ -90,6 +118,7 @@ class TerminalWidget(QWidget):
 
         # Display
         self._display = TerminalDisplay()
+        self._display.input_submitted.connect(self.send_input)
         layout.addWidget(self._display)
 
     # --- process management ---
@@ -118,8 +147,21 @@ class TerminalWidget(QWidget):
         self._process.start(cmd[0], cmd[1:])
 
     def _stop_process(self) -> None:
-        if self._process:
-            self._process.kill()
+        proc = self._process
+        self._process = None
+        if proc is None:
+            return
+        for sig, slot in (
+            (proc.readyReadStandardOutput, self._read_stdout),
+            (proc.readyReadStandardError, self._read_stderr),
+            (proc.finished, self._on_finished),
+        ):
+            safe_disconnect(sig, slot)
+        if proc.state() != QProcess.ProcessState.NotRunning:
+            proc.terminate()
+            if not proc.waitForFinished(1000):
+                proc.kill()
+                proc.waitForFinished(1000)
 
     def _read_stdout(self) -> None:
         if self._process:
@@ -155,9 +197,14 @@ class TerminalWidget(QWidget):
         elif hasattr(self, "writeToTerminal"):
             pass  # no process yet
 
-    def close(self) -> None:
+    def close(self) -> bool:
         """Cleanly close the terminal."""
         self._stop_process()
+        return super().close()
+
+    def closeEvent(self, event) -> None:
+        self._stop_process()
+        super().closeEvent(event)
 
     def retranslate_ui(self) -> None:
         self._terminal_lbl.setText(tr("Terminal:"))

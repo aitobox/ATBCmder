@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QAction, QActionGroup
+from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtGui import QAction, QActionGroup, QPalette
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 
 from ...core.file_ops import _format_size
 from ...core.i18n import safe_tr, tr
+from ...core.theme_manager import ThemeManager
 
 STANDARD_ENCODINGS: list[str] = [
     "UTF-8",
@@ -81,6 +82,8 @@ class EditorStatusBar(QWidget):
         self._current_encoding: str = "UTF-8"
         self._eol_format: str = "LF"
         self._file_size: int = 0
+        self._updating_theme: bool = False
+        self._applied_style_dark: Optional[bool] = None
 
         self._setup_ui()
         self._build_menus()
@@ -100,6 +103,7 @@ class EditorStatusBar(QWidget):
 
         self.sel_label = QLabel(self)
         self.sel_label.setObjectName("SelLabel")
+        self.sel_label.hide()
         layout.addWidget(self.sel_label)
 
         self.dirty_label = QLabel(self)
@@ -195,39 +199,66 @@ class EditorStatusBar(QWidget):
 
         self.eol_btn.setMenu(self._eol_menu)
 
+    def _is_dark_mode(self) -> bool:
+        try:
+            if ThemeManager.instance().is_dark():
+                return True
+        except Exception as exc:
+            _ = exc
+        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+
+    def changeEvent(self, event: QEvent) -> None:
+        super().changeEvent(event)
+        if not getattr(self, "_updating_theme", False) and event.type() in (
+            QEvent.Type.PaletteChange,
+            QEvent.Type.ThemeChange,
+        ):
+            self._apply_styles()
+
     def _apply_styles(self) -> None:
         """Apply styling for status items."""
-        self.setStyleSheet("""
-            EditorStatusBar {
-                border-top: 1px solid palette(midlight);
-                font-size: 11px;
-            }
-            QLabel {
-                padding: 0 4px;
-            }
-            #DirtyLabel {
-                color: #d32f2f;
-                font-weight: bold;
-                padding: 1px 6px;
-                background-color: rgba(211, 47, 47, 0.12);
-                border: 1px solid rgba(211, 47, 47, 0.3);
-                border-radius: 3px;
-            }
-            #EncodingButton, #EolButton {
-                padding: 1px 6px;
-                border: 1px solid transparent;
-                border-radius: 3px;
-                font-size: 11px;
-            }
-            #EncodingButton:hover, #EolButton:hover {
-                border-color: palette(mid);
-                background-color: palette(midlight);
-            }
-            #EncodingButton::menu-indicator, #EolButton::menu-indicator {
-                image: none;
-                width: 0;
-            }
-        """)
+        dark = self._is_dark_mode()
+        if self._applied_style_dark == dark:
+            return
+        self._applied_style_dark = dark
+        dirty_fg = "#f87171" if dark else "#d32f2f"
+        dirty_bg = "rgba(248, 113, 113, 0.18)" if dark else "rgba(211, 47, 47, 0.12)"
+        dirty_border = "rgba(248, 113, 113, 0.45)" if dark else "rgba(211, 47, 47, 0.3)"
+        self._updating_theme = True
+        try:
+            self.setStyleSheet(f"""
+                EditorStatusBar {{
+                    border-top: 1px solid palette(midlight);
+                    font-size: 11px;
+                }}
+                QLabel {{
+                    padding: 0 4px;
+                }}
+                #DirtyLabel {{
+                    color: {dirty_fg};
+                    font-weight: bold;
+                    padding: 1px 6px;
+                    background-color: {dirty_bg};
+                    border: 1px solid {dirty_border};
+                    border-radius: 3px;
+                }}
+                #EncodingButton, #EolButton {{
+                    padding: 1px 6px;
+                    border: 1px solid transparent;
+                    border-radius: 3px;
+                    font-size: 11px;
+                }}
+                #EncodingButton:hover, #EolButton:hover {{
+                    border-color: palette(mid);
+                    background-color: palette(midlight);
+                }}
+                #EncodingButton::menu-indicator, #EolButton::menu-indicator {{
+                    image: none;
+                    width: 0;
+                }}
+            """)
+        finally:
+            self._updating_theme = False
 
     @property
     def encoding_menu(self) -> QMenu:
@@ -308,6 +339,7 @@ class EditorStatusBar(QWidget):
             self.sel_label.show()
         else:
             self.sel_label.setText("")
+            self.sel_label.hide()
 
     def set_dirty(self, is_dirty: bool) -> None:
         """Set and display the modified status badge."""

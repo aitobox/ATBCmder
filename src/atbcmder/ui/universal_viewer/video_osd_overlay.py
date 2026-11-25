@@ -173,6 +173,8 @@ class VideoOsdControls(QFrame):
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
+        self._is_playing: bool = False
+        self._loop_mode: str = "initial"
         self.setObjectName("VideoOsdControls")
         self.setStyleSheet("""
             QFrame#VideoOsdControls {
@@ -379,10 +381,26 @@ class VideoOsdControls(QFrame):
         self.btn_speed.setText(text)
 
     def set_play_state(self, playing: bool) -> None:
-        if playing:
+        self._is_playing = bool(playing)
+        if self._is_playing:
             self.btn_play_pause.setText("⏸ " + tr("Pause"))
         else:
             self.btn_play_pause.setText("▶ " + tr("Play"))
+
+    def set_loop_mode(self, mode: str) -> None:
+        """Update loop button glyph, tooltip, and tracked state."""
+        self._loop_mode = mode
+        if mode == "single":
+            self.btn_loop.setText("🔂")
+            self.btn_loop.setToolTip(tr("Loop: Single Track (L)"))
+        elif mode == "playlist":
+            self.btn_loop.setText("🔁")
+            self.btn_loop.setToolTip(tr("Loop: Entire Playlist (L)"))
+        elif mode == "none":
+            self.btn_loop.setText("➡️")
+            self.btn_loop.setToolTip(tr("Loop: Off (L)"))
+        else:
+            self.btn_loop.setToolTip(tr("Loop Mode: Off (L)"))
 
     def set_volume_display(self, vol: int, muted: bool = False) -> None:
         if not self.volume_slider.isSliderDown():
@@ -395,12 +413,14 @@ class VideoOsdControls(QFrame):
             self.btn_volume.setText("🔊")
 
     def update_time(self, position_ms: int, duration_ms: int) -> None:
+        dur = max(0, int(duration_ms))
+        pos = max(0, int(position_ms))
+        if dur != self.progress_slider.maximum():
+            self.progress_slider.setRange(0, dur)
+            self.lbl_total_time.setText(format_time_ms(dur))
         if not self.progress_slider.isSliderDown():
-            self.progress_slider.setValue(position_ms)
-        self.lbl_current_time.setText(format_time_ms(position_ms))
-        if duration_ms != self.progress_slider.maximum():
-            self.progress_slider.setRange(0, duration_ms)
-            self.lbl_total_time.setText(format_time_ms(duration_ms))
+            self.progress_slider.setValue(pos)
+        self.lbl_current_time.setText(format_time_ms(pos))
 
     def update_subtitles_menu(self, tracks: list[str], active_index: int) -> None:
         """Populate subtitle menu options."""
@@ -443,3 +463,5 @@ class VideoOsdControls(QFrame):
         fs_tip = tr("Fullscreen (F / ⌥↩)") if sys.platform == "darwin" else tr("Fullscreen (F / Alt+Enter)")
         self.btn_fullscreen.setToolTip(fs_tip)
         self.btn_play_pause.setToolTip(tr("Play / Pause (Space)"))
+        self.set_play_state(self._is_playing)
+        self.set_loop_mode(self._loop_mode)

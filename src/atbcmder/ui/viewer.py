@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QPushButton, QLabel, QLineEdit, QMessageBox, QCheckBox
 )
 
-from ..core.i18n import safe_tr, tr
+from ..core.i18n import on_language_changed, safe_tr, tr
 from .highlighter import CodeHighlighter
 
 
@@ -21,10 +21,13 @@ class ViewerDialog(QMainWindow):
     """Non-modal text viewer window (used for log files and similar plain text)."""
 
     closed = Signal()
+    MAX_TEXT_SIZE = 5 * 1024 * 1024
+    MAX_HEX_SIZE = 1 * 1024 * 1024
 
     def __init__(self, filepath: str, parent=None) -> None:
         warnings.warn("ViewerDialog is deprecated, use UniversalViewerDialog", DeprecationWarning, stacklevel=2)
         super().__init__(parent, Qt.WindowType.Window)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
         self.filepath = filepath
         self.setWindowTitle(safe_tr("View - %s", os.path.basename(filepath)))
         self.resize(700, 500)
@@ -77,6 +80,7 @@ class ViewerDialog(QMainWindow):
         layout.addWidget(self.text_edit)
 
         self._load_file()
+        self._unsubscribe_i18n = on_language_changed(self.retranslate_ui)
 
     def keyPressEvent(self, event) -> None:
         if event.key() == Qt.Key.Key_Escape:
@@ -99,7 +103,10 @@ class ViewerDialog(QMainWindow):
         try:
             if hex_mode:
                 with open(self.filepath, "rb") as f:
-                    content_bytes = f.read()
+                    content_bytes = f.read(self.MAX_HEX_SIZE + 1)
+                truncated = len(content_bytes) > self.MAX_HEX_SIZE
+                if truncated:
+                    content_bytes = content_bytes[:self.MAX_HEX_SIZE]
 
                 # Format as hex dump
                 lines = []
@@ -108,13 +115,21 @@ class ViewerDialog(QMainWindow):
                     hex_str = " ".join(f"{b:02x}" for b in chunk)
                     ascii_str = "".join(chr(b) if 32 <= b <= 126 else "." for b in chunk)
                     lines.append(f"{i:08x}  {hex_str:<47}  {ascii_str}")
+                if truncated:
+                    lines.append("")
+                    lines.append(tr("Preview truncated (file exceeds size limit)."))
                 self.text_edit.setPlainText("\n".join(lines))
             else:
                 from ..utils.encoding_utils import detect_text_encoding
                 with open(self.filepath, "rb") as f:
-                    raw = f.read()
+                    raw = f.read(self.MAX_TEXT_SIZE + 1)
+                truncated = len(raw) > self.MAX_TEXT_SIZE
+                if truncated:
+                    raw = raw[:self.MAX_TEXT_SIZE]
                 codec, _ = detect_text_encoding(raw)
                 content = raw.decode(codec, errors="replace")
+                if truncated:
+                    content += "\n\n" + tr("Preview truncated (file exceeds size limit).")
                 self.text_edit.setPlainText(content)
         except OSError as e:
             QMessageBox.critical(self, tr("Error"), safe_tr("Could not load file:\n%s", str(e)))
@@ -139,4 +154,8 @@ class ViewerDialog(QMainWindow):
     def closeEvent(self, event) -> None:
         super().closeEvent(event)
         if event.isAccepted():
+            unsub = getattr(self, "_unsubscribe_i18n", None)
+            if callable(unsub):
+                unsub()
+                self._unsubscribe_i18n = None
             self.closed.emit()

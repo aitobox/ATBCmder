@@ -585,25 +585,6 @@ class EpubPanel(BaseViewerPanel):
             return
 
         self._save_current_progress_sync()
-        key = self._get_progress_key()
-        chap_idx = self._current_chapter_index
-        has_book = bool(self._is_loaded and self.filepath and self.model.spine)
-
-        def _save(scroll_y: object, k: str = key, ch: int = chap_idx, active: bool = has_book) -> None:
-            if not active or not k:
-                return
-            Config().set(
-                "viewer",
-                k,
-                {
-                    "chapter": ch,
-                    "scroll_y": int(scroll_y) if scroll_y else 0,
-                },
-            )
-
-        page = getattr(self, "web_view", None) and self.web_view.page()
-        if page and has_book:
-            page.runJavaScript("window.scrollY", 0, _save)
         super().cleanup()
 
     # -----------------------------------------------------------------------
@@ -686,10 +667,21 @@ class EpubPanel(BaseViewerPanel):
         if self._dark_mode:
             js_parts.append(
                 "(function(){"
-                "  var s = document.createElement('style');"
+                "  var s = document.getElementById('atb-epub-dark-style');"
+                "  if (!s) {"
+                "    s = document.createElement('style');"
+                "    s.id = 'atb-epub-dark-style';"
+                "    document.head.appendChild(s);"
+                "  }"
                 "  s.innerHTML = 'body { background-color: #1e1e1e !important;"
                 " color: #d4d4d4 !important; } a { color: #9cdcfe !important; }';"
-                "  document.head.appendChild(s);"
+                "})()"
+            )
+        else:
+            js_parts.append(
+                "(function(){"
+                "  var s = document.getElementById('atb-epub-dark-style');"
+                "  if (s && s.parentNode) { s.parentNode.removeChild(s); }"
                 "})()"
             )
 
@@ -711,8 +703,8 @@ class EpubPanel(BaseViewerPanel):
         """Toggle between light and dark reading mode."""
         self._dark_mode = self.theme_btn.isChecked()
         self.theme_btn.setText("☀️" if self._dark_mode else "🌙")
-        # Reload the current chapter so dark-mode CSS is injected cleanly.
-        self._load_chapter(self._current_chapter_index)
+        # Reload the current chapter while preserving scroll position.
+        self._load_chapter(self._current_chapter_index, scroll_y=self._current_scroll_y)
 
     def retranslate_ui(self) -> None:
         """Re-apply localized tooltips and search placeholder."""

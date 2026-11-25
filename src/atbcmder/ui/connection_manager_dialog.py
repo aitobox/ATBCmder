@@ -26,7 +26,7 @@ from shiboken6 import isValid
 
 from ..core.i18n import safe_tr, tr
 from ..core.theme_manager import ThemeManager
-from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+from ..utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread, safe_disconnect
 from ..vfs.connection_manager import ConnectionConfig, ConnectionManager, CredentialStoreError
 from ..vfs.base_network import parse_vfs_url
 from ..vfs.registry import create_driver
@@ -712,10 +712,7 @@ class ConnectionManagerDialog(QDialog):
             return
         self._test_worker = None
         if isValid(worker):
-            try:
-                worker.done.disconnect(self._on_test_done)
-            except (RuntimeError, TypeError):
-                pass
+            safe_disconnect(worker.done, self._on_test_done)
             if hasattr(worker, "cancel"):
                 worker.cancel()
             else:

@@ -53,7 +53,7 @@ class DirTreeView(QTreeView):
 
     def _show_context_menu(self, pos: QPoint) -> None:
         menu = self._create_context_menu()
-        menu.exec(self.mapToGlobal(pos))
+        menu.exec(self.viewport().mapToGlobal(pos))
 
     def _toggle_show_files(self, checked: bool) -> None:
         root = self.tree_model.root_entry.path
@@ -68,7 +68,8 @@ class DirTreeView(QTreeView):
         if not index.isValid():
             return
         node = index.internalPointer()
-        self.path_selected.emit(node.entry.path)
+        if node is not None and getattr(node, "entry", None) is not None:
+            self.path_selected.emit(node.entry.path)
 
     def sync_to_path(self, path: str) -> None:
         idx = self.tree_model.index_from_path(path)

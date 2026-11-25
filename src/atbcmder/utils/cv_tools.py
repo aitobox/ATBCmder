@@ -15,6 +15,8 @@ def qimage_to_cv(qimage: QImage) -> np.ndarray:
     Safely accounts for Qt scanline padding (bytesPerLine) when image width
     is not aligned to 4-byte boundaries.
     """
+    if qimage.isNull():
+        raise ValueError("Cannot convert null QImage")
     if qimage.hasAlphaChannel():
         qimg = qimage.convertToFormat(QImage.Format.Format_RGBA8888)
         width = qimg.width()
@@ -153,8 +155,14 @@ def inpaint_mask(mat: np.ndarray, mask: np.ndarray, radius: int = 3) -> np.ndarr
 
     Uses multi-scale harmonic diffusion from boundary pixels inward.
     """
-    has_alpha = (len(mat.shape) == 3 and mat.shape[2] == 4)
-    rgb = mat[:, :, :3] if has_alpha else mat
+    is_gray = (mat.ndim == 2)
+    has_alpha = (mat.ndim == 3 and mat.shape[2] == 4)
+    if is_gray:
+        rgb = np.stack([mat, mat, mat], axis=-1)
+    elif has_alpha:
+        rgb = mat[:, :, :3]
+    else:
+        rgb = mat
     h, w = rgb.shape[:2]
 
     if len(mask.shape) == 3:
@@ -202,6 +210,8 @@ def inpaint_mask(mat: np.ndarray, mask: np.ndarray, radius: int = 3) -> np.ndarr
         current = current * inv_mask_3d + blurred * mask_3d
 
     inpainted_rgb = np.clip(current, 0, 255).astype(np.uint8)
+    if is_gray:
+        return inpainted_rgb[:, :, 0]
     if has_alpha:
         return np.dstack([inpainted_rgb, mat[:, :, 3]])
     return inpainted_rgb

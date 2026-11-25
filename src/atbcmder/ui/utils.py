@@ -9,6 +9,7 @@ Icon loading strategy (priority order):
 from __future__ import annotations
 
 import logging
+import os
 import re
 from pathlib import Path
 from functools import lru_cache
@@ -227,7 +228,11 @@ def get_action_icon(command_id: str | None, icon_name: str | None = None, size: 
       5. Legacy PNG file by command_id
       6. Empty QIcon()
     """
-    if icon_name and Path(icon_name).is_file():
+    if icon_name and (
+        os.sep in icon_name
+        or (os.altsep and os.altsep in icon_name)
+        or Path(icon_name).is_absolute()
+    ) and Path(icon_name).is_file():
         return QIcon(icon_name)
     from ..core.theme_manager import ThemeManager
     manager = ThemeManager.instance()
@@ -369,7 +374,7 @@ def get_app_icon_by_name(name: str, size: int = 24) -> QIcon:
     icon = lucide_icon(name, size)
     if icon is not None:
         return icon
-    return get_action_icon(None, name)
+    return get_action_icon(None, name, size=size)
 
 
 def invalidate_icon_cache() -> None:

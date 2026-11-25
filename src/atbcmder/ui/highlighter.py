@@ -62,9 +62,9 @@ class CodeHighlighter(QSyntaxHighlighter):
         self.highlighting_rules.append((QRegularExpression(r"#[^\n]*"), comment_format))
         self.highlighting_rules.append((QRegularExpression(r"//[^\n]*"), comment_format))
 
-        # Multi-line/Block comments like /* ... */ or { ... } for Pascal
-        self.comment_start_expression = QRegularExpression(r"/\*|\{")
-        self.comment_end_expression = QRegularExpression(r"\*/|\}")
+        # Multi-line/Block comments like /* ... */
+        self.comment_start_expression = QRegularExpression(r"/\*")
+        self.comment_end_expression = QRegularExpression(r"\*/")
         self.comment_format = comment_format
 
         # Strings

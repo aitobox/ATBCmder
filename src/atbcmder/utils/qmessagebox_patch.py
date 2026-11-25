@@ -6,6 +6,7 @@ Also enforces unified button ordering across dialogs: 'Yes' ('是') before 'No' 
 """
 
 import logging
+import sys
 
 from PySide6.QtWidgets import (
     QAbstractButton,
@@ -31,6 +32,8 @@ class UnifiedDialogButtonStyle(QProxyStyle):
     def styleHint(self, hint, option=None, widget=None, returnData=None):
         if hint == QStyle.StyleHint.SH_DialogButtonLayout:
             return QDialogButtonBox.ButtonLayout.WinLayout.value
+        if sys.platform == "darwin" and hint == QStyle.StyleHint.SH_UnderlineShortcut:
+            return 0
         return super().styleHint(hint, option, widget, returnData)
 
 
@@ -196,14 +199,16 @@ def patched_dialog_exec(self):
     # To be safe, we apply before and also defer to run right after the loop starts.
     app = QApplication.instance()
     is_msgbox_or_input = isinstance(self, (QMessageBox, QInputDialog))
-    
-    if is_msgbox_or_input:
+    toggle_native = is_msgbox_or_input and app is not None
+
+    if toggle_native:
         old_state = app.testAttribute(Qt.ApplicationAttribute.AA_DontUseNativeDialogs)
         app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeDialogs, True)
-        
+
+    if is_msgbox_or_input:
         # Explicitly configure ESC key if it hasn't been set
         if isinstance(self, QMessageBox) and not self.escapeButton():
-            for btn_type in [QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.No, 
+            for btn_type in [QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.No,
                              QMessageBox.StandardButton.Close, QMessageBox.StandardButton.Abort]:
                 btn = self.button(btn_type)
                 if btn:
@@ -215,9 +220,9 @@ def patched_dialog_exec(self):
     try:
         res = _orig_dialog_exec(self)
     finally:
-        if is_msgbox_or_input:
+        if toggle_native:
             app.setAttribute(Qt.ApplicationAttribute.AA_DontUseNativeDialogs, old_state)
-        
+
     return res
 
 # Apply patches to QDialog
@@ -225,61 +230,42 @@ QDialog.show = patched_dialog_show
 QDialog.exec = patched_dialog_exec
 
 # Also patch QMessageBox static methods to ensure they configure buttons with StrongFocus and proper order
-def custom_question(parent, title, text, buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, defaultButton=QMessageBox.StandardButton.NoButton):
+def _exec_patched_message_box(
+    parent,
+    icon: QMessageBox.Icon,
+    title: str,
+    text: str,
+    buttons,
+    defaultButton,
+) -> int:
     apply_unified_button_style()
     box = QMessageBox(parent)
-    box.setIcon(QMessageBox.Icon.Question)
-    box.setWindowTitle(title)
-    box.setText(text)
-    box.setStandardButtons(buttons)
-    if defaultButton != QMessageBox.StandardButton.NoButton:
-        box.setDefaultButton(defaultButton)
-    _ensure_button_order(box)
-    _apply_strong_focus(box)
-    _deferred_apply(box)
-    return box.exec()
+    try:
+        box.setIcon(icon)
+        box.setWindowTitle(title)
+        box.setText(text)
+        box.setStandardButtons(buttons)
+        if defaultButton != QMessageBox.StandardButton.NoButton:
+            box.setDefaultButton(defaultButton)
+        _ensure_button_order(box)
+        _apply_strong_focus(box)
+        _deferred_apply(box)
+        return box.exec()
+    finally:
+        box.deleteLater()
+
+
+def custom_question(parent, title, text, buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, defaultButton=QMessageBox.StandardButton.NoButton):
+    return _exec_patched_message_box(parent, QMessageBox.Icon.Question, title, text, buttons, defaultButton)
 
 def custom_warning(parent, title, text, buttons=QMessageBox.StandardButton.Ok, defaultButton=QMessageBox.StandardButton.NoButton):
-    apply_unified_button_style()
-    box = QMessageBox(parent)
-    box.setIcon(QMessageBox.Icon.Warning)
-    box.setWindowTitle(title)
-    box.setText(text)
-    box.setStandardButtons(buttons)
-    if defaultButton != QMessageBox.StandardButton.NoButton:
-        box.setDefaultButton(defaultButton)
-    _ensure_button_order(box)
-    _apply_strong_focus(box)
-    _deferred_apply(box)
-    return box.exec()
+    return _exec_patched_message_box(parent, QMessageBox.Icon.Warning, title, text, buttons, defaultButton)
 
 def custom_critical(parent, title, text, buttons=QMessageBox.StandardButton.Ok, defaultButton=QMessageBox.StandardButton.NoButton):
-    apply_unified_button_style()
-    box = QMessageBox(parent)
-    box.setIcon(QMessageBox.Icon.Critical)
-    box.setWindowTitle(title)
-    box.setText(text)
-    box.setStandardButtons(buttons)
-    if defaultButton != QMessageBox.StandardButton.NoButton:
-        box.setDefaultButton(defaultButton)
-    _ensure_button_order(box)
-    _apply_strong_focus(box)
-    _deferred_apply(box)
-    return box.exec()
+    return _exec_patched_message_box(parent, QMessageBox.Icon.Critical, title, text, buttons, defaultButton)
 
 def custom_information(parent, title, text, buttons=QMessageBox.StandardButton.Ok, defaultButton=QMessageBox.StandardButton.NoButton):
-    apply_unified_button_style()
-    box = QMessageBox(parent)
-    box.setIcon(QMessageBox.Icon.Information)
-    box.setWindowTitle(title)
-    box.setText(text)
-    box.setStandardButtons(buttons)
-    if defaultButton != QMessageBox.StandardButton.NoButton:
-        box.setDefaultButton(defaultButton)
-    _ensure_button_order(box)
-    _apply_strong_focus(box)
-    _deferred_apply(box)
-    return box.exec()
+    return _exec_patched_message_box(parent, QMessageBox.Icon.Information, title, text, buttons, defaultButton)
 
 QMessageBox.question = custom_question
 QMessageBox.warning = custom_warning
@@ -291,69 +277,84 @@ apply_unified_button_style()
 
 def custom_get_text(parent, title, label, echo=QLineEdit.EchoMode.Normal, text="", flags=Qt.WindowType.Widget, inputMethodHints=Qt.InputMethodHint.ImhNone):
     dialog = QInputDialog(parent, flags)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(label)
-    dialog.setTextValue(text)
-    dialog.setTextEchoMode(echo)
-    dialog.setInputMethodHints(inputMethodHints)
-    _apply_strong_focus(dialog)
-    _deferred_apply(dialog)
-    ok = dialog.exec() == QDialog.DialogCode.Accepted
-    return (dialog.textValue(), ok)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setTextValue(text)
+        dialog.setTextEchoMode(echo)
+        dialog.setInputMethodHints(inputMethodHints)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.textValue(), ok)
+    finally:
+        dialog.deleteLater()
 
 def custom_get_item(parent, title, label, items, current=0, editable=True, flags=Qt.WindowType.Widget, inputMethodHints=Qt.InputMethodHint.ImhNone):
     dialog = QInputDialog(parent, flags)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(label)
-    dialog.setComboBoxItems(items)
-    dialog.setTextValue(items[current] if current < len(items) else "")
-    dialog.setComboBoxEditable(editable)
-    dialog.setInputMethodHints(inputMethodHints)
-    _apply_strong_focus(dialog)
-    _deferred_apply(dialog)
-    ok = dialog.exec() == QDialog.DialogCode.Accepted
-    return (dialog.textValue(), ok)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setComboBoxItems(items)
+        dialog.setTextValue(items[current] if 0 <= current < len(items) else "")
+        dialog.setComboBoxEditable(editable)
+        dialog.setInputMethodHints(inputMethodHints)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.textValue(), ok)
+    finally:
+        dialog.deleteLater()
 
 def custom_get_int(parent, title, label, value=0, minValue=-2147483647, maxValue=2147483647, step=1, flags=Qt.WindowType.Widget):
     dialog = QInputDialog(parent, flags)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(label)
-    dialog.setInputMode(QInputDialog.InputMode.IntInput)
-    dialog.setIntValue(value)
-    dialog.setIntMinimum(minValue)
-    dialog.setIntMaximum(maxValue)
-    dialog.setIntStep(step)
-    _apply_strong_focus(dialog)
-    _deferred_apply(dialog)
-    ok = dialog.exec() == QDialog.DialogCode.Accepted
-    return (dialog.intValue(), ok)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setInputMode(QInputDialog.InputMode.IntInput)
+        dialog.setIntValue(value)
+        dialog.setIntMinimum(minValue)
+        dialog.setIntMaximum(maxValue)
+        dialog.setIntStep(step)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.intValue(), ok)
+    finally:
+        dialog.deleteLater()
 
 def custom_get_double(parent, title, label, value=0.0, minValue=-2147483647.0, maxValue=2147483647.0, decimals=1, flags=Qt.WindowType.Widget, step=1.0):
     dialog = QInputDialog(parent, flags)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(label)
-    dialog.setInputMode(QInputDialog.InputMode.DoubleInput)
-    dialog.setDoubleValue(value)
-    dialog.setDoubleMinimum(minValue)
-    dialog.setDoubleMaximum(maxValue)
-    dialog.setDoubleDecimals(decimals)
-    dialog.setDoubleStep(step)
-    _apply_strong_focus(dialog)
-    _deferred_apply(dialog)
-    ok = dialog.exec() == QDialog.DialogCode.Accepted
-    return (dialog.doubleValue(), ok)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setInputMode(QInputDialog.InputMode.DoubleInput)
+        dialog.setDoubleValue(value)
+        dialog.setDoubleMinimum(minValue)
+        dialog.setDoubleMaximum(maxValue)
+        dialog.setDoubleDecimals(decimals)
+        dialog.setDoubleStep(step)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.doubleValue(), ok)
+    finally:
+        dialog.deleteLater()
 
 def custom_get_multi_line_text(parent, title, label, text="", flags=Qt.WindowType.Widget, inputMethodHints=Qt.InputMethodHint.ImhNone):
     dialog = QInputDialog(parent, flags)
-    dialog.setWindowTitle(title)
-    dialog.setLabelText(label)
-    dialog.setOption(QInputDialog.InputDialogOption.UsePlainTextEditForTextInput, True)
-    dialog.setTextValue(text)
-    dialog.setInputMethodHints(inputMethodHints)
-    _apply_strong_focus(dialog)
-    _deferred_apply(dialog)
-    ok = dialog.exec() == QDialog.DialogCode.Accepted
-    return (dialog.textValue(), ok)
+    try:
+        dialog.setWindowTitle(title)
+        dialog.setLabelText(label)
+        dialog.setOption(QInputDialog.InputDialogOption.UsePlainTextEditForTextInput, True)
+        dialog.setTextValue(text)
+        dialog.setInputMethodHints(inputMethodHints)
+        _apply_strong_focus(dialog)
+        _deferred_apply(dialog)
+        ok = dialog.exec() == QDialog.DialogCode.Accepted
+        return (dialog.textValue(), ok)
+    finally:
+        dialog.deleteLater()
 
 QInputDialog.getText = custom_get_text
 QInputDialog.getItem = custom_get_item

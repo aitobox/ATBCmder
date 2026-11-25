@@ -14,6 +14,7 @@ from PySide6.QtCore import Qt, QSize, QTimer
 from PySide6.QtWidgets import QApplication, QToolBar, QSystemTrayIcon
 
 from ..core.i18n import tr
+from ..utils.qt_utils import retire_cancelled_thread, safe_disconnect
 from .. import __version__
 from .main_window_hotkeys import GlobalHotkeyWorker, _qt_key_to_pynput
 
@@ -50,17 +51,22 @@ class WindowStateMixin:
             # Restart worker if key changed or not running
             current_key = getattr(self.hotkey_worker, "hotkey_str", None)
             if not self.hotkey_worker or not self.hotkey_worker.isRunning() or current_key != pynput_key:
-                if self.hotkey_worker and self.hotkey_worker.isRunning():
-                    self.hotkey_worker.stop()
-                    self.hotkey_worker.wait(500)
+                if self.hotkey_worker:
+                    old_worker, self.hotkey_worker = self.hotkey_worker, None
+                    safe_disconnect(old_worker.hotkey_triggered, self._on_global_hotkey)
+                    if old_worker.isRunning():
+                        old_worker.stop()
+                    retire_cancelled_thread(old_worker, timeout_ms=500)
                 self.hotkey_worker = GlobalHotkeyWorker(pynput_key, self)
                 self.hotkey_worker.hotkey_triggered.connect(self._on_global_hotkey)
                 self.hotkey_worker.start()
         else:
-            if self.hotkey_worker and self.hotkey_worker.isRunning():
-                self.hotkey_worker.stop()
-                self.hotkey_worker.wait(500)
-                self.hotkey_worker = None
+            if self.hotkey_worker:
+                old_worker, self.hotkey_worker = self.hotkey_worker, None
+                safe_disconnect(old_worker.hotkey_triggered, self._on_global_hotkey)
+                if old_worker.isRunning():
+                    old_worker.stop()
+                retire_cancelled_thread(old_worker, timeout_ms=500)
 
     def _on_global_hotkey(self) -> None:
         """Toggle the visibility of the main window."""

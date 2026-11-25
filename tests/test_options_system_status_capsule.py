@@ -71,28 +71,38 @@ def test_options_dialog_status_capsule_sync(qtbot):
 def test_main_window_set_status_widget_visible(qapp, monkeypatch):
     monkeypatch.setattr(AtbSysBridge.instance(), "start_status_watch", MagicMock(return_value=True))
 
-    Config().set("ui", "status_widget_visible", True)
+    cfg = Config()
+    prev_vis = cfg.get("ui", "status_widget_visible")
+    prev_max = cfg.get("window", "maximized")
+    cfg.set("ui", "status_widget_visible", True)
+    cfg.set("window", "maximized", False)
 
     win = MainWindow()
-    win.resize(1920, 800)
-    win.show()
-    qapp.processEvents()
+    try:
+        win.showNormal()
+        win.resize(1920, 800)
+        win.show()
+        qapp.processEvents()
 
-    # Verify default is visible
-    assert win.status_bar_widget.isVisible() is True
-    assert win._act_show_status_widget.isChecked() is True
+        # Verify default is visible
+        assert win.status_bar_widget.isVisible() is True
+        assert win._act_show_status_widget.isChecked() is True
 
-    # Hide via set_status_widget_visible
-    win.set_status_widget_visible(False)
-    qapp.processEvents()
-    assert win.status_bar_widget.isVisible() is False
-    assert win._act_show_status_widget.isChecked() is False
-    assert Config().get("ui", "status_widget_visible") is False
+        # Hide via set_status_widget_visible
+        win.set_status_widget_visible(False)
+        qapp.processEvents()
+        assert win.status_bar_widget.isVisible() is False
+        assert win._act_show_status_widget.isChecked() is False
+        assert cfg.get("ui", "status_widget_visible") is False
 
-    # Show via set_status_widget_visible
-    win.set_status_widget_visible(True)
-    qapp.processEvents()
-    assert win.status_bar_widget.isVisible() is True
+        # Show via set_status_widget_visible
+        win.set_status_widget_visible(True)
+        qapp.processEvents()
+        assert win.status_bar_widget.isVisible() is True
+    finally:
+        win.close()
+        cfg.set("ui", "status_widget_visible", prev_vis)
+        cfg.set("window", "maximized", prev_max)
     assert win._act_show_status_widget.isChecked() is True
     assert Config().get("ui", "status_widget_visible") is True
 

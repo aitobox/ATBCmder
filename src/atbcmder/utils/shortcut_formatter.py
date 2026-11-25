@@ -100,7 +100,7 @@ def _parse_shortcut_chord(chord: str) -> tuple[str, str, str] | None:
         key = parts[-1]
         parts = parts[:-1]
 
-    if not parts and not SHORTCUT_MODIFIERS_RE.search(key):
+    if not parts:
         return None
 
     win_mods: list[str] = []
@@ -117,6 +117,9 @@ def _parse_shortcut_chord(chord: str) -> tuple[str, str, str] | None:
         else:
             win_mods.append(mod_clean)
             mac_mods_name.append(mod_clean)
+
+    if not mac_mods_sym:
+        return None
 
     key_clean = key.strip()
     key_symbol = KEY_SYMBOL_MAP.get(key_clean, key_clean)

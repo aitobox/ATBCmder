@@ -504,12 +504,20 @@ class ToolbarEditorBase(QWidget):
         
         if self.rb_sep.isChecked():
             item.item_type = "separator"
+            item.command_id = None
+            item.args = None
         elif self.rb_int.isChecked():
             item.item_type = "button"
+            item.command_id = self.command_id_int.currentText() or None
+            item.args = None
         elif self.rb_ext.isChecked():
             item.item_type = "external"
+            item.command_id = self.command_id_ext.text() or None
+            item.args = self.command_args_edit.text() or None
         elif self.rb_menu.isChecked():
             item.item_type = "menu"
+            item.command_id = None
+            item.args = None
             
         self._update_form_visibility(item.item_type)
         self._update_item_text(current, item)
@@ -752,10 +760,10 @@ class MiddleToolbarOptionsPage(ToolbarEditorBase):
         )
 
     def save_settings(self) -> None:
-        super().save_settings()
         is_shown = self.show_toolbar_check.isChecked()
         self.cfg.set("middle_toolbar", "show_toolbar", is_shown)
         self.cfg.set("middle_toolbar", "use_classic_splitter", not is_shown)
+        super().save_settings()
         self.cfg.save()
 
     def _apply_appearance(self, main_window) -> None:

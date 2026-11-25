@@ -968,26 +968,28 @@ class SyncDirsDialog(QDialog):
             # View / Diff
             self._open_diff_or_view(diff_item)
 
+    def _allowed_ops_for_item(self, item: SyncDiffItem) -> list[str]:
+        """Return allowed sync operations for *item* given which side(s) exist."""
+        has_left = (item.left_size >= 0 or getattr(item, "left_is_dir", False))
+        has_right = (item.right_size >= 0 or getattr(item, "right_is_dir", False))
+
+        if has_left and not has_right:
+            return [OP_COPY_RIGHT, OP_DO_NOTHING, OP_DELETE_LEFT]
+        if has_right and not has_left:
+            if self.asymmetric_cb.isChecked():
+                return [OP_DELETE_RIGHT, OP_DO_NOTHING]
+            return [OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT]
+        return [
+            OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING,
+            OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH,
+        ]
+
     def _cycle_operation(self, item: SyncDiffItem, row: int) -> None:
         """Cycle operation among allowed choices based on left/right side existence."""
         if item.operation == OP_EQUAL:
             return
 
-        has_left = (item.left_size >= 0 or getattr(item, "left_is_dir", False))
-        has_right = (item.right_size >= 0 or getattr(item, "right_is_dir", False))
-
-        if has_left and not has_right:
-            allowed_cycle = [OP_COPY_RIGHT, OP_DO_NOTHING, OP_DELETE_LEFT]
-        elif has_right and not has_left:
-            if self.asymmetric_cb.isChecked():
-                allowed_cycle = [OP_DELETE_RIGHT, OP_DO_NOTHING]
-            else:
-                allowed_cycle = [OP_COPY_LEFT, OP_DO_NOTHING, OP_DELETE_RIGHT]
-        else:
-            allowed_cycle = [
-                OP_COPY_RIGHT, OP_COPY_LEFT, OP_DO_NOTHING,
-                OP_DELETE_RIGHT, OP_DELETE_LEFT, OP_DELETE_BOTH
-            ]
+        allowed_cycle = self._allowed_ops_for_item(item)
 
         try:
             cur_idx = allowed_cycle.index(item.operation)
@@ -999,24 +1001,31 @@ class SyncDirsDialog(QDialog):
         new_item = item._replace(operation=next_op, user_overridden=True)
         self._replace_diff(item.rel_path, new_item)
 
-        # Update table row
-        dir_item = self.table.item(row, 3)
-        if dir_item:
-            dir_item.setText(next_op)
-            dir_item.setData(Qt.ItemDataRole.UserRole, next_op)
-            bold_font = dir_item.font()
-            bold_font.setBold(True)
-            dir_item.setFont(bold_font)
+        # Pause sorting while mutating row cells so sort keys never shift rows mid-update.
+        was_sorting = self.table.isSortingEnabled()
+        self.table.setSortingEnabled(False)
+        try:
+            dir_item = self.table.item(row, 3)
+            if dir_item:
+                dir_item.setText(next_op)
+                dir_item.setData(Qt.ItemDataRole.UserRole, next_op)
+                bold_font = dir_item.font()
+                bold_font.setBold(True)
+                dir_item.setFont(bold_font)
 
-        st_item = self.table.item(row, 6)
-        if st_item:
-            st_item.setText(self._detail_for_item(new_item))
+            st_item = self.table.item(row, 6)
+            if st_item:
+                detail_text = self._detail_for_item(new_item)
+                st_item.setText(detail_text)
+                st_item.setData(Qt.ItemDataRole.UserRole, detail_text)
 
-        row_color = self._color_for_op(next_op)
-        for col_idx in range(self.table.columnCount()):
-            item_col = self.table.item(row, col_idx)
-            if item_col:
-                item_col.setForeground(row_color)
+            row_color = self._color_for_op(next_op)
+            for col_idx in range(self.table.columnCount()):
+                item_col = self.table.item(row, col_idx)
+                if item_col:
+                    item_col.setForeground(row_color)
+        finally:
+            self.table.setSortingEnabled(was_sorting)
 
         self._update_status_bar()
 
@@ -1189,13 +1198,20 @@ class SyncDirsDialog(QDialog):
         """Handle keyboard navigation: Space (cycle), Enter (diff), F3 (view), F2 (diff), Ctrl+C (clipboard), F5/Ctrl+R (compare), Del (delete), Esc (stop/close)."""
         if event.key() == Qt.Key.Key_Space:
             selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
+            targets: list[tuple[int, str]] = []
             for row in selected_rows:
                 rel_item = self.table.item(row, 0)
                 if rel_item:
-                    rel_path = rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()
+                    targets.append((row, rel_item.data(Qt.ItemDataRole.UserRole) or rel_item.text()))
+            was_sorting = self.table.isSortingEnabled()
+            self.table.setSortingEnabled(False)
+            try:
+                for row, rel_path in targets:
                     item = self._find_diff(rel_path)
                     if item:
                         self._cycle_operation(item, row)
+            finally:
+                self.table.setSortingEnabled(was_sorting)
             return
         elif event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
             selected_rows = sorted({idx.row() for idx in self.table.selectedIndexes()})
@@ -1289,8 +1305,10 @@ class SyncDirsDialog(QDialog):
 
         # Diff / View actions
         diff_action = menu.addAction(tr("Compare by Content (Diff Viewer)") + " (F2)")
-        l_exists = first_diff and os.path.lexists(first_diff.left_path) and not first_diff.is_directory
-        r_exists = first_diff and os.path.lexists(first_diff.right_path) and not first_diff.is_directory
+        left_is_dir = bool(first_diff and getattr(first_diff, "left_is_dir", first_diff.is_directory))
+        right_is_dir = bool(first_diff and getattr(first_diff, "right_is_dir", first_diff.is_directory))
+        l_exists = bool(first_diff and os.path.lexists(first_diff.left_path) and not left_is_dir)
+        r_exists = bool(first_diff and os.path.lexists(first_diff.right_path) and not right_is_dir)
         diff_action.setEnabled(bool(l_exists and r_exists))
         diff_action.triggered.connect(lambda: self._open_diff_or_view(first_diff))
 
@@ -1320,7 +1338,7 @@ class SyncDirsDialog(QDialog):
                 if ri:
                     rp = ri.data(Qt.ItemDataRole.UserRole) or ri.text()
                     item = self._find_diff(rp)
-                    if item and item.operation != OP_EQUAL:
+                    if item and item.operation != OP_EQUAL and (op_code in self._allowed_ops_for_item(item) or op_code == OP_DELETE_BOTH):
                         new_item = item._replace(operation=op_code, user_overridden=True)
                         self._replace_diff(rp, new_item)
             self._apply_display_filter()
@@ -1670,17 +1688,24 @@ class SyncDirsDialog(QDialog):
             close_btn.setToolTip(tr("Close the directory synchronization dialog"))
 
         # Retranslate direction tooltip and status column in existing table rows
-        for row in range(self.table.rowCount()):
-            dir_item = self.table.item(row, 3)
-            if dir_item:
-                dir_item.setToolTip(tr("Double-click to change sync action"))
-            item_0 = self.table.item(row, 0)
-            if item_0:
-                rel_p = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
-                diff_match = self._find_diff(rel_p)
-                if diff_match:
-                    st_item = self.table.item(row, 6)
-                    if st_item:
-                        st_item.setText(self._detail_for_item(diff_match))
+        was_sorting = self.table.isSortingEnabled()
+        self.table.setSortingEnabled(False)
+        try:
+            for row in range(self.table.rowCount()):
+                dir_item = self.table.item(row, 3)
+                if dir_item:
+                    dir_item.setToolTip(tr("Double-click to change sync action"))
+                item_0 = self.table.item(row, 0)
+                if item_0:
+                    rel_p = item_0.data(Qt.ItemDataRole.UserRole) or item_0.text()
+                    diff_match = self._find_diff(rel_p)
+                    if diff_match:
+                        st_item = self.table.item(row, 6)
+                        if st_item:
+                            detail_text = self._detail_for_item(diff_match)
+                            st_item.setText(detail_text)
+                            st_item.setData(Qt.ItemDataRole.UserRole, detail_text)
+        finally:
+            self.table.setSortingEnabled(was_sorting)
 
         self._update_status_bar()

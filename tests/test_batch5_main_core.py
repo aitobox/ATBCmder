@@ -549,6 +549,19 @@ def test_p1_60_vfs_temp_upload_defer_and_external_cleanup(qtbot, tmp_path: Path)
     mock_driver = MagicMock()
     mock_driver.local_path.return_value = None
 
+    class _FakeTmp:
+        def __init__(self, path: str) -> None:
+            self.name = path
+
+        def close(self) -> None:
+            return None
+
+        def __enter__(self) -> "_FakeTmp":
+            return self
+
+        def __exit__(self, *args: object) -> bool:
+            return False
+
     with (
         patch("atbcmder.ui.main_window.VFSSessionCache") as mock_cache,
         patch("atbcmder.core.file_type_detector.is_viewer_supported", return_value=False),
@@ -557,7 +570,7 @@ def test_p1_60_vfs_temp_upload_defer_and_external_cleanup(qtbot, tmp_path: Path)
     ):
         mock_cache.get_session.return_value = None
         mock_cache.get_or_connect.return_value = mock_driver
-        with patch("tempfile.NamedTemporaryFile", return_value=SimpleNamespace(name=str(fail_tmp), close=lambda: None)):
+        with patch("tempfile.NamedTemporaryFile", return_value=_FakeTmp(str(fail_tmp))):
             window._open_vfs_file("vfs://sftp://host/app.bin")
         assert not fail_tmp.exists()
         assert str(fail_tmp) not in window._external_vfs_temps
@@ -570,7 +583,7 @@ def test_p1_60_vfs_temp_upload_defer_and_external_cleanup(qtbot, tmp_path: Path)
     ):
         mock_cache.get_session.return_value = None
         mock_cache.get_or_connect.return_value = mock_driver
-        with patch("tempfile.NamedTemporaryFile", return_value=SimpleNamespace(name=str(ok_tmp), close=lambda: None)):
+        with patch("tempfile.NamedTemporaryFile", return_value=_FakeTmp(str(ok_tmp))):
             window._open_vfs_file("vfs://sftp://host/app2.bin")
         assert ok_tmp.exists()
         assert str(ok_tmp) in window._external_vfs_temps

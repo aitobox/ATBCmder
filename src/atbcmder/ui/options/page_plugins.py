@@ -90,15 +90,27 @@ class PluginsPage(BaseOptionsPage):
         add_btn.setText(tr("Add..."))
         remove_btn.setText(tr("Remove"))
         config_btn.setText(tr("Configure..."))
+        not_supported_tip = tr("These options are not supported yet and have no effect.")
+        for btn in (add_btn, remove_btn, config_btn):
+            btn.setEnabled(False)
+            btn.setToolTip(not_supported_tip)
         return container
 
     def retranslate_ui(self) -> None:
         self._gen_group.setTitle(tr("General Plugin Settings"))
         self._filename_label.setText(tr("Filename style:"))
-        self._filename_combo.setItemText(0, tr("Absolute"))
-        self._filename_combo.setItemText(1, tr("Relative"))
-        self._wcx_view_combo.setItemText(0, tr("By plugin"))
-        self._wcx_view_combo.setItemText(1, tr("By archive format"))
+        self._filename_combo.blockSignals(True)
+        try:
+            self._filename_combo.setItemText(0, tr("Absolute"))
+            self._filename_combo.setItemText(1, tr("Relative"))
+        finally:
+            self._filename_combo.blockSignals(False)
+        self._wcx_view_combo.blockSignals(True)
+        try:
+            self._wcx_view_combo.setItemText(0, tr("By plugin"))
+            self._wcx_view_combo.setItemText(1, tr("By archive format"))
+        finally:
+            self._wcx_view_combo.blockSignals(False)
 
         self._relative_label.setText(tr("Path relative to:"))
         self._auto_tweak_check.setText(tr("Auto-tweak plugins on startup"))
@@ -107,10 +119,12 @@ class PluginsPage(BaseOptionsPage):
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-        self._filename_combo.setCurrentText(cfg.get("plugins", "filename_style", default="absolute"))
+        fn_idx = self._filename_combo.findData(cfg.get("plugins", "filename_style", default="absolute"))
+        self._filename_combo.setCurrentIndex(fn_idx if fn_idx >= 0 else 0)
         self._relative_edit.setCurrentText(cfg.get("plugins", "path_relative_to", default="%COMMANDER_PATH%"))
         self._auto_tweak_check.setChecked(cfg.get("plugins", "auto_tweak", default=False))
-        self._wcx_view_combo.setCurrentText(cfg.get("plugins", "wcx_config_view_mode", default="by_plugin"))
+        wcx_idx = self._wcx_view_combo.findData(cfg.get("plugins", "wcx_config_view_mode", default="by_plugin"))
+        self._wcx_view_combo.setCurrentIndex(wcx_idx if wcx_idx >= 0 else 0)
         self.mark_clean()
 
     def save_settings(self) -> None:

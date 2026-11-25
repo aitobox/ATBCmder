@@ -45,8 +45,8 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         # Fallback regex rules and formats
         self._fallback_rules: list[tuple[QRegularExpression, QTextCharFormat]] = []
         self._fallback_comment_format = QTextCharFormat()
-        self._comment_start_expression = QRegularExpression(r"/\*|\{")
-        self._comment_end_expression = QRegularExpression(r"\*/|\}")
+        self._comment_start_expression: QRegularExpression | None = QRegularExpression(r"/\*")
+        self._comment_end_expression: QRegularExpression | None = QRegularExpression(r"\*/")
 
         # Initialize default theme & styles
         self._setup_fallback_rules()
@@ -78,6 +78,7 @@ class PygmentsHighlighter(QSyntaxHighlighter):
         if not raw_name:
             self._lexer = None
             self._current_language = "text"
+            self._update_comment_delimiters()
             self.rehighlight()
             return
 
@@ -102,7 +103,24 @@ class PygmentsHighlighter(QSyntaxHighlighter):
             else:
                 self._current_language = raw_name.lower() if raw_name else "text"
 
+        self._update_comment_delimiters()
         self.rehighlight()
+
+    def _update_comment_delimiters(self) -> None:
+        """Select multi-line comment delimiters appropriate for the active language."""
+        lang = self._current_language.lower()
+        if lang in {"pas", "pp", "dpr", "lpr", "inc", "pascal", "delphi"}:
+            self._comment_start_expression = QRegularExpression(r"/\*|\{")
+            self._comment_end_expression = QRegularExpression(r"\*/|\}")
+        elif lang in {
+            "py", "python", "pyw", "json", "yaml", "yml", "toml",
+            "sh", "bash", "zsh", "shell", "ini", "cfg", "txt", "text", "md", "markdown",
+        }:
+            self._comment_start_expression = None
+            self._comment_end_expression = None
+        else:
+            self._comment_start_expression = QRegularExpression(r"/\*")
+            self._comment_end_expression = QRegularExpression(r"\*/")
 
     def set_theme(self, is_dark: bool) -> None:
         """Switch syntax color theme between light and dark modes.
@@ -291,6 +309,8 @@ class PygmentsHighlighter(QSyntaxHighlighter):
 
         # Multi-line comment block highlighting
         self.setCurrentBlockState(0)
+        if self._comment_start_expression is None or self._comment_end_expression is None:
+            return
         start_index = 0
         if self.previousBlockState() != 1:
             match = self._comment_start_expression.match(text)

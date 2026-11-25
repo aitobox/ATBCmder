@@ -392,6 +392,10 @@ class TutorialEngine(QObject):
             self._event_filter_installed = False
         if self.overlay:
             try:
+                self.overlay.close_native_highlight()
+            except Exception as exc:
+                logger.debug("Failed to close tutorial native highlight: %s", exc)
+            try:
                 self.overlay.card.cleanup()
             except Exception as exc:
                 logger.debug("Failed to clean up tutorial card: %s", exc)
@@ -525,6 +529,9 @@ class TutorialEngine(QObject):
             card.setMaximumHeight(16777215)
             card.adjustSize()
             max_h = max(max_h, card.sizeHint().height(), card.height())
+
+        if self.current_step is not None and 0 <= self.current_index < len(self._steps):
+            card.set_step_info(self.current_index + 1, len(self._steps), self.current_step)
 
         self._chapter_card_heights[chapter] = max_h
         return max_h

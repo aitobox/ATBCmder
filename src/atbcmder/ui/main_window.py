@@ -1772,7 +1772,11 @@ class MainWindow(
         _enable_context_shortcuts(menu)
 
         if exec_menu and pos is not None:
-            menu.exec(pos)
+            menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            try:
+                menu.exec(pos)
+            finally:
+                _safe_delete_later(menu)
         return menu
 
     def _wire_vfs_editor_temp_lifecycle(self, editor: EditorWindow, vfs_path: str, tmp_path: str) -> None:
@@ -2234,6 +2238,7 @@ class MainWindow(
         """Pop up a menu listing all tabs of the active panel for quick navigation."""
         panel = self.active_panel
         menu = QMenu(self)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         idx = panel.tab_widget.currentIndex()
         for i, tab in enumerate(panel.tabs):
             text = panel.tab_widget.tabText(i)
@@ -2244,9 +2249,12 @@ class MainWindow(
             if i == idx:
                 act.setCheckable(True)
                 act.setChecked(True)
-        result = menu.exec(self.mapToGlobal(QPoint(0, 0)))
-        if result is not None:
-            panel.tab_widget.setCurrentIndex(result.data())
+        try:
+            result = menu.exec(self.mapToGlobal(QPoint(0, 0)))
+            if result is not None:
+                panel.tab_widget.setCurrentIndex(result.data())
+        finally:
+            _safe_delete_later(menu)
 
 
     def cmd_View(self) -> None:
@@ -2688,18 +2696,25 @@ class MainWindow(
             return
 
         dlg = DiffViewerDialog(left_path, right_path, self)
-        dlg.exec()
+        try:
+            dlg.exec()
+        finally:
+            _safe_delete_later(dlg)
 
     def cmd_ShowCmdLineHistory(self) -> None:
         items = self._cmd_history.get_all()
         if not items:
             return
         menu = QMenu(self)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         for cmd in reversed(items[-20:]):
             act = menu.addAction(cmd)
             act.triggered.connect(lambda checked=False, c=cmd: (self.cmd_edit.setText(c), self.cmd_edit.setFocus()))
         global_pos = self.cmd_edit.mapToGlobal(QPoint(0, -menu.sizeHint().height()))
-        menu.exec(global_pos)
+        try:
+            menu.exec(global_pos)
+        finally:
+            _safe_delete_later(menu)
 
     def cmd_DirHotListWithConfig(self) -> None:
         """Show hotlist popup with a 'Configure...' entry at bottom."""
@@ -2708,6 +2723,7 @@ class MainWindow(
         if not panel:
             return
         menu = QMenu(self)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         bookmarks = self._cfg.get("bookmarks", default=[])
         if bookmarks:
             for path in bookmarks:
@@ -2716,7 +2732,10 @@ class MainWindow(
             menu.addSeparator()
         act_cfg = menu.addAction(tr("Configure Directory Hotlist..."))
         act_cfg.triggered.connect(self.cmd_WorkWithDirectoryHotlist)
-        menu.exec(panel.btn_hotlist.mapToGlobal(panel.btn_hotlist.rect().bottomLeft()))
+        try:
+            menu.exec(panel.btn_hotlist.mapToGlobal(panel.btn_hotlist.rect().bottomLeft()))
+        finally:
+            _safe_delete_later(menu)
 
     def cmd_AddNewSearch(self) -> None:
         """Open a new independent search dialog instance."""
@@ -3123,6 +3142,7 @@ class MainWindow(
     def _on_toolbar_context_menu(self, pos: QPoint) -> None:
         """Show context menu for main toolbar to quickly toggle components."""
         menu = QMenu(self.main_toolbar)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 
         act_status = menu.addAction(tr("Show System Status in Toolbar"))
         act_status.setCheckable(True)
@@ -3139,7 +3159,10 @@ class MainWindow(
         act_toggle_bar.setChecked(self.main_toolbar.isVisible())
         act_toggle_bar.triggered.connect(self.cmd_VisButtonbar)
 
-        menu.exec(self.main_toolbar.mapToGlobal(pos))
+        try:
+            menu.exec(self.main_toolbar.mapToGlobal(pos))
+        finally:
+            _safe_delete_later(menu)
 
     def _should_quit_after_close(self) -> bool:
         """Preserve non-exiting/test window closes on the shared QApplication."""

@@ -24,6 +24,7 @@ class OperationsPage(BaseOptionsPage):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
+        self._loading = False
         self._build_ui()
         self.load_settings()
 
@@ -122,7 +123,33 @@ class OperationsPage(BaseOptionsPage):
         layout.addWidget(self._buffer_group)
         layout.addStretch()
 
+        for combo in (
+            self._file_exists_combo,
+            self._dir_exists_combo,
+            self._attr_combo,
+            self._verify_algo_combo,
+        ):
+            combo.currentIndexChanged.connect(self._on_control_changed)
+        for check in (
+            self._check_free_space_check,
+            self._reserve_space_check,
+            self._follow_links_check,
+            self._correct_links_check,
+            self._copy_attributes_check,
+            self._drop_readonly_check,
+            self._copy_datetime_check,
+            self._copy_ownership_check,
+            self._exclude_empty_check,
+            self._verify_check,
+        ):
+            check.stateChanged.connect(self._on_control_changed)
+        self._buffer_spin.valueChanged.connect(self._on_control_changed)
+
         self.retranslate_ui()
+
+    def _on_control_changed(self, *_args) -> None:
+        if not self._loading:
+            self.mark_dirty()
 
     def retranslate_ui(self) -> None:
         self._conflict_group.setTitle(tr("Conflict Resolution"))
@@ -161,61 +188,60 @@ class OperationsPage(BaseOptionsPage):
         self._buffer_group.setTitle(tr("Copy Buffer"))
         self._buffer_label.setText(tr("Buffer size (bytes):"))
 
+    def _apply_values(self, getter) -> None:
+        """Populate all 15 widgets from *getter(key, default)* without firing dirty signals."""
+        self._loading = True
+        try:
+            file_modes = [ConflictMode.ASK, ConflictMode.OVERWRITE, ConflictMode.SKIP,
+                          ConflictMode.OVERWRITE_OLDER, ConflictMode.RENAME_COPIED,
+                          ConflictMode.AUTO_RENAME_TARGET]
+            val = getter("conflict_file", ConflictMode.ASK)
+            if val in file_modes:
+                self._file_exists_combo.setCurrentIndex(file_modes.index(val))
+
+            dir_modes = [ConflictMode.ASK, ConflictMode.OVERWRITE, ConflictMode.SKIP, ConflictMode.MERGE]
+            val = getter("conflict_dir", ConflictMode.ASK)
+            if val in dir_modes:
+                self._dir_exists_combo.setCurrentIndex(dir_modes.index(val))
+
+            attr_modes = [ConflictMode.ASK, ConflictMode.SKIP_ATTR]
+            val = getter("conflict_attr", ConflictMode.ASK)
+            if val in attr_modes:
+                self._attr_combo.setCurrentIndex(attr_modes.index(val))
+
+            self._check_free_space_check.setChecked(bool(getter("check_free_space", True)))
+            self._reserve_space_check.setChecked(bool(getter("reserve_space", True)))
+
+            fl = getter("follow_links", True)
+            from PySide6.QtCore import Qt
+            if fl == "default" or fl is None:
+                self._follow_links_check.setCheckState(Qt.CheckState.PartiallyChecked)
+            elif fl:
+                self._follow_links_check.setCheckState(Qt.CheckState.Checked)
+            else:
+                self._follow_links_check.setCheckState(Qt.CheckState.Unchecked)
+
+            self._correct_links_check.setChecked(bool(getter("correct_links", False)))
+            self._copy_attributes_check.setChecked(bool(getter("copy_attributes", True)))
+            self._drop_readonly_check.setChecked(bool(getter("drop_readonly", False)))
+            self._copy_datetime_check.setChecked(bool(getter("copy_date_time", True)))
+            self._copy_ownership_check.setChecked(bool(getter("copy_ownership", False)))
+
+            self._exclude_empty_check.setChecked(bool(getter("exclude_empty_dirs", True)))
+            self._verify_check.setChecked(bool(getter("verify", False)))
+            algo_map = {"sha256": "SHA-256", "md5": "MD5", "sha1": "SHA-1", "crc32": "CRC32"}
+            self._verify_algo_combo.setCurrentText(
+                algo_map.get(getter("verify_algorithm", "sha256"), "SHA-256")
+            )
+
+            self._buffer_spin.setValue(int(getter("copy_buffer_size", 524288)))
+        finally:
+            self._loading = False
+
     def load_settings(self) -> None:
         from atbcmder.core.config import Config
         cfg = Config()
-
-        def _get(key, default):
-            return cfg.get("operations", key, default=default)
-
-        # Conflict modes
-        file_modes = [ConflictMode.ASK, ConflictMode.OVERWRITE, ConflictMode.SKIP,
-                      ConflictMode.OVERWRITE_OLDER, ConflictMode.RENAME_COPIED,
-                      ConflictMode.AUTO_RENAME_TARGET]
-        val = _get("conflict_file", ConflictMode.ASK)
-        if val in file_modes:
-            self._file_exists_combo.setCurrentIndex(file_modes.index(val))
-
-        dir_modes = [ConflictMode.ASK, ConflictMode.OVERWRITE, ConflictMode.SKIP, ConflictMode.MERGE]
-        val = _get("conflict_dir", ConflictMode.ASK)
-        if val in dir_modes:
-            self._dir_exists_combo.setCurrentIndex(dir_modes.index(val))
-
-        attr_modes = [ConflictMode.ASK, ConflictMode.SKIP_ATTR]
-        val = _get("conflict_attr", ConflictMode.ASK)
-        if val in attr_modes:
-            self._attr_combo.setCurrentIndex(attr_modes.index(val))
-
-        # Attributes
-        self._check_free_space_check.setChecked(bool(_get("check_free_space", True)))
-        self._reserve_space_check.setChecked(bool(_get("reserve_space", True)))
-
-        fl = _get("follow_links", True)
-        from PySide6.QtCore import Qt
-        if fl == "default" or fl is None:
-            self._follow_links_check.setCheckState(Qt.CheckState.PartiallyChecked)
-        elif fl:
-            self._follow_links_check.setCheckState(Qt.CheckState.Checked)
-        else:
-            self._follow_links_check.setCheckState(Qt.CheckState.Unchecked)
-
-        self._correct_links_check.setChecked(bool(_get("correct_links", False)))
-        self._copy_attributes_check.setChecked(bool(_get("copy_attributes", True)))
-        self._drop_readonly_check.setChecked(bool(_get("drop_readonly", False)))
-        self._copy_datetime_check.setChecked(bool(_get("copy_date_time", True)))
-        self._copy_ownership_check.setChecked(bool(_get("copy_ownership", False)))
-
-        # Filter & verify
-        self._exclude_empty_check.setChecked(bool(_get("exclude_empty_dirs", True)))
-        self._verify_check.setChecked(bool(_get("verify", False)))
-        algo_map = {"sha256": "SHA-256", "md5": "MD5", "sha1": "SHA-1", "crc32": "CRC32"}
-        self._verify_algo_combo.setCurrentText(
-            algo_map.get(_get("verify_algorithm", "sha256"), "SHA-256")
-        )
-
-        # Buffer
-        self._buffer_spin.setValue(int(_get("copy_buffer_size", 524288)))
-
+        self._apply_values(lambda key, default: cfg.get("operations", key, default=default))
         self.mark_clean()
 
     def save_settings(self) -> None:
@@ -258,4 +284,7 @@ class OperationsPage(BaseOptionsPage):
         self.mark_clean()
 
     def reset_defaults(self) -> None:
-        self.load_settings()
+        from atbcmder.core.config import _DEFAULTS
+        defaults = _DEFAULTS.get("operations", {})
+        self._apply_values(lambda key, fallback: defaults.get(key, fallback))
+        self.mark_dirty()

@@ -12,6 +12,7 @@ from shiboken6 import isValid as shiboken_is_valid
 
 from ..core.config import Config
 from ..core.theme_manager import ThemeManager
+from ..utils.qt_utils import safe_disconnect
 from .icons import get_symbol_icon
 from .typography import font_for
 
@@ -80,10 +81,7 @@ class EmptyStateWidget(QWidget):
             if not connected["active"]:
                 return
             connected["active"] = False
-            try:
-                ThemeManager.instance().theme_changed.disconnect(_on_theme)
-            except (RuntimeError, TypeError):
-                pass
+            safe_disconnect(ThemeManager.instance().theme_changed, _on_theme)
 
         self._theme_slot = _on_theme
         self._disconnect_theme = _disconnect_theme

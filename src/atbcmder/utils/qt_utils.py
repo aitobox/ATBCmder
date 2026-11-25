@@ -84,6 +84,8 @@ def delete_thread_when_finished(thread: QThread | None) -> None:
     """
     if thread is None or sys.is_finalizing() or shiboken6 is None:
         return
+    if not isinstance(thread, QObject):
+        return
     try:
         if not shiboken6.isValid(thread):
             return

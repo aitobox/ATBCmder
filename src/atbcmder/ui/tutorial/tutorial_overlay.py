@@ -25,6 +25,7 @@ from PySide6.QtGui import (
     QShowEvent,
 )
 from PySide6.QtWidgets import QApplication, QWidget
+import shiboken6
 
 from atbcmder.ui.tutorial.tutorial_card import TutorialCard
 
@@ -456,6 +457,16 @@ class TutorialOverlay(QWidget):
         padded_rect = self.target_rect.adjusted(-pad, -pad, pad, pad)
         return padded_rect.contains(pos)
 
+    def close_native_highlight(self) -> None:
+        """Close and discard the unparented NativeMenuHighlight overlay if open."""
+        if self._native_highlight is not None:
+            try:
+                self._native_highlight.close()
+                self._native_highlight.deleteLater()
+            except Exception as exc:
+                logger.debug("Failed to close native menu highlight: %s", exc)
+            self._native_highlight = None
+
     def _forward_mouse_event(self, event: QMouseEvent) -> None:
         """Forward mouse event to underlying widget beneath the spotlight cutout."""
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
@@ -466,7 +477,10 @@ class TutorialOverlay(QWidget):
                 event.type() == QEvent.Type.MouseButtonRelease
                 and self._pressed_target_widget is not None
             ):
-                target = self._pressed_target_widget
+                if shiboken6.isValid(self._pressed_target_widget):
+                    target = self._pressed_target_widget
+                else:
+                    self._pressed_target_widget = None
 
             if target is None:
                 target = QApplication.widgetAt(pt_global)

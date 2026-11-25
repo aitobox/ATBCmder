@@ -20,6 +20,19 @@ class MenusMixin:
     """Menu bar construction, menu shortcut sync, the favorites menu and open-with helpers. Mixed into ``MainWindow``."""
 
     def _init_menu(self) -> None:
+        for old_act in getattr(self, "_owned_menu_actions", ()):
+            try:
+                old_act.deleteLater()
+            except RuntimeError:
+                pass
+        for old_menu in getattr(self, "_owned_menu_menus", ()):
+            try:
+                old_menu.deleteLater()
+            except RuntimeError:
+                pass
+        self._owned_menu_actions = []
+        self._owned_menu_menus = []
+
         menubar = self.menuBar()
 
         import sys
@@ -839,6 +852,30 @@ class MenusMixin:
         for m in all_menus:
             if m:
                 m.setToolTipsVisible(True)
+
+        # Reparent QActions to their owning QMenu so retranslate_ui() never
+        # leaves ~90 orphaned QActions attached directly to MainWindow.
+        from PySide6.QtWidgets import QMenu
+
+        seen_menus: set[int] = set()
+
+        def _collect_menu_tree(menu_obj: QMenu) -> None:
+            mid = id(menu_obj)
+            if mid in seen_menus:
+                return
+            seen_menus.add(mid)
+            self._owned_menu_menus.append(menu_obj)
+            for act in menu_obj.actions():
+                if act.parent() is self:
+                    act.setParent(menu_obj)
+                self._owned_menu_actions.append(act)
+                sub = act.menu()
+                if sub is not None:
+                    _collect_menu_tree(sub)
+
+        for child_menu in menubar.findChildren(QMenu):
+            if child_menu.parent() is menubar:
+                _collect_menu_tree(child_menu)
 
     def _on_hotkeys_changed(self) -> None:
         self._sync_menu_shortcuts()

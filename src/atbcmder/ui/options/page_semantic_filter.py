@@ -21,7 +21,11 @@ from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.llm_config import LlmConfig
 from atbcmder.core.semantic_filter import AIProviderSettings, SemanticAIClient
 from atbcmder.ui.options.base_page import BaseOptionsPage
-from atbcmder.utils.qt_utils import delete_thread_when_finished, retire_cancelled_thread
+from atbcmder.utils.qt_utils import (
+    delete_thread_when_finished,
+    retire_cancelled_thread,
+    safe_disconnect,
+)
 
 
 _PROVIDER_DEFAULTS = {
@@ -108,10 +112,7 @@ def _retire_provider_workers(workers: set[_ProviderTestWorker]) -> None:
             getattr(worker, "finished", None),
         ):
             if sig is not None:
-                try:
-                    sig.disconnect()
-                except (RuntimeError, TypeError):
-                    pass
+                safe_disconnect(sig)
         if isinstance(worker, QThread):
             worker.requestInterruption()
             retire_cancelled_thread(worker, 200)

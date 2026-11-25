@@ -69,9 +69,12 @@ class PanelCommandsMixin:
             target.drive_combo.showPopup()
 
     def cmd_ChangeDir(self, target_path: str) -> None:
-        path = expand_path(target_path)
-        if not os.path.isabs(path) and self.active_panel and self.active_panel.current_model():
-            path = os.path.abspath(os.path.join(self.active_panel.current_model().current_path, path))
+        if "://" in target_path or target_path.startswith("vfs://"):
+            path = target_path
+        else:
+            path = expand_path(target_path)
+            if not os.path.isabs(path) and self.active_panel and self.active_panel.current_model():
+                path = os.path.abspath(os.path.join(self.active_panel.current_model().current_path, path))
         if self.active_panel and self.active_panel.current_model():
             self.active_panel.current_model().navigate_to(path)
 
@@ -368,24 +371,14 @@ class PanelCommandsMixin:
         panel = self.active_panel
         idx = panel.tab_widget.currentIndex()
         if idx > 0:
-            tab = panel.tabs.pop(idx)
-            panel.tabs.insert(idx - 1, tab)
-            text = panel.tab_widget.tabText(idx)
-            widget = panel.tab_widget.widget(idx)
-            panel.tab_widget.removeTab(idx)
-            panel.tab_widget.insertTab(idx - 1, widget, text)
+            panel.tab_widget.tabBar().moveTab(idx, idx - 1)
             panel.tab_widget.setCurrentIndex(idx - 1)
 
     def cmd_MoveTabRight(self) -> None:
         panel = self.active_panel
         idx = panel.tab_widget.currentIndex()
         if idx >= 0 and idx < panel.tab_widget.count() - 1:
-            tab = panel.tabs.pop(idx)
-            panel.tabs.insert(idx + 1, tab)
-            text = panel.tab_widget.tabText(idx)
-            widget = panel.tab_widget.widget(idx)
-            panel.tab_widget.removeTab(idx)
-            panel.tab_widget.insertTab(idx + 1, widget, text)
+            panel.tab_widget.tabBar().moveTab(idx, idx + 1)
             panel.tab_widget.setCurrentIndex(idx + 1)
 
     def cmd_RenameTab(self) -> None:

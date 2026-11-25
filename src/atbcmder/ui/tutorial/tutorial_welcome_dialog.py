@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import on_language_changed, tr
 from atbcmder.ui.utils import get_app_icon
+from atbcmder.utils.qt_utils import safe_disconnect
 
 logger = logging.getLogger(__name__)
 
@@ -359,7 +360,7 @@ class TutorialWelcomeDialog(QDialog):
         try:
             from atbcmder.core.theme_manager import ThemeManager
 
-            ThemeManager.instance().theme_changed.disconnect(self._apply_theme_style)
+            safe_disconnect(ThemeManager.instance().theme_changed, self._apply_theme_style)
         except Exception as exc:
             logger.debug("Failed to disconnect ThemeManager.theme_changed: %s", exc)
 

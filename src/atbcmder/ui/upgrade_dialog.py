@@ -161,7 +161,7 @@ class CheckUpdateDialog(QDialog):
         super().reject()
 
     def done(self, result: int) -> None:
-        self._closed = True
+        self._release_worker()
         super().done(result)
 
     def _release_worker(self) -> None:
@@ -343,6 +343,7 @@ class DownloadProgressDialog(QDialog):
             installed: ``True`` if the app was replaced, ``False`` if the image
                        was only opened for manual installation.
         """
+        self._finish_install()
         if installed:
             QMessageBox.information(
                 self.parent(),
@@ -355,7 +356,6 @@ class DownloadProgressDialog(QDialog):
                 tr("Manual Installation Required"),
                 tr("The update has been opened. Please complete the installation manually."),
             )
-        self._finish_install()
         self.accept()
 
     def on_install_error(self, msg: str) -> None:
@@ -364,18 +364,19 @@ class DownloadProgressDialog(QDialog):
         Args:
             msg: Human-readable error description from :class:`InstallWorker`.
         """
+        self._finish_install()
         detail = msg
         if self.dest_path and os.path.exists(self.dest_path):
             detail += "\n\n" + safe_tr("The downloaded file was kept at: %s", self.dest_path)
         QMessageBox.critical(self.parent(), tr("Install Error"), detail)
-        self._finish_install()
         self.reject()
 
     def _finish_install(self) -> None:
-        """Clear the busy flag and let the worker thread exit (keep its reference)."""
+        """Clear the busy flag and retire the finished install thread asynchronously."""
         self._installing = False
-        if self.install_worker is not None:
-            self.install_worker.wait(5000)
+        worker, self.install_worker = self.install_worker, None
+        if worker is not None:
+            delete_thread_when_finished(worker)
 
     def reject(self) -> None:
         """Cancel the download on Cancel, ``Esc`` or window close; never interrupt installation."""
@@ -385,7 +386,7 @@ class DownloadProgressDialog(QDialog):
         super().reject()
 
     def done(self, result: int) -> None:
-        self._closed = True
+        self._release_worker()
         super().done(result)
 
     def _release_worker(self) -> None:

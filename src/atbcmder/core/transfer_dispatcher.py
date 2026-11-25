@@ -17,6 +17,8 @@ from atbcmder.utils.qt_utils import safe_qthread_cleanup
 from atbcmder.worker.ipc_protocol import serialize_ipc_message, deserialize_ipc_message, IPCMessageType
 
 LARGE_FILE_THRESHOLD_BYTES = 100 * 1024 * 1024  # 100 MB
+# Seconds a cancelled child may take to stop on its own before it is terminated.
+CANCEL_GRACE_SECONDS = 3.0
 
 def should_use_process_worker(
     sources: list[str],
@@ -56,6 +58,9 @@ class ProcessTransferWorker(QThread):
         self.process: subprocess.Popen | None = None
         self._stdin_closed = False
         self._stdin_lock = threading.Lock()
+        # Terminates a child that ignores "cancel" (e.g. stuck in blocked I/O).
+        # Set before validation: __del__ -> _cleanup_process reads it.
+        self._cancel_watchdog: threading.Timer | None = None
         validate_rename_to(rename_to)
         self.sources = sources
         self.dest_dir = dest_dir
@@ -67,6 +72,8 @@ class ProcessTransferWorker(QThread):
         self._cancelled = False
         # The child expects "start" as its first command; cancel is sent only after it.
         self._start_sent = False
+        # Set by pause(); re-sent right after "start" if it arrived earlier.
+        self._paused = False
 
         self._last_emit_time = 0.0
 
@@ -85,6 +92,10 @@ class ProcessTransferWorker(QThread):
 
     def _cleanup_process(self) -> None:
         """Terminate the child process and reap it, idempotently."""
+        with self._stdin_lock:
+            watchdog, self._cancel_watchdog = self._cancel_watchdog, None
+        if watchdog is not None:
+            watchdog.cancel()
         with self._stdin_lock:
             proc = self.process
             if proc is None:
@@ -220,6 +231,8 @@ class ProcessTransferWorker(QThread):
                     pass
             if self._cancelled and self._start_sent:  # cancel() ran before "start" went out
                 self._write_command_locked({"cmd": "cancel"})
+            elif self._paused and self._start_sent:  # pause() ran before "start" went out
+                self._write_command_locked({"cmd": "pause"})
 
         finished_emitted = False
         start_time = time.time()
@@ -271,7 +284,9 @@ class ProcessTransferWorker(QThread):
                 self.finished.emit(False, str(e))
                 break
 
-        if not finished_emitted:
+        if not finished_emitted and self._cancelled:
+            self.finished.emit(False, "Cancelled")
+        elif not finished_emitted:
             err_msg = ""
             if stderr_thread is not None:
                 stderr_thread.join(timeout=5)
@@ -283,6 +298,31 @@ class ProcessTransferWorker(QThread):
             self._cancelled = True
             if self._start_sent:
                 self._write_command_locked({"cmd": "cancel"})
+            proc = self.process
+            if proc is not None and proc.poll() is None and self._cancel_watchdog is None:
+                # The child normally stops on "cancel"; if it is blocked in I/O it
+                # never reads the command, so terminate it after a grace period.
+                self._cancel_watchdog = threading.Timer(
+                    CANCEL_GRACE_SECONDS, self._terminate_after_cancel, args=(proc,),
+                )
+                self._cancel_watchdog.daemon = True
+                self._cancel_watchdog.start()
+
+    @staticmethod
+    def _terminate_after_cancel(proc: subprocess.Popen) -> None:
+        """Watchdog: stop a cancelled child that did not exit on its own."""
+        if proc.poll() is not None:
+            return
+        try:
+            proc.terminate()
+            proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        except OSError:
+            pass
 
     def _write_command_locked(self, payload: dict) -> None:
         """Write one IPC command while ``self._stdin_lock`` is held."""
@@ -300,10 +340,16 @@ class ProcessTransferWorker(QThread):
             self._write_command_locked(payload)
 
     def pause(self) -> None:
-        self._send_command({"cmd": "pause"})
+        with self._stdin_lock:
+            self._paused = True
+            if self._start_sent:
+                self._write_command_locked({"cmd": "pause"})
 
     def resume(self) -> None:
-        self._send_command({"cmd": "resume"})
+        with self._stdin_lock:
+            self._paused = False
+            if self._start_sent:
+                self._write_command_locked({"cmd": "resume"})
 
     def resolve_conflict(self, resolution: str) -> None:
         self._send_command({"cmd": "resolve_conflict", "resolution": resolution})

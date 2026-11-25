@@ -932,7 +932,7 @@ class CopyMoveWorker(BaseTransferWorker):
     def run(self) -> None:
         finished_emitted = False
         try:
-            self._paused = False
+            # _paused is not reset: a pause requested before start must hold.
             self._bytes_copied = 0
             self._files_copied = 0
             self._total_paused_time = 0.0

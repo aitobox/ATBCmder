@@ -97,7 +97,7 @@ _Last verified against the source tree on 2026-11-24 (Batch 6). The `## Status` 
 ### 🟡 Partial
 | Task | Gap |
 |------|-----|
-| 04 command system | 579 `cm_*` commands registered, 268 bound to handlers, 311 still stubs (count with `get_registry()._commands` after building `MainWindow`). |
+| 04 command system | 579 `cm_*` commands registered, 340 bound to handlers, 239 still stubs (count with `get_registry()._commands` after building `MainWindow`). Legacy DC alias IDs map to existing handlers in `ui/command_aliases.py`; stubs stay registered for config compatibility but are hidden from the Hotkeys/Toolbar pickers and report "not yet implemented" via `CommandRegistry.stub_executed` (#251). |
 | 05 Lua scripting | Engine exists in `scripting/`; no UI entry point (`cm_ScriptManager` is a stub) and the sandbox/timeout need hardening (#207). |
 | 15 custom columns | `core/column_manager.py` exists; user-configurable column visibility and order is epic #214. |
 | 18 path autocomplete | Command line has semantic completion; the path bar has no path completion yet. |

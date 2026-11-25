@@ -15826,3 +15826,35 @@ msgstr "%s er endnu ikke implementeret."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Ny mappe"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "Låste faneblade, der blev holdt åbne: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "'%s' er allerede på listen over foretrukne mapper."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "'%s' er føjet til listen over foretrukne mapper."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Faneblade med søgeresultater kan ikke kopieres til det andet panel."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Faneblade med søgeresultater kan ikke dubleres."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Faneblade med søgeresultater kan ikke flyttes til det andet panel."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "Det sidste faneblad i et panel kan ikke flyttes."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Denne placering kan ikke føjes til listen over foretrukne mapper."

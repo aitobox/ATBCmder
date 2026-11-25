@@ -15266,3 +15266,35 @@ msgstr "%s 尚未實作。"
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 新建資料夾"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "已保留 %d 個鎖定的分頁。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "「%s」已在路徑收藏夾中。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "已將「%s」加入路徑收藏夾。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "搜尋結果分頁無法複製到另一側面板。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "搜尋結果分頁無法複製。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "搜尋結果分頁無法移動到另一側面板。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "面板中的最後一個分頁無法移動。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "此位置無法加入路徑收藏夾。"

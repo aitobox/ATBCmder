@@ -958,7 +958,7 @@ msgstr "ターゲットパネルをホットリスト項目に追加"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "ディレクトリホットリストに追加"
+msgstr "ディレクトリ・ホットリストに追加"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -2554,7 +2554,7 @@ msgstr "カスタム列の設定"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "ディレクトリホットリストの設定"
+msgstr "ディレクトリ・ホットリストの設定"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
@@ -2682,7 +2682,7 @@ msgid ""
 msgstr "外観、キーボードショートカット、ファイルの関連付け、プラグイン拡張を設定します。"
 
 msgid "Configure directory hotlist"
-msgstr "ディレクトリホットリストの設定"
+msgstr "ディレクトリ・ホットリストの設定"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -3852,7 +3852,7 @@ msgstr "ディレクトリ・ホットリスト"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "ディレクトリホットリスト (ドラッグ＆ドロップで並べ替え)"
+msgstr "ディレクトリ・ホットリスト (ドラッグ＆ドロップで並べ替え)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -3885,7 +3885,7 @@ msgstr "ディレクトリ同期で現在サポートされているのはロー
 
 #: src/atbcmder/core/commands/dummy_i18n.py:65
 msgid "DirectoryHotlist"
-msgstr "ディレクトリホットリスト"
+msgstr "ディレクトリ・ホットリスト"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:66
 msgid "DirectoryHotlistAdd"
@@ -9565,7 +9565,7 @@ msgstr "透かしを削除"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "無関係なディレクトリホットリストを削除する"
+msgstr "無関係なディレクトリ・ホットリストを削除する"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -11126,7 +11126,7 @@ msgstr "ディレクトリ履歴を表示"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "ディレクトリホットリストを表示"
+msgstr "ディレクトリ・ホットリストを表示"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11337,7 +11337,7 @@ msgstr "ディレクトリ履歴を表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "ディレクトリホットリストを表示"
+msgstr "ディレクトリ・ホットリストを表示"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -11681,7 +11681,7 @@ msgstr "降順で並べ替え"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "ディレクトリホットリストのソート"
+msgstr "ディレクトリ・ホットリストのソート"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -15425,3 +15425,35 @@ msgstr "%s はまだ実装されていません。"
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 新規フォルダー"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "ロックされたタブ %d 個は閉じずに残しました。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "「%s」はすでにディレクトリ・ホットリストに登録されています。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "「%s」をディレクトリ・ホットリストに追加しました。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "検索結果タブは反対側のパネルにコピーできません。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "検索結果タブは複製できません。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "検索結果タブは反対側のパネルに移動できません。"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "パネルの最後のタブは移動できません。"
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "この場所はディレクトリ・ホットリストに追加できません。"

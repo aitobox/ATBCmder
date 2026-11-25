@@ -681,7 +681,9 @@ class HotkeysPage(QWidget):
             
         from atbcmder.core.cmd_registry import get_registry
         reg = get_registry()
-        all_cmds = sorted(reg.list_all())
+        # Hide unimplemented stubs so users cannot bind a silent no-op, but keep
+        # any command the current/imported keymap already references (#251).
+        all_cmds = reg.list_pickable(keep=cmd_to_keys.keys())
         
         for row, cmd in enumerate(all_cmds):
             self.table.insertRow(row)

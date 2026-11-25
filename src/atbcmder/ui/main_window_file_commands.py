@@ -561,6 +561,41 @@ class FileCommandsMixin:
     def cmd_Minimize(self) -> None:
         self.showMinimized()
 
+    def cmd_MinimizeWindow(self) -> None:
+        """Minimize the main window (legacy alias of ``cm_Minimize``)."""
+        self.showMinimized()
+
+    def cmd_MaximizeWindow(self) -> None:
+        """Maximize the main window, bringing it back first if it was minimized or hidden."""
+        if self.isMinimized() or not self.isVisible():
+            self.showNormal()
+        self.showMaximized()
+        self.raise_()
+        self.activateWindow()
+
+    def cmd_RestoreWindow(self) -> None:
+        """Restore the main window to its normal (non-maximized, non-minimized) size."""
+        if self.isFullScreen() or self.isMaximized() or self.isMinimized() or not self.isVisible():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def cmd_AddDirToHotlist(self) -> None:
+        """Add the active panel's current directory to the directory hotlist."""
+        from atbcmder.core.hotlist_config import HotlistConfig
+        from .hotlist_popup import add_path_to_hotlist
+
+        panel = getattr(self, "active_panel", None)
+        model = panel.current_model() if panel else None
+        path = model.current_path if model else ""
+        if not path or path.startswith("search://"):
+            self.statusBar().showMessage(tr("This location cannot be added to the directory hotlist."), 4000)
+            return
+        if add_path_to_hotlist(HotlistConfig(), path):
+            self.statusBar().showMessage(safe_tr("Added '%s' to the directory hotlist.", path), 4000)
+        else:
+            self.statusBar().showMessage(safe_tr("'%s' is already in the directory hotlist.", path), 4000)
+
     @stub_command
     def cmd_ContextMenu(self) -> None:
         pass

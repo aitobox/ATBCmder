@@ -12984,3 +12984,35 @@ msgstr "لم يتم تنفيذ %s بعد."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 مجلد جديد"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "تم الإبقاء على علامات التبويب المقفلة مفتوحة: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "‏«%s» موجود بالفعل في قائمة المجلدات المفضلة."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "تمت إضافة «%s» إلى قائمة المجلدات المفضلة."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "لا يمكن نسخ علامات تبويب نتائج البحث إلى اللوحة الأخرى."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "لا يمكن تكرار علامات تبويب نتائج البحث."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "لا يمكن نقل علامات تبويب نتائج البحث إلى اللوحة الأخرى."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "لا يمكن نقل علامة التبويب الأخيرة في اللوحة."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "لا يمكن إضافة هذا الموقع إلى قائمة المجلدات المفضلة."

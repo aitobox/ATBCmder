@@ -15412,3 +15412,35 @@ msgstr "%s 기능은 아직 구현되지 않았습니다."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 새 폴더"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "잠긴 탭 %d개는 닫지 않고 유지했습니다."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "'%s'은(는) 이미 자주 찾는 디렉터리 목록에 있습니다."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "'%s'을(를) 자주 찾는 디렉터리 목록에 추가했습니다."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "검색 결과 탭은 반대쪽 패널로 복사할 수 없습니다."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "검색 결과 탭은 복제할 수 없습니다."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "검색 결과 탭은 반대쪽 패널로 이동할 수 없습니다."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "패널의 마지막 탭은 이동할 수 없습니다."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "이 위치는 자주 찾는 디렉터리 목록에 추가할 수 없습니다."

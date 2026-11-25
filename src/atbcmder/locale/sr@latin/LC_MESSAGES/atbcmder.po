@@ -15864,3 +15864,35 @@ msgstr "%s još nije implementirano."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Nova fascikla"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "Zaključane kartice ostavljene otvorene: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "„%s“ je već na listi omiljenih direktorijuma."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "„%s“ je dodat na listu omiljenih direktorijuma."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Kartice sa rezultatima pretrage ne mogu da se kopiraju na drugi panel."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Kartice sa rezultatima pretrage ne mogu da se udvostruče."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Kartice sa rezultatima pretrage ne mogu da se premeste na drugi panel."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "Poslednja kartica panela ne može da se premesti."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Ova lokacija ne može da se doda na listu omiljenih direktorijuma."

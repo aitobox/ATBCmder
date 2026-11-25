@@ -11,7 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox, QInputDialog
 
 from ..core.cmd_registry import stub_command
-from ..core.i18n import tr
+from ..core.i18n import safe_tr, tr
 from ..utils.path_utils import expand_path, real_home
 from .image_viewer import is_image_file
 from .main_window_support import _sort_model_once
@@ -411,6 +411,126 @@ class PanelCommandsMixin:
         if source and dest:
             for tab in source.tabs:
                 dest.add_tab(tab.model.current_path)
+
+    # ------------------------------------------------------------------
+    # Tab helpers (issue #251)
+    # ------------------------------------------------------------------
+
+    def _show_tab_notice(self, message: str) -> None:
+        """Show a short status-bar notice for a tab command that could not run."""
+        try:
+            self.statusBar().showMessage(message, 4000)
+        except (AttributeError, RuntimeError):
+            pass
+
+    @staticmethod
+    def _tab_path(tab: object) -> str:
+        """Path of *tab*, falling back to the path it was opened with while still loading."""
+        model = getattr(tab, "model", None)
+        path = getattr(model, "current_path", "") if model else ""
+        return path or getattr(tab, "initial_path", "") or ""
+
+    @classmethod
+    def _is_transferable_tab(cls, tab: object) -> bool:
+        """Search-result tabs hold in-memory results that cannot be re-opened by path."""
+        path = cls._tab_path(tab)
+        return bool(path) and not path.startswith("search://")
+
+    def _transferable_tab_state(self, tab: object) -> object:
+        state = tab.collect_tab_state()
+        if not state.path:
+            state.path = self._tab_path(tab)
+        return state
+
+    def cmd_CloseOtherTabs(self) -> None:
+        """Close every unlocked tab of the active panel except the current one.
+
+        Locked tabs are kept (they are pinned on purpose); the user is told how
+        many were left open.
+        """
+        panel = self.active_panel
+        if panel is None or len(panel.tabs) <= 1:
+            return
+        current = panel.current_tab()
+        targets = [t for t in panel.tabs if t is not current]
+        locked = [t for t in targets if getattr(t, "lock_mode", "normal") != "normal"]
+        for tab in targets:
+            if tab in locked or tab not in panel.tabs:
+                continue
+            panel.close_tab(panel.tabs.index(tab), skip_confirm=True)
+        if current in panel.tabs:
+            panel.tab_widget.setCurrentIndex(panel.tabs.index(current))
+        if locked:
+            self._show_tab_notice(
+                safe_tr("%d locked tab(s) were kept open.", len(locked))
+            )
+
+    def cmd_CopyTabToOtherPanel(self) -> None:
+        """Open the active tab (path, view, sort and lock options) in the opposite panel."""
+        source = self.active_panel
+        dest = self._opposite_panel()
+        tab = source.current_tab() if source else None
+        if tab is None or dest is None:
+            return
+        if not self._is_transferable_tab(tab):
+            self._show_tab_notice(tr("Search result tabs cannot be copied to the other panel."))
+            return
+        state = self._transferable_tab_state(tab)
+        dest.add_tab(state.path, tab_state=state)
+
+    def cmd_MoveTabToOtherPanel(self) -> None:
+        """Move the active tab to the opposite panel, keeping at least one tab behind."""
+        source = self.active_panel
+        dest = self._opposite_panel()
+        tab = source.current_tab() if source else None
+        if tab is None or dest is None:
+            return
+        if len(source.tabs) <= 1:
+            self._show_tab_notice(tr("The last tab of a panel cannot be moved."))
+            return
+        if not self._is_transferable_tab(tab):
+            self._show_tab_notice(tr("Search result tabs cannot be moved to the other panel."))
+            return
+        state = self._transferable_tab_state(tab)
+        index = source.tabs.index(tab)
+        # The tab's state (including its lock mode) travels with it, so the
+        # locked-tab confirmation does not apply: nothing is being discarded.
+        if not source.close_tab(index, skip_confirm=True):
+            return
+        dest.add_tab(state.path, tab_state=state)
+        self._set_active_panel(dest)
+        view = dest.current_view()
+        if view is not None:
+            view.setFocus()
+
+    def _new_tab_in(self, panel: object) -> None:
+        if panel is None:
+            return
+        tab = panel.current_tab()
+        path = self._tab_path(tab) if tab is not None else ""
+        if not path or path.startswith("search://"):
+            path = real_home()
+        panel.add_tab(path)
+
+    def cmd_NewTabLeft(self) -> None:
+        """Open a new tab in the left panel on its current directory."""
+        self._new_tab_in(getattr(self, "left_panel", None))
+
+    def cmd_NewTabRight(self) -> None:
+        """Open a new tab in the right panel on its current directory."""
+        self._new_tab_in(getattr(self, "right_panel", None))
+
+    def _duplicate_active_tab(self) -> None:
+        """Duplicate the active tab next to itself, keeping its view and sort settings."""
+        panel = self.active_panel
+        tab = panel.current_tab() if panel else None
+        if tab is None:
+            return
+        if not self._is_transferable_tab(tab):
+            self._show_tab_notice(tr("Search result tabs cannot be duplicated."))
+            return
+        state = self._transferable_tab_state(tab)
+        panel.add_tab(state.path, tab_state=state, index=panel.tabs.index(tab) + 1)
 
     def _set_current_tab_lock_mode(self, mode: str) -> None:
         panel = self.active_panel

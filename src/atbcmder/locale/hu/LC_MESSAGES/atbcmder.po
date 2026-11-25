@@ -15957,3 +15957,35 @@ msgstr "A(z) %s még nincs megvalósítva."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Új mappa"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "Nyitva hagyott zárolt lapok: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "A(z) „%s” már szerepel a kedvenc mappák listáján."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "A(z) „%s” felkerült a kedvenc mappák listájára."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "A keresési találatok lapjai nem másolhatók át a másik panelre."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "A keresési találatok lapjai nem kettőzhetők meg."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "A keresési találatok lapjai nem helyezhetők át a másik panelre."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "A panel utolsó lapja nem helyezhető át."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Ez a hely nem vehető fel a kedvenc mappák listájára."

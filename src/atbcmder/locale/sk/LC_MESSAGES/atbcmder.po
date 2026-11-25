@@ -15897,3 +15897,35 @@ msgstr "%s zatiaľ nie je implementované."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Nový priečinok"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "Zamknuté karty ponechané otvorené: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "„%s“ už je v zozname obľúbených priečinkov."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "„%s“ bol pridaný do zoznamu obľúbených priečinkov."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Karty s výsledkami vyhľadávania nemožno skopírovať do druhého panela."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Karty s výsledkami vyhľadávania nemožno duplikovať."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Karty s výsledkami vyhľadávania nemožno presunúť do druhého panela."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "Poslednú kartu panela nemožno presunúť."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Toto umiestnenie nemožno pridať do zoznamu obľúbených priečinkov."

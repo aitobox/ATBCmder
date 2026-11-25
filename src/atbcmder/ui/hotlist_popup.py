@@ -3,6 +3,7 @@ import logging
 import os
 import posixpath
 import sys
+from typing import Any
 from PySide6.QtWidgets import (
     QFrame, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
     QPushButton, QWidget, QHBoxLayout, QApplication, QBoxLayout, QSizePolicy
@@ -15,6 +16,28 @@ from .icons import get_symbol_icon
 from .empty_state import EmptyStateWidget
 
 logger = logging.getLogger(__name__)
+
+
+def add_path_to_hotlist(cfg: Any, path: str) -> bool:
+    """Append *path* to the directory hotlist stored in *cfg*.
+
+    Returns ``True`` when a new entry was added and ``False`` when *path* is
+    empty or already present (the hotlist never holds duplicates).
+    """
+    if not path:
+        return False
+    clean_path = path.rstrip(os.sep) if path != os.sep else path
+    if clean_path.startswith("vfs://"):
+        name = posixpath.basename(clean_path) or path
+    else:
+        name = os.path.basename(clean_path) or path
+    items = list(cfg.get("hotlist", "items", default=[]) or [])
+    if any(isinstance(i, dict) and i.get("path") == path for i in items):
+        return False
+    items.append({"name": name, "path": path})
+    cfg.set("hotlist", "items", items)
+    cfg.save()
+    return True
 
 
 class HotlistPopup(QFrame):
@@ -341,17 +364,7 @@ class HotlistPopup(QFrame):
     def _add_current(self) -> None:
         if not self._current_path:
             return
-        clean_path = self._current_path.rstrip(os.sep)
-        if clean_path.startswith("vfs://"):
-            name = posixpath.basename(clean_path) or self._current_path
-        else:
-            name = os.path.basename(clean_path) or self._current_path
-        items = self._cfg.get("hotlist", "items", default=[])
-        
-        if not any(i.get("path") == self._current_path for i in items):
-            items.append({"name": name, "path": self._current_path})
-            self._cfg.set("hotlist", "items", items)
-            self._cfg.save()
+        add_path_to_hotlist(self._cfg, self._current_path)
         self.close()
 
     def _on_configure(self) -> None:

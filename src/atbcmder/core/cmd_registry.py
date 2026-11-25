@@ -16,7 +16,7 @@ from __future__ import annotations
 import functools
 import logging
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Literal, Optional
+from typing import Any, Callable, Dict, Iterable, Literal, Optional
 
 from PySide6.QtCore import QObject, Signal
 
@@ -91,6 +91,12 @@ class CommandRegistry(QObject):
     # Connected to by TutorialEngine to track command execution from all
     # code paths (menu actions, toolbar buttons, keyboard shortcuts).
     command_executed = Signal(str)  # cmd_name
+
+    # Emitted whenever a registered but unimplemented command (``status ==
+    # "stub"`` or no handler bound) is dispatched through :meth:`execute`.
+    # ``MainWindow`` turns this into a transient status-bar notice so every
+    # entry point (hotkeys, toolbar buttons, scripts) gives the same feedback.
+    stub_executed = Signal(str)  # cmd_name
 
     def __init__(self) -> None:
         super().__init__(None)
@@ -210,9 +216,11 @@ class CommandRegistry(QObject):
             return None
         if info.handler is None:
             logger.warning("Command %s has no handler bound (not implemented)", name)
+            self.stub_executed.emit(name)
             return None
         if info.status == "stub":
             logger.warning("Command %s is not implemented yet (stub)", name)
+            self.stub_executed.emit(name)
         result = info.handler(*args, **kwargs)
         # Notify all listeners (e.g. TutorialEngine) that a command ran.
         self.command_executed.emit(name)
@@ -265,6 +273,24 @@ class CommandRegistry(QObject):
     def list_implemented(self) -> list[str]:
         """Return sorted list of all implemented command IDs."""
         return sorted(name for name, info in self._commands.items() if info.status == "implemented")
+
+    def is_stub(self, name: str) -> bool:
+        """Return ``True`` if *name* is registered but has no working handler."""
+        info = self._commands.get(name)
+        return info is not None and (info.status == "stub" or info.handler is None)
+
+    def list_pickable(self, keep: Iterable[str] | None = None) -> list[str]:
+        """Return command IDs suitable for interactive pickers (hotkeys, toolbar).
+
+        Unimplemented stubs are hidden so users cannot bind a silent no-op.
+        IDs in *keep* that are registered are always included, so commands
+        already referenced by an existing or imported configuration stay
+        visible and editable even when they are still stubs.
+        """
+        result = {name for name in self._commands if not self.is_stub(name)}
+        if keep:
+            result.update(name for name in keep if name in self._commands)
+        return sorted(result)
 
     def __len__(self) -> int:
         return len(self._commands)

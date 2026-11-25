@@ -291,7 +291,10 @@ class ToolbarEditorBase(QWidget):
         self.command_id_int.setEditable(True)
         self.command_id_int.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         reg = get_registry()
-        cmds = reg.list_all()
+        # Only offer working commands (#251).  Legacy toolbar items that still
+        # reference a stub ID keep their text: the combo is editable and
+        # ``setCurrentText`` preserves IDs that are not in the list.
+        cmds = reg.list_pickable()
         self.command_id_int.addItems(cmds)
         completer = QCompleter(cmds, self.command_id_int)
         completer.setFilterMode(Qt.MatchFlag.MatchContains)

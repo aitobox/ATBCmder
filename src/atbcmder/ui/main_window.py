@@ -960,6 +960,26 @@ class MainWindow(
         _bind("cm_GoToRoot", _make_cmd_wrapper("cmd_GoToRoot"))
         _bind("cm_GoToParent", _make_cmd_wrapper("cmd_GoToParent"))
 
+        # Legacy Double Commander IDs that alias existing handlers (#251).
+        from .command_aliases import METHOD_ALIASES, OPTIONS_PAGE_ALIASES
+        for alias, method_name in METHOD_ALIASES.items():
+            _bind(alias, _make_cmd_wrapper(method_name))
+
+        def _make_options_page_wrapper(page_title: str):
+            def _open_options_page() -> None:
+                self.cmd_Options(page_title)
+
+            return _open_options_page
+
+        for alias, page_title in OPTIONS_PAGE_ALIASES.items():
+            _bind(alias, _make_options_page_wrapper(page_title))
+
+        # One status-bar notice for every unimplemented command, whatever the
+        # entry point (hotkey, toolbar, script).  ``@stub_command`` methods show
+        # their own notice and are dispatched without going through the
+        # registry, so the two paths never both fire for one invocation.
+        self.command_registry.stub_executed.connect(self._on_stub_command_executed)
+
         # Populate toolbar items
         self.toolbar_mgr = ToolbarManager()
         self.populate_toolbar()
@@ -1146,7 +1166,9 @@ class MainWindow(
                         method()
                     self.command_executed.emit(cmd)
                     return
-            # No matching method — silently ignore stubs.
+            # No matching method: dispatch through the registry so the user
+            # gets the unified "not yet implemented" notice (#251).
+            self.command_registry.execute(cmd)
             return
         # Handle "custom_command" — legacy fallback that maps to cm_View on F3.
         if cmd == "custom_command":
@@ -1163,6 +1185,19 @@ class MainWindow(
             self.command_executed.emit(cmd)
         else:
             logger.warning("Unknown command: %s", cmd)
+
+    def _on_stub_command_executed(self, cmd: str) -> None:
+        """Tell the user that *cmd* is registered but not implemented yet."""
+        try:
+            from shiboken6 import isValid
+            if not isValid(self):
+                return
+        except ImportError:
+            pass
+        try:
+            self.statusBar().showMessage(safe_tr("%s is not yet implemented.", cmd), 4000)
+        except (AttributeError, RuntimeError):
+            pass
 
     def cmd_SelectOrDeselectFile(self, event: QKeyEvent | str | None = None) -> None:
         if self.active_panel:

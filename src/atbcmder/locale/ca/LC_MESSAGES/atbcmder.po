@@ -15998,3 +15998,35 @@ msgstr "%s encara no s'ha implementat."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Carpeta nova"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "S'han mantingut obertes %d pestanya/es bloquejada/es."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "«%s» ja és a la llista de directoris preferits."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "S'ha afegit «%s» a la llista de directoris preferits."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Les pestanyes de resultats de cerca no es poden copiar a l'altre panell."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Les pestanyes de resultats de cerca no es poden duplicar."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Les pestanyes de resultats de cerca no es poden moure a l'altre panell."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "L'última pestanya d'un panell no es pot moure."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Aquesta ubicació no es pot afegir a la llista de directoris preferits."

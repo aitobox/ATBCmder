@@ -16071,3 +16071,35 @@ msgstr "Το %s δεν έχει υλοποιηθεί ακόμη."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Νέος φάκελος"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "Κλειδωμένες καρτέλες που παρέμειναν ανοιχτές: %d."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "Το «%s» υπάρχει ήδη στη λίστα αγαπημένων φακέλων."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "Το «%s» προστέθηκε στη λίστα αγαπημένων φακέλων."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Οι καρτέλες αποτελεσμάτων αναζήτησης δεν μπορούν να αντιγραφούν στο άλλο πλαίσιο."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Οι καρτέλες αποτελεσμάτων αναζήτησης δεν μπορούν να αναπαραχθούν."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Οι καρτέλες αποτελεσμάτων αναζήτησης δεν μπορούν να μετακινηθούν στο άλλο πλαίσιο."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "Η τελευταία καρτέλα ενός πλαισίου δεν μπορεί να μετακινηθεί."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Αυτή η τοποθεσία δεν μπορεί να προστεθεί στη λίστα αγαπημένων φακέλων."

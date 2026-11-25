@@ -998,7 +998,7 @@ msgstr "Ziel-Panel zu Hotlist-Einträgen hinzufügen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:160
 msgid "Add to Directory Hotlist"
-msgstr "Zur Verzeichnis-Hotlist hinzufügen"
+msgstr "Zur ☆-Verzeichnisliste hinzufügen"
 
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Add to selection"
@@ -2672,7 +2672,7 @@ msgstr "Benutzerdefinierte Spalten konfigurieren"
 #: src/atbcmder/ui/options/page_hotkeys.py:161
 #: src/atbcmder/ui/options/page_hotkeys.py:314
 msgid "Configure Directory Hotlist"
-msgstr "Verzeichnis-Hotlist konfigurieren"
+msgstr "☆-Verzeichnisliste konfigurieren"
 
 #: src/atbcmder/ui/main_window.py:4234
 msgid "Configure Directory Hotlist..."
@@ -2804,7 +2804,7 @@ msgstr ""
 "figurieren."
 
 msgid "Configure directory hotlist"
-msgstr "Verzeichnis-Hotlist konfigurieren"
+msgstr "☆-Verzeichnisliste konfigurieren"
 
 #: src/atbcmder/ui/hotlist_popup.py:41
 #: src/atbcmder/ui/options/page_plugins.py:93
@@ -4013,7 +4013,7 @@ msgstr "☆-Verzeichnisliste"
 
 #: src/atbcmder/ui/options/page_hotlist.py:27
 msgid "Directory Hotlist (reorder by drag & drop)"
-msgstr "Verzeichnis-Hotlist (Umsortieren per Drag & Drop)"
+msgstr "☆-Verzeichnisliste (Umsortieren per Drag & Drop)"
 
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:353
 #: src/atbcmder/ui/universal_viewer/video_osd_overlay.py:441
@@ -9947,7 +9947,7 @@ msgstr "Wasserzeichen entfernen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 msgid "Remove irrelevant dir hotlist"
-msgstr "Entfernen Sie irrelevante Verzeichnis-Hotlists"
+msgstr "Entfernen Sie irrelevante ☆-Verzeichnislistes"
 
 #: src/atbcmder/ui/main_window.py:1219 src/atbcmder/ui/main_window.py:1990
 #: src/atbcmder/ui/dialogs.py:251 src/atbcmder/ui/dialogs.py:303
@@ -10897,7 +10897,7 @@ msgid ""
 " star icon above the panel, or press %s to quickly bookmark and "
 "jump to frequently used directories."
 msgstr ""
-"Wählen Sie in der Menüleiste Befehle → Verzeichnis-Hotlist aus, "
+"Wählen Sie in der Menüleiste Befehle → ☆-Verzeichnisliste aus, "
 "klicken Sie auf das Sternsymbol über dem Bedienfeld oder drücken"
 " Sie %s, um schnell Lesezeichen zu setzen und zu häufig verwende"
 "ten Verzeichnissen zu springen."
@@ -11569,7 +11569,7 @@ msgstr "Verzeichnisverlauf anzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:158
 msgid "Show Directory Hotlist"
-msgstr "Verzeichnis-Hotlist anzeigen"
+msgstr "☆-Verzeichnisliste anzeigen"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:414
 msgid "Show Directory Tree Panel"
@@ -11782,7 +11782,7 @@ msgstr "Verzeichnisverlauf anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:64
 msgid "Show directory hotlist"
-msgstr "Verzeichnis-Hotlist anzeigen"
+msgstr "☆-Verzeichnisliste anzeigen"
 
 #: src/atbcmder/core/commands/dummy_i18n.py:75
 msgid "Show drive list"
@@ -12146,7 +12146,7 @@ msgstr "Absteigend sortieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:165
 msgid "Sort Directory Hotlist"
-msgstr "Verzeichnis-Hotlist sortieren"
+msgstr "☆-Verzeichnisliste sortieren"
 
 #: src/atbcmder/ui/options/page_hotkeys.py:453
 msgid "Sort Folders First"
@@ -16033,3 +16033,35 @@ msgstr "%s ist noch nicht implementiert."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Neuer Ordner"
+
+#: src/atbcmder/ui/main_window_panel_commands.py:465
+msgid "%d locked tab(s) were kept open."
+msgstr "%d gesperrte(r) Tab(s) wurde(n) offen gelassen."
+
+#: src/atbcmder/ui/main_window_file_commands.py:597
+msgid "'%s' is already in the directory hotlist."
+msgstr "„%s“ ist bereits in der ☆-Verzeichnisliste."
+
+#: src/atbcmder/ui/main_window_file_commands.py:595
+msgid "Added '%s' to the directory hotlist."
+msgstr "„%s“ wurde zur ☆-Verzeichnisliste hinzugefügt."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:476
+msgid "Search result tabs cannot be copied to the other panel."
+msgstr "Suchergebnis-Tabs können nicht in das andere Fenster kopiert werden."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:530
+msgid "Search result tabs cannot be duplicated."
+msgstr "Suchergebnis-Tabs können nicht dupliziert werden."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:492
+msgid "Search result tabs cannot be moved to the other panel."
+msgstr "Suchergebnis-Tabs können nicht in das andere Fenster verschoben werden."
+
+#: src/atbcmder/ui/main_window_panel_commands.py:489
+msgid "The last tab of a panel cannot be moved."
+msgstr "Der letzte Tab eines Fensters kann nicht verschoben werden."
+
+#: src/atbcmder/ui/main_window_file_commands.py:592
+msgid "This location cannot be added to the directory hotlist."
+msgstr "Dieser Ort kann nicht zur ☆-Verzeichnisliste hinzugefügt werden."

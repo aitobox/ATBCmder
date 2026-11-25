@@ -17,9 +17,14 @@ DOMAINS = frozenset({
     "system_tools", "theme", "i18n", "platform", "tutorial", "packaging",
 })
 
-# Tracked files allowed directly under tests/ (caches and fixture scratch dirs are ignored).
-ROOT_FILES = frozenset({"__init__.py", "_paths.py", "conftest.py", "README.md", ".gitignore"})
-IGNORED_ROOT_DIRS = frozenset({"__pycache__", "tmp", ".test_config", ".pytest_cache"})
+# Files allowed directly under tests/. Hidden entries (.gitignore, .DS_Store, .pytest_cache,
+# .test_config), caches and the fixture scratch dir are ignored.
+ROOT_FILES = frozenset({"__init__.py", "_paths.py", "conftest.py", "README.md"})
+IGNORED_ROOT_DIRS = frozenset({"__pycache__", "tmp"})
+
+
+def _ignored_root_entry(name: str) -> bool:
+    return name.startswith(".") or name in IGNORED_ROOT_DIRS
 
 # Catch-all review/batch files that predate the domain layout. Phase 3 of #253 splits them
 # into feature tests; this list may only shrink. Never add a new entry.
@@ -72,7 +77,7 @@ def _test_files() -> list[str]:
     return sorted(
         p.relative_to(TESTS_ROOT).as_posix()
         for p in TESTS_ROOT.rglob("*.py")
-        if "__pycache__" not in p.parts and p.parts[len(TESTS_ROOT.parts)] not in IGNORED_ROOT_DIRS
+        if "__pycache__" not in p.parts and not _ignored_root_entry(p.parts[len(TESTS_ROOT.parts)])
     )
 
 
@@ -84,7 +89,7 @@ def test_no_legacy_directories() -> None:
 def test_root_contains_only_infrastructure() -> None:
     unexpected = sorted(
         p.name for p in TESTS_ROOT.iterdir()
-        if p.name not in ROOT_FILES | DOMAINS | IGNORED_ROOT_DIRS
+        if p.name not in ROOT_FILES | DOMAINS and not _ignored_root_entry(p.name)
     )
     assert not unexpected, f"move these into a domain package: {unexpected}"
 

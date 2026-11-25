@@ -17,6 +17,7 @@ def test_open_vfs_file(mock_tempfile, mock_cache, qtbot):
     
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
+    mock_temp.__enter__.return_value = mock_temp
     mock_tempfile.return_value = mock_temp
     
     with patch.object(window, '_show_viewer') as mock_show_viewer:
@@ -39,6 +40,7 @@ def test_cmd_view_vfs_file(mock_tempfile, mock_cache, qtbot):
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
+    mock_temp.__enter__.return_value = mock_temp
     mock_tempfile.return_value = mock_temp
 
     vfs_entry = FileEntry.virtual("file.txt", is_dir=False, size=100, path="vfs://sftp://user@host/path/file.txt")
@@ -68,6 +70,7 @@ def test_cmd_edit_vfs_file(mock_editor, mock_tempfile, mock_cache, qtbot):
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
+    mock_temp.__enter__.return_value = mock_temp
     mock_tempfile.return_value = mock_temp
 
     mock_dlg = MagicMock()
@@ -120,6 +123,7 @@ def test_open_vfs_file_download_exception(mock_critical, mock_tempfile, mock_cac
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/test.txt"
+    mock_temp.__enter__.return_value = mock_temp
     mock_tempfile.return_value = mock_temp
 
     window._open_file("vfs://sftp://user@host/path/file.txt")
@@ -138,6 +142,7 @@ def test_open_vfs_image_file(mock_tempfile, mock_cache, qtbot):
 
     mock_temp = MagicMock()
     mock_temp.name = "/tmp/photo.jpg"
+    mock_temp.__enter__.return_value = mock_temp
     mock_tempfile.return_value = mock_temp
 
     with patch.object(window, '_show_viewer') as mock_show_viewer:
@@ -218,6 +223,7 @@ def test_cmd_edit_vfs_file_upload_on_save(mock_editor, mock_cache, tmp_path, qtb
     with patch("atbcmder.ui.main_window.tempfile.NamedTemporaryFile") as mock_tempfile:
         mock_temp = MagicMock()
         mock_temp.name = str(temp_file)
+        mock_temp.__enter__.return_value = mock_temp
         mock_tempfile.return_value = mock_temp
 
         window.cmd_Edit()

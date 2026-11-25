@@ -511,13 +511,20 @@ class CleanPanel(QDialog):
             dlg.deleteLater()
 
     def _is_path_whitelisted(self, path: str) -> bool:
-        abs_p = self._realpath_cache.get(path)
-        if abs_p is None:
+        cache = getattr(self, "_realpath_cache", None)
+        if cache is not None:
+            abs_p = cache.get(path)
+            if abs_p is None:
+                abs_p = os.path.realpath(path)
+                if len(cache) > 8192:
+                    cache.clear()
+                cache[path] = abs_p
+        else:
             abs_p = os.path.realpath(path)
-            if len(self._realpath_cache) > 8192:
-                self._realpath_cache.clear()
-            self._realpath_cache[path] = abs_p
-        for w in self._whitelist_real:
+        whitelist_real = getattr(self, "_whitelist_real", None)
+        if whitelist_real is None:
+            whitelist_real = [os.path.realpath(w) for w in getattr(self, "_whitelist", ())]
+        for w in whitelist_real:
             if abs_p == w or abs_p.startswith(w + os.sep) or w.startswith(abs_p + os.sep):
                 return True
         return False

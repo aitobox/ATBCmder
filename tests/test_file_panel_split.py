@@ -14,6 +14,9 @@ import pytest
 from atbcmder.ui import file_panel, file_panel_tab, file_panel_tabbar, file_table_view
 
 
+_MODULE_LOCAL_NAMES = {"logger"}
+
+
 def _top_level_names(module) -> list[str]:
     tree = ast.parse(inspect.getsource(module))
     names: list[str] = []
@@ -22,7 +25,7 @@ def _top_level_names(module) -> list[str]:
             names.append(node.name)
         elif isinstance(node, ast.Assign):
             names += [t.id for t in node.targets if isinstance(t, ast.Name)]
-    return names
+    return [n for n in names if n not in _MODULE_LOCAL_NAMES]
 
 
 @pytest.mark.parametrize("module", [file_table_view, file_panel_tab, file_panel_tabbar])

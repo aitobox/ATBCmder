@@ -372,23 +372,21 @@ def test_windows_elevator_waits_and_reports_exit_code(monkeypatch) -> None:
     monkeypatch.setattr(el, "is_available", lambda: True)
     seen: dict = {}
 
-    def fake_wait(batch_path: str):
-        seen["batch"] = batch_path
-        seen["existed"] = os.path.exists(batch_path)
-        seen["content"] = Path(batch_path).read_text()
+    def fake_wait(executable: str, parameters: str = ""):
+        seen["executable"] = executable
+        seen["parameters"] = parameters
         return True, 5, 0
 
     monkeypatch.setattr(el, "_shell_execute_and_wait", fake_wait)
     res = el.run_elevated(["cmd", "arg"])
-    assert seen["existed"]
-    assert "exit /b" in seen["content"]
-    assert not os.path.exists(seen["batch"]), "batch file not cleaned up"
+    assert seen["executable"] == "cmd"
+    assert seen["parameters"] == "arg"
     assert not res.success and res.return_code == 5
 
-    monkeypatch.setattr(el, "_shell_execute_and_wait", lambda p: (True, 0, 0))
+    monkeypatch.setattr(el, "_shell_execute_and_wait", lambda exe, params="": (True, 0, 0))
     assert el.run_elevated(["cmd"]).success
 
-    monkeypatch.setattr(el, "_shell_execute_and_wait", lambda p: (False, -1, 1223))
+    monkeypatch.setattr(el, "_shell_execute_and_wait", lambda exe, params="": (False, -1, 1223))
     res = el.run_elevated(["cmd"])
     assert not res.success and "cancel" in res.message.lower()
 

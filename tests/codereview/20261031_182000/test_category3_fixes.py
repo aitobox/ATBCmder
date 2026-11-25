@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import os
 import time
-import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -25,13 +24,13 @@ def test_vfs_config_load_caches_by_mtime_and_invalidates_on_save(monkeypatch, tm
     vc.save()
 
     parse_calls = {"count": 0}
-    real_fromstring = ET.fromstring
+    real_fromstring = vfs_config_mod.defused_ET.fromstring
 
     def counting_fromstring(data, *args, **kwargs):
         parse_calls["count"] += 1
         return real_fromstring(data, *args, **kwargs)
 
-    monkeypatch.setattr(ET, "fromstring", counting_fromstring)
+    monkeypatch.setattr(vfs_config_mod.defused_ET, "fromstring", counting_fromstring)
 
     # Force a fresh load first by resetting cached mtime
     vc._loaded_mtime_ns = None

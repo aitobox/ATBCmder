@@ -318,7 +318,8 @@ def test_verify_binary_uses_resilient_timeout_and_retry(monkeypatch: pytest.Monk
 @pytest.mark.parametrize("requested,expected", [("x86_64", "x86_64"), ("all", "all"), ("invalid", None)])
 def test_local_dmg_honors_requested_architecture(tmp_path: Path, requested: str, expected: str | None) -> None:
     source = (ROOT / "scripts/build_app_dmg.sh").read_text()
-    prefix = source[:source.index('# Pre-build:')]
+    arch_line_idx = source.index("TARGET_ARCH_MODE=")
+    prefix = source[: source.index("\n", arch_line_idx) + 1]
     script = tmp_path / "build.sh"
     script.write_text(prefix + '\nprintf "%s\\n" "$TARGET_ARCH_MODE"\n', encoding="utf-8")
     result = subprocess.run(["/bin/bash", str(script), requested],

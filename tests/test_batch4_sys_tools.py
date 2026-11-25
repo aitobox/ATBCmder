@@ -652,7 +652,7 @@ def test_p1_116_uninstall_disables_table_and_search_and_guards_selection(qapp) -
 
 
 def test_p1_05_sandbox_app_trashed_remnant_errors_single_partial_popup_and_audit(
-    qapp, tmp_path: Path, monkeypatch
+    qapp, qtbot, tmp_path: Path, monkeypatch
 ) -> None:
     """Sandboxed uninstall with app already trashed + bridge errors logs once and shows partial warning once."""
     from atbcmder.ui.system_tools import uninstall_panel as up
@@ -673,6 +673,7 @@ def test_p1_05_sandbox_app_trashed_remnant_errors_single_partial_popup_and_audit
          patch("atbcmder.core.atbsys.audit.log_uninstall_operation") as mock_audit, \
          patch.object(QMessageBox, "warning") as mock_warn:
         panel._execute_uninstall(remnants_only=False)
+        qtbot.waitUntil(lambda: panel._app_trashed and panel._trash_worker is None, timeout=5000)
         assert panel._app_trashed is True
         bridge._handle_uninstall_progress_line(json.dumps({
             "type": "uninstall_done",

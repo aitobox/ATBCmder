@@ -10,6 +10,25 @@ from pathlib import Path
 
 import pytest
 
+from tests._paths import TESTS_ROOT
+
+# Domain packages whose every test carries the marker of the same name.
+_DOMAIN_MARKERS = ("packaging", "i18n")
+_QT_FIXTURES = frozenset({"qtbot", "qapp"})
+
+
+def pytest_collection_modifyitems(config, items):
+    """Apply the markers that can be derived mechanically (see pyproject.toml)."""
+    for item in items:
+        if _QT_FIXTURES.intersection(getattr(item, "fixturenames", ())):
+            item.add_marker(pytest.mark.ui)
+        try:
+            domain = Path(str(item.path)).resolve().relative_to(TESTS_ROOT).parts[0]
+        except ValueError:
+            continue
+        if domain in _DOMAIN_MARKERS:
+            item.add_marker(getattr(pytest.mark, domain))
+
 
 @pytest.fixture
 def fallback_appearance():

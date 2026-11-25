@@ -520,14 +520,14 @@ ATBCmder provides a sandboxed test launcher script:
 
 **How It Works**:
 
-1. The script creates a dedicated temporary directory: `tests/.test_config/`.
-2. It copies the clean baseline test configuration (`src/atbcmder/resources/test_config.xml`) to `tests/.test_config/atbcmder.xml`.
+1. The script creates a fresh temporary directory with `mktemp -d` (under `$TMPDIR`, outside the repository).
+2. It copies the clean baseline test configuration (`src/atbcmder/resources/test_config.xml`) into it as `atbcmder.xml`.
 3. It exports the environment variable:
    ```bash
-   export ATBCMDER_CONFIG_PATH="$(pwd)/tests/.test_config"
+   export ATBCMDER_CONFIG_PATH="$TEST_DIR"   # the temporary directory
    ```
 
-4. When launched, ATBCmder reads all settings exclusively from this test folder. Any changes, tab modifications, or hotkey experiments are contained entirely within `tests/.test_config/`, leaving your personal preferences completely untouched.
+4. When launched, ATBCmder reads all settings exclusively from this temporary folder. Any changes, tab modifications, or hotkey experiments stay inside it, leaving your personal preferences completely untouched. The folder is deleted when ATBCmder exits, so every run starts from the clean baseline.
 
 #### Restoring Factory Default Configuration
 

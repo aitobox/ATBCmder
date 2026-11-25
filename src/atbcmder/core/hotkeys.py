@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+import defusedxml.ElementTree as defused_ET
+
 logger = logging.getLogger(__name__)
 
 from PySide6.QtGui import QKeySequence, QKeyEvent
@@ -138,7 +140,7 @@ class HotkeyManager:
         if not path.exists():
             return
         try:
-            tree = ET.parse(path)
+            tree = defused_ET.parse(path)
             root = tree.getroot()
             for ctx_node in root.findall("context"):
                 ctx_name = ctx_node.attrib.get("name", "Main")

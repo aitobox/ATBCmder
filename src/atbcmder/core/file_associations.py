@@ -17,6 +17,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+from defusedxml import DefusedXmlException
+import defusedxml.ElementTree as defused_ET
+
 from atbcmder.core.config import Config, config_directory
 from atbcmder.utils.atomic_write import atomic_write_bytes
 
@@ -263,7 +266,7 @@ class AssociationManager:
     def _load_xml(self, path: Path) -> None:
         """Parse associations from an XML file."""
         try:
-            tree = ET.parse(path)
+            tree = defused_ET.parse(path)
             root = tree.getroot()
 
             for assoc_elem in root.findall("Association"):
@@ -299,7 +302,7 @@ class AssociationManager:
                     actions=actions,
                     default_action_index=default_idx,
                 ))
-        except (ET.ParseError, OSError) as e:
+        except (ET.ParseError, DefusedXmlException, OSError) as e:
             _log.error("Failed to parse file associations XML %s: %s", path, e)
             self._load_defaults()
 

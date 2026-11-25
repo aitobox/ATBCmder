@@ -9,10 +9,14 @@ Provides helper functions for:
 from __future__ import annotations
 
 import errno
+import logging
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 FULL_DISK_ACCESS_SETTINGS_URL = (
@@ -61,6 +65,11 @@ def show_quicklook(filepath: str) -> bool:
         return False
 
 
+def _escape_mdfind_value(value: str) -> str:
+    """Escape backslashes and double quotes for Spotlight predicate literals."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def build_mdfind_query(
     pattern: str,
     content_text: str = "",
@@ -79,13 +88,13 @@ def build_mdfind_query(
             # If pattern has no wildcards (* or ?), wrap with * for fuzzy substring search
             patterns = [p if ("*" in p or "?" in p) else f"*{p}*" for p in raw_patterns]
             # e.g., kMDItemDisplayName == "*.py"c
-            p_queries = [f'kMDItemDisplayName == "{p}"c' for p in patterns]
+            p_queries = [f'kMDItemDisplayName == "{_escape_mdfind_value(p)}"c' for p in patterns]
             parts.append("(" + " || ".join(p_queries) + ")")
             
     # Content text
     if content_text:
         # 'c' means case-insensitive
-        parts.append(f'kMDItemTextContent == "*{content_text}*"c')
+        parts.append(f'kMDItemTextContent == "*{_escape_mdfind_value(content_text)}*"c')
         
     # Size limits
     if min_size > 0:
@@ -192,7 +201,7 @@ def send_to_trash(filepath: str) -> None:
         pass  # Finder unavailable or unresponsive: try the rename fallback.
 
     # Last resort: rename into ~/.Trash/, which only works on the same volume.
-    from ..utils.path_utils import real_home  # noqa: PLC0415
+    from ..utils.path_utils import real_home
     trash_dir = Path(real_home()) / ".Trash"
     trash_dir.mkdir(exist_ok=True)
     if os.lstat(target).st_dev != os.stat(trash_dir).st_dev:
@@ -218,8 +227,8 @@ def _is_headless_or_testing() -> bool:
         app = QGuiApplication.instance()
         if app and app.platformName() == "offscreen":
             return True
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("QGuiApplication platform check skipped: %s", exc)
     return False
 
 
@@ -303,10 +312,11 @@ def relaunch_app() -> None:
 
     bundle = get_app_bundle_path()
     if bundle and bundle.exists() and sys.platform == "darwin":
-        cmd = f"sleep 0.5; /usr/bin/open -n '{bundle}'"
+        cmd = f"sleep 0.5; /usr/bin/open -n {shlex.quote(str(bundle))}"
         subprocess.Popen(["/bin/sh", "-c", cmd])
     else:
-        cmd = f"sleep 0.5; exec '{sys.executable}' " + " ".join(f"'{a}'" for a in sys.argv)
+        args_str = " ".join(shlex.quote(a) for a in sys.argv)
+        cmd = f"sleep 0.5; exec {shlex.quote(sys.executable)}" + (f" {args_str}" if args_str else "")
         subprocess.Popen(["/bin/sh", "-c", cmd])
 
     app = QApplication.instance()

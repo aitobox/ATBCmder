@@ -7,12 +7,15 @@ names, file system indicators, and native system icons across macOS, Linux, and 
 
 from __future__ import annotations
 
+import logging
 import os
 import re
 import sys
 import time
 from dataclasses import dataclass
 from typing import Optional
+
+logger = logging.getLogger(__name__)
 
 from PySide6.QtCore import QFileInfo
 from PySide6.QtGui import QIcon
@@ -134,8 +137,8 @@ def get_native_volume_name(mountpoint: str) -> str:
                 if vol_label:
                     return f"{vol_label} ({drive_letter})"
                 return drive_letter
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Windows volume label lookup failed for %s: %s", mountpoint, exc)
 
     # 3. Linux / generic Unix resolution
     if mountpoint == "/":

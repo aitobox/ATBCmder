@@ -148,7 +148,7 @@ class DropboxVFS(BaseNetworkVFS):
                                     "Please re-authorize in Network Connection Manager.",
                                     self._url.user,
                                 )
-                            )
+                            ) from probe_ex
                         last_probe_err = probe_ex
                         if attempt < self.MAX_RETRIES - 1:
                             time.sleep(0.5)
@@ -334,8 +334,8 @@ class DropboxVFS(BaseNetworkVFS):
             if client_modified:
                 try:
                     mtime = client_modified.timestamp()
-                except Exception:
-                    pass  # mtime is optional metadata
+                except Exception as exc:
+                    logger.debug("Dropbox mtime parse skipped: %s", exc)  # mtime is optional metadata
 
             return RemoteEntry(
                 name=meta.name,

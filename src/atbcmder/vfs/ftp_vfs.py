@@ -72,8 +72,8 @@ class FTPVFS(BaseNetworkVFS):
             if hasattr(self._ftp, "sock") and self._ftp.sock:
                 try:
                     self._ftp.file = self._ftp.sock.makefile("r", encoding=encoding)
-                except Exception:
-                    pass  # control socket may not be open yet; next connect re-creates it
+                except Exception as exc:
+                    logger.debug("FTP control socket makefile skipped: %s", exc)  # control socket may not be open yet; next connect re-creates it
 
     def _ensure_connected(self) -> bool:
         if self._ftp is not None and self._connected:
@@ -123,8 +123,8 @@ class FTPVFS(BaseNetworkVFS):
             except Exception:
                 try:
                     self._ftp.close()
-                except Exception:
-                    pass  # connection may already be closed
+                except Exception as exc:
+                    logger.debug("FTP close failed cleanly: %s", exc)  # connection may already be closed
         self._ftp = None
         self._connected = False
 

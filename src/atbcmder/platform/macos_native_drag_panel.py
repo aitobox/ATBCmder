@@ -21,10 +21,13 @@ PUBLIC API:
 """
 from __future__ import annotations
 
+import logging
 import sys
 from typing import Callable
 
 from ..core.i18n import tr
+
+logger = logging.getLogger(__name__)
 
 _panel: object | None = None
 _on_dismissed_cb: Callable[[], None] | None = None
@@ -79,8 +82,8 @@ def hide_native_panel() -> None:
     if _panel is not None:
         try:
             _panel.orderOut_(None)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Native drag panel orderOut failed: %s", exc)
         _panel = None
 
 
@@ -141,8 +144,8 @@ def _dismiss() -> None:
     if _panel is not None:
         try:
             _panel.orderOut_(None)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Native drag panel dismiss orderOut failed: %s", exc)
         _panel = None
     cb = _on_dismissed_cb
     if cb is not None:

@@ -264,16 +264,16 @@ class _VFSSessionCache:
             if driver_to_close is not None:
                 try:
                     driver_to_close.close()
-                except Exception:
-                    pass  # driver may already be closed
+                except Exception as exc:
+                    logger.debug("Closing replaced VFS driver failed: %s", exc)  # driver may already be closed
             return active_driver
 
         if driver:
             self.last_error = getattr(driver, "last_error", "") or ""
             try:
                 driver.close()
-            except Exception:
-                pass  # driver may already be closed
+            except Exception as exc:
+                logger.debug("Closing failed VFS driver failed: %s", exc)  # driver may already be closed
         return None
 
     def disconnect(self, uri: str, _from_manager: bool = False) -> None:
@@ -291,8 +291,8 @@ class _VFSSessionCache:
         if driver:
             try:
                 driver.close()
-            except Exception:
-                pass  # driver may already be closed
+            except Exception as exc:
+                logger.debug("Closing disconnected VFS driver failed: %s", exc)  # driver may already be closed
 
         if _from_manager:
             return
@@ -303,8 +303,8 @@ class _VFSSessionCache:
             vm = VFSManager.get_instance()
             vm.remove_from_cache(uri, _from_session=True)
             vm.close_archives_backed_by(uri)
-        except Exception:
-            pass  # VFSManager cache eviction is best-effort
+        except Exception as exc:
+            logger.debug("VFSManager cache eviction failed for %s: %s", uri, exc)  # VFSManager cache eviction is best-effort
 
     def close_all(self) -> None:
         with self._lock:
@@ -321,8 +321,8 @@ class _VFSSessionCache:
         try:
             from atbcmder.vfs.vfs_manager import VFSManager
             VFSManager.get_instance().clear_cache()
-        except Exception:
-            pass  # VFSManager cache clear is best-effort
+        except Exception as exc:
+            logger.debug("VFSManager cache clear failed: %s", exc)  # VFSManager cache clear is best-effort
 
 
 VFSSessionCache = _VFSSessionCache()

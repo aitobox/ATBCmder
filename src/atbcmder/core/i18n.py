@@ -14,6 +14,7 @@ from __future__ import annotations
 import gettext as _gettext
 import inspect
 import locale as _locale
+import logging
 import sys
 import types
 import weakref
@@ -21,6 +22,8 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Callable, Optional
 from PySide6.QtCore import QCoreApplication, QTranslator, QLibraryInfo
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Module-level translation state
@@ -164,8 +167,8 @@ def retranslate_standard_buttons_in_widget(
         from shiboken6 import isValid  # type: ignore[import]
         if not isValid(widget):
             return
-    except Exception:
-        pass  # widget validity check is best-effort
+    except Exception as exc:
+        logger.debug("shiboken6 validity check skipped: %s", exc)  # widget validity check is best-effort
 
     boxes: list[QWidget] = []
     if isinstance(widget, (QDialogButtonBox, QMessageBox)):
@@ -509,8 +512,8 @@ def detect_system_language() -> str:
                         if "zh_Hant" in lang:
                             return "zh_TW"
                         return lang
-        except Exception:
-            pass  # 'defaults' unavailable (non-macOS); fall back to env locale
+        except Exception as exc:
+            logger.debug("AppleLanguages defaults lookup skipped: %s", exc)  # 'defaults' unavailable (non-macOS); fall back to env locale
 
     try:
         lang_code, _ = _locale.getlocale()
@@ -599,8 +602,8 @@ def get_language_native_name(lang_code: str) -> str:
         native = loc.nativeLanguageName()
         if native and native.lower() != clean.lower():
             return native.strip()
-    except Exception:
-        pass  # native language name is optional; caller falls back
+    except Exception as exc:
+        logger.debug("QLocale native language lookup failed for %s: %s", clean, exc)  # native language name is optional; caller falls back
 
     # Try matching base language (e.g. en from en_AU)
     base = lang_code.split("_")[0].split("@")[0]

@@ -1,11 +1,14 @@
 """Transfer Dispatcher selecting between QThread and Subprocess Worker."""
 from __future__ import annotations
 
+import logging
 import sys
 import subprocess
 import os
 import threading
 import time
+
+logger = logging.getLogger(__name__)
 from PySide6.QtCore import QThread, Signal
 from atbcmder.core.file_ops import CopyMoveWorker, validate_rename_to
 from atbcmder.core.copy_options import CopyOptions, from_config
@@ -103,8 +106,8 @@ class ProcessTransferWorker(QThread):
                     pass
                 try:
                     proc.wait(timeout=2)
-                except Exception:
-                    pass  # worker may already have exited
+                except Exception as exc:
+                    logger.debug("Worker wait after kill failed: %s", exc)  # worker may already have exited
         # Close remaining pipes to avoid ResourceWarning
         for pipe in (proc.stdout, proc.stderr):
             if pipe is not None:
@@ -278,8 +281,8 @@ class ProcessTransferWorker(QThread):
             try:
                 proc.stdin.write(serialize_ipc_message(IPCMessageType.COMMAND, payload))
                 proc.stdin.flush()
-            except Exception:
-                pass  # worker pipe may be closed; the process is being torn down
+            except Exception as exc:
+                logger.debug("IPC write to worker failed: %s", exc)  # worker pipe may be closed; the process is being torn down
 
     def _send_command(self, payload: dict) -> None:
         """Write one IPC command to the child process, if it is still running."""

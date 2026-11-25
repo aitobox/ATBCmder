@@ -111,7 +111,7 @@ class _PruneRunnable(QRunnable):
     def run(self) -> None:
         try:
             prune_disk_cache(self._cache_dir, self._max_bytes, self._max_age_seconds)
-        except Exception as exc:  # noqa: BLE001 - pruning must never kill the pool
+        except Exception as exc:  # pruning must never kill the pool
             logging.debug("Thumbnail cache prune failed: %s", exc)
 
 
@@ -178,9 +178,9 @@ class _ThumbnailRunnable(QRunnable):
                 if qimage is not None and not qimage.isNull():
                     try:
                         self.wrote_disk_cache = bool(qimage.save(str(self._disk_path)))
-                    except Exception as exc:  # noqa: BLE001 - disk cache is best effort
+                    except Exception as exc:  # disk cache is best effort
                         logging.debug("Thumbnail disk cache write failed for %s: %s", self._filepath, exc)
-        except Exception as exc:  # noqa: BLE001 - a bad file must never kill the pool
+        except Exception as exc:  # a bad file must never kill the pool
             logging.debug("Thumbnail worker failed for %s: %s", self._filepath, exc)
             qimage = None
         if not self._cancelled:

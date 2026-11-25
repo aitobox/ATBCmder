@@ -275,7 +275,7 @@ def _stub_handler(*args: Any, **kwargs: Any) -> None:
 
 def stub_command(func: Callable[..., Any]) -> Callable[..., Any]:
     """Mark a ``MainWindow.cmd_*`` placeholder method as an unimplemented stub."""
-    setattr(func, "_is_stub_command", True)
+    func._is_stub_command = True  # type: ignore[attr-defined]
     return func
 
 
@@ -306,5 +306,5 @@ def _auto_register() -> None:
     try:
         from atbcmder.core.commands import register_all
         register_all()
-    except Exception:
-        pass  # avoid startup crash if commands package not ready
+    except Exception as exc:
+        logger.debug("Auto-register commands skipped: %s", exc)  # avoid startup crash if commands package not ready

@@ -461,7 +461,7 @@ def _open_terminal_macos_tempscript(command: str, work_dir: str, app_name: str) 
         script_content = "\n".join(lines) + "\n"
         os.write(fd, script_content.encode())
         os.close(fd)
-        os.chmod(script_path, 0o755)
+        os.chmod(script_path, 0o700)
 
         # open -a Terminal <script> works without Automation permission
         if not _run_macos_open(["/usr/bin/open", "-a", app_name, script_path]):

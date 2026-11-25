@@ -1,8 +1,11 @@
 """Standalone Subprocess Entrypoint for File Transfer Operations."""
 from __future__ import annotations
 
+import logging
 import sys
 import os
+
+logger = logging.getLogger(__name__)
 from atbcmder.worker.ipc_protocol import deserialize_ipc_message, serialize_ipc_message, IPCMessageType
 from atbcmder.worker.io_engine import ProcessIOEngine
 from atbcmder.core.copy_options import CopyOptions, from_config
@@ -23,8 +26,8 @@ def main() -> None:
         from atbcmder.platform.macos_sandbox import is_sandboxed, get_bookmark_manager
         if is_sandboxed():
             get_bookmark_manager().restore_all()
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Sandbox bookmark restore skipped in worker: %s", exc)
 
     # Ensure stdin and stdout use UTF-8
     sys.stdin.reconfigure(encoding="utf-8")
@@ -63,8 +66,8 @@ def main() -> None:
                     if state["engine"]:
                         state["engine"].dir_resolution = payload.get("resolution")
 
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Ignoring malformed worker IPC command: %s", exc)
         else:
             # stdin hit EOF: the GUI is gone (it never closes our stdin mid-transfer), so nobody
             # can answer a pending conflict prompt. Cancel instead of waiting forever.

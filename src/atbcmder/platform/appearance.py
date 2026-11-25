@@ -63,7 +63,7 @@ class AppearanceProvider(QObject):
             alpha = float(color.alphaComponent())
             channels = (color.redComponent(), color.greenComponent(), color.blueComponent())
             base = [int(background[i:i + 2], 16) for i in (1, 3, 5)]
-            return "#" + "".join(f"{max(0, min(255, round(float(c) * 255 * alpha + b * (1 - alpha)))):02X}" for c, b in zip(channels, base))
+            return "#" + "".join(f"{max(0, min(255, round(float(c) * 255 * alpha + b * (1 - alpha)))):02X}" for c, b in zip(channels, base, strict=True))
 
         background = "#1E1E20" if dark else "#FFFFFF"
         for role, name in (("window", "windowBackgroundColor"), ("surface", "controlBackgroundColor"),

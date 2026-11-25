@@ -269,7 +269,7 @@ class WindowsElevator(ElevatorBase):
                     stderr = fh.read()
             except OSError:
                 pass
-        except Exception as exc:  # noqa: BLE001 - ctypes / filesystem failures
+        except Exception as exc:  # ctypes / filesystem failures
             return ElevatedResult(success=False, message=str(exc))
         finally:
             for leftover in (batch_path, err_path):

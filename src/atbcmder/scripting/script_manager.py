@@ -71,8 +71,8 @@ class ScriptManager:
                         author = line.split("=", 1)[-1].strip()
                     elif not line.startswith("--"):
                         break
-        except Exception:
-            pass
+        except (OSError, UnicodeDecodeError) as exc:
+            logger.debug("Failed to parse script metadata from %s: %s", filepath, exc)
 
         return ScriptInfo(
             name=name,
@@ -103,12 +103,27 @@ class ScriptManager:
 
     def create_script(self, name: str, content: str = "") -> bool:
         """Create a new script file."""
-        filepath = self.scripts_dir / f"{name}.lua"
+        if (
+            not name
+            or not name.strip()
+            or "/" in name
+            or "\\" in name
+            or ".." in name
+            or "\0" in name
+            or name == "."
+        ):
+            return False
+        scripts_root = self.scripts_dir.resolve()
+        filepath = (scripts_root / f"{name}.lua").resolve()
+        if filepath == scripts_root or not filepath.is_relative_to(scripts_root):
+            return False
         if filepath.exists():
             return False
         default_content = content or f"-- {name}\n-- @description = \n-- @author = \n\nfunction Main()\n    DC.ShowMessage('Hello from {name}!')\nend\n\nMain()\n"
         try:
             filepath.write_text(default_content, encoding="utf-8")
+            self._scripts[name] = self._parse_script(filepath)
             return True
-        except Exception:
+        except Exception as exc:
+            logger.warning("Failed to create script %s: %s", name, exc)
             return False

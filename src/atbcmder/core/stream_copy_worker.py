@@ -46,7 +46,7 @@ def _walk_reporting(
     path = fs._strip_protocol(root).rstrip("/") or fs._strip_protocol(root)
     try:
         listing = fs.ls(path, detail=True)
-    except Exception as exc:  # noqa: BLE001 - backends raise arbitrary types; all mean "not listed"
+    except Exception as exc:  # backends raise arbitrary types; all mean "not listed"
         on_error(path, exc)
         return
     sub_dirs: dict[str, str] = {}
@@ -77,12 +77,12 @@ def _copyable_file_info(fs: AbstractFileSystem, path: str, info: dict) -> bool:
         # Backend that does not report entry types: ask it directly rather than refuse the file.
         try:
             return bool(fs.isfile(path))
-        except Exception:  # noqa: BLE001
+        except Exception:
             return False
     if info.get("islink") or info.get("type") == "link":
         try:
             target = fs.info(path)  # follows the link
-        except Exception:  # noqa: BLE001 - a dangling link is just "not copyable"
+        except Exception:  # a dangling link is just "not copyable"
             return False
         return target.get("type") == "file"
     return False
@@ -169,8 +169,8 @@ def _replace_staged_remote(fs: AbstractFileSystem, staged: str, dst_path: str) -
     if hasattr(fs, "invalidate_cache"):
         try:
             fs.invalidate_cache(posixpath.dirname(dst_path))
-        except Exception:
-            pass  # cache invalidation is best-effort
+        except Exception as exc:
+            logger.debug("Cache invalidation failed for %s: %s", dst_path, exc)  # cache invalidation is best-effort
 
 
 def _is_zip_to_local(src_fs: AbstractFileSystem, dst_fs: AbstractFileSystem) -> bool:
@@ -470,8 +470,8 @@ class StreamCopyWorker(BaseTransferWorker):
             try:
                 if src_fs.isdir(d) and not src_fs.ls(d, detail=False):
                     src_fs.rmdir(d)
-            except Exception:
-                pass  # Non-empty or backend without real directories: leave in place
+            except Exception as exc:
+                logger.debug("Skipping directory prune for %s: %s", d, exc)  # Non-empty or backend without real directories: leave in place
 
     def _remove_incomplete_copy(
         self,
@@ -542,8 +542,8 @@ class StreamCopyWorker(BaseTransferWorker):
                 if hasattr(fs, "invalidate_cache"):
                     try:
                         fs.invalidate_cache(parent)
-                    except Exception:
-                        pass  # cache invalidation is best-effort
+                    except Exception as exc:
+                        logger.debug("Cache invalidation failed for %s: %s", parent, exc)  # cache invalidation is best-effort
                 try:
                     entries = fs.ls(parent, detail=False)
                 except Exception:

@@ -54,7 +54,7 @@ def compare_versions(v1: str, v2: str) -> int:
     parts1.extend([0] * (length - len(parts1)))
     parts2.extend([0] * (length - len(parts2)))
 
-    for p1, p2 in zip(parts1, parts2):
+    for p1, p2 in zip(parts1, parts2, strict=True):
         if p1 > p2:
             return 1
         if p1 < p2:
@@ -247,11 +247,11 @@ class FetchWorker(QThread):
         super().__init__()
         self.url = url
 
-    def run(self) -> None:  # noqa: D102
+    def run(self) -> None:
         try:
             info = fetch_latest_version(self.url)
             self.result_ready.emit(info)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self.error.emit(str(exc))
 
 
@@ -315,7 +315,7 @@ class DownloadWorker(QThread):
             raise UpgradeError(tr("The download was incomplete. Please try again."))
         return digest.hexdigest()
 
-    def run(self) -> None:  # noqa: D102
+    def run(self) -> None:
         part_path = self.dest_path + ".part"
         try:
             actual = self._download(part_path)
@@ -331,7 +331,7 @@ class DownloadWorker(QThread):
                     )
             os.replace(part_path, self.dest_path)
             self.finished.emit(self.dest_path)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             _remove_quietly(part_path)
             self.error.emit(str(exc))
 
@@ -352,10 +352,10 @@ class InstallWorker(QThread):
         super().__init__()
         self.dmg_path = dmg_path
 
-    def run(self) -> None:  # noqa: D102
+    def run(self) -> None:
         try:
             self.installed.emit(install_dmg(self.dmg_path))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self.error.emit(str(exc))
 
 
@@ -381,7 +381,7 @@ def _expected_team_id() -> str:
         from atbcmder.core.config import Config
 
         value = Config().get("upgrade", "team_id", default="")
-    except Exception:  # noqa: BLE001 - config is optional here
+    except Exception:  # config is optional here
         value = ""
     return str(value or RELEASE_TEAM_ID).strip()
 

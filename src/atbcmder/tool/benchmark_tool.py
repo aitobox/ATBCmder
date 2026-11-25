@@ -6,12 +6,15 @@ Run in a QThread to keep the UI responsive.
 
 from __future__ import annotations
 
+import logging
 import os
 import random
 import time
 from dataclasses import dataclass
 
 from PySide6.QtCore import QObject, Signal
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -231,5 +234,5 @@ class BenchmarkWorker(QObject):
             with open(path, "wb") as f:
                 for _ in range(iterations):
                     f.write(buffer)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("Failed to create benchmark test file %s: %s", path, exc)

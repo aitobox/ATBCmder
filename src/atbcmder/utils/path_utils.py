@@ -30,12 +30,15 @@ or path expansion).
 from __future__ import annotations
 
 import getpass
+import logging
 import os
 import re
 import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 _PERCENT_VAR_RE = re.compile(r"%([^%]+)%")
 
@@ -58,13 +61,13 @@ def real_home() -> str:
     if sys.platform == "darwin":
         if "APP_SANDBOX_CONTAINER_ID" in os.environ or "/Library/Containers/" in os.environ.get("HOME", ""):
             try:
-                import pwd  # noqa: PLC0415 – available on all POSIX systems
+                import pwd
                 pw_entry = pwd.getpwuid(os.getuid())
                 real = pw_entry.pw_dir
                 if real and os.path.isdir(real):
                     return real
-            except Exception:  # noqa: BLE001 – fall through gracefully
-                pass
+            except Exception as exc:
+                logger.debug("pwd.getpwuid lookup failed: %s", exc)
     return os.path.expanduser("~")
 
 
@@ -103,7 +106,7 @@ def _commander_path() -> str:
 def _config_dir() -> str:
     """Return the user-facing ATBCmder config directory as a string."""
     # Import lazily to avoid circular imports at module load time.
-    from atbcmder.core import config as _cfg_mod  # noqa: PLC0415
+    from atbcmder.core import config as _cfg_mod
 
     return str(_cfg_mod.config_directory())
 

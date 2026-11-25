@@ -27,6 +27,7 @@ from atbcmder.utils.path_utils import expand_path
 from atbcmder.utils.qt_utils import delete_thread_when_finished, is_thread_running, safe_qthread_cleanup
 
 logger = logging.getLogger(__name__)
+_INVALID_INDEX = QModelIndex()
 
 # Re-exported so ``from atbcmder.core.fs_model import X`` keeps working after
 # the issue #130 split.
@@ -348,7 +349,8 @@ class FileSystemModel(QAbstractTableModel):
                 continue
             try:
                 new_tags = get_color_tags(path)
-            except Exception:  # noqa: BLE001
+            except Exception as exc:
+                logger.debug("Color tag poll failed for %s: %s", path, exc)
                 continue
             old_tags = self._color_tag_cache.get(path)
             if new_tags != old_tags:
@@ -554,8 +556,8 @@ class FileSystemModel(QAbstractTableModel):
             self._tag_loader = None
             try:
                 tag_loader.blockSignals(True)
-            except Exception:
-                pass  # loader may already be deleted during shutdown
+            except Exception as exc:
+                logger.debug("Tag loader blockSignals failed during shutdown: %s", exc)
             safe_qthread_cleanup(tag_loader, wait_ms=200)
 
         try:
@@ -563,8 +565,8 @@ class FileSystemModel(QAbstractTableModel):
             dirs = self._watcher.directories()
             if dirs:
                 self._watcher.removePaths(dirs)
-        except (TypeError, RuntimeError, AttributeError, Exception):
-            pass  # watcher may already be deleted during shutdown
+        except Exception as exc:
+            logger.debug("Watcher cleanup failed during shutdown: %s", exc)
 
         if self._loader is not None:
             loader = self._loader
@@ -572,24 +574,24 @@ class FileSystemModel(QAbstractTableModel):
             try:
                 loader.blockSignals(True)
                 loader.cancel()
-            except Exception:
-                pass  # loader may already be deleted during shutdown
+            except Exception as exc:
+                logger.debug("Loader cleanup failed during shutdown: %s", exc)
             safe_qthread_cleanup(loader, wait_ms=200)
 
         for loader in list(self._orphaned_loaders):
             try:
                 loader.blockSignals(True)
                 loader.cancel()
-            except Exception:
-                pass  # loader may already be deleted during shutdown
+            except Exception as exc:
+                logger.debug("Orphaned loader cleanup failed during shutdown: %s", exc)
             safe_qthread_cleanup(loader, wait_ms=200)
         self._orphaned_loaders.clear()
 
         for checker in list(self._isdir_checkers):
             try:
                 checker.blockSignals(True)
-            except Exception:
-                pass  # checker may already be deleted during shutdown
+            except Exception as exc:
+                logger.debug("IsDirChecker cleanup failed during shutdown: %s", exc)
             safe_qthread_cleanup(checker, wait_ms=100)
         self._isdir_checkers.clear()
 
@@ -610,15 +612,15 @@ class FileSystemModel(QAbstractTableModel):
             return
         try:
             self.shutdown()
-        except (RuntimeError, ReferenceError, TypeError, Exception):
-            pass  # never raise from a destructor
+        except Exception as exc:
+            logger.debug("FileSystemModel.__del__ shutdown skipped: %s", exc)  # never raise from a destructor
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0  # flat table: items have no children
         return len(self._entries)
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0
         return NUM_COLS
@@ -824,7 +826,7 @@ class FileSystemModel(QAbstractTableModel):
         if persistent:
             self.changePersistentIndexList(persistent, [
                 self.index(new_row[id(o)], i.column()) if o is not None and id(o) in new_row else QModelIndex()
-                for i, o in zip(persistent, persistent_objs)
+                for i, o in zip(persistent, persistent_objs, strict=True)
             ])
         self.layoutChanged.emit()
 
@@ -2134,7 +2136,7 @@ class FileSystemModel(QAbstractTableModel):
                 if persistent:
                     self.changePersistentIndexList(persistent, [
                         self.index(new_row[n], i.column()) if n in new_row else QModelIndex()
-                        for i, n in zip(persistent, persistent_names)
+                        for i, n in zip(persistent, persistent_names, strict=True)
                     ])
             else:
                 # Visible row count changed (filter depends on metadata): reset.

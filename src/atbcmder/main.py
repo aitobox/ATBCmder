@@ -5,18 +5,21 @@ Initializes PySide6 application, sets up styling/themes, and launches MainWindow
 from __future__ import annotations
 
 import atexit
+import logging
 import multiprocessing
 import os
 from pathlib import Path
 import sys
+
+logger = logging.getLogger(__name__)
 
 # Patch six._SixMetaPathImporter for Python 3.12 + PySide6 shibokensupport compatibility
 try:
     import six
     if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
         six._SixMetaPathImporter._path = ""
-except Exception:
-    pass
+except Exception as exc:
+    logger.debug("six compatibility patch skipped: %s", exc)
 
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QDialog
@@ -247,16 +250,16 @@ def main() -> None:
             from .core.config import config_file_path
             cfg_file = config_file_path()
             if cfg_file.exists():
-                import xml.etree.ElementTree as ET
-                tree = ET.parse(cfg_file)
+                import defusedxml.ElementTree as defused_ET
+                tree = defused_ET.parse(cfg_file)
                 root = tree.getroot()
                 viewer = root.find("viewer")
                 if viewer is not None:
                     fer = viewer.find("force_epub_reader")
                     if fer is not None and fer.attrib.get("Value") == "webengine":
                         enable_webengine = True
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Failed to inspect config for webengine setting: %s", exc)
 
     if enable_webengine:
         try:

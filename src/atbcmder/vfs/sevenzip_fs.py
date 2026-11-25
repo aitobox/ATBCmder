@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import io
+import logging
 import sys
 import tempfile
 import threading
 from typing import Any, Dict, List, Optional, Union
+
+logger = logging.getLogger(__name__)
 
 import fsspec
 from fsspec.spec import AbstractFileSystem
@@ -26,7 +29,7 @@ class _SpoolPy7zIO(_Py7zIOBase):
     def __init__(self, filename: str, max_size: Optional[int] = None) -> None:
         self.filename = filename
         limit = _SPOOL_MAX_SIZE if max_size is None else max_size
-        self._spool: Optional[tempfile.SpooledTemporaryFile[bytes]] = tempfile.SpooledTemporaryFile(
+        self._spool: Optional[tempfile.SpooledTemporaryFile[bytes]] = tempfile.SpooledTemporaryFile(  # noqa: SIM115  # caller closes returned handle (or discard() on failure)
             max_size=limit,
             mode="w+b",
         )
@@ -141,7 +144,7 @@ class SevenZipFileSystem(AbstractFileSystem):
                 self.fs = fsspec.filesystem(target_protocol, **self.target_options)
                 self.f = self.fs.open(fo, "rb")
             else:
-                self.f = open(fo, "rb")
+                self.f = open(fo, "rb")  # noqa: SIM115  # closed by SevenZipFileSystem.close()
         else:
             self.f = fo
 
@@ -151,8 +154,8 @@ class SevenZipFileSystem(AbstractFileSystem):
             if self._owns_f and hasattr(self.f, "close"):
                 try:
                     self.f.close()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to close 7z file stream on init error: %s", exc)
             raise
 
     @classmethod
@@ -321,15 +324,15 @@ class SevenZipFileSystem(AbstractFileSystem):
             if sz is not None:
                 try:
                     sz.close()
-                except Exception:
-                    pass  # archive may already be closed
+                except Exception as exc:
+                    logger.debug("SevenZipFile close failed: %s", exc)  # archive may already be closed
             if getattr(self, "_owns_f", False):
                 f = getattr(self, "f", None)
                 if f is not None and hasattr(f, "close"):
                     try:
                         f.close()
-                    except Exception:
-                        pass  # stream may already be closed
+                    except Exception as exc:
+                        logger.debug("SevenZip backing stream close failed: %s", exc)  # stream may already be closed
 
     def __del__(self) -> None:
         if sys.is_finalizing():
@@ -337,8 +340,8 @@ class SevenZipFileSystem(AbstractFileSystem):
         if hasattr(self, "_lock"):
             try:
                 self.close()
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("SevenZipFileSystem.__del__ close skipped: %s", exc)
 
 
 fsspec.register_implementation("7zip", SevenZipFileSystem)

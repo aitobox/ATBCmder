@@ -20,9 +20,12 @@ SandboxBookmarkManager
 """
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -70,7 +73,7 @@ _FDA_PROBE_PRIMARY = "/Library/Application Support/com.apple.TCC"
 
 
 def _fda_probe_fallbacks() -> tuple[str, ...]:
-    from ..utils.path_utils import real_home  # noqa: PLC0415
+    from ..utils.path_utils import real_home
     home = real_home()
     return (
         os.path.join(home, "Library/Mail"),
@@ -178,7 +181,7 @@ def promote_grant_path(path: str) -> str:
     if not path or path.startswith("vfs://"):
         return path
 
-    from ..utils.path_utils import real_home  # noqa: PLC0415
+    from ..utils.path_utils import real_home
 
     home = os.path.abspath(real_home())
     abs_path = os.path.abspath(path)
@@ -212,7 +215,7 @@ def _is_hidden_or_system_path(path: str) -> bool:
     """Return True if *path* (or an ancestor) is hidden in Finder/NSOpenPanel."""
     if not path or path == "/Volumes":
         return False
-    import stat  # noqa: PLC0415
+    import stat
 
     for candidate in {os.path.abspath(path), resolve_sandbox_path(path)}:
         if candidate == "/Volumes":
@@ -263,7 +266,7 @@ class SandboxBookmarkManager:
 
     def __init__(self) -> None:
         # Import here to avoid hard dependency on atbcmder.core at module load.
-        from ..core.config import config_directory  # noqa: PLC0415
+        from ..core.config import config_directory
 
         self._bookmarks_file: Path = config_directory() / "sandbox_bookmarks.plist"
         self._bookmarks: dict[str, bytes] = {}
@@ -320,8 +323,8 @@ class SandboxBookmarkManager:
                                 raw_path = url.path()
                             else:
                                 raw_path = getattr(url, "path", None)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.debug("Could not read resolved URL path: %s", exc)
                         resolved_path: str = raw_path if isinstance(raw_path, str) and raw_path else path
                         if url.startAccessingSecurityScopedResource():
                             self._accessed_urls.append(url)
@@ -337,7 +340,7 @@ class SandboxBookmarkManager:
                                 valid_bookmarks[resolved_path] = data_bytes  # keep old if refresh fails
                         else:
                             valid_bookmarks[resolved_path] = data_bytes
-                except Exception as inner_exc:  # noqa: BLE001
+                except Exception as inner_exc:
                     print(f"[SandboxBookmarkManager] Skipping bookmark for {path!r}: {inner_exc}")
 
             # Prune or update any bookmarks that changed or failed to resolve.
@@ -345,7 +348,7 @@ class SandboxBookmarkManager:
                 self._bookmarks = valid_bookmarks
                 self._save()
 
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"[SandboxBookmarkManager] Error restoring bookmarks: {exc}")
 
     def request_access(self, path: str, parent_widget=None) -> bool:
@@ -367,7 +370,7 @@ class SandboxBookmarkManager:
         try:
             from AppKit import NSOpenPanel, NSModalResponseOK  # type: ignore[import]
             from Foundation import NSURL  # type: ignore[import]
-            from ..core.i18n import safe_tr, tr  # noqa: PLC0415
+            from ..core.i18n import safe_tr, tr
 
             panel = NSOpenPanel.openPanel()
             panel.setCanChooseFiles_(False)
@@ -413,8 +416,8 @@ class SandboxBookmarkManager:
                     raw_path = selected_url.path()
                 else:
                     raw_path = getattr(selected_url, "path", None)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Could not read selected URL path: %s", exc)
             resolved_path: str = raw_path if isinstance(raw_path, str) and raw_path else path
             self._bookmarks[resolved_path] = b_data
             self._save()
@@ -424,7 +427,7 @@ class SandboxBookmarkManager:
 
             return True
 
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"[SandboxBookmarkManager] Error requesting access: {exc}")
             return False
 
@@ -448,6 +451,7 @@ class SandboxBookmarkManager:
         """Flush in-memory bookmarks dict to the plist file on disk."""
         try:
             import plistlib
+            from ..utils.atomic_write import atomic_write_bytes
 
             # Ensure parent directory exists.
             self._bookmarks_file.parent.mkdir(parents=True, exist_ok=True)
@@ -456,9 +460,8 @@ class SandboxBookmarkManager:
                 for k, v in self._bookmarks.items()
                 if isinstance(k, str)
             }
-            with open(self._bookmarks_file, "wb") as fh:
-                plistlib.dump(clean_bookmarks, fh)
-        except Exception as exc:  # noqa: BLE001
+            atomic_write_bytes(self._bookmarks_file, plistlib.dumps(clean_bookmarks))
+        except Exception as exc:
             print(f"[SandboxBookmarkManager] Error saving bookmarks: {exc}")
 
     # ------------------------------------------------------------------
@@ -470,8 +473,8 @@ class SandboxBookmarkManager:
         for url in self._accessed_urls:
             try:
                 url.stopAccessingSecurityScopedResource()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:
+                logger.debug("stopAccessingSecurityScopedResource failed: %s", exc)
         self._accessed_urls.clear()
 
 

@@ -5,6 +5,8 @@ This enables full keyboard focus navigation (Tab/Shift+Tab) on all platforms, in
 Also enforces unified button ordering across dialogs: 'Yes' ('是') before 'No' ('否').
 """
 
+import logging
+
 from PySide6.QtWidgets import (
     QAbstractButton,
     QApplication,
@@ -17,6 +19,8 @@ from PySide6.QtWidgets import (
     QStyle,
 )
 from PySide6.QtCore import Qt, QTimer
+
+logger = logging.getLogger(__name__)
 
 
 class UnifiedDialogButtonStyle(QProxyStyle):
@@ -46,12 +50,12 @@ def apply_unified_button_style(app=None) -> None:
     try:
         if cur_style.styleHint(QStyle.StyleHint.SH_DialogButtonLayout) == QDialogButtonBox.ButtonLayout.WinLayout.value:
             return
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("StyleHint check failed: %s", exc)
     try:
         app.setStyle(UnifiedDialogButtonStyle(cur_style))
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("setStyle(UnifiedDialogButtonStyle) failed: %s", exc)
 
 
 def _ensure_button_order(widget) -> None:
@@ -90,8 +94,8 @@ def _ensure_button_order(widget) -> None:
                 yes_btn = widget.button(QMessageBox.StandardButton.Yes)
                 no_btn = widget.button(QMessageBox.StandardButton.No)
                 yes_all_btn = widget.button(QMessageBox.StandardButton.YesToAll)
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("QMessageBox standard button lookup failed: %s", exc)
 
         if not yes_btn or not no_btn:
             for btn in bb.buttons():
@@ -135,8 +139,8 @@ def _apply_strong_focus(widget):
         from ..core.i18n import _ensure_qt_translator, retranslate_standard_buttons_in_widget
         _ensure_qt_translator()
         retranslate_standard_buttons_in_widget(widget)
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Button retranslation skipped: %s", exc)
 
     # Re-verify button order after translation
     _ensure_button_order(widget)
@@ -146,8 +150,8 @@ def _apply_strong_focus(widget):
     if hasattr(widget, "buttons"):
         try:
             buttons = list(widget.buttons())
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("widget.buttons() failed: %s", exc)
     if not buttons:
         buttons = widget.findChildren(QAbstractButton)
 

@@ -482,8 +482,8 @@ class CloudAuthManager:
         finally:
             try:
                 server.server_close()
-            except Exception:
-                pass  # server socket may already be closed
+            except Exception as exc:
+                logger.debug("OAuth callback server close failed: %s", exc)  # server socket may already be closed
 
         if "code" in result_box or "error" in result_box:
             return result_box
@@ -650,7 +650,7 @@ class CloudAuthManager:
                 headers=headers,
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
+            with urllib.request.urlopen(req, timeout=30) as resp:
                 token_resp: dict = _json.loads(resp.read().decode())
 
             access_token = token_resp.get("access_token", "")

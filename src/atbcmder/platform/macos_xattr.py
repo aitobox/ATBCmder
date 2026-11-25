@@ -9,8 +9,11 @@ extended attributes during copy operations. On non-macOS platforms or when the
 from __future__ import annotations
 
 import ctypes
+import logging
 import os
 import sys
+
+logger = logging.getLogger(__name__)
 
 try:
     if sys.platform == "darwin":
@@ -153,8 +156,8 @@ def is_network_filesystem(path: str) -> bool:
                     if not (st.f_flags & _MNT_LOCAL):
                         return True
                     return False
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("statfs network filesystem check failed for %s: %s", path, exc)
 
     # Generic fallback: check known mount indicators
     if "/volumes/" in lower_path:
@@ -213,7 +216,7 @@ def clear_xattrs(path: str) -> None:
         names = _xattr.listxattr(path, symlink=True)
         for name in names:
             try:
-                _xattr.removexattr(path, name)
+                _xattr.removexattr(path, name, symlink=True)
             except OSError:
                 continue
     except OSError:

@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+import defusedxml.ElementTree as defused_ET
+
 from atbcmder.core.config import Config, Singleton, _CONFIG_DIR, xml_to_dict
 from atbcmder.core.version_manager import get_current_version
 
@@ -193,7 +195,7 @@ class VFSConfig(metaclass=Singleton):
                     if not force and self._loaded_path == _VFS_CONFIG_FILE and self._loaded_mtime_ns == mtime_ns:
                         return
                     content = _VFS_CONFIG_FILE.read_bytes()
-                    root = ET.fromstring(content)
+                    root = defused_ET.fromstring(content)
                     self._data = {"connections": _parse_connections_from_xml(root)}
                     self._loaded_path = _VFS_CONFIG_FILE
                     self._loaded_mtime_ns = mtime_ns
@@ -216,7 +218,7 @@ class VFSConfig(metaclass=Singleton):
                     if hasattr(ref, "exists") and ref.exists():
                         with importlib.resources.as_file(ref) as res_path:
                             if res_path.exists():
-                                root = ET.parse(res_path).getroot()
+                                root = defused_ET.parse(res_path).getroot()
                                 self._data = {"connections": _parse_connections_from_xml(root)}
                 except Exception as e:
                     logger.debug("No default_vfs.xml resource loaded: %s", e)

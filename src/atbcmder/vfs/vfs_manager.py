@@ -124,8 +124,8 @@ try:
             if hasattr(self.ftp, "sock") and self.ftp.sock:
                 try:
                     self.ftp.file = self.ftp.sock.makefile("r", encoding=enc)
-                except Exception:
-                    pass  # control socket may not be open yet; next connect re-creates it
+                except Exception as exc:
+                    logger.debug("FTP control socket makefile skipped: %s", exc)  # control socket may not be open yet; next connect re-creates it
             if hasattr(self, "_custom_passive"):
                 try:
                     self.ftp.set_pasv(bool(self._custom_passive))
@@ -218,7 +218,7 @@ class _CloudVFSWriteFile(io.RawIOBase):
         self.adapter = adapter
         self.path = path
         self.mode = mode
-        self._temp_file = tempfile.NamedTemporaryFile(mode="wb", delete=False)
+        self._temp_file = tempfile.NamedTemporaryFile(mode="wb", delete=False)  # noqa: SIM115  # closed by _CloudVFSWriteFile.close()
         self._tmp_path = self._temp_file.name
         self._closed = False
         self._aborted = False
@@ -289,7 +289,7 @@ class _CloudVFSReadFile(io.RawIOBase):
     def __init__(self, tmp_path: str, mode: str = "rb") -> None:
         super().__init__()
         self._tmp_path = tmp_path
-        self._file = open(tmp_path, "rb")
+        self._file = open(tmp_path, "rb")  # noqa: SIM115  # closed by _CloudVFSReadFile.close()
         self._closed = False
 
     def read(self, size: int = -1) -> bytes:
@@ -356,15 +356,15 @@ class CloudVFSAdapter(fsspec.AbstractFileSystem):
         if hasattr(self.driver, "invalidate_cache"):
             try:
                 self.driver.invalidate_cache(path)
-            except Exception:
-                pass  # cache invalidation is best-effort
+            except Exception as exc:
+                logger.debug("Cloud VFS invalidate_cache failed: %s", exc)  # cache invalidation is best-effort
 
     def close(self) -> None:
         if hasattr(self.driver, "close"):
             try:
                 self.driver.close()
-            except Exception:
-                pass  # driver may already be closed
+            except Exception as exc:
+                logger.debug("Cloud VFS driver close failed: %s", exc)  # driver may already be closed
 
     def ls(self, path: str, detail: bool = True, **kwargs: Any) -> list[Any]:
         entries = self.driver.listdir(path)
@@ -837,8 +837,8 @@ class VFSManager:
                     if hasattr(fs.ftp, "sock") and fs.ftp.sock:
                         try:
                             fs.ftp.file = fs.ftp.sock.makefile("r", encoding=custom_encoding)
-                        except Exception:
-                            pass  # control socket may not be open; next connect re-creates it
+                        except Exception as exc:
+                            logger.debug("FTP control socket makefile skipped: %s", exc)  # control socket may not be open; next connect re-creates it
             if custom_passive is not None:
                 fs._custom_passive = custom_passive
                 if hasattr(fs, "ftp") and fs.ftp is not None:
@@ -871,8 +871,8 @@ class VFSManager:
                 if hasattr(fs, "close"):
                     try:
                         fs.close()
-                    except Exception:
-                        pass  # filesystem may already be closed
+                    except Exception as exc:
+                        logger.debug("VFS cache clear close failed: %s", exc)  # filesystem may already be closed
             self._fs_cache.clear()
 
     def remove_from_cache(self, path_or_url: str, _from_session: bool = False) -> None:
@@ -892,8 +892,8 @@ class VFSManager:
             if fs and hasattr(fs, "close"):
                 try:
                     fs.close()
-                except Exception:
-                    pass  # filesystem may already be closed
+                except Exception as exc:
+                    logger.debug("VFS cache removal close failed: %s", exc)  # filesystem may already be closed
 
         if _from_session:
             return
@@ -903,8 +903,8 @@ class VFSManager:
         vfs_uri = path_or_url if path_or_url.startswith("vfs://") else f"vfs://{path_or_url}"
         try:
             VFSSessionCache.disconnect(vfs_uri, _from_manager=True)
-        except Exception:
-            pass  # session may already be disconnected
+        except Exception as exc:
+            logger.debug("VFSSessionCache disconnect skipped: %s", exc)  # session may already be disconnected
 
     def close_archives_backed_by(self, path_or_url: str) -> None:
         """
@@ -939,8 +939,8 @@ class VFSManager:
                 if hasattr(fs, "close"):
                     try:
                         fs.close()
-                    except Exception:
-                        pass  # filesystem may already be closed
+                    except Exception as exc:
+                        logger.debug("Archive VFS close failed: %s", exc)  # filesystem may already be closed
 
 
 def make_vfs_uri(base_vfs_uri: str, item_path: str) -> str:

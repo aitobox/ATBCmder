@@ -171,16 +171,16 @@ class SambaMounter(BaseNetworkVFS):
                         if platform.system() == "Darwin":
                             try:
                                 subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
-                            except Exception:
-                                pass  # force unmount is a best-effort fallback
+                            except Exception as exc:
+                                logger.debug("diskutil force unmount failed for %s: %s", self.local_mount_path, exc)  # force unmount is a best-effort fallback
                         if os.path.ismount(self.local_mount_path):
                             return
                 except Exception:
                     if platform.system() == "Darwin" and os.path.ismount(self.local_mount_path):
                         try:
                             subprocess.run(["diskutil", "unmount", "force", self.local_mount_path], check=False, capture_output=True, timeout=10, stdin=subprocess.DEVNULL)
-                        except Exception:
-                            pass  # force unmount is a best-effort fallback
+                        except Exception as exc:
+                            logger.debug("diskutil force unmount failed for %s: %s", self.local_mount_path, exc)  # force unmount is a best-effort fallback
                     if os.path.ismount(self.local_mount_path):
                         return
             self._connected = False

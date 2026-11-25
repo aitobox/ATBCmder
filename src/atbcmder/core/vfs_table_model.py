@@ -9,6 +9,7 @@ virtual / remote file systems.
 from __future__ import annotations
 
 import datetime
+import logging
 from typing import Any
 import fsspec
 
@@ -19,6 +20,9 @@ from atbcmder.core.i18n import tr
 
 
 from atbcmder.vfs.vfs_manager import make_vfs_uri
+
+logger = logging.getLogger(__name__)
+_INVALID_INDEX = QModelIndex()
 
 
 def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry:
@@ -156,8 +160,8 @@ class VfsTableModel(QAbstractTableModel):
         if self._fs:
             try:
                 self._fs.invalidate_cache(self._current_path)
-            except Exception:
-                pass  # cache invalidation is best-effort
+            except Exception as exc:
+                logger.debug("VFS cache invalidation failed for %s: %s", self._current_path, exc)  # cache invalidation is best-effort
         self._start_fetch(self._current_path)
 
     def _start_fetch(self, path: str) -> None:
@@ -283,12 +287,12 @@ class VfsTableModel(QAbstractTableModel):
                 default_flags |= Qt.ItemFlag.ItemIsDragEnabled
         return default_flags
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0
         return len(self._entries)
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         if parent.isValid():
             return 0
         return 4

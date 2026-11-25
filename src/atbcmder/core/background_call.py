@@ -57,7 +57,7 @@ class BackgroundCall(QObject):
     def _run(self) -> None:
         try:
             result = self._fn()
-        except Exception:  # noqa: BLE001 - background errors must not kill the thread silently
+        except Exception:  # background errors must not kill the thread silently
             logger.exception("Background call failed")
             result = None
         with self._lock:

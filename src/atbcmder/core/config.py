@@ -18,6 +18,9 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 import zipfile
+
+from defusedxml import DefusedXmlException
+import defusedxml.ElementTree as defused_ET
 from .version_manager import get_current_version
 from .toolbar_appearance import normalize_visual_config
 from .config_migrations import run_migrations, _parse_version
@@ -79,8 +82,8 @@ def _default_panel_path() -> str:
         or "/Library/Containers/" in os.environ.get("HOME", "")
     ):
         try:
-            from ..utils.path_utils import real_home  # noqa: PLC0415
-            from ..platform.macos_sandbox import is_dir_readable  # noqa: PLC0415
+            from ..utils.path_utils import real_home
+            from ..platform.macos_sandbox import is_dir_readable
             real = real_home()
             if real and is_dir_readable(real):
                 return real
@@ -552,7 +555,7 @@ class Config:
             needs_save = False
             if _CONFIG_FILE.exists():
                 try:
-                    tree = ET.parse(_CONFIG_FILE)
+                    tree = defused_ET.parse(_CONFIG_FILE)
                     root = tree.getroot()
                     loaded_version = root.attrib.get("app_version", "0.0.0")
                     current_version = get_current_version()
@@ -653,7 +656,7 @@ class Config:
         p = Path(path)
         if not p.exists():
             raise FileNotFoundError(f"Config file not found: {p}")
-        tree = ET.parse(p)
+        tree = defused_ET.parse(p)
         root = tree.getroot()
         loaded_version = root.attrib.get("app_version", "0.0.0")
         current_version = get_current_version()
@@ -702,7 +705,7 @@ class Config:
                         from atbcmder.core.llm_config import redacted_llm_xml
                         try:
                             redacted = redacted_llm_xml(xml_file)
-                        except (ET.ParseError, OSError) as exc:
+                        except (ET.ParseError, DefusedXmlException, OSError) as exc:
                             logging.warning("Leaving %s out of the export: %s", xml_file.name, exc)
                             continue
                         if redacted is not None:
@@ -778,10 +781,11 @@ class Config:
                     raise ValueError("No valid XML configuration files found in archive")
                 for xml_file in extracted_xmls:
                     try:
-                        ET.parse(xml_file)
-                    except ET.ParseError as exc:
+                        defused_ET.parse(xml_file)
+                    except (ET.ParseError, DefusedXmlException) as exc:
                         raise ValueError(f"Invalid XML in archive ({xml_file.name}): {exc}") from exc
 
+                _CONFIG_DIR.mkdir(parents=True, exist_ok=True)
                 for xml_file in extracted_xmls:
                     shutil.copy2(xml_file, _CONFIG_DIR / xml_file.name)
 

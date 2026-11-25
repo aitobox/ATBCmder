@@ -53,8 +53,11 @@ If any check fails, callers should fall back to the existing
 """
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Known installation path for dev-mode probe
@@ -98,8 +101,8 @@ def get_app_bundle_path() -> Path | None:
             p = Path(bundle_path)
             if p.exists():
                 return p
-    except Exception:  # pragma: no cover
-        pass
+    except Exception as exc:  # pragma: no cover
+        logger.debug("NSBundle.mainBundle lookup skipped: %s", exc)
 
     # --- 2. Walk up from the Python executable ---
     exe = Path(sys.executable).resolve()
@@ -251,8 +254,8 @@ def _get_nsevent_for_drag(ns_view: object) -> object | None:
             # NSEventType mouse range: 1..6 and 25..26 (tablet etc.)
             if 1 <= int(event_type) <= 6:
                 return current
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("NSApp.currentEvent lookup skipped: %s", exc)
 
     # --- Strategy 2: synthesise at current cursor position ---
     try:

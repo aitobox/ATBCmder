@@ -7,9 +7,10 @@ from __future__ import annotations
 import importlib.resources
 import logging
 import os
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+import defusedxml.ElementTree as ET
 
 from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, xml_to_dict
 from .version_manager import get_current_version

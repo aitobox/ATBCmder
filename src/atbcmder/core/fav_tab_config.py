@@ -3,9 +3,10 @@ Favorite Tabs configuration management singleton.
 Stores and retrieves favorite tabs settings from atbfavtab.xml.
 """
 import logging
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+import defusedxml.ElementTree as ET
 
 from .config import Config, coerce_types, config_directory, xml_to_dict
 from .version_manager import get_current_version

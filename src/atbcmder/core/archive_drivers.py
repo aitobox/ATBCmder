@@ -315,9 +315,9 @@ class TarDriver(ArchiveDriver):
             if path.endswith(".gz") or path.endswith(".tgz"): m = "w:gz"
             elif path.endswith(".bz2"): m = "w:bz2"
             elif path.endswith(".xz"): m = "w:xz"
-            self.arc = tarfile.open(path, m, encoding="utf-8")
+            self.arc = tarfile.open(path, m, encoding="utf-8")  # noqa: SIM115  # closed by TarDriver.close()
         else:
-            self.arc = tarfile.open(path, m, encoding="utf-8", errors="surrogateescape")
+            self.arc = tarfile.open(path, m, encoding="utf-8", errors="surrogateescape")  # noqa: SIM115  # closed by TarDriver.close()
         
     def add_file(self, src: str, arcname: str, progress_callback: Callable[[int], None] | None = None) -> None:
         if os.path.isfile(src) and not os.path.islink(src) and progress_callback is not None:
@@ -383,8 +383,8 @@ class SevenZipDriver(ArchiveDriver):
         super().__init__(path, mode, compression_level, password)
         try:
             import py7zr
-        except ImportError:
-            raise ImportError("py7zr is required for 7z support")
+        except ImportError as exc:
+            raise ImportError("py7zr is required for 7z support") from exc
         self.arc = py7zr.SevenZipFile(path, mode, password=password or None)
         self._needs_reset = False
 

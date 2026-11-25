@@ -10,20 +10,20 @@ import logging
 import os
 import re
 import stat
-from typing import Any, Callable, Optional
+from typing import IO, Any, Callable, Optional
+
+logger = logging.getLogger(__name__)
 
 # Fix PySide6 shibokensupport bug in Python 3.12 when inspecting six.moves importers
 try:
     import six
     if hasattr(six, "_SixMetaPathImporter") and not hasattr(six._SixMetaPathImporter, "_path"):
         six._SixMetaPathImporter._path = ""
-except Exception:
-    pass  # six compatibility shim is optional
+except Exception as exc:
+    logger.debug("six compatibility shim skipped: %s", exc)
 
 from atbcmder.vfs.base_network import BaseNetworkVFS, VFSURL, RemoteEntry
 from atbcmder.vfs.exceptions import VFSTransferCancelledError
-
-logger = logging.getLogger(__name__)
 
 
 def _handle_webdav_errors(func: Callable) -> Callable:
@@ -131,8 +131,8 @@ class WebDAVVFS(BaseNetworkVFS):
         if self._client and hasattr(self._client, 'session') and self._client.session:
             try:
                 self._client.session.close()
-            except Exception:
-                pass  # session may already be closed
+            except Exception as exc:
+                logger.debug("WebDAV session close failed: %s", exc)  # session may already be closed
         self._client = None
         self._connected = False
 
@@ -266,8 +266,8 @@ class WebDAVVFS(BaseNetworkVFS):
                     if hasattr(resp, "close"):
                         try:
                             resp.close()
-                        except Exception:
-                            pass  # response may already be closed
+                        except Exception as exc:
+                            logger.debug("WebDAV response close failed: %s", exc)  # response may already be closed
 
             self._client.download_sync(target, local_path)
             if progress_callback and os.path.exists(local_path):
@@ -308,8 +308,8 @@ class WebDAVVFS(BaseNetworkVFS):
                     """Sized file-like body: requests then sends Content-Length
                     instead of chunked encoding (rejected by many WebDAV servers)."""
 
-                    def __init__(self) -> None:
-                        self._f = open(local_path, "rb")
+                    def __init__(self, stream: IO[bytes]) -> None:
+                        self._f = stream
                         self._sent = 0
 
                     def __len__(self) -> int:
@@ -329,11 +329,8 @@ class WebDAVVFS(BaseNetworkVFS):
                                 break
                             yield chunk
 
-                    def close(self) -> None:
-                        self._f.close()
-
-                body = _ProgressBody()
-                try:
+                with open(local_path, "rb") as upload_fh:
+                    body = _ProgressBody(upload_fh)
                     resp = self._client.session.request(
                         "PUT",
                         url,
@@ -341,8 +338,6 @@ class WebDAVVFS(BaseNetworkVFS):
                         timeout=self.CONNECT_TIMEOUT,
                         verify=self._verify_ssl,
                     )
-                finally:
-                    body.close()
                 try:
                     if hasattr(resp, "status_code") and isinstance(resp.status_code, int) and resp.status_code >= 400:
                         self.last_error = f"HTTP {resp.status_code}"
@@ -352,8 +347,8 @@ class WebDAVVFS(BaseNetworkVFS):
                     if hasattr(resp, "close"):
                         try:
                             resp.close()
-                        except Exception:
-                            pass  # response may already be closed
+                        except Exception as exc:
+                            logger.debug("WebDAV response close failed: %s", exc)  # response may already be closed
 
             self._client.upload_sync(target, local_path)
             if progress_callback and os.path.exists(local_path):

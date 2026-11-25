@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from typing import Optional
 import xml.etree.ElementTree as ET
 
+import defusedxml.ElementTree as defused_ET
+
 from atbcmder.core.config import config_directory
 from atbcmder.core.tab_lock import LOCK_MODES
 from atbcmder.core.version_manager import get_current_version
@@ -95,7 +97,7 @@ class SessionManager:
             return None
 
         try:
-            tree = ET.parse(cls.SESSION_FILE)
+            tree = defused_ET.parse(cls.SESSION_FILE)
             root = tree.getroot()
 
             win = root.find("window")

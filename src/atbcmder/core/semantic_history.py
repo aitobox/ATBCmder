@@ -7,6 +7,9 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from defusedxml import DefusedXmlException
+import defusedxml.ElementTree as defused_ET
+
 from .config import config_directory, ensure_config_directory
 
 
@@ -33,8 +36,8 @@ class SemanticCommandHistory:
                 content = self.path.read_bytes()
                 if b"<!DOCTYPE" in content.upper() or b"<!ENTITY" in content.upper():
                     return []
-                root = ET.fromstring(content)
-            except (OSError, ET.ParseError):
+                root = defused_ET.fromstring(content)
+            except (OSError, ET.ParseError, DefusedXmlException):
                 return []
 
         if root.tag != "SemanticCommandHistory":

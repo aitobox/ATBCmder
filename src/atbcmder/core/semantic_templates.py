@@ -8,13 +8,9 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
 
-# C1-5 fix: prefer defusedxml to prevent XXE / billion-laughs attacks when
-# parsing user-provided template files. Falls back to stdlib ET (which already
-# has the DOCTYPE text check below) if defusedxml is not installed.
-try:
-    import defusedxml.ElementTree as defused_ET  # type: ignore[import]
-except ImportError:
-    defused_ET = None  # type: ignore[assignment]
+# C1-5 fix: use defusedxml to prevent XXE / billion-laughs attacks when
+# parsing user-provided template files.
+import defusedxml.ElementTree as defused_ET  # type: ignore[import]
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -327,11 +323,8 @@ class SemanticTemplateCatalog(QObject):
         # Defence-in-depth text scan (catches obvious cases even without defusedxml)
         if b"<!DOCTYPE" in content.upper() or b"<!ENTITY" in content.upper():
             raise SemanticTemplateError("DOCTYPE and XML entities are not allowed")
-        # defusedxml.fromstring raises DefusedXmlException for any entity attack;
-        # stdlib ET.fromstring is safe enough here given the size limit + text scan above.
-        if defused_ET is not None:
-            return defused_ET.fromstring(content)
-        return ET.fromstring(content)
+        # defusedxml.fromstring raises DefusedXmlException for any entity attack.
+        return defused_ET.fromstring(content)
 
     def _parse_definition(self, node: ET.Element) -> TemplateDefinition:
         definition_id = node.get("Id", "").strip()
@@ -810,7 +803,7 @@ class SemanticTemplateCatalog(QObject):
             return ""
         parts = [self.label_for(definition, locale)]
         normalized = normalize_template_text(canonical_text)
-        for kind, kind_entries in self._summary_aliases_by_kind.items():
+        for _kind, kind_entries in self._summary_aliases_by_kind.items():
             match_def_id = next(
                 (def_id for cf, def_id in kind_entries if cf in normalized),
                 None,

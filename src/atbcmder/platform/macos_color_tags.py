@@ -203,7 +203,7 @@ def get_color_tags(path: str) -> list[str]:
                 return [LABEL_NUMBER_TO_COLOR[label_num]]
 
             return []
-    except Exception:  # noqa: BLE001 — never propagate to caller
+    except Exception:  # never propagate to caller
         return []
 
 

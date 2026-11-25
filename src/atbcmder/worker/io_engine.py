@@ -1,11 +1,14 @@
 """Subprocess IO Engine with adaptive buffers and yielding delays."""
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import stat
 import time
 import uuid
+
+logger = logging.getLogger(__name__)
 from gettext import gettext as _
 from typing import Callable, Optional
 from atbcmder.core.copy_options import CopyOptions, ConflictMode
@@ -518,8 +521,8 @@ class ProcessIOEngine:
                             # Linux posix_fadvise
                             os.posix_fadvise(fsrc.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
                             os.posix_fadvise(fdst.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            logger.debug("posix_fadvise skipped: %s", exc)
 
                 if options.reserve_space and file_size > 0:
                     try:
@@ -592,8 +595,8 @@ class ProcessIOEngine:
                 try:
                     from atbcmder.platform.macos_xattr import copy_xattrs
                     copy_xattrs(src, dest)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("copy_xattrs failed for %s -> %s: %s", src, dest, exc)
 
             if options.copy_ownership:
                 try:

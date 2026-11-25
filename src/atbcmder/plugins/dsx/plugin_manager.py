@@ -6,10 +6,13 @@ from __future__ import annotations
 
 import importlib
 import importlib.util
+import logging
 from pathlib import Path
 from typing import Optional
 
 from atbcmder.plugins.dsx.base_dsx import BaseDSXPlugin
+
+logger = logging.getLogger(__name__)
 
 # Ship these built-in plugins (stubs that work if deps are installed)
 _BUILTIN_PLUGIN_DIRS = [
@@ -55,8 +58,8 @@ class DSXPluginManager:
             if plugin_cls is not None:
                 try:
                     self._plugins.append(plugin_cls())
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.debug("Failed to initialize built-in DSX plugin %s: %s", plugin_cls, exc)
 
     def _load_from_file(self, filepath: Path) -> Optional[BaseDSXPlugin]:
         """Dynamically load a DSX plugin from a .py file."""

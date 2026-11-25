@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+import defusedxml.ElementTree as defused_ET
+
 from .config import Config, _deep_copy, _deep_merge, coerce_types, config_directory, get_current_version, xml_to_dict
 
 DEFAULT_LLM_CONFIG: dict[str, Any] = {
@@ -121,7 +123,7 @@ class LlmConfig:
 
         if path.exists():
             try:
-                tree = ET.parse(path)
+                tree = defused_ET.parse(path)
                 saved = xml_to_dict(tree.getroot())
                 if isinstance(saved, dict):
                     if "llm" in saved and isinstance(saved["llm"], dict):
@@ -136,7 +138,7 @@ class LlmConfig:
                 if hasattr(ref, "exists") and ref.exists():
                     with importlib.resources.as_file(ref) as res_path:
                         if res_path.exists():
-                            tree = ET.parse(res_path)
+                            tree = defused_ET.parse(res_path)
                             saved = xml_to_dict(tree.getroot())
                             if isinstance(saved, dict):
                                 if "llm" in saved and isinstance(saved["llm"], dict):
@@ -266,7 +268,7 @@ def redacted_llm_xml(path: Path | None = None) -> bytes | None:
         path = config_directory() / "atbllm.xml"
         if not path.exists():
             return None
-    root = ET.parse(path).getroot()
+    root = defused_ET.parse(path).getroot()
     found = False
     for elem in root.iter():
         if elem.tag in SECRET_KEYS or elem.attrib.get("Key") in SECRET_KEYS:

@@ -18,7 +18,7 @@ def contrast_ratio(foreground: str, background: str) -> float:
     """Return the WCAG sRGB luminance contrast of two opaque colors."""
     def luminance(color: str) -> float:
         values = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in _rgb(color)]
-        return sum(v * w for v, w in zip(values, (.2126, .7152, .0722)))
+        return sum(v * w for v, w in zip(values, (.2126, .7152, .0722), strict=True))
     low, high = sorted((luminance(foreground), luminance(background)))
     return (high + .05) / (low + .05)
 

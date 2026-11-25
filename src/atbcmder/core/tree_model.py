@@ -15,6 +15,7 @@ from .fs_model import FileEntry
 # Max time fetchMore() waits synchronously before finishing the scan in the
 # background (keeps local expansion instant, network mounts non-blocking).
 _FETCH_GRACE_MS = 150
+_INVALID_INDEX = QModelIndex()
 
 
 def _scan_entries(path: str, show_files: bool) -> list[FileEntry]:
@@ -108,7 +109,7 @@ class DirTreeModel(QAbstractItemModel):
             entries.sort(key=lambda x: not x.is_dir)
         return entries
 
-    def index(self, row: int, column: int, parent: QModelIndex = QModelIndex()) -> QModelIndex:
+    def index(self, row: int, column: int, parent: QModelIndex = _INVALID_INDEX) -> QModelIndex:
         if not self.hasIndex(row, column, parent): return QModelIndex()
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
         child_node = parent_node.child(row)
@@ -169,11 +170,11 @@ class DirTreeModel(QAbstractItemModel):
             return QModelIndex()
         return self.createIndex(parent_node.row(), 0, parent_node)
 
-    def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def rowCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
         return parent_node.child_count()
 
-    def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
+    def columnCount(self, parent: QModelIndex = _INVALID_INDEX) -> int:
         return 4
 
     def headerData(self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole) -> typing.Any:
@@ -234,7 +235,7 @@ class DirTreeModel(QAbstractItemModel):
             self._icon_cache[key] = icon
         return icon
 
-    def hasChildren(self, parent: QModelIndex = QModelIndex()) -> bool:
+    def hasChildren(self, parent: QModelIndex = _INVALID_INDEX) -> bool:
         parent_node = parent.internalPointer() if parent.isValid() else self.root_node
         if parent_node.fetched:
             return parent_node.child_count() > 0

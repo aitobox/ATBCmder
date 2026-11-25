@@ -279,7 +279,7 @@ class GDriveVFS(BaseNetworkVFS):
                                     "Please re-authorize in Network Connection Manager.",
                                     self._url.user,
                                 )
-                            )
+                            ) from probe_ex
                         last_probe_err = probe_ex
                         if attempt < self.MAX_RETRIES - 1:
                             time.sleep(0.5)

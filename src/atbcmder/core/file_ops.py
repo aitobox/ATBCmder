@@ -408,7 +408,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 except OSError:
                     pass
             elif os.path.isdir(src):
-                for root, dirs, files in os.walk(src):
+                for root, _dirs, files in os.walk(src):
                     for file in files:
                         filepath = os.path.join(root, file)
                         if os.path.islink(filepath):
@@ -841,7 +841,7 @@ class CopyMoveWorker(BaseTransferWorker):
             name = os.path.basename(src)
             dest = os.path.join(dest_dir, name)
             if os.path.isdir(src) and not os.path.islink(src):
-                for root, dirs, files in os.walk(src):
+                for root, _dirs, files in os.walk(src):
                     rel = os.path.relpath(root, src)
                     dest_root = os.path.join(dest, rel) if rel != "." else dest
                     for f in files:
@@ -1720,8 +1720,8 @@ def get_disk_usage(path: str) -> tuple[int, int, int]:
                     total = free
                 used = max(0, total - (s.f_bfree * bsize))
                 return total, used, free
-        except Exception:
-            pass  # statfs fallback unavailable; try shutil.disk_usage next
+        except Exception as exc:
+            logger.debug("statfs64 fallback unavailable for %s: %s", path, exc)
 
     import shutil
     try:

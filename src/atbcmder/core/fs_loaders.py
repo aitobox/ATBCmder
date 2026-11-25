@@ -136,8 +136,8 @@ class DirectoryLoader(QThread):
 
         try:
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
-        except Exception:
-            pass  # sorting is cosmetic; keep the unsorted listing
+        except Exception as exc:
+            logger.debug("Sorting directory entries failed for %s: %s", self._path, exc)  # sorting is cosmetic; keep the unsorted listing
 
         if not self._flat_view:
             parent = os.path.dirname(self._path)
@@ -145,8 +145,8 @@ class DirectoryLoader(QThread):
                 try:
                     fe = FileEntry(filepath=parent, display_name="..")
                     entries.insert(0, fe)
-                except Exception:
-                    pass  # the '..' entry is optional; skip it on failure
+                except Exception as exc:
+                    logger.debug("Could not insert '..' entry for %s: %s", self._path, exc)  # the '..' entry is optional; skip it on failure
 
         if not self._cancelled:
             self.loaded.emit(entries, self._path)
@@ -315,8 +315,8 @@ class DirectoryLoader(QThread):
             try:
                 try:
                     fs.invalidate_cache(clean_path)
-                except Exception:
-                    pass  # cache invalidation is best-effort
+                except Exception as exc:
+                    logger.debug("VFS cache invalidation failed for %s: %s", clean_path, exc)  # cache invalidation is best-effort
                 raw_details = fs.ls(clean_path, detail=True)
             except Exception as inner_ex:
                 # Connection might be stale/dropped. Clear from cache and retry once.
@@ -611,7 +611,8 @@ class ColorTagLoader(QThread):
                 else:
                     tags = get_color_tags(path)
                 result[path] = tags
-            except Exception:  # noqa: BLE001
+            except Exception as exc:
+                logger.debug("Color tag lookup failed for %s: %s", path, exc)
                 result[path] = []
 
         if self.isInterruptionRequested():

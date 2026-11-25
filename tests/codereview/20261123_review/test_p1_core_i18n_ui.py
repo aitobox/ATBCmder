@@ -1,4 +1,4 @@
-"""Regression tests (xfail) for selected confirmed P1 findings across core, i18n, UI, VFS, and worker (2026-11-23)."""
+"""Regression tests for selected confirmed P1 findings across core, i18n, UI, VFS, and worker (2026-11-23)."""
 from __future__ import annotations
 
 import gettext

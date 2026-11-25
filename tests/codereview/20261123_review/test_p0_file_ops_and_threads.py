@@ -1,4 +1,4 @@
-"""Regression tests (xfail) for confirmed P0 file-op, viewer, and thread-lifecycle findings (2026-11-23)."""
+"""Regression tests for confirmed P0 file-op, viewer, and thread-lifecycle findings (2026-11-23)."""
 from __future__ import annotations
 
 import builtins

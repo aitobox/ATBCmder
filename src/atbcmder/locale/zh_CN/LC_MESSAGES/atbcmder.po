@@ -2892,7 +2892,7 @@ msgstr "复制"
 
 #: src/atbcmder/ui/main_window.py:2007
 msgid "Copy (to clipboard)"
-msgstr "复制 (到剪贴板)"
+msgstr "复制到剪贴板"
 
 msgid "Copy All"
 msgstr "全部复制"
@@ -8769,7 +8769,7 @@ msgstr "将选定文件打包为压缩包"
 
 #: src/atbcmder/ui/main_window.py:1969
 msgid "Pack here..."
-msgstr "压缩此处..."
+msgstr "压缩到此处..."
 
 #: src/atbcmder/ui/options/page_log.py:165
 msgid "Pack/Unpack"
@@ -15382,3 +15382,11 @@ msgstr "Samba"
 #: src/atbcmder/ui/main_window_network.py:41
 msgid "WebDAV"
 msgstr "WebDAV"
+
+#: src/atbcmder/core/cmd_registry.py:295
+msgid "%s is not yet implemented."
+msgstr "%s 尚未实现。"
+
+#: src/atbcmder/ui/main_window_toolbar.py:203
+msgid "F7 New Folder"
+msgstr "F7 新建文件夹"

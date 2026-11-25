@@ -13,6 +13,7 @@ command definition modules) to avoid circular imports.
 
 from __future__ import annotations
 
+import functools
 import logging
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Literal, Optional
@@ -283,8 +284,21 @@ def _stub_handler(*args: Any, **kwargs: Any) -> None:
 
 def stub_command(func: Callable[..., Any]) -> Callable[..., Any]:
     """Mark a ``MainWindow.cmd_*`` placeholder method as an unimplemented stub."""
-    func._is_stub_command = True  # type: ignore[attr-defined]
-    return func
+
+    @functools.wraps(func)
+    def _stub_wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
+        cm_name = f"cm_{func.__name__[4:]}" if func.__name__.startswith("cmd_") else func.__name__
+        try:
+            sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
+            if sb is not None:
+                from .i18n import safe_tr
+                sb.showMessage(safe_tr("%s is not yet implemented.", cm_name), 4000)
+        except (AttributeError, RuntimeError):
+            pass
+        return func(self, *args, **kwargs)
+
+    _stub_wrapper._is_stub_command = True  # type: ignore[attr-defined]
+    return _stub_wrapper
 
 
 # ---------------------------------------------------------------------------

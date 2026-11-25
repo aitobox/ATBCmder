@@ -15816,3 +15816,11 @@ msgstr "Samba"
 #: src/atbcmder/ui/main_window_network.py:41
 msgid "WebDAV"
 msgstr "WebDAV"
+
+#: src/atbcmder/core/cmd_registry.py:295
+msgid "%s is not yet implemented."
+msgstr "%s er ikke implementert ennå."
+
+#: src/atbcmder/ui/main_window_toolbar.py:203
+msgid "F7 New Folder"
+msgstr "F7 Ny mappe"

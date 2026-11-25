@@ -288,6 +288,10 @@ msgstr ""
 msgid "%s has no captured source snapshot"
 msgstr ""
 
+#: src/atbcmder/core/cmd_registry.py:295
+msgid "%s is not yet implemented."
+msgstr ""
+
 #: src/atbcmder/ui/sync_dirs_workers.py:688
 #: src/atbcmder/ui/sync_dirs_workers.py:737
 #: src/atbcmder/ui/sync_dirs_workers.py:815
@@ -671,7 +675,7 @@ msgstr ""
 msgid "(No saved connections)"
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:715
+#: src/atbcmder/ui/breadcrumb_bar.py:714
 msgid "(No subfolders)"
 msgstr ""
 
@@ -2920,8 +2924,8 @@ msgstr ""
 msgid "Close Search Bar (Esc)"
 msgstr ""
 
-#: src/atbcmder/ui/file_panel_tabbar.py:154
-#: src/atbcmder/ui/file_panel_tabbar.py:155
+#: src/atbcmder/ui/file_panel_tabbar.py:158
+#: src/atbcmder/ui/file_panel_tabbar.py:159
 #: src/atbcmder/ui/file_panel.py:1135
 msgid "Close Tab"
 msgstr ""
@@ -3840,7 +3844,7 @@ msgstr ""
 msgid "Copy Names to Clipboard"
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:263
+#: src/atbcmder/ui/breadcrumb_bar.py:262
 msgid "Copy Path"
 msgstr ""
 
@@ -6373,7 +6377,7 @@ msgid "F6 Move"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_toolbar.py:203
-msgid "F7 Mkdir"
+msgid "F7 New Folder"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_toolbar.py:204
@@ -8810,7 +8814,7 @@ msgstr ""
 msgid "Loading directory contents..."
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:715
+#: src/atbcmder/ui/breadcrumb_bar.py:714
 #: src/atbcmder/ui/diff_viewer.py:730
 #: src/atbcmder/ui/diff_viewer.py:1102
 msgid "Loading…"
@@ -10526,7 +10530,7 @@ msgstr ""
 msgid "Open in Hex Mode"
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:268
+#: src/atbcmder/ui/breadcrumb_bar.py:267
 msgid "Open in New Tab"
 msgstr ""
 
@@ -10540,7 +10544,7 @@ msgstr ""
 msgid "Open in System (⌘O)"
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:275
+#: src/atbcmder/ui/breadcrumb_bar.py:274
 msgid "Open in Terminal"
 msgstr ""
 
@@ -12405,7 +12409,7 @@ msgid "Reveal Right in Finder"
 msgstr ""
 
 #: src/atbcmder/ui/main_window.py:1670
-#: src/atbcmder/ui/breadcrumb_bar.py:280
+#: src/atbcmder/ui/breadcrumb_bar.py:279
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:457
 #: src/atbcmder/ui/system_tools/clean_panel.py:360
 #: src/atbcmder/ui/system_tools/system_status_panel.py:714
@@ -14318,7 +14322,7 @@ msgstr ""
 msgid "Show hidden files and folders"
 msgstr ""
 
-#: src/atbcmder/ui/breadcrumb_bar.py:878
+#: src/atbcmder/ui/breadcrumb_bar.py:877
 msgid "Show hidden path segments"
 msgstr ""
 

@@ -200,7 +200,7 @@ class ToolbarMixin:
             (tr("F4 Edit"), "F4 Edit", tr("Edit file (F4 / Fn+F4 on macOS)"), self.cmd_Edit),
             (tr("F5 Copy"), "F5 Copy", tr("Copy files (F5 / Fn+F5 on macOS)"), self.cmd_Copy),
             (tr("F6 Move"), "F6 Move", tr("Move/Rename files (F6 / Fn+F6 on macOS)"), self.cmd_Move),
-            (tr("F7 Mkdir"), "F7 Mkdir", tr("Create directory (F7 / Fn+F7 on macOS)"), self.cmd_MakeDir),
+            (tr("F7 New Folder"), "F7 New Folder", tr("Create directory (F7 / Fn+F7 on macOS)"), self.cmd_MakeDir),
             (tr("F8 Delete"), "F8 Delete", tr("Delete files (F8 / Fn+F8 on macOS)"), self.cmd_Delete),
             (tr("F9 Refresh"), "F9 Refresh", tr("Refresh file list (F9 / Fn+F9 on macOS)"), self.cmd_Refresh),
             (tr("F10 Exit"), "F10 Exit", tr("Exit application (F10 / Fn+F10 on macOS)"), self.close)

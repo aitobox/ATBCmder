@@ -108,7 +108,7 @@ QListWidget#optionsCategoryList {{ background: transparent; border: none; paddin
 QListWidget#optionsCategoryList::item {{ padding: 6px 10px; min-height: 24px; border-radius: 6px; }}
 QListWidget#optionsCategoryList::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
 QMenu {{ background: {t.surface}; color: {t.text}; border: 1px solid {t.separator}; border-radius: 8px; padding: 5px 0; font-size: {control}pt; }}
-QMenu::item {{ padding: 5px 24px 5px 28px; margin: 1px 5px; border-radius: 5px; }}
+QMenu::item {{ padding: 5px 20px 5px 10px; margin: 1px 5px; border-radius: 5px; }}
 QMenu::item:selected {{ background: {t.selection}; color: {t.selection_text}; }}
 QMenu::item:disabled {{ color: {t.disabled_text}; }}
 QMenu::separator {{ height: 1px; background: {t.separator}; margin: 4px 10px; }}

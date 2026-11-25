@@ -3,8 +3,6 @@ Tests that MainWindow registers a live-reload subscriber for i18n.
 """
 from __future__ import annotations
 
-import pytest
-
 from atbcmder.core import i18n
 
 
@@ -177,7 +175,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp, qtbot, monkeypatch, tmp_p
         assert "F4 编辑" in texts_zh
         assert "F5 复制" in texts_zh
         assert "F6 移动" in texts_zh
-        assert "F7 新建目录" in texts_zh
+        assert "F7 新建文件夹" in texts_zh
         assert "F8 删除" in texts_zh
         assert "F9 刷新" in texts_zh
         assert "F10 退出" in texts_zh
@@ -189,7 +187,7 @@ def test_main_window_fkeys_dynamic_retranslation(qapp, qtbot, monkeypatch, tmp_p
         assert "F4 Edit" in texts_en
         assert "F5 Copy" in texts_en
         assert "F6 Move" in texts_en
-        assert "F7 Mkdir" in texts_en
+        assert "F7 New Folder" in texts_en
         assert "F8 Delete" in texts_en
         assert "F9 Refresh" in texts_en
         assert "F10 Exit" in texts_en

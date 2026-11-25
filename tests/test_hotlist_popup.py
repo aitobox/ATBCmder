@@ -1,4 +1,3 @@
-import pytest
 from PySide6.QtWidgets import QWidget
 from atbcmder.ui.hotlist_popup import HotlistPopup
 from atbcmder.core.hotlist_config import HotlistConfig
@@ -77,29 +76,69 @@ def test_hotlist_popup_home_end(qtbot, tmp_path):
 
     assert popup.list_widget.currentRow() == 0
 
-    # Pressing End in search_edit should jump to last item
-    qtbot.keyClick(popup.search_edit, Qt.Key.Key_End)
-    assert popup.list_widget.currentRow() == 29
-
-    # Pressing Home in search_edit should jump back to first item
+    # Unmodified End / Home belong to search_edit cursor navigation, not list selection
+    popup.search_edit.setText("Item")
+    popup.search_edit.setCursorPosition(2)
+    popup.list_widget.setCurrentRow(3)
     qtbot.keyClick(popup.search_edit, Qt.Key.Key_Home)
-    assert popup.list_widget.currentRow() == 0
+    assert popup.search_edit.cursorPosition() == 0
+    assert popup.list_widget.currentRow() == 3
 
-    # macOS Cmd+Right / Cmd+Down should jump to last item
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_End)
+    assert popup.search_edit.cursorPosition() == 4
+    assert popup.list_widget.currentRow() == 3
+
+    popup.search_edit.clear()
+
+    # macOS Cmd+Right / Cmd+Down / Cmd+End should jump to last item
     qtbot.keyClick(popup.search_edit, Qt.Key.Key_Right, Qt.KeyboardModifier.MetaModifier)
     assert popup.list_widget.currentRow() == 29
 
-    # macOS Cmd+Left / Cmd+Up should jump to first item
+    # macOS Cmd+Left / Cmd+Up / Cmd+Home should jump to first item
     qtbot.keyClick(popup.search_edit, Qt.Key.Key_Left, Qt.KeyboardModifier.MetaModifier)
     assert popup.list_widget.currentRow() == 0
 
-    # macOS Cmd+Down should jump to last item
     qtbot.keyClick(popup.search_edit, Qt.Key.Key_Down, Qt.KeyboardModifier.MetaModifier)
     assert popup.list_widget.currentRow() == 29
 
-    # macOS Cmd+Up should jump to first item
     qtbot.keyClick(popup.search_edit, Qt.Key.Key_Up, Qt.KeyboardModifier.MetaModifier)
     assert popup.list_widget.currentRow() == 0
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_End, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 29
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_Home, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 0
+
+
+def test_hotlist_popup_cmd_jump_skips_hidden_items(qtbot, tmp_path):
+    from PySide6.QtCore import Qt
+    HotlistConfig._reset_instance()
+    cfg = HotlistConfig()
+    cfg._get_file_path = lambda: tmp_path / "atbhotlist.xml"
+    items = [{"name": f"Item {i}", "path": f"/path/{i}"} for i in range(30)]
+    cfg.set("items", items)
+
+    parent = QWidget()
+    popup = HotlistPopup(cfg, "/current/path", parent)
+    qtbot.addWidget(popup)
+    popup.show()
+
+    for hidden_idx in (0, 1, 2, 27, 28, 29):
+        popup.list_widget.item(hidden_idx).setHidden(True)
+    popup.list_widget.setCurrentRow(10)
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_Down, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 26
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_Up, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 3
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_End, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 26
+
+    qtbot.keyClick(popup.search_edit, Qt.Key.Key_Home, Qt.KeyboardModifier.MetaModifier)
+    assert popup.list_widget.currentRow() == 3
 
 def test_hotlist_popup_chinese_search(qtbot, tmp_path):
     """Searching with Chinese (or any CJK) text should filter bookmarks correctly."""
@@ -193,7 +232,7 @@ def test_hotlist_popup_window_flags_and_ime_attributes(qtbot, tmp_path):
 def test_hotlist_popup_ime_composition_and_escape(qtbot, tmp_path):
     """IME composition must update _is_composing and prevent Escape from closing popup."""
     from PySide6.QtCore import Qt
-    from PySide6.QtGui import QInputMethodEvent, QKeyEvent
+    from PySide6.QtGui import QInputMethodEvent
     HotlistConfig._reset_instance()
     cfg = HotlistConfig()
     cfg._get_file_path = lambda: tmp_path / "atbhotlist.xml"

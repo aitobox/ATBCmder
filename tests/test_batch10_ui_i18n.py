@@ -420,3 +420,90 @@ def test_p2_102_103_104_system_tools_live_i18n_and_export(qapp, tmp_path: Path) 
         qapp.processEvents()
     finally:
         change_language(orig_lang)
+
+
+def test_p2_30_38_66_74_76_cleanup_regressions(qapp, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """P2-30/38/66/74/76: menu QSS padding, tabbar paint under stylish, context action parenting, stub msg, zh_CN."""
+    from PySide6.QtGui import QAction, QPainter
+    from atbcmder.core.theme_manager import ThemeManager
+    from atbcmder.ui.file_panel import FilePanel
+    from atbcmder.ui.main_window import MainWindow
+
+    qss = build_stylish_qss(resolve_tokens(AppearanceState()))
+    assert "QMenu::item { padding: 5px 20px 5px 10px;" in qss
+    assert "5px 28px" not in qss
+
+    tm = ThemeManager.instance()
+    orig_theme = tm.get_theme()
+    try:
+        tm.apply("stylish")
+        panel = FilePanel(str(tmp_path))
+        panel.show()
+        painter_calls: list[str] = []
+        orig_begin = QPainter.begin
+
+        def _spy_begin(self, dev):
+            if dev is panel.tab_bar:
+                painter_calls.append(tm.get_theme())
+            return orig_begin(self, dev)
+
+        monkeypatch.setattr(QPainter, "begin", _spy_begin)
+        panel.tab_bar.repaint()
+        assert "stylish" not in painter_calls
+
+        tm.apply("classic")
+        panel.tab_bar.repaint()
+        panel.close()
+    finally:
+        tm.apply(orig_theme)
+
+    mw = MainWindow()
+    try:
+        import shiboken6
+
+        for bg in (False, True):
+            before_direct_ids = {
+                id(a) for a in mw.findChildren(QAction, options=Qt.FindChildOption.FindDirectChildrenOnly)
+            }
+            menu = mw.show_context_menu(mw.left_panel, None, background=bg, exec_menu=False)
+            assert menu is not None
+            menu_actions = menu.findChildren(QAction)
+            assert len(menu_actions) > 0
+            for act in menu.actions():
+                if not act.isSeparator():
+                    assert act.parent() is not mw
+                    sub = act.menu()
+                    if sub is not None:
+                        assert sub.parent() is menu
+                        assert act.parent() is sub
+                        for sub_act in sub.actions():
+                            if not sub_act.isSeparator():
+                                assert sub_act.parent() is sub
+                    else:
+                        assert act.parent() is menu
+            after_direct_ids = {
+                id(a) for a in mw.findChildren(QAction, options=Qt.FindChildOption.FindDirectChildrenOnly)
+            }
+            assert after_direct_ids == before_direct_ids
+            menu_action_ids = {id(a) for a in menu_actions}
+            shiboken6.delete(menu)
+            remaining_ids = {id(a) for a in mw.findChildren(QAction)}
+            assert remaining_ids.isdisjoint(menu_action_ids)
+
+        orig_lang = current_language()
+        try:
+            change_language("en")
+            mw.cmd_OpenArchive()
+            assert "cm_OpenArchive" in mw.statusBar().currentMessage()
+            info = mw.command_registry.get_info("cm_OpenArchive")
+            assert info is not None and info.status == "stub"
+
+            change_language("zh_CN")
+            assert tr("Copy (to clipboard)") == "复制到剪贴板"
+            assert tr("Pack here...") == "压缩到此处..."
+            assert tr("F7 New Folder") == "F7 新建文件夹"
+        finally:
+            change_language(orig_lang)
+    finally:
+        mw._i18n_unsub()
+        mw.close()

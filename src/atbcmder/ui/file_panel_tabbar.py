@@ -114,11 +114,15 @@ class ATBTabBar(QTabBar):
     def paintEvent(self, event: QPaintEvent) -> None:
         super().paintEvent(event)
 
+        tm = ThemeManager.instance()
+        if tm.get_theme() == "stylish":
+            return
+
         painter = QPainter(self)
         try:
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-            tokens = ThemeManager.instance().tokens()
+            tokens = tm.tokens()
 
             # Dual-panel active / inactive tab indicator
             panel = self._get_panel()

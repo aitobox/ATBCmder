@@ -212,6 +212,15 @@ class HotlistPopup(QFrame):
                 self.close()
         super().changeEvent(event)
 
+    def _select_edge_visible_item(self, *, first: bool) -> None:
+        count = self.list_widget.count()
+        indices = range(count) if first else range(count - 1, -1, -1)
+        for idx in indices:
+            item = self.list_widget.item(idx)
+            if item is not None and not item.isHidden():
+                self.list_widget.setCurrentRow(idx)
+                return
+
     def eventFilter(self, obj: QObject, event: QEvent) -> bool:
         # 1. Global outside-click and app-deactivate detection via app filter
         if event.type() == QEvent.Type.MouseButtonPress and isinstance(event, QMouseEvent):
@@ -259,19 +268,16 @@ class HotlistPopup(QFrame):
 
                 if has_cmd_or_ctrl:
                     if key in (Qt.Key.Key_Home, Qt.Key.Key_Up, Qt.Key.Key_Left):
-                        if self.list_widget.count() > 0:
-                            self.list_widget.setCurrentRow(0)
+                        self._select_edge_visible_item(first=True)
                         return True
                     elif key in (Qt.Key.Key_End, Qt.Key.Key_Down, Qt.Key.Key_Right):
-                        if self.list_widget.count() > 0:
-                            self.list_widget.setCurrentRow(self.list_widget.count() - 1)
+                        self._select_edge_visible_item(first=False)
                         return True
 
                 # Only redirect navigation keys to list when IME is NOT composing
                 if not getattr(self, "_is_composing", False) and key in (
                     Qt.Key.Key_Up, Qt.Key.Key_Down,
                     Qt.Key.Key_PageUp, Qt.Key.Key_PageDown,
-                    Qt.Key.Key_Home, Qt.Key.Key_End,
                 ):
                     self.list_widget.keyPressEvent(event)
                     return True

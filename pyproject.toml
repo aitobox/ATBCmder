@@ -70,8 +70,6 @@ testpaths = ["tests"]
 pythonpath = ["src", "."]
 addopts = "--import-mode=importlib"
 filterwarnings = [
-    "ignore::ResourceWarning",
-    "ignore:.*Failed to disconnect.*:RuntimeWarning",
     "ignore::DeprecationWarning",
 ]
 
@@ -82,3 +80,4 @@ src = ["src"]
 [tool.ruff.lint]
 # CI gate (issue #205): pyflakes real errors, syntax errors, late-binding closures.
 select = ["F", "E9", "B023"]
+extend-select = ["B", "PLE", "S110", "S112", "S314", "SIM115", "RUF100"]

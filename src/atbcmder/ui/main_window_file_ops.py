@@ -513,7 +513,7 @@ class FileOperationsMixin:
             worker.resolve_no_trash(choice, apply_to_all)
 
     def _has_active_operations(self) -> bool:
-        """Return True if there are running copy/move/delete/wipe workers."""
+        """Return True if copy/move/delete/wipe workers run or background queues hold tasks."""
         if self._op_worker is not None and self._op_worker.isRunning():
             return True
         for entry in self._background_ops:

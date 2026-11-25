@@ -15849,3 +15849,115 @@ msgstr "%s zatím není implementováno."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Nová složka"
+
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr "%d z %d souborů"
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
+msgstr "zbývá %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr "Zrušeno uživatelem"
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
+msgstr "Zrušeno: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr "Dokončeno"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
+msgstr "Pokračovat ve vybrané úloze"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr "Pozastavit vybranou úlohu"
+
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr "Pořadí lze měnit jen u čekajících úloh."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
+msgstr "Pozastaveno: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
+msgstr "Příprava..."
+
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr "Průběh"
+
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
+msgstr "Fronta č. %d (%d)"
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
+msgstr "Ve frontě"
+
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr "Odebrat ze seznamu dokončené, neúspěšné a zrušené úlohy"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
+msgstr "Obnoveno: %s"
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr "Spustit vybranou čekající úlohu dříve"
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr "Spustit vybranou čekající úlohu později"
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
+msgstr "Probíhá"
+
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr "Vyberte úlohu, kterou chcete zrušit."
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr "Vyberte úlohu, kterou chcete pozastavit nebo obnovit."
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr "Vyberte čekající úlohu, kterou chcete přesunout."
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
+msgstr "Zastavit vybranou úlohu"
+
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr "Operace se nezdařila."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr "Tuto úlohu nelze pozastavit."
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr "V této úloze nelze pokračovat."
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
+msgstr "Tato úloha již skončila a nelze ji zrušit."
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
+msgstr "Čeká na spuštění"

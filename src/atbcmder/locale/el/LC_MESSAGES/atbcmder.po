@@ -16071,3 +16071,115 @@ msgstr "Το %s δεν έχει υλοποιηθεί ακόμη."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Νέος φάκελος"
+
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr "%d από %d αρχεία"
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
+msgstr "απομένουν %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr "Ακυρώθηκε από τον χρήστη"
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
+msgstr "Ακυρώθηκε: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
+msgstr "Συνέχιση της επιλεγμένης εργασίας"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr "Παύση της επιλεγμένης εργασίας"
+
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr "Μόνο οι εργασίες σε αναμονή μπορούν να αναδιαταχθούν."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
+msgstr "Σε παύση: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
+msgstr "Προετοιμασία..."
+
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr "Πρόοδος"
+
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
+msgstr "Ουρά #%d (%d)"
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
+msgstr "Σε ουρά"
+
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr "Αφαίρεση από τη λίστα των ολοκληρωμένων, αποτυχημένων και ακυρωμένων εργασιών"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
+msgstr "Συνεχίστηκε: %s"
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr "Εκτέλεση της επιλεγμένης εργασίας νωρίτερα"
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr "Εκτέλεση της επιλεγμένης εργασίας αργότερα"
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
+msgstr "Εκτελείται"
+
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr "Επιλέξτε μια εργασία για ακύρωση."
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr "Επιλέξτε μια εργασία για παύση ή συνέχιση."
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr "Επιλέξτε μια εργασία σε αναμονή για μετακίνηση."
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
+msgstr "Διακοπή της επιλεγμένης εργασίας"
+
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr "Η λειτουργία απέτυχε."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr "Αυτή η εργασία δεν μπορεί να τεθεί σε παύση."
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr "Αυτή η εργασία δεν μπορεί να συνεχιστεί."
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
+msgstr "Αυτή η εργασία έχει ήδη ολοκληρωθεί και δεν μπορεί να ακυρωθεί."
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
+msgstr "Αναμονή έναρξης"

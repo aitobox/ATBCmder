@@ -2765,12 +2765,14 @@ class MainWindow(
                 pass  # already deleted
         self._search_dialogs.clear()
     def cmd_OperationsViewer(self) -> None:
-        """Show background file operations queue viewer dialog."""
-        dlg = QueueViewerDialog(self)
-        try:
-            dlg.exec()
-        finally:
-            _safe_delete_later(dlg)
+        """Show the background operations viewer (modeless, one reusable instance)."""
+        dlg = getattr(self, "_queue_viewer_dlg", None)
+        if dlg is None or not shiboken_is_valid(dlg):
+            dlg = QueueViewerDialog(self)
+            self._queue_viewer_dlg = dlg
+        dlg.show()
+        dlg.raise_()
+        dlg.activateWindow()
 
     def cmd_ViewLogFile(self) -> None:
         """View the application log file in the internal viewer."""

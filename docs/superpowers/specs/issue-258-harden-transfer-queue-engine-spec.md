@@ -42,10 +42,10 @@ Operations dialog redesign (#259) and the Add-To-Queue UX (#260) are out of scop
   requested before start is honoured (workers are not reused).
 
 ## Task list
-- [ ] Task 1: TransferTask id, progress fields, paused status
-- [ ] Task 2: Task history retention, `remove_completed()`, display ordering, start race fix
-- [ ] Task 3: Reliable `cancel_task()` for queued and running tasks (incl. conflict-blocked)
-- [ ] Task 4: ProcessTransferWorker cancel watchdog and pause-before-start
-- [ ] Task 5: Progress forwarding with throttled `task_progress`
-- [ ] Task 6: pause/resume, move up/down, manager `cancel_all()` / `has_active_tasks()` / `wait_all()`
-- [ ] Task 7: Tests, full suite, ruff, i18n check
+- [x] Task 1: TransferTask id, progress fields, paused status
+- [x] Task 2: Task history retention, `remove_completed()`, display ordering, start race fix
+- [x] Task 3: Reliable `cancel_task()` for queued and running tasks (incl. conflict-blocked)
+- [x] Task 4: ProcessTransferWorker cancel watchdog and pause-before-start
+- [x] Task 5: Progress forwarding with throttled `task_progress`
+- [x] Task 6: pause/resume, move up/down, manager `cancel_all()` / `has_active_tasks()` / `wait_all()`
+- [x] Task 7: Tests, full suite, ruff, i18n check

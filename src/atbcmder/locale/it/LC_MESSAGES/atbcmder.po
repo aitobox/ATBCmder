@@ -15960,3 +15960,115 @@ msgstr "%s non è ancora implementato."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Nuova cartella"
+
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr "%d di %d file"
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
+msgstr "%s rimanenti"
+
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr "Annullata"
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr "Annullata dall’utente"
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
+msgstr "Annullata: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr "Completata"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
+msgstr "Riprendi l’attività selezionata"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr "Sospendi l’attività selezionata"
+
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr "Solo le attività in attesa possono essere riordinate."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
+msgstr "Sospesa: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
+msgstr "Preparazione..."
+
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr "Avanzamento"
+
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
+msgstr "Coda #%d (%d)"
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
+msgstr "In coda"
+
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr "Rimuovi dall’elenco le attività completate, non riuscite e annullate"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
+msgstr "Ripresa: %s"
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr "Esegui prima l’attività in attesa selezionata"
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr "Esegui dopo l’attività in attesa selezionata"
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
+msgstr "In esecuzione"
+
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr "Seleziona un’attività da annullare."
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr "Seleziona un’attività da sospendere o riprendere."
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr "Seleziona un’attività in attesa da spostare."
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
+msgstr "Interrompi l’attività selezionata"
+
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr "L’operazione non è riuscita."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr "Impossibile sospendere questa attività."
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr "Impossibile riprendere questa attività."
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
+msgstr "Questa attività è già terminata e non può essere annullata."
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
+msgstr "In attesa di avvio"

@@ -15871,3 +15871,115 @@ msgstr "%s још није имплементирано."
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 Нова фасцикла"
+
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr "%d од %d датотека"
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
+msgstr "преостало %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr "Отказано"
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr "Отказао корисник"
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
+msgstr "Отказано: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr "Завршено"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
+msgstr "Настави изабрани задатак"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr "Паузирај изабрани задатак"
+
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr "Редослед се може мењати само задацима на чекању."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
+msgstr "Паузирано: %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
+msgstr "Припрема..."
+
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr "Напредак"
+
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
+msgstr "Ред #%d (%d)"
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
+msgstr "У реду"
+
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr "Уклони са листе завршене, неуспеле и отказане задатке"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
+msgstr "Настављено: %s"
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr "Покрени изабрани задатак на чекању раније"
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr "Покрени изабрани задатак на чекању касније"
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
+msgstr "У току"
+
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr "Изаберите задатак за отказивање."
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr "Изаберите задатак за паузирање или наставак."
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr "Изаберите задатак на чекању за премештање."
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
+msgstr "Заустави изабрани задатак"
+
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr "Операција није успела."
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr "Овај задатак се не може паузирати."
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr "Овај задатак се не може наставити."
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
+msgstr "Овај задатак је већ завршен и не може се отказати."
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
+msgstr "Чека почетак"

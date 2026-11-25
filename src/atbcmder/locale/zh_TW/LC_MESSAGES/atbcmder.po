@@ -15266,3 +15266,115 @@ msgstr "%s 尚未實作。"
 #: src/atbcmder/ui/main_window_toolbar.py:203
 msgid "F7 New Folder"
 msgstr "F7 新建資料夾"
+
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr "已處理 %d/%d 個檔案"
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
+msgstr "剩餘 %s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr "已取消"
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr "已由使用者取消"
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
+msgstr "已取消：%s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr "已完成"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
+msgstr "繼續執行所選工作"
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr "暫停所選工作"
+
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr "只有等待中的工作才能調整順序。"
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
+msgstr "已暫停：%s"
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
+msgstr "正在準備..."
+
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr "進度"
+
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
+msgstr "佇列 #%d（%d）"
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
+msgstr "排隊中"
+
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr "從清單中移除已完成、失敗和已取消的工作"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
+msgstr "已繼續：%s"
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr "將所選等待中的工作提前執行"
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr "將所選等待中的工作延後執行"
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
+msgstr "執行中"
+
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr "請先選擇要取消的工作。"
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr "請先選擇要暫停或繼續的工作。"
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr "請先選擇要移動的等待中工作。"
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
+msgstr "停止所選工作"
+
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr "操作失敗。"
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr "此工作無法暫停。"
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr "此工作無法繼續。"
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
+msgstr "此工作已結束，無法取消。"
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
+msgstr "等待開始"

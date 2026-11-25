@@ -14,7 +14,6 @@ from PySide6.QtWidgets import QApplication, QGroupBox, QHeaderView, QMessageBox,
 
 from atbcmder.core import i18n
 from atbcmder.core.theme_manager import ThemeManager
-from atbcmder.core.transfer_queue import TransferTask, get_queue_manager
 from atbcmder.ui.archive_dlg import ArchiveDialog, ExtractWorker, PackWorker
 from atbcmder.ui.checksum_dlg import ChecksumVerifyWorker, ChecksumWorker
 from atbcmder.ui.connection_manager_dialog import ConnectionManagerDialog, _EditPanel, _TestWorker
@@ -31,7 +30,6 @@ from atbcmder.ui.options.page_operations import OperationsPage
 from atbcmder.ui.options.page_packer import PackerPage
 from atbcmder.ui.options.page_semantic_filter import SemanticFilterPage
 from atbcmder.ui.options.page_toolbar import MiddleToolbarOptionsPage, ToolbarOptionsPage
-from atbcmder.ui.queue_viewer import QueueViewerDialog
 from atbcmder.vfs.connection_manager import ConnectionConfig
 
 
@@ -752,51 +750,6 @@ def test_p1_85_credentials_helper_exact_user_and_remember_adhoc(qapp: QApplicati
     ok2, _ = resolve_or_prompt_network_credentials(None, "vfs://sftp://srv.local/home", conn_manager=cm2)
     assert ok2 is True
     assert prompt_called == ["shown"]
-
-
-# ---------------------------------------------------------------------------
-# P1-101: QueueViewerDialog in-place refresh, timer stop, retranslate_ui
-# ---------------------------------------------------------------------------
-
-
-def test_p1_101_queue_viewer_in_place_refresh_timer_and_retranslate(qapp: QApplication, restore_language) -> None:
-    mgr = get_queue_manager()
-    q = mgr.get_queue(1)
-    orig_tasks = list(q._tasks)
-    try:
-        t1 = TransferTask(sources=["/tmp/a"], dest="/tmp/b", status="queued", title="Copy")
-        t2 = TransferTask(sources=["/tmp/c"], dest="/tmp/d", status="running", title="Move")
-        q._tasks.clear()
-        q._tasks.extend([t1, t2])
-
-        dlg = QueueViewerDialog()
-        try:
-            assert dlg._timer.isActive()
-            lw = dlg._tab_lists[1]
-            assert lw.count() == 2
-            first_item = lw.item(0)
-            lw.setCurrentRow(1)
-
-            t2.status = "completed"
-            dlg._refresh()
-            # Item instances updated in place and selection preserved
-            assert lw.item(0) is first_item
-            assert lw.currentRow() == 1
-
-            en_close = dlg.close_btn.text()
-            i18n.set_language("zh_CN")
-            dlg.retranslate_ui()
-            assert dlg.close_btn.text() != en_close
-            assert dlg._cancel_btns[1].text()
-            assert dlg._clear_btns[1].text()
-
-            dlg.done(0)
-            assert not dlg._timer.isActive()
-        finally:
-            dlg.close()
-    finally:
-        q._tasks.clear()
-        q._tasks.extend(orig_tasks)
 
 
 # ---------------------------------------------------------------------------

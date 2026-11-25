@@ -158,6 +158,10 @@ msgstr ""
 msgid "%d matches"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer_format.py:87
+msgid "%d of %d files"
+msgstr ""
+
 #: src/atbcmder/ui/dialogs.py:256
 msgid "%d of %d files completed (%s of %s)"
 msgstr ""
@@ -298,6 +302,10 @@ msgstr ""
 #: src/atbcmder/ui/sync_dirs_workers.py:1413
 #: src/atbcmder/ui/sync_dirs_workers.py:1791
 msgid "%s is outside its synchronization root"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:94
+msgid "%s left"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_workers.py:703
@@ -1036,7 +1044,7 @@ msgid "ATBSys bridge executable is unavailable."
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:774
-#: src/atbcmder/ui/system_tools/clean_panel.py:998
+#: src/atbcmder/ui/system_tools/clean_panel.py:1005
 msgid "ATBSys bridge is unavailable."
 msgstr ""
 
@@ -1614,7 +1622,7 @@ msgstr ""
 msgid "Are you sure you want to move '%1' to Trash?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:817
+#: src/atbcmder/ui/system_tools/clean_panel.py:824
 msgid ""
 "Are you sure you want to permanently clean %1 item(s) (%2)?\n"
 "This action cannot be undone."
@@ -1847,13 +1855,11 @@ msgstr ""
 msgid "Background &Operations..."
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:52
-#: src/atbcmder/ui/queue_viewer.py:220
+#: src/atbcmder/ui/queue_viewer.py:394
 msgid "Background Operations"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:89
-#: src/atbcmder/ui/queue_viewer.py:230
+#: src/atbcmder/ui/queue_viewer.py:151
 msgid "Background file copies and operations will appear here."
 msgstr ""
 
@@ -1875,7 +1881,7 @@ msgstr ""
 msgid "BackupRestore"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2785
+#: src/atbcmder/ui/main_window.py:2787
 msgid "Bar Files (*.bar);;All Files (*)"
 msgstr ""
 
@@ -1989,7 +1995,7 @@ msgid "Bottom Right"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:777
-#: src/atbcmder/ui/system_tools/clean_panel.py:999
+#: src/atbcmder/ui/system_tools/clean_panel.py:1006
 msgid "Bridge Unavailable"
 msgstr ""
 
@@ -2060,7 +2066,7 @@ msgstr ""
 msgid "Buffer size (bytes):"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3116
+#: src/atbcmder/ui/main_window.py:3118
 msgid "Building Flat View..."
 msgstr ""
 
@@ -2097,14 +2103,6 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:711
 msgid "C&onfiguration"
-msgstr ""
-
-#: src/atbcmder/ui/queue_viewer.py:136
-msgid "CANCELLED"
-msgstr ""
-
-#: src/atbcmder/ui/queue_viewer.py:134
-msgid "COMPLETED"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1212
@@ -2240,7 +2238,7 @@ msgstr ""
 #: src/atbcmder/ui/network_connection_dialog.py:944
 #: src/atbcmder/ui/network_connection_dialog.py:965
 #: src/atbcmder/ui/options/page_file_associations.py:166
-#: src/atbcmder/ui/system_tools/clean_panel.py:604
+#: src/atbcmder/ui/system_tools/clean_panel.py:611
 #: src/atbcmder/ui/system_tools/recent_changes_panel.py:783
 #: src/atbcmder/ui/universal_viewer/pdf_password_dialog.py:91
 #: src/atbcmder/core/commands/dummy_i18n.py:421
@@ -2267,8 +2265,7 @@ msgstr ""
 msgid "Cancel File Search"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:98
-#: src/atbcmder/ui/queue_viewer.py:224
+#: src/atbcmder/ui/queue_viewer.py:153
 msgid "Cancel Task"
 msgstr ""
 
@@ -2287,6 +2284,14 @@ msgstr ""
 msgid "CancelFileSearch"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer_format.py:65
+msgid "Cancelled"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:75
+msgid "Cancelled by user"
+msgstr ""
+
 #: src/atbcmder/ui/main_window_archive.py:85
 #: src/atbcmder/ui/archive_dlg.py:199
 #: src/atbcmder/ui/archive_dlg.py:261
@@ -2302,6 +2307,10 @@ msgstr ""
 #: src/atbcmder/ui/split_link_dlg.py:281
 #: src/atbcmder/ui/split_link_dlg.py:598
 msgid "Cancelled."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:353
+msgid "Cancelled: %s"
 msgstr ""
 
 #: src/atbcmder/ui/checksum_dlg.py:335
@@ -2528,7 +2537,7 @@ msgid "Case sensitive sorting"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:299
-#: src/atbcmder/ui/system_tools/clean_panel.py:870
+#: src/atbcmder/ui/system_tools/clean_panel.py:877
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:333
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:666
 #: src/atbcmder/ui/system_tools/application_clean_view.py:372
@@ -2731,19 +2740,19 @@ msgstr ""
 msgid "Cleaned"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:967
+#: src/atbcmder/ui/system_tools/clean_panel.py:974
 msgid "Cleaned: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:863
+#: src/atbcmder/ui/system_tools/clean_panel.py:870
 msgid "Cleaning item %1 of %2..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:941
+#: src/atbcmder/ui/system_tools/clean_panel.py:948
 msgid "Cleanup complete!"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:856
+#: src/atbcmder/ui/system_tools/clean_panel.py:863
 msgid "Cleanup could not be started."
 msgstr ""
 
@@ -2753,11 +2762,11 @@ msgstr ""
 msgid "Cleanup failed"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:909
+#: src/atbcmder/ui/system_tools/clean_panel.py:916
 msgid "Cleanup incomplete (%1 failed). Scan again before retrying."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:914
+#: src/atbcmder/ui/system_tools/clean_panel.py:921
 #: src/atbcmder/core/atbsys/bridge.py:949
 msgid "Cleanup was incomplete. Scan again before retrying."
 msgstr ""
@@ -2775,8 +2784,7 @@ msgstr ""
 msgid "Clear All Selections"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:101
-#: src/atbcmder/ui/queue_viewer.py:226
+#: src/atbcmder/ui/queue_viewer.py:159
 msgid "Clear Completed"
 msgstr ""
 
@@ -2861,8 +2869,7 @@ msgstr ""
 #: src/atbcmder/ui/image_viewer.py:160
 #: src/atbcmder/ui/image_viewer.py:525
 #: src/atbcmder/ui/checksum_dlg.py:483
-#: src/atbcmder/ui/queue_viewer.py:116
-#: src/atbcmder/ui/queue_viewer.py:232
+#: src/atbcmder/ui/queue_viewer.py:397
 #: src/atbcmder/ui/paywall_dialog.py:142
 #: src/atbcmder/ui/archive_dlg.py:1253
 #: src/atbcmder/ui/sync_dirs_subdialogs.py:295
@@ -3257,6 +3264,10 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer_format.py:63
+msgid "Completed"
+msgstr ""
+
 #: src/atbcmder/ui/archive_dlg.py:451
 msgid "Completed %d archives, %d failed."
 msgstr ""
@@ -3312,11 +3323,11 @@ msgstr ""
 msgid "Configuration / options"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2896
+#: src/atbcmder/ui/main_window.py:2898
 msgid "Configuration and credentials successfully exported to %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2898
+#: src/atbcmder/ui/main_window.py:2900
 msgid "Configuration exported to %s"
 msgstr ""
 
@@ -3477,7 +3488,7 @@ msgstr ""
 msgid "Configure Toolbar"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3153
+#: src/atbcmder/ui/main_window.py:3155
 msgid "Configure Toolbar..."
 msgstr ""
 
@@ -3520,7 +3531,7 @@ msgstr ""
 msgid "Confirm Application Uninstallation"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:823
+#: src/atbcmder/ui/system_tools/clean_panel.py:830
 msgid "Confirm Cleanup"
 msgstr ""
 
@@ -3529,7 +3540,7 @@ msgstr ""
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3185
+#: src/atbcmder/ui/main_window.py:3187
 msgid "Confirm Exit"
 msgstr ""
 
@@ -3717,6 +3728,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:35
 msgid "Context Menu"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Continue the selected task"
 msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:1350
@@ -4792,7 +4807,7 @@ msgstr ""
 msgid "Deleted %d item(s), skipped %d"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3081
+#: src/atbcmder/ui/main_window.py:3083
 msgid "Describe files to find..."
 msgstr ""
 
@@ -4800,7 +4815,7 @@ msgstr ""
 #: src/atbcmder/ui/main_window_network.py:25
 #: src/atbcmder/ui/options/page_hotkeys.py:621
 #: src/atbcmder/ui/system_tools/clean_panel.py:303
-#: src/atbcmder/ui/system_tools/clean_panel.py:870
+#: src/atbcmder/ui/system_tools/clean_panel.py:877
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:175
 msgid "Description"
 msgstr ""
@@ -4863,6 +4878,7 @@ msgstr ""
 msgid "Detailed Columns View"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:148
 #: src/atbcmder/ui/universal_viewer/pdf_properties_dialog.py:176
 msgid "Details"
 msgstr ""
@@ -5128,8 +5144,8 @@ msgstr ""
 msgid "Disconnect from WebDAV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2836
-#: src/atbcmder/ui/main_window.py:2863
+#: src/atbcmder/ui/main_window.py:2838
+#: src/atbcmder/ui/main_window.py:2865
 msgid "Disconnected from %s"
 msgstr ""
 
@@ -5273,6 +5289,7 @@ msgid "Don't Save"
 msgstr ""
 
 #: src/atbcmder/ui/permission_onboarding.py:222
+#: src/atbcmder/ui/queue_viewer_format.py:77
 #: src/atbcmder/ui/system_tools/clean_panel.py:118
 msgid "Done"
 msgstr ""
@@ -5998,11 +6015,7 @@ msgstr ""
 msgid "Error rendering: %s"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:154
-msgid "Error:"
-msgstr ""
-
-#: src/atbcmder/ui/system_tools/clean_panel.py:985
+#: src/atbcmder/ui/system_tools/clean_panel.py:992
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:1069
 msgid "Error: %1"
 msgstr ""
@@ -6207,7 +6220,7 @@ msgstr ""
 msgid "Export Comparison to CSV"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2890
+#: src/atbcmder/ui/main_window.py:2892
 #: src/atbcmder/ui/export_config_dialog.py:109
 #: src/atbcmder/ui/export_config_dialog.py:129
 #: src/atbcmder/ui/options/page_hotkeys.py:197
@@ -6292,7 +6305,7 @@ msgstr ""
 msgid "External command line execution"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3016
+#: src/atbcmder/ui/main_window.py:3018
 msgid "Extract"
 msgstr ""
 
@@ -6388,10 +6401,6 @@ msgstr ""
 msgid "F9 Refresh"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:135
-msgid "FAILED"
-msgstr ""
-
 #: src/atbcmder/ui/file_panel.py:2046
 msgid "FILTER"
 msgstr ""
@@ -6406,6 +6415,7 @@ msgid "FTP/SFTP"
 msgstr ""
 
 #: src/atbcmder/ui/archive_dlg.py:1124
+#: src/atbcmder/ui/queue_viewer_format.py:64
 #: src/atbcmder/ui/split_link_dlg.py:599
 msgid "Failed"
 msgstr ""
@@ -6456,7 +6466,7 @@ msgstr ""
 msgid "Failed to drop readonly flag for '%s': %s"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2891
+#: src/atbcmder/ui/main_window.py:2893
 msgid "Failed to export configuration: %s"
 msgstr ""
 
@@ -7377,11 +7387,11 @@ msgstr ""
 msgid "Free:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:864
+#: src/atbcmder/ui/system_tools/clean_panel.py:871
 msgid "Freed: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:845
+#: src/atbcmder/ui/system_tools/clean_panel.py:852
 msgid "Freed: 0 B"
 msgstr ""
 
@@ -7410,11 +7420,11 @@ msgstr ""
 msgid "Full Disk Access Granted ✓"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:593
+#: src/atbcmder/ui/system_tools/clean_panel.py:600
 msgid "Full Disk Access Required"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:594
+#: src/atbcmder/ui/system_tools/clean_panel.py:601
 msgid "Full Disk Access is Required for System Cleaner"
 msgstr ""
 
@@ -7954,6 +7964,10 @@ msgstr ""
 msgid "History prev"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:333
+msgid "Hold the selected task"
+msgstr ""
+
 #: src/atbcmder/ui/tooltip_registry.py:96
 msgid "Home Directory"
 msgstr ""
@@ -8125,7 +8139,7 @@ msgid ""
 " the selected file. Continue?"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:596
+#: src/atbcmder/ui/system_tools/clean_panel.py:603
 msgid ""
 "In the Mac App Store edition, macOS App Sandbox prevents scannin"
 "g user caches, logs, and trash without Full Disk Access.\n"
@@ -8371,7 +8385,7 @@ msgid "Invoke Editor"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:301
-#: src/atbcmder/ui/system_tools/clean_panel.py:870
+#: src/atbcmder/ui/system_tools/clean_panel.py:877
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Items"
 msgstr ""
@@ -8873,7 +8887,7 @@ msgstr ""
 msgid "Log Command Line Parameters"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2782
+#: src/atbcmder/ui/main_window.py:2784
 #: src/atbcmder/ui/main_window_app_commands.py:182
 #: src/atbcmder/ui/main_window_app_commands.py:192
 #: src/atbcmder/ui/main_window_app_commands.py:194
@@ -8889,7 +8903,7 @@ msgstr ""
 msgid "Log file cleared"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2782
+#: src/atbcmder/ui/main_window.py:2784
 #: src/atbcmder/ui/options/page_log.py:218
 msgid "Log file does not exist yet."
 msgstr ""
@@ -9402,6 +9416,7 @@ msgstr ""
 msgid "Move / Rename"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:157
 #: src/atbcmder/ui/options/page_hotlist.py:140
 #: src/atbcmder/ui/options/page_toolbar.py:249
 #: src/atbcmder/ui/options/page_toolbar.py:663
@@ -9425,6 +9440,7 @@ msgstr ""
 msgid "Move Tab to Other Panel"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:155
 #: src/atbcmder/ui/options/page_hotlist.py:139
 #: src/atbcmder/ui/options/page_toolbar.py:248
 #: src/atbcmder/ui/options/page_toolbar.py:662
@@ -9527,7 +9543,7 @@ msgstr ""
 msgid "Multi-&Rename Tool"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2937
+#: src/atbcmder/ui/main_window.py:2939
 msgid "Multi-Rename"
 msgstr ""
 
@@ -9677,8 +9693,8 @@ msgstr ""
 msgid "Network Browser"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2843
-#: src/atbcmder/ui/main_window.py:2852
+#: src/atbcmder/ui/main_window.py:2845
+#: src/atbcmder/ui/main_window.py:2854
 msgid "Network Disconnect"
 msgstr ""
 
@@ -9965,8 +9981,7 @@ msgstr ""
 msgid "No Table Selected"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:88
-#: src/atbcmder/ui/queue_viewer.py:229
+#: src/atbcmder/ui/queue_viewer.py:150
 msgid "No Tasks in Queue #%d"
 msgstr ""
 
@@ -9974,7 +9989,7 @@ msgstr ""
 msgid "No VFS plugins available"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2844
+#: src/atbcmder/ui/main_window.py:2846
 msgid "No active network connections found."
 msgstr ""
 
@@ -10024,7 +10039,7 @@ msgstr ""
 msgid "No change"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:676
+#: src/atbcmder/ui/system_tools/clean_panel.py:683
 msgid ""
 "No cleanable files found. In the App Store edition, Full Disk Ac"
 "cess is required to scan system caches."
@@ -10059,7 +10074,7 @@ msgstr ""
 msgid "No files are marked for copying or deletion."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:802
+#: src/atbcmder/ui/system_tools/clean_panel.py:809
 msgid "No files or categories selected to clean."
 msgstr ""
 
@@ -10223,7 +10238,7 @@ msgid "Nothing to Synchronize"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:862
-#: src/atbcmder/ui/system_tools/clean_panel.py:802
+#: src/atbcmder/ui/system_tools/clean_panel.py:809
 msgid "Notice"
 msgstr ""
 
@@ -10325,6 +10340,10 @@ msgstr ""
 msgid "Only show matching files/directories (Filter mode)"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:381
+msgid "Only waiting tasks can be reordered."
+msgstr ""
+
 #: src/atbcmder/ui/image_editor.py:1010
 #: src/atbcmder/ui/image_editor.py:1146
 #: src/atbcmder/ui/image_editor.py:2620
@@ -10419,7 +10438,7 @@ msgstr ""
 msgid "Open Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:602
+#: src/atbcmder/ui/system_tools/clean_panel.py:609
 msgid "Open System Settings"
 msgstr ""
 
@@ -10446,7 +10465,7 @@ msgstr ""
 msgid "Open Terminal Window"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2785
+#: src/atbcmder/ui/main_window.py:2787
 msgid "Open Toolbar File"
 msgstr ""
 
@@ -10665,6 +10684,7 @@ msgid ""
 "macOS requires this permission to be enabled manually."
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:148
 #: src/atbcmder/ui/split_link_dlg.py:304
 #: src/atbcmder/ui/split_link_dlg.py:624
 msgid "Operation"
@@ -10932,7 +10952,7 @@ msgstr ""
 msgid "PID"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3016
+#: src/atbcmder/ui/main_window.py:3018
 msgid "Pack"
 msgstr ""
 
@@ -11127,6 +11147,7 @@ msgstr ""
 msgid "Pattern:"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:331
 #: src/atbcmder/ui/dialogs.py:172
 #: src/atbcmder/ui/dialogs.py:216
 #: src/atbcmder/ui/dialogs.py:299
@@ -11147,12 +11168,18 @@ msgstr ""
 msgid "PauseCopy"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer_format.py:62
+#: src/atbcmder/ui/queue_viewer_format.py:83
 #: src/atbcmder/ui/universal_viewer/media_panel.py:599
 msgid "Paused"
 msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:305
 msgid "Paused."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "Paused: %s"
 msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:158
@@ -11269,7 +11296,7 @@ msgstr ""
 msgid "Please select an item to move to Trash."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2937
+#: src/atbcmder/ui/main_window.py:2939
 msgid "Please select files to rename first."
 msgstr ""
 
@@ -11326,6 +11353,10 @@ msgstr ""
 
 #: src/atbcmder/ui/main_window_menus.py:769
 msgid "Preferences..."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:96
+msgid "Preparing..."
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/presentation_panel.py:866
@@ -11558,6 +11589,10 @@ msgstr ""
 msgid "Programs"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:148
+msgid "Progress"
+msgstr ""
+
 #: src/atbcmder/ui/main_window.py:1663
 #: src/atbcmder/ui/main_window.py:1744
 #: src/atbcmder/ui/file_panel.py:1358
@@ -11623,13 +11658,12 @@ msgstr ""
 msgid "PySide6.QtPdf is not available in this environment."
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:132
-msgid "QUEUED"
+#: src/atbcmder/ui/queue_viewer_format.py:110
+msgid "Queue #%d"
 msgstr ""
 
-#: src/atbcmder/ui/queue_viewer.py:109
-#: src/atbcmder/ui/queue_viewer.py:222
-msgid "Queue #%d"
+#: src/atbcmder/ui/queue_viewer_format.py:109
+msgid "Queue #%d (%d)"
 msgstr ""
 
 #: src/atbcmder/ui/copy_dialog.py:121
@@ -11645,6 +11679,10 @@ msgstr ""
 #: src/atbcmder/ui/copy_dialog.py:125
 #: src/atbcmder/ui/copy_dialog.py:393
 msgid "Queue #3"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:60
+msgid "Queued"
 msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:202
@@ -11773,10 +11811,6 @@ msgstr ""
 
 #: src/atbcmder/ui/image_editor.py:2168
 msgid "RGBA"
-msgstr ""
-
-#: src/atbcmder/ui/queue_viewer.py:133
-msgid "RUNNING"
 msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/archive_panel.py:213
@@ -12116,6 +12150,10 @@ msgstr ""
 msgid "Remove Watermark"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:160
+msgid "Remove finished, failed and cancelled tasks from the list"
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:224
 #: cmd:cm_OptionsDirectoryHotlist_RemoveIrrelevant:0
 msgid "Remove irrelevant dir hotlist"
@@ -12375,6 +12413,7 @@ msgstr ""
 msgid "RestoreTabs"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:331
 #: src/atbcmder/ui/dialogs.py:218
 #: src/atbcmder/ui/dialogs.py:304
 msgid "Resume"
@@ -12386,6 +12425,10 @@ msgstr ""
 
 #: src/atbcmder/ui/universal_viewer/media_panel.py:569
 msgid "Resumed from %s"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "Resumed: %s"
 msgstr ""
 
 #: src/atbcmder/ui/dialogs.py:300
@@ -12494,7 +12537,7 @@ msgid "Right:"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/clean_panel.py:300
-#: src/atbcmder/ui/system_tools/clean_panel.py:870
+#: src/atbcmder/ui/system_tools/clean_panel.py:877
 msgid "Risk"
 msgstr ""
 
@@ -12556,6 +12599,18 @@ msgstr ""
 
 #: src/atbcmder/ui/sync_dirs_dlg.py:1396
 msgid "Run a complete comparison before synchronizing."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:156
+msgid "Run the selected waiting task earlier"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:158
+msgid "Run the selected waiting task later"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:61
+msgid "Running"
 msgstr ""
 
 #: src/atbcmder/ui/system_tools/system_status_panel.py:476
@@ -12946,7 +13001,7 @@ msgstr ""
 msgid "Scale:"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:603
+#: src/atbcmder/ui/system_tools/clean_panel.py:610
 msgid "Scan Anyway"
 msgstr ""
 
@@ -12976,7 +13031,7 @@ msgstr ""
 msgid "Scan complete"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:644
+#: src/atbcmder/ui/system_tools/clean_panel.py:651
 msgid ""
 "Scan completed (%1 item(s) could not be fully verified). Select "
 "items to clean."
@@ -12987,15 +13042,15 @@ msgstr ""
 msgid "Scan completed insights will appear here..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:680
+#: src/atbcmder/ui/system_tools/clean_panel.py:687
 msgid "Scan completed. Select categories to clean."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:637
+#: src/atbcmder/ui/system_tools/clean_panel.py:644
 msgid "Scan completed. Select items to clean."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:633
+#: src/atbcmder/ui/system_tools/clean_panel.py:640
 msgid "Scan could not be started."
 msgstr ""
 
@@ -13005,7 +13060,7 @@ msgstr ""
 msgid "Scan incomplete"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:647
+#: src/atbcmder/ui/system_tools/clean_panel.py:654
 msgid "Scan incomplete (limit reached). Select available items to clean."
 msgstr ""
 
@@ -13023,7 +13078,7 @@ msgstr ""
 msgid "Scanning installed applications..."
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:620
+#: src/atbcmder/ui/system_tools/clean_panel.py:627
 msgid "Scanning system for cleanable files..."
 msgstr ""
 
@@ -13231,7 +13286,7 @@ msgstr ""
 msgid "Searching remnant files for %1..."
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3136
+#: src/atbcmder/ui/main_window.py:3138
 #: src/atbcmder/ui/main_window_open.py:415
 msgid "Searching with Spotlight..."
 msgstr ""
@@ -13556,6 +13611,18 @@ msgid ""
 " click any tab header to cycle through open folder tabs."
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer.py:350
+msgid "Select a task to cancel."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:362
+msgid "Select a task to pause or resume."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:377
+msgid "Select a waiting task to move."
+msgstr ""
+
 #: src/atbcmder/core/commands/dummy_i18n.py:296
 #: src/atbcmder/ui/../resources/semantic-command-templates.xml:0
 msgid "Select all"
@@ -13603,7 +13670,7 @@ msgstr ""
 msgid "Select log file"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:2853
+#: src/atbcmder/ui/main_window.py:2855
 msgid "Select network connection to disconnect:"
 msgstr ""
 
@@ -13681,7 +13748,7 @@ msgstr ""
 msgid "Semantic Command History"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3085
+#: src/atbcmder/ui/main_window.py:3087
 #: src/atbcmder/ui/options/page_semantic_filter.py:223
 #: src/atbcmder/ui/options/page_semantic_filter.py:122
 #: src/atbcmder/ui/options/page_hotkeys.py:395
@@ -13698,11 +13765,11 @@ msgstr ""
 msgid "Semantic Filter closed"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3074
+#: src/atbcmder/ui/main_window.py:3076
 msgid "Semantic Filter is disabled in Preferences"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3094
+#: src/atbcmder/ui/main_window.py:3096
 msgid "Semantic Filter only supports local macOS folders"
 msgstr ""
 
@@ -14191,7 +14258,7 @@ msgstr ""
 msgid "Show System Information"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3146
+#: src/atbcmder/ui/main_window.py:3148
 #: src/atbcmder/ui/main_window_menus.py:464
 msgid "Show System Status in Toolbar"
 msgstr ""
@@ -14432,7 +14499,7 @@ msgstr ""
 msgid "Show/Hide &Function Key Buttons"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3156
+#: src/atbcmder/ui/main_window.py:3158
 #: src/atbcmder/ui/main_window_menus.py:458
 msgid "Show/Hide &Toolbar"
 msgstr ""
@@ -14612,7 +14679,7 @@ msgstr ""
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:127
 #: src/atbcmder/ui/system_tools/disk_analyze_panel.py:593
 #: src/atbcmder/ui/system_tools/clean_panel.py:302
-#: src/atbcmder/ui/system_tools/clean_panel.py:870
+#: src/atbcmder/ui/system_tools/clean_panel.py:877
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:266
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:334
 #: src/atbcmder/ui/system_tools/uninstall_panel.py:665
@@ -15086,7 +15153,7 @@ msgstr ""
 msgid "Start/shutdown"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:844
+#: src/atbcmder/ui/system_tools/clean_panel.py:851
 msgid "Starting cleanup..."
 msgstr ""
 
@@ -15099,6 +15166,7 @@ msgid "State parameter did not match."
 msgstr ""
 
 #: src/atbcmder/ui/main_window_network.py:25
+#: src/atbcmder/ui/queue_viewer.py:148
 #: src/atbcmder/ui/sync_dirs_dlg.py:260
 #: src/atbcmder/ui/sync_dirs_dlg.py:1672
 #: src/atbcmder/ui/system_tools/system_status_panel.py:517
@@ -15132,6 +15200,10 @@ msgstr ""
 
 #: src/atbcmder/ui/options/page_hotkeys.py:468
 msgid "Stop Copy Operation"
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:154
+msgid "Stop the selected task"
 msgstr ""
 
 #: src/atbcmder/core/commands/dummy_i18n.py:368
@@ -15494,7 +15566,7 @@ msgstr ""
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:499
 #: src/atbcmder/ui/system_tools/clean_panel.py:167
-#: src/atbcmder/ui/system_tools/clean_panel.py:868
+#: src/atbcmder/ui/system_tools/clean_panel.py:875
 msgid "System Cleaner"
 msgstr ""
 
@@ -15903,6 +15975,10 @@ msgstr ""
 msgid "The new copy was uploaded as '%s' but could not be renamed to '%s'"
 msgstr ""
 
+#: src/atbcmder/ui/queue_viewer_format.py:73
+msgid "The operation failed."
+msgstr ""
+
 #: src/atbcmder/ui/split_link_dlg.py:233
 msgid "The output file must not be one of the split parts: %s"
 msgstr ""
@@ -16006,7 +16082,7 @@ msgid ""
 "Do you want to permanently delete this item?"
 msgstr ""
 
-#: src/atbcmder/ui/main_window.py:3188
+#: src/atbcmder/ui/main_window.py:3190
 msgid ""
 "There are %d file operation(s) still in progress.\n"
 "\n"
@@ -16033,6 +16109,18 @@ msgstr ""
 
 #: src/atbcmder/ui/file_panel.py:1595
 msgid "This tab is locked; directory changes are disabled."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:369
+msgid "This task cannot be paused."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:366
+msgid "This task cannot be resumed."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer.py:355
+msgid "This task has already finished and cannot be cancelled."
 msgstr ""
 
 #: src/atbcmder/ui/tutorial/tutorial_steps.py:349
@@ -16368,13 +16456,13 @@ msgstr ""
 msgid "Total Disk Footprint: %1 (%2 remnants)"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:915
-#: src/atbcmder/ui/system_tools/clean_panel.py:942
+#: src/atbcmder/ui/system_tools/clean_panel.py:922
+#: src/atbcmder/ui/system_tools/clean_panel.py:949
 msgid "Total Freed: %1"
 msgstr ""
 
-#: src/atbcmder/ui/system_tools/clean_panel.py:751
-#: src/atbcmder/ui/system_tools/clean_panel.py:773
+#: src/atbcmder/ui/system_tools/clean_panel.py:758
+#: src/atbcmder/ui/system_tools/clean_panel.py:780
 msgid "Total Reclaimable: %1"
 msgstr ""
 
@@ -17257,6 +17345,10 @@ msgstr ""
 
 #: src/atbcmder/ui/network_connection_dialog.py:751
 msgid "Waiting for browser authorization..."
+msgstr ""
+
+#: src/atbcmder/ui/queue_viewer_format.py:79
+msgid "Waiting to start"
 msgstr ""
 
 #: src/atbcmder/ui/main_window_file_ops.py:83

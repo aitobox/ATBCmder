@@ -144,7 +144,7 @@ def test_remove_completed_clears_history_and_notifies(qtbot, workers) -> None:
     assert changes
 
 
-def test_history_is_capped(qtbot, workers, monkeypatch) -> None:
+def test_history_is_capped() -> None:
     queue = TransferQueue(0)
     for i in range(tq.HISTORY_LIMIT + 5):
         queue._history.append(_task(str(i)))

@@ -15537,3 +15537,39 @@ msgstr "このタスクはすでに終了しているため、キャンセルで
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "開始待ち"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "バックグラウンドキューの操作に失敗しました：%s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "バックグラウンドキュー #1 に追加（F2）"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "キュー #%d に追加しました"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "キュー #%d（%d 件実行中）"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "キュー：%d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "キュー操作の失敗"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "キュー操作"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "キュー操作に失敗しました：%s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "%d 件のキュー操作を実行中です。クリックで詳細を表示します。"

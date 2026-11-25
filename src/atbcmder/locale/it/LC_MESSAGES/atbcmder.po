@@ -16072,3 +16072,39 @@ msgstr "Questa attività è già terminata e non può essere annullata."
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "In attesa di avvio"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "Un'operazione della coda in background non è riuscita: %s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "Aggiungi alla coda in background n. 1 (F2)"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "Aggiunto alla coda n. %d"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "Coda n. %d (%d attive)"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "Coda: %d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "Operazione in coda non riuscita"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "Operazione in coda"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "Operazione in coda non riuscita: %s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "%d operazione/i in coda in corso. Fai clic per i dettagli."

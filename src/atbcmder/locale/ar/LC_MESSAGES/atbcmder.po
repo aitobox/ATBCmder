@@ -13096,3 +13096,39 @@ msgstr "انتهت هذه المهمة بالفعل ولا يمكن إلغاؤه
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "بانتظار البدء"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "فشلت عملية في قائمة الانتظار الخلفية: %s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "إضافة إلى قائمة الانتظار الخلفية #1 (F2)"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "أُضيفت إلى قائمة الانتظار #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "قائمة الانتظار #%d (%d نشطة)"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "قائمة الانتظار: %d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "فشل عملية في قائمة الانتظار"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "عملية في قائمة الانتظار"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "فشلت العملية في قائمة الانتظار: %s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "%d عملية في قائمة الانتظار قيد التنفيذ. انقر لعرض التفاصيل."

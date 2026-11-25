@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from PySide6.QtCore import QEvent, Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QGroupBox, QCheckBox, QComboBox, QFormLayout, QFileDialog,
@@ -27,6 +28,7 @@ from atbcmder.core.copy_options import (
     CopyOptions, ConflictMode, from_config, to_config,
 )
 from atbcmder.core.i18n import safe_tr, tr
+from atbcmder.core.transfer_queue import get_queue_manager
 from atbcmder.utils.path_utils import real_home
 
 
@@ -118,14 +120,21 @@ class CopyDialog(QDialog):
         )
         self.queue_tool.clicked.connect(lambda: self._on_queue(0))
         queue_menu = QMenu(self.queue_tool)
-        self._queue_act1 = queue_menu.addAction(tr("Queue #1"))
+        self._queue_act1 = queue_menu.addAction("")
         self._queue_act1.triggered.connect(lambda: self._on_queue(0))
-        self._queue_act2 = queue_menu.addAction(tr("Queue #2"))
+        self._queue_act2 = queue_menu.addAction("")
         self._queue_act2.triggered.connect(lambda: self._on_queue(1))
-        self._queue_act3 = queue_menu.addAction(tr("Queue #3"))
+        self._queue_act3 = queue_menu.addAction("")
         self._queue_act3.triggered.connect(lambda: self._on_queue(2))
+        queue_menu.aboutToShow.connect(self._refresh_queue_labels)
         self.queue_tool.setMenu(queue_menu)
         btn_layout.addWidget(self.queue_tool)
+        self._refresh_queue_labels()
+
+        # F2 = Add To Queue #1 (fcopymovedlg.pas cm_AddToQueue on the default queue).
+        self._queue_shortcut = QShortcut(QKeySequence(Qt.Key.Key_F2), self)
+        self._queue_shortcut.setContext(Qt.ShortcutContext.WindowShortcut)
+        self._queue_shortcut.activated.connect(lambda: self._on_queue(0))
 
         self.cancel_btn = QPushButton(tr("Cancel"), self)
         self.cancel_btn.setAutoDefault(False)
@@ -359,6 +368,17 @@ class CopyDialog(QDialog):
         self._result.queue_index = queue_index
         self.accept()
 
+    def _refresh_queue_labels(self) -> None:
+        """Show how many tasks each queue already holds so an idle one is easy to pick."""
+        queues = get_queue_manager().queues
+        for i, act in enumerate((self._queue_act1, self._queue_act2, self._queue_act3)):
+            count = queues[i].active_count()
+            if count:
+                act.setText(safe_tr("Queue #%d (%d active)", i + 1, count))
+            else:
+                act.setText(safe_tr("Queue #%d", i + 1))
+        self.queue_tool.setToolTip(tr("Add to background queue #1 (F2)"))
+
     def _on_save_default(self) -> None:
         """Persist current options as the default for future copy dialogs."""
         opts = self._collect_options()
@@ -388,9 +408,7 @@ class CopyDialog(QDialog):
         self.dest_label.setText(tr("To:"))
         self.options_btn.setText(tr("Options"))
         self.queue_tool.setText(tr("Add To Queue #1"))
-        self._queue_act1.setText(tr("Queue #1"))
-        self._queue_act2.setText(tr("Queue #2"))
-        self._queue_act3.setText(tr("Queue #3"))
+        self._refresh_queue_labels()
         self.cancel_btn.setText(tr("Cancel"))
         self.start_btn.setText(tr("Start"))
         self.advanced_group.setTitle(tr("Options"))

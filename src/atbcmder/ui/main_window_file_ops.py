@@ -24,7 +24,7 @@ from ..core.i18n import tr, safe_tr
 from .file_panel import FilePanel
 from ..utils.qt_utils import delete_thread_when_finished, safe_qthread_cleanup
 from .dialogs import DirConflictDialog, OverwriteDialog
-from ..core.transfer_queue import TransferTask, get_queue_manager
+from ..core.transfer_queue import STATUS_CANCELLED, TransferTask, get_queue_manager
 from .main_window_support import TrashUnavailableDialog, _safe_delete_later
 
 if TYPE_CHECKING:
@@ -38,6 +38,13 @@ def _parent_dir(path: str) -> str:
     if "://" in path:
         return path.rstrip("/").rpartition("/")[0]
     return os.path.dirname(os.path.normpath(path))
+
+
+def _is_real_failure(task: TransferTask | None, message: str) -> bool:
+    """False for cancellations, which are user-initiated and never reported as errors."""
+    if message == "Cancelled":
+        return False
+    return getattr(task, "status", None) != STATUS_CANCELLED
 
 
 def _model_shows_any(model: object, sources: list[str] | None) -> bool:
@@ -185,7 +192,14 @@ class FileOperationsMixin:
             rename_to=rename_to,
             dest_may_be_file=dest_may_be_file,
         )
-        get_queue_manager().enqueue(task, queue_index)
+        mgr = get_queue_manager()
+        if not 0 <= queue_index < len(mgr.queues):
+            queue_index = 0  # the manager falls back to Queue #1 as well
+        mgr.enqueue(task, queue_index)
+        self._show_panel_message(safe_tr("Added to Queue #%d", queue_index + 1), 4000)
+        indicator = getattr(self, "_queue_indicator", None)
+        if indicator is not None:
+            indicator.refresh()
 
     def _on_background_requested(self, dialog: FileOpProgressDialog, worker: QThread, title: str) -> None:
         """Hide the progress dialog but keep the worker running in background.
@@ -316,7 +330,11 @@ class FileOperationsMixin:
         audio = getattr(self, "_audio_bg_widget", None)
         # isVisible() would also be false when the shared parent was hidden.
         audio_backgrounded = audio is not None and shiboken_is_valid(audio) and not audio.isHidden()
-        self.right_panel.bg_ops_container.setVisible(bool(self._background_ops) or audio_backgrounded)
+        indicator = getattr(self, "_queue_indicator", None)
+        queue_active = indicator is not None and shiboken_is_valid(indicator) and indicator.is_active
+        self.right_panel.bg_ops_container.setVisible(
+            bool(getattr(self, "_background_ops", None)) or audio_backgrounded or queue_active
+        )
 
     def _remove_bg_indicator(self, entry: dict) -> None:
         """Remove a background indicator from the right panel's drive bar."""
@@ -409,6 +427,8 @@ class FileOperationsMixin:
                         model.refresh()
 
     def _on_queue_task_finished(self, task: TransferTask | None, success: bool, message: str) -> None:
+        if not success and _is_real_failure(task, message):
+            self._notify_queue_failure(task, message)
         if task and getattr(task, "move", False):
             sources = getattr(task, "sources", [])
             for panel in (self.left_panel, self.right_panel):
@@ -422,6 +442,23 @@ class FileOperationsMixin:
             if panel:
                 for model in panel.all_models():
                     model.refresh()
+
+    def _notify_queue_failure(self, task: TransferTask | None, message: str) -> None:
+        """Report a failed queued task without blocking the queues or stacking modal loops."""
+        what = getattr(task, "description", "") or tr("Queued operation")
+        detail = message or tr("The operation failed.")
+        self._show_panel_message(safe_tr("Queued operation failed: %s", what), 6000)
+        box = QMessageBox(self)
+        box.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        box.setIcon(QMessageBox.Icon.Critical)
+        box.setWindowTitle(tr("Queued Operation Failed"))
+        box.setText(safe_tr("A background queue operation failed: %s", what))
+        box.setInformativeText(detail)
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        box.setWindowModality(Qt.WindowModality.NonModal)
+        self._queue_failure_boxes = [b for b in getattr(self, "_queue_failure_boxes", []) if shiboken_is_valid(b)]
+        self._queue_failure_boxes.append(box)
+        box.show()
 
     def _on_conflict_detected(self, src: str, dest: str) -> None:
         dlg = OverwriteDialog(src, dest, self)
@@ -476,7 +513,7 @@ class FileOperationsMixin:
             worker.resolve_no_trash(choice, apply_to_all)
 
     def _has_active_operations(self) -> bool:
-        """Return True if there are running copy/move/delete/wipe workers."""
+        """Return True if copy/move/delete/wipe workers run or background queues hold tasks."""
         if self._op_worker is not None and self._op_worker.isRunning():
             return True
         for entry in self._background_ops:
@@ -487,7 +524,7 @@ class FileOperationsMixin:
             for w in self._active_workers:
                 if w.isRunning():
                     return True
-        return False
+        return get_queue_manager().has_active_tasks()
 
     def _cancel_all_operations(self) -> None:
         """Cancel all active file operation workers and wait briefly for cleanup."""
@@ -506,6 +543,13 @@ class FileOperationsMixin:
             _collect(entry.get("worker"))
         for w in list(getattr(self, "_active_workers", set())):
             _collect(w)
+
+        # Background queues: cancel every task, then wait for their threads below.
+        mgr = get_queue_manager()
+        mgr.cancel_all()
+        for q in mgr.queues:
+            if q.isRunning():
+                _collect(q)
 
         for w in workers:
             try:

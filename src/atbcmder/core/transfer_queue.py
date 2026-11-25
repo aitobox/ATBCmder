@@ -165,6 +165,10 @@ class TransferQueue(QThread):
         with QMutexLocker(self._mutex):
             return self._current is not None or bool(self._tasks)
 
+    def active_count(self) -> int:
+        """Number of unfinished tasks (running, queued or paused) in this queue."""
+        return sum(1 for t in self.tasks if t.status in ACTIVE_STATUSES)
+
     def find_task(self, task_id: int) -> Optional[TransferTask]:
         for task in self.tasks:
             if task.task_id == task_id:
@@ -516,12 +520,7 @@ class TransferQueueManager(QObject):
 
     def total_pending(self) -> int:
         """Return total number of unfinished (queued, running or paused) tasks."""
-        count = 0
-        for q in self._queues:
-            for t in q.tasks:
-                if t.status in ACTIVE_STATUSES:
-                    count += 1
-        return count
+        return sum(q.active_count() for q in self._queues)
 
     def find_task(self, task_id: int) -> Optional[tuple[TransferQueue, TransferTask]]:
         """Return (queue, task) for a task id, or None if no queue knows it."""

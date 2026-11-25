@@ -15998,3 +15998,39 @@ msgstr "Ovaj je zadatak već završen i ne može se otkazati."
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "Čeka početak"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "Operacija u pozadinskom redu nije uspjela: %s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "Dodaj u pozadinski red br. 1 (F2)"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "Dodano u red br. %d"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "Red br. %d (aktivnih: %d)"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "Red: %d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "Operacija u redu nije uspjela"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "Operacija u redu"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "Operacija u redu nije uspjela: %s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "Operacija u redu u tijeku: %d. Kliknite za pojedinosti."

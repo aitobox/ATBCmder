@@ -16183,3 +16183,39 @@ msgstr "Αυτή η εργασία έχει ήδη ολοκληρωθεί και
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "Αναμονή έναρξης"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "Μια λειτουργία της ουράς παρασκηνίου απέτυχε: %s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "Προσθήκη στην ουρά παρασκηνίου #1 (F2)"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "Προστέθηκε στην ουρά #%d"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "Ουρά #%d (%d ενεργές)"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "Ουρά: %d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "Αποτυχία λειτουργίας σε ουρά"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "Λειτουργία σε ουρά"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "Αποτυχία λειτουργίας σε ουρά: %s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "Εκτελούνται %d λειτουργίες στην ουρά. Κάντε κλικ για λεπτομέρειες."

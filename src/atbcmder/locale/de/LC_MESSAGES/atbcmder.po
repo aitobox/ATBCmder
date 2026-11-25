@@ -16145,3 +16145,39 @@ msgstr "Dieser Auftrag ist bereits beendet und kann nicht abgebrochen werden."
 #: src/atbcmder/ui/queue_viewer_format.py:79
 msgid "Waiting to start"
 msgstr "Wartet auf Start"
+
+#: src/atbcmder/ui/main_window_file_ops.py:455
+msgid "A background queue operation failed: %s"
+msgstr "Ein Vorgang in der Hintergrund-Warteschlange ist fehlgeschlagen: %s"
+
+#: src/atbcmder/ui/copy_dialog.py:380
+msgid "Add to background queue #1 (F2)"
+msgstr "Zur Hintergrund-Warteschlange #1 hinzufügen (F2)"
+
+#: src/atbcmder/ui/main_window_file_ops.py:199
+msgid "Added to Queue #%d"
+msgstr "Zur Warteschlange #%d hinzugefügt"
+
+#: src/atbcmder/ui/copy_dialog.py:377
+msgid "Queue #%d (%d active)"
+msgstr "Warteschlange #%d (%d aktiv)"
+
+#: src/atbcmder/ui/queue_indicator.py:73
+msgid "Queue: %d"
+msgstr "Warteschlange: %d"
+
+#: src/atbcmder/ui/main_window_file_ops.py:454
+msgid "Queued Operation Failed"
+msgstr "Warteschlangen-Vorgang fehlgeschlagen"
+
+#: src/atbcmder/ui/main_window_file_ops.py:448
+msgid "Queued operation"
+msgstr "Vorgang in der Warteschlange"
+
+#: src/atbcmder/ui/main_window_file_ops.py:450
+msgid "Queued operation failed: %s"
+msgstr "Vorgang in der Warteschlange fehlgeschlagen: %s"
+
+#: src/atbcmder/ui/queue_indicator.py:74
+msgid "%d queued operation(s) in progress. Click for details."
+msgstr "%d Vorgang/Vorgänge in der Warteschlange aktiv. Klicken für Details."

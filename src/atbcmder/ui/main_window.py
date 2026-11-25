@@ -707,6 +707,13 @@ class MainWindow(
             q.task_finished.connect(self._on_queue_task_finished)
         get_queue_manager().conflict_detected.connect(self._on_queue_conflict_detected)
         get_queue_manager().dir_conflict_detected.connect(self._on_queue_dir_conflict_detected)
+        # Compact queue indicator next to backgrounded operations (issue #260).
+        from .queue_indicator import QueueIndicator
+        self._queue_indicator = QueueIndicator(get_queue_manager(), self.right_panel.bg_ops_container)
+        self.right_panel.bg_ops_container.layout().addWidget(self._queue_indicator)
+        self._queue_indicator.clicked.connect(self.cmd_OperationsViewer)
+        self._queue_indicator.active_changed.connect(lambda _active: self._sync_background_indicators_visibility())
+        self._sync_background_indicators_visibility()
 
         # Command line shell executor
         self.cmd_line_widget = QWidget(self)
@@ -1475,6 +1482,9 @@ class MainWindow(
         status_panel = getattr(self, "_system_status_panel", None)
         if status_panel is not None and shiboken_is_valid(status_panel):
             status_panel.retranslate_ui()
+        queue_indicator = getattr(self, "_queue_indicator", None)
+        if queue_indicator is not None and shiboken_is_valid(queue_indicator):
+            queue_indicator.retranslate_ui()
 
     def _create_toolbar_action(self, item: ToolbarItem, parent: QWidget | QMenu) -> QAction | None:
         if item.item_type == "separator":
@@ -3182,7 +3192,11 @@ class MainWindow(
         # Check for active file operations before closing
         has_active_operations = self._has_active_operations()
         if has_active_operations:
-            count = len(self._background_ops) + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)
+            count = (
+                len(self._background_ops)
+                + (1 if (self._op_worker and self._op_worker.isRunning()) else 0)
+                + get_queue_manager().total_pending()
+            )
             msg = QMessageBox(self)
             msg.setWindowTitle(tr("Confirm Exit"))
             msg.setIcon(QMessageBox.Icon.Question)

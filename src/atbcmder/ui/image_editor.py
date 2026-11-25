@@ -31,6 +31,7 @@ from ..core.i18n import tr, safe_tr, on_language_changed
 from ..core.jpeg_metadata import transplant_metadata
 from ..core.theme_manager import ThemeManager
 from ..utils.atomic_write import atomic_write_bytes
+from ..utils.qt_utils import safe_disconnect
 
 _log = logging.getLogger(__name__)
 _JPEG_SAVE_QUALITY = 95
@@ -2403,10 +2404,7 @@ class ImageEditorDialog(QMainWindow):
                 _log.debug("Failed to unsubscribe i18n listener: %s", exc)
             self._unsubscribe_i18n = None
         if getattr(self, '_theme_connected', False):
-            try:
-                ThemeManager.instance().theme_changed.disconnect(self._on_theme_changed)
-            except (RuntimeError, TypeError):
-                pass
+            safe_disconnect(ThemeManager.instance().theme_changed, self._on_theme_changed)
             self._theme_connected = False
 
     def changeEvent(self, event: QEvent) -> None:

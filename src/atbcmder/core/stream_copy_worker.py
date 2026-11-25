@@ -17,6 +17,7 @@ from typing import Any, Callable, Iterator, Optional, TYPE_CHECKING
 from PySide6.QtCore import QObject, Signal
 from fsspec.implementations.zip import ZipFileSystem
 
+from atbcmder.vfs.remote_names import is_safe_remote_name
 from atbcmder.vfs.vfs_manager import VFSManager
 from atbcmder.core.base_transfer_worker import BaseTransferWorker
 from atbcmder.core.config import Config
@@ -56,6 +57,9 @@ def _walk_reporting(
         if not pathname or pathname == path:
             continue
         name = pathname.rsplit("/", 1)[-1]
+        if not is_safe_remote_name(name):
+            on_error(pathname, ValueError(f"Skipped unsafe remote name: {name!r}"))
+            continue
         if info.get("type") == "directory":
             sub_dirs[name] = pathname
         else:
@@ -787,7 +791,15 @@ class StreamCopyWorker(BaseTransferWorker):
             # a same-target skip and the final source removal would destroy the only copy.
             for src_url in self.sources:
                 src_fs, clean_src = vm.get_fs(src_url)
-                item_name = posixpath.basename(clean_src.rstrip("/")) or "item"
+                raw_name = posixpath.basename(clean_src.rstrip("/"))
+                if not single_rename and not is_safe_remote_name(raw_name):
+                    msg = safe_tr("Skipped unsafe remote name: %s", raw_name or clean_src)
+                    self._copy_errors += 1
+                    self.operation_failed.emit(msg)
+                    self.operation_completed.emit(False, msg)
+                    self.finished.emit(False, msg)
+                    return
+                item_name = raw_name or "item"
                 target_item_path = posixpath.join(clean_dest_dir, (single_rename or item_name).lstrip("/"))
                 if src_fs.isdir(clean_src) and self._is_self_or_descendant(
                     src_fs, clean_src, dst_fs, target_item_path,
@@ -891,14 +903,37 @@ class StreamCopyWorker(BaseTransferWorker):
                         if rel_path == ".":
                             curr_dst_dir = target_base_dir
                         else:
+                            rel_parts = [seg for seg in rel_path.split("/") if seg]
+                            if any(not is_safe_remote_name(seg) for seg in rel_parts):
+                                _copy_errors += 1
+                                self._copy_errors += 1
+                                self.operation_failed.emit(
+                                    safe_tr("Skipped unsafe remote name: %s", rel_path)
+                                )
+                                continue
                             curr_dst_dir = posixpath.join(target_base_dir, rel_path.lstrip("/"))
 
                         for d in dirs:
+                            if not is_safe_remote_name(d):
+                                _copy_errors += 1
+                                self._copy_errors += 1
+                                self.operation_failed.emit(
+                                    safe_tr("Skipped unsafe remote name: %s", d)
+                                )
+                                continue
                             self._safe_makedirs(dst_fs, posixpath.join(curr_dst_dir, d.lstrip("/")))
 
                         for f, f_info in files.items():
                             if self._cancelled:
                                 break
+
+                            if not is_safe_remote_name(f):
+                                _copy_errors += 1
+                                self._copy_errors += 1
+                                self.operation_failed.emit(
+                                    safe_tr("Skipped unsafe remote name: %s", f)
+                                )
+                                continue
 
                             s_file = posixpath.join(root, f.lstrip("/"))
                             d_file = posixpath.join(curr_dst_dir, f.lstrip("/"))

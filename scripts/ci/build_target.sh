@@ -64,17 +64,8 @@ echo "=========================================="
 # Python executable
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 
-# ==========================================
-# 2. Pre-build: Patch urllib/parse.py for itms-services
-# ==========================================
-echo "🩹 Pre-build: Checking Python stdlib for itms-services literal..."
-URLLIB_PARSE=$("$PYTHON_BIN" -c "import urllib.parse; print(urllib.parse.__file__)" 2>/dev/null || true)
-if [ -n "$URLLIB_PARSE" ] && [ -f "$URLLIB_PARSE" ]; then
-    if grep -q "'itms-services'" "$URLLIB_PARSE"; then
-        sed -i.bak "s/'itms-services'/'itms' '-services'/g" "$URLLIB_PARSE"
-        echo "   -> Patched: $URLLIB_PARSE"
-    fi
-fi
+# Note: Do not mutate host Python stdlib (urllib/parse.py) in-place;
+# post-build scripts/patch_itms_services.py patches the built .app bundle safely.
 
 # The committed AppIcon.icns is the single source of truth (#184): never
 # regenerate it from the PNG artwork, which is a different design.

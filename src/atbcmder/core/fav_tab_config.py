@@ -47,6 +47,7 @@ class FavTabConfig:
                 s.get("name") for s in self._data.get("sets", []) if isinstance(s, dict)
             }
             migrated = False
+            migrated_files: list[Path] = []
             for json_file in sorted(tabs_dir.glob("*.json")):
                 if json_file.stem not in existing_sets:
                     try:
@@ -62,10 +63,18 @@ class FavTabConfig:
                             }
                             self._data["sets"].append(new_set)
                             migrated = True
+                            migrated_files.append(json_file)
                     except Exception as e:
                         logging.warning("Failed to migrate tab file %s: %s", json_file, e)
+                else:
+                    migrated_files.append(json_file)
             if migrated:
                 self.save()
+            for jf in migrated_files:
+                try:
+                    jf.rename(jf.with_suffix(jf.suffix + ".migrated"))
+                except OSError as exc:
+                    logging.warning("Failed to mark migrated tab file %s: %s", jf, exc)
 
     def load(self) -> None:
         self._load()

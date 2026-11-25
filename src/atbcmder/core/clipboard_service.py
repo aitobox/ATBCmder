@@ -126,10 +126,16 @@ class ClipboardService(QObject):
         """Consult bridge to get current clipboard (paths, is_cut)."""
         files = self._bridge.read_clipboard_files()
         if not files:
+            self._is_cut = False
+            self._cut_paths.clear()
+            self._current_files.clear()
             return [], False
 
         paths = [p for p, _ in files]
-        is_cut = any(cut for _, cut in files) or self._is_cut
+        is_cut = any(cut for _, cut in files) or (self._is_cut and paths == self._current_files)
+        if not is_cut:
+            self._is_cut = False
+            self._cut_paths.clear()
         self._current_files = paths
         return paths, is_cut
 

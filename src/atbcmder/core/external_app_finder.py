@@ -214,7 +214,7 @@ def launch_external_app(app: ExternalAppInfo, filepath: str) -> bool:
                 return False
 
         if sys.platform == "darwin":
-            cmd = ["open", "-a", app.path if app.path else app.name, filepath]
+            cmd = ["open", "-a", app.path if app.path else app.name, "--", filepath]
         elif sys.platform.startswith("linux"):
             cmd = [app.path if app.path else app.name, filepath]
         elif sys.platform == "win32":
@@ -413,10 +413,15 @@ def _find_app_windows(filepath: str) -> Optional[ExternalAppInfo]:
         )
         if result.returncode == 0 and result.stdout.strip():
             cmd_line = result.stdout.strip().split("=", 1)[-1]
-            # Extract executable path (may be quoted)
-            exec_path = cmd_line.strip().strip('"').split('"')[0]
+            # Extract executable path (quoted or unquoted first token)
+            stripped = cmd_line.strip()
+            if stripped.startswith('"'):
+                exec_path = stripped[1:].split('"', 1)[0]
+            else:
+                parts = stripped.split()
+                exec_path = parts[0] if parts else ""
             if not exec_path:
-                exec_path = cmd_line.split()[0]
+                return None
             app_name = Path(exec_path).stem.replace("_", " ").title()
             return ExternalAppInfo(name=app_name, path=exec_path)
     except (subprocess.TimeoutExpired, FileNotFoundError, OSError):

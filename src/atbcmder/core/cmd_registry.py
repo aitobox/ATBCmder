@@ -120,7 +120,11 @@ class CommandRegistry(QObject):
             raw_shortcuts = default_shortcuts
 
         deduped_shortcuts = _normalize_and_deduplicate_shortcuts(raw_shortcuts)
-            
+
+        stale_shortcuts = [sc_key for sc_key, cmd_id in self._shortcut_map.items() if cmd_id == name]
+        for sc_key in stale_shortcuts:
+            del self._shortcut_map[sc_key]
+
         self._commands[name] = CommandInfo(
             id=name,
             description=description,
@@ -158,7 +162,11 @@ class CommandRegistry(QObject):
             raw_shortcuts = default_shortcuts
 
         deduped_shortcuts = _normalize_and_deduplicate_shortcuts(raw_shortcuts)
-            
+
+        stale_shortcuts = [sc_key for sc_key, cmd_id in self._shortcut_map.items() if cmd_id == name]
+        for sc_key in stale_shortcuts:
+            del self._shortcut_map[sc_key]
+
         self._commands[name] = CommandInfo(
             id=name,
             description=description,

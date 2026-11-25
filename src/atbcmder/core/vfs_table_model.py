@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import datetime
 import logging
+import threading
+import weakref
 from typing import Any
 import fsspec
 
@@ -17,6 +19,7 @@ from PySide6.QtCore import QAbstractTableModel, QModelIndex, QObject, Qt, QThrea
 
 from atbcmder.core.fs_model import FileEntry
 from atbcmder.core.i18n import tr
+from atbcmder.utils.qt_utils import safe_disconnect
 
 
 from atbcmder.vfs.vfs_manager import make_vfs_uri
@@ -43,7 +46,13 @@ def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry
     is_dir = entry_type in ("directory", "dir") or bool(item.get("is_dir", False))
 
     raw_size = item.get("size", 0)
-    size = -1 if is_dir else int(raw_size if raw_size is not None else 0)
+    if is_dir:
+        size = -1
+    else:
+        try:
+            size = int(raw_size if raw_size is not None else 0)
+        except (ValueError, TypeError):
+            size = 0
 
     raw_mtime = item.get("mtime", item.get("created", item.get("modified", 0.0)))
     if hasattr(raw_mtime, "timestamp"):
@@ -61,6 +70,27 @@ def _parse_detail_entry(item: dict[str, Any] | str, root_path: str) -> FileEntry
 
 
 _active_fetch_workers: set['DirectoryFetchWorker'] = set()
+_FS_LOCKS_GUARD = threading.Lock()
+_FS_LOCKS: weakref.WeakKeyDictionary[Any, threading.RLock] = weakref.WeakKeyDictionary()
+_FALLBACK_FS_LOCKS: dict[int, threading.RLock] = {}
+
+
+def _lock_for_fs(fs: Any) -> threading.RLock:
+    """Return a per-filesystem RLock so overlapping fetches never share one socket concurrently."""
+    with _FS_LOCKS_GUARD:
+        try:
+            lock = _FS_LOCKS.get(fs)
+            if lock is None:
+                lock = threading.RLock()
+                _FS_LOCKS[fs] = lock
+            return lock
+        except TypeError:
+            key = id(fs)
+            lock = _FALLBACK_FS_LOCKS.get(key)
+            if lock is None:
+                lock = threading.RLock()
+                _FALLBACK_FS_LOCKS[key] = lock
+            return lock
 
 class DirectoryFetchWorker(QThread):
     """
@@ -86,7 +116,8 @@ class DirectoryFetchWorker(QThread):
     def run(self) -> None:
         self.fetch_started.emit(self.fetch_id)
         try:
-            raw_details = self.fs.ls(self.path, detail=True)
+            with _lock_for_fs(self.fs):
+                raw_details = self.fs.ls(self.path, detail=True)
             if isinstance(raw_details, dict):
                 details = list(raw_details.values())
             elif isinstance(raw_details, list):
@@ -170,11 +201,8 @@ class VfsTableModel(QAbstractTableModel):
             return
 
         if self._worker is not None:
-            try:
-                self._worker.fetch_finished.disconnect(self._on_fetch_finished)
-                self._worker.fetch_failed.disconnect(self._on_fetch_failed)
-            except (TypeError, RuntimeError):
-                pass
+            safe_disconnect(self._worker.fetch_finished, self._on_fetch_finished)
+            safe_disconnect(self._worker.fetch_failed, self._on_fetch_failed)
             self._worker = None
 
         self._fetch_id += 1

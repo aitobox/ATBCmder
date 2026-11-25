@@ -161,6 +161,8 @@ def decode_credentials(
             raw_data = json.loads(decrypted_bytes.decode("utf-8"))
         except Exception as ex:
             raise ValueError("Incorrect password for decrypting credentials.") from ex
+        if not isinstance(raw_data, dict):
+            raise ValueError("Malformed credentials payload")
     else:
         raw_data = payload
 

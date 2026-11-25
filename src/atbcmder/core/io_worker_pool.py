@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import os
+import threading
 from typing import Any, Callable
 
 
@@ -31,35 +32,44 @@ class IoWorkerPool:
     correctly inside a Nuitka-frozen macOS .app bundle with App Sandbox enabled.
     """
     _instance: IoWorkerPool | None = None
+    _instance_lock = threading.Lock()
 
     def __new__(cls, max_workers: int = 4) -> IoWorkerPool:
         if cls._instance is None:
-            cls._instance = super().__new__(cls)
+            with cls._instance_lock:
+                if cls._instance is None:
+                    cls._instance = super().__new__(cls)
         return cls._instance
 
     def __init__(self, max_workers: int = 4) -> None:
-        if not hasattr(self, "_initialized"):
-            self._executor: concurrent.futures.ThreadPoolExecutor | None = None
-            self._max_workers = max_workers
-            self._initialized = True
+        with self._instance_lock:
+            if not hasattr(self, "_initialized"):
+                self._lock = threading.Lock()
+                self._executor: concurrent.futures.ThreadPoolExecutor | None = None
+                self._max_workers = max_workers
+                self._initialized = True
 
     def start(self) -> None:
         """Initialize and start the ThreadPoolExecutor if not already running."""
-        if self._executor is None:
-            self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=self._max_workers)
+        with self._lock:
+            if self._executor is None:
+                self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=self._max_workers)
 
     def stop(self) -> None:
         """Shutdown the ThreadPoolExecutor gracefully."""
-        if self._executor is not None:
-            self._executor.shutdown(wait=True)
+        with self._lock:
+            executor = self._executor
             self._executor = None
+        if executor is not None:
+            executor.shutdown(wait=True)
 
     def submit(self, fn: Callable[..., Any], *args: Any, **kwargs: Any) -> concurrent.futures.Future[Any]:
-        """Submit a function for execution in the process pool."""
-        if self._executor is None:
-            self.start()
-        assert self._executor is not None
-        return self._executor.submit(fn, *args, **kwargs)
+        """Submit a function for execution in the thread pool."""
+        with self._lock:
+            if self._executor is None:
+                self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=self._max_workers)
+            executor = self._executor
+        return executor.submit(fn, *args, **kwargs)
 
 
 def get_io_pool() -> IoWorkerPool:

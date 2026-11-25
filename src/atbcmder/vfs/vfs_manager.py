@@ -541,8 +541,10 @@ class VFSManager:
 
         # Handle file:// or local path
         if url.startswith("file://"):
-            parsed = urllib.parse.urlparse(url)
-            clean_path = parsed.path
+            rest = url[7:]
+            if rest.startswith("localhost/"):
+                rest = rest[len("localhost"):]
+            clean_path = urllib.parse.unquote(rest)
             return {
                 "scheme": "file",
                 "user": "",
@@ -588,28 +590,34 @@ class VFSManager:
 
         # Check if URL contains network scheme (e.g. sftp://, ftp://, smb://, webdav://)
         if "://" in url:
-            parsed = urllib.parse.urlparse(url)
-            scheme = parsed.scheme.lower()
-            
-            if scheme in ("zip", "tar", "sevenzip") and "!" in parsed.path:
-                archive_path, inner_path = parsed.path.split("!", 1)
+            scheme_part, rest = url.split("://", 1)
+            scheme = scheme_part.lower()
+
+            if scheme in ("zip", "tar", "sevenzip") and "!" in rest:
+                archive_path, inner_path = rest.split("!", 1)
                 return {
                     "scheme": scheme,
                     "user": "",
                     "password": "",
                     "host": "",
                     "port": None,
-                    "clean_path": inner_path,
-                    "archive_path": archive_path,
+                    "clean_path": urllib.parse.unquote(inner_path),
+                    "archive_path": urllib.parse.unquote(archive_path),
                     "cache_key": f"{scheme}://{archive_path}",
-                    "fs_kwargs": {"fo": archive_path}
+                    "fs_kwargs": {"fo": urllib.parse.unquote(archive_path)},
                 }
 
-            user = parsed.username or ""
-            password = parsed.password or ""
+            # Split authority from path before calling urlparse() so raw '#' and '?' in
+            # remote paths are never truncated as fragments or query strings, and decode
+            # percent-encoded credentials/paths from format_vfs_uri().
+            authority, sep, path_part = rest.partition("/")
+            parsed = urllib.parse.urlparse(f"{scheme}://{authority}")
+
+            user = urllib.parse.unquote(parsed.username) if parsed.username is not None else ""
+            password = urllib.parse.unquote(parsed.password) if parsed.password is not None else ""
             host = parsed.hostname or ""
             port = parsed.port or DEFAULT_PORTS.get(scheme)
-            raw_path = parsed.path or "/"
+            raw_path = urllib.parse.unquote("/" + path_part) if sep else "/"
             import re
             clean_path = re.sub(r"/+", "/", raw_path)
             if not clean_path.startswith("/"):

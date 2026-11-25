@@ -510,13 +510,12 @@ class DirectoryLoader(QThread):
         try:
             driver_class = get_driver(archive_path)
             driver = driver_class(archive_path, 'r')
-            members = driver.get_members()
-            driver.close()
+            try:
+                members = driver.get_members()
+            finally:
+                driver.close()
 
             entries: list[FileEntry] = []
-
-            entries.append(FileEntry.virtual("..", is_dir=True,
-                path=f"vfs://{archive_path}/"))
 
             prefix = internal_path.lstrip('/')
             if prefix and not prefix.endswith('/'):
@@ -546,6 +545,12 @@ class DirectoryLoader(QThread):
             if self._cancelled:
                 return
             entries.sort(key=lambda e: (not e.is_dir, e.name.lower()))
+            clean_inner = internal_path.strip("/")
+            if "/" in clean_inner:
+                parent_uri = f"vfs://{archive_path}/{clean_inner.rsplit('/', 1)[0]}/"
+            else:
+                parent_uri = f"vfs://{archive_path}/"
+            entries.insert(0, FileEntry.virtual("..", is_dir=True, path=parent_uri))
             self.loaded.emit(entries, self._path)
         except Exception as e:
             if not self._cancelled:

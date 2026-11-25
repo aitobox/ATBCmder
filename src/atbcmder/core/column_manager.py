@@ -8,7 +8,7 @@ computed values instead of the fixed Name/Size/Date/Ext columns.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from atbcmder.core.config import Config
 
@@ -60,10 +60,12 @@ class ColumnManager:
                 if isinstance(p, dict):
                     cols = [ColumnDef(**{k: v for k, v in c.items() if k in ColumnDef.__dataclass_fields__})
                             for c in p.get("columns", [])]
+                    raw_auto = p.get("auto_switch_dir") if "auto_switch_dir" in p else p.get("auto_switch")
+                    auto_dir = None if raw_auto in (None, "", "None") else str(raw_auto)
                     self._profiles[p.get("name", "unknown")] = ColumnProfile(
                         name=p.get("name", "unknown"),
                         columns=cols,
-                        auto_switch_dir=p.get("auto_switch"),
+                        auto_switch_dir=auto_dir,
                     )
 
     def save(self) -> None:
@@ -71,11 +73,13 @@ class ColumnManager:
         cfg = Config()
         data = []
         for p in self._profiles.values():
-            data.append({
+            entry: dict[str, Any] = {
                 "name": p.name,
-                "auto_switch_dir": p.auto_switch_dir,
                 "columns": [{k: v for k, v in c.__dict__.items() if v is not None} for c in p.columns],
-            })
+            }
+            if p.auto_switch_dir:
+                entry["auto_switch_dir"] = p.auto_switch_dir
+            data.append(entry)
         cfg.set("view", "column_profiles", data)
 
     def _load_defaults(self) -> None:

@@ -122,15 +122,29 @@ class BulkComparer:
                 left_path=left, right_path=right, left_size=left_size, right_size=right_size,
             )
 
-        if self._mode == CompareMode.FAST:
-            identical = self._compare_fast(left, right)
-        elif self._mode == CompareMode.FULL:
-            result = self._binary_differ.compare(left, right)
-            identical = result.identical
-        elif self._mode == CompareMode.HASH:
-            identical = self._compare_hash(left, right)
-        else:
-            identical = False
+        try:
+            if self._mode == CompareMode.FAST:
+                identical = self._compare_fast(left, right)
+            elif self._mode == CompareMode.FULL:
+                result = self._binary_differ.compare(left, right)
+                err = getattr(result, "error", "")
+                if err:
+                    return ContentCompareResult(
+                        name=name, identical=False, mode=self._mode,
+                        left_path=left, right_path=right, left_size=left_size, right_size=right_size,
+                        error=err,
+                    )
+                identical = result.identical
+            elif self._mode == CompareMode.HASH:
+                identical = self._compare_hash(left, right)
+            else:
+                identical = False
+        except OSError as e:
+            return ContentCompareResult(
+                name=name, identical=False, mode=self._mode,
+                left_path=left, right_path=right, left_size=left_size, right_size=right_size,
+                error=f"File not accessible: {e}",
+            )
 
         return ContentCompareResult(
             name=name, identical=identical, mode=self._mode,
@@ -142,42 +156,43 @@ class BulkComparer:
         """Fast comparison: first 4KB, last 4KB, and size."""
         chunk_size = 4096
 
-        try:
-            with open(left, "rb") as lf, open(right, "rb") as rf:
-                # First 4KB
-                head1 = lf.read(chunk_size)
-                head2 = rf.read(chunk_size)
-                if head1 != head2:
+        with open(left, "rb") as lf, open(right, "rb") as rf:
+            # First 4KB
+            head1 = lf.read(chunk_size)
+            head2 = rf.read(chunk_size)
+            if head1 != head2:
+                return False
+
+            # Last 4KB
+            file_size = os.path.getsize(left)
+            if file_size > chunk_size:
+                lf.seek(-min(chunk_size, file_size), os.SEEK_END)
+                rf.seek(-min(chunk_size, file_size), os.SEEK_END)
+                tail1 = lf.read()
+                tail2 = rf.read()
+                if tail1 != tail2:
                     return False
 
-                # Last 4KB
-                file_size = os.path.getsize(left)
-                if file_size > chunk_size:
-                    lf.seek(-min(chunk_size, file_size), os.SEEK_END)
-                    rf.seek(-min(chunk_size, file_size), os.SEEK_END)
-                    tail1 = lf.read()
-                    tail2 = rf.read()
-                    if tail1 != tail2:
-                        return False
+        return True
 
-            return True
-        except Exception:
-            return False
-
-    @staticmethod
-    def _compare_hash(left: str, right: str) -> bool:
+    def _compare_hash(self, left: str, right: str) -> bool:
         """Compare SHA256 hashes."""
-        def file_hash(path: str) -> str:
+        def file_hash(path: str) -> str | None:
             h = hashlib.sha256()
-            try:
-                with open(path, "rb") as f:
-                    while True:
-                        chunk = f.read(65536)
-                        if not chunk:
-                            break
-                        h.update(chunk)
-                return h.hexdigest()
-            except Exception:
-                return ""
+            with open(path, "rb") as f:
+                while True:
+                    if self._cancelled:
+                        return None
+                    chunk = f.read(65536)
+                    if not chunk:
+                        break
+                    h.update(chunk)
+            return h.hexdigest()
 
-        return file_hash(left) == file_hash(right)
+        left_hash = file_hash(left)
+        if left_hash is None:
+            return False
+        right_hash = file_hash(right)
+        if right_hash is None:
+            return False
+        return left_hash == right_hash

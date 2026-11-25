@@ -981,7 +981,7 @@ class FileCommandsMixin:
             QMessageBox.warning(
                 self,
                 tr("Test Archive"),
-                safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, tr("Invalid VFS path: %s", entry.path)),
+                safe_tr("Cannot test archive:\n%s\n\n%s", entry.name, safe_tr("Invalid VFS path: %s", entry.path)),
             )
             return
 

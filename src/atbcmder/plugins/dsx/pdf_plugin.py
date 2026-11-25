@@ -31,6 +31,8 @@ class PDFPlugin:
                 return
             except ImportError:
                 return
+            except Exception:
+                return
         try:
             reader = PdfReader(filepath)
             for page in reader.pages:

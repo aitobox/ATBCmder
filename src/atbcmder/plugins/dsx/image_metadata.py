@@ -26,11 +26,11 @@ class ImageMetadataPlugin:
         try:
             from PIL import Image  # type: ignore[import-untyped]
             from PIL.ExifTags import TAGS
-            img = Image.open(filepath)
-            info = img.getexif()
-            for tag_id, value in info.items():
-                tag = TAGS.get(tag_id, str(tag_id))
-                yield f"{tag}: {value}"
+            with Image.open(filepath) as img:
+                info = img.getexif()
+                for tag_id, value in info.items():
+                    tag = TAGS.get(tag_id, str(tag_id))
+                    yield f"{tag}: {value}"
         except ImportError:
             return
         except Exception:

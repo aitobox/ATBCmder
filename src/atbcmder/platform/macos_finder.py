@@ -86,7 +86,7 @@ class MacOSFinder(FinderBridge):
         pb = NSPasteboard.generalPasteboard()
         pb.clearContents()
 
-        urls = [NSURL.fileURLWithPath_(p) for p in paths if os.path.exists(p)]
+        urls = [NSURL.fileURLWithPath_(p) for p in paths if os.path.lexists(p)]
         if urls:
             pb.writeObjects_(urls)
             if cut:
@@ -94,7 +94,7 @@ class MacOSFinder(FinderBridge):
 
     def get_file_icon_pixmap(self, path: str, size: int = 32) -> QPixmap | None:
         """Get macOS system icon for path as QPixmap."""
-        if not HAS_APPKIT or not os.path.exists(path):
+        if not HAS_APPKIT or not os.path.lexists(path):
             return None
 
         workspace = NSWorkspace.sharedWorkspace()

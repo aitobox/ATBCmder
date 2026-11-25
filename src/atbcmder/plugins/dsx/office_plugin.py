@@ -41,9 +41,12 @@ class OfficePlugin:
         try:
             from openpyxl import load_workbook  # type: ignore[import-untyped]
             wb = load_workbook(filepath, read_only=True, data_only=True)
-            for sheet in wb:
-                for row in sheet.iter_rows(values_only=True):
-                    yield " ".join(str(c) for c in row if c is not None)
+            try:
+                for sheet in wb:
+                    for row in sheet.iter_rows(values_only=True):
+                        yield " ".join(str(c) for c in row if c is not None)
+            finally:
+                wb.close()
         except ImportError:
             return
         except Exception:

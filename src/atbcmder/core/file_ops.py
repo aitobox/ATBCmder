@@ -167,19 +167,47 @@ class CopyMoveWorker(BaseTransferWorker):
             self._dir_mutex.unlock()
 
     @staticmethod
-    def _paths_overlap(src: str, dest: str) -> bool:
-        """True if src and dest are the same entry, or either contains the other.
+    def _is_same_or_descendant(parent: str, candidate: str) -> bool:
+        """True if *candidate* is the same entry as *parent* or nested inside it.
 
-        Uses samefile (case-insensitive-FS safe) plus a normcase'd realpath prefix test.
+        Combines an ancestor ``os.path.samefile`` walk (case-insensitive-FS safe on
+        macOS APFS when ancestor components differ in casing) with a ``normcase``
+        ``realpath`` prefix check.
         """
         try:
-            if os.path.exists(src) and os.path.exists(dest) and os.path.samefile(src, dest):
-                return True
+            parent_exists = os.path.exists(parent)
+            cand_exists = os.path.exists(candidate)
+            if parent_exists and cand_exists:
+                try:
+                    if os.path.samefile(parent, candidate):
+                        return True
+                except OSError:
+                    pass
+            if parent_exists:
+                cur = os.path.realpath(candidate)
+                while True:
+                    try:
+                        if os.path.exists(cur) and os.path.samefile(parent, cur):
+                            return True
+                    except OSError:
+                        pass
+                    nxt = os.path.dirname(cur)
+                    if nxt == cur:
+                        break
+                    cur = nxt
         except OSError:
             pass
-        a = os.path.normcase(os.path.realpath(src))
-        b = os.path.normcase(os.path.realpath(dest))
-        return a == b or a.startswith(b + os.sep) or b.startswith(a + os.sep)
+        p_norm = os.path.normcase(os.path.realpath(parent))
+        c_norm = os.path.normcase(os.path.realpath(candidate))
+        return c_norm == p_norm or c_norm.startswith(p_norm + os.sep)
+
+    @staticmethod
+    def _paths_overlap(src: str, dest: str) -> bool:
+        """True if src and dest are the same entry, or either contains the other."""
+        return (
+            CopyMoveWorker._is_same_or_descendant(src, dest)
+            or CopyMoveWorker._is_same_or_descendant(dest, src)
+        )
 
     def _handle_dir_conflict(self, src: str, dest: str) -> tuple[bool, bool]:
         """Handle a directory-already-exists conflict.
@@ -705,10 +733,7 @@ class CopyMoveWorker(BaseTransferWorker):
                 return
 
             # Guard against copying a directory into itself or a subdirectory of itself
-            src_real = os.path.realpath(src)
-            dest_real = os.path.realpath(dest)
-            if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
-                    or (os.path.exists(dest) and os.path.samefile(src, dest))):
+            if self._is_same_or_descendant(src, dest):
                 self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
                 return
 
@@ -957,10 +982,7 @@ class CopyMoveWorker(BaseTransferWorker):
                     # A symlink is handled by _copy_or_move_recursive (kept or followed
                     # there); its target must not feed the self-copy check or fast rename.
                     if os.path.isdir(src) and not os.path.islink(src):
-                        src_real = os.path.realpath(src)
-                        dest_real = os.path.realpath(dest)
-                        if (dest_real == src_real or dest_real.startswith(src_real + os.sep)
-                                or (os.path.exists(dest) and os.path.samefile(src, dest))):
+                        if self._is_same_or_descendant(src, dest):
                             self._errors.append(safe_tr("Cannot copy directory '%s' into itself or a subdirectory of itself", src))
                             continue
 

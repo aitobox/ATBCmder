@@ -16,8 +16,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
-import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional
@@ -215,11 +213,11 @@ class SudoElevator(ElevatorBase):
             if askpass:
                 full_cmd = ["sudo", "-A"] + command
             else:
-                full_cmd = ["sudo"] + command
+                full_cmd = ["sudo", "-n"] + command
 
         try:
             proc = subprocess.run(
-                full_cmd, capture_output=True, text=True, timeout=self.timeout,
+                full_cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=self.timeout,
             )
             result = _completed_result(proc)
             # pkexec: 126 = authorization dismissed/denied, 127 = not authorized.
@@ -249,34 +247,23 @@ class WindowsElevator(ElevatorBase):
     def run_elevated(self, command: list[str], description: str = "") -> ElevatedResult:
         if not self.is_available():
             return ElevatedResult(success=False, message="Windows elevation not available on this platform")
+        if not command:
+            return ElevatedResult(success=False, message="No command provided for elevation")
 
-        # Unique names: concurrent elevated operations must not collide.
-        tag = uuid.uuid4().hex[:8]
-        tmp_dir = tempfile.gettempdir()
-        batch_path = os.path.join(tmp_dir, f"dc_elev_{tag}.bat")
-        err_path = os.path.join(tmp_dir, f"dc_elev_{tag}.err")
+        for arg in command:
+            if any(ch in arg for ch in ("\x00", "\r", "\n")):
+                return ElevatedResult(
+                    success=False,
+                    return_code=-1,
+                    message="Command arguments must not contain null bytes or newlines",
+                )
+
         try:
-            with open(batch_path, "w", encoding="utf-8") as batch:
-                batch.write("@echo off\n")
-                batch.write("chcp 65001 >nul\n")
-                batch.write(" ".join(self._quote(a) for a in command)
-                            + f" 2>{self._quote(err_path)}\n")
-                batch.write("exit /b %errorlevel%\n")
-            started, exit_code, win_error = self._shell_execute_and_wait(batch_path)
-            stderr = ""
-            try:
-                with open(err_path, encoding="utf-8", errors="replace") as fh:
-                    stderr = fh.read()
-            except OSError:
-                pass
-        except Exception as exc:  # ctypes / filesystem failures
+            executable = command[0]
+            parameters = subprocess.list2cmdline(command[1:]) if len(command) > 1 else ""
+            started, exit_code, win_error = self._shell_execute_and_wait(executable, parameters)
+        except Exception as exc:  # ctypes / OS failures
             return ElevatedResult(success=False, message=str(exc))
-        finally:
-            for leftover in (batch_path, err_path):
-                try:
-                    os.remove(leftover)
-                except OSError:
-                    pass
 
         if not started:
             if win_error == self._ERROR_CANCELLED:
@@ -286,14 +273,13 @@ class WindowsElevator(ElevatorBase):
                                   message=f"UAC elevation failed (Windows error {win_error})")
         return ElevatedResult(
             success=exit_code == 0,
-            stderr=stderr,
             return_code=exit_code,
-            message="OK" if exit_code == 0 else (stderr.strip() or f"Exit code {exit_code}"),
+            message="OK" if exit_code == 0 else f"Exit code {exit_code}",
         )
 
     @staticmethod
-    def _shell_execute_and_wait(batch_path: str) -> tuple[bool, int, int]:
-        """Run *batch_path* elevated via ``ShellExecuteExW`` and wait for it.
+    def _shell_execute_and_wait(file_path: str, parameters: str = "") -> tuple[bool, int, int]:
+        """Run *file_path* elevated via ``ShellExecuteExW`` and wait for it.
 
         Returns ``(started, exit_code, win_error)``.  Unlike ``ShellExecuteW``,
         this keeps the process handle so the result reflects the finished work.
@@ -338,12 +324,13 @@ class WindowsElevator(ElevatorBase):
         info.cbSize = ctypes.sizeof(info)
         info.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC
         info.lpVerb = "runas"
-        info.lpFile = batch_path
+        info.lpFile = file_path
+        info.lpParameters = parameters or None
         info.nShow = 0  # SW_HIDE
         if not shell32.ShellExecuteExW(ctypes.byref(info)):
             return False, -1, ctypes.get_last_error()
         if not info.hProcess:
-            # No process handle (should not happen for a .bat): cannot verify.
+            # No process handle: cannot verify.
             return False, -1, 0
         try:
             kernel32.WaitForSingleObject(info.hProcess, INFINITE)
@@ -356,13 +343,11 @@ class WindowsElevator(ElevatorBase):
 
     @staticmethod
     def _quote(arg: str) -> str:
+        if any(ch in arg for ch in ("\x00", "\r", "\n")):
+            raise ValueError("Argument must not contain null bytes or newlines")
         if not arg:
             return '""'
-        # Escape quotes by doubling them
-        arg = arg.replace('"', '""')
-        # Escape percent signs by doubling them
-        arg = arg.replace('%', '%%')
-        return f'"{arg}"'
+        return subprocess.list2cmdline([arg])
 
 
 

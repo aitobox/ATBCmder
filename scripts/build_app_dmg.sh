@@ -103,28 +103,12 @@ parse_arch() {
 
 TARGET_ARCH_MODE=$(parse_arch "${1:-${CLI_ARCH:-}}")
 
-# ==========================================
-# Pre-build: 补丁 Python stdlib 中的 itms-services 字符串
-# ==========================================
-# 背景：Python 3.x 的 urllib/parse.py 在 uses_netloc 列表中包含字面量字符串
-# 'itms-services'，这会被 Apple 静态扫描器识别为违规 (Guideline 2.5.2)，导致拒审。
-# 解决方法：在 Nuitka 编译前将该字符串拆分为相邻字符串字面量，运行时语义完全不变。
-echo "🩹 Pre-build: Patching Python stdlib to remove itms-services literal (Apple scanner fix)..."
+# Note: Never mutate the host Python stdlib (urllib/parse.py) in-place.
+# Post-build `scripts/patch_itms_services.py` patches the bundled .app safely.
 VENV_PYTHON="$PROJECT_ROOT/.atb_env/bin/python"
 if [ ! -f "$VENV_PYTHON" ]; then
     echo "   ⚠️  Warning: virtualenv not found at $VENV_PYTHON, falling back to system python3."
     VENV_PYTHON="python3"
-fi
-URLLIB_PARSE=$("$VENV_PYTHON" -c "import urllib.parse; print(urllib.parse.__file__)")
-if [ -f "$URLLIB_PARSE" ]; then
-    if grep -q "'itms-services'" "$URLLIB_PARSE"; then
-        sed -i.bak "s/'itms-services'/'itms' '-services'/g" "$URLLIB_PARSE"
-        echo "   -> Patched: $URLLIB_PARSE"
-    else
-        echo "   -> Already patched or not found, skipping."
-    fi
-else
-    echo "   ⚠️  Warning: Could not locate urllib/parse.py, skipping patch."
 fi
 
 build_single_arch() {

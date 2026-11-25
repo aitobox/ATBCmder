@@ -24,12 +24,15 @@ def should_use_process_worker(
     total_size: int = 0,
     low_impact: bool = False,
 ) -> bool:
+    for s in sources + [dest_dir]:
+        if s.startswith("vfs://") or "://" in s:
+            return False
     if low_impact:
         return True
     if total_size >= LARGE_FILE_THRESHOLD_BYTES:
         return True
     for s in sources + [dest_dir]:
-        if "smb" in s.lower() or "/volumes/" in s.lower() or s.startswith("vfs://") or is_network_filesystem(s):
+        if "smb" in s.lower() or "/volumes/" in s.lower() or is_network_filesystem(s):
             return True
     return False
 

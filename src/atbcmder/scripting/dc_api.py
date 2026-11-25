@@ -92,11 +92,11 @@ class DCApi:
         import os
         try:
             for p in _as_list(paths):
-                if os.path.isdir(p):
+                if os.path.islink(p) or not os.path.isdir(p):
+                    os.unlink(p)
+                else:
                     import shutil
                     shutil.rmtree(p)
-                else:
-                    os.remove(p)
             return True
         except Exception:
             return False
@@ -139,14 +139,16 @@ class DCApi:
             logger.exception("Command confirmation failed; refusing: %s", command)
             return False
 
-    def run_command(self, command: str) -> int:
+    def run_command(self, command: str, timeout: float = 30.0) -> int:
         """Run an external command after user confirmation. Returns exit code, -1 if refused."""
         import subprocess
         if not self._command_allowed(command):
             return -1
         try:
-            result = subprocess.run(command, shell=True, capture_output=True)
+            result = subprocess.run(command, shell=True, capture_output=True, timeout=timeout)
             return result.returncode
+        except subprocess.TimeoutExpired:
+            return -1
         except Exception:
             return -1
 
@@ -162,7 +164,7 @@ class DCApi:
             except Exception:
                 return -1
         elif sys.platform == "win32":
-            full = ["cmd", "/c", "start", "cmd", "/c", command]
+            full = ["cmd", "/c", "start", "", "cmd", "/c", command]
         else:
             full = ["xterm", "-e", command]
         try:

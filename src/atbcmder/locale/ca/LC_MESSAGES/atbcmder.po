@@ -16165,3 +16165,7 @@ msgstr "Més botons de la barra d'eines"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Mostra els botons ocults de la barra d'eines"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Afegit als directoris preferits: %s"

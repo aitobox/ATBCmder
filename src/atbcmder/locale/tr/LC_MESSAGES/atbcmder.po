@@ -16048,3 +16048,7 @@ msgstr "Diğer araç çubuğu düğmeleri"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Gizli araç çubuğu düğmelerini göster"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Dizin sık kullanılanlarına eklendi: %s"

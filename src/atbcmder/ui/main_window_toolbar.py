@@ -305,8 +305,39 @@ class ToolbarMixin:
         if not checked:
             self._semantic_completion.close_popup()
         self._sync_cmd_actions_checked("cm_VisSemanticCommand", checked)
+        self._sync_cmd_actions_checked("cm_VisCmdLine", checked)
+        self._sync_cmd_actions_checked("cm_ShowCommandLine", checked)
         self._cfg.set("ui", "cmdline_visible", checked)
         self._cfg.save()
+
+    def cmd_VisCmdLine(self, checked: bool | None = None) -> None:
+        """Toggle visibility of the embedded command line."""
+        self.cmd_VisSemanticCommand(checked)
+
+    def cmd_VisStatusBar(self, checked: bool | None = None) -> None:
+        """Toggle visibility of the main window status bar."""
+        sb = self.statusBar() if hasattr(self, "statusBar") and callable(self.statusBar) else None
+        if sb is None:
+            return
+        if not isinstance(checked, bool):
+            checked = sb.isHidden()
+        sb.setVisible(checked)
+        for cmd_name in ("cm_VisStatusBar", "cm_ShowStatusBar"):
+            self._sync_cmd_actions_checked(cmd_name, checked)
+        self._cfg.set("ui", "statusbar_visible", checked)
+        self._cfg.save()
+
+    def cmd_VisTabHeader(self, checked: bool | None = None) -> None:
+        """Toggle always-visible tab bar across both file panels."""
+        if not isinstance(checked, bool):
+            checked = not self._cfg.get("tabs", "always_visible", default=True)
+        self._cfg.set("tabs", "always_visible", checked)
+        self._cfg.save()
+        for panel in (getattr(self, "left_panel", None), getattr(self, "right_panel", None)):
+            if panel is not None and hasattr(panel, "_update_tab_bar_visibility"):
+                panel._update_tab_bar_visibility()
+        for cmd_name in ("cm_VisTabHeader", "cm_ShowTabs", "cm_ShowTabBar"):
+            self._sync_cmd_actions_checked(cmd_name, checked)
 
     def cmd_VisKeyButtons(self, checked: bool | None = None) -> None:
         if not isinstance(checked, bool):

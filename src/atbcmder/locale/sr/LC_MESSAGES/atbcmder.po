@@ -16038,3 +16038,7 @@ msgstr "Још дугмића траке са алаткама"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Прикажи скривене дугмиће траке са алаткама"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Додато у омиљене фасцикле: %s"

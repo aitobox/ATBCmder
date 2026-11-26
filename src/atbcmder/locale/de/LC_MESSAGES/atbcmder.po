@@ -16200,3 +16200,7 @@ msgstr "Weitere Symbolleistenschaltflächen"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Ausgeblendete Symbolleistenschaltflächen anzeigen"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Zur Verzeichnisliste hinzugefügt: %s"

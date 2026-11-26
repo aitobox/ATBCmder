@@ -15991,3 +15991,7 @@ msgstr "Flere knapper på verktøylinjen"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Vis skjulte knapper på verktøylinjen"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Lagt til i mappeliste: %s"

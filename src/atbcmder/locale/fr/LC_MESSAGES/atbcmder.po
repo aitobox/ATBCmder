@@ -16200,3 +16200,7 @@ msgstr "Autres boutons de la barre d’outils"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Afficher les boutons masqués de la barre d’outils"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Ajouté aux favoris de répertoires : %s"

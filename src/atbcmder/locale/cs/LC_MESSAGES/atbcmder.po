@@ -16016,3 +16016,7 @@ msgstr "Další tlačítka panelu nástrojů"
 #: src/atbcmder/ui/overflow_toolbar.py:63
 msgid "Show hidden toolbar buttons"
 msgstr "Zobrazit skrytá tlačítka panelu nástrojů"
+
+#: src/atbcmder/ui/main_window_navigation.py:113
+msgid "Added to Directory Hotlist: %s"
+msgstr "Přidáno do oblíbených složek: %s"

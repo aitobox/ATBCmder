@@ -7,6 +7,7 @@ Split out of ``main_window.py`` (issue #130).
 from __future__ import annotations
 
 import os
+import posixpath
 import subprocess
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -87,6 +88,32 @@ class NavigationMixin:
     def cmd_WorkWithDirectoryHotlist(self) -> None:
         """Open options dialog on Directory Hotlist page for managing hotlist."""
         self.cmd_Options("Directory Hotlist")
+
+    def cmd_AddDirToHotlist(self) -> None:
+        """Add the active panel's current directory to the Directory Hotlist."""
+        panel = getattr(self, "active_panel", None)
+        tab = panel.current_tab() if panel else None
+        model = panel.current_model() if panel else None
+        current_path = getattr(model, "current_path", "") if model else ""
+        if not current_path and tab is not None:
+            current_path = getattr(tab, "initial_path", "") or ""
+        if not current_path:
+            return
+        clean_path = current_path.rstrip(os.sep)
+        if clean_path.startswith("vfs://"):
+            name = posixpath.basename(clean_path) or current_path
+        else:
+            name = os.path.basename(clean_path) or current_path
+        from ..core.hotlist_config import HotlistConfig
+
+        cfg = HotlistConfig()
+        items = list(cfg.get("hotlist", "items", default=[]))
+        if not any(item.get("path") == current_path for item in items):
+            items.append({"name": name, "path": current_path})
+            cfg.set("hotlist", "items", items)
+            cfg.save()
+        if hasattr(self, "_show_panel_message"):
+            self._show_panel_message(safe_tr("Added to Directory Hotlist: %s", name), 3000)
 
     def cmd_OpenStash(self) -> None:
         """Open the stash directory (temporary file holding area) in active panel."""

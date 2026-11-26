@@ -1624,6 +1624,7 @@ class FilePanel(QWidget):
     def _connect_tab_signals(self, tab: FilePanelTab) -> None:
         """Connect FilePanelTab signals (model, view, and lock guards) to this panel."""
         tab.path_changed.connect(self._on_tab_path_changed)
+        tab.model.directory_entered.connect(lambda _path, t=tab: self._on_tab_directory_entered(t))
         tab.activated_entry.connect(self._on_entry_activated)
         tab.model.status_changed.connect(lambda msg, t=tab: self._on_tab_status_changed(t, msg))
         tab.files_dropped.connect(self.files_dropped.emit)
@@ -2190,6 +2191,37 @@ class FilePanel(QWidget):
         view = self.current_view()
         if restore_focus and view:
             view.setFocus()
+
+    def clear_quick_filter(self) -> None:
+        """Drop the quick filter and close quick search (issue #254).
+
+        Used on directory change and manual refresh. Unlike
+        ``_cancel_quick_search`` it never restores a background filter, and it
+        only moves focus back to the view when the overlay had it.
+        """
+        overlay = self.quick_search_overlay
+        focus = QApplication.focusWidget()
+        had_focus = focus is not None and (focus is overlay or overlay.isAncestorOf(focus))
+        self._background_filter = None
+        model = self.current_model()
+        if model is not None and getattr(model, "_filter_text", ""):
+            model.set_filter("")
+        overlay.focus_timer.stop()
+        overlay.timer.stop()
+        overlay.edit.blockSignals(True)
+        try:
+            overlay.edit.clear()
+        finally:
+            overlay.edit.blockSignals(False)
+        overlay.hide()
+        self.quick_status_label.hide()
+        view = self.current_view()
+        if had_focus and view is not None:
+            view.setFocus()
+
+    def _on_tab_directory_entered(self, tab: FilePanelTab) -> None:
+        if tab is self.current_tab():
+            self.clear_quick_filter()
 
     def _leave_quick_search(self) -> None:
         self.quick_search_overlay.focus_timer.stop()

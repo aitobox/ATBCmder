@@ -64,6 +64,7 @@ def _format_plural_status(template: str, fallback: str, *args: object) -> str:
 
 class FileSystemModel(QAbstractTableModel):
     path_changed = Signal(str)
+    directory_entered = Signal(str)       # committed navigation to a different directory
     status_changed = Signal(str)
     load_error = Signal(str)
     model_error = Signal(str)
@@ -1010,6 +1011,7 @@ class FileSystemModel(QAbstractTableModel):
             "selected": set(self._selected),
             "hidden_selected": list(self._hidden_selected),
             "selected_paths": self._selection_paths(),
+            "filter_text": self._filter_text,
             "history": history_snapshot if history_snapshot is not None else self._nav_history.snapshot(),
         }
 
@@ -1071,7 +1073,11 @@ class FileSystemModel(QAbstractTableModel):
             # The old listing is still displayed: its row indices are valid.
             self._selected = rb["selected"]
             self._hidden_selected = rb["hidden_selected"]
-            if self._entries:
+            if rb.get("filter_text") and not self._filter_text:
+                # The commit dropped the quick filter (issue #254): show the
+                # old listing unfiltered, consistent with the reset UI.
+                self._reapply_filters(jump_to_first_match=False)
+            elif self._entries:
                 self.dataChanged.emit(
                     self.index(0, 0),
                     self.index(len(self._entries) - 1, NUM_COLS - 1),
@@ -1113,12 +1119,19 @@ class FileSystemModel(QAbstractTableModel):
             )
         else:
             self._nav_history.set_current(path)
+        entered = self._path != path
+        if entered:
+            # A quick filter belongs to the directory it was typed in
+            # (DC AfterChangePath, issue #254); the file mask persists.
+            self._filter_text = ""
         self._path = path
         self._selected.clear()
         self._hidden_selected = []
         self._is_navigation = True
         self._is_path_navigation = True
         self.path_changed.emit(self._path)
+        if entered:
+            self.directory_entered.emit(self._path)
         self._load_directory()
         self.apply_auto_refresh_config()
 

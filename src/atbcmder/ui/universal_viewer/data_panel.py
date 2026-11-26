@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 
 _log = logging.getLogger(__name__)
@@ -202,6 +203,7 @@ class DataPanel(BaseViewerPanel):
 
         self.summary_label = QLabel("", self.top_bar)
         tb_layout.addWidget(self.summary_label)
+        self._toolbar_overflow = OverflowController(self.top_bar)
 
         layout.addWidget(self.top_bar)
 

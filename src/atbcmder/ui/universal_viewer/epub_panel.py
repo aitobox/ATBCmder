@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QTextBrowser
 )
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QTextDocument
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .footer_bar import CenteredFooterBar
 from atbcmder.core.i18n import safe_tr, tr
@@ -419,6 +420,7 @@ class EpubPanel(BaseViewerPanel):
         tb.addWidget(self.search_input)
 
         self._main_layout.addWidget(self._toolbar)
+        self._toolbar_overflow = OverflowController(self._toolbar)
 
         # ── Splitter: TOC tree | web view ────────────────────────────────────
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
@@ -878,6 +880,7 @@ class SimpleEpubPanel(BaseViewerPanel):
         tb.addStretch()
         tb.addWidget(self.search_input)
         self._main_layout.addWidget(self._toolbar)
+        self._toolbar_overflow = OverflowController(self._toolbar)
         
         # Splitter: TOC | TextBrowser
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)

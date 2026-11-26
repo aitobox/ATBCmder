@@ -13,7 +13,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QBoxLayout, QStyle, QToolBar, QWidget, QWidgetAction
-from shiboken6 import isValid
+from shiboken6 import invalidate, isValid
 
 from .overflow_items import ItemKind, OverflowItem, classify_widget
 
@@ -180,10 +180,13 @@ class RowBackend:
         for i in range(self.layout.count()):
             entry = self.layout.itemAt(i)
             widget = entry.widget()
-            if widget is self.chevron:
-                continue
             if widget is None:
                 fixed.append(max(0, entry.minimumSize().width()))
+            # PySide keeps QLayoutItem wrappers alive after Qt deletes the item (for example
+            # when a widget moves to another layout); a stale wrapper is then handed out for
+            # an unrelated object allocated at the same address.  Drop it right away.
+            invalidate(entry)
+            if widget is None or widget is self.chevron:
                 continue
             if id(widget) in self._pinned:
                 kind = ItemKind.PINNED

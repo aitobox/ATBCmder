@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 from atbcmder.core.i18n import safe_tr, tr
 from atbcmder.core.theme_manager import ThemeManager
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .search_bar import ViewerSearchBar
 
@@ -357,6 +358,7 @@ class MarkdownPanel(BaseViewerPanel):
         self.btn_toggle_mode = QPushButton(_mode_button_text(True), self.top_bar)
         self.btn_toggle_mode.setToolTip(tr("Toggle between rendered preview and raw Markdown source"))
         tb_layout.addWidget(self.btn_toggle_mode)
+        self._toolbar_overflow = OverflowController(self.top_bar)
 
         layout.addWidget(self.top_bar)
 

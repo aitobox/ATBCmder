@@ -368,3 +368,20 @@ def test_update_right_after_clear_never_reinserts_cleared_actions(qtbot):
     assert not set(hidden) & set(tb.actions())
     assert ctrl.chevron_action in tb.actions()
     assert fresh in tb.actions()
+
+
+def test_row_proxy_labels_prefer_readable_names(qapp):
+    menu = QMenu()
+    named = QPushButton("")
+    named.setAccessibleName("Zoom In")
+    named.setToolTip("Zoom In (Ctrl++)")
+    glyph = QPushButton("◀")
+    glyph.setToolTip("Previous chapter\nShortcut: Left")
+    short = QPushButton("A-")
+    short.setToolTip("Decrease font size")
+    worded = QPushButton("Sidebar")
+    worded.setToolTip("Toggle Sidebar")
+    items = [OverflowItem(ItemKind.BUTTON, widget=b) for b in (named, glyph, short, worded)]
+    populate_overflow_menu(menu, items)
+    assert [a.text() for a in menu.actions()] == [
+        "Zoom In", "Previous chapter", "Decrease font size", "Sidebar"]

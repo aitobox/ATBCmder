@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, QPoint, QPointF, QEvent, QCoreApplication, QObject, QModelIndex
 from PySide6.QtGui import QWheelEvent, QKeyEvent, QResizeEvent, QPainter, QColor, QKeySequence
 
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .pdf_password_dialog import PdfPasswordDialog
 from .pdf_properties_dialog import PdfPropertiesDialog
@@ -370,6 +371,7 @@ class PdfPanel(BaseViewerPanel):
         self.toolbar_layout.addWidget(self.props_btn)
 
         self.layout.addWidget(self.toolbar_widget)
+        self._toolbar_overflow = OverflowController(self.toolbar_widget)
 
     def _setup_sidebar(self) -> None:
         """Create multi-tab collapsible sidebar containing bookmarks, thumbnails, and search results."""

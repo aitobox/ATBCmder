@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from typing import Callable, Iterable, TypeVar
 
-from PySide6.QtCore import QEvent, QObject, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QActionEvent
 from PySide6.QtWidgets import QMenu, QToolBar, QToolButton, QWidget
 
@@ -76,6 +76,11 @@ class OverflowButton(QToolButton):
 class OverflowController(QObject):
     """Keep a toolbar or button row within its width using an overflow menu."""
 
+    #: Emitted after hidden ``QToolBar`` actions were put back.  ``QToolBar`` creates
+    #: a fresh button for a re-inserted action, so callers that decorate toolbar
+    #: buttons (tooltips, popup modes, accessible names) must do it again.
+    widgets_recreated = Signal()
+
     def __init__(self, container: QWidget, *, pinned: Iterable[QWidget | QAction] = (),
                  parent: QObject | None = None) -> None:
         super().__init__(parent or container)
@@ -86,6 +91,8 @@ class OverflowController(QObject):
         pinned_ids = {id(obj) for obj in pinned}
         self._pending_restore = False
         self._pending_rebuild = False
+        self._recreated = False
+        self._pending_forget = False
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.setInterval(0)
@@ -120,6 +127,22 @@ class OverflowController(QObject):
             return [item for item in backend.items if item.action in backend.removed]
         return [item for item in backend.items if item.widget in backend.hidden_widgets]
 
+    @property
+    def chevron_action(self) -> QAction | None:
+        """The toolbar action hosting the chevron (``None`` for button rows)."""
+        backend = self._backend
+        return backend.chevron_action if isinstance(backend, ToolBarBackend) else None
+
+    def item_widths(self) -> list[tuple[OverflowItem, int]]:
+        """Every tracked item with its width, including items in the overflow menu.
+
+        Hidden toolbar actions report the width they had when last shown, so callers
+        can reason about the full content width without re-inserting anything.
+        """
+        backend = self._backend
+        backend.prune()
+        return [(item, backend.measure(item)) for item in backend.items]
+
     def refresh(self) -> None:
         """Re-read the container's structure, re-measure everything and refit."""
         self._pending_restore = self._pending_rebuild = True
@@ -130,15 +153,20 @@ class OverflowController(QObject):
 
     def update(self) -> None:
         """Fit the current items into the available width."""
-        if self._updating or not self.container.isVisible():
+        if self._updating:
+            return
+        # Never re-insert actions a QToolBar.clear() threw away before _flush() ran.
+        self._apply_pending_forget()
+        backend = self._backend
+        backend.prune()
+        # Re-attach the chevron right away (QToolBar.clear() detaches it), even while hidden.
+        self._mutate(backend.ensure_chevron_last)
+        if not self.container.isVisible():
             return  # a Show event refits once the container has real geometry
         self._updating = True
         try:
-            backend = self._backend
-            backend.prune()
-            self._mutate(backend.ensure_chevron_last)
             if not backend.is_horizontal():
-                self._mutate(backend.restore_all)
+                self._restore()
                 self._mutate(lambda: backend.set_chevron_visible(False))
                 return
             if isinstance(backend, RowBackend):
@@ -151,10 +179,14 @@ class OverflowController(QObject):
                                         backend.chevron_width())
                 reinserted = self._mutate(lambda h=hidden: backend.apply(h))
                 self._mutate(lambda h=hidden: backend.set_chevron_visible(bool(h)))
+                self._recreated |= reinserted
                 if not reinserted:
                     break
         finally:
             self._updating = False
+            if self._recreated:
+                self._recreated = False
+                self.widgets_recreated.emit()
 
     # -- internals -------------------------------------------------------
     def _mutate(self, fn: Callable[[], _T]) -> _T:
@@ -164,6 +196,15 @@ class OverflowController(QObject):
             return fn()
         finally:
             self._mutating = previous
+
+    def _apply_pending_forget(self) -> None:
+        if self._pending_forget and isinstance(self._backend, ToolBarBackend):
+            self._pending_forget = False
+            self._mutate(self._backend.forget_removed)
+            self._mutate(self._backend.rebuild)
+
+    def _restore(self) -> None:
+        self._recreated |= bool(self._mutate(self._backend.restore_all))
 
     def _schedule(self, *, rebuild: bool = False, restore: bool = False) -> None:
         self._pending_rebuild |= rebuild
@@ -178,10 +219,11 @@ class OverflowController(QObject):
         self._timer.stop()
         restore, rebuild = self._pending_restore, self._pending_rebuild
         self._pending_restore = self._pending_rebuild = False
+        self._apply_pending_forget()
         if rebuild:
             self._mutate(self._backend.rebuild)
         if restore:
-            self._mutate(self._backend.restore_all)
+            self._restore()
             self._mutate(self._backend.rebuild)
         self.update()
 
@@ -206,12 +248,10 @@ class OverflowController(QObject):
         backend = self._backend
         if not isinstance(backend, ToolBarBackend):
             return
-        action = event.action()
-        if event.type() == QEvent.Type.ActionRemoved:
-            if action is backend.chevron_action:
-                # Only QToolBar.clear() removes our own action: forget what we hid.
-                backend.forget_removed()
-            else:
-                backend.drop(action)
+        # Only record what happened: this runs inside QToolBar.removeAction()/clear(),
+        # and dropping references here can free objects the toolbar is still iterating.
+        # The bookkeeping happens in _flush(); rebuild() forgets actions that left.
+        if event.type() == QEvent.Type.ActionRemoved and event.action() is backend.chevron_action:
+            self._pending_forget = True  # only QToolBar.clear() removes our own action
         # Enabled/checked/text changes only need a refit; structure changes a rebuild.
         self._schedule(rebuild=event.type() != QEvent.Type.ActionChanged)

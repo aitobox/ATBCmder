@@ -23,6 +23,7 @@ import importlib
 from atbcmder.core.i18n import on_language_changed, safe_tr, tr
 from atbcmder.utils.shortcut_formatter import enhance_tooltip_with_dual_shortcuts
 from ..utils import get_app_icon_by_name
+from ..overflow_toolbar import OverflowController
 from .base_panel import BaseViewerPanel
 from .file_navigator import ViewerFileNavigator
 from .text_panel import TextPanel
@@ -274,6 +275,9 @@ class UniversalViewerDialog(QMainWindow):
         self._action_fullscreen.triggered.connect(self._toggle_fullscreen)
         self.toolbar.addAction(self._action_fullscreen)
 
+        # Hidden buttons collapse into a rightmost dropdown on narrow windows.
+        self._toolbar_overflow = OverflowController(self.toolbar)
+
     def _update_title(self) -> None:
         """Update window title with filename and current index / total files if multiple."""
         filename = os.path.basename(self.filepath)
@@ -291,6 +295,8 @@ class UniversalViewerDialog(QMainWindow):
 
     def retranslate_ui(self, lang: Optional[str] = None) -> None:
         """Re-apply translations to window title, toolbar, and child panels."""
+        if getattr(self, "_toolbar_overflow", None) is not None:
+            self._toolbar_overflow.retranslate_ui()
         self._update_title()
         self.toolbar.setWindowTitle(tr("Viewer"))
         self._action_text_mode.setText(tr("Text (1)"))

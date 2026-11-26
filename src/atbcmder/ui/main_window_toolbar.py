@@ -9,6 +9,7 @@ import shlex
 import sys
 
 from PySide6.QtCore import Qt, QSize, QProcess
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QWidget, QPushButton, QMessageBox, QToolButton, QSizePolicy
 
 from ..core.theme_manager import ThemeManager
@@ -39,8 +40,12 @@ class ToolbarMixin:
         # Clean up old actions and associated widgets to prevent memory leaks.
         # Also clear _cmd_actions to avoid holding stale references to deleted
         # C++ QAction objects which would cause RuntimeError on next access.
-        for action in self.main_toolbar.actions():
-            if action.property("toolbar_aux"):
+        overflow = getattr(self, "_toolbar_overflow", None)
+        chevron_action = overflow.chevron_action if overflow is not None else None
+        # Actions sitting in the overflow menu are not on the toolbar but still ours.
+        hidden = [item.action for item in overflow.hidden_items()] if overflow is not None else []
+        for action in self.main_toolbar.actions() + [a for a in hidden if a is not None]:
+            if action.property("toolbar_aux") or action is chevron_action:
                 continue
             if action.menu():
                 _safe_delete_later(action.menu())
@@ -72,36 +77,55 @@ class ToolbarMixin:
                 else:
                     action = self._create_toolbar_action(item, self)
                     if action:
+                        action.setProperty("toolbar_item_command", item.command_id or "")
+                        action.setProperty("toolbar_item_tooltip", item.tooltip or "")
                         self.main_toolbar.addAction(action)
                         action.setToolTip("")
-                        tb_widget = self.main_toolbar.widgetForAction(action)
-                        if tb_widget:
-                            tb_widget.setToolTip("")
-                            cid = item.command_id or action.property("command_id")
-                            data = get_tooltip_data(cid) if cid else None
-                            if not data and item.tooltip:
-                                data = TooltipData(
-                                    title=tr(item.tooltip),  # i18n: dynamic
-                                    description="",
-                                    shortcut="",
-                                    doc_url="https://cmder.aitobox.com/docs",
-                                )
-                            if data:
-                                attach_rich_tooltip(tb_widget, data)
-                            else:
-                                tb_widget.setAccessibleName(action.text())
-                                tb_widget.setAccessibleDescription(action.statusTip())
-                            if action.menu() and isinstance(tb_widget, QToolButton):
-                                tb_widget.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+                        self._decorate_toolbar_widget(action)
 
         for auxiliary in getattr(self, "_toolbar_aux_actions", []):
             self.main_toolbar.addAction(auxiliary)
 
-        # Qt now owns placement and overflow for all actions.
+        if overflow is not None:
+            overflow.refresh()  # fit synchronously instead of on the next event loop pass
         self._position_toolbar_right_widgets()
 
         if hasattr(self, '_update_view_actions_state'):
             self._update_view_actions_state()
+
+    def _decorate_toolbar_widget(self, action: QAction) -> None:
+        """Attach the rich tooltip, accessible text and popup mode to an action's button.
+
+        Called again whenever the overflow controller re-inserts an action, because
+        ``QToolBar`` then creates a brand new button for it.
+        """
+        tb_widget = self.main_toolbar.widgetForAction(action)
+        if tb_widget is None:
+            return
+        tb_widget.setToolTip("")
+        cid = action.property("toolbar_item_command") or action.property("command_id")
+        tooltip = action.property("toolbar_item_tooltip") or ""
+        data = get_tooltip_data(cid) if cid else None
+        if not data and tooltip:
+            data = TooltipData(
+                title=tr(tooltip),  # i18n: dynamic
+                description="",
+                shortcut="",
+                doc_url="https://cmder.aitobox.com/docs",
+            )
+        if data:
+            attach_rich_tooltip(tb_widget, data)
+        else:
+            tb_widget.setAccessibleName(action.text())
+            tb_widget.setAccessibleDescription(action.statusTip())
+        if action.menu() and isinstance(tb_widget, QToolButton):
+            tb_widget.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+
+    def _decorate_toolbar_widgets(self) -> None:
+        """Re-decorate every toolbar button (see :meth:`_decorate_toolbar_widget`)."""
+        for action in self.main_toolbar.actions():
+            if action.property("toolbar_item_command") is not None:
+                self._decorate_toolbar_widget(action)
 
     def apply_toolbar_appearance(self) -> None:
         """Update toolbar appearance based on config settings."""
@@ -293,7 +317,7 @@ class ToolbarMixin:
         self._cfg.save()
 
     def _position_toolbar_right_widgets(self) -> None:
-        """Refresh compactness; QToolBar handles placement and overflow."""
+        """Refresh compactness; the overflow controller owns placement and the dropdown."""
         auxiliary = getattr(self, "_toolbar_aux_actions", [])
         if auxiliary:
             auxiliary[1].setVisible(getattr(self, "_status_widget_visible", True))

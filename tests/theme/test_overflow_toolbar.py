@@ -334,3 +334,37 @@ def test_toolbar_deleted_hidden_action_is_ignored(qtbot):
     shiboken6.delete(actions[-1])
     _settle(qtbot, win, 1400)
     assert _visible_actions(tb, ctrl) == actions[:-1]
+
+
+def test_widgets_recreated_is_emitted_only_when_actions_return(qtbot):
+    win, tb, actions, ctrl = _toolbar_window(qtbot)
+    emitted = []
+    ctrl.widgets_recreated.connect(lambda: emitted.append(True))
+    _settle(qtbot, win, 200)
+    assert ctrl.hidden_items() and emitted == []  # hiding never recreates buttons
+    _settle(qtbot, win, 1400)
+    assert ctrl.hidden_items() == [] and emitted
+    assert ctrl.chevron_action is ctrl._backend.chevron_action
+
+
+def test_item_widths_include_hidden_actions(qtbot):
+    win, tb, actions, ctrl = _toolbar_window(qtbot)
+    full = sum(w for _, w in ctrl.item_widths())
+    _settle(qtbot, win, 200)
+    assert ctrl.hidden_items()
+    assert sum(w for _, w in ctrl.item_widths()) == full
+
+
+def test_update_right_after_clear_never_reinserts_cleared_actions(qtbot):
+    win, tb, actions, ctrl = _toolbar_window(qtbot)
+    _settle(qtbot, win, 200)
+    hidden = [item.action for item in ctrl.hidden_items()]
+    assert hidden
+    tb.clear()
+    fresh = QAction("Fresh", win)
+    tb.addAction(fresh)
+    win.resize(1400, 300)  # Resize refits synchronously, before the deferred flush
+    ctrl.update()
+    assert not set(hidden) & set(tb.actions())
+    assert ctrl.chevron_action in tb.actions()
+    assert fresh in tb.actions()

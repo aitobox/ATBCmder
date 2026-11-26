@@ -1,7 +1,15 @@
-CurrentVersion: 2.9.0
+CurrentVersion: 3.0.0
 
 Release Note:
 ===========
+
+## 3.0.0 (2026-11-26)
+
+- Responsiver Symbolleisten-Überlauf & UI-Feinschliff: Wiederverwendbarer responsiver Symbolleisten-Überlauf-Controller samt dynamischem Dropdown-Menü für Hauptfenster, Dateipanel-Köpfe und Viewer-Leisten eingeführt, sodass Schaltflächen bei schmalen Fenstern sauber eingeklappt werden (Fixes #274-#276, #278-#280); Kontextmenü am Spaltenkopf zur direkten Spaltenkonfiguration hinzugefügt (Fixes #269, #283), schwebende Pfeil-Overlays für Trackpad-Wischgesten ergänzt (Fixes #267, #282) und Öffnen fokussierter Ordner oder Archive im gegenüberliegenden Panel per `Cmd+Left/Right` ermöglicht (Fixes #261, #270); `QToolButton`-Popup-Styling, Cloud-Formularausrichtung sowie automatisches Zurücksetzen des Schnellfilters bei Verzeichniswechsel/Aktualisierung verfeinert (Fixes #254, #256, #268, #271)
+- Überarbeitung von TransferQueue-Engine & „Zur Warteschlange hinzufügen (F2)“: `TransferQueue`-Engine für zuverlässige Ausführung, sofortigen Abbruch, präzise Fortschrittsverfolgung und Aufgabenverlauf gehärtet (Fixes #258, #263); Dialog „Hintergrundvorgänge“ mit stabiler Auswahl, Einzelaufgabenaktionen und Live-Fortschritt neu gestaltet (Fixes #259, #264); `F2`-Warteschlangen-Workflow mit Hauptfenster-Anzeige, Fehlermeldungen und sicherem Beenden vervollständigt (Fixes #260, #266)
+- Umfassendes P0/P1/P2-Codebase-Audit (Batches 1–10): 10-teiliges Sicherheits-, Stabilitäts- und Korrektheitsaudit über Dateioperationen, VFS-Protokolle, Universal-Viewer, Editoren, Systemwerkzeuge, Themes und Dialoge abgeschlossen—inklusive sicherem Shell-Quoting, LLM-XML-Schwärzung, Schutz vor Top-Level-Junctions und FIFO-Spezialdateien, `py7zr >= 1.0`-Unterstützung in `SevenZipFileSystem`, Auflösung von `QProcess`-Signalzyklen in `AtbSysBridge` sowie Beseitigung von Qt-Disconnect-Warnungen
+- Bereinigung des Befehlssystems & 31-Sprachen-Lokalisierung: Nicht implementierte Stub-Befehle aus UI-Editoren gefiltert, einheitliches Feedback ergänzt, Befehlsaliase verknüpft (Fixes #265, #281) und nicht implementierte Optionen in den Hotlist-Einstellungen ausgeblendet (Fixes #255, #284); `atbcmder.pot` synchronisiert sowie Übersetzungen, Platzhalter-Korrekturen und `.mo`-Kompilierung für alle 31 Sprachen abgeschlossen
+- 13-Domain-Testarchitektur, erweitertes Ruff-Gate & Dokumentationsabgleich: Testsuite zur besseren Isolation und Wartbarkeit in 13 Domain-Pakete (`tests/core`, `tests/vfs`, `tests/viewer` usw.) gegliedert (Refs #253, #262); erweitertes `ruff`-CI-Lint-Gate aktiviert und Benutzerhandbücher, Tastenkürzel sowie Release-Dokumentation für 2.4–2.9 synchronisiert
 
 ## 2.9.0 (2026-11-22)
 

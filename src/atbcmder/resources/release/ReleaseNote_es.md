@@ -1,7 +1,15 @@
-CurrentVersion: 2.9.0
+CurrentVersion: 3.0.0
 
 Release Note:
 ===========
+
+## 3.0.0 (2026-11-26)
+
+- Desbordamiento adaptable en barras de herramientas y mejoras visuales: Implementado un controlador reutilizable de desbordamiento con menú desplegable en la ventana principal, encabezados de `FilePanel` y visores para agrupar botones automáticamente en ventanas estrechas (Fixes #274-#276, #278-#280); añadido menú contextual en cabeceras de columna para configurarlas directamente (Fixes #269, #283), flechas flotantes para navegación por gestos en trackpad (Fixes #267, #282) y `Cmd+Left/Right` para abrir la carpeta o archivo comprimido enfocado en el panel opuesto (Fixes #261, #270); perfeccionado el estilo de `QToolButton`, la alineación de formularios en la nube y la limpieza automática del filtro rápido al cambiar de directorio o actualizar (Fixes #254, #256, #268, #271)
+- Rediseño del motor de cola de transferencia y «Añadir a la cola (F2)»: Robustecido el motor `TransferQueue` con ejecución fiable, cancelación inmediata, seguimiento de progreso e historial de tareas (Fixes #258, #263); rediseñado el diálogo de Operaciones en segundo plano con selección estable, acciones por tarea y barras de progreso en vivo (Fixes #259, #264); completado el flujo `F2` con indicador en la ventana principal, alertas de error y cierre seguro (Fixes #260, #266)
+- Auditoría integral P0/P1/P2 de todo el código (Lotes 1–10): Completada una auditoría de seguridad, estabilidad y precisión en 10 lotes sobre operaciones de archivos, protocolos VFS, visores universales, editores, herramientas del sistema, temas y diálogos—incluyendo escape seguro en asociaciones, ocultación de secretos LLM XML, protección frente a puntos de unión raíz y archivos especiales FIFO, compatibilidad con `py7zr >= 1.0` en `SevenZipFileSystem`, ruptura de ciclos de señales `QProcess` en `AtbSysBridge` y eliminación de avisos de desconexión Qt
+- Depuración del sistema de comandos y paridad i18n en 31 idiomas: Filtrados los comandos provisionales (stub) de los editores UI, unificada la respuesta informativa, conectados los alias de comandos (Fixes #265, #281) y ocultadas temporalmente las opciones no implementadas en preferencias de Lista Rápida de Directorios (Fixes #255, #284); sincronizado `atbcmder.pot` y completadas las traducciones, correcciones de marcadores y compilación `.mo` en los 31 idiomas
+- Reorganización de pruebas en 13 dominios, puerta Ruff ampliada y documentación: Reestructurada la suite de pruebas en 13 paquetes de dominio (`tests/core`, `tests/vfs`, `tests/viewer`, etc.) para mejorar el aislamiento y mantenimiento (Refs #253, #262); activada puerta CI ampliada de `ruff` y sincronizadas las guías de usuario, atajos y notas de compilación 2.4–2.9
 
 ## 2.9.0 (2026-11-22)
 

@@ -1,7 +1,15 @@
-CurrentVersion: 2.9.0
+CurrentVersion: 3.0.0
 
 Release Note:
 ===========
+
+## 3.0.0 (2026-11-26)
+
+- Débordement réactif des barres d'outils et finitions UI : Déploiement d'un contrôleur réactif de débordement avec menu déroulant sur la fenêtre principale, les en-têtes de panneaux et les visionneuses pour replier élégamment les boutons sur écrans étroits (Fixes #274-#276, #278-#280) ; ajout d'un menu contextuel sur les en-têtes de colonnes pour configurer directement leur affichage (Fixes #269, #283), de flèches flottantes pour la navigation par balayage sur trackpad (Fixes #267, #282) et de `Cmd+Left/Right` pour ouvrir le dossier ou l'archive ciblé dans le panneau opposé (Fixes #261, #270) ; ajustement des menus `QToolButton`, de l'alignement des formulaires cloud et de l'effacement du filtre rapide lors des changements de dossier ou actualisations (Fixes #254, #256, #268, #271)
+- Refonte du moteur de file de transfert et de « Ajouter à la file (F2) » : Fiabilisation complète du moteur `TransferQueue` pour l'exécution, l'annulation immédiate, le suivi de progression et l'historique des tâches (Fixes #258, #263) ; refonte du dialogue Opérations en arrière-plan avec sélection stable, actions par tâche et barres de progression en direct (Fixes #259, #264) ; finalisation du flux `F2` avec indicateur dans la barre principale, alertes d'erreur et fermeture sécurisée (Fixes #260, #266)
+- Audit approfondi P0/P1/P2 sur l'ensemble du code (Lots 1–10) : Achèvement d'un audit complet en 10 lots couvrant opérations sur fichiers, protocoles VFS, visionneuses universelles, éditeurs, outils système, thèmes et dialogues—incluant échappement shell des associations, masquage XML LLM, protection contre les jonctions racines et fichiers spéciaux FIFO, prise en charge de `py7zr >= 1.0` dans `SevenZipFileSystem`, rupture des cycles de signaux `QProcess` dans `AtbSysBridge` et suppression des avertissements de déconnexion Qt
+- Nettoyage des commandes et parité i18n sur 31 langues : Filtrage des commandes factices (stub) dans les éditeurs UI, unification des retours utilisateur, câblage des alias de commandes (Fixes #265, #281) et masquage temporaire des options non implémentées dans les favoris de dossiers (Fixes #255, #284) ; synchronisation de `atbcmder.pot`, traductions, correction des paramètres et compilation `.mo` pour les 31 langues
+- Réorganisation des tests en 13 domaines, porte Ruff étendue et docs : Structuration de la suite de tests en 13 paquets de domaine (`tests/core`, `tests/vfs`, `tests/viewer`, etc.) pour une meilleure isolation (Refs #253, #262) ; activation d'une porte CI `ruff` étendue et synchronisation des guides utilisateur, raccourcis et documentation de version 2.4–2.9
 
 ## 2.9.0 (2026-11-22)
 
